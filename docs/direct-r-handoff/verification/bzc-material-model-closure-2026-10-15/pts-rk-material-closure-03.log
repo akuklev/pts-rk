@@ -1,0 +1,30 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialClosure.v", line 110, characters 32-33:
+Error: Cannot infer this placeholder of type "list (Formula (S m))" in
+environment:
+n : nat
+bound : Fin n
+p : BC.Rule (S n)
+IHp :
+  forall (n0 : nat) (f : Fin (S n) -> Fin n0) (R T : Fin n0),
+  derives Z.BZC n0 nil
+    (impl (Z.subsetF R T) (impl (ruleF p f R) (ruleF p f T)))
+m : nat
+f : Fin n -> Fin m
+R, T : Fin m
+HE :
+  derives Z.BZC m (ruleF (BC.some bound p) f R :: Z.subsetF R T :: nil)
+    (ruleF (BC.some bound p) f R)
+
+File "theories/ZFC_model/dune", lines 1-131, characters 0-2690:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+129 |   MaterialSelectedGraphs
+130 |   MaterialClosure)
+131 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialClosure.{glob,vo} (exit 1)

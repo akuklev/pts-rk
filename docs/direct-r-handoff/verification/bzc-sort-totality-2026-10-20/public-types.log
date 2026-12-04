@@ -1,0 +1,280 @@
+Warning: /private/tmp/pts-rk-bzc-sort.RTSnx1/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning: /private/tmp/pts-rk-bzc-sort.RTSnx1/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+MaterialSortDenotation.sort_certificate_total_without_axioms
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (t k : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         (fun (n0 : nat)
+            (_ : MaterialSemanticValidity.MaterialSemanticValidity.M.Formula
+                   n0) =>
+          False)
+         n nil
+         (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+            (MaterialSortDenotation.singletonClosedF
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+               (MaterialSortDenotation.graphTotalF
+                  (p
+                     MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.tripleslot)
+                  (p
+                     MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)
+                  (p
+                     MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+               (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                  (MaterialSemanticValidity.MaterialSemanticValidity.M.member
+                     k
+                     (p
+                        MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+                  (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                     (MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.ordered_pairF
+                        t
+                        (p
+                           MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.zslot)
+                        k)
+                     (MaterialSemanticValidity.MaterialSemanticValidity.M.ex
+                        (MaterialSemanticValidity.MaterialSemanticValidity.M.conj
+                           (MaterialSemanticValidity.MaterialSemanticValidity.M.member
+                              Syntax.fzero
+                              (Syntax.fsucc
+                                 (p
+                                    MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)))
+                           (MaterialSortDenotation.sortF
+                              (fun i : Syntax.Fin 14 => Syntax.fsucc (p i))
+                              (Syntax.fsucc t) Syntax.fzero)))))))
+MaterialSortDenotation.sort_certificate_unique
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (t v w : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.BZC n nil
+         (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+            (MaterialSortDenotation.graphUniqueF
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.tripleslot)
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+               (MaterialSortDenotation.sortF p t v)
+               (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                  (MaterialSortDenotation.sortF p t w)
+                  (MaterialSemanticValidity.MaterialSemanticValidity.M.equal
+                     v w))))
+MaterialSortDenotation.typed_sort_denotation_exists
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (a G r t T k : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.BZC n nil
+         (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+            (MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.powerF
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.phslot)
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.hslot))
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+               (MaterialSortDenotation.MT.emptyMemberF
+                  (p
+                     MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.hslot))
+               (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                  (MaterialSortDenotation.MT.pairClosedF
+                     (p
+                        MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.hslot))
+                  (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                     (MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.subsetF
+                        (p
+                           MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)
+                        (p
+                           MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.hslot))
+                     (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                        (MaterialSortDenotation.singletonClosedF
+                           (p
+                              MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+                        (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                           (MaterialSortDenotation.graphTotalF
+                              (p
+                                 MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.tripleslot)
+                              (p
+                                 MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)
+                              (p
+                                 MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+                           (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                              (MaterialSortDenotation.C.TS.typingF
+                                 (MaterialValuationScoping.MaterialValuationScoping.model_parameters
+                                    p)
+                                 a G t T)
+                              (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                                 (MaterialSemanticValidity.MaterialSemanticValidity.validF
+                                    p a G r)
+                                 (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                                    (MaterialSemanticValidity.MaterialSemanticValidity.M.member
+                                       k
+                                       (p
+                                          MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+                                    (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                                       (MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.ordered_pairF
+                                          t
+                                          (p
+                                             MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.zslot)
+                                          k)
+                                       (MaterialSemanticValidity.MaterialSemanticValidity.M.ex
+                                          (MaterialSemanticValidity.MaterialSemanticValidity.M.conj
+                                             (MaterialSemanticValidity.MaterialSemanticValidity.M.member
+                                                Syntax.fzero
+                                                (Syntax.fsucc
+                                                 (p
+                                                 MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)))
+                                             (MaterialValidityConstructors.MaterialValidityConstructors.denotationF
+                                                (fun i : Syntax.Fin 14 =>
+                                                 Syntax.fsucc (p i))
+                                                (Syntax.fsucc a)
+                                                (Syntax.fsucc G)
+                                                (Syntax.fsucc r)
+                                                (Syntax.fsucc t) Syntax.fzero)))))))))))))
+MaterialSortGraph.sort_domain_exists
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n nil
+         (MaterialSemanticValidity.MaterialSemanticValidity.M.ex
+            (MaterialSortGraph.domainF
+               (fun i : Syntax.Fin 14 => Syntax.fsucc (p i)) Syntax.fzero))
+MaterialSortGraph.sort_relation_total
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (S0 : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n nil
+         (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+            (MaterialSortDenotation.singletonClosedF
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+               (MaterialSortDenotation.graphTotalF
+                  (p
+                     MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.tripleslot)
+                  (p
+                     MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)
+                  (p
+                     MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+               (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                  (MaterialSortGraph.domainF p S0)
+                  (MaterialSortGraph.G.relation_totalF
+                     MaterialSortGraph.sortRelation p S0
+                     (p
+                        MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)))))
+MaterialSortGraph.sort_relation_unique
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (S0 : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n nil
+         (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+            (MaterialSortDenotation.graphUniqueF
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.tripleslot)
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+            (MaterialSortGraph.G.relation_uniqueF
+               MaterialSortGraph.sortRelation p S0
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)))
+MaterialSortGraph.sort_domain_and_graph_exist
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n nil
+         (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+            (MaterialSortDenotation.singletonClosedF
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+               (MaterialSortDenotation.graphTotalF
+                  (p
+                     MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.tripleslot)
+                  (p
+                     MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)
+                  (p
+                     MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+               (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                  (MaterialSortDenotation.graphUniqueF
+                     (p
+                        MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.tripleslot)
+                     (p
+                        MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)
+                     (p
+                        MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+                  (MaterialSemanticValidity.MaterialSemanticValidity.M.ex
+                     (MaterialSemanticValidity.MaterialSemanticValidity.M.conj
+                        (MaterialSortGraph.domainF
+                           (fun i : Syntax.Fin 14 => Syntax.fsucc (p i))
+                           Syntax.fzero)
+                        (MaterialSemanticValidity.MaterialSemanticValidity.M.ex
+                           (MaterialSemanticValidity.MaterialSemanticValidity.M.conj
+                              (MaterialSortGraph.G.graphF
+                                 MaterialSortGraph.sortRelation
+                                 (fun i : Syntax.Fin 14 =>
+                                  MaterialSemanticValidity.MaterialSemanticValidity.DR.up
+                                    2 (p i))
+                                 Syntax.fzero (Syntax.fsucc Syntax.fzero)
+                                 (MaterialSemanticValidity.MaterialSemanticValidity.DR.up
+                                    2
+                                    (p
+                                       MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot)))
+                              (MaterialSortGraph.G.functionF Syntax.fzero
+                                 (Syntax.fsucc Syntax.fzero)
+                                 (MaterialSemanticValidity.MaterialSemanticValidity.DR.up
+                                    2
+                                    (p
+                                       MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))))))))))
+MaterialSortGraph.sort_graph_application
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (S0 g t v : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n nil
+         (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+            (MaterialSortGraph.G.graphF MaterialSortGraph.sortRelation p g S0
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.iffF
+               (MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.applicationF
+                  g t v)
+               (MaterialSemanticValidity.MaterialSemanticValidity.M.conj
+                  (MaterialSemanticValidity.MaterialSemanticValidity.M.member
+                     t S0)
+                  (MaterialSemanticValidity.MaterialSemanticValidity.M.conj
+                     (MaterialSemanticValidity.MaterialSemanticValidity.M.member
+                        v
+                        (p
+                           MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.oslot))
+                     (MaterialSortDenotation.sortF p t v)))))
+ChoiceAudit.subset_selectors_iff_family_choice
+     : ChoiceAudit.subset_selectors <-> CountableDichotomy.family_choice
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       Preservation.wf G ->
+       Typing.typ G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       InterpretedContexts.valid_valuation H s G rho ->
+       InterpretedContexts.realizes H s G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

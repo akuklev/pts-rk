@@ -1,0 +1,200 @@
+Warning:
+/private/tmp/pts-rk-material-selection-fresh.xXoZBE/default/theories/ZFC_model
+was previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+@ML.rename_comp ?n
+     : forall (p : MaterialSetTheory.MaterialSetTheory.Formula ?n)
+         (m k : nat) (f : Syntax.Fin ?n -> Syntax.Fin m)
+         (g : Syntax.Fin m -> Syntax.Fin k),
+       @MaterialSetTheory.MaterialSetTheory.rename m k g
+         (@MaterialSetTheory.MaterialSetTheory.rename ?n m f p) =
+       @MaterialSetTheory.MaterialSetTheory.rename 
+         ?n k (fun i : Syntax.Fin ?n => g (f i)) p
+where
+?n : [ |- nat]
+@ML.embed_rename ?n
+     : forall (p : BoundedFormulas.Bounded.Formula ?n) 
+         (m : nat) (f : Syntax.Fin ?n -> Syntax.Fin m),
+       @MaterialSetTheory.MaterialSetTheory.embed_bounded m
+         (@BoundedFormulaTransport.rename_formula ?n m f p) =
+       @MaterialSetTheory.MaterialSetTheory.rename 
+         ?n m f (@MaterialSetTheory.MaterialSetTheory.embed_bounded ?n p)
+where
+?n : [ |- nat]
+ML.weakening
+     : forall (T : MaterialSetTheory.MaterialSetTheory.Theory) 
+         (n : nat) (G : list (MaterialSetTheory.MaterialSetTheory.Formula n))
+         (p : MaterialSetTheory.MaterialSetTheory.Formula n),
+       MaterialSetTheory.MaterialSetTheory.derives T n G p ->
+       forall D : list (MaterialSetTheory.MaterialSetTheory.Formula n),
+       (forall q : MaterialSetTheory.MaterialSetTheory.Formula n,
+        @List.In (MaterialSetTheory.MaterialSetTheory.Formula n) q G ->
+        @List.In (MaterialSetTheory.MaterialSetTheory.Formula n) q D) ->
+       MaterialSetTheory.MaterialSetTheory.derives T n D p
+ML.equality_symmetric
+     : forall (T : MaterialSetTheory.MaterialSetTheory.Theory) 
+         (n : nat) (G : list (MaterialSetTheory.MaterialSetTheory.Formula n))
+         (x y : Syntax.Fin n),
+       MaterialSetTheory.MaterialSetTheory.derives T n G
+         (@MaterialSetTheory.MaterialSetTheory.equal n x y) ->
+       MaterialSetTheory.MaterialSetTheory.derives T n G
+         (@MaterialSetTheory.MaterialSetTheory.equal n y x)
+MS.nonempty_subsets_have_choice
+     : forall (n : nat) (Q N : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.impl n (@MS.nonempty_subsetsF n N Q)
+            (@MS.M.ex n
+               (@MS.Z.choiceFunctionF (S n) (@Syntax.fsucc n N)
+                  (@Syntax.fzero n))))
+MS.nonempty_subsets_exist
+     : forall (n : nat) (Q : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.ex n
+            (@MS.nonempty_subsetsF (S n) (@Syntax.fzero n)
+               (@Syntax.fsucc n Q)))
+MS.bounded_subset_selector_exists
+     : forall (n : nat) (Y : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.selector_existsF n Y)
+MS.fiber_extensionality
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y K L : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.impl n (@MS.fiberF n p Y K)
+            (@MS.M.impl n (@MS.fiberF n p Y L) (@MS.M.equal n K L)))
+MS.bounded_fiber_exists
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.ex n
+            (@MS.fiberF (S n)
+               (@BoundedFormulaTransport.rename_formula 
+                  (S n) (S (S n)) (@Syntax.weak n (S n) (@Syntax.fsucc n)) p)
+               (@Syntax.fsucc n Y) (@Syntax.fzero n)))
+MS.selected_value
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q N c y : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.impl n (@MS.Z.choiceFunctionF n N c)
+            (@MS.M.impl n (@MS.selectedF n p Y Q c y)
+               (@MS.M.conj n (@MS.M.member n y Y) (@MS.atomF n p y))))
+MS.selected_unique
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q N c y z : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.impl n (@MS.Z.choiceFunctionF n N c)
+            (@MS.M.impl n (@MS.selectedF n p Y Q c y)
+               (@MS.M.impl n (@MS.selectedF n p Y Q c z) (@MS.M.equal n y z))))
+MS.selected_total
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q N c : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.impl n (@MS.Z.powerF n Q Y)
+            (@MS.M.impl n (@MS.nonempty_subsetsF n N Q)
+               (@MS.M.impl n (@MS.Z.choiceFunctionF n N c)
+                  (@MS.M.impl n
+                     (@MS.M.ex n
+                        (@MS.M.conj (S n)
+                           (@MS.M.member (S n) (@Syntax.fzero n)
+                              (@Syntax.fsucc n Y))
+                           (@MS.M.embed_bounded (S n) p)))
+                     (@MS.selected_existsF n p Y Q c)))))
+MS.bounded_fiber_equivalent
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y K : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.iffF n (@MS.M.embed_bounded n (@MS.bounded_fiberF n p Y K))
+            (@MS.fiberF n p Y K))
+MS.bounded_selected_equivalent
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q c y : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.iffF n
+            (@MS.M.embed_bounded n (@MS.bounded_selectedF n p Y Q c y))
+            (@MS.selectedF n p Y Q c y))
+MS.bounded_selected_total
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q N c : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.impl n (@MS.Z.powerF n Q Y)
+            (@MS.M.impl n (@MS.nonempty_subsetsF n N Q)
+               (@MS.M.impl n (@MS.Z.choiceFunctionF n N c)
+                  (@MS.M.impl n
+                     (@MS.M.ex n
+                        (@MS.M.conj (S n)
+                           (@MS.M.member (S n) (@Syntax.fzero n)
+                              (@Syntax.fsucc n Y))
+                           (@MS.M.embed_bounded (S n) p)))
+                     (@MS.bounded_selected_existsF n p Y Q c)))))
+MS.bounded_selected_value
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q N c y : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.impl n (@MS.Z.choiceFunctionF n N c)
+            (@MS.M.impl n
+               (@MS.M.embed_bounded n (@MS.bounded_selectedF n p Y Q c y))
+               (@MS.M.conj n (@MS.M.member n y Y) (@MS.atomF n p y))))
+MS.bounded_selected_unique
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q N c y z : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.impl n (@MS.Z.choiceFunctionF n N c)
+            (@MS.M.impl n
+               (@MS.M.embed_bounded n (@MS.bounded_selectedF n p Y Q c y))
+               (@MS.M.impl n
+                  (@MS.M.embed_bounded n (@MS.bounded_selectedF n p Y Q c z))
+                  (@MS.M.equal n y z))))
+MS.bounded_selection_laws
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q N c : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.impl n (@MS.Z.powerF n Q Y)
+            (@MS.M.impl n (@MS.nonempty_subsetsF n N Q)
+               (@MS.M.impl n (@MS.Z.choiceFunctionF n N c)
+                  (@MS.selection_lawsF n p Y Q c))))
+MS.bounded_selected_subset_exists
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q c : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.bounded_separation n Y
+            (@MS.bounded_selectedF (S n)
+               (@BoundedFormulaTransport.rename_formula 
+                  (S n) (S (S n)) (@Syntax.weak n (S n) (@Syntax.fsucc n)) p)
+               (@Syntax.fsucc n Y) (@Syntax.fsucc n Q) 
+               (@Syntax.fsucc n c) (@Syntax.fzero n)))
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       @Preservation.wf nat Ranks.RankSorts n G ->
+       @Typing.typ nat Ranks.RankSorts n G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       @InterpretedContexts.valid_valuation H s n G rho ->
+       @InterpretedContexts.realizes H s n G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

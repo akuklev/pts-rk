@@ -1,0 +1,28 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialBoundedSelection.v", line 336, characters 46-61:
+Error:
+In environment
+n : nat
+p : Bounded.Formula (S n)
+Y, Q, N, c : Fin n
+Unable to unify
+ "derives Z.BZC ?n nil
+    (impl (fiberF ?p ?Y ?K)
+       (impl (ex (conj (member v0 (fsucc ?Y)) (embed_bounded ?p)))
+          (inhabitedF ?K)))"
+with
+ "MaterialSetTheory.derives Z.BZC (S n) nil
+    (impl ?p1 (impl (shift (Z.powerF Q Y)) ?p0))".
+
+File "theories/ZFC_model/dune", lines 1-123, characters 0-2525:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+121 |   MaterialLogic
+122 |   MaterialBoundedSelection)
+123 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialBoundedSelection.{glob,vo} (exit 1)

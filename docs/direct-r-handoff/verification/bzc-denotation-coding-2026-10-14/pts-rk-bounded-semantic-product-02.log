@@ -1,0 +1,27 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedSemanticProduct.v", line 104, characters 39-41:
+Error:
+In environment
+W, H : Ens
+HW : transitive_set W
+HO : INC omega_codes W
+HH : tower_envelope W H
+b, x, y : Ens
+Hc : IN (apply_set b x) omega_codes
+Hy : IN y (decode (apply_set b x))
+The term "HW" has type "transitive_set W" while it is expected to have type
+ "INC omega_codes W"
+(cannot unify "IN x0 omega_codes" and "IN x0 W").
+
+File "theories/ZFC_model/dune", lines 1-101, characters 0-2029:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+ 99 |   BoundedDenotationFamily
+100 |   BoundedSemanticProduct)
+101 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedSemanticProduct.{glob,vo} (exit 1)

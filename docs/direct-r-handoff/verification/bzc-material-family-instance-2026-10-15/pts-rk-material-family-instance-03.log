@@ -1,0 +1,22 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+File "./theories/ZFC_model/MaterialDenotationFamily.v", line 114, characters 30-58:
+Error: Found no subterm matching
+"G.relationF F.family_formula
+   (fun i : Fin 18 =>
+    ?M2545 (parameters ?M2540 ?M2541 ?M2542 ?M2543 ?M2544 i))
+   ?M2546 ?M2547"
+in the current goal.
+
+File "theories/ZFC_model/dune", lines 1-137, characters 0-2841:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+135 |   MaterialValidityConstructors
+136 |   MaterialDenotationFamily)
+137 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialDenotationFamily.{glob,vo} (exit 1)

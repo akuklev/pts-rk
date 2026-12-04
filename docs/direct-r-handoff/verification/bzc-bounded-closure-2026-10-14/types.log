@@ -1,0 +1,147 @@
+Warning:
+/private/tmp/pts-rk-bzc-closure-fresh.2YN31I/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+BoundedClosure.Rule
+     : nat -> Set
+BoundedClosure.rule_formula_correct
+     : forall (p : BoundedClosure.Rule ?n) (m : nat)
+         (f : Syntax.Fin ?n -> Syntax.Fin m) (relation : Syntax.Fin m)
+         (r : Syntax.Fin m -> Sets.Ens),
+       BoundedFormulas.Bounded.holds
+         (BoundedClosure.rule_formula p f relation) r <->
+       BoundedClosure.rule_holds p (fun i : Syntax.Fin ?n => r (f i))
+         (r relation)
+where
+?n : [ |- nat]
+BoundedClosure.least_spec
+     : forall (J : Sets.Ens) (p : BoundedClosure.Rule (S ?n))
+         (r : Syntax.Fin ?n -> Sets.Ens) (j : Sets.Ens),
+       Sets.IN j (BoundedClosure.least J p r) <->
+       Sets.IN j J /\
+       (forall R : Sets.Ens,
+        Sets.IN R (Axioms.Power J) ->
+        BoundedClosure.closed J p r R -> Sets.IN j R)
+where
+?n : [ |- nat]
+BoundedClosure.least_closed
+     : forall (J : Sets.Ens) (p : BoundedClosure.Rule (S ?n))
+         (r : Syntax.Fin ?n -> Sets.Ens),
+       BoundedClosure.closed J p r (BoundedClosure.least J p r)
+where
+?n : [ |- nat]
+BoundedClosure.least_fixed_point
+     : forall (J : Sets.Ens) (p : BoundedClosure.Rule (S ?n))
+         (r : Syntax.Fin ?n -> Sets.Ens),
+       Sets.EQ (BoundedClosure.least J p r)
+         (BoundedClosure.advance J p r (BoundedClosure.least J p r))
+where
+?n : [ |- nat]
+BoundedClosure.candidate_exists_in_BZC
+     : forall p : BoundedClosure.Rule (S ?n),
+       MaterialSetTheory.MaterialSetTheory.derives
+         MaterialZermelo.MaterialZermelo.BZC (S (S ?n)) nil
+         (MaterialSetTheory.MaterialSetTheory.bounded_separation Syntax.fzero
+            (BoundedClosure.least_formula p))
+where
+?n : [ |- nat]
+BoundedClosure.least_closure_from_bounded_separation_and_power
+     : forall mem : ?M -> ?M -> Prop,
+       (forall J : ?M,
+        exists Q : ?M,
+          forall R : ?M, mem R Q <-> BoundedClosure.subset_in mem R J) ->
+       (forall (n : nat) (q : BoundedFormulas.Bounded.Formula (S n))
+          (r : Syntax.Fin n -> ?M) (A : ?M),
+        exists D : ?M,
+          forall j : ?M,
+          mem j D <->
+          mem j A /\ BoundedClosure.interprets mem q (Syntax.fin_match j r)) ->
+       forall (n : nat) (J : ?M) (p : BoundedClosure.Rule (S n))
+         (r : Syntax.Fin n -> ?M),
+       exists D : ?M,
+         BoundedClosure.subset_in mem D J /\
+         BoundedClosure.closed_in mem J p r D /\
+         (forall R : ?M,
+          BoundedClosure.subset_in mem R J ->
+          BoundedClosure.closed_in mem J p r R ->
+          BoundedClosure.subset_in mem D R) /\
+         (forall j : ?M,
+          mem j D <-> mem j J /\ BoundedClosure.step_in mem p r D j)
+where
+?M : [ |- Type]
+BoundedClosure.bounded_closure_induction
+     : forall mem : ?M -> ?M -> Prop,
+       (forall (n : nat) (q : BoundedFormulas.Bounded.Formula (S n))
+          (r : Syntax.Fin n -> ?M) (A : ?M),
+        exists D : ?M,
+          forall j : ?M,
+          mem j D <->
+          mem j A /\ BoundedClosure.interprets mem q (Syntax.fin_match j r)) ->
+       forall (n m : nat) (J : ?M) (p : BoundedClosure.Rule (S n))
+         (r : Syntax.Fin n -> ?M) (D : ?M),
+       BoundedClosure.subset_in mem D J ->
+       BoundedClosure.closed_in mem J p r D ->
+       (forall R : ?M,
+        BoundedClosure.subset_in mem R J ->
+        BoundedClosure.closed_in mem J p r R ->
+        BoundedClosure.subset_in mem D R) ->
+       forall (q : BoundedFormulas.Bounded.Formula (S m))
+         (e : Syntax.Fin m -> ?M),
+       (forall R : ?M,
+        BoundedClosure.subset_in mem R D ->
+        (forall k : ?M,
+         mem k R -> BoundedClosure.interprets mem q (Syntax.fin_match k e)) ->
+        forall j : ?M,
+        mem j J ->
+        BoundedClosure.step_in mem p r R j ->
+        BoundedClosure.interprets mem q (Syntax.fin_match j e)) ->
+       forall j : ?M,
+       mem j D -> BoundedClosure.interprets mem q (Syntax.fin_match j e)
+where
+?M : [ |- Type]
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       Preservation.wf G ->
+       Typing.typ G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       InterpretedContexts.valid_valuation H s G rho ->
+       InterpretedContexts.realizes H s G rho t T
+ModelSoundness.sound_nontrivial_model_exists
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       exists s : Sets.Ens,
+         GlobalOperations.selects_global_witnesses H s /\
+         (forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+          Preservation.wf G ->
+          Typing.typ G t T ->
+          forall rho : Syntax.Fin n -> Sets.Ens,
+          InterpretedContexts.valid_valuation H s G rho ->
+          InterpretedContexts.realizes H s G rho t T) /\
+         (forall v : Sets.Ens,
+          ~
+          Sets.IN v
+            (CardinalHierarchy.decode (ModelSoundness.bottom_code H s)))
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

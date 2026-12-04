@@ -1,0 +1,19 @@
+From PTSrkModel Require Import ModelSoundness MaterialZermelo.
+From PTSrkBZCModel Require Import MaterialTuples MaterialDenotationConstructors ChoiceAudit.
+
+Check MaterialTuples.bounded_tuple_exists_without_axioms.
+Check MaterialDenotationConstructors.denotation_leaf.
+Check MaterialDenotationConstructors.typed_valid_inputs.
+Check MaterialDenotationConstructors.denotation_node_exists.
+Check MaterialDenotationConstructors.typed_valid_leaf_from_closure.
+Check ChoiceAudit.subset_selectors_iff_family_choice.
+Check MaterialZermelo.choice_statement_correct.
+Check ModelSoundness.original_typing_sound.
+Print Assumptions MaterialTuples.bounded_tuple_exists_without_axioms.
+Print Assumptions MaterialDenotationConstructors.denotation_leaf.
+Print Assumptions MaterialDenotationConstructors.typed_valid_inputs.
+Print Assumptions MaterialDenotationConstructors.denotation_node_exists.
+Print Assumptions MaterialDenotationConstructors.typed_valid_leaf_from_closure.
+Print Assumptions ChoiceAudit.subset_selectors_iff_family_choice.
+Print Assumptions MaterialZermelo.choice_statement_correct.
+Print Assumptions ModelSoundness.original_typing_sound.

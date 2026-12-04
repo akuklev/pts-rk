@@ -1,0 +1,13 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "theories/ZFC_model/dune", lines 1-136, characters 0-2814:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+134 |   MaterialSemanticValidity
+135 |   MaterialValidityConstructors)
+136 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialValidityConstructors.{glob,vo} (got signal TERM)

@@ -1,0 +1,227 @@
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Chars 147 - 185 [From~Stdlib~Require~Import~Lis...] 0.038 secs (0.03u,0.007s)
+Chars 186 - 226 [From~Equations~Require~Import~...] 0.022 secs (0.016u,0.005s)
+Chars 227 - 260 [From~PTSrk~Require~Import~Syntax.] 0. secs (0.u,0.s)
+Chars 261 - 530 [From~PTSrkModel~Require~Import...] 4.583 secs (4.393u,0.151s)
+File "./theories/ZFC_model/MaterialSemanticValidity.v", line 11, characters 0-32:
+Warning: Trying to mask the absolute name "MaterialSemanticValidity"!
+[masking-absolute-name,deprecated-since-8.8,deprecated,default]
+Chars 532 - 564 [Module~MaterialSemanticValidity.] 0. secs (0.u,0.s)
+Chars 565 - 613 [Module~M:=~~MaterialSetTheory....] 0.003 secs (0.003u,0.s)
+Chars 614 - 658 [Module~Z:=~~MaterialZermelo.Ma...] 0.001 secs (0.001u,0.s)
+Chars 659 - 700 [Module~MN:=~~MaterialNodes.Mat...] 0.092 secs (0.091u,0.s)
+Chars 701 - 746 [Module~MC:=~~MaterialClosure.M...] 0.008 secs (0.008u,0.s)
+Chars 747 - 802 [Module~MM:=~~MaterialModelClos...] 9.083 secs (8.994u,0.066s)
+Chars 803 - 846 [Module~BC:=~~BoundedClosure.Bo...] 0.058 secs (0.054u,0.003s)
+Chars 847 - 908 [Module~BV:=~~BoundedSemanticVa...] 7.146 secs (7.008u,0.099s)
+Chars 909 - 968 [Module~DR:=~~BoundedDenotation...] 0.985 secs (0.957u,0.016s)
+Chars 969 - 1016 [Module~BW:=~~BoundedWeakening....] 0.057 secs (0.054u,0.003s)
+Chars 1017 - 1088 [Import~M~MaterialLogic.Materia...] 0. secs (0.u,0.s)
+Chars 1089 - 1120 [#[local]~Abbreviation~v0~:=~fz...] 0. secs (0.u,0.s)
+Chars 1121 - 1157 [#[local]~Abbreviation~v1~:=~(f...] 0. secs (0.u,0.s)
+Chars 1158 - 1194 [#[local]~Abbreviation~v2~:=~(f...] 0. secs (0.u,0.s)
+Chars 1195 - 1259 [#[local]~Definition~up3~{n}~(i...] 0. secs (0.u,0.s)
+Chars 1261 - 1362 [Definition~scopedF~{n}~q~(p~:~...] 0. secs (0.u,0.s)
+Chars 1363 - 1512 [Lemma~scoped_rename~{n}~{m}~q~...] 0. secs (0.u,0.s)
+Chars 1513 - 1519 [Proof.] 0. secs (0.u,0.s)
+Chars 1522 - 1596 [unfold~scopedF,~DR.scopedF,~Bo...] 0. secs (0.u,0.s)
+Chars 1599 - 1634 [rewrite~!embed_rename,~rename_...] 0.001 secs (0.001u,0.s)
+Chars 1637 - 1761 [apply~rename_ext;~intro~i;~~do...] 0.054 secs (0.053u,0.001s)
+Chars 1762 - 1766 [Qed.] 0.015 secs (0.015u,0.s)
+Chars 1767 - 1916 [Definition~scopesF~{n}~(p~:~Fi...] 0. secs (0.u,0.s)
+Chars 1917 - 2027 [Lemma~scopes_literal~{n}~(p~:~...] 0. secs (0.u,0.s)
+Chars 2028 - 2034 [Proof.] 0. secs (0.u,0.s)
+Chars 2035 - 2047 [reflexivity.] 0. secs (0.u,0.s)
+Chars 2048 - 2052 [Qed.] 0. secs (0.u,0.s)
+Chars 2053 - 2206 [Lemma~scopes_rename~{n}~{m}~(p...] 0. secs (0.u,0.s)
+Chars 2207 - 2213 [Proof.] 0. secs (0.u,0.s)
+Chars 2216 - 2282 [unfold~scopesF;~cbn[rename];~r...] 0. secs (0.u,0.s)
+Chars 2283 - 2287 [Qed.] 0. secs (0.u,0.s)
+Chars 2289 - 2551 [Lemma~scopes_transport~n~C~(p~...] 0. secs (0.u,0.s)
+Chars 2552 - 2558 [Proof.] 0. secs (0.u,0.s)
+Chars 2561 - 2580 [intros~EA~EG~ER~HS.] 0. secs (0.u,0.s)
+Chars 2583 - 2634 [assert~(HA~:~derives~Z.BZC~n~C...] 0. secs (0.u,0.s)
+Chars 2637 - 2638 [{] 0. secs (0.u,0.s)
+Chars 2639 - 2816 [replace~(scopesF~p~a'~G~r)~wit...] 0. secs (0.u,0.s)
+Chars 2821 - 2853 [eapply~d_equality;~[~exact~EA~...] 0. secs (0.u,0.s)
+Chars 2858 - 2910 [unfold~instantiate;~rewrite~sc...] 0. secs (0.u,0.s)
+Chars 2911 - 2912 [}] 0. secs (0.u,0.s)
+Chars 2915 - 2967 [assert~(HG~:~derives~Z.BZC~n~C...] 0. secs (0.u,0.s)
+Chars 2970 - 2971 [{] 0. secs (0.u,0.s)
+Chars 2972 - 3151 [replace~(scopesF~p~a'~G'~r)~wi...] 0. secs (0.u,0.s)
+Chars 3156 - 3188 [eapply~d_equality;~[~exact~EG~...] 0. secs (0.u,0.s)
+Chars 3193 - 3245 [unfold~instantiate;~rewrite~sc...] 0. secs (0.u,0.s)
+Chars 3246 - 3247 [}] 0. secs (0.u,0.s)
+Chars 3250 - 3427 [replace~(scopesF~p~a'~G'~r')~w...] 0. secs (0.u,0.s)
+Chars 3430 - 3462 [eapply~d_equality;~[~exact~ER~...] 0. secs (0.u,0.s)
+Chars 3465 - 3517 [unfold~instantiate;~rewrite~sc...] 0. secs (0.u,0.s)
+Chars 3518 - 3522 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 3524 - 3698 [Theorem~step_scopes~n~(p~:~Fin...] 0. secs (0.u,0.s)
+Chars 3699 - 3705 [Proof.] 0. secs (0.u,0.s)
+Chars 3708 - 3729 [apply~d_impl,~d_impl.] 0. secs (0.u,0.s)
+Chars 3732 - 3857 [lazymatch~goal~with~|~|-~deriv...] 0. secs (0.u,0.s)
+Chars 3860 - 3931 [unfold~ruleF,~BV.rule~in~HR;~c...] 0.001 secs (0.001u,0.s)
+Chars 3934 - 3969 [eapply~d_exists_elim;~[~exact~...] 0. secs (0.u,0.s)
+Chars 3972 - 4011 [do~2~(eapply~d_exists_elim;~[~...] 0.037 secs (0.036u,0.s)
+Chars 4014 - 4080 [cbn[List.map];~unfold~shift;~r...] 0.025 secs (0.025u,0.s)
+1 goal
+  
+  n : nat
+  p : Fin 14 -> Fin n
+  j, a, G, r, R : Fin n
+  HR :
+    derives Z.BZC n
+      (nodeF j a G r
+       :: M.ex
+            (M.conj
+               (M.member v0
+                  (fsucc
+                     (fin_match j p
+                        (BoundedDenotationRules.up 1 BV.DR.DG.oslot))))
+               (M.ex
+                  (M.conj
+                     (M.member v0
+                        (fsucc
+                           (weak (fin_match j p)
+                              (BoundedDenotationRules.up 2 BV.DR.DG.hslot))))
+                     (M.ex
+                        (M.conj
+                           (M.member v0
+                              (fsucc
+                                 (weak (weak (fin_match j p))
+                                    (BoundedDenotationRules.up 3
+                                       BV.DR.DG.hslot))))
+                           (M.conj
+                              (M.embed_bounded
+                                 (rename_formula
+                                    (weak (weak (weak (fin_match j p))))
+                                    (BV.DR.DG.BW.nodeF (fsucc v2) v2 v1 v0)))
+                              (M.embed_bounded
+                                 (BC.rule_formula
+                                    (BV.cases
+                                       (fun i : Fin 14 =>
+                                        BoundedDenotationRules.up 4 i)
+                                       v2 v1 v0)
+                                    (weak (weak (weak (fin_match j p))))
+                                    (fsucc (fsucc (fsucc R)))))))))))
+          :: nil)
+      (M.ex
+         (M.conj
+            (M.member v0
+               (fsucc
+                  (fin_match j p (BoundedDenotationRules.up 1 BV.DR.DG.oslot))))
+            (M.ex
+               (M.conj
+                  (M.member v0
+                     (fsucc
+                        (weak (fin_match j p)
+                           (BoundedDenotationRules.up 2 BV.DR.DG.hslot))))
+                  (M.ex
+                     (M.conj
+                        (M.member v0
+                           (fsucc
+                              (weak (weak (fin_match j p))
+                                 (BoundedDenotationRules.up 3 BV.DR.DG.hslot))))
+                        (M.conj
+                           (M.embed_bounded
+                              (rename_formula
+                                 (weak (weak (weak (fin_match j p))))
+                                 (BV.DR.DG.BW.nodeF (fsucc v2) v2 v1 v0)))
+                           (M.embed_bounded
+                              (BC.rule_formula
+                                 (BV.cases
+                                    (fun i : Fin 14 =>
+                                     BoundedDenotationRules.up 4 i)
+                                    v2 v1 v0)
+                                 (weak (weak (weak (fin_match j p))))
+                                 (fsucc (fsucc (fsucc R))))))))))))
+  ============================
+  derives Z.BZC (S (S (S n)))
+    (M.conj
+       (M.member v0
+          (fsucc
+             (weak (weak (fin_match j p))
+                (BoundedDenotationRules.up 3 BV.DR.DG.hslot))))
+       (M.conj
+          (M.embed_bounded
+             (rename_formula (weak (weak (weak (fin_match j p))))
+                (BV.DR.DG.BW.nodeF (fsucc v2) v2 v1 v0)))
+          (M.embed_bounded
+             (BC.rule_formula
+                (BV.cases (fun i : Fin 14 => BoundedDenotationRules.up 4 i)
+                   v2 v1 v0)
+                (weak (weak (weak (fin_match j p))))
+                (fsucc (fsucc (fsucc R))))))
+     :: rename fsucc
+          (M.conj
+             (M.member v0
+                (fsucc
+                   (weak (fin_match j p)
+                      (BoundedDenotationRules.up 2 BV.DR.DG.hslot))))
+             (M.ex
+                (M.conj
+                   (M.member v0
+                      (fsucc
+                         (weak (weak (fin_match j p))
+                            (BoundedDenotationRules.up 3 BV.DR.DG.hslot))))
+                   (M.conj
+                      (M.embed_bounded
+                         (rename_formula (weak (weak (weak (fin_match j p))))
+                            (BV.DR.DG.BW.nodeF (fsucc v2) v2 v1 v0)))
+                      (M.embed_bounded
+                         (BC.rule_formula
+                            (BV.cases
+                               (fun i : Fin 14 =>
+                                BoundedDenotationRules.up 4 i)
+                               v2 v1 v0)
+                            (weak (weak (weak (fin_match j p))))
+                            (fsucc (fsucc (fsucc R)))))))))
+        :: rename fsucc
+             (rename fsucc
+                (M.conj
+                   (M.member v0
+                      (fsucc
+                         (fin_match j p
+                            (BoundedDenotationRules.up 1 BV.DR.DG.oslot))))
+                   (M.ex
+                      (M.conj
+                         (M.member v0
+                            (fsucc
+                               (weak (fin_match j p)
+                                  (BoundedDenotationRules.up 2 BV.DR.DG.hslot))))
+                         (M.ex
+                            (M.conj
+                               (M.member v0
+                                  (fsucc
+                                     (weak (weak (fin_match j p))
+                                        (BoundedDenotationRules.up 3
+                                           BV.DR.DG.hslot))))
+                               (M.conj
+                                  (M.embed_bounded
+                                     (rename_formula
+                                        (weak (weak (weak (fin_match j p))))
+                                        (BV.DR.DG.BW.nodeF 
+                                           (fsucc v2) v2 v1 v0)))
+                                  (M.embed_bounded
+                                     (BC.rule_formula
+                                        (BV.cases
+                                           (fun i : Fin 14 =>
+                                            BoundedDenotationRules.up 4 i)
+                                           v2 v1 v0)
+                                        (weak (weak (weak (fin_match j p))))
+                                        (fsucc (fsucc (fsucc R))))))))))))
+           :: nodeF (fsucc (fsucc (fsucc j))) (fsucc (fsucc (fsucc a)))
+                (fsucc (fsucc (fsucc G))) (fsucc (fsucc (fsucc r)))
+              :: rename fsucc
+                   (rename fsucc
+                      (rename fsucc (ruleF BV.rule (fin_match j p) R)))
+                 :: nil)
+    (rename fsucc
+       (rename fsucc
+          (scopesF (fun i : Fin 14 => fsucc (p i)) 
+             (fsucc a) (fsucc G) (fsucc r))))
+Chars 4083 - 4088 [Show.] 0.001 secs (0.001u,0.s)
+Chars 4089 - 4095 [Abort.] 0. secs (0.u,0.s)
+Chars 4096 - 4125 [End~MaterialSemanticValidity.] 2.673 secs (2.59u,0.056s)

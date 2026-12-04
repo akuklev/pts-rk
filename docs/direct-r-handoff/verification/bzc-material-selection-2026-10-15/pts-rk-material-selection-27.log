@@ -1,0 +1,16 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialBoundedSelection.v", line 396, characters 6-32:
+Error: Found no subterm matching "embed_bounded p" in the current goal.
+
+File "theories/ZFC_model/dune", lines 1-123, characters 0-2525:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+121 |   MaterialLogic
+122 |   MaterialBoundedSelection)
+123 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialBoundedSelection.{glob,vo} (exit 1)

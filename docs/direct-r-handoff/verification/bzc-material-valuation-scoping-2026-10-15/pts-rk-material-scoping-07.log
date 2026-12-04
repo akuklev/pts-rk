@@ -1,0 +1,189 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialValuationScoping.v", line 115, characters 11-75:
+Error:
+In environment
+n : nat
+f : Fin 5 -> Fin n
+j, a, r, b, x, tail, k, R : Fin n
+Unable to unify
+ "derives Z.BZC n ?C (ruleF (BC.some ?b ?q) (fin_match r (fin_match a f)) ?R)"
+with
+ "derives Z.BZC n
+    (Z.ordered_pairF k b tail
+     :: member k R
+        :: member k (f v0)
+           :: Z.ordered_pairF j a r
+              :: Z.ordered_pairF r x tail
+                 :: singletonF a b
+                    :: member tail (f v0)
+                       :: member x (f v0)
+                          :: member b (f v1)
+                             :: member r (f v0) :: member a (f v1) :: nil)
+    (M.ex
+       (M.conj (M.member v0 (fsucc (fin_match r (fin_match a f) v3)))
+          (M.conj
+             ((fix embed_bounded
+                 (n : nat) (p : Bounded.Formula n) {struct p} :
+                   M.Formula n :=
+                 match p in Bounded.Formula n0 return M.Formula n0 with
+                 | @Bounded.equal n0 x y => M.equal x y
+                 | @Bounded.member n0 x y => M.member x y
+                 | @Bounded.falsum n0 => M.falsum
+                 | @Bounded.conj n0 p0 q =>
+                     M.conj (embed_bounded n0 p0) (embed_bounded n0 q)
+                 | @Bounded.disj n0 p0 q =>
+                     M.disj (embed_bounded n0 p0) (embed_bounded n0 q)
+                 | @Bounded.impl n0 p0 q =>
+                     M.impl (embed_bounded n0 p0) (embed_bounded n0 q)
+                 | @Bounded.all n0 b p0 =>
+                     M.all
+                       (M.impl (M.member v0 (fsucc b))
+                          (embed_bounded (S n0) p0))
+                 | @Bounded.ex n0 b p0 =>
+                     M.ex
+                       (M.conj (M.member v0 (fsucc b))
+                          (embed_bounded (S n0) p0))
+                 end)
+                (S n)
+                (rename_formula (weak (fin_match r (fin_match a f)))
+                   (Bounded.singletonF v2 v0)))
+             (M.ex
+                (M.conj
+                   (M.member v0
+                      (fsucc (weak (fin_match r (fin_match a f)) v3)))
+                   (M.ex
+                      (M.conj
+                         (M.member v0
+                            (fsucc
+                               (weak (weak (fin_match r (fin_match a f))) v4)))
+                         (M.conj
+                            ((fix embed_bounded
+                                (n : nat) (p : Bounded.Formula n) {struct p} :
+                                  M.Formula n :=
+                                match
+                                  p in Bounded.Formula n0 return M.Formula n0
+                                with
+                                | @Bounded.equal n0 x y => M.equal x y
+                                | @Bounded.member n0 x y => M.member x y
+                                | @Bounded.falsum n0 => M.falsum
+                                | @Bounded.conj n0 p0 q =>
+                                    M.conj (embed_bounded n0 p0)
+                                      (embed_bounded n0 q)
+                                | @Bounded.disj n0 p0 q =>
+                                    M.disj (embed_bounded n0 p0)
+                                      (embed_bounded n0 q)
+                                | @Bounded.impl n0 p0 q =>
+                                    M.impl (embed_bounded n0 p0)
+                                      (embed_bounded n0 q)
+                                | @Bounded.all n0 b p0 =>
+                                    M.all
+                                      (M.impl (M.member v0 (fsucc b))
+                                         (embed_bounded (S n0) p0))
+                                | @Bounded.ex n0 b p0 =>
+                                    M.ex
+                                      (M.conj (M.member v0 (fsucc b))
+                                         (embed_bounded (S n0) p0))
+                                end)
+                               (S (S (S n)))
+                               (rename_formula
+                                  (weak
+                                     (weak
+                                        (weak (fin_match r (fin_match a f)))))
+                                  (Bounded.coupleF v3 v1 v0)))
+                            ((fix embed_bounded
+                                (n : nat) (p : Bounded.Formula n) {struct p} :
+                                  M.Formula n :=
+                                match
+                                  p in Bounded.Formula n0 return M.Formula n0
+                                with
+                                | @Bounded.equal n0 x y => M.equal x y
+                                | @Bounded.member n0 x y => M.member x y
+                                | @Bounded.falsum n0 => M.falsum
+                                | @Bounded.conj n0 p0 q =>
+                                    M.conj (embed_bounded n0 p0)
+                                      (embed_bounded n0 q)
+                                | @Bounded.disj n0 p0 q =>
+                                    M.disj (embed_bounded n0 p0)
+                                      (embed_bounded n0 q)
+                                | @Bounded.impl n0 p0 q =>
+                                    M.impl (embed_bounded n0 p0)
+                                      (embed_bounded n0 q)
+                                | @Bounded.all n0 b p0 =>
+                                    M.all
+                                      (M.impl (M.member v0 (fsucc b))
+                                         (embed_bounded (S n0) p0))
+                                | @Bounded.ex n0 b p0 =>
+                                    M.ex
+                                      (M.conj (M.member v0 (fsucc b))
+                                         (embed_bounded (S n0) p0))
+                                end)
+                               (S (S (S n)))
+                               ((fix rule_formula
+                                   (n m : nat) (p : BC.Rule n)
+                                   (f : Fin n -> Fin m) 
+                                   (relation : Fin m) {struct p} :
+                                     Bounded.Formula m :=
+                                   match
+                                     p in BC.Rule k
+                                     return
+                                       (Fin k -> Fin m) -> Bounded.Formula m
+                                   with
+                                   | @BC.guard n0 p0 =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       rename_formula f0 p0
+                                   | @BC.recursive n0 j =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.member (f0 j) relation
+                                   | @BC.both n0 p0 q =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.conj
+                                         (rule_formula n0 m p0 f0 relation)
+                                         (rule_formula n0 m q f0 relation)
+                                   | @BC.either n0 p0 q =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.disj
+                                         (rule_formula n0 m p0 f0 relation)
+                                         (rule_formula n0 m q f0 relation)
+                                   | @BC.given n0 p0 q =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.impl 
+                                         (rename_formula f0 p0)
+                                         (rule_formula n0 m q f0 relation)
+                                   | @BC.every n0 b p0 =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.all 
+                                         (f0 b)
+                                         (rule_formula 
+                                            (S n0) 
+                                            (S m) p0 
+                                            (weak f0) 
+                                            (fsucc relation))
+                                   | @BC.some n0 b p0 =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.ex 
+                                         (f0 b)
+                                         (rule_formula 
+                                            (S n0) 
+                                            (S m) p0 
+                                            (weak f0) 
+                                            (fsucc relation))
+                                   end f)
+                                  10 (S (S (S n)))
+                                  (SC.recursive_pair v5 v2 v0)
+                                  (weak
+                                     (weak
+                                        (weak (fin_match r (fin_match a f)))))
+                                  (fsucc (fsucc (fsucc R)))))))))))))".
+
+File "theories/ZFC_model/dune", lines 1-138, characters 0-2868:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+136 |   MaterialDenotationFamily
+137 |   MaterialValuationScoping)
+138 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialValuationScoping.{glob,vo} (exit 1)

@@ -1,0 +1,35 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedSemanticValidity.v", line 228, characters 30-37:
+Error:
+In environment
+W, H, s : Ens
+HW : transitive_set W
+HO : INC omega_codes W
+HH : tower_envelope W H
+classical_logic : forall P : Prop, P \/ ~ P
+comparison : cardinal_comparability
+gap : infinite_powerset_gap
+choice : family_choice
+HS : selects_global_witnesses H s
+rho : Fin 0 -> Ens
+HV : valid_valuation H s ε rho
+Hrho : forall i : Fin 0, IN (rho i) H
+Unable to unify "forall E : Ens, EQ E E" with
+ "forall x : F,
+  EXType F
+    (fun y : F => EQ match x return Ens with
+                     end match y return Ens with
+                         end)".
+
+File "theories/ZFC_model/dune", lines 1-120, characters 0-2456:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+118 |   BoundedDenotationInterface
+119 |   BoundedSemanticValidity)
+120 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedSemanticValidity.{glob,vo} (exit 1)

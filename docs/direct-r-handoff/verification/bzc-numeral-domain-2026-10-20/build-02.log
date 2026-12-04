@@ -1,0 +1,22 @@
+File "theories/BZC_model/dune", lines 1-56, characters 0-1262:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkBZCModel)
+ 3 |  (package pts-rk)
+....
+54 |   MaterialNumeralDomain
+55 |   ChoiceAudit)
+56 |  (theories Stdlib Equations ZFC PTSrk PTSrkModel))
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Warning: /private/tmp/pts-rk-bzc-sort.RTSnx1/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning: /private/tmp/pts-rk-bzc-sort.RTSnx1/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/BZC_model/MaterialNumeralDomain.v", line 171, characters 26-40:
+Error: The variable rename_formula was not found in the current environment.
+

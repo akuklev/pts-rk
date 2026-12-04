@@ -1,0 +1,13 @@
+From PTSrkModel Require Import ModelSoundness.
+From PTSrkBZCModel Require Import MaterialTypingBounds.
+
+Check MaterialTypingBounds.typing_input_bounds.
+Check MaterialTypingBounds.original_typing_input_bounds.
+Check MaterialTypingBounds.typed_declaration_bound.
+Check MaterialTypingBounds.validity_extension_bounded.
+Check ModelSoundness.original_typing_sound.
+Print Assumptions MaterialTypingBounds.typing_input_bounds.
+Print Assumptions MaterialTypingBounds.original_typing_input_bounds.
+Print Assumptions MaterialTypingBounds.typed_declaration_bound.
+Print Assumptions MaterialTypingBounds.validity_extension_bounded.
+Print Assumptions ModelSoundness.original_typing_sound.

@@ -1,0 +1,69 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/GraphDenotation.v", line 210, characters 92-112:
+Error:
+In environment
+W, H, s : Ens
+HW : transitive_set W
+HO : INC omega_codes W
+HH : tower_envelope W H
+classical_logic : forall P : Prop, P \/ ~ P
+comparison : cardinal_comparability
+gap : infinite_powerset_gap
+choice : family_choice
+selector : selects_global_witnesses H s
+n : nat
+G : Ctx nat n
+rho : Fin n -> Ens
+A : Term nat n
+B : Term nat (S n)
+a : Ens
+b : Ens -> Ens
+DA : Denotation.denotes H s n G rho A a
+DB :
+  forall x : Ens,
+  IN x (decode a) ->
+  Denotation.denotes H s (S n) (G & A) (fin_match x rho) B (b x)
+IHDB :
+  forall x : Ens,
+  IN x (decode a) ->
+  forall T : Term nat (S n),
+  wf (G & A) ->
+  G & A ⊢ B ⇐ T ->
+  valid_valuation H s (G & A) (fin_match x rho) ->
+  denotes H s (S n) (G & A) (fin_match x rho) B (b x)
+EB : family_extensional (fun x : Ens => decode (b x))
+IHDA :
+  forall T : Term nat n,
+  wf G -> G ⊢ A ⇐ T -> valid_valuation H s G rho -> denotes H s n G rho A a
+T : Term nat n
+HG : wf G
+HT : G ⊢ Π A B ⇐ T
+HV : valid_valuation H s G rho
+m, k, l : nat
+R : rule m k l
+TA : G ⊢ A ⇐ 𝓤 m
+TB : G & A ⊢ B ⇐ 𝓤 k
+ET : T =ᵝ 𝓤 l
+HGA : wf (G & A)
+GB : IN (graph (decode a) b) (global_graph_bound H)
+VB :
+  forall x : Ens,
+  IN x (decode a) -> EQ (apply_set (graph (decode a) b) x) (b x)
+x : Ens
+Hx : IN x (decode a)
+The term "EQ_sym (apply_set (graph (decode a) b) x) (b x) (VB x Hx)" has type
+ "EQ (b x) (apply_set (graph (decode a) b) x)"
+while it is expected to have type "Ens".
+
+File "theories/ZFC_model/dune", lines 1-98, characters 0-1959:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkModel)
+ 3 |  (package pts-rk)
+....
+96 |   ModelSoundness
+97 |   GraphDenotation)
+98 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/GraphDenotation.{glob,vo} (exit 1)

@@ -1,0 +1,21 @@
+File "theories/BZC_model/dune", lines 1-51, characters 0-1162:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkBZCModel)
+ 3 |  (package pts-rk)
+....
+49 |   MaterialTypingBounds
+50 |   MaterialDenotationConstructors)
+51 |  (theories Stdlib Equations ZFC PTSrk PTSrkModel))
+Warning: /private/tmp/pts-rk-bzc-split.VAAGHc/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning: /private/tmp/pts-rk-bzc-split.VAAGHc/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/BZC_model/MaterialDenotationConstructors.v", line 111, characters 28-29:
+Error: Cannot infer this placeholder of type "list (Formula n)" in
+environment:
+n : nat
+p : Fin 14 -> Fin n
+j, a, G, r, t, v, R : Fin n
+

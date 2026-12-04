@@ -1,0 +1,31 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+1 goal
+  
+  n : nat
+  p : Bounded.Formula (S n)
+  Y, K : Fin n
+  ============================
+  derives Z.BZC (S n)
+    (conj (member v0 (fsucc Y)) (embed_bounded p)
+     :: map shift
+          (ex (conj (member v0 (fsucc Y)) (embed_bounded p))
+           :: fiberF p Y K :: nil))
+    (member (fin_match v0 (fun i : Fin (S n) => i) (weak fsucc v0))
+       (fin_match v0 (fun i : Fin (S n) => i) (weak fsucc (fsucc K))))
+File "./theories/ZFC_model/MaterialBoundedSelection.v", line 146, characters 5-27:
+Error: Found no subterm matching
+"fiberF (rename_formula (weak fsucc) ?M1219) (fsucc ?M1220) (fsucc ?M1221)"
+in the current goal.
+
+File "theories/ZFC_model/dune", lines 1-123, characters 0-2525:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+121 |   MaterialLogic
+122 |   MaterialBoundedSelection)
+123 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialBoundedSelection.{glob,vo} (exit 1)

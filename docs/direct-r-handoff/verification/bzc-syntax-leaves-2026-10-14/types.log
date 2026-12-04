@@ -1,0 +1,233 @@
+Warning: /private/tmp/pts-rk-syntax-fresh.IHhEL8/default/theories/ZFC_model
+was previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+BoundedSyntax.sort_shape_correct
+     : forall (t : Syntax.Term nat ?n) (k : nat),
+       BoundedFormulas.Bounded.holds BoundedSyntax.unary_shape
+         (BoundedSyntax.unary_env (BoundedSyntax.DC.term_code t)
+            (CodeUniverses.CodeUniverses.numeral 0)
+            (CodeUniverses.CodeUniverses.numeral k)) <->
+       t = Syntax.𝓤 k
+where
+?n : [ |- nat]
+BoundedSyntax.variable_shape_correct
+     : forall (t : Syntax.Term nat ?n) (i : Syntax.Fin ?n),
+       BoundedFormulas.Bounded.holds BoundedSyntax.unary_shape
+         (BoundedSyntax.unary_env (BoundedSyntax.DC.term_code t)
+            (CodeUniverses.CodeUniverses.numeral 2)
+            (CodeUniverses.CodeUniverses.numeral
+               (BoundedSyntax.DC.fin_index i))) <->
+       t = Syntax.var i
+where
+?n : [ |- nat]
+BoundedSyntax.product_shape_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (t A : Syntax.Term nat n) (B : Syntax.Term nat (S n)),
+       BoundedFormulas.Bounded.holds BoundedSyntax.binary_shape
+         (BoundedSyntax.binary_env H (CodeUniverses.CodeUniverses.numeral 1)
+            (BoundedSyntax.DC.term_code t) (BoundedSyntax.DC.term_code A)
+            (BoundedSyntax.DC.term_code B)) <->
+       t = Syntax.Π A B
+BoundedSyntax.lambda_shape_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (t A : Syntax.Term nat n)
+         (body : Syntax.Term nat (S n)),
+       BoundedFormulas.Bounded.holds BoundedSyntax.binary_shape
+         (BoundedSyntax.binary_env H (CodeUniverses.CodeUniverses.numeral 3)
+            (BoundedSyntax.DC.term_code t) (BoundedSyntax.DC.term_code A)
+            (BoundedSyntax.DC.term_code body)) <->
+       t = Syntax.lam A body
+BoundedSyntax.application_shape_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (t f a : Syntax.Term nat n),
+       BoundedFormulas.Bounded.holds BoundedSyntax.binary_shape
+         (BoundedSyntax.binary_env H (CodeUniverses.CodeUniverses.numeral 4)
+            (BoundedSyntax.DC.term_code t) (BoundedSyntax.DC.term_code f)
+            (BoundedSyntax.DC.term_code a)) <->
+       t = Syntax.app f a
+BoundedSyntax.context_extension_correct
+     : forall (G : Context.Ctx nat ?n) (A : Syntax.Term nat ?n)
+         (e : Sets.Ens),
+       BoundedFormulas.Bounded.holds BoundedSyntax.unary_shape
+         (BoundedSyntax.unary_env e (BoundedSyntax.DC.context_code G)
+            (BoundedSyntax.DC.term_code A)) <->
+       Sets.EQ e (BoundedSyntax.DC.context_code (Context.cons G A))
+where
+?n : [ |- nat]
+BoundedSyntax.valuation_extension_correct
+     : forall (rho : Syntax.Fin ?n -> Sets.Ens) (x e : Sets.Ens),
+       BoundedFormulas.Bounded.holds BoundedSyntax.unary_shape
+         (BoundedSyntax.unary_env e x (BoundedSyntax.DC.valuation_code rho)) <->
+       Sets.EQ e (BoundedSyntax.DC.valuation_code (Syntax.fin_match x rho))
+where
+?n : [ |- nat]
+BoundedSyntax.scope_successor_correct
+     : forall m n : nat,
+       BoundedFormulas.Bounded.holds
+         (BoundedFormulas.Bounded.singletonF Syntax.fzero
+            (Syntax.fsucc Syntax.fzero))
+         (Syntax.fin_match (CodeUniverses.CodeUniverses.numeral m)
+            (Syntax.fin_match (CodeUniverses.CodeUniverses.numeral n)
+               (fun i : Syntax.Fin 0 =>
+                match
+                  i in Syntax.Fin n0
+                  return match n0 with
+                         | 0 => Sets.Ens
+                         | S _ => IDProp
+                         end
+                with
+                | @Syntax.fzero _ | _ => idProp
+                end))) <->
+       m = S n
+BoundedSyntax.tail_graph_application
+     : forall H x y : Sets.Ens,
+       SetFunctions.application (BoundedSyntax.tail_graph H) x y <->
+       Sets.IN x H /\
+       Sets.IN y H /\
+       (Sets.EQ x Axioms.Vide /\ Sets.EQ y Axioms.Vide \/
+        (exists a : Sets.Ens, Sets.IN a H /\ Sets.EQ x (Cartesian.Couple a y)))
+BoundedSyntax.valuation_iteration_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (rho : Syntax.Fin n -> Sets.Ens) 
+         (k : nat) (t : Sets.Ens),
+       (forall i : Syntax.Fin n, Sets.IN (rho i) H) ->
+       BoundedFormulas.Bounded.holds
+         BoundedIteration.carrier_iteration_certificate
+         (Syntax.fin_match t
+            (Syntax.fin_match (CodeUniverses.CodeUniverses.numeral k)
+               (BoundedRecursion.recursion_parameters H
+                  (BoundedSyntax.tail_graph H)
+                  (BoundedSyntax.DC.valuation_code rho)))) <->
+       Sets.EQ t (BoundedSyntax.valuation_tail rho k)
+BoundedSyntax.valuation_lookup_formula_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (rho : Syntax.Fin n -> Sets.Ens) 
+         (i : Syntax.Fin n) (value : Sets.Ens),
+       (forall j : Syntax.Fin n, Sets.IN (rho j) H) ->
+       BoundedFormulas.Bounded.holds BoundedSyntax.lookup_certificate
+         (BoundedSyntax.lookup_env H (BoundedSyntax.DC.valuation_code rho)
+            (CodeUniverses.CodeUniverses.numeral
+               (BoundedSyntax.DC.fin_index i))
+            value) <->
+       Sets.EQ value (rho i)
+BoundedDenotationLeaves.sort_leaf_correct
+     : forall (t : Syntax.Term nat ?n) (value : Sets.Ens),
+       BoundedFormulas.Bounded.holds BoundedDenotationLeaves.sort_certificate
+         (BoundedDenotationLeaves.sort_env
+            (BoundedDenotationLeaves.DC.term_code t) value) <->
+       (exists k : nat,
+          t = Syntax.𝓤 k /\
+          Sets.EQ value
+            (CodeUniverses.CodeUniverses.repr
+               (CodeUniverses.CodeUniverses.sort k)))
+where
+?n : [ |- nat]
+BoundedDenotationLeaves.variable_leaf_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (t : Syntax.Term nat n)
+         (rho : Syntax.Fin n -> Sets.Ens) (value : Sets.Ens),
+       (forall i : Syntax.Fin n, Sets.IN (rho i) H) ->
+       BoundedFormulas.Bounded.holds
+         BoundedDenotationLeaves.variable_certificate
+         (BoundedDenotationLeaves.variable_env H
+            (BoundedDenotationLeaves.DC.term_code t)
+            (BoundedDenotationLeaves.DC.valuation_code rho) value) <->
+       (exists i : Syntax.Fin n, t = Syntax.var i /\ Sets.EQ value (rho i))
+BoundedDenotationLeaves.sort_leaf_sound
+     : forall (H s : Sets.Ens) (n : nat) (G : Context.Ctx nat n)
+         (rho : Syntax.Fin n -> Sets.Ens) (t : Syntax.Term nat n)
+         (value : Sets.Ens),
+       BoundedFormulas.Bounded.holds BoundedDenotationLeaves.sort_certificate
+         (BoundedDenotationLeaves.sort_env
+            (BoundedDenotationLeaves.DC.term_code t) value) ->
+       Denotation.denotes H s n G rho t value
+BoundedDenotationLeaves.variable_leaf_sound
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (s : Sets.Ens) (n : nat) (G : Context.Ctx nat n)
+         (rho : Syntax.Fin n -> Sets.Ens) (t : Syntax.Term nat n)
+         (value : Sets.Ens),
+       (forall i : Syntax.Fin n, Sets.IN (rho i) H) ->
+       BoundedFormulas.Bounded.holds
+         BoundedDenotationLeaves.variable_certificate
+         (BoundedDenotationLeaves.variable_env H
+            (BoundedDenotationLeaves.DC.term_code t)
+            (BoundedDenotationLeaves.DC.valuation_code rho) value) ->
+       Denotation.denotes H s n G rho t value
+BoundedDenotationLeaves.sort_leaf_agreement
+     : forall (H s : Sets.Ens) (n : nat) (G : Context.Ctx nat n)
+         (rho : Syntax.Fin n -> Sets.Ens) (k : nat) 
+         (value : Sets.Ens),
+       BoundedFormulas.Bounded.holds BoundedDenotationLeaves.sort_certificate
+         (BoundedDenotationLeaves.sort_env
+            (BoundedDenotationLeaves.DC.term_code (Syntax.𝓤 k)) value) <->
+       Denotation.denotes H s n G rho (Syntax.𝓤 k) value
+BoundedDenotationLeaves.variable_leaf_agreement
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (s : Sets.Ens) (n : nat) (G : Context.Ctx nat n)
+         (rho : Syntax.Fin n -> Sets.Ens) (i : Syntax.Fin n)
+         (value : Sets.Ens),
+       (forall j : Syntax.Fin n, Sets.IN (rho j) H) ->
+       BoundedFormulas.Bounded.holds
+         BoundedDenotationLeaves.variable_certificate
+         (BoundedDenotationLeaves.variable_env H
+            (BoundedDenotationLeaves.DC.term_code (Syntax.var i))
+            (BoundedDenotationLeaves.DC.valuation_code rho) value) <->
+       Denotation.denotes H s n G rho (Syntax.var i) value
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       Preservation.wf G ->
+       Typing.typ G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       InterpretedContexts.valid_valuation H s G rho ->
+       InterpretedContexts.realizes H s G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

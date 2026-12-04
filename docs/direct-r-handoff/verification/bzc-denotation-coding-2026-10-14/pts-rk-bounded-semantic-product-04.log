@@ -1,0 +1,52 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedSemanticProduct.v", line 190, characters 39-46:
+Error:
+In environment
+W, H : Ens
+HW : transitive_set W
+HO : INC omega_codes W
+HH : tower_envelope W H
+n : nat
+r : Fin n -> Ens
+h, d, a, b, f, p : Fin n
+Eh : r h = H
+Ed : r d = bounded_decoder H
+Ef : r f = global_graph_bound H
+Hb : IN (r b) (global_graph_bound H)
+HA : INC (r a) H
+HB : forall x : Ens, IN x (r a) -> IN (apply_set (r b) x) omega_codes
+E :
+  forall g : Ens,
+  holds (functionF (fsucc h) (fsucc d) (fsucc a) (fsucc b) (fsucc f) fzero)
+    (fin_match g r) <->
+  IN g (dependent_product (r a) (fun x : Ens => decode (apply_set (r b) x)))
+HP :
+  forall x : Ens,
+  IN x (r p) -> IN (fin_match x r fzero) (fin_match x r (fsucc f))
+HE :
+  forall x : Ens,
+  IN x (global_graph_bound H) ->
+  (IN (fin_match x r fzero) (fin_match x r (fsucc p)) ->
+   IN x
+     (dependent_product (r a) (fun x0 : Ens => decode (apply_set (r b) x0)))) /\
+  (IN x
+     (dependent_product (r a) (fun x0 : Ens => decode (apply_set (r b) x0))) ->
+   IN (fin_match x r fzero) (fin_match x r (fsucc p)))
+g : Ens
+Hg : IN g (r p)
+The term "HP g Hg" has type
+ "IN (fin_match g r fzero) (fin_match g r (fsucc f))"
+while it is expected to have type "IN g (global_graph_bound H)".
+
+File "theories/ZFC_model/dune", lines 1-101, characters 0-2029:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+ 99 |   BoundedDenotationFamily
+100 |   BoundedSemanticProduct)
+101 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedSemanticProduct.{glob,vo} (exit 1)

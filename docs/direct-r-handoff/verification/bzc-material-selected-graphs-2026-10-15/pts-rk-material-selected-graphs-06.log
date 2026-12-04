@@ -1,0 +1,26 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialSelectedGraphs.v", line 212, characters 30-31:
+Error: Cannot infer this placeholder of type "list (Formula (S n))" in
+environment:
+k, n : nat
+p : Bounded.Formula (S (S k))
+f : Fin k -> Fin n
+Y, Q, N, c, W, x : Fin n
+HE :
+  derives Z.BZC n
+    (ex (conj (member v0 (fsucc Y)) (embed_bounded (candidate p f x)))
+     :: selectorF Y Q N c W :: nil)
+    (S.selected_existsF (candidate p f x) Y Q c)
+
+File "theories/ZFC_model/dune", lines 1-130, characters 0-2672:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+128 |   MaterialSelectionValue
+129 |   MaterialSelectedGraphs)
+130 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialSelectedGraphs.{glob,vo} (exit 1)

@@ -1,0 +1,16 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/DenotationCoding.v", line 220, characters 93-94:
+Error: This proof is focused, but cannot be unfocused this way
+
+File "theories/ZFC_model/dune", lines 1-99, characters 0-1978:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkModel)
+ 3 |  (package pts-rk)
+....
+97 |   GraphDenotation
+98 |   DenotationCoding)
+99 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/DenotationCoding.{glob,vo} (exit 1)

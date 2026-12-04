@@ -1,0 +1,20 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialSemanticValidity.v", line 104, characters 34-46:
+Error: Found no subterm matching
+"nodeF (fsucc (weak (weak (fin_match j p)) (eq_rect 17 Fin v2 17 eq_refl)))
+   (fsucc (weak (weak (fin_match j p)) (eq_rect 17 Fin v1 17 eq_refl)))
+   (fsucc (weak (weak (fin_match j p)) (eq_rect 17 Fin v0 17 eq_refl))) v0"
+in the current goal.
+
+File "theories/ZFC_model/dune", lines 1-135, characters 0-2783:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+133 |   MaterialNodes
+134 |   MaterialSemanticValidity)
+135 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialSemanticValidity.{glob,vo} (exit 1)

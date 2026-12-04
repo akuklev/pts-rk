@@ -1,0 +1,364 @@
+Warning:
+/private/tmp/pts-rk-material-model-closure-fresh.ZGLmYC/default/theories/ZFC_model
+was previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+@MC.rule_monotone ?k
+     : forall (p : MC.BC.Rule ?k) (n : nat)
+         (f : Syntax.Fin ?k -> Syntax.Fin n) (R T : Syntax.Fin n),
+       MC.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MC.M.Formula n))
+         (@MC.M.impl n (@MaterialCartesian.MaterialCartesian.Z.subsetF n R T)
+            (@MC.M.impl n (@MC.ruleF ?k n p f R) (@MC.ruleF ?k n p f T)))
+where
+?k : [ |- nat]
+MC.least_exists
+     : forall (k n : nat) (p : MC.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q : Syntax.Fin n),
+       MC.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MC.M.Formula n))
+         (@MC.M.ex n
+            (@MC.leastF k (S n) p
+               (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+               (@Syntax.fsucc n J) (@Syntax.fsucc n Q) 
+               (@Syntax.fzero n)))
+MC.least_bound
+     : forall (k n : nat) (p : MC.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q D : Syntax.Fin n),
+       MC.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MC.M.Formula n))
+         (@MC.M.impl n (@MC.leastF k n p f J Q D)
+            (@MaterialCartesian.MaterialCartesian.Z.subsetF n D J))
+MC.least_minimal
+     : forall (k n : nat) (p : MC.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q D R : Syntax.Fin n),
+       MC.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MC.M.Formula n))
+         (@MC.M.impl n (@MaterialCartesian.MaterialCartesian.Z.powerF n Q J)
+            (@MC.M.impl n (@MC.leastF k n p f J Q D)
+               (@MC.M.impl n
+                  (@MaterialCartesian.MaterialCartesian.Z.subsetF n R J)
+                  (@MC.M.impl n (@MC.closedF k n p f J R)
+                     (@MaterialCartesian.MaterialCartesian.Z.subsetF n D R)))))
+MC.least_closed
+     : forall (k n : nat) (p : MC.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q D : Syntax.Fin n),
+       MC.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MC.M.Formula n))
+         (@MC.M.impl n (@MaterialCartesian.MaterialCartesian.Z.powerF n Q J)
+            (@MC.M.impl n (@MC.leastF k n p f J Q D)
+               (@MC.closedF k n p f J D)))
+MC.advance_exists
+     : forall (k n : nat) (p : MC.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J D : Syntax.Fin n),
+       MC.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MC.M.Formula n))
+         (@MC.M.ex n
+            (@MC.advanceF k (S n) p
+               (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+               (@Syntax.fsucc n J) (@Syntax.fsucc n D) 
+               (@Syntax.fzero n)))
+MC.advance_bound
+     : forall (k n : nat) (p : MC.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J D F : Syntax.Fin n),
+       MC.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MC.M.Formula n))
+         (@MC.M.impl n (@MC.advanceF k n p f J D F)
+            (@MaterialCartesian.MaterialCartesian.Z.subsetF n F J))
+MC.advance_least_bound
+     : forall (k n : nat) (p : MC.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q D F : Syntax.Fin n),
+       MC.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MC.M.Formula n))
+         (@MC.M.impl n (@MaterialCartesian.MaterialCartesian.Z.powerF n Q J)
+            (@MC.M.impl n (@MC.leastF k n p f J Q D)
+               (@MC.M.impl n (@MC.advanceF k n p f J D F)
+                  (@MaterialCartesian.MaterialCartesian.Z.subsetF n F D))))
+MC.advance_closed
+     : forall (k n : nat) (p : MC.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q D F : Syntax.Fin n),
+       MC.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MC.M.Formula n))
+         (@MC.M.impl n (@MaterialCartesian.MaterialCartesian.Z.powerF n Q J)
+            (@MC.M.impl n (@MC.leastF k n p f J Q D)
+               (@MC.M.impl n (@MC.advanceF k n p f J D F)
+                  (@MC.closedF k n p f J F))))
+MC.least_fixed_point
+     : forall (k n : nat) (p : MC.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q D : Syntax.Fin n),
+       MC.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MC.M.Formula n))
+         (@MC.M.impl n (@MaterialCartesian.MaterialCartesian.Z.powerF n Q J)
+            (@MC.M.impl n (@MC.leastF k n p f J Q D)
+               (@MC.advanceF k n p f J D D)))
+MI.invariant_apply
+     : forall (k n : nat) (C : list (MI.M.Formula n))
+         (p : MI.MC.BC.Rule (S k)) (f : Syntax.Fin k -> Syntax.Fin n)
+         (J : Syntax.Fin n) (q : BoundedFormulas.Bounded.Formula (S n))
+         (R : Syntax.Fin n),
+       MI.M.derives MI.MC.Z.BZC n C (@MI.invariantF k n p f J q) ->
+       MI.M.derives MI.MC.Z.BZC n C (@MI.MS.fiberF n q J R) ->
+       MI.M.derives MI.MC.Z.BZC n C (@MI.MC.closedF k n p f J R)
+MI.property_from_subset
+     : forall (n : nat) (q : BoundedFormulas.Bounded.Formula (S n))
+         (J D C : Syntax.Fin n),
+       MI.M.derives MI.MC.Z.BZC n (@nil (MI.M.Formula n))
+         (@MI.M.impl n (@MI.MS.fiberF n q J C)
+            (@MI.M.impl n (@MI.MC.Z.subsetF n D C) (@MI.propertyF n q D)))
+MI.bounded_induction
+     : forall (k n : nat) (p : MI.MC.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q D : Syntax.Fin n)
+         (q : BoundedFormulas.Bounded.Formula (S n)),
+       MI.M.derives MI.MC.Z.BZC n (@nil (MI.M.Formula n))
+         (@MI.M.impl n (@MI.MC.Z.powerF n Q J)
+            (@MI.M.impl n (@MI.MC.leastF k n p f J Q D)
+               (@MI.M.impl n (@MI.invariantF k n p f J q)
+                  (@MI.propertyF n q D))))
+MM.certificate_equivalent
+     : forall (k n : nat) (p : MM.BW.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q D : Syntax.Fin n),
+       MM.M.derives MM.MC.Z.BZC n (@nil (MM.M.Formula n))
+         (@MM.M.iffF n
+            (@MM.M.embed_bounded n (@MM.BW.least_setF k n p f J Q D))
+            (@MM.MC.leastF k n p f J Q D))
+MM.certificate_closed
+     : forall (k n : nat) (p : MM.BW.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q D : Syntax.Fin n),
+       MM.M.derives MM.MC.Z.BZC n (@nil (MM.M.Formula n))
+         (@MM.M.impl n (@MM.MC.Z.powerF n Q J)
+            (@MM.M.impl n
+               (@MM.M.embed_bounded n (@MM.BW.least_setF k n p f J Q D))
+               (@MM.MC.closedF k n p f J D)))
+MM.certificate_fixed_point
+     : forall (k n : nat) (p : MM.BW.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q D : Syntax.Fin n),
+       MM.M.derives MM.MC.Z.BZC n (@nil (MM.M.Formula n))
+         (@MM.M.impl n (@MM.MC.Z.powerF n Q J)
+            (@MM.M.impl n
+               (@MM.M.embed_bounded n (@MM.BW.least_setF k n p f J Q D))
+               (@MM.MC.advanceF k n p f J D D)))
+MM.certificate_induction
+     : forall (k n : nat) (p : MM.BW.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q D : Syntax.Fin n)
+         (q : BoundedFormulas.Bounded.Formula (S n)),
+       MM.M.derives MM.MC.Z.BZC n (@nil (MM.M.Formula n))
+         (@MM.M.impl n (@MM.MC.Z.powerF n Q J)
+            (@MM.M.impl n
+               (@MM.M.embed_bounded n (@MM.BW.least_setF k n p f J Q D))
+               (@MM.M.impl n (@MM.MI.invariantF k n p f J q)
+                  (@MM.MI.propertyF n q D))))
+MM.certificate_exists
+     : forall (k n : nat) (p : MM.BW.BC.Rule (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (J Q : Syntax.Fin n),
+       MM.M.derives MM.MC.Z.BZC n (@nil (MM.M.Formula n))
+         (@MM.M.impl n (@MM.MC.Z.powerF n Q J)
+            (@MM.M.ex n
+               (@MM.M.conj (S n)
+                  (@MM.M.member (S n) (@Syntax.fzero n) (@Syntax.fsucc n Q))
+                  (@MM.M.conj (S n)
+                     (@MM.M.embed_bounded (S n)
+                        (@MM.BW.least_setF k (S n) p
+                           (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+                           (@Syntax.fsucc n J) (@Syntax.fsucc n Q)
+                           (@Syntax.fzero n)))
+                     (@MM.MC.advanceF k (S n) p
+                        (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+                        (@Syntax.fsucc n J) (@Syntax.fzero n)
+                        (@Syntax.fzero n))))))
+MM.denotation_certificate_fixed_point
+     : MM.M.derives MM.MC.Z.BZC 16 (@nil (MM.M.Formula 16))
+         (@MM.M.impl 16
+            (@MM.MC.Z.powerF 16
+               (@Syntax.fsucc 15 (@Syntax.fsucc 14 MM.DR.DG.phslot))
+               (@Syntax.fsucc 15 (@Syntax.fsucc 14 MM.DR.DG.hslot)))
+            (@MM.M.impl 16
+               (@MM.M.embed_bounded 16 MM.DR.relation_certificate)
+               (@MM.MC.advanceF 14 16 MM.DR.rule
+                  (fun i : Syntax.Fin 14 =>
+                   @Syntax.fsucc 15 (@Syntax.fsucc 14 i))
+                  (@Syntax.fsucc 15 (@Syntax.fsucc 14 MM.DR.DG.hslot))
+                  (@Syntax.fzero 15) (@Syntax.fzero 15))))
+MM.validity_certificate_fixed_point
+     : MM.M.derives MM.MC.Z.BZC 18 (@nil (MM.M.Formula 18))
+         (@MM.M.impl 18
+            (@MM.MC.Z.powerF 18
+               (@Syntax.fsucc 17
+                  (@Syntax.fsucc 16
+                     (@Syntax.fsucc 15 (@Syntax.fsucc 14 MM.DR.DG.phslot))))
+               (@Syntax.fsucc 17
+                  (@Syntax.fsucc 16
+                     (@Syntax.fsucc 15 (@Syntax.fsucc 14 MM.DR.DG.hslot)))))
+            (@MM.M.impl 18 (@MM.M.embed_bounded 18 MM.BV.certificate)
+               (@MM.MC.advanceF 14 18 MM.BV.rule
+                  (fun i : Syntax.Fin 14 =>
+                   @Syntax.fsucc 17
+                     (@Syntax.fsucc 16
+                        (@Syntax.fsucc 15 (@Syntax.fsucc 14 i))))
+                  (@Syntax.fsucc 17
+                     (@Syntax.fsucc 16
+                        (@Syntax.fsucc 15 (@Syntax.fsucc 14 MM.DR.DG.hslot))))
+                  (@Syntax.fzero 17) (@Syntax.fzero 17))))
+MM.denotation_closed_relation_exists
+     : MM.M.derives MM.MC.Z.BZC 15 (@nil (MM.M.Formula 15))
+         (@MM.M.impl 15
+            (@MM.MC.Z.powerF 15 (@Syntax.fsucc 14 MM.DR.DG.phslot)
+               (@Syntax.fsucc 14 MM.DR.DG.hslot))
+            (@MM.M.ex 15
+               (@MM.M.conj 16
+                  (@MM.M.member 16 (@Syntax.fzero 15)
+                     (@Syntax.fsucc 15 (@Syntax.fsucc 14 MM.DR.DG.phslot)))
+                  (@MM.M.conj 16
+                     (@MM.M.embed_bounded 16 MM.DR.relation_certificate)
+                     (@MM.MC.advanceF 14 16 MM.DR.rule
+                        (fun i : Syntax.Fin 14 =>
+                         @Syntax.fsucc 15 (@Syntax.fsucc 14 i))
+                        (@Syntax.fsucc 15 (@Syntax.fsucc 14 MM.DR.DG.hslot))
+                        (@Syntax.fzero 15) (@Syntax.fzero 15))))))
+MM.validity_closed_relation_exists
+     : MM.M.derives MM.MC.Z.BZC 17 (@nil (MM.M.Formula 17))
+         (@MM.M.impl 17
+            (@MM.MC.Z.powerF 17
+               (@Syntax.fsucc 16
+                  (@Syntax.fsucc 15 (@Syntax.fsucc 14 MM.DR.DG.phslot)))
+               (@Syntax.fsucc 16
+                  (@Syntax.fsucc 15 (@Syntax.fsucc 14 MM.DR.DG.hslot))))
+            (@MM.M.ex 17
+               (@MM.M.conj 18
+                  (@MM.M.member 18 (@Syntax.fzero 17)
+                     (@Syntax.fsucc 17
+                        (@Syntax.fsucc 16
+                           (@Syntax.fsucc 15
+                              (@Syntax.fsucc 14 MM.DR.DG.phslot)))))
+                  (@MM.M.conj 18 (@MM.M.embed_bounded 18 MM.BV.certificate)
+                     (@MM.MC.advanceF 14 18 MM.BV.rule
+                        (fun i : Syntax.Fin 14 =>
+                         @Syntax.fsucc 17
+                           (@Syntax.fsucc 16
+                              (@Syntax.fsucc 15 (@Syntax.fsucc 14 i))))
+                        (@Syntax.fsucc 17
+                           (@Syntax.fsucc 16
+                              (@Syntax.fsucc 15
+                                 (@Syntax.fsucc 14 MM.DR.DG.hslot))))
+                        (@Syntax.fzero 17) (@Syntax.fzero 17))))))
+MC.ruleF =
+fun (k n : nat) (p : MC.BC.Rule k) (f : Syntax.Fin k -> Syntax.Fin n)
+  (R : Syntax.Fin n) =>
+@MC.M.embed_bounded n (@MC.BC.rule_formula k n p f R)
+     : forall {k n : nat},
+       MC.BC.Rule k ->
+       (Syntax.Fin k -> Syntax.Fin n) -> Syntax.Fin n -> MC.M.Formula n
+
+Arguments MC.ruleF {k n}%_nat_scope p f%_function_scope R
+MC.leastF =
+fun (k n : nat) (p : MC.BC.Rule (S k)) (f : Syntax.Fin k -> Syntax.Fin n)
+  (J Q D : Syntax.Fin n) =>
+@MC.M.all n
+  (@MC.M.iffF (S n)
+     (@MC.M.member (S n) (@Syntax.fzero n) (@Syntax.fsucc n D))
+     (@MC.M.conj (S n)
+        (@MC.M.member (S n) (@Syntax.fzero n) (@Syntax.fsucc n J))
+        (@MC.least_testF k (S n) p
+           (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+           (@Syntax.fsucc n J) (@Syntax.fsucc n Q) 
+           (@Syntax.fzero n))))
+     : forall {k n : nat},
+       MC.BC.Rule (S k) ->
+       (Syntax.Fin k -> Syntax.Fin n) ->
+       Syntax.Fin n -> Syntax.Fin n -> Syntax.Fin n -> MC.M.Formula n
+
+Arguments MC.leastF {k n}%_nat_scope p f%_function_scope J Q D
+MC.advanceF =
+fun (k n : nat) (p : MC.BC.Rule (S k)) (f : Syntax.Fin k -> Syntax.Fin n)
+  (J D F : Syntax.Fin n) =>
+@MC.M.all n
+  (@MC.M.iffF (S n)
+     (@MC.M.member (S n) (@Syntax.fzero n) (@Syntax.fsucc n F))
+     (@MC.M.conj (S n)
+        (@MC.M.member (S n) (@Syntax.fzero n) (@Syntax.fsucc n J))
+        (@MC.ruleF (S k) (S n) p (@Syntax.weak k n f) (@Syntax.fsucc n D))))
+     : forall {k n : nat},
+       MC.BC.Rule (S k) ->
+       (Syntax.Fin k -> Syntax.Fin n) ->
+       Syntax.Fin n -> Syntax.Fin n -> Syntax.Fin n -> MC.M.Formula n
+
+Arguments MC.advanceF {k n}%_nat_scope p f%_function_scope J D F
+MI.invariantF =
+fun (k n : nat) (p : MI.MC.BC.Rule (S k)) (f : Syntax.Fin k -> Syntax.Fin n)
+  (J : Syntax.Fin n) (q : BoundedFormulas.Bounded.Formula (S n)) =>
+@MI.M.all n
+  (@MI.M.impl (S n)
+     (@MI.MS.fiberF (S n)
+        (@BoundedFormulaTransport.rename_formula (S n) 
+           (S (S n)) (@Syntax.weak n (S n) (@Syntax.fsucc n)) q)
+        (@Syntax.fsucc n J) (@Syntax.fzero n))
+     (@MI.MC.closedF k (S n) p
+        (fun i : Syntax.Fin k => @Syntax.fsucc n (f i)) 
+        (@Syntax.fsucc n J) (@Syntax.fzero n)))
+     : forall {k n : nat},
+       MI.MC.BC.Rule (S k) ->
+       (Syntax.Fin k -> Syntax.Fin n) ->
+       Syntax.Fin n ->
+       BoundedFormulas.Bounded.Formula (S n) -> MI.M.Formula n
+
+Arguments MI.invariantF {k n}%_nat_scope p f%_function_scope J q
+MI.propertyF =
+fun (n : nat) (q : BoundedFormulas.Bounded.Formula (S n)) (D : Syntax.Fin n) =>
+@MI.M.all n
+  (@MI.M.impl (S n)
+     (@MI.M.member (S n) (@Syntax.fzero n) (@Syntax.fsucc n D))
+     (@MI.M.embed_bounded (S n) q))
+     : forall {n : nat},
+       BoundedFormulas.Bounded.Formula (S n) ->
+       Syntax.Fin n -> MI.M.Formula n
+
+Arguments MI.propertyF {n}%_nat_scope q D
+SG.bounded_formula_choice
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (X Y : Syntax.Fin n),
+       SG.M.derives MaterialValueBounds.MaterialValueBounds.Z.BZC n
+         (@nil (SG.M.Formula n))
+         (@SG.M.impl n (@SG.G.relation_totalF k n p f X Y)
+            (@SG.M.ex n
+               (@SG.chosenF k (S n) p
+                  (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+                  (@Syntax.fzero n) (@Syntax.fsucc n X) 
+                  (@Syntax.fsucc n Y))))
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       @Preservation.wf nat Ranks.RankSorts n G ->
+       @Typing.typ nat Ranks.RankSorts n G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       @InterpretedContexts.valid_valuation H s n G rho ->
+       @InterpretedContexts.realizes H s n G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

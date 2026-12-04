@@ -1,0 +1,16 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedTyping.v", line 361, characters 4-16:
+Error: The reference CV.BR.params was not found in the current environment.
+
+File "theories/ZFC_model/dune", lines 1-111, characters 0-2235:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+109 |   BoundedScoping
+110 |   BoundedTyping)
+111 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedTyping.{glob,vo} (exit 1)

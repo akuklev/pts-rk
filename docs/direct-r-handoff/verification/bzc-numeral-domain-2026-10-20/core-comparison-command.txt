@@ -1,0 +1,1 @@
+cmp docs/direct-r-handoff/verification/bzc-separation-2026-10-20/core-baseline-kernel.log docs/direct-r-handoff/verification/bzc-numeral-domain-2026-10-20/core-kernel.log 

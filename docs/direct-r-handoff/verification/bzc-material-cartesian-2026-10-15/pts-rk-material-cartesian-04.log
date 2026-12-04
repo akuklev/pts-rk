@@ -1,0 +1,70 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialCartesian.v", line 301, characters 77-99:
+Error:
+In environment
+n : nat
+C, X, Y, x, y : Fin n
+HA :
+  derives Z.BZC n (Z.applicationF C x y :: cartesianF C X Y :: nil)
+    (Z.applicationF C x y)
+HE :
+  derives Z.BZC (S n)
+    (MaterialSetTheory.conj (MaterialSetTheory.member v0 (fsucc C))
+       ((fix embed_bounded (n : nat) (p : Bounded.Formula n) {struct p} :
+             MaterialSetTheory.Formula n :=
+           match
+             p in Bounded.Formula n0 return MaterialSetTheory.Formula n0
+           with
+           | @Bounded.equal n0 x y => MaterialSetTheory.equal x y
+           | @Bounded.member n0 x y => MaterialSetTheory.member x y
+           | @Bounded.falsum n0 => MaterialSetTheory.falsum
+           | @Bounded.conj n0 p0 q =>
+               MaterialSetTheory.conj (embed_bounded n0 p0)
+                 (embed_bounded n0 q)
+           | @Bounded.disj n0 p0 q =>
+               MaterialSetTheory.disj (embed_bounded n0 p0)
+                 (embed_bounded n0 q)
+           | @Bounded.impl n0 p0 q =>
+               MaterialSetTheory.impl (embed_bounded n0 p0)
+                 (embed_bounded n0 q)
+           | @Bounded.all n0 b p0 =>
+               MaterialSetTheory.all
+                 (MaterialSetTheory.impl
+                    (MaterialSetTheory.member v0 (fsucc b))
+                    (embed_bounded (S n0) p0))
+           | @Bounded.ex n0 b p0 =>
+               MaterialSetTheory.ex
+                 (MaterialSetTheory.conj
+                    (MaterialSetTheory.member v0 (fsucc b))
+                    (embed_bounded (S n0) p0))
+           end)
+          (S n) (Bounded.coupleF v0 (fsucc x) (fsucc y)))
+     :: map shift (Z.applicationF C x y :: cartesianF C X Y :: nil))
+    (edgeF (fsucc X) (fsucc Y) v0)
+Unable to unify
+ "M.derives Z.BZC ?n nil
+    (M.impl (Z.ordered_pairF ?e ?x ?y)
+       (M.impl (Z.ordered_pairF ?e' ?x' ?y')
+          (M.impl (M.equal ?e ?e') (M.conj (M.equal ?x ?x') (M.equal ?y ?y')))))"
+with
+ "MaterialSetTheory.derives Z.BZC (S (S (S n))) nil
+    (impl ?p
+       (impl
+          (conj (member v0 (fsucc (fsucc (fsucc Y))))
+             (Z.ordered_pairF v2 v1 v0))
+          (impl (equal ?x ?x)
+             (conj (equal (fsucc (fsucc (fsucc x))) v1)
+                (equal (fsucc (fsucc (fsucc y))) v0)))))".
+
+File "theories/ZFC_model/dune", lines 1-125, characters 0-2561:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+123 |   MaterialPairs
+124 |   MaterialCartesian)
+125 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialCartesian.{glob,vo} (exit 1)

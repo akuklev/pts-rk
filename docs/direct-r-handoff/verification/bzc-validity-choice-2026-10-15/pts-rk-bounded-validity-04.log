@@ -1,0 +1,17 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedSemanticValidity.v", line 89, characters 25-46:
+Error: The variable omega_subset_envelope was not found in the current
+environment.
+
+File "theories/ZFC_model/dune", lines 1-120, characters 0-2456:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+118 |   BoundedDenotationInterface
+119 |   BoundedSemanticValidity)
+120 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedSemanticValidity.{glob,vo} (exit 1)

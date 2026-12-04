@@ -1,0 +1,37 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedSemanticOperations.v", line 136, characters 85-86:
+Error: Cannot infer this placeholder of type "Prop" in
+environment:
+W, H, s : Ens
+HW : transitive_set W
+HO : INC omega_codes W
+HH : tower_envelope W H
+HS : selects_global_witnesses H s
+classical_logic : forall P : Prop, P \/ ~ P
+comparison : cardinal_comparability
+gap : infinite_powerset_gap
+choice : family_choice
+m, n : nat
+a, b, c, f : Ens
+Ha : IN a (U m)
+Hb : IN b (global_graph_bound H)
+HB : forall x : Ens, IN x (decode a) -> IN (apply_set b x) (U n)
+P0 := semantic_function_set a (apply_set b) : Ens
+HP0 : IN P0 (decoded_code_sources H)
+EP :
+  forall P : Ens,
+  holds (BSP.productF v1 v2 v3 v4 v5 v0) (fin_match P (bundle_env a b c f)) <->
+  EQ P P0
+
+File "theories/ZFC_model/dune", lines 1-102, characters 0-2057:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+100 |   BoundedSemanticProduct
+101 |   BoundedSemanticOperations)
+102 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedSemanticOperations.{glob,vo} (exit 1)

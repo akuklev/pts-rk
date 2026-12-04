@@ -1,0 +1,229 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 554, characters 45-153:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 554, characters 45-153:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 554, characters 45-153:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 554, characters 45-153:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 554, characters 45-153:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 554, characters 45-153:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.numeral_bound W H HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 564, characters 2-127:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 570, characters 4-114:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 570, characters 4-114:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 570, characters 4-114:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 570, characters 4-114:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 570, characters 4-114:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 570, characters 4-114:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 576, characters 4-121:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 576, characters 4-121:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 576, characters 4-121:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 576, characters 4-121:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 576, characters 4-121:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 576, characters 4-121:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 578, characters 4-123:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 578, characters 4-123:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 578, characters 4-123:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 578, characters 4-123:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 578, characters 4-123:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 578, characters 4-123:
+Warning:
+Use of the non-reference term DC.term_code_bound W H HW HO HH in "using" clauses is deprecated
+[non-reference-hint-using,deprecated,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+        rocq theories/ZFC_model/BoundedWeakening.{glob,vo}

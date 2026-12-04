@@ -1,0 +1,123 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialSelectedGraphs.v", line 81, characters 13-24:
+Error:
+In environment
+k, n : nat
+p : Bounded.Formula (S (S k))
+f : Fin k -> Fin n
+Y, Q, c, W, x, y : Fin n
+E :
+  rename
+    (fun i : Fin (S (S k)) =>
+     weak (weak (fin_match y (fin_match x (parameters f Y Q c W))))
+       (selection_lift i))
+    (embed_bounded p) =
+  rename
+    (fun i : Fin (S (S k)) =>
+     weak fsucc
+       (fin_match v0 (fin_match (fsucc x) (fun i0 : Fin k => fsucc (f i0))) i))
+    (embed_bounded p)
+Unable to unify
+ "ex
+    (conj (member v0 (fsucc Q))
+       (conj
+          (all
+             (impl (member v0 v1)
+                (conj (member v0 (fsucc (fsucc Y)))
+                   (MaterialSetTheory.rename (weak fsucc)
+                      (MaterialSetTheory.embed_bounded (candidate p f x))))))
+          (conj
+             (all
+                (impl (member v0 (fsucc (fsucc Y)))
+                   (impl
+                      (MaterialSetTheory.rename (weak fsucc)
+                         (MaterialSetTheory.embed_bounded (candidate p f x)))
+                      (member v0 v1))))
+             (embed_bounded (applyValueF (fsucc W) (fsucc c) v0 (fsucc y))))))"
+with
+ "G.M.ex
+    (G.M.conj
+       (G.M.member
+          (weak (fin_match y (fin_match x (parameters f Y Q c W))) v0)
+          (weak (fin_match y (fin_match x (parameters f Y Q c W)))
+             (fsucc (fsucc (fsucc v1)))))
+       (G.M.conj
+          (G.M.all
+             (G.M.impl
+                (G.M.member
+                   (weak
+                      (weak
+                         (fin_match y (fin_match x (parameters f Y Q c W))))
+                      v0)
+                   (weak
+                      (weak
+                         (fin_match y (fin_match x (parameters f Y Q c W))))
+                      v1))
+                (G.M.conj
+                   (G.M.member
+                      (weak
+                         (weak
+                            (fin_match y (fin_match x (parameters f Y Q c W))))
+                         v0)
+                      (weak
+                         (weak
+                            (fin_match y (fin_match x (parameters f Y Q c W))))
+                         (fsucc (fsucc (fsucc v1)))))
+                   (rename
+                      (fun i : Fin (S (S k)) =>
+                       weak fsucc
+                         (fin_match v0
+                            (fin_match (fsucc x)
+                               (fun i0 : Fin k => fsucc (f i0)))
+                            i))
+                      (embed_bounded p)))))
+          (G.M.conj
+             (G.M.all
+                (G.M.impl
+                   (G.M.member
+                      (weak
+                         (weak
+                            (fin_match y (fin_match x (parameters f Y Q c W))))
+                         v0)
+                      (weak
+                         (weak
+                            (fin_match y (fin_match x (parameters f Y Q c W))))
+                         (fsucc (fsucc (fsucc v1)))))
+                   (G.M.impl
+                      (rename
+                         (fun i : Fin (S (S k)) =>
+                          weak fsucc
+                            (fin_match v0
+                               (fin_match (fsucc x)
+                                  (fun i0 : Fin k => fsucc (f i0)))
+                               i))
+                         (embed_bounded p))
+                      (G.M.member
+                         (weak
+                            (weak
+                               (fin_match y
+                                  (fin_match x (parameters f Y Q c W))))
+                            v0)
+                         (weak
+                            (weak
+                               (fin_match y
+                                  (fin_match x (parameters f Y Q c W))))
+                            v1)))))
+             (G.M.rename
+                (weak (fin_match y (fin_match x (parameters f Y Q c W))))
+                (G.M.embed_bounded
+                   (applyValueF (fsucc (fsucc (fsucc (fsucc (fsucc v1)))))
+                      (fsucc (fsucc (fsucc (fsucc v1)))) v0 v1))))))".
+
+File "theories/ZFC_model/dune", lines 1-130, characters 0-2672:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+128 |   MaterialSelectionValue
+129 |   MaterialSelectedGraphs)
+130 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialSelectedGraphs.{glob,vo} (exit 1)

@@ -1,0 +1,24 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialClosure.v", line 25, characters 81-86:
+Error: Cannot infer the implicit parameter k of ruleF whose type is 
+"nat" in
+environment:
+n : nat
+p : Bounded.Formula n
+m : nat
+f, g : Fin n -> Fin m
+R : Fin m
+E : forall i : Fin n, f i = g i
+
+File "theories/ZFC_model/dune", lines 1-131, characters 0-2690:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+129 |   MaterialSelectedGraphs
+130 |   MaterialClosure)
+131 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialClosure.{glob,vo} (exit 1)

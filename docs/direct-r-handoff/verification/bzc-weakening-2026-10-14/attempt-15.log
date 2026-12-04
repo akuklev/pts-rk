@@ -1,0 +1,49 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 519, characters 50-60:
+Error:
+In environment
+H : Ens
+n : nat
+t1 : Term nat n
+t2 : Term nat (S n)
+IHt1 :
+  forall (k : nat) (u : Ens),
+  IN (node (numeral k) (DC.term_code t1) u) (term_relation H) ->
+  EQ u (DC.term_code (rename (bump k) t1))
+IHt2 :
+  forall (k : nat) (u : Ens),
+  IN (node (numeral k) (DC.term_code t2) u) (term_relation H) ->
+  EQ u (DC.term_code (rename (bump k) t2))
+k : nat
+u : Ens
+HP :
+  binary_step H (term_relation H) 1 true (numeral k) 
+    (DC.term_code (Π t1 t2)) u
+u0 : Ens
+Unable to unify
+ "match term_relation H with
+  | sup A f =>
+      EXType A
+        (fun y : A => EQ (node (numeral (S k)) (DC.term_code t2) u0) (f y))
+  end"
+with
+ "match term_relation H with
+  | sup A f =>
+      EXType A
+        (fun y : A =>
+         EQ (node (if ?binder then Sing (numeral k) else numeral k) ?b u0)
+           (f y))
+  end".
+
+File "theories/ZFC_model/dune", lines 1-105, characters 0-2118:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+103 |   BoundedDenotationLeaves
+104 |   BoundedWeakening)
+105 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedWeakening.{glob,vo} (exit 1)

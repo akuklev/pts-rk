@@ -1,0 +1,21 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+File "./theories/ZFC_model/MaterialValidityConstructors.v", line 179, characters 8-37:
+Error: Found no subterm matching
+"rename ?M3818
+   (extensionDataF ?M3808 ?M3809 ?M3810 ?M3811 ?M3812 
+      ?M3813 ?M3814 ?M3815 ?M3816 ?M3817)"
+in the current goal.
+
+File "theories/ZFC_model/dune", lines 1-136, characters 0-2814:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+134 |   MaterialSemanticValidity
+135 |   MaterialValidityConstructors)
+136 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialValidityConstructors.{glob,vo} (exit 1)

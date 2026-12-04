@@ -1,0 +1,1 @@
+opam exec -- dune build -j 2 --build-dir=/tmp/pts-rk-bzc-sort.RTSnx1 @theories/ZFC_model/audit @theories/BZC_model/audit 

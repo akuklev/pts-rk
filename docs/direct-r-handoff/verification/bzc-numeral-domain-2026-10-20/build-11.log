@@ -1,0 +1,43 @@
+File "theories/BZC_model/dune", lines 1-59, characters 0-1341:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkBZCModel)
+ 3 |  (package pts-rk)
+....
+57 |   NumeralDomainAgreement
+58 |   ChoiceAudit)
+59 |  (theories Stdlib Equations ZFC PTSrk PTSrkModel))
+Warning: /private/tmp/pts-rk-bzc-sort.RTSnx1/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning: /private/tmp/pts-rk-bzc-sort.RTSnx1/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/BZC_model/NumeralDomainAgreement.v", line 68, characters 43-50:
+Error:
+In environment
+H, R : Ens
+HO : INC omega_codes H
+HC : closed H Vide R
+x : Ens
+n : nat
+E : EQ x (numeral n)
+k : nat
+IH : IN (numeral k) R
+Unable to unify "forall E : Ens, EQ E E" with
+ "forall x : bool,
+  EXType bool
+    (fun y : bool =>
+     EQ (bool_rect (fun _ : bool => Ens) (numeral k) (numeral k) x)
+       (bool_rect (fun _ : bool => Ens) (numeral k) (numeral k) y))".
+
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Warning: /private/tmp/pts-rk-bzc-sort.RTSnx1/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning: /private/tmp/pts-rk-bzc-sort.RTSnx1/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]

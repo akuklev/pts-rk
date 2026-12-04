@@ -1,0 +1,7 @@
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Error:
+Source and target file names must coincide, directories can differ
+Source: MaterialPairs
+Target: pts-rk-material-pairs-profile

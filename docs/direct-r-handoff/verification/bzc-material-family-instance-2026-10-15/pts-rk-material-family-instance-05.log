@@ -1,0 +1,18 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+Closed under the global context
+File "./theories/ZFC_model/MaterialDenotationFamily.v", line 181, characters 43-44:
+Error: Syntax error: '.' expected after [gallina] (in [vernac_aux]).
+
+File "theories/ZFC_model/dune", lines 1-137, characters 0-2841:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+135 |   MaterialValidityConstructors
+136 |   MaterialDenotationFamily)
+137 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialDenotationFamily.{glob,vo} (exit 1)

@@ -1,0 +1,141 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+1 goal
+  
+  W, H, s : Ens
+  HW : transitive_set W
+  HO : INC omega_codes W
+  HH : tower_envelope W H
+  HS : selects_global_witnesses H s
+  classical_logic : forall P : Prop, P \/ ~ P
+  comparison : cardinal_comparability
+  gap : infinite_powerset_gap
+  choice : family_choice
+  q : nat
+  r : Fin q -> Ens
+  p : Fin 14 -> Fin q
+  n, G, rho, t, v : Fin q
+  R : Ens
+  EP : model_parameters H s r p
+  Hn : IN (r n) H
+  HG : IN (r G) H
+  Hr : IN (r rho) H
+  A : Ens
+  HA : IN A H
+  B : Ens
+  HB : IN B H
+  a : Ens
+  Ha : IN a H
+  D : Ens
+  HD : IN D H
+  b : Ens
+  Hb : IN b (global_graph_bound H)
+  ns : Ens
+  Hns : IN ns omega_codes
+  E : Ens
+  HE : IN E H
+  er :=
+    fin_match E
+      (fin_match ns
+         (fin_match b
+            (fin_match D (fin_match a (fin_match B (fin_match A r))))))
+    : Fin (S (S (S (S (S (S (S q))))))) -> Ens
+  EP' : model_parameters H s er (fun i : Fin 14 => up 7 (p i))
+  ============================
+  (EQ
+     (fin_match E
+        (fin_match ns
+           (fin_match b
+              (fin_match D (fin_match a (fin_match B (fin_match A r))))))
+        (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc t))))))))
+     (BW.node (numeral 1)
+        (fin_match E
+           (fin_match ns
+              (fin_match b
+                 (fin_match D (fin_match a (fin_match B (fin_match A r))))))
+           v6)
+        (fin_match E
+           (fin_match ns
+              (fin_match b
+                 (fin_match D (fin_match a (fin_match B (fin_match A r))))))
+           v5)) /\
+   EQ
+     (fin_match E
+        (fin_match ns
+           (fin_match b
+              (fin_match D (fin_match a (fin_match B (fin_match A r))))))
+        v1)
+     (Sing
+        (fin_match E
+           (fin_match ns
+              (fin_match b
+                 (fin_match D (fin_match a (fin_match B (fin_match A r))))))
+           (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc n))))))))) /\
+   EQ
+     (fin_match E
+        (fin_match ns
+           (fin_match b
+              (fin_match D (fin_match a (fin_match B (fin_match A r))))))
+        v0)
+     (Couple
+        (fin_match E
+           (fin_match ns
+              (fin_match b
+                 (fin_match D (fin_match a (fin_match B (fin_match A r))))))
+           (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc G))))))))
+        (fin_match E
+           (fin_match ns
+              (fin_match b
+                 (fin_match D (fin_match a (fin_match B (fin_match A r))))))
+           v6)) /\
+   holds
+     (productF
+        (fun i : Fin 14 =>
+         fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (p i))))))))
+        v4 v2 v3 (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc v))))))))
+     (fin_match E
+        (fin_match ns
+           (fin_match b
+              (fin_match D (fin_match a (fin_match B (fin_match A r)))))))) /\
+  BC.rule_holds
+    (recursiveR
+       (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (p hslot))))))))
+       (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc n)))))))
+       (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc G)))))))
+       (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc rho))))))) v6 v4)
+    (fin_match E
+       (fin_match ns
+          (fin_match b
+             (fin_match D (fin_match a (fin_match B (fin_match A r)))))))
+    R /\
+  BC.rule_holds
+    (familyR
+       (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (p hslot)))))))) v3
+       v2 v1 v0 (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc (fsucc rho)))))))
+       v5)
+    (fin_match E
+       (fin_match ns
+          (fin_match b
+             (fin_match D (fin_match a (fin_match B (fin_match A r)))))))
+    R <->
+  (EQ (r t) (BW.node (numeral 1) A B) /\
+   EQ ns (Sing (r n)) /\
+   EQ E (Couple (r G) A) /\
+   bounded_family H a b D /\ EQ (r v) (semantic_product H s a (apply_set b))) /\
+  IN (BF.node (r n) (r G) (r rho) A a) R /\ family H R D b ns E (r rho) B
+File "./theories/ZFC_model/BoundedDenotationRules.v", line 275, characters 2-145:
+Error: Found no subterm matching
+"holds (productF (fun i : Fin 14 => up 7 (p i)) v4 v2 v3 (up 7 v)) er"
+in the current goal.
+
+File "theories/ZFC_model/dune", lines 1-116, characters 0-2352:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+114 |   BoundedDenotationGuards
+115 |   BoundedDenotationRules)
+116 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedDenotationRules.{glob,vo} (exit 1)

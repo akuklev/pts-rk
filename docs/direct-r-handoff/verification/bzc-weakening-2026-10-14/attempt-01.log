@@ -1,0 +1,34 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 101, characters 17-20:
+Error:
+In environment
+m, n : nat
+f : Fin (m + n)
+IHm : forall i : Fin (m + n), bump m i = wr i
+Unable to unify "bump m ?i = wr ?i" with
+ "match S m + n as n return Fin n -> Fin (S n) with
+  | 0 =>
+      fun i : Fin 0 =>
+      match
+        i in Fin n return match n with
+                          | 0 => Fin 1
+                          | S _ => IDProp
+                          end
+      with
+      | v0 _ | _ => idProp
+      end
+  | S n => weak (bump m)
+  end (fsucc f) = fsucc (wr (eq_rect (m + n) Fin f (m + n) eq_refl))".
+
+File "theories/ZFC_model/dune", lines 1-105, characters 0-2118:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+103 |   BoundedDenotationLeaves
+104 |   BoundedWeakening)
+105 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedWeakening.{glob,vo} (exit 1)

@@ -1,0 +1,159 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+2 goals
+  
+  H, k, i, j, R, x : Ens
+  H1 : EQ (index_env H k i j (eq_rect 5 Fin v2 5 eq_refl)) (Sing x)
+  x0 : nat
+  H0 : EQ x (numeral x0)
+  x1, x2 : Ens
+  H5 :
+    IN
+      (node
+         (fin_match x1 (fin_match x (index_env H k i j))
+            (eq_rect 7 Fin v1 7 eq_refl))
+         (fin_match x1 (fin_match x (index_env H k i j))
+            (eq_rect 7 Fin v0 7 eq_refl))
+         x2)
+      (fin_match x1 (fin_match x (index_env H k i j))
+         (eq_rect 7 Fin v5 7 eq_refl))
+  H6 :
+    IN
+      (node
+         (fin_match x1 (fin_match x (index_env H k i j))
+            (eq_rect 7 Fin v1 7 eq_refl))
+         (fin_match x1 (fin_match x (index_env H k i j))
+            (eq_rect 7 Fin v0 7 eq_refl))
+         x2)
+      R
+  H4 :
+    EQ
+      (fin_match x1 (fin_match x (index_env H k i j))
+         (eq_rect 7 Fin v3 7 eq_refl))
+      (Sing
+         (fin_match x1 (fin_match x (index_env H k i j))
+            (eq_rect 7 Fin v0 7 eq_refl)))
+  H7 :
+    EQ
+      (fin_match x1 (fin_match x (index_env H k i j))
+         (eq_rect 7 Fin v2 7 eq_refl))
+      (Sing x2)
+  x3 : nat
+  H3 : EQ x2 (numeral x3)
+  x4 : nat
+  H2 : EQ x1 (numeral x4)
+  ============================
+  EQ k Vide /\ EQ j (Sing i) \/
+  (exists p : Ens,
+     IN p omega_codes /\
+     EQ k (Sing p) /\
+     (EQ i Vide /\ EQ j Vide \/
+      (exists q : Ens,
+         IN q omega_codes /\
+         (exists u : Ens,
+            IN u omega_codes /\
+            EQ i (Sing q) /\
+            EQ j (Sing u) /\ IN (node p q u) H /\ IN (node p q u) R))))
+
+goal 2 is:
+ EQ
+   (fin_match i
+      (fin_match k
+         (fin_match H
+            (fin_match omega_codes
+               (fun x5 : Fin 0 =>
+                match
+                  x5 in Fin n
+                  return match n with
+                         | 0 => Ens
+                         | S _ => IDProp
+                         end
+                with
+                | v0 _ | _ => idProp
+                end))))
+      (eq_rect 4 Fin v1 4 eq_refl))
+   Vide /\
+ EQ j
+   (Sing
+      (fin_match i
+         (fin_match k
+            (fin_match H
+               (fin_match omega_codes
+                  (fun x5 : Fin 0 =>
+                   match
+                     x5 in Fin n
+                     return match n with
+                            | 0 => Ens
+                            | S _ => IDProp
+                            end
+                   with
+                   | v0 _ | _ => idProp
+                   end))))
+         (eq_rect 4 Fin v0 4 eq_refl))) \/
+ (exists x5 : Ens,
+    IN x5
+      (fin_match i
+         (fin_match k
+            (fin_match H
+               (fin_match omega_codes
+                  (fun x6 : Fin 0 =>
+                   match
+                     x6 in Fin n
+                     return match n with
+                            | 0 => Ens
+                            | S _ => IDProp
+                            end
+                   with
+                   | v0 _ | _ => idProp
+                   end))))
+         (eq_rect 4 Fin v3 4 eq_refl)) /\
+    EQ (index_env H k i j (eq_rect 5 Fin v2 5 eq_refl)) (Sing x5) /\
+    (EQ (index_env H k i j (eq_rect 5 Fin v1 5 eq_refl)) Vide /\
+     EQ (index_env H k i j (eq_rect 5 Fin v0 5 eq_refl)) Vide \/
+     (exists x6 : Ens,
+        IN x6 (index_env H k i j (eq_rect 5 Fin v4 5 eq_refl)) /\
+        (exists x7 : Ens,
+           IN x7
+             (fin_match x5 (index_env H k i j) (eq_rect 6 Fin v5 6 eq_refl)) /\
+           (EQ
+              (fin_match x6 (fin_match x5 (index_env H k i j))
+                 (eq_rect 7 Fin v3 7 eq_refl))
+              (Sing
+                 (fin_match x6 (fin_match x5 (index_env H k i j))
+                    (eq_rect 7 Fin v0 7 eq_refl))) /\
+            EQ
+              (fin_match x6 (fin_match x5 (index_env H k i j))
+                 (eq_rect 7 Fin v2 7 eq_refl))
+              (Sing x7)) /\
+           IN
+             (node
+                (fin_match x6 (fin_match x5 (index_env H k i j))
+                   (eq_rect 7 Fin v1 7 eq_refl))
+                (fin_match x6 (fin_match x5 (index_env H k i j))
+                   (eq_rect 7 Fin v0 7 eq_refl))
+                x7)
+             (fin_match x6 (fin_match x5 (index_env H k i j))
+                (eq_rect 7 Fin v5 7 eq_refl)) /\
+           IN
+             (node
+                (fin_match x6 (fin_match x5 (index_env H k i j))
+                   (eq_rect 7 Fin v1 7 eq_refl))
+                (fin_match x6 (fin_match x5 (index_env H k i j))
+                   (eq_rect 7 Fin v0 7 eq_refl))
+                x7)
+             R))))
+File "./theories/ZFC_model/BoundedWeakening.v", line 163, characters 0-4:
+Error:  (in proof index_cases_correct): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+File "theories/ZFC_model/dune", lines 1-105, characters 0-2118:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+103 |   BoundedDenotationLeaves
+104 |   BoundedWeakening)
+105 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedWeakening.{glob,vo} (exit 1)

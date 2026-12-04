@@ -1,0 +1,23 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedDenotationFamily.v", line 62, characters 31-53:
+Error:
+In environment
+H, g, x, y : Ens
+Hg : IN g (global_graph_bound H)
+Hxy : application g x y
+The term "Couple_Prod_IN H H x y" has type
+ "IN (Couple x y) (Prod H H) -> IN x H /\ IN y H"
+while it is expected to have type "?A /\ ?B".
+
+File "theories/ZFC_model/dune", lines 1-100, characters 0-2004:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+ 98 |   DenotationCoding
+ 99 |   BoundedDenotationFamily)
+100 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedDenotationFamily.{glob,vo} (exit 1)

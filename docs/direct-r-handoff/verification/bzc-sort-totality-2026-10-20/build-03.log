@@ -1,0 +1,21 @@
+File "theories/BZC_model/dune", lines 1-54, characters 0-1218:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkBZCModel)
+ 3 |  (package pts-rk)
+....
+52 |   MaterialSortDenotation
+53 |   ChoiceAudit)
+54 |  (theories Stdlib Equations ZFC PTSrk PTSrkModel))
+Closed under the global context
+Closed under the global context
+Warning:
+/private/tmp/pts-rk-bzc-leaves-choice.27UiOL/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/private/tmp/pts-rk-bzc-leaves-choice.27UiOL/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/BZC_model/MaterialSortDenotation.v", line 221, characters 60-61:
+Error: Syntax error: ',' or ')' expected after [term level 200] (in [term]).
+

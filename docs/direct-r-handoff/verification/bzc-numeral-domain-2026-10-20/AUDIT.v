@@ -1,0 +1,28 @@
+From PTSrkModel Require Import ModelSoundness.
+From PTSrkBZCModel Require Import MaterialNumeralDomain MaterialIterationTotality
+  MaterialNumeralTripling NumeralDomainAgreement.
+
+Check MaterialNumeralDomain.numeral_domain_exists.
+Check MaterialNumeralDomain.numeral_singleton_closed.
+Check MaterialNumeralDomain.numeral_bounded_induction.
+Check MaterialIterationTotality.iteration_value_zero.
+Check MaterialIterationTotality.iteration_relation_total.
+Check MaterialIterationTotality.iteration_graph_total.
+Check MaterialNumeralTripling.triple_unique.
+Check MaterialNumeralTripling.tripling_data_exists.
+Check MaterialNumeralTripling.bounded_tripling_exists.
+Check NumeralDomainAgreement.original_omega_certificate.
+Check NumeralDomainAgreement.numeral_domain_same_set.
+Check ModelSoundness.original_typing_sound.
+Print Assumptions MaterialNumeralDomain.numeral_domain_exists.
+Print Assumptions MaterialNumeralDomain.numeral_singleton_closed.
+Print Assumptions MaterialNumeralDomain.numeral_bounded_induction.
+Print Assumptions MaterialIterationTotality.iteration_value_zero.
+Print Assumptions MaterialIterationTotality.iteration_relation_total.
+Print Assumptions MaterialIterationTotality.iteration_graph_total.
+Print Assumptions MaterialNumeralTripling.triple_unique.
+Print Assumptions MaterialNumeralTripling.tripling_data_exists.
+Print Assumptions MaterialNumeralTripling.bounded_tripling_exists.
+Print Assumptions NumeralDomainAgreement.original_omega_certificate.
+Print Assumptions NumeralDomainAgreement.numeral_domain_same_set.
+Print Assumptions ModelSoundness.original_typing_sound.

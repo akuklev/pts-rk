@@ -1,0 +1,27 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedSemanticOperations.v", line 116, characters 19-46:
+Error:
+In environment
+n : nat
+r : Fin n -> Ens
+H, A, body, F, f, v : Fin n
+EF : r F = global_graph_bound (r H)
+HB : IN (r body) (global_graph_bound (r H))
+Hf : IN (r f) (global_graph_bound (r H))
+HA : INC (r A) (r H)
+HT : forall x : Ens, IN x (r A) -> IN (apply_set (r body) x) (r H)
+g : Ens
+Unable to unify "r" with "fin_match g r".
+
+File "theories/ZFC_model/dune", lines 1-102, characters 0-2057:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+100 |   BoundedSemanticProduct
+101 |   BoundedSemanticOperations)
+102 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedSemanticOperations.{glob,vo} (exit 1)

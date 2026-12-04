@@ -1,0 +1,43 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+1 goal
+  
+  H, k, i, j, R : Ens
+  ============================
+  EQ k Vide /\ EQ j (Sing i) \/
+  (exists x : Ens,
+     IN x omega_codes /\
+     EQ k (Sing x) /\
+     (EQ i Vide /\ EQ j Vide \/
+      (exists x0 : Ens,
+         IN x0 omega_codes /\
+         (exists x1 : Ens,
+            IN x1 omega_codes /\
+            (EQ i (Sing x0) /\ EQ j (Sing x1)) /\
+            IN (node x x0 x1) H /\ IN (node x x0 x1) R)))) <->
+  EQ k Vide /\ EQ j (Sing i) \/
+  (exists p : Ens,
+     IN p omega_codes /\
+     EQ k (Sing p) /\
+     (EQ i Vide /\ EQ j Vide \/
+      (exists q : Ens,
+         IN q omega_codes /\
+         (exists u : Ens,
+            IN u omega_codes /\
+            EQ i (Sing q) /\
+            EQ j (Sing u) /\ IN (node p q u) H /\ IN (node p q u) R))))
+File "./theories/ZFC_model/BoundedWeakening.v", line 164, characters 0-4:
+Error:  (in proof index_cases_correct): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+File "theories/ZFC_model/dune", lines 1-105, characters 0-2118:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+103 |   BoundedDenotationLeaves
+104 |   BoundedWeakening)
+105 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedWeakening.{glob,vo} (exit 1)

@@ -1,0 +1,36 @@
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Chars 140 - 178 [From~Stdlib~Require~Import~Lis...] 0.041 secs (0.032u,0.008s)
+Chars 179 - 219 [From~Equations~Require~Import~...] 0.021 secs (0.016u,0.005s)
+Chars 220 - 253 [From~PTSrk~Require~Import~Syntax.] 0.001 secs (0.u,0.s)
+Chars 254 - 488 [From~PTSrkModel~Require~Import...] 9.53 secs (9.043u,0.406s)
+File "./theories/ZFC_model/MaterialContextScoping.v", line 10, characters 0-30:
+Warning: Trying to mask the absolute name "MaterialContextScoping"!
+[masking-absolute-name,deprecated-since-8.8,deprecated,default]
+Chars 490 - 520 [Module~MaterialContextScoping.] 0. secs (0.u,0.s)
+Chars 521 - 578 [Import~MaterialSemanticValidit...] 0.641 secs (0.616u,0.022s)
+Chars 579 - 644 [Import~MaterialValidityConstru...] 0. secs (0.u,0.s)
+Chars 645 - 702 [Import~MaterialValuationScopin...] 0. secs (0.u,0.s)
+Chars 703 - 774 [Import~M~MaterialLogic.Materia...] 0.001 secs (0.001u,0.s)
+Chars 775 - 806 [#[local]~Abbreviation~v0~:=~fz...] 0. secs (0.u,0.s)
+Chars 807 - 843 [#[local]~Abbreviation~v1~:=~(f...] 0. secs (0.u,0.s)
+Chars 844 - 880 [#[local]~Abbreviation~v2~:=~(f...] 0. secs (0.u,0.s)
+Chars 881 - 917 [#[local]~Abbreviation~v3~:=~(f...] 0. secs (0.u,0.s)
+Chars 918 - 954 [#[local]~Abbreviation~v4~:=~(f...] 0. secs (0.u,0.s)
+Chars 955 - 991 [#[local]~Abbreviation~v5~:=~(f...] 0. secs (0.u,0.s)
+Chars 992 - 1028 [#[local]~Abbreviation~v6~:=~(f...] 0. secs (0.u,0.s)
+Chars 1029 - 1065 [#[local]~Abbreviation~v7~:=~(f...] 0. secs (0.u,0.s)
+Chars 1136 - 1256 [Definition~certificateF~{n}~(f...] 0. secs (0.u,0.s)
+Chars 1257 - 1404 [Lemma~certificate_rename~{n}~{...] 0. secs (0.u,0.s)
+Chars 1405 - 1411 [Proof.] 0. secs (0.u,0.s)
+Chars 1412 - 1501 [unfold~certificateF;~rewrite~!...] 0.001 secs (0.001u,0.s)
+Chars 1502 - 1506 [Qed.] 0. secs (0.u,0.s)
+Chars 1507 - 1633 [Definition~contextF~{n}~(f~:~F...] 0. secs (0.u,0.s)
+Chars 1634 - 1779 [Lemma~context_rename~{n}~{m}~(...] 0. secs (0.u,0.s)
+Chars 1780 - 1786 [Proof.] 0. secs (0.u,0.s)
+Chars 1789 - 1939 [unfold~contextF;~rewrite~renam...] 0.087 secs (0.085u,0.001s)
+Chars 1940 - 1944 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 1945 - 2147 [Lemma~context_shape~{n}~(f~:~F...] 0. secs (0.u,0.s)
+Chars 2148 - 2154 [Proof.] 0. secs (0.u,0.s)
+Chars 2157 - 2173 [unfold~contextF.] 0. secs (0.u,0.s)

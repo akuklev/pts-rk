@@ -1,0 +1,38 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+        rocq theories/ZFC_model/GraphDenotation.{glob,vo}
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/DenotationCoding.v", line 14, characters 0-49:
+Warning: Notations "[ _ ] _" defined at level 30 with arguments constr
+and "[ _ ]" defined at level 0 with arguments constr
+have incompatible prefixes. One of them will likely not work.
+[notation-incompatible-prefix,parsing,default]
+File "./theories/ZFC_model/DenotationCoding.v", line 14, characters 0-49:
+Warning: Notations "[ _ ] _" defined at level 30 with arguments constr
+and "[ _ ; _ ; .. ; _ ]" defined at level 0 with arguments constr
+have incompatible prefixes. One of them will likely not work.
+[notation-incompatible-prefix,parsing,default]
+File "./theories/ZFC_model/DenotationCoding.v", line 20, characters 15-20:
+Error: The constructor fzero (in type Fin) is expected to be applied to
+1 argument while it is actually applied to no arguments.
+
+File "theories/ZFC_model/dune", lines 1-99, characters 0-1978:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkModel)
+ 3 |  (package pts-rk)
+....
+97 |   GraphDenotation
+98 |   DenotationCoding)
+99 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/DenotationCoding.{glob,vo} (exit 1)

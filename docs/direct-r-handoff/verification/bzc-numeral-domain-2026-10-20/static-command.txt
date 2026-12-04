@@ -1,0 +1,1 @@
+bash docs/direct-r-handoff/verification/bzc-numeral-domain-2026-10-20/STATIC.sh 

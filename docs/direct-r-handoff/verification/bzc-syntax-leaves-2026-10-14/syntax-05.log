@@ -1,0 +1,19 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedSyntax.v", line 151, characters 18-40:
+Error: In environment
+a, b : Ens
+E : EQ Vide (Couple a b)
+Unable to unify "F" with "False".
+
+File "theories/ZFC_model/dune", lines 1-103, characters 0-2073:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+101 |   BoundedSemanticOperations
+102 |   BoundedSyntax)
+103 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedSyntax.{glob,vo} (exit 1)

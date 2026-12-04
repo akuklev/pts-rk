@@ -1,0 +1,17 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialValuationScoping.v", line 97, characters 17-37:
+Error: Found no subterm matching
+"ruleF (BW.rename_rule ?M3107 ?M3104) ?M3108 ?M3109" in the current goal.
+
+File "theories/ZFC_model/dune", lines 1-138, characters 0-2868:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+136 |   MaterialDenotationFamily
+137 |   MaterialValuationScoping)
+138 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialValuationScoping.{glob,vo} (exit 1)

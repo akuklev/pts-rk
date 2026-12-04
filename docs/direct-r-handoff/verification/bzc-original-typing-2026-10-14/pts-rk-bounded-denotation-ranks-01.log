@@ -1,0 +1,45 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedDenotationRanks.v", line 71, characters 18-47:
+Error:
+In environment
+W, H : Ens
+HW : transitive_set W
+HO : INC omega_codes W
+HH : tower_envelope W H
+q : nat
+r : Fin q -> Ens
+h, D, U, PO, a, b, A, m, n : Fin q
+i, j : nat
+Eh : r h = H
+ED : r D = bounded_decoder H
+EU : r U = bounded_universe_graph
+EP : r PO = Power omega_codes
+Em : EQ (r m) (numeral i)
+En : EQ (r n) (numeral j)
+Hb : IN (r b) (global_graph_bound H)
+X, Y : Ens
+Unable to unify
+ "(holds (family_valuesF ?H ?A ?b ?U) ?r ->
+   forall x : Ens, IN x (?r ?A) -> IN (apply_set (?r ?b) x) (?r ?U)) /\
+  ((forall x : Ens, IN x (?r ?A) -> IN (apply_set (?r ?b) x) (?r ?U)) ->
+   holds (family_valuesF ?H ?A ?b ?U) ?r)"
+with
+ "(holds (family_valuesF (up2 h) (up2 A) (up2 b) v0)
+     (fin_match Y (fin_match X r)) ->
+   forall x : Ens, IN x (r A) -> IN (apply_set (r b) x) Y) /\
+  ((forall x : Ens, IN x (r A) -> IN (apply_set (r b) x) Y) ->
+   holds (family_valuesF (up2 h) (up2 A) (up2 b) v0)
+     (fin_match Y (fin_match X r)))".
+
+File "theories/ZFC_model/dune", lines 1-114, characters 0-2301:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+112 |   BoundedWellFormed
+113 |   BoundedDenotationRanks)
+114 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedDenotationRanks.{glob,vo} (exit 1)

@@ -1,0 +1,48 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedDenotationGuards.v", line 120, characters 67-68:
+Error: Cannot infer this placeholder of type "Prop" in
+environment:
+q : nat
+H, s : Ens
+r : Fin q -> Ens
+p : Fin 14 -> Fin q
+a : Ens
+b, A, c, f : Fin q
+EP : model_parameters H s r p
+EA : EQ (r A) (decode a)
+slots :=
+  fin_match (p hslot)
+    (fin_match (p dslot)
+       (fin_match A
+          (fin_match b
+             (fin_match (p fslot)
+                (fin_match (p phslot)
+                   (fin_match (p sslot)
+                      (fin_match (p xslot)
+                         (fin_match c
+                            (fin_match f
+                               (fun i : Fin 0 =>
+                                match
+                                  i in Fin n
+                                  return
+                                    match n with
+                                    | 0 => Fin q
+                                    | S _ => IDProp
+                                    end
+                                with
+                                | v0 _ | _ => idProp
+                                end))))))))))
+  : Fin 10 -> Fin q
+
+File "theories/ZFC_model/dune", lines 1-115, characters 0-2327:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+113 |   BoundedDenotationRanks
+114 |   BoundedDenotationGuards)
+115 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedDenotationGuards.{glob,vo} (exit 1)

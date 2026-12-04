@@ -1,0 +1,18 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialClosure.v", line 131, characters 2-11:
+Error: Found no subterm matching
+"ruleF p (fun i : Fin (S k) => weak h (weak f i)) (fsucc (h R))"
+in the current goal.
+
+File "theories/ZFC_model/dune", lines 1-131, characters 0-2690:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+129 |   MaterialSelectedGraphs
+130 |   MaterialClosure)
+131 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialClosure.{glob,vo} (exit 1)

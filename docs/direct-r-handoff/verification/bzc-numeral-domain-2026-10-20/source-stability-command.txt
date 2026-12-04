@@ -1,0 +1,1 @@
+cmp docs/direct-r-handoff/verification/bzc-numeral-domain-2026-10-20/source-before.log docs/direct-r-handoff/verification/bzc-numeral-domain-2026-10-20/source-after.log 

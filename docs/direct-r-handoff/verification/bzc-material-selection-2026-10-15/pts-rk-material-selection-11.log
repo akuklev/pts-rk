@@ -1,0 +1,41 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+        rocq theories/ZFC_model/MaterialLogic.{glob,vo}
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialBoundedSelection.v", line 204, characters 8-18:
+Error:
+In environment
+n : nat
+p : Bounded.Formula (S n)
+Y, Q, c, y : Fin n
+Unable to unify
+ "MaterialSetTheory.rename ?f ?p = MaterialSetTheory.rename ?g ?p"
+with
+ "rename (weak (weak fsucc))
+    (iffF (member v0 v1)
+       (conj (member v0 (fsucc (fsucc Y)))
+          (MaterialSetTheory.rename (weak fsucc)
+             (MaterialSetTheory.embed_bounded p)))) =
+  iffF (member v0 v1)
+    (conj (member v0 (fsucc (fsucc (fsucc Y))))
+       (MaterialSetTheory.rename
+          (fun i : Fin (S n) => weak fsucc (weak fsucc i))
+          (MaterialSetTheory.embed_bounded p)))".
+
+File "theories/ZFC_model/dune", lines 1-123, characters 0-2525:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+121 |   MaterialLogic
+122 |   MaterialBoundedSelection)
+123 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialBoundedSelection.{glob,vo} (exit 1)

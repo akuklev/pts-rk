@@ -1,0 +1,16 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedDenotationLeaves.v", line 99, characters 8-16:
+Error: Syntax error: [identref] expected after 'Section' (in [gallina_ext]).
+
+File "theories/ZFC_model/dune", lines 1-104, characters 0-2099:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+102 |   BoundedSyntax
+103 |   BoundedDenotationLeaves)
+104 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedDenotationLeaves.{glob,vo} (exit 1)

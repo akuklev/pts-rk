@@ -1,0 +1,33 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedSyntax.v", line 27, characters 0-116:
+Error:
+The following term contains unresolved implicit arguments:
+  (fun t tag arg : ?A =>
+   fin_match t
+     (fin_match tag
+        (fin_match arg
+           (fun i : Fin 0 =>
+            match
+              i in Fin n return match n with
+                                | 0 => ?A
+                                | S _ => IDProp
+                                end
+            with
+            | v0 _ | _ => idProp
+            end))))
+More precisely: 
+- ?A: Cannot infer the implicit parameter A of fin_match whose type is
+  "Type".
+
+File "theories/ZFC_model/dune", lines 1-103, characters 0-2073:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+101 |   BoundedSemanticOperations
+102 |   BoundedSyntax)
+103 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedSyntax.{glob,vo} (exit 1)

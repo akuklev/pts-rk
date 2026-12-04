@@ -1,0 +1,34 @@
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Chars 140 - 178 [From~Stdlib~Require~Import~Lis...] 0.036 secs (0.029u,0.006s)
+Chars 179 - 219 [From~Equations~Require~Import~...] 0.02 secs (0.015u,0.004s)
+Chars 220 - 253 [From~PTSrk~Require~Import~Syntax.] 0.001 secs (0.u,0.s)
+Chars 254 - 488 [From~PTSrkModel~Require~Import...] 9.478 secs (9.074u,0.373s)
+File "./theories/ZFC_model/MaterialContextScoping.v", line 10, characters 0-30:
+Warning: Trying to mask the absolute name "MaterialContextScoping"!
+[masking-absolute-name,deprecated-since-8.8,deprecated,default]
+Chars 490 - 520 [Module~MaterialContextScoping.] 0. secs (0.u,0.s)
+Chars 521 - 578 [Import~MaterialSemanticValidit...] 0.65 secs (0.627u,0.021s)
+Chars 579 - 644 [Import~MaterialValidityConstru...] 0. secs (0.u,0.s)
+Chars 645 - 702 [Import~MaterialValuationScopin...] 0. secs (0.u,0.s)
+Chars 703 - 774 [Import~M~MaterialLogic.Materia...] 0.001 secs (0.001u,0.s)
+Chars 775 - 806 [#[local]~Abbreviation~v0~:=~fz...] 0. secs (0.u,0.s)
+Chars 807 - 843 [#[local]~Abbreviation~v1~:=~(f...] 0. secs (0.u,0.s)
+Chars 844 - 880 [#[local]~Abbreviation~v2~:=~(f...] 0. secs (0.u,0.s)
+Chars 881 - 917 [#[local]~Abbreviation~v3~:=~(f...] 0. secs (0.u,0.s)
+Chars 918 - 954 [#[local]~Abbreviation~v4~:=~(f...] 0. secs (0.u,0.s)
+Chars 955 - 991 [#[local]~Abbreviation~v5~:=~(f...] 0. secs (0.u,0.s)
+Chars 992 - 1028 [#[local]~Abbreviation~v6~:=~(f...] 0. secs (0.u,0.s)
+Chars 1029 - 1065 [#[local]~Abbreviation~v7~:=~(f...] 0. secs (0.u,0.s)
+Chars 1136 - 1256 [Definition~certificateF~{n}~(f...] 0. secs (0.u,0.s)
+Chars 1257 - 1380 [Lemma~certificate_parameters~{...] 0. secs (0.u,0.s)
+Chars 1381 - 1387 [Proof.] 0. secs (0.u,0.s)
+Chars 1390 - 1434 [intro~E;~unfold~certificateF;~...] 0. secs (0.u,0.s)
+Chars 1437 - 1496 [unfold~BW.least_setF,~BW.least...] 0.001 secs (0.001u,0.s)
+Chars 1499 - 1779 [assert~~(ER~:~~~forall~x~H~Q,~...] 0. secs (0.u,0.s)
+Chars 1782 - 1783 [{] 0. secs (0.u,0.s)
+Chars 1784 - 1949 [intros;~apply~bounded_rename_e...] 0.053 secs (0.052u,0.s)
+File "./theories/ZFC_model/MaterialContextScoping.v", line 39, characters 23-32:
+Error: Found no subterm matching "f ?M2569" in the current goal.
+

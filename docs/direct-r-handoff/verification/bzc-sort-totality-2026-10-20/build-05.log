@@ -1,0 +1,19 @@
+File "theories/BZC_model/dune", lines 1-55, characters 0-1238:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkBZCModel)
+ 3 |  (package pts-rk)
+....
+53 |   MaterialSortGraph
+54 |   ChoiceAudit)
+55 |  (theories Stdlib Equations ZFC PTSrk PTSrkModel))
+Warning:
+/private/tmp/pts-rk-bzc-leaves-choice.27UiOL/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/private/tmp/pts-rk-bzc-leaves-choice.27UiOL/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/BZC_model/MaterialSortGraph.v", line 97, characters 55-61:
+Error: No applicable tactic.
+

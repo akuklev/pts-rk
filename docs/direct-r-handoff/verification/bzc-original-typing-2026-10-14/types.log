@@ -1,0 +1,385 @@
+Warning: /private/tmp/pts-rk-typing-fresh.DM7TJl/default/theories/ZFC_model
+was previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+TR.lt_formula_correct
+     : forall (r : Syntax.Fin ?q -> Sets.Ens) (P a b : Syntax.Fin ?q)
+         (i j : nat),
+       Sets.EQ (r P) (Axioms.Power CountableCodes.omega_codes) ->
+       Sets.EQ (r a) (CodeUniverses.CodeUniverses.numeral i) ->
+       Sets.EQ (r b) (CodeUniverses.CodeUniverses.numeral j) ->
+       BoundedFormulas.Bounded.holds (TR.ltF P a b) r <-> i < j
+where
+?q : [ |- nat]
+TR.le_formula_correct
+     : forall (r : Syntax.Fin ?q -> Sets.Ens) (P a b : Syntax.Fin ?q)
+         (i j : nat),
+       Sets.EQ (r P) (Axioms.Power CountableCodes.omega_codes) ->
+       Sets.EQ (r a) (CodeUniverses.CodeUniverses.numeral i) ->
+       Sets.EQ (r b) (CodeUniverses.CodeUniverses.numeral j) ->
+       BoundedFormulas.Bounded.holds (TR.leF P a b) r <-> i <= j
+where
+?q : [ |- nat]
+TR.rank_formula_correct
+     : forall (r : Syntax.Fin ?q -> Sets.Ens) (O P a b c : Syntax.Fin ?q)
+         (i j k : nat),
+       Sets.EQ (r O) CountableCodes.omega_codes ->
+       Sets.EQ (r P) (Axioms.Power CountableCodes.omega_codes) ->
+       Sets.EQ (r a) (CodeUniverses.CodeUniverses.numeral i) ->
+       Sets.EQ (r b) (CodeUniverses.CodeUniverses.numeral j) ->
+       Sets.EQ (r c) (CodeUniverses.CodeUniverses.numeral k) ->
+       BoundedFormulas.Bounded.holds (TR.rankF O P a b c) r <->
+       k = PeanoNat.Nat.max (S i) j
+where
+?q : [ |- nat]
+TR.node_formula_correct
+     : forall (r : Syntax.Fin ?q -> Sets.Ens) (j k n G t T : Syntax.Fin ?q),
+       BoundedFormulas.Bounded.holds (TR.nodeF j k n G t T) r <->
+       Sets.EQ (r j) (TR.node (r k) (r n) (r G) (r t) (r T))
+where
+?q : [ |- nat]
+TR.recursive_node_correct
+     : forall (r : Syntax.Fin ?q -> Sets.Ens) (H k n G t T : Syntax.Fin ?q)
+         (R : Sets.Ens),
+       TR.BC.rule_holds (TR.recursive_node H k n G t T) r R <->
+       Sets.IN (TR.node (r k) (r n) (r G) (r t) (r T)) (r H) /\
+       Sets.IN (TR.node (r k) (r n) (r G) (r t) (r T)) R
+where
+?q : [ |- nat]
+TR.scoped_instance
+     : forall (p : BoundedFormulas.Bounded.Formula 7)
+         (r : Syntax.Fin ?q -> Sets.Ens) (H O0 PO PH Z n t : Syntax.Fin ?q),
+       BoundedFormulas.Bounded.holds (TR.scopedF p H O0 PO PH Z n t) r <->
+       BoundedFormulas.Bounded.holds p
+         (Syntax.fin_match (r t)
+            (Syntax.fin_match (r n)
+               (Syntax.fin_match (r H)
+                  (Syntax.fin_match (r O0)
+                     (Syntax.fin_match (r PO)
+                        (Syntax.fin_match (r PH)
+                           (Syntax.fin_match (r Z)
+                              (fun z : Syntax.Fin 0 =>
+                               match
+                                 z in Syntax.Fin n0
+                                 return
+                                   match n0 with
+                                   | 0 => Sets.Ens
+                                   | S _ => IDProp
+                                   end
+                               with
+                               | @Syntax.fzero _ | _ => idProp
+                               end))))))))
+where
+?q : [ |- nat]
+TR.rank_codes_correct
+     : forall (a b c : Sets.Ens) (i j k : nat),
+       Sets.EQ a (CodeUniverses.CodeUniverses.numeral i) ->
+       Sets.EQ b (CodeUniverses.CodeUniverses.numeral j) ->
+       Sets.EQ c (CodeUniverses.CodeUniverses.numeral k) ->
+       TR.rank_codes a b c <-> k = PeanoNat.Nat.max (S i) j
+TR.body_cases_correct
+     : forall (H k : Sets.Ens) (n : nat) (G t T R : Sets.Ens),
+       TR.BC.rule_holds TR.body_cases
+         (TR.cases_env H k (CodeUniverses.CodeUniverses.numeral n) G t T) R <->
+       (exists l : Sets.Ens,
+          Sets.IN l CountableCodes.omega_codes /\
+          Sets.EQ t
+            (Cartesian.Couple (CodeUniverses.CodeUniverses.numeral 0) l) /\
+          Sets.EQ T
+            (Cartesian.Couple (CodeUniverses.CodeUniverses.numeral 0)
+               Axioms.Vide)) \/
+       (exists i : Sets.Ens,
+          Sets.IN i CountableCodes.omega_codes /\
+          Sets.EQ t
+            (Cartesian.Couple (CodeUniverses.CodeUniverses.numeral 2) i) /\
+          Sets.IN i (CodeUniverses.CodeUniverses.finite_carrier n) /\
+          BoundedFormulas.Bounded.holds TR.CL.context_lookup_formula
+            (TR.CL.formula_env H i G T)) \/
+       TR.product_step H R k (CodeUniverses.CodeUniverses.numeral n) G t T \/
+       TR.lambda_step H R k (CodeUniverses.CodeUniverses.numeral n) G t T \/
+       TR.application_step H R k (CodeUniverses.CodeUniverses.numeral n) G t
+         T \/
+       TR.conversion_step H R k (CodeUniverses.CodeUniverses.numeral n) G t T
+BT.typing_cases_correct
+     : forall H k n G t T R : Sets.Ens,
+       BT.TR.BC.rule_holds BT.typing_cases (BT.TR.cases_env H k n G t T) R <->
+       (BoundedFormulas.Bounded.holds BT.TR.SC.context_formula
+          (BT.TR.SC.formula_env H n G) /\
+        BoundedFormulas.Bounded.holds BT.TR.SC.term_formula
+          (BT.TR.SC.formula_env H n t) /\
+        BoundedFormulas.Bounded.holds BT.TR.SC.term_formula
+          (BT.TR.SC.formula_env H n T)) /\
+       (exists p : Sets.Ens,
+          Sets.IN p CountableCodes.omega_codes /\
+          Sets.EQ k (Axioms.Sing p) /\
+          BT.TR.BC.rule_holds BT.TR.body_cases (BT.TR.cases_env H p n G t T)
+            R)
+BT.typing_step_correct
+     : forall H R k n G t T : Sets.Ens,
+       BT.TR.BC.step BT.typing_rule (BT.TR.params H) R (BT.TR.node k n G t T) <->
+       Sets.IN k CountableCodes.omega_codes /\
+       Sets.IN n CountableCodes.omega_codes /\
+       Sets.IN G H /\
+       Sets.IN t H /\
+       Sets.IN T H /\
+       BT.TR.BC.rule_holds BT.typing_cases (BT.TR.cases_env H k n G t T) R
+BT.typing_relation_unfold
+     : forall H k n G t T : Sets.Ens,
+       Sets.IN (BT.TR.node k n G t T) (BT.typing_relation H) <->
+       Sets.IN (BT.TR.node k n G t T) H /\
+       Sets.IN k CountableCodes.omega_codes /\
+       Sets.IN n CountableCodes.omega_codes /\
+       Sets.IN G H /\
+       Sets.IN t H /\
+       Sets.IN T H /\
+       (BoundedFormulas.Bounded.holds BT.TR.SC.context_formula
+          (BT.TR.SC.formula_env H n G) /\
+        BoundedFormulas.Bounded.holds BT.TR.SC.term_formula
+          (BT.TR.SC.formula_env H n t) /\
+        BoundedFormulas.Bounded.holds BT.TR.SC.term_formula
+          (BT.TR.SC.formula_env H n T)) /\
+       (exists p : Sets.Ens,
+          Sets.IN p CountableCodes.omega_codes /\
+          Sets.EQ k (Axioms.Sing p) /\
+          BT.TR.BC.rule_holds BT.TR.body_cases (BT.TR.cases_env H p n G t T)
+            (BT.typing_relation H))
+BT.body_cases_sound
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (R : Sets.Ens) (k : nat),
+       BT.recursive_sound R k ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Sets.Ens),
+       BT.TR.BC.rule_holds BT.TR.body_cases
+         (BT.TR.cases_env H (CodeUniverses.CodeUniverses.numeral k)
+            (CodeUniverses.CodeUniverses.numeral n) 
+            (BT.TR.DC.context_code G) t T)
+         R ->
+       exists x A : Syntax.Term nat n,
+         Sets.EQ t (BT.TR.DC.term_code x) /\
+         Sets.EQ T (BT.TR.DC.term_code A) /\ Typing.typ G x A
+BT.typing_relation_reconstruct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall k : nat, BT.recursive_sound (BT.typing_relation H) k
+BT.typing_relation_sound
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (k n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       Sets.IN
+         (BT.TR.node (CodeUniverses.CodeUniverses.numeral k)
+            (CodeUniverses.CodeUniverses.numeral n) 
+            (BT.TR.DC.context_code G) (BT.TR.DC.term_code t)
+            (BT.TR.DC.term_code T))
+         (BT.typing_relation H) ->
+       Typing.typ G t T
+BT.typing_relation_complete
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       Typing.typ G t T ->
+       exists h : nat,
+         forall k : nat,
+         h <= k ->
+         Sets.IN
+           (BT.TR.node (CodeUniverses.CodeUniverses.numeral k)
+              (CodeUniverses.CodeUniverses.numeral n)
+              (BT.TR.DC.context_code G) (BT.TR.DC.term_code t)
+              (BT.TR.DC.term_code T))
+           (BT.typing_relation H)
+BT.typing_formula_graph
+     : forall H n G t T : Sets.Ens,
+       BoundedFormulas.Bounded.holds BT.typing_formula
+         (BT.formula_env H n G t T) <->
+       (exists k : nat,
+          Sets.IN
+            (BT.TR.node (CodeUniverses.CodeUniverses.numeral k) n G t T)
+            (BT.typing_relation H))
+BT.original_typing_formula_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       BoundedFormulas.Bounded.holds BT.typing_formula
+         (BT.formula_env H (CodeUniverses.CodeUniverses.numeral n)
+            (BT.TR.DC.context_code G) (BT.TR.DC.term_code t)
+            (BT.TR.DC.term_code T)) <->
+       Typing.typ G t T
+BT.original_typing_formula_reconstruct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (G t T : Sets.Ens),
+       BoundedFormulas.Bounded.holds BT.typing_formula
+         (BT.formula_env H (CodeUniverses.CodeUniverses.numeral n) G t T) <->
+       (exists (D : Context.Ctx nat n) (x A : Syntax.Term nat n),
+          Sets.EQ G (BT.TR.DC.context_code D) /\
+          Sets.EQ t (BT.TR.DC.term_code x) /\
+          Sets.EQ T (BT.TR.DC.term_code A) /\ Typing.typ D x A)
+BT.typing_candidate_exists_in_BZC
+     : MaterialSetTheory.MaterialSetTheory.derives
+         MaterialZermelo.MaterialZermelo.BZC 7 nil
+         (MaterialSetTheory.MaterialSetTheory.bounded_separation Syntax.fzero
+            (BT.TR.BC.least_formula BT.typing_rule))
+WF.wf_cases_correct
+     : forall H n G R : Sets.Ens,
+       WF.TR.BC.rule_holds WF.wf_cases (WF.TR.SC.formula_env H n G) R <->
+       WF.wf_step H R n G
+WF.wf_step_correct
+     : forall H R n G : Sets.Ens,
+       WF.TR.BC.step WF.wf_rule (WF.TR.params H) R (Cartesian.Couple n G) <->
+       Sets.IN n CountableCodes.omega_codes /\
+       Sets.IN G H /\
+       WF.TR.BC.rule_holds WF.wf_cases (WF.TR.SC.formula_env H n G) R
+WF.wf_relation_reconstruct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (G : Sets.Ens),
+       Sets.IN (Cartesian.Couple (CodeUniverses.CodeUniverses.numeral n) G)
+         (WF.wf_relation H) ->
+       exists D : Context.Ctx nat n,
+         Sets.EQ G (WF.TR.DC.context_code D) /\ inhabited (Preservation.wf D)
+WF.wf_relation_complete
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (G : Context.Ctx nat n),
+       Preservation.wf G ->
+       Sets.IN
+         (Cartesian.Couple (CodeUniverses.CodeUniverses.numeral n)
+            (WF.TR.DC.context_code G))
+         (WF.wf_relation H)
+WF.wf_formula_graph
+     : forall H n G : Sets.Ens,
+       BoundedFormulas.Bounded.holds WF.wf_formula
+         (WF.TR.SC.formula_env H n G) <->
+       Sets.IN (Cartesian.Couple n G) (WF.wf_relation H)
+WF.original_wf_formula_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (G : Context.Ctx nat n),
+       BoundedFormulas.Bounded.holds WF.wf_formula
+         (WF.TR.SC.formula_env H (CodeUniverses.CodeUniverses.numeral n)
+            (WF.TR.DC.context_code G)) <->
+       inhabited (Preservation.wf G)
+WF.original_wf_formula_reconstruct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (G : Sets.Ens),
+       BoundedFormulas.Bounded.holds WF.wf_formula
+         (WF.TR.SC.formula_env H (CodeUniverses.CodeUniverses.numeral n) G) <->
+       (exists D : Context.Ctx nat n,
+          Sets.EQ G (WF.TR.DC.context_code D) /\
+          inhabited (Preservation.wf D))
+WF.wf_candidate_exists_in_BZC
+     : MaterialSetTheory.MaterialSetTheory.derives
+         MaterialZermelo.MaterialZermelo.BZC 7 nil
+         (MaterialSetTheory.MaterialSetTheory.bounded_separation Syntax.fzero
+            (WF.TR.BC.least_formula WF.wf_rule))
+DR.family_values_formula_correct
+     : forall (r : Syntax.Fin ?q -> Sets.Ens) (H A b U : Syntax.Fin ?q),
+       Sets.IN (r b) (GlobalCodeChoice.global_graph_bound (r H)) ->
+       BoundedFormulas.Bounded.holds (DR.family_valuesF H A b U) r <->
+       (forall x : Sets.Ens,
+        Sets.IN x (r A) -> Sets.IN (SetApplication.apply_set (r b) x) (r U))
+where
+?q : [ |- nat]
+DR.rank_guard_formula_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (q : nat) (r : Syntax.Fin q -> Sets.Ens)
+         (h D U PO a b A m n : Syntax.Fin q) (i j : nat),
+       r h = H ->
+       r D = BoundedDecoder.bounded_decoder H ->
+       r U = BoundedUniverses.bounded_universe_graph ->
+       r PO = Axioms.Power CountableCodes.omega_codes ->
+       Sets.EQ (r m) (CodeUniverses.CodeUniverses.numeral i) ->
+       Sets.EQ (r n) (CodeUniverses.CodeUniverses.numeral j) ->
+       Sets.IN (r b) (GlobalCodeChoice.global_graph_bound H) ->
+       BoundedFormulas.Bounded.holds (DR.rank_guardF h D U PO a b A m n) r <->
+       Sets.IN (r a) (CodeUniverses.CodeUniverses.U i) /\
+       Sets.EQ (r A) (CardinalHierarchy.decode (r a)) /\
+       (forall x : Sets.Ens,
+        Sets.IN x (CardinalHierarchy.decode (r a)) ->
+        Sets.IN (SetApplication.apply_set (r b) x)
+          (CodeUniverses.CodeUniverses.U j))
+DR.uniform_family_formula_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall a b A : Sets.Ens,
+       BoundedFormulas.Bounded.holds DR.uniform_family_formula
+         (DR.uniform_env H a b A) <->
+       Sets.IN b (GlobalCodeChoice.global_graph_bound H) /\
+       (exists i j : nat,
+          Sets.IN a (CodeUniverses.CodeUniverses.U i) /\
+          Sets.EQ A (CardinalHierarchy.decode a) /\
+          (forall x : Sets.Ens,
+           Sets.IN x (CardinalHierarchy.decode a) ->
+           Sets.IN (SetApplication.apply_set b x)
+             (CodeUniverses.CodeUniverses.U j)))
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       Preservation.wf G ->
+       Typing.typ G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       InterpretedContexts.valid_valuation H s G rho ->
+       InterpretedContexts.realizes H s G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

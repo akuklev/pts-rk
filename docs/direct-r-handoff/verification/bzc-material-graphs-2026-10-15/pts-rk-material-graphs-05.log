@@ -1,0 +1,63 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialGraphs.v", line 141, characters 32-55:
+Error:
+In environment
+k, n : nat
+p : Bounded.Formula (S (S k))
+f : Fin k -> Fin n
+X, Y : Fin n
+Unable to unify
+ "derives Z.BZC ?n nil
+    (impl (cartesianF ?C ?X ?Y)
+       (impl (separated_graphF ?p ?f ?g ?C ?X ?Y) (graphF ?p ?f ?g ?X ?Y)))"
+with
+ "MaterialSetTheory.derives Z.BZC (S (S n)) nil
+    (impl ?p
+       (impl
+          (separated_graphF p (fun i : Fin k => fsucc (fsucc (f i))) v0 v1
+             (fsucc (fsucc X)) (fsucc (fsucc Y)))
+          (rename (fin_match v0 (fun i : Fin (S (S n)) => i))
+             ((fix rename
+                 (n m : nat) (f : Fin n -> Fin m) (p : Formula n) {struct p} :
+                   Formula m :=
+                 match
+                   p in Formula k return (Fin k -> Fin m) -> Formula m
+                 with
+                 | @equal n0 x y =>
+                     fun f0 : Fin n0 -> Fin m => equal (f0 x) (f0 y)
+                 | @member n0 x y =>
+                     fun f0 : Fin n0 -> Fin m => member (f0 x) (f0 y)
+                 | @falsum n0 => fun _ : Fin n0 -> Fin m => falsum
+                 | @conj n0 p0 q =>
+                     fun f0 : Fin n0 -> Fin m =>
+                     conj (rename n0 m f0 p0) (rename n0 m f0 q)
+                 | @disj n0 p0 q =>
+                     fun f0 : Fin n0 -> Fin m =>
+                     disj (rename n0 m f0 p0) (rename n0 m f0 q)
+                 | @impl n0 p0 q =>
+                     fun f0 : Fin n0 -> Fin m =>
+                     impl (rename n0 m f0 p0) (rename n0 m f0 q)
+                 | @all n0 p0 =>
+                     fun f0 : Fin n0 -> Fin m =>
+                     all (rename (S n0) (S m) (weak f0) p0)
+                 | @ex n0 p0 =>
+                     fun f0 : Fin n0 -> Fin m =>
+                     ex (rename (S n0) (S m) (weak f0) p0)
+                 end f)
+                (S (S n)) (S (S (S n))) (weak fsucc)
+                (graphF p (fun i : Fin k => weak fsucc (fsucc (f i)))
+                   (weak fsucc v0) (weak fsucc (fsucc X))
+                   (weak fsucc (fsucc Y)))))))".
+
+File "theories/ZFC_model/dune", lines 1-126, characters 0-2578:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+124 |   MaterialCartesian
+125 |   MaterialGraphs)
+126 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialGraphs.{glob,vo} (exit 1)

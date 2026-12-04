@@ -1,0 +1,1388 @@
+File "theories/BZC_model/dune", lines 1-54, characters 0-1218:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkBZCModel)
+ 3 |  (package pts-rk)
+....
+52 |   MaterialSortDenotation
+53 |   ChoiceAudit)
+54 |  (theories Stdlib Equations ZFC PTSrk PTSrkModel))
+Closed under the global context
+Closed under the global context
+Warning:
+/private/tmp/pts-rk-bzc-leaves-choice.27UiOL/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/private/tmp/pts-rk-bzc-leaves-choice.27UiOL/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/BZC_model/MaterialSortDenotation.v", line 182, characters 33-165:
+Error:
+In environment
+n : nat
+p : Fin 14 -> Fin n
+t, v, w : Fin n
+HS :
+  derives Z.BZC (S (S (S n)))
+    (conj
+       (member v0
+          (fsucc
+             (weak
+                (weak
+                   (fin_match t
+                      (fin_match v
+                         (fin_match (p DR.DG.zslot)
+                            (fin_match (p DR.DG.tripleslot)
+                               (fin_match (p DR.DG.oslot)
+                                  (fun i : Fin 0 =>
+                                   match
+                                     i in Fin n0
+                                     return
+                                       match n0 with
+                                       | 0 => Fin n
+                                       | S _ => IDProp
+                                       end
+                                   with
+                                   | v0 _ | _ => idProp
+                                   end)))))))
+                (fsucc (fsucc (fsucc v3))))))
+       (conj
+          ((fix embed_bounded (n : nat) (p : Bounded.Formula n) {struct p} :
+                Formula n :=
+              match p in Bounded.Formula n0 return Formula n0 with
+              | @Bounded.equal n0 x y => equal x y
+              | @Bounded.member n0 x y => member x y
+              | @Bounded.falsum n0 => falsum
+              | @Bounded.conj n0 p0 q =>
+                  conj (embed_bounded n0 p0) (embed_bounded n0 q)
+              | @Bounded.disj n0 p0 q =>
+                  disj (embed_bounded n0 p0) (embed_bounded n0 q)
+              | @Bounded.impl n0 p0 q =>
+                  impl (embed_bounded n0 p0) (embed_bounded n0 q)
+              | @Bounded.all n0 b p0 =>
+                  all (impl (member v0 (fsucc b)) (embed_bounded (S n0) p0))
+              | @Bounded.ex n0 b p0 =>
+                  ex (conj (member v0 (fsucc b)) (embed_bounded (S n0) p0))
+              end)
+             (S (S (S n)))
+             ((fix rename_formula
+                 (n m : nat) (f : Fin n -> Fin m) 
+                 (p : Bounded.Formula n) {struct p} : 
+               Bounded.Formula m :=
+                 match
+                   p in Bounded.Formula k
+                   return (Fin k -> Fin m) -> Bounded.Formula m
+                 with
+                 | @Bounded.equal n0 x y =>
+                     fun f0 : Fin n0 -> Fin m => Bounded.equal (f0 x) (f0 y)
+                 | @Bounded.member n0 x y =>
+                     fun f0 : Fin n0 -> Fin m => Bounded.member (f0 x) (f0 y)
+                 | @Bounded.falsum n0 =>
+                     fun _ : Fin n0 -> Fin m => Bounded.falsum
+                 | @Bounded.conj n0 p0 q =>
+                     fun f0 : Fin n0 -> Fin m =>
+                     Bounded.conj (rename_formula n0 m f0 p0)
+                       (rename_formula n0 m f0 q)
+                 | @Bounded.disj n0 p0 q =>
+                     fun f0 : Fin n0 -> Fin m =>
+                     Bounded.disj (rename_formula n0 m f0 p0)
+                       (rename_formula n0 m f0 q)
+                 | @Bounded.impl n0 p0 q =>
+                     fun f0 : Fin n0 -> Fin m =>
+                     Bounded.impl (rename_formula n0 m f0 p0)
+                       (rename_formula n0 m f0 q)
+                 | @Bounded.all n0 b p0 =>
+                     fun f0 : Fin n0 -> Fin m =>
+                     Bounded.all (f0 b)
+                       (rename_formula (S n0) (S m) (weak f0) p0)
+                 | @Bounded.ex n0 b p0 =>
+                     fun f0 : Fin n0 -> Fin m =>
+                     Bounded.ex (f0 b)
+                       (rename_formula (S n0) (S m) (weak f0) p0)
+                 end f)
+                8 (S (S (S n)))
+                (weak
+                   (weak
+                      (weak
+                         (fin_match t
+                            (fin_match v
+                               (fin_match (p DR.DG.zslot)
+                                  (fin_match (p DR.DG.tripleslot)
+                                     (fin_match (p DR.DG.oslot)
+                                        (fun i : Fin 0 =>
+                                         match
+                                           i in Fin n0
+                                           return
+                                             match n0 with
+                                             | 0 => Fin n
+                                             | S _ => IDProp
+                                             end
+                                         with
+                                         | v0 _ | _ => idProp
+                                         end)))))))))
+                (Bounded.coupleF v3 (fsucc (fsucc v3)) v2)))
+          (conj
+             ((fix embed_bounded
+                 (n : nat) (p : Bounded.Formula n) {struct p} : 
+               Formula n :=
+                 match p in Bounded.Formula n0 return Formula n0 with
+                 | @Bounded.equal n0 x y => equal x y
+                 | @Bounded.member n0 x y => member x y
+                 | @Bounded.falsum n0 => falsum
+                 | @Bounded.conj n0 p0 q =>
+                     conj (embed_bounded n0 p0) (embed_bounded n0 q)
+                 | @Bounded.disj n0 p0 q =>
+                     disj (embed_bounded n0 p0) (embed_bounded n0 q)
+                 | @Bounded.impl n0 p0 q =>
+                     impl (embed_bounded n0 p0) (embed_bounded n0 q)
+                 | @Bounded.all n0 b p0 =>
+                     all
+                       (impl (member v0 (fsucc b)) (embed_bounded (S n0) p0))
+                 | @Bounded.ex n0 b p0 =>
+                     ex
+                       (conj (member v0 (fsucc b)) (embed_bounded (S n0) p0))
+                 end)
+                (S (S (S n)))
+                ((fix rename_formula
+                    (n m : nat) (f : Fin n -> Fin m) 
+                    (p : Bounded.Formula n) {struct p} : 
+                  Bounded.Formula m :=
+                    match
+                      p in Bounded.Formula k
+                      return (Fin k -> Fin m) -> Bounded.Formula m
+                    with
+                    | @Bounded.equal n0 x y =>
+                        fun f0 : Fin n0 -> Fin m =>
+                        Bounded.equal (f0 x) (f0 y)
+                    | @Bounded.member n0 x y =>
+                        fun f0 : Fin n0 -> Fin m =>
+                        Bounded.member (f0 x) (f0 y)
+                    | @Bounded.falsum n0 =>
+                        fun _ : Fin n0 -> Fin m => Bounded.falsum
+                    | @Bounded.conj n0 p0 q =>
+                        fun f0 : Fin n0 -> Fin m =>
+                        Bounded.conj (rename_formula n0 m f0 p0)
+                          (rename_formula n0 m f0 q)
+                    | @Bounded.disj n0 p0 q =>
+                        fun f0 : Fin n0 -> Fin m =>
+                        Bounded.disj (rename_formula n0 m f0 p0)
+                          (rename_formula n0 m f0 q)
+                    | @Bounded.impl n0 p0 q =>
+                        fun f0 : Fin n0 -> Fin m =>
+                        Bounded.impl (rename_formula n0 m f0 p0)
+                          (rename_formula n0 m f0 q)
+                    | @Bounded.all n0 b p0 =>
+                        fun f0 : Fin n0 -> Fin m =>
+                        Bounded.all (f0 b)
+                          (rename_formula (S n0) (S m) (weak f0) p0)
+                    | @Bounded.ex n0 b p0 =>
+                        fun f0 : Fin n0 -> Fin m =>
+                        Bounded.ex (f0 b)
+                          (rename_formula (S n0) (S m) (weak f0) p0)
+                    end f)
+                   8 (S (S (S n)))
+                   (weak
+                      (weak
+                         (weak
+                            (fin_match t
+                               (fin_match v
+                                  (fin_match (p DR.DG.zslot)
+                                     (fin_match (p DR.DG.tripleslot)
+                                        (fin_match 
+                                           (p DR.DG.oslot)
+                                           (fun i : Fin 0 =>
+                                            match
+                                              i in Fin n0
+                                              return
+                                                match n0 with
+                                                | 0 => Fin n
+                                                | S _ => IDProp
+                                                end
+                                            with
+                                            | v0 _ | _ => idProp
+                                            end)))))))))
+                   (Bounded.applicationF (fsucc (fsucc (fsucc v3))) v2 v1)))
+             (conj
+                ((fix embed_bounded
+                    (n : nat) (p : Bounded.Formula n) {struct p} :
+                      Formula n :=
+                    match p in Bounded.Formula n0 return Formula n0 with
+                    | @Bounded.equal n0 x y => equal x y
+                    | @Bounded.member n0 x y => member x y
+                    | @Bounded.falsum n0 => falsum
+                    | @Bounded.conj n0 p0 q =>
+                        conj (embed_bounded n0 p0) (embed_bounded n0 q)
+                    | @Bounded.disj n0 p0 q =>
+                        disj (embed_bounded n0 p0) (embed_bounded n0 q)
+                    | @Bounded.impl n0 p0 q =>
+                        impl (embed_bounded n0 p0) (embed_bounded n0 q)
+                    | @Bounded.all n0 b p0 =>
+                        all
+                          (impl (member v0 (fsucc b))
+                             (embed_bounded (S n0) p0))
+                    | @Bounded.ex n0 b p0 =>
+                        ex
+                          (conj (member v0 (fsucc b))
+                             (embed_bounded (S n0) p0))
+                    end)
+                   (S (S (S n)))
+                   ((fix rename_formula
+                       (n m : nat) (f : Fin n -> Fin m)
+                       (p : Bounded.Formula n) {struct p} :
+                         Bounded.Formula m :=
+                       match
+                         p in Bounded.Formula k
+                         return (Fin k -> Fin m) -> Bounded.Formula m
+                       with
+                       | @Bounded.equal n0 x y =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.equal (f0 x) (f0 y)
+                       | @Bounded.member n0 x y =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.member (f0 x) (f0 y)
+                       | @Bounded.falsum n0 =>
+                           fun _ : Fin n0 -> Fin m => Bounded.falsum
+                       | @Bounded.conj n0 p0 q =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.conj (rename_formula n0 m f0 p0)
+                             (rename_formula n0 m f0 q)
+                       | @Bounded.disj n0 p0 q =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.disj (rename_formula n0 m f0 p0)
+                             (rename_formula n0 m f0 q)
+                       | @Bounded.impl n0 p0 q =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.impl (rename_formula n0 m f0 p0)
+                             (rename_formula n0 m f0 q)
+                       | @Bounded.all n0 b p0 =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.all (f0 b)
+                             (rename_formula (S n0) (S m) (weak f0) p0)
+                       | @Bounded.ex n0 b p0 =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.ex (f0 b)
+                             (rename_formula (S n0) (S m) (weak f0) p0)
+                       end f)
+                      8 (S (S (S n)))
+                      (weak
+                         (weak
+                            (weak
+                               (fin_match t
+                                  (fin_match v
+                                     (fin_match (p DR.DG.zslot)
+                                        (fin_match 
+                                           (p DR.DG.tripleslot)
+                                           (fin_match 
+                                              (p DR.DG.oslot)
+                                              (fun i : Fin 0 =>
+                                               match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                               with
+                                               | v0 _ | _ => idProp
+                                               end)))))))))
+                      (Bounded.singletonF v0 v1)))
+                ((fix embed_bounded
+                    (n : nat) (p : Bounded.Formula n) {struct p} :
+                      Formula n :=
+                    match p in Bounded.Formula n0 return Formula n0 with
+                    | @Bounded.equal n0 x y => equal x y
+                    | @Bounded.member n0 x y => member x y
+                    | @Bounded.falsum n0 => falsum
+                    | @Bounded.conj n0 p0 q =>
+                        conj (embed_bounded n0 p0) (embed_bounded n0 q)
+                    | @Bounded.disj n0 p0 q =>
+                        disj (embed_bounded n0 p0) (embed_bounded n0 q)
+                    | @Bounded.impl n0 p0 q =>
+                        impl (embed_bounded n0 p0) (embed_bounded n0 q)
+                    | @Bounded.all n0 b p0 =>
+                        all
+                          (impl (member v0 (fsucc b))
+                             (embed_bounded (S n0) p0))
+                    | @Bounded.ex n0 b p0 =>
+                        ex
+                          (conj (member v0 (fsucc b))
+                             (embed_bounded (S n0) p0))
+                    end)
+                   (S (S (S n)))
+                   ((fix rename_formula
+                       (n m : nat) (f : Fin n -> Fin m)
+                       (p : Bounded.Formula n) {struct p} :
+                         Bounded.Formula m :=
+                       match
+                         p in Bounded.Formula k
+                         return (Fin k -> Fin m) -> Bounded.Formula m
+                       with
+                       | @Bounded.equal n0 x y =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.equal (f0 x) (f0 y)
+                       | @Bounded.member n0 x y =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.member (f0 x) (f0 y)
+                       | @Bounded.falsum n0 =>
+                           fun _ : Fin n0 -> Fin m => Bounded.falsum
+                       | @Bounded.conj n0 p0 q =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.conj (rename_formula n0 m f0 p0)
+                             (rename_formula n0 m f0 q)
+                       | @Bounded.disj n0 p0 q =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.disj (rename_formula n0 m f0 p0)
+                             (rename_formula n0 m f0 q)
+                       | @Bounded.impl n0 p0 q =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.impl (rename_formula n0 m f0 p0)
+                             (rename_formula n0 m f0 q)
+                       | @Bounded.all n0 b p0 =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.all (f0 b)
+                             (rename_formula (S n0) (S m) (weak f0) p0)
+                       | @Bounded.ex n0 b p0 =>
+                           fun f0 : Fin n0 -> Fin m =>
+                           Bounded.ex (f0 b)
+                             (rename_formula (S n0) (S m) (weak f0) p0)
+                       end f)
+                      8 (S (S (S n)))
+                      (weak
+                         (weak
+                            (weak
+                               (fin_match t
+                                  (fin_match v
+                                     (fin_match (p DR.DG.zslot)
+                                        (fin_match 
+                                           (p DR.DG.tripleslot)
+                                           (fin_match 
+                                              (p DR.DG.oslot)
+                                              (fun i : Fin 0 =>
+                                               match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                               with
+                                               | v0 _ | _ => idProp
+                                               end)))))))))
+                      (Bounded.singletonF (fsucc v3) v0))))))
+     :: rename fsucc
+          (conj
+             (member v0
+                (fsucc
+                   (weak
+                      (fin_match t
+                         (fin_match v
+                            (fin_match (p DR.DG.zslot)
+                               (fin_match (p DR.DG.tripleslot)
+                                  (fin_match (p DR.DG.oslot)
+                                     (fun i : Fin 0 =>
+                                      match
+                                        i in Fin n0
+                                        return
+                                          match n0 with
+                                          | 0 => Fin n
+                                          | S _ => IDProp
+                                          end
+                                      with
+                                      | v0 _ | _ => idProp
+                                      end))))))
+                      (fsucc (fsucc v3)))))
+             (ex
+                (conj
+                   (member v0
+                      (fsucc
+                         (weak
+                            (weak
+                               (fin_match t
+                                  (fin_match v
+                                     (fin_match (p DR.DG.zslot)
+                                        (fin_match 
+                                           (p DR.DG.tripleslot)
+                                           (fin_match 
+                                              (p DR.DG.oslot)
+                                              (fun i : Fin 0 =>
+                                               match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                               with
+                                               | v0 _ | _ => idProp
+                                               end)))))))
+                            (fsucc (fsucc (fsucc v3))))))
+                   (conj
+                      ((fix embed_bounded
+                          (n : nat) (p : Bounded.Formula n) {struct p} :
+                            Formula n :=
+                          match
+                            p in Bounded.Formula n0 return Formula n0
+                          with
+                          | @Bounded.equal n0 x y => equal x y
+                          | @Bounded.member n0 x y => member x y
+                          | @Bounded.falsum n0 => falsum
+                          | @Bounded.conj n0 p0 q =>
+                              conj (embed_bounded n0 p0) (embed_bounded n0 q)
+                          | @Bounded.disj n0 p0 q =>
+                              disj (embed_bounded n0 p0) (embed_bounded n0 q)
+                          | @Bounded.impl n0 p0 q =>
+                              impl (embed_bounded n0 p0) (embed_bounded n0 q)
+                          | @Bounded.all n0 b p0 =>
+                              all
+                                (impl (member v0 (fsucc b))
+                                   (embed_bounded (S n0) p0))
+                          | @Bounded.ex n0 b p0 =>
+                              ex
+                                (conj (member v0 (fsucc b))
+                                   (embed_bounded (S n0) p0))
+                          end)
+                         (S (S (S n)))
+                         ((fix rename_formula
+                             (n m : nat) (f : Fin n -> Fin m)
+                             (p : Bounded.Formula n) {struct p} :
+                               Bounded.Formula m :=
+                             match
+                               p in Bounded.Formula k
+                               return (Fin k -> Fin m) -> Bounded.Formula m
+                             with
+                             | @Bounded.equal n0 x y =>
+                                 fun f0 : Fin n0 -> Fin m =>
+                                 Bounded.equal (f0 x) (f0 y)
+                             | @Bounded.member n0 x y =>
+                                 fun f0 : Fin n0 -> Fin m =>
+                                 Bounded.member (f0 x) (f0 y)
+                             | @Bounded.falsum n0 =>
+                                 fun _ : Fin n0 -> Fin m => Bounded.falsum
+                             | @Bounded.conj n0 p0 q =>
+                                 fun f0 : Fin n0 -> Fin m =>
+                                 Bounded.conj (rename_formula n0 m f0 p0)
+                                   (rename_formula n0 m f0 q)
+                             | @Bounded.disj n0 p0 q =>
+                                 fun f0 : Fin n0 -> Fin m =>
+                                 Bounded.disj (rename_formula n0 m f0 p0)
+                                   (rename_formula n0 m f0 q)
+                             | @Bounded.impl n0 p0 q =>
+                                 fun f0 : Fin n0 -> Fin m =>
+                                 Bounded.impl (rename_formula n0 m f0 p0)
+                                   (rename_formula n0 m f0 q)
+                             | @Bounded.all n0 b p0 =>
+                                 fun f0 : Fin n0 -> Fin m =>
+                                 Bounded.all (f0 b)
+                                   (rename_formula (S n0) (S m) (weak f0) p0)
+                             | @Bounded.ex n0 b p0 =>
+                                 fun f0 : Fin n0 -> Fin m =>
+                                 Bounded.ex (f0 b)
+                                   (rename_formula (S n0) (S m) (weak f0) p0)
+                             end f)
+                            8 (S (S (S n)))
+                            (weak
+                               (weak
+                                  (weak
+                                     (fin_match t
+                                        (fin_match v
+                                           (fin_match 
+                                              (p DR.DG.zslot)
+                                              (fin_match 
+                                                 (p DR.DG.tripleslot)
+                                                 (fin_match 
+                                                 (p DR.DG.oslot)
+                                                 (fun i : Fin 0 =>
+                                                 match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                                 with
+                                                 | v0 _ | _ => idProp
+                                                 end)))))))))
+                            (Bounded.coupleF v3 (fsucc (fsucc v3)) v2)))
+                      (conj
+                         ((fix embed_bounded
+                             (n : nat) (p : Bounded.Formula n) {struct p} :
+                               Formula n :=
+                             match
+                               p in Bounded.Formula n0 return Formula n0
+                             with
+                             | @Bounded.equal n0 x y => equal x y
+                             | @Bounded.member n0 x y => member x y
+                             | @Bounded.falsum n0 => falsum
+                             | @Bounded.conj n0 p0 q =>
+                                 conj (embed_bounded n0 p0)
+                                   (embed_bounded n0 q)
+                             | @Bounded.disj n0 p0 q =>
+                                 disj (embed_bounded n0 p0)
+                                   (embed_bounded n0 q)
+                             | @Bounded.impl n0 p0 q =>
+                                 impl (embed_bounded n0 p0)
+                                   (embed_bounded n0 q)
+                             | @Bounded.all n0 b p0 =>
+                                 all
+                                   (impl (member v0 (fsucc b))
+                                      (embed_bounded (S n0) p0))
+                             | @Bounded.ex n0 b p0 =>
+                                 ex
+                                   (conj (member v0 (fsucc b))
+                                      (embed_bounded (S n0) p0))
+                             end)
+                            (S (S (S n)))
+                            ((fix rename_formula
+                                (n m : nat) (f : Fin n -> Fin m)
+                                (p : Bounded.Formula n) {struct p} :
+                                  Bounded.Formula m :=
+                                match
+                                  p in Bounded.Formula k
+                                  return
+                                    (Fin k -> Fin m) -> Bounded.Formula m
+                                with
+                                | @Bounded.equal n0 x y =>
+                                    fun f0 : Fin n0 -> Fin m =>
+                                    Bounded.equal (f0 x) (f0 y)
+                                | @Bounded.member n0 x y =>
+                                    fun f0 : Fin n0 -> Fin m =>
+                                    Bounded.member (f0 x) (f0 y)
+                                | @Bounded.falsum n0 =>
+                                    fun _ : Fin n0 -> Fin m => Bounded.falsum
+                                | @Bounded.conj n0 p0 q =>
+                                    fun f0 : Fin n0 -> Fin m =>
+                                    Bounded.conj (rename_formula n0 m f0 p0)
+                                      (rename_formula n0 m f0 q)
+                                | @Bounded.disj n0 p0 q =>
+                                    fun f0 : Fin n0 -> Fin m =>
+                                    Bounded.disj (rename_formula n0 m f0 p0)
+                                      (rename_formula n0 m f0 q)
+                                | @Bounded.impl n0 p0 q =>
+                                    fun f0 : Fin n0 -> Fin m =>
+                                    Bounded.impl (rename_formula n0 m f0 p0)
+                                      (rename_formula n0 m f0 q)
+                                | @Bounded.all n0 b p0 =>
+                                    fun f0 : Fin n0 -> Fin m =>
+                                    Bounded.all (f0 b)
+                                      (rename_formula 
+                                         (S n0) (S m) 
+                                         (weak f0) p0)
+                                | @Bounded.ex n0 b p0 =>
+                                    fun f0 : Fin n0 -> Fin m =>
+                                    Bounded.ex (f0 b)
+                                      (rename_formula 
+                                         (S n0) (S m) 
+                                         (weak f0) p0)
+                                end f)
+                               8 (S (S (S n)))
+                               (weak
+                                  (weak
+                                     (weak
+                                        (fin_match t
+                                           (fin_match v
+                                              (fin_match 
+                                                 (p DR.DG.zslot)
+                                                 (fin_match
+                                                 (p DR.DG.tripleslot)
+                                                 (fin_match 
+                                                 (p DR.DG.oslot)
+                                                 (fun i : Fin 0 =>
+                                                 match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                                 with
+                                                 | v0 _ | _ => idProp
+                                                 end)))))))))
+                               (Bounded.applicationF
+                                  (fsucc (fsucc (fsucc v3))) v2 v1)))
+                         (conj
+                            ((fix embed_bounded
+                                (n : nat) (p : Bounded.Formula n) {struct p} :
+                                  Formula n :=
+                                match
+                                  p in Bounded.Formula n0 return Formula n0
+                                with
+                                | @Bounded.equal n0 x y => equal x y
+                                | @Bounded.member n0 x y => member x y
+                                | @Bounded.falsum n0 => falsum
+                                | @Bounded.conj n0 p0 q =>
+                                    conj (embed_bounded n0 p0)
+                                      (embed_bounded n0 q)
+                                | @Bounded.disj n0 p0 q =>
+                                    disj (embed_bounded n0 p0)
+                                      (embed_bounded n0 q)
+                                | @Bounded.impl n0 p0 q =>
+                                    impl (embed_bounded n0 p0)
+                                      (embed_bounded n0 q)
+                                | @Bounded.all n0 b p0 =>
+                                    all
+                                      (impl (member v0 (fsucc b))
+                                         (embed_bounded (S n0) p0))
+                                | @Bounded.ex n0 b p0 =>
+                                    ex
+                                      (conj (member v0 (fsucc b))
+                                         (embed_bounded (S n0) p0))
+                                end)
+                               (S (S (S n)))
+                               ((fix rename_formula
+                                   (n m : nat) (f : Fin n -> Fin m)
+                                   (p : Bounded.Formula n) {struct p} :
+                                     Bounded.Formula m :=
+                                   match
+                                     p in Bounded.Formula k
+                                     return
+                                       (Fin k -> Fin m) -> Bounded.Formula m
+                                   with
+                                   | @Bounded.equal n0 x y =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.equal (f0 x) (f0 y)
+                                   | @Bounded.member n0 x y =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.member (f0 x) (f0 y)
+                                   | @Bounded.falsum n0 =>
+                                       fun _ : Fin n0 -> Fin m =>
+                                       Bounded.falsum
+                                   | @Bounded.conj n0 p0 q =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.conj
+                                         (rename_formula n0 m f0 p0)
+                                         (rename_formula n0 m f0 q)
+                                   | @Bounded.disj n0 p0 q =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.disj
+                                         (rename_formula n0 m f0 p0)
+                                         (rename_formula n0 m f0 q)
+                                   | @Bounded.impl n0 p0 q =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.impl
+                                         (rename_formula n0 m f0 p0)
+                                         (rename_formula n0 m f0 q)
+                                   | @Bounded.all n0 b p0 =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.all 
+                                         (f0 b)
+                                         (rename_formula 
+                                            (S n0) 
+                                            (S m) 
+                                            (weak f0) p0)
+                                   | @Bounded.ex n0 b p0 =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.ex 
+                                         (f0 b)
+                                         (rename_formula 
+                                            (S n0) 
+                                            (S m) 
+                                            (weak f0) p0)
+                                   end f)
+                                  8 (S (S (S n)))
+                                  (weak
+                                     (weak
+                                        (weak
+                                           (fin_match t
+                                              (fin_match v
+                                                 (fin_match 
+                                                 (p DR.DG.zslot)
+                                                 (fin_match
+                                                 (p DR.DG.tripleslot)
+                                                 (fin_match 
+                                                 (p DR.DG.oslot)
+                                                 (fun i : Fin 0 =>
+                                                 match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                                 with
+                                                 | v0 _ | _ => idProp
+                                                 end)))))))))
+                                  (Bounded.singletonF v0 v1)))
+                            ((fix embed_bounded
+                                (n : nat) (p : Bounded.Formula n) {struct p} :
+                                  Formula n :=
+                                match
+                                  p in Bounded.Formula n0 return Formula n0
+                                with
+                                | @Bounded.equal n0 x y => equal x y
+                                | @Bounded.member n0 x y => member x y
+                                | @Bounded.falsum n0 => falsum
+                                | @Bounded.conj n0 p0 q =>
+                                    conj (embed_bounded n0 p0)
+                                      (embed_bounded n0 q)
+                                | @Bounded.disj n0 p0 q =>
+                                    disj (embed_bounded n0 p0)
+                                      (embed_bounded n0 q)
+                                | @Bounded.impl n0 p0 q =>
+                                    impl (embed_bounded n0 p0)
+                                      (embed_bounded n0 q)
+                                | @Bounded.all n0 b p0 =>
+                                    all
+                                      (impl (member v0 (fsucc b))
+                                         (embed_bounded (S n0) p0))
+                                | @Bounded.ex n0 b p0 =>
+                                    ex
+                                      (conj (member v0 (fsucc b))
+                                         (embed_bounded (S n0) p0))
+                                end)
+                               (S (S (S n)))
+                               ((fix rename_formula
+                                   (n m : nat) (f : Fin n -> Fin m)
+                                   (p : Bounded.Formula n) {struct p} :
+                                     Bounded.Formula m :=
+                                   match
+                                     p in Bounded.Formula k
+                                     return
+                                       (Fin k -> Fin m) -> Bounded.Formula m
+                                   with
+                                   | @Bounded.equal n0 x y =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.equal (f0 x) (f0 y)
+                                   | @Bounded.member n0 x y =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.member (f0 x) (f0 y)
+                                   | @Bounded.falsum n0 =>
+                                       fun _ : Fin n0 -> Fin m =>
+                                       Bounded.falsum
+                                   | @Bounded.conj n0 p0 q =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.conj
+                                         (rename_formula n0 m f0 p0)
+                                         (rename_formula n0 m f0 q)
+                                   | @Bounded.disj n0 p0 q =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.disj
+                                         (rename_formula n0 m f0 p0)
+                                         (rename_formula n0 m f0 q)
+                                   | @Bounded.impl n0 p0 q =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.impl
+                                         (rename_formula n0 m f0 p0)
+                                         (rename_formula n0 m f0 q)
+                                   | @Bounded.all n0 b p0 =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.all 
+                                         (f0 b)
+                                         (rename_formula 
+                                            (S n0) 
+                                            (S m) 
+                                            (weak f0) p0)
+                                   | @Bounded.ex n0 b p0 =>
+                                       fun f0 : Fin n0 -> Fin m =>
+                                       Bounded.ex 
+                                         (f0 b)
+                                         (rename_formula 
+                                            (S n0) 
+                                            (S m) 
+                                            (weak f0) p0)
+                                   end f)
+                                  8 (S (S (S n)))
+                                  (weak
+                                     (weak
+                                        (weak
+                                           (fin_match t
+                                              (fin_match v
+                                                 (fin_match 
+                                                 (p DR.DG.zslot)
+                                                 (fin_match
+                                                 (p DR.DG.tripleslot)
+                                                 (fin_match 
+                                                 (p DR.DG.oslot)
+                                                 (fun i : Fin 0 =>
+                                                 match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                                 with
+                                                 | v0 _ | _ => idProp
+                                                 end)))))))))
+                                  (Bounded.singletonF (fsucc v3) v0)))))))))
+        :: rename fsucc
+             (rename fsucc
+                (conj
+                   (member v0
+                      (fsucc
+                         (fin_match t
+                            (fin_match v
+                               (fin_match (p DR.DG.zslot)
+                                  (fin_match (p DR.DG.tripleslot)
+                                     (fin_match (p DR.DG.oslot)
+                                        (fun i : Fin 0 =>
+                                         match
+                                           i in Fin n0
+                                           return
+                                             match n0 with
+                                             | 0 => Fin n
+                                             | S _ => IDProp
+                                             end
+                                         with
+                                         | v0 _ | _ => idProp
+                                         end)))))
+                            (fsucc v3))))
+                   (ex
+                      (conj
+                         (member v0
+                            (fsucc
+                               (weak
+                                  (fin_match t
+                                     (fin_match v
+                                        (fin_match 
+                                           (p DR.DG.zslot)
+                                           (fin_match 
+                                              (p DR.DG.tripleslot)
+                                              (fin_match 
+                                                 (p DR.DG.oslot)
+                                                 (fun i : Fin 0 =>
+                                                 match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                                 with
+                                                 | v0 _ | _ => idProp
+                                                 end))))))
+                                  (fsucc (fsucc v3)))))
+                         (ex
+                            (conj
+                               (member v0
+                                  (fsucc
+                                     (weak
+                                        (weak
+                                           (fin_match t
+                                              (fin_match v
+                                                 (fin_match 
+                                                 (p DR.DG.zslot)
+                                                 (fin_match
+                                                 (p DR.DG.tripleslot)
+                                                 (fin_match 
+                                                 (p DR.DG.oslot)
+                                                 (fun i : Fin 0 =>
+                                                 match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                                 with
+                                                 | v0 _ | _ => idProp
+                                                 end)))))))
+                                        (fsucc (fsucc (fsucc v3))))))
+                               (conj
+                                  ((fix embed_bounded
+                                      (n : nat) (p : Bounded.Formula n)
+                                      {struct p} : 
+                                    Formula n :=
+                                      match
+                                        p in Bounded.Formula n0
+                                        return Formula n0
+                                      with
+                                      | @Bounded.equal n0 x y => equal x y
+                                      | @Bounded.member n0 x y => member x y
+                                      | @Bounded.falsum n0 => falsum
+                                      | @Bounded.conj n0 p0 q =>
+                                          conj (embed_bounded n0 p0)
+                                            (embed_bounded n0 q)
+                                      | @Bounded.disj n0 p0 q =>
+                                          disj (embed_bounded n0 p0)
+                                            (embed_bounded n0 q)
+                                      | @Bounded.impl n0 p0 q =>
+                                          impl (embed_bounded n0 p0)
+                                            (embed_bounded n0 q)
+                                      | @Bounded.all n0 b p0 =>
+                                          all
+                                            (impl 
+                                               (member v0 (fsucc b))
+                                               (embed_bounded (S n0) p0))
+                                      | @Bounded.ex n0 b p0 =>
+                                          ex
+                                            (conj 
+                                               (member v0 (fsucc b))
+                                               (embed_bounded (S n0) p0))
+                                      end)
+                                     (S (S (S n)))
+                                     ((fix rename_formula
+                                         (n m : nat) 
+                                         (f : Fin n -> Fin m)
+                                         (p : Bounded.Formula n) {struct p} :
+                                           Bounded.Formula m :=
+                                         match
+                                           p in Bounded.Formula k
+                                           return
+                                             (Fin k -> Fin m) ->
+                                             Bounded.Formula m
+                                         with
+                                         | @Bounded.equal n0 x y =>
+                                             fun f0 : Fin n0 -> Fin m =>
+                                             Bounded.equal (f0 x) (f0 y)
+                                         | @Bounded.member n0 x y =>
+                                             fun f0 : Fin n0 -> Fin m =>
+                                             Bounded.member (f0 x) (f0 y)
+                                         | @Bounded.falsum n0 =>
+                                             fun _ : Fin n0 -> Fin m =>
+                                             Bounded.falsum
+                                         | @Bounded.conj n0 p0 q =>
+                                             fun f0 : Fin n0 -> Fin m =>
+                                             Bounded.conj
+                                               (rename_formula n0 m f0 p0)
+                                               (rename_formula n0 m f0 q)
+                                         | @Bounded.disj n0 p0 q =>
+                                             fun f0 : Fin n0 -> Fin m =>
+                                             Bounded.disj
+                                               (rename_formula n0 m f0 p0)
+                                               (rename_formula n0 m f0 q)
+                                         | @Bounded.impl n0 p0 q =>
+                                             fun f0 : Fin n0 -> Fin m =>
+                                             Bounded.impl
+                                               (rename_formula n0 m f0 p0)
+                                               (rename_formula n0 m f0 q)
+                                         | @Bounded.all n0 b p0 =>
+                                             fun f0 : Fin n0 -> Fin m =>
+                                             Bounded.all 
+                                               (f0 b)
+                                               (rename_formula 
+                                                 (S n0) 
+                                                 (S m) 
+                                                 (weak f0) p0)
+                                         | @Bounded.ex n0 b p0 =>
+                                             fun f0 : Fin n0 -> Fin m =>
+                                             Bounded.ex 
+                                               (f0 b)
+                                               (rename_formula 
+                                                 (S n0) 
+                                                 (S m) 
+                                                 (weak f0) p0)
+                                         end f)
+                                        8 (S (S (S n)))
+                                        (weak
+                                           (weak
+                                              (weak
+                                                 (fin_match t
+                                                 (fin_match v
+                                                 (fin_match 
+                                                 (p DR.DG.zslot)
+                                                 (fin_match
+                                                 (p DR.DG.tripleslot)
+                                                 (fin_match 
+                                                 (p DR.DG.oslot)
+                                                 (fun i : Fin 0 =>
+                                                 match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                                 with
+                                                 | v0 _ | _ => idProp
+                                                 end)))))))))
+                                        (Bounded.coupleF v3
+                                           (fsucc (fsucc v3)) v2)))
+                                  (conj
+                                     ((fix embed_bounded
+                                         (n : nat) 
+                                         (p : Bounded.Formula n) {struct p} :
+                                           Formula n :=
+                                         match
+                                           p in Bounded.Formula n0
+                                           return Formula n0
+                                         with
+                                         | @Bounded.equal n0 x y => equal x y
+                                         | @Bounded.member n0 x y =>
+                                             member x y
+                                         | @Bounded.falsum n0 => falsum
+                                         | @Bounded.conj n0 p0 q =>
+                                             conj 
+                                               (embed_bounded n0 p0)
+                                               (embed_bounded n0 q)
+                                         | @Bounded.disj n0 p0 q =>
+                                             disj 
+                                               (embed_bounded n0 p0)
+                                               (embed_bounded n0 q)
+                                         | @Bounded.impl n0 p0 q =>
+                                             impl 
+                                               (embed_bounded n0 p0)
+                                               (embed_bounded n0 q)
+                                         | @Bounded.all n0 b p0 =>
+                                             all
+                                               (impl 
+                                                 (member v0 (fsucc b))
+                                                 (embed_bounded (S n0) p0))
+                                         | @Bounded.ex n0 b p0 =>
+                                             ex
+                                               (conj 
+                                                 (member v0 (fsucc b))
+                                                 (embed_bounded (S n0) p0))
+                                         end)
+                                        (S (S (S n)))
+                                        ((fix rename_formula
+                                            (n m : nat) 
+                                            (f : Fin n -> Fin m)
+                                            (p : Bounded.Formula n) {struct
+                                             p} : 
+                                          Bounded.Formula m :=
+                                            match
+                                              p in Bounded.Formula k
+                                              return
+                                                (Fin k -> Fin m) ->
+                                                Bounded.Formula m
+                                            with
+                                            | @Bounded.equal n0 x y =>
+                                                fun f0 : Fin n0 -> Fin m =>
+                                                Bounded.equal (f0 x) (f0 y)
+                                            | @Bounded.member n0 x y =>
+                                                fun f0 : Fin n0 -> Fin m =>
+                                                Bounded.member (f0 x) (f0 y)
+                                            | @Bounded.falsum n0 =>
+                                                fun _ : Fin n0 -> Fin m =>
+                                                Bounded.falsum
+                                            | @Bounded.conj n0 p0 q =>
+                                                fun f0 : Fin n0 -> Fin m =>
+                                                Bounded.conj
+                                                 (rename_formula n0 m f0 p0)
+                                                 (rename_formula n0 m f0 q)
+                                            | @Bounded.disj n0 p0 q =>
+                                                fun f0 : Fin n0 -> Fin m =>
+                                                Bounded.disj
+                                                 (rename_formula n0 m f0 p0)
+                                                 (rename_formula n0 m f0 q)
+                                            | @Bounded.impl n0 p0 q =>
+                                                fun f0 : Fin n0 -> Fin m =>
+                                                Bounded.impl
+                                                 (rename_formula n0 m f0 p0)
+                                                 (rename_formula n0 m f0 q)
+                                            | @Bounded.all n0 b p0 =>
+                                                fun f0 : Fin n0 -> Fin m =>
+                                                Bounded.all 
+                                                 (f0 b)
+                                                 (rename_formula 
+                                                 (S n0) 
+                                                 (S m) 
+                                                 (weak f0) p0)
+                                            | @Bounded.ex n0 b p0 =>
+                                                fun f0 : Fin n0 -> Fin m =>
+                                                Bounded.ex 
+                                                 (f0 b)
+                                                 (rename_formula 
+                                                 (S n0) 
+                                                 (S m) 
+                                                 (weak f0) p0)
+                                            end f)
+                                           8 (S (S (S n)))
+                                           (weak
+                                              (weak
+                                                 (weak
+                                                 (fin_match t
+                                                 (fin_match v
+                                                 (fin_match 
+                                                 (p DR.DG.zslot)
+                                                 (fin_match
+                                                 (p DR.DG.tripleslot)
+                                                 (fin_match 
+                                                 (p DR.DG.oslot)
+                                                 (fun i : Fin 0 =>
+                                                 match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                                 with
+                                                 | v0 _ | _ => idProp
+                                                 end)))))))))
+                                           (Bounded.applicationF
+                                              (fsucc (fsucc (fsucc v3))) v2
+                                              v1)))
+                                     (conj
+                                        ((fix embed_bounded
+                                            (n : nat) 
+                                            (p : Bounded.Formula n) {struct
+                                             p} : 
+                                          Formula n :=
+                                            match
+                                              p in Bounded.Formula n0
+                                              return Formula n0
+                                            with
+                                            | @Bounded.equal n0 x y =>
+                                                equal x y
+                                            | @Bounded.member n0 x y =>
+                                                member x y
+                                            | @Bounded.falsum n0 => falsum
+                                            | @Bounded.conj n0 p0 q =>
+                                                conj 
+                                                 (embed_bounded n0 p0)
+                                                 (embed_bounded n0 q)
+                                            | @Bounded.disj n0 p0 q =>
+                                                disj 
+                                                 (embed_bounded n0 p0)
+                                                 (embed_bounded n0 q)
+                                            | @Bounded.impl n0 p0 q =>
+                                                impl 
+                                                 (embed_bounded n0 p0)
+                                                 (embed_bounded n0 q)
+                                            | @Bounded.all n0 b p0 =>
+                                                all
+                                                 (impl 
+                                                 (member v0 (fsucc b))
+                                                 (embed_bounded (S n0) p0))
+                                            | @Bounded.ex n0 b p0 =>
+                                                ex
+                                                 (conj 
+                                                 (member v0 (fsucc b))
+                                                 (embed_bounded (S n0) p0))
+                                            end)
+                                           (S (S (S n)))
+                                           ((fix rename_formula
+                                               (n m : nat)
+                                               (f : Fin n -> Fin m)
+                                               (p : Bounded.Formula n)
+                                               {struct p} :
+                                                 Bounded.Formula m :=
+                                               match
+                                                 p in Bounded.Formula k
+                                                 return
+                                                 (Fin k -> Fin m) ->
+                                                 Bounded.Formula m
+                                               with
+                                               | @Bounded.equal n0 x y =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.equal (f0 x) (f0 y)
+                                               | @Bounded.member n0 x y =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.member (f0 x) (f0 y)
+                                               | @Bounded.falsum n0 =>
+                                                 fun _ : Fin n0 -> Fin m =>
+                                                 Bounded.falsum
+                                               | @Bounded.conj n0 p0 q =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.conj
+                                                 (rename_formula n0 m f0 p0)
+                                                 (rename_formula n0 m f0 q)
+                                               | @Bounded.disj n0 p0 q =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.disj
+                                                 (rename_formula n0 m f0 p0)
+                                                 (rename_formula n0 m f0 q)
+                                               | @Bounded.impl n0 p0 q =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.impl
+                                                 (rename_formula n0 m f0 p0)
+                                                 (rename_formula n0 m f0 q)
+                                               | @Bounded.all n0 b p0 =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.all 
+                                                 (f0 b)
+                                                 (rename_formula 
+                                                 (S n0) 
+                                                 (S m) 
+                                                 (weak f0) p0)
+                                               | @Bounded.ex n0 b p0 =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.ex 
+                                                 (f0 b)
+                                                 (rename_formula 
+                                                 (S n0) 
+                                                 (S m) 
+                                                 (weak f0) p0)
+                                               end f)
+                                              8 (S (S (S n)))
+                                              (weak
+                                                 (weak
+                                                 (weak
+                                                 (fin_match t
+                                                 (fin_match v
+                                                 (fin_match 
+                                                 (p DR.DG.zslot)
+                                                 (fin_match
+                                                 (p DR.DG.tripleslot)
+                                                 (fin_match 
+                                                 (p DR.DG.oslot)
+                                                 (fun i : Fin 0 =>
+                                                 match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                                 with
+                                                 | v0 _ | _ => idProp
+                                                 end)))))))))
+                                              (Bounded.singletonF v0 v1)))
+                                        ((fix embed_bounded
+                                            (n : nat) 
+                                            (p : Bounded.Formula n) {struct
+                                             p} : 
+                                          Formula n :=
+                                            match
+                                              p in Bounded.Formula n0
+                                              return Formula n0
+                                            with
+                                            | @Bounded.equal n0 x y =>
+                                                equal x y
+                                            | @Bounded.member n0 x y =>
+                                                member x y
+                                            | @Bounded.falsum n0 => falsum
+                                            | @Bounded.conj n0 p0 q =>
+                                                conj 
+                                                 (embed_bounded n0 p0)
+                                                 (embed_bounded n0 q)
+                                            | @Bounded.disj n0 p0 q =>
+                                                disj 
+                                                 (embed_bounded n0 p0)
+                                                 (embed_bounded n0 q)
+                                            | @Bounded.impl n0 p0 q =>
+                                                impl 
+                                                 (embed_bounded n0 p0)
+                                                 (embed_bounded n0 q)
+                                            | @Bounded.all n0 b p0 =>
+                                                all
+                                                 (impl 
+                                                 (member v0 (fsucc b))
+                                                 (embed_bounded (S n0) p0))
+                                            | @Bounded.ex n0 b p0 =>
+                                                ex
+                                                 (conj 
+                                                 (member v0 (fsucc b))
+                                                 (embed_bounded (S n0) p0))
+                                            end)
+                                           (S (S (S n)))
+                                           ((fix rename_formula
+                                               (n m : nat)
+                                               (f : Fin n -> Fin m)
+                                               (p : Bounded.Formula n)
+                                               {struct p} :
+                                                 Bounded.Formula m :=
+                                               match
+                                                 p in Bounded.Formula k
+                                                 return
+                                                 (Fin k -> Fin m) ->
+                                                 Bounded.Formula m
+                                               with
+                                               | @Bounded.equal n0 x y =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.equal (f0 x) (f0 y)
+                                               | @Bounded.member n0 x y =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.member (f0 x) (f0 y)
+                                               | @Bounded.falsum n0 =>
+                                                 fun _ : Fin n0 -> Fin m =>
+                                                 Bounded.falsum
+                                               | @Bounded.conj n0 p0 q =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.conj
+                                                 (rename_formula n0 m f0 p0)
+                                                 (rename_formula n0 m f0 q)
+                                               | @Bounded.disj n0 p0 q =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.disj
+                                                 (rename_formula n0 m f0 p0)
+                                                 (rename_formula n0 m f0 q)
+                                               | @Bounded.impl n0 p0 q =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.impl
+                                                 (rename_formula n0 m f0 p0)
+                                                 (rename_formula n0 m f0 q)
+                                               | @Bounded.all n0 b p0 =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.all 
+                                                 (f0 b)
+                                                 (rename_formula 
+                                                 (S n0) 
+                                                 (S m) 
+                                                 (weak f0) p0)
+                                               | @Bounded.ex n0 b p0 =>
+                                                 fun f0 : Fin n0 -> Fin m =>
+                                                 Bounded.ex 
+                                                 (f0 b)
+                                                 (rename_formula 
+                                                 (S n0) 
+                                                 (S m) 
+                                                 (weak f0) p0)
+                                               end f)
+                                              8 (S (S (S n)))
+                                              (weak
+                                                 (weak
+                                                 (weak
+                                                 (fin_match t
+                                                 (fin_match v
+                                                 (fin_match 
+                                                 (p DR.DG.zslot)
+                                                 (fin_match
+                                                 (p DR.DG.tripleslot)
+                                                 (fin_match 
+                                                 (p DR.DG.oslot)
+                                                 (fun i : Fin 0 =>
+                                                 match
+                                                 i in Fin n0
+                                                 return
+                                                 match n0 with
+                                                 | 0 => Fin n
+                                                 | S _ => IDProp
+                                                 end
+                                                 with
+                                                 | v0 _ | _ => idProp
+                                                 end)))))))))
+                                              (Bounded.singletonF 
+                                                 (fsucc v3) v0))))))))))))
+           :: rename fsucc
+                (rename fsucc
+                   (ex
+                      (conj (member v0 (fsucc (fsucc (p DR.DG.oslot))))
+                         (ex
+                            (conj
+                               (member v0 (DR.up 2 (fsucc (p DR.DG.oslot))))
+                               (ex
+                                  (conj
+                                     (member v0
+                                        (DR.up 3 (fsucc (p DR.DG.oslot))))
+                                     (conj
+                                        (Z.ordered_pairF 
+                                           (DR.up 3 (fsucc t))
+                                           (DR.up 3 (fsucc (p DR.DG.zslot)))
+                                           v2)
+                                        (conj
+                                           (Z.applicationF
+                                              (DR.up 3
+                                                 (fsucc (p DR.DG.tripleslot)))
+                                              v2 v1)
+                                           (conj (singletonF v0 v1)
+                                              (singletonF 
+                                                 (DR.up 3 (fsucc w)) v0)))))))))))
+              :: rename fsucc (rename fsucc (rename fsucc (sortF p t v)))
+                 :: rename fsucc
+                      (rename fsucc
+                         (graphUniqueF (fsucc (p DR.DG.tripleslot))
+                            (fsucc (p DR.DG.oslot)) 
+                            (fsucc (p DR.DG.oslot))))
+                    :: nil)
+    (sortF (fun i : Fin 14 => DR.up 3 (p i)) (DR.up 3 t) (DR.up 3 w))
+Unable to unify
+ "MaterialPairs.M.derives MaterialPairs.Z.BZC (6 + n) nil
+    (MaterialPairs.M.impl
+       (MaterialPairs.Z.ordered_pairF (DR.up 6 t) 
+          (DR.up 6 (p DR.DG.zslot)) (DR.up 3 v2))
+       (MaterialPairs.M.impl
+          (MaterialPairs.Z.ordered_pairF (DR.up 6 t)
+             (DR.up 6 (p DR.DG.zslot)) v2)
+          (MaterialPairs.M.impl
+             (MaterialPairs.M.equal (DR.up 6 t) (DR.up 6 t))
+             (MaterialPairs.M.conj
+                (MaterialPairs.M.equal (DR.up 6 (p DR.DG.zslot))
+                   (DR.up 6 (p DR.DG.zslot)))
+                (MaterialPairs.M.equal (DR.up 3 v2) v2)))))"
+with
+ "MaterialSetTheory.MaterialSetTheory.derives Z.BZC 
+    (S (S (S (S (S (S n)))))) nil
+    (impl ?p2 (impl ?p1 (impl ?p0 (conj ?p (equal (DR.up 3 v0) v0)))))".
+

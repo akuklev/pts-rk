@@ -1,0 +1,16 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedDenotationRanks.v", line 77, characters 2-20:
+Error: Found no subterm matching "r D" in the current goal.
+
+File "theories/ZFC_model/dune", lines 1-114, characters 0-2301:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+112 |   BoundedWellFormed
+113 |   BoundedDenotationRanks)
+114 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedDenotationRanks.{glob,vo} (exit 1)

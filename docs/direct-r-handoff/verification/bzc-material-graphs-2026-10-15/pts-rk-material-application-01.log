@@ -1,0 +1,157 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialApplication.v", line 44, characters 9-34:
+Error:
+In environment
+n : nat
+G : list (Formula n)
+W, g, x, y, v, z : Fin n
+HV : derives Z.BZC n G (embed_bounded (applyValueF W g x y))
+HB : derives Z.BZC n G (member v W)
+HA : derives Z.BZC n G (Z.applicationF g x v)
+HZ : derives Z.BZC n G (member z v)
+HS :
+  derives Z.BZC n G
+    (all
+       ((fix rename
+           (n m : nat) (f : Fin n -> Fin m) (p : Formula n) {struct p} :
+             Formula m :=
+           match p in Formula k return (Fin k -> Fin m) -> Formula m with
+           | @equal n0 x y => fun f0 : Fin n0 -> Fin m => equal (f0 x) (f0 y)
+           | @member n0 x y =>
+               fun f0 : Fin n0 -> Fin m => member (f0 x) (f0 y)
+           | @falsum n0 => fun _ : Fin n0 -> Fin m => falsum
+           | @conj n0 p0 q =>
+               fun f0 : Fin n0 -> Fin m =>
+               conj (rename n0 m f0 p0) (rename n0 m f0 q)
+           | @disj n0 p0 q =>
+               fun f0 : Fin n0 -> Fin m =>
+               disj (rename n0 m f0 p0) (rename n0 m f0 q)
+           | @impl n0 p0 q =>
+               fun f0 : Fin n0 -> Fin m =>
+               impl (rename n0 m f0 p0) (rename n0 m f0 q)
+           | @all n0 p0 =>
+               fun f0 : Fin n0 -> Fin m =>
+               all (rename (S n0) (S m) (weak f0) p0)
+           | @ex n0 p0 =>
+               fun f0 : Fin n0 -> Fin m =>
+               ex (rename (S n0) (S m) (weak f0) p0)
+           end f)
+          (S (S n)) (S n) (weak (fin_match v (fun i : Fin n => i)))
+          (impl (member v0 v1)
+             ((fix embed_bounded
+                 (n : nat) (p : Bounded.Formula n) {struct p} : 
+               Formula n :=
+                 match p in Bounded.Formula n0 return Formula n0 with
+                 | @Bounded.equal n0 x y => equal x y
+                 | @Bounded.member n0 x y => member x y
+                 | @Bounded.falsum n0 => falsum
+                 | @Bounded.conj n0 p0 q =>
+                     conj (embed_bounded n0 p0) (embed_bounded n0 q)
+                 | @Bounded.disj n0 p0 q =>
+                     disj (embed_bounded n0 p0) (embed_bounded n0 q)
+                 | @Bounded.impl n0 p0 q =>
+                     impl (embed_bounded n0 p0) (embed_bounded n0 q)
+                 | @Bounded.all n0 b p0 =>
+                     all
+                       (impl (member v0 (fsucc b)) (embed_bounded (S n0) p0))
+                 | @Bounded.ex n0 b p0 =>
+                     ex
+                       (conj (member v0 (fsucc b)) (embed_bounded (S n0) p0))
+                 end)
+                (S (S n)) (Bounded.member v0 (fsucc (fsucc y)))))))
+The term
+ "d_specialize Z.BZC n G
+    (impl
+       ((fix rename
+           (n m : nat) (f : Fin n -> Fin m) (p : Formula n) {struct p} :
+             Formula m :=
+           match p in Formula k return (Fin k -> Fin m) -> Formula m with
+           | @equal n0 x y => fun f0 : Fin n0 -> Fin m => equal (f0 x) (f0 y)
+           | @member n0 x y =>
+               fun f0 : Fin n0 -> Fin m => member (f0 x) (f0 y)
+           | @falsum n0 => fun _ : Fin n0 -> Fin m => falsum
+           | @conj n0 p0 q =>
+               fun f0 : Fin n0 -> Fin m =>
+               conj (rename n0 m f0 p0) (rename n0 m f0 q)
+           | @disj n0 p0 q =>
+               fun f0 : Fin n0 -> Fin m =>
+               disj (rename n0 m f0 p0) (rename n0 m f0 q)
+           | @impl n0 p0 q =>
+               fun f0 : Fin n0 -> Fin m =>
+               impl (rename n0 m f0 p0) (rename n0 m f0 q)
+           | @all n0 p0 =>
+               fun f0 : Fin n0 -> Fin m =>
+               all (rename (S n0) (S m) (weak f0) p0)
+           | @ex n0 p0 =>
+               fun f0 : Fin n0 -> Fin m =>
+               ex (rename (S n0) (S m) (weak f0) p0)
+           end f)
+          (S (S n)) (S n) (weak (fin_match v (fun i : Fin n => i)))
+          (member v0 v1))
+       ((fix rename
+           (n m : nat) (f : Fin n -> Fin m) (p : Formula n) {struct p} :
+             Formula m :=
+           match p in Formula k return (Fin k -> Fin m) -> Formula m with
+           | @equal n0 x y => fun f0 : Fin n0 -> Fin m => equal (f0 x) (f0 y)
+           | @member n0 x y =>
+               fun f0 : Fin n0 -> Fin m => member (f0 x) (f0 y)
+           | @falsum n0 => fun _ : Fin n0 -> Fin m => falsum
+           | @conj n0 p0 q =>
+               fun f0 : Fin n0 -> Fin m =>
+               conj (rename n0 m f0 p0) (rename n0 m f0 q)
+           | @disj n0 p0 q =>
+               fun f0 : Fin n0 -> Fin m =>
+               disj (rename n0 m f0 p0) (rename n0 m f0 q)
+           | @impl n0 p0 q =>
+               fun f0 : Fin n0 -> Fin m =>
+               impl (rename n0 m f0 p0) (rename n0 m f0 q)
+           | @all n0 p0 =>
+               fun f0 : Fin n0 -> Fin m =>
+               all (rename (S n0) (S m) (weak f0) p0)
+           | @ex n0 p0 =>
+               fun f0 : Fin n0 -> Fin m =>
+               ex (rename (S n0) (S m) (weak f0) p0)
+           end f)
+          (S (S n)) (S n) (weak (fin_match v (fun i : Fin n => i)))
+          ((fix embed_bounded (n : nat) (p : Bounded.Formula n) {struct p} :
+                Formula n :=
+              match p in Bounded.Formula n0 return Formula n0 with
+              | @Bounded.equal n0 x y => equal x y
+              | @Bounded.member n0 x y => member x y
+              | @Bounded.falsum n0 => falsum
+              | @Bounded.conj n0 p0 q =>
+                  conj (embed_bounded n0 p0) (embed_bounded n0 q)
+              | @Bounded.disj n0 p0 q =>
+                  disj (embed_bounded n0 p0) (embed_bounded n0 q)
+              | @Bounded.impl n0 p0 q =>
+                  impl (embed_bounded n0 p0) (embed_bounded n0 q)
+              | @Bounded.all n0 b p0 =>
+                  all (impl (member v0 (fsucc b)) (embed_bounded (S n0) p0))
+              | @Bounded.ex n0 b p0 =>
+                  ex (conj (member v0 (fsucc b)) (embed_bounded (S n0) p0))
+              end)
+             (S (S n)) (Bounded.member v0 (fsucc (fsucc y))))))
+    z HS"
+has type
+ "derives Z.BZC n G
+    (instantiate
+       (impl
+          (member (weak (fin_match v (fun i : Fin n => i)) v0)
+             (weak (fin_match v (fun i : Fin n => i)) v1))
+          (member (weak (fin_match v (fun i : Fin n => i)) v0)
+             (weak (fin_match v (fun i : Fin n => i)) (fsucc (fsucc y)))))
+       z)"
+while it is expected to have type "derives Z.BZC n G (member z y)".
+
+File "theories/ZFC_model/dune", lines 1-127, characters 0-2600:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+125 |   MaterialGraphs
+126 |   MaterialApplication)
+127 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialApplication.{glob,vo} (exit 1)

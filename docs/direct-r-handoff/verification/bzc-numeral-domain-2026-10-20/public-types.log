@@ -1,0 +1,188 @@
+Warning: /private/tmp/pts-rk-bzc-numerals.odd7Cz/default/theories/ZFC_model
+was previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning: /private/tmp/pts-rk-bzc-numerals.odd7Cz/default/theories/BZC_model
+was previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+MaterialNumeralDomain.numeral_domain_exists
+     : forall (n : nat) (H Q z : Syntax.Fin n),
+       MaterialNumeralDomain.M.derives MaterialNumeralDomain.MC.Z.BZC n nil
+         (MaterialNumeralDomain.M.ex
+            (MaterialNumeralDomain.numeralsF (Syntax.fsucc H)
+               (Syntax.fsucc Q) (Syntax.fsucc z) Syntax.fzero))
+MaterialNumeralDomain.numeral_singleton_closed
+     : forall (n : nat) (H Q z O : Syntax.Fin n),
+       MaterialNumeralDomain.M.derives MaterialNumeralDomain.MC.Z.BZC n nil
+         (MaterialNumeralDomain.M.impl
+            (MaterialNumeralDomain.MC.Z.powerF Q H)
+            (MaterialNumeralDomain.M.impl
+               (MaterialNumeralDomain.numeralsF H Q z O)
+               (MaterialNumeralDomain.M.impl
+                  (MaterialNumeralDomain.SD.singletonClosedF H)
+                  (MaterialNumeralDomain.SD.singletonClosedF O))))
+MaterialNumeralDomain.numeral_bounded_induction
+     : forall (k n : nat) (q : BoundedFormulas.Bounded.Formula (S k))
+         (f : Syntax.Fin k -> Syntax.Fin n) (H Q z O : Syntax.Fin n),
+       MaterialNumeralDomain.M.derives MaterialNumeralDomain.MC.Z.BZC n nil
+         (MaterialNumeralDomain.M.impl
+            (MaterialNumeralDomain.MC.Z.powerF Q H)
+            (MaterialNumeralDomain.M.impl
+               (MaterialNumeralDomain.numeralsF H Q z O)
+               (MaterialNumeralDomain.M.impl
+                  (MaterialNumeralDomain.M.member z H)
+                  (MaterialNumeralDomain.M.impl
+                     (MaterialNumeralDomain.unaryF q f z)
+                     (MaterialNumeralDomain.M.impl
+                        (MaterialNumeralDomain.predicateClosedF q f H)
+                        (MaterialNumeralDomain.predicateOnF q f O))))))
+MaterialIterationTotality.iteration_value_zero
+     : forall (Th : MaterialIterationTotality.M.Theory) 
+         (n : nat) (Q O V P z b : Syntax.Fin n),
+       MaterialIterationTotality.M.derives Th n nil
+         (MaterialIterationTotality.valueF Q O V P z b z b)
+MaterialIterationTotality.iteration_relation_total
+     : forall (n : nat) (H QH Q O0 V P z b : Syntax.Fin n),
+       MaterialIterationTotality.M.derives MaterialPairs.MaterialPairs.Z.BZC
+         n nil
+         (MaterialIterationTotality.M.impl
+            (MaterialPairs.MaterialPairs.Z.powerF QH H)
+            (MaterialIterationTotality.M.impl
+               (MaterialIterationTotality.ND.numeralsF H QH z O0)
+               (MaterialIterationTotality.M.impl
+                  (MaterialIterationTotality.M.member z H)
+                  (MaterialIterationTotality.M.impl
+                     (MaterialIterationTotality.M.member b V)
+                     (MaterialIterationTotality.M.impl
+                        (MaterialIterationTotality.SD.graphTotalF P V V)
+                        (MaterialIterationTotality.G.relation_totalF
+                           BoundedIteration.carrier_iteration_certificate
+                           (MaterialIterationTotality.parameters O0 V P z b Q)
+                           O0 V))))))
+MaterialIterationTotality.iteration_graph_total
+     : forall (n : nat) (H QH Q O0 V P z b g : Syntax.Fin n),
+       MaterialIterationTotality.M.derives MaterialPairs.MaterialPairs.Z.BZC
+         n nil
+         (MaterialIterationTotality.M.impl
+            (MaterialPairs.MaterialPairs.Z.powerF QH H)
+            (MaterialIterationTotality.M.impl
+               (MaterialIterationTotality.ND.numeralsF H QH z O0)
+               (MaterialIterationTotality.M.impl
+                  (MaterialIterationTotality.M.member z H)
+                  (MaterialIterationTotality.M.impl
+                     (MaterialIterationTotality.M.member b V)
+                     (MaterialIterationTotality.M.impl
+                        (MaterialIterationTotality.SD.graphTotalF P V V)
+                        (MaterialIterationTotality.M.impl
+                           (MaterialIterationTotality.G.graphF
+                              BoundedIteration.carrier_iteration_certificate
+                              (MaterialIterationTotality.parameters O0 V P z
+                                 b Q)
+                              g O0 V)
+                           (MaterialIterationTotality.SD.graphTotalF g O0 V)))))))
+MaterialNumeralTripling.triple_unique
+     : forall (n : nat) (O x y w : Syntax.Fin n),
+       MaterialNumeralTripling.M.derives MaterialPairs.MaterialPairs.Z.BZC n
+         nil
+         (MaterialNumeralTripling.M.impl
+            (MaterialNumeralTripling.tripleF O x y)
+            (MaterialNumeralTripling.M.impl
+               (MaterialNumeralTripling.tripleF O x w)
+               (MaterialNumeralTripling.M.equal y w)))
+MaterialNumeralTripling.tripling_data_exists
+     : forall (n : nat) (H QH z O : Syntax.Fin n),
+       MaterialNumeralTripling.M.derives MaterialPairs.MaterialPairs.Z.BZC n
+         nil
+         (MaterialNumeralTripling.M.impl
+            (MaterialPairs.MaterialPairs.Z.powerF QH H)
+            (MaterialNumeralTripling.M.impl
+               (MaterialNumeralTripling.ND.numeralsF H QH z O)
+               (MaterialNumeralTripling.M.impl
+                  (MaterialNumeralTripling.M.member z H)
+                  (MaterialNumeralTripling.M.impl
+                     (MaterialNumeralTripling.SD.singletonClosedF H)
+                     (MaterialNumeralTripling.M.ex
+                        (MaterialNumeralTripling.M.ex
+                           (MaterialNumeralTripling.M.ex
+                              (MaterialNumeralTripling.M.ex
+                                 (MaterialNumeralTripling.triplingDataF
+                                    (MaterialNumeralTripling.MaterialNumeralTripling.up4
+                                       O)
+                                    (MaterialNumeralTripling.MaterialNumeralTripling.up4
+                                       z)
+                                    (Syntax.fsucc
+                                       (Syntax.fsucc
+                                          (Syntax.fsucc Syntax.fzero)))
+                                    (Syntax.fsucc (Syntax.fsucc Syntax.fzero))
+                                    (Syntax.fsucc Syntax.fzero) Syntax.fzero)))))))))
+MaterialNumeralTripling.bounded_tripling_exists
+     : forall (n : nat) (H z : Syntax.Fin n),
+       MaterialNumeralTripling.M.derives MaterialPairs.MaterialPairs.Z.BZC n
+         nil
+         (MaterialNumeralTripling.M.impl
+            (MaterialNumeralTripling.M.member z H)
+            (MaterialNumeralTripling.M.impl
+               (MaterialNumeralTripling.SD.singletonClosedF H)
+               (MaterialNumeralTripling.M.ex
+                  (MaterialNumeralTripling.M.conj
+                     (MaterialPairs.MaterialPairs.Z.powerF Syntax.fzero
+                        (Syntax.fsucc H))
+                     (MaterialNumeralTripling.M.ex
+                        (MaterialNumeralTripling.M.conj
+                           (MaterialNumeralTripling.ND.numeralsF
+                              (MaterialNumeralTripling.MaterialNumeralTripling.up2
+                                 H)
+                              (Syntax.fsucc Syntax.fzero)
+                              (MaterialNumeralTripling.MaterialNumeralTripling.up2
+                                 z)
+                              Syntax.fzero)
+                           (MaterialNumeralTripling.triplingExistsF
+                              Syntax.fzero
+                              (MaterialNumeralTripling.MaterialNumeralTripling.up2
+                                 z))))))))
+NumeralDomainAgreement.original_omega_certificate
+     : forall H : Sets.Ens,
+       Sets.INC CountableCodes.omega_codes H ->
+       NumeralDomainAgreement.M.holds
+         (NumeralDomainAgreement.ND.numeralsF Syntax.fzero
+            (Syntax.fsucc Syntax.fzero)
+            (Syntax.fsucc (Syntax.fsucc Syntax.fzero))
+            (Syntax.fsucc (Syntax.fsucc (Syntax.fsucc Syntax.fzero))))
+         (NumeralDomainAgreement.environment H CountableCodes.omega_codes)
+NumeralDomainAgreement.numeral_domain_same_set
+     : forall H O0 : Sets.Ens,
+       Sets.INC CountableCodes.omega_codes H ->
+       NumeralDomainAgreement.M.holds
+         (NumeralDomainAgreement.ND.numeralsF Syntax.fzero
+            (Syntax.fsucc Syntax.fzero)
+            (Syntax.fsucc (Syntax.fsucc Syntax.fzero))
+            (Syntax.fsucc (Syntax.fsucc (Syntax.fsucc Syntax.fzero))))
+         (NumeralDomainAgreement.environment H O0) ->
+       Sets.EQ O0 CountableCodes.omega_codes
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       Preservation.wf G ->
+       Typing.typ G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       InterpretedContexts.valid_valuation H s G rho ->
+       InterpretedContexts.realizes H s G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

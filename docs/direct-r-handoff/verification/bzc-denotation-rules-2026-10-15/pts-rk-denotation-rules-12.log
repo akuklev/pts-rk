@@ -1,0 +1,39 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedDenotationRules.v", line 438, characters 17-24:
+Error:
+In environment
+W, H, s : Ens
+HW : transitive_set W
+HO : INC omega_codes W
+HH : tower_envelope W H
+HS : selects_global_witnesses H s
+classical_logic : forall P : Prop, P \/ ~ P
+comparison : cardinal_comparability
+gap : infinite_powerset_gap
+choice : family_choice
+n : nat
+G : Ctx nat n
+rho : Fin n -> Ens
+t : Term nat n
+v, R : Ens
+Hr : forall i : Fin n, IN (rho i) H
+r :=
+  cases_env H s (numeral n) (DC.context_code G) (DC.valuation_code rho)
+    (DC.term_code t) v
+  : Fin 19 -> Ens
+EP : model_parameters H s r (fun i : Fin 14 => up 5 i)
+Unable to unify "forall E : Ens, EQ E E" with
+ "forall i : Fin n, IN (rho i) H".
+
+File "theories/ZFC_model/dune", lines 1-116, characters 0-2352:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+114 |   BoundedDenotationGuards
+115 |   BoundedDenotationRules)
+116 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedDenotationRules.{glob,vo} (exit 1)

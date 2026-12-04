@@ -1,0 +1,27 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialSelectedGraphs.v", line 345, characters 22-32:
+Error:
+In environment
+k, n : nat
+p : Bounded.Formula (S (S k))
+f, f' : Fin k -> Fin n
+g, X, Y : Fin n
+E : forall i : Fin k, f i = f' i
+Unable to unify
+ "MaterialSetTheory.rename ?f ?p = MaterialSetTheory.rename ?g ?p"
+with
+ "fin_match v1 (fun i : Fin k => fsucc (fsucc (fsucc (f i)))) =
+  fin_match v1 (fun i : Fin k => fsucc (fsucc (fsucc (f' i))))".
+
+File "theories/ZFC_model/dune", lines 1-130, characters 0-2672:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+128 |   MaterialSelectionValue
+129 |   MaterialSelectedGraphs)
+130 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialSelectedGraphs.{glob,vo} (exit 1)

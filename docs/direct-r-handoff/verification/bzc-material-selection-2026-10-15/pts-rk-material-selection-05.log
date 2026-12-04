@@ -1,0 +1,30 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+1 goal
+  
+  n : nat
+  p : Bounded.Formula (S n)
+  Y, K, L : Fin n
+  HE :
+    derives Z.BZC n (fiberF p Y L :: fiberF p Y K :: nil)
+      (impl (all (iffF (member v0 (fsucc K)) (member v0 (fsucc L))))
+         (equal K L))
+  ============================
+  member v0 (fsucc L) = member v0 (fsucc K) \/
+  shift (fiberF p Y L) = member v0 (fsucc K) \/
+  shift (fiberF p Y K) = member v0 (fsucc K) \/ False
+File "./theories/ZFC_model/MaterialBoundedSelection.v", line 123, characters 0-4:
+Error:  (in proof fiber_extensionality): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+File "theories/ZFC_model/dune", lines 1-123, characters 0-2525:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+121 |   MaterialLogic
+122 |   MaterialBoundedSelection)
+123 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialBoundedSelection.{glob,vo} (exit 1)

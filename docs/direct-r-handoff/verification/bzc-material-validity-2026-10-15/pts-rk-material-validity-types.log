@@ -1,0 +1,275 @@
+Warning:
+/private/tmp/pts-rk-material-validity-fresh.IohERo/default/theories/ZFC_model
+was previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+MN.node_injective
+     : forall (n : nat) (j j' a a' b b' c c' : Syntax.Fin n),
+       MN.M.derives MaterialPairs.MaterialPairs.Z.BZC n
+         (@nil (MN.M.Formula n))
+         (@MN.M.impl n (@MN.nodeF n j a b c)
+            (@MN.M.impl n (@MN.nodeF n j' a' b' c')
+               (@MN.M.impl n (@MN.M.equal n j j')
+                  (@MN.M.conj n (@MN.M.equal n a a')
+                     (@MN.M.conj n (@MN.M.equal n b b') (@MN.M.equal n c c'))))))
+MN.node_from_pairs
+     : forall (n : nat) (j a b c t : Syntax.Fin n),
+       MN.M.derives MaterialPairs.MaterialPairs.Z.BZC n
+         (@nil (MN.M.Formula n))
+         (@MN.M.impl n (@MaterialPairs.MaterialPairs.Z.ordered_pairF n j a t)
+            (@MN.M.impl n
+               (@MaterialPairs.MaterialPairs.Z.ordered_pairF n t b c)
+               (@MN.nodeF n j a b c)))
+MN.node_exists
+     : forall (n : nat) (a b c : Syntax.Fin n),
+       MN.M.derives MaterialPairs.MaterialPairs.Z.BZC n
+         (@nil (MN.M.Formula n))
+         (@MN.M.ex n
+            (@MN.nodeF (S n) (@Syntax.fzero n) (@Syntax.fsucc n a)
+               (@Syntax.fsucc n b) (@Syntax.fsucc n c)))
+MV.scopes_transport
+     : forall (n : nat) (C : list (MV.M.Formula n))
+         (p : Syntax.Fin 14 -> Syntax.Fin n) (a a' G G' r r' : Syntax.Fin n),
+       MV.M.derives MV.MC.Z.BZC n C (@MV.M.equal n a a') ->
+       MV.M.derives MV.MC.Z.BZC n C (@MV.M.equal n G G') ->
+       MV.M.derives MV.MC.Z.BZC n C (@MV.M.equal n r r') ->
+       MV.M.derives MV.MC.Z.BZC n C (@MV.scopesF n p a G r) ->
+       MV.M.derives MV.MC.Z.BZC n C (@MV.scopesF n p a' G' r')
+MV.step_fields
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (j a G r R : Syntax.Fin n),
+       MV.M.derives MV.MC.Z.BZC n (@nil (MV.M.Formula n))
+         (@MV.M.impl n
+            (@MV.MC.ruleF 15 n MV.BV.rule
+               (@Syntax.fin_match (Syntax.Fin n) 14 j p) R)
+            (@MV.M.impl n (@MV.MN.nodeF n j a G r) (@MV.fieldsF n p a G r)))
+MV.step_scopes
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (j a G r R : Syntax.Fin n),
+       MV.M.derives MV.MC.Z.BZC n (@nil (MV.M.Formula n))
+         (@MV.M.impl n
+            (@MV.MC.ruleF 15 n MV.BV.rule
+               (@Syntax.fin_match (Syntax.Fin n) 14 j p) R)
+            (@MV.M.impl n (@MV.MN.nodeF n j a G r) (@MV.scopesF n p a G r)))
+MV.validity_fields
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (a G r : Syntax.Fin n),
+       MV.M.derives MV.MC.Z.BZC n (@nil (MV.M.Formula n))
+         (@MV.M.impl n
+            (@MV.MC.Z.powerF n (p MV.DR.DG.phslot) (p MV.DR.DG.hslot))
+            (@MV.M.impl n (@MV.validF n p a G r) (@MV.fieldsF n p a G r)))
+MV.validity_scopes
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (a G r : Syntax.Fin n),
+       MV.M.derives MV.MC.Z.BZC n (@nil (MV.M.Formula n))
+         (@MV.M.impl n
+            (@MV.MC.Z.powerF n (p MV.DR.DG.phslot) (p MV.DR.DG.hslot))
+            (@MV.M.impl n (@MV.validF n p a G r) (@MV.scopesF n p a G r)))
+MV.original_validity_fields
+     : MV.M.derives MV.MC.Z.BZC 17 (@nil (MV.M.Formula 17))
+         (@MV.M.impl (3 + 14)
+            (@MV.MC.Z.powerF (3 + 14) (@MV.DR.up 3 14 MV.DR.DG.phslot)
+               (@MV.DR.up 3 14 MV.DR.DG.hslot))
+            (@MV.M.impl 17 (@MV.M.embed_bounded 17 MV.BV.validity_formula)
+               (@MV.fieldsF (3 + 14)
+                  (fun i : Syntax.Fin 14 => @MV.DR.up 3 14 i)
+                  (@Syntax.fsucc 16 (@Syntax.fsucc 15 (@Syntax.fzero 14)))
+                  (@Syntax.fsucc 16 (@Syntax.fzero 15)) 
+                  (@Syntax.fzero 16))))
+MV.original_validity_scopes
+     : MV.M.derives MV.MC.Z.BZC 17 (@nil (MV.M.Formula 17))
+         (@MV.M.impl (3 + 14)
+            (@MV.MC.Z.powerF (3 + 14) (@MV.DR.up 3 14 MV.DR.DG.phslot)
+               (@MV.DR.up 3 14 MV.DR.DG.hslot))
+            (@MV.M.impl 17 (@MV.M.embed_bounded 17 MV.BV.validity_formula)
+               (@MV.M.embed_bounded (3 + 14)
+                  (@MV.BV.scopesF (3 + 14)
+                     (fun i : Syntax.Fin 14 => @MV.DR.up 3 14 i)
+                     (@Syntax.fsucc 16 (@Syntax.fsucc 15 (@Syntax.fzero 14)))
+                     (@Syntax.fsucc 16 (@Syntax.fzero 15)) 
+                     (@Syntax.fzero 16)))))
+VC.step_empty
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (j a G r R : Syntax.Fin n),
+       MaterialSemanticValidity.M.derives MaterialSemanticValidity.MC.Z.BZC n
+         (@nil (MaterialSemanticValidity.M.Formula n))
+         (@MaterialSemanticValidity.M.impl n
+            (@MaterialSemanticValidity.fieldsF n p a G r)
+            (@MaterialSemanticValidity.M.impl n (@VC.emptyFieldsF n a G r)
+               (@MaterialSemanticValidity.M.impl n
+                  (@MaterialSemanticValidity.MN.nodeF n j a G r)
+                  (@MaterialSemanticValidity.MC.ruleF 15 n
+                     MaterialSemanticValidity.BV.rule
+                     (@Syntax.fin_match (Syntax.Fin n) 14 j p) R))))
+VC.validity_empty
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (a G r : Syntax.Fin n),
+       MaterialSemanticValidity.M.derives MaterialSemanticValidity.MC.Z.BZC n
+         (@nil (MaterialSemanticValidity.M.Formula n))
+         (@MaterialSemanticValidity.M.impl n
+            (@MaterialSemanticValidity.MC.Z.powerF n
+               (p MaterialSemanticValidity.DR.DG.phslot)
+               (p MaterialSemanticValidity.DR.DG.hslot))
+            (@MaterialSemanticValidity.M.impl n
+               (@MaterialSemanticValidity.fieldsF n p a G r)
+               (@MaterialSemanticValidity.M.impl n 
+                  (@VC.emptyFieldsF n a G r)
+                  (@MaterialSemanticValidity.M.impl n
+                     (@MaterialSemanticValidity.MN.nodeMemberF n
+                        (p MaterialSemanticValidity.DR.DG.hslot) a G r)
+                     (@MaterialSemanticValidity.validF n p a G r)))))
+VC.step_extension
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (j a G r b D A s x c k R : Syntax.Fin n),
+       MaterialSemanticValidity.M.derives MaterialSemanticValidity.MC.Z.BZC n
+         (@nil (MaterialSemanticValidity.M.Formula n))
+         (@MaterialSemanticValidity.M.impl n
+            (@MaterialSemanticValidity.fieldsF n p a G r)
+            (@MaterialSemanticValidity.M.impl n
+               (@MaterialSemanticValidity.fieldsF n p b D s)
+               (@MaterialSemanticValidity.M.impl n
+                  (@VC.extraBoundsF n p A x c)
+                  (@MaterialSemanticValidity.M.impl n
+                     (@VC.extensionDataF n p a G r b D A s x c)
+                     (@MaterialSemanticValidity.M.impl n
+                        (@MaterialSemanticValidity.MN.nodeF n j a G r)
+                        (@MaterialSemanticValidity.M.impl n
+                           (@MaterialSemanticValidity.M.member n k
+                              (p MaterialSemanticValidity.DR.DG.hslot))
+                           (@MaterialSemanticValidity.M.impl n
+                              (@MaterialSemanticValidity.M.member n k R)
+                              (@MaterialSemanticValidity.M.impl n
+                                 (@MaterialSemanticValidity.MN.nodeF n k b D
+                                    s)
+                                 (@MaterialSemanticValidity.MC.ruleF 15 n
+                                    MaterialSemanticValidity.BV.rule
+                                    (@Syntax.fin_match (Syntax.Fin n) 14 j p)
+                                    R)))))))))
+VC.validity_extension
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (a G r b D A s x c : Syntax.Fin n),
+       MaterialSemanticValidity.M.derives MaterialSemanticValidity.MC.Z.BZC n
+         (@nil (MaterialSemanticValidity.M.Formula n))
+         (@MaterialSemanticValidity.M.impl n
+            (@MaterialSemanticValidity.MC.Z.powerF n
+               (p MaterialSemanticValidity.DR.DG.phslot)
+               (p MaterialSemanticValidity.DR.DG.hslot))
+            (@MaterialSemanticValidity.M.impl n
+               (@MaterialSemanticValidity.fieldsF n p a G r)
+               (@MaterialSemanticValidity.M.impl n
+                  (@MaterialSemanticValidity.MN.nodeMemberF n
+                     (p MaterialSemanticValidity.DR.DG.hslot) a G r)
+                  (@MaterialSemanticValidity.M.impl n
+                     (@MaterialSemanticValidity.validF n p b D s)
+                     (@MaterialSemanticValidity.M.impl n
+                        (@VC.extraBoundsF n p A x c)
+                        (@MaterialSemanticValidity.M.impl n
+                           (@VC.extensionDataF n p a G r b D A s x c)
+                           (@MaterialSemanticValidity.validF n p a G r)))))))
+MV.fieldsF =
+fun (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n) (a G r : Syntax.Fin n) =>
+@MV.M.conj n (@MV.M.member n a (p MV.DR.DG.oslot))
+  (@MV.M.conj n (@MV.M.member n G (p MV.DR.DG.hslot))
+     (@MV.M.conj n (@MV.M.member n r (p MV.DR.DG.hslot))
+        (@MV.scopesF n p a G r)))
+     : forall {n : nat},
+       (Syntax.Fin 14 -> Syntax.Fin n) ->
+       Syntax.Fin n -> Syntax.Fin n -> Syntax.Fin n -> MV.M.Formula n
+
+Arguments MV.fieldsF {n}%_nat_scope p%_function_scope a G r
+VC.emptyFieldsF =
+fun (n : nat) (a G r : Syntax.Fin n) =>
+@MaterialSemanticValidity.M.conj n
+  (@MaterialSemanticValidity.MC.Z.emptyF n a)
+  (@MaterialSemanticValidity.M.conj n
+     (@MaterialSemanticValidity.MC.Z.emptyF n G)
+     (@MaterialSemanticValidity.MC.Z.emptyF n r))
+     : forall {n : nat},
+       Syntax.Fin n ->
+       Syntax.Fin n -> Syntax.Fin n -> MaterialSemanticValidity.M.Formula n
+
+Arguments VC.emptyFieldsF {n}%_nat_scope a G r
+VC.extraBoundsF =
+fun (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n) (A x c : Syntax.Fin n) =>
+@MaterialSemanticValidity.M.conj n
+  (@MaterialSemanticValidity.M.member n A
+     (p MaterialSemanticValidity.DR.DG.hslot))
+  (@MaterialSemanticValidity.M.conj n
+     (@MaterialSemanticValidity.M.member n x
+        (p MaterialSemanticValidity.DR.DG.hslot))
+     (@MaterialSemanticValidity.M.member n c
+        (p MaterialSemanticValidity.DR.DG.oslot)))
+     : forall {n : nat},
+       (Syntax.Fin 14 -> Syntax.Fin n) ->
+       Syntax.Fin n ->
+       Syntax.Fin n -> Syntax.Fin n -> MaterialSemanticValidity.M.Formula n
+
+Arguments VC.extraBoundsF {n}%_nat_scope p%_function_scope A x c
+VC.extensionDataF =
+fun (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+  (a G r b D A s x c : Syntax.Fin n) =>
+@MaterialSemanticValidity.M.conj n
+  (@MaterialPairs.MaterialPairs.singletonF n a b)
+  (@MaterialSemanticValidity.M.conj n
+     (@MaterialSemanticValidity.MC.Z.ordered_pairF n G D A)
+     (@MaterialSemanticValidity.M.conj n
+        (@MaterialSemanticValidity.MC.Z.ordered_pairF n r x s)
+        (@MaterialSemanticValidity.M.conj n (@VC.denotationF n p b D s A c)
+           (@VC.decodedMemberF n p c x))))
+     : forall {n : nat},
+       (Syntax.Fin 14 -> Syntax.Fin n) ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n -> Syntax.Fin n -> MaterialSemanticValidity.M.Formula n
+
+Arguments VC.extensionDataF {n}%_nat_scope p%_function_scope 
+  a G r b D A s x c
+MaterialSelectedGraphs.bounded_formula_choice
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (X Y : Syntax.Fin n),
+       MaterialSelectedGraphs.M.derives
+         MaterialValueBounds.MaterialValueBounds.Z.BZC n
+         (@nil (MaterialSelectedGraphs.M.Formula n))
+         (@MaterialSelectedGraphs.M.impl n
+            (@MaterialSelectedGraphs.G.relation_totalF k n p f X Y)
+            (@MaterialSelectedGraphs.M.ex n
+               (@MaterialSelectedGraphs.chosenF k 
+                  (S n) p (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+                  (@Syntax.fzero n) (@Syntax.fsucc n X) 
+                  (@Syntax.fsucc n Y))))
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       @Preservation.wf nat Ranks.RankSorts n G ->
+       @Typing.typ nat Ranks.RankSorts n G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       @InterpretedContexts.valid_valuation H s n G rho ->
+       @InterpretedContexts.realizes H s n G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

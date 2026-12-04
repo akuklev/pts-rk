@@ -1,0 +1,42 @@
+(** Exact public types and transitive assumptions for annotated syntax,
+    uniform bounded valuation lookup, and original sort/variable denotation.
+    The complete material BZC reduction is not claimed. *)
+From PTSrkModel Require Import BoundedSyntax BoundedDenotationLeaves ModelSoundness.
+
+Check BoundedSyntax.BoundedSyntax.sort_shape_correct.
+Check BoundedSyntax.BoundedSyntax.variable_shape_correct.
+Check BoundedSyntax.BoundedSyntax.product_shape_correct.
+Check BoundedSyntax.BoundedSyntax.lambda_shape_correct.
+Check BoundedSyntax.BoundedSyntax.application_shape_correct.
+Check BoundedSyntax.BoundedSyntax.context_extension_correct.
+Check BoundedSyntax.BoundedSyntax.valuation_extension_correct.
+Check BoundedSyntax.BoundedSyntax.scope_successor_correct.
+Check BoundedSyntax.BoundedSyntax.tail_graph_application.
+Check BoundedSyntax.BoundedSyntax.valuation_iteration_correct.
+Check BoundedSyntax.BoundedSyntax.valuation_lookup_formula_correct.
+Check BoundedDenotationLeaves.BoundedDenotationLeaves.sort_leaf_correct.
+Check BoundedDenotationLeaves.BoundedDenotationLeaves.variable_leaf_correct.
+Check BoundedDenotationLeaves.BoundedDenotationLeaves.sort_leaf_sound.
+Check BoundedDenotationLeaves.BoundedDenotationLeaves.variable_leaf_sound.
+Check BoundedDenotationLeaves.BoundedDenotationLeaves.sort_leaf_agreement.
+Check BoundedDenotationLeaves.BoundedDenotationLeaves.variable_leaf_agreement.
+Check ModelSoundness.original_typing_sound.
+
+Print Assumptions BoundedSyntax.BoundedSyntax.sort_shape_correct.
+Print Assumptions BoundedSyntax.BoundedSyntax.variable_shape_correct.
+Print Assumptions BoundedSyntax.BoundedSyntax.product_shape_correct.
+Print Assumptions BoundedSyntax.BoundedSyntax.lambda_shape_correct.
+Print Assumptions BoundedSyntax.BoundedSyntax.application_shape_correct.
+Print Assumptions BoundedSyntax.BoundedSyntax.context_extension_correct.
+Print Assumptions BoundedSyntax.BoundedSyntax.valuation_extension_correct.
+Print Assumptions BoundedSyntax.BoundedSyntax.scope_successor_correct.
+Print Assumptions BoundedSyntax.BoundedSyntax.tail_graph_application.
+Print Assumptions BoundedSyntax.BoundedSyntax.valuation_iteration_correct.
+Print Assumptions BoundedSyntax.BoundedSyntax.valuation_lookup_formula_correct.
+Print Assumptions BoundedDenotationLeaves.BoundedDenotationLeaves.sort_leaf_correct.
+Print Assumptions BoundedDenotationLeaves.BoundedDenotationLeaves.variable_leaf_correct.
+Print Assumptions BoundedDenotationLeaves.BoundedDenotationLeaves.sort_leaf_sound.
+Print Assumptions BoundedDenotationLeaves.BoundedDenotationLeaves.variable_leaf_sound.
+Print Assumptions BoundedDenotationLeaves.BoundedDenotationLeaves.sort_leaf_agreement.
+Print Assumptions BoundedDenotationLeaves.BoundedDenotationLeaves.variable_leaf_agreement.
+Print Assumptions ModelSoundness.original_typing_sound.

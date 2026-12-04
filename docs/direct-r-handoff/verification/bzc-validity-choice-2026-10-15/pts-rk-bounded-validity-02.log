@@ -1,0 +1,20 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedSemanticValidity.v", line 23, characters 6-14:
+Warning: Use of "Notation" keyword for abbreviations is deprecated, use
+"Abbreviation" instead.
+[notation-for-abbreviation,deprecated-since-9.2,deprecated,default]
+File "./theories/ZFC_model/BoundedSemanticValidity.v", line 80, characters 8-14:
+Error: The variable ex_iff was not found in the current environment.
+
+File "theories/ZFC_model/dune", lines 1-120, characters 0-2456:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+118 |   BoundedDenotationInterface
+119 |   BoundedSemanticValidity)
+120 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedSemanticValidity.{glob,vo} (exit 1)

@@ -1,0 +1,20 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialSemanticValidity.v", line 149, characters 47-48:
+Error: Cannot infer this placeholder of type "Formula n" in
+environment:
+n : nat
+p : Fin 14 -> Fin n
+a, G, r : Fin n
+
+File "theories/ZFC_model/dune", lines 1-135, characters 0-2783:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+133 |   MaterialNodes
+134 |   MaterialSemanticValidity)
+135 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialSemanticValidity.{glob,vo} (exit 1)

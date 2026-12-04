@@ -1,0 +1,269 @@
+Warning:
+/private/tmp/pts-rk-material-selected-graphs-fresh.YEYeFF/default/theories/ZFC_model
+was previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+VB.ordered_pair_value_bound
+     : forall (n : nat) (e x y g U V W : Syntax.Fin n),
+       VB.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (VB.M.Formula n))
+         (@VB.M.impl n (@VB.triple_unionF n g U V W)
+            (@VB.M.impl n (@VB.M.member n e g)
+               (@VB.M.impl n
+                  (@MaterialCartesian.MaterialCartesian.Z.ordered_pairF n e x
+                     y)
+                  (@VB.M.member n y W))))
+VB.application_value_bound
+     : forall (n : nat) (g U V W x y : Syntax.Fin n),
+       VB.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (VB.M.Formula n))
+         (@VB.M.impl n (@VB.triple_unionF n g U V W)
+            (@VB.M.impl n
+               (@MaterialCartesian.MaterialCartesian.Z.applicationF n g x y)
+               (@VB.M.member n y W)))
+VB.value_bound_exists
+     : forall (n : nat) (g : Syntax.Fin n),
+       VB.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (VB.M.Formula n))
+         (@VB.M.ex n
+            (@VB.value_boundF (S n) (@Syntax.fsucc n g) (@Syntax.fzero n)))
+VB.bounded_application_value
+     : forall (n : nat) (g W x y : Syntax.Fin n),
+       VB.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (VB.M.Formula n))
+         (@VB.M.impl n (@VB.value_boundF n g W)
+            (@VB.M.impl n
+               (@MaterialCartesian.MaterialCartesian.Z.applicationF n g x y)
+               (@VB.M.member n y W)))
+SV.choice_point_unique
+     : forall (n : nat) (N c K v : Syntax.Fin n),
+       SV.M.derives MaterialValueBounds.Z.BZC n (@nil (SV.M.Formula n))
+         (@SV.M.impl n (@MaterialValueBounds.Z.choiceFunctionF n N c)
+            (@SV.M.impl n (@MaterialValueBounds.Z.applicationF n c K v)
+               (@MaterialApplication.MaterialApplication.value_uniqueF n c K
+                  v)))
+SV.choice_apply_value
+     : forall (n : nat) (N c W K y : Syntax.Fin n),
+       SV.M.derives MaterialValueBounds.Z.BZC n (@nil (SV.M.Formula n))
+         (@SV.M.impl n (@MaterialValueBounds.value_boundF n c W)
+            (@SV.M.impl n (@MaterialValueBounds.Z.choiceFunctionF n N c)
+               (@SV.M.impl n (@SV.M.member n K N)
+                  (@SV.M.iffF n (@MaterialValueBounds.Z.applicationF n c K y)
+                     (@SV.M.embed_bounded n
+                        (@BoundedApplication.applyValueF n W c K y))))))
+SV.value_selected_equivalent
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q N c W y : Syntax.Fin n),
+       SV.M.derives MaterialValueBounds.Z.BZC n (@nil (SV.M.Formula n))
+         (@SV.M.impl n (@MaterialValueBounds.value_boundF n c W)
+            (@SV.M.impl n (@SV.S.nonempty_subsetsF n N Q)
+               (@SV.M.impl n (@MaterialValueBounds.Z.choiceFunctionF n N c)
+                  (@SV.M.impl n
+                     (@SV.M.ex n
+                        (@SV.M.conj (S n)
+                           (@SV.M.member (S n) (@Syntax.fzero n)
+                              (@Syntax.fsucc n Y))
+                           (@SV.M.embed_bounded (S n) p)))
+                     (@SV.M.iffF n (@SV.value_selectedF n p Y Q c W y)
+                        (@SV.S.selectedF n p Y Q c y))))))
+SG.bounded_value_selected_equivalent
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q c W y : Syntax.Fin n),
+       SG.M.derives MaterialValueBounds.Z.BZC n (@nil (SG.M.Formula n))
+         (@SG.M.iffF n
+            (@SG.M.embed_bounded n
+               (@SG.bounded_value_selectedF n p Y Q c W y))
+            (@SG.V.value_selectedF n p Y Q c W y))
+SG.certificate_selected
+     : forall (n k : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (Y Q N c W x y : Syntax.Fin n),
+       SG.M.derives MaterialValueBounds.Z.BZC n (@nil (SG.M.Formula n))
+         (@SG.M.impl n (@MaterialValueBounds.value_boundF n c W)
+            (@SG.M.impl n (@SG.S.nonempty_subsetsF n N Q)
+               (@SG.M.impl n (@MaterialValueBounds.Z.choiceFunctionF n N c)
+                  (@SG.M.impl n
+                     (@SG.M.ex n
+                        (@SG.M.conj (S n)
+                           (@SG.M.member (S n) (@Syntax.fzero n)
+                              (@Syntax.fsucc n Y))
+                           (@SG.M.embed_bounded (S n)
+                              (@SG.candidate k n p f x))))
+                     (@SG.M.iffF n (@SG.certificateF k n p f Y Q c W x y)
+                        (@SG.S.selectedF n (@SG.candidate k n p f x) Y Q c y))))))
+SG.certificate_inhabited
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (Y Q N c W x : Syntax.Fin n),
+       SG.M.derives MaterialValueBounds.Z.BZC n (@nil (SG.M.Formula n))
+         (@SG.M.impl n (@SG.selectorF n Y Q N c W)
+            (@SG.M.impl n
+               (@SG.M.ex n
+                  (@SG.M.conj (S n)
+                     (@SG.M.member (S n) (@Syntax.fzero n)
+                        (@Syntax.fsucc n Y))
+                     (@SG.M.embed_bounded (S n) (@SG.candidate k n p f x))))
+               (@SG.M.ex n
+                  (@SG.M.conj (S n)
+                     (@SG.M.member (S n) (@Syntax.fzero n)
+                        (@Syntax.fsucc n Y))
+                     (@SG.certificateF k (S n) p
+                        (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+                        (@Syntax.fsucc n Y) (@Syntax.fsucc n Q)
+                        (@Syntax.fsucc n c) (@Syntax.fsucc n W)
+                        (@Syntax.fsucc n x) (@Syntax.fzero n))))))
+SG.certificate_total
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (X Y Q N c W : Syntax.Fin n),
+       SG.M.derives MaterialValueBounds.Z.BZC n (@nil (SG.M.Formula n))
+         (@SG.M.impl n (@SG.selectorF n Y Q N c W)
+            (@SG.M.impl n (@SG.G.relation_totalF k n p f X Y)
+               (@SG.G.relation_totalF (S (S (S (S k)))) n
+                  (@BoundedFormulaSelection.selection_certificate k p)
+                  (@SG.parameters k n f Y Q c W) X Y)))
+SG.certificate_unique
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (X Y Q N c W : Syntax.Fin n),
+       SG.M.derives MaterialValueBounds.Z.BZC n (@nil (SG.M.Formula n))
+         (@SG.M.impl n (@SG.selectorF n Y Q N c W)
+            (@SG.M.impl n (@SG.G.relation_totalF k n p f X Y)
+               (@SG.G.relation_uniqueF (S (S (S (S k)))) n
+                  (@BoundedFormulaSelection.selection_certificate k p)
+                  (@SG.parameters k n f Y Q c W) X Y)))
+SG.selected_function_exists
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (X Y Q N c W : Syntax.Fin n),
+       SG.M.derives MaterialValueBounds.Z.BZC n (@nil (SG.M.Formula n))
+         (@SG.M.impl n (@SG.selectorF n Y Q N c W)
+            (@SG.M.impl n (@SG.G.relation_totalF k n p f X Y)
+               (@SG.M.ex n
+                  (@SG.M.conj (S n)
+                     (@SG.G.graphF (S (S (S (S k)))) 
+                        (S n)
+                        (@BoundedFormulaSelection.selection_certificate k p)
+                        (fun i : Syntax.Fin (S (S (S (S k)))) =>
+                         @Syntax.fsucc n (@SG.parameters k n f Y Q c W i))
+                        (@Syntax.fzero n) (@Syntax.fsucc n X)
+                        (@Syntax.fsucc n Y))
+                     (@SG.G.functionF (S n) (@Syntax.fzero n)
+                        (@Syntax.fsucc n X) (@Syntax.fsucc n Y))))))
+SG.selected_graph_value
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n)
+         (g X Y Q N c W x y : Syntax.Fin n),
+       SG.M.derives MaterialValueBounds.Z.BZC n (@nil (SG.M.Formula n))
+         (@SG.M.impl n (@SG.selectorF n Y Q N c W)
+            (@SG.M.impl n (@SG.G.relation_totalF k n p f X Y)
+               (@SG.M.impl n
+                  (@SG.G.graphF (S (S (S (S k)))) n
+                     (@BoundedFormulaSelection.selection_certificate k p)
+                     (@SG.parameters k n f Y Q c W) g X Y)
+                  (@SG.M.impl n (@MaterialValueBounds.Z.applicationF n g x y)
+                     (@SG.M.conj n (@SG.M.member n y Y)
+                        (@SG.G.relationF k n p f x y))))))
+SG.selected_graph_laws
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (g X Y Q N c W : Syntax.Fin n),
+       SG.M.derives MaterialValueBounds.Z.BZC n (@nil (SG.M.Formula n))
+         (@SG.M.impl n (@SG.selectorF n Y Q N c W)
+            (@SG.M.impl n (@SG.G.relation_totalF k n p f X Y)
+               (@SG.M.impl n
+                  (@SG.G.graphF (S (S (S (S k)))) n
+                     (@BoundedFormulaSelection.selection_certificate k p)
+                     (@SG.parameters k n f Y Q c W) g X Y)
+                  (@SG.chosenF k n p f g X Y))))
+SG.selected_choice_exists
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (X Y Q N c W : Syntax.Fin n),
+       SG.M.derives MaterialValueBounds.Z.BZC n (@nil (SG.M.Formula n))
+         (@SG.M.impl n (@SG.selectorF n Y Q N c W)
+            (@SG.M.impl n (@SG.G.relation_totalF k n p f X Y)
+               (@SG.M.ex n
+                  (@SG.chosenF k (S n) p
+                     (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+                     (@Syntax.fzero n) (@Syntax.fsucc n X)
+                     (@Syntax.fsucc n Y)))))
+SG.bounded_formula_choice
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (X Y : Syntax.Fin n),
+       SG.M.derives MaterialValueBounds.Z.BZC n (@nil (SG.M.Formula n))
+         (@SG.M.impl n (@SG.G.relation_totalF k n p f X Y)
+            (@SG.M.ex n
+               (@SG.chosenF k (S n) p
+                  (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+                  (@Syntax.fzero n) (@Syntax.fsucc n X) 
+                  (@Syntax.fsucc n Y))))
+SG.chosenF =
+fun (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+  (f : Syntax.Fin k -> Syntax.Fin n) (g X Y : Syntax.Fin n) =>
+@SG.M.conj n (@SG.G.functionF n g X Y)
+  (@SG.M.all n
+     (@SG.M.all (S n)
+        (@SG.M.impl (S (S n))
+           (@MaterialValueBounds.Z.applicationF (S (S n))
+              (@Syntax.fsucc (S n) (@Syntax.fsucc n g))
+              (@Syntax.fsucc (S n) (@Syntax.fzero n)) 
+              (@Syntax.fzero (S n)))
+           (@SG.G.relationF k (S (S n)) p
+              (fun i : Syntax.Fin k =>
+               @Syntax.fsucc (S n) (@Syntax.fsucc n (f i)))
+              (@Syntax.fsucc (S n) (@Syntax.fzero n)) 
+              (@Syntax.fzero (S n))))))
+     : forall {k n : nat},
+       BoundedFormulas.Bounded.Formula (S (S k)) ->
+       (Syntax.Fin k -> Syntax.Fin n) ->
+       Syntax.Fin n -> Syntax.Fin n -> Syntax.Fin n -> SG.M.Formula n
+
+Arguments SG.chosenF {k n}%_nat_scope p f%_function_scope g X Y
+SG.selectorF =
+fun (n : nat) (Y Q N c W : Syntax.Fin n) =>
+@SG.M.conj n (@MaterialValueBounds.Z.powerF n Q Y)
+  (@SG.M.conj n (@SG.S.nonempty_subsetsF n N Q)
+     (@SG.M.conj n (@MaterialValueBounds.Z.choiceFunctionF n N c)
+        (@MaterialValueBounds.value_boundF n c W)))
+     : forall {n : nat},
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n -> Syntax.Fin n -> Syntax.Fin n -> SG.M.Formula n
+
+Arguments SG.selectorF {n}%_nat_scope Y Q N c W
+MS.bounded_selection_laws
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q N c : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.impl n (@MS.Z.powerF n Q Y)
+            (@MS.M.impl n (@MS.nonempty_subsetsF n N Q)
+               (@MS.M.impl n (@MS.Z.choiceFunctionF n N c)
+                  (@MS.selection_lawsF n p Y Q c))))
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       @Preservation.wf nat Ranks.RankSorts n G ->
+       @Typing.typ nat Ranks.RankSorts n G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       @InterpretedContexts.valid_valuation H s n G rho ->
+       @InterpretedContexts.realizes H s n G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

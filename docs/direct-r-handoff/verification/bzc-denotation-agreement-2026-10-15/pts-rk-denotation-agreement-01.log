@@ -1,0 +1,29 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedDenotation.v", line 39, characters 54-71:
+Error: Cannot infer the implicit parameter n of DC.valuation_code whose type
+is "nat" in
+environment:
+W, H, s : Ens
+HW : transitive_set W
+HO : INC omega_codes W
+HH : tower_envelope W H
+classical_logic : forall P : Prop, P \/ ~ P
+comparison : cardinal_comparability
+gap : infinite_powerset_gap
+choice : family_choice
+HS : selects_global_witnesses H s
+n : nat
+G : Ctx nat n
+
+File "theories/ZFC_model/dune", lines 1-118, characters 0-2401:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+116 |   BoundedDenotationSoundness
+117 |   BoundedDenotation)
+118 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedDenotation.{glob,vo} (exit 1)

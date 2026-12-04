@@ -1,0 +1,389 @@
+Warning:
+/private/tmp/pts-rk-original-operations-fresh.aBOVIG/default/theories/ZFC_model
+was previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+BL.lookup_cases_correct
+     : forall H S0 Z i G u R : Sets.Ens,
+       BL.BC.rule_holds BL.lookup_cases (BL.case_env H S0 Z i G u) R <->
+       (exists D : Sets.Ens,
+          Sets.IN D H /\
+          (exists A : Sets.Ens,
+             Sets.IN A H /\
+             Sets.EQ G (Cartesian.Couple D A) /\
+             (Sets.EQ i Axioms.Vide /\ Sets.IN (BL.BW.node Z A u) S0 \/
+              (exists j : Sets.Ens,
+                 Sets.IN j CountableCodes.omega_codes /\
+                 (exists v : Sets.Ens,
+                    Sets.IN v H /\
+                    Sets.EQ i (Axioms.Sing j) /\
+                    (Sets.IN (BL.BW.node j D v) H /\
+                     Sets.IN (BL.BW.node j D v) R) /\
+                    Sets.IN (BL.BW.node Z v u) S0)))))
+BL.lookup_step_correct
+     : forall H S0 Z R i G u : Sets.Ens,
+       BL.BC.step BL.lookup_rule (BL.lookup_params H S0 Z) R
+         (BL.BW.node i G u) <->
+       Sets.IN i CountableCodes.omega_codes /\
+       Sets.IN G H /\
+       Sets.IN u H /\
+       BL.BC.rule_holds BL.lookup_cases (BL.case_env H S0 Z i G u) R
+BL.context_lookup_sound
+     : forall (H : Sets.Ens) (n : nat) (G : Context.Ctx nat n)
+         (i : Syntax.Fin n) (u : Sets.Ens),
+       Sets.IN
+         (BL.BW.node
+            (CodeUniverses.CodeUniverses.numeral (BL.DC.fin_index i))
+            (BL.DC.context_code G) u)
+         (BL.context_lookup H) ->
+       Sets.EQ u (BL.DC.term_code (Context.index G i))
+BL.context_lookup_complete
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (G : Context.Ctx nat n) (i : Syntax.Fin n),
+       Sets.IN
+         (BL.BW.node
+            (CodeUniverses.CodeUniverses.numeral (BL.DC.fin_index i))
+            (BL.DC.context_code G) (BL.DC.term_code (Context.index G i)))
+         (BL.context_lookup H)
+BL.context_lookup_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (G : Context.Ctx nat n) (i : Syntax.Fin n)
+         (u : Sets.Ens),
+       Sets.IN
+         (BL.BW.node
+            (CodeUniverses.CodeUniverses.numeral (BL.DC.fin_index i))
+            (BL.DC.context_code G) u)
+         (BL.context_lookup H) <->
+       Sets.EQ u (BL.DC.term_code (Context.index G i))
+BL.context_lookup_formula_graph
+     : forall H i G u : Sets.Ens,
+       BoundedFormulas.Bounded.holds BL.context_lookup_formula
+         (BL.formula_env H i G u) <->
+       Sets.IN (BL.BW.node i G u) (BL.context_lookup H)
+BL.original_context_lookup_formula_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (G : Context.Ctx nat n) (i : Syntax.Fin n)
+         (u : Sets.Ens),
+       BoundedFormulas.Bounded.holds BL.context_lookup_formula
+         (BL.formula_env H
+            (CodeUniverses.CodeUniverses.numeral (BL.DC.fin_index i))
+            (BL.DC.context_code G) u) <->
+       Sets.EQ u (BL.DC.term_code (Context.index G i))
+BL.lookup_candidate_exists_in_BZC
+     : MaterialSetTheory.MaterialSetTheory.derives
+         MaterialZermelo.MaterialZermelo.BZC 6 nil
+         (MaterialSetTheory.MaterialSetTheory.bounded_separation Syntax.fzero
+            (BL.BC.least_formula BL.lookup_rule))
+BS.quad_formula_correct
+     : forall (r : Syntax.Fin ?n -> Sets.Ens) (j k s t u : Syntax.Fin ?n),
+       BoundedFormulas.Bounded.holds (BS.quadF j k s t u) r <->
+       Sets.EQ (r j) (BS.quad (r k) (r s) (r t) (r u))
+where
+?n : [ |- nat]
+BS.variable_substitution_sound
+     : forall (H : Sets.Ens) (m n : nat) (t : Syntax.Term nat n)
+         (i : Syntax.Fin (S m + n)) (u : Sets.Ens),
+       Sets.IN
+         (BS.quad (CodeUniverses.CodeUniverses.numeral m) 
+            (BS.DC.term_code t)
+            (CodeUniverses.CodeUniverses.numeral (BS.DC.fin_index i)) u)
+         (BS.variable_substitution H) ->
+       Sets.EQ u (BS.DC.term_code (Syntax.push t i))
+BS.variable_substitution_complete
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (m n : nat) (t : Syntax.Term nat n) (i : Syntax.Fin (S m + n)),
+       Sets.IN
+         (BS.quad (CodeUniverses.CodeUniverses.numeral m) 
+            (BS.DC.term_code t)
+            (CodeUniverses.CodeUniverses.numeral (BS.DC.fin_index i))
+            (BS.DC.term_code (Syntax.push t i)))
+         (BS.variable_substitution H)
+BS.variable_substitution_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (m n : nat) (t : Syntax.Term nat n) 
+         (i : Syntax.Fin (S m + n)) (u : Sets.Ens),
+       Sets.IN
+         (BS.quad (CodeUniverses.CodeUniverses.numeral m) 
+            (BS.DC.term_code t)
+            (CodeUniverses.CodeUniverses.numeral (BS.DC.fin_index i)) u)
+         (BS.variable_substitution H) <->
+       Sets.EQ u (BS.DC.term_code (Syntax.push t i))
+BS.term_substitution_sound
+     : forall (H : Sets.Ens) (l : nat) (f : Syntax.Term nat l) 
+         (m n : nat) (E : l = S (m + n)) (t : Syntax.Term nat n)
+         (u : Sets.Ens),
+       Sets.IN
+         (BS.quad (CodeUniverses.CodeUniverses.numeral m) 
+            (BS.DC.term_code t) (BS.DC.term_code f) u)
+         (BS.substitution_relation H) ->
+       Sets.EQ u (BS.DC.term_code (Syntax.subst_at (BS.cast_term E f) t))
+BS.term_substitution_complete
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (l : nat) (f : Syntax.Term nat l) (m n : nat)
+         (E : l = S (m + n)) (t : Syntax.Term nat n),
+       Sets.IN
+         (BS.quad (CodeUniverses.CodeUniverses.numeral m) 
+            (BS.DC.term_code t) (BS.DC.term_code f)
+            (BS.DC.term_code (Syntax.subst_at (BS.cast_term E f) t)))
+         (BS.substitution_relation H)
+BS.original_subst_at_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (m n : nat) (f : Syntax.Term nat (S (m + n)))
+         (t : Syntax.Term nat n) (u : Sets.Ens),
+       Sets.IN
+         (BS.quad (CodeUniverses.CodeUniverses.numeral m) 
+            (BS.DC.term_code t) (BS.DC.term_code f) u)
+         (BS.substitution_relation H) <->
+       Sets.EQ u (BS.DC.term_code (Syntax.subst_at f t))
+BS.original_subst_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (f : Syntax.Term nat (S n)) 
+         (t : Syntax.Term nat n) (u : Sets.Ens),
+       Sets.IN
+         (BS.quad (CodeUniverses.CodeUniverses.numeral 0) 
+            (BS.DC.term_code t) (BS.DC.term_code f) u)
+         (BS.substitution_relation H) <->
+       Sets.EQ u (BS.DC.term_code (Syntax.subst f t))
+BS.substitution_formula_graph
+     : forall H k s t u : Sets.Ens,
+       BoundedFormulas.Bounded.holds BS.substitution_formula
+         (BS.formula_env H k s t u) <->
+       Sets.IN (BS.quad k s t u) (BS.substitution_relation H)
+BS.original_subst_at_formula_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (m n : nat) (f : Syntax.Term nat (S (m + n)))
+         (t : Syntax.Term nat n) (u : Sets.Ens),
+       BoundedFormulas.Bounded.holds BS.substitution_formula
+         (BS.formula_env H (CodeUniverses.CodeUniverses.numeral m)
+            (BS.DC.term_code t) (BS.DC.term_code f) u) <->
+       Sets.EQ u (BS.DC.term_code (Syntax.subst_at f t))
+BS.original_subst_formula_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (f : Syntax.Term nat (S n)) 
+         (t : Syntax.Term nat n) (u : Sets.Ens),
+       BoundedFormulas.Bounded.holds BS.substitution_formula
+         (BS.formula_env H (CodeUniverses.CodeUniverses.numeral 0)
+            (BS.DC.term_code t) (BS.DC.term_code f) u) <->
+       Sets.EQ u (BS.DC.term_code (Syntax.subst f t))
+BS.variable_candidate_exists_in_BZC
+     : MaterialSetTheory.MaterialSetTheory.derives
+         MaterialZermelo.MaterialZermelo.BZC 6 nil
+         (MaterialSetTheory.MaterialSetTheory.bounded_separation Syntax.fzero
+            (BS.BC.least_formula BS.variable_rule))
+BS.term_candidate_exists_in_BZC
+     : MaterialSetTheory.MaterialSetTheory.derives
+         MaterialZermelo.MaterialZermelo.BZC 5 nil
+         (MaterialSetTheory.MaterialSetTheory.bounded_separation Syntax.fzero
+            (BS.BC.least_formula BS.term_rule))
+BR.reduction_cases_correct
+     : forall H t u R : Sets.Ens,
+       BR.BC.rule_holds BR.reduction_cases (BR.cases_env H t u) R <->
+       BR.binary_step H R 1 true t u \/
+       BR.binary_step H R 1 false t u \/
+       BR.binary_step H R 3 true t u \/
+       BR.binary_step H R 3 false t u \/
+       BR.binary_step H R 4 true t u \/
+       BR.binary_step H R 4 false t u \/ BR.beta_step H t u
+BR.reduction_relation_sound
+     : forall (H : Sets.Ens) (n : nat) (t : Syntax.Term nat n) (u : Sets.Ens),
+       Sets.IN (Cartesian.Couple (BR.DC.term_code t) u)
+         (BR.reduction_relation H) ->
+       exists t' : Syntax.Term nat n,
+         Sets.EQ u (BR.DC.term_code t') /\ Reduction.step nat n t t'
+BR.reduction_relation_complete
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (t t' : Syntax.Term nat n),
+       Reduction.step nat n t t' ->
+       Sets.IN (Cartesian.Couple (BR.DC.term_code t) (BR.DC.term_code t'))
+         (BR.reduction_relation H)
+BR.original_step_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (t t' : Syntax.Term nat n),
+       Sets.IN (Cartesian.Couple (BR.DC.term_code t) (BR.DC.term_code t'))
+         (BR.reduction_relation H) <->
+       Reduction.step nat n t t'
+BR.reduction_formula_graph
+     : forall H t u : Sets.Ens,
+       BoundedFormulas.Bounded.holds BR.reduction_formula
+         (BR.cases_env H t u) <->
+       Sets.IN (Cartesian.Couple t u) (BR.reduction_relation H)
+BR.original_step_formula_output_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (t : Syntax.Term nat n) (u : Sets.Ens),
+       BoundedFormulas.Bounded.holds BR.reduction_formula
+         (BR.cases_env H (BR.DC.term_code t) u) <->
+       (exists t' : Syntax.Term nat n,
+          Sets.EQ u (BR.DC.term_code t') /\ Reduction.step nat n t t')
+BR.original_step_formula_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (t t' : Syntax.Term nat n),
+       BoundedFormulas.Bounded.holds BR.reduction_formula
+         (BR.cases_env H (BR.DC.term_code t) (BR.DC.term_code t')) <->
+       Reduction.step nat n t t'
+BR.reduction_candidate_exists_in_BZC
+     : MaterialSetTheory.MaterialSetTheory.derives
+         MaterialZermelo.MaterialZermelo.BZC 6 nil
+         (MaterialSetTheory.MaterialSetTheory.bounded_separation Syntax.fzero
+            (BR.BC.least_formula BR.reduction_rule))
+BV.path_cases_correct
+     : forall H k t u R : Sets.Ens,
+       BV.BC.rule_holds BV.path_cases (BV.cases_env H k t u) R <->
+       BV.path_step H R k t u
+BV.path_relation_sound
+     : forall (H : Sets.Ens) (k n : nat) (t : Syntax.Term nat n)
+         (u : Sets.Ens),
+       Sets.IN
+         (BV.BW.node (CodeUniverses.CodeUniverses.numeral k)
+            (BV.DC.term_code t) u)
+         (BV.path_relation H) ->
+       exists t' : Syntax.Term nat n,
+         Sets.EQ u (BV.DC.term_code t') /\
+         AbstractRewriting.RTC (Reduction.step nat n) t t'
+BV.path_relation_complete
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (t t' : Syntax.Term nat n),
+       AbstractRewriting.RTC (Reduction.step nat n) t t' ->
+       exists k : nat,
+         Sets.IN
+           (BV.BW.node (CodeUniverses.CodeUniverses.numeral k)
+              (BV.DC.term_code t) (BV.DC.term_code t'))
+           (BV.path_relation H)
+BV.path_formula_graph
+     : forall H t u : Sets.Ens,
+       BoundedFormulas.Bounded.holds BV.path_formula (BV.BR.cases_env H t u) <->
+       (exists k : nat,
+          Sets.IN (BV.BW.node (CodeUniverses.CodeUniverses.numeral k) t u)
+            (BV.path_relation H))
+BV.original_path_formula_output_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (t : Syntax.Term nat n) (u : Sets.Ens),
+       BoundedFormulas.Bounded.holds BV.path_formula
+         (BV.BR.cases_env H (BV.DC.term_code t) u) <->
+       (exists t' : Syntax.Term nat n,
+          Sets.EQ u (BV.DC.term_code t') /\
+          AbstractRewriting.RTC (Reduction.step nat n) t t')
+BV.conversion_formula_graph
+     : forall H t u : Sets.Ens,
+       BoundedFormulas.Bounded.holds BV.conversion_formula
+         (BV.BR.cases_env H t u) <->
+       (exists v : Sets.Ens,
+          Sets.IN v H /\
+          BoundedFormulas.Bounded.holds BV.path_formula
+            (BV.BR.cases_env H t v) /\
+          BoundedFormulas.Bounded.holds BV.path_formula
+            (BV.BR.cases_env H u v))
+BV.original_conversion_formula_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (t u : Syntax.Term nat n),
+       BoundedFormulas.Bounded.holds BV.conversion_formula
+         (BV.BR.cases_env H (BV.DC.term_code t) (BV.DC.term_code u)) <->
+       DefEq.def_equiv nat n t u
+BV.path_candidate_exists_in_BZC
+     : MaterialSetTheory.MaterialSetTheory.derives
+         MaterialZermelo.MaterialZermelo.BZC 6 nil
+         (MaterialSetTheory.MaterialSetTheory.bounded_separation Syntax.fzero
+            (BV.BC.least_formula BV.path_rule))
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       Preservation.wf G ->
+       Typing.typ G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       InterpretedContexts.valid_valuation H s G rho ->
+       InterpretedContexts.realizes H s G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

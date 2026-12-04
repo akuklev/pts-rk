@@ -1,0 +1,25 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+File "./theories/ZFC_model/MaterialTypingScopes.v", line 328, characters 26-27:
+Error: Cannot infer this placeholder of type "list (Formula n)" in
+environment:
+n : nat
+p : Fin 14 -> Fin n
+a, G, A, U : Fin n
+
+File "theories/ZFC_model/dune", lines 1-140, characters 0-2916:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+138 |   MaterialContextScoping
+139 |   MaterialTypingScopes)
+140 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialTypingScopes.{glob,vo} (exit 1)

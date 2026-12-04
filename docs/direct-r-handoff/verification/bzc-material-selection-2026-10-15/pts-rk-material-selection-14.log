@@ -1,0 +1,23 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialBoundedSelection.v", line 218, characters 30-31:
+Error: Cannot infer this placeholder of type "list (Formula (S n))" in
+environment:
+n : nat
+p : Bounded.Formula (S n)
+Y, Q, N, c, y : Fin n
+HS :
+  derives Z.BZC n (selectedF p Y Q c y :: Z.choiceFunctionF N c :: nil)
+    (selectedF p Y Q c y)
+
+File "theories/ZFC_model/dune", lines 1-123, characters 0-2525:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+121 |   MaterialLogic
+122 |   MaterialBoundedSelection)
+123 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialBoundedSelection.{glob,vo} (exit 1)

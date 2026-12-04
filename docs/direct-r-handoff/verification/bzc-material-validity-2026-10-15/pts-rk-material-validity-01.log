@@ -1,0 +1,17 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialSemanticValidity.v", line 32, characters 42-55:
+Error: The reference DR.TR.scopedF was not found in the current environment.
+Did you mean MM.DR.scopedF, BV.DR.scopedF, MM.DR.scopesF or BV.DR.scopesF?
+
+File "theories/ZFC_model/dune", lines 1-135, characters 0-2783:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+133 |   MaterialNodes
+134 |   MaterialSemanticValidity)
+135 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialSemanticValidity.{glob,vo} (exit 1)

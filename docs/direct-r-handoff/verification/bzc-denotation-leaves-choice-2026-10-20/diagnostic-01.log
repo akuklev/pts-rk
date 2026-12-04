@@ -1,0 +1,36 @@
+Warning: /private/tmp/pts-rk-bzc-split.VAAGHc/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning: /private/tmp/pts-rk-bzc-split.VAAGHc/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+Chars 226 - 264 [From~Stdlib~Require~Import~Lis...] 0.076 secs (0.032u,0.011s)
+Chars 265 - 305 [From~Equations~Require~Import~...] 0.04 secs (0.015u,0.006s)
+Chars 306 - 339 [From~PTSrk~Require~Import~Syntax.] 0.003 secs (0.u,0.s)
+Chars 340 - 411 [From~PTSrkModel~Require~Import...] 0.005 secs (0.001u,0.s)
+Chars 412 - 609 [From~PTSrkBZCModel~Require~Imp...] 9.652 secs (8.922u,0.438s)
+Chars 611 - 649 [Module~MaterialDenotationConst...] 0. secs (0.u,0.s)
+Chars 650 - 707 [Import~MaterialSemanticValidit...] 0.627 secs (0.608u,0.014s)
+Chars 708 - 773 [Import~MaterialValidityConstru...] 0. secs (0.u,0.s)
+Chars 774 - 842 [Import~M~MaterialLogic.Materia...] 0. secs (0.u,0.s)
+Chars 843 - 890 [Module~DC:=~~DenotationCoding....] 0.049 secs (0.047u,0.001s)
+Chars 891 - 922 [#[local]~Abbreviation~v0~:=~fz...] 0. secs (0.u,0.s)
+Chars 923 - 959 [#[local]~Abbreviation~v1~:=~(f...] 0. secs (0.u,0.s)
+Chars 961 - 1060 [Definition~denotationNodeF~{n}...] 0. secs (0.u,0.s)
+Chars 1061 - 1252 [Lemma~denotation_node_rename~{...] 0. secs (0.u,0.s)
+Chars 1253 - 1259 [Proof.] 0. secs (0.u,0.s)
+Chars 1262 - 1357 [unfold~denotationNodeF,~DR.nod...] 0.003 secs (0.003u,0.s)
+Chars 1358 - 1362 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 1363 - 1505 [Definition~denotationCertifica...] 0. secs (0.u,0.s)
+Chars 1506 - 1691 [Lemma~denotation_certificate_r...] 0. secs (0.u,0.s)
+Chars 1692 - 1698 [Proof.] 0. secs (0.u,0.s)
+Chars 1701 - 1804 [unfold~denotationCertificateF;...] 0.001 secs (0.001u,0.s)
+Chars 1805 - 1809 [Qed.] 0. secs (0.u,0.s)
+Chars 1810 - 2016 [Lemma~judgment_shape~{n}~(p~:~...] 0. secs (0.u,0.s)
+Chars 2017 - 2023 [Proof.] 0. secs (0.u,0.s)
+Chars 2026 - 2082 [unfold~judgmentF,~BV.DI.judgme...] 0. secs (0.u,0.s)
+Chars 2085 - 2140 [unfold~DR.judgment_formula;~cb...] 0. secs (0.u,0.s)
+Chars 2143 - 2246 [unfold~DR.relation_certificate...] 23.021 secs (22.295u,0.575s)
+File "/tmp/pts-rk-bzc-split.VAAGHc/default/theories/BZC_model/MaterialDenotationConstructors.v", line 47, characters 2-105:
+Error: User interrupt.
+

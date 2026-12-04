@@ -1,0 +1,35 @@
+(** Explicit theorem types and transitive assumptions for actual graph
+    agreement, faithful judgment coding, the bounded family premise, and
+    the actual dependent-function set's bounded predicate.
+    This audit does not declare the whole material BZC reduction complete. *)
+From PTSrkModel Require Import GraphDenotation DenotationCoding
+  BoundedDenotationFamily BoundedSemanticProduct BoundedClosure ModelSoundness.
+
+Check GraphDenotation.GraphDenotation.forget.
+Check GraphDenotation.GraphDenotation.original_graph_agreement.
+Check GraphDenotation.GraphDenotation.original_graph_realization.
+Check DenotationCoding.DenotationCoding.term_code_injective.
+Check DenotationCoding.DenotationCoding.judgment_scope_injective.
+Check DenotationCoding.DenotationCoding.judgment_code_injective.
+Check DenotationCoding.DenotationCoding.original_judgment_bound.
+Check DenotationCoding.DenotationCoding.judgment_member_correct.
+Check BoundedDenotationFamily.BoundedDenotationFamily.original_family_formula_correct.
+Check BoundedSemanticProduct.BoundedSemanticProduct.semantic_function_set_formula_correct.
+Check ModelSoundness.original_typing_sound.
+
+Print Assumptions GraphDenotation.GraphDenotation.forget.
+Print Assumptions GraphDenotation.GraphDenotation.original_value_bound.
+Print Assumptions GraphDenotation.GraphDenotation.original_graph_agreement.
+Print Assumptions GraphDenotation.GraphDenotation.original_graph_realization.
+Print Assumptions DenotationCoding.DenotationCoding.term_code_injective.
+Print Assumptions DenotationCoding.DenotationCoding.context_code_injective.
+Print Assumptions DenotationCoding.DenotationCoding.valuation_code_injective.
+Print Assumptions DenotationCoding.DenotationCoding.judgment_code_injective.
+Print Assumptions DenotationCoding.DenotationCoding.judgment_scope_injective.
+Print Assumptions DenotationCoding.DenotationCoding.original_judgment_bound.
+Print Assumptions DenotationCoding.DenotationCoding.judgment_member_correct.
+Print Assumptions BoundedDenotationFamily.BoundedDenotationFamily.original_family_formula_correct.
+Print Assumptions BoundedSemanticProduct.BoundedSemanticProduct.product_formula_correct.
+Print Assumptions BoundedSemanticProduct.BoundedSemanticProduct.semantic_function_set_formula_correct.
+Print Assumptions BoundedClosure.BoundedClosure.least_closure_from_bounded_separation_and_power.
+Print Assumptions ModelSoundness.original_typing_sound.

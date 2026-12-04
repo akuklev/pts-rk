@@ -1,0 +1,114 @@
+Warning: /private/tmp/pts-rk-bzc-split.VAAGHc/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning: /private/tmp/pts-rk-bzc-split.VAAGHc/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+MaterialTypingBounds.typing_input_bounds
+     : forall (n : nat) (f : Syntax.Fin 5 -> Syntax.Fin n)
+         (a G t T : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.BZC n nil
+         (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+            (MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.powerF
+               (f (Syntax.fsucc (Syntax.fsucc (Syntax.fsucc Syntax.fzero))))
+               (f Syntax.fzero))
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+               (MaterialTypingBounds.TS.typingF f a G t T)
+               (MaterialTypingBounds.typingBoundsF f a G t T)))
+MaterialTypingBounds.original_typing_input_bounds
+     : MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.BZC 9 nil
+         (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+            (MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.powerF
+               (MaterialSemanticValidity.MaterialSemanticValidity.DR.up 7
+                  Syntax.fzero)
+               (MaterialSemanticValidity.MaterialSemanticValidity.DR.up 4
+                  Syntax.fzero))
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+               (MaterialSemanticValidity.MaterialSemanticValidity.M.embed_bounded
+                  MaterialTypingBounds.TS.BT.typing_formula)
+               (MaterialTypingBounds.typingBoundsF
+                  (fun i : Syntax.Fin 5 =>
+                   MaterialSemanticValidity.MaterialSemanticValidity.DR.up 4
+                     i)
+                  (Syntax.fsucc (Syntax.fsucc (Syntax.fsucc Syntax.fzero)))
+                  (Syntax.fsucc (Syntax.fsucc Syntax.fzero))
+                  (Syntax.fsucc Syntax.fzero) Syntax.fzero)))
+MaterialTypingBounds.typed_declaration_bound
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (a G A U : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.BZC n nil
+         (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+            (MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.powerF
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.phslot)
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.hslot))
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+               (MaterialTypingBounds.TS.typingF
+                  (MaterialValuationScoping.MaterialValuationScoping.model_parameters
+                     p)
+                  a G A U)
+               (MaterialSemanticValidity.MaterialSemanticValidity.M.member A
+                  (p
+                     MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.hslot))))
+MaterialTypingBounds.validity_extension_bounded
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (a G r b D A U s x c : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.BZC n nil
+         (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+            (MaterialSemanticValidity.MaterialSemanticValidity.MC.Z.powerF
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.phslot)
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.hslot))
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+               (MaterialContextScoping.MaterialContextScoping.childBoundsF p
+                  a G r)
+               (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                  (MaterialContextScoping.MaterialContextScoping.scopePairBoundsF
+                     p a G r)
+                  (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                     (MaterialSemanticValidity.MaterialSemanticValidity.MN.nodeMemberF
+                        (p
+                           MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.hslot)
+                        a G r)
+                     (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                        (MaterialTypingBounds.TS.typingF
+                           (MaterialValuationScoping.MaterialValuationScoping.model_parameters
+                              p)
+                           b D A U)
+                        (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                           (MaterialTypingBounds.semanticBoundsF p x c)
+                           (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                              (MaterialValidityConstructors.MaterialValidityConstructors.extensionDataF
+                                 p a G r b D A s x c)
+                              (MaterialSemanticValidity.MaterialSemanticValidity.M.impl
+                                 (MaterialSemanticValidity.MaterialSemanticValidity.validF
+                                    p b D s)
+                                 (MaterialSemanticValidity.MaterialSemanticValidity.validF
+                                    p a G r)))))))))
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       Preservation.wf G ->
+       Typing.typ G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       InterpretedContexts.valid_valuation H s G rho ->
+       InterpretedContexts.realizes H s G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

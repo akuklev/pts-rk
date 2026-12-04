@@ -1,0 +1,24 @@
+File "theories/BZC_model/dune", lines 1-59, characters 0-1341:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkBZCModel)
+ 3 |  (package pts-rk)
+....
+57 |   NumeralDomainAgreement
+58 |   ChoiceAudit)
+59 |  (theories Stdlib Equations ZFC PTSrk PTSrkModel))
+Warning: /private/tmp/pts-rk-bzc-sort.RTSnx1/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning: /private/tmp/pts-rk-bzc-sort.RTSnx1/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/BZC_model/NumeralDomainAgreement.v", line 85, characters 22-44:
+Error: Unable to apply lemma of type
+ "forall (n : nat) (r : Fin n -> Ens) (H Q z O : Fin n),
+  M.holds (ND.numeralsF H Q z O) r <->
+  (forall x : Ens,
+   IN x (r O) <->
+   IN x (r H) /\
+   (forall R : Ens, IN R (r Q) -> closed (r H) (r z) R -> IN x R))"
+on hypothesis of type "M.holds (ND.numeralsF v0 v1 v2 v3) (environment H O)".
+

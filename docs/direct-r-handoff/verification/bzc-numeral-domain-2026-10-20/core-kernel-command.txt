@@ -1,0 +1,1 @@
+opam exec -- rocq check -silent -o -Q /tmp/pts-rk-bzc-numerals.odd7Cz/default/theories PTSrk PTSrk.Ranks 

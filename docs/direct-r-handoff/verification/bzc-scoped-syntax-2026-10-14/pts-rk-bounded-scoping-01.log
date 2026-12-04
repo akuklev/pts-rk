@@ -1,0 +1,17 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedScoping.v", line 51, characters 74-93:
+Error: The variable finite_subset_omega was not found in the current
+environment.
+
+File "theories/ZFC_model/dune", lines 1-110, characters 0-2219:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+108 |   BoundedConversion
+109 |   BoundedScoping)
+110 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedScoping.{glob,vo} (exit 1)

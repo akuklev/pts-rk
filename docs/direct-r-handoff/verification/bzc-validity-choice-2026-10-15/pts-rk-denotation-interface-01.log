@@ -1,0 +1,23 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedDenotationInterface.v", line 33, characters 36-51:
+Error:
+In environment
+q : nat
+p : Fin 14 -> Fin q
+a : ?T
+x : ?T0
+The term "fsucc (p dslot)" has type "Fin (S q)"
+while it is expected to have type "Fin 14 -> Fin ?q".
+
+File "theories/ZFC_model/dune", lines 1-119, characters 0-2430:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+117 |   BoundedDenotation
+118 |   BoundedDenotationInterface)
+119 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedDenotationInterface.{glob,vo} (exit 1)

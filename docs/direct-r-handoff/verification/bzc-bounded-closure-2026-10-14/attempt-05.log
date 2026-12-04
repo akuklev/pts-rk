@@ -1,0 +1,67 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedClosure.v", line 182, characters 29-56:
+Error:
+In environment
+n : nat
+J : Ens
+p : Rule (S n)
+r : Fin n -> Ens
+j : Ens
+H : IN j (least J p r)
+x : Ens
+y : Ens
+Unable to unify
+ "(fix holds (n : nat) (p : Formula n) {struct p} : (Fin n -> Ens) -> Prop :=
+     match p in Formula n0 return (Fin n0 -> Ens) -> Prop with
+     | @equal n0 x y => fun r : Fin n0 -> Ens => EQ (r x) (r y)
+     | @member n0 x y => fun r : Fin n0 -> Ens => IN (r x) (r y)
+     | @falsum n0 => fun _ : Fin n0 -> Ens => False
+     | @conj n0 p0 q =>
+         fun r : Fin n0 -> Ens => holds n0 p0 r /\ holds n0 q r
+     | @disj n0 p0 q =>
+         fun r : Fin n0 -> Ens => holds n0 p0 r \/ holds n0 q r
+     | @impl n0 p0 q =>
+         fun r : Fin n0 -> Ens => holds n0 p0 r -> holds n0 q r
+     | @all n0 b p0 =>
+         fun r : Fin n0 -> Ens =>
+         forall x : Ens, IN x (r b) -> holds (S n0) p0 (fin_match x r)
+     | @ex n0 b p0 =>
+         fun r : Fin n0 -> Ens =>
+         exists x : Ens, IN x (r b) /\ holds (S n0) p0 (fin_match x r)
+     end)
+    (S (S (S ?n))) (least_formula ?p)
+    (fin_match x (fin_match ?J (fin_match (Power ?J) ?r)))"
+with
+ "(fix holds (n : nat) (p : Formula n) {struct p} : (Fin n -> Ens) -> Prop :=
+     match p in Formula n0 return (Fin n0 -> Ens) -> Prop with
+     | @equal n0 x y => fun r : Fin n0 -> Ens => EQ (r x) (r y)
+     | @member n0 x y => fun r : Fin n0 -> Ens => IN (r x) (r y)
+     | @falsum n0 => fun _ : Fin n0 -> Ens => False
+     | @conj n0 p0 q =>
+         fun r : Fin n0 -> Ens => holds n0 p0 r /\ holds n0 q r
+     | @disj n0 p0 q =>
+         fun r : Fin n0 -> Ens => holds n0 p0 r \/ holds n0 q r
+     | @impl n0 p0 q =>
+         fun r : Fin n0 -> Ens => holds n0 p0 r -> holds n0 q r
+     | @all n0 b p0 =>
+         fun r : Fin n0 -> Ens =>
+         forall x : Ens, IN x (r b) -> holds (S n0) p0 (fin_match x r)
+     | @ex n0 b p0 =>
+         fun r : Fin n0 -> Ens =>
+         exists x : Ens, IN x (r b) /\ holds (S n0) p0 (fin_match x r)
+     end)
+    (S (S (S n))) (least_formula p)
+    (fin_match j (fin_match J (fin_match (Power J) r)))".
+
+File "theories/ZFC_model/dune", lines 1-97, characters 0-1941:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkModel)
+ 3 |  (package pts-rk)
+....
+95 |   RankedNormalization
+96 |   ModelSoundness)
+97 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedClosure.{glob,vo} (exit 1)

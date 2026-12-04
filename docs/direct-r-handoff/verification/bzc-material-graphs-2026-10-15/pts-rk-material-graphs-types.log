@@ -1,0 +1,204 @@
+Warning:
+/private/tmp/pts-rk-material-graphs-fresh.lVrxAm/default/theories/ZFC_model
+was previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+@MG.graph_predicate_embeds ?k ?n
+     : forall (p : BoundedFormulas.Bounded.Formula (S (S ?k)))
+         (f : Syntax.Fin ?k -> Syntax.Fin ?n) (X Y : Syntax.Fin ?n),
+       @MG.M.embed_bounded (S ?n) (@MG.graph_predicate ?k ?n p f X Y) =
+       @MG.relation_edgeF ?k (S ?n) p
+         (fun i : Syntax.Fin ?k => @Syntax.fsucc ?n (f i))
+         (@Syntax.fsucc ?n X) (@Syntax.fsucc ?n Y) 
+         (@Syntax.fzero ?n)
+where
+?k : [ |- nat]
+?n : [ |- nat]
+MG.separated_graph_exists
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (C X Y : Syntax.Fin n),
+       MG.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MG.M.Formula n))
+         (@MG.M.ex n
+            (@MG.separated_graphF k (S n) p
+               (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+               (@Syntax.fzero n) (@Syntax.fsucc n C) 
+               (@Syntax.fsucc n X) (@Syntax.fsucc n Y)))
+MG.separated_graph_correct
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (g C X Y : Syntax.Fin n),
+       MG.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MG.M.Formula n))
+         (@MG.M.impl n
+            (@MaterialCartesian.MaterialCartesian.cartesianF n C X Y)
+            (@MG.M.impl n (@MG.separated_graphF k n p f g C X Y)
+               (@MG.graphF k n p f g X Y)))
+MG.graph_exists
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (X Y : Syntax.Fin n),
+       MG.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MG.M.Formula n))
+         (@MG.M.ex n
+            (@MG.graphF k (S n) p
+               (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+               (@Syntax.fzero n) (@Syntax.fsucc n X) 
+               (@Syntax.fsucc n Y)))
+MG.graph_application
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (g X Y x y : Syntax.Fin n),
+       MG.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MG.M.Formula n))
+         (@MG.M.impl n (@MG.graphF k n p f g X Y)
+            (@MG.M.iffF n
+               (@MaterialCartesian.MaterialCartesian.Z.applicationF n g x y)
+               (@MG.M.conj n (@MG.M.member n x X)
+                  (@MG.M.conj n (@MG.M.member n y Y)
+                     (@MG.relationF k n p f x y)))))
+MG.graph_no_junk
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (g X Y : Syntax.Fin n),
+       MG.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MG.M.Formula n))
+         (@MG.M.impl n (@MG.graphF k n p f g X Y)
+            (@MG.M.embed_bounded n (@BoundedBijections.graphF n X Y g)))
+MG.graph_total
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (g X Y : Syntax.Fin n),
+       MG.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MG.M.Formula n))
+         (@MG.M.impl n (@MG.graphF k n p f g X Y)
+            (@MG.M.impl n (@MG.relation_totalF k n p f X Y)
+               (@MG.M.embed_bounded n (@BoundedProducts.totalF n X Y g))))
+MG.graph_unique
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (g X Y : Syntax.Fin n),
+       MG.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MG.M.Formula n))
+         (@MG.M.impl n (@MG.graphF k n p f g X Y)
+            (@MG.M.impl n (@MG.relation_uniqueF k n p f X Y)
+               (@MG.M.embed_bounded n (@BoundedProducts.uniqueF n X Y g))))
+MG.graph_function_laws
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (g X Y : Syntax.Fin n),
+       MG.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MG.M.Formula n))
+         (@MG.M.impl n (@MG.graphF k n p f g X Y)
+            (@MG.M.impl n (@MG.relation_totalF k n p f X Y)
+               (@MG.M.impl n (@MG.relation_uniqueF k n p f X Y)
+                  (@MG.functionF n g X Y))))
+MG.functional_graph_exists
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (X Y : Syntax.Fin n),
+       MG.M.derives MaterialCartesian.MaterialCartesian.Z.BZC n
+         (@nil (MG.M.Formula n))
+         (@MG.M.impl n (@MG.relation_totalF k n p f X Y)
+            (@MG.M.impl n (@MG.relation_uniqueF k n p f X Y)
+               (@MG.M.ex n
+                  (@MG.M.conj (S n)
+                     (@MG.graphF k (S n) p
+                        (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+                        (@Syntax.fzero n) (@Syntax.fsucc n X)
+                        (@Syntax.fsucc n Y))
+                     (@MG.functionF (S n) (@Syntax.fzero n)
+                        (@Syntax.fsucc n X) (@Syntax.fsucc n Y))))))
+MA.value_unique_apply
+     : forall (n : nat) (G : list (MA.M.Formula n)) (g x v y : Syntax.Fin n),
+       MA.M.derives MaterialGraphs.Z.BZC n G (@MA.value_uniqueF n g x v) ->
+       MA.M.derives MaterialGraphs.Z.BZC n G
+         (@MaterialGraphs.Z.applicationF n g x y) ->
+       MA.M.derives MaterialGraphs.Z.BZC n G (@MA.M.equal n y v)
+MA.apply_value_cover
+     : forall (n : nat) (G : list (MA.M.Formula n))
+         (W g x y z : Syntax.Fin n),
+       MA.M.derives MaterialGraphs.Z.BZC n G
+         (@MA.M.embed_bounded n (@BoundedApplication.applyValueF n W g x y)) ->
+       MA.M.derives MaterialGraphs.Z.BZC n G (@MA.M.member n z y) ->
+       MA.M.derives MaterialGraphs.Z.BZC n G
+         (@MA.M.ex n
+            (@MA.M.conj (S n)
+               (@MA.M.member (S n) (@Syntax.fzero n) (@Syntax.fsucc n W))
+               (@MA.M.conj (S n)
+                  (@MaterialGraphs.Z.applicationF 
+                     (S n) (@Syntax.fsucc n g) (@Syntax.fsucc n x)
+                     (@Syntax.fzero n))
+                  (@MA.M.member (S n) (@Syntax.fsucc n z) (@Syntax.fzero n)))))
+MA.apply_value_contains
+     : forall (n : nat) (G : list (MA.M.Formula n))
+         (W g x y v z : Syntax.Fin n),
+       MA.M.derives MaterialGraphs.Z.BZC n G
+         (@MA.M.embed_bounded n (@BoundedApplication.applyValueF n W g x y)) ->
+       MA.M.derives MaterialGraphs.Z.BZC n G (@MA.M.member n v W) ->
+       MA.M.derives MaterialGraphs.Z.BZC n G
+         (@MaterialGraphs.Z.applicationF n g x v) ->
+       MA.M.derives MaterialGraphs.Z.BZC n G (@MA.M.member n z v) ->
+       MA.M.derives MaterialGraphs.Z.BZC n G (@MA.M.member n z y)
+MA.application_value
+     : forall (n : nat) (W g x v y : Syntax.Fin n),
+       MA.M.derives MaterialGraphs.Z.BZC n (@nil (MA.M.Formula n))
+         (@MA.M.impl n (@MaterialGraphs.Z.applicationF n g x v)
+            (@MA.M.impl n (@MA.M.member n v W)
+               (@MA.M.impl n (@MA.value_uniqueF n g x v)
+                  (@MA.M.iffF n
+                     (@MA.M.embed_bounded n
+                        (@BoundedApplication.applyValueF n W g x y))
+                     (@MA.M.equal n y v)))))
+MA.graph_point_unique
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (g X Y x v : Syntax.Fin n),
+       MA.M.derives MaterialGraphs.Z.BZC n (@nil (MA.M.Formula n))
+         (@MA.M.impl n (@MaterialGraphs.graphF k n p f g X Y)
+            (@MA.M.impl n (@MaterialGraphs.relation_uniqueF k n p f X Y)
+               (@MA.M.impl n (@MaterialGraphs.Z.applicationF n g x v)
+                  (@MA.value_uniqueF n g x v))))
+MA.graph_application_value
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (g X Y x v y : Syntax.Fin n),
+       MA.M.derives MaterialGraphs.Z.BZC n (@nil (MA.M.Formula n))
+         (@MA.M.impl n (@MaterialGraphs.graphF k n p f g X Y)
+            (@MA.M.impl n (@MaterialGraphs.relation_uniqueF k n p f X Y)
+               (@MA.M.impl n (@MaterialGraphs.Z.applicationF n g x v)
+                  (@MA.M.iffF n
+                     (@MA.M.embed_bounded n
+                        (@BoundedApplication.applyValueF n Y g x y))
+                     (@MA.M.equal n y v)))))
+MS.bounded_selection_laws
+     : forall (n : nat) (p : BoundedFormulas.Bounded.Formula (S n))
+         (Y Q N c : Syntax.Fin n),
+       MS.M.derives MS.Z.BZC n (@nil (MS.M.Formula n))
+         (@MS.M.impl n (@MS.Z.powerF n Q Y)
+            (@MS.M.impl n (@MS.nonempty_subsetsF n N Q)
+               (@MS.M.impl n (@MS.Z.choiceFunctionF n N c)
+                  (@MS.selection_lawsF n p Y Q c))))
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       @Preservation.wf nat Ranks.RankSorts n G ->
+       @Typing.typ nat Ranks.RankSorts n G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       @InterpretedContexts.valid_valuation H s n G rho ->
+       @InterpretedContexts.realizes H s n G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

@@ -1,0 +1,181 @@
+Warning:
+/private/tmp/pts-rk-denotation-final.ZBWPSb/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+GraphDenotation.forget
+     : forall (H s : Sets.Ens) (n : nat) (G : Context.Ctx nat n)
+         (rho : Syntax.Fin n -> Sets.Ens) (t : Syntax.Term nat n)
+         (v : Sets.Ens),
+       GraphDenotation.denotes H s n G rho t v ->
+       Denotation.denotes H s n G rho t v
+GraphDenotation.original_graph_agreement
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n)
+         (rho : Syntax.Fin n -> Sets.Ens) (t T : Syntax.Term nat n)
+         (v : Sets.Ens),
+       Preservation.wf G ->
+       Typing.typ G t T ->
+       InterpretedContexts.valid_valuation H s G rho ->
+       Denotation.denotes H s n G rho t v <->
+       GraphDenotation.denotes H s n G rho t v
+GraphDenotation.original_graph_realization
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n)
+         (rho : Syntax.Fin n -> Sets.Ens) (t T : Syntax.Term nat n),
+       Preservation.wf G ->
+       Typing.typ G t T ->
+       InterpretedContexts.valid_valuation H s G rho ->
+       exists v a : Sets.Ens,
+         GraphDenotation.denotes H s n G rho t v /\
+         GraphDenotation.denotes H s n G rho T a /\
+         Sets.IN v (CardinalHierarchy.decode a)
+DenotationCoding.term_code_injective
+     : forall t u : Syntax.Term nat ?n,
+       Sets.EQ (DenotationCoding.term_code t) (DenotationCoding.term_code u) ->
+       t = u
+where
+?n : [ |- nat]
+DenotationCoding.judgment_scope_injective
+     : forall (G : Context.Ctx nat ?n) (rho : Syntax.Fin ?n -> Sets.Ens)
+         (t : Syntax.Term nat ?n) (v : Sets.Ens) (D : Context.Ctx nat ?m)
+         (rho' : Syntax.Fin ?m -> Sets.Ens) (u : Syntax.Term nat ?m)
+         (w : Sets.Ens),
+       Sets.EQ (DenotationCoding.judgment_code G rho t v)
+         (DenotationCoding.judgment_code D rho' u w) ->
+       ?n = ?m
+where
+?n : [ |- nat]
+?m : [ |- nat]
+DenotationCoding.judgment_code_injective
+     : forall (G D : Context.Ctx nat ?n)
+         (rho rho' : Syntax.Fin ?n -> Sets.Ens) (t u : Syntax.Term nat ?n)
+         (v w : Sets.Ens),
+       Sets.EQ (DenotationCoding.judgment_code G rho t v)
+         (DenotationCoding.judgment_code D rho' u w) ->
+       G = D /\ Denotation.valuation_eq rho rho' /\ t = u /\ Sets.EQ v w
+where
+?n : [ |- nat]
+DenotationCoding.original_judgment_bound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n)
+         (rho : Syntax.Fin n -> Sets.Ens) (t T : Syntax.Term nat n)
+         (v : Sets.Ens),
+       Preservation.wf G ->
+       Typing.typ G t T ->
+       InterpretedContexts.valid_valuation H s G rho ->
+       Denotation.denotes H s n G rho t v ->
+       Sets.IN (DenotationCoding.judgment_code G rho t v) H
+DenotationCoding.judgment_member_correct
+     : forall (W H D : Sets.Ens) (n : nat) (G : Context.Ctx nat n)
+         (rho : Syntax.Fin n -> Sets.Ens) (t : Syntax.Term nat n)
+         (v : Sets.Ens),
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall i : Syntax.Fin n, Sets.IN (rho i) H) ->
+       Sets.IN v H ->
+       BoundedFormulas.Bounded.holds DenotationCoding.judgment_member_formula
+         (DenotationCoding.judgment_env H D G rho t v) <->
+       Sets.IN (DenotationCoding.judgment_code G rho t v) D
+BoundedDenotationFamily.original_family_formula_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (n : nat) (G : Context.Ctx nat n)
+         (rho : Syntax.Fin n -> Sets.Ens) (A : Syntax.Term nat n)
+         (B : Syntax.Term nat (S n)) (a g R : Sets.Ens),
+       (forall i : Syntax.Fin n, Sets.IN (rho i) H) ->
+       Sets.INC (CardinalHierarchy.decode a) H ->
+       Sets.IN g (GlobalCodeChoice.global_graph_bound H) ->
+       BoundedFormulas.Bounded.holds BoundedDenotationFamily.family_formula
+         (Syntax.fin_match R
+            (BoundedDenotationFamily.family_env H
+               (CardinalHierarchy.decode a) g
+               (CodeUniverses.CodeUniverses.numeral (S n))
+               (BoundedDenotationFamily.DC.context_code (Context.cons G A))
+               (BoundedDenotationFamily.DC.valuation_code rho)
+               (BoundedDenotationFamily.DC.term_code B))) <->
+       (forall x : Sets.Ens,
+        Sets.IN x (CardinalHierarchy.decode a) ->
+        exists y : Sets.Ens,
+          Sets.IN y H /\
+          Sets.EQ y (SetApplication.apply_set g x) /\
+          Sets.IN
+            (BoundedDenotationFamily.DC.judgment_code 
+               (Context.cons G A) (Syntax.fin_match x rho) B y)
+            R)
+BoundedSemanticProduct.semantic_function_set_formula_correct
+     : forall W H : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       forall (m n : nat) (a b P : Sets.Ens),
+       Sets.IN a (CodeUniverses.CodeUniverses.U m) ->
+       Sets.IN b (GlobalCodeChoice.global_graph_bound H) ->
+       (forall x : Sets.Ens,
+        Sets.IN x (CardinalHierarchy.decode a) ->
+        Sets.IN (SetApplication.apply_set b x)
+          (CodeUniverses.CodeUniverses.U n)) ->
+       BoundedFormulas.Bounded.holds
+         BoundedSemanticProduct.product_certificate
+         (BoundedSemanticProduct.product_env H a b P) <->
+       Sets.EQ P
+         (GlobalOperations.semantic_function_set a
+            (SetApplication.apply_set b))
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       Preservation.wf G ->
+       Typing.typ G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       InterpretedContexts.valid_valuation H s G rho ->
+       InterpretedContexts.realizes H s G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

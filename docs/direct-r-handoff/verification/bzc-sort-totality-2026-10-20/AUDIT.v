@@ -1,0 +1,23 @@
+From PTSrkModel Require Import ModelSoundness.
+From PTSrkBZCModel Require Import MaterialSortDenotation MaterialSortGraph ChoiceAudit.
+
+Check MaterialSortDenotation.sort_certificate_total_without_axioms.
+Check MaterialSortDenotation.sort_certificate_unique.
+Check MaterialSortDenotation.typed_sort_denotation_exists.
+Check MaterialSortGraph.sort_domain_exists.
+Check MaterialSortGraph.sort_relation_total.
+Check MaterialSortGraph.sort_relation_unique.
+Check MaterialSortGraph.sort_domain_and_graph_exist.
+Check MaterialSortGraph.sort_graph_application.
+Check ChoiceAudit.subset_selectors_iff_family_choice.
+Check ModelSoundness.original_typing_sound.
+Print Assumptions MaterialSortDenotation.sort_certificate_total_without_axioms.
+Print Assumptions MaterialSortDenotation.sort_certificate_unique.
+Print Assumptions MaterialSortDenotation.typed_sort_denotation_exists.
+Print Assumptions MaterialSortGraph.sort_domain_exists.
+Print Assumptions MaterialSortGraph.sort_relation_total.
+Print Assumptions MaterialSortGraph.sort_relation_unique.
+Print Assumptions MaterialSortGraph.sort_domain_and_graph_exist.
+Print Assumptions MaterialSortGraph.sort_graph_application.
+Print Assumptions ChoiceAudit.subset_selectors_iff_family_choice.
+Print Assumptions ModelSoundness.original_typing_sound.

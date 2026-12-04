@@ -1,0 +1,27 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedClosure.v", line 29, characters 26-27:
+Error:
+In environment
+rule_holds : forall n : nat, Rule n -> (Fin n -> Ens) -> Ens -> Prop
+n : nat
+p : Rule n
+r : Fin n -> Ens
+R : Ens
+n0 : nat
+p0 : Formula n0
+The term "r" has type "Fin n -> Ens" while it is expected to have type
+ "Fin n0 -> Ens"
+(cannot unify "Fin n0" and "Fin n").
+
+File "theories/ZFC_model/dune", lines 1-97, characters 0-1941:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkModel)
+ 3 |  (package pts-rk)
+....
+95 |   RankedNormalization
+96 |   ModelSoundness)
+97 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedClosure.{glob,vo} (exit 1)

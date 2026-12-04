@@ -1,0 +1,53 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+1 focused goal (shelved: 2)
+  
+  n : nat
+  p : Bounded.Formula (S n)
+  Y, Q, N, c, y, z : Fin n
+  HY :
+    derives Z.BZC n
+      (selectedF p Y Q c z
+       :: selectedF p Y Q c y :: Z.choiceFunctionF N c :: nil)
+      (selectedF p Y Q c y)
+  HZ :
+    derives Z.BZC (S n)
+      (conj (member v0 (fsucc Q))
+         (conj (fiberF (rename_formula (weak fsucc) p) (fsucc Y) v0)
+            (Z.applicationF (fsucc c) v0 (fsucc y)))
+       :: map shift
+            (selectedF p Y Q c z
+             :: selectedF p Y Q c y :: Z.choiceFunctionF N c :: nil))
+      (selectedF (rename_formula (weak fsucc) p) (fsucc Y) 
+         (fsucc Q) (fsucc c) (fsucc z))
+  ============================
+  derives Z.BZC (S (S n))
+    (conj (member v0 (fsucc (fsucc Q)))
+       (conj
+          (fiberF
+             (rename_formula (weak fsucc) (rename_formula (weak fsucc) p))
+             (fsucc (fsucc Y)) v0)
+          (Z.applicationF (fsucc (fsucc c)) v0 (fsucc (fsucc z))))
+     :: map shift
+          (conj (member v0 (fsucc Q))
+             (conj (fiberF (rename_formula (weak fsucc) p) (fsucc Y) v0)
+                (Z.applicationF (fsucc c) v0 (fsucc y)))
+           :: map shift
+                (selectedF p Y Q c z
+                 :: selectedF p Y Q c y :: Z.choiceFunctionF N c :: nil)))
+    (conj ?p
+       (conj (shift (fiberF (rename_formula (weak fsucc) p) (fsucc Y) v0)) ?q))
+File "./theories/ZFC_model/MaterialBoundedSelection.v", line 266, characters 4-8:
+Error: No applicable tactic.
+
+File "theories/ZFC_model/dune", lines 1-123, characters 0-2525:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+121 |   MaterialLogic
+122 |   MaterialBoundedSelection)
+123 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialBoundedSelection.{glob,vo} (exit 1)

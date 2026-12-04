@@ -1,0 +1,34 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialClosure.v", line 355, characters 24-38:
+Error:
+In environment
+k, n : nat
+p : BC.Rule (S k)
+f : Fin k -> Fin n
+J, Q, D : Fin n
+Unable to unify
+ "derives Z.BZC ?n ?C (conj (member ?j ?J) (ruleF ?p (fin_match ?j ?f) ?D))"
+with
+ "derives Z.BZC (S (S n))
+    (member v0 (fsucc (fsucc D))
+     :: advanceF p (fun i : Fin k => fsucc (fsucc (f i))) 
+          (fsucc (fsucc J)) (fsucc (fsucc D)) v1
+        :: leastF p (fun i : Fin k => fsucc (fsucc (f i))) 
+             (fsucc (fsucc J)) (fsucc (fsucc Q)) (fsucc (fsucc D))
+           :: rename fsucc (rename fsucc (Z.powerF Q J)) :: nil)
+    (conj ?p
+       (conj (member v0 (fsucc (fsucc J)))
+          (ruleF p (weak (fun i : Fin k => fsucc (f i))) (fsucc (fsucc D)))))".
+
+File "theories/ZFC_model/dune", lines 1-131, characters 0-2690:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+129 |   MaterialSelectedGraphs
+130 |   MaterialClosure)
+131 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialClosure.{glob,vo} (exit 1)

@@ -1,0 +1,45 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedSemanticProduct.v", line 184, characters 12-36:
+Error:
+In environment
+W, H : Ens
+HW : transitive_set W
+HO : INC omega_codes W
+HH : tower_envelope W H
+n : nat
+r : Fin n -> Ens
+h, d, a, b, f, p : Fin n
+Eh : r h = H
+Ed : r d = bounded_decoder H
+Ef : r f = global_graph_bound H
+Hb : IN (r b) (global_graph_bound H)
+HA : INC (r a) H
+HB : forall x : Ens, IN x (r a) -> IN (apply_set (r b) x) omega_codes
+g : Ens
+Unable to unify
+ "(bounded_function H (bounded_decoder H) ?A ?b (global_graph_bound H) ?g ->
+   IN ?g (dependent_product ?A (fun x : Ens => decode (apply_set ?b x)))) /\
+  (IN ?g (dependent_product ?A (fun x : Ens => decode (apply_set ?b x))) ->
+   bounded_function H (bounded_decoder H) ?A ?b (global_graph_bound H) ?g)"
+with
+ "(bounded_function (r (eq_rect n Fin h n eq_refl))
+     (r (eq_rect n Fin d n eq_refl)) (r (eq_rect n Fin a n eq_refl))
+     (r (eq_rect n Fin b n eq_refl)) (r (eq_rect n Fin f n eq_refl)) g ->
+   IN g (dependent_product (r a) (fun x : Ens => decode (apply_set (r b) x)))) /\
+  (IN g (dependent_product (r a) (fun x : Ens => decode (apply_set (r b) x))) ->
+   bounded_function (r (eq_rect n Fin h n eq_refl))
+     (r (eq_rect n Fin d n eq_refl)) (r (eq_rect n Fin a n eq_refl))
+     (r (eq_rect n Fin b n eq_refl)) (r (eq_rect n Fin f n eq_refl)) g)".
+
+File "theories/ZFC_model/dune", lines 1-101, characters 0-2029:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+ 99 |   BoundedDenotationFamily
+100 |   BoundedSemanticProduct)
+101 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedSemanticProduct.{glob,vo} (exit 1)

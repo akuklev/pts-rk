@@ -1,0 +1,22 @@
+File "theories/BZC_model/dune", lines 1-59, characters 0-1341:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkBZCModel)
+ 3 |  (package pts-rk)
+....
+57 |   NumeralDomainAgreement
+58 |   ChoiceAudit)
+59 |  (theories Stdlib Equations ZFC PTSrk PTSrkModel))
+Warning: /private/tmp/pts-rk-bzc-sort.RTSnx1/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning: /private/tmp/pts-rk-bzc-sort.RTSnx1/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/BZC_model/NumeralDomainAgreement.v", line 45, characters 64-65:
+Error: Cannot infer this placeholder of type "Prop" in
+environment:
+n : nat
+r : Fin n -> Ens
+H, Q, z, O : Fin n
+x, R : Ens
+

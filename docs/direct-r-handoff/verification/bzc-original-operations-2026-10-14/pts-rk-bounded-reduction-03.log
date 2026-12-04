@@ -1,0 +1,47 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedReduction.v", line 99, characters 9-184:
+Error:
+In environment
+H, t, u, R : Ens
+a : Ens
+b : Ens
+s : Ens
+f : Ens
+i : Fin 8
+The term
+ "fin_match v4
+    (fin_match v2
+       (fin_match v1
+          (fin_match v9
+             (fin_match v6
+                (fin_match v7
+                   (fin_match v8
+                      (fin_match v9
+                         (fun z : Fin 0 =>
+                          match
+                            z in Fin n
+                            return
+                              match n with
+                              | 0 =>
+                                  Fin
+                                    (S (S (S (S (S (S (S (S (S (S ?n))))))))))
+                              | S _ => IDProp
+                              end
+                          with
+                          | v0 _ | _ => idProp
+                          end))))))))"
+has type "Fin 8 -> Fin (S (S (S (S (S (S (S (S (S (S ?n))))))))))"
+while it is expected to have type "Fin 10".
+
+File "theories/ZFC_model/dune", lines 1-108, characters 0-2182:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+106 |   BoundedSubstitution
+107 |   BoundedReduction)
+108 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedReduction.{glob,vo} (exit 1)

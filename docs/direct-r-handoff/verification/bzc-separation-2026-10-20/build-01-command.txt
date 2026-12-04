@@ -1,0 +1,1 @@
+opam exec -- dune build --build-dir=/tmp/pts-rk-bzc-split.VAAGHc @theories/ZFC_model/audit @theories/BZC_model/audit

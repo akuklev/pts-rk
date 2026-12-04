@@ -1,0 +1,8 @@
+The Rocq Prover, version 9.2
+compiled with OCaml 4.14.2
+3.23.1
+The OCaml toplevel, version 4.14.2
+# Packages matching: (name-match(rocq-prover) | name-match(rocq-stdlib) | name-match(coq-equations)) & installed
+# Name      # Version
+rocq-prover meta.1
+rocq-stdlib 9.1.0

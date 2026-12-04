@@ -1,0 +1,37 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+Closed under the global context
+File "./theories/ZFC_model/MaterialValuationScoping.v", line 234, characters 47-66:
+Error:
+In environment
+n : nat
+p : Fin 14 -> Fin n
+a, r, b, x, tail : Fin n
+Unable to unify
+ "derives Z.BZC ?n nil
+    (impl (Z.powerF (?f v3) (?f v0))
+       (impl (boundsF ?f ?a ?r ?b ?x ?tail)
+          (impl (extensionF ?a ?b ?r ?x ?tail)
+             (impl (pairMemberF (?f v0) ?a ?r)
+                (impl (valuationF ?f ?b ?tail) (valuationF ?f ?a ?r))))))"
+with
+ "derives Z.BZC n nil
+    (impl (Z.powerF (p DR.DG.phslot) (p DR.DG.hslot))
+       (impl (boundsF (model_parameters p) a r b x tail)
+          (impl (extensionF a b r x tail)
+             (impl (pairMemberF (p DR.DG.hslot) a r)
+                (impl (valuationF (model_parameters p) b tail)
+                   (valuationF (model_parameters p) a r))))))".
+
+File "theories/ZFC_model/dune", lines 1-138, characters 0-2868:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+136 |   MaterialDenotationFamily
+137 |   MaterialValuationScoping)
+138 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialValuationScoping.{glob,vo} (exit 1)

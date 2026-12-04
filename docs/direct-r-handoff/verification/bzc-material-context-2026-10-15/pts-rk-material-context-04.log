@@ -1,0 +1,33 @@
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Chars 140 - 178 [From~Stdlib~Require~Import~Lis...] 0.038 secs (0.03u,0.007s)
+Chars 179 - 219 [From~Equations~Require~Import~...] 0.023 secs (0.016u,0.005s)
+Chars 220 - 253 [From~PTSrk~Require~Import~Syntax.] 0. secs (0.u,0.s)
+Chars 254 - 488 [From~PTSrkModel~Require~Import...] 9.579 secs (9.16u,0.383s)
+File "./theories/ZFC_model/MaterialContextScoping.v", line 10, characters 0-30:
+Warning: Trying to mask the absolute name "MaterialContextScoping"!
+[masking-absolute-name,deprecated-since-8.8,deprecated,default]
+Chars 490 - 520 [Module~MaterialContextScoping.] 0. secs (0.u,0.s)
+Chars 521 - 578 [Import~MaterialSemanticValidit...] 0.643 secs (0.622u,0.019s)
+Chars 579 - 644 [Import~MaterialValidityConstru...] 0. secs (0.u,0.s)
+Chars 645 - 702 [Import~MaterialValuationScopin...] 0. secs (0.u,0.s)
+Chars 703 - 774 [Import~M~MaterialLogic.Materia...] 0.001 secs (0.001u,0.s)
+Chars 775 - 806 [#[local]~Abbreviation~v0~:=~fz...] 0. secs (0.u,0.s)
+Chars 807 - 843 [#[local]~Abbreviation~v1~:=~(f...] 0. secs (0.u,0.s)
+Chars 844 - 880 [#[local]~Abbreviation~v2~:=~(f...] 0. secs (0.u,0.s)
+Chars 881 - 917 [#[local]~Abbreviation~v3~:=~(f...] 0. secs (0.u,0.s)
+Chars 918 - 954 [#[local]~Abbreviation~v4~:=~(f...] 0. secs (0.u,0.s)
+Chars 955 - 991 [#[local]~Abbreviation~v5~:=~(f...] 0. secs (0.u,0.s)
+Chars 992 - 1028 [#[local]~Abbreviation~v6~:=~(f...] 0. secs (0.u,0.s)
+Chars 1029 - 1065 [#[local]~Abbreviation~v7~:=~(f...] 0. secs (0.u,0.s)
+Chars 1136 - 1256 [Definition~certificateF~{n}~(f...] 0. secs (0.u,0.s)
+Chars 1257 - 1380 [Lemma~certificate_parameters~{...] 0. secs (0.u,0.s)
+Chars 1381 - 1387 [Proof.] 0. secs (0.u,0.s)
+Chars 1390 - 1434 [intro~E;~unfold~certificateF;~...] 0. secs (0.u,0.s)
+Chars 1437 - 1496 [unfold~BW.least_setF,~BW.least...] 0.001 secs (0.001u,0.s)
+Chars 1499 - 1795 [assert~~(ER~:~~~forall~x~H~Q,~...] 0.006 secs (0.006u,0.s)
+File "./theories/ZFC_model/MaterialContextScoping.v", line 33, characters 4-26:
+Error: The reference Bounded.rename_formula was not found in the current
+environment.
+

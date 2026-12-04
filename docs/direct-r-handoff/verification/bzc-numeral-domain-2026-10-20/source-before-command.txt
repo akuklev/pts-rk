@@ -1,0 +1,1 @@
+shasum -a 256 theories/BZC_model/MaterialNumeralDomain.v theories/BZC_model/MaterialIterationTotality.v theories/BZC_model/MaterialNumeralTripling.v theories/BZC_model/NumeralDomainAgreement.v theories/BZC_model/dune tools/ci-check-direct-r.sh 

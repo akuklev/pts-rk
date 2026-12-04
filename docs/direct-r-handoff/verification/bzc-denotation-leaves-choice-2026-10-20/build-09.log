@@ -1,0 +1,22 @@
+File "theories/BZC_model/dune", lines 1-53, characters 0-1193:
+ 1 | (rocq.theory
+ 2 |  (name PTSrkBZCModel)
+ 3 |  (package pts-rk)
+....
+51 |   MaterialDenotationConstructors
+52 |   ChoiceAudit)
+53 |  (theories Stdlib Equations ZFC PTSrk PTSrkModel))
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Warning: /private/tmp/pts-rk-bzc-split.VAAGHc/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+Warning: /private/tmp/pts-rk-bzc-split.VAAGHc/default/theories/BZC_model was
+previously bound to PTSrk.BZC_model; it is remapped to PTSrkBZCModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/BZC_model/MaterialDenotationConstructors.v", line 296, characters 4-348:
+Error: User interrupt.
+

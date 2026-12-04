@@ -1,0 +1,17 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialNodes.v", line 35, characters 2-24:
+Error: Found no subterm matching
+"rename ?M2543 (Z.ordered_pairF ?M2540 ?M2541 ?M2542)" in the current goal.
+
+File "theories/ZFC_model/dune", lines 1-134, characters 0-2756:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+132 |   MaterialModelClosure
+133 |   MaterialNodes)
+134 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialNodes.{glob,vo} (exit 1)

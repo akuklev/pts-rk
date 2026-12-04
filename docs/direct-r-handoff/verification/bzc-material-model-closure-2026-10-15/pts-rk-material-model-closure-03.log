@@ -1,0 +1,102 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialModelClosure.v", line 61, characters 60-62:
+Error:
+In environment
+k, n : nat
+p : BW.BC.Rule (S k)
+f : Fin k -> Fin n
+J, Q, D : Fin n
+HB :
+  derives Z.BZC (S n)
+    (M.member v0 (fsucc D)
+     :: bounded_leastF p (fun i : Fin k => fsucc (f i)) 
+          (fsucc J) (fsucc Q) (fsucc D)
+        :: nil)
+    (bounded_leastF p (fun i : Fin k => fsucc (f i)) 
+       (fsucc J) (fsucc Q) (fsucc D))
+HS :
+  derives Z.BZC (S n)
+    (M.member v0 (fsucc D)
+     :: bounded_leastF p (fun i : Fin k => fsucc (f i)) 
+          (fsucc J) (fsucc Q) (fsucc D)
+        :: nil)
+    (impl
+       (member (fin_match v0 (fun i : Fin (S n) => i) v0)
+          (fin_match v0 (fun i : Fin (S n) => i) (fsucc (fsucc J))))
+       (rename (fin_match v0 (fun i : Fin (S n) => i))
+          (iffF (member v0 (fsucc (fsucc D)))
+             (least_testF p (fun i : Fin k => fsucc (fsucc (f i)))
+                (fsucc (fsucc J)) (fsucc (fsucc Q)) v0))))
+The term "HS" has type
+ "derives Z.BZC (S n)
+    (M.member v0 (fsucc D)
+     :: bounded_leastF p (fun i : Fin k => fsucc (f i)) 
+          (fsucc J) (fsucc Q) (fsucc D)
+        :: nil)
+    (impl
+       (member (fin_match v0 (fun i : Fin (S n) => i) v0)
+          (fin_match v0 (fun i : Fin (S n) => i) (fsucc (fsucc J))))
+       (rename (fin_match v0 (fun i : Fin (S n) => i))
+          (iffF (member v0 (fsucc (fsucc D)))
+             (least_testF p (fun i : Fin k => fsucc (fsucc (f i)))
+                (fsucc (fsucc J)) (fsucc (fsucc Q)) v0))))"
+while it is expected to have type
+ "derives Z.BZC (S n)
+    (M.member v0 (fsucc D)
+     :: bounded_leastF p (fun i : Fin k => fsucc (f i)) 
+          (fsucc J) (fsucc Q) (fsucc D)
+        :: nil)
+    (impl
+       (member (fin_match v0 (fun i : Fin (S n) => i) v0)
+          (fin_match v0 (fun i : Fin (S n) => i) (fsucc (fsucc J))))
+       (conj
+          (impl
+             (member (fin_match v0 (fun i : Fin (S n) => i) v0)
+                (fin_match v0 (fun i : Fin (S n) => i) (fsucc (fsucc D))))
+             (least_testF p (fun i : Fin k => fsucc (f i)) 
+                (fsucc J) (fsucc Q) v0))
+          ?q))"
+(cannot unify "(fix rename
+                  (n m : nat) (f : Fin n -> Fin m) (p : Formula n) {struct p} :
+                    Formula m :=
+                  match
+                    p in Formula k return (Fin k -> Fin m) -> Formula m
+                  with
+                  | @equal n0 x y =>
+                      fun f0 : Fin n0 -> Fin m => equal (f0 x) (f0 y)
+                  | @member n0 x y =>
+                      fun f0 : Fin n0 -> Fin m => member (f0 x) (f0 y)
+                  | @falsum n0 => fun _ : Fin n0 -> Fin m => falsum
+                  | @conj n0 p0 q =>
+                      fun f0 : Fin n0 -> Fin m =>
+                      conj (rename n0 m f0 p0) (rename n0 m f0 q)
+                  | @disj n0 p0 q =>
+                      fun f0 : Fin n0 -> Fin m =>
+                      disj (rename n0 m f0 p0) (rename n0 m f0 q)
+                  | @impl n0 p0 q =>
+                      fun f0 : Fin n0 -> Fin m =>
+                      impl (rename n0 m f0 p0) (rename n0 m f0 q)
+                  | @all n0 p0 =>
+                      fun f0 : Fin n0 -> Fin m =>
+                      all (rename (S n0) (S m) (weak f0) p0)
+                  | @ex n0 p0 =>
+                      fun f0 : Fin n0 -> Fin m =>
+                      ex (rename (S n0) (S m) (weak f0) p0)
+                  end f)
+                 (S (S n)) (S n) (fin_match v0 (fun i : Fin (S n) => i))
+                 (least_testF p (fun i : Fin k => fsucc (fsucc (f i)))
+                    (fsucc (fsucc J)) (fsucc (fsucc Q)) v0)"
+and "least_testF p (fun i : Fin k => fsucc (f i)) (fsucc J) (fsucc Q) v0").
+
+File "theories/ZFC_model/dune", lines 1-132, characters 0-2713:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+130 |   MaterialClosure
+131 |   MaterialModelClosure)
+132 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialModelClosure.{glob,vo} (exit 1)

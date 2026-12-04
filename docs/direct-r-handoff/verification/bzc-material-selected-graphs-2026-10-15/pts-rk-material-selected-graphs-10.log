@@ -1,0 +1,16 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/MaterialSelectedGraphs.v", line 351, characters 66-75:
+Error: Found no subterm matching "f ?M1195" in the current goal.
+
+File "theories/ZFC_model/dune", lines 1-130, characters 0-2672:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+128 |   MaterialSelectionValue
+129 |   MaterialSelectedGraphs)
+130 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/MaterialSelectedGraphs.{glob,vo} (exit 1)

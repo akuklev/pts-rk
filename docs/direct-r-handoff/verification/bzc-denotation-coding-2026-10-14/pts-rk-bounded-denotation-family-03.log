@@ -1,0 +1,35 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedDenotationFamily.v", line 99, characters 77-78:
+Error: Cannot infer this placeholder of type "Prop" in
+environment:
+W, H : Ens
+HW : transitive_set W
+HO : INC omega_codes W
+HH : tower_envelope W H
+A, g, scope, context, valuation, term, x, y, e, j : Ens
+Hg : IN g (global_graph_bound H)
+Hs : IN scope H
+Hc : IN context H
+Ht : IN term H
+Hy : IN y H
+He : IN e H
+r := guard_env H A g scope context valuation term x y e j : Fin 11 -> Ens
+EA : Bounded.holds (applyValueF v4 v6 v3 v2) r <-> EQ y (apply_set g x)
+EC : Bounded.holds (Bounded.coupleF v1 v3 v9) r <-> EQ e (Couple x valuation)
+ET :
+  Bounded.holds (DC.tuple_formula family_fields (fun i : Fin 11 => i) v4 v0)
+    r <->
+  EQ j (node scope context e term y)
+
+File "theories/ZFC_model/dune", lines 1-100, characters 0-2004:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+ 98 |   DenotationCoding
+ 99 |   BoundedDenotationFamily)
+100 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedDenotationFamily.{glob,vo} (exit 1)

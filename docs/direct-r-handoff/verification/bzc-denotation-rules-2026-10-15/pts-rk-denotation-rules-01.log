@@ -1,0 +1,33 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedDenotationRules.v", line 130, characters 19-39:
+Error:
+In environment
+W, H : Ens
+HW : transitive_set W
+HO : INC omega_codes W
+HH : tower_envelope W H
+q : nat
+r : Fin q -> Ens
+h, n, G, rho, t, v : Fin q
+R : Ens
+EH : EQ (r h) H
+Hn : IN (r n) H
+HG : IN (r G) H
+Hr : IN (r rho) H
+Ht : IN (r t) H
+Hv : IN (r v) H
+j : Ens
+Unable to unify "r" with "fin_match j r".
+
+File "theories/ZFC_model/dune", lines 1-116, characters 0-2352:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+114 |   BoundedDenotationGuards
+115 |   BoundedDenotationRules)
+116 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedDenotationRules.{glob,vo} (exit 1)

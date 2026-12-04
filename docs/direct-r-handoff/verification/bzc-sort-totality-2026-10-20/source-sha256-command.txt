@@ -1,0 +1,1 @@
+shasum -a 256 theories/BZC_model/MaterialSortDenotation.v theories/BZC_model/MaterialSortGraph.v theories/BZC_model/dune tools/ci-check-direct-r.sh 

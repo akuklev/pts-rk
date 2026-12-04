@@ -1,0 +1,73 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedWeakening.v", line 161, characters 41-52:
+Error: In environment
+H, k, i, j, R : Ens
+Unable to unify
+ "EQ k Vide /\ EQ j (Sing i) \/
+  (exists p : Ens,
+     IN p omega_codes /\
+     EQ k (Sing p) /\
+     (EQ i Vide /\ EQ j Vide \/
+      (exists q : Ens,
+         IN q omega_codes /\
+         (exists u : Ens,
+            IN u omega_codes /\
+            EQ i (Sing q) /\
+            EQ j (Sing u) /\ IN (node p q u) H /\ IN (node p q u) R))))"
+with
+ "EQ (index_env H k i j v2) Vide /\
+  EQ (index_env H k i j v0) (Sing (index_env H k i j v1)) \/
+  (exists x : Ens,
+     IN x (index_env H k i j v4) /\
+     EQ (fin_match x (index_env H k i j) v3)
+       (Sing (fin_match x (index_env H k i j) v0)) /\
+     (EQ (fin_match x (index_env H k i j) v2) Vide /\
+      EQ (fin_match x (index_env H k i j) v1) Vide \/
+      (exists x0 : Ens,
+         IN x0 (fin_match x (index_env H k i j) v5) /\
+         (exists x1 : Ens,
+            IN x1 (fin_match x0 (fin_match x (index_env H k i j)) v6) /\
+            (EQ
+               (fin_match x1 (fin_match x0 (fin_match x (index_env H k i j)))
+                  v4)
+               (Sing
+                  (fin_match x1
+                     (fin_match x0 (fin_match x (index_env H k i j))) v1)) /\
+             EQ
+               (fin_match x1 (fin_match x0 (fin_match x (index_env H k i j)))
+                  v3)
+               (Sing
+                  (fin_match x1
+                     (fin_match x0 (fin_match x (index_env H k i j))) v0))) /\
+            IN
+              (node
+                 (fin_match x1
+                    (fin_match x0 (fin_match x (index_env H k i j))) v2)
+                 (fin_match x1
+                    (fin_match x0 (fin_match x (index_env H k i j))) v1)
+                 (fin_match x1
+                    (fin_match x0 (fin_match x (index_env H k i j))) v0))
+              (fin_match x1 (fin_match x0 (fin_match x (index_env H k i j)))
+                 v6) /\
+            IN
+              (node
+                 (fin_match x1
+                    (fin_match x0 (fin_match x (index_env H k i j))) v2)
+                 (fin_match x1
+                    (fin_match x0 (fin_match x (index_env H k i j))) v1)
+                 (fin_match x1
+                    (fin_match x0 (fin_match x (index_env H k i j))) v0))
+              R))))".
+
+File "theories/ZFC_model/dune", lines 1-105, characters 0-2118:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+103 |   BoundedDenotationLeaves
+104 |   BoundedWeakening)
+105 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedWeakening.{glob,vo} (exit 1)

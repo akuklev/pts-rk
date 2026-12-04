@@ -1,0 +1,512 @@
+Warning:
+/private/tmp/pts-rk-material-family-instance-fresh.sSTfrE/default/theories/ZFC_model
+was previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+MF.denotation_valuation_transport
+     : forall (n : nat)
+         (C : list
+                (MaterialSemanticValidity.MaterialSemanticValidity.M.Formula
+                   n))
+         (p : Syntax.Fin 14 -> Syntax.Fin n) (a D r r' t y : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n C
+         (@MaterialSemanticValidity.MaterialSemanticValidity.M.equal n r r') ->
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n C
+         (@MaterialValidityConstructors.MaterialValidityConstructors.denotationF
+            n p a D r t y) ->
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n C
+         (@MaterialValidityConstructors.MaterialValidityConstructors.denotationF
+            n p a D r' t y)
+MF.family_denotation
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (a D r t x y rho : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n
+         (@nil
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.Formula n))
+         (@MaterialSemanticValidity.MaterialSemanticValidity.M.impl n
+            (@MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.ordered_pairF
+               n rho x r)
+            (@MaterialSemanticValidity.MaterialSemanticValidity.M.impl n
+               (@MF.familyF n p a D r t x y)
+               (@MaterialValidityConstructors.MaterialValidityConstructors.denotationF
+                  n p a D rho t y)))
+MF.family_equivalent
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (a D r t x y rho : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n
+         (@nil
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.Formula n))
+         (@MaterialSemanticValidity.MaterialSemanticValidity.M.impl n
+            (@MaterialSemanticValidity.MaterialSemanticValidity.M.member n
+               rho
+               (p
+                  MaterialSemanticValidity.MaterialSemanticValidity.DR.DG.hslot))
+            (@MaterialSemanticValidity.MaterialSemanticValidity.M.impl n
+               (@MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.ordered_pairF
+                  n rho x r)
+               (@MaterialSemanticValidity.MaterialSemanticValidity.M.iffF n
+                  (@MF.familyF n p a D r t x y)
+                  (@MaterialValidityConstructors.MaterialValidityConstructors.denotationF
+                     n p a D rho t y))))
+MF.denotation_family_choice
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (a D r t X Y : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n
+         (@nil
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.Formula n))
+         (@MaterialSemanticValidity.MaterialSemanticValidity.M.impl n
+            (@MF.totalF n p a D r t X Y)
+            (@MaterialSemanticValidity.MaterialSemanticValidity.M.ex n
+               (@MF.chosenF (S n)
+                  (fun i : Syntax.Fin 14 => @Syntax.fsucc n (p i))
+                  (@Syntax.fsucc n a) (@Syntax.fsucc n D) 
+                  (@Syntax.fsucc n r) (@Syntax.fsucc n t) 
+                  (@Syntax.fzero n) (@Syntax.fsucc n X) 
+                  (@Syntax.fsucc n Y))))
+MF.chosen_family_denotation
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (a D r t g X Y x y rho : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n
+         (@nil
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.Formula n))
+         (@MaterialSemanticValidity.MaterialSemanticValidity.M.impl n
+            (@MF.chosenF n p a D r t g X Y)
+            (@MaterialSemanticValidity.MaterialSemanticValidity.M.impl n
+               (@MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.applicationF
+                  n g x y)
+               (@MaterialSemanticValidity.MaterialSemanticValidity.M.impl n
+                  (@MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.ordered_pairF
+                     n rho x r)
+                  (@MaterialValidityConstructors.MaterialValidityConstructors.denotationF
+                     n p a D rho t y))))
+MF.chosen_family_inhabited
+     : forall (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+         (a D r t g X Y x rho : Syntax.Fin n),
+       MaterialSemanticValidity.MaterialSemanticValidity.M.derives
+         MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.BZC n
+         (@nil
+            (MaterialSemanticValidity.MaterialSemanticValidity.M.Formula n))
+         (@MaterialSemanticValidity.MaterialSemanticValidity.M.impl n
+            (@MF.chosenF n p a D r t g X Y)
+            (@MaterialSemanticValidity.MaterialSemanticValidity.M.impl n
+               (@MaterialSemanticValidity.MaterialSemanticValidity.M.member n
+                  x X)
+               (@MaterialSemanticValidity.MaterialSemanticValidity.M.impl n
+                  (@MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.ordered_pairF
+                     n rho x r)
+                  (@MaterialSemanticValidity.MaterialSemanticValidity.M.ex n
+                     (@MaterialSemanticValidity.MaterialSemanticValidity.M.conj
+                        (S n)
+                        (@MaterialSemanticValidity.MaterialSemanticValidity.M.member
+                           (S n) (@Syntax.fzero n) 
+                           (@Syntax.fsucc n Y))
+                        (@MaterialSemanticValidity.MaterialSemanticValidity.M.conj
+                           (S n)
+                           (@MaterialSemanticValidity.MaterialSemanticValidity.MN.Z.applicationF
+                              (S n) (@Syntax.fsucc n g) 
+                              (@Syntax.fsucc n x) 
+                              (@Syntax.fzero n))
+                           (@MaterialValidityConstructors.MaterialValidityConstructors.denotationF
+                              (S n)
+                              (fun i : Syntax.Fin 14 => @Syntax.fsucc n (p i))
+                              (@Syntax.fsucc n a) 
+                              (@Syntax.fsucc n D) 
+                              (@Syntax.fsucc n rho) 
+                              (@Syntax.fsucc n t) 
+                              (@Syntax.fzero n))))))))
+MF.F.family_formula =
+@BoundedFormulas.Bounded.ex (6 + 14)
+  (@BoundedDenotationRules.BoundedDenotationRules.up 6 14 MF.F.DR.DG.hslot)
+  (@BoundedFormulas.Bounded.conj
+     (S
+        (S
+           (S
+              (S
+                 (S
+                    (S
+                       ((fix add (n m : nat) {struct n} : nat :=
+                           match n with
+                           | 0 => m
+                           | @S p => S (add p m)
+                           end)
+                          1 14)))))))
+     (@BoundedFormulas.Bounded.coupleF
+        (S
+           (S
+              (S
+                 (S
+                    (S
+                       (S
+                          ((fix add (n m : nat) {struct n} : nat :=
+                              match n with
+                              | 0 => m
+                              | @S p => S (add p m)
+                              end)
+                             1 14)))))))
+        (@Syntax.fzero
+           (S
+              (S
+                 (S
+                    (S
+                       (S
+                          ((fix add (n m : nat) {struct n} : nat :=
+                              match n with
+                              | 0 => m
+                              | @S p => S (add p m)
+                              end)
+                             1 14)))))))
+        (@Syntax.fsucc
+           (S
+              (S
+                 (S
+                    (S
+                       (S
+                          ((fix add (n m : nat) {struct n} : nat :=
+                              match n with
+                              | 0 => m
+                              | @S p => S (add p m)
+                              end)
+                             1 14))))))
+           (@Syntax.fsucc
+              (S
+                 (S
+                    (S
+                       (S
+                          ((fix add (n m : nat) {struct n} : nat :=
+                              match n with
+                              | 0 => m
+                              | @S p => S (add p m)
+                              end)
+                             1 14)))))
+              (@Syntax.fzero
+                 (S
+                    (S
+                       (S
+                          ((fix add (n m : nat) {struct n} : nat :=
+                              match n with
+                              | 0 => m
+                              | @S p => S (add p m)
+                              end)
+                             1 14)))))))
+        (@Syntax.fsucc
+           (S
+              (S
+                 (S
+                    (S
+                       (S
+                          ((fix add (n m : nat) {struct n} : nat :=
+                              match n with
+                              | 0 => m
+                              | @S p => S (add p m)
+                              end)
+                             1 14))))))
+           (@Syntax.fsucc
+              (S
+                 (S
+                    (S
+                       (S
+                          ((fix add (n m : nat) {struct n} : nat :=
+                              match n with
+                              | 0 => m
+                              | @S p => S (add p m)
+                              end)
+                             1 14)))))
+              (@Syntax.fsucc
+                 (S
+                    (S
+                       (S
+                          ((fix add (n m : nat) {struct n} : nat :=
+                              match n with
+                              | 0 => m
+                              | @S p => S (add p m)
+                              end)
+                             1 14))))
+                 (@Syntax.fsucc
+                    (S
+                       (S
+                          ((fix add (n m : nat) {struct n} : nat :=
+                              match n with
+                              | 0 => m
+                              | @S p => S (add p m)
+                              end)
+                             1 14)))
+                    (@Syntax.fzero
+                       (S
+                          ((fix add (n m : nat) {struct n} : nat :=
+                              match n with
+                              | 0 => m
+                              | @S p => S (add p m)
+                              end)
+                             1 14))))))))
+     (@MF.F.DI.denotationF (7 + 14)
+        (fun i : Syntax.Fin 14 =>
+         @BoundedDenotationRules.BoundedDenotationRules.up 7 14 i)
+        (@Syntax.fsucc 20
+           (@Syntax.fsucc 19
+              (@Syntax.fsucc 18
+                 (@Syntax.fsucc 17
+                    (@Syntax.fsucc 16 (@Syntax.fsucc 15 (@Syntax.fzero 14)))))))
+        (@Syntax.fsucc
+           (S
+              (S
+                 (S
+                    (S
+                       (S
+                          (S
+                             ((fix add (n m : nat) {struct n} : nat :=
+                                 match n with
+                                 | 0 => m
+                                 | @S p => S (add p m)
+                                 end)
+                                0 14)))))))
+           (@Syntax.fsucc
+              (S
+                 (S
+                    (S
+                       (S
+                          (S
+                             ((fix add (n m : nat) {struct n} : nat :=
+                                 match n with
+                                 | 0 => m
+                                 | @S p => S (add p m)
+                                 end)
+                                0 14))))))
+              (@Syntax.fsucc
+                 (S
+                    (S
+                       (S
+                          (S
+                             ((fix add (n m : nat) {struct n} : nat :=
+                                 match n with
+                                 | 0 => m
+                                 | @S p => S (add p m)
+                                 end)
+                                0 14)))))
+                 (@Syntax.fsucc
+                    (S
+                       (S
+                          (S
+                             ((fix add (n m : nat) {struct n} : nat :=
+                                 match n with
+                                 | 0 => m
+                                 | @S p => S (add p m)
+                                 end)
+                                0 14))))
+                    (@Syntax.fsucc
+                       (S
+                          (S
+                             ((fix add (n m : nat) {struct n} : nat :=
+                                 match n with
+                                 | 0 => m
+                                 | @S p => S (add p m)
+                                 end)
+                                0 14)))
+                       (@Syntax.fzero
+                          (S
+                             ((fix add (n m : nat) {struct n} : nat :=
+                                 match n with
+                                 | 0 => m
+                                 | @S p => S (add p m)
+                                 end)
+                                0 14))))))))
+        (@Syntax.fzero
+           (S
+              ((fix add (n m : nat) {struct n} : nat :=
+                  match n with
+                  | 0 => m
+                  | @S p => S (add p m)
+                  end)
+                 5 14)))
+        (@Syntax.fsucc
+           (S
+              (S
+                 (S
+                    (S
+                       ((fix add (n m : nat) {struct n} : nat :=
+                           match n with
+                           | 0 => m
+                           | @S p => S (add p m)
+                           end)
+                          2 14)))))
+           (@Syntax.fsucc
+              (S
+                 (S
+                    (S
+                       ((fix add (n m : nat) {struct n} : nat :=
+                           match n with
+                           | 0 => m
+                           | @S p => S (add p m)
+                           end)
+                          2 14))))
+              (@Syntax.fsucc
+                 (S
+                    (S
+                       ((fix add (n m : nat) {struct n} : nat :=
+                           match n with
+                           | 0 => m
+                           | @S p => S (add p m)
+                           end)
+                          2 14)))
+                 (@Syntax.fzero
+                    (S
+                       ((fix add (n m : nat) {struct n} : nat :=
+                           match n with
+                           | 0 => m
+                           | @S p => S (add p m)
+                           end)
+                          2 14))))))
+        (@Syntax.fsucc
+           (S
+              (S
+                 ((fix add (n m : nat) {struct n} : nat :=
+                     match n with
+                     | 0 => m
+                     | @S p => S (add p m)
+                     end)
+                    4 14)))
+           (@Syntax.fzero
+              (S
+                 ((fix add (n m : nat) {struct n} : nat :=
+                     match n with
+                     | 0 => m
+                     | @S p => S (add p m)
+                     end)
+                    4 14))))))
+     : BoundedFormulas.Bounded.Formula 20
+MF.parameters =
+fun (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n) (a D r t : Syntax.Fin n) =>
+@Syntax.fin_match (Syntax.Fin n) 17 t
+  (@Syntax.fin_match (Syntax.Fin n) 16 r
+     (@Syntax.fin_match (Syntax.Fin n) 15 D
+        (@Syntax.fin_match (Syntax.Fin n) 14 a p)))
+     : forall {n : nat},
+       (Syntax.Fin 14 -> Syntax.Fin n) ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n -> Syntax.Fin n -> Syntax.Fin 18 -> Syntax.Fin n
+
+Arguments MF.parameters {n}%_nat_scope p%_function_scope a D r t _
+MF.familyF =
+fun (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+  (a D r t x y : Syntax.Fin n) =>
+@MF.G.relationF 18 n MF.F.family_formula (@MF.parameters n p a D r t) x y
+     : forall {n : nat},
+       (Syntax.Fin 14 -> Syntax.Fin n) ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n -> Syntax.Fin n -> Syntax.Fin n -> MF.G.M.Formula n
+
+Arguments MF.familyF {n}%_nat_scope p%_function_scope a D r t x y
+MF.totalF =
+fun (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+  (a D r t X Y : Syntax.Fin n) =>
+@MF.G.relation_totalF 18 n MF.F.family_formula (@MF.parameters n p a D r t) X
+  Y
+     : forall {n : nat},
+       (Syntax.Fin 14 -> Syntax.Fin n) ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n -> Syntax.Fin n -> Syntax.Fin n -> MF.G.M.Formula n
+
+Arguments MF.totalF {n}%_nat_scope p%_function_scope a D r t X Y
+MF.chosenF =
+fun (n : nat) (p : Syntax.Fin 14 -> Syntax.Fin n)
+  (a D r t g X Y : Syntax.Fin n) =>
+@MF.SG.chosenF 18 n MF.F.family_formula (@MF.parameters n p a D r t) g X Y
+     : forall {n : nat},
+       (Syntax.Fin 14 -> Syntax.Fin n) ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n ->
+       Syntax.Fin n -> Syntax.Fin n -> Syntax.Fin n -> MF.SG.M.Formula n
+
+Arguments MF.chosenF {n}%_nat_scope p%_function_scope a D r t g X Y
+MF.G.relation_totalF =
+fun (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+  (f : Syntax.Fin k -> Syntax.Fin n) (X Y : Syntax.Fin n) =>
+@MF.G.M.all n
+  (@MF.G.M.impl (S n)
+     (@MF.G.M.member (S n) (@Syntax.fzero n) (@Syntax.fsucc n X))
+     (@MF.G.M.ex (S n)
+        (@MF.G.M.conj (S (S n))
+           (@MF.G.M.member (S (S n)) (@Syntax.fzero (S n))
+              (@Syntax.fsucc (S n) (@Syntax.fsucc n Y)))
+           (@MF.G.relationF k (S (S n)) p
+              (fun i : Syntax.Fin k =>
+               @Syntax.fsucc (S n) (@Syntax.fsucc n (f i)))
+              (@Syntax.fsucc (S n) (@Syntax.fzero n)) 
+              (@Syntax.fzero (S n))))))
+     : forall {k n : nat},
+       BoundedFormulas.Bounded.Formula (S (S k)) ->
+       (Syntax.Fin k -> Syntax.Fin n) ->
+       Syntax.Fin n -> Syntax.Fin n -> MF.G.M.Formula n
+
+Arguments MF.G.relation_totalF {k n}%_nat_scope p f%_function_scope X Y
+MF.SG.chosenF =
+fun (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+  (f : Syntax.Fin k -> Syntax.Fin n) (g X Y : Syntax.Fin n) =>
+@MF.SG.M.conj n (@MF.SG.G.functionF n g X Y)
+  (@MF.SG.M.all n
+     (@MF.SG.M.all (S n)
+        (@MF.SG.M.impl (S (S n))
+           (@MaterialValueBounds.MaterialValueBounds.Z.applicationF 
+              (S (S n)) (@Syntax.fsucc (S n) (@Syntax.fsucc n g))
+              (@Syntax.fsucc (S n) (@Syntax.fzero n)) 
+              (@Syntax.fzero (S n)))
+           (@MF.SG.G.relationF k (S (S n)) p
+              (fun i : Syntax.Fin k =>
+               @Syntax.fsucc (S n) (@Syntax.fsucc n (f i)))
+              (@Syntax.fsucc (S n) (@Syntax.fzero n)) 
+              (@Syntax.fzero (S n))))))
+     : forall {k n : nat},
+       BoundedFormulas.Bounded.Formula (S (S k)) ->
+       (Syntax.Fin k -> Syntax.Fin n) ->
+       Syntax.Fin n -> Syntax.Fin n -> Syntax.Fin n -> MF.SG.M.Formula n
+
+Arguments MF.SG.chosenF {k n}%_nat_scope p f%_function_scope g X Y
+MaterialSelectedGraphs.bounded_formula_choice
+     : forall (k n : nat) (p : BoundedFormulas.Bounded.Formula (S (S k)))
+         (f : Syntax.Fin k -> Syntax.Fin n) (X Y : Syntax.Fin n),
+       MaterialSelectedGraphs.M.derives
+         MaterialValueBounds.MaterialValueBounds.Z.BZC n
+         (@nil (MaterialSelectedGraphs.M.Formula n))
+         (@MaterialSelectedGraphs.M.impl n
+            (@MaterialSelectedGraphs.G.relation_totalF k n p f X Y)
+            (@MaterialSelectedGraphs.M.ex n
+               (@MaterialSelectedGraphs.chosenF k 
+                  (S n) p (fun i : Syntax.Fin k => @Syntax.fsucc n (f i))
+                  (@Syntax.fzero n) (@Syntax.fsucc n X) 
+                  (@Syntax.fsucc n Y))))
+ModelSoundness.original_typing_sound
+     : forall W H s : Sets.Ens,
+       HierarchyBounds.transitive_set W ->
+       Sets.INC CountableCodes.omega_codes W ->
+       SuppliedHierarchy.tower_envelope W H ->
+       (forall P : Prop, P \/ ~ P) ->
+       CardinalClassification.cardinal_comparability ->
+       CardinalClassification.infinite_powerset_gap ->
+       CountableDichotomy.family_choice ->
+       GlobalOperations.selects_global_witnesses H s ->
+       forall (n : nat) (G : Context.Ctx nat n) (t T : Syntax.Term nat n),
+       @Preservation.wf nat Ranks.RankSorts n G ->
+       @Typing.typ nat Ranks.RankSorts n G t T ->
+       forall rho : Syntax.Fin n -> Sets.Ens,
+       @InterpretedContexts.valid_valuation H s n G rho ->
+       @InterpretedContexts.realizes H s n G rho t T
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context

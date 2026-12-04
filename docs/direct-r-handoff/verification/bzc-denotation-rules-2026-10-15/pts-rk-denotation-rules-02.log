@@ -1,0 +1,16 @@
+        rocq theories/ZFC_model/.PTSrkModel.theory.d
+Warning: /Users/akuklev/air/pts-rk/_build/default/theories/ZFC_model was
+previously bound to PTSrk.ZFC_model; it is remapped to PTSrkModel
+[overriding-logical-loadpath,filesystem,default]
+File "./theories/ZFC_model/BoundedDenotationRules.v", line 165, characters 78-79:
+Error: Syntax error: ',' or ')' expected after [term level 200] (in [term]).
+
+File "theories/ZFC_model/dune", lines 1-116, characters 0-2352:
+  1 | (rocq.theory
+  2 |  (name PTSrkModel)
+  3 |  (package pts-rk)
+.....
+114 |   BoundedDenotationGuards
+115 |   BoundedDenotationRules)
+116 |  (theories Stdlib ZFC PTSrk PTSrk.NormalizationComplexity))
+        rocq theories/ZFC_model/BoundedDenotationRules.{glob,vo} (exit 1)
