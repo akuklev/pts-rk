@@ -35,6 +35,9 @@ fun launch(start: () -> Unit) {
     } catch (e: IllegalArgumentException) {
         System.err.println("Certificate rejected")
         exitProcess(1)
+    } catch (e: java.nio.BufferUnderflowException) {
+        System.err.println("Certificate rejected")
+        exitProcess(1)
     } catch (e: StackOverflowError) {
         System.err.println("Call stack exhausted")
         exitProcess(2)

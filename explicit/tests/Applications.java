@@ -27,12 +27,12 @@ class Applications {
         second.getInput().put(0, 0); // Corrupt the other application's XPR1 header.
         if (check(first) != 1) throw new AssertionError("Lost first certificate");
         if (first.getWords().getSize() != size) throw new AssertionError("Scratch accumulated on replay");
-        int end = first.getCursor();
+        int end = first.getInput().position();
         try {
             check(second);
             throw new AssertionError("Accepted a bad header");
         } catch (IllegalArgumentException expected) {
-            if (first.getCursor() != end) throw new AssertionError("Shared parser cursor");
+            if (first.getInput().position() != end) throw new AssertionError("Shared parser cursor");
         }
     }
 }

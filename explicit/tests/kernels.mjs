@@ -167,6 +167,10 @@ for (const bad of [pair(X,U),pair(U,u(1)),pair(ap(U,U),U),pair(ap(id,ap(U,U)),U)
 const idEntry=[idType,asLam(U,U,X)];
 await both('check',file([]),true);
 await both('check',file([idEntry,[U,use(0,U)],[idType,global(0)],[U,global(1)]]),true);
+// A global may occur in the next entry's literal classifier and lambda domain.
+const idAtGlobal = i => [pi(global(i),global(i)),asLam(global(i),global(i),X)];
+await both('check',file([[U,U],idAtGlobal(0)]),true);
+await both('check',file([[U,U],idAtGlobal(1)]),false);
 const dependentType=pi(U,pi(X,v(1)));
 await both('check',file([[dependentType,asLam(U,pi(X,v(1)),asLam(X,v(1),X))],
   [pi(U,U),use(0,U)],[U,use(1,U)]]),true);
@@ -210,7 +214,7 @@ for (const tag of [8, 0xffffffff]) {
   await both('check',unknown,false);
 }
 const wrongOffset=Buffer.from(small); wrongOffset.writeUInt32LE(1,5*4);
-for (const bad of [wrongOffset,small.subarray(0,-1),small.subarray(0,-4),
+for (const bad of [wrongOffset,small.subarray(0,12),small.subarray(0,-1),small.subarray(0,-4),
   Buffer.concat([small,Buffer.alloc(4)]),file([[U,U]],[[1]]),
   file([[U,U]],[[],[],[1]]),file([[U,U]],[[],[2],[1]]),
   file([[u(1),pi(U,X)]],[[],[2]])]) await both('check',bad,false);

@@ -52,7 +52,7 @@ XPR1 is the binary format for Explicit PTS-rk certificates. Its first four bytes
 
 For example, after the four header bytes, the words `1 0 | 1 | 0 7 0 | 0 10 0` encode $𝒰₀ : 𝒰₀$. The bars here separate the dictionary (one rank with zero digits), the judgment count, the classifier and the proof. The two universe nodes refer to dictionary entry zero and end at word offsets 7 and 10. The [format specification](FORMAT.md) gives the fields for every tag.
 
-The `@Main` annotation makes the primary constructor the application entry point. The `input` field reads one certificate from standard input through EOF. The initializer then checks it. Checking succeeds by returning normally. Each invocation has its own word list and cursors. In Wasm, the Node driver supplies bytes at offset zero in the module’s linear memory.
+The `@Main` annotation makes the primary constructor the application entry point. The `input` field reads one certificate from standard input through EOF. The initializer then checks it. Checking succeeds by returning normally. Each instance owns its input and working storage. In Wasm, the Node driver supplies bytes at offset zero in the module’s linear memory.
 
 @import java.nio.ByteOrder
 
@@ -72,10 +72,7 @@ The list starts empty with room for 16,384 words, one 64 KiB page. On the JVM, f
 
   val input = System.in ▸readBytes ▸order(ByteOrder.LITTLE_ENDIAN) ▸asIntBuffer
   val words = ArrayList<Int32>(WORDS_PER_PAGE)
-  var cursor = 0
   var rankCount = 0
-  var signature = 0
-  var previous = 0
   val context = ArrayList<Int32>(0)
   var erased = 0
   var arrival = 0
@@ -86,7 +83,7 @@ The list starts empty with room for 16,384 words, one 64 KiB page. On the JVM, f
 %compiled[Wasm]
   %source[wat]{checker.wat:1-27}
 
-On the JVM, `order` wraps the input byte array in a buffer with the requested byte order. The resulting integer view shares that array. The cursor and rank-digit offsets index this view. The working lists hold the binder domains, signature and term records built during checking.
+On the JVM, `order` wraps the input byte array in a buffer with the requested byte order. The resulting integer view shares that array. Sequential reads advance its position, while rank-digit offsets address the same words directly. The working lists hold the binder domains, signature and term records built during checking.
 
 The enum lists tags in wire-code order, so a validated binary tag indexes its entry directly. An ordinary application, lambda or product has two children. Only the second child of a lambda or product is under a new binder. Both the reader and the substitution routines use this distinction, including when a lambda's *annotation* contains variables.
 
@@ -147,16 +144,7 @@ The rule for dependent products uses the rank $\max(i+1,j)$. Rank literals can b
 
 ## The reader and its tables
 
-After the XPR1 header, the reader consumes the rank dictionary, the entry count and the entries in order. `cursor` points to the next unread word, and `input ▸limit` is the first word index beyond the certificate. The table at `signature` holds the statements of the first `previous` accepted entries. The list `context` holds local domains in binder order. Keeping these tables separate lets a local variable change index under a binder while a global theorem keeps its original index.
-
-@def Typechecker.readWord(): Int32
-  require(cursor < input ▸limit)
-  val value = input[cursor]
-  set cursor += 1
-  return value
-
-%compiled[Wasm]
-  %source[wat]{checker.wat:69-83}
+An ordinary read advances the word buffer with `input ▸get`. Indexed reads let the rank comparison revisit the preceding numeral without moving the buffer position. Rewinding the view permits a second check of the same certificate after stdin has reached EOF. After the dictionary, the next slots in `words` hold the statements in entry order, starting at `rankCount`. Within entry $i$, only indices below $i$ may be cited. The separate list `context` holds local domains in binder order.
 
 To recognise $i+1$ in the dictionary, work back from the units digit. Each trailing 255 becomes 1 after the carry. The first smaller digit increases by one and the more significant prefix stays fixed. If the carry goes past the first digit, the new numeral starts with one more 1. For example, the successor of the one-digit numeral $[255]$ is $[1,1]$.
 
@@ -176,22 +164,22 @@ To recognise $i+1$ in the dictionary, work back from the units digit. Each trail
   return true
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:84-110}
+  %source[wat]{checker.wat:69-110}
 
 A universe token elsewhere in the file contains only a dictionary index. The checker verifies that entry zero denotes rank zero and that the entries increase strictly. For each adjacent pair that also passes `successor`, it records the index of the larger one at the slot for the smaller. Zero in such a slot means the successor was omitted.
 
 @def Typechecker.dictionary()
-  set rankCount = readWord()
-  require(rankCount > 0 ∧ rankCount ≤ input ▸limit - cursor)
+  set rankCount = input ▸get
+  require(rankCount > 0 ∧ rankCount ≤ input ▸remaining)
   var i = 0
   var last = 0
   while (i < rankCount)
-    val digits = cursor
-    val length = readWord()
-    require(length ≥ 0 ∧ length ≤ input ▸limit - cursor)
+    val digits = input ▸position
+    val length = input ▸get
+    require(length ≥ 0 ∧ length ≤ input ▸remaining)
     var j = 0
     while (j < length)
-      val digit = readWord()
+      val digit = input ▸get
       require(digit ≥ 1 ∧ digit ≤ 255)
       set j += 1
     if (i = 0) require(length = 0)
@@ -221,22 +209,22 @@ Now consider $\max(i+1,j)$ again. If $i<j$, the answer is already $j$. Otherwise
 
 A statement, an application annotation and a term along a conversion path all use the same ordinary syntax. Each node promises the offset of the first word after it, measured from the start of the file. The reader parses the children in order and checks where it actually stopped. A variable index must be smaller than the current binder depth. A global index must name an earlier entry.
 
-@def Typechecker.literal(depth: Int32): Int32
-  val tag = readWord()
+@def Typechecker.literal(entry: Int32, depth: Int32): Int32
+  val tag = input ▸get
   require(tag in Tag.entries.indices)
-  val end = readWord()
-  require(end > cursor ∧ end ≤ input ▸limit)
+  val end = input ▸get
+  require(end > input ▸position ∧ end ≤ input ▸limit)
   var a = 0
   var b = 0
   if (Tag.entries[tag].isBinary)
-    set a = literal(depth)
+    set a = literal(entry, depth)
     val bodyDepth = if (Tag.entries[tag].isBinder) depth + 1 else depth
-    set b = literal(bodyDepth)
+    set b = literal(entry, bodyDepth)
   else
-    set a = readWord()
+    set a = input ▸get
     require(a ≥ 0)
-    require((tag = SORT.code ∧ a < rankCount) ∨ (tag = VAR.code ∧ a < depth) ∨ (tag = GLOBAL.code ∧ a < previous))
-  require(cursor = end)
+    require((tag = SORT.code ∧ a < rankCount) ∨ (tag = VAR.code ∧ a < depth) ∨ (tag = GLOBAL.code ∧ a < entry))
+  require(input ▸position = end)
   return tree(tag, a, b)
 
 %compiled[Wasm]
@@ -294,15 +282,15 @@ A mark counts ordinary nodes, whereas the reader's end offsets count words. At m
 
 A path stores its starting term even when the step count is zero. Each proposed result becomes the source for the next marked step. The caller needs both ends, so `path` returns the starting term and leaves the final term in `arrival`. The cast rule saves the first arrival before reading the other path.
 
-@def Typechecker.path(depth: Int32): Int32
-  val steps = readWord()
-  require(steps ≥ 0 ∧ steps ≤ input ▸limit - cursor)
-  val start = literal(depth)
+@def Typechecker.path(entry: Int32, depth: Int32): Int32
+  val steps = input ▸get
+  require(steps ≥ 0 ∧ steps ≤ input ▸remaining)
+  val start = literal(entry, depth)
   var current = start
   var i = 0
   while (i < steps)
-    val mark = readWord()
-    val next = literal(depth)
+    val mark = input ▸get
+    val next = literal(entry, depth)
     require(contraction(current, next, mark))
     set current = next
     set i += 1
@@ -341,7 +329,7 @@ For an application under a universe demand, substitution can give a universe at 
 
 # Checking the proof constructors
 
-A successful `derive(depth, expected)` consumes one explicit proof, meets its demand, and leaves an address for its erased term in `erased`. A recursive call overwrites that address. When two child results are needed, the caller saves the first before reading the second.
+A successful `derive(entry, depth, expected)` consumes one explicit proof, meets its demand, and leaves an address for its erased term in `erased`. A recursive call overwrites that address. When two child results are needed, the caller saves the first before reading the second.
 
 **Variables, universes and globals.** Local index $k$ denotes the declaration at slot $\mathit{depth}-k-1$. Its domain was written just before that declaration, so the distance to the use site is $k+1$. A global statement is already closed and the corresponding shift is zero. Every universe $𝒰_i$, including $𝒰_0$, has type $𝒰_0$.
 
@@ -351,13 +339,13 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
 
 **Casts.** The fields arrive in the order the checker needs them. Read both paths and compare their endpoints. Check the target decoration under a universe demand and match its erasure to the second path's start. Finally check the subject against the first path's start. Its erasure is already in `erased` when the cast answers the parent's demand at the target type. In the introductory example that erasure is $h$.
 
-@def Typechecker.derive(depth: Int32, expected: Int32): Int32
-  val tag = readWord()
-  val end = readWord()
-  require(end > cursor ∧ end ≤ input ▸limit)
+@def Typechecker.derive(entry: Int32, depth: Int32, expected: Int32): Int32
+  val tag = input ▸get
+  val end = input ▸get
+  require(end > input ▸position ∧ end ≤ input ▸limit)
   var rank = 0
   if (tag = SORT.code ∨ tag = VAR.code ∨ tag = GLOBAL.code)
-    val value = readWord()
+    val value = input ▸get
     require(value ≥ 0)
     set erased = tree(tag, value, 0)
     if (tag = SORT.code)
@@ -367,50 +355,50 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
       require(value < depth)
       set rank = demand(context[depth - value - 1], expected, value + 1)
     else
-      require(value < previous)
-      set rank = demand(words[signature + value], expected, 0)
+      require(value < entry)
+      set rank = demand(words[rankCount + value], expected, 0)
   else if (tag = LAM.code ∨ tag = PI.code)
-    val domainRank = derive(depth, 0)
+    val domainRank = derive(entry, depth, 0)
     val domain = erased
     if (depth = context.size) context ▸add(domain)
     else set context[depth] = domain
     if (tag = PI.code)
-      val bodyRank = derive(depth + 1, 0)
+      val bodyRank = derive(entry, depth + 1, 0)
       set rank = demand(tree(SORT.code, productRank(domainRank, bodyRank), 0), expected, 0)
     else
-      val bodyType = literal(depth + 1)
-      derive(depth + 1, bodyType)
+      val bodyType = literal(entry, depth + 1)
+      derive(entry, depth + 1, bodyType)
       set rank = demand(tree(PI.code, domain, bodyType), expected, 0)
     set erased = tree(tag, domain, erased)
   else if (tag = APP.code ∨ tag = USE.code)
     var product = 0
     var function = 0
     if (tag = APP.code)
-      val domain = literal(depth)
-      val body = literal(depth + 1)
+      val domain = literal(entry, depth)
+      val body = literal(entry, depth + 1)
       set product = tree(PI.code, domain, body)
-      derive(depth, product)
+      derive(entry, depth, product)
       set function = erased
     else
-      val theorem = readWord()
-      require(theorem ≥ 0 ∧ theorem < previous)
-      set product = words[signature + theorem]
+      val theorem = input ▸get
+      require(theorem ≥ 0 ∧ theorem < entry)
+      set product = words[rankCount + theorem]
       require(words[product] = PI.code)
       set function = tree(GLOBAL.code, theorem, 0)
-    derive(depth, first(product))
+    derive(entry, depth, first(product))
     set rank = application(second(product), erased, expected)
     set erased = tree(APP.code, function, erased)
   else
     require(tag = CAST.code)
-    val source = path(depth)
+    val source = path(entry, depth)
     val middle = arrival
-    val target = path(depth)
+    val target = path(entry, depth)
     require(lifted(middle, arrival, 0, 0))
-    derive(depth, 0)
+    derive(entry, depth, 0)
     require(lifted(erased, target, 0, 0))
-    derive(depth, source)
+    derive(entry, depth, source)
     set rank = demand(target, expected, 0)
-  require(cursor = end)
+  require(input ▸position = end)
   return rank
 
 %compiled[Wasm]
@@ -418,7 +406,7 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
 
 # Accepting a closed certificate
 
-The word view counts complete 32-bit words and ignores any remaining one to three bytes. The constant `XPR1` encodes the four ASCII bytes `XPR1` in little-endian order. After reading the dictionary, `check` gives each entry's literal statement to `derive` as its initial demand at depth zero. Only a successful call adds the statement to the signature. Requiring the cursor to finish exactly at the input limit also catches an otherwise valid file with an extra word appended.
+The word view counts complete 32-bit words and ignores any remaining one to three bytes. The constant `XPR1` encodes the four ASCII bytes `XPR1` in little-endian order. After reading the dictionary, `check` gives each entry's literal statement to `derive` as its initial demand at depth zero. Only a successful call adds the statement to the signature. After the last entry the buffer must contain no further complete words.
 
 For an input of $n$ words, the checker budgets at most $n$ words for the binder context. The JVM list grows only when the proof reaches a new depth. The signature has one word per entry. Only the nodes read from the certificate allocate term records. Repeated comparisons reuse them. The arena therefore grows to $O(n)$ words, and copying during growth adds $O(n)$ total work.
 
@@ -428,25 +416,22 @@ The result 1 means every entry checked. The host distinguishes a failed certific
 
 @def Typechecker.check(): Int32
   require(input ▸limit ≥ 3)
-  set cursor = 0
+  input ▸rewind
   words ▸clear
-  require(readWord() = XPR1)
+  require(input ▸get = XPR1)
   dictionary()
-  val entries = readWord()
-  require(entries ≥ 0 ∧ entries ≤ input ▸limit - cursor)
-  set signature = words.size
+  val entries = input ▸get
+  require(entries ≥ 0 ∧ entries ≤ input ▸remaining)
   context ▸clear
   repeat(entries) { words ▸add(0) }
-  set previous = 0
-  while (previous < entries)
-    val statement = literal(0)
-    derive(0, statement)
-    set words[signature + previous] = statement
-    set previous += 1
-  require(cursor = input ▸limit)
+  for (entry in 0 until entries)
+    val statement = literal(entry, 0)
+    derive(entry, 0, statement)
+    set words[rankCount + entry] = statement
+  require(¬input ▸hasRemaining)
   return 1
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:371-396}
+  %source[wat]{checker.wat:371-395}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}
