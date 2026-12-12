@@ -19,6 +19,7 @@ kernel-test: kernels
 	cmp bin/elaborator.wasm _build/kernels/elaborator.wasm
 	node tests/kernels.mjs _build/kernels
 	bash tests/pipes.sh
+	java -cp _build/kernels/kernels.jar tests/Applications.java examples/consistency.xpr
 
 kernel-pdfs:
 	$(PYTHON) tools/build-listings.py

@@ -13,6 +13,10 @@ expected=examples/consistency.xpr
 "${js[@]}" elaborate "$input" | cmp - "$expected"
 "${jvm[@]}" elaborate "$input" - | cmp - "$expected"
 
+# The two literate mains also work as standalone JVM programs.
+java -cp "$jar" ptsrk.explicit.elaborator.ElaboratorKt < "$input" | cmp - "$expected"
+java -cp "$jar" ptsrk.explicit.typechecker.CheckerKt < "$expected"
+
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 for runtime in js jvm; do

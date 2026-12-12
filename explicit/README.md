@@ -74,7 +74,7 @@ node tools/run.mjs check examples/consistency.xpr
 make benchmark
 ```
 
-Omit a path or use `-` for standard input or output. The elaborator writes certificate bytes to stdout after the whole judgment has succeeded. Both kernels grow their arenas as the input and scratch records arrive.
+Omit a path or use `-` for standard input or output. The elaborator writes certificate bytes to stdout after the whole judgment has succeeded. Both kernels grow their word storage as needed. The JVM entry points and stdin selection appear in the two literate listings. The combined JAR dispatches `check` and `elaborate` to those same mains. The Node runner reads `process.stdin` for the Wasm modules.
 
 The 1,930-byte input contains the 915-byte annotated subject and the 1,015-byte classifier of the published consistency witness. Its SHA-256 is `90f016ab84b0bad725d3a4492552de6777fc97bc670663c70e0e1fc7f14cf6ef`. The two elaborators emit the same 61,432 bytes, SHA-256 `00e55ef99b10a30e711cc866d971d6e77d179b9e8c53975ff046665cdf060b80`. The tests independently read the decorations and reproduce both input trees. See the [binary format and module interface](FORMAT.md) and [benchmark samples](examples/benchmark.json).
 
@@ -87,6 +87,8 @@ make kernel-test
 make kernel-pdfs
 java -jar _build/kernels/kernels.jar check examples/consistency.xpr
 java -jar _build/kernels/kernels.jar elaborate examples/consistency.bin /tmp/jvm.xpr
+java -cp _build/kernels/kernels.jar ptsrk.explicit.elaborator.ElaboratorKt < examples/consistency.bin |
+  java -cp _build/kernels/kernels.jar ptsrk.explicit.typechecker.CheckerKt
 ```
 
 The tests check both implementations, the compact theorem-reference rules, conversion paths, binder scope, arbitrary-length ranks and rejection of malformed files. To compare the ordinary inputs with the original checker as well, set `NORM_CHECKER_WASM` to the absolute path of a module assembled from `normsubst-typechecker/typechecker.wat` before running `make kernel-test`. The PDFs' build checks every Kotlin–Wasm link in both directions and checks that all linked WAT ranges reproduce the standalone sources byte for byte.

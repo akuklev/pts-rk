@@ -27,7 +27,7 @@
     (local.get $p))
   ;; Tag wire codes: SORT=0 VAR=1 APP=2 LAM=3 PI=4 CAST=5 GLOBAL=6 USE=7
   ;; For a binary tag, isBinder is true exactly when the tag is not APP.
-  (func $binary (param $tag i32) (result i32)
+  (func $isBinary (param $tag i32) (result i32)
     (if (result i32) (i32.ge_s (local.get $tag) (i32.const 2)) (then (i32.le_s (local.get $tag)
           (i32.const 4))) (else (i32.const 0))))
   (func $first (param $p i32) (result i32)
@@ -36,12 +36,13 @@
     (i32.load offset=8 (i32.shl (local.get $p) (i32.const 2))))
   (func $volume (param $p i32) (result i32)
     (i32.load offset=12 (i32.shl (local.get $p) (i32.const 2))))
+  (global $maxInt32 i32 (i32.const 0x7fff_ffff))
   (func $tree (param $tag i32) (param $a i32) (param $b i32) (result i32)
     (local $p i32) (local $size i32)
     (local.set $p (call $reserve (i32.const 4)))
     (local.set $size (i32.const 1))
-    (if (call $binary (local.get $tag)) (then
-      (if (i32.eqz (i32.lt_s (call $volume (local.get $a)) (i32.sub (i32.const 2147483647) (call $volume
+    (if (call $isBinary (local.get $tag)) (then
+      (if (i32.eqz (i32.lt_s (call $volume (local.get $a)) (i32.sub (global.get $maxInt32) (call $volume
                 (local.get $b))))) (then (global.set $resource (i32.const 1)) unreachable))
       (local.set $size (i32.add (local.get $size) (i32.add (call $volume (local.get $a)) (call $volume
               (local.get $b)))))
@@ -158,7 +159,7 @@
             (i32.le_s (local.get $end) (global.get $limit))) (else (i32.const 0)))) (then unreachable))
     (local.set $a (i32.const 0))
     (local.set $b (i32.const 0))
-    (if (call $binary (local.get $tag)) (then
+    (if (call $isBinary (local.get $tag)) (then
       (local.set $a (call $literal (local.get $depth)))
       (local.set $b (call $literal (i32.add (local.get $depth) (i32.ne (local.get $tag) (i32.const 2)))))
       ) (else
@@ -182,7 +183,7 @@
             (i32.load (i32.shl (local.get $b) (i32.const 2))))))
       (then (return (i32.const 0))))
     (local.set $tag (i32.load (i32.shl (local.get $a) (i32.const 2))))
-    (if (call $binary (local.get $tag)) (then (return (if (result i32) (call $lifted (call $first
+    (if (call $isBinary (local.get $tag)) (then (return (if (result i32) (call $lifted (call $first
                 (local.get $a)) (call $first (local.get $b)) (local.get $by) (local.get $cut))
             (then (call $lifted (call $second (local.get $a)) (call $second (local.get $b))
                 (local.get $by) (i32.add (local.get $cut) (i32.ne (local.get $tag) (i32.const 2)))))
@@ -201,7 +202,7 @@
               (local.get $body)) (local.get $cut))) (else (i32.const 0))) (then (return (call $lifted
             (local.get $arg) (local.get $target) (local.get $cut) (i32.const 0)))))
     (if (i32.ne (local.get $tag) (i32.load (i32.shl (local.get $target) (i32.const 2)))) (then (return (i32.const 0))))
-    (if (call $binary (local.get $tag)) (then (return (if (result i32) (call $replaced (call $first
+    (if (call $isBinary (local.get $tag)) (then (return (if (result i32) (call $replaced (call $first
                 (local.get $body)) (local.get $arg) (call $first (local.get $target)) (local.get $cut))
             (then (call $replaced (call $second (local.get $body)) (local.get $arg) (call $second
                   (local.get $target)) (i32.add (local.get $cut) (i32.ne (local.get $tag) (i32.const 2)))))
@@ -222,7 +223,7 @@
     ))
     (if (if (result i32) (i32.lt_s (local.get $mark) (i32.const 0)) (then (i32.const 1)) (else
           (if (result i32) (i32.ge_s (local.get $mark) (call $volume (local.get $a))) (then
-              (i32.const 1)) (else (if (result i32) (i32.eqz (call $binary (i32.load (i32.shl (local.get $a) (i32.const 2)))))
+              (i32.const 1)) (else (if (result i32) (i32.eqz (call $isBinary (i32.load (i32.shl (local.get $a) (i32.const 2)))))
                 (then (i32.const 1)) (else (i32.ne (i32.load (i32.shl (local.get $a) (i32.const 2)))
                     (i32.load (i32.shl (local.get $b) (i32.const 2)))))))))) (then (return (i32.const 0))))
     (local.set $split (i32.add (i32.const 1) (call $volume (call $first (local.get $a)))))

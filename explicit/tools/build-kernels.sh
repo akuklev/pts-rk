@@ -9,3 +9,4 @@ for unit in checker elaborator; do
     wat2wasm "$unit.wat" -o "$build/$unit.wasm"
 done
 "${KOTLINC:-kotlinc}" -Werror "$build/checker.kt" "$build/elaborator.kt" tools/Main.kt -include-runtime -d "$build/kernels.jar"
+jar --update --file "$build/kernels.jar" --main-class ptsrk.explicit.cli.MainKt

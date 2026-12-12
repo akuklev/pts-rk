@@ -1,12 +1,16 @@
 # XPR1 certificates
 
+XPR1 is the version-one wire format used by the explicit sequential checker. It encodes an ordered list of closed PTS-rk judgments together with their explicit typing and conversion evidence.
+
 All integers are unsigned 32-bit little-endian words. Counts, references and offsets must fit the input or the table to which they refer. Each input is one certificate ending at EOF. Both commands accept a filename or read stdin. The elaborator can send its binary output directly to the checker.
 
-Both programs start with a 64 KiB arena (16,384 words). The host appends input in chunks and the kernel grows the same arena for scratch records. The checker retains the input to revisit earlier statements. The elaborator retains the constructed proof and patches subtree ends before it writes the result. The Wasm arena grows in 64 KiB pages up to 32,767 pages (2 GiB minus one page), keeping byte lengths and offsets within the signed 32-bit interface. This is a limit on input **plus workspace**. Available host memory and call-stack depth also constrain individual runs.
+Both programs start with capacity for 16,384 words. This occupies one 64 KiB page in Wasm. On the JVM each application owns a standard `ArrayList<Int>` of boxed words, whose heap footprint depends on the values and the runtime. The host appends input in chunks and the kernel grows the same arena for scratch records. The checker retains the input to revisit earlier statements. The elaborator retains the constructed proof and patches subtree ends before it writes the result. The Wasm arena grows in 64 KiB pages up to 32,767 pages (2 GiB minus one page), keeping byte lengths and offsets within the signed 32-bit interface. This is a limit on input **plus workspace**. Available host memory and call-stack depth also constrain individual runs.
 
 1. Four ASCII bytes `XPR1`.
 2. Rank count, then the ranks in strictly increasing numerical order. Each rank is a length in words followed by that many digits, each stored in one word. Digits range from 1 to 255, most significant first, in bijective base 255. Rank zero is the first entry and has zero digits. Include every computed product rank the file needs. Sort tokens refer to ranks by zero-based table index.
 3. Entry count. Every entry consists of a raw statement at depth zero followed by an explicit proof at depth zero. Global indices start at zero and must refer to a completed entry. The final field ends at EOF.
+
+For example, the bytes `XPR1` followed by the words `1 0 | 1 | 0 7 0 | 0 10 0` encode the single judgment 𝒰₀ : 𝒰₀. The separators are for readability. Each universe node refers to rank zero, and its exclusive end is 7 or 10 respectively.
 
 Each raw or explicit node starts with a tag and an **exclusive end offset in words from the beginning of the file**. Fields then appear in the following order. A subscript + means the binder depth increases by one. The tables spell out the distinction between an ordinary annotation and a checked subderivation.
 

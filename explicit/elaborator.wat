@@ -26,7 +26,7 @@
     (global.set $free (local.get $end))
     (local.get $p))
   ;; Tag wire codes: SORT=0 VAR=1 APP=2 LAM=3 PI=4 CAST=5 GLOBAL=6 USE=7
-  (func $binary (param $tag i32) (result i32)
+  (func $isBinary (param $tag i32) (result i32)
     (if (result i32) (i32.ge_s (local.get $tag) (i32.const 2)) (then (i32.le_s (local.get $tag)
           (i32.const 4))) (else (i32.const 0))))
   (func $first (param $p i32) (result i32)
@@ -35,12 +35,13 @@
     (i32.load offset=8 (i32.shl (local.get $p) (i32.const 2))))
   (func $volume (param $p i32) (result i32)
     (i32.load offset=12 (i32.shl (local.get $p) (i32.const 2))))
+  (global $maxInt32 i32 (i32.const 0x7fff_ffff))
   (func $tree (param $tag i32) (param $a i32) (param $b i32) (result i32)
     (local $p i32) (local $size i32)
     (local.set $p (call $reserve (i32.const 4)))
     (local.set $size (i32.const 1))
-    (if (call $binary (local.get $tag)) (then
-      (if (i32.eqz (i32.lt_s (call $volume (local.get $a)) (i32.sub (i32.const 2147483647) (call $volume
+    (if (call $isBinary (local.get $tag)) (then
+      (if (i32.eqz (i32.lt_s (call $volume (local.get $a)) (i32.sub (global.get $maxInt32) (call $volume
                 (local.get $b))))) (then (global.set $resource (i32.const 1)) unreachable))
       (local.set $size (i32.add (local.get $size) (i32.add (call $volume (local.get $a)) (call $volume
               (local.get $b)))))
@@ -163,7 +164,7 @@
       (if (i32.eqz (i32.lt_s (local.get $index) (local.get $depth))) (then unreachable))
       (return (call $tree (i32.const 1) (local.get $index) (i32.const 0)))
     ))
-    (if (i32.eqz (call $binary (local.get $tag))) (then unreachable))
+    (if (i32.eqz (call $isBinary (local.get $tag))) (then unreachable))
     (local.set $a (call $native (local.get $depth)))
     (local.set $b (call $native (i32.add (local.get $depth) (i32.ne (local.get $tag) (i32.const 2)))))
     (return (call $tree (local.get $tag) (local.get $a) (local.get $b)))
@@ -180,7 +181,7 @@
     (if (if (result i32) (i32.eq (local.get $tag) (i32.const 1)) (then (i32.ge_s (call $first
               (local.get $p)) (local.get $cut))) (else (i32.const 0))) (then (return (call $tree
             (i32.const 1) (i32.add (call $first (local.get $p)) (local.get $by)) (i32.const 0)))))
-    (if (i32.eqz (call $binary (local.get $tag))) (then (return (local.get $p))))
+    (if (i32.eqz (call $isBinary (local.get $tag))) (then (return (local.get $p))))
     (return (call $rebuild (local.get $p) (call $lift (call $first (local.get $p)) (local.get $cut)
           (local.get $by)) (call $lift (call $second (local.get $p)) (i32.add (local.get $cut)
             (i32.ne (local.get $tag) (i32.const 2))) (local.get $by))))
@@ -194,7 +195,7 @@
     (if (if (result i32) (i32.eq (local.get $tag) (i32.const 1)) (then (i32.gt_s (call $first
               (local.get $p)) (local.get $cut))) (else (i32.const 0))) (then (return (call $tree
             (i32.const 1) (i32.sub (call $first (local.get $p)) (i32.const 1)) (i32.const 0)))))
-    (if (i32.eqz (call $binary (local.get $tag))) (then (return (local.get $p))))
+    (if (i32.eqz (call $isBinary (local.get $tag))) (then (return (local.get $p))))
     (return (call $rebuild (local.get $p) (call $substitute (call $first (local.get $p))
           (local.get $arg) (local.get $cut)) (call $substitute (call $second (local.get $p))
           (local.get $arg) (i32.add (local.get $cut) (i32.ne (local.get $tag) (i32.const 2))))))
@@ -205,7 +206,7 @@
         (then (i32.const 1)) (else (i32.ne (i32.load (i32.shl (local.get $a) (i32.const 2))) (i32.load
             (i32.shl (local.get $b) (i32.const 2))))))
       (then (return (i32.const 0))))
-    (if (i32.eqz (call $binary (i32.load (i32.shl (local.get $a) (i32.const 2))))) (then (return (i32.eq
+    (if (i32.eqz (call $isBinary (i32.load (i32.shl (local.get $a) (i32.const 2))))) (then (return (i32.eq
         (call $first
               (local.get $a)) (call $first (local.get $b))))))
     (return (if (result i32) (call $equal (call $first (local.get $a)) (call $first (local.get $b)))
@@ -215,7 +216,7 @@
   (func $redex (param $p i32) (result i32)
     (local $tag i32) (local $left i32) (local $right i32)
     (local.set $tag (i32.load (i32.shl (local.get $p) (i32.const 2))))
-    (if (i32.eqz (call $binary (local.get $tag))) (then (return (i32.const -1))))
+    (if (i32.eqz (call $isBinary (local.get $tag))) (then (return (i32.const -1))))
     (if (if (result i32) (i32.eq (local.get $tag) (i32.const 2)) (then (i32.eq (i32.load (i32.shl (call $first
                 (local.get $p)) (i32.const 2))) (i32.const 3))) (else (i32.const 0))) (then (return
                     (i32.const 0))))
@@ -390,7 +391,7 @@
     (local $tag i32) (local $end i32)
     (local.set $tag (i32.load (i32.shl (local.get $p) (i32.const 2))))
     (local.set $end (call $start (local.get $tag)))
-    (if (call $binary (local.get $tag)) (then
+    (if (call $isBinary (local.get $tag)) (then
       (call $writeRaw (call $first (local.get $p)))
       (call $writeRaw (call $second (local.get $p)))
       ) (else

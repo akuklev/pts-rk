@@ -190,8 +190,17 @@ for (const entries of [
   [[U,cast([U],[u(1)],u(1),U)]], [[U,cast([U],[U],u(1),U)]],
   [[U,toy(2,U,U,asLam(U,U,X),asLam(U,U,X))]],
 ]) await both('check',file(entries),false);
-const small=file([[U,U]]);
-const wrongOffset=Buffer.from(small); wrongOffset.writeUInt32LE(1,7*4);
+const small=file([[U,U]],[[]]);
+await both('check',small,true);
+// XPR1, one empty rank, one judgment: the rank-zero universe has its own type.
+assert.deepEqual(Array.from({length: small.length / 4}, (_, i) => small.readUInt32LE(4*i)),
+  [0x31525058,1,0,1,0,7,0,0,10,0]);
+for (const tag of [8, 0xffffffff]) {
+  const unknown=Buffer.from(small);
+  unknown.writeUInt32LE(tag,4*4);
+  await both('check',unknown,false);
+}
+const wrongOffset=Buffer.from(small); wrongOffset.writeUInt32LE(1,5*4);
 for (const bad of [wrongOffset,small.subarray(0,-1),small.subarray(0,-4),
   Buffer.concat([small,Buffer.alloc(4)]),file([[U,U]],[[1]]),
   file([[U,U]],[[],[],[1]]),file([[U,U]],[[],[2],[1]]),

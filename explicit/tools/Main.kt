@@ -1,16 +1,17 @@
 package ptsrk.explicit.cli
 
-import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
 import kotlin.system.exitProcess
-import ptsrk.explicit.typechecker.Arena as CheckerArena
-import ptsrk.explicit.typechecker.check
-import ptsrk.explicit.elaborator.Arena as ElaboratorArena
-import ptsrk.explicit.elaborator.elaborate
-import ptsrk.explicit.elaborator.outputSize
+import ptsrk.explicit.typechecker.main as typecheck
+import ptsrk.explicit.elaborator.main as elaborate
 
-private fun load(input: InputStream, ensure: (Int) -> Unit, memory: () -> IntArray): Int {
+interface Application
+
+@Target(AnnotationTarget.CONSTRUCTOR)
+annotation class Main
+
+fun readWords(input: InputStream, words: MutableList<Int>, ensure: (Int) -> Unit): Int {
     val chunk = ByteArray(DEFAULT_BUFFER_SIZE)
     var length = 0
     while (true) {
@@ -18,10 +19,9 @@ private fun load(input: InputStream, ensure: (Int) -> Unit, memory: () -> IntArr
         if (count < 0) return length
         val end = length.toLong() + count
         ensure(((end + 3) ushr 2).toInt())
-        val words = memory()
         for (i in 0 until count) {
             val at = length + i
-            val shift = 8 * (at % 4)
+            val shift = (at % 4) shl 3
             val old = if (shift == 0) 0 else words[at / 4]
             words[at / 4] = old or ((chunk[i].toInt() and 255) shl shift)
         }
@@ -29,15 +29,14 @@ private fun load(input: InputStream, ensure: (Int) -> Unit, memory: () -> IntArr
     }
 }
 
-private fun writeResult(output: OutputStream, start: Int, size: Int) {
+fun writeWords(output: OutputStream, words: List<Int>, start: Int, size: Int) {
     val chunk = ByteArray(DEFAULT_BUFFER_SIZE)
-    val words = ElaboratorArena.words
     var offset = 0
     while (offset < size) {
         val count = minOf(size - offset, chunk.size)
         for (i in 0 until count) {
             val at = start + offset + i
-            chunk[i] = (words[at / 4] ushr (8 * (at % 4))).toByte()
+            chunk[i] = (words[at / 4] ushr ((at % 4) shl 3)).toByte()
         }
         output.write(chunk, 0, count)
         offset += count
@@ -45,31 +44,9 @@ private fun writeResult(output: OutputStream, start: Int, size: Int) {
     output.flush()
 }
 
-private fun run(args: List<String>) {
-    val checking = args.firstOrNull() == "check"
-    check(checking && args.size <= 2 || args.firstOrNull() == "elaborate" && args.size <= 3) {
-        "Expected check [INPUT|-] or elaborate [INPUT|-] [OUTPUT|-]"
-    }
-    val path = args.getOrNull(1) ?: "-"
-    val length = (if (path == "-") System.`in` else File(path).inputStream()).use {
-        if (checking) load(it, CheckerArena::ensure) { CheckerArena.words }
-        else load(it, ElaboratorArena::ensure) { ElaboratorArena.words }
-    }
-    if (checking) {
-        check(check(length) == 1)
-    } else {
-        val start = elaborate(length)
-        val output = args.getOrNull(2) ?: "-"
-        if (output == "-") {
-            writeResult(System.out, start, outputSize())
-            check(!System.out.checkError()) { "Could not write certificate to stdout" }
-        } else File(output).outputStream().use { writeResult(it, start, outputSize()) }
-    }
-}
-
-fun main(args: Array<String>) {
+fun launch(start: () -> Unit) {
     try {
-        run(args.toList())
+        start()
     } catch (e: IllegalArgumentException) {
         System.err.println("Certificate rejected")
         exitProcess(1)
@@ -85,5 +62,14 @@ fun main(args: Array<String>) {
     } catch (e: java.io.IOException) {
         System.err.println(e.message)
         exitProcess(2)
+    }
+}
+
+fun main(args: Array<String>) {
+    val paths = args.drop(1).toTypedArray()
+    when (args.firstOrNull()) {
+        "check" -> typecheck(paths)
+        "elaborate" -> elaborate(paths)
+        else -> launch { error("Expected check [INPUT|-] or elaborate [INPUT|-] [OUTPUT|-]") }
     }
 }
