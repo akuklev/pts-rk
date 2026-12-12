@@ -1,0 +1,402 @@
+@package pts-rk.explicit.checker
+title: Checking explicit PTS-rk theorem files
+source: https://github.com/TurtlePU/pts-rk
+author:
+- Alexander Kuklev:
+    orcid: 0009-0004-1019-4205
+    email: a@kuklev.com
+    affiliation: Radboud Univ. Nijmegen, Department of Software Science
+- Pavel Sokolov:
+    orcid: 0009-0001-6922-2870
+    email: ppsokolov@hse.ru
+    affiliation: HSE University, Laboratory of Theoretical Computer Science
+- GPT6.2 Astra:
+    affiliation: OpenAI
+lualatex: tools/module-preamble.tex
+
+# The word arena
+
+A theorem file consists of closed judgments. To admit an entry, the checker must establish exactly its written type in the signature of the earlier entries. It can compare terms, weaken assumptions and verify a designated β-step. It never searches for a conversion. The code below represents trees by word addresses in a 64 MiB arena. Each invocation places its scratch space after the input and starts with an empty signature.
+
+@val words = IntArray(16777216)
+
+@var free = 0
+
+@def word(p: Int32): Int32 = words[p]
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:1-6}
+
+@def put(p: Int32, x: Int32)
+  words[p] ≔ x
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:7-8}
+
+@def reserve(count: Int32): Int32
+  check(count >= 0 && count <= 16777216 - free)
+  val p = free
+  free += count
+  return p
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:9-17}
+
+@val SORT = 0
+
+@val VAR = 1
+
+@val APP = 2
+
+@val LAM = 3
+
+@val PI = 4
+
+@val CAST = 5
+
+@val GLOBAL = 6
+
+@val USE = 7
+
+@def binary(tag: Int32): Boolean = tag >= APP && tag <= PI
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:18-28}
+
+@def binder(tag: Int32): Int32
+  if (tag == PI || tag == LAM) return 1
+  return 0
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:29-33}
+
+@def first(p: Int32): Int32 = word(p + 1)
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:34-35}
+
+@def second(p: Int32): Int32 = word(p + 2)
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:36-37}
+
+@def volume(p: Int32): Int32 = word(p + 3)
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:38-39}
+
+@def tree(tag: Int32, a: Int32, b: Int32): Int32
+  val p = reserve(4)
+  var size = 1
+  if (binary(tag))
+    check(volume(a) < 2147483647 - volume(b))
+    size += volume(a) + volume(b)
+  put(p, tag)
+  put(p + 1, a)
+  put(p + 2, b)
+  put(p + 3, size)
+  return p
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:40-55}
+
+# Universe ranks
+
+Ranks can have any number of bijective base-255 digits. A digit string is stored as a length followed by its digits, most significant first. Comparing lengths and then digits orders these numerals, including the empty string for zero.
+
+@def compareDigits(a: Int32, b: Int32): Int32
+  if (word(a) != word(b)) return word(a) - word(b)
+  var i = 1
+  while (i <= word(a))
+    val delta = word(a + i) - word(b + i)
+    if (delta != 0) return delta
+    i += 1
+  return 0
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:56-69}
+
+# Reading a theorem file
+
+The XPR1 file starts with a rank dictionary and an entry count. In the proof below zero denotes a request for some universe. Every literal demand is a positive pointer. The signature holds the closed statement of each completed entry. The context maps a binder level directly to its erased domain.
+
+@var cursor = 0
+
+@var limit = 0
+
+@var ranks = 0
+
+@var rankCount = 0
+
+@var signature = 0
+
+@var previous = 0
+
+@var context = 0
+
+@var erased = 0
+
+@def readWord(): Int32
+  require(cursor < limit)
+  val value = word(cursor)
+  cursor += 1
+  return value
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:70-84}
+
+@def successor(a: Int32, b: Int32): Boolean
+  var i = word(a)
+  var j = word(b)
+  while (i > 0 && word(a + i) == 255)
+    if (j == 0 || word(b + j) != 1) return false
+    i -= 1
+    j -= 1
+  if (i == 0) return j == 1 && word(b + 1) == 1
+  if (j != i || word(a + i) + 1 != word(b + j)) return false
+  i -= 1
+  while (i > 0)
+    if (word(a + i) != word(b + i)) return false
+    i -= 1
+  return true
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:85-111}
+
+@def dictionary()
+  rankCount ≔ readWord()
+  require(rankCount > 0 && rankCount <= limit - cursor)
+  ranks ≔ reserve(rankCount)
+  var i = 0
+  var last = 0
+  while (i < rankCount)
+    val digits = cursor
+    val length = readWord()
+    require(length >= 0 && length <= limit - cursor)
+    var j = 0
+    while (j < length)
+      val digit = readWord()
+      require(digit >= 1 && digit <= 255)
+      j += 1
+    if (i == 0) require(length == 0)
+    if (i > 0)
+      require(compareDigits(last, digits) < 0)
+      if (successor(last, digits)) put(ranks + i - 1, i)
+    put(ranks + i, 0)
+    last ≔ digits
+    i += 1
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:112-147}
+
+@def productRank(a: Int32, b: Int32): Int32
+  if (a < b) return b
+  val next = word(ranks + a)
+  require(next != 0)
+  return next
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:148-154}
+
+@def literal(depth: Int32): Int32
+  val tag = readWord()
+  val end = readWord()
+  require(end > cursor && end <= limit)
+  var a = 0
+  var b = 0
+  if (binary(tag))
+    a ≔ literal(depth)
+    b ≔ literal(depth + binder(tag))
+  else
+    a ≔ readWord()
+    require(a >= 0)
+    require((tag == SORT && a < rankCount) || (tag == VAR && a < depth) || (tag == GLOBAL && a < previous))
+  require(cursor == end)
+  return tree(tag, a, b)
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:155-179}
+
+# Comparing without constructing a substituted type
+
+A comparison streams the result against a literal demand. Under a binder, only its body sees the increased cutoff. A substituted argument can be read repeatedly, but every successful visit consumes the corresponding part of the demand. A size check stops a scan that is already too long.
+
+@def lifted(a: Int32, b: Int32, by: Int32, cut: Int32): Boolean
+  if (volume(a) != volume(b) || word(a) != word(b)) return false
+  val tag = word(a)
+  if (binary(tag)) return lifted(first(a), first(b), by, cut) && lifted(second(a), second(b), by, cut + binder(tag))
+  if (tag == VAR && first(a) >= cut) return first(a) + by == first(b)
+  return first(a) == first(b)
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:180-195}
+
+@def replaced(body: Int32, arg: Int32, target: Int32, cut: Int32): Boolean
+  if (volume(body) > volume(target)) return false
+  val tag = word(body)
+  if (tag == VAR && first(body) == cut) return lifted(arg, target, cut, 0)
+  if (tag != word(target)) return false
+  if (binary(tag)) return replaced(first(body), arg, first(target), cut) && replaced(second(body), arg, second(target), cut + binder(tag))
+  if (tag == VAR && first(body) > cut) return first(body) - 1 == first(target)
+  return first(body) == first(target)
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:196-214}
+
+# Marked contractions
+
+A mark is a zero-based preorder token number in its source. At the selected application the function must be a lambda. The unchanged sibling is compared literally while the recursive call follows the mark. Every list carries its initial term, including a list with zero steps.
+
+@def contraction(a: Int32, b: Int32, mark: Int32): Boolean
+  if (mark == 0)
+    if (word(a) != APP || word(first(a)) != LAM) return false
+    return replaced(second(first(a)), second(a), b, 0)
+  if (mark < 0 || mark >= volume(a) || !binary(word(a)) || word(a) != word(b)) return false
+  val split = 1 + volume(first(a))
+  if (mark < split) return contraction(first(a), first(b), mark - 1) && lifted(second(a), second(b), 0, 0)
+  return lifted(first(a), first(b), 0, 0) && contraction(second(a), second(b), mark - split)
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:215-238}
+
+@var arrival = 0
+
+@def path(depth: Int32): Int32
+  val steps = readWord()
+  require(steps >= 0 && steps <= limit - cursor)
+  val start = literal(depth)
+  var current = start
+  var i = 0
+  while (i < steps)
+    val mark = readWord()
+    val next = literal(depth)
+    require(contraction(current, next, mark))
+    current ≔ next
+    i += 1
+  arrival ≔ current
+  return start
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:239-260}
+
+# Checking against a demand
+
+A sort demand needs only the root of a result. In an application the root can become a universe by substitution precisely when the codomain itself is a universe or is the distinguished variable and the argument erases to a universe.
+
+@def demand(a: Int32, expected: Int32, by: Int32): Int32
+  if (expected == 0)
+    require(word(a) == SORT)
+    return first(a)
+  require(lifted(a, expected, by, 0))
+  return 0
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:261-269}
+
+@def application(body: Int32, arg: Int32, expected: Int32): Int32
+  if (expected != 0)
+    require(replaced(body, arg, expected, 0))
+    return 0
+  if (word(body) == SORT) return first(body)
+  require(word(body) == VAR && first(body) == 0 && word(arg) == SORT)
+  return first(arg)
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:270-283}
+
+# The typing rules
+
+The erased tree and the requested rank are separate results. A cast checks its two paths, checks the target as a type and checks the subject at the source. A use borrows the two fields of a previously checked product statement. It contributes just two new nodes to the erasure.
+
+@def derive(depth: Int32, expected: Int32): Int32
+  val tag = readWord()
+  val end = readWord()
+  require(end > cursor && end <= limit)
+  var rank = 0
+  if (tag == SORT || tag == VAR || tag == GLOBAL)
+    val value = readWord()
+    require(value >= 0)
+    erased ≔ tree(tag, value, 0)
+    if (tag == SORT)
+      require(value < rankCount)
+      rank ≔ demand(tree(SORT, 0, 0), expected, 0)
+    else if (tag == VAR)
+      require(value < depth)
+      rank ≔ demand(word(context + depth - value - 1), expected, value + 1)
+    else
+      require(value < previous)
+      rank ≔ demand(word(signature + value), expected, 0)
+  else if (tag == LAM || tag == PI)
+    val domainRank = derive(depth, 0)
+    val domain = erased
+    put(context + depth, domain)
+    if (tag == PI)
+      val bodyRank = derive(depth + 1, 0)
+      rank ≔ demand(tree(SORT, productRank(domainRank, bodyRank), 0), expected, 0)
+    else
+      val bodyType = literal(depth + 1)
+      derive(depth + 1, bodyType)
+      rank ≔ demand(tree(PI, domain, bodyType), expected, 0)
+    erased ≔ tree(tag, domain, erased)
+  else if (tag == APP || tag == USE)
+    var product = 0
+    var function = 0
+    if (tag == APP)
+      val domain = literal(depth)
+      val body = literal(depth + 1)
+      product ≔ tree(PI, domain, body)
+      derive(depth, product)
+      function ≔ erased
+    else
+      val theorem = readWord()
+      require(theorem >= 0 && theorem < previous)
+      product ≔ word(signature + theorem)
+      require(word(product) == PI)
+      function ≔ tree(GLOBAL, theorem, 0)
+    derive(depth, first(product))
+    rank ≔ application(second(product), erased, expected)
+    erased ≔ tree(APP, function, erased)
+  else
+    require(tag == CAST)
+    val source = path(depth)
+    val middle = arrival
+    val target = path(depth)
+    require(lifted(middle, arrival, 0, 0))
+    derive(depth, 0)
+    require(lifted(erased, target, 0, 0))
+    derive(depth, source)
+    rank ≔ demand(target, expected, 0)
+  require(cursor == end)
+  return rank
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:284-370}
+
+# A complete decision
+
+The entry point receives the byte length. It validates the dictionary, the entire file and the trailer on every invocation. Invalid data fails a requirement. The host reports that failure as rejection and distinguishes an exhausted implementation resource.
+
+@def check(bytes: Int32): Int32
+  require(bytes >= 12 && bytes % 4 == 0 && bytes <= 67108864)
+  cursor ≔ 0
+  limit ≔ bytes ushr 2
+  free ≔ limit
+  require(readWord() == 827478104)
+  dictionary()
+  val entries = readWord()
+  require(entries >= 0 && entries <= limit - cursor)
+  signature ≔ reserve(entries)
+  context ≔ reserve(limit)
+  previous ≔ 0
+  while (previous < entries)
+    val statement = literal(0)
+    derive(0, statement)
+    put(signature + previous, statement)
+    previous += 1
+  require(cursor == limit)
+  return 1
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:371-398}
+
+%printcompiledappendix{Appendix I: WebAssembly translation}

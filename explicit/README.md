@@ -56,3 +56,34 @@ The native parser and portable PDF build were tested. The full native LuaLaTeX b
 ## Provenance
 
 The [PTS-rk source](https://github.com/akuklev/pts-rk/blob/main/latex/PTS-rk.tex) supplies the article style. The [internal consistency manuscript](https://github.com/akuklev/pts-rk/blob/e6b63fe9a61b97e7a4b9f8457eb161b4e593451e/internal-consistency/internal-consisteny.tex) supplies the header design and author order. The bundled Markdown files come from its [style directory](https://github.com/akuklev/pts-rk/tree/e6b63fe9a61b97e7a4b9f8457eb161b4e593451e/internal-consistency/style). Their original notices apply.
+
+## Sequential checker and elaborator
+
+| Program | Literate source | Typeset listing | Standalone Wasm |
+|---|---|---|---|
+| Check a closed explicit theorem file | [checker.lkt](checker.lkt) | [checker.pdf](checker.pdf) | [checker.wasm](bin/checker.wasm) |
+| Elaborate a normsubst judgment | [elaborator.lkt](elaborator.lkt) | [elaborator.pdf](elaborator.pdf) | [elaborator.wasm](bin/elaborator.wasm) |
+
+With Node.js, run these commands from this directory. The binary modules are included.
+
+```sh
+node tools/run.mjs elaborate examples/consistency.bin /tmp/consistency.xpr
+cmp /tmp/consistency.xpr examples/consistency.xpr
+node tools/run.mjs check examples/consistency.xpr
+make benchmark
+```
+
+The 1,930-byte input contains the 915-byte annotated subject and the 1,015-byte classifier of the published consistency witness. Its SHA-256 is `90f016ab84b0bad725d3a4492552de6777fc97bc670663c70e0e1fc7f14cf6ef`. The two elaborators emit the same 61,432 bytes, SHA-256 `00e55ef99b10a30e711cc866d971d6e77d179b9e8c53975ff046665cdf060b80`. The tests independently read the decorations and reproduce both input trees. See the [binary format and module interface](FORMAT.md) and [benchmark samples](examples/benchmark.json).
+
+### Rebuild and compare the implementations
+
+Use JDK 25, Kotlin/JVM 2.4.0, WABT 1.0.39, Node.js and [Literate Kotlin](https://github.com/akuklev/Literate_Kotlin) revision `1ab64148532da64ead6a1073c0f5444ddd1ddc08` with its Python dependencies. Set `LITERATE_KOTLIN_DIR` to its checkout and `KOTLINC` if the compiler is outside PATH. Rebuilding the listings also requires Pandoc, LuaLaTeX, Pygments and the fonts specified in [the preamble](tools/module-preamble.tex).
+
+```sh
+make kernel-test
+make kernel-pdfs
+java -jar _build/kernels/kernels.jar check examples/consistency.xpr
+java -jar _build/kernels/kernels.jar elaborate examples/consistency.bin /tmp/jvm.xpr
+```
+
+The tests check both implementations, the compact theorem-reference rules, conversion paths, binder scope, arbitrary-length ranks and rejection of malformed files. To compare the ordinary inputs with the original checker as well, set `NORM_CHECKER_WASM` to the absolute path of a module assembled from `normsubst-typechecker/typechecker.wat` before running `make kernel-test`. The PDFs' build checks every Kotlin–Wasm link in both directions and checks that all linked WAT ranges reproduce the standalone sources byte for byte.

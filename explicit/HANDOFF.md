@@ -27,11 +27,10 @@ The included test run uses fixed seeds. Its baseline is 298 serial input cases, 
 
 The tests use Python lists and trees to compare individual algorithms against simple reference operations. The routing checks model values at the leaves. They do not execute the active-pair rules. The paper contains mathematical arguments for the complexity bounds. They have not been mechanically verified.
 
-## Possible next steps
+## Sequential implementation
 
-1. **Build a reference checker for §2.** Use zero-based de Bruijn indices and exact syntactic equality. Start with the worked cast under a binder. Test corrupted marks, mismatched endpoints, variable capture and a missing cast when the function type only reduces to a product.
-2. **Specify a concrete encoding.** Fix the tag map, field order, width constant and endianness. Test a round trip, bad offsets, truncated data, extra bits and a forward theorem reference. The current framing tests cover the outer word layout only.
-3. **Test complexity claims against an independent implementation.** Compare a simple checker with streamed substitution and closed-domain reuse. Instrument the nested uses from §4.1. Count comparisons and allocations separately.
-4. **Audit the net implementation assumptions.** Make the control, erasure, joining and routing rules executable. Count interactions and parallel rounds separately. For the finite-speed variant also count link occupancy and signal travel.
+The [checker](checker.lkt) implements the closed theorem-file rules, including rigid globals, abbreviated application and marked conversions. The [elaborator](elaborator.lkt) reads the ordinary native subject and classifier and emits one closed entry. [FORMAT.md](FORMAT.md) specifies their shared word encoding. Reproduce the Kotlin/Wasm agreement, acceptance and rejection tests with `make kernel-test`. The two listings and the updated paper are included.
 
-A useful first Codex task is to implement the reference checker and regression tests in a separate module while leaving the manuscript unchanged. The later tasks can then use it as an oracle.
+The [consistency example](examples/consistency.xpr) checks in both runtimes. Independent erasure of this file reproduces the published 1,930 bytes. The 61,432-byte file has no casts. Other tests exercise genuine conversion on both sides, a step inside an annotation, capture avoidance and malformed theorem references. The benchmarks in the paper measure verification only. Both kernels use a bounded arena and native call stack.
+
+The next independent implementation question is the parallel checker. Sections 5 and 6 give the mathematical construction and the existing Python examples model its routing. An executable active-pair implementation could measure interaction counts and link occupancy.

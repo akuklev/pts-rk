@@ -8,3 +8,19 @@ test:
 
 pdf:
 	bash tools/build-paper.sh "$(PYTHON)"
+
+.PHONY: kernels kernel-test kernel-pdfs benchmark
+
+kernels:
+	bash tools/build-kernels.sh
+
+kernel-test: kernels
+	cmp bin/checker.wasm _build/kernels/checker.wasm
+	cmp bin/elaborator.wasm _build/kernels/elaborator.wasm
+	node tests/kernels.mjs _build/kernels
+
+kernel-pdfs:
+	$(PYTHON) tools/build-listings.py
+
+benchmark:
+	node tools/bench.mjs

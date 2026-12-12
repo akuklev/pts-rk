@@ -409,6 +409,24 @@ Interleaving the direct checker and a sequential simulation of the PRAM checker 
 
 None of these bounds includes discovering a decoration of an ordinary term. In fact there can be no elementary bound on the shortest tree certificate in terms of the size of the original judgment. Such a bound would let us enumerate all certificates up to that length, check their erasures and apply Theorem <#linear>. Over a finite encoding this would decide ordinary type checking in elementary time, contradicting its %textsf{TOWER}-hardness %citep{pts}. The distinction is already present in the application that opened the paper. Once the paths from $P\,t$ and $P\,u$ are supplied, checking them is proportional to the evidence on the page. Finding them is a different problem.
 
+## An implementation and a consistency certificate
+
+The %href{checker.pdf}{literate Kotlin checker} implements the sequential algorithm of Theorem <#mn>, including abbreviated applications of earlier theorems. Its word file records subtree ends and stores ranks in a sorted dictionary. The checker reads the dictionary once, indexing adjacent successor ranks. Each product can then compute its result rank in constant time. The %href{elaborator.pdf}{literate Kotlin elaborator} takes the two prefix trees used by the normalizing-substitution checker, the subject $t$ followed by its claimed classifier $K$. It reconstructs the omitted domains and codomains. When a conversion is needed, it records marked contractions from both types to their common normal form. Each listing includes the corresponding WebAssembly text beside the Kotlin code.
+
+$$
+\begin{array}{@{}lrrrr@{}}
+ & \text{Literate source} & \text{Kotlin} & \text{Wasm text} & \text{Wasm bytes}\\
+\hline
+\text{Checker} & 320 & 286 & 398 & 2695\\
+\text{Elaborator} & 431 & 390 & 483 & 2999
+\end{array}
+$$
+The first three columns count nonempty lines. Literate source includes the prose and links to the translation. Kotlin counts the extracted JVM source. The final column measures the modules assembled by WABT 1.0.39. The host drivers are separate.
+
+For the published internal consistency witness $t:K$ %citep{internal}, the elaborator turns 1,930 bytes into a single closed theorem of 61,432 bytes. Erasing its proof and serializing its statement recovers both original byte strings exactly. This witness needs no casts. Its expansion comes from the explicit annotations and the word encoding. The tests exercise nontrivial conversions on other judgments.
+
+On an Apple M1 Pro running Node.js 20.2.0, the Wasm checker took $259\,\mu\mathrm{s}$ per verification of this file. This is the median of eleven batches of 500 calls after 500 warm-up calls. Each call parses the entire file and checks the judgment from a fresh logical state. The timer starts after module instantiation and input transfer. Elaboration runs separately.
+
 %bibliographystyle{plainnat}
 
 %bibliography{bibliography}
