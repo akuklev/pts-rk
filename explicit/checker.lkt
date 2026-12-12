@@ -19,9 +19,9 @@ In explicit PTSrk, a proof certificate records how two types reduce to a common 
 We present a sequential typechecker that verifies each marked β-reduction and checks
 the proof against its stated type. A tree certificate takes linear time to check.
 In a certificate, a proof can refer to an earlier statement, which the checker reads
-again at each use. For a certificate of $n$ words whose longest statement has $m$ words,
-checking takes $O(mn)$ time, at most $O(n²)$, and $O(n)$ space. The implementation
-uses 285 nonempty lines of Kotlin, with a parallel translation in WebAssembly Text Format.
+again at each use. For a certificate of $n$ words whose longest statement
+has $m$ words, checking takes $O(mn)$ time, at most $O(n²)$,
+and $O(n)$ space.
 :::
 
 # Introduction
