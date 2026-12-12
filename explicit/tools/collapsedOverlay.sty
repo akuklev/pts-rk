@@ -57,7 +57,7 @@
 }{}
 % Save the Kotlin listing for the optional left column.
 \newenvironment{overlaySource}[1]{%
-  \gdef\overlay@title{#1}%
+  \xdef\overlay@title{\detokenize{#1}}%
   \global\setbox\overlay@source=\vbox\bgroup\overlay@type{\overlay@column}%
 }{\par\egroup}
 \newenvironment{collapsedOverlay}[1]{%

@@ -3,10 +3,6 @@
   (func $arenaWords (result i32) (i32.shl (memory.size) (i32.const 14)))
   (global $resource (export "resource") (mut i32) (i32.const 0))
   (global $free (mut i32) (i32.const 0))
-  (func $word (param $p i32) (result i32)
-    (i32.load (i32.shl (local.get $p) (i32.const 2))))
-  (func $put (param $p i32) (param $x i32)
-    (i32.store (i32.shl (local.get $p) (i32.const 2)) (local.get $x)))
   (func $reserve (param $count i32) (result i32)
     (local $p i32)
     (if (i32.eqz (if (result i32) (i32.ge_s (local.get $count) (i32.const 0)) (then (i32.le_s
@@ -17,20 +13,16 @@
     (return (local.get $p))
     unreachable)
   ;; Tag wire codes: SORT=0 VAR=1 APP=2 LAM=3 PI=4 CAST=5 GLOBAL=6 USE=7
+  ;; For a binary tag, isBinder is true exactly when the tag is not APP.
   (func $binary (param $tag i32) (result i32)
     (if (result i32) (i32.ge_s (local.get $tag) (i32.const 2)) (then (i32.le_s (local.get $tag)
           (i32.const 4))) (else (i32.const 0))))
-  (func $binder (param $tag i32) (result i32)
-    (if (if (result i32) (i32.eq (local.get $tag) (i32.const 4)) (then (i32.const 1)) (else
-          (i32.eq (local.get $tag) (i32.const 3)))) (then (return (i32.const 1))))
-    (return (i32.const 0))
-    unreachable)
   (func $first (param $p i32) (result i32)
-    (call $word (i32.add (local.get $p) (i32.const 1))))
+    (i32.load offset=4 (i32.shl (local.get $p) (i32.const 2))))
   (func $second (param $p i32) (result i32)
-    (call $word (i32.add (local.get $p) (i32.const 2))))
+    (i32.load offset=8 (i32.shl (local.get $p) (i32.const 2))))
   (func $volume (param $p i32) (result i32)
-    (call $word (i32.add (local.get $p) (i32.const 3))))
+    (i32.load offset=12 (i32.shl (local.get $p) (i32.const 2))))
   (func $tree (param $tag i32) (param $a i32) (param $b i32) (result i32)
     (local $p i32) (local $size i32)
     (local.set $p (call $reserve (i32.const 4)))
@@ -41,21 +33,20 @@
       (local.set $size (i32.add (local.get $size) (i32.add (call $volume (local.get $a)) (call $volume
               (local.get $b)))))
     ))
-    (call $put (local.get $p) (local.get $tag))
-    (call $put (i32.add (local.get $p) (i32.const 1)) (local.get $a))
-    (call $put (i32.add (local.get $p) (i32.const 2)) (local.get $b))
-    (call $put (i32.add (local.get $p) (i32.const 3)) (local.get $size))
+    (i32.store (i32.shl (local.get $p) (i32.const 2)) (local.get $tag))
+    (i32.store offset=4 (i32.shl (local.get $p) (i32.const 2)) (local.get $a))
+    (i32.store offset=8 (i32.shl (local.get $p) (i32.const 2)) (local.get $b))
+    (i32.store offset=12 (i32.shl (local.get $p) (i32.const 2)) (local.get $size))
     (return (local.get $p))
     unreachable)
   (func $compareDigits (param $a i32) (param $b i32) (result i32)
     (local $i i32) (local $delta i32)
-    (if (i32.ne (call $word (local.get $a)) (call $word (local.get $b))) (then (return (i32.sub
-            (call $word (local.get $a)) (call $word (local.get $b))))))
+    (if (i32.ne (i32.load (i32.shl (local.get $a) (i32.const 2))) (i32.load (i32.shl (local.get $b) (i32.const 2)))) (then (return (i32.sub
+            (i32.load (i32.shl (local.get $a) (i32.const 2))) (i32.load (i32.shl (local.get $b) (i32.const 2)))))))
     (local.set $i (i32.const 1))
-    (block $done (loop $again (br_if $done (i32.eqz (i32.le_s (local.get $i) (call $word
-                (local.get $a)))))
-      (local.set $delta (i32.sub (call $word (i32.add (local.get $a) (local.get $i))) (call $word
-            (i32.add (local.get $b) (local.get $i)))))
+    (block $done (loop $again (br_if $done (i32.eqz (i32.le_s (local.get $i) (i32.load (i32.shl (local.get $a) (i32.const 2))))))
+      (local.set $delta (i32.sub (i32.load (i32.shl (i32.add (local.get $a) (local.get $i)) (i32.const 2)))
+          (i32.load (i32.shl (i32.add (local.get $b) (local.get $i)) (i32.const 2)))))
       (if (i32.ne (local.get $delta) (i32.const 0)) (then (return (local.get $delta))))
       (local.set $i (i32.add (local.get $i) (i32.const 1)))
     (br $again)))
@@ -72,33 +63,33 @@
   (func $readWord (result i32)
     (local $value i32)
     (if (i32.eqz (i32.lt_s (global.get $cursor) (global.get $limit))) (then unreachable))
-    (local.set $value (call $word (global.get $cursor)))
+    (local.set $value (i32.load (i32.shl (global.get $cursor) (i32.const 2))))
     (global.set $cursor (i32.add (global.get $cursor) (i32.const 1)))
     (return (local.get $value))
     unreachable)
   (func $successor (param $a i32) (param $b i32) (result i32)
     (local $i i32) (local $j i32)
-    (local.set $i (call $word (local.get $a)))
-    (local.set $j (call $word (local.get $b)))
+    (local.set $i (i32.load (i32.shl (local.get $a) (i32.const 2))))
+    (local.set $j (i32.load (i32.shl (local.get $b) (i32.const 2))))
     (block $done (loop $again (br_if $done (i32.eqz (if (result i32) (i32.gt_s (local.get $i)
-                (i32.const 0)) (then (i32.eq (call $word (i32.add (local.get $a) (local.get $i)))
+                (i32.const 0)) (then (i32.eq (i32.load (i32.shl (i32.add (local.get $a) (local.get $i)) (i32.const 2)))
                   (i32.const 255))) (else (i32.const 0)))))
       (if (if (result i32) (i32.eq (local.get $j) (i32.const 0)) (then (i32.const 1)) (else
-            (i32.ne (call $word (i32.add (local.get $b) (local.get $j))) (i32.const 1)))) (then
+            (i32.ne (i32.load (i32.shl (i32.add (local.get $b) (local.get $j)) (i32.const 2))) (i32.const 1)))) (then
           (return (i32.const 0))))
       (local.set $i (i32.sub (local.get $i) (i32.const 1)))
       (local.set $j (i32.sub (local.get $j) (i32.const 1)))
     (br $again)))
     (if (i32.eq (local.get $i) (i32.const 0)) (then (return (if (result i32) (i32.eq (local.get $j)
-              (i32.const 1)) (then (i32.eq (call $word (i32.add (local.get $b) (i32.const 1)))
+              (i32.const 1)) (then (i32.eq (i32.load (i32.shl (i32.add (local.get $b) (i32.const 1)) (i32.const 2)))
                 (i32.const 1))) (else (i32.const 0))))))
     (if (if (result i32) (i32.ne (local.get $j) (local.get $i)) (then (i32.const 1)) (else
-          (i32.ne (i32.add (call $word (i32.add (local.get $a) (local.get $i))) (i32.const 1))
-            (call $word (i32.add (local.get $b) (local.get $j)))))) (then (return (i32.const 0))))
+          (i32.ne (i32.add (i32.load (i32.shl (i32.add (local.get $a) (local.get $i)) (i32.const 2))) (i32.const 1))
+            (i32.load (i32.shl (i32.add (local.get $b) (local.get $j)) (i32.const 2)))))) (then (return (i32.const 0))))
     (local.set $i (i32.sub (local.get $i) (i32.const 1)))
     (block $done (loop $again (br_if $done (i32.eqz (i32.gt_s (local.get $i) (i32.const 0))))
-      (if (i32.ne (call $word (i32.add (local.get $a) (local.get $i))) (call $word (i32.add
-              (local.get $b) (local.get $i)))) (then (return (i32.const 0))))
+      (if (i32.ne (i32.load (i32.shl (i32.add (local.get $a) (local.get $i)) (i32.const 2))) (i32.load (i32.shl (i32.add
+              (local.get $b) (local.get $i)) (i32.const 2)))) (then (return (i32.const 0))))
       (local.set $i (i32.sub (local.get $i) (i32.const 1)))
     (br $again)))
     (return (i32.const 1))
@@ -131,10 +122,10 @@
       (if (i32.gt_s (local.get $i) (i32.const 0)) (then
         (if (i32.eqz (i32.lt_s (call $compareDigits (local.get $last) (local.get $digits))
               (i32.const 0))) (then unreachable))
-        (if (call $successor (local.get $last) (local.get $digits)) (then (call $put (i32.sub
-                (i32.add (global.get $ranks) (local.get $i)) (i32.const 1)) (local.get $i))))
+        (if (call $successor (local.get $last) (local.get $digits)) (then (i32.store (i32.shl (i32.sub
+                (i32.add (global.get $ranks) (local.get $i)) (i32.const 1)) (i32.const 2)) (local.get $i))))
       ))
-      (call $put (i32.add (global.get $ranks) (local.get $i)) (i32.const 0))
+      (i32.store (i32.shl (i32.add (global.get $ranks) (local.get $i)) (i32.const 2)) (i32.const 0))
       (local.set $last (local.get $digits))
       (local.set $i (i32.add (local.get $i) (i32.const 1)))
     (br $again)))
@@ -142,7 +133,7 @@
   (func $productRank (param $a i32) (param $b i32) (result i32)
     (local $next i32)
     (if (i32.lt_s (local.get $a) (local.get $b)) (then (return (local.get $b))))
-    (local.set $next (call $word (i32.add (global.get $ranks) (local.get $a))))
+    (local.set $next (i32.load (i32.shl (i32.add (global.get $ranks) (local.get $a)) (i32.const 2))))
     (if (i32.eqz (i32.ne (local.get $next) (i32.const 0))) (then unreachable))
     (return (local.get $next))
     unreachable)
@@ -156,7 +147,7 @@
     (local.set $b (i32.const 0))
     (if (call $binary (local.get $tag)) (then
       (local.set $a (call $literal (local.get $depth)))
-      (local.set $b (call $literal (i32.add (local.get $depth) (call $binder (local.get $tag)))))
+      (local.set $b (call $literal (i32.add (local.get $depth) (i32.ne (local.get $tag) (i32.const 2)))))
       ) (else
       (local.set $a (call $readWord))
       (if (i32.eqz (i32.ge_s (local.get $a) (i32.const 0))) (then unreachable))
@@ -174,13 +165,14 @@
   (func $lifted (param $a i32) (param $b i32) (param $by i32) (param $cut i32) (result i32)
     (local $tag i32)
     (if (if (result i32) (i32.ne (call $volume (local.get $a)) (call $volume (local.get $b)))
-        (then (i32.const 1)) (else (i32.ne (call $word (local.get $a)) (call $word (local.get $b)))))
+        (then (i32.const 1)) (else (i32.ne (i32.load (i32.shl (local.get $a) (i32.const 2)))
+            (i32.load (i32.shl (local.get $b) (i32.const 2))))))
       (then (return (i32.const 0))))
-    (local.set $tag (call $word (local.get $a)))
+    (local.set $tag (i32.load (i32.shl (local.get $a) (i32.const 2))))
     (if (call $binary (local.get $tag)) (then (return (if (result i32) (call $lifted (call $first
                 (local.get $a)) (call $first (local.get $b)) (local.get $by) (local.get $cut))
             (then (call $lifted (call $second (local.get $a)) (call $second (local.get $b))
-                (local.get $by) (i32.add (local.get $cut) (call $binder (local.get $tag)))))
+                (local.get $by) (i32.add (local.get $cut) (i32.ne (local.get $tag) (i32.const 2)))))
             (else (i32.const 0))))))
     (if (if (result i32) (i32.eq (local.get $tag) (i32.const 1)) (then (i32.ge_s (call $first
               (local.get $a)) (local.get $cut))) (else (i32.const 0))) (then (return (i32.eq
@@ -191,15 +183,15 @@
     (local $tag i32)
     (if (i32.gt_s (call $volume (local.get $body)) (call $volume (local.get $target))) (then
         (return (i32.const 0))))
-    (local.set $tag (call $word (local.get $body)))
+    (local.set $tag (i32.load (i32.shl (local.get $body) (i32.const 2))))
     (if (if (result i32) (i32.eq (local.get $tag) (i32.const 1)) (then (i32.eq (call $first
               (local.get $body)) (local.get $cut))) (else (i32.const 0))) (then (return (call $lifted
             (local.get $arg) (local.get $target) (local.get $cut) (i32.const 0)))))
-    (if (i32.ne (local.get $tag) (call $word (local.get $target))) (then (return (i32.const 0))))
+    (if (i32.ne (local.get $tag) (i32.load (i32.shl (local.get $target) (i32.const 2)))) (then (return (i32.const 0))))
     (if (call $binary (local.get $tag)) (then (return (if (result i32) (call $replaced (call $first
                 (local.get $body)) (local.get $arg) (call $first (local.get $target)) (local.get $cut))
             (then (call $replaced (call $second (local.get $body)) (local.get $arg) (call $second
-                  (local.get $target)) (i32.add (local.get $cut) (call $binder (local.get $tag)))))
+                  (local.get $target)) (i32.add (local.get $cut) (i32.ne (local.get $tag) (i32.const 2)))))
             (else (i32.const 0))))))
     (if (if (result i32) (i32.eq (local.get $tag) (i32.const 1)) (then (i32.gt_s (call $first
               (local.get $body)) (local.get $cut))) (else (i32.const 0))) (then (return (i32.eq
@@ -209,17 +201,17 @@
   (func $contraction (param $a i32) (param $b i32) (param $mark i32) (result i32)
     (local $split i32)
     (if (i32.eq (local.get $mark) (i32.const 0)) (then
-      (if (if (result i32) (i32.ne (call $word (local.get $a)) (i32.const 2)) (then (i32.const 1))
-          (else (i32.ne (call $word (call $first (local.get $a))) (i32.const 3)))) (then (return
+      (if (if (result i32) (i32.ne (i32.load (i32.shl (local.get $a) (i32.const 2))) (i32.const 2)) (then (i32.const 1))
+          (else (i32.ne (i32.load (i32.shl (call $first (local.get $a)) (i32.const 2))) (i32.const 3)))) (then (return
             (i32.const 0))))
       (return (call $replaced (call $second (call $first (local.get $a))) (call $second
             (local.get $a)) (local.get $b) (i32.const 0)))
     ))
     (if (if (result i32) (i32.lt_s (local.get $mark) (i32.const 0)) (then (i32.const 1)) (else
           (if (result i32) (i32.ge_s (local.get $mark) (call $volume (local.get $a))) (then
-              (i32.const 1)) (else (if (result i32) (i32.eqz (call $binary (call $word (local.get $a))))
-                (then (i32.const 1)) (else (i32.ne (call $word (local.get $a)) (call $word
-                      (local.get $b))))))))) (then (return (i32.const 0))))
+              (i32.const 1)) (else (if (result i32) (i32.eqz (call $binary (i32.load (i32.shl (local.get $a) (i32.const 2)))))
+                (then (i32.const 1)) (else (i32.ne (i32.load (i32.shl (local.get $a) (i32.const 2)))
+                    (i32.load (i32.shl (local.get $b) (i32.const 2)))))))))) (then (return (i32.const 0))))
     (local.set $split (i32.add (i32.const 1) (call $volume (call $first (local.get $a)))))
     (if (i32.lt_s (local.get $mark) (local.get $split)) (then (return (if (result i32) (call $contraction
               (call $first (local.get $a)) (call $first (local.get $b)) (i32.sub (local.get $mark)
@@ -254,7 +246,7 @@
     unreachable)
   (func $demand (param $a i32) (param $expected i32) (param $by i32) (result i32)
     (if (i32.eq (local.get $expected) (i32.const 0)) (then
-      (if (i32.eqz (i32.eq (call $word (local.get $a)) (i32.const 0))) (then unreachable))
+      (if (i32.eqz (i32.eq (i32.load (i32.shl (local.get $a) (i32.const 2))) (i32.const 0))) (then unreachable))
       (return (call $first (local.get $a)))
     ))
     (if (i32.eqz (call $lifted (local.get $a) (local.get $expected) (local.get $by) (i32.const 0)))
@@ -267,11 +259,11 @@
             (i32.const 0))) (then unreachable))
       (return (i32.const 0))
     ))
-    (if (i32.eq (call $word (local.get $body)) (i32.const 0)) (then (return (call $first
+    (if (i32.eq (i32.load (i32.shl (local.get $body) (i32.const 2))) (i32.const 0)) (then (return (call $first
             (local.get $body)))))
-    (if (i32.eqz (if (result i32) (i32.eq (call $word (local.get $body)) (i32.const 1)) (then (if
+    (if (i32.eqz (if (result i32) (i32.eq (i32.load (i32.shl (local.get $body) (i32.const 2))) (i32.const 1)) (then (if
               (result i32) (i32.eq (call $first (local.get $body)) (i32.const 0)) (then (i32.eq
-                  (call $word (local.get $arg)) (i32.const 0))) (else (i32.const 0)))) (else
+                  (i32.load (i32.shl (local.get $arg) (i32.const 2))) (i32.const 0))) (else (i32.const 0)))) (else
             (i32.const 0)))) (then unreachable))
     (return (call $first (local.get $arg)))
     unreachable)
@@ -297,12 +289,12 @@
         ) (else
           (if (i32.eq (local.get $tag) (i32.const 1)) (then
         (if (i32.eqz (i32.lt_s (local.get $value) (local.get $depth))) (then unreachable))
-        (local.set $rank (call $demand (call $word (i32.sub (i32.sub (i32.add (global.get $context)
-                    (local.get $depth)) (local.get $value)) (i32.const 1))) (local.get $expected)
+        (local.set $rank (call $demand (i32.load (i32.shl (i32.sub (i32.sub (i32.add (global.get $context)
+                    (local.get $depth)) (local.get $value)) (i32.const 1)) (i32.const 2))) (local.get $expected)
             (i32.add (local.get $value) (i32.const 1))))
         ) (else
         (if (i32.eqz (i32.lt_s (local.get $value) (global.get $previous))) (then unreachable))
-        (local.set $rank (call $demand (call $word (i32.add (global.get $signature) (local.get $value)))
+        (local.set $rank (call $demand (i32.load (i32.shl (i32.add (global.get $signature) (local.get $value)) (i32.const 2)))
             (local.get $expected) (i32.const 0)))
       ))))
       ) (else
@@ -310,7 +302,7 @@
               (i32.eq (local.get $tag) (i32.const 4)))) (then
       (local.set $domainRank (call $derive (local.get $depth) (i32.const 0)))
       (local.set $domain (global.get $erased))
-      (call $put (i32.add (global.get $context) (local.get $depth)) (local.get $domain))
+      (i32.store (i32.shl (i32.add (global.get $context) (local.get $depth)) (i32.const 2)) (local.get $domain))
       (if (i32.eq (local.get $tag) (i32.const 4)) (then
         (local.set $bodyRank (call $derive (i32.add (local.get $depth) (i32.const 1)) (i32.const 0)))
         (local.set $rank (call $demand (call $tree (i32.const 0) (call $productRank (local.get $domainRank)
@@ -338,8 +330,8 @@
         (if (i32.eqz (if (result i32) (i32.ge_s (local.get $theorem) (i32.const 0)) (then
                 (i32.lt_s (local.get $theorem) (global.get $previous))) (else (i32.const 0))))
           (then unreachable))
-        (local.set $product (call $word (i32.add (global.get $signature) (local.get $theorem))))
-        (if (i32.eqz (i32.eq (call $word (local.get $product)) (i32.const 4))) (then unreachable))
+        (local.set $product (i32.load (i32.shl (i32.add (global.get $signature) (local.get $theorem)) (i32.const 2))))
+        (if (i32.eqz (i32.eq (i32.load (i32.shl (local.get $product) (i32.const 2))) (i32.const 4))) (then unreachable))
         (local.set $function (call $tree (i32.const 6) (local.get $theorem) (i32.const 0)))
       ))
       (drop (call $derive (local.get $depth) (call $first (local.get $product))))
@@ -384,7 +376,7 @@
     (block $done (loop $again (br_if $done (i32.eqz (i32.lt_s (global.get $previous) (local.get $entries))))
       (local.set $statement (call $literal (i32.const 0)))
       (drop (call $derive (i32.const 0) (local.get $statement)))
-      (call $put (i32.add (global.get $signature) (global.get $previous)) (local.get $statement))
+      (i32.store (i32.shl (i32.add (global.get $signature) (global.get $previous)) (i32.const 2)) (local.get $statement))
       (global.set $previous (i32.add (global.get $previous) (i32.const 1)))
     (br $again)))
     (if (i32.eqz (i32.eq (global.get $cursor) (global.get $limit))) (then unreachable))

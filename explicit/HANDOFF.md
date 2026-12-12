@@ -33,4 +33,12 @@ The [checker](checker.lkt) implements the rules for closed certificates, includi
 
 The [consistency example](examples/consistency.xpr) checks in both runtimes. Independent erasure of this file reproduces the published 1,930 bytes. The 61,432-byte file has no casts. Other tests exercise genuine conversion on both sides, a step inside an annotation, capture avoidance and malformed theorem references. The benchmarks in the paper measure verification only. Both kernels use a bounded arena and native call stack.
 
+### Sizing the checker arena from the input
+
+The shipped checker uses a fixed 64 MiB arena. A prototype sized it once before loading each certificate and reused it between calls. For an input of $n$ words, $8n$ words suffice when that capacity is addressable. The input, binder context, rank index and signature each occupy at most $n$ words. Every parsed node consumes at least two input words and allocates at most two four-word tree records of its own. Comparing previously parsed terms allocates no records.
+
+The prototype added six nonempty lines to the literate checker and eleven across the two host drivers. The Wasm memory declaration changed on one line. Both backends accepted 40 MiB and 65 MiB single-entry certificates and a 36,000,016-byte certificate with 1.5 million entries. Each also rejected a copy of every certificate with an out-of-range rank index in the final entry. On the M1 Pro, warm median times for the published consistency witness were 161 µs (fixed) and 159 µs (input-sized) in Wasm, and 56 µs and 53 µs on the JVM. These timings exclude allocation and input transfer.
+
+For the 65 MiB input the prototype provisioned 520 MiB. On the JVM a larger array must be allocated and initialized when the previous one is too small. The prototype capped the arena at 32,767 Wasm pages to keep byte lengths within the signed 32-bit interface. Host memory and recursion depth also limit the certificates it can check.
+
 The next independent implementation question is the parallel checker. Sections 5 and 6 give the mathematical construction and the existing Python examples model its routing. An executable active-pair implementation could measure interaction counts and link occupancy.

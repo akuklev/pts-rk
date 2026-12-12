@@ -3,7 +3,7 @@ package ptsrk.explicit.cli
 import java.io.File
 import kotlin.system.exitProcess
 import ptsrk.explicit.typechecker.check
-import ptsrk.explicit.typechecker.words as checkerMemory
+import ptsrk.explicit.typechecker.Arena.words as checkerMemory
 import ptsrk.explicit.elaborator.elaborate
 import ptsrk.explicit.elaborator.outputSize
 import ptsrk.explicit.elaborator.words as elaboratorMemory

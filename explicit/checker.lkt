@@ -52,101 +52,85 @@ The checker shares one arena between the certificate and its scratch records. It
 
 @import ptsrk.explicit.typechecker.Tag.*
 
-@const val ARENA_WORDS = 1 shl 24
+@import ptsrk.explicit.typechecker.Arena.words
 
-@val words = IntArray(ARENA_WORDS)
+A whole record is reserved at once. Testing the count against the remaining capacity before adding it keeps the address within range.
 
-@var free = 0
+@object Arena
+  const val ARENA_WORDS = 1 shl 24
+  val words = IntArray(ARENA_WORDS)
+  var free = 0
 
-@def word(p: Int32): Int32 = words[p]
-
-%compiled[Wasm]
-  %source[wat]{checker.wat:1-7}
-
-@def put(p: Int32, x: Int32)
-  words[p] ≔ x
-
-%compiled[Wasm]
-  %source[wat]{checker.wat:8-9}
-
-A whole record is reserved at once. Testing the requested count against the remaining capacity before advancing `free` keeps the addition within range. Exceeding capacity is reported as a resource failure.
-
-@def reserve(count: Int32): Int32
-  check(count >= 0 && count <= ARENA_WORDS - free)
-  val p = free
-  free += count
-  return p
+  def reserve(count: Int32): Int32
+    check(count >= 0 && count <= ARENA_WORDS - free)
+    val p = free
+    set free += count
+    return p
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:10-18}
+  %source[wat]{checker.wat:1-14}
 
-The same numerical tags appear in the file and in memory. An ordinary application, lambda or product has two children. Only the second child of a lambda or product is under a new binder. Both the reader and the substitution routines use this distinction, including when a lambda's *annotation* contains variables.
+The enum lists tags in wire-code order, so a validated binary tag indexes its entry directly. An ordinary application, lambda or product has two children. Only the second child of a lambda or product is under a new binder. Both the reader and the substitution routines use this distinction, including when a lambda's *annotation* contains variables.
 
-@enum Tag(val code: Int32)
-  SORT(0), VAR(1), APP(2), LAM(3), PI(4), CAST(5), GLOBAL(6), USE(7)
+@enum Tag(val code: Int32, val isBinder: Boolean)
+  SORT(0, false), VAR(1, false), APP(2, false), LAM(3, true),
+  PI(4, true), CAST(5, false), GLOBAL(6, false), USE(7, false)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:19-19}
+  %source[wat]{checker.wat:15-16}
 
 @def binary(tag: Int32): Boolean = tag >= APP.code && tag <= PI.code
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:20-22}
-
-@def binder(tag: Int32): Int32
-  if (tag == PI.code || tag == LAM.code) return 1
-  return 0
-
-%compiled[Wasm]
-  %source[wat]{checker.wat:23-27}
+  %source[wat]{checker.wat:17-19}
 
 An ordinary node occupies four words holding its tag, two fields and its volume (the number of nodes in its subtree). A variable uses the first field for its index. A binary node stores two child addresses. When building an erasure, `tree` can therefore reuse both child trees, and a later routine can locate the start of the right child in preorder from the left child's volume alone.
 
-@def first(p: Int32): Int32 = word(p + 1)
+@def first(p: Int32): Int32 = words[p + 1]
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:28-29}
+  %source[wat]{checker.wat:20-21}
 
-@def second(p: Int32): Int32 = word(p + 2)
-
-%compiled[Wasm]
-  %source[wat]{checker.wat:30-31}
-
-@def volume(p: Int32): Int32 = word(p + 3)
+@def second(p: Int32): Int32 = words[p + 2]
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:32-33}
+  %source[wat]{checker.wat:22-23}
+
+@def volume(p: Int32): Int32 = words[p + 3]
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:24-25}
 
 @def tree(tag: Int32, a: Int32, b: Int32): Int32
-  val p = reserve(4)
+  val p = Arena.reserve(4)
   var size = 1
   if (binary(tag))
     check(volume(a) < 2147483647 - volume(b))
-    size += volume(a) + volume(b)
-  put(p, tag)
-  put(p + 1, a)
-  put(p + 2, b)
-  put(p + 3, size)
+    set size += volume(a) + volume(b)
+  set words[p] = tag
+  set words[p + 1] = a
+  set words[p + 2] = b
+  set words[p + 3] = size
   return p
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:34-49}
+  %source[wat]{checker.wat:26-41}
 
 ## Universe ranks on the wire
 
 The rule for dependent products uses the rank $\max(i+1,j)$. Rank literals can be much larger than a machine word. The file spells each one once, in bijective base 255 with digits 1 through 255 and the empty string for zero. Every numeral of a given length precedes every longer numeral. Among equal lengths the first unequal digit decides the order.
 
 @def compareDigits(a: Int32, b: Int32): Int32
-  if (word(a) != word(b)) return word(a) - word(b)
+  if (words[a] != words[b]) return words[a] - words[b]
   var i = 1
-  while (i <= word(a))
-    val delta = word(a + i) - word(b + i)
+  while (i <= words[a])
+    val delta = words[a + i] - words[b + i]
     if (delta != 0) return delta
-    i += 1
+    set i += 1
   return 0
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:50-63}
+  %source[wat]{checker.wat:42-54}
 
 ## The reader and its tables
 
@@ -170,39 +154,39 @@ An XPR1 file starts with the rank dictionary, then gives the entry count and the
 
 @def readWord(): Int32
   require(cursor < limit)
-  val value = word(cursor)
-  cursor += 1
+  val value = words[cursor]
+  set cursor += 1
   return value
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:64-78}
+  %source[wat]{checker.wat:55-69}
 
 To recognise $i+1$ in the dictionary, work back from the units digit. Each trailing 255 becomes 1 after the carry. The first smaller digit increases by one and the more significant prefix stays fixed. If the carry goes past the first digit, the new numeral starts with one more 1. For example, the successor of the one-digit numeral $[255]$ is $[1,1]$.
 
 @def successor(a: Int32, b: Int32): Boolean
-  var i = word(a)
-  var j = word(b)
-  while (i > 0 && word(a + i) == 255)
-    if (j == 0 || word(b + j) != 1) return false
-    i -= 1
-    j -= 1
-  if (i == 0) return j == 1 && word(b + 1) == 1
-  if (j != i || word(a + i) + 1 != word(b + j)) return false
-  i -= 1
+  var i = words[a]
+  var j = words[b]
+  while (i > 0 && words[a + i] == 255)
+    if (j == 0 || words[b + j] != 1) return false
+    set i -= 1
+    set j -= 1
+  if (i == 0) return j == 1 && words[b + 1] == 1
+  if (j != i || words[a + i] + 1 != words[b + j]) return false
+  set i -= 1
   while (i > 0)
-    if (word(a + i) != word(b + i)) return false
-    i -= 1
+    if (words[a + i] != words[b + i]) return false
+    set i -= 1
   return true
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:79-105}
+  %source[wat]{checker.wat:70-96}
 
 A universe token elsewhere in the file contains only a dictionary index. The checker verifies that entry zero denotes rank zero and that the entries increase strictly. For each adjacent pair that also passes `successor`, it records the index of the larger one at the slot for the smaller. Zero in such a slot means the successor was omitted.
 
 @def dictionary()
-  rankCount ≔ readWord()
+  set rankCount = readWord()
   require(rankCount > 0 && rankCount <= limit - cursor)
-  ranks ≔ reserve(rankCount)
+  set ranks = Arena.reserve(rankCount)
   var i = 0
   var last = 0
   while (i < rankCount)
@@ -213,28 +197,29 @@ A universe token elsewhere in the file contains only a dictionary index. The che
     while (j < length)
       val digit = readWord()
       require(digit >= 1 && digit <= 255)
-      j += 1
+      set j += 1
     if (i == 0) require(length == 0)
     if (i > 0)
       require(compareDigits(last, digits) < 0)
-      if (successor(last, digits)) put(ranks + i - 1, i)
-    put(ranks + i, 0)
-    last ≔ digits
-    i += 1
+      if (successor(last, digits))
+        set words[ranks + i - 1] = i
+    set words[ranks + i] = 0
+    set last = digits
+    set i += 1
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:106-141}
+  %source[wat]{checker.wat:97-132}
 
 Now consider $\max(i+1,j)$ again. If $i<j$, the answer is already $j$. Otherwise the answer must be the recorded successor of $i$, and the file must contain it. Both choices take constant time after the dictionary scan.
 
 @def productRank(a: Int32, b: Int32): Int32
   if (a < b) return b
-  val next = word(ranks + a)
+  val next = words[ranks + a]
   require(next != 0)
   return next
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:142-148}
+  %source[wat]{checker.wat:133-139}
 
 ## Reading an ordinary term
 
@@ -247,31 +232,34 @@ A statement, an application annotation and a term along a conversion path all us
   var a = 0
   var b = 0
   if (binary(tag))
-    a ≔ literal(depth)
-    b ≔ literal(depth + binder(tag))
+    set a = literal(depth)
+    val bodyDepth = if (Tag.entries[tag].isBinder) depth + 1 else depth
+    set b = literal(bodyDepth)
   else
-    a ≔ readWord()
+    set a = readWord()
     require(a >= 0)
     require((tag == SORT.code && a < rankCount) || (tag == VAR.code && a < depth) || (tag == GLOBAL.code && a < previous))
   require(cursor == end)
   return tree(tag, a, b)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:149-173}
+  %source[wat]{checker.wat:140-164}
 
 # Weakening and substitution
 
 A variable's declared type was written before that variable and any younger binders entered the context. To compare it with a type at the use site, `lifted` adds `by` to each free index. The cutoff counts the binders encountered *inside* the declared type. Crossing a lambda or product raises the cutoff in its body only. Weakening changes no constructors, so unequal volumes disprove a match immediately.
 
 @def lifted(a: Int32, b: Int32, by: Int32, cut: Int32): Boolean
-  if (volume(a) != volume(b) || word(a) != word(b)) return false
-  val tag = word(a)
-  if (binary(tag)) return lifted(first(a), first(b), by, cut) && lifted(second(a), second(b), by, cut + binder(tag))
+  if (volume(a) != volume(b) || words[a] != words[b]) return false
+  val tag = words[a]
+  if (binary(tag))
+    val bodyCut = if (Tag.entries[tag].isBinder) cut + 1 else cut
+    return lifted(first(a), first(b), by, cut) && lifted(second(a), second(b), by, bodyCut)
   if (tag == VAR.code && first(a) >= cut) return first(a) + by == first(b)
   return first(a) == first(b)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:174-189}
+  %source[wat]{checker.wat:165-181}
 
 For substitution, the distinguished variable has index `cut` after passing under `cut` binders in `body`. A smaller index belongs to one of those binders. An equal index is replaced by the argument lifted across them. A larger index loses one because substitution removes the distinguished binder.
 
@@ -279,15 +267,17 @@ For example, substituting the free variable numbered 0 for $x$ in $λy:A.\,x$ wi
 
 @def replaced(body: Int32, arg: Int32, target: Int32, cut: Int32): Boolean
   if (volume(body) > volume(target)) return false
-  val tag = word(body)
+  val tag = words[body]
   if (tag == VAR.code && first(body) == cut) return lifted(arg, target, cut, 0)
-  if (tag != word(target)) return false
-  if (binary(tag)) return replaced(first(body), arg, first(target), cut) && replaced(second(body), arg, second(target), cut + binder(tag))
+  if (tag != words[target]) return false
+  if (binary(tag))
+    val bodyCut = if (Tag.entries[tag].isBinder) cut + 1 else cut
+    return replaced(first(body), arg, first(target), cut) && replaced(second(body), arg, second(target), bodyCut)
   if (tag == VAR.code && first(body) > cut) return first(body) - 1 == first(target)
   return first(body) == first(target)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:190-208}
+  %source[wat]{checker.wat:182-200}
 
 # Replaying a marked contraction
 
@@ -295,15 +285,15 @@ A mark counts ordinary nodes, whereas the reader's end offsets count words. At m
 
 @def contraction(a: Int32, b: Int32, mark: Int32): Boolean
   if (mark == 0)
-    if (word(a) != APP.code || word(first(a)) != LAM.code) return false
+    if (words[a] != APP.code || words[first(a)] != LAM.code) return false
     return replaced(second(first(a)), second(a), b, 0)
-  if (mark < 0 || mark >= volume(a) || !binary(word(a)) || word(a) != word(b)) return false
+  if (mark < 0 || mark >= volume(a) || !binary(words[a]) || words[a] != words[b]) return false
   val split = 1 + volume(first(a))
   if (mark < split) return contraction(first(a), first(b), mark - 1) && lifted(second(a), second(b), 0, 0)
   return lifted(first(a), first(b), 0, 0) && contraction(second(a), second(b), mark - split)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:209-232}
+  %source[wat]{checker.wat:201-224}
 
 A path stores its starting term even when the step count is zero. Each proposed result becomes the source for the next marked step. The caller needs both ends, so `path` returns the starting term and leaves the final term in `arrival`. The cast rule saves the first arrival before reading the other path.
 
@@ -319,13 +309,13 @@ A path stores its starting term even when the step count is zero. Each proposed 
     val mark = readWord()
     val next = literal(depth)
     require(contraction(current, next, mark))
-    current ≔ next
-    i += 1
-  arrival ≔ current
+    set current = next
+    set i += 1
+  set arrival = current
   return start
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:233-254}
+  %source[wat]{checker.wat:225-246}
 
 # Answering a type demand
 
@@ -333,13 +323,13 @@ The integer `expected` distinguishes the two questions posed by a parent. A posi
 
 @def demand(a: Int32, expected: Int32, by: Int32): Int32
   if (expected == 0)
-    require(word(a) == SORT.code)
+    require(words[a] == SORT.code)
     return first(a)
   require(lifted(a, expected, by, 0))
   return 0
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:255-263}
+  %source[wat]{checker.wat:247-255}
 
 For an application under a universe demand, substitution can give a universe at the root in just two ways. The codomain can already be that universe, or the whole codomain can be its bound variable and the argument can erase to that universe. For example, $B=x$ and $u=𝒰_2$ give $B[u/x]=𝒰_2$. If the root of $B$ is a product, substituting in its children leaves it a product. These root tests avoid traversing $B$ merely to discover the rank.
 
@@ -347,12 +337,12 @@ For an application under a universe demand, substitution can give a universe at 
   if (expected != 0)
     require(replaced(body, arg, expected, 0))
     return 0
-  if (word(body) == SORT.code) return first(body)
-  require(word(body) == VAR.code && first(body) == 0 && word(arg) == SORT.code)
+  if (words[body] == SORT.code) return first(body)
+  require(words[body] == VAR.code && first(body) == 0 && words[arg] == SORT.code)
   return first(arg)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:264-277}
+  %source[wat]{checker.wat:256-269}
 
 # Checking the proof constructors
 
@@ -374,46 +364,46 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
   if (tag == SORT.code || tag == VAR.code || tag == GLOBAL.code)
     val value = readWord()
     require(value >= 0)
-    erased ≔ tree(tag, value, 0)
+    set erased = tree(tag, value, 0)
     if (tag == SORT.code)
       require(value < rankCount)
-      rank ≔ demand(tree(SORT.code, 0, 0), expected, 0)
+      set rank = demand(tree(SORT.code, 0, 0), expected, 0)
     else if (tag == VAR.code)
       require(value < depth)
-      rank ≔ demand(word(context + depth - value - 1), expected, value + 1)
+      set rank = demand(words[context + depth - value - 1], expected, value + 1)
     else
       require(value < previous)
-      rank ≔ demand(word(signature + value), expected, 0)
+      set rank = demand(words[signature + value], expected, 0)
   else if (tag == LAM.code || tag == PI.code)
     val domainRank = derive(depth, 0)
     val domain = erased
-    put(context + depth, domain)
+    set words[context + depth] = domain
     if (tag == PI.code)
       val bodyRank = derive(depth + 1, 0)
-      rank ≔ demand(tree(SORT.code, productRank(domainRank, bodyRank), 0), expected, 0)
+      set rank = demand(tree(SORT.code, productRank(domainRank, bodyRank), 0), expected, 0)
     else
       val bodyType = literal(depth + 1)
       derive(depth + 1, bodyType)
-      rank ≔ demand(tree(PI.code, domain, bodyType), expected, 0)
-    erased ≔ tree(tag, domain, erased)
+      set rank = demand(tree(PI.code, domain, bodyType), expected, 0)
+    set erased = tree(tag, domain, erased)
   else if (tag == APP.code || tag == USE.code)
     var product = 0
     var function = 0
     if (tag == APP.code)
       val domain = literal(depth)
       val body = literal(depth + 1)
-      product ≔ tree(PI.code, domain, body)
+      set product = tree(PI.code, domain, body)
       derive(depth, product)
-      function ≔ erased
+      set function = erased
     else
       val theorem = readWord()
       require(theorem >= 0 && theorem < previous)
-      product ≔ word(signature + theorem)
-      require(word(product) == PI.code)
-      function ≔ tree(GLOBAL.code, theorem, 0)
+      set product = words[signature + theorem]
+      require(words[product] == PI.code)
+      set function = tree(GLOBAL.code, theorem, 0)
     derive(depth, first(product))
-    rank ≔ application(second(product), erased, expected)
-    erased ≔ tree(APP.code, function, erased)
+    set rank = application(second(product), erased, expected)
+    set erased = tree(APP.code, function, erased)
   else
     require(tag == CAST.code)
     val source = path(depth)
@@ -423,12 +413,12 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
     derive(depth, 0)
     require(lifted(erased, target, 0, 0))
     derive(depth, source)
-    rank ≔ demand(target, expected, 0)
+    set rank = demand(target, expected, 0)
   require(cursor == end)
   return rank
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:278-364}
+  %source[wat]{checker.wat:270-356}
 
 # Accepting a closed certificate
 
@@ -439,26 +429,26 @@ For an input of $n$ words, the checker keeps the input and reserves $n$ more wor
 The result 1 means every entry checked. The host distinguishes a failed certificate requirement from exhaustion of the arena or the call stack. To run the checker on the published consistency witness from this directory, use `node tools/run.mjs check examples/consistency.xpr`.
 
 @def check(bytes: Int32): Int32
-  require(bytes >= 12 && bytes % 4 == 0 && bytes <= 4 * ARENA_WORDS)
-  cursor ≔ 0
-  limit ≔ bytes ushr 2
-  free ≔ limit
+  require(bytes >= 12 && bytes % 4 == 0 && bytes <= 4 * Arena.ARENA_WORDS)
+  set cursor = 0
+  set limit = bytes ushr 2
+  set Arena.free = limit
   require(readWord() == 827478104)
   dictionary()
   val entries = readWord()
   require(entries >= 0 && entries <= limit - cursor)
-  signature ≔ reserve(entries)
-  context ≔ reserve(limit)
-  previous ≔ 0
+  set signature = Arena.reserve(entries)
+  set context = Arena.reserve(limit)
+  set previous = 0
   while (previous < entries)
     val statement = literal(0)
     derive(0, statement)
-    put(signature + previous, statement)
-    previous += 1
+    set words[signature + previous] = statement
+    set previous += 1
   require(cursor == limit)
   return 1
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:365-392}
+  %source[wat]{checker.wat:357-384}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}
