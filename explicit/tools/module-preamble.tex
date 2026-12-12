@@ -14,5 +14,10 @@
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\AtBeginDocument{\RecustomVerbatimEnvironment{Verbatim}{Verbatim}{%
+\AtBeginDocument{%
+  % There are no shaded rows to overlap. Keep the nominal code baseline.
+  \fvset{backgroundcolorboxoverlap=0pt}%
+  \RecustomVerbatimEnvironment{Verbatim}{Verbatim}{%
+  % FancyVerb already adds the surrounding paragraph skip between listings.
+  listparameters={\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}},%
   fontsize=\small,breaklines,breakanywhere,breaksymbolleft={}}}

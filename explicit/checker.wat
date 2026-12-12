@@ -15,14 +15,7 @@
     (global.set $free (i32.add (global.get $free) (local.get $count)))
     (return (local.get $p))
     unreachable)
-  ;; val SORT = 0
-  ;; val VAR = 1
-  ;; val APP = 2
-  ;; val LAM = 3
-  ;; val PI = 4
-  ;; val CAST = 5
-  ;; val GLOBAL = 6
-  ;; val USE = 7
+  ;; Tag wire codes: SORT=0 VAR=1 APP=2 LAM=3 PI=4 CAST=5 GLOBAL=6 USE=7
   (func $binary (param $tag i32) (result i32)
     (if (result i32) (i32.ge_s (local.get $tag) (i32.const 2)) (then (i32.le_s (local.get $tag)
           (i32.const 4))) (else (i32.const 0))))

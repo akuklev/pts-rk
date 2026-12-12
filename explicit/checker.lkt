@@ -18,6 +18,8 @@ lualatex: tools/module-preamble.tex
 
 A theorem file consists of closed judgments. To admit an entry, the checker must establish exactly its written type in the signature of the earlier entries. It can compare terms, weaken assumptions and verify a designated β-step. It never searches for a conversion. The code below represents trees by word addresses in a 64 MiB arena. Each invocation places its scratch space after the input and starts with an empty signature.
 
+@import ptsrk.explicit.checker.Tag.*
+
 @val words = IntArray(16777216)
 
 @var free = 0
@@ -42,48 +44,38 @@ A theorem file consists of closed judgments. To admit an entry, the checker must
 %compiled[Wasm]
   %source[wat]{checker.wat:9-17}
 
-@val SORT = 0
-
-@val VAR = 1
-
-@val APP = 2
-
-@val LAM = 3
-
-@val PI = 4
-
-@val CAST = 5
-
-@val GLOBAL = 6
-
-@val USE = 7
-
-@def binary(tag: Int32): Boolean = tag >= APP && tag <= PI
+@enum Tag(val code: Int32)
+  SORT(0), VAR(1), APP(2), LAM(3), PI(4), CAST(5), GLOBAL(6), USE(7)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:18-28}
+  %source[wat]{checker.wat:18-18}
+
+@def binary(tag: Int32): Boolean = tag >= APP.code && tag <= PI.code
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:19-21}
 
 @def binder(tag: Int32): Int32
-  if (tag == PI || tag == LAM) return 1
+  if (tag == PI.code || tag == LAM.code) return 1
   return 0
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:29-33}
+  %source[wat]{checker.wat:22-26}
 
 @def first(p: Int32): Int32 = word(p + 1)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:34-35}
+  %source[wat]{checker.wat:27-28}
 
 @def second(p: Int32): Int32 = word(p + 2)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:36-37}
+  %source[wat]{checker.wat:29-30}
 
 @def volume(p: Int32): Int32 = word(p + 3)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:38-39}
+  %source[wat]{checker.wat:31-32}
 
 @def tree(tag: Int32, a: Int32, b: Int32): Int32
   val p = reserve(4)
@@ -98,7 +90,7 @@ A theorem file consists of closed judgments. To admit an entry, the checker must
   return p
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:40-55}
+  %source[wat]{checker.wat:33-48}
 
 # Universe ranks
 
@@ -114,7 +106,7 @@ Ranks can have any number of bijective base-255 digits. A digit string is stored
   return 0
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:56-69}
+  %source[wat]{checker.wat:49-62}
 
 # Reading a theorem file
 
@@ -143,7 +135,7 @@ The XPR1 file starts with a rank dictionary and an entry count. In the proof bel
   return value
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:70-84}
+  %source[wat]{checker.wat:63-77}
 
 @def successor(a: Int32, b: Int32): Boolean
   var i = word(a)
@@ -161,7 +153,7 @@ The XPR1 file starts with a rank dictionary and an entry count. In the proof bel
   return true
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:85-111}
+  %source[wat]{checker.wat:78-104}
 
 @def dictionary()
   rankCount ≔ readWord()
@@ -187,7 +179,7 @@ The XPR1 file starts with a rank dictionary and an entry count. In the proof bel
     i += 1
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:112-147}
+  %source[wat]{checker.wat:105-140}
 
 @def productRank(a: Int32, b: Int32): Int32
   if (a < b) return b
@@ -196,7 +188,7 @@ The XPR1 file starts with a rank dictionary and an entry count. In the proof bel
   return next
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:148-154}
+  %source[wat]{checker.wat:141-147}
 
 @def literal(depth: Int32): Int32
   val tag = readWord()
@@ -210,12 +202,12 @@ The XPR1 file starts with a rank dictionary and an entry count. In the proof bel
   else
     a ≔ readWord()
     require(a >= 0)
-    require((tag == SORT && a < rankCount) || (tag == VAR && a < depth) || (tag == GLOBAL && a < previous))
+    require((tag == SORT.code && a < rankCount) || (tag == VAR.code && a < depth) || (tag == GLOBAL.code && a < previous))
   require(cursor == end)
   return tree(tag, a, b)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:155-179}
+  %source[wat]{checker.wat:148-172}
 
 # Comparing without constructing a substituted type
 
@@ -225,23 +217,23 @@ A comparison streams the result against a literal demand. Under a binder, only i
   if (volume(a) != volume(b) || word(a) != word(b)) return false
   val tag = word(a)
   if (binary(tag)) return lifted(first(a), first(b), by, cut) && lifted(second(a), second(b), by, cut + binder(tag))
-  if (tag == VAR && first(a) >= cut) return first(a) + by == first(b)
+  if (tag == VAR.code && first(a) >= cut) return first(a) + by == first(b)
   return first(a) == first(b)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:180-195}
+  %source[wat]{checker.wat:173-188}
 
 @def replaced(body: Int32, arg: Int32, target: Int32, cut: Int32): Boolean
   if (volume(body) > volume(target)) return false
   val tag = word(body)
-  if (tag == VAR && first(body) == cut) return lifted(arg, target, cut, 0)
+  if (tag == VAR.code && first(body) == cut) return lifted(arg, target, cut, 0)
   if (tag != word(target)) return false
   if (binary(tag)) return replaced(first(body), arg, first(target), cut) && replaced(second(body), arg, second(target), cut + binder(tag))
-  if (tag == VAR && first(body) > cut) return first(body) - 1 == first(target)
+  if (tag == VAR.code && first(body) > cut) return first(body) - 1 == first(target)
   return first(body) == first(target)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:196-214}
+  %source[wat]{checker.wat:189-207}
 
 # Marked contractions
 
@@ -249,7 +241,7 @@ A mark is a zero-based preorder token number in its source. At the selected appl
 
 @def contraction(a: Int32, b: Int32, mark: Int32): Boolean
   if (mark == 0)
-    if (word(a) != APP || word(first(a)) != LAM) return false
+    if (word(a) != APP.code || word(first(a)) != LAM.code) return false
     return replaced(second(first(a)), second(a), b, 0)
   if (mark < 0 || mark >= volume(a) || !binary(word(a)) || word(a) != word(b)) return false
   val split = 1 + volume(first(a))
@@ -257,7 +249,7 @@ A mark is a zero-based preorder token number in its source. At the selected appl
   return lifted(first(a), first(b), 0, 0) && contraction(second(a), second(b), mark - split)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:215-238}
+  %source[wat]{checker.wat:208-231}
 
 @var arrival = 0
 
@@ -277,7 +269,7 @@ A mark is a zero-based preorder token number in its source. At the selected appl
   return start
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:239-260}
+  %source[wat]{checker.wat:232-253}
 
 # Checking against a demand
 
@@ -285,24 +277,24 @@ A sort demand needs only the root of a result. In an application the root can be
 
 @def demand(a: Int32, expected: Int32, by: Int32): Int32
   if (expected == 0)
-    require(word(a) == SORT)
+    require(word(a) == SORT.code)
     return first(a)
   require(lifted(a, expected, by, 0))
   return 0
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:261-269}
+  %source[wat]{checker.wat:254-262}
 
 @def application(body: Int32, arg: Int32, expected: Int32): Int32
   if (expected != 0)
     require(replaced(body, arg, expected, 0))
     return 0
-  if (word(body) == SORT) return first(body)
-  require(word(body) == VAR && first(body) == 0 && word(arg) == SORT)
+  if (word(body) == SORT.code) return first(body)
+  require(word(body) == VAR.code && first(body) == 0 && word(arg) == SORT.code)
   return first(arg)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:270-283}
+  %source[wat]{checker.wat:263-276}
 
 # The typing rules
 
@@ -313,51 +305,51 @@ The erased tree and the requested rank are separate results. A cast checks its t
   val end = readWord()
   require(end > cursor && end <= limit)
   var rank = 0
-  if (tag == SORT || tag == VAR || tag == GLOBAL)
+  if (tag == SORT.code || tag == VAR.code || tag == GLOBAL.code)
     val value = readWord()
     require(value >= 0)
     erased ≔ tree(tag, value, 0)
-    if (tag == SORT)
+    if (tag == SORT.code)
       require(value < rankCount)
-      rank ≔ demand(tree(SORT, 0, 0), expected, 0)
-    else if (tag == VAR)
+      rank ≔ demand(tree(SORT.code, 0, 0), expected, 0)
+    else if (tag == VAR.code)
       require(value < depth)
       rank ≔ demand(word(context + depth - value - 1), expected, value + 1)
     else
       require(value < previous)
       rank ≔ demand(word(signature + value), expected, 0)
-  else if (tag == LAM || tag == PI)
+  else if (tag == LAM.code || tag == PI.code)
     val domainRank = derive(depth, 0)
     val domain = erased
     put(context + depth, domain)
-    if (tag == PI)
+    if (tag == PI.code)
       val bodyRank = derive(depth + 1, 0)
-      rank ≔ demand(tree(SORT, productRank(domainRank, bodyRank), 0), expected, 0)
+      rank ≔ demand(tree(SORT.code, productRank(domainRank, bodyRank), 0), expected, 0)
     else
       val bodyType = literal(depth + 1)
       derive(depth + 1, bodyType)
-      rank ≔ demand(tree(PI, domain, bodyType), expected, 0)
+      rank ≔ demand(tree(PI.code, domain, bodyType), expected, 0)
     erased ≔ tree(tag, domain, erased)
-  else if (tag == APP || tag == USE)
+  else if (tag == APP.code || tag == USE.code)
     var product = 0
     var function = 0
-    if (tag == APP)
+    if (tag == APP.code)
       val domain = literal(depth)
       val body = literal(depth + 1)
-      product ≔ tree(PI, domain, body)
+      product ≔ tree(PI.code, domain, body)
       derive(depth, product)
       function ≔ erased
     else
       val theorem = readWord()
       require(theorem >= 0 && theorem < previous)
       product ≔ word(signature + theorem)
-      require(word(product) == PI)
-      function ≔ tree(GLOBAL, theorem, 0)
+      require(word(product) == PI.code)
+      function ≔ tree(GLOBAL.code, theorem, 0)
     derive(depth, first(product))
     rank ≔ application(second(product), erased, expected)
-    erased ≔ tree(APP, function, erased)
+    erased ≔ tree(APP.code, function, erased)
   else
-    require(tag == CAST)
+    require(tag == CAST.code)
     val source = path(depth)
     val middle = arrival
     val target = path(depth)
@@ -370,7 +362,7 @@ The erased tree and the requested rank are separate results. A cast checks its t
   return rank
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:284-370}
+  %source[wat]{checker.wat:277-363}
 
 # A complete decision
 
@@ -397,6 +389,6 @@ The entry point receives the byte length. It validates the dictionary, the entir
   return 1
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:371-398}
+  %source[wat]{checker.wat:364-391}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}

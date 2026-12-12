@@ -18,6 +18,8 @@ lualatex: tools/module-preamble.tex
 
 The input is a pair of ordinary annotated terms, a proof and its claimed type. Our output is a one-theorem explicit file with that same subject and classifier. We first recover the missing types, then record the evidence for every necessary change of type. This search belongs in the elaborator so that the independent checker can simply replay the evidence. Both stages below use word addresses in a 64 MiB arena, with scratch space beginning after the native input.
 
+@import ptsrk.explicit.elaborator.Tag.*
+
 @val words = IntArray(16777216)
 
 @var free = 0
@@ -42,48 +44,38 @@ The input is a pair of ordinary annotated terms, a proof and its claimed type. O
 %compiled[Wasm]
   %source[wat]{elaborator.wat:9-17}
 
-@val SORT = 0
-
-@val VAR = 1
-
-@val APP = 2
-
-@val LAM = 3
-
-@val PI = 4
-
-@val CAST = 5
-
-@val GLOBAL = 6
-
-@val USE = 7
-
-@def binary(tag: Int32): Boolean = tag >= APP && tag <= PI
+@enum Tag(val code: Int32)
+  SORT(0), VAR(1), APP(2), LAM(3), PI(4), CAST(5), GLOBAL(6), USE(7)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:18-28}
+  %source[wat]{elaborator.wat:18-18}
+
+@def binary(tag: Int32): Boolean = tag >= APP.code && tag <= PI.code
+
+%compiled[Wasm]
+  %source[wat]{elaborator.wat:19-21}
 
 @def binder(tag: Int32): Int32
-  if (tag == PI || tag == LAM) return 1
+  if (tag == PI.code || tag == LAM.code) return 1
   return 0
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:29-33}
+  %source[wat]{elaborator.wat:22-26}
 
 @def first(p: Int32): Int32 = word(p + 1)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:34-35}
+  %source[wat]{elaborator.wat:27-28}
 
 @def second(p: Int32): Int32 = word(p + 2)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:36-37}
+  %source[wat]{elaborator.wat:29-30}
 
 @def volume(p: Int32): Int32 = word(p + 3)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:38-39}
+  %source[wat]{elaborator.wat:31-32}
 
 @def tree(tag: Int32, a: Int32, b: Int32): Int32
   val p = reserve(4)
@@ -98,7 +90,7 @@ The input is a pair of ordinary annotated terms, a proof and its claimed type. O
   return p
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:40-55}
+  %source[wat]{elaborator.wat:33-48}
 
 # Universe ranks
 
@@ -114,7 +106,7 @@ Ranks can have any number of bijective base-255 digits. A digit string is stored
   return 0
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:56-69}
+  %source[wat]{elaborator.wat:49-62}
 
 # The native wire and the rank dictionary
 
@@ -147,7 +139,7 @@ Read one subject and one literal classifier, consuming exactly their two prefix 
   return (word(at ushr 2) ushr ((at % 4) * 8)) and 255
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:70-87}
+  %source[wat]{elaborator.wat:63-80}
 
 @def intern(digits: Int32): Int32
   var link = rankList
@@ -165,7 +157,7 @@ Read one subject and one literal classifier, consuming exactly their two prefix 
   return entry
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:88-105}
+  %source[wat]{elaborator.wat:81-98}
 
 @def nextRank(rank: Int32): Int32
   val digits = second(rank)
@@ -187,19 +179,19 @@ Read one subject and one literal classifier, consuming exactly their two prefix 
   return intern(result)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:106-133}
+  %source[wat]{elaborator.wat:99-126}
 
 @def native(depth: Int32): Int32
   val tag = octet()
-  if (tag == SORT)
+  if (tag == SORT.code)
     val digits = reserve(1)
     var x = octet()
     while (x != 0)
       put(reserve(1), x)
       x ≔ octet()
     put(digits, free - digits - 1)
-    return tree(SORT, intern(digits), 0)
-  if (tag == VAR)
+    return tree(SORT.code, intern(digits), 0)
+  if (tag == VAR.code)
     val lo = octet()
     val mid = octet()
     val hi = octet()
@@ -207,14 +199,14 @@ Read one subject and one literal classifier, consuming exactly their two prefix 
     require(top < 128)
     val index = lo + 256 * mid + 65536 * hi + 16777216 * top
     require(index < depth)
-    return tree(VAR, index, 0)
+    return tree(VAR.code, index, 0)
   require(binary(tag))
   val a = native(depth)
   val b = native(depth + binder(tag))
   return tree(tag, a, b)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:134-165}
+  %source[wat]{elaborator.wat:127-158}
 
 # Substitution preserving the written annotations
 
@@ -225,27 +217,27 @@ Only the codomain of a product and the body of a lambda extend the scope. Reusin
   return tree(word(p), a, b)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:166-170}
+  %source[wat]{elaborator.wat:159-163}
 
 @def lift(p: Int32, cut: Int32, by: Int32): Int32
   if (by == 0) return p
   val tag = word(p)
-  if (tag == VAR && first(p) >= cut) return tree(VAR, first(p) + by, 0)
+  if (tag == VAR.code && first(p) >= cut) return tree(VAR.code, first(p) + by, 0)
   if (!binary(tag)) return p
   return rebuild(p, lift(first(p), cut, by), lift(second(p), cut + binder(tag), by))
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:171-182}
+  %source[wat]{elaborator.wat:164-175}
 
 @def substitute(p: Int32, arg: Int32, cut: Int32): Int32
   val tag = word(p)
-  if (tag == VAR && first(p) == cut) return lift(arg, 0, cut)
-  if (tag == VAR && first(p) > cut) return tree(VAR, first(p) - 1, 0)
+  if (tag == VAR.code && first(p) == cut) return lift(arg, 0, cut)
+  if (tag == VAR.code && first(p) > cut) return tree(VAR.code, first(p) - 1, 0)
   if (!binary(tag)) return p
   return rebuild(p, substitute(first(p), arg, cut), substitute(second(p), arg, cut + binder(tag)))
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:183-196}
+  %source[wat]{elaborator.wat:176-189}
 
 @def equal(a: Int32, b: Int32): Boolean
   if (a == b) return true
@@ -254,7 +246,7 @@ Only the codomain of a product and the body of a lambda extend the scope. Reusin
   return equal(first(a), first(b)) && equal(second(a), second(b))
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:197-207}
+  %source[wat]{elaborator.wat:190-200}
 
 # Recording actual conversion steps
 
@@ -263,7 +255,7 @@ Search for the first redex in preorder, including binder annotations. Contract e
 @def redex(p: Int32): Int32
   val tag = word(p)
   if (!binary(tag)) return -1
-  if (tag == APP && word(first(p)) == LAM) return 0
+  if (tag == APP.code && word(first(p)) == LAM.code) return 0
   val left = redex(first(p))
   if (left >= 0) return 1 + left
   val right = redex(second(p))
@@ -271,7 +263,7 @@ Search for the first redex in preorder, including binder annotations. Contract e
   return 1 + volume(first(p)) + right
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:208-221}
+  %source[wat]{elaborator.wat:201-214}
 
 @def contract(p: Int32, mark: Int32): Int32
   if (mark == 0) return substitute(second(first(p)), second(p), 0)
@@ -280,7 +272,7 @@ Search for the first redex in preorder, including binder annotations. Contract e
   return rebuild(p, first(p), contract(second(p), mark - split))
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:222-232}
+  %source[wat]{elaborator.wat:215-225}
 
 @var arrival = 0
 
@@ -304,7 +296,7 @@ Search for the first redex in preorder, including binder annotations. Contract e
   return path
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:233-255}
+  %source[wat]{elaborator.wat:226-248}
 
 # Decorating a judgment
 
@@ -320,7 +312,7 @@ Each recursive call returns the explicit proof and leaves its ordinary type in i
   return p
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:256-266}
+  %source[wat]{elaborator.wat:249-259}
 
 @def convert(e: Int32, source: Int32, target: Int32, depth: Int32): Int32
   if (equal(source, target)) return e
@@ -329,26 +321,26 @@ Each recursive call returns the explicit proof and leaves its ordinary type in i
   val right = journey(target)
   require(equal(middle, arrival))
   val typeProof = asType(target, depth)
-  return proof(CAST, left, right, typeProof, e)
+  return proof(CAST.code, left, right, typeProof, e)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:267-278}
+  %source[wat]{elaborator.wat:260-271}
 
 @def asType(raw: Int32, depth: Int32): Int32
   val e = infer(raw, depth)
   val type = inferred
-  if (word(type) == SORT)
+  if (word(type) == SORT.code)
     kindRank ≔ first(type)
     return e
   val left = journey(type)
   val normal = arrival
-  require(word(normal) == SORT)
+  require(word(normal) == SORT.code)
   val right = journey(normal)
   kindRank ≔ first(normal)
-  return proof(CAST, left, right, normal, e)
+  return proof(CAST.code, left, right, normal, e)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:279-294}
+  %source[wat]{elaborator.wat:272-287}
 
 @def bind(depth: Int32, domain: Int32)
   if (depth == room)
@@ -362,49 +354,49 @@ Each recursive call returns the explicit proof and leaves its ordinary type in i
   put(context + depth, domain)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:295-309}
+  %source[wat]{elaborator.wat:288-302}
 
 @def infer(raw: Int32, depth: Int32): Int32
   val tag = word(raw)
   val a = first(raw)
   val b = second(raw)
-  if (tag == SORT)
-    inferred ≔ tree(SORT, zeroRank, 0)
+  if (tag == SORT.code)
+    inferred ≔ tree(SORT.code, zeroRank, 0)
     return raw
-  if (tag == VAR)
+  if (tag == VAR.code)
     inferred ≔ lift(word(context + depth - a - 1), 0, a + 1)
     return raw
-  if (tag == PI || tag == LAM)
+  if (tag == PI.code || tag == LAM.code)
     val domain = asType(a, depth)
     val domainRank = kindRank
     bind(depth, a)
-    if (tag == LAM)
+    if (tag == LAM.code)
       val body = infer(b, depth + 1)
       val annotation = inferred
-      inferred ≔ tree(PI, a, annotation)
-      return proof(LAM, domain, annotation, body, 0)
+      inferred ≔ tree(PI.code, a, annotation)
+      return proof(LAM.code, domain, annotation, body, 0)
     val body = asType(b, depth + 1)
     var rank = kindRank
     if (compareDigits(second(domainRank), second(rank)) >= 0) rank ≔ nextRank(domainRank)
-    inferred ≔ tree(SORT, rank, 0)
-    return proof(PI, domain, body, 0, 0)
+    inferred ≔ tree(SORT.code, rank, 0)
+    return proof(PI.code, domain, body, 0, 0)
   var function = infer(a, depth)
   var product = inferred
-  if (word(product) != PI)
+  if (word(product) != PI.code)
     val old = product
     journey(old)
     product ≔ arrival
-    require(word(product) == PI)
+    require(word(product) == PI.code)
     function ≔ convert(function, old, product, depth)
   val domain = first(product)
   val body = second(product)
   val argument = infer(b, depth)
   val checked = convert(argument, inferred, domain, depth)
   inferred ≔ substitute(body, b, 0)
-  return proof(APP, domain, body, function, checked)
+  return proof(APP.code, domain, body, function, checked)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:310-366}
+  %source[wat]{elaborator.wat:303-359}
 
 # Writing the explicit file
 
@@ -414,20 +406,20 @@ Offsets are exclusive word indices from the beginning of the output. Each constr
   put(reserve(1), value)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:367-369}
+  %source[wat]{elaborator.wat:360-362}
 
 @def start(tag: Int32): Int32
   emit(tag)
   return reserve(1)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:370-373}
+  %source[wat]{elaborator.wat:363-366}
 
 @def finish(slot: Int32)
   put(slot, free - outputStart)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:374-376}
+  %source[wat]{elaborator.wat:367-369}
 
 @def writeRaw(p: Int32)
   val tag = word(p)
@@ -435,14 +427,14 @@ Offsets are exclusive word indices from the beginning of the output. Each constr
   if (binary(tag))
     writeRaw(first(p))
     writeRaw(second(p))
-  else if (tag == SORT)
+  else if (tag == SORT.code)
     emit(first(first(p)))
   else
     emit(first(p))
   finish(end)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:377-391}
+  %source[wat]{elaborator.wat:370-384}
 
 @def writePath(path: Int32)
   var remaining = word(path)
@@ -456,22 +448,22 @@ Offsets are exclusive word indices from the beginning of the output. Each constr
     remaining -= 1
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:392-404}
+  %source[wat]{elaborator.wat:385-397}
 
 @def writeProof(p: Int32)
   val tag = word(p)
-  if (tag == VAR || tag == SORT)
+  if (tag == VAR.code || tag == SORT.code)
     writeRaw(p)
     return
   val end = start(tag)
-  if (tag == PI)
+  if (tag == PI.code)
     writeProof(first(p))
     writeProof(second(p))
-  else if (tag == LAM)
+  else if (tag == LAM.code)
     writeProof(first(p))
     writeRaw(second(p))
     writeProof(word(p + 3))
-  else if (tag == APP)
+  else if (tag == APP.code)
     writeRaw(first(p))
     writeRaw(second(p))
     writeProof(word(p + 3))
@@ -484,7 +476,7 @@ Offsets are exclusive word indices from the beginning of the output. Each constr
   finish(end)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:405-435}
+  %source[wat]{elaborator.wat:398-428}
 
 @def elaborate(bytes: Int32): Int32
   require(bytes > 0 && bytes <= 67108864)
@@ -525,11 +517,11 @@ Offsets are exclusive word indices from the beginning of the output. Each constr
   return outputStart * 4
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:436-481}
+  %source[wat]{elaborator.wat:429-474}
 
 @def outputSize(): Int32 = (free - outputStart) * 4
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:482-483}
+  %source[wat]{elaborator.wat:475-476}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}
