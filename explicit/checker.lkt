@@ -1,4 +1,4 @@
-@package pts-rk.explicit.checker
+@module pts-rk.explicit.typechecker
 title: Typechecker for explicit PTSrk in O(n²)-time and linear space
 source: https://github.com/TurtlePU/pts-rk
 author:
@@ -50,7 +50,7 @@ A theorem file contains closed judgments, each with a statement and a decorated 
 
 The input occupies the first words of a 64 MiB arena shared by the reader and the checking routines. Scratch records grow immediately after it. An address always counts 32-bit words. Allocating a new record advances the first free word. Older records stay in place, so the checker can keep one child by address while reading its sibling.
 
-@import ptsrk.explicit.checker.Tag.*
+@import ptsrk.explicit.typechecker.Tag.*
 
 @val words = IntArray(16777216)
 
