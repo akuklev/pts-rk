@@ -1,8 +1,8 @@
 # XPR1 certificates
 
-All integers are unsigned 32-bit little-endian words. Counts, references and offsets must fit the input or the table to which they refer. Construction and checking use one 64 MiB arena each and the host call stack. The checker reads the whole file, starting at byte zero.
+All integers are unsigned 32-bit little-endian words. Counts, references and offsets must fit the input or the table to which they refer. Each input is one certificate ending at EOF. Both commands accept a filename or read stdin. The elaborator can send its binary output directly to the checker.
 
-The shipped checker uses one arena word per input word and reserves another per input word for the binder context. The rank dictionary, signature and term records also occupy this arena. Every certificate it accepts is therefore strictly smaller than 32 MiB. A smaller certificate can also exhaust the arena or the host call stack.
+Both programs start with an empty arena. The host appends input in chunks and the kernel grows the same arena for scratch records. The checker retains the input to revisit earlier statements. The elaborator retains the constructed proof and patches subtree ends before it writes the result. The Wasm arena grows in 64 KiB pages up to 32,767 pages (2 GiB minus one page), keeping byte lengths and offsets within the signed 32-bit interface. This is a limit on input **plus workspace**. Available host memory and call-stack depth also constrain individual runs.
 
 1. Four ASCII bytes `XPR1`.
 2. Rank count, then the ranks in strictly increasing numerical order. Each rank is a length in words followed by that many digits, each stored in one word. Digits range from 1 to 255, most significant first, in bijective base 255. Rank zero is the first entry and has zero digits. Include every computed product rank the file needs. Sort tokens refer to ranks by zero-based table index.
@@ -27,4 +27,4 @@ The elaborator reads the normsubst wire directly. The subject precedes the class
 
 ## Module interface
 
-Place the input at offset zero in the module's exported `memory`. The checker exports `check(byteLength)`, returning 1 on acceptance. The elaborator exports `elaborate(byteLength)`, returning the byte offset of the result, and `outputSize()`, giving its length in bytes. Copy the result before loading the next input. Each entry point resets its scratch state. A failed requirement traps. The host runner reports malformed data with exit code 1 and arena or stack exhaustion with exit code 2. A resource failure gives no decision on the judgment.
+Before copying input bytes, call `ensure(ceil(byteLength / 4))` on the module. For chunked input, pass the cumulative word count before each append. The first byte goes at offset zero in the exported `memory`. Obtain a fresh view of `memory.buffer` after any call that may grow memory, including `elaborate`. The checker exports `check(byteLength)`, returning 1 on acceptance. The elaborator exports `elaborate(byteLength)`, returning the byte offset of the result, and `outputSize()`, giving its length in bytes. Copy the result before loading the next input. Each entry point resets its scratch state. A failed requirement traps. The host runner reports malformed data with exit code 1 and arena or stack exhaustion with exit code 2. A resource failure gives no decision on the judgment.

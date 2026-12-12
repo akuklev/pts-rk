@@ -1,17 +1,29 @@
 (module
-  (memory (export "memory") 1024 1024)
-  (func $arenaWords (result i32) (i32.shl (memory.size) (i32.const 14)))
+  (memory (export "memory") 0 32767)
+  (global $maxWords i32 (i32.const 0x1fffc000)) ;; 32767 pages of 16384 words
   (global $resource (export "resource") (mut i32) (i32.const 0))
   (global $free (mut i32) (i32.const 0))
+  (func $arenaWords (result i32) (i32.shl (memory.size) (i32.const 14)))
+  (func $exhausted (global.set $resource (i32.const 1)) unreachable)
+  (func $ensure (export "ensure") (param $needed i32)
+    (local $pages i32) (local $twice i32)
+    (if (i32.gt_u (local.get $needed) (global.get $maxWords)) (then (call $exhausted)))
+    (if (i32.le_u (local.get $needed) (call $arenaWords)) (then return))
+    (local.set $pages (i32.shr_u (i32.add (local.get $needed) (i32.const 16383)) (i32.const 14)))
+    (local.set $twice (i32.shl (memory.size) (i32.const 1)))
+    (if (i32.gt_u (local.get $twice) (local.get $pages)) (then (local.set $pages (local.get $twice))))
+    (if (i32.gt_u (local.get $pages) (i32.const 32767)) (then (local.set $pages (i32.const 32767))))
+    (if (i32.eq (memory.grow (i32.sub (local.get $pages) (memory.size))) (i32.const -1))
+      (then (call $exhausted))))
   (func $reserve (param $count i32) (result i32)
-    (local $p i32)
-    (if (i32.eqz (if (result i32) (i32.ge_s (local.get $count) (i32.const 0)) (then (i32.le_s
-              (local.get $count) (i32.sub (call $arenaWords) (global.get $free)))) (else
-            (i32.const 0)))) (then (global.set $resource (i32.const 1)) unreachable))
+    (local $p i32) (local $end i32)
     (local.set $p (global.get $free))
-    (global.set $free (i32.add (global.get $free) (local.get $count)))
-    (return (local.get $p))
-    unreachable)
+    (if (i32.gt_u (local.get $count) (i32.sub (global.get $maxWords) (local.get $p)))
+      (then (call $exhausted)))
+    (local.set $end (i32.add (local.get $p) (local.get $count)))
+    (if (i32.gt_u (local.get $end) (call $arenaWords)) (then (call $ensure (local.get $end))))
+    (global.set $free (local.get $end))
+    (local.get $p))
   ;; Tag wire codes: SORT=0 VAR=1 APP=2 LAM=3 PI=4 CAST=5 GLOBAL=6 USE=7
   ;; For a binary tag, isBinder is true exactly when the tag is not APP.
   (func $binary (param $tag i32) (result i32)
@@ -364,7 +376,7 @@
     (global.set $cursor (i32.const 0))
     (global.set $limit (i32.div_s (local.get $bytes) (i32.const 4)))
     (global.set $free (global.get $limit))
-    (if (i32.eqz (i32.eq (call $readWord) (i32.const 827478104))) (then unreachable))
+    (if (i32.eqz (i32.eq (call $readWord) (i32.const 0x31525058))) (then unreachable))
     (call $dictionary)
     (local.set $entries (call $readWord))
     (if (i32.eqz (if (result i32) (i32.ge_s (local.get $entries) (i32.const 0)) (then (i32.le_s

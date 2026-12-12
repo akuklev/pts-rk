@@ -411,21 +411,21 @@ None of these bounds includes discovering a decoration of an ordinary term. In f
 
 ## An implementation and a consistency certificate
 
-The %href{checker.pdf}{literate Kotlin checker} implements the sequential algorithm of Theorem <#mn>, including abbreviated applications of earlier theorems. Its word file records subtree ends and stores ranks in a sorted dictionary. The checker reads the dictionary once, indexing adjacent successor ranks. Each product can then compute its result rank in constant time. The %href{elaborator.pdf}{literate Kotlin elaborator} takes the two prefix trees used by the normalizing-substitution checker, the subject $t$ followed by its claimed classifier $K$. It reconstructs the omitted domains and codomains. When a conversion is needed, it records marked contractions from both types to their common normal form. Each listing includes the corresponding WebAssembly text beside the Kotlin code.
+The %href{checker.pdf}{literate Kotlin checker} implements the sequential algorithm of Theorem <#mn>, including abbreviated applications of earlier theorems. Its word file records subtree ends and stores ranks in a sorted dictionary. The checker reads the dictionary once, indexing adjacent successor ranks. Each product can then compute its result rank in constant time. The %href{elaborator.pdf}{literate Kotlin elaborator} takes the two prefix trees used by the normalizing-substitution checker, the subject $t$ followed by its claimed classifier $K$. It reconstructs the omitted domains and codomains. When a conversion is needed, it records marked contractions from both types to their common normal form. The elaborator can write the certificate directly to the checker through a pipe. Both programs allocate storage as the input and their working records grow. Each listing includes the corresponding WebAssembly text beside the Kotlin code.
 
 $$
 \begin{array}{@{}lrrrr@{}}
  & \text{Literate source} & \text{Kotlin} & \text{Wasm text} & \text{Wasm bytes}\\
 \hline
-\text{Checker} & 355 & 291 & 384 & 2813\\
-\text{Elaborator} & 428 & 389 & 476 & 2999
+\text{Checker} & 362 & 300 & 396 & 2930\\
+\text{Elaborator} & 447 & 409 & 495 & 3324
 \end{array}
 $$
 The first three columns count nonempty lines. Literate source includes the prose and links to the translation. Kotlin counts the extracted JVM source. The final column measures the modules assembled by WABT 1.0.39. The host drivers are separate.
 
 For the published internal consistency witness $t:K$ %citep{internal}, the elaborator turns 1,930 bytes into a single closed theorem of 61,432 bytes. Erasing its proof and serializing its statement recovers both original byte strings exactly. This witness needs no casts. Its expansion comes from the explicit annotations and the word encoding. The tests exercise nontrivial conversions on other judgments.
 
-On an Apple M1 Pro running Node.js 20.2.0, the Wasm checker took $164\,\mu\mathrm{s}$ per verification of this file. This is the median of eleven batches of 500 calls after 500 warm-up calls. Each call parses the entire file and checks the judgment from a fresh logical state. The timer starts after module instantiation and input transfer. Elaboration runs separately.
+On an Apple M1 Pro running Node.js 20.2.0, the Wasm checker took $161\,\mu\mathrm{s}$ per verification of this file. This is the median of eleven batches of 500 calls after 500 warm-up calls. Each call parses the entire file and checks the judgment from a fresh logical state. The timer starts after module instantiation and input transfer. Elaboration runs separately.
 
 %bibliographystyle{plainnat}
 

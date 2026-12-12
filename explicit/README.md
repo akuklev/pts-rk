@@ -67,11 +67,14 @@ The [PTS-rk source](https://github.com/akuklev/pts-rk/blob/main/latex/PTS-rk.tex
 With Node.js, run these commands from this directory. The binary modules are included.
 
 ```sh
+node tools/run.mjs elaborate < examples/consistency.bin | node tools/run.mjs check
 node tools/run.mjs elaborate examples/consistency.bin /tmp/consistency.xpr
 cmp /tmp/consistency.xpr examples/consistency.xpr
 node tools/run.mjs check examples/consistency.xpr
 make benchmark
 ```
+
+Omit a path or use `-` for standard input or output. The elaborator writes certificate bytes to stdout after the whole judgment has succeeded. Both kernels grow their arenas as the input and scratch records arrive.
 
 The 1,930-byte input contains the 915-byte annotated subject and the 1,015-byte classifier of the published consistency witness. Its SHA-256 is `90f016ab84b0bad725d3a4492552de6777fc97bc670663c70e0e1fc7f14cf6ef`. The two elaborators emit the same 61,432 bytes, SHA-256 `00e55ef99b10a30e711cc866d971d6e77d179b9e8c53975ff046665cdf060b80`. The tests independently read the decorations and reproduce both input trees. See the [binary format and module interface](FORMAT.md) and [benchmark samples](examples/benchmark.json).
 

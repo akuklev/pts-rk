@@ -1,3 +1,4 @@
+import { createReadStream } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
@@ -6,32 +7,51 @@ export async function kernel(unit, directory = new URL('../bin/', import.meta.ur
   return (await WebAssembly.instantiate(wasm)).instance.exports;
 }
 
+function append(module, bytes, offset) {
+  const end = offset + bytes.length;
+  if (end > 0x7fffffff) throw new RangeError('Input exceeds signed byte range');
+  module.ensure(Math.ceil(end / 4));
+  new Uint8Array(module.memory.buffer, offset, bytes.length).set(bytes);
+  return end;
+}
+
 export function load(module, bytes) {
-  if (bytes.length > module.memory.buffer.byteLength) throw new RangeError('Input exceeds arena');
-  new Uint8Array(module.memory.buffer).set(bytes);
+  append(module, bytes, 0);
+}
+
+function evaluate(module, name, length) {
+  if (name === 'check') return module.check(length);
+  const start = module.elaborate(length);
+  return new Uint8Array(module.memory.buffer, start, module.outputSize());
 }
 
 export function run(module, name, bytes) {
   load(module, bytes);
-  if (name === 'check') return module.check(bytes.length);
-  const start = module.elaborate(bytes.length);
-  return Buffer.from(new Uint8Array(module.memory.buffer, start, module.outputSize()));
+  const result = evaluate(module, name, bytes.length);
+  return name === 'check' ? result : Buffer.from(result);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [name, input, output, ...rest] = process.argv.slice(2);
-  if (rest.length || !(name === 'check' && input && !output || name === 'elaborate' && output))
-    throw new Error('Expected check INPUT or elaborate INPUT OUTPUT');
-  const bytes = await readFile(input);
+  const [name, input = '-', output = '-'] = process.argv.slice(2);
+  if (!(name === 'check' && process.argv.length <= 4 || name === 'elaborate' && process.argv.length <= 5)) {
+    console.error('Expected check [INPUT|-] or elaborate [INPUT|-] [OUTPUT|-]');
+    process.exit(2);
+  }
   const module = await kernel(name === 'check' ? 'checker' : 'elaborator');
   try {
-    const result = run(module, name, bytes);
-    if (output) await writeFile(output, result);
-    else console.log('accepted');
+    let length = 0;
+    for await (const chunk of input === '-' ? process.stdin : createReadStream(input)) {
+      length = append(module, chunk, length);
+    }
+    const result = evaluate(module, name, length);
+    if (name === 'check') console.log('accepted');
+    else if (output === '-') {
+      await new Promise((resolve, reject) => process.stdout.write(result, err => err ? reject(err) : resolve()));
+    } else await writeFile(output, result);
   } catch (err) {
-    if (!(err instanceof WebAssembly.RuntimeError || err instanceof RangeError)) throw err;
-    const resource = module.resource.value || err instanceof RangeError || /stack/i.test(err.message);
-    console.error(resource ? 'Implementation resource exhausted' : 'Certificate rejected');
-    process.exitCode = resource ? 2 : 1;
+    const invalid = err instanceof WebAssembly.RuntimeError && !module.resource.value && !/stack/i.test(err.message);
+    const reason = module.resource.value ? 'Arena capacity exhausted' : err.message;
+    console.error(invalid ? 'Certificate rejected' : reason);
+    process.exitCode = invalid ? 1 : 2;
   }
 }

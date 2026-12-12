@@ -18,6 +18,7 @@ kernel-test: kernels
 	cmp bin/checker.wasm _build/kernels/checker.wasm
 	cmp bin/elaborator.wasm _build/kernels/elaborator.wasm
 	node tests/kernels.mjs _build/kernels
+	bash tests/pipes.sh
 
 kernel-pdfs:
 	$(PYTHON) tools/build-listings.py

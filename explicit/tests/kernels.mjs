@@ -12,6 +12,15 @@ const build = resolve(process.argv[2] ?? '_build/kernels');
 const location = pathToFileURL(build + sep);
 const checker = await kernel('checker', location);
 const elaborator = await kernel('elaborator', location);
+for (const module of [checker, elaborator]) {
+  assert.equal(module.memory.buffer.byteLength, 0);
+  module.ensure(1);
+  new Uint8Array(module.memory.buffer)[0] = 123;
+  module.ensure(16385); // grow past the first 64 KiB page
+  assert.equal(new Uint8Array(module.memory.buffer)[0], 123);
+  assert.throws(() => module.ensure(-1), WebAssembly.RuntimeError);
+  assert.equal(module.resource.value, 1);
+}
 const tmp = await mkdtemp(join(tmpdir(), 'explicit-kernels-'));
 process.on('exit', () => rmSync(tmp,{recursive:true,force:true}));
 const jar = join(build, 'kernels.jar');

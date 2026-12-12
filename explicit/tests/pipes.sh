@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Exercise both standalone drivers with a real pipe and no intermediate certificate.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+jar="${1:-_build/kernels/kernels.jar}"
+js=(node tools/run.mjs)
+jvm=(java -jar "$jar")
+input=examples/consistency.bin
+expected=examples/consistency.xpr
+
+"${js[@]}" elaborate < "$input" | "${jvm[@]}" check -
+"${jvm[@]}" elaborate - - < "$input" | "${js[@]}" check
+"${js[@]}" elaborate "$input" | cmp - "$expected"
+"${jvm[@]}" elaborate "$input" - | cmp - "$expected"
+
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+for runtime in js jvm; do
+    if [[ $runtime == js ]]; then cmd=("${js[@]}"); else cmd=("${jvm[@]}"); fi
+    status=0
+    printf '\377' | "${cmd[@]}" elaborate > "$work/out" 2> "$work/err" || status=$?
+    [[ $status == 1 && ! -s "$work/out" && -s "$work/err" ]]
+    status=0
+    { cat "$expected"; printf '\000'; } | "${cmd[@]}" check > "$work/out" 2> "$work/err" || status=$?
+    [[ $status == 1 ]]
+done
+echo 'Both binary pipelines and rejection cases passed.'
