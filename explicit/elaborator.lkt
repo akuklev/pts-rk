@@ -30,15 +30,16 @@ When two types differ syntactically, reduce each to normal form, recording one m
 
 # The word arena
 
-Input bytes, term records, conversion paths and the eventual output share one growing arena. The host appends input until EOF. Each allocation returns a word offset that remains valid when the arena grows. Doubling the capacity bounds the total copying in the Kotlin implementation. Wasm rounds requests up to whole pages; its signed byte interface admits at most 32,767 pages.
+Input bytes, term records, conversion paths and the eventual output share an arena that starts at one 64 KiB page. The host appends input until EOF. Each allocation returns a word offset that remains valid when the arena grows. Doubling the capacity bounds the total copying in the Kotlin implementation. Wasm rounds requests up to whole pages; its signed byte interface admits at most 32,767 pages.
 
 @import ptsrk.explicit.elaborator.Tag.*
 
 @import ptsrk.explicit.elaborator.Arena.words
 
 @object Arena
-  const val MAX_WORDS = Int16.MAX_VALUE.toInt() shl 14
-  var words = IntArray(0)
+  const val WORDS_PER_PAGE = 1 shl 14
+  const val MAX_WORDS = Int16.MAX_VALUE.toInt() * WORDS_PER_PAGE
+  var words = IntArray(WORDS_PER_PAGE)
   var free = 0
 
   def ensure(needed: Int32)

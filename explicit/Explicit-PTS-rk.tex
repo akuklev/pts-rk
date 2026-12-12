@@ -411,14 +411,14 @@ None of these bounds includes discovering a decoration of an ordinary term. In f
 
 ## An implementation and a consistency certificate
 
-The %href{checker.pdf}{literate Kotlin checker} implements the sequential algorithm of Theorem <#mn>, including abbreviated applications of earlier theorems. Its word file records subtree ends and stores ranks in a sorted dictionary. The checker reads the dictionary once, indexing adjacent successor ranks. Each product can then compute its result rank in constant time. The %href{elaborator.pdf}{literate Kotlin elaborator} takes the two prefix trees used by the normalizing-substitution checker, the subject $t$ followed by its claimed classifier $K$. It reconstructs the omitted domains and codomains. When a conversion is needed, it records marked contractions from both types to their common normal form. The elaborator can write the certificate directly to the checker through a pipe. Both programs allocate storage as the input and their working records grow. Each listing includes the corresponding WebAssembly text beside the Kotlin code.
+The %href{checker.pdf}{literate Kotlin checker} implements the sequential algorithm of Theorem <#mn>, including abbreviated applications of earlier theorems. Its word file records subtree ends and stores ranks in a sorted dictionary. The checker reads the dictionary once, indexing adjacent successor ranks. Each product can then compute its result rank in constant time. The %href{elaborator.pdf}{literate Kotlin elaborator} takes the two prefix trees used by the normalizing-substitution checker, the subject $t$ followed by its claimed classifier $K$. It reconstructs the omitted domains and codomains. When a conversion is needed, it records marked contractions from both types to their common normal form. The elaborator can write the certificate directly to the checker through a pipe. Both programs start with one 64 KiB page and grow their arenas as needed. Each listing includes the corresponding WebAssembly text beside the Kotlin code.
 
 $$
 \begin{array}{@{}lrrrr@{}}
  & \text{Literate source} & \text{Kotlin} & \text{Wasm text} & \text{Wasm bytes}\\
 \hline
-\text{Checker} & 362 & 300 & 397 & 2933\\
-\text{Elaborator} & 447 & 409 & 496 & 3327
+\text{Checker} & 363 & 301 & 397 & 2933\\
+\text{Elaborator} & 448 & 410 & 496 & 3327
 \end{array}
 $$
 The first three columns count nonempty lines. Literate source includes the prose and links to the translation. Kotlin counts the extracted JVM source. The final column measures the modules assembled by WABT 1.0.39. The host drivers are separate.

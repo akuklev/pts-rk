@@ -12,11 +12,16 @@ const build = resolve(process.argv[2] ?? '_build/kernels');
 const location = pathToFileURL(build + sep);
 const checker = await kernel('checker', location);
 const elaborator = await kernel('elaborator', location);
+const pageBytes = 64 * 1024;
+const pageWords = pageBytes / Int32Array.BYTES_PER_ELEMENT;
 for (const module of [checker, elaborator]) {
-  assert.equal(module.memory.buffer.byteLength, 0);
-  module.ensure(1);
-  new Uint8Array(module.memory.buffer)[0] = 123;
-  module.ensure(16385); // grow past the first 64 KiB page
+  const initial = module.memory.buffer;
+  assert.equal(initial.byteLength, pageBytes);
+  module.ensure(pageWords);
+  assert.equal(module.memory.buffer, initial);
+  new Uint8Array(initial)[0] = 123;
+  module.ensure(pageWords + 1);
+  assert.equal(module.memory.buffer.byteLength, 2 * pageBytes);
   assert.equal(new Uint8Array(module.memory.buffer)[0], 123);
   assert.throws(() => module.ensure(-1), WebAssembly.RuntimeError);
   assert.equal(module.resource.value, 1);

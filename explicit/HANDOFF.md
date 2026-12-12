@@ -35,7 +35,7 @@ The [consistency example](examples/consistency.xpr) checks in both runtimes. Ind
 
 ### Storage and command-line pipelines
 
-Each kernel starts with zero arena words. The drivers append input until EOF, and allocations of scratch or output records grow the arena geometrically. Word offsets remain stable across a Kotlin array copy or Wasm memory growth. The 32-bit interface allows 32,767 Wasm pages in total. The checker uses linear workspace; elaborator space also depends on the reduction paths it constructs.
+Each kernel starts with one 64 KiB page (16,384 words). The drivers append input until EOF, and allocations of scratch or output records grow the arena geometrically. Word offsets remain stable across a Kotlin array copy or Wasm memory growth. The 32-bit interface allows 32,767 Wasm pages in total. The checker uses linear workspace; elaborator space also depends on the reduction paths it constructs.
 
 Both directions of the JVM/Wasm pipeline reproduce the 61,432-byte consistency certificate. Both checkers accepted a 65 MiB single-entry rank-dictionary specimen via stdin and rejected it after the proof’s final rank index was changed from 1 to 2. Run `make kernel-test` to check the routine fixtures, arena growth, both binary pipelines and rejection without output.
 

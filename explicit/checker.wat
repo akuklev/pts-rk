@@ -1,5 +1,5 @@
 (module
-  (memory (export "memory") 0 32767) ;; Int16.MAX_VALUE pages
+  (memory (export "memory") 1 32767) ;; Int16.MAX_VALUE pages
   (global $maxPages i32 (i32.const 0x7fff)) ;; Int16.MAX_VALUE
   (func $maxWords (result i32) (i32.shl (global.get $maxPages) (i32.const 14)))
   (global $resource (export "resource") (mut i32) (i32.const 0))

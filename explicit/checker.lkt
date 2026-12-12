@@ -54,11 +54,12 @@ The certificate occupies the first words of the arena. The host can load it in c
 
 @import ptsrk.explicit.typechecker.Arena.words
 
-The arena starts empty. When a request exceeds its capacity, it grows to the larger of the requested size and twice the old capacity, up to the address limit. The Kotlin array copies only at these boundaries. Wasm grows in 64 KiB pages. The limit of 32,767 pages keeps byte offsets and lengths representable as signed 32-bit integers.
+The initial arena holds one 64 KiB page, or 16,384 words. When a request exceeds its capacity, it grows to the larger of the requested size and twice the old capacity, up to the address limit. The Kotlin array copies only at these boundaries. Wasm grows in 64 KiB pages. The limit of 32,767 pages keeps byte offsets and lengths representable as signed 32-bit integers.
 
 @object Arena
-  const val MAX_WORDS = Int16.MAX_VALUE.toInt() shl 14
-  var words = IntArray(0)
+  const val WORDS_PER_PAGE = 1 shl 14
+  const val MAX_WORDS = Int16.MAX_VALUE.toInt() * WORDS_PER_PAGE
+  var words = IntArray(WORDS_PER_PAGE)
   var free = 0
 
   def ensure(needed: Int32)
