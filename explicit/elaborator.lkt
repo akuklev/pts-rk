@@ -16,7 +16,7 @@ lualatex: tools/module-preamble.tex
 
 # The word arena
 
-The input is a pair of ordinary annotated terms, a proof and its claimed type. Our output is a one-theorem explicit file with that same subject and classifier. We first recover the missing types, then record the evidence for every necessary change of type. This search belongs in the elaborator so that the independent checker can simply replay the evidence. Both stages below use word addresses in a 64 MiB arena, with scratch space beginning after the native input.
+The input is a pair of ordinary annotated terms, a proof and its claimed type. Our output is a single-entry explicit certificate with that same subject and classifier. We first recover the missing types, then record the evidence for every necessary change of type. This search belongs in the elaborator so that the independent checker can simply replay the evidence. Both stages below use word addresses in a 64 MiB arena, with scratch space beginning after the native input.
 
 @import ptsrk.explicit.elaborator.Tag.*
 
@@ -398,7 +398,7 @@ Each recursive call returns the explicit proof and leaves its ordinary type in i
 %compiled[Wasm]
   %source[wat]{elaborator.wat:303-359}
 
-# Writing the explicit file
+# Writing the explicit certificate
 
 Offsets are exclusive word indices from the beginning of the output. Each constructor remembers the location of its end field and patches it after its children. The statement is the original classifier. Ranks are serialized once in numerical order.
 

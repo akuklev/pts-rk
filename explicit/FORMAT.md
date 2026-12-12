@@ -1,4 +1,4 @@
-# XPR1 theorem files
+# XPR1 certificates
 
 All integers are unsigned 32-bit little-endian words. Counts, references and offsets must fit the input or the table to which they refer. Construction and checking use one 64 MiB arena each and the host call stack. The checker reads the whole file, starting at byte zero.
 

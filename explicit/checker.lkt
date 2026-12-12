@@ -18,8 +18,8 @@ lualatex: tools/module-preamble.tex
 In explicit PTSrk, a proof certificate records how two types reduce to a common term.
 We present a sequential typechecker that verifies each marked β-reduction and checks
 the proof against its stated type. A tree certificate takes linear time to check.
-In a theorem file, a proof can refer to an earlier statement, which the checker reads
-again at each use. For a file of $n$ words whose longest statement has $m$ words,
+In a certificate, a proof can refer to an earlier statement, which the checker reads
+again at each use. For a certificate of $n$ words whose longest statement has $m$ words,
 checking takes $O(mn)$ time, at most $O(n²)$, and $O(n)$ space. The implementation
 uses 285 nonempty lines of Kotlin, with a parallel translation in WebAssembly Text Format.
 :::
@@ -34,7 +34,7 @@ $$
 $$
 The first path has zero steps. The second has one, marked at the occurrence of $v$. The checker verifies that step and compares the endpoints. Erasure removes the cast and its evidence. The function still receives $h$.
 
-A theorem file contains closed judgments, each with a statement and a decorated proof. Binding $X,a,P,h$ in that order closes our example and places the marked step under four binders. The calculus and its erasure theorem are developed in [Explicit PTS-rk, §§2–4](Explicit-PTS-rk.pdf).
+A certificate contains an ordered list of closed judgments, each with a statement and a decorated proof. Binding $X,a,P,h$ in that order closes our example and places the marked step under four binders.^[The calculus and its erasure theorem are developed in [Explicit PTS-rk, §§2–4](Explicit-PTS-rk.pdf).]
 
 # The sequential algorithm
 
@@ -44,7 +44,7 @@ A theorem file contains closed judgments, each with a statement and a decorated 
 
 **Replay each cast.** In preorder, the outer application of $P\,v$ is node 0, $P$ is node 1, and $v$ begins at node 2. At mark 2 the checker verifies that substituting $a$ for $z$ in $z$ gives $a$ and that the sibling $P$ is unchanged. The paths thus justify the conversion. The checker separately establishes that the target $P\,v$ is a type and that $h$ has the source type $P\,a$.
 
-**Make the statement available.** After an entry passes, a later proof may cite it by index. An abbreviated application reuses the domain and codomain of an earlier product statement. In a tree certificate each literal field pays for a bounded number of scans, so checking takes linear time. In a file of $n$ words with maximum statement size $m$ (at least one), rereading a statement at each use gives an $O(mn)$ time bound, at most quadratic in $n$. Space remains linear.
+**Make the statement available.** After an entry passes, a later proof may cite it by index. An abbreviated application reuses the domain and codomain of an earlier product statement. In a tree certificate each literal field pays for a bounded number of scans, so checking takes linear time. In a certificate of $n$ words with maximum statement size $m$ (at least one), rereading a statement at each use gives an $O(mn)$ time bound, at most quadratic in $n$. Space remains linear.
 
 # Representing terms in memory
 
@@ -428,7 +428,7 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
 %compiled[Wasm]
   %source[wat]{checker.wat:277-363}
 
-# Accepting a closed theorem file
+# Accepting a closed certificate
 
 The entry point takes a byte length and converts it to a word limit after checking alignment. The decimal constant encodes the four ASCII bytes `XPR1` in little-endian order. After reading the dictionary, `check` gives each entry's literal statement to `derive` as its initial demand at depth zero. Only a successful call adds the statement to the signature. Requiring the cursor to finish exactly at the input limit also catches an otherwise valid file with an extra word appended.
 

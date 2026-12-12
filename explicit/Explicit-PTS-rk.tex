@@ -173,20 +173,20 @@ The distinction between checking and printing a type matters. A substituted type
 
 In the binary verifier for MetaMath Zero, applying a theorem runs its unification program. %citet{mm} bounds the total verification time by $O(mn)$, with $m$ the length of the longest theorem statement and $n$ the proof length. His unification programs exploit deduplication within statements. Here we charge for a full traversal of a statement tree. The factor $m$ accounts for repeated reads through a short reference. In our tree syntax each application has already paid for its product annotation. To obtain the analogous distinction we make one common abbreviation part of the input language.
 
-:::Definition[Theorem file] {#file}
-A file is an ordered list of closed judgments $e_i⇒S_i$. A previously checked theorem can be used as a global symbol $c_i$ with ordinary type $S_i$. Both $e_i$ and $S_i$ may mention only earlier symbols. We check $∅⊢e_i⇒S_i$ in the signature of the preceding entries. These symbols are rigid atoms and never count as local variables. Given a literal statement $S_i≡Π(x:A_i).B_i$, we admit the instruction
+:::Definition[Certificate] {#file}
+In the compact format, a certificate is an ordered list of closed judgments $e_i⇒S_i$. A previously checked theorem can be used as a global symbol $c_i$ with ordinary type $S_i$. Both $e_i$ and $S_i$ may mention only earlier symbols. We check $∅⊢e_i⇒S_i$ in the signature of the preceding entries. These symbols are rigid atoms and never count as local variables. Given a literal statement $S_i≡Π(x:A_i).B_i$, we admit the instruction
 $$
  \uses(i,a) \quad\text{for}\quad \app(A_i,x.B_i,c_i,a).
 $$
 It erases to the two tokens for application and $c_i$ followed by $\erase a$. Its argument must have type $A_i$ and its result is $B_i[\erase a/x]$. The two added tokens take constant space. All other fields, including every $S_i$ and every conversion list, remain trees.
 :::
 
-Symbols can be eliminated in file order. Substitute the already checked closed proofs for earlier symbols in each erased judgment. A recorded contraction is preserved by this substitution, since the mark selects an existing redex. The offset of a mark may have to be recomputed after expansion. The substitution lemma therefore gives ordinary closed %PTSrk{} judgments. Conversely, every closed ordinary judgment has a one-entry file by Theorem <#erasure>. Global symbols need no unfolding rule in the checker.
+Symbols can be eliminated in entry order. Substitute the already checked closed proofs for earlier symbols in each erased judgment. A recorded contraction is preserved by this substitution, since the mark selects an existing redex. The offset of a mark may have to be recomputed after expansion. The substitution lemma therefore gives ordinary closed %PTSrk{} judgments. Conversely, every closed ordinary judgment has a one-entry certificate by Theorem <#erasure>. Global symbols need no unfolding rule in the checker.
 
-The certificate length $n$ is the total number of words in the compact encoding, including all theorem statements and proofs. Put $m=\max(1,\max_i\sz{S_i})$. For an empty file set $m=1$. The symbols in a statement count as one token each. Let $u_i$ count instructions $\uses(i,-)$.
+The certificate length $n$ is the total number of words in the compact encoding, including all theorem statements and proofs. Put $m=\max(1,\max_i\sz{S_i})$. For an empty certificate set $m=1$. The symbols in a statement count as one token each. Let $u_i$ count instructions $\uses(i,-)$.
 
 :::Theorem[The statement-length bound] {#mn}
-A theorem file can be verified in time
+A compact certificate can be verified in time
 $$
  O\left(n+\sum_i u_i\sz{S_i}\right) ⊆ O(mn)
 $$
@@ -213,7 +213,7 @@ The term $\uses(j,\uses(i,𝒰₀))$ checks. Replacing the innermost $𝒰₀$ b
 Write $\tO(f(n))$ for $O(f(n)\log^c(n+2))$ for some fixed $c$. Work counts elementary operations. Span counts synchronous rounds with enough processors. We first describe an algorithm on a concurrent-read, exclusive-write PRAM. In Section <#nets> we replace its indexed reads by explicit communication.
 
 :::Theorem[Parallel verification] {#pram}
-There are deterministic checkers of polylogarithmic span with work $\tO(n)$ on tree certificates and $\tO(n^{3/2})$ on compact theorem files. The bounds include construction of all auxiliary tables.
+There are deterministic checkers of polylogarithmic span with work $\tO(n)$ on tree certificates and $\tO(n^{3/2})$ on compact certificates. The bounds include construction of all auxiliary tables.
 :::
 
 We prove the theorem in three steps. First we remove the dependence on the height of the term. Then we give an exact test for a substitution against a closed statement. Finally we count the distinct tests that need to be done.
@@ -280,7 +280,7 @@ $$
 $$
 All pairs may be processed simultaneously. For instance, compact the large domains into a list and give each one a row of $n$ slots indexed by file position. Only positions in large bodies do work in that row. The small cases use one row of $h$ slots per occurrence. Each nested instruction now reads its answer and, when needed, compares $\erase a$ with the recorded interval. This proves Theorem <#pram> since $nh+n^2/h=O(n^{3/2})$.
 
-The argument uses the order of the file and the fact that shared domains are closed. For an open expected type, a subtree at a hole may refer to a surrounding binder. Sharing arbitrary open subterms by pointers would require a separate analysis.
+The argument uses the order of the certificate entries and the fact that shared domains are closed. For an open expected type, a subtree at a hole may refer to a surrounding binder. Sharing arbitrary open subterms by pointers would require a separate analysis.
 
 # Interaction nets {#nets}
 
@@ -295,7 +295,7 @@ $$
 Here $B$ counts bits, excluding the end marker. The length determines the word boundaries. The checker receives no length header, index or routing table. It must reject malformed encodings as well as invalid derivations.
 
 :::Theorem[Verification by interaction] {#inet}
-An interaction net checks a compact theorem file given as a serial binary stream in $O(B)$ parallel rounds with $\tO(n^{3/2})$ interactions, hence with $\tO(B^{3/2})$ work. For a tree certificate the work is $\tO(n)$. Every correct checker with access only to the head of the stream needs $Ω(B)$ rounds on every valid input.
+An interaction net checks a compact certificate given as a serial binary stream in $O(B)$ parallel rounds with $\tO(n^{3/2})$ interactions, hence with $\tO(B^{3/2})$ work. For a tree certificate the work is $\tO(n)$. Every correct checker with access only to the head of the stream needs $Ω(B)$ rounds on every valid input.
 
 With the same work bounds, the net takes $O(n)$ rounds on a serial list of words and $\polylog n$ rounds on a balanced tree of words.
 :::
@@ -384,14 +384,14 @@ To load the array, bisect it alternately by rows and columns. At the centre of e
 $$
  O(B)+\tO(\sqrt W)=O(B)+\tO(n^{3/4})=O(B),
 $$
-since $W=\tO(n^{3/2})$ even for compact files. The layout assumes hardware provisioned for the input length and accounts for signal delay. The work bound in Theorem <#inet> counts interactions. The same subquadratic estimate need not hold for total wire traffic or energy consumption.
+since $W=\tO(n^{3/2})$ even for compact certificates. The layout assumes hardware provisioned for the input length and accounts for signal delay. The work bound in Theorem <#inet> counts interactions. The same subquadratic estimate need not hold for total wire traffic or energy consumption.
 
 # What the bounds measure
 
 The columns distinguish two certificate formats. The rows specify the machine and how it receives the certificate. Here $B$ counts bits in the serial stream, $n$ counts certificate words and $m$ is the length of the longest theorem statement.
 $$
 \begin{array}{@{}lcccc@{}}
- & \multicolumn{2}{c}{\text{Tree certificate}} & \multicolumn{2}{c}{\text{Theorem file}}\\
+ & \multicolumn{2}{c}{\text{Tree certificate}} & \multicolumn{2}{c}{\text{Compact certificate}}\\
 \text{Model and input} & \text{Time} & \text{Work} & \text{Time} & \text{Work}\\
 \hline
 \text{Direct word RAM} & O(n) & O(n) & O(mn) & O(mn)\\

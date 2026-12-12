@@ -61,7 +61,7 @@ The [PTS-rk source](https://github.com/akuklev/pts-rk/blob/main/latex/PTS-rk.tex
 
 | Program | Literate source | Typeset listing | Standalone Wasm |
 |---|---|---|---|
-| Check a closed explicit theorem file | [checker.lkt](checker.lkt) | [checker.pdf](checker.pdf) | [checker.wasm](bin/checker.wasm) |
+| Check a closed explicit certificate | [checker.lkt](checker.lkt) | [checker.pdf](checker.pdf) | [checker.wasm](bin/checker.wasm) |
 | Elaborate a normsubst judgment | [elaborator.lkt](elaborator.lkt) | [elaborator.pdf](elaborator.pdf) | [elaborator.wasm](bin/elaborator.wasm) |
 
 With Node.js, run these commands from this directory. The binary modules are included.
