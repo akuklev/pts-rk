@@ -52,11 +52,10 @@ XPR1 is the binary format for Explicit PTS-rk certificates. Its first four bytes
 
 For example, after the four header bytes, the words `1 0 | 1 | 0 7 0 | 0 10 0` encode $𝒰₀ : 𝒰₀$. The bars here separate the dictionary (one rank with zero digits), the judgment count, the classifier and the proof. The two universe nodes refer to dictionary entry zero and end at word offsets 7 and 10. The [format specification](FORMAT.md) gives the fields for every tag.
 
-The `@Main` annotation makes the primary constructor the application entry point. Its initializer reads one certificate from standard input through EOF. Checking succeeds by returning normally. Each invocation has its own word list and cursors. In Wasm, the Node driver supplies bytes at offset zero in the module’s linear memory.
+The `@Main` annotation makes the primary constructor the application entry point. The `input` field reads one certificate from standard input through EOF. The initializer then checks it. Checking succeeds by returning normally. Each invocation has its own word list and cursors. In Wasm, the Node driver supplies bytes at offset zero in the module’s linear memory.
 
 @import java.nio.ByteBuffer
 @import java.nio.ByteOrder
-@import java.nio.IntBuffer
 
 @import kotlin.collections.ArrayList
 @kotlin
@@ -73,11 +72,14 @@ The list starts empty with room for 16,384 words, one 64 KiB page. On the JVM, f
     const val WORDS_PER_PAGE = 1 shl 14
     const val MAX_WORDS = WORDS_PER_PAGE · Int16.MAX_VALUE
 
+  val input = System.`in` ▸readBytes ▸let { bytes ↦
+    check(bytes.size ≤ 4 · MAX_WORDS)~ Certificate exceeds word limit
+    require(bytes.size % 4 = 0)
+    ByteBuffer ▸wrap(bytes) ▸order(ByteOrder.LITTLE_ENDIAN) ▸asIntBuffer
+  }
+  val scratchLimit = MAX_WORDS - input ▸limit
   val words = ArrayList<Int32>(WORDS_PER_PAGE)
   var cursor = 0
-  val input: IntBuffer
-  val limit: Int32
-  val scratchLimit: Int32
   var rankCount = 0
   var signature = 0
   var previous = 0
@@ -86,12 +88,6 @@ The list starts empty with room for 16,384 words, one 64 KiB page. On the JVM, f
   var arrival = 0
 
   init
-    val bytes = System.`in` ▸readBytes
-    check(bytes.size ≤ 4 · MAX_WORDS)~ Certificate exceeds word limit
-    require(bytes.size % 4 = 0)
-    set input = ByteBuffer ▸wrap(bytes) ▸order(ByteOrder.LITTLE_ENDIAN) ▸asIntBuffer
-    set limit = bytes.size ushr 2
-    set scratchLimit = MAX_WORDS - limit
     check()
 
 %compiled[Wasm]
@@ -127,7 +123,7 @@ An ordinary node occupies four words holding its tag, two fields and its volume 
 
 @def Typechecker.tree(tag: Int32, a: Int32, b: Int32): Int32
   val p = words.size
-  check(p ≤ scratchLimit - limit - 4)
+  check(p ≤ scratchLimit - input ▸limit - 4)
   var size = 1
   if (Tag.entries[tag].isBinary)
     check(volume(a) < Int32.MAX_VALUE - volume(b))
@@ -159,10 +155,10 @@ The rule for dependent products uses the rank $\max(i+1,j)$. Rank literals can b
 
 ## The reader and its tables
 
-After the XPR1 header, the reader consumes the rank dictionary, the entry count and the entries in order. `cursor` points to the next unread word, and `limit` is the first address beyond the input. The table at `signature` holds the statements of the first `previous` accepted entries. The list `context` holds local domains in binder order. Keeping these tables separate lets a local variable change index under a binder while a global theorem keeps its original index.
+After the XPR1 header, the reader consumes the rank dictionary, the entry count and the entries in order. `cursor` points to the next unread word, and `input ▸limit` is the first word index beyond the certificate. The table at `signature` holds the statements of the first `previous` accepted entries. The list `context` holds local domains in binder order. Keeping these tables separate lets a local variable change index under a binder while a global theorem keeps its original index.
 
 @def Typechecker.readWord(): Int32
-  require(cursor < limit)
+  require(cursor < input ▸limit)
   val value = input[cursor]
   set cursor += 1
   return value
@@ -194,14 +190,14 @@ A universe token elsewhere in the file contains only a dictionary index. The che
 
 @def Typechecker.dictionary()
   set rankCount = readWord()
-  require(rankCount > 0 ∧ rankCount ≤ limit - cursor)
+  require(rankCount > 0 ∧ rankCount ≤ input ▸limit - cursor)
   check(rankCount ≤ scratchLimit)
   var i = 0
   var last = 0
   while (i < rankCount)
     val digits = cursor
     val length = readWord()
-    require(length ≥ 0 ∧ length ≤ limit - cursor)
+    require(length ≥ 0 ∧ length ≤ input ▸limit - cursor)
     var j = 0
     while (j < length)
       val digit = readWord()
@@ -238,7 +234,7 @@ A statement, an application annotation and a term along a conversion path all us
   val tag = readWord()
   require(tag in Tag.entries.indices)
   val end = readWord()
-  require(end > cursor ∧ end ≤ limit)
+  require(end > cursor ∧ end ≤ input ▸limit)
   var a = 0
   var b = 0
   if (Tag.entries[tag].isBinary)
@@ -309,7 +305,7 @@ A path stores its starting term even when the step count is zero. Each proposed 
 
 @def Typechecker.path(depth: Int32): Int32
   val steps = readWord()
-  require(steps ≥ 0 ∧ steps ≤ limit - cursor)
+  require(steps ≥ 0 ∧ steps ≤ input ▸limit - cursor)
   val start = literal(depth)
   var current = start
   var i = 0
@@ -367,7 +363,7 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
 @def Typechecker.derive(depth: Int32, expected: Int32): Int32
   val tag = readWord()
   val end = readWord()
-  require(end > cursor ∧ end ≤ limit)
+  require(end > cursor ∧ end ≤ input ▸limit)
   var rank = 0
   if (tag = SORT.code ∨ tag = VAR.code ∨ tag = GLOBAL.code)
     val value = readWord()
@@ -431,7 +427,7 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
 
 # Accepting a closed certificate
 
-The initializer checks word alignment and sets the input limit before checking begins. The constant `XPR1` encodes the four ASCII bytes `XPR1` in little-endian order. After reading the dictionary, `check` gives each entry's literal statement to `derive` as its initial demand at depth zero. Only a successful call adds the statement to the signature. Requiring the cursor to finish exactly at the input limit also catches an otherwise valid file with an extra word appended.
+The word view’s limit counts complete 32-bit words. Its construction rejects a partial final word. The constant `XPR1` encodes the four ASCII bytes `XPR1` in little-endian order. After reading the dictionary, `check` gives each entry's literal statement to `derive` as its initial demand at depth zero. Only a successful call adds the statement to the signature. Requiring the cursor to finish exactly at the input limit also catches an otherwise valid file with an extra word appended.
 
 For an input of $n$ words, the checker budgets at most $n$ words for the binder context. The JVM list grows only when the proof reaches a new depth. The signature has one word per entry. Only the nodes read from the certificate allocate term records. Repeated comparisons reuse them. The arena therefore grows to $O(n)$ words, and copying during growth adds $O(n)$ total work.
 
@@ -440,15 +436,15 @@ The result 1 means every entry checked. The host distinguishes a failed certific
 @const val XPR1 = 0x31525058
 
 @def Typechecker.check(): Int32
-  require(limit ≥ 3)
+  require(input ▸limit ≥ 3)
   set cursor = 0
   words ▸clear
   require(readWord() = XPR1)
   dictionary()
   val entries = readWord()
-  require(entries ≥ 0 ∧ entries ≤ limit - cursor)
+  require(entries ≥ 0 ∧ entries ≤ input ▸limit - cursor)
   set signature = words.size
-  check(entries ≤ scratchLimit - signature - limit)
+  check(entries ≤ scratchLimit - signature - input ▸limit)
   context ▸clear
   repeat(entries) { words ▸add(0) }
   set previous = 0
@@ -457,7 +453,7 @@ The result 1 means every entry checked. The host distinguishes a failed certific
     derive(0, statement)
     set words[signature + previous] = statement
     set previous += 1
-  require(cursor = limit)
+  require(cursor = input ▸limit)
   return 1
 
 %compiled[Wasm]
