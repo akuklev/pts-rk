@@ -198,6 +198,11 @@ for (const entries of [
   [[U,cast([U],[u(1)],u(1),U)]], [[U,cast([U],[U],u(1),U)]],
   [[U,toy(2,U,U,asLam(U,U,X),asLam(U,U,X))]],
 ]) await both('check',file(entries),false);
+// A carry crosses the entire rank literal. The last digit distinguishes the gap.
+const longRank = Array(8192).fill(255), nextRank = Array(longRank.length + 1).fill(1);
+const higherProduct = [[pi(u(1),u(2)),asLam(u(1),u(2),pi(X,U))]];
+await both('check',file(higherProduct,[[],longRank,nextRank]),true);
+await both('check',file(higherProduct,[[],longRank,[...nextRank.slice(0,-1),2]]),false);
 const small=file([[U,U]],[[]]);
 await both('check',small,true);
 for (let size = 1; size <= 3; size++) {

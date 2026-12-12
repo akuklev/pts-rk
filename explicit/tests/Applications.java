@@ -23,10 +23,11 @@ class Applications {
             System.setIn(stdin);
         }
 
-        int size = first.getWords().getSize();
+        int size = first.getStatements().size();
         second.getInput().put(0, 0); // Corrupt the other application's XPR1 header.
         if (check(first) != 1) throw new AssertionError("Lost first certificate");
-        if (first.getWords().getSize() != size) throw new AssertionError("Scratch accumulated on replay");
+        if (first.getStatements().size() != size || !first.getContext().isEmpty())
+            throw new AssertionError("Replay retained a stale statement or binder");
         int end = first.getInput().position();
         try {
             check(second);
