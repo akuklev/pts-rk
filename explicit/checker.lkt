@@ -1,5 +1,5 @@
 @package pts-rk.explicit.checker
-title: Checking explicit PTS-rk theorem files
+title: Typechecker for explicit PTSrk in O(n²)-time and linear space
 source: https://github.com/TurtlePU/pts-rk
 author:
 - Alexander Kuklev:
@@ -13,6 +13,16 @@ author:
 - GPT6.2 Astra:
     affiliation: OpenAI
 lualatex: tools/module-preamble.tex
+
+:::Abstract
+In explicit PTSrk, a proof certificate records how two types reduce to a common term.
+We present a sequential typechecker that verifies each marked β-reduction and checks
+the proof against its stated type. A tree certificate takes linear time to check.
+In a theorem file, a proof can refer to an earlier statement, which the checker reads
+again at each use. For a file of $n$ words whose longest statement has $m$ words,
+checking takes $O(mn)$ time, at most $O(n²)$, and $O(n)$ space. The implementation
+uses 285 nonempty lines of Kotlin, with a parallel translation in WebAssembly Text Format.
+:::
 
 # Introduction
 
