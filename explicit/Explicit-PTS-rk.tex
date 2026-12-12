@@ -411,14 +411,14 @@ None of these bounds includes discovering a decoration of an ordinary term. In f
 
 ## An implementation and a consistency certificate
 
-The %href{checker.pdf}{literate Kotlin checker} implements the sequential algorithm of Theorem <#mn>, including abbreviated applications of earlier theorems. Its word file records subtree ends and stores ranks in a sorted dictionary. The checker reads the dictionary once, indexing adjacent successor ranks. Each product can then compute its result rank in constant time. The %href{elaborator.pdf}{literate Kotlin elaborator} takes the two prefix trees used by the normalizing-substitution checker, the subject $t$ followed by its claimed classifier $K$. It reconstructs the omitted domains and codomains. When a conversion is needed, it records marked contractions from both types to their common normal form. The elaborator can write the certificate directly to the checker through a pipe. Each JVM application stores primitive words in fastutil’s integer array list, initially sized for 16,384 words. The corresponding Wasm instance starts with one 64 KiB page of packed words. Each listing includes the corresponding WebAssembly text beside the Kotlin code.
+The %href{checker.pdf}{literate Kotlin checker} implements the sequential algorithm of Theorem <#mn>, including abbreviated applications of earlier theorems. Its word file records subtree ends and stores ranks in a sorted dictionary. The checker reads the dictionary once, indexing adjacent successor ranks. Each product can then compute its result rank in constant time. The %href{elaborator.pdf}{literate Kotlin elaborator} takes the two prefix trees used by the normalizing-substitution checker, the subject $t$ followed by its claimed classifier $K$. It reconstructs the omitted domains and codomains. When a conversion is needed, it records marked contractions from both types to their common normal form. The elaborator can write the certificate directly to the checker through a pipe. On the JVM the checker reads its certificate from standard input into a byte array and views it as little-endian words. Each application stores its working records separately in fastutil’s integer array list with room initially for 16,384 words. The corresponding Wasm instance starts with one 64 KiB page of packed words. Each listing includes the corresponding WebAssembly text beside the Kotlin code.
 
 $$
 \begin{array}{@{}lrrrr@{}}
  & \text{Literate source} & \text{Kotlin} & \text{Wasm text} & \text{Wasm bytes}\\
 \hline
-\text{Checker} & 375 & 306 & 398 & 2938\\
-\text{Elaborator} & 466 & 423 & 497 & 3332
+\text{Checker} & 371 & 303 & 398 & 2938\\
+\text{Elaborator} & 466 & 424 & 497 & 3332
 \end{array}
 $$
 The first three columns count nonempty lines. Literate source includes the prose and links to the translation. Kotlin counts the extracted JVM source. The final column measures the modules assembled by WABT 1.0.39. The JVM entry points are included. The counts exclude the shared JVM storage and I/O support, library dependencies and the Node host.

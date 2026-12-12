@@ -8,7 +8,7 @@ jvm=(java -jar "$jar")
 input=examples/consistency.bin
 expected=examples/consistency.xpr
 
-"${js[@]}" elaborate < "$input" | "${jvm[@]}" check -
+"${js[@]}" elaborate < "$input" | "${jvm[@]}" check
 "${jvm[@]}" elaborate - - < "$input" | "${js[@]}" check
 "${js[@]}" elaborate "$input" | cmp - "$expected"
 "${jvm[@]}" elaborate "$input" - | cmp - "$expected"
@@ -21,6 +21,10 @@ work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 for runtime in js jvm; do
     if [[ $runtime == js ]]; then cmd=("${js[@]}"); else cmd=("${jvm[@]}"); fi
+    # A filename on the command line cannot supply the checker's input.
+    status=0
+    "${cmd[@]}" check "$expected" < /dev/null > "$work/out" 2> "$work/err" || status=$?
+    [[ $status == 1 ]]
     status=0
     printf '\377' | "${cmd[@]}" elaborate > "$work/out" 2> "$work/err" || status=$?
     [[ $status == 1 && ! -s "$work/out" && -s "$work/err" ]]

@@ -36,8 +36,6 @@ The JVM enters `main`, which calls the constructor marked `@Main`. The construct
 
 @import java.io.File
 
-@import java.io.InputStream
-
 @import kotlin.collections.ArrayList
 @kotlin
   import ptsrk.explicit.cli.Int32List as ArrayList
@@ -56,6 +54,7 @@ The initial capacity is 16,384 word slots, one 64 KiB Wasm page. The JVM special
 
 @class Elaborator() : Application
   val words = ArrayList<Int32>(WORDS_PER_PAGE)
+  var input = ByteArray(0)
   var free = 0
   var cursor = 0
   var limit = 0
@@ -71,8 +70,8 @@ The initial capacity is 16,384 word slots, one 64 KiB Wasm page. The JVM special
 
   @Main constructor(vararg args: String) : this()
     check(args.size <= 2) { "Expected elaborate [INPUT|-] [OUTPUT|-]" }
-    val path = args.firstOrNull() ?: "-"
-    val bytes = if (path == "-") read(System.`in`) else File(path).inputStream().use(::read)
+    val path = args ▸first? ?: "-"
+    val bytes = if (path = "-") System.`in` ▸readBytes else File(path) ▸readBytes
     val start = elaborate(bytes)
     val target = args.getOrNull(1) ?: "-"
     if (target == "-")
@@ -81,15 +80,13 @@ The initial capacity is 16,384 word slots, one 64 KiB Wasm page. The JVM special
     else
       File(target).outputStream().use { writeWords(it, words, start, outputSize()) }
 
-  def read(input: InputStream): Int32 = readWords(input, words, ::ensure)
-
   def ensure(needed: Int32)
     check(needed >= 0 && needed <= MAX_WORDS)
     while (words.size < needed) words.add(0)
 
   def reserve(count: Int32): Int32
     val p = free
-    check(count >= 0 && count <= MAX_WORDS - p)
+    check(count >= 0 && count <= MAX_WORDS - ((limit + 3) ushr 2) - p)
     if (p + count > words.size) ensure(p + count)
     set free += count
     return p
@@ -97,9 +94,7 @@ The initial capacity is 16,384 word slots, one 64 KiB Wasm page. The JVM special
 %compiled[Wasm]
   %source[wat]{elaborator.wat:1-27}
 
-The shared JVM reader calls `input.read(chunk)` until EOF. It carries the byte offset across chunk boundaries so a partial word from one read is completed by the next. The returned byte length lets the checker detect a truncated last word. The elaborator reads the original byte stream from those words.
-
-%source[kotlin]{tools/Main.kt:15-31}
+The JVM reads the original prefix trees directly from the byte array. The word list holds the syntax, proof records and output built by the elaborator.
 
 The tag determines both the wire constructor and the scope of its second child. A lambda or product binds one variable there. An application preserves the current depth.
 
@@ -166,7 +161,7 @@ Read one subject and one literal classifier, consuming exactly their two prefix 
   require(cursor < limit)
   val at = cursor
   set cursor += 1
-  return (words[at ushr 2] ushr ((at % 4) · 8)) and 255
+  return (input[at] ▸toInt) and 255
 
 %compiled[Wasm]
   %source[wat]{elaborator.wat:71-89}
@@ -520,11 +515,13 @@ Offsets are exclusive word indices from the beginning of the output. Each constr
 
 @const val INITIAL_CONTEXT_WORDS = 16
 
-@def Elaborator.elaborate(bytes: Int32): Int32
-  require(bytes > 0 && bytes <= 4 · words.size)
+@def Elaborator.elaborate(bytes: ByteArray): Int32
+  check(bytes.size ≤ 4 · MAX_WORDS)~ Input exceeds word limit
+  require(bytes ▸isNotEmpty)
+  set input = bytes
   set cursor = 0
-  set limit = bytes
-  set free = (bytes + 3) ushr 2
+  set limit = bytes.size
+  set free = 0
   set rankList = reserve(1)
   set words[rankList] = 0
   set rankCount = 0

@@ -120,10 +120,14 @@ async function both(name,bytes,accept) {
     assert.equal(unit.resource.value,0);
   }
   const input = join(tmp,'input'), output = join(tmp,'output');
-  await writeFile(input,bytes);
   const sentinel=Buffer.from('prior output');
-  await writeFile(output,sentinel);
-  const cli=spawnSync('java',['-jar',jar,name,input,...(name==='check'?[]:[output])],{encoding:'utf8'});
+  const args=['-jar',jar,name];
+  if (name==='elaborate') {
+    await writeFile(input,bytes);
+    await writeFile(output,sentinel);
+    args.push(input,output);
+  }
+  const cli=spawnSync('java',args,{input:name==='check'?bytes:undefined,encoding:'utf8'});
   assert.equal(cli.status,accept?0:1,cli.stderr);
   if (name==='elaborate') assert.deepEqual(await readFile(output),accept?result:sentinel);
   return result;

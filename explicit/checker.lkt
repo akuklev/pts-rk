@@ -52,11 +52,11 @@ XPR1 is the binary format for Explicit PTS-rk certificates. Its first four bytes
 
 For example, after the four header bytes, the words `1 0 | 1 | 0 7 0 | 0 10 0` encode $𝒰₀ : 𝒰₀$. The bars here separate the dictionary (one rank with zero digits), the judgment count, the classifier and the proof. The two universe nodes refer to dictionary entry zero and end at word offsets 7 and 10. The [format specification](FORMAT.md) gives the fields for every tag.
 
-The JVM enters `main`, which calls the constructor marked `@Main`. The constructor reads standard input when the input path is omitted or is `-`. A named file uses the same byte reader. Checking succeeds by returning normally. Each invocation creates a Typechecker with its own storage and cursors. In Wasm, instantiating the module creates the corresponding state; the Node driver supplies bytes at offset zero.
+The `@Main` annotation makes the primary constructor the application entry point. Its initializer reads one certificate from standard input through EOF. Checking succeeds by returning normally. Each invocation has its own word list and cursors. In Wasm, the Node driver supplies bytes at offset zero in the module’s linear memory.
 
-@import java.io.File
-
-@import java.io.InputStream
+@import java.nio.ByteBuffer
+@import java.nio.ByteOrder
+@import java.nio.IntBuffer
 
 @import kotlin.collections.ArrayList
 @kotlin
@@ -66,52 +66,38 @@ The JVM enters `main`, which calls the constructor marked `@Main`. The construct
 
 @import ptsrk.explicit.typechecker.Tag.*
 
-@def main(args: Array<String>) = launch { Typechecker(*args) }
+The list starts empty with room for 16,384 words, one 64 KiB page. On the JVM, fastutil’s `IntArrayList` stores the words as primitive integers. Appending a word grows the list as needed. Its index remains valid when the backing array moves. Wasm implements the same offsets in linear memory and grows that memory in pages.
 
-The initial capacity is 16,384 word slots, one 64 KiB Wasm page. The JVM specializes `ArrayList<Int32>` to fastutil’s `IntArrayList`. Indexed reads and writes operate on primitive integers. The `ensure` method appends zeroes until every requested index exists, and the list grows geometrically. Wasm addresses the words directly in linear memory and grows it in pages. Word offsets remain valid in both implementations.
+@Main class Typechecker : Application
+  companion object
+    const val WORDS_PER_PAGE = 1 shl 14
+    const val MAX_WORDS = WORDS_PER_PAGE · Int16.MAX_VALUE
 
-@const val WORDS_PER_PAGE = 1 shl 14
-
-@const val MAX_WORDS = WORDS_PER_PAGE · Int16.MAX_VALUE
-
-@class Typechecker() : Application
   val words = ArrayList<Int32>(WORDS_PER_PAGE)
-  var free = 0
   var cursor = 0
-  var limit = 0
-  var ranks = 0
+  val input: IntBuffer
+  val limit: Int32
+  val scratchLimit: Int32
   var rankCount = 0
   var signature = 0
   var previous = 0
-  var context = 0
+  val context = ArrayList<Int32>(0)
   var erased = 0
   var arrival = 0
 
-  @Main constructor(vararg args: String) : this()
-    check(args.size <= 1) { "Expected check [INPUT|-]" }
-    val path = args.firstOrNull() ?: "-"
-    val bytes = if (path == "-") read(System.`in`) else File(path).inputStream().use(::read)
-    check(bytes)
-
-  def read(input: InputStream): Int32 = readWords(input, words, ::ensure)
-
-  def ensure(needed: Int32)
-    check(needed >= 0 && needed <= MAX_WORDS)
-    while (words.size < needed) words.add(0)
-
-  def reserve(count: Int32): Int32
-    val p = free
-    check(count >= 0 && count <= MAX_WORDS - p)
-    if (p + count > words.size) ensure(p + count)
-    set free += count
-    return p
+  init
+    val bytes = System.`in` ▸readBytes
+    check(bytes.size ≤ 4 · MAX_WORDS)~ Certificate exceeds word limit
+    require(bytes.size % 4 = 0)
+    set input = ByteBuffer ▸wrap(bytes) ▸order(ByteOrder.LITTLE_ENDIAN) ▸asIntBuffer
+    set limit = bytes.size ushr 2
+    set scratchLimit = MAX_WORDS - limit
+    check()
 
 %compiled[Wasm]
   %source[wat]{checker.wat:1-27}
 
-The shared JVM reader calls `input.read(chunk)` until EOF. It carries the byte offset across chunk boundaries so a partial word from one read is completed by the next. The returned byte length lets the checker detect a truncated last word.
-
-%source[kotlin]{tools/Main.kt:15-31}
+The checker views the input byte array as little-endian 32-bit words. Creating the view does not copy the certificate. The cursor and rank-digit offsets index this view. The working lists hold the binder domains, signature and term records built during checking.
 
 The enum lists tags in wire-code order, so a validated binary tag indexes its entry directly. An ordinary application, lambda or product has two children. Only the second child of a lambda or product is under a new binder. Both the reader and the substitution routines use this distinction, including when a lambda's *annotation* contains variables.
 
@@ -140,15 +126,16 @@ An ordinary node occupies four words holding its tag, two fields and its volume 
   %source[wat]{checker.wat:37-38}
 
 @def Typechecker.tree(tag: Int32, a: Int32, b: Int32): Int32
-  val p = reserve(4)
+  val p = words.size
+  check(p ≤ scratchLimit - limit - 4)
   var size = 1
   if (Tag.entries[tag].isBinary)
     check(volume(a) < Int32.MAX_VALUE - volume(b))
     set size += volume(a) + volume(b)
-  set words[p] = tag
-  set words[p + 1] = a
-  set words[p + 2] = b
-  set words[p + 3] = size
+  words ▸add(tag)
+  words ▸add(a)
+  words ▸add(b)
+  words ▸add(size)
   return p
 
 %compiled[Wasm]
@@ -159,11 +146,11 @@ An ordinary node occupies four words holding its tag, two fields and its volume 
 The rule for dependent products uses the rank $\max(i+1,j)$. Rank literals can be much larger than a machine word. The file spells each one once, in bijective base 255 with digits 1 through 255 and the empty string for zero. Every numeral of a given length precedes every longer numeral. Among equal lengths the first unequal digit decides the order.
 
 @def Typechecker.compareDigits(a: Int32, b: Int32): Int32
-  if (words[a] != words[b]) return words[a] - words[b]
+  if (input[a] ≠ input[b]) return input[a] - input[b]
   var i = 1
-  while (i <= words[a])
-    val delta = words[a + i] - words[b + i]
-    if (delta != 0) return delta
+  while (i ≤ input[a])
+    val delta = input[a + i] - input[b + i]
+    if (delta ≠ 0) return delta
     set i += 1
   return 0
 
@@ -172,11 +159,11 @@ The rule for dependent products uses the rank $\max(i+1,j)$. Rank literals can b
 
 ## The reader and its tables
 
-After the XPR1 header, the reader consumes the rank dictionary, the entry count and the entries in order. `cursor` points to the next unread word, and `limit` is the first address beyond the input. The table at `signature` holds the statements of the first `previous` accepted entries. The table at `context` holds local domains in binder order. Keeping these tables separate lets a local variable change index under a binder while a global theorem keeps its original index.
+After the XPR1 header, the reader consumes the rank dictionary, the entry count and the entries in order. `cursor` points to the next unread word, and `limit` is the first address beyond the input. The table at `signature` holds the statements of the first `previous` accepted entries. The list `context` holds local domains in binder order. Keeping these tables separate lets a local variable change index under a binder while a global theorem keeps its original index.
 
 @def Typechecker.readWord(): Int32
   require(cursor < limit)
-  val value = words[cursor]
+  val value = input[cursor]
   set cursor += 1
   return value
 
@@ -186,17 +173,17 @@ After the XPR1 header, the reader consumes the rank dictionary, the entry count 
 To recognise $i+1$ in the dictionary, work back from the units digit. Each trailing 255 becomes 1 after the carry. The first smaller digit increases by one and the more significant prefix stays fixed. If the carry goes past the first digit, the new numeral starts with one more 1. For example, the successor of the one-digit numeral $[255]$ is $[1,1]$.
 
 @def Typechecker.successor(a: Int32, b: Int32): Boolean
-  var i = words[a]
-  var j = words[b]
-  while (i > 0 && words[a + i] == 255)
-    if (j == 0 || words[b + j] != 1) return false
+  var i = input[a]
+  var j = input[b]
+  while (i > 0 ∧ input[a + i] = 255)
+    if (j = 0 ∨ input[b + j] ≠ 1) return false
     set i -= 1
     set j -= 1
-  if (i == 0) return j == 1 && words[b + 1] == 1
-  if (j != i || words[a + i] + 1 != words[b + j]) return false
+  if (i = 0) return j = 1 ∧ input[b + 1] = 1
+  if (j ≠ i ∨ input[a + i] + 1 ≠ input[b + j]) return false
   set i -= 1
   while (i > 0)
-    if (words[a + i] != words[b + i]) return false
+    if (input[a + i] ≠ input[b + i]) return false
     set i -= 1
   return true
 
@@ -207,25 +194,25 @@ A universe token elsewhere in the file contains only a dictionary index. The che
 
 @def Typechecker.dictionary()
   set rankCount = readWord()
-  require(rankCount > 0 && rankCount <= limit - cursor)
-  set ranks = reserve(rankCount)
+  require(rankCount > 0 ∧ rankCount ≤ limit - cursor)
+  check(rankCount ≤ scratchLimit)
   var i = 0
   var last = 0
   while (i < rankCount)
     val digits = cursor
     val length = readWord()
-    require(length >= 0 && length <= limit - cursor)
+    require(length ≥ 0 ∧ length ≤ limit - cursor)
     var j = 0
     while (j < length)
       val digit = readWord()
-      require(digit >= 1 && digit <= 255)
+      require(digit ≥ 1 ∧ digit ≤ 255)
       set j += 1
-    if (i == 0) require(length == 0)
+    if (i = 0) require(length = 0)
     if (i > 0)
       require(compareDigits(last, digits) < 0)
       if (successor(last, digits))
-        set words[ranks + i - 1] = i
-    set words[ranks + i] = 0
+        set words[i - 1] = i
+    words ▸add(0)
     set last = digits
     set i += 1
 
@@ -236,8 +223,8 @@ Now consider $\max(i+1,j)$ again. If $i<j$, the answer is already $j$. Otherwise
 
 @def Typechecker.productRank(a: Int32, b: Int32): Int32
   if (a < b) return b
-  val next = words[ranks + a]
-  require(next != 0)
+  val next = words[a]
+  require(next ≠ 0)
   return next
 
 %compiled[Wasm]
@@ -251,7 +238,7 @@ A statement, an application annotation and a term along a conversion path all us
   val tag = readWord()
   require(tag in Tag.entries.indices)
   val end = readWord()
-  require(end > cursor && end <= limit)
+  require(end > cursor ∧ end ≤ limit)
   var a = 0
   var b = 0
   if (Tag.entries[tag].isBinary)
@@ -260,9 +247,9 @@ A statement, an application annotation and a term along a conversion path all us
     set b = literal(bodyDepth)
   else
     set a = readWord()
-    require(a >= 0)
-    require((tag == SORT.code && a < rankCount) || (tag == VAR.code && a < depth) || (tag == GLOBAL.code && a < previous))
-  require(cursor == end)
+    require(a ≥ 0)
+    require((tag = SORT.code ∧ a < rankCount) ∨ (tag = VAR.code ∧ a < depth) ∨ (tag = GLOBAL.code ∧ a < previous))
+  require(cursor = end)
   return tree(tag, a, b)
 
 %compiled[Wasm]
@@ -273,13 +260,13 @@ A statement, an application annotation and a term along a conversion path all us
 A variable's declared type was written before that variable and any younger binders entered the context. To compare it with a type at the use site, `lifted` adds `by` to each free index. The cutoff counts the binders encountered *inside* the declared type. Crossing a lambda or product raises the cutoff in its body only. Weakening changes no constructors, so unequal volumes disprove a match immediately.
 
 @def Typechecker.lifted(a: Int32, b: Int32, by: Int32, cut: Int32): Boolean
-  if (volume(a) != volume(b) || words[a] != words[b]) return false
+  if (volume(a) ≠ volume(b) ∨ words[a] ≠ words[b]) return false
   val tag = words[a]
   if (Tag.entries[tag].isBinary)
     val bodyCut = if (Tag.entries[tag].isBinder) cut + 1 else cut
-    return lifted(first(a), first(b), by, cut) && lifted(second(a), second(b), by, bodyCut)
-  if (tag == VAR.code && first(a) >= cut) return first(a) + by == first(b)
-  return first(a) == first(b)
+    return lifted(first(a), first(b), by, cut) ∧ lifted(second(a), second(b), by, bodyCut)
+  if (tag = VAR.code ∧ first(a) ≥ cut) return first(a) + by = first(b)
+  return first(a) = first(b)
 
 %compiled[Wasm]
   %source[wat]{checker.wat:179-195}
@@ -291,13 +278,13 @@ For example, substituting the free variable numbered 0 for $x$ in $λy:A.\,x$ wi
 @def Typechecker.replaced(body: Int32, arg: Int32, target: Int32, cut: Int32): Boolean
   if (volume(body) > volume(target)) return false
   val tag = words[body]
-  if (tag == VAR.code && first(body) == cut) return lifted(arg, target, cut, 0)
-  if (tag != words[target]) return false
+  if (tag = VAR.code ∧ first(body) = cut) return lifted(arg, target, cut, 0)
+  if (tag ≠ words[target]) return false
   if (Tag.entries[tag].isBinary)
     val bodyCut = if (Tag.entries[tag].isBinder) cut + 1 else cut
-    return replaced(first(body), arg, first(target), cut) && replaced(second(body), arg, second(target), bodyCut)
-  if (tag == VAR.code && first(body) > cut) return first(body) - 1 == first(target)
-  return first(body) == first(target)
+    return replaced(first(body), arg, first(target), cut) ∧ replaced(second(body), arg, second(target), bodyCut)
+  if (tag = VAR.code ∧ first(body) > cut) return first(body) - 1 = first(target)
+  return first(body) = first(target)
 
 %compiled[Wasm]
   %source[wat]{checker.wat:196-214}
@@ -307,13 +294,13 @@ For example, substituting the free variable numbered 0 for $x$ in $λy:A.\,x$ wi
 A mark counts ordinary nodes, whereas the reader's end offsets count words. At mark 0 the current subtree itself must be a redex $(λx:A.b)\,u$. Its proposed result must pass `replaced(b, u, result, 0)`. For a positive mark, the boundary between the children is one plus the volume of the left child. This tells the checker which child contains the redex. The enclosing tag and the entire other child must agree literally. In the introductory example a change to $P$ would therefore fail even if the contraction inside $v$ were correct.
 
 @def Typechecker.contraction(a: Int32, b: Int32, mark: Int32): Boolean
-  if (mark == 0)
-    if (words[a] != APP.code || words[first(a)] != LAM.code) return false
+  if (mark = 0)
+    if (words[a] ≠ APP.code ∨ words[first(a)] ≠ LAM.code) return false
     return replaced(second(first(a)), second(a), b, 0)
-  if (mark < 0 || mark >= volume(a) || !Tag.entries[words[a]].isBinary || words[a] != words[b]) return false
+  if (mark < 0 ∨ mark ≥ volume(a) ∨ ¬Tag.entries[words[a]].isBinary ∨ words[a] ≠ words[b]) return false
   val split = 1 + volume(first(a))
-  if (mark < split) return contraction(first(a), first(b), mark - 1) && lifted(second(a), second(b), 0, 0)
-  return lifted(first(a), first(b), 0, 0) && contraction(second(a), second(b), mark - split)
+  if (mark < split) return contraction(first(a), first(b), mark - 1) ∧ lifted(second(a), second(b), 0, 0)
+  return lifted(first(a), first(b), 0, 0) ∧ contraction(second(a), second(b), mark - split)
 
 %compiled[Wasm]
   %source[wat]{checker.wat:215-238}
@@ -322,7 +309,7 @@ A path stores its starting term even when the step count is zero. Each proposed 
 
 @def Typechecker.path(depth: Int32): Int32
   val steps = readWord()
-  require(steps >= 0 && steps <= limit - cursor)
+  require(steps ≥ 0 ∧ steps ≤ limit - cursor)
   val start = literal(depth)
   var current = start
   var i = 0
@@ -343,8 +330,8 @@ A path stores its starting term even when the step count is zero. Each proposed 
 The integer `expected` distinguishes the two questions posed by a parent. A positive value points to a literal type to be matched. Zero asks whether the result is a universe, and if so which one. In the latter case the return value is its rank index, which may itself be zero. The caller knows how to interpret the return value from the demand it made.
 
 @def Typechecker.demand(a: Int32, expected: Int32, by: Int32): Int32
-  if (expected == 0)
-    require(words[a] == SORT.code)
+  if (expected = 0)
+    require(words[a] = SORT.code)
     return first(a)
   require(lifted(a, expected, by, 0))
   return 0
@@ -355,11 +342,11 @@ The integer `expected` distinguishes the two questions posed by a parent. A posi
 For an application under a universe demand, substitution can give a universe at the root in just two ways. The codomain can already be that universe, or the whole codomain can be its bound variable and the argument can erase to that universe. For example, $B=x$ and $u=𝒰_2$ give $B[u/x]=𝒰_2$. If the root of $B$ is a product, substituting in its children leaves it a product. These root tests avoid traversing $B$ merely to discover the rank.
 
 @def Typechecker.application(body: Int32, arg: Int32, expected: Int32): Int32
-  if (expected != 0)
+  if (expected ≠ 0)
     require(replaced(body, arg, expected, 0))
     return 0
-  if (words[body] == SORT.code) return first(body)
-  require(words[body] == VAR.code && first(body) == 0 && words[arg] == SORT.code)
+  if (words[body] = SORT.code) return first(body)
+  require(words[body] = VAR.code ∧ first(body) = 0 ∧ words[arg] = SORT.code)
   return first(arg)
 
 %compiled[Wasm]
@@ -380,26 +367,27 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
 @def Typechecker.derive(depth: Int32, expected: Int32): Int32
   val tag = readWord()
   val end = readWord()
-  require(end > cursor && end <= limit)
+  require(end > cursor ∧ end ≤ limit)
   var rank = 0
-  if (tag == SORT.code || tag == VAR.code || tag == GLOBAL.code)
+  if (tag = SORT.code ∨ tag = VAR.code ∨ tag = GLOBAL.code)
     val value = readWord()
-    require(value >= 0)
+    require(value ≥ 0)
     set erased = tree(tag, value, 0)
-    if (tag == SORT.code)
+    if (tag = SORT.code)
       require(value < rankCount)
       set rank = demand(tree(SORT.code, 0, 0), expected, 0)
-    else if (tag == VAR.code)
+    else if (tag = VAR.code)
       require(value < depth)
-      set rank = demand(words[context + depth - value - 1], expected, value + 1)
+      set rank = demand(context[depth - value - 1], expected, value + 1)
     else
       require(value < previous)
       set rank = demand(words[signature + value], expected, 0)
-  else if (tag == LAM.code || tag == PI.code)
+  else if (tag = LAM.code ∨ tag = PI.code)
     val domainRank = derive(depth, 0)
     val domain = erased
-    set words[context + depth] = domain
-    if (tag == PI.code)
+    if (depth = context.size) context ▸add(domain)
+    else set context[depth] = domain
+    if (tag = PI.code)
       val bodyRank = derive(depth + 1, 0)
       set rank = demand(tree(SORT.code, productRank(domainRank, bodyRank), 0), expected, 0)
     else
@@ -407,10 +395,10 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
       derive(depth + 1, bodyType)
       set rank = demand(tree(PI.code, domain, bodyType), expected, 0)
     set erased = tree(tag, domain, erased)
-  else if (tag == APP.code || tag == USE.code)
+  else if (tag = APP.code ∨ tag = USE.code)
     var product = 0
     var function = 0
-    if (tag == APP.code)
+    if (tag = APP.code)
       val domain = literal(depth)
       val body = literal(depth + 1)
       set product = tree(PI.code, domain, body)
@@ -418,15 +406,15 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
       set function = erased
     else
       val theorem = readWord()
-      require(theorem >= 0 && theorem < previous)
+      require(theorem ≥ 0 ∧ theorem < previous)
       set product = words[signature + theorem]
-      require(words[product] == PI.code)
+      require(words[product] = PI.code)
       set function = tree(GLOBAL.code, theorem, 0)
     derive(depth, first(product))
     set rank = application(second(product), erased, expected)
     set erased = tree(APP.code, function, erased)
   else
-    require(tag == CAST.code)
+    require(tag = CAST.code)
     val source = path(depth)
     val middle = arrival
     val target = path(depth)
@@ -435,7 +423,7 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
     require(lifted(erased, target, 0, 0))
     derive(depth, source)
     set rank = demand(target, expected, 0)
-  require(cursor == end)
+  require(cursor = end)
   return rank
 
 %compiled[Wasm]
@@ -443,32 +431,33 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
 
 # Accepting a closed certificate
 
-The entry point takes a byte length and converts it to a word limit after checking alignment. The constant `XPR1` encodes the four ASCII bytes `XPR1` in little-endian order. After reading the dictionary, `check` gives each entry's literal statement to `derive` as its initial demand at depth zero. Only a successful call adds the statement to the signature. Requiring the cursor to finish exactly at the input limit also catches an otherwise valid file with an extra word appended.
+The initializer checks word alignment and sets the input limit before checking begins. The constant `XPR1` encodes the four ASCII bytes `XPR1` in little-endian order. After reading the dictionary, `check` gives each entry's literal statement to `derive` as its initial demand at depth zero. Only a successful call adds the statement to the signature. Requiring the cursor to finish exactly at the input limit also catches an otherwise valid file with an extra word appended.
 
-For an input of $n$ words, the binder context takes $n$ words and the signature has one word per entry. Only the nodes read from the certificate allocate term records. Repeated comparisons reuse them. The arena therefore grows to $O(n)$ words, and copying during growth adds $O(n)$ total work.
+For an input of $n$ words, the checker budgets at most $n$ words for the binder context. The JVM list grows only when the proof reaches a new depth. The signature has one word per entry. Only the nodes read from the certificate allocate term records. Repeated comparisons reuse them. The arena therefore grows to $O(n)$ words, and copying during growth adds $O(n)$ total work.
 
-The result 1 means every entry checked. The host distinguishes a failed certificate requirement from exhaustion of the arena or the call stack. To run the checker on the published consistency witness from this directory, use `node tools/run.mjs check examples/consistency.xpr`.
+The result 1 means every entry checked. The host distinguishes a failed certificate requirement from exhaustion of the arena or the call stack. To run the checker on the published consistency witness from this directory, use `node tools/run.mjs check < examples/consistency.xpr`.
 
 @const val XPR1 = 0x31525058
 
-@def Typechecker.check(bytes: Int32): Int32
-  require(bytes >= 12 && bytes % 4 == 0 && bytes <= 4 · words.size)
+@def Typechecker.check(): Int32
+  require(limit ≥ 3)
   set cursor = 0
-  set limit = bytes ushr 2
-  set free = limit
-  require(readWord() == XPR1)
+  words ▸clear
+  require(readWord() = XPR1)
   dictionary()
   val entries = readWord()
-  require(entries >= 0 && entries <= limit - cursor)
-  set signature = reserve(entries)
-  set context = reserve(limit)
+  require(entries ≥ 0 ∧ entries ≤ limit - cursor)
+  set signature = words.size
+  check(entries ≤ scratchLimit - signature - limit)
+  context ▸clear
+  repeat(entries) { words ▸add(0) }
   set previous = 0
   while (previous < entries)
     val statement = literal(0)
     derive(0, statement)
     set words[signature + previous] = statement
     set previous += 1
-  require(cursor == limit)
+  require(cursor = limit)
   return 1
 
 %compiled[Wasm]

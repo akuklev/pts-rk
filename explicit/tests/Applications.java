@@ -7,16 +7,29 @@ import static ptsrk.explicit.typechecker.CheckerKt.check;
 class Applications {
     public static void main(String[] args) throws Exception {
         byte[] certificate = Files.readAllBytes(Path.of(args[0]));
-        var first = new Typechecker();
-        var second = new Typechecker();
-        int length = first.read(new ByteArrayInputStream(certificate));
+        var stdin = System.in;
+        Typechecker first, second;
+        try {
+            System.setIn(new ByteArrayInputStream(certificate));
+            first = new Typechecker();
+            // Split XPR1 words across reads and exercise the no-argument entry.
+            System.setIn(new ByteArrayInputStream(certificate) {
+                @Override public int read(byte[] b, int off, int len) {
+                    return super.read(b, off, Math.min(3, len));
+                }
+            });
+            second = new Typechecker();
+        } finally {
+            System.setIn(stdin);
+        }
 
-        certificate[0] = 0; // Load a bad XPR1 header in the other application.
-        second.read(new ByteArrayInputStream(certificate));
-        if (check(first, length) != 1) throw new AssertionError("Lost first certificate");
+        int size = first.getWords().getSize();
+        second.getInput().put(0, 0); // Corrupt the other application's XPR1 header.
+        if (check(first) != 1) throw new AssertionError("Lost first certificate");
+        if (first.getWords().getSize() != size) throw new AssertionError("Scratch accumulated on replay");
         int end = first.getCursor();
         try {
-            check(second, length);
+            check(second);
             throw new AssertionError("Accepted a bad header");
         } catch (IllegalArgumentException expected) {
             if (first.getCursor() != end) throw new AssertionError("Shared parser cursor");

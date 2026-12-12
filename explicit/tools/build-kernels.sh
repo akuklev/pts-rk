@@ -6,6 +6,11 @@ mkdir -p "$build"
 export PYTHONPATH="${LITERATE_KOTLIN_DIR:-$HOME/air/Literate_Kotlin}${PYTHONPATH:+:$PYTHONPATH}"
 for unit in checker elaborator; do
     python3 -m literate_kotlin.cli --extract-only --jvm-records -o "$build" "$unit.lkt"
+    # Project an @Main application class to the JVM's file-level entry point.
+    app=$(sed -nE 's/^@Main class ([[:alpha:]_][[:alnum:]_]*) : Application \{.*/\1/p' "$build/$unit.kt")
+    if [[ -n $app ]]; then
+        printf '\nfun main() = launch { %s() }\n' "$app" >> "$build/$unit.kt"
+    fi
     wat2wasm "$unit.wat" -o "$build/$unit.wasm"
 done
 dep=$(python3 tools/fastutil.py resolve "$build/deps")

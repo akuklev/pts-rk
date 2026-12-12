@@ -32,22 +32,23 @@ export function run(module, name, bytes) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [name, input = '-', output = '-'] = process.argv.slice(2);
-  if (!(name === 'check' && process.argv.length <= 4 || name === 'elaborate' && process.argv.length <= 5)) {
-    console.error('Expected check [INPUT|-] or elaborate [INPUT|-] [OUTPUT|-]');
+  const name = process.argv[2];
+  if (name !== 'check' && !(name === 'elaborate' && process.argv.length <= 5)) {
+    console.error('Expected check or elaborate [INPUT|-] [OUTPUT|-]');
     process.exit(2);
   }
   const module = await kernel(name === 'check' ? 'checker' : 'elaborator');
   try {
     let length = 0;
+    const input = name === 'check' ? '-' : process.argv[3] ?? '-';
     for await (const chunk of input === '-' ? process.stdin : createReadStream(input)) {
       length = append(module, chunk, length);
     }
     const result = evaluate(module, name, length);
     if (name === 'check') console.log('accepted');
-    else if (output === '-') {
+    else if ((process.argv[4] ?? '-') === '-') {
       await new Promise((resolve, reject) => process.stdout.write(result, err => err ? reject(err) : resolve()));
-    } else await writeFile(output, result);
+    } else await writeFile(process.argv[4], result);
   } catch (err) {
     const invalid = err instanceof WebAssembly.RuntimeError && !module.resource.value && !/stack/i.test(err.message);
     const reason = module.resource.value ? 'Arena capacity exhausted' : err.message;
