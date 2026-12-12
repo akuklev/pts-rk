@@ -2,6 +2,8 @@
 
 All integers are unsigned 32-bit little-endian words. Counts, references and offsets must fit the input or the table to which they refer. Construction and checking use one 64 MiB arena each and the host call stack. The checker reads the whole file, starting at byte zero.
 
+The shipped checker uses one arena word per input word and reserves another per input word for the binder context. The rank dictionary, signature and term records also occupy this arena. Every certificate it accepts is therefore strictly smaller than 32 MiB. A smaller certificate can also exhaust the arena or the host call stack.
+
 1. Four ASCII bytes `XPR1`.
 2. Rank count, then the ranks in strictly increasing numerical order. Each rank is a length in words followed by that many digits, each stored in one word. Digits range from 1 to 255, most significant first, in bijective base 255. Rank zero is the first entry and has zero digits. Include every computed product rank the file needs. Sort tokens refer to ranks by zero-based table index.
 3. Entry count. Every entry consists of a raw statement at depth zero followed by an explicit proof at depth zero. Global indices start at zero and must refer to a completed entry. The final field ends at EOF.

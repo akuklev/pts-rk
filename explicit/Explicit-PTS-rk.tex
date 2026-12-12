@@ -417,7 +417,7 @@ $$
 \begin{array}{@{}lrrrr@{}}
  & \text{Literate source} & \text{Kotlin} & \text{Wasm text} & \text{Wasm bytes}\\
 \hline
-\text{Checker} & 356 & 285 & 391 & 2695\\
+\text{Checker} & 358 & 286 & 392 & 2701\\
 \text{Elaborator} & 428 & 389 & 476 & 2999
 \end{array}
 $$
@@ -425,7 +425,7 @@ The first three columns count nonempty lines. Literate source includes the prose
 
 For the published internal consistency witness $t:K$ %citep{internal}, the elaborator turns 1,930 bytes into a single closed theorem of 61,432 bytes. Erasing its proof and serializing its statement recovers both original byte strings exactly. This witness needs no casts. Its expansion comes from the explicit annotations and the word encoding. The tests exercise nontrivial conversions on other judgments.
 
-On an Apple M1 Pro running Node.js 20.2.0, the Wasm checker took $259\,\mu\mathrm{s}$ per verification of this file. This is the median of eleven batches of 500 calls after 500 warm-up calls. Each call parses the entire file and checks the judgment from a fresh logical state. The timer starts after module instantiation and input transfer. Elaboration runs separately.
+On an Apple M1 Pro running Node.js 20.2.0, the Wasm checker took $276\,\mu\mathrm{s}$ per verification of this file. This is the median of eleven batches of 500 calls after 500 warm-up calls. Each call parses the entire file and checks the judgment from a fresh logical state. The timer starts after module instantiation and input transfer. Elaboration runs separately.
 
 %bibliographystyle{plainnat}
 

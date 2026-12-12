@@ -1,5 +1,6 @@
 (module
   (memory (export "memory") 1024 1024)
+  (func $arenaWords (result i32) (i32.shl (memory.size) (i32.const 14)))
   (global $resource (export "resource") (mut i32) (i32.const 0))
   (global $free (mut i32) (i32.const 0))
   (func $word (param $p i32) (result i32)
@@ -9,7 +10,7 @@
   (func $reserve (param $count i32) (result i32)
     (local $p i32)
     (if (i32.eqz (if (result i32) (i32.ge_s (local.get $count) (i32.const 0)) (then (i32.le_s
-              (local.get $count) (i32.sub (i32.const 16777216) (global.get $free)))) (else
+              (local.get $count) (i32.sub (call $arenaWords) (global.get $free)))) (else
             (i32.const 0)))) (then (global.set $resource (i32.const 1)) unreachable))
     (local.set $p (global.get $free))
     (global.set $free (i32.add (global.get $free) (local.get $count)))
@@ -366,7 +367,7 @@
     (global.set $resource (i32.const 0))
     (if (i32.eqz (if (result i32) (i32.ge_s (local.get $bytes) (i32.const 12)) (then (if (result i32)
               (i32.eq (i32.rem_s (local.get $bytes) (i32.const 4)) (i32.const 0)) (then (i32.le_s
-                  (local.get $bytes) (i32.const 67108864))) (else (i32.const 0)))) (else
+                  (local.get $bytes) (i32.shl (call $arenaWords) (i32.const 2)))) (else (i32.const 0)))) (else
             (i32.const 0)))) (then unreachable))
     (global.set $cursor (i32.const 0))
     (global.set $limit (i32.div_s (local.get $bytes) (i32.const 4)))
