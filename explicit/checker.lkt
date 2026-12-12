@@ -1,5 +1,5 @@
 @module pts-rk.explicit.typechecker
-title: Typechecker for explicit PTSrk in O(n²)-time and linear space
+title: Typechecker for explicit PTSrk in O(n²)-time and O(n)-space
 source: https://github.com/TurtlePU/pts-rk
 author:
 - Alexander Kuklev:
