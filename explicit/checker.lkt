@@ -57,7 +57,7 @@ The certificate occupies the first words of the arena. The host can load it in c
 The arena starts empty. When a request exceeds its capacity, it grows to the larger of the requested size and twice the old capacity, up to the address limit. The Kotlin array copies only at these boundaries. Wasm grows in 64 KiB pages. The limit of 32,767 pages keeps byte offsets and lengths representable as signed 32-bit integers.
 
 @object Arena
-  const val MAX_WORDS = 32767 shl 14
+  const val MAX_WORDS = Int16.MAX_VALUE.toInt() shl 14
   var words = IntArray(0)
   var free = 0
 
@@ -75,7 +75,7 @@ The arena starts empty. When a request exceeds its capacity, it grows to the lar
     return p
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:1-26}
+  %source[wat]{checker.wat:1-27}
 
 The enum lists tags in wire-code order, so a validated binary tag indexes its entry directly. An ordinary application, lambda or product has two children. Only the second child of a lambda or product is under a new binder. Both the reader and the substitution routines use this distinction, including when a lambda's *annotation* contains variables.
 
@@ -84,29 +84,29 @@ The enum lists tags in wire-code order, so a validated binary tag indexes its en
   PI(4, true), CAST(5, false), GLOBAL(6, false), USE(7, false)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:27-28}
+  %source[wat]{checker.wat:28-29}
 
 @def binary(tag: Int32): Boolean = tag >= APP.code && tag <= PI.code
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:29-31}
+  %source[wat]{checker.wat:30-32}
 
 An ordinary node occupies four words holding its tag, two fields and its volume (the number of nodes in its subtree). A variable uses the first field for its index. A binary node stores two child addresses. When building an erasure, `tree` can therefore reuse both child trees, and a later routine can locate the start of the right child in preorder from the left child's volume alone.
 
 @def first(p: Int32): Int32 = words[p + 1]
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:32-33}
+  %source[wat]{checker.wat:33-34}
 
 @def second(p: Int32): Int32 = words[p + 2]
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:34-35}
+  %source[wat]{checker.wat:35-36}
 
 @def volume(p: Int32): Int32 = words[p + 3]
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:36-37}
+  %source[wat]{checker.wat:37-38}
 
 @def tree(tag: Int32, a: Int32, b: Int32): Int32
   val p = Arena.reserve(4)
@@ -121,7 +121,7 @@ An ordinary node occupies four words holding its tag, two fields and its volume 
   return p
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:38-53}
+  %source[wat]{checker.wat:39-54}
 
 ## Universe ranks on the wire
 
@@ -137,7 +137,7 @@ The rule for dependent products uses the rank $\max(i+1,j)$. Rank literals can b
   return 0
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:54-66}
+  %source[wat]{checker.wat:55-67}
 
 ## The reader and its tables
 
@@ -166,7 +166,7 @@ An XPR1 file starts with the rank dictionary, then gives the entry count and the
   return value
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:67-81}
+  %source[wat]{checker.wat:68-82}
 
 To recognise $i+1$ in the dictionary, work back from the units digit. Each trailing 255 becomes 1 after the carry. The first smaller digit increases by one and the more significant prefix stays fixed. If the carry goes past the first digit, the new numeral starts with one more 1. For example, the successor of the one-digit numeral $[255]$ is $[1,1]$.
 
@@ -186,7 +186,7 @@ To recognise $i+1$ in the dictionary, work back from the units digit. Each trail
   return true
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:82-108}
+  %source[wat]{checker.wat:83-109}
 
 A universe token elsewhere in the file contains only a dictionary index. The checker verifies that entry zero denotes rank zero and that the entries increase strictly. For each adjacent pair that also passes `successor`, it records the index of the larger one at the slot for the smaller. Zero in such a slot means the successor was omitted.
 
@@ -215,7 +215,7 @@ A universe token elsewhere in the file contains only a dictionary index. The che
     set i += 1
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:109-144}
+  %source[wat]{checker.wat:110-145}
 
 Now consider $\max(i+1,j)$ again. If $i<j$, the answer is already $j$. Otherwise the answer must be the recorded successor of $i$, and the file must contain it. Both choices take constant time after the dictionary scan.
 
@@ -226,7 +226,7 @@ Now consider $\max(i+1,j)$ again. If $i<j$, the answer is already $j$. Otherwise
   return next
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:145-151}
+  %source[wat]{checker.wat:146-152}
 
 ## Reading an ordinary term
 
@@ -250,7 +250,7 @@ A statement, an application annotation and a term along a conversion path all us
   return tree(tag, a, b)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:152-176}
+  %source[wat]{checker.wat:153-177}
 
 # Weakening and substitution
 
@@ -266,7 +266,7 @@ A variable's declared type was written before that variable and any younger bind
   return first(a) == first(b)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:177-193}
+  %source[wat]{checker.wat:178-194}
 
 For substitution, the distinguished variable has index `cut` after passing under `cut` binders in `body`. A smaller index belongs to one of those binders. An equal index is replaced by the argument lifted across them. A larger index loses one because substitution removes the distinguished binder.
 
@@ -284,7 +284,7 @@ For example, substituting the free variable numbered 0 for $x$ in $λy:A.\,x$ wi
   return first(body) == first(target)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:194-212}
+  %source[wat]{checker.wat:195-213}
 
 # Replaying a marked contraction
 
@@ -300,7 +300,7 @@ A mark counts ordinary nodes, whereas the reader's end offsets count words. At m
   return lifted(first(a), first(b), 0, 0) && contraction(second(a), second(b), mark - split)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:213-236}
+  %source[wat]{checker.wat:214-237}
 
 A path stores its starting term even when the step count is zero. Each proposed result becomes the source for the next marked step. The caller needs both ends, so `path` returns the starting term and leaves the final term in `arrival`. The cast rule saves the first arrival before reading the other path.
 
@@ -322,7 +322,7 @@ A path stores its starting term even when the step count is zero. Each proposed 
   return start
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:237-258}
+  %source[wat]{checker.wat:238-259}
 
 # Answering a type demand
 
@@ -336,7 +336,7 @@ The integer `expected` distinguishes the two questions posed by a parent. A posi
   return 0
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:259-267}
+  %source[wat]{checker.wat:260-268}
 
 For an application under a universe demand, substitution can give a universe at the root in just two ways. The codomain can already be that universe, or the whole codomain can be its bound variable and the argument can erase to that universe. For example, $B=x$ and $u=𝒰_2$ give $B[u/x]=𝒰_2$. If the root of $B$ is a product, substituting in its children leaves it a product. These root tests avoid traversing $B$ merely to discover the rank.
 
@@ -349,7 +349,7 @@ For an application under a universe demand, substitution can give a universe at 
   return first(arg)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:268-281}
+  %source[wat]{checker.wat:269-282}
 
 # Checking the proof constructors
 
@@ -425,7 +425,7 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
   return rank
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:282-368}
+  %source[wat]{checker.wat:283-369}
 
 # Accepting a closed certificate
 
@@ -458,6 +458,6 @@ The result 1 means every entry checked. The host distinguishes a failed certific
   return 1
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:369-396}
+  %source[wat]{checker.wat:370-397}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}

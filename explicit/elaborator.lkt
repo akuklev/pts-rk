@@ -37,7 +37,7 @@ Input bytes, term records, conversion paths and the eventual output share one gr
 @import ptsrk.explicit.elaborator.Arena.words
 
 @object Arena
-  const val MAX_WORDS = 32767 shl 14
+  const val MAX_WORDS = Int16.MAX_VALUE.toInt() shl 14
   var words = IntArray(0)
   var free = 0
 
@@ -55,7 +55,7 @@ Input bytes, term records, conversion paths and the eventual output share one gr
     return p
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:1-26}
+  %source[wat]{elaborator.wat:1-27}
 
 The tag determines both the wire constructor and the scope of its second child. A lambda or product binds one variable there. An application preserves the current depth.
 
@@ -64,29 +64,29 @@ The tag determines both the wire constructor and the scope of its second child. 
   PI(4, true), CAST(5, false), GLOBAL(6, false), USE(7, false)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:27-27}
+  %source[wat]{elaborator.wat:28-28}
 
 @def binary(tag: Int32): Boolean = tag >= APP.code && tag <= PI.code
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:28-30}
+  %source[wat]{elaborator.wat:29-31}
 
 Each ordinary node has four fields, its tag, its two payload words and its unfolded size. The size lets the elaborator find a redex by its preorder position even when subtrees share storage.
 
 @def first(p: Int32): Int32 = words[p + 1]
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:31-32}
+  %source[wat]{elaborator.wat:32-33}
 
 @def second(p: Int32): Int32 = words[p + 2]
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:33-34}
+  %source[wat]{elaborator.wat:34-35}
 
 @def volume(p: Int32): Int32 = words[p + 3]
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:35-36}
+  %source[wat]{elaborator.wat:36-37}
 
 @def tree(tag: Int32, a: Int32, b: Int32): Int32
   val p = Arena.reserve(4)
@@ -101,7 +101,7 @@ Each ordinary node has four fields, its tag, its two payload words and its unfol
   return p
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:37-52}
+  %source[wat]{elaborator.wat:38-53}
 
 # Universe ranks
 
@@ -117,7 +117,7 @@ Ranks can have any number of bijective base-255 digits. A digit string is stored
   return 0
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:53-68}
+  %source[wat]{elaborator.wat:54-69}
 
 # The native wire and the rank dictionary
 
@@ -150,7 +150,7 @@ Read one subject and one literal classifier, consuming exactly their two prefix 
   return (words[at ushr 2] ushr ((at % 4) * 8)) and 255
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:69-87}
+  %source[wat]{elaborator.wat:70-88}
 
 @def intern(digits: Int32): Int32
   var link = rankList
@@ -168,7 +168,7 @@ Read one subject and one literal classifier, consuming exactly their two prefix 
   return entry
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:88-107}
+  %source[wat]{elaborator.wat:89-108}
 
 @def nextRank(rank: Int32): Int32
   val digits = second(rank)
@@ -193,7 +193,7 @@ Read one subject and one literal classifier, consuming exactly their two prefix 
   return intern(result)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:108-136}
+  %source[wat]{elaborator.wat:109-137}
 
 @def native(depth: Int32): Int32
   val tag = octet()
@@ -222,7 +222,7 @@ Read one subject and one literal classifier, consuming exactly their two prefix 
   return tree(tag, a, b)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:137-169}
+  %source[wat]{elaborator.wat:138-170}
 
 # Substitution preserving the written annotations
 
@@ -233,7 +233,7 @@ Only the codomain of a product and the body of a lambda extend the scope. Reusin
   return tree(words[p], a, b)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:170-174}
+  %source[wat]{elaborator.wat:171-175}
 
 @def lift(p: Int32, cut: Int32, by: Int32): Int32
   if (by == 0) return p
@@ -244,7 +244,7 @@ Only the codomain of a product and the body of a lambda extend the scope. Reusin
   return rebuild(p, lift(first(p), cut, by), lift(second(p), bodyCut, by))
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:175-186}
+  %source[wat]{elaborator.wat:176-187}
 
 @def substitute(p: Int32, arg: Int32, cut: Int32): Int32
   val tag = words[p]
@@ -255,7 +255,7 @@ Only the codomain of a product and the body of a lambda extend the scope. Reusin
   return rebuild(p, substitute(first(p), arg, cut), substitute(second(p), arg, bodyCut))
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:187-200}
+  %source[wat]{elaborator.wat:188-201}
 
 @def equal(a: Int32, b: Int32): Boolean
   if (a == b) return true
@@ -264,7 +264,7 @@ Only the codomain of a product and the body of a lambda extend the scope. Reusin
   return equal(first(a), first(b)) && equal(second(a), second(b))
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:201-213}
+  %source[wat]{elaborator.wat:202-214}
 
 # Recording actual conversion steps
 
@@ -281,7 +281,7 @@ Search for the first redex in preorder, including binder annotations. Contract e
   return 1 + volume(first(p)) + right
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:214-228}
+  %source[wat]{elaborator.wat:215-229}
 
 @def contract(p: Int32, mark: Int32): Int32
   if (mark == 0) return substitute(second(first(p)), second(p), 0)
@@ -290,7 +290,7 @@ Search for the first redex in preorder, including binder annotations. Contract e
   return rebuild(p, first(p), contract(second(p), mark - split))
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:229-239}
+  %source[wat]{elaborator.wat:230-240}
 
 @var arrival = 0
 
@@ -314,7 +314,7 @@ Search for the first redex in preorder, including binder annotations. Contract e
   return path
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:240-262}
+  %source[wat]{elaborator.wat:241-263}
 
 # Decorating a judgment
 
@@ -330,7 +330,7 @@ Each recursive call returns the explicit proof and leaves its ordinary type in i
   return p
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:263-273}
+  %source[wat]{elaborator.wat:264-274}
 
 @def convert(e: Int32, source: Int32, target: Int32, depth: Int32): Int32
   if (equal(source, target)) return e
@@ -342,7 +342,7 @@ Each recursive call returns the explicit proof and leaves its ordinary type in i
   return proof(CAST.code, left, right, typeProof, e)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:274-285}
+  %source[wat]{elaborator.wat:275-286}
 
 @def asType(raw: Int32, depth: Int32): Int32
   val e = infer(raw, depth)
@@ -358,7 +358,7 @@ Each recursive call returns the explicit proof and leaves its ordinary type in i
   return proof(CAST.code, left, right, normal, e)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:286-302}
+  %source[wat]{elaborator.wat:287-303}
 
 @def bind(depth: Int32, domain: Int32)
   if (depth == room)
@@ -372,7 +372,7 @@ Each recursive call returns the explicit proof and leaves its ordinary type in i
   set words[context + depth] = domain
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:303-318}
+  %source[wat]{elaborator.wat:304-319}
 
 @def infer(raw: Int32, depth: Int32): Int32
   val tag = words[raw]
@@ -415,7 +415,7 @@ Each recursive call returns the explicit proof and leaves its ordinary type in i
   return proof(APP.code, domain, body, function, checked)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:319-376}
+  %source[wat]{elaborator.wat:320-377}
 
 # Writing the explicit certificate
 
@@ -426,20 +426,20 @@ Offsets are exclusive word indices from the beginning of the output. Each constr
   set words[slot] = value
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:377-379}
+  %source[wat]{elaborator.wat:378-380}
 
 @def start(tag: Int32): Int32
   emit(tag)
   return Arena.reserve(1)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:380-383}
+  %source[wat]{elaborator.wat:381-384}
 
 @def finish(slot: Int32)
   set words[slot] = Arena.free - outputStart
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:384-387}
+  %source[wat]{elaborator.wat:385-388}
 
 @def writeRaw(p: Int32)
   val tag = words[p]
@@ -454,7 +454,7 @@ Offsets are exclusive word indices from the beginning of the output. Each constr
   finish(end)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:388-402}
+  %source[wat]{elaborator.wat:389-403}
 
 @def writePath(path: Int32)
   var remaining = words[path]
@@ -468,7 +468,7 @@ Offsets are exclusive word indices from the beginning of the output. Each constr
     set remaining -= 1
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:403-415}
+  %source[wat]{elaborator.wat:404-416}
 
 @def writeProof(p: Int32)
   val tag = words[p]
@@ -496,7 +496,7 @@ Offsets are exclusive word indices from the beginning of the output. Each constr
   finish(end)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:416-446}
+  %source[wat]{elaborator.wat:417-447}
 
 @const val XPR1 = 0x31525058
 
@@ -541,11 +541,11 @@ Offsets are exclusive word indices from the beginning of the output. Each constr
   return outputStart * 4
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:447-493}
+  %source[wat]{elaborator.wat:448-494}
 
 @def outputSize(): Int32 = (Arena.free - outputStart) * 4
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:494-495}
+  %source[wat]{elaborator.wat:495-496}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}
