@@ -38,13 +38,17 @@ The JVM enters `main`, which calls the constructor marked `@Main`. The construct
 
 @import java.io.InputStream
 
+@import kotlin.collections.ArrayList
+@kotlin
+  import ptsrk.explicit.cli.Int32List as ArrayList
+
 @import ptsrk.explicit.cli.*
 
 @import ptsrk.explicit.elaborator.Tag.*
 
 @def main(args: Array<String>) = launch { Elaborator(*args) }
 
-The initial capacity is 16,384 word slots, one 64 KiB Wasm page. On the JVM, constructing the list reserves capacity. The `ensure` method appends zeroes so those slots can be addressed by index. A word offset remains valid across growth. Kotlin/JVM boxes list elements as needed, while Wasm uses packed 32-bit words.
+The initial capacity is 16,384 word slots, one 64 KiB Wasm page. The JVM specializes `ArrayList<Int32>` to fastutil’s `IntArrayList`. Indexed reads and writes operate on primitive integers. The `ensure` method appends zeroes until every requested index exists, and the list grows geometrically. Wasm addresses the words directly in linear memory and grows it in pages. Word offsets remain valid in both implementations.
 
 @const val WORDS_PER_PAGE = 1 shl 14
 
@@ -81,9 +85,7 @@ The initial capacity is 16,384 word slots, one 64 KiB Wasm page. On the JVM, con
 
   def ensure(needed: Int32)
     check(needed >= 0 && needed <= MAX_WORDS)
-    if (needed > words.size)
-      words.ensureCapacity(needed)
-      while (words.size < needed) words.add(0)
+    while (words.size < needed) words.add(0)
 
   def reserve(count: Int32): Int32
     val p = free
@@ -97,7 +99,7 @@ The initial capacity is 16,384 word slots, one 64 KiB Wasm page. On the JVM, con
 
 The shared JVM reader calls `input.read(chunk)` until EOF. It carries the byte offset across chunk boundaries so a partial word from one read is completed by the next. The returned byte length lets the checker detect a truncated last word. The elaborator reads the original byte stream from those words.
 
-%source[kotlin]{tools/Main.kt:14-30}
+%source[kotlin]{tools/Main.kt:15-31}
 
 The tag determines both the wire constructor and the scope of its second child. A lambda or product binds one variable there. An application preserves the current depth.
 

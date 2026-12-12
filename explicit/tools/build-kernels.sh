@@ -8,5 +8,11 @@ for unit in checker elaborator; do
     python3 -m literate_kotlin.cli --extract-only --jvm-records -o "$build" "$unit.lkt"
     wat2wasm "$unit.wat" -o "$build/$unit.wasm"
 done
-"${KOTLINC:-kotlinc}" -Werror "$build/checker.kt" "$build/elaborator.kt" tools/Main.kt -include-runtime -d "$build/kernels.jar"
-jar --update --file "$build/kernels.jar" --main-class ptsrk.explicit.cli.MainKt
+dep=$(python3 tools/fastutil.py resolve "$build/deps")
+stage=$(mktemp -d "$build/.jar.XXXXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
+"${KOTLINC:-kotlinc}" -Werror -cp "$dep" "$build/checker.kt" "$build/elaborator.kt" \
+    tools/Main.kt tools/Int32List.kt -include-runtime -d "$stage/kernels.jar"
+jar --update --file "$stage/kernels.jar" --main-class ptsrk.explicit.cli.MainKt
+python3 tools/fastutil.py bundle "$dep" "$stage/kernels.jar"
+mv "$stage/kernels.jar" "$build/kernels.jar"

@@ -2,6 +2,7 @@ package ptsrk.explicit.cli
 
 import java.io.InputStream
 import java.io.OutputStream
+import java.util.function.IntConsumer
 import kotlin.system.exitProcess
 import ptsrk.explicit.typechecker.main as typecheck
 import ptsrk.explicit.elaborator.main as elaborate
@@ -11,14 +12,14 @@ interface Application
 @Target(AnnotationTarget.CONSTRUCTOR)
 annotation class Main
 
-fun readWords(input: InputStream, words: MutableList<Int>, ensure: (Int) -> Unit): Int {
+fun readWords(input: InputStream, words: Int32List<Int>, ensure: IntConsumer): Int {
     val chunk = ByteArray(DEFAULT_BUFFER_SIZE)
     var length = 0
     while (true) {
         val count = input.read(chunk)
         if (count < 0) return length
         val end = length.toLong() + count
-        ensure(((end + 3) ushr 2).toInt())
+        ensure.accept(((end + 3) ushr 2).toInt())
         for (i in 0 until count) {
             val at = length + i
             val shift = (at % 4) shl 3
@@ -29,7 +30,7 @@ fun readWords(input: InputStream, words: MutableList<Int>, ensure: (Int) -> Unit
     }
 }
 
-fun writeWords(output: OutputStream, words: List<Int>, start: Int, size: Int) {
+fun writeWords(output: OutputStream, words: Int32List<Int>, start: Int, size: Int) {
     val chunk = ByteArray(DEFAULT_BUFFER_SIZE)
     var offset = 0
     while (offset < size) {

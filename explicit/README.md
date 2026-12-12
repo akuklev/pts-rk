@@ -80,7 +80,7 @@ The 1,930-byte input contains the 915-byte annotated subject and the 1,015-byte 
 
 ### Rebuild and compare the implementations
 
-Use JDK 25, Kotlin/JVM 2.4.0, WABT 1.0.39, Node.js and [Literate Kotlin](https://github.com/akuklev/Literate_Kotlin) revision `1ab64148532da64ead6a1073c0f5444ddd1ddc08` with its Python dependencies. Set `LITERATE_KOTLIN_DIR` to its checkout and `KOTLINC` if the compiler is outside PATH. Rebuilding the listings also requires Pandoc, LuaLaTeX, Pygments and the fonts specified in [the preamble](tools/module-preamble.tex).
+Use JDK 25, Kotlin/JVM 2.4.0, WABT 1.0.39, Node.js and [Literate Kotlin](https://github.com/akuklev/Literate_Kotlin) revision `1ab64148532da64ead6a1073c0f5444ddd1ddc08` with its Python dependencies. Set `LITERATE_KOTLIN_DIR` to its checkout and `KOTLINC` if the compiler is outside PATH. The JVM build bundles fastutil-core 8.5.14 in the executable JAR. It checks the SHA-256 of the JAR in the local Maven repository or build cache and fetches it from Maven Central on a cache miss. For an offline build, `FASTUTIL_JAR` can point to the pinned JAR. Rebuilding the listings also requires Pandoc, LuaLaTeX, Pygments and the fonts specified in [the preamble](tools/module-preamble.tex).
 
 ```sh
 make kernel-test
