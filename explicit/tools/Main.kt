@@ -1,6 +1,7 @@
 package ptsrk.explicit.cli
 
 import java.io.OutputStream
+import java.nio.ByteOrder
 import kotlin.system.exitProcess
 import ptsrk.explicit.typechecker.main as typecheck
 import ptsrk.explicit.elaborator.main as elaborate
@@ -9,6 +10,9 @@ interface Application
 
 @Target(AnnotationTarget.CLASS, AnnotationTarget.CONSTRUCTOR)
 annotation class Main
+
+// Give the input bytes an ordered NIO view over the same array.
+fun ByteArray.order(order: ByteOrder) = java.nio.ByteBuffer.wrap(this).order(order)
 
 fun writeWords(output: OutputStream, words: Int32List<Int>, start: Int, size: Int) {
     val chunk = ByteArray(DEFAULT_BUFFER_SIZE)

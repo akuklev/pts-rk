@@ -54,7 +54,6 @@ For example, after the four header bytes, the words `1 0 | 1 | 0 7 0 | 0 10 0` e
 
 The `@Main` annotation makes the primary constructor the application entry point. The `input` field reads one certificate from standard input through EOF. The initializer then checks it. Checking succeeds by returning normally. Each invocation has its own word list and cursors. In Wasm, the Node driver supplies bytes at offset zero in the module’s linear memory.
 
-@import java.nio.ByteBuffer
 @import java.nio.ByteOrder
 
 @import kotlin.collections.ArrayList
@@ -70,13 +69,8 @@ The list starts empty with room for 16,384 words, one 64 KiB page. On the JVM, f
 @Main class Typechecker : Application
   companion object
     const val WORDS_PER_PAGE = 1 shl 14
-    const val MAX_WORDS = WORDS_PER_PAGE · Int16.MAX_VALUE
 
-  val input = System.`in` ▸readBytes ▸let { bytes ↦
-    check(bytes.size ≤ 4 · MAX_WORDS)~ Certificate exceeds word limit
-    ByteBuffer ▸wrap(bytes) ▸order(ByteOrder.LITTLE_ENDIAN) ▸asIntBuffer
-  }
-  val scratchLimit = MAX_WORDS - input ▸limit
+  val input = System.in ▸readBytes ▸order(ByteOrder.LITTLE_ENDIAN) ▸asIntBuffer
   val words = ArrayList<Int32>(WORDS_PER_PAGE)
   var cursor = 0
   var rankCount = 0
@@ -92,7 +86,7 @@ The list starts empty with room for 16,384 words, one 64 KiB page. On the JVM, f
 %compiled[Wasm]
   %source[wat]{checker.wat:1-27}
 
-The checker views the input byte array as little-endian 32-bit words. Creating the view does not copy the certificate. The cursor and rank-digit offsets index this view. The working lists hold the binder domains, signature and term records built during checking.
+On the JVM, `order` wraps the input byte array in a buffer with the requested byte order. The resulting integer view shares that array. The cursor and rank-digit offsets index this view. The working lists hold the binder domains, signature and term records built during checking.
 
 The enum lists tags in wire-code order, so a validated binary tag indexes its entry directly. An ordinary application, lambda or product has two children. Only the second child of a lambda or product is under a new binder. Both the reader and the substitution routines use this distinction, including when a lambda's *annotation* contains variables.
 
@@ -122,7 +116,6 @@ An ordinary node occupies four words holding its tag, two fields and its volume 
 
 @def Typechecker.tree(tag: Int32, a: Int32, b: Int32): Int32
   val p = words.size
-  check(p ≤ scratchLimit - input ▸limit - 4)
   var size = 1
   if (Tag.entries[tag].isBinary)
     check(volume(a) < Int32.MAX_VALUE - volume(b))
@@ -190,7 +183,6 @@ A universe token elsewhere in the file contains only a dictionary index. The che
 @def Typechecker.dictionary()
   set rankCount = readWord()
   require(rankCount > 0 ∧ rankCount ≤ input ▸limit - cursor)
-  check(rankCount ≤ scratchLimit)
   var i = 0
   var last = 0
   while (i < rankCount)
@@ -443,7 +435,6 @@ The result 1 means every entry checked. The host distinguishes a failed certific
   val entries = readWord()
   require(entries ≥ 0 ∧ entries ≤ input ▸limit - cursor)
   set signature = words.size
-  check(entries ≤ scratchLimit - signature - input ▸limit)
   context ▸clear
   repeat(entries) { words ▸add(0) }
   set previous = 0
