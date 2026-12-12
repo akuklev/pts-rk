@@ -14,9 +14,31 @@ author:
     affiliation: OpenAI
 lualatex: tools/module-preamble.tex
 
-# The word arena
+# Introduction
 
-A theorem file consists of closed judgments. To admit an entry, the checker must establish exactly its written type in the signature of the earlier entries. It can compare terms, weaken assumptions and verify a designated β-step. It never searches for a conversion. The code below represents trees by word addresses in a 64 MiB arena. Each invocation places its scratch space after the input and starts with an empty signature.
+Suppose $h$ proves $P\,a$, and a function expects a proof of $P\,v$. Can we pass it $h$? Take $a:X$ and $v=(λz:X.\,z)\,a$, with $P$ a family of types indexed by $X$. Contracting the identity application gives $a$, so the function can accept $h$.
+
+In ordinary PTS-rk the checker must discover that agreement. For arbitrary $a,v:X$ and a variable $P$, the same question requires deciding β-convertibility of $a$ and $v$. In Explicit PTS-rk the proof author casts $h$ to the desired type and supplies two reduction paths.
+$$
+  [P\,a] \qquad\text{and}\qquad [P\,v,\;P\,a].
+$$
+The first path has zero steps. The second has one, marked at the occurrence of $v$. The checker verifies that step and compares the endpoints. Erasure removes the cast and its evidence. The function still receives $h$.
+
+A theorem file contains closed judgments, each with a statement and a decorated proof. Binding $X,a,P,h$ in that order closes our example and places the marked step under four binders. The calculus and its erasure theorem are developed in [Explicit PTS-rk, §§2–4](Explicit-PTS-rk.pdf).
+
+# The sequential algorithm
+
+**Start at the statement.** Check each proof against its statement in an empty local context. Each parent supplies a *demand* to its children. For an application, the certificate names a domain $A$ and a codomain $B$ depending on $x$. The function must have the literal type $Π(x:A).B$ and the argument must have type $A$. For a domain annotation it suffices to establish that its type is some universe $𝒰_i$ and return the rank $i$.
+
+**Return the erasure.** Checking an argument also produces its ordinary term $u$, with all lambda domains intact. To decide whether the result type $B[u/x]$ matches a demanded type $T$, walk through $B$ and $T$ together. At each occurrence of $x$, compare $u$ with the corresponding part of $T$, shifting indices across intervening binders. Even if $x$ occurs many times, the checker never needs to allocate the expanded type.
+
+**Replay each cast.** In preorder, the outer application of $P\,v$ is node 0, $P$ is node 1, and $v$ begins at node 2. At mark 2 the checker verifies that substituting $a$ for $z$ in $z$ gives $a$ and that the sibling $P$ is unchanged. The paths thus justify the conversion. The checker separately establishes that the target $P\,v$ is a type and that $h$ has the source type $P\,a$.
+
+**Make the statement available.** After an entry passes, a later proof may cite it by index. An abbreviated application reuses the domain and codomain of an earlier product statement. In a tree certificate each literal field pays for a bounded number of scans, so checking takes linear time. In a file of $n$ words with maximum statement size $m$ (at least one), rereading a statement at each use gives an $O(mn)$ time bound, at most quadratic in $n$. Space remains linear.
+
+# Representing terms in memory
+
+The input occupies the first words of a 64 MiB arena shared by the reader and the checking routines. Scratch records grow immediately after it. An address always counts 32-bit words. Allocating a new record advances the first free word. Older records stay in place, so the checker can keep one child by address while reading its sibling.
 
 @import ptsrk.explicit.checker.Tag.*
 
@@ -35,6 +57,8 @@ A theorem file consists of closed judgments. To admit an entry, the checker must
 %compiled[Wasm]
   %source[wat]{checker.wat:7-8}
 
+A whole record is reserved at once. Testing the requested count against the remaining capacity before advancing `free` keeps the addition within range. Exceeding capacity is reported as a resource failure.
+
 @def reserve(count: Int32): Int32
   check(count >= 0 && count <= 16777216 - free)
   val p = free
@@ -43,6 +67,8 @@ A theorem file consists of closed judgments. To admit an entry, the checker must
 
 %compiled[Wasm]
   %source[wat]{checker.wat:9-17}
+
+The same numerical tags appear in the file and in memory. An ordinary application, lambda or product has two children. Only the second child of a lambda or product is under a new binder. Both the reader and the substitution routines use this distinction, including when a lambda's *annotation* contains variables.
 
 @enum Tag(val code: Int32)
   SORT(0), VAR(1), APP(2), LAM(3), PI(4), CAST(5), GLOBAL(6), USE(7)
@@ -61,6 +87,8 @@ A theorem file consists of closed judgments. To admit an entry, the checker must
 
 %compiled[Wasm]
   %source[wat]{checker.wat:22-26}
+
+An ordinary node occupies four words holding its tag, two fields and its volume (the number of nodes in its subtree). A variable uses the first field for its index. A binary node stores two child addresses. When building an erasure, `tree` can therefore reuse both child trees, and a later routine can locate the start of the right child in preorder from the left child's volume alone.
 
 @def first(p: Int32): Int32 = word(p + 1)
 
@@ -92,9 +120,9 @@ A theorem file consists of closed judgments. To admit an entry, the checker must
 %compiled[Wasm]
   %source[wat]{checker.wat:33-48}
 
-# Universe ranks
+## Universe ranks on the wire
 
-Ranks can have any number of bijective base-255 digits. A digit string is stored as a length followed by its digits, most significant first. Comparing lengths and then digits orders these numerals, including the empty string for zero.
+The rule for dependent products uses the rank $\max(i+1,j)$. Rank literals can be much larger than a machine word. The file spells each one once, in bijective base 255 with digits 1 through 255 and the empty string for zero. Every numeral of a given length precedes every longer numeral. Among equal lengths the first unequal digit decides the order.
 
 @def compareDigits(a: Int32, b: Int32): Int32
   if (word(a) != word(b)) return word(a) - word(b)
@@ -108,9 +136,9 @@ Ranks can have any number of bijective base-255 digits. A digit string is stored
 %compiled[Wasm]
   %source[wat]{checker.wat:49-62}
 
-# Reading a theorem file
+## The reader and its tables
 
-The XPR1 file starts with a rank dictionary and an entry count. In the proof below zero denotes a request for some universe. Every literal demand is a positive pointer. The signature holds the closed statement of each completed entry. The context maps a binder level directly to its erased domain.
+An XPR1 file starts with the rank dictionary, then gives the entry count and the entries in order. `cursor` points to the next unread word, and `limit` is the first address beyond the input. The table at `signature` holds the statements of the first `previous` accepted entries. The table at `context` holds local domains in binder order. Keeping these tables separate lets a local variable change index under a binder while a global theorem keeps its original index.
 
 @var cursor = 0
 
@@ -137,6 +165,8 @@ The XPR1 file starts with a rank dictionary and an entry count. In the proof bel
 %compiled[Wasm]
   %source[wat]{checker.wat:63-77}
 
+To recognise $i+1$ in the dictionary, work back from the units digit. Each trailing 255 becomes 1 after the carry. The first smaller digit increases by one and the more significant prefix stays fixed. If the carry goes past the first digit, the new numeral starts with one more 1. For example, the successor of the one-digit numeral $[255]$ is $[1,1]$.
+
 @def successor(a: Int32, b: Int32): Boolean
   var i = word(a)
   var j = word(b)
@@ -154,6 +184,8 @@ The XPR1 file starts with a rank dictionary and an entry count. In the proof bel
 
 %compiled[Wasm]
   %source[wat]{checker.wat:78-104}
+
+A universe token elsewhere in the file contains only a dictionary index. The checker verifies that entry zero denotes rank zero and that the entries increase strictly. For each adjacent pair that also passes `successor`, it records the index of the larger one at the slot for the smaller. Zero in such a slot means the successor was omitted.
 
 @def dictionary()
   rankCount ≔ readWord()
@@ -181,6 +213,8 @@ The XPR1 file starts with a rank dictionary and an entry count. In the proof bel
 %compiled[Wasm]
   %source[wat]{checker.wat:105-140}
 
+Now consider $\max(i+1,j)$ again. If $i<j$, the answer is already $j$. Otherwise the answer must be the recorded successor of $i$, and the file must contain it. Both choices take constant time after the dictionary scan.
+
 @def productRank(a: Int32, b: Int32): Int32
   if (a < b) return b
   val next = word(ranks + a)
@@ -189,6 +223,10 @@ The XPR1 file starts with a rank dictionary and an entry count. In the proof bel
 
 %compiled[Wasm]
   %source[wat]{checker.wat:141-147}
+
+## Reading an ordinary term
+
+A statement, an application annotation and a term along a conversion path all use the same ordinary syntax. Each node promises the offset of the first word after it, measured from the start of the file. The reader parses the children in order and checks where it actually stopped. A variable index must be smaller than the current binder depth. A global index must name an earlier entry.
 
 @def literal(depth: Int32): Int32
   val tag = readWord()
@@ -209,9 +247,9 @@ The XPR1 file starts with a rank dictionary and an entry count. In the proof bel
 %compiled[Wasm]
   %source[wat]{checker.wat:148-172}
 
-# Comparing without constructing a substituted type
+# Weakening and substitution
 
-A comparison streams the result against a literal demand. Under a binder, only its body sees the increased cutoff. A substituted argument can be read repeatedly, but every successful visit consumes the corresponding part of the demand. A size check stops a scan that is already too long.
+A variable's declared type was written before that variable and any younger binders entered the context. To compare it with a type at the use site, `lifted` adds `by` to each free index. The cutoff counts the binders encountered *inside* the declared type. Crossing a lambda or product raises the cutoff in its body only. Weakening changes no constructors, so unequal volumes disprove a match immediately.
 
 @def lifted(a: Int32, b: Int32, by: Int32, cut: Int32): Boolean
   if (volume(a) != volume(b) || word(a) != word(b)) return false
@@ -222,6 +260,10 @@ A comparison streams the result against a literal demand. Under a binder, only i
 
 %compiled[Wasm]
   %source[wat]{checker.wat:173-188}
+
+For substitution, the distinguished variable has index `cut` after passing under `cut` binders in `body`. A smaller index belongs to one of those binders. An equal index is replaced by the argument lifted across them. A larger index loses one because substitution removes the distinguished binder.
+
+For example, substituting the free variable numbered 0 for $x$ in $λy:A.\,x$ with closed $A$ must produce body index 1. Index 0 there would refer to $y$. Calling `lifted(arg, target, cut, 0)` makes exactly this check at an occurrence of $x$. Every replacement has at least one node, so a body already larger than the target cannot possibly match.
 
 @def replaced(body: Int32, arg: Int32, target: Int32, cut: Int32): Boolean
   if (volume(body) > volume(target)) return false
@@ -235,9 +277,9 @@ A comparison streams the result against a literal demand. Under a binder, only i
 %compiled[Wasm]
   %source[wat]{checker.wat:189-207}
 
-# Marked contractions
+# Replaying a marked contraction
 
-A mark is a zero-based preorder token number in its source. At the selected application the function must be a lambda. The unchanged sibling is compared literally while the recursive call follows the mark. Every list carries its initial term, including a list with zero steps.
+A mark counts ordinary nodes, whereas the reader's end offsets count words. At mark 0 the current subtree itself must be a redex $(λx:A.b)\,u$. Its proposed result must pass `replaced(b, u, result, 0)`. For a positive mark, the boundary between the children is one plus the volume of the left child. This tells the checker which child contains the redex. The enclosing tag and the entire other child must agree literally. In the introductory example a change to $P$ would therefore fail even if the contraction inside $v$ were correct.
 
 @def contraction(a: Int32, b: Int32, mark: Int32): Boolean
   if (mark == 0)
@@ -250,6 +292,8 @@ A mark is a zero-based preorder token number in its source. At the selected appl
 
 %compiled[Wasm]
   %source[wat]{checker.wat:208-231}
+
+A path stores its starting term even when the step count is zero. Each proposed result becomes the source for the next marked step. The caller needs both ends, so `path` returns the starting term and leaves the final term in `arrival`. The cast rule saves the first arrival before reading the other path.
 
 @var arrival = 0
 
@@ -271,9 +315,9 @@ A mark is a zero-based preorder token number in its source. At the selected appl
 %compiled[Wasm]
   %source[wat]{checker.wat:232-253}
 
-# Checking against a demand
+# Answering a type demand
 
-A sort demand needs only the root of a result. In an application the root can become a universe by substitution precisely when the codomain itself is a universe or is the distinguished variable and the argument erases to a universe.
+The integer `expected` distinguishes the two questions posed by a parent. A positive value points to a literal type to be matched. Zero asks whether the result is a universe, and if so which one. In the latter case the return value is its rank index, which may itself be zero. The caller knows how to interpret the return value from the demand it made.
 
 @def demand(a: Int32, expected: Int32, by: Int32): Int32
   if (expected == 0)
@@ -284,6 +328,8 @@ A sort demand needs only the root of a result. In an application the root can be
 
 %compiled[Wasm]
   %source[wat]{checker.wat:254-262}
+
+For an application under a universe demand, substitution can give a universe at the root in just two ways. The codomain can already be that universe, or the whole codomain can be its bound variable and the argument can erase to that universe. For example, $B=x$ and $u=𝒰_2$ give $B[u/x]=𝒰_2$. If the root of $B$ is a product, substituting in its children leaves it a product. These root tests avoid traversing $B$ merely to discover the rank.
 
 @def application(body: Int32, arg: Int32, expected: Int32): Int32
   if (expected != 0)
@@ -296,9 +342,17 @@ A sort demand needs only the root of a result. In an application the root can be
 %compiled[Wasm]
   %source[wat]{checker.wat:263-276}
 
-# The typing rules
+# Checking the proof constructors
 
-The erased tree and the requested rank are separate results. A cast checks its two paths, checks the target as a type and checks the subject at the source. A use borrows the two fields of a previously checked product statement. It contributes just two new nodes to the erasure.
+A successful `derive(depth, expected)` consumes one explicit proof, meets its demand, and leaves an address for its erased term in `erased`. A recursive call overwrites that address. When two child results are needed, the caller saves the first before reading the second.
+
+**Variables, universes and globals.** Local index $k$ denotes the declaration at slot $\mathit{depth}-k-1$. Its domain was written just before that declaration, so the distance to the use site is $k+1$. A global statement is already closed and the corresponding shift is zero. Every universe $𝒰_i$, including $𝒰_0$, has type $𝒰_0$.
+
+**Products and lambdas.** Check that the domain is a type and enter its erasure at the current depth. For a product, the body must also be a type. Its rank and the domain's rank determine the product rank. For a lambda, the certificate supplies a literal body type $B$. Checking the body against $B$ under the new binder justifies the result $Π(x:A).B$.
+
+**Applications.** The ordinary instruction supplies the two fields of the function's product type. The abbreviated instruction `USE` obtains those same fields from an earlier theorem whose statement begins with a product. In either case the argument must meet the domain demand. Its erasure is then available for the codomain comparison. A `USE` erases to an application of the rigid global symbol, so checking the new application requires only the stored statement.
+
+**Casts.** The fields arrive in the order the checker needs them. Read both paths and compare their endpoints. Check the target decoration under a universe demand and match its erasure to the second path's start. Finally check the subject against the first path's start. Its erasure is already in `erased` when the cast answers the parent's demand at the target type. In the introductory example that erasure is $h$.
 
 @def derive(depth: Int32, expected: Int32): Int32
   val tag = readWord()
@@ -364,9 +418,11 @@ The erased tree and the requested rank are separate results. A cast checks its t
 %compiled[Wasm]
   %source[wat]{checker.wat:277-363}
 
-# A complete decision
+# Accepting a closed theorem file
 
-The entry point receives the byte length. It validates the dictionary, the entire file and the trailer on every invocation. Invalid data fails a requirement. The host reports that failure as rejection and distinguishes an exhausted implementation resource.
+The entry point takes a byte length and converts it to a word limit after checking alignment. The decimal constant encodes the four ASCII bytes `XPR1` in little-endian order. After reading the dictionary, `check` gives each entry's literal statement to `derive` as its initial demand at depth zero. Only a successful call adds the statement to the signature. Requiring the cursor to finish exactly at the input limit also catches an otherwise valid file with an extra word appended.
+
+The result 1 means every entry checked. The host distinguishes a failed certificate requirement from exhaustion of the arena or the call stack. To run the checker on the published consistency witness from this directory, use `node tools/run.mjs check examples/consistency.xpr`.
 
 @def check(bytes: Int32): Int32
   require(bytes >= 12 && bytes % 4 == 0 && bytes <= 67108864)
