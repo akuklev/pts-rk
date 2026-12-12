@@ -29,7 +29,7 @@ for runtime in js jvm; do
     printf '\377' | "${cmd[@]}" elaborate > "$work/out" 2> "$work/err" || status=$?
     [[ $status == 1 && ! -s "$work/out" && -s "$work/err" ]]
     status=0
-    { cat "$expected"; printf '\000'; } | "${cmd[@]}" check > "$work/out" 2> "$work/err" || status=$?
+    { cat "$expected"; printf '\000\000\000\000'; } | "${cmd[@]}" check > "$work/out" 2> "$work/err" || status=$?
     [[ $status == 1 ]]
 done
 echo 'Both binary pipelines and rejection cases passed.'

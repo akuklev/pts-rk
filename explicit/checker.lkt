@@ -74,7 +74,6 @@ The list starts empty with room for 16,384 words, one 64 KiB page. On the JVM, f
 
   val input = System.`in` ▸readBytes ▸let { bytes ↦
     check(bytes.size ≤ 4 · MAX_WORDS)~ Certificate exceeds word limit
-    require(bytes.size % 4 = 0)
     ByteBuffer ▸wrap(bytes) ▸order(ByteOrder.LITTLE_ENDIAN) ▸asIntBuffer
   }
   val scratchLimit = MAX_WORDS - input ▸limit
@@ -427,7 +426,7 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
 
 # Accepting a closed certificate
 
-The word view’s limit counts complete 32-bit words. Its construction rejects a partial final word. The constant `XPR1` encodes the four ASCII bytes `XPR1` in little-endian order. After reading the dictionary, `check` gives each entry's literal statement to `derive` as its initial demand at depth zero. Only a successful call adds the statement to the signature. Requiring the cursor to finish exactly at the input limit also catches an otherwise valid file with an extra word appended.
+The word view counts complete 32-bit words and ignores any remaining one to three bytes. The constant `XPR1` encodes the four ASCII bytes `XPR1` in little-endian order. After reading the dictionary, `check` gives each entry's literal statement to `derive` as its initial demand at depth zero. Only a successful call adds the statement to the signature. Requiring the cursor to finish exactly at the input limit also catches an otherwise valid file with an extra word appended.
 
 For an input of $n$ words, the checker budgets at most $n$ words for the binder context. The JVM list grows only when the proof reaches a new depth. The signature has one word per entry. Only the nodes read from the certificate allocate term records. Repeated comparisons reuse them. The arena therefore grows to $O(n)$ words, and copying during growth adds $O(n)$ total work.
 
@@ -457,6 +456,6 @@ The result 1 means every entry checked. The host distinguishes a failed certific
   return 1
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:371-398}
+  %source[wat]{checker.wat:371-396}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}

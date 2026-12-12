@@ -8,7 +8,7 @@ Both programs start with capacity for 16,384 words. This occupies one 64 KiB pag
 
 1. Four ASCII bytes `XPR1`.
 2. Rank count, then the ranks in strictly increasing numerical order. Each rank is a length in words followed by that many digits, each stored in one word. Digits range from 1 to 255, most significant first, in bijective base 255. Rank zero is the first entry and has zero digits. Include every computed product rank the file needs. Sort tokens refer to ranks by zero-based table index.
-3. Entry count. Every entry consists of a raw statement at depth zero followed by an explicit proof at depth zero. Global indices start at zero and must refer to a completed entry. The final field ends at EOF.
+3. Entry count. Every entry consists of a raw statement at depth zero followed by an explicit proof at depth zero. Global indices start at zero and must refer to a completed entry. The final field must consume the last complete word. The elaborator emits whole words. Both checker implementations ignore a trailing fragment of one to three bytes.
 
 For example, the bytes `XPR1` followed by the words `1 0 | 1 | 0 7 0 | 0 10 0` encode the single judgment 𝒰₀ : 𝒰₀. The separators are for readability. Each universe node refers to rank zero, and its exclusive end is 7 or 10 respectively.
 

@@ -196,6 +196,11 @@ for (const entries of [
 ]) await both('check',file(entries),false);
 const small=file([[U,U]],[[]]);
 await both('check',small,true);
+for (let size = 1; size <= 3; size++) {
+  const tail = Buffer.alloc(size, 0xff);
+  await both('check',Buffer.concat([small,tail]),true);
+  await both('check',Buffer.concat([small,Buffer.alloc(4),tail]),false);
+}
 // XPR1, one empty rank, one judgment: the rank-zero universe has its own type.
 assert.deepEqual(Array.from({length: small.length / 4}, (_, i) => small.readUInt32LE(4*i)),
   [0x31525058,1,0,1,0,7,0,0,10,0]);

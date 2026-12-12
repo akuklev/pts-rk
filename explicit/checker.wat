@@ -371,10 +371,8 @@
   (func $check (export "check") (param $bytes i32) (result i32)
     (local $entries i32) (local $statement i32)
     (global.set $resource (i32.const 0))
-    (if (i32.eqz (if (result i32) (i32.ge_s (local.get $bytes) (i32.const 12)) (then (if (result i32)
-              (i32.eq (i32.rem_s (local.get $bytes) (i32.const 4)) (i32.const 0)) (then (i32.le_s
-                  (local.get $bytes) (i32.shl (call $arenaWords) (i32.const 2)))) (else (i32.const 0)))) (else
-            (i32.const 0)))) (then unreachable))
+    (if (i32.lt_s (local.get $bytes) (i32.const 12)) (then unreachable))
+    (if (i32.gt_s (local.get $bytes) (i32.shl (call $arenaWords) (i32.const 2))) (then unreachable))
     (global.set $cursor (i32.const 0))
     (global.set $limit (i32.div_s (local.get $bytes) (i32.const 4)))
     (global.set $free (global.get $limit))
