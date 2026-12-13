@@ -129,9 +129,8 @@ A `Step` records the position of a redex and the claimed result of contracting i
     def read(s : DataInputStream) : Path
       val count = s ▸readNat
       val start = Term.read(s)
-      val steps = ArrayList<Step>()
-      while (count > steps.size)
-        steps ▸add(Step(s ▸readNat, Term.read(s)))
+      val steps = buildList
+        repeat(count) { add(Step(s ▸readNat, Term.read(s))) }
       return Path(start, steps)
 
 @data Proof
@@ -354,7 +353,7 @@ A successful call to `verifyProof` returns the ordinary term obtained by erasure
 
 # Helper methods
 
-Read a signed short first. A nonnegative short is the natural itself. A negative short signals six more bytes. Append them in wire order and clear the high bit of the assembled word to recover its 63-bit magnitude. A tag selects a constructor from the datatype expected at that position.
+Read a signed short first. A nonnegative short is the natural itself. A negative short signals six more bytes. Append them in wire order and clear the high bit of the assembled word to recover its 63-bit magnitude. The path reader repeats once per step using this full count and grows its list as steps arrive. A tag selects a constructor from the datatype expected at that position.
 
 @def DataInputStream.readNat() : Nat
   var word = readShort() ▸toLong
@@ -362,6 +361,9 @@ Read a signed short first. A nonnegative short is the natural itself. A negative
     repeat(3) { set word = (word shl 16) or (readUnsignedShort() ▸toLong) }
     set word = word and Int64.MAX_VALUE
   return word ▸toNat
+
+@private inline def repeat(count : Nat, action : () -> Unit)
+  for (i in 0L until count ▸toLong) action()
 
 @def <T> DataInputStream.readTag(tags : List<T>) : T =
   tags[readUnsignedByte()]? ?: throw IllegalArgumentException~ Unknown constructor tag

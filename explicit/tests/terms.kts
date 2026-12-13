@@ -91,5 +91,11 @@ DataInputStream(readerBytes.inputStream()).use { s ->
     check(s.readUnsignedByte() == 255)
 }
 
+// A count of 2³² still requires a first step. Only the starting term is present.
+val missingSteps = java.util.HexFormat.of().parseHex("8000000100000000" + "000000")
+DataInputStream(missingSteps.inputStream()).use { s ->
+    check(runCatching { Path.read(s) }.exceptionOrNull() is java.io.EOFException)
+}
+
 check(Term.TAGS.entries.map { it.name } == listOf("Sort","Var","App","Lam","Pi","Global"))
 check(Proof.TAGS.entries.map { it.name } == listOf("Sort","Var","App","Lam","Pi","Global","Cast","Use"))
