@@ -17,7 +17,7 @@
 @texstyle etc/preamble.tex
 
 :::Abstract
-The recently introduced pure type system PTSrk is a promising target language for proof
+The recently introduced pure type system PTSrk is an attractive target language for proof
 compilers, which translate proofs from general-purpose proof assistants into independently
 checkable certificates. We present a normalizer and bidirectional typechecker for PTSrk in
 178 non-empty lines of Kotlin, including its 66-scheme axiom table. A closed pointfree
