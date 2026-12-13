@@ -1,6 +1,7 @@
 """Extract or typeset the normalizing-substitution manuscript with Literate Kotlin."""
 import argparse
 import os
+import re
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -36,8 +37,12 @@ if args.listing:
         print(write_source_pdf(manuscript, Path(tmp)).replace(out / "typechecker.listing.pdf"))
 else:
     convert(manuscript, out, extract_only=True, jvm_records=bool(args.jvm))
+    # Project named inline lambdas that the pinned tangler leaves in surface syntax.
+    kotlin = out / "typechecker.kt"
+    code = kotlin.read_text(encoding="utf-8")
+    code = re.sub(r"(?<=\)) fun\((\w+(?:, \w+)*)\) \{ ", r" { \1 -> ", code)
+    kotlin.write_text(code, encoding="utf-8")
     if not args.jvm:
-        code = (out / "typechecker.kt").read_text(encoding="utf-8")
         core, tests, _ = code.partition("\ninternal class TypecheckerTest")
         count = sum(bool(line.strip()) and line != "import kotlin.test.*" for line in core.splitlines())
         abstract = text.split(":::Abstract\n", 1)[1].split("\n:::", 1)[0]

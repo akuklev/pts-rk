@@ -2,7 +2,7 @@
 
 Alexander Kuklev, Pavel Sokolov and GPT6.2 Astra
 
-This checker reads annotated PTSrk terms with variables, applications, lambdas, dependent products and universes. It infers a type and returns the β-normal forms of both the subject and its type. The kernel occupies 80 non-empty lines of Kotlin. Its 223 non-empty lines of WebAssembly text (245 lines in total) assemble to 1,635 bytes with WABT 1.0.39. [Paper](typechecker.pdf) · [Numbered listing](typechecker.listing.pdf) · [Literate Kotlin](typechecker.lkt) · [WebAssembly](typechecker.wat)
+This checker reads annotated PTSrk terms with variables, applications, lambdas, dependent products and universes. It infers a type and returns the β-normal forms of both the subject and its type. The kernel occupies 80 non-empty lines of Kotlin. Its 235 non-empty lines of WebAssembly text (253 lines in total) assemble to 1,735 bytes with WABT 1.0.39. [Paper](typechecker.pdf) · [Numbered listing](typechecker.listing.pdf) · [Literate Kotlin](typechecker.lkt) · [WebAssembly](typechecker.wat)
 
 ## A dependent identity
 
@@ -39,7 +39,7 @@ For each common input, the generator builds an ordinary annotated term and a pos
 
 | Cases | Coverage |
 | --- | --- |
-| Catalogue schemes | All 66 rows at nine rotations of ranks, including 255, 256, 65,280, 65,281 and a rank greater than 2¹⁶⁰ |
+| Catalogue schemes | All 66 rows at nine rotations of ranks, including 255, 256, 65,280, 65,281 and a rank greater than 2⁶⁰ |
 | Applications | All 67 × 67 atom pairs at zero ranks and again at mixed ranks. Every accepted zero-rank pair receives all 67 possible next operands |
 | Dependent computation | Partial and full applications of `P`, `I`, `K` and dependent `S`, β-redexes in annotations, distinct η-short and η-expanded results |
 | Claimed types | Each accepted term with its reported type and a different type, plus a matrix of independently constructed subjects and candidate classifiers |
@@ -51,17 +51,19 @@ Set `PTSRK_ROCQ_THEORIES` to the compiled `theories/` from the [formalization ch
 
 ## Binary interface
 
-Input is one closed term in prefix order. A successful output is the normal subject followed immediately by the normal classifier. This output uses the pointfree checker’s normal-form wire format, so both results can be compared byte for byte.
+Input is one closed term in prefix order. A successful output is the normal subject followed immediately by the normal classifier. The output uses the same rank fields as the input. The differential tests translate the archived pointfree checker’s base-255 ranks before comparing its normal forms byte for byte.
 
 | Tag | Payload |
 | --- | --- |
-| `00` | Universe rank as big-endian bijective base-255 digits, followed by `00`. Zero has no digits |
-| `01` | Variable index as four unsigned little-endian bytes |
+| `00` | Universe rank as a canonical big-endian Nat |
+| `01` | Variable index in the same Nat format |
 | `02` | Function term, then argument term |
 | `03` | Lambda annotation, then body |
 | `04` | Product domain, then codomain |
 
-For example, `02 03 00 00 01 00 00 00 00 00 07 00` encodes `(λX:𝒰₀.X) 𝒰₇`. The result is `00 07 00 00 00`, encoding `𝒰₇ : 𝒰₀`. To run it directly:
+At byte positions 1, 2, 4, 8, …, a high bit of one extends the field to the next power of two. All remaining bits carry the magnitude. Zero through 127 take one byte. [Boundary examples](https://github.com/akuklev/pts-rk/blob/cbeaf2610556ef556986fff29a5332fbac9e1cdd/explicit/FORMAT.md#nat-fields)
+
+For example, `02 03 00 00 01 00 00 07` encodes `(λX:𝒰₀.X) 𝒰₇`. The result is `00 07 00 00`, encoding `𝒰₇ : 𝒰₀`. To run it directly:
 
 ~~~sh
 mkdir -p etc/out
@@ -70,16 +72,26 @@ node --input-type=module <<'JS'
 import { readFile } from "node:fs/promises";
 const { instance } = await WebAssembly.instantiate(await readFile("etc/out/typechecker.wasm"));
 const { memory, prepare, run, size } = instance.exports;
-const input = Buffer.from("020300000100000000000700", "hex");
+const input = Buffer.from("0203000001000007", "hex");
 const start = prepare(input.length);
 new Uint8Array(memory.buffer, start, input.length).set(input);
 const result = run();
 if (!result) throw new Error("Rejected term");
-console.log(Buffer.from(memory.buffer, result, size()).toString("hex")); // 0007000000
+console.log(Buffer.from(memory.buffer, result, size()).toString("hex")); // 00070000
 JS
 ~~~
 
-For a claimed type, supply a subject followed by its proposed classifier and call the exported `check()`. It returns 1 for a valid judgement and 0 otherwise. `run()` returns address 0 on rejection, and `size()` then returns 0. Read `memory.buffer` after each call that may grow memory. Copy any output you want to keep before reusing the arena. Rank digits have variable length. Actual capacity depends on the heap and call stack, with the additional Wasm32 address and wire-index limits described above.
+For a claimed type, supply a subject followed by its proposed classifier and call the exported `check()`. It returns 1 for a valid judgement and 0 otherwise. `run()` returns address 0 on rejection, and `size()` then returns 0. Read `memory.buffer` after each call that may grow memory. Copy any output you want to keep before reusing the arena. Readers require the shortest width and accept values through 2⁶³−1. Checking can use larger inferred ranks internally. If a normal form contains one, serializing it raises an error (a trap in Wasm). Actual capacity depends on the heap and call stack, and on the Wasm32 address space.
+
+### Replaying earlier certificates
+
+Earlier normsubst certificates used zero-terminated bijective base-255 ranks. The original consistency-paper attachment and the MM0 0.2 release use that encoding. To convert a single term or a subject/classifier pair, run the following command. The converter validates the complete input before writing. [Migration tool](etc/migrate-base255.py) · [Verifier for the published bytes](archive/base255/typechecker.wat)
+
+```sh
+python3 etc/migrate-base255.py < legacy.bin > current.bin
+# For the later two/eight-byte rank format:
+python3 etc/migrate-base255.py --from-v6 < previous.bin > current.bin
+```
 
 ## Extract and rebuild the paper
 

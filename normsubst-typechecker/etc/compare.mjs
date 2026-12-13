@@ -36,13 +36,13 @@ function check(module, input) {
 
 const [direct, pointfree] = await Promise.all(process.argv.slice(2, 4).map(load));
 const archived = await load(process.argv[5]);
-const { fullCatalogue } = await import(pathToFileURL(process.argv[6]));
+const { fullCatalogue, encodeNat: natBytes, nativeForms } = await import(pathToFileURL(process.argv[6]));
 const { translate } = fullCatalogue(archived.memory);
 const normalForms = new Map();
 function runBothPointfree(certificate) {
     const bytes = Buffer.from(certificate, "hex");
     const result = run(archived, bytes);
-    assert.equal(run(pointfree, translate(bytes)), result, "telescope checker " + certificate);
+    assert.equal(run(pointfree, translate(bytes)), nativeForms(result), "telescope checker " + certificate);
     return result;
 }
 function pointfreeForms(certificate) {
@@ -66,6 +66,7 @@ function pointfreeForms(certificate) {
     normalForms.set(certificate, forms);
     return forms;
 }
+
 const lines = createInterface({ input: createReadStream(process.argv[4]), crlfDelay: Infinity });
 let accepted = 0, rejected = 0, claims = 0, paired = 0;
 for await (const line of lines) {
@@ -83,7 +84,7 @@ for await (const line of lines) {
     } else {
         assert.equal(kind, "T");
         assert.equal(run(direct, input), expected, "substitution " + raw);
-        assert.equal(runBothPointfree(reference), expected, "pointfree " + reference);
+        assert.equal(nativeForms(runBothPointfree(reference)), expected, "pointfree " + reference);
         if (expected === "!") rejected++; else accepted++;
     }
 }
@@ -94,17 +95,8 @@ console.log(`All three Wasm modules match Kotlin on ${accepted} accepted and ${r
 console.log(`${paired} independently paired subject/classifier judgements agree in all five implementations.`);
 
 const concat = (...parts) => Buffer.concat(parts);
-const sort = n => {
-    const digits = [];
-    for (n = BigInt(n); n > 0n; n = (n - 1n) / 255n) digits.push(Number((n - 1n) % 255n) + 1);
-    return Buffer.from([0, ...digits.reverse(), 0]);
-};
-const variable = i => {
-    const data = Buffer.alloc(5);
-    data[0] = 1;
-    data.writeUInt32LE(i, 1);
-    return data;
-};
+const sort = n => concat(Buffer.of(0), natBytes(BigInt(n)));
+const variable = i => concat(Buffer.of(1), natBytes(i));
 const binary = tag => (a, b) => concat(Buffer.from([tag]), a, b);
 const app = binary(2), lam = binary(3), pi = binary(4);
 const u = sort(0), seven = sort(7), x = variable(0), outer = variable(1);
@@ -130,9 +122,19 @@ for (let tag = 5; tag <= 255; tag++) assert.equal(run(direct, Buffer.from([tag])
 for (const bad of [u, concat(u, id), concat(u, sort(1)), concat(u, u, u), concat(omega, u)])
     assert.equal(check(direct, bad), "0");
 
-// Cross a Wasm page with a single universe, then use the same instance after rejection and a trap.
-const big = concat(Buffer.of(0), Buffer.alloc(65_536, 1), Buffer.of(0));
-expect(big, big, u);
+// A balanced input grows the arena past one page without exhausting the call stack.
+let big = u;
+for (let depth = 0; depth < 10; depth++) big = app(app(k, big), big);
+expect(big, u, u);
+for (const n of [32767n, 32768n, (1n << 63n) - 1n]) expect(sort(n), sort(n), u);
+assert.equal(run(direct, Buffer.from("008007", "hex")), "!");
+for (let size = 1; size < sort(32768).length; size++) assert.equal(run(direct, sort(32768).subarray(0,size)), "!");
+// An inferred rank can exceed the wire range even when the input fits.
+const maxU = sort((1n << 63n) - 1n);
+const wide = lam(maxU, pi(x, u));
+assert.equal(check(direct, concat(wide, pi(maxU, u))), "0");
+prepare(direct, wide);
+assert.throws(() => direct.run(), WebAssembly.RuntimeError);
 assert.throws(() => direct.prepare(-1), WebAssembly.RuntimeError);
 expect(seven, seven, u);
 console.log("Direct syntax, malformed inputs, memory growth and reuse passed.");

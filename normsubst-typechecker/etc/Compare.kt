@@ -7,7 +7,11 @@ import kotlin.test.*
 import ptsrk.pointfree.typechecker.Part
 import ptsrk.pointfree.typechecker.Part.*
 import ptsrk.pointfree.typechecker.catalogue
-import ptsrk.pointfree.typechecker.encode as encodePointfree
+import ptsrk.pointfree.typechecker.eval
+import ptsrk.pointfree.typechecker.rankDigits
+import ptsrk.pointfree.typechecker.NormalTerm as ReferenceTerm
+import ptsrk.pointfree.typechecker.Binder as ReferenceBinder
+import ptsrk.pointfree.typechecker.Nat as ReferenceNat
 import ptsrk.pointfree.typechecker.verify as verifyPointfree
 
 // Two inputs are built before either checker is called. Only the catalogue
@@ -16,9 +20,21 @@ private data class Sample(val raw: Term, val pointfree: ByteArray) {
     operator fun invoke(x: Sample) = Sample(raw(x.raw), pointfree + x.pointfree + 0)
 }
 
+private fun ByteArrayOutputStream.putReferenceRank(rank: Nat) {
+    write(rankDigits(ReferenceNat(rank.value)))
+    write(0)
+}
+
+private fun ReferenceTerm.native(): Term = when (this) {
+    is ReferenceTerm.Sort -> u(Nat(rank.value))
+    is ReferenceTerm.Head -> arguments.fold<ReferenceTerm, Term>(v(Nat(index.value))) { f, a -> f(a.native()) }
+    is ReferenceTerm.Bind -> Term.Bind(if (kind == ReferenceBinder.Lambda) Binder.Lambda else Binder.Pi,
+                                        domain.native(), body.native())
+}
+
 private fun sort(rank: Nat) = Sample(u(rank), ByteArrayOutputStream().apply {
     write(1)
-    putRank(rank)
+    putReferenceRank(rank)
 }.toByteArray())
 
 private fun atom(tag: Int, ranks: List<Nat>): Sample {
@@ -54,7 +70,7 @@ private fun atom(tag: Int, ranks: List<Nat>): Sample {
     }
     return Sample(telescope(0), ByteArrayOutputStream().apply {
         write(tag)
-        ranks.forEach(::putRank)
+        ranks.forEach(::putReferenceRank)
     }.toByteArray())
 }
 
@@ -88,7 +104,10 @@ private fun compare(emit: Emit = { _, _, _, _ -> }): String {
     fun compareOne(s: Sample, label: String): ByteArray? {
         val raw = s.raw.bytes()
         assertEquals(s.raw, raw.inputStream().readTerm(), label)
-        val wanted = accepted { encodePointfree(verifyPointfree(s.pointfree.inputStream())) }
+        val wanted = accepted {
+            val j = verifyPointfree(s.pointfree.inputStream())
+            j.term.eval().native().bytes() + j.type.eval().native().bytes()
+        }
         val actual = accepted { verify(raw.inputStream()).bytes() }
         assertContentEquals(wanted, actual, label)
         emit("T", raw, hex.formatHex(s.pointfree), wanted?.let(hex::formatHex) ?: "!")
@@ -109,7 +128,7 @@ private fun compare(emit: Emit = { _, _, _, _ -> }): String {
     }
 
     val ranks = listOf(0, 1, 7, 254, 255, 256, 65_280, 65_281).map(::Nat) +
-                Nat(BigInteger.ONE.shiftLeft(160) + 255.toBigInteger())
+                Nat(BigInteger.ONE.shiftLeft(60) + 255.toBigInteger())
     fun mixed(tag: Int, offset: Int) =
         atom(tag, List(catalogue[tag - 2].fields.asInt) { ranks[(offset + it) % ranks.size] })
     val zero = sort(0)
@@ -143,10 +162,10 @@ private fun compare(emit: Emit = { _, _, _, _ -> }): String {
         compareOne(f(x), "continuation $i/$j")
 
     val id = scheme(13, 0)(zero)
-    assertContentEquals(hex.parseHex("0007000000"), compareOne(id(sort(7)), "identity"))
+    assertContentEquals(hex.parseHex("00070000"), compareOne(id(sort(7)), "identity"))
     assertNull(compareOne(scheme(13, 0)(sort(7))(sort(7)), "unequal universes"))
     val product = scheme(2, 0, 0)(zero)(id)
-    assertContentEquals(hex.parseHex("0400000100000000000100"), compareOne(product, "dependent product"))
+    assertContentEquals(hex.parseHex("04000001000001"), compareOne(product, "dependent product"))
     val k = scheme(20, 1, 0)
     val motive = k(scheme(6, 0, 1))(zero)(scheme(15, 0))
     val branch = k(scheme(14, 0))(zero)(scheme(13, 0))

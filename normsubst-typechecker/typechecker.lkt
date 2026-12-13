@@ -109,7 +109,7 @@ back to the declaration.
   input starts at 64. `$take` checks address overflow and grows memory before writing.
   Judgements and context entries use two words. A syntax node has a tag and two fields.
 
-  %source[wat]{typechecker.wat:1-36}
+  %source[wat]{typechecker.wat:1-37}
 
 The immutable list holds the operands of a variable. Predefined `Nat` supplies unbounded
 non-negative integers. The test import supports the examples at the end of the paper.
@@ -143,9 +143,9 @@ The five constructors above mirror the grammar, with one tag distinguishing the 
 %compiled[Wasm]
   Tags 0 and 1 denote a universe and a variable. Tag 2 adds an argument to a head.
   Tags 3 and 4 carry the annotation and body of a lambda or product. `$equal` compares
-  ranks by their digits, variables by index and compound nodes by their two children.
+  ranks by value, variables by index and compound nodes by their two children.
 
-  %source[wat]{typechecker.wat:76-94}
+  %source[wat]{typechecker.wat:44-61}
 
 A `Head` represents $x\,u_1 \cdots u_k$. Its operands are themselves normal.
 There is no constructor that puts a lambda in function position in this grammar.
@@ -166,7 +166,7 @@ at or above it, `image(index, cut)` gives the normal term to put at the head.
     is Bind ↦ Bind(kind, domain ▸walk(cut, image), body ▸walk(cut + 1, image))
     is Head ↦
       val head = if (index < cut) Head(index) else image(index, cut)
-      args ▸fold(head) { f, a ↦ f ▸applyTo(a ▸walk(cut, image)) }
+      args ▸fold(head) fun(f, a) { f ▸applyTo(a ▸walk(cut, image)) }
 
 %compiled[Wasm]
   `$walk` returns the input node for a universe or a variable below the cutoff. At the
@@ -174,7 +174,7 @@ at or above it, `image(index, cut)` gives the normal term to put at the head.
   The right child gains a binder for tags 3 and 4. At tag 2, `$apply` reapplies the
   transformed argument to the transformed function.
 
-  %source[wat]{typechecker.wat:95-111}
+  %source[wat]{typechecker.wat:62-78}
 
 A universe has no variables. A binder scopes its body, so only the body raises the
 cutoff. In $x\,a_1\cdots a_n$, an index below the cutoff keeps its variable. The fold
@@ -184,24 +184,24 @@ new head is a lambda, the first application can already perform a β-reduction.
 ## Weakening and substitution
 
 @def NormalTerm.lift(by : Nat, cut : Nat = 0) : NormalTerm =
-  if (by = zero) this else walk(cut) { i, _ ↦ Head(i + by) }
+  if (by = zero) this else walk(cut) fun(i, _) { Head(i + by) }
 
 %compiled[Wasm]
   A displacement of zero returns the input. Otherwise `$lift` supplies the displacement
   and a null replacement, so `$walk` shifts each index at or above the cutoff.
 
-  %source[wat]{typechecker.wat:112-115}
+  %source[wat]{typechecker.wat:79-82}
 
 When the context gains `by` entries, each free index increases by that distance.
 
 @def NormalTerm.subst(x : NormalTerm, at : Nat = 0) : NormalTerm =
-  walk(at) { i, k ↦ if (i = k) x ▸lift(k) else Head(i - 1) }
+  walk(at) fun(i, k) { if (i = k) x ▸lift(k) else Head(i - 1) }
 
 %compiled[Wasm]
   `$subst` supplies the replacement and a displacement of $-1$. The replacement
   pointer selects the substitution case at the target index.
 
-  %source[wat]{typechecker.wat:116-118}
+  %source[wat]{typechecker.wat:83-85}
 
 `subst(x)` opens the nearest binder. At the target $i=k$, the replacement crosses $k$
 binders, so its free indices increase by $k$. Removing the binder decreases each index
@@ -225,7 +225,7 @@ from 0 to 1, preserving its reference to the outer declaration.
   A lambda calls substitution on its body at index 0. For a neutral, a binary
   application node extends the spine. The caller has already checked the product type.
 
-  %source[wat]{typechecker.wat:119-124}
+  %source[wat]{typechecker.wat:86-91}
 
 A variable-headed function stays normal when an operand is appended. Applying a lambda
 substitutes the operand for index 0 in its body. If that exposes another application of
@@ -248,7 +248,7 @@ as functions.
   A context cell contains its domain and a pointer to the older entries. The loop
   remembers the original distance and rejects a lookup that passes the outermost cell.
 
-  %source[wat]{typechecker.wat:125-137}
+  %source[wat]{typechecker.wat:92-104}
 
 A declaration was checked before its variable was introduced. Looking up index $i$
 therefore moves its type across $i+1$ binders, including the variable’s own binder.
@@ -271,13 +271,13 @@ In $A:𝒰_0,x:A$, the type stored for $x$ was index 0. It becomes index 1 on lo
   `$binder` extends the context once the domain checks. The lambda branch constructs
   a product from the domain and inferred body type. The product branch calls `$rho`.
 
-  %source[wat]{typechecker.wat:158-171}
+  %source[wat]{typechecker.wat:146-159}
 
-  `$cmp` orders bijective base-255 digit strings by length and then lexicographically.
-  `$succ` propagates the carry across trailing digits 255. `$rho` takes the maximum of
-  the successor of the domain rank and the unchanged codomain rank.
+  `$rho` takes the unsigned maximum of the domain rank plus one and the body rank.
+  A source binder can increase a rank once. The unsigned 64-bit calculation therefore
+  has room above the greatest 63-bit input rank for every binder in Wasm32 memory.
 
-  %source[wat]{typechecker.wat:37-75}
+  %source[wat]{typechecker.wat:38-43}
 
 Every annotation must itself have a universe as its type. In the product branch `s`
 and `t` are the universes assigned to domain and body. A lambda can have an arbitrary
@@ -295,7 +295,7 @@ well-typed body. Its inferred type retains that body’s type under the same bin
   Check the product tag, derive the operand, and compare its type with the domain.
   The two result words come from applying the function and opening the codomain.
 
-  %source[wat]{typechecker.wat:172-183}
+  %source[wat]{typechecker.wat:160-171}
 
 Both values in the equality test are already normal. Consequently an argument whose
 type becomes the domain by β-reduction passes the same check as a syntactic match.
@@ -309,15 +309,16 @@ The subject and its dependent result type receive exactly the same normal operan
 
 %compiled[Wasm]
   The input is prefix syntax. `$derive` reads one node and dispatches while carrying the
-  context. The reader borrows universe digits from the input. A variable has a four-byte
-  unsigned index. A missing terminator, truncated index or unknown tag rejects the term.
+  context. Ranks and indices use the same big-endian Nat. At byte positions 1, 2, 4,
+  8, … the high bit requests the next group. Other bytes contribute all eight bits.
+  Values through 127 take one byte. Truncated and nonminimal fields reject.
 
-  %source[wat]{typechecker.wat:138-157}
+  %source[wat]{typechecker.wat:105-145}
 
   The first child of a binder is its annotation. The first child of an application
   is its function. Each successful call has consumed exactly one entire term.
 
-  %source[wat]{typechecker.wat:184-200}
+  %source[wat]{typechecker.wat:172-188}
 
 The default context is empty. Recursive calls on an open body use the well-formed
 context constructed by `deriveBinder`. Each successful branch returns a normal subject
@@ -335,7 +336,7 @@ the redexes reached by this algorithm \autocite{ranks}.
   subject followed by its normal type. `size` gives the length. `check` reads a subject
   and a claimed type and returns whether the typing judgement holds.
 
-  %source[wat]{typechecker.wat:201-245}
+  %source[wat]{typechecker.wat:189-253}
 
 `eval` projects the subject. `checkTy` first checks both inputs and requires the claimed
 type to inhabit a universe. A well-typed pair with a different classifier returns false.
@@ -447,9 +448,10 @@ The PDF contains its literate source, extracted Kotlin, JVM helpers, module, pre
 both comparison drivers and the Rocq examples. The numbered listing reproduces the
 manuscript. The appendix covers every line of `typechecker.wat`.
 The README specifies the binary format and
-gives a complete example to run. Kotlin ranks and Wasm rank digit strings have
-variable length. In practice the host’s heap and call stack bound the computation.
-The Wasm32 module also uses 32-bit addresses and four-byte variable indices.
+gives a complete example to run. Wire ranks range from zero through $2^{63}-1$.
+Checking can use larger inferred ranks. A rank above the wire limit cannot be emitted.
+The host’s heap and call stack bound the computation.
+The Wasm32 module uses 32-bit addresses for its in-memory context.
 
 %printbibliography
 
