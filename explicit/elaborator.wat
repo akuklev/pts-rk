@@ -464,13 +464,14 @@
         (br $again))))
   (func $writeProof (param $p i64) (local $tag i64) (local $end i64)
     (local.set $tag (i64.load (call $address (local.get $p))))
-    (if
-      (if (result i32)
-        (i64.eq (local.get $tag) (i64.const 1))
-        (then (i32.const 1))
-        (else (i64.eq (local.get $tag) (i64.const 0))))
+    (if (i32.or (i64.le_u (local.get $tag) (i64.const 1)) (i64.eq (local.get $tag) (i64.const 6)))
       (then (call $writeRaw (local.get $p)) (return)))
     (local.set $end (call $start (local.get $tag)))
+    (if (i64.eq (local.get $tag) (i64.const 7)) (then
+      (call $emit (call $first (local.get $p)))
+      (call $writeProof (call $second (local.get $p)))
+      (call $finish (local.get $end))
+      (return)))
     (if
       (i64.eq (local.get $tag) (i64.const 4))
       (then

@@ -68,7 +68,7 @@
   (global $limit (mut i64) (i64.const 0))
   (global $statements (mut i64) (i64.const 0))
   (global $context (mut i64) (i64.const 0))
-  (global $erased (mut i64) (i64.const 0))
+  (global $accepted (mut i64) (i64.const 0))
   (func $statementSlot (param $index i64) (result i64)
     (i64.shl (i64.add (global.get $statements) (local.get $index)) (i64.const 3)))
   ;; In streaming mode [base,limit) occupies the first page. Keep a split field across refills.
@@ -94,48 +94,102 @@
     (local.set $p (i32.wrap_i64 (i64.sub (global.get $cursor) (global.get $base))))
     (global.set $cursor (i64.add (global.get $cursor) (local.get $width)))
     (local.get $p))
-  (func $u32 (result i64) (i64.load32_u align=1 (call $take (i64.const 4))))
-  (func $payload (param $tag i64) (result i64)
+  (func $readInt (result i64) (i64.load32_u align=1 (call $take (i64.const 4))))
+  (func $readLeafValue (param $tag i64) (result i64)
     (if (result i64) (i64.eqz (local.get $tag))
       (then (i64.load align=1 (call $take (i64.const 8))))
-      (else (call $u32))))
+      (else (call $readInt))))
   (func $productRank (param $a i64) (param $b i64) (result i64)
     (if (i64.lt_s (local.get $a) (local.get $b)) (then (return (local.get $b))))
     (if (i64.eq (local.get $a) (i64.const 0x7fff_ffff_ffff_ffff)) (then unreachable))
     (i64.add (local.get $a) (i64.const 1)))
-  (func $literal (param $entry i64) (param $depth i64) (result i64) (local $tag i64) (local $end i64)
-    (local $a i64) (local $b i64)
+  (func $readTag (result i64) (local $tag i64)
     (local.set $tag (i64.load8_u (call $take (i64.const 1))))
-    (local.set $end (call $u32))
+    (if (i64.gt_u (local.get $tag) (i64.const 7)) (then unreachable))
+    (local.get $tag))
+  (func $readNodeEnd (result i64) (local $end i64)
+    (local.set $end (call $readInt))
     (if (i64.le_u (local.get $end) (global.get $cursor)) (then unreachable))
-    (local.set $a (i64.const 0))
-    (local.set $b (i64.const 0))
-    (if
-      (i32.wrap_i64 (call $isBinary (local.get $tag)))
-      (then
-        (local.set $a (call $literal (local.get $entry) (local.get $depth)))
-        (local.set $b
-          (call $literal
-            (local.get $entry)
-            (i64.add (local.get $depth) (i64.extend_i32_u (i64.ne (local.get $tag) (i64.const 2)))))))
+    (local.get $end))
+  (func $requireNodeEnd (param $end i64)
+    (if (i64.ne (local.get $end) (global.get $cursor)) (then unreachable)))
+  (func $readTerm (result i64) (local $tag i64) (local $end i64) (local $term i64)
+    (local.set $tag (call $readTag))
+    (local.set $end (call $readNodeEnd))
+    (if (i32.wrap_i64 (call $isBinary (local.get $tag)))
+      (then (local.set $term (call $tree (local.get $tag) (call $readTerm) (call $readTerm))))
       (else
-        (local.set $a (call $payload (local.get $tag)))
-        (if (i64.lt_s (local.get $a) (i64.const 0)) (then unreachable))
-        (if
-          (i64.eqz
-            (i64.or
-              (i64.extend_i32_u (i64.eq (local.get $tag) (i64.const 0)))
-              (i64.or
-                (i64.and
-                  (i64.extend_i32_u (i64.eq (local.get $tag) (i64.const 1)))
-                  (i64.extend_i32_u (i64.lt_s (local.get $a) (local.get $depth))))
-                (i64.and
-                  (i64.extend_i32_u (i64.eq (local.get $tag) (i64.const 6)))
-                  (i64.extend_i32_u (i64.lt_s (local.get $a) (local.get $entry)))))))
-          (then unreachable))))
-    (if (i64.ne (global.get $cursor) (local.get $end)) (then unreachable))
-    (return (call $tree (local.get $tag) (local.get $a) (local.get $b))) unreachable)
-  (func $lifted (param $a i64) (param $b i64) (param $by i64) (param $cut i64) (result i64)
+        (if (i32.and (i64.gt_u (local.get $tag) (i64.const 1)) (i64.ne (local.get $tag) (i64.const 6)))
+          (then unreachable))
+        (local.set $term (call $readLeaf (local.get $tag)))))
+    (call $requireNodeEnd (local.get $end))
+    (local.get $term))
+  (func $readLeaf (param $tag i64) (result i64) (local $value i64)
+    (local.set $value (call $readLeafValue (local.get $tag)))
+    (if (i64.lt_s (local.get $value) (i64.const 0)) (then unreachable))
+    (call $tree (local.get $tag) (local.get $value) (i64.const 0)))
+  ;; Path header: starting term, first step, final term. Step: next, mark, proposed result.
+  (func $readReductionPath (result i64) (local $path i64) (local $link i64) (local $step i64)
+    (local $count i64) (local $term i64)
+    (local.set $count (call $readInt))
+    (local.set $term (call $readTerm))
+    (local.set $path (call $reserve (i64.const 3)))
+    (i64.store (call $address (local.get $path)) (local.get $term))
+    (local.set $link (i64.add (local.get $path) (i64.const 1)))
+    (block $done (loop $next
+      (br_if $done (i64.eqz (local.get $count)))
+      (local.set $step (call $reserve (i64.const 3)))
+      (i64.store (call $address (local.get $link)) (local.get $step))
+      (i64.store offset=8 (call $address (local.get $step)) (call $readInt))
+      (local.set $term (call $readTerm))
+      (i64.store offset=16 (call $address (local.get $step)) (local.get $term))
+      (local.set $link (local.get $step))
+      (local.set $count (i64.sub (local.get $count) (i64.const 1)))
+      (br $next)))
+    (i64.store (call $address (local.get $link)) (i64.const 0))
+    (i64.store offset=16 (call $address (local.get $path)) (local.get $term))
+    (local.get $path))
+  (func $nodeTag (param $p i64) (result i64) (i64.load (call $address (local.get $p))))
+  (func $third (param $p i64) (result i64) (i64.load offset=24 (call $address (local.get $p))))
+  (func $fourth (param $p i64) (result i64) (i64.load offset=32 (call $address (local.get $p))))
+  (func $readProof (result i64) (local $tag i64) (local $end i64) (local $p i64)
+    (local.set $tag (call $readTag))
+    (local.set $end (call $readNodeEnd))
+    (if (i32.or (i64.le_u (local.get $tag) (i64.const 1)) (i64.eq (local.get $tag) (i64.const 6)))
+      (then (local.set $p (call $readLeaf (local.get $tag))))
+      (else
+        (local.set $p (call $reserve (i64.const 5)))
+        (i64.store (call $address (local.get $p)) (local.get $tag))
+        (block $fields
+          (if (i64.eq (local.get $tag) (i64.const 2)) (then
+            (i64.store offset=8 (call $address (local.get $p)) (call $readTerm))
+            (i64.store offset=16 (call $address (local.get $p)) (call $readTerm))
+            (i64.store offset=24 (call $address (local.get $p)) (call $readProof))
+            (i64.store offset=32 (call $address (local.get $p)) (call $readProof))
+            (br $fields)))
+          (if (i64.eq (local.get $tag) (i64.const 3)) (then
+            (i64.store offset=8 (call $address (local.get $p)) (call $readProof))
+            (i64.store offset=16 (call $address (local.get $p)) (call $readTerm))
+            (i64.store offset=24 (call $address (local.get $p)) (call $readProof))
+            (br $fields)))
+          (if (i64.eq (local.get $tag) (i64.const 4)) (then
+            (i64.store offset=8 (call $address (local.get $p)) (call $readProof))
+            (i64.store offset=16 (call $address (local.get $p)) (call $readProof))
+            (br $fields)))
+          (if (i64.eq (local.get $tag) (i64.const 5)) (then
+            (i64.store offset=8 (call $address (local.get $p)) (call $readReductionPath))
+            (i64.store offset=16 (call $address (local.get $p)) (call $readReductionPath))
+            (i64.store offset=24 (call $address (local.get $p)) (call $readProof))
+            (i64.store offset=32 (call $address (local.get $p)) (call $readProof))
+            (br $fields)))
+          (if (i64.eq (local.get $tag) (i64.const 7)) (then
+            (i64.store offset=8 (call $address (local.get $p)) (call $readInt))
+            (i64.store offset=16 (call $address (local.get $p)) (call $readProof))
+            (br $fields)))
+          unreachable)))
+    (call $requireNodeEnd (local.get $end))
+    (local.get $p))
+  (func $matchesAfterWeakening (param $a i64) (param $b i64) (param $by i64) (param $cut i64) (result i64)
     (local $tag i64)
     (if
       (if (result i32)
@@ -151,13 +205,13 @@
         (return
           (if (result i64)
             (i32.wrap_i64
-              (call $lifted
+              (call $matchesAfterWeakening
                 (call $first (local.get $a))
                 (call $first (local.get $b))
                 (local.get $by)
                 (local.get $cut)))
             (then
-              (call $lifted
+              (call $matchesAfterWeakening
                 (call $second (local.get $a))
                 (call $second (local.get $b))
                 (local.get $by)
@@ -176,7 +230,7 @@
               (call $first (local.get $b)))))))
     (return (i64.extend_i32_u (i64.eq (call $first (local.get $a)) (call $first (local.get $b)))))
     unreachable)
-  (func $replaced (param $body i64) (param $arg i64) (param $target i64) (param $cut i64)
+  (func $matchesAfterSubstitution (param $body i64) (param $arg i64) (param $target i64) (param $cut i64)
     (result i64) (local $tag i64)
     (if
       (i64.gt_s (call $volume (local.get $body)) (call $volume (local.get $target)))
@@ -188,7 +242,7 @@
         (then (i64.eq (call $first (local.get $body)) (local.get $cut)))
         (else (i32.const 0)))
       (then
-        (return (call $lifted (local.get $arg) (local.get $target) (local.get $cut) (i64.const 0)))))
+        (return (call $matchesAfterWeakening (local.get $arg) (local.get $target) (local.get $cut) (i64.const 0)))))
     (if
       (i64.ne (local.get $tag) (i64.load (call $address (local.get $target))))
       (then (return (i64.const 0))))
@@ -198,13 +252,13 @@
         (return
           (if (result i64)
             (i32.wrap_i64
-              (call $replaced
+              (call $matchesAfterSubstitution
                 (call $first (local.get $body))
                 (local.get $arg)
                 (call $first (local.get $target))
                 (local.get $cut)))
             (then
-              (call $replaced
+              (call $matchesAfterSubstitution
                 (call $second (local.get $body))
                 (local.get $arg)
                 (call $second (local.get $target))
@@ -224,7 +278,7 @@
     (return
       (i64.extend_i32_u (i64.eq (call $first (local.get $body)) (call $first (local.get $target)))))
     unreachable)
-  (func $contraction (param $a i64) (param $b i64) (param $mark i64) (result i64) (local $split i64)
+  (func $isContractionAt (param $a i64) (param $b i64) (param $mark i64) (result i64) (local $split i64)
     (if
       (i64.eq (local.get $mark) (i64.const 0))
       (then
@@ -235,7 +289,7 @@
             (else (i64.ne (i64.load (call $address (call $first (local.get $a)))) (i64.const 3))))
           (then (return (i64.const 0))))
         (return
-          (call $replaced
+          (call $matchesAfterSubstitution
             (call $second (call $first (local.get $a)))
             (call $second (local.get $a))
             (local.get $b)
@@ -264,12 +318,12 @@
         (return
           (if (result i64)
             (i32.wrap_i64
-              (call $contraction
+              (call $isContractionAt
                 (call $first (local.get $a))
                 (call $first (local.get $b))
                 (i64.sub (local.get $mark) (i64.const 1))))
             (then
-              (call $lifted
+              (call $matchesAfterWeakening
                 (call $second (local.get $a))
                 (call $second (local.get $b))
                 (i64.const 0)
@@ -278,55 +332,57 @@
     (return
       (if (result i64)
         (i32.wrap_i64
-          (call $lifted
+          (call $matchesAfterWeakening
             (call $first (local.get $a))
             (call $first (local.get $b))
             (i64.const 0)
             (i64.const 0)))
         (then
-          (call $contraction
+          (call $isContractionAt
             (call $second (local.get $a))
             (call $second (local.get $b))
             (i64.sub (local.get $mark) (local.get $split))))
         (else (i64.const 0))))
     unreachable)
-  (global $arrival (mut i64) (i64.const 0))
-  (func $path (param $entry i64) (param $depth i64) (result i64) (local $steps i64)
-    (local $start i64) (local $current i64) (local $i i64) (local $mark i64) (local $next i64)
-    (local.set $steps (call $u32))
-    (local.set $start (call $literal (local.get $entry) (local.get $depth)))
-    (local.set $current (local.get $start))
-    (local.set $i (i64.const 0))
-    (block $done
-      (loop $again
-        (br_if $done (i64.ge_s (local.get $i) (local.get $steps)))
-        (local.set $mark (call $u32))
-        (local.set $next (call $literal (local.get $entry) (local.get $depth)))
-        (if
-          (i64.eqz (call $contraction (local.get $current) (local.get $next) (local.get $mark)))
-          (then unreachable))
-        (local.set $current (local.get $next))
-        (local.set $i (i64.add (local.get $i) (i64.const 1)))
-        (br $again)))
-    (global.set $arrival (local.get $current))
-    (return (local.get $start)) unreachable)
-  (func $demand (param $a i64) (param $expected i64) (param $by i64) (result i64)
+  (func $requireScoped (param $term i64) (param $depth i64) (local $tag i64)
+    (local.set $tag (call $nodeTag (local.get $term)))
+    (if (i64.eq (local.get $tag) (i64.const 1)) (then
+      (if (i64.ge_u (call $first (local.get $term)) (local.get $depth)) (then unreachable))))
+    (if (i64.eq (local.get $tag) (i64.const 6)) (then
+      (if (i64.ge_u (call $first (local.get $term)) (global.get $accepted)) (then unreachable))))
+    (if (i32.wrap_i64 (call $isBinary (local.get $tag))) (then
+      (call $requireScoped (call $first (local.get $term)) (local.get $depth))
+      (call $requireScoped (call $second (local.get $term))
+        (i64.add (local.get $depth) (i64.extend_i32_u (i64.ne (local.get $tag) (i64.const 2))))))))
+  (func $verifyReductionPath (param $path i64) (param $depth i64) (local $current i64) (local $step i64)
+    (local.set $current (i64.load (call $address (local.get $path))))
+    (call $requireScoped (local.get $current) (local.get $depth))
+    (local.set $step (call $first (local.get $path)))
+    (block $done (loop $next
+      (br_if $done (i64.eqz (local.get $step)))
+      (call $requireScoped (call $second (local.get $step)) (local.get $depth))
+      (if (i64.eqz (call $isContractionAt (local.get $current) (call $second (local.get $step))
+        (call $first (local.get $step)))) (then unreachable))
+      (local.set $current (call $second (local.get $step)))
+      (local.set $step (i64.load (call $address (local.get $step))))
+      (br $next))))
+  (func $checkExpectedType (param $a i64) (param $expected i64) (param $by i64) (result i64)
     (if
       (i64.eq (local.get $expected) (i64.const 0))
       (then
         (if (i64.ne (i64.load (call $address (local.get $a))) (i64.const 0)) (then unreachable))
         (return (call $first (local.get $a)))))
     (if
-      (i64.eqz (call $lifted (local.get $a) (local.get $expected) (local.get $by) (i64.const 0)))
+      (i64.eqz (call $matchesAfterWeakening (local.get $a) (local.get $expected) (local.get $by) (i64.const 0)))
       (then unreachable))
     (return (i64.const 0)) unreachable)
-  (func $application (param $body i64) (param $arg i64) (param $expected i64) (result i64)
+  (func $checkApplicationResult (param $body i64) (param $arg i64) (param $expected i64) (result i64)
     (if
       (i64.ne (local.get $expected) (i64.const 0))
       (then
         (if
           (i64.eqz
-            (call $replaced (local.get $body) (local.get $arg) (local.get $expected) (i64.const 0)))
+            (call $matchesAfterSubstitution (local.get $body) (local.get $arg) (local.get $expected) (i64.const 0)))
           (then unreachable))
         (return (i64.const 0))))
     (if
@@ -344,180 +400,79 @@
           (else (i32.const 0))))
       (then unreachable))
     (return (call $first (local.get $arg))) unreachable)
-  (func $derive (param $entry i64) (param $depth i64) (param $expected i64) (result i64)
-    (local $tag i64) (local $end i64) (local $rank i64) (local $value i64) (local $domainRank i64)
-    (local $domain i64) (local $bodyRank i64) (local $bodyType i64) (local $product i64)
-    (local $function i64) (local $body i64) (local $theorem i64) (local $source i64)
-    (local $middle i64) (local $target i64)
-    (local.set $tag (i64.load8_u (call $take (i64.const 1))))
-    (local.set $end (call $u32))
-    (if (i64.le_u (local.get $end) (global.get $cursor)) (then unreachable))
-    (local.set $rank (i64.const 0))
-    (if
-      (if (result i32)
-        (i64.eq (local.get $tag) (i64.const 0))
-        (then (i32.const 1))
-        (else
-          (if (result i32)
-            (i64.eq (local.get $tag) (i64.const 1))
-            (then (i32.const 1))
-            (else (i64.eq (local.get $tag) (i64.const 6))))))
-      (then
-        (local.set $value (call $payload (local.get $tag)))
-        (if (i64.lt_s (local.get $value) (i64.const 0)) (then unreachable))
-        (global.set $erased (call $tree (local.get $tag) (local.get $value) (i64.const 0)))
-        (if
-          (i64.eq (local.get $tag) (i64.const 0))
-          (then
-            (local.set $rank
-              (call $demand
-                (call $tree (i64.const 0) (i64.const 0) (i64.const 0))
-                (local.get $expected)
-                (i64.const 0))))
-          (else
-            (if
-              (i64.eq (local.get $tag) (i64.const 1))
-              (then
-                (if (i64.ge_s (local.get $value) (local.get $depth)) (then unreachable))
-                (local.set $rank
-                  (call $demand
-                    (i64.load
-                      (call $address
-                        (i64.sub
-                          (i64.sub
-                            (i64.add (global.get $context) (local.get $depth))
-                            (local.get $value))
-                          (i64.const 1))))
-                    (local.get $expected)
-                    (i64.add (local.get $value) (i64.const 1)))))
-              (else
-                (if (i64.ge_s (local.get $value) (local.get $entry)) (then unreachable))
-                (local.set $rank
-                  (call $demand
-                    (i64.load (i32.wrap_i64 (call $statementSlot (local.get $value))))
-                    (local.get $expected)
-                    (i64.const 0))))))))
+  (func $enterBinder (param $depth i64) (param $domain i64)
+    (if (i64.eq (local.get $depth) (global.get $ctxCap)) (then
+      (global.set $ctxCap (call $capacity (local.get $depth)))
+      (global.set $context (call $grow (global.get $context) (local.get $depth) (global.get $ctxCap)))))
+    (i64.store (call $address (i64.add (global.get $context) (local.get $depth))) (local.get $domain)))
+  (func $lookupStatement (param $index i64) (result i64)
+    (if (i64.ge_u (local.get $index) (global.get $accepted)) (then unreachable))
+    (i64.load (i32.wrap_i64 (call $statementSlot (local.get $index)))))
+  (func $verifiedErasure (param $p i64) (param $depth i64) (param $expected i64) (result i64)
+    (call $verifyProof (local.get $p) (local.get $depth) (local.get $expected))
+    drop)
+  (func $verifyApplication (param $fn i64) (param $product i64) (param $arg i64) (param $depth i64)
+    (param $expected i64) (result i64 i64) (local $operand i64)
+    (local.set $operand (call $verifiedErasure (local.get $arg) (local.get $depth) (call $first (local.get $product))))
+    (call $tree (i64.const 2) (local.get $fn) (local.get $operand))
+    (call $checkApplicationResult (call $second (local.get $product)) (local.get $operand) (local.get $expected)))
+  ;; The two results are the erased term and the universe rank requested by the caller.
+  (func $verifyProof (param $p i64) (param $depth i64) (param $expected i64) (result i64 i64)
+    (local $tag i64) (local $index i64) (local $type i64) (local $fn i64)
+    (local $domain i64) (local $body i64) (local $domainRank i64) (local $bodyRank i64)
+    (local $source i64) (local $target i64)
+    (local.set $tag (call $nodeTag (local.get $p)))
+    (if (i64.eqz (local.get $tag)) (then
+      (return (local.get $p) (call $checkExpectedType (call $tree (i64.const 0) (i64.const 0) (i64.const 0))
+        (local.get $expected) (i64.const 0)))))
+    (if (i64.eq (local.get $tag) (i64.const 1)) (then
+      (local.set $index (call $first (local.get $p)))
+      (if (i64.ge_u (local.get $index) (local.get $depth)) (then unreachable))
+      (local.set $type (i64.load (call $address (i64.add (global.get $context)
+        (i64.sub (i64.sub (local.get $depth) (i64.const 1)) (local.get $index))))))
+      (return (local.get $p) (call $checkExpectedType (local.get $type) (local.get $expected)
+        (i64.add (local.get $index) (i64.const 1))))))
+    (if (i64.eq (local.get $tag) (i64.const 6)) (then
+      (return (local.get $p) (call $checkExpectedType (call $lookupStatement (call $first (local.get $p)))
+        (local.get $expected) (i64.const 0)))))
+    (if (i32.or (i64.eq (local.get $tag) (i64.const 3)) (i64.eq (local.get $tag) (i64.const 4))) (then
+      (call $verifyProof (call $first (local.get $p)) (local.get $depth) (i64.const 0))
+      (local.set $domainRank) (local.set $domain)
+      (call $enterBinder (local.get $depth) (local.get $domain))
+      (if (i64.eq (local.get $tag) (i64.const 4)) (then
+        (call $verifyProof (call $second (local.get $p)) (i64.add (local.get $depth) (i64.const 1)) (i64.const 0))
+        (local.set $bodyRank) (local.set $body)
+        (local.set $type (call $tree (i64.const 0) (call $productRank (local.get $domainRank) (local.get $bodyRank)) (i64.const 0))))
       (else
-        (if
-          (if (result i32)
-            (i64.eq (local.get $tag) (i64.const 3))
-            (then (i32.const 1))
-            (else (i64.eq (local.get $tag) (i64.const 4))))
-          (then
-            (local.set $domainRank (call $derive (local.get $entry) (local.get $depth) (i64.const 0)))
-            (local.set $domain (global.get $erased))
-            (if (i64.eq (local.get $depth) (global.get $ctxCap))
-              (then
-                (global.set $ctxCap (call $capacity (local.get $depth)))
-                (global.set $context (call $grow (global.get $context) (local.get $depth) (global.get $ctxCap)))))
-            (i64.store
-              (call $address (i64.add (global.get $context) (local.get $depth)))
-              (local.get $domain))
-            (if
-              (i64.eq (local.get $tag) (i64.const 4))
-              (then
-                (local.set $bodyRank
-                  (call $derive
-                    (local.get $entry)
-                    (i64.add (local.get $depth) (i64.const 1))
-                    (i64.const 0)))
-                (local.set $rank
-                  (call $demand
-                    (call $tree
-                      (i64.const 0)
-                      (call $productRank (local.get $domainRank) (local.get $bodyRank))
-                      (i64.const 0))
-                    (local.get $expected)
-                    (i64.const 0))))
-              (else
-                (local.set $bodyType
-                  (call $literal (local.get $entry) (i64.add (local.get $depth) (i64.const 1))))
-                (drop
-                  (call $derive
-                    (local.get $entry)
-                    (i64.add (local.get $depth) (i64.const 1))
-                    (local.get $bodyType)))
-                (local.set $rank
-                  (call $demand
-                    (call $tree (i64.const 4) (local.get $domain) (local.get $bodyType))
-                    (local.get $expected)
-                    (i64.const 0)))))
-            (global.set $erased
-              (call $tree (local.get $tag) (local.get $domain) (global.get $erased))))
-          (else
-            (if
-              (if (result i32)
-                (i64.eq (local.get $tag) (i64.const 2))
-                (then (i32.const 1))
-                (else (i64.eq (local.get $tag) (i64.const 7))))
-              (then
-                (local.set $product (i64.const 0))
-                (local.set $function (i64.const 0))
-                (if
-                  (i64.eq (local.get $tag) (i64.const 2))
-                  (then
-                    (local.set $domain (call $literal (local.get $entry) (local.get $depth)))
-                    (local.set $body
-                      (call $literal (local.get $entry) (i64.add (local.get $depth) (i64.const 1))))
-                    (local.set $product
-                      (call $tree (i64.const 4) (local.get $domain) (local.get $body)))
-                    (drop (call $derive (local.get $entry) (local.get $depth) (local.get $product)))
-                    (local.set $function (global.get $erased)))
-                  (else
-                    (local.set $theorem (call $u32))
-                    (if
-                      (i32.eqz
-                        (if (result i32)
-                          (i64.ge_s (local.get $theorem) (i64.const 0))
-                          (then (i64.lt_s (local.get $theorem) (local.get $entry)))
-                          (else (i32.const 0))))
-                      (then unreachable))
-                    (local.set $product
-                      (i64.load (i32.wrap_i64 (call $statementSlot (local.get $theorem)))))
-                    (if
-                      (i64.ne (i64.load (call $address (local.get $product))) (i64.const 4))
-                      (then unreachable))
-                    (local.set $function
-                      (call $tree (i64.const 6) (local.get $theorem) (i64.const 0)))))
-                (drop
-                  (call $derive
-                    (local.get $entry)
-                    (local.get $depth)
-                    (call $first (local.get $product))))
-                (local.set $rank
-                  (call $application
-                    (call $second (local.get $product))
-                    (global.get $erased)
-                    (local.get $expected)))
-                (global.set $erased
-                  (call $tree (i64.const 2) (local.get $function) (global.get $erased))))
-              (else
-                (if (i64.ne (local.get $tag) (i64.const 5)) (then unreachable))
-                (local.set $source (call $path (local.get $entry) (local.get $depth)))
-                (local.set $middle (global.get $arrival))
-                (local.set $target (call $path (local.get $entry) (local.get $depth)))
-                (if
-                  (i64.eqz
-                    (call $lifted
-                      (local.get $middle)
-                      (global.get $arrival)
-                      (i64.const 0)
-                      (i64.const 0)))
-                  (then unreachable))
-                (drop (call $derive (local.get $entry) (local.get $depth) (i64.const 0)))
-                (if
-                  (i64.eqz
-                    (call $lifted
-                      (global.get $erased)
-                      (local.get $target)
-                      (i64.const 0)
-                      (i64.const 0)))
-                  (then unreachable))
-                (drop (call $derive (local.get $entry) (local.get $depth) (local.get $source)))
-                (local.set $rank
-                  (call $demand (local.get $target) (local.get $expected) (i64.const 0)))))))))
-    (if (i64.ne (global.get $cursor) (local.get $end)) (then unreachable))
-    (return (local.get $rank)) unreachable)
+        (local.set $type (call $tree (i64.const 4) (local.get $domain) (call $second (local.get $p))))
+        (call $requireScoped (call $second (local.get $p)) (i64.add (local.get $depth) (i64.const 1)))
+        (local.set $body (call $verifiedErasure (call $third (local.get $p))
+          (i64.add (local.get $depth) (i64.const 1)) (call $second (local.get $p))))))
+      (return (call $tree (local.get $tag) (local.get $domain) (local.get $body))
+        (call $checkExpectedType (local.get $type) (local.get $expected) (i64.const 0)))))
+    (if (i64.eq (local.get $tag) (i64.const 2)) (then
+      (local.set $type (call $tree (i64.const 4) (call $first (local.get $p)) (call $second (local.get $p))))
+      (call $requireScoped (local.get $type) (local.get $depth))
+      (local.set $fn (call $verifiedErasure (call $third (local.get $p)) (local.get $depth) (local.get $type)))
+      (return (call $verifyApplication (local.get $fn) (local.get $type) (call $fourth (local.get $p))
+        (local.get $depth) (local.get $expected)))))
+    (if (i64.eq (local.get $tag) (i64.const 7)) (then
+      (local.set $index (call $first (local.get $p)))
+      (local.set $type (call $lookupStatement (local.get $index)))
+      (if (i64.ne (call $nodeTag (local.get $type)) (i64.const 4)) (then unreachable))
+      (return (call $verifyApplication (call $tree (i64.const 6) (local.get $index) (i64.const 0))
+        (local.get $type) (call $second (local.get $p)) (local.get $depth) (local.get $expected)))))
+    (local.set $source (call $first (local.get $p)))
+    (local.set $target (call $second (local.get $p)))
+    (call $verifyReductionPath (local.get $source) (local.get $depth))
+    (call $verifyReductionPath (local.get $target) (local.get $depth))
+    (if (i64.eqz (call $matchesAfterWeakening (call $second (local.get $source)) (call $second (local.get $target))
+      (i64.const 0) (i64.const 0))) (then unreachable))
+    (local.set $type (call $verifiedErasure (call $third (local.get $p)) (local.get $depth) (i64.const 0)))
+    (if (i64.eqz (call $matchesAfterWeakening (local.get $type) (i64.load (call $address (local.get $target)))
+      (i64.const 0) (i64.const 0))) (then unreachable))
+    (call $verifiedErasure (call $fourth (local.get $p)) (local.get $depth) (i64.load (call $address (local.get $source))))
+    (call $checkExpectedType (i64.load (call $address (local.get $target))) (local.get $expected) (i64.const 0)))
   (global $ctxCap (mut i64) (i64.const 0))
   (global $stmtCap (mut i64) (i64.const 0))
   (func $capacity (param $used i64) (result i64)
@@ -527,8 +482,18 @@
     (local.set $new (call $reserve (local.get $cap)))
     (memory.copy (call $address (local.get $new)) (call $address (local.get $old)) (call $address (local.get $used)))
     (local.get $new))
-  (func $check (param $bytes i64) (param $streaming i32) (result i32)
-    (local $entries i64) (local $entry i64) (local $statement i64)
+  (func $reserveStatementSlot (param $index i64)
+    (if (i64.eq (local.get $index) (global.get $stmtCap)) (then
+      (global.set $stmtCap (call $capacity (local.get $index)))
+      (global.set $statements (call $grow (global.get $statements) (local.get $index) (global.get $stmtCap))))))
+  (func $verifyAndRegisterEntry (param $statement i64) (param $proof i64) (local $index i64)
+    (call $requireScoped (local.get $statement) (i64.const 0))
+    (drop (call $verifiedErasure (local.get $proof) (i64.const 0) (local.get $statement)))
+    (local.set $index (global.get $accepted))
+    (i64.store (i32.wrap_i64 (call $statementSlot (local.get $index))) (local.get $statement))
+    (global.set $accepted (i64.add (local.get $index) (i64.const 1))))
+  (func $readCertificate (param $bytes i64) (param $streaming i32) (result i32)
+    (local $entries i64) (local $entry i64) (local $statement i64) (local $scratch i64)
     (global.set $resource (i32.const 0))
     (if (i64.gt_u (local.get $bytes) (i64.shl (call $arenaWords) (i64.const 3))) (then unreachable))
     (global.set $stream (local.get $streaming))
@@ -537,23 +502,25 @@
     (global.set $limit (local.get $bytes))
     (global.set $free (if (result i64) (local.get $streaming)
       (then (i64.const 8192)) (else (i64.shr_u (i64.add (local.get $bytes) (i64.const 7)) (i64.const 3)))))
+    (global.set $accepted (i64.const 0))
     (global.set $ctxCap (i64.const 0))
     (global.set $stmtCap (i64.const 0))
-    (if (i64.ne (call $u32) (i64.const 0x33525058)) (then unreachable))
-    (local.set $entries (call $u32))
+    (if (i64.ne (call $readInt) (i64.const 0x33525058)) (then unreachable))
+    (local.set $entries (call $readInt))
     (block $done
       (loop $again
         (br_if $done (i64.ge_s (local.get $entry) (local.get $entries)))
-        (local.set $statement (call $literal (local.get $entry) (i64.const 0)))
-        (drop (call $derive (local.get $entry) (i64.const 0) (local.get $statement)))
-        (if (i64.eq (local.get $entry) (global.get $stmtCap))
-          (then
-            (global.set $stmtCap (call $capacity (local.get $entry)))
-            (global.set $statements (call $grow (global.get $statements) (local.get $entry) (global.get $stmtCap)))))
-        (i64.store (i32.wrap_i64 (call $statementSlot (local.get $entry))) (local.get $statement))
+        (call $reserveStatementSlot (local.get $entry))
+        (local.set $statement (call $readTerm))
+        (local.set $scratch (global.get $free))
+        (call $verifyAndRegisterEntry (local.get $statement) (call $readProof))
+        ;; Only the statement and its table slot survive this entry.
+        (global.set $free (local.get $scratch))
+        (global.set $ctxCap (i64.const 0))
+        (global.set $context (i64.const 0))
         (local.set $entry (i64.add (local.get $entry) (i64.const 1)))
         (br $again)))
     (if (call $available (i64.const 1)) (then unreachable))
     (i32.const 1))
-  (func (export "check") (param $n i32) (result i32) (call $check (i64.extend_i32_u (local.get $n)) (i32.const 0)))
-  (func (export "checkStdin") (result i32) (call $check (i64.const 0) (i32.const 1))))
+  (func (export "check") (param $n i32) (result i32) (call $readCertificate (i64.extend_i32_u (local.get $n)) (i32.const 0)))
+  (func (export "checkStdin") (result i32) (call $readCertificate (i64.const 0) (i32.const 1))))

@@ -13,7 +13,7 @@ class Applications {
             };
             System.setIn(stream);
             var checker = new Typechecker();
-            if (stream.read() != -1 || checker.getStatements().size() != 1 || !checker.getContext().isEmpty())
+            if (stream.read() != -1 || checker.getVerifier().getStatementCount() != 1 || checker.getVerifier().getDepth() != 0)
                 throw new AssertionError("Incomplete judgment");
             byte[] corrupt = certificate.clone();
             corrupt[0] = 0;

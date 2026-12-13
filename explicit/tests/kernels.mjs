@@ -174,6 +174,9 @@ for (const bad of [pair(X,U),pair(U,u(1)),pair(ap(U,U),U),pair(ap(id,ap(U,U)),U)
 const idEntry=[idType,asLam(U,U,X)];
 await both('check',file([]),true);
 await both('check',file([idEntry,[U,use(0,U)],[idType,global(0)],[U,global(1)]]),true);
+// Keep product statements alive across arena scratch reuse and two table doublings.
+const savedProducts = Array.from({length: 40}, () => idEntry);
+await both('check',file([...savedProducts, [U,use(0,U)], [U,use(37,U)]]),true);
 // A global may occur in the next entry's literal classifier and lambda domain.
 const idAtGlobal = i => [pi(global(i),global(i)),asLam(global(i),global(i),X)];
 await both('check',file([[U,U],idAtGlobal(0)]),true);

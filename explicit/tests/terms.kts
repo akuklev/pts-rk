@@ -1,7 +1,7 @@
 import ptsrk.explicit.cli.Nat
-import ptsrk.explicit.typechecker.Term
+import ptsrk.explicit.typechecker.*
 import ptsrk.explicit.typechecker.Term.*
-import ptsrk.explicit.typechecker.lifted
+import ptsrk.explicit.typechecker.matchesAfterWeakening
 import ptsrk.explicit.elaborator.substitute
 
 // A small shared tree can have an unfolded volume greater than a machine word.
@@ -17,4 +17,37 @@ check(runCatching { tree.volume.toLong() }.exceptionOrNull() is IllegalArgumentE
 val body = Lam(Var(Nat.ZERO), App(Var(Nat(1)), Var(Nat.ZERO)))
 val result = body.substitute(Var(Nat(2)))
 check(result == Lam(Var(Nat(2)), App(Var(Nat(3)), Var(Nat.ZERO))))
-check(!lifted(Global(Nat.ZERO), Var(Nat.ZERO), Nat.ZERO, Nat.ZERO))
+check(!matchesAfterWeakening(Global(Nat.ZERO), Var(Nat.ZERO), Nat.ZERO, Nat.ZERO))
+
+// Verify already-decoded proofs without consulting any input stream.
+val verifier = Verifier()
+val stdin = System.`in`
+try {
+    System.setIn(object : java.io.InputStream() {
+        override fun read(): Int = error("Verifier tried to read stdin")
+    })
+    verifier.verifyAndRegisterEntry(universe, Proof.Sort(Nat.ZERO))
+    verifier.verifyAndRegisterEntry(universe, Proof.Global(Nat.ZERO))
+    val badBody = Proof.Lam(Proof.Sort(Nat.ZERO), universe, Proof.Var(Nat(1)))
+    check(runCatching { verifier.verifyAndRegisterEntry(Pi(universe, universe), badBody) }
+        .exceptionOrNull() is IllegalArgumentException)
+    check(runCatching {
+        verifier.withBinder(universe) { verifier.verifyAndRegisterEntry(universe, Proof.Var(Nat.ZERO)) }
+    }.exceptionOrNull() is IllegalArgumentException)
+    check(verifier.depth == 0 && verifier.statementCount == 2)
+} finally {
+    System.setIn(stdin)
+}
+
+
+// A well-framed XPR3 entry may still fail typing: decode U₀ : U₁, then verify it.
+val wire = java.util.HexFormat.of().parseHex(
+    "58505233010000000015000000010000000000000000220000000000000000000000")
+var decoded = 0
+Scanner(wire.inputStream()).readCertificate { statement, proof ->
+    decoded++
+    check(statement == Sort(Nat(1)) && proof == Proof.Sort(Nat.ZERO))
+    check(runCatching { verifier.verifyAndRegisterEntry(statement, proof) }
+        .exceptionOrNull() is IllegalArgumentException)
+}
+check(decoded == 1 && verifier.statementCount == 2)
