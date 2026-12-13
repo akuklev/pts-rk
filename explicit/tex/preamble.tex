@@ -24,13 +24,16 @@
 \usepackage[authoryear,round]{natbib}
 \renewcommand{\bibfont}{\small\raggedright}
 \PassOptionsToPackage{hyperfootnotes=false}{hyperref}
-\usepackage{amsmath,amssymb,mathtools,xcolor,hyperref,needspace,fontspec}
+\usepackage{amsmath,amssymb,mathtools,graphicx,xcolor,hyperref,needspace,fontspec}
 % Link palette from the MLTT-S manuscript template.
 \definecolor{linkblue}{HTML}{1F4E79}
 \definecolor{citeburgundy}{HTML}{6E2C3A}
 \definecolor{urlblue}{HTML}{2A6F97}
 \hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=citeburgundy,urlcolor=urlblue}
 
+\DeclareRobustCommand{\RocqLink}[1]{%
+  \href{rocq.html\##1}{\raisebox{-1pt}{\includegraphics[height=0.8em]{tex/rocq-badge.pdf}}}%
+}
 \usepackage{amsthm}
 % Use amsart's theorem typography while retaining the amsproc page layout.
 % Unlike generic amsthm, AMS classes use half-baseline theorem spacing,

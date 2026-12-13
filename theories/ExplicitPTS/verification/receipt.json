@@ -1,0 +1,43 @@
+{
+  "artifacts_sha256": {
+    "Explicit-PTS-rk.pdf": "97e6e9ab063e2e15a814596b53bf768443ce5f6276bcc2476ba639b6cb1d763a",
+    "Explicit-PTS-rk.tex": "c4023a3db0d7fb2ac4caf52538c06eb80c94554aabad4e132f32a7676e1e65ee",
+    "bin/checker.wasm": "1080b248e980ab8dc0e29ed38ebe1a6b3b199a7329d6fe4fa3506360ad8856be",
+    "bin/elaborator.wasm": "9fbbab67368c523cb4787c24203e619f6dcd93950950988cee2daa13bb105172",
+    "examples/consistency.xpr": "bf60a4dd29c8b6ab6372f8137d24eb21146c8724efe73276715dcb28e963ca0b",
+    "rocq.html": "1aeb879a33d82c3a14fd7a3bbb9b6631b11dc322ac15bbb8ebfb413e0c2bc474"
+  },
+  "assumptions_match_pristine": true,
+  "command": "make -C explicit rocq",
+  "cross_backend_checks": 157,
+  "jobs": 6,
+  "kernel_end_utc": "2026-12-13T06:56:53Z",
+  "kernel_start_utc": "2026-12-13T06:55:53Z",
+  "named_closed_assumption_reports": 152,
+  "pdf_badges": 60,
+  "pristine_commit": "92e3e26ea5e4382ed596ae8bf8ca9538fe0f7f16",
+  "pristine_libraries": 150,
+  "proof_modules": 529,
+  "raw_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "recursive_libraries": 741,
+  "scope": "Recursive Rocq check of the shipped record-model proofs, plus separate tests of the Kotlin and Wasm XPR5 implementations.",
+  "source_manifest_sha256": "66513a2b376b40910e07d788d039c3edc667ffb5e68cae3b7a19052180d8a691",
+  "stage_exit_codes": {
+    "archive": 0,
+    "assumptions": 0,
+    "build": 0,
+    "coverage": 0,
+    "kernel": 0,
+    "unpack": 0,
+    "upstream-build": 0,
+    "upstream-kernel": 0,
+    "versions": 0
+  },
+  "toolchain": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

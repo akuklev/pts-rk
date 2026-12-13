@@ -1,6 +1,6 @@
 # Development handoff
 
-The 12 December 2026 draft of **Explicit PTS-rk** is a research manuscript with partial executable tests. The main open implementation task is an end-to-end verifier. No proof assistant development, executable certificate checker or interaction-net runtime is included.
+The [Rocq coverage map](../theories/ExplicitPTS/README.md) records the verified statements for all 11 manuscript labels, including the parallel and interaction-net bounds. The sequential Kotlin/Wasm implementation and its XPR5 tests are documented below.
 
 ## What the checker is meant to decide
 
@@ -25,7 +25,7 @@ Here \(n\) counts certificate words including proofs and statements, \(m\) is th
 
 The included test run uses fixed seeds. Its baseline is 298 serial input cases, square layouts through 4,096 lanes, 50,000 inline substitution checks, 60,620 negative and 22,484 positive closed-target comparisons, and 108 batched read cases. The native source parser counts 5 theorems, 26 displays, 23 cross-references and 13 citation occurrences. Counts can change as the paper develops.
 
-The tests use Python lists and trees to compare individual algorithms against simple reference operations. The routing checks model values at the leaves. They do not execute the active-pair rules. The paper contains mathematical arguments for the complexity bounds. They have not been mechanically verified.
+The tests use Python lists and trees to compare individual algorithms against simple reference operations. The routing checks model values at the leaves. They do not execute the active-pair rules. The coverage map lists the mechanically verified complexity arguments, including the demand budget, substitution comparisons, compact expansion charges and serial lower bound.
 
 ## Sequential implementation
 
@@ -41,7 +41,7 @@ With the previous XPR1 format on an Apple M1 Pro with JBR 25 and a 256 MiB heap,
 
 Both directions of the JVM/Wasm pipeline reproduce the 12,443-byte consistency certificate. The tests cover adjacent 64-bit ranks through 2⁶³−1, exact erasure and malformed full-width fields. Run `make kernel-test` to check the routine fixtures, arena growth, both binary pipelines and rejection without output.
 
-The next independent implementation question is the parallel checker. Sections 5 and 6 give the mathematical construction and the existing Python examples model its routing. An executable active-pair implementation could measure interaction counts and link occupancy.
+The [Rocq parallel checker](../theories/ExplicitPTS/PRAMTheorem.v) and [finite interaction-net checker](../theories/ExplicitPTS/PRAMPortInteraction.v) implement Sections 5 and 6. The existing Python examples exercise routing. A native simulator could measure interaction counts and link occupancy.
 
 ### Mutable state in the Kotlin implementations
 

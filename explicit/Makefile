@@ -26,3 +26,7 @@ kernel-pdfs:
 
 benchmark:
 	node tools/bench.mjs
+
+.PHONY: rocq
+rocq:
+	bash tools/check-rocq.sh

@@ -2,7 +2,7 @@
 
 This subproject contains the 12 December 2026 research note on PTS-rk certificates with explicit β-conversion steps, its typesetting tools and executable checks for the algorithms in the paper.
 
-**[Read the paper](Explicit-PTS-rk.pdf)** · **[Edit the manuscript](Explicit-PTS-rk.tex)** · **[Development handoff](HANDOFF.md)**
+**[Read the paper](Explicit-PTS-rk.pdf)** · **[Edit the manuscript](Explicit-PTS-rk.tex)** · **[Rocq coverage and verification](../theories/ExplicitPTS/README.md)** · **[Development handoff](HANDOFF.md)**
 
 ## Build and verify
 
@@ -16,6 +16,7 @@ This runs the example checks, parses the manuscript, rebuilds the PDF and checks
 
 | Task | Command | Dependencies |
 |---|---|---|
+| Compile and kernel-check the Rocq proofs | `make rocq` | Git and the [pinned Rocq toolchain](../theories/ExplicitPTS/README.md#reproduce-the-checks) |
 | Run algorithm checks only | `make test` or `python3 check_examples.py` | Python 3, standard library only |
 | Parse the source and build the PDF | `make pdf` | Python 3, Bash, Make and TeX Live |
 | Inspect the final typesetting log | Open `_build/Explicit-PTS-rk.log` | A completed build |
@@ -36,7 +37,7 @@ python3 build.py
 |---|---|
 | [Explicit-PTS-rk.tex](Explicit-PTS-rk.tex) | Editable LaTeX.md manuscript, including title block, abstract, proofs and table |
 | [bibliography.bib](bibliography.bib) | BibTeX entries for natbib author–year citations with plainnat |
-| [tex/](tex/) | Preamble, notation and layout of the disclosure |
+| [tex/](tex/) | Preamble, disclosure layout and the [outlined Rocq badge used for Astra formalizations in PTS-rk](tex/rocq-badge.pdf) |
 | [check_examples.py](check_examples.py) | Deterministic tests of substitution, input handling, layout and routing |
 | [check_source.lua](check_source.lua) | Runs the bundled Markdown parser and checks labels, displays, proofs and citation keys |
 | [build.py](build.py) | Translates the manuscript’s LaTeX.md subset, then runs XeLaTeX and BibTeX |
@@ -51,7 +52,7 @@ The portable renderer handles the subset used in this paper. For changes to Mark
 latexmk -lualatex -interaction=nonstopmode -halt-on-error Explicit-PTS-rk.tex
 ```
 
-The native parser and portable PDF build were tested. The full native LuaLaTeX build remains unverified.
+Both the portable XeLaTeX and native LuaLaTeX builds render the linked Rocq badges. To check the artwork and declaration links in either PDF, run `texlua tools/check-rocq-links.lua` in the paper directory after building.
 
 ## Provenance
 

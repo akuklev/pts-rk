@@ -68,7 +68,8 @@ out.append(r"\end{document}")
 build = here / "_build"
 build.mkdir(exist_ok=True)
 (build / "tex").mkdir(exist_ok=True)
-shutil.copyfile(here / "tex" / "disclosure.tex",build / "tex" / "disclosure.tex")
+for asset in ("disclosure.tex", "rocq-badge.pdf"):
+    shutil.copyfile(here / "tex" / asset, build / "tex" / asset)
 shutil.copyfile(here / "bibliography.bib",build / "bibliography.bib")
 (build / (stem + ".tex")).write_text("\n".join(out)+"\n",encoding="utf-8")
 def run(args):

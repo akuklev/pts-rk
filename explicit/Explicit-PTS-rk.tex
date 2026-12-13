@@ -43,7 +43,7 @@ $$
 $$
 Throughout, $≡$ denotes syntactic equality up to renaming of bound variables. We use zero-based de Bruijn indices when discussing algorithms.
 
-:::Definition[Conversion certificate] {#paths}
+:::Definition[Conversion certificate \RocqLink{Paths.valid}] {#paths}
 A certificate $π:A≈B$ consists of two nonempty lists of ordinary terms
 $$
 A=A_0 →_β A_1 →_β ⋯ →_β A_p,
@@ -69,7 +69,7 @@ $$
 \end{aligned}
 $$
 
-:::Definition[Checking judgment] {#rules}
+:::Definition[Checking judgment \RocqLink{Judgment.judgment}] {#rules}
 The judgment $Δ⊢e⇒A$ assigns an ordinary type to an explicit term. In an explicit context $Δ$ each declaration $x:d$ must satisfy $Δ_{<x}⊢d⇒𝒰ᵢ$ for some $i$. Erasure acts on declarations pointwise. The rules below use literal matching of ordinary terms.
 $$
 \begin{gathered}
@@ -95,8 +95,8 @@ The variable rule weakens the declared type to the point of use. For example, th
 
 No type inference is required for a raw annotation in $\app$. Its domain and body must match the type established for $f$. Likewise, the body type written in $\lam$ must match the one established for $e$. In particular, if the type of $f$ only *reduces* to a product, a cast to that product is required first.
 
-:::Theorem[Erasure and lifting] {#erasure}
-For ordinary judgments,
+:::Theorem[Erasure and lifting \RocqLink{Judgment.erasure_lifting}] {#erasure}
+For ordinary judgments in well-formed contexts $Γ$,
 $$
  Γ⊢t:A
  \quad⇔\quad
@@ -110,6 +110,8 @@ Erase an explicit derivation. Application uses the ordinary substitution rule. A
 
 Conversely, fix any checked decoration of the context of an ordinary derivation. Induct on the latter, extending the decoration under a binder by the decorated domain. Copy the body type from the abstraction premise and the whole product from the function premise at application. At conversion, decorate the term and the target type by the two induction hypotheses. Church–Rosser supplies two finite paths to a common reduct. Mark their redexes and insert a cast. The argument for a fixed decoration also gives decorations of well-formed contexts, one declaration at a time. Uniqueness follows by inspection of the outer constructor and induction on its explicit children.
 :::
+
+The Rocq development checks uniqueness for a fixed explicit term %RocqLink{Judgment.unique_result}. Throughout, a Rocq link in a heading covers the stated definition or result. A link in the text opens the declaration for the indicated part of the argument.
 
 Thus the same types have closed inhabitants, and ordinary computation on erasures is unchanged. For example, a closed inhabitant of $Π(X:𝒰₀).X$ would erase to an inhabitant of that type in %PTSrk{}. This argument concerns ordinary reduction after erasure. It requires no reduction relation on certificates.
 
@@ -129,13 +131,13 @@ The rules give $Δ⊢d⇒𝒰₀$ and $Δ⊢\cast(h,d,π)⇒P\,v$. The same step
 
 The certificate length $n$ counts all input words, including the context, the claimed result, all annotations and both lists at every cast. A word holds an address, an index or a rank. The machine is a word RAM with $Θ(\log(n+2))$ bits per word and room for polynomially bounded intermediate counts. One may encode larger rank literals in unary, counting their digits in $n$, and compact each run to its length before checking. There is no bound on the height of a term. We write $\sz{A}$ for the number of tokens in the prefix traversal of an ordinary term. Only the tag and its payload participate in syntactic equality. Absolute file offsets do not.
 
-We use a tree encoding. Each constructor takes constant space and has a fixed number of ordered fields. Lists use separate empty and cons tags. The indexed record representation stores each subtree’s exclusive end offset in one word. Check that the first child starts just after the parent token, consecutive children abut, and the last ends at the recorded offset. Leaves have length one. Check the root interval, tags, field kinds and bounds as well. This enforces a genuine tree even on malformed inputs. No arbitrary pointers into the interiors of proof trees are permitted.
+We use a tree encoding. Each constructor takes constant space and has a fixed number of ordered fields. Lists use separate empty and cons tags. The indexed record representation stores each subtree’s exclusive end offset in one word. The Rocq codec uses four words per record for the opcode, numeric payload, exclusive end in records, and a reserved zero %RocqLink{RecordCodec.record_roundtrip}. Check that the first child starts just after the parent token, consecutive children abut, and the last ends at the recorded offset. Leaves have length one. Check the root interval, tags, field kinds and bounds as well. This enforces a genuine tree even on malformed inputs. No arbitrary pointers into the interiors of proof trees are permitted.
 
 ## What has to be compared?
 
 A checker that eagerly copies the type of every variable or constructs every substituted result can spend quadratic time. There is a simpler way to organize the work. Look at the parent of a term to see what the checker will do with its type.
 
-:::Lemma[Expected types] {#budget}
+:::Lemma[Expected types \RocqLink{Demands.expected_types}] {#budget}
 Each occurrence of an explicit term has one of two demands. Either it must have some sort as its type, or it must have a specified literal type. The total length of the literal demands in a tree certificate is $O(n)$.
 :::
 
@@ -157,7 +159,7 @@ More explicitly, consider an index $k$ under $j$ local binders of $B$. For $k<j$
 
 A marked contraction in Definition <#paths> uses exactly this test. Split the source into the part preceding the marked subtree, the redex $(λx:A.B)\,v$ and the remaining suffix. Match the fixed parts literally and compare the intervening interval with $B[v/x]$. The local depths are measured from the redex, even when it lies under other binders. Each list entry participates in at most two steps and a constant number of endpoint checks.
 
-:::Theorem[Linear verification] {#linear}
+:::Theorem[Linear verification \RocqLink{RAMLinear.tree_verification}] {#linear}
 A deterministic word RAM decides $Δ⊢e⇒T$ in $O(n)$ time and $O(n)$ space on the tree encoding, including rejection of malformed certificates.
 :::
 
@@ -167,13 +169,15 @@ First construct the interval index. Process the explicit nodes in postorder. For
 For a sort demand we only need the root and its rank. A variable or cast exposes the root of an indexed interval. A product takes the maximum prescribed by its rule. An abstraction fails. A substitution has a sort at its root precisely when $B$ is a sort, or $B$ is the distinguished variable and $v$ is a sort. These tests take constant time. Sum over the demands by Lemma <#budget> and add the linear cost of the paths. All comparisons are bounded even on a negative instance.
 :::
 
+The scoped reference decision %RocqLink{Checker.verify_spec} and the checker using delayed type views %RocqLink{Views.check_tree_spec} both decide the stated judgment. Rocq verifies the prefix framing checks %RocqLink{Framing.framing_exact}, erasure intervals %RocqLink{ErasureIndex.indexed_erasure}, their storage bound %RocqLink{ErasureIndex.index_space}, and marked contraction %RocqLink{MarkedCheck.match_mark_spec}. Each indexed substitution comparison uses at most $1+\sz T$ stream operations %RocqLink{Streaming.inline_comparison}. The raw decoder accepts exactly the scoped encodings %RocqLink{RAMScope.decode_exact}. The checked machine counts fixed-size word and pointer operations, including the scope pass and the scratch space for failed comparisons.
+
 The distinction between checking and printing a type matters. A substituted type can be quadratic in the sizes of its two inputs. If the caller requests the type as a tree, writing that tree costs its length. Theorem <#linear> asks for a decision on a supplied judgment.
 
 # Reusing theorem statements {#libraries}
 
 In the binary verifier for MetaMath Zero, applying a theorem runs its unification program. %citet{mm} bounds the total verification time by $O(mn)$, with $m$ the length of the longest theorem statement and $n$ the proof length. His unification programs exploit deduplication within statements. Here we charge for a full traversal of a statement tree. The factor $m$ accounts for repeated reads through a short reference. In our tree syntax each application has already paid for its product annotation. To obtain the analogous distinction we make one common abbreviation part of the input language.
 
-:::Definition[Certificate] {#file}
+:::Definition[Certificate \RocqLink{TheoremFile.checked_file}] {#file}
 In the compact format, a certificate is an ordered list of closed judgments $e_i⇒S_i$. A previously checked theorem can be used as a global symbol $c_i$ with ordinary type $S_i$. Both $e_i$ and $S_i$ may mention only earlier symbols. We check $∅⊢e_i⇒S_i$ in the signature of the preceding entries. These symbols are rigid atoms and never count as local variables. Given a literal statement $S_i≡Π(x:A_i).B_i$, we admit the instruction
 $$
  \uses(i,a) \quad\text{for}\quad \app(A_i,x.B_i,c_i,a).
@@ -181,11 +185,11 @@ $$
 It erases to the two tokens for application and $c_i$ followed by $\erase a$. Its argument must have type $A_i$ and its result is $B_i[\erase a/x]$. The two added tokens take constant space. All other fields, including every $S_i$ and every conversion list, remain trees.
 :::
 
-Symbols can be eliminated in entry order. Substitute the already checked closed proofs for earlier symbols in each erased judgment. A recorded contraction is preserved by this substitution, since the mark selects an existing redex. The offset of a mark may have to be recomputed after expansion. The substitution lemma therefore gives ordinary closed %PTSrk{} judgments. Conversely, every closed ordinary judgment has a one-entry certificate by Theorem <#erasure>. Global symbols need no unfolding rule in the checker.
+Symbols can be eliminated in entry order. Substitute the already checked closed proofs for earlier symbols in each erased judgment. A recorded contraction is preserved by this substitution, since the mark selects an existing redex. The offset of a mark may have to be recomputed after expansion. The substitution lemma therefore gives ordinary closed %PTSrk{} judgments. Conversely, every closed ordinary judgment has a one-entry certificate by Theorem <#erasure>. Global symbols need no unfolding rule in the checker. Rocq verifies elimination in entry order %RocqLink{TheoremFile.eliminate_globals} and the one-entry construction %RocqLink{TheoremFile.one_entry}.
 
 The certificate length $n$ is the total number of words in the compact encoding, including all theorem statements and proofs. Put $m=\max(1,\max_i\sz{S_i})$. For an empty certificate set $m=1$. The symbols in a statement count as one token each. Let $u_i$ count instructions $\uses(i,-)$.
 
-:::Theorem[The statement-length bound] {#mn}
+:::Theorem[The statement-length bound \RocqLink{WordBounds.statement_length_bound}] {#mn}
 A compact certificate can be verified in time
 $$
  O\left(n+\sum_i u_i\sz{S_i}\right) ⊆ O(mn)
@@ -196,6 +200,8 @@ and space $O(n)$. In particular, this gives a quadratic worst-case upper bound.
 :::Proof
 Validate references and product tags. Expanding one abbreviation would add $O(\sz{S_i})$ words. Apply Theorem <#linear> to that expansion, reading the two fields from the statement table in place. The statement is closed, so its de Bruijn indices need no adjustment. Store only interval endpoints for these fields. A direct citation $c_i$ has a constant-time type view and adds no scan beyond the demand at its parent.
 :::
+
+The checked word-RAM algorithm reads the raw records, checks their scope, and keeps a pointer to each earlier statement %RocqLink{WordBounds.compact_verification}. A comparison reads at most one source token per target token %RocqLink{BorrowedCursor.comparison}. The sum charged for statement reads equals the sum of the cited statement lengths %RocqLink{CompactRefinement.file_charge_identity}.
 
 ## Two uses of the abbreviation
 
@@ -212,7 +218,7 @@ The term $\uses(j,\uses(i,𝒰₀))$ checks. Replacing the innermost $𝒰₀$ b
 
 Write $\tO(f(n))$ for $O(f(n)\log^c(n+2))$ for some fixed $c$. Work counts elementary operations. Span counts synchronous rounds with enough processors. We first describe an algorithm on a concurrent-read, exclusive-write PRAM. In Section <#nets> we replace its indexed reads by explicit communication.
 
-:::Theorem[Parallel verification] {#pram}
+:::Theorem[Parallel verification \RocqLink{PRAMTheorem.parallel_verification}] {#pram}
 There are deterministic checkers of polylogarithmic span with work $\tO(n)$ on tree certificates and $\tO(n^{3/2})$ on compact certificates. The bounds include construction of all auxiliary tables.
 :::
 
@@ -238,7 +244,7 @@ For a substitution with an inline demand $T$, reserve $\sz T$ slots, doing no sc
 
 In the compact format the one new source of repeated large demands is the argument of $\uses(j,-)$. Its expected type $T=A_j$ is closed with respect to local indices. This fact eliminates a difficulty with substitution under binders.
 
-:::Lemma[First occurrence] {#first}
+:::Lemma[First occurrence \RocqLink{ClosedTarget.first_occurrence}] {#first}
 Let $B$ be the body of a product, possibly in a local context, and let $T$ be closed. If the distinguished variable $x$ occurs in $B$, there is at most one $v$ up to $α$-equivalence such that $B[v/x]≡T$. This $v$ must be closed. Its prefix interval in $T$ begins at the position of the first occurrence of $x$ in $B$.
 :::
 
@@ -256,13 +262,15 @@ We need exact equality of intervals in the literal and projected token arrays. F
 
 Closedness also admits an interval test. At a variable of index $k$ at ambient depth $d$, store $d-1-k$, the zero-based level of its binder. Use $+∞$ elsewhere. A subtree beginning at depth $d_0$ is closed precisely when its minimum is at least $d_0$. Build the analogous doubling table for minima. Depth is measured in the relevant token array, carrying the original ambient depth on projected tokens. Cast erasure removes no binding scope around a retained variable.
 
-:::Lemma[One test per pair] {#pair}
+:::Lemma[One test per pair \RocqLink{PairTest.preprocessed_pair}] {#pair}
 After this preprocessing the comparison $B[v/x]≡T$ for closed $T$ can be reduced, in $\tO(\sz B)$ work and polylogarithmic span, to one of three answers. It always fails, always succeeds, or succeeds just for a specified closed interval $V$ of $T$. In the last case an actual argument can be checked by a constant number of table reads.
 :::
 
 :::Proof
 Reject if $\sz B>\sz T$. An index $k>j$ at local depth $j$ in $B$ would survive as a free index, so reject it. Mark the holes $k=j$. With no holes, compare the literal body with $T$. Otherwise read the candidate $V$ at the first hole by Lemma <#first>, check that it is a complete closed subtree, and compute starts using width $\sz V$ at holes and one elsewhere. Reject unless the widths sum to $\sz T$. Compare ordinary tokens directly and each hole with $V$ by the interval table. This scans just the body, even if $V$ is large and occurs many times. A matching argument must be closed and literally equal to $V$. Both conditions are checked on its projected interval.
 :::
+
+Rocq checks the three answers against capture-avoiding substitution %RocqLink{ClosedTarget.one_test_per_pair} and its agreement with substitution in the original syntax %RocqLink{Projection.substitution_agreement}. The balanced comparison gives the same answer %RocqLink{PairSchedule.indexed_pair_agrees}, including for domains with rigid references to earlier entries %RocqLink{GlobalNames.compact_pair}. With the preprocessed tables, its five passes have at most $20\sz B$ vertex visits and $5(1+\lceil\log_2\sz B\rceil)$ levels %RocqLink{PairSchedule.pair_schedule}. Four block-name reads suffice for each nonempty equal-length interval comparison %RocqLink{BlockNames.two_blocks_exact}.
 
 ## Paying for pairs only once
 
@@ -280,6 +288,8 @@ $$
 $$
 All pairs may be processed simultaneously. For instance, compact the large domains into a list and give each one a row of $n$ slots indexed by file position. Only positions in large bodies do work in that row. The small cases use one row of $h$ slots per occurrence. Each nested instruction now reads its answer and, when needed, compares $\erase a$ with the recorded interval. This proves Theorem <#pram> since $nh+n^2/h=O(n^{3/2})$.
 
+Rocq checks the construction of the block-name and scope-minimum tables %RocqLink{PRAMTables.name_table_pram} %RocqLink{PRAMClosed.scope_table_pram}. The compiled comparison returns the three possible answers %RocqLink{PRAMClassifyProgram.pair_program}. Its total work and span across the small and large rows are bounded using the actual domains and bodies in the file %RocqLink{PRAMCatalog.compact_schedule_size}. For compact files Rocq also checks the sum of the table, comparison and reduction costs %RocqLink{PRAMCompact.compact_phases} and the result of the combined decisions %RocqLink{PRAMCompact.compact_decision}. The erased operands are constructed at their record addresses %RocqLink{RAMEraseProgram.erased_banks}. For open tree judgments the local demands include a rank check for each context declaration %RocqLink{TreePlan.tree_decision}. The product-rank decisions now start at the input words %RocqLink{FileRankDriver.physical_file_ranks}. For open judgments, the machine moves the context and body into scratch storage %RocqLink{TreeLandmarks.tree_landmarks} and checks scope there %RocqLink{TreeScopeDriver.scope_run}. Rocq also bounds the command sequence that reduces the request and path-step results to one bit %RocqLink{PRAMControllerRun.controller_cost}. The resulting bit accepts exactly the original tree judgment or a checked compact file %RocqLink{PRAMTreeMachine.from_words} %RocqLink{PRAMCompactMachine.from_words}.
+
 The argument uses the order of the certificate entries and the fact that shared domains are closed. For an open expected type, a subtree at a hole may refer to a surrounding binder. Sharing arbitrary open subterms by pointers would require a separate analysis.
 
 # Interaction nets {#nets}
@@ -294,10 +304,10 @@ $$
 $$
 Here $B$ counts bits, excluding the end marker. The length determines the word boundaries. The checker receives no length header, index or routing table. It must reject malformed encodings as well as invalid derivations.
 
-:::Theorem[Verification by interaction] {#inet}
+:::Theorem[Verification by interaction \RocqLink{PRAMPortInteraction.verification}] {#inet}
 An interaction net checks a compact certificate given as a serial binary stream in $O(B)$ parallel rounds with $\tO(n^{3/2})$ interactions, hence with $\tO(B^{3/2})$ work. For a tree certificate the work is $\tO(n)$. Every correct checker with access only to the head of the stream needs $Ω(B)$ rounds on every valid input.
 
-With the same work bounds, the net takes $O(n)$ rounds on a serial list of words and $\polylog n$ rounds on a balanced tree of words.
+For word inputs with the specified shape and word width, the same work bounds hold. The net takes $O(n)$ rounds on a serial list of words and $\polylog n$ rounds on a balanced tree of words.
 :::
 
 :::Proof
@@ -345,7 +355,7 @@ A map at a fork sends its operation to both children, copying its control data. 
 
 On a tree of height $\log_2 W$ the work of a stage is $O(W\polylog n)$. The two descendants of a fork proceed in parallel, and a path crosses at most $O(\log W)$ levels, with polylogarithmic work per level. Thus even a schedule that completes one stage before starting the next has polylogarithmic depth for all stages together. A controller can generate the stage descriptors from counters of logarithmic size. It can thread the output wire of one stage to the input of the next. If a completion signal is used, a binary join tree collects the leaf signals within the same bounds. The final conjunction of the validity flags uses just such a tree.
 
-**Balanced input.** Use a perfect binary tree with $P$ leaves, where $P$ is the least power of two at least $\max(1,n)$. The first $n$ leaves hold words and the rest are blanks. Given the length at the interface, check the shape, active prefix, word widths and padding in parallel. Generate lane addresses by appending left and right bits on descent. To double the capacity, place the tree on the left of a new fork and generate a blank tree of equal height on the right. Repeating this up to capacity $W$ fits the stage bounds above.
+**Balanced input.** Use a perfect binary tree with $P$ leaves, where $P$ is the least power of two at least $\max(1,n)$. The first $n$ leaves hold words and the rest are blanks. The balanced-word interface supplies this shape and padding, with at most $w(n)$ bits per word. The checker counts the occupied leaves. Generate lane addresses by appending left and right bits on descent. To double the capacity, place the tree on the left of a new fork and generate a blank tree of equal height on the right. Repeating this up to capacity $W$ fits the stage bounds above.
 
 **From a list to a tree.** A serial list exposes one word per cell, with separate wires for the word and the tail. Count the cells while reversing the list, then restore their order and pad on the right with $P-n$ blanks. Move each word by its root wire, leaving its bits untouched. Pair adjacent leaves from left to right, then pair adjacent trees until a single root remains. For example, five words give the tree
 $$
@@ -357,7 +367,7 @@ $$
 $$
 The counters also take linear work. Store low bits first. An increment traverses the trailing ones and restores the traversed prefix as zeros. Over $k>0$ increments from zero the total number of carries is $\sum_{j\geq 1}\lfloor k/2^j\rfloor<k$. Counting down the padding uses the reverse operations. Thus forming the tree takes $O(n)$ interactions even with a serial schedule. Word widths can now be checked at all leaves simultaneously.
 
-**From bits to words.** Scan the stream once, counting its bits by the same counter and pushing them onto a stack. Since $k\,w(k)$ is strictly increasing, binary search on $0≤k≤B$ recovers $n$ or rejects an impossible length. Computing $\lceil\log_2(k+2)\rceil$ just means counting the binary digits of $k+1$. The search thus takes polynomial time in $\log(B+2)$ on the bit tapes above.
+**From bits to words.** Scan the stream once, counting its bits by the same counter and pushing them onto a stack. Since $k\,w(k)$ is strictly increasing, binary search on $0≤k≤B$ recovers $n$ or rejects an impossible length. Computing $\lceil\log_2(k+2)\rceil$ just means counting the binary digits of $k+1$. The search thus takes polynomial time in $\log(B+2)$ on the bit tapes above. The verified decoder recognizes the same lengths in one pass by counting down the gaps between consecutive values of $k\,w(k)$ %RocqLink{NetBits.serial_bit_bank}.
 
 Pop $w(n)$ bits at a time, prepending each bit to the current word and each completed word to the list. This restores both the order of the bits in each word and the order of the words. For the width counter, shuttle $w(n)$ unary marks between two stacks, one per bit, interchanging the stacks at each word boundary. This costs a constant number of interactions per bit. The empty stream is handled separately in constant time.
 
@@ -371,6 +381,8 @@ The additional $O(B+n)$ interactions fit both work bounds of Theorem <#pram> sin
 :::
 
 %Needspace{100pt}
+
+Every sound head-only reader must reach the end of each stream it accepts %RocqLink{PRAMInteraction.head_only_lower_bound}. The active-pair rules construct a balanced bank from serial words or bits and reject impossible bit lengths %RocqLink{NetWords.serial_word_bank} %RocqLink{NetBits.serial_bit_bank} %RocqLink{NetBits.serial_bit_reject}. The net sorts the bank %RocqLink{NetControl.sort_trace} and implements simultaneous indexed reads and exclusive writes %RocqLink{NetAccess.read_batch} %RocqLink{NetAccess.exclusive_write}. For a supplied list of lane programs the net simulation accounts for moving the banks between successive stages %RocqLink{NetScheduleBound.computation_cost}. It implements the framing decision directly on input words %RocqLink{NetFraming.balanced_frame}. A finite set of rules generates the framing program, including its length-dependent scans %RocqLink{NetEmit.emit_program}. For the full checker, the finite rule table generates the program from the input size and executes it %RocqLink{NetPortBalanced.balanced_rate}. The bit at the designated output wire gives the verdict %RocqLink{PRAMFiniteOutput.readback}. On malformed word inputs, the physical size matters for cleanup. If a single overlong word contains $L$ bit agents, disposing of them takes at least $L/2$ interactions, since each interaction removes at most two old agents %RocqLink{Serial.malformed_word_work}.
 
 ## Signal propagation
 
@@ -401,7 +413,7 @@ $$
 \text{PRAM, array} & \polylog n & \tO(n) & \polylog n & \tO(n^{3/2})
 \end{array}
 $$
-In the net rows, time counts parallel rounds and work counts interactions. For serial bits the linear lower bound applies on valid streams. Theorem <#inet> also gives the work bounds in terms of $n$ for this input.
+In the net rows, time counts parallel rounds and work counts interactions. For serial bits the linear lower bound applies on valid streams. The word-input bounds use the shape and width specified in Section <#nets>. Theorem <#inet> also gives the work bounds in terms of $n$ for this input.
 
 %Needspace{160pt}
 
