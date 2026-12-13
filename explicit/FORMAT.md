@@ -1,51 +1,70 @@
-# XPR5 certificates
+# XPR7 certificates
 
-XPR5 encodes an ordered list of closed PTS-rk judgments with their typing and conversion evidence. The checker reads one certificate from standard input. The elaborator can write it directly into a pipe.
+XPR7 encodes an ordered list of closed PTS-rk judgments with their typing and conversion evidence. The checker reads one certificate from standard input. The elaborator can write it directly into a pipe.
 
 | Field | Bytes | Encoding |
 |---|---:|---|
-| Title line | 36 with LF | ASCII `Explicit PTSrk Proof Certificate v5`, followed by LF (`0a`) |
-| Entry count | 2 or 8 | Nat |
-| Constructor tag | 1 | Ordinary term 0–5, explicit proof 0–7 |
-| Universe rank, local or global index, path length, reduction mark | 2 or 8 | Nat |
+| Title line | 36 with LF | ASCII `Explicit PTSrk Proof Certificate v7`, followed by LF (`0a`) |
+| Entry count | 1, 2, 4, 8 or 16 | Nat |
+| Constructor tag | 1 | Ordinary term 0–5, proof instruction 0–7, end of proof 8 |
+| Universe rank, local or global index, reduction mark | 1, 2, 4, 8 or 16 | Nat |
 
 The elaborator emits LF. The checkers accept LF or CRLF. The first byte after LF belongs to the binary entry count.
 
-**Nat.** Read the first two bytes as a big-endian signed short. If it is nonnegative, return it. Otherwise read six more bytes and clear the high bit of the combined eight-byte word. The remaining 63 bits are the magnitude. Writers use the two-byte form through 32,767. Readers also accept the long form of a small value.
+## Nat fields
+
+Number the bytes of each field starting at 1. At positions 1, 2, 4, 8, 16, … the high bit says whether another group follows. A zero ends the field at that byte. A one extends it to the next power of two. Concatenate the seven low bits of each marked position and all eight bits of every intervening byte, most significant first.
+
+Writers use the shortest encoding. Readers reject longer representations of the same value and truncated fields. The width rule continues indefinitely. The implementations support magnitudes through 2⁶³−1 and signal overflow above this limit. A continuation at position 16 already exceeds the supported range for a canonical field.
+
+| Bytes | Payload bits | Values within the implementation limit |
+|---:|---:|---|
+| 1 | 7 | 0–127 |
+| 2 | 14 | 128–16,383 |
+| 4 | 29 | 2¹⁴–2²⁹−1 |
+| 8 | 60 | 2²⁹–2⁶⁰−1 |
+| 16 | 123 | 2⁶⁰–2⁶³−1 |
 
 | Value | Bytes emitted |
-|---|---|
-| 0 | `00 00` |
-| 32,767 | `7f ff` |
-| 32,768 | `80 00 00 00 00 00 80 00` |
-| 2⁶³−1 | `ff ff ff ff ff ff ff ff` |
+|---:|---|
+| 127 | `7f` |
+| 128 | `81 00` |
+| 16,384 | `80 80 80 00` |
+| 2⁶³−1 | `80 80 00 80 00 00 00 80 ff ff ff ff ff ff ff 7f` |
 
-Fields are adjacent. Each entry consists of a raw statement and an explicit proof at binder depth zero. The tag and the expected kind of node determine exactly which fields follow. For example, an ordinary application has two term children, while a proof of an application has two term children followed by two proofs. Reading the last child completes the node. Paths carry their step counts. The enclosing syntax determines binder depth. Global indices start at zero and refer to completed entries. EOF follows the final proof, or the count in an empty certificate.
+## Entry layout
 
-With the 36-byte title line, the certificate for 𝒰₀ : 𝒰₀ occupies 44 bytes. The eight bytes following the line encode one entry and two universes, each with tag zero and rank zero.
+Each entry is a sequence of proof instructions, byte `08`, then one ordinary prefix term giving the claimed classifier. Registers for earlier entries are numbered from zero. EOF follows the declared entries. To migrate an older explicit certificate, re-elaborate its ordinary input in the current native format.
+
+A proof instruction takes its operands from the top of a stack of completed subproofs. The table lists them in emission order, oldest first. Each instruction replaces those operands with one proof. A leaf has no operands. The end byte requires exactly one proof. The checker reads the classifier, verifies the proof in the empty context, and makes the statement available to later entries.
+
+| Tag | Raw term fields (prefix) | Proof operands (already emitted) | Fields after proof opcode |
+|---|---|---|---|
+| 0, universe | Rank | — | Rank |
+| 1, variable | De Bruijn index | — | De Bruijn index |
+| 2, application | Function, argument | Function, argument | Raw domain, raw codomain₊ |
+| 3, lambda | Domain, body₊ | Domain, body₊ | Raw body type₊ |
+| 4, product | Domain, codomain₊ | Domain, codomain₊ | — |
+| 5, global | Earlier entry index | — | Earlier entry index |
+| 6, cast | — | Subject, target-type formation | Source path, target path |
+| 7, abbreviated application | — | Argument | Earlier product entry index |
+
+The subscript ₊ marks a child under one more binder. Tags 0–5 and 0–7 are respectively the ordinals of `Term::tags` and `Proof::tags`. The grammar of each field determines whether a byte is a tag, a path flag, or part of a number.
+
+A path begins with its raw starting term. For each contraction write byte `01`, the zero-based **preorder node index** of the redex in the previous term, and the full raw result. Byte `00` ends the path. Readers accept any nonzero continuation byte. Both paths of a cast must reach the same literal term.
+
+For example, the LF-terminated certificate for 𝒰₀ : 𝒰₀ occupies 42 bytes. Its six bytes after the title are:
 
 ```text
-00 01
-00   00 00
-00   00 00
+01          entry count
+00 00       proof of universe 0
+08          end of proof
+00 00       claimed universe 0
 ```
 
-Regenerate certificates bearing the former four-byte `XPR5` header or earlier versions from their normsubst inputs with the elaborator. The wire tags are the declaration-order ordinals of `Term.TAGS` and `Proof.TAGS`. A subscript + means the binder depth increases by one.
+A writer deriving 𝒰₇ can emit `00 07` before seeing its claimed classifier. For 𝒰₀ it appends `08` and the classifier. For (λx:𝒰₀.x) 𝒰₀ it appends the formation proof of that expression and a cast with a zero-step source path and a one-step target path. It then writes `08` and the literal classifier. Both choices preserve the entire subject prefix. Application annotations likewise follow their two operands, and a writer can start a reduction path before it knows its length.
 
-| Tag | Raw term fields | Explicit proof fields |
-|---|---|---|
-| 0, universe | Numerical rank | Numerical rank |
-| 1, variable | De Bruijn index | De Bruijn index |
-| 2, application | Function, argument | Raw domain, raw codomain₊, explicit function, explicit argument |
-| 3, lambda | Domain, body₊ | Explicit domain, raw body type₊, explicit body₊ |
-| 4, product | Domain, codomain₊ | Explicit domain, explicit codomain₊ |
-| 5, global | Earlier entry index | Earlier entry index |
-| 6, cast | — | Source path, target path, explicit target type, explicit subject |
-| 7, abbreviated application | — | Earlier product entry index, explicit argument |
-
-A path stores its step count and a raw starting term. Each step stores a zero-based **preorder node index** in its source followed by the full raw result of that contraction. Each constructor counts as one node for purposes of numbering. The two paths in a cast must finish at syntactically identical terms. The checker accepts any common reduct.
-
-The elaborator reads the normsubst wire directly. The subject precedes the classifier. Both are prefix trees with one-byte tags 0–4. A universe carries base-255 digits as bytes followed by a zero byte, a variable carries a four-byte little-endian index, and each binary constructor carries its two annotated children. The elaborator's one-entry output preserves both the literal classifier and the term obtained by erasure, including every lambda domain.
+The elaborator reads the normsubst wire with `Term.readNative(s)`. This reader and the XPR7 reader `Term.read(s)` build the same written terms. The subject precedes the classifier. Both are prefix trees with one-byte tags 0–4. A universe rank and a variable index each use the Nat encoding above. Each binary constructor carries its two annotated children. The elaborator's one-entry output preserves both the literal classifier and the term obtained by erasure, including every lambda domain.
 
 ## Module interface
 
@@ -53,4 +72,6 @@ The command-line checker consumes stdin sequentially. On the JVM, the `Term.read
 
 For the preloaded checker and the elaborator, before copying input bytes, call `ensure(ceil(byteLength / 8))` on the module. For chunked preloading, pass the cumulative word count before each append. The first byte goes at offset zero in the exported `memory`. Obtain a fresh view of `memory.buffer` after any call that may grow memory, including `elaborate`. The checker exports `check(byteLength)`, returning 1 on acceptance. The elaborator exports `elaborate(byteLength)`, returning the byte offset of the result, and `outputSize()`, giving its length in bytes. Copy the result before loading the next input. Each entry point resets its scratch state. A failed requirement traps. The host runner reports malformed data with exit code 1 and arena or stack exhaustion with exit code 2. A resource failure gives no decision on the judgment.
 
-Both Wasm arenas grow up to 32,767 pages. The streaming input page shares that space with working storage. The elaborator writes fields in prefix order and publishes the completed judgment after elaboration succeeds.
+The Wasm command-line elaborator calls `elaborateStdin()`. Its host supplies `stdin.read(offset, capacity) → count` and `stdout.write(offset, count)`. The write callback consumes all the bytes synchronously or signals an I/O failure. The streaming entry refills one 64 KiB input page. It encodes each output field in a 40-byte transfer area and calls the write callback immediately. The preloaded entry constructs the same proof tree, then writes the complete tree into its caller’s result buffer. The command-line entry writes each completed rule with its premises already on stdout. Both entries require the two imports at instantiation. Both Wasm arenas can grow to 32,767 pages.
+
+On both command lines an invalid suffix can follow a proof prefix already visible on stdout. The producer exits unsuccessfully in this case. It checks the claimed type and exact end of input before writing the proof terminator and classifier. Both elaborators decode the complete subject before deriving it. The [live pipe test](tests/streaming.py) withholds the classifier until the subject proof arrives. A second case supplies an ill-typed application and checks that stdout contains exactly the child proofs emitted before the failing rule.

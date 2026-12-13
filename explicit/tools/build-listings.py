@@ -7,14 +7,15 @@ import sys
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, os.environ.get("LITERATE_KOTLIN_DIR", str(Path.home() / "air/Literate_Kotlin")))
-from literate_kotlin.document import parts
 from literate_kotlin.overlays import Sources
 from literate_kotlin.paper import weave
 from literate_kotlin.render import markdown
+from listing_scope import paper_parts
 
 
 def build(source, work):
-    entries = parts(source.read_text(encoding="utf-8"), paper=True)
+    text = source.read_text(encoding="utf-8")
+    entries = paper_parts(text)
     sources = Sources(source.parent)
     markdown(entries, sources=sources)
     if sources.complete("wat") != source.with_suffix(".wat").read_bytes():

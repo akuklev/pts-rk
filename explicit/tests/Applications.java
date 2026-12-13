@@ -3,7 +3,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import ptsrk.explicit.checker.Checker;
+import ptsrk.explicit.Checker;
 
 class Applications {
     public static void main(String[] args) throws Exception {

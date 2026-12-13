@@ -13,6 +13,18 @@ def entry_point(match):
     return f'{launcher}{indent}@JvmStatic\n{indent}fun {name}()'
 
 
+def constructor_tags(kind, variants):
+    enum = '  enum class Tags { ' + ', '.join(variants) + ' }'
+    if kind == 'sealed interface':
+        cases = '\n'.join(f'    is {name} -> Tags.{name}' for name in variants)
+        getter = 'when (this) {\n' + cases + '\n  }'
+    elif kind == 'enum class':
+        getter = 'Tags.entries[ordinal]'
+    else:
+        getter = f'Tags.{variants[0]}'
+    return enum + '\n  val tag: Tags get() = ' + getter
+
+
 def project(literate, kotlin):
     tags = {}
     families = {}
@@ -32,7 +44,7 @@ def project(literate, kotlin):
         root = re.match(r'(sealed interface|data class|data object|enum class) (\w+)', declaration)
         if not root or root[2] not in tags:
             continue
-        enum = '  enum class TAGS { ' + ', '.join(tags.pop(root[2])) + ' }'
+        enum = constructor_tags(root[1], tags.pop(root[2]))
         body = declaration.rstrip()
         # Kotlin needs the result type for a recursive expression-bodied reader.
         # The pinned tangler also emits == at that nested definition sign.
@@ -47,8 +59,21 @@ def project(literate, kotlin):
         declarations[i] = body + '\n' + enum + '\n}' + declaration[len(declaration.rstrip()):]
     if tags:
         raise ValueError(f'JVM declarations missing for {", ".join(tags)}')
-    return re.sub(r'^([ \t]*)@Main\n\1fun (\w+)\(\)', entry_point,
-                  '\n\n'.join(declarations), flags=re.MULTILINE)
+    kotlin = '\n\n'.join(declarations)
+    kotlin = re.sub(r'\b(\w+)::tags\b', r'\1.Tags', kotlin)
+    kotlin = re.sub(r'\bthis::tag\b', 'this.tag', kotlin)
+    # In a trailing lambda the final parameter's type ends at the arrow. The
+    # tangler can misread that arrow as the start of a Kotlin function type.
+    kotlin = re.sub(r'(\{ (?:\w+\s*:\s*[\w.]+, )*\w+\s*:\s*)\(([\w.]+)\)->$',
+                    r'\1\2 ->', kotlin, flags=re.MULTILINE)
+    # The pinned tangler expands receiver calls such as s ▸readTag?, but leaves
+    # the nullable method's declaration and its unqualified call in surface syntax.
+    kotlin = re.sub(r'^([ \t]*(?:fun <T> DataInputStream\.)?)readTag\?\(',
+                    r'\1readTagOrNull(', kotlin, flags=re.MULTILINE)
+    kotlin = re.sub(r'^([ \t]*)whileNotNull\(val (\w+) = (.+)\) \{$',
+                    r'\1while (true) {\n\1  val \2 = \3 ?: break', kotlin, flags=re.MULTILINE)
+    return re.sub(r'^([ \t]*)(?:fun @Main |@Main\n\1fun )(\w+)\(\)', entry_point,
+                  kotlin, flags=re.MULTILINE)
 
 
 if __name__ == '__main__':

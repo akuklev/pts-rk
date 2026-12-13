@@ -1,11 +1,22 @@
-import { createReadStream, readSync } from 'node:fs';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readSync, writeSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-export async function kernel(unit, directory = new URL('../bin/', import.meta.url), read = buffer => readSync(0, buffer)) {
+function writeStdout(bytes) {
+  while (bytes.length) {
+    const written = writeSync(1, bytes);
+    if (!written) throw new Error('Short write to stdout');
+    bytes = bytes.subarray(written);
+  }
+}
+
+export async function kernel(unit, directory = new URL('../bin/', import.meta.url),
+                             read = buffer => readSync(0, buffer), write = writeStdout) {
   const wasm = await readFile(new URL(unit + '.wasm', directory));
   const { instance } = await WebAssembly.instantiate(wasm, { stdin: {
     read(offset, size) { return read(new Uint8Array(instance.exports.memory.buffer, offset, size)); }
+  }, stdout: {
+    write(offset, size) { write(new Uint8Array(instance.exports.memory.buffer, offset, size)); }
   } });
   return instance.exports;
 }
@@ -36,8 +47,8 @@ export function run(module, name, bytes) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const name = process.argv[2];
-  if (name !== 'check' && !(name === 'elaborate' && process.argv.length <= 5)) {
-    console.error('Expected check or elaborate [INPUT|-] [OUTPUT|-]');
+  if (name !== 'check' && !(name === 'elaborate' && process.argv.length === 3)) {
+    console.error('Expected check or elaborate');
     process.exit(2);
   }
   const module = await kernel(name === 'check' ? 'checker' : 'elaborator');
@@ -46,15 +57,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       module.checkStdin();
       console.log('accepted');
     } else {
-      let length = 0;
-      const input = process.argv[3] ?? '-';
-      for await (const chunk of input === '-' ? process.stdin : createReadStream(input)) {
-        length = append(module, chunk, length);
-      }
-      const result = evaluate(module, name, length);
-      if ((process.argv[4] ?? '-') === '-') {
-        await new Promise((resolve, reject) => process.stdout.write(result, err => err ? reject(err) : resolve()));
-      } else await writeFile(process.argv[4], result);
+      module.elaborateStdin();
     }
   } catch (err) {
     const invalid = err instanceof WebAssembly.RuntimeError && !module.resource.value && !/stack/i.test(err.message);

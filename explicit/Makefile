@@ -19,6 +19,7 @@ kernel-test: kernels
 	cmp bin/elaborator.wasm _build/kernels/elaborator.wasm
 	node tests/kernels.mjs _build/kernels
 	bash tests/pipes.sh
+	$(PYTHON) tests/streaming.py _build/kernels/kernels.jar
 	"$${KOTLINC:-kotlinc}" -classpath _build/kernels/kernels.jar -script tests/terms.kts
 
 kernel-pdfs:

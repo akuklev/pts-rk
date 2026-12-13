@@ -1,4 +1,4 @@
-@module pts-rk.explicit.elaborator
+package pts-rk.explicit
 title: Elaborating annotated PTS-rk judgments
 source: https://github.com/TurtlePU/pts-rk
 author:
@@ -22,317 +22,413 @@ An ordinary PTSrk certificate gives a closed annotated term and its claimed type
 
 Consider the identity $λ(x:𝒰₀).x$. Its inferred type is $Π(x:𝒰₀).𝒰₀$. A certificate may instead claim $Π(x:𝒰₀).((λ(z:𝒰₀).z)\,𝒰₀)$. The two types agree after one contraction in the claimed codomain. The ordinary certificate leaves that step implicit. The elaborator locates it, records its position and supplies the intermediate terms. An independent checker can then verify the conversion by following the mark.^[The rules and the erasure theorem are given in [Explicit PTS-rk, §§2–4](Explicit-PTS-rk.pdf).]
 
-# The elaboration algorithm
+# Typechecking by normalizing substitution
 
-Read the subject and classifier in prefix order. Check that the classifier has a universe as its type, then infer a type for the subject, working from the leaves upwards. At an application, expose the function’s product type, check the argument against the domain and substitute it in the codomain. Store both domain and codomain on the application.
+We follow the [normsubst typechecker](../normsubst-typechecker/typechecker.lkt). At each subtree it derives the normal subject and its normal type together. A neutral term consists of a variable and the arguments already applied to it. Substituting for that variable can expose a lambda; applying it immediately keeps the result normal.
 
-When two types differ syntactically, reduce each to normal form, recording one marked β-step at a time. In the identity example the inferred type needs zero steps and the claimed type needs one. If the endpoints agree, write a cast carrying both paths and a derivation for the target type. Finally write the original classifier and the decorated subject as one closed entry. The cost of discovering and writing these paths depends on the reductions the judgment requires.
+For elaboration we also carry the inferred type as it is written in the explicit proof. Each typing rule emits its proof instruction once its operands have been checked. For instance, if the written type of an argument contains a β-redex, its normal type can agree with a function domain before their written terms agree. We must then supply the explicit checker with the marked reductions connecting the two. The certificate retains the input subject and classifier, including their annotations.
 
-# Program entry and storage
+# Program entry
 
-The input gives the subject and claimed classifier as two consecutive normsubst prefix trees. The elaborator begins the XPR5 certificate with the ASCII title line `Explicit PTSrk Proof Certificate v5` with an LF terminator, followed by the binary entry count. Tags take one byte. Every natural uses the same two- or eight-byte encoding. The judgment stores the original classifier followed by its fully decorated proof, including any marked conversion paths.
+Standard input contains two consecutive normsubst prefix trees, the subject and claimed classifier. The elaborator first reads the subject into a term tree. As it checks that tree, it writes XPR7 proof instructions directly to standard output. It then reads the claimed classifier. It emits the end instruction and the claimed classifier after checking the claim and reaching input EOF. A late error leaves an incomplete prefix on stdout and the process exits unsuccessfully. The certificate starts with the ASCII line `Explicit PTSrk Proof Certificate v7` and a binary entry count. In the entry, the proof instructions precede the original classifier.
 
-The JVM enters `main`, which calls the constructor marked `@Main`. The constructor reads standard input when the input path is omitted or is `-`. A named file uses the same byte reader. With no output path it writes the completed binary certificate to standard output. Each invocation creates an Elaborator with its own storage and cursors. In Wasm, instantiating the module creates the corresponding state; the Node driver supplies bytes at offset zero.
-
-@import java.io.File
-
-@import java.io.InputStream
+@import java.io.DataInputStream
 
 @import java.io.DataOutputStream
 
-@import java.io.ByteArrayOutputStream
-
-@import ptsrk.explicit.cli.*
-
-@import ptsrk.explicit.checker.*
-
-@import ptsrk.explicit.checker.Term.*
-
-@def main(args : Array<String>) = launch { Elaborator(*args) }
-
-@class Elaborator() : Application
-  val context = ArrayList<Term>()
-
-  @Main constructor(vararg args : String) : this()
-    require(args.size ≤ 2)
-    val source = args ▸first? ?: "-"
-    val certificate = if (source = "-") elaborate(System.in)
-                      else File(source) ▸inputStream ▸use { elaborate(it) }
-    val target = args[1]? ?: "-"
-    if (target = "-")
-      certificate ▸writeTo(System.out)
-      check(¬System.out ▸checkError)
-    else
-      File(target) ▸outputStream ▸use { certificate ▸writeTo(it) }
+@class Typechecker(val out : DataOutputStream? = null)
+  companion object
+    def @Main elaborateStdIn()
+      val input = DataInputStream(System.in)
+      Typechecker(DataOutputStream(System.out)) ▸elaborate(input)
+      check(¬System.out ▸checkError)~ Failed to write the certificate
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:1-38}
+  The streaming entry connects the same derivation to the host’s input and output callbacks.
+  %source[wat]{elaborator.wat:1-42}
 
-The elaborator uses the ordinary terms, explicit proofs and paths defined in the [checker](checker.pdf). For example, an application is an `App` with a function and an argument; its annotated proof must also name the domain and codomain. A cast carries two reduction paths, a proof that its target is a type, and its subject. These distinctions appear directly in the types of the fields.
+The following listings form the body of `Typechecker`. Calling `Typechecker()` checks a judgment without writing its derivation. Supplying an output stream also emits the proof. The command-line entry uses the standard binary streams. It checks the error flag on standard output because a Java print stream records write failures there.
+
+# Syntax and normal forms
+
+The checker and elaborator share the [written term datatype](checker.pdf). Its lambda and product constructors keep their domain annotations, and the cached volume counts nodes for the preorder marks in reduction paths.
+
+  data Binder { Lambda, Pi }
+
+## Reading the native wire
+
+The native reader builds the same `Term` as the XPR7 reader. Both use the same canonical Nat for universe ranks and variable indices. The high bit at each power-of-two byte position determines whether another group follows. Global references belong to XPR7 certificates, so the native reader rejects their tag.
+
+  def Term.Companion.readNative(s : DataInputStream) : Term = when (s ▸readTag(Term::tags.entries))
+    Term::tags.Sort ↦ Term.Sort(s ▸readNat)
+    Term::tags.Var ↦ Term.Var(s ▸readNat)
+    Term::tags.App ↦ Term.App(Term.readNative(s), Term.readNative(s))
+    Term::tags.Lam ↦ Term.Lam(Term.readNative(s), Term.readNative(s))
+    Term::tags.Pi ↦ Term.Pi(Term.readNative(s), Term.readNative(s))
+    Term::tags.Global ↦ throw IllegalArgumentException~ Global reference in a native term
+
+%compiled[Wasm]
+  %source[wat]{elaborator.wat:165-213}
+
+## Normal forms
+
+A `Head` can accept any number of normal arguments. A lambda in function position is contracted by `applyTo`. The two binder kinds share one constructor.
+
+  data NormalTerm
+    Sort(rank : Nat)
+    Bind(kind : Binder, domain : NormalTerm, body : NormalTerm)
+    Head(index : Nat, args : List<NormalTerm> = listOf())
 
 %compiled[Wasm]
   The translation stores constructor tags, fields and the cached volume in linear memory.
-  %source[wat]{elaborator.wat:39-65}
+  %source[wat]{elaborator.wat:43-69}
 
-# Reading the native wire
+# Substituting into a normal form
 
-Read one subject and one literal classifier, consuming exactly their two prefix trees. A variable carries four little-endian bytes. The normsubst input spells a universe rank in bijective base 255, most significant digit first, followed by a zero byte. Decode it into a natural and check that it fits a nonnegative signed long.
+The normalizing operations follow the original checker. Under a binder, `walk` increases the cutoff in the body. At a variable-headed application it transforms the head and reapplies the transformed arguments. If the head becomes a lambda, its first argument opens its body.
 
-@def InputStream.octet() : Int32
-  val byte = read()
-  require(byte ≥ 0)
-  return byte
+  def NormalTerm.walk(cut : Nat, image : (Nat, Nat)-> NormalTerm) : NormalTerm = when (this)
+    is NormalTerm.Sort ↦ this
+    is NormalTerm.Bind ↦ NormalTerm.Bind(kind, domain ▸walk(cut, image), body ▸walk(cut + 1, image))
+    is NormalTerm.Head ↦
+      val head = if (index < cut) NormalTerm.Head(index) else image(index, cut)
+      args ▸fold(head) fun(f, a)
+        f ▸applyTo(a ▸walk(cut, image))
 
-%compiled[Wasm]
-  %source[wat]{elaborator.wat:66-78}
+  def NormalTerm.lift(by : Nat, cut : Nat = 0) : NormalTerm
+    if (by = 0) return this
+    return walk(cut) fun(i, _)
+      NormalTerm.Head(i + by)
 
-@def InputStream.native(depth : Nat) : Term = when (octet())
-  0 ↦
-    var rank : Nat = 0
-    var digit = octet()
-    while (digit ≠ 0)
-      set rank = rank · 255 + digit
-      require(rank ≤ Int64.MAX_VALUE)
-      set digit = octet()
-    Sort(rank)
-  1 ↦
-    val bits = octet() or (octet() shl 8) or (octet() shl 16) or (octet() shl 24)
-    val index = Integer.toUnsignedLong(bits) ▸toNat
-    require(index < depth)
-    Var(index)
-  2 ↦ App(native(depth), native(depth))
-  3 ↦ Lam(native(depth), native(depth + 1))
-  4 ↦ Pi(native(depth), native(depth + 1))
-  else ↦ throw IllegalArgumentException("Unknown native constructor")
+  def NormalTerm.subst(x : NormalTerm, at : Nat = 0) : NormalTerm
+    return walk(at) fun(i, k)
+      if (i = k) x ▸lift(k) else NormalTerm.Head(i - 1)
+
+  def NormalTerm.applyTo(x : NormalTerm) : NormalTerm = when (this)
+    is NormalTerm.Head ↦ NormalTerm.Head(index, args + x)
+    is NormalTerm.Bind ↦
+      require(kind = Binder.Lambda)~ Expected a lambda
+      body ▸subst(x)
+    is NormalTerm.Sort ↦ error~ A universe cannot be applied
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:79-119}
+  The translation stores a neutral spine as a chain of binary applications. Normal substitution applies the argument at each link.
+  %source[wat]{elaborator.wat:70-78}
+
+# Computing the subject and type together
+
+The first two fields of a judgment are the normsubst result. The third preserves the inferred type in its written form. When output is enabled, the fourth carries the proof whose instructions have reached the stream. The term being checked supplies the original subject. Each context entry likewise keeps the normal and written forms of its domain. Lookup weakens both across the same binders.
+
+  data Context(domain : NormalTerm, writtenDomain : Term, outer : Context?)
+
+  data Judgement(term : NormalTerm, type : NormalTerm, writtenType : Term, proof : Proof?)
+
+%compiled[Wasm]
+  %source[wat]{elaborator.wat:79-86}
+
+  def lookup(ctx : Context?, index : Nat) : Context
+    require(ctx ≠ null)~ Unbound variable
+    return if (index = 0) ctx else lookup(ctx.outer, index - 1)
+
+%compiled[Wasm]
+  %source[wat]{elaborator.wat:87-101}
+
+As in the normsubst checker, `deriveBinder` visits the domain and then the body under its extended context. For a lambda, the output also records the body's written type. At an application, `deriveApp` checks the function and emits any cast that exposes its product type before it visits the argument. Each parent instruction follows both child proofs in the output.
+
+  def deriveBinder(kind : Binder, domain : Term, body : Term, ctx : Context?) : Judgement
+    val a = domain ▸derive(ctx)
+    val s = a.type
+    require(s is NormalTerm.Sort)~ A binder domain must be a type
+    val domainProof = a ▸asType
+    val b = body ▸derive(Context(a.term, domain, ctx))
+    val value = NormalTerm.Bind(kind, a.term, b.term)
+    if (kind = Binder.Lambda)
+      val proof = if (domainProof = null) null else
+        Proof.Lam(domainProof, b.writtenType, requireNotNull(b.proof)) ▸write(childrenWritten: true)
+      return Judgement(value, NormalTerm.Bind(Binder.Pi, a.term, b.type),
+                       Term.Pi(domain, b.writtenType), proof)
+    val t = b.type
+    require(t is NormalTerm.Sort)~ A product body must be a type
+    val bodyProof = b ▸asType
+    val proof = if (domainProof = null) null else
+      Proof.Pi(domainProof, requireNotNull(bodyProof)) ▸write(childrenWritten: true)
+    val rank = maxOf(s.rank + 1, t.rank)
+    return Judgement(value, NormalTerm.Sort(rank), Term.Sort(rank), proof)
+
+  def Term.App.deriveApp(ctx : Context?) : Judgement
+    val f = function ▸derive(ctx)
+    val p = f.type
+    require(p is NormalTerm.Bind ∧ p.kind = Binder.Pi)~ Expected a function
+    val product = if (f.writtenType is Term.Pi) f.writtenType
+                  else f.writtenType ▸normal
+    require(product is Term.Pi)
+    val functionProof = f ▸convert(product, ctx)
+    val x = argument ▸derive(ctx)
+    require(p.domain = x.type)~ Argument type mismatch
+    val argumentProof = x ▸convert(product.domain, ctx)
+    val proof = if (functionProof = null) null else
+      Proof.App(product.domain, product.codomain,
+                functionProof, requireNotNull(argumentProof)) ▸write(childrenWritten: true)
+    return Judgement(f.term ▸applyTo(x.term), p.body ▸subst(x.term), product.codomain ▸subst(argument), proof)
+
+  def Term.derive(ctx : Context? = null) : Judgement = when (this)
+    is Term.Sort ↦
+      val proof = if (out = null) null else Proof.Sort(rank) ▸write
+      Judgement(NormalTerm.Sort(rank), NormalTerm.Sort(0), Term.Sort(0), proof)
+    is Term.Var ↦
+      val entry = lookup(ctx, index)
+      val proof = if (out = null) null else Proof.Var(index) ▸write
+      Judgement(NormalTerm.Head(index), entry.domain ▸lift(index + 1), entry.writtenDomain ▸lift(index + 1), proof)
+    is Term.Lam ↦ deriveBinder(Binder.Lambda, domain, body, ctx)
+    is Term.Pi ↦ deriveBinder(Binder.Pi, domain, codomain, ctx)
+    is Term.Global ↦ throw IllegalArgumentException~ Global reference in a native term
+    is Term.App ↦ deriveApp(ctx)
+
+%compiled[Wasm]
+  %source[wat]{elaborator.wat:102-164}
 
 # Substitution preserving the written annotations
 
 Weakening and substitution visit the same constructors. At a variable the operation supplies its image. Crossing a binder increments the cutoff in the body alone. Reusing an unchanged subtree during elaboration saves scratch space. The writer emits a full tree at each occurrence.
 
-@def Term.walk(cut : Nat, image : (Var, Nat) -> Term) : Term = when (this)
-  is Sort, is Global ↦ this
-  is Var ↦ image(this, cut)
-  is App ↦
-    val f = function ▸walk(cut, image)
-    val a = argument ▸walk(cut, image)
-    if (f === function ∧ a === argument) this else App(f, a)
-  is Lam ↦
-    val a = domain ▸walk(cut, image)
-    val b = body ▸walk(cut + 1, image)
-    if (a === domain ∧ b === body) this else Lam(a, b)
-  is Pi ↦
-    val a = domain ▸walk(cut, image)
-    val b = codomain ▸walk(cut + 1, image)
-    if (a === domain ∧ b === codomain) this else Pi(a, b)
+  def Term.walk(cut : Nat, image : (Term.Var, Nat)-> Term) : Term
+    def children(left : Term, right : Term, rightCut : Nat, build : (Term, Term)-> Term) : Term
+      val a = left ▸walk(cut, image)
+      val b = right ▸walk(rightCut, image)
+      return if (a === left ∧ b === right) this else build(a, b)
+    return when (this)
+      is Term.Sort, is Term.Global ↦ this
+      is Term.Var ↦ image(this, cut)
+      is Term.App ↦ children(function, argument, cut, Term::App)
+      is Term.Lam ↦ children(domain, body, cut + 1, Term::Lam)
+      is Term.Pi ↦ children(domain, codomain, cut + 1, Term::Pi)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:120-128}
+  %source[wat]{elaborator.wat:214-223}
 
-@def Term.lift(by : Nat, cut : Nat = 0) : Term
-  if (by = 0) return this
-  return walk(cut) { v, at ↦ if (v.index < at) v else Var(v.index + by) }
-
-%compiled[Wasm]
-  %source[wat]{elaborator.wat:129-152}
-
-@def Term.substitute(arg : Term) : Term
-  def image(v : Var, at : Nat) : Term = when
-    v.index = at ↦ arg ▸lift(at)
-    v.index > at ↦ Var(v.index - 1)
-    else ↦ v
-  return walk(0, ::image)
+  def Term.lift(by : Nat, cut : Nat = 0) : Term
+    if (by = 0) return this
+    return walk(cut) fun(v, at)
+      if (v.index < at) v else Term.Var(v.index + by)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:153-181}
+  %source[wat]{elaborator.wat:224-247}
+
+  def Term.subst(arg : Term) = walk(0) fun(v : Term.Var, at : Nat)
+    when
+      v.index = at ↦ arg ▸lift(at)
+      v.index > at ↦ Term.Var(v.index - 1)
+      else ↦ v
+
+%compiled[Wasm]
+  %source[wat]{elaborator.wat:248-280}
 
 The record constructors supply structural equality. Domains participate in the comparison for both kinds of binder.
 
-@def equal(a : Term, b : Term) : Boolean = a === b ∨ (a.volume = b.volume ∧ a = b)
+  def equal(a : Term, b : Term) : Boolean =
+    (a === b) ∨ ((a.volume = b.volume) ∧ (a = b))
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:182-200}
+  %source[wat]{elaborator.wat:281-301}
 
 # Recording actual conversion steps
 
 Search for the first redex in preorder, including binder annotations. A step records its position and the resulting term. A null result means that the term is in normal form. Leftmost outermost reduction finds a normal form whenever one exists.
 
-@def Term.nextStep() : Step?
-  def inside(left : Term, right : Term, build : (Term, Term) -> Term) : Step?
-    val first = left ▸nextStep
-    if (first ≠ null) return Step(first.mark + 1, build(first.result, right))
-    val second = right ▸nextStep ?: return null
-    return Step(left.volume + 1 + second.mark, build(left, second.result))
-  return when (this)
-    is App ↦ if (function is Lam) Step(result: function.body ▸substitute(argument))
-             else inside(function, argument, ::App)
-    is Lam ↦ inside(domain, body, ::Lam)
-    is Pi ↦ inside(domain, codomain, ::Pi)
-    else ↦ null
+  def Term.nextStep() : Step?
+    def inside(left : Term, right : Term, build : (Term, Term)-> Term) : Step?
+      val first = left ▸nextStep
+      if (first ≠ null) return Step(first.mark + 1, build(first.result, right))
+      val second = right ▸nextStep ?: return null
+      return Step(left.volume + 1 + second.mark, build(left, second.result))
+    return when (this)
+      is Term.App ↦
+        if (function is Term.Lam) Step(result: function.body ▸subst(argument))
+        else inside(function, argument, Term::App)
+      is Term.Lam ↦ inside(domain, body, Term::Lam)
+      is Term.Pi ↦ inside(domain, codomain, Term::Pi)
+      else ↦ null
 
 %compiled[Wasm]
   The translation locates the position first and reconstructs its enclosing term in a second walk.
-  %source[wat]{elaborator.wat:201-242}
+  %source[wat]{elaborator.wat:302-346}
 
-@def journey(start : Term) : Path
-  val steps = ArrayList<Step>()
-  var term = start
-  while (true)
-    val step = term ▸nextStep ?: return Path(start, steps)
-    steps ▸add(step)
-    set term = step.result
+  def Term.normal() : Term
+    var term = this
+    whileNotNull(val step = term ▸nextStep)
+      set term = step.result
+    return term
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:243-265}
+  %source[wat]{elaborator.wat:347-353}
 
-# Decorating a judgment
+When the inferred and required types differ in writing, record the reduction paths to their common normal form. The marked reductions act on the written terms. A cast also needs evidence that its target is a type. We construct that evidence only when the cast is needed.
 
-Inference returns a proof and its ordinary type. Checking that a term is a type returns its proof and its universe rank. A conversion records the paths from the inferred and required types to the same endpoint.
-
-@data Judgement(proof : Proof, type : Term)
-
-@data Formation(proof : Proof, rank : Nat)
-
-%compiled[Wasm]
-  %source[wat]{elaborator.wat:266-274}
-
-@def Elaborator.convert(j : Judgement, target : Term) : Proof
-  if (equal(j.type, target)) return j.proof
-  val left = journey(j.type)
-  val right = journey(target)
-  require(equal(left.end, right.end))
-  return Proof.Cast(left, right, asType(target).proof, j.proof)
+  def Judgement.convert(target : Term, ctx : Context?) : Proof?
+    if (proof = null ∨ equal(writtenType, target)) return proof
+    val formation = target ▸derive(ctx) ▸asType
+    return proof ▸cast(writtenType, target, requireNotNull(formation))
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:275-292}
+  %source[wat]{elaborator.wat:354-360}
 
-@def Elaborator.asType(raw : Term) : Formation
-  val j = infer(raw)
-  if (j.type is Sort) return Formation(j.proof, j.type.rank)
-  val path = journey(j.type)
-  val normal = path.end
-  require(normal is Sort)
-  val proof = Proof.Cast(path, Path(normal, emptyList()), Proof.Sort(normal.rank), j.proof)
-  return Formation(proof, normal.rank)
+  def Judgement.asType() : Proof?
+    require(type is NormalTerm.Sort)~ Expected a type
+    if (proof = null ∨ writtenType is Term.Sort) return proof
+    val formation = Proof.Sort(type.rank) ▸write
+    return proof ▸cast(writtenType, Term.Sort(type.rank), formation)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:293-312}
-
-The local context contains one ordinary domain per binder. Lookup weakens the stored domain by the distance from its declaration. When inference returns from a binder body, the enclosing context is restored.
-
-@def <T> Elaborator.under(domain : Term, body : () -> T) : T
-  context ▸add(domain)
-  try
-    return body()
-  finally
-    context ▸removeAt(context.lastIndex)
-
-%compiled[Wasm]
-  %source[wat]{elaborator.wat:313-329}
-
-@def Elaborator.infer(raw : Term) : Judgement = when (raw)
-  is Sort ↦ Judgement(Proof.Sort(raw.rank), Sort(0))
-  is Var ↦
-    val distance = raw.index + 1
-    val domain = context[context.size - distance]
-    Judgement(Proof.Var(raw.index), domain ▸lift(distance))
-  is Global ↦ throw IllegalArgumentException("Global in a normsubst input")
-  is Lam ↦
-    val domain = asType(raw.domain)
-    val body = under(raw.domain) { infer(raw.body) }
-    Judgement(Proof.Lam(domain.proof, body.type, body.proof), Pi(raw.domain, body.type))
-  is Pi ↦
-    val domain = asType(raw.domain)
-    val body = under(raw.domain) { asType(raw.codomain) }
-    Judgement(Proof.Pi(domain.proof, body.proof), Sort(maxOf(domain.rank + 1, body.rank)))
-  is App ↦
-    val f = infer(raw.function)
-    val product = if (f.type is Pi) f.type else journey(f.type).end
-    require(product is Pi)
-    val function = convert(f, product)
-    val argument = convert(infer(raw.argument), product.domain)
-    Judgement(Proof.App(product.domain, product.codomain, function, argument),
-              product.codomain ▸substitute(raw.argument))
-
-%compiled[Wasm]
-  %source[wat]{elaborator.wat:330-421}
+  %source[wat]{elaborator.wat:361-369}
 
 # Writing the explicit certificate
 
-The constructor tag and its ordered fields form a prefix code. The writer emits each field once, in the order the checker reads it. `DataOutputStream` writes big-endian integers directly. Through 32,767 the value fits in a nonnegative signed short. For larger values the writer sets the high bit of the eight-byte field. If an inferred annotation needs more than 63 magnitude bits, the writer reports that it cannot encode the certificate.
+Ordinary terms use prefix tags. Proofs use postfix instructions so a conversion can follow a subject whose bytes have already been emitted. The classifier closes the entry. `Term.write()` walks a written term. A completed judgment carries the same `Proof` datatype that the checker reads. Calling `Proof.write()` on a tree writes its premises in order before its own tag and fields. During inference, an application’s premises have already reached stdout. Passing `childrenWritten: true` writes just the application tag, domain and codomain. Each instruction therefore appears once, and the derivation remains available in memory.
 
-@def DataOutputStream.writeNat(value : Nat)
-  val n = value ▸toLong
-  if (n ≤ Int16.MAX_VALUE) writeShort(n)
-  else writeLong(n or Int64.MIN_VALUE)
-
-@def DataOutputStream.node(tag : Enum<*>, fields : () -> Unit)
-  writeByte(tag.ordinal)
-  fields()
-
-%compiled[Wasm]
-  %source[wat]{elaborator.wat:422-441}
-
-@def DataOutputStream.writeRaw(term : Term)
-  when (term)
-    is Sort ↦ node(Term.TAGS.Sort) { writeNat(term.rank) }
-    is Var ↦ node(Term.TAGS.Var) { writeNat(term.index) }
-    is Global ↦ node(Term.TAGS.Global) { writeNat(term.index) }
-    is App ↦ node(Term.TAGS.App) { writeRaw(term.function); writeRaw(term.argument) }
-    is Lam ↦ node(Term.TAGS.Lam) { writeRaw(term.domain); writeRaw(term.body) }
-    is Pi ↦ node(Term.TAGS.Pi) { writeRaw(term.domain); writeRaw(term.codomain) }
+  def Term.path() : Path
+    var term = this
+    return Path(this, buildList
+      whileNotNull(val step = term ▸nextStep)
+        set term = step.result
+        add(step)
+    )
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:442-450}
+  %source[wat]{elaborator.wat:452-469}
 
-@def DataOutputStream.writePath(path : Path)
-  writeNat(path.steps.size ▸toLong ▸toNat)
-  writeRaw(path.start)
-  for (step in path.steps)
-    writeNat(step.mark)
-    writeRaw(step.result)
+%newpage
 
-%compiled[Wasm]
-  %source[wat]{elaborator.wat:451-463}
-
-@def DataOutputStream.writeProof(proof : Proof)
-  when (proof)
-    is Proof.Sort ↦ node(Proof.TAGS.Sort) { writeNat(proof.rank) }
-    is Proof.Var ↦ node(Proof.TAGS.Var) { writeNat(proof.index) }
-    is Proof.Global ↦ node(Proof.TAGS.Global) { writeNat(proof.index) }
-    is Proof.Use ↦ node(Proof.TAGS.Use) { writeNat(proof.index); writeProof(proof.argument) }
-    is Proof.Pi ↦ node(Proof.TAGS.Pi) { writeProof(proof.domain); writeProof(proof.codomain) }
-    is Proof.Lam ↦ node(Proof.TAGS.Lam) { writeProof(proof.domain); writeRaw(proof.bodyType); writeProof(proof.body) }
-    is Proof.App ↦ node(Proof.TAGS.App) {
-      writeRaw(proof.domain); writeRaw(proof.codomain)
-      writeProof(proof.function); writeProof(proof.argument)
-    }
-    is Proof.Cast ↦ node(Proof.TAGS.Cast) {
-      writePath(proof.source); writePath(proof.target)
-      writeProof(proof.targetType); writeProof(proof.subject)
-    }
-
-%compiled[Wasm]
-  %source[wat]{elaborator.wat:464-497}
-
-@def Elaborator.elaborate(input : InputStream) : ByteArrayOutputStream
-  val bytes = input ▸buffered
-  val subject = bytes ▸native(0)
-  val statement = bytes ▸native(0)
-  require(bytes ▸read = -1)
-  asType(statement)
-  val checked = convert(infer(subject), statement)
-  val certificate = ByteArrayOutputStream(64 · 1024)
-  val output = DataOutputStream(certificate)
-  output ▸writeBytes("Explicit PTSrk Proof Certificate v5\n")
-  output ▸writeNat(1)
-  output ▸writeRaw(statement)
-  output ▸writeProof(checked)
-  return certificate
+  def Proof.write(childrenWritten : Boolean = false) : Proof
+    if (out = null) return this
+    if (¬childrenWritten)
+      when (this)
+        is Proof.App ↦
+          function ▸write
+          argument ▸write
+        is Proof.Lam ↦
+          domain ▸write
+          body ▸write
+        is Proof.Pi ↦
+          domain ▸write
+          codomain ▸write
+        is Proof.Cast ↦
+          subject ▸write
+          targetType ▸write
+        is Proof.Use ↦ argument ▸write
+        else ↦ Unit
+    out ▸writeByte(this::tag.ordinal)
+    when (this)
+      is Proof.Sort ↦ out ▸writeNat(rank)
+      is Proof.Var ↦ out ▸writeNat(index)
+      is Proof.App ↦
+        domain ▸write
+        codomain ▸write
+      is Proof.Lam ↦ bodyType ▸write
+      is Proof.Pi ↦ Unit
+      is Proof.Global ↦ out ▸writeNat(index)
+      is Proof.Cast ↦
+        source ▸write
+        target ▸write
+      is Proof.Use ↦ out ▸writeNat(index)
+    out ▸flush
+    return this
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:498-531}
+  %source[wat]{elaborator.wat:413-442}
+
+  def Term.write()
+    if (out = null) return
+    out ▸writeByte(this::tag.ordinal)
+    when (this)
+      is Term.Sort ↦ out ▸writeNat(rank)
+      is Term.Var ↦ out ▸writeNat(index)
+      is Term.Global ↦ out ▸writeNat(index)
+      is Term.App ↦
+        function ▸write
+        argument ▸write
+      is Term.Lam ↦
+        domain ▸write
+        body ▸write
+      is Term.Pi ↦
+        domain ▸write
+        codomain ▸write
+
+%compiled[Wasm]
+  %source[wat]{elaborator.wat:443-451}
+
+  def Path.write()
+    if (out = null) return
+    start ▸write
+    for (step in steps)
+      out ▸writeBoolean(true)
+      out ▸writeNat(step.mark)
+      step.result ▸write
+    out ▸writeBoolean(false)
+
+%compiled[Wasm]
+  %source[wat]{elaborator.wat:470-477}
+
+  def Proof.cast(source : Term, target : Term, formation : Proof) : Proof
+    val left = source ▸path
+    val right = target ▸path
+    require(left.end = right.end)
+    return Proof.Cast(left, right, formation, this) ▸write(childrenWritten: true)
+
+%compiled[Wasm]
+  %source[wat]{elaborator.wat:478-483}
+
+Ranks, indices and reduction marks share the same natural-number encoding. Values from 0 through 127 occupy one byte. For larger values, `writeNat` chooses the shortest field of 2, 4, 8 or 16 bytes that fits. The high bit of byte 1, 2, 4 and each subsequent power-of-two position indicates whether the field continues. The writer fills the field from the least significant end and emits it most significant byte first. The checker’s `readNat` uses the same boundaries.
+
+  def DataOutputStream.writeNat(value : Nat)
+    if (value < 0b10000000)
+      writeByte(value ▸toLong ▸toInt)
+      return
+    var n = value ▸toLong
+    var length : Int32 = 1
+    var bits : Int32 = 0b00000111
+    while (length < 16 && n ushr bits > 0)
+      set bits += 8 · length - 1
+      set length += length
+    val field = ByteArray(length)
+    for (pos in length downTo 1)
+      val boundary = ((pos and (pos - 1)) = 0)
+      val marker = if (boundary && pos < length) 0b10000000 else 0
+      val mask = if (boundary) 0b01111111 else 0b11111111
+      set field[pos - 1] = ((n.toInt() and mask) or marker).toByte()
+      set n = n ushr (if (boundary) 0b00000111 else 8)
+    write(field)
+
+%compiled[Wasm]
+  %source[wat]{elaborator.wat:370-412}
+
+# Elaborating a closed judgment
+
+The elaborator writes the entry count as a one-byte array so that standard output delivers the complete header before the first term is read. It then derives the subject. If its inferred type and the claimed type agree only after reduction, the final cast records the two paths to their common normal form. Once the claim passes and the input is exhausted, the elaborator writes the end-of-proof tag and the claimed type.
+
+  def elaborate(input : DataInputStream)
+    out ▸?writeBytes~ Explicit PTSrk Proof Certificate v7\n
+    out ▸?write(byteArrayOf(1))
+    val j = Term.readNative(input) ▸derive
+    val statement = Term.readNative(input)
+    val needsCast = (out ≠ null) ∧ ¬equal(j.writtenType, statement)
+    val a = if (needsCast) statement ▸derive
+            else with(Typechecker()) { statement ▸derive }
+    require(a.type is NormalTerm.Sort ∧ j.type = a.term)~ Claimed type mismatch
+    if (needsCast)
+      requireNotNull(j.proof) ▸cast(j.writtenType, statement, requireNotNull(a ▸asType))
+    require(input ▸read = -1)
+    out ▸?writeByte(Proof::tags.entries.size)
+    statement ▸write
+
+%compiled[Wasm]
+  %source[wat]{elaborator.wat:484-524}
+
+To elaborate the published consistency witness, run the following command from this directory. It reads the annotated term and its claimed type from standard input and writes the proof certificate to standard output.
+
+```sh
+node tools/run.mjs elaborate < examples/consistency.bin > consistency.xpr
+```
+
+A successful run produces a 9,289-byte XPR7 certificate. Check it independently with `node tools/run.mjs check < consistency.xpr`. If elaboration exits unsuccessfully, discard any partial output.
 
 %printcompiledappendix{Appendix I: WebAssembly translation}
