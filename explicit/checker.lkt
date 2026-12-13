@@ -72,23 +72,6 @@ The decoder delivers one statement and its proof at a time. The verifier keeps t
 %compiled[Wasm]
   %source[wat]{checker.wat:1-39}
 
-## Reading binary fields
-
-Read a signed short first. A nonnegative short is the natural itself. A negative short signals six more bytes. Append them in wire order and clear the high bit of the assembled word to recover its 63-bit magnitude. A tag selects a constructor from the datatype expected at that position.
-
-@def DataInputStream.readNat() : Nat
-  var word = readShort() ▸toLong
-  if (word < 0)
-    repeat(3) { set word = (word shl 16) or (readUnsignedShort() ▸toLong) }
-    set word = word and Int64.MAX_VALUE
-  return word ▸toNat
-
-@def <T> DataInputStream.readTag(tags : List<T>) : T =
-  tags[readUnsignedByte()]? ?: throw IllegalArgumentException~ Unknown constructor tag
-
-%compiled[Wasm]
-  %source[wat]{checker.wat:40-85}
-
 ## Ordinary terms
 
 The constructor order defines the entries of `Term.TAGS`. The companion method `Term.read(s)` consumes one prefix tree. A leaf has one integer field and a binary constructor has two children. Returning from the last child therefore places the stream at the next field. Each compound term caches its volume so the verifier can locate a marked redex without recounting a subtree.
@@ -108,14 +91,13 @@ The constructor order defines the entries of `Term.TAGS`. The companion method `
   Global(index : Nat)
     volume: 1
   companion object
-    def read(s : DataInputStream) : Term
-      return when (s.readTag(Term.TAGS.entries))
-        Term.TAGS.Sort ↦ Sort(s ▸readNat)
-        Term.TAGS.Var ↦ Var(s ▸readNat)
-        Term.TAGS.App ↦ App(read(s), read(s))
-        Term.TAGS.Lam ↦ Lam(read(s), read(s))
-        Term.TAGS.Pi ↦ Pi(read(s), read(s))
-        Term.TAGS.Global ↦ Global(s ▸readNat)
+    def read(s : DataInputStream) = when (s.readTag(Term.TAGS.entries))
+      Term.TAGS.Sort ↦ Sort(s ▸readNat)
+      Term.TAGS.Var ↦ Var(s ▸readNat)
+      Term.TAGS.App ↦ App(read(s), read(s))
+      Term.TAGS.Lam ↦ Lam(read(s), read(s))
+      Term.TAGS.Pi ↦ Pi(read(s), read(s))
+      Term.TAGS.Global ↦ Global(s ▸readNat)
 
 %compiled[Wasm]
   %source[wat]{checker.wat:86-124}
@@ -368,6 +350,23 @@ A successful call to `verifyProof` returns the ordinary term obtained by erasure
 
 %compiled[Wasm]
   %source[wat]{checker.wat:399-471}
+
+# Helper methods
+
+Read a signed short first. A nonnegative short is the natural itself. A negative short signals six more bytes. Append them in wire order and clear the high bit of the assembled word to recover its 63-bit magnitude. A tag selects a constructor from the datatype expected at that position.
+
+@def DataInputStream.readNat() : Nat
+  var word = readShort() ▸toLong
+  if (word < 0)
+    repeat(3) { set word = (word shl 16) or (readUnsignedShort() ▸toLong) }
+    set word = word and Int64.MAX_VALUE
+  return word ▸toNat
+
+@def <T> DataInputStream.readTag(tags : List<T>) : T =
+  tags[readUnsignedByte()]? ?: throw IllegalArgumentException~ Unknown constructor tag
+
+%compiled[Wasm]
+  %source[wat]{checker.wat:40-85}
 
 # Accepting a closed certificate
 

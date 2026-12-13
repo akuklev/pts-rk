@@ -10,8 +10,10 @@ for unit in checker elaborator; do
     python3 -m literate_kotlin.cli --extract-only --jvm-records -o "$build" "$unit.lkt"
     # The pinned tangler leaves Term's inherited "volume: expression" in the JVM output.
     # Expand it to a stored property, including the Nat type for literal initializers.
+    # Its nested expression-bodied reader also needs Kotlin's definition sign and recursive result type.
     sed -E -e 's/System\.in([^[:alnum:]_]|$)/System.`in`\1/g' \
         -e '/^sealed interface Term \{$/,/^\}$/ {
+            s/^(    fun read\(s : DataInputStream\)) ==? when /\1 : Term = when /
             s/^    volume: ([0-9]+)$/    override val volume : Nat = Nat(\1)/
             s/^    volume: /    override val volume = /
         }' \
