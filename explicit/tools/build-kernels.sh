@@ -16,7 +16,8 @@ for unit in checker elaborator; do
 \
 import ptsrk.explicit.cli.Nat\
 import ptsrk.explicit.cli.toNat\
-import kotlin.jvm.JvmStatic as Main
+import ptsrk.explicit.cli.get\
+import ptsrk.explicit.cli.minus
         ' -e 's/System\.in([^[:alnum:]_]|$)/System.`in`\1/g' \
         -e '/^sealed interface Term \{$/,/^\}$/ {
             s/^    volume: ([0-9]+)$/    override val volume : Nat = Nat(\1)/
@@ -25,7 +26,7 @@ import kotlin.jvm.JvmStatic as Main
         -e '/^fun .*: Nat \{$/,/^\}/s/^([[:space:]]*return )([0-9]+)$/\1Nat(\2)/' \
         -e '/^  is Sort -> /s/Sort\(0\)/Sort(Nat.ZERO)/g' \
         "$build/$unit.kt" > "$stage/$unit.kt"
-    python3 tools/constructor-tags.py "$unit.lkt" "$stage/$unit.kt"
+    python3 tools/project-jvm.py "$unit.lkt" "$stage/$unit.kt"
     mv "$stage/$unit.kt" "$build/$unit.kt"
     wat2wasm "$unit.wat" -o "$build/$unit.wasm"
 done

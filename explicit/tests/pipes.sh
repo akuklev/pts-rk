@@ -36,13 +36,13 @@ done
 status=0
 "${jvm[@]}" check < /dev/null > "$work/out" 2> "$work/err" || status=$?
 [[ $status == 1 && ! -s "$work/out" && -s "$work/err" ]]
-# The Java probe prints a marker after a successful call to the static main.
+# The Java probe prints a marker after a successful call to the annotated method.
 probe() {
     local status=0
     java -cp "$jar" tests/Applications.java "$1" "$expected" > "$work/out" 2> "$work/err" || status=$?
     [[ $status == "$2" ]]
     if [[ $status == 0 ]]; then
-        grep -Fxq 'Checker.main returned' "$work/out"
+        grep -Fxq 'Checker.checkStdIn returned' "$work/out"
     else
         [[ ! -s "$work/out" ]]
     fi

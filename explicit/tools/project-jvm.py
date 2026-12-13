@@ -1,10 +1,16 @@
-"""Project associated constructor enums and their companion readers to Kotlin."""
+"""Project constructor enums, companion readers and named entry points to JVM Kotlin."""
 from pathlib import Path
 import re
 import sys
 
 from literate_kotlin.document import parts
 from literate_kotlin.records import record_headers
+
+
+def entry_point(match):
+    indent, name = match.groups()
+    launcher = '' if name == 'main' else f'{indent}@JvmStatic fun main() = {name}()\n'
+    return f'{launcher}{indent}@JvmStatic\n{indent}fun {name}()'
 
 
 def project(literate, kotlin):
@@ -41,7 +47,8 @@ def project(literate, kotlin):
         declarations[i] = body + '\n' + enum + '\n}' + declaration[len(declaration.rstrip()):]
     if tags:
         raise ValueError(f'JVM declarations missing for {", ".join(tags)}')
-    return '\n\n'.join(declarations)
+    return re.sub(r'^([ \t]*)@Main\n\1fun (\w+)\(\)', entry_point,
+                  '\n\n'.join(declarations), flags=re.MULTILINE)
 
 
 if __name__ == '__main__':

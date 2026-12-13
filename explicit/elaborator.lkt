@@ -236,7 +236,7 @@ The local context contains one ordinary domain per binder. Lookup weakens the st
   is Sort ↦ Judgement(Proof.Sort(raw.rank), Sort(0))
   is Var ↦
     val distance = raw.index + 1
-    val domain = context[context.size - distance ▸toInt]
+    val domain = context[context.size - distance]
     Judgement(Proof.Var(raw.index), domain ▸lift(distance))
   is Global ↦ throw IllegalArgumentException("Global in a normsubst input")
   is Lam ↦
@@ -265,7 +265,7 @@ The constructor tag and its ordered fields form a prefix code. The writer emits 
 
 @def DataOutputStream.writeNat(value : Nat)
   val n = value ▸toLong
-  if (n ≤ Int16.MAX_VALUE) writeShort(n ▸toInt)
+  if (n ≤ Int16.MAX_VALUE) writeShort(n)
   else writeLong(n or Int64.MIN_VALUE)
 
 @def DataOutputStream.node(tag : Enum<*>, fields : () -> Unit)

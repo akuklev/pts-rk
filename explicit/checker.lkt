@@ -52,7 +52,7 @@ The first line reads `Explicit PTSrk Proof Certificate v5`. The title ends with 
 
 For example, the judgment $𝒰₀ : 𝒰₀$ occupies 44 bytes with an LF line ending. After the title line and two-byte count, the statement and proof each consist of tag zero followed by a two-byte zero rank. The [format specification](FORMAT.md) gives every field.
 
-The companion method `Checker.main` checks one certificate from standard input. It first validates the title, then reads each statement and its proof. One `Checker` instance retains accepted statements, so later entries can cite them. After the last entry, `main` checks EOF and returns.
+The companion method `Checker.checkStdIn` checks one certificate from standard input. It first validates the title, then reads each statement and its proof. One `Checker` instance retains accepted statements, so later entries can cite them. After the last entry, `checkStdIn` checks EOF and returns.
 
 @import java.io.DataInputStream
 
@@ -61,7 +61,7 @@ The companion method `Checker.main` checks one certificate from standard input. 
 @class Checker
   companion object
     @Main
-    def main()
+    def checkStdIn()
       require(readln() = "Explicit PTSrk Proof Certificate v5")
       val cert = DataInputStream(System.in)
       with(Checker())
@@ -77,11 +77,11 @@ The companion method `Checker.main` checks one certificate from standard input. 
 
   def lookupVariableDomain(index : Nat) : Term
     require(index < depth)
-    return domains[domains.lastIndex - index ▸toInt]
+    return domains[domains.lastIndex - index]
 
   def lookupStatement(index : Nat) : Term
     require(index < statementCount)
-    return statements[index ▸toInt]
+    return statements[index]
 
   def <T> withBinder(domain : Term, verify : () -> T) : T
     domains ▸add(domain)

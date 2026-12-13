@@ -37,7 +37,7 @@ class Applications {
             default -> throw new IllegalArgumentException(args[0]);
         };
         System.setIn(input);
-        Checker.main();
-        System.out.println("Checker.main returned");
+        Checker.checkStdIn();
+        System.out.println("Checker.checkStdIn returned");
     }
 }

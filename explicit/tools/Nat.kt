@@ -1,5 +1,6 @@
 package ptsrk.explicit.cli
 
+import java.io.DataOutput
 import java.math.BigInteger
 
 /** JVM representation of a Literate Kotlin natural. Values through Long.MAX_VALUE use Long. */
@@ -46,12 +47,11 @@ value class Nat private constructor(private val magnitude: Number) : Comparable<
         require(magnitude is Long)
         return magnitude
     }
-    fun toInt(): Int {
-        val n = toLong()
-        require(n <= Int.MAX_VALUE)
-        return n.toInt()
-    }
     override fun toString() = magnitude.toString()
 }
 
 fun Long.toNat() = Nat(this)
+
+internal operator fun <T> List<T>.get(index: Nat): T = get(Math.toIntExact(index.toLong()))
+internal operator fun Int.minus(n: Nat): Int = Math.toIntExact(Math.subtractExact(toLong(), n.toLong()))
+internal fun DataOutput.writeShort(n: Long) = writeShort(Math.toIntExact(n))

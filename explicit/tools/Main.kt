@@ -42,7 +42,7 @@ fun launch(start: () -> Unit) {
 
 fun main(args: Array<String>) {
     when (args.firstOrNull()) {
-        "check" -> Checker.main()
+        "check" -> Checker.checkStdIn()
         "elaborate" -> elaborate(args.drop(1).toTypedArray())
         else -> launch { error("Expected check or elaborate [INPUT|-] [OUTPUT|-]") }
     }
