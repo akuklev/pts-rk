@@ -1,6 +1,7 @@
 package ptsrk.explicit.cli
 
 import java.io.OutputStream
+import it.unimi.dsi.fastutil.longs.LongArrayList
 import java.nio.ByteOrder
 import kotlin.system.exitProcess
 import ptsrk.explicit.typechecker.main as typecheck
@@ -14,18 +15,16 @@ annotation class Main
 // Give the input bytes an ordered NIO view over the same array.
 fun ByteArray.order(order: ByteOrder) = java.nio.ByteBuffer.wrap(this).order(order)
 
-fun writeWords(output: OutputStream, words: Int64List<Long>, start: Long, size: Long) {
-    val chunk = ByteArray(DEFAULT_BUFFER_SIZE)
-    var offset = 0L
-    while (offset < size) {
-        val count = minOf(size - offset, chunk.size.toLong()).toInt()
-        for (i in 0 until count) {
-            val at = start + offset + i
-            chunk[i] = (words[at / 8] ushr ((at % 8).toInt() shl 3)).toByte()
+fun writeWords(output: OutputStream, words: LongArrayList) {
+    val buffer = java.nio.ByteBuffer.allocate(DEFAULT_BUFFER_SIZE).order(ByteOrder.LITTLE_ENDIAN)
+    for (i in 0 until words.size) {
+        buffer.putLong(words.getLong(i))
+        if (!buffer.hasRemaining()) {
+            output.write(buffer.array(), 0, buffer.position())
+            buffer.clear()
         }
-        output.write(chunk, 0, count)
-        offset += count
     }
+    output.write(buffer.array(), 0, buffer.position())
     output.flush()
 }
 

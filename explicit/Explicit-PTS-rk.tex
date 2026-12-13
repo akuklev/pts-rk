@@ -411,17 +411,17 @@ None of these bounds includes discovering a decoration of an ordinary term. In f
 
 ## An implementation and a consistency certificate
 
-The %href{checker.pdf}{literate Kotlin checker} implements the sequential algorithm of Theorem <#mn>, including abbreviated applications of earlier theorems. The XPR2 format records every integer, including each universe rank and subtree end, in one 64-bit little-endian word. The checker computes the product rank directly in constant time. The %href{elaborator.pdf}{literate Kotlin elaborator} takes the two prefix trees used by the normalizing-substitution checker, the subject $t$ followed by its claimed classifier $K$. It reconstructs the omitted domains and codomains. When a conversion is needed, it records marked contractions from both types to their common normal form. The elaborator can write the certificate directly to the checker through a pipe. On the JVM the checker reads its certificate from standard input into a byte array and views it as little-endian words. The JVM checker represents terms by immutable Kotlin data classes and stores binder domains as references to those terms. The elaborator uses fastutil’s 64-bit integer array list. Both Wasm translations use packed records in linear memory, initially one 64 KiB page. Each listing includes the corresponding WebAssembly text beside the Kotlin code.
+The %href{checker.pdf}{literate Kotlin checker} implements the sequential algorithm of Theorem <#mn>, including abbreviated applications of earlier theorems. The XPR2 format records every integer, including each universe rank and subtree end, in one 64-bit little-endian word. The checker computes the product rank directly in constant time. The %href{elaborator.pdf}{literate Kotlin elaborator} takes the two prefix trees used by the normalizing-substitution checker, the subject $t$ followed by its claimed classifier $K$. It reconstructs the omitted domains and codomains. When a conversion is needed, it records marked contractions from both types to their common normal form. The elaborator can write the certificate directly to the checker through a pipe. On the JVM the checker reads its certificate from standard input into a byte array and views it as little-endian words. The two Kotlin programs share an algebraic datatype with a constructor for each ordinary term former and one for global references. Ranks, indices and reduction marks have type `Nat`. The elaborator constructs decorated proofs and reduction paths as separate datatypes and serializes them into a word buffer. Both Wasm translations use packed records in linear memory, initially one 64 KiB page. Each listing includes the corresponding WebAssembly text beside the Kotlin code.
 
 $$
 \begin{array}{@{}lrrrr@{}}
  & \text{Literate source} & \text{Kotlin} & \text{Wasm text} & \text{Wasm bytes}\\
 \hline
-\text{Checker} & 273 & 215 & 541 & 2285\\
-\text{Elaborator} & 389 & 342 & 523 & 2657
+\text{Checker} & 295 & 244 & 541 & 2285\\
+\text{Elaborator} & 278 & 238 & 523 & 2657
 \end{array}
 $$
-The first three columns count nonempty lines. Literate source includes the prose and links to the translation. Kotlin counts the extracted JVM source. The final column measures the modules assembled by WABT 1.0.39. The JVM entry points are included. The counts exclude the shared JVM storage and I/O support, library dependencies and the Node host.
+The first three columns count nonempty lines. Literate source includes the prose and links to the translation. Kotlin counts the extracted JVM source. The final column measures the modules assembled by WABT 1.0.39. The JVM entry points are included. The counts exclude the shared JVM natural-number and I/O support, library dependencies and the Node host.
 
 For the published internal consistency witness $t:K$ %citep{internal}, the elaborator turns 1,930 bytes into a single closed theorem of 122,800 bytes. Erasing its proof and serializing its statement recovers both original byte strings exactly. This witness needs no casts. Its expansion comes from the explicit annotations and the word encoding. The tests exercise nontrivial conversions on other judgments.
 

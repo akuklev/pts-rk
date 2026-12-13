@@ -60,6 +60,8 @@ The `@Main` annotation makes the primary constructor the application entry point
 
 @import ptsrk.explicit.typechecker.Tag.*
 
+@import ptsrk.explicit.typechecker.Term.*
+
 The checker builds a tree for each ordinary term it reads. Its context stores references to the domains of the enclosing binders. A separate list contains the statements of earlier entries in certificate order. On the JVM these are ordinary Kotlin objects. Wasm stores nodes as packed records and uses word offsets for references.
 
 @Main class Typechecker : Application
@@ -77,40 +79,49 @@ The checker builds a tree for each ordinary term it reads. Its context stores re
 
 On the JVM, `order` wraps the input byte array in a buffer with the requested byte order. The resulting integer view shares that array. Each read advances the position by one word.
 
-The enum lists tags in wire-code order, so a validated binary tag indexes its entry directly. An ordinary application, lambda or product has two children. Only the second child of a lambda or product is under a new binder. Both the reader and the substitution routines use this distinction, including when a lambda's *annotation* contains variables.
+The wire tag selects a constructor while decoding. Once a term is built its constructor determines the meaning and types of its fields.
 
-@enum class Tag(val code: Int64, val isBinder: Boolean = false, val isBinary: Boolean = isBinder)
-  SORT(0), VAR(1), APP(2, isBinary: true), LAM(3, isBinder: true),
-  PI(4, isBinder: true), CAST(5), GLOBAL(6), USE(7)
+@data Tag { SORT, VAR, APP, LAM, PI, CAST, GLOBAL, USE }
 
 %compiled[Wasm]
   %source[wat]{checker.wat:39-43}
 
-An atom carries a universe rank, a de Bruijn index or a global index. A branch carries its two children. Both expose their subtree volume, the node count used to locate a marked contraction in preorder. Constructing a branch reuses the children and computes the volume once.
+An application has a function and an argument. A lambda has a domain and a body, while a product has a domain and a codomain. A global reference names an earlier statement. Each compound term caches its volume when constructed, so the checker can locate a marked redex without recounting a subtree.
 
-@sealed interface Term
-  val tag: Tag
-  val volume: Int64
+@val one : Nat = 1
 
-@data class Atom(override val tag: Tag, val index: Int64) : Term
-  override val volume = 1L
+@val zero : Nat = 0
 
-@data class Branch(override val tag: Tag, val left: Term, val right: Term) : Term
-  override val volume = 1 + left.volume + right.volume
+@data Term
+  val volume : Nat
+  Sort(rank : Nat)
+    override val volume = one
+  Var(index : Nat)
+    override val volume = one
+  Global(index : Nat)
+    override val volume = one
+  App(function : Term, argument : Term)
+    override val volume = one + function.volume + argument.volume
+  Lam(domain : Term, body : Term)
+    override val volume = one + domain.volume + body.volume
+  Pi(domain : Term, codomain : Term)
+    override val volume = one + domain.volume + codomain.volume
 
 %compiled[Wasm]
   %source[wat]{checker.wat:44-65}
 
-@val universe = Atom(SORT, 0)
+@val universe = Sort(zero)
 
 ## Universe ranks
 
-A universe node holds its numerical rank in one word. For a dependent product with domain rank $i$ and codomain rank $j$, the product rule gives $\max(i+1,j)$. Computing it takes constant time.
+A universe node carries its rank as a natural number. For a dependent product with domain rank $i$ and codomain rank $j$, the product rule gives $\max(i+1,j)$. XPR2 uses the range of a nonnegative signed 64-bit word for both literal and computed ranks.
 
-@def productRank(a: Int64, b: Int64): Int64
-  if (a < b) return b
-  require(a < Int64.MAX_VALUE)
-  return a + 1
+@val wordMax = Nat(Int64.MAX_VALUE)
+
+@def productRank(a : Nat, b : Nat) : Nat
+  val rank = maxOf(a + 1, b)
+  require(rank ≤ wordMax)
+  return rank
 
 %compiled[Wasm]
   %source[wat]{checker.wat:66-81}
@@ -119,21 +130,35 @@ A universe node holds its numerical rank in one word. For a dependent product wi
 
 A statement, an application annotation and a term along a conversion path all use the same ordinary syntax. Each node promises the offset of the first word after it, measured from the start of the file. The reader parses the children in order and checks where it actually stopped. A variable index must be smaller than the current binder depth. A global index must name an earlier entry.
 
-@def Typechecker.literal(depth: Int64): Term
-  val code = input ▸get
-  require(code ≥ 0 ∧ code < Tag.entries.size)
-  val tag = Tag.entries[code ▸toInt]
-  val end = input ▸get
-  require(end > input ▸position ∧ end ≤ input ▸limit)
-  val term: Term
-  if (tag.isBinary)
-    set term = Branch(tag, literal(depth), literal(if (tag.isBinder) depth + 1 else depth))
-  else
-    val index = input ▸get
-    require(index ≥ 0 ∧ (tag = SORT ∨
-                          (tag = VAR ∧ index < depth) ∨ (tag = GLOBAL ∧ index < statements.size)))
-    set term = Atom(tag, index)
-  require(input ▸position ▸toLong = end)
+@def Typechecker.word() : Nat = Nat(input ▸get)
+
+@def Typechecker.tag() : Tag
+  val code = word()
+  require(code < Nat(Tag.entries.size))
+  return Tag.entries[code ▸toInt]
+
+@def Typechecker.end() : Nat
+  val end = word()
+  require(end > Nat(input ▸position) ∧ end ≤ Nat(input ▸limit))
+  return end
+
+@def Typechecker.index(bound : Nat) : Nat
+  val i = word()
+  require(i < bound)
+  return i
+
+@def Typechecker.literal(depth : Nat) : Term
+  val tag = tag()
+  val end = end()
+  val term = when (tag)
+    SORT ↦ Sort(word())
+    VAR ↦ Var(index(depth))
+    GLOBAL ↦ Global(index(Nat(statements.size)))
+    APP ↦ App(literal(depth), literal(depth))
+    LAM ↦ Lam(literal(depth), literal(depth + 1))
+    PI ↦ Pi(literal(depth), literal(depth + 1))
+    else ↦ throw IllegalArgumentException("Expected an ordinary term")
+  require(Nat(input ▸position) = end)
   return term
 
 %compiled[Wasm]
@@ -143,14 +168,15 @@ A statement, an application annotation and a term along a conversion path all us
 
 A variable's declared type was written before that variable and any younger binders entered the context. To compare it with a type at the use site, `lifted` adds `by` to each free index. The cutoff counts the binders encountered *inside* the declared type. Crossing a lambda or product raises the cutoff in its body only. Weakening changes no constructors, so unequal volumes disprove a match immediately.
 
-@def lifted(a: Term, b: Term, by: Int64, cut: Int64): Boolean
-  if (a.volume ≠ b.volume ∨ a.tag ≠ b.tag) return false
-  if (a is Branch ∧ b is Branch)
-    val bodyCut = if (a.tag.isBinder) cut + 1 else cut
-    return lifted(a.left, b.left, by, cut) ∧ lifted(a.right, b.right, by, bodyCut)
-  if (a !is Atom ∨ b !is Atom) return false
-  if (a.tag = VAR ∧ a.index ≥ cut) return a.index + by = b.index
-  return a.index = b.index
+@def lifted(a : Term, b : Term, by : Nat, cut : Nat) : Boolean
+  if (a.volume ≠ b.volume) return false
+  return when (a)
+    is Sort ↦ b is Sort ∧ a.rank = b.rank
+    is Global ↦ b is Global ∧ a.index = b.index
+    is Var ↦ b is Var ∧ b.index = (if (a.index ≥ cut) a.index + by else a.index)
+    is App ↦ b is App ∧ lifted(a.function, b.function, by, cut) ∧ lifted(a.argument, b.argument, by, cut)
+    is Lam ↦ b is Lam ∧ lifted(a.domain, b.domain, by, cut) ∧ lifted(a.body, b.body, by, cut + 1)
+    is Pi ↦ b is Pi ∧ lifted(a.domain, b.domain, by, cut) ∧ lifted(a.codomain, b.codomain, by, cut + 1)
 
 %compiled[Wasm]
   %source[wat]{checker.wat:120-160}
@@ -159,16 +185,19 @@ For substitution, the distinguished variable has index `cut` after passing under
 
 For example, substituting the free variable numbered 0 for $x$ in $λy:A.\,x$ with closed $A$ must produce body index 1. Index 0 there would refer to $y$. Calling `lifted(arg, target, cut, 0)` makes exactly this check at an occurrence of $x$. Every replacement has at least one node, so a body already larger than the target cannot possibly match.
 
-@def replaced(body: Term, arg: Term, target: Term, cut: Int64): Boolean
+@def replaced(body : Term, arg : Term, target : Term, cut : Nat) : Boolean
   if (body.volume > target.volume) return false
-  if (body is Atom ∧ body.tag = VAR ∧ body.index = cut) return lifted(arg, target, cut, 0)
-  if (body.tag ≠ target.tag) return false
-  if (body is Branch ∧ target is Branch)
-    val bodyCut = if (body.tag.isBinder) cut + 1 else cut
-    return replaced(body.left, arg, target.left, cut) ∧ replaced(body.right, arg, target.right, bodyCut)
-  if (body !is Atom ∨ target !is Atom) return false
-  if (body.tag = VAR ∧ body.index > cut) return body.index - 1 = target.index
-  return body.index = target.index
+  return when (body)
+    is Sort ↦ target is Sort ∧ target.rank = body.rank
+    is Global ↦ target is Global ∧ target.index = body.index
+    is Var ↦ if (body.index = cut) lifted(arg, target, cut, zero)
+             else target is Var ∧ target.index = (if (body.index > cut) body.index - 1 else body.index)
+    is App ↦ target is App ∧ replaced(body.function, arg, target.function, cut) ∧
+             replaced(body.argument, arg, target.argument, cut)
+    is Lam ↦ target is Lam ∧ replaced(body.domain, arg, target.domain, cut) ∧
+             replaced(body.body, arg, target.body, cut + 1)
+    is Pi ↦ target is Pi ∧ replaced(body.domain, arg, target.domain, cut) ∧
+            replaced(body.codomain, arg, target.codomain, cut + 1)
 
 %compiled[Wasm]
   %source[wat]{checker.wat:161-208}
@@ -177,29 +206,33 @@ For example, substituting the free variable numbered 0 for $x$ in $λy:A.\,x$ wi
 
 A mark counts ordinary nodes, whereas the reader's end offsets count words. At mark 0 the current subtree itself must be a redex $(λx:A.b)\,u$. Its proposed result must pass `replaced(b, u, result, 0)`. For a positive mark, the boundary between the children is one plus the volume of the left child. This tells the checker which child contains the redex. The enclosing tag and the entire other child must agree literally. In the introductory example a change to $P$ would therefore fail even if the contraction inside $v$ were correct.
 
-@def contraction(a: Term, b: Term, mark: Int64): Boolean
-  if (a !is Branch) return false
-  if (mark = 0L)
-    val f = a.left
-    return a.tag = APP ∧ f is Branch ∧ f.tag = LAM ∧ replaced(f.right, a.right, b, 0)
-  if (mark < 0 ∨ mark ≥ a.volume ∨ b !is Branch ∨ a.tag ≠ b.tag) return false
-  val split = 1 + a.left.volume
-  if (mark < split) return contraction(a.left, b.left, mark - 1) ∧ lifted(a.right, b.right, 0, 0)
-  return lifted(a.left, b.left, 0, 0) ∧ contraction(a.right, b.right, mark - split)
+@def contraction(a : Term, b : Term, mark : Nat) : Boolean
+  if (mark ≥ a.volume) return false
+  if (mark = zero)
+    return a is App ∧ a.function is Lam ∧ replaced(a.function.body, a.argument, b, zero)
+  def descend(left : Term, right : Term, nextLeft : Term, nextRight : Term) : Boolean
+    val split = left.volume + 1
+    if (mark < split) return contraction(left, nextLeft, mark - 1) ∧ lifted(right, nextRight, zero, zero)
+    return lifted(left, nextLeft, zero, zero) ∧ contraction(right, nextRight, mark - split)
+  return when (a)
+    is App ↦ b is App ∧ descend(a.function, a.argument, b.function, b.argument)
+    is Lam ↦ b is Lam ∧ descend(a.domain, a.body, b.domain, b.body)
+    is Pi ↦ b is Pi ∧ descend(a.domain, a.codomain, b.domain, b.codomain)
+    else ↦ false
 
 %compiled[Wasm]
   %source[wat]{checker.wat:209-274}
 
 A path stores its starting term even when the step count is zero. Each proposed result becomes the source for the next marked step. The caller needs both ends, so `path` returns the starting term and leaves the final term in `arrival`. The cast rule saves the first arrival before reading the other path.
 
-@def Typechecker.path(depth: Int64): Term
-  val steps = input ▸get
-  require(steps ≥ 0 ∧ steps ≤ input ▸remaining)
+@def Typechecker.path(depth: Nat): Term
+  val steps = word()
+  require(steps ≤ Nat(input ▸remaining))
   val start = literal(depth)
   var current = start
-  var i = 0L
+  var i = zero
   while (i < steps)
-    val mark = input ▸get
+    val mark = word()
     val next = literal(depth)
     require(contraction(current, next, mark))
     set current = next
@@ -214,26 +247,25 @@ A path stores its starting term even when the step count is zero. Each proposed 
 
 The optional term `expected` expresses the parent’s demand. A term gives the type to match. A null demand asks whether the result is a universe and, if so, which one. In the latter case the return value is its rank, which may itself be zero. The caller knows how to interpret the return value from the demand it made.
 
-@def demand(a: Term, expected: Term?, by: Int64): Int64
+@def demand(a : Term, expected : Term?, by : Nat) : Nat
   if (expected = null)
-    require(a is Atom ∧ a.tag = SORT)
-    return a.index
-  require(lifted(a, expected, by, 0))
-  return 0
+    require(a is Sort)
+    return a.rank
+  require(lifted(a, expected, by, zero))
+  return zero
 
 %compiled[Wasm]
   %source[wat]{checker.wat:302-311}
 
 For an application under a universe demand, substitution can give a universe at the root in just two ways. The codomain can already be that universe, or the whole codomain can be its bound variable and the argument can erase to that universe. For example, $B=x$ and $u=𝒰_2$ give $B[u/x]=𝒰_2$. If the root of $B$ is a product, substituting in its children leaves it a product. These root tests avoid traversing $B$ merely to discover the rank.
 
-@def application(body: Term, arg: Term, expected: Term?): Int64
+@def application(body : Term, arg : Term, expected : Term?) : Nat
   if (expected ≠ null)
-    require(replaced(body, arg, expected, 0))
-    return 0
-  require(body is Atom)
-  if (body.tag = SORT) return body.index
-  require(body.tag = VAR ∧ body.index = 0L ∧ arg is Atom ∧ arg.tag = SORT)
-  return arg.index
+    require(replaced(body, arg, expected, zero))
+    return zero
+  if (body is Sort) return body.rank
+  require(body is Var ∧ body.index = zero ∧ arg is Sort)
+  return arg.rank
 
 %compiled[Wasm]
   %source[wat]{checker.wat:312-335}
@@ -250,68 +282,64 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
 
 **Casts.** The fields arrive in the order the checker needs them. Read both paths and compare their endpoints. Check the target decoration under a universe demand and match its erasure to the second path's start. Finally check the subject against the first path's start. Its erasure is already in `erased` when the cast answers the parent's demand at the target type. In the introductory example that erasure is $h$.
 
-@def Typechecker.derive(depth: Int64, expected: Term?): Int64
-  val code = input ▸get
-  require(code ≥ 0 ∧ code < Tag.entries.size)
-  val tag = Tag.entries[code ▸toInt]
-  val end = input ▸get
-  require(end > input ▸position ∧ end ≤ input ▸limit)
-  var rank = 0L
-  if (tag = SORT ∨ tag = VAR ∨ tag = GLOBAL)
-    val value = input ▸get
-    require(value ≥ 0)
-    set erased = Atom(tag, value)
-    if (tag = SORT)
-      set rank = demand(universe, expected, 0)
-    else if (tag = VAR)
-      require(value < depth)
-      set rank = demand(context[(depth - value - 1) ▸toInt], expected, value + 1)
-    else
-      require(value < statements.size)
-      set rank = demand(statements[value ▸toInt], expected, 0)
-  else if (tag = LAM ∨ tag = PI)
-    val domainRank = derive(depth, null)
-    val domain = erased
-    context ▸add(domain)
-    if (tag = PI)
-      val bodyRank = derive(depth + 1, null)
-      set rank = demand(Atom(SORT, productRank(domainRank, bodyRank)), expected, 0)
-    else
-      val bodyType = literal(depth + 1)
-      derive(depth + 1, bodyType)
-      set rank = demand(Branch(PI, domain, bodyType), expected, 0)
-    context ▸removeAt(depth ▸toInt)
-    set erased = Branch(tag, domain, erased)
-  else if (tag = APP ∨ tag = USE)
-    val product: Branch
-    val function: Term
-    if (tag = APP)
-      val domain = literal(depth)
-      val body = literal(depth + 1)
-      set product = Branch(PI, domain, body)
-      derive(depth, product)
-      set function = erased
-    else
-      val theorem = input ▸get
-      require(theorem ≥ 0 ∧ theorem < statements.size)
-      val t = statements[theorem ▸toInt]
-      require(t is Branch ∧ t.tag = PI)
-      set product = t
-      set function = Atom(GLOBAL, theorem)
-    derive(depth, product.left)
-    set rank = application(product.right, erased, expected)
-    set erased = Branch(APP, function, erased)
-  else
-    require(tag = CAST)
-    val source = path(depth)
-    val middle = arrival
-    val target = path(depth)
-    require(lifted(middle, arrival, 0, 0))
-    derive(depth, null)
-    require(lifted(erased, target, 0, 0))
-    derive(depth, source)
-    set rank = demand(target, expected, 0)
-  require(input ▸position ▸toLong = end)
+@def Typechecker.derive(depth : Nat, expected : Term?) : Nat
+  val tag = tag()
+  val end = end()
+  val rank = when (tag)
+    SORT ↦
+      set erased = Sort(word())
+      demand(universe, expected, zero)
+    VAR ↦
+      val i = index(depth)
+      set erased = Var(i)
+      demand(context[(depth - i - 1) ▸toInt], expected, i + 1)
+    GLOBAL ↦
+      val i = index(Nat(statements.size))
+      set erased = Global(i)
+      demand(statements[i ▸toInt], expected, zero)
+    PI, LAM ↦
+      val domainRank = derive(depth, null)
+      val domain = erased
+      context ▸add(domain)
+      val type : Term
+      if (tag = PI)
+        val bodyRank = derive(depth + 1, null)
+        set type = Sort(productRank(domainRank, bodyRank))
+        set erased = Pi(domain, erased)
+      else
+        val bodyType = literal(depth + 1)
+        derive(depth + 1, bodyType)
+        set type = Pi(domain, bodyType)
+        set erased = Lam(domain, erased)
+      context ▸removeAt(depth ▸toInt)
+      demand(type, expected, zero)
+    APP, USE ↦
+      val product : Pi
+      val function : Term
+      if (tag = APP)
+        set product = Pi(literal(depth), literal(depth + 1))
+        derive(depth, product)
+        set function = erased
+      else
+        val i = index(Nat(statements.size))
+        val statement = statements[i ▸toInt]
+        require(statement is Pi)
+        set product = statement
+        set function = Global(i)
+      derive(depth, product.domain)
+      val argument = erased
+      set erased = App(function, argument)
+      application(product.codomain, argument, expected)
+    CAST ↦
+      val source = path(depth)
+      val middle = arrival
+      val target = path(depth)
+      require(lifted(middle, arrival, zero, zero))
+      derive(depth, null)
+      require(lifted(erased, target, zero, zero))
+      derive(depth, source)
+      demand(target, expected, zero)
+  require(Nat(input ▸position) = end)
   return rank
 
 %compiled[Wasm]
@@ -335,11 +363,11 @@ The result 1 means every entry checked. The host distinguishes a failed certific
   set erased = universe
   set arrival = universe
   require(input ▸get = XPR2)
-  val entries = input ▸get
-  require(entries ≥ 0 ∧ entries ≤ input ▸remaining)
-  for (entry in 0L until entries)
-    val statement = literal(0)
-    derive(0, statement)
+  val entries = word()
+  require(entries ≤ Nat(input ▸remaining))
+  for (entry in 0 until entries ▸toInt)
+    val statement = literal(zero)
+    derive(zero, statement)
     statements ▸add(statement)
   require(¬input ▸hasRemaining)
   return 1

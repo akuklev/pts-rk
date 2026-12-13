@@ -20,6 +20,7 @@ kernel-test: kernels
 	node tests/kernels.mjs _build/kernels
 	bash tests/pipes.sh
 	java -cp _build/kernels/kernels.jar tests/Applications.java examples/consistency.xpr
+	"$${KOTLINC:-kotlinc}" -classpath _build/kernels/kernels.jar -script tests/terms.kts
 
 kernel-pdfs:
 	$(PYTHON) tools/build-listings.py

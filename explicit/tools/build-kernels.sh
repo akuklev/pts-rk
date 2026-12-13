@@ -9,7 +9,7 @@ export PYTHONPATH="${LITERATE_KOTLIN_DIR:-$HOME/air/Literate_Kotlin}${PYTHONPATH
 for unit in checker elaborator; do
     python3 -m literate_kotlin.cli --extract-only --jvm-records -o "$build" "$unit.lkt"
     # Stock Kotlin requires backticks for Java's System.in field.
-    sed 's/^\([[:space:]]*val input = System\.\)in\.readBytes()/\1`in`.readBytes()/' "$build/$unit.kt" > "$stage/$unit.kt"
+    sed -E 's/System\.in([^[:alnum:]_]|$)/System.`in`\1/g' "$build/$unit.kt" > "$stage/$unit.kt"
     mv "$stage/$unit.kt" "$build/$unit.kt"
     # Project an @Main application class to the JVM's file-level entry point.
     app=$(sed -nE 's/^@Main class ([[:alpha:]_][[:alnum:]_]*) : Application \{.*/\1/p' "$build/$unit.kt")
@@ -20,7 +20,7 @@ for unit in checker elaborator; do
 done
 dep=$(python3 tools/fastutil.py resolve "$build/deps")
 "${KOTLINC:-kotlinc}" -Werror -cp "$dep" "$build/checker.kt" "$build/elaborator.kt" \
-    tools/Main.kt tools/Int64List.kt -include-runtime -d "$stage/kernels.jar"
+    tools/Main.kt tools/Nat.kt -include-runtime -d "$stage/kernels.jar"
 jar --update --file "$stage/kernels.jar" --main-class ptsrk.explicit.cli.MainKt
 python3 tools/fastutil.py bundle "$dep" "$stage/kernels.jar"
 mv "$stage/kernels.jar" "$build/kernels.jar"
