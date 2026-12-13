@@ -18,7 +18,7 @@ class Applications {
             if (stream.read() != -1 || checker.getVerifier().getStatementCount() != 1 || checker.getVerifier().getDepth() != 0)
                 throw new AssertionError("Incomplete judgment");
             // Simulate a pipe delivering one byte at a time, with the writer
-            // still open after a malformed header. Rejection needs no next byte.
+            // still open after the LF of a malformed title. Rejection needs no next byte.
             var bad = new InputStream() {
                 int count;
                 @Override public int read(byte[] b, int off, int len) {
@@ -28,8 +28,7 @@ class Applications {
                 }
                 @Override public int read() {
                     if (count == 4) throw new AssertionError("Waited for data after bad header");
-                    count++;
-                    return 0;
+                    return ++count == 4 ? '\n' : 'x';
                 }
             };
             System.setIn(bad);

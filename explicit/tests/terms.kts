@@ -53,33 +53,30 @@ try {
 }
 
 
-// A well-framed XPR5 entry may still fail typing: decode U₀ : U₁, then verify it.
-val wire = java.util.HexFormat.of().parseHex(
-    "585052350001000001000000")
-var decoded = 0
-DataInputStream(wire.inputStream()).readCertificate { statement, proof ->
-    decoded++
+// Decode U₀ : U₁ from its binary fields, then verify the resulting values.
+fun hex(s: String) = java.util.HexFormat.of().parseHex(s)
+DataInputStream(hex("000001000000").inputStream()).use { input ->
+    val statement = Term.read(input)
+    val proof = Proof.read(input)
     check(statement == Sort(Nat(1)) && proof == Proof.Sort(Nat.ZERO))
     check(runCatching { verifier.verifyAndRegisterEntry(statement, proof) }
         .exceptionOrNull() is IllegalArgumentException)
-}
-check(decoded == 1 && verifier.statementCount == 2)
-
-// Keep all 63 magnitude bits of an index until the verifier checks its scope.
-val wideIndex = java.util.HexFormat.of().parseHex(
-    "585052350001018123456789abcdef000000")
-DataInputStream(wideIndex.inputStream()).readCertificate { statement, _ ->
-    check(statement == Var(Nat(0x0123456789abcdefL)))
+    check(input.read() == -1 && verifier.statementCount == 2)
 }
 
-// Whitespace and high bytes remain data, including at the certificate boundary.
-val binaryRank = java.util.HexFormat.of().parseHex("58505235000100800000000a0d20ff000000")
-DataInputStream(binaryRank.inputStream()).readCertificate { term, _ ->
-    check(term == Sort(Nat(0x0a0d20ff)))
-}
-for (suffix in listOf(0x09, 0x0a, 0x0d, 0x20, 0x85, 0xff)) {
-    val input = DataInputStream((wire + suffix.toByte()).inputStream())
-    check(runCatching { input.readCertificate { _, _ -> } }.exceptionOrNull() is IllegalArgumentException)
+// Keep all 63 magnitude bits of an index and preserve binary whitespace inside a rank.
+check(Term.read(DataInputStream(hex("018123456789abcdef").inputStream())) == Var(Nat(0x0123456789abcdefL)))
+check(Term.read(DataInputStream(hex("00800000000a0d20ff").inputStream())) == Sort(Nat(0x0a0d20ff)))
+
+// Only the title is read as a line. EOF must follow the last valid proof immediately.
+val certificate = "Explicit PTSrk Proof Certificate v5\n".toByteArray() + hex("0001000000000000")
+try {
+    for (suffix in listOf(0x09, 0x0a, 0x0d, 0x20, 0x85, 0xff)) {
+        System.setIn((certificate + suffix.toByte()).inputStream())
+        check(runCatching { Typechecker() }.exceptionOrNull() is IllegalArgumentException)
+    }
+} finally {
+    System.setIn(stdin)
 }
 
 // The term companion reads exactly one tree, leaving the following field available.

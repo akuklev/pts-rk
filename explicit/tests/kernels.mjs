@@ -49,6 +49,8 @@ function native([tag,a,b]) {
   return [tag,...native(a),...native(b)];
 }
 const pair = (a,b) => Buffer.from([...native(a),...native(b)]);
+const title = 'Explicit PTSrk Proof Certificate v5';
+const header = Buffer.from(title + '\n', 'ascii');
 function file(entries) {
   const w = [];
   function field(value) {
@@ -59,7 +61,7 @@ function file(entries) {
     else bytes.writeBigUInt64BE((1n << 63n) | n);
     w.push(...bytes);
   }
-  w.push(...Buffer.from('XPR5'));
+  w.push(...header);
   field(entries.length);
   function put([tag,...fields]) {
     w.push(tag);
@@ -86,8 +88,8 @@ function inspect(bytes) {
     i += 8;
     return value;
   }
-  assert.equal(bytes.toString('ascii', 0, 4), 'XPR5');
-  i = 4;
+  assert.deepEqual(bytes.subarray(0, header.length), header);
+  i = header.length;
   assert.equal(nat(),1n);
   function node(explicit) {
     const tag = bytes[i++];
@@ -235,7 +237,7 @@ await both('elaborate',pair(lam(u(largest),wideBody),pi(u(largest),u(1))),false)
 await both('elaborate',identityAt(index => ap(lam(U,domainAt(index+1)),U)),false,true);
 await both('elaborate',pair(u(largest+1n),U),false,true);
 // A literal prefix contains one entry, the ordinary U0 classifier and the proof's Sort tag.
-const sortPrefix = Buffer.from('58505235000100000000','hex');
+const sortPrefix = Buffer.concat([header,Buffer.from('000100000000','hex')]);
 for (const [value,hex] of [[0n,'0000'], [32767n,'7fff'], [32768n,'8000000000008000'],
                           [0x0123456789abcdefn,'8123456789abcdef'], [largest,'ffffffffffffffff']]) {
   const expected = Buffer.concat([sortPrefix,Buffer.from(hex,'hex')]);
@@ -243,19 +245,28 @@ for (const [value,hex] of [[0n,'0000'], [32767n,'7fff'], [32768n,'80000000000080
   assert.deepEqual(xpr,expected);
 }
 const small=file([[U,U]]);
-assert.equal(small.toString('hex'), '585052350001000000000000');
+assert.deepEqual(small, Buffer.concat([header,Buffer.from('0001000000000000','hex')]));
 await both('check',small,true);
 const longRank = Buffer.concat([sortPrefix,Buffer.from('8000000000008000','hex')]);
 // Readers follow the flag even for small magnitudes; writers always choose the shorter form.
 await both('check',Buffer.concat([sortPrefix,Buffer.from('8000000000000000','hex')]),true);
-await both('check',Buffer.from('585052358000000000000001000000000000','hex'),true);
+await both('check',Buffer.concat([header,Buffer.from('8000000000000001000000000000','hex')]),true);
 for (let size = 0; size < longRank.length; size++) await both('check',longRank.subarray(0,size),false);
 for (const legacy of ['58505233010000000015000000000000000000000000220000000000000000000000',
-                      '5850523400000001000000000000000000000000000000000000'])
+                      '5850523400000001000000000000000000000000000000000000', '585052350001000000000000'])
   await both('check',Buffer.from(legacy,'hex'),false);
-for (const [offset, byte] of [[3,52], [5,255], [6,255], [6,6], [6,7], [7,128], [9,8], [10,128]]) {
+const frame = line => Buffer.concat([Buffer.from(line, 'ascii'), small.subarray(header.length)]);
+const crlf = frame(title + '\r\n'), cr = frame(title + '\r');
+for (const valid of [crlf, cr]) await both('check',valid,true);
+// 0x0a is the high byte of this count. It belongs to the binary body.
+const countWithLF = file(Array.from({length: 0x0a00}, () => [U,U]));
+await both('check',countWithLF,true);
+await both('check',Buffer.concat([Buffer.from(title + '\r\n'),countWithLF.subarray(header.length)]),true);
+for (const line of [title, title + ' \n', title.replace('v5','v4') + '\n'])
+  await both('check',frame(line),false);
+for (const [offset, byte] of [[1,255], [2,255], [2,6], [2,7], [3,128], [5,8], [6,128]]) {
   const malformed=Buffer.from(small);
-  malformed[offset]=byte;
+  malformed[header.length + offset]=byte;
   await both('check',malformed,false);
 }
 await both('check',Buffer.concat([small,Buffer.from([0])]),false);
@@ -264,7 +275,7 @@ await both('check',file([[U,global(largest)]]),false);
 
 // A long entry count and multiple 64 KiB input pages.
 const large = file(Array.from({length:32768}, () => [U,U]));
-assert.equal(large.subarray(4,12).toString('hex'),'8000000000008000');
+assert.equal(large.subarray(header.length,header.length+8).toString('hex'),'8000000000008000');
 await both('check',large,true);
 let source, offset, chunk;
 const streaming = await kernel('checker',location, target => {
@@ -273,7 +284,7 @@ const streaming = await kernel('checker',location, target => {
   offset += n;
   return n;
 });
-for (const [bytes, maxRead, valid] of [[small,1,true],[longRank,1,true],[longRank.subarray(0,-1),2,false],[large,3,true],[large,65536,true],
+for (const [bytes, maxRead, valid] of [[small,1,true],[crlf,1,true],[cr,1,true],[longRank,1,true],[longRank.subarray(0,-1),2,false],[large,3,true],[large,65536,true],
                                        [large.subarray(0,-1),7,false],[Buffer.concat([small,Buffer.alloc(1)]),1,false]]) {
   source=bytes; offset=0; chunk=maxRead;
   if (valid) assert.equal(streaming.checkStdin(),1);

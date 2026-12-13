@@ -30,7 +30,7 @@ When two types differ syntactically, reduce each to normal form, recording one m
 
 # Program entry and storage
 
-The input gives the subject and claimed classifier as two consecutive normsubst prefix trees. The output is an XPR5 certificate. After the four-byte magic comes the entry count. Tags take one byte. Every natural uses the same two- or eight-byte encoding. The judgment stores the original classifier followed by its fully decorated proof, including any marked conversion paths.
+The input gives the subject and claimed classifier as two consecutive normsubst prefix trees. The elaborator begins the XPR5 certificate with the ASCII title line `Explicit PTSrk Proof Certificate v5` with an LF terminator, followed by the binary entry count. Tags take one byte. Every natural uses the same two- or eight-byte encoding. The judgment stores the original classifier followed by its fully decorated proof, including any marked conversion paths.
 
 The JVM enters `main`, which calls the constructor marked `@Main`. The constructor reads standard input when the input path is omitted or is `-`. A named file uses the same byte reader. With no output path it writes the completed binary certificate to standard output. Each invocation creates an Elaborator with its own storage and cursors. In Wasm, instantiating the module creates the corresponding state; the Node driver supplies bytes at offset zero.
 
@@ -326,13 +326,13 @@ The constructor tag and its ordered fields form a prefix code. The writer emits 
   val checked = convert(infer(subject), statement)
   val certificate = ByteArrayOutputStream(64 · 1024)
   val output = DataOutputStream(certificate)
-  output ▸writeInt(XPR5)
+  output ▸writeBytes("Explicit PTSrk Proof Certificate v5\n")
   output ▸writeNat(1)
   output ▸writeRaw(statement)
   output ▸writeProof(checked)
   return certificate
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:498-530}
+  %source[wat]{elaborator.wat:498-531}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}
