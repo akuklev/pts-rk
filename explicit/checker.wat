@@ -495,12 +495,11 @@
                   (i32.load8_u (i32.add (local.get $titleBytes) (local.get $i)))) (then unreachable))
       (local.set $i (i32.add (local.get $i) (i32.const 1)))
       (br_if $compare (i32.lt_u (local.get $i) (i32.const 35))))
-    ;; Like DataInputStream.readLine, consume LF, CRLF or CR before the binary count.
+    ;; Consume an optional CR and the required LF. The next byte is the count.
     (local.set $end (i32.load8_u (call $take (i64.const 1))))
-    (if (i32.eq (local.get $end) (i32.const 10)) (then return))
-    (if (i32.ne (local.get $end) (i32.const 13)) (then unreachable))
-    (if (i32.ne (i32.load8_u (call $take (i64.const 1))) (i32.const 10))
-      (then (global.set $cursor (i64.sub (global.get $cursor) (i64.const 1))))))
+    (if (i32.eq (local.get $end) (i32.const 13))
+      (then (local.set $end (i32.load8_u (call $take (i64.const 1))))))
+    (if (i32.ne (local.get $end) (i32.const 10)) (then unreachable)))
   (func $typecheck (param $bytes i64) (param $streaming i32) (result i32)
     (local $entries i64) (local $entry i64) (local $statement i64) (local $scratch i64)
     (global.set $resource (i32.const 0))

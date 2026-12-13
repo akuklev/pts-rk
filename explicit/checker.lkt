@@ -48,13 +48,11 @@ A certificate contains an ordered list of closed judgments, each with a statemen
 
 # The XPR5 certificate and program entry
 
-The first line reads `Explicit PTSrk Proof Certificate v5`. The binary entry count follows the line ending. Each entry contains an ordinary statement followed by its decorated proof. Each constructor starts with a one-byte tag. Ranks, indices, counts and reduction marks share a big-endian encoding that takes two or eight bytes.
+The first line reads `Explicit PTSrk Proof Certificate v5`. The title ends with LF or CRLF. The next byte starts the binary entry count. Each entry contains an ordinary statement followed by its decorated proof. Each constructor starts with a one-byte tag. Ranks, indices, counts and reduction marks share a big-endian encoding that takes two or eight bytes.
 
 For example, the judgment $𝒰₀ : 𝒰₀$ occupies 44 bytes with an LF line ending. After the title line and two-byte count, the statement and proof each consist of tag zero followed by a two-byte zero rank. The [format specification](FORMAT.md) gives every field.
 
-The `@Main` annotation makes the primary constructor the entry point. Its initializer checks a single certificate from standard input and exits with status zero after verifying EOF. The ASCII title uses the byte-wise line operation of `DataInput` on the same stream as the binary fields.
-
-@import java.io.DataInput
+The `@Main` annotation makes the primary constructor the entry point. Its initializer checks a single certificate from standard input and exits with status zero after verifying EOF. Kotlin reads the title with `readln()` before opening the binary reader on standard input.
 
 @import java.io.DataInputStream
 
@@ -67,11 +65,11 @@ The `@Main` annotation makes the primary constructor the entry point. Its initia
 The decoder delivers one statement and its proof at a time. The verifier keeps the domains of enclosing binders and the statements of accepted entries. Checking a proof needs only these values and the decoded syntax.
 
 @Main class Typechecker : Application
+  val header = readln()
   val cert = DataInputStream(System.in)
   val verifier = Verifier()
 
   init
-    val header = (cert as DataInput) ▸readLine()
     require(header = "Explicit PTSrk Proof Certificate v5")
     repeat(cert ▸readNat())
       verifier ▸verifyAndRegisterEntry(Term.read(cert), Proof.read(cert))
@@ -80,7 +78,7 @@ The decoder delivers one statement and its proof at a time. The verifier keeps t
 
 %compiled[Wasm]
   %source[wat]{checker.wat:1-39}
-  %source[wat]{checker.wat:489-535}
+  %source[wat]{checker.wat:489-534}
 
 ## Ordinary terms
 

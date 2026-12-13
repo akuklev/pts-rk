@@ -257,7 +257,10 @@ for (const legacy of ['585052330100000000150000000000000000000000002200000000000
   await both('check',Buffer.from(legacy,'hex'),false);
 const frame = line => Buffer.concat([Buffer.from(line, 'ascii'), small.subarray(header.length)]);
 const crlf = frame(title + '\r\n'), cr = frame(title + '\r');
-for (const valid of [crlf, cr]) await both('check',valid,true);
+await both('check',crlf,true);
+await both('check',cr,false);
+await both('check',frame(title + '\r\r\n'),false);
+await both('check',Buffer.concat([Buffer.from([0xff,0x0a]),small.subarray(header.length)]),false);
 // 0x0a is the high byte of this count. It belongs to the binary body.
 const countWithLF = file(Array.from({length: 0x0a00}, () => [U,U]));
 await both('check',countWithLF,true);
@@ -286,7 +289,7 @@ const streaming = await kernel('checker',location, target => {
   offset += n;
   return n;
 });
-for (const [bytes, maxRead, valid] of [[small,1,true],[crlf,1,true],[cr,1,true],[longRank,1,true],[longRank.subarray(0,-1),2,false],[large,3,true],[large,65536,true],
+for (const [bytes, maxRead, valid] of [[small,1,true],[crlf,1,true],[cr,1,false],[longRank,1,true],[longRank.subarray(0,-1),2,false],[large,3,true],[large,65536,true],
                                        [large.subarray(0,-1),7,false],[Buffer.concat([small,Buffer.alloc(1)]),1,false]]) {
   source=bytes; offset=0; chunk=maxRead;
   if (valid) assert.equal(streaming.checkStdin(),1);

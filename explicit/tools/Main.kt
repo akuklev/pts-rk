@@ -27,9 +27,16 @@ fun launch(start: () -> Unit) {
     } catch (e: java.io.EOFException) {
         System.err.println("Incomplete certificate")
         exitProcess(1)
+    } catch (e: java.nio.charset.CharacterCodingException) {
+        System.err.println("Invalid certificate title")
+        exitProcess(1)
     } catch (e: java.io.IOException) {
         System.err.println(e.message)
         exitProcess(2)
+    } catch (e: RuntimeException) {
+        // readln() reports EOF before the first character as a RuntimeException.
+        System.err.println(e.message ?: e.toString())
+        exitProcess(1)
     }
 }
 

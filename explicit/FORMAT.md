@@ -9,7 +9,7 @@ XPR5 encodes an ordered list of closed PTS-rk judgments with their typing and co
 | Constructor tag | 1 | Ordinary term 0–5, explicit proof 0–7 |
 | Universe rank, local or global index, path length, reduction mark | 2 or 8 | Nat |
 
-The elaborator emits LF. Both checkers also accept CRLF or a single CR, consuming an LF immediately after CR if present. The binary count starts at the next byte.
+The elaborator emits LF. The checkers accept LF or CRLF. The first byte after LF belongs to the binary entry count.
 
 **Nat.** Read the first two bytes as a big-endian signed short. If it is nonnegative, return it. Otherwise read six more bytes and clear the high bit of the combined eight-byte word. The remaining 63 bits are the magnitude. Writers use the two-byte form through 32,767. Readers also accept the long form of a small value.
 
