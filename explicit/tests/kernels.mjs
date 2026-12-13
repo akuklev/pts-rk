@@ -50,39 +50,43 @@ function native([tag,a,b]) {
 }
 const pair = (a,b) => Buffer.from([...native(a),...native(b)]);
 function file(entries) {
-  const w = [0x32525058,entries.length];
+  const w = [];
+  function field(value, width = 4) {
+    const bytes = Buffer.alloc(width);
+    if (width === 8) bytes.writeBigInt64LE(BigInt(value));
+    else bytes.writeUInt32LE(Number(value));
+    w.push(...bytes);
+  }
+  w.push(...Buffer.from('XPR3'));
+  field(entries.length);
   function put([tag,...fields]) {
-    w.push(tag,0);
-    const end = w.length-1;
+    w.push(tag);
+    const end = w.length;
+    field(0);
     if (tag === 5) {
       for (const [initial,...steps] of fields.slice(0,2)) {
-        w.push(steps.length); put(initial);
-        for (const [mark,next] of steps) { w.push(mark); put(next); }
+        field(steps.length); put(initial);
+        for (const [mark,next] of steps) { field(mark); put(next); }
       }
       put(fields[2]); put(fields[3]);
-    } else for (const x of fields) Array.isArray(x) ? put(x) : w.push(x);
-    w[end] = w.length;
+    } else for (const x of fields) Array.isArray(x) ? put(x) : field(x, tag === 0 ? 8 : 4);
+    for (let i=0; i<4; i++) w[end+i] = (w.length >>> (8*i)) & 255;
   }
   for (const [type,proof] of entries) { put(type); put(proof); }
-  const bytes = Buffer.alloc(w.length*8);
-  w.forEach((value,i) => bytes.writeBigInt64LE(BigInt(value),8*i));
-  return bytes;
+  return Buffer.from(w);
 }
 
 // Independent decoder strips the proof decorations and encodes literal ranks
 // back to their native digits. All offsets are checked against consumed data.
 function inspect(bytes) {
   let i = 0, casts = 0, contractions = 0;
-  function integer() { return bytes.readBigInt64LE(8*i++); }
-  function word() {
-    const n = integer();
-    assert.ok(n >= 0n && n <= BigInt(Number.MAX_SAFE_INTEGER));
-    return Number(n);
-  }
-  assert.equal(word(),0x32525058);
+  function integer() { const n = bytes.readBigInt64LE(i); i += 8; return n; }
+  function word() { const n = bytes.readUInt32LE(i); i += 4; return n; }
+  assert.equal(bytes.toString('ascii', 0, 4), 'XPR3');
+  i = 4;
   assert.equal(word(),1);
   function node(explicit) {
-    const tag = word(), end = word();
+    const tag = bytes[i++], end = word();
     let result;
     if (tag === 0) result = u(integer());
     else if (tag === 1) result = v(word());
@@ -104,7 +108,7 @@ function inspect(bytes) {
     return result;
   }
   const type=node(false), subject=node(true);
-  assert.equal(8*i,bytes.length);
+  assert.equal(i,bytes.length);
   return {native:pair(subject,type),casts,contractions};
 }
 let cases=0;
@@ -214,20 +218,32 @@ await ordinary(pair(u(largest),U));
 await both('check',file(higherProduct(largest,0)),false);
 await both('elaborate',pair(u(largest+1n),U),false,true);
 const small=file([[U,U]]);
-assert.deepEqual(Array.from({length: small.length / 8}, (_, i) => small.readBigInt64LE(8*i)),
-  [0x32525058n,1n,0n,5n,0n,0n,8n,0n]);
+assert.equal(small.toString('hex'), '58505233010000000015000000000000000000000000220000000000000000000000');
 await both('check',small,true);
-for (let size = 1; size <= 7; size++) {
-  await both('check',Buffer.concat([small,Buffer.alloc(size,0xff)]),true);
-}
-for (const [slot,value] of [[0,0x31525058n], [1,(1n<<32n)+1n], [2,1n<<32n],
-                             [3,(1n<<32n)+5n], [4,-1n], [5,8n], [7,-1n]]) {
+for (let size = 0; size < small.length; size++) await both('check',small.subarray(0,size),false);
+for (const [offset, byte] of [[3,50], [7,255], [8,255], [9,20], [12,128], [20,128], [21,8], [33,128]]) {
   const malformed=Buffer.from(small);
-  malformed.writeBigInt64LE(value,8*slot);
+  malformed[offset]=byte;
   await both('check',malformed,false);
 }
-for (const bad of [small.subarray(0,12),small.subarray(0,-1),
-                   Buffer.concat([small,Buffer.alloc(8)]),file([[U,global(1n<<32n)]])])
-  await both('check',bad,false);
+await both('check',Buffer.concat([small,Buffer.from([0])]),false);
+await both('check',file([[U,global(0xffffffff)]]),false);
+
+// Cross a 16-bit end offset and exercise the streaming reader at field boundaries.
+const large = file(Array.from({length:3000}, () => [U,U]));
+await both('check',large,true);
+let source, offset, chunk;
+const streaming = await kernel('checker',location, target => {
+  const n = Math.min(chunk, target.length, source.length-offset);
+  target.set(source.subarray(offset,offset+n));
+  offset += n;
+  return n;
+});
+for (const [bytes, maxRead, valid] of [[small,1,true],[large,3,true],[large,65536,true],
+                                       [large.subarray(0,-1),7,false],[Buffer.concat([small,Buffer.alloc(1)]),1,false]]) {
+  source=bytes; offset=0; chunk=maxRead;
+  if (valid) assert.equal(streaming.checkStdin(),1);
+  else assert.throws(() => streaming.checkStdin(),WebAssembly.RuntimeError);
+}
 if (nativeChecker) console.log('Native oracle checked the original normsubst inputs');
 console.log(cases,'cross-backend checks passed');

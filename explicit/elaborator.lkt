@@ -30,7 +30,7 @@ When two types differ syntactically, reduce each to normal form, recording one m
 
 # Program entry and storage
 
-The input gives the subject and claimed classifier as two consecutive normsubst prefix trees. The output is an XPR2 certificate. The eight-byte header and the entry count precede one closed judgment. All fields are little-endian 64-bit words, including universe ranks. The judgment stores the original classifier followed by its fully decorated proof, including any marked conversion paths.
+The input gives the subject and claimed classifier as two consecutive normsubst prefix trees. The output is an XPR3 certificate. The eight-byte header includes the entry count. Tags take one byte, ranks eight bytes and offsets, indices, counts and marks four bytes. Multibyte fields are little-endian. The judgment stores the original classifier followed by its fully decorated proof, including any marked conversion paths.
 
 The JVM enters `main`, which calls the constructor marked `@Main`. The constructor reads standard input when the input path is omitted or is `-`. A named file uses the same byte reader. With no output path it writes the completed binary certificate to standard output. Each invocation creates an Elaborator with its own storage and cursors. In Wasm, instantiating the module creates the corresponding state; the Node driver supplies bytes at offset zero.
 
@@ -38,9 +38,7 @@ The JVM enters `main`, which calls the constructor marked `@Main`. The construct
 
 @import java.io.InputStream
 
-@import java.io.OutputStream
-
-@import it.unimi.dsi.fastutil.longs.LongArrayList
+@import java.io.ByteArrayOutputStream
 
 @import ptsrk.explicit.cli.*
 
@@ -89,7 +87,7 @@ The elaborator shares the checker's ordinary term grammar. For example, an appli
 
 # Reading the native wire
 
-Read one subject and one literal classifier, consuming exactly their two prefix trees. A variable carries four little-endian bytes. The normsubst input spells a universe rank in bijective base 255, most significant digit first, followed by a zero byte. Decode it into a natural and check that it fits an XPR2 word.
+Read one subject and one literal classifier, consuming exactly their two prefix trees. A variable carries four little-endian bytes. The normsubst input spells a universe rank in bijective base 255, most significant digit first, followed by a zero byte. Decode it into a natural and check that it fits an eight-byte XPR3 rank.
 
 @def InputStream.octet() : Int32
   val byte = read()
@@ -101,16 +99,16 @@ Read one subject and one literal classifier, consuming exactly their two prefix 
 
 @def InputStream.native(depth : Nat) : Term = when (octet())
   0 ↦
-    var rank = zero
+    var rank : Nat = 0
     var digit = octet()
     while (digit ≠ 0)
       set rank = rank · 255 + digit
-      require(rank ≤ wordMax)
+      require(rank ≤ Int64.MAX_VALUE)
       set digit = octet()
     Sort(rank)
   1 ↦
     val bits = octet() or (octet() shl 8) or (octet() shl 16) or (octet() shl 24)
-    val index = Nat(Integer.toUnsignedLong(bits))
+    val index = Integer.toUnsignedLong(bits) ▸toNat
     require(index < depth)
     Var(index)
   2 ↦ App(native(depth), native(depth))
@@ -144,8 +142,8 @@ Weakening and substitution visit the same constructors. At a variable the operat
 %compiled[Wasm]
   %source[wat]{elaborator.wat:120-128}
 
-@def Term.lift(by : Nat, cut : Nat = zero) : Term
-  if (by = zero) return this
+@def Term.lift(by : Nat, cut : Nat = 0) : Term
+  if (by = 0) return this
   return walk(cut) { v, at ↦ if (v.index < at) v else Var(v.index + by) }
 
 %compiled[Wasm]
@@ -156,7 +154,7 @@ Weakening and substitution visit the same constructors. At a variable the operat
     v.index = at ↦ arg.lift(at)
     v.index > at ↦ Var(v.index - 1)
     else ↦ v
-  return walk(zero, ::image)
+  return walk(0, ::image)
 
 %compiled[Wasm]
   %source[wat]{elaborator.wat:153-181}
@@ -179,7 +177,7 @@ Search for the first redex in preorder, including binder annotations. A step rec
     val second = right.nextStep() ?: return null
     return Step(left.volume + 1 + second.mark, build(left, second.result))
   return when (this)
-    is App ↦ if (function is Lam) Step(zero, function.body.substitute(argument))
+    is App ↦ if (function is Lam) Step(0, function.body.substitute(argument))
              else inside(function, argument, ::App)
     is Lam ↦ inside(domain, body, ::Lam)
     is Pi ↦ inside(domain, codomain, ::Pi)
@@ -249,7 +247,7 @@ The local context contains one ordinary domain per binder. Lookup weakens the st
   is Sort ↦ Judgement(Proof.Sort(raw.rank), universe)
   is Var ↦
     val distance = raw.index + 1
-    val domain = context[(Nat(context.size) - distance) ▸toInt]
+    val domain = context[context.size - distance ▸toInt]
     Judgement(Proof.Var(raw.index), domain.lift(distance))
   is Global ↦ throw IllegalArgumentException("Global in a normsubst input")
   is Lam ↦
@@ -274,50 +272,51 @@ The local context contains one ordinary domain per binder. Lookup weakens the st
 
 # Writing the explicit certificate
 
-Only the writer handles word offsets. It emits a tag, reserves one word for the exclusive end, writes the constructor's fields, and fills in the end. Ranks and indices each occupy one word. An ordinary application and a decorated application have different field layouts; their writers take different input types.
+Only the writer handles byte offsets. It writes the tag, leaves four bytes for the end and fills them with the current output size after writing the children. A separate writer for each of the two kinds of syntax keeps ordinary and decorated application fields in order.
 
-@class Certificate
-  val words = LongArrayList((64 · 1024) ▸div(Int64.SIZE_BYTES))
-
-  def emit(value : Nat)
-    words ▸add(value ▸toLong)
+@class Certificate : ByteArrayOutputStream(64 · 1024)
+  def field(value : Int64, width : Int32 = 4)
+    require(value ≥ 0 ∧ (width = 8 ∨ value ≤ 0xffff_ffffL))
+    for (i in 0 until width)
+      write((value ushr (8 · i)) ▸toInt)
 
   def node(tag : Tag, fields : () -> Unit)
-    words ▸add(tag.ordinal ▸toLong)
-    val slot = words.size
-    words ▸add(0L)
+    write(tag.ordinal)
+    val slot = size()
+    field(0)
     fields()
-    words.set(slot, words.size ▸toLong)
+    for (i in 0 until 4)
+      set buf[slot + i] = (size() ushr (8 · i)) ▸toByte
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:425-433}
+  %source[wat]{elaborator.wat:425-438}
 
 @def Certificate.writeRaw(term : Term)
   when (term)
-    is Sort ↦ node(Tag.SORT) { emit(term.rank) }
-    is Var ↦ node(Tag.VAR) { emit(term.index) }
-    is Global ↦ node(Tag.GLOBAL) { emit(term.index) }
+    is Sort ↦ node(Tag.SORT) { field(term.rank ▸toLong, 8) }
+    is Var ↦ node(Tag.VAR) { field(term.index ▸toLong) }
+    is Global ↦ node(Tag.GLOBAL) { field(term.index ▸toLong) }
     is App ↦ node(Tag.APP) { writeRaw(term.function); writeRaw(term.argument) }
     is Lam ↦ node(Tag.LAM) { writeRaw(term.domain); writeRaw(term.body) }
     is Pi ↦ node(Tag.PI) { writeRaw(term.domain); writeRaw(term.codomain) }
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:434-443}
+  %source[wat]{elaborator.wat:439-451}
 
 @def Certificate.writePath(path : Path)
-  emit(Nat(path.steps.size))
+  field(path.steps.size ▸toLong)
   writeRaw(path.start)
   for (step in path.steps)
-    emit(step.mark)
+    field(step.mark ▸toLong)
     writeRaw(step.result)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:444-456}
+  %source[wat]{elaborator.wat:452-464}
 
 @def Certificate.writeProof(proof : Proof)
   when (proof)
-    is Proof.Sort ↦ node(Tag.SORT) { emit(proof.rank) }
-    is Proof.Var ↦ node(Tag.VAR) { emit(proof.index) }
+    is Proof.Sort ↦ node(Tag.SORT) { field(proof.rank ▸toLong, 8) }
+    is Proof.Var ↦ node(Tag.VAR) { field(proof.index ▸toLong) }
     is Proof.Pi ↦ node(Tag.PI) { writeProof(proof.domain); writeProof(proof.codomain) }
     is Proof.Lam ↦ node(Tag.LAM) { writeProof(proof.domain); writeRaw(proof.bodyType); writeProof(proof.body) }
     is Proof.App ↦ node(Tag.APP) {
@@ -330,28 +329,23 @@ Only the writer handles word offsets. It emits a tag, reserves one word for the 
     }
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:457-491}
+  %source[wat]{elaborator.wat:465-499}
 
 @def Elaborator.elaborate(input : InputStream) : Certificate
   val bytes = input ▸buffered
-  val subject = bytes.native(zero)
-  val statement = bytes.native(zero)
+  val subject = bytes.native(0)
+  val statement = bytes.native(0)
   require(bytes ▸read = -1)
   asType(statement)
   val checked = convert(infer(subject), statement)
   val certificate = Certificate()
-  certificate.words ▸add(XPR2)
-  certificate ▸emit(one)
+  certificate ▸field(XPR3 ▸toLong)
+  certificate ▸field(1)
   certificate ▸writeRaw(statement)
   certificate ▸writeProof(checked)
   return certificate
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:492-520}
-
-@def Certificate.writeTo(output : OutputStream) = writeWords(output, words)
-
-%compiled[Wasm]
-  %source[wat]{elaborator.wat:521-523}
+  %source[wat]{elaborator.wat:500-532}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}

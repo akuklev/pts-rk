@@ -1,10 +1,13 @@
-import { createReadStream } from 'node:fs';
+import { createReadStream, readSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-export async function kernel(unit, directory = new URL('../bin/', import.meta.url)) {
+export async function kernel(unit, directory = new URL('../bin/', import.meta.url), read = buffer => readSync(0, buffer)) {
   const wasm = await readFile(new URL(unit + '.wasm', directory));
-  return (await WebAssembly.instantiate(wasm)).instance.exports;
+  const { instance } = await WebAssembly.instantiate(wasm, { stdin: {
+    read(offset, size) { return read(new Uint8Array(instance.exports.memory.buffer, offset, size)); }
+  } });
+  return instance.exports;
 }
 
 function append(module, bytes, offset) {
@@ -39,16 +42,20 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const module = await kernel(name === 'check' ? 'checker' : 'elaborator');
   try {
-    let length = 0;
-    const input = name === 'check' ? '-' : process.argv[3] ?? '-';
-    for await (const chunk of input === '-' ? process.stdin : createReadStream(input)) {
-      length = append(module, chunk, length);
+    if (name === 'check') {
+      module.checkStdin();
+      console.log('accepted');
+    } else {
+      let length = 0;
+      const input = process.argv[3] ?? '-';
+      for await (const chunk of input === '-' ? process.stdin : createReadStream(input)) {
+        length = append(module, chunk, length);
+      }
+      const result = evaluate(module, name, length);
+      if ((process.argv[4] ?? '-') === '-') {
+        await new Promise((resolve, reject) => process.stdout.write(result, err => err ? reject(err) : resolve()));
+      } else await writeFile(process.argv[4], result);
     }
-    const result = evaluate(module, name, length);
-    if (name === 'check') console.log('accepted');
-    else if ((process.argv[4] ?? '-') === '-') {
-      await new Promise((resolve, reject) => process.stdout.write(result, err => err ? reject(err) : resolve()));
-    } else await writeFile(process.argv[4], result);
   } catch (err) {
     const invalid = err instanceof WebAssembly.RuntimeError && !module.resource.value && !/stack/i.test(err.message);
     const reason = module.resource.value ? 'Arena capacity exhausted' : err.message;

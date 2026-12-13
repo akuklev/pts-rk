@@ -1,20 +1,27 @@
-# XPR2 certificates
+# XPR3 certificates
 
-XPR2 is the version-two wire format used by the explicit sequential checker. It encodes an ordered list of closed PTS-rk judgments together with their explicit typing and conversion evidence.
+XPR3 encodes an ordered list of closed PTS-rk judgments with their typing and conversion evidence. The checker reads one certificate from standard input. The elaborator can write it directly into a pipe.
 
-All integers are nonnegative signed 64-bit little-endian words. Counts, references and offsets must fit the input or the table to which they refer. Each input is one certificate ending at EOF. The checker takes its certificate exclusively from stdin. The elaborator can also read a named input file. The elaborator can send its binary output directly to the checker.
+| Field | Bytes | Encoding |
+|---|---:|---|
+| Magic | 4 | ASCII `XPR3` (hex `58 50 52 33`) |
+| Entry count | 4 | Unsigned little-endian |
+| Constructor tag | 1 | Opcode 0–7 |
+| Exclusive end of a node | 4 | Unsigned absolute byte offset from the beginning of the certificate |
+| Universe rank | 8 | Little-endian integer in 0…2⁶³−1 |
+| Local or global index, path length, reduction mark | 4 | Unsigned little-endian |
 
-On the JVM, `readBytes()` loads the input into one byte array. The checker views it as little-endian 64-bit words and builds ordinary Kotlin term objects. Its binder context and statement table hold references to those terms. The elaborator decodes a buffered stream into ordinary terms and builds decorated proofs and reduction paths as algebraic data. Only the serialized output occupies a fastutil `LongArrayList`, initially sized for 8,192 words. Both Wasm modules start with one 64 KiB page. Input must fit in memory before checking begins, and reading stdin can require a temporary buffer. The Wasm host appends chunks directly to linear memory and grows the same memory for scratch records. The elaborator retains the constructed proof and patches subtree ends before it writes the result. The Wasm arena grows in 64 KiB pages up to 32,767 pages (2 GiB minus one page), keeping byte lengths and offsets within the signed 32-bit interface. This is a limit on input **plus workspace**. Available host memory and call-stack depth also constrain individual runs.
+Fields are adjacent, including at unaligned addresses. Immediately after the count come the entries, each a raw statement and an explicit proof at binder depth zero. Each node starts with its tag and end offset. Parsing its fields must finish at that exact offset. The enclosing syntax determines binder depth. Global indices start at zero and refer to completed entries. EOF follows the last proof, or the count in an empty certificate. The four-byte end field bounds the total length at 2³²−1 bytes. Runtime memory and call-stack limits can be smaller.
 
-1. Header word `0x0000000032525058`, the four ASCII bytes `XPR2` followed by four zero bytes.
-2. Entry count.
-3. For each entry, a raw statement at depth zero followed by an explicit proof at depth zero. Global indices start at zero and refer to completed entries. The checker consumes every complete word and ignores a final fragment of one to seven bytes.
+The 34 bytes below encode 𝒰₀ : 𝒰₀. The first universe ends at byte 21 and the second at byte 34. Spaces and line breaks show the field boundaries.
 
-For example, the eight words `XPR2 | 1 | 0 5 0 | 0 8 0` encode the single judgment 𝒰₀ : 𝒰₀. The two universe nodes end at offsets 5 and 8. Each contains the rank itself, in this case zero.
+```text
+58 50 52 33   01 00 00 00
+00   15 00 00 00   00 00 00 00 00 00 00 00
+00   22 00 00 00   00 00 00 00 00 00 00 00
+```
 
-Ranks range from 0 to 2⁶³−1. The elaborator reads the original normsubst rank digits and writes the value as one word. Regenerate older XPR1 examples from their normsubst inputs with the elaborator.
-
-Each raw or explicit node starts with a tag and an **exclusive end offset in words from the beginning of the file**. Fields then appear in the following order. A subscript + means the binder depth increases by one. The tables spell out the distinction between an ordinary annotation and a checked subderivation.
+XPR3 supersedes XPR2. Regenerate older examples from their normsubst inputs with the elaborator. Within each node the fields occur in the following order. A subscript + means the binder depth increases by one.
 
 | Tag | Raw term fields | Explicit proof fields |
 |---|---|---|
@@ -33,4 +40,8 @@ The elaborator reads the normsubst wire directly. The subject precedes the class
 
 ## Module interface
 
-Before copying input bytes, call `ensure(ceil(byteLength / 8))` on the module. For chunked input, pass the cumulative word count before each append. The first byte goes at offset zero in the exported `memory`. Obtain a fresh view of `memory.buffer` after any call that may grow memory, including `elaborate`. The checker exports `check(byteLength)`, returning 1 on acceptance. The elaborator exports `elaborate(byteLength)`, returning the byte offset of the result, and `outputSize()`, giving its length in bytes. Copy the result before loading the next input. Each entry point resets its scratch state. A failed requirement traps. The host runner reports malformed data with exit code 1 and arena or stack exhaustion with exit code 2. A resource failure gives no decision on the judgment.
+The command-line checker consumes stdin sequentially. On the JVM it calls `System.in.read()` for each byte. The Wasm checker exports `checkStdin()` and imports `stdin.read(offset, capacity) → count`. The host writes up to `capacity` bytes at `offset` in exported linear memory and returns the count, with zero at EOF. The checker keeps up to one 64 KiB page of input, retains a partial field across refills and grows the statement and binder tables as needed.
+
+For the preloaded checker and the elaborator, before copying input bytes, call `ensure(ceil(byteLength / 8))` on the module. For chunked preloading, pass the cumulative word count before each append. The first byte goes at offset zero in the exported `memory`. Obtain a fresh view of `memory.buffer` after any call that may grow memory, including `elaborate`. The checker exports `check(byteLength)`, returning 1 on acceptance. The elaborator exports `elaborate(byteLength)`, returning the byte offset of the result, and `outputSize()`, giving its length in bytes. Copy the result before loading the next input. Each entry point resets its scratch state. A failed requirement traps. The host runner reports malformed data with exit code 1 and arena or stack exhaustion with exit code 2. A resource failure gives no decision on the judgment.
+
+Both Wasm arenas grow up to 32,767 pages. The streaming input page shares that space with working storage. The elaborator buffers the encoded output to fill in each node’s end offset before writing the completed judgment.

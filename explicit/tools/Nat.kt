@@ -21,6 +21,8 @@ value class Nat private constructor(private val magnitude: Number) : Comparable<
         if (magnitude is Long && other.magnitude is Long) return magnitude.compareTo(other.magnitude)
         return big().compareTo(other.big())
     }
+    operator fun compareTo(n: Int) = compareTo(n.toLong())
+    operator fun compareTo(n: Long) = if (magnitude is Long) magnitude.compareTo(n) else 1
     operator fun plus(other: Nat): Nat {
         if (magnitude is Long && other.magnitude is Long) {
             val sum = magnitude + other.magnitude
@@ -51,3 +53,5 @@ value class Nat private constructor(private val magnitude: Number) : Comparable<
     }
     override fun toString() = magnitude.toString()
 }
+
+fun Long.toNat() = Nat(this)

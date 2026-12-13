@@ -19,8 +19,8 @@ In explicit PTSrk, a proof certificate records how two types reduce to a common 
 We present a sequential typechecker that verifies each marked β-reduction and checks
 the proof against its stated type. A tree certificate takes linear time to check.
 In a certificate, a proof can refer to an earlier statement, which the checker reads
-again at each use. For a certificate of $n$ words whose longest statement
-has $m$ words, checking takes $O(mn)$ time, at most $O(n²)$,
+again at each use. For a certificate of $n$ bytes whose longest statement
+has $m$ bytes, checking takes $O(mn)$ time, at most $O(n²)$,
 and $O(n)$ space.
 :::
 
@@ -44,17 +44,15 @@ A certificate contains an ordered list of closed judgments, each with a statemen
 
 **Replay each cast.** In preorder, the outer application of $P\,v$ is node 0, $P$ is node 1, and $v$ begins at node 2. At mark 2 the checker verifies that substituting $a$ for $z$ in $z$ gives $a$ and that the sibling $P$ is unchanged. The paths thus justify the conversion. The checker separately establishes that the target $P\,v$ is a type and that $h$ has the source type $P\,a$.
 
-**Make the statement available.** After an entry passes, a later proof may cite it by index. An abbreviated application reuses the domain and codomain of an earlier product statement. In a tree certificate each literal field pays for a bounded number of scans, so checking takes linear time. In a certificate of $n$ words with maximum statement size $m$ (at least one), rereading a statement at each use gives an $O(mn)$ time bound, at most quadratic in $n$. Space remains linear.
+**Make the statement available.** After an entry passes, a later proof may cite it by index. An abbreviated application reuses the domain and codomain of an earlier product statement. In a tree certificate each literal field pays for a bounded number of scans, so checking takes linear time. In a certificate of $n$ bytes with maximum statement size $m$ (at least one), rereading a statement at each use gives an $O(mn)$ time bound, at most quadratic in $n$. Space remains linear.
 
-# The XPR2 certificate and program entry
+# The XPR3 certificate and program entry
 
-XPR2 uses eight-byte little-endian words throughout. Its first word contains the ASCII bytes `XPR2` followed by four zero bytes. The next word counts the closed judgments. Each syntax node records its tag and its exclusive end offset in words. Universe nodes carry the numerical rank itself.
+XPR3 starts with the four ASCII bytes `XPR3` and a four-byte entry count. Each node has a one-byte tag and a four-byte exclusive end offset measured in bytes from the start of the certificate. Universe ranks take eight bytes. Indices, step counts and marks take four. All multibyte fields are little-endian. Binder depth follows from the syntax.
 
-For example, the words after the header in `XPR2 | 1 | 0 5 0 | 0 8 0` give one judgment $𝒰₀ : 𝒰₀$. The two nodes have tag zero, end at word offsets 5 and 8, and carry rank zero. The [format specification](FORMAT.md) gives the fields for every tag.
+For example, the judgment $𝒰₀ : 𝒰₀$ occupies 34 bytes. Its statement starts at byte 8 and ends at byte 21. Its proof starts there and ends at byte 34. Both nodes have tag 0 and rank 0. The [format specification](FORMAT.md) gives every field.
 
-The `@Main` annotation makes the primary constructor the application entry point. The `input` field reads one certificate from standard input through EOF. The initializer then checks it. Checking succeeds by returning normally. Each instance owns its input and working storage. In Wasm, the Node driver supplies bytes at offset zero in the module’s linear memory.
-
-@import java.nio.ByteOrder
+The `@Main` annotation makes the primary constructor the entry point. Its initializer checks a single certificate from standard input. Each field is consumed once. The byte position lets the checker verify node boundaries even when the input comes from a pipe.
 
 @import ptsrk.explicit.cli.*
 
@@ -65,7 +63,7 @@ The `@Main` annotation makes the primary constructor the application entry point
 The checker builds a tree for each ordinary term it reads. Its context stores references to the domains of the enclosing binders. A separate list contains the statements of earlier entries in certificate order. On the JVM these are ordinary Kotlin objects. Wasm stores nodes as packed records and uses word offsets for references.
 
 @Main class Typechecker : Application
-  val input = System.in ▸readBytes ▸order(ByteOrder.LITTLE_ENDIAN) ▸asLongBuffer
+  var position : Nat = 0
   val context = ArrayList<Term>()
   val statements = ArrayList<Term>()
   var erased: Term = universe
@@ -75,94 +73,98 @@ The checker builds a tree for each ordinary term it reads. Its context stores re
     check()
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:1-38}
-
-On the JVM, `order` wraps the input byte array in a buffer with the requested byte order. The resulting integer view shares that array. Each read advances the position by one word.
+  %source[wat]{checker.wat:1-39}
 
 The wire tag selects a constructor while decoding. Once a term is built its constructor determines the meaning and types of its fields.
 
 @data Tag { SORT, VAR, APP, LAM, PI, CAST, GLOBAL, USE }
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:39-43}
+  %source[wat]{checker.wat:40-44}
 
 An application has a function and an argument. A lambda has a domain and a body, while a product has a domain and a codomain. A global reference names an earlier statement. Each compound term caches its volume when constructed, so the checker can locate a marked redex without recounting a subtree.
-
-@val one : Nat = 1
-
-@val zero : Nat = 0
 
 @data Term
   val volume : Nat
   Sort(rank : Nat)
-    override val volume = one
+    override val volume : Nat = 1
   Var(index : Nat)
-    override val volume = one
+    override val volume : Nat = 1
   Global(index : Nat)
-    override val volume = one
+    override val volume : Nat = 1
   App(function : Term, argument : Term)
-    override val volume = one + function.volume + argument.volume
+    override val volume = function.volume + argument.volume + 1
   Lam(domain : Term, body : Term)
-    override val volume = one + domain.volume + body.volume
+    override val volume = domain.volume + body.volume + 1
   Pi(domain : Term, codomain : Term)
-    override val volume = one + domain.volume + codomain.volume
+    override val volume = domain.volume + codomain.volume + 1
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:44-65}
+  %source[wat]{checker.wat:45-66}
 
-@val universe = Sort(zero)
+@val universe = Sort(0)
 
 ## Universe ranks
 
-A universe node carries its rank as a natural number. For a dependent product with domain rank $i$ and codomain rank $j$, the product rule gives $\max(i+1,j)$. XPR2 uses the range of a nonnegative signed 64-bit word for both literal and computed ranks.
-
-@val wordMax = Nat(Int64.MAX_VALUE)
+A universe node carries its rank as a natural number. For a dependent product with domain rank $i$ and codomain rank $j$, the product rule gives $\max(i+1,j)$. XPR3 uses the range of a nonnegative signed 64-bit word for both literal and computed ranks.
 
 @def productRank(a : Nat, b : Nat) : Nat
   val rank = maxOf(a + 1, b)
-  require(rank ≤ wordMax)
+  require(rank ≤ Int64.MAX_VALUE)
   return rank
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:66-81}
+  %source[wat]{checker.wat:67-105}
 
 ## Reading an ordinary term
 
-A statement, an application annotation and a term along a conversion path all use the same ordinary syntax. Each node promises the offset of the first word after it, measured from the start of the file. The reader parses the children in order and checks where it actually stopped. A variable index must be smaller than the current binder depth. A global index must name an earlier entry.
+A statement, an application annotation and a term along a conversion path all use the same ordinary syntax. Each node promises the offset of the first byte after it, measured from the start of the file. The reader parses the children in order and checks where it actually stopped. A variable index must be smaller than the current binder depth. A global index must name an earlier entry.
 
-@def Typechecker.word() : Nat = Nat(input ▸get)
+@def Typechecker.field(width : Int32) : Nat
+  var bits = 0L
+  for (i in 0 until width)
+    val byte = System.in ▸read
+    require(byte ≥ 0)
+    set bits = bits or ((byte ▸toLong) shl (8 · i))
+  set position += width
+  return bits ▸toNat
 
 @def Typechecker.tag() : Tag
-  val code = word()
-  require(code < Nat(Tag.entries.size))
+  val code = field(1)
+  require(code < Tag.entries.size)
   return Tag.entries[code ▸toInt]
 
 @def Typechecker.end() : Nat
-  val end = word()
-  require(end > Nat(input ▸position) ∧ end ≤ Nat(input ▸limit))
+  val end = field(4)
+  require(end > position)
   return end
 
 @def Typechecker.index(bound : Nat) : Nat
-  val i = word()
+  val i = field(4)
   require(i < bound)
+  return i
+
+@def Typechecker.globalIndex() : Nat
+  val i = field(4)
+  require(i < statements.size)
   return i
 
 @def Typechecker.literal(depth : Nat) : Term
   val tag = tag()
   val end = end()
   val term = when (tag)
-    SORT ↦ Sort(word())
+    SORT ↦ Sort(field(8))
     VAR ↦ Var(index(depth))
-    GLOBAL ↦ Global(index(Nat(statements.size)))
+    GLOBAL ↦ Global(globalIndex())
     APP ↦ App(literal(depth), literal(depth))
     LAM ↦ Lam(literal(depth), literal(depth + 1))
     PI ↦ Pi(literal(depth), literal(depth + 1))
     else ↦ throw IllegalArgumentException("Expected an ordinary term")
-  require(Nat(input ▸position) = end)
+  require(position = end)
   return term
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:82-119}
+  %source[wat]{checker.wat:106-137}
 
 # Weakening and substitution
 
@@ -179,7 +181,7 @@ A variable's declared type was written before that variable and any younger bind
     is Pi ↦ b is Pi ∧ lifted(a.domain, b.domain, by, cut) ∧ lifted(a.codomain, b.codomain, by, cut + 1)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:120-160}
+  %source[wat]{checker.wat:138-178}
 
 For substitution, the distinguished variable has index `cut` after passing under `cut` binders in `body`. A smaller index belongs to one of those binders. An equal index is replaced by the argument lifted across them. A larger index loses one because substitution removes the distinguished binder.
 
@@ -190,7 +192,7 @@ For example, substituting the free variable numbered 0 for $x$ in $λy:A.\,x$ wi
   return when (body)
     is Sort ↦ target is Sort ∧ target.rank = body.rank
     is Global ↦ target is Global ∧ target.index = body.index
-    is Var ↦ if (body.index = cut) lifted(arg, target, cut, zero)
+    is Var ↦ if (body.index = cut) lifted(arg, target, cut, 0)
              else target is Var ∧ target.index = (if (body.index > cut) body.index - 1 else body.index)
     is App ↦ target is App ∧ replaced(body.function, arg, target.function, cut) ∧
              replaced(body.argument, arg, target.argument, cut)
@@ -200,20 +202,20 @@ For example, substituting the free variable numbered 0 for $x$ in $λy:A.\,x$ wi
             replaced(body.codomain, arg, target.codomain, cut + 1)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:161-208}
+  %source[wat]{checker.wat:179-226}
 
 # Replaying a marked contraction
 
-A mark counts ordinary nodes, whereas the reader's end offsets count words. At mark 0 the current subtree itself must be a redex $(λx:A.b)\,u$. Its proposed result must pass `replaced(b, u, result, 0)`. For a positive mark, the boundary between the children is one plus the volume of the left child. This tells the checker which child contains the redex. The enclosing tag and the entire other child must agree literally. In the introductory example a change to $P$ would therefore fail even if the contraction inside $v$ were correct.
+A mark counts ordinary nodes, whereas the reader's end offsets count bytes. At mark 0 the current subtree itself must be a redex $(λx:A.b)\,u$. Its proposed result must pass `replaced(b, u, result, 0)`. For a positive mark, the boundary between the children is one plus the volume of the left child. This tells the checker which child contains the redex. The enclosing tag and the entire other child must agree literally. In the introductory example a change to $P$ would therefore fail even if the contraction inside $v$ were correct.
 
 @def contraction(a : Term, b : Term, mark : Nat) : Boolean
   if (mark ≥ a.volume) return false
-  if (mark = zero)
-    return a is App ∧ a.function is Lam ∧ replaced(a.function.body, a.argument, b, zero)
+  if (mark = 0)
+    return a is App ∧ a.function is Lam ∧ replaced(a.function.body, a.argument, b, 0)
   def descend(left : Term, right : Term, nextLeft : Term, nextRight : Term) : Boolean
     val split = left.volume + 1
-    if (mark < split) return contraction(left, nextLeft, mark - 1) ∧ lifted(right, nextRight, zero, zero)
-    return lifted(left, nextLeft, zero, zero) ∧ contraction(right, nextRight, mark - split)
+    if (mark < split) return contraction(left, nextLeft, mark - 1) ∧ lifted(right, nextRight, 0, 0)
+    return lifted(left, nextLeft, 0, 0) ∧ contraction(right, nextRight, mark - split)
   return when (a)
     is App ↦ b is App ∧ descend(a.function, a.argument, b.function, b.argument)
     is Lam ↦ b is Lam ∧ descend(a.domain, a.body, b.domain, b.body)
@@ -221,18 +223,17 @@ A mark counts ordinary nodes, whereas the reader's end offsets count words. At m
     else ↦ false
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:209-274}
+  %source[wat]{checker.wat:227-292}
 
 A path stores its starting term even when the step count is zero. Each proposed result becomes the source for the next marked step. The caller needs both ends, so `path` returns the starting term and leaves the final term in `arrival`. The cast rule saves the first arrival before reading the other path.
 
 @def Typechecker.path(depth: Nat): Term
-  val steps = word()
-  require(steps ≤ Nat(input ▸remaining))
+  val steps = field(4)
   val start = literal(depth)
   var current = start
-  var i = zero
+  var i : Nat = 0
   while (i < steps)
-    val mark = word()
+    val mark = field(4)
     val next = literal(depth)
     require(contraction(current, next, mark))
     set current = next
@@ -241,7 +242,7 @@ A path stores its starting term even when the step count is zero. Each proposed 
   return start
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:275-301}
+  %source[wat]{checker.wat:293-312}
 
 # Answering a type demand
 
@@ -251,24 +252,24 @@ The optional term `expected` expresses the parent’s demand. A term gives the t
   if (expected = null)
     require(a is Sort)
     return a.rank
-  require(lifted(a, expected, by, zero))
-  return zero
+  require(lifted(a, expected, by, 0))
+  return 0
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:302-311}
+  %source[wat]{checker.wat:313-322}
 
 For an application under a universe demand, substitution can give a universe at the root in just two ways. The codomain can already be that universe, or the whole codomain can be its bound variable and the argument can erase to that universe. For example, $B=x$ and $u=𝒰_2$ give $B[u/x]=𝒰_2$. If the root of $B$ is a product, substituting in its children leaves it a product. These root tests avoid traversing $B$ merely to discover the rank.
 
 @def application(body : Term, arg : Term, expected : Term?) : Nat
   if (expected ≠ null)
-    require(replaced(body, arg, expected, zero))
-    return zero
+    require(replaced(body, arg, expected, 0))
+    return 0
   if (body is Sort) return body.rank
-  require(body is Var ∧ body.index = zero ∧ arg is Sort)
+  require(body is Var ∧ body.index < 1 ∧ arg is Sort)
   return arg.rank
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:312-335}
+  %source[wat]{checker.wat:323-346}
 
 # Checking the proof constructors
 
@@ -287,16 +288,16 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
   val end = end()
   val rank = when (tag)
     SORT ↦
-      set erased = Sort(word())
-      demand(universe, expected, zero)
+      set erased = Sort(field(8))
+      demand(universe, expected, 0)
     VAR ↦
       val i = index(depth)
       set erased = Var(i)
       demand(context[(depth - i - 1) ▸toInt], expected, i + 1)
     GLOBAL ↦
-      val i = index(Nat(statements.size))
+      val i = globalIndex()
       set erased = Global(i)
-      demand(statements[i ▸toInt], expected, zero)
+      demand(statements[i ▸toInt], expected, 0)
     PI, LAM ↦
       val domainRank = derive(depth, null)
       val domain = erased
@@ -312,7 +313,7 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
         set type = Pi(domain, bodyType)
         set erased = Lam(domain, erased)
       context ▸removeAt(depth ▸toInt)
-      demand(type, expected, zero)
+      demand(type, expected, 0)
     APP, USE ↦
       val product : Pi
       val function : Term
@@ -321,7 +322,7 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
         derive(depth, product)
         set function = erased
       else
-        val i = index(Nat(statements.size))
+        val i = globalIndex()
         val statement = statements[i ▸toInt]
         require(statement is Pi)
         set product = statement
@@ -334,45 +335,40 @@ A successful `derive(depth, expected)` consumes one explicit proof, meets its de
       val source = path(depth)
       val middle = arrival
       val target = path(depth)
-      require(lifted(middle, arrival, zero, zero))
+      require(lifted(middle, arrival, 0, 0))
       derive(depth, null)
-      require(lifted(erased, target, zero, zero))
+      require(lifted(erased, target, 0, 0))
       derive(depth, source)
-      demand(target, expected, zero)
-  require(Nat(input ▸position) = end)
+      demand(target, expected, 0)
+  require(position = end)
   return rank
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:336-511}
+  %source[wat]{checker.wat:347-520}
 
 # Accepting a closed certificate
 
-The word view counts complete 64-bit words and ignores a final fragment of one to seven bytes. After the header and entry count, `check` gives each statement to `derive` as its initial demand at depth zero. Only a successful call adds the statement to the signature. After the last entry the buffer must contain no further complete words.
+After the header, `check` gives each statement to `derive` as its initial demand at depth zero. Only a successful call adds the statement to the signature. After the last entry the next read must report EOF.
 
-Each binder contributes one live domain reference to the context. Each accepted entry contributes one statement reference. Each certificate node constructs a bounded number of term objects, and repeated comparisons use the existing trees. An input of $n$ words therefore requires $O(n)$ space.
+Each binder contributes one live domain reference to the context. Each accepted entry contributes one statement reference. Each certificate node constructs a bounded number of term objects, and repeated comparisons use the existing trees. An input of $n$ bytes therefore requires $O(n)$ space.
 
 The result 1 means every entry checked. The host distinguishes a failed certificate requirement from exhaustion of the arena or the call stack. To run the checker on the published consistency witness from this directory, use `node tools/run.mjs check < examples/consistency.xpr`.
 
-@const val XPR2 = 0x32525058L
+@val XPR3 : Nat = 0x33525058
 
 @def Typechecker.check(): Int32
-  require(input ▸limit ≥ 2)
-  input ▸rewind
-  statements ▸clear
-  context ▸clear
-  set erased = universe
-  set arrival = universe
-  require(input ▸get = XPR2)
-  val entries = word()
-  require(entries ≤ Nat(input ▸remaining))
-  for (entry in 0 until entries ▸toInt)
-    val statement = literal(zero)
-    derive(zero, statement)
+  require(field(4) = XPR3)
+  val entries = field(4)
+  var entry : Nat = 0
+  while (entry < entries)
+    val statement = literal(0)
+    derive(0, statement)
     statements ▸add(statement)
-  require(¬input ▸hasRemaining)
+    set entry += 1
+  require(System.in ▸read = -1)
   return 1
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:512-541}
+  %source[wat]{checker.wat:521-559}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}
