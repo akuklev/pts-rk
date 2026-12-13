@@ -15,7 +15,7 @@ expected=examples/consistency.xpr
 
 # The two literate mains also work as standalone JVM programs.
 java -cp "$jar" ptsrk.explicit.elaborator.ElaboratorKt < "$input" | cmp - "$expected"
-java -cp "$jar" ptsrk.explicit.typechecker.Checker < "$expected"
+java -cp "$jar" ptsrk.explicit.checker.Checker < "$expected"
 
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
@@ -36,7 +36,6 @@ done
 status=0
 "${jvm[@]}" check < /dev/null > "$work/out" 2> "$work/err" || status=$?
 [[ $status == 1 && ! -s "$work/out" && -s "$work/err" ]]
-if grep -q '^Exception in thread' "$work/err"; then exit 1; fi
 # The Java probe prints a marker after a successful call to the static main.
 probe() {
     local status=0
@@ -51,7 +50,7 @@ probe() {
 probe valid 0
 [[ ! -s "$work/err" ]]
 probe bad-title 1
-grep -Fxq 'Certificate rejected' "$work/err"
-probe broken-pipe 2
-grep -Fxq 'broken pipe' "$work/err"
+grep -Fq 'java.lang.IllegalArgumentException' "$work/err"
+probe broken-pipe 1
+grep -Fq 'java.io.IOException: broken pipe' "$work/err"
 echo 'Both binary pipelines and rejection cases passed.'

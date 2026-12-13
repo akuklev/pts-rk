@@ -1,4 +1,4 @@
-@module pts-rk.explicit.typechecker
+@module pts-rk.explicit.checker
 title: Typechecker for explicit PTSrk in O(n²)-time and O(n)-space
 source: https://github.com/TurtlePU/pts-rk
 author:
@@ -56,23 +56,17 @@ The companion method `Checker.main` checks one certificate from standard input. 
 
 @import java.io.DataInputStream
 
-@import ptsrk.explicit.cli.Nat
-
-@import ptsrk.explicit.cli.toNat
-
-@import ptsrk.explicit.cli.launch
-
-@import ptsrk.explicit.typechecker.Term.*
+@import ptsrk.explicit.checker.Term.*
 
 @class Checker
   companion object
-    @JvmStatic
-    def main(args : Array<String>) = launch
+    @Main
+    def main()
       require(readln() = "Explicit PTSrk Proof Certificate v5")
       val cert = DataInputStream(System.in)
-      val checker = Checker()
-      repeat(cert ▸readNat())
-        checker ▸verifyAndRegisterEntry(Term.read(cert), Proof.read(cert))
+      with(Checker())
+        repeat(cert ▸readNat())
+          verifyAndRegisterEntry(Term.read(cert), Proof.read(cert))
       require(cert ▸read = -1)
 
   private val domains = ArrayList<Term>()

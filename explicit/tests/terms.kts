@@ -1,8 +1,8 @@
 import java.io.DataInputStream
 import ptsrk.explicit.cli.Nat
-import ptsrk.explicit.typechecker.*
-import ptsrk.explicit.typechecker.Term.*
-import ptsrk.explicit.typechecker.matchesAfterWeakening
+import ptsrk.explicit.checker.*
+import ptsrk.explicit.checker.Term.*
+import ptsrk.explicit.checker.matchesAfterWeakening
 import ptsrk.explicit.elaborator.substitute
 
 // Intermediate product ranks can exceed the largest XPR5 literal.

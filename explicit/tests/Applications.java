@@ -3,7 +3,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import ptsrk.explicit.typechecker.Checker;
+import ptsrk.explicit.checker.Checker;
 
 class Applications {
     public static void main(String[] args) throws Exception {
@@ -37,7 +37,7 @@ class Applications {
             default -> throw new IllegalArgumentException(args[0]);
         };
         System.setIn(input);
-        Checker.main(new String[0]);
+        Checker.main();
         System.out.println("Checker.main returned");
     }
 }

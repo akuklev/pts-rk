@@ -1,7 +1,7 @@
 package ptsrk.explicit.cli
 
 import kotlin.system.exitProcess
-import ptsrk.explicit.typechecker.Checker
+import ptsrk.explicit.checker.Checker
 import ptsrk.explicit.elaborator.main as elaborate
 
 interface Application
@@ -42,7 +42,7 @@ fun launch(start: () -> Unit) {
 
 fun main(args: Array<String>) {
     when (args.firstOrNull()) {
-        "check" -> Checker.main(args.drop(1).toTypedArray())
+        "check" -> Checker.main()
         "elaborate" -> elaborate(args.drop(1).toTypedArray())
         else -> launch { error("Expected check or elaborate [INPUT|-] [OUTPUT|-]") }
     }

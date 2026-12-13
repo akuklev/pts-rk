@@ -11,7 +11,13 @@ for unit in checker elaborator; do
     # The pinned tangler leaves Term's inherited "volume: expression" in the JVM output.
     # Expand it to a stored property, including the Nat type for literal initializers.
     # Imported Sort constructors also need a Nat literal in the elaborator.
-    sed -E -e 's/System\.in([^[:alnum:]_]|$)/System.`in`\1/g' \
+    # Supply the checker’s implicit Literate Kotlin names in generated JVM Kotlin.
+    sed -E -e '/^package ptsrk\.explicit\.checker$/a\
+\
+import ptsrk.explicit.cli.Nat\
+import ptsrk.explicit.cli.toNat\
+import kotlin.jvm.JvmStatic as Main
+        ' -e 's/System\.in([^[:alnum:]_]|$)/System.`in`\1/g' \
         -e '/^sealed interface Term \{$/,/^\}$/ {
             s/^    volume: ([0-9]+)$/    override val volume : Nat = Nat(\1)/
             s/^    volume: /    override val volume = /

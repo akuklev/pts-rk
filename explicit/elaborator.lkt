@@ -44,9 +44,9 @@ The JVM enters `main`, which calls the constructor marked `@Main`. The construct
 
 @import ptsrk.explicit.cli.*
 
-@import ptsrk.explicit.typechecker.*
+@import ptsrk.explicit.checker.*
 
-@import ptsrk.explicit.typechecker.Term.*
+@import ptsrk.explicit.checker.Term.*
 
 @def main(args : Array<String>) = launch { Elaborator(*args) }
 
