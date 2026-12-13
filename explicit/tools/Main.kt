@@ -24,6 +24,9 @@ fun launch(start: () -> Unit) {
     } catch (e: IllegalStateException) {
         System.err.println(e.message)
         exitProcess(2)
+    } catch (e: java.io.EOFException) {
+        System.err.println("Incomplete certificate")
+        exitProcess(1)
     } catch (e: java.io.IOException) {
         System.err.println(e.message)
         exitProcess(2)

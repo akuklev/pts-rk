@@ -39,8 +39,7 @@ class Applications {
             } catch (IllegalArgumentException expected) {
                 if (bad.count != 4) throw new AssertionError("Incomplete header read");
             }
-            // java.util.Scanner records I/O failures. A broken pipe at the entry
-            // boundary must not be interpreted as clean EOF.
+            // Report a broken pipe even if it breaks just after the last proof.
             var failure = new IOException("broken pipe");
             System.setIn(new InputStream() {
                 final ByteArrayInputStream source = new ByteArrayInputStream(certificate);
@@ -49,7 +48,11 @@ class Applications {
                     if (n < 0) throw failure;
                     return n;
                 }
-                @Override public int read() throws IOException { throw failure; }
+                @Override public int read() throws IOException {
+                    int b = source.read();
+                    if (b < 0) throw failure;
+                    return b;
+                }
             });
             try {
                 new Typechecker();

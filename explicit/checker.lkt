@@ -54,9 +54,7 @@ For example, the judgment $𝒰₀ : 𝒰₀$ occupies 34 bytes. Its statement s
 
 The `@Main` annotation makes the primary constructor the entry point. Its initializer checks a single certificate from standard input. Each field is consumed once. The byte position lets the checker verify node boundaries even when the input comes from a pipe.
 
-@import java.util.Scanner
-
-@import java.util.regex.Pattern
+@import java.io.DataInputStream
 
 @import ptsrk.explicit.cli.*
 
@@ -64,14 +62,14 @@ The `@Main` annotation makes the primary constructor the entry point. Its initia
 
 @import ptsrk.explicit.typechecker.Term.*
 
-The scanner delivers one statement and its proof at a time. The verifier keeps the domains of enclosing binders and the statements of accepted entries. Checking a proof needs only these values and the decoded syntax.
+The decoder delivers one statement and its proof at a time. The verifier keeps the domains of enclosing binders and the statements of accepted entries. Checking a proof needs only these values and the decoded syntax.
 
 @Main class Typechecker : Application
-  val scanner = Scanner(System.in, Charsets.ISO_8859_1)
+  val input = DataInputStream(System.in)
   val verifier = Verifier()
 
   init
-    scanner.readCertificate(verifier::verifyAndRegisterEntry)
+    input.readCertificate(verifier::verifyAndRegisterEntry)
 
 %compiled[Wasm]
   %source[wat]{checker.wat:1-39}
@@ -105,41 +103,35 @@ An application has a function and an argument. A lambda has a domain and a body,
 
 @val universe = Sort(0)
 
-## Scanning the binary stream
+## Reading binary fields
 
-ISO-8859-1 maps each input byte to one character with the same numerical value. The standard Java scanner can therefore read a fixed number of bytes, including zero, whitespace and high-bit bytes, in one match. XPR3 integers put the least significant byte first. The decoder counts the bytes in successful matches so that node offsets remain absolute even when the scanner refills its buffer.
+`DataInputStream` reads each tag as an unsigned byte. Its four- and eight-byte reads are big-endian, so the decoder reverses their byte order for XPR3. Four-byte fields are unsigned. An eight-byte rank must be nonnegative. Counting the bytes consumed lets the decoder check the end offset of each node as it returns from its children.
 
-@val octetsPattern = Pattern.compile("(?s).+")
-
-@class Xpr3Decoder(private val scanner : Scanner)
+@class Xpr3Decoder(private val input : DataInputStream)
   private var bytesRead = 0L
 
-  private def readOctets(width : Int32) : String
-    val octets = scanner.findWithinHorizon(octetsPattern, width)
-    if (octets?.length ≠ width)
-      scanner.ioException()?.let { throw it }
-      throw IllegalArgumentException("Incomplete XPR3 field")
-    set bytesRead += width
-    return octets
+  def readTag() : Tag
+    val code = input ▸readUnsignedByte
+    set bytesRead += 1
+    require(code < Tag.entries.size)
+    return Tag.entries[code]
 
-  def readByte() : Int32 = readOctets(1)[0].code
+  def readUnsignedField() : Nat
+    val bits = Integer.reverseBytes(input ▸readInt)
+    set bytesRead += Int32.SIZE_BYTES
+    return Integer.toUnsignedLong(bits) ▸toNat
 
-  def readInt() : Nat = readOctets(4).littleEndianNat()
-
-  def readLong() : Nat = readOctets(8).littleEndianNat()
+  def readRank() : Nat
+    val rank = java.lang.Long.reverseBytes(input ▸readLong)
+    set bytesRead += Int64.SIZE_BYTES
+    return rank ▸toNat
 
   def readNodeEnd() : Nat
-    val end = readInt()
+    val end = readUnsignedField()
     require(end > bytesRead)
     return end
 
   def requireNodeEnd(end : Nat) = require(bytesRead = end ▸toLong)
-
-@def String.littleEndianNat() : Nat
-  var bits = 0L
-  for (i in indices)
-    set bits = bits or ((this[i].code ▸toLong) shl (8 · i))
-  return bits ▸toNat
 
 %compiled[Wasm]
   %source[wat]{checker.wat:67-101}
@@ -158,20 +150,15 @@ A universe node carries its rank as a natural number. For a dependent product wi
 
 ## Reading an ordinary term
 
-A statement, an application annotation and a term along a conversion path use the same ordinary syntax. Each node promises the byte offset immediately following it. The scanner checks that offset after reading the constructor’s fields. Scope and typing belong to the verifier.
-
-@def Xpr3Decoder.readTag() : Tag
-  val code = readByte()
-  require(code < Tag.entries.size)
-  return Tag.entries[code]
+A statement, an application annotation and a term along a conversion path use the same ordinary syntax. Each node promises the byte offset immediately following it. The decoder checks that offset after reading the constructor’s fields. Scope and typing belong to the verifier.
 
 @def Xpr3Decoder.readTerm() : Term
   val tag = readTag()
   val end = readNodeEnd()
   val term = when (tag)
-    SORT ↦ Sort(readLong())
-    VAR ↦ Var(readInt())
-    GLOBAL ↦ Global(readInt())
+    SORT ↦ Sort(readRank())
+    VAR ↦ Var(readUnsignedField())
+    GLOBAL ↦ Global(readUnsignedField())
     APP ↦ App(readTerm(), readTerm())
     LAM ↦ Lam(readTerm(), readTerm())
     PI ↦ Pi(readTerm(), readTerm())
@@ -202,24 +189,24 @@ An ordinary application has two children. Its decorated proof also carries the d
   val end : Term get() = steps.lastOrNull()?.result ?: start
 
 @def Xpr3Decoder.readReductionPath() : Path
-  val count = readInt()
+  val count = readUnsignedField()
   val start = readTerm()
   val steps = ArrayList<Step>()
   while (count > steps.size)
-    steps ▸add(Step(readInt(), readTerm()))
+    steps ▸add(Step(readUnsignedField(), readTerm()))
   return Path(start, steps)
 
 @def Xpr3Decoder.readProof() : Proof
   val tag = readTag()
   val end = readNodeEnd()
   val proof = when (tag)
-    SORT ↦ Proof.Sort(readLong())
-    VAR ↦ Proof.Var(readInt())
-    GLOBAL ↦ Proof.Global(readInt())
+    SORT ↦ Proof.Sort(readRank())
+    VAR ↦ Proof.Var(readUnsignedField())
+    GLOBAL ↦ Proof.Global(readUnsignedField())
     PI ↦ Proof.Pi(readProof(), readProof())
     LAM ↦ Proof.Lam(readProof(), readTerm(), readProof())
     APP ↦ Proof.App(readTerm(), readTerm(), readProof(), readProof())
-    USE ↦ Proof.Use(readInt(), readProof())
+    USE ↦ Proof.Use(readUnsignedField(), readProof())
     CAST ↦ Proof.Cast(readReductionPath(), readReductionPath(), readProof(), readProof())
   requireNodeEnd(end)
   return proof
@@ -424,7 +411,7 @@ A successful call to `verifyProof` returns the ordinary term obtained by erasure
 
 # Accepting a closed certificate
 
-After reading the header the scanner decodes one entry and passes its statement and proof to `verifyAndRegisterEntry`. The verifier checks the statement’s scope and verifies its proof in the empty local context. Only then does it register the statement for later references. The scanner checks EOF after the last entry.
+For each entry after the header, the decoder passes its statement and proof to `verifyAndRegisterEntry`. The verifier checks the statement’s scope and verifies its proof in the empty local context. Only then does it register the statement for later references. The decoder checks EOF after the last entry.
 
 Each binder contributes one live domain reference to the context. Each accepted entry contributes one statement reference. Each certificate node constructs a bounded number of term objects, and repeated comparisons use the existing trees. An input of $n$ bytes therefore requires $O(n)$ space.
 
@@ -432,14 +419,13 @@ The Wasm entry point returns 1 when every entry passes. The host distinguishes a
 
 @val XPR3 : Nat = 0x33525058
 
-@def Scanner.readCertificate(accept : (Term, Proof) -> Unit)
+@def DataInputStream.readCertificate(accept : (Term, Proof) -> Unit)
   val decoder = Xpr3Decoder(this)
-  require(decoder ▸readInt = XPR3)
-  val entries = decoder ▸readInt
+  require(decoder ▸readUnsignedField = XPR3)
+  val entries = decoder ▸readUnsignedField
   for (entry in 0L until entries ▸toLong)
     accept(decoder ▸readTerm, decoder ▸readProof)
-  require(findWithinHorizon(octetsPattern, 1) = null)
-  ioException()?.let { throw it }
+  require(this ▸read = -1)
 
 %compiled[Wasm]
   %source[wat]{checker.wat:476-526}
