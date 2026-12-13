@@ -46,19 +46,17 @@ A certificate contains an ordered list of closed judgments, each with a statemen
 
 **Make the statement available.** After an entry passes, a later proof may cite it by index. An abbreviated application reuses the domain and codomain of an earlier product statement. In a tree certificate each literal field pays for a bounded number of scans, so checking takes linear time. In a certificate of $n$ bytes with maximum statement size $m$ (at least one), rereading a statement at each use gives an $O(mn)$ time bound, at most quadratic in $n$. Space remains linear.
 
-# The XPR3 certificate and program entry
+# The XPR4 certificate and program entry
 
-XPR3 starts with the four ASCII bytes `XPR3` and a four-byte entry count. Each node has a one-byte tag and a four-byte exclusive end offset measured in bytes from the start of the certificate. Universe ranks take eight bytes. Indices, step counts and marks take four. All multibyte fields are little-endian. Binder depth follows from the syntax.
+XPR4 starts with the four ASCII bytes `XPR4` and a four-byte entry count. Each entry contains an ordinary statement followed by its decorated proof. Each constructor starts with a one-byte tag. Ranks take eight bytes. Indices, counts and reduction marks take four. Multibyte fields are big-endian.
 
-For example, the judgment $𝒰₀ : 𝒰₀$ occupies 34 bytes. Its statement starts at byte 8 and ends at byte 21. Its proof starts there and ends at byte 34. Both nodes have tag 0 and rank 0. The [format specification](FORMAT.md) gives every field.
+For example, the judgment $𝒰₀ : 𝒰₀$ occupies 26 bytes. After the eight-byte header, the statement and proof each consist of tag zero followed by an eight-byte zero rank. The [format specification](FORMAT.md) gives every field.
 
-The `@Main` annotation makes the primary constructor the entry point. Its initializer checks a single certificate from standard input. Each field is consumed once. The byte position lets the checker verify node boundaries even when the input comes from a pipe.
+The `@Main` annotation makes the primary constructor the entry point. Its initializer checks a single certificate from standard input. Each field is consumed once.
 
 @import java.io.DataInputStream
 
 @import ptsrk.explicit.cli.*
-
-@import ptsrk.explicit.typechecker.Tag.*
 
 @import ptsrk.explicit.typechecker.Term.*
 
@@ -74,14 +72,21 @@ The decoder delivers one statement and its proof at a time. The verifier keeps t
 %compiled[Wasm]
   %source[wat]{checker.wat:1-39}
 
-The wire tag selects a constructor while decoding. Once a term is built its constructor determines the meaning and types of its fields.
+## Reading binary fields
 
-@data Tag { SORT, VAR, APP, LAM, PI, CAST, GLOBAL, USE }
+The standard binary input methods read XPR4 integers in wire order. Four-byte fields use all 32 bits. Converting a rank from a signed long to a natural checks its nonnegativity. A tag selects a constructor from the datatype expected at that position.
+
+@def DataInputStream.readUnsignedField() : Nat = Integer.toUnsignedLong(readInt()) ▸toNat
+
+@def <T> DataInputStream.readTag(tags : List<T>) : T =
+  tags.getOrNull(readUnsignedByte()) ?: throw IllegalArgumentException("Unknown constructor tag")
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:40-44}
+  %source[wat]{checker.wat:40-85}
 
-An application has a function and an argument. A lambda has a domain and a body, while a product has a domain and a codomain. A global reference names an earlier statement. Each compound term caches its volume when constructed, so the checker can locate a marked redex without recounting a subtree.
+## Ordinary terms
+
+The constructor order defines the entries of `Term.TAGS`. The companion method `Term.read(s)` consumes one prefix tree. A leaf has one integer field and a binary constructor has two children. Returning from the last child therefore places the stream at the next field. Each compound term caches its volume so the verifier can locate a marked redex without recounting a subtree.
 
 @data Term
   val volume : Nat
@@ -89,56 +94,32 @@ An application has a function and an argument. A lambda has a domain and a body,
     volume: 1
   Var(index : Nat)
     volume: 1
-  Global(index : Nat)
-    volume: 1
   App(function : Term, argument : Term)
     volume: function.volume + argument.volume + 1
   Lam(domain : Term, body : Term)
     volume: domain.volume + body.volume + 1
   Pi(domain : Term, codomain : Term)
     volume: domain.volume + codomain.volume + 1
+  Global(index : Nat)
+    volume: 1
+  companion object
+    def read(s : DataInputStream) : Term
+      return when (s.readTag(Term.TAGS.entries))
+        Term.TAGS.Sort ↦ Sort(s ▸readLong ▸toNat)
+        Term.TAGS.Var ↦ Var(s ▸readUnsignedField)
+        Term.TAGS.App ↦ App(read(s), read(s))
+        Term.TAGS.Lam ↦ Lam(read(s), read(s))
+        Term.TAGS.Pi ↦ Pi(read(s), read(s))
+        Term.TAGS.Global ↦ Global(s ▸readUnsignedField)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:45-66}
-
-@val universe = Sort(0)
-
-## Reading binary fields
-
-`DataInputStream` reads each tag as an unsigned byte. Its four- and eight-byte reads are big-endian, so the decoder reverses their byte order for XPR3. Four-byte fields are unsigned. An eight-byte rank must be nonnegative. Counting the bytes consumed lets the decoder check the end offset of each node as it returns from its children.
-
-@class Xpr3Decoder(private val input : DataInputStream)
-  private var bytesRead = 0L
-
-  def readTag() : Tag
-    val code = input ▸readUnsignedByte
-    set bytesRead += 1
-    require(code < Tag.entries.size)
-    return Tag.entries[code]
-
-  def readUnsignedField() : Nat
-    val bits = Integer.reverseBytes(input ▸readInt)
-    set bytesRead += Int32.SIZE_BYTES
-    return Integer.toUnsignedLong(bits) ▸toNat
-
-  def readRank() : Nat
-    val rank = java.lang.Long.reverseBytes(input ▸readLong)
-    set bytesRead += Int64.SIZE_BYTES
-    return rank ▸toNat
-
-  def readNodeEnd() : Nat
-    val end = readUnsignedField()
-    require(end > bytesRead)
-    return end
-
-  def requireNodeEnd(end : Nat) = require(bytesRead = end ▸toLong)
-
-%compiled[Wasm]
-  %source[wat]{checker.wat:67-101}
+  %source[wat]{checker.wat:86-126}
 
 ## Universe ranks
 
-A universe node carries its rank as a natural number. For a dependent product with domain rank $i$ and codomain rank $j$, the product rule gives $\max(i+1,j)$. XPR3 uses the range of a nonnegative signed 64-bit word for both literal and computed ranks.
+A universe node carries its rank as a natural number. For a dependent product with domain rank $i$ and codomain rank $j$, the product rule gives $\max(i+1,j)$. XPR4 uses the range of a nonnegative signed 64-bit word for both literal and computed ranks.
+
+@val universe = Sort(0)
 
 @def productRank(a : Nat, b : Nat) : Nat
   val rank = maxOf(a + 1, b)
@@ -146,28 +127,7 @@ A universe node carries its rank as a natural number. For a dependent product wi
   return rank
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:102-105}
-
-## Reading an ordinary term
-
-A statement, an application annotation and a term along a conversion path use the same ordinary syntax. Each node promises the byte offset immediately following it. The decoder checks that offset after reading the constructor’s fields. Scope and typing belong to the verifier.
-
-@def Xpr3Decoder.readTerm() : Term
-  val tag = readTag()
-  val end = readNodeEnd()
-  val term = when (tag)
-    SORT ↦ Sort(readRank())
-    VAR ↦ Var(readUnsignedField())
-    GLOBAL ↦ Global(readUnsignedField())
-    APP ↦ App(readTerm(), readTerm())
-    LAM ↦ Lam(readTerm(), readTerm())
-    PI ↦ Pi(readTerm(), readTerm())
-    else ↦ throw IllegalArgumentException("Expected an ordinary term")
-  requireNodeEnd(end)
-  return term
-
-%compiled[Wasm]
-  %source[wat]{checker.wat:106-130}
+  %source[wat]{checker.wat:127-130}
 
 ## Reading proofs and reduction paths
 
@@ -180,39 +140,34 @@ An ordinary application has two children. Its decorated proof also carries the d
   Lam(domain : Proof, bodyType : Term, body : Proof)
   Pi(domain : Proof, codomain : Proof)
   Global(index : Nat)
-  Use(index : Nat, argument : Proof)
   Cast(source : Path, target : Path, targetType : Proof, subject : Proof)
+  Use(index : Nat, argument : Proof)
 
 @data Step(mark : Nat = 0, result : Term)
 
 @data Path(start : Term, steps : List<Step>)
   val end : Term get() = steps.lastOrNull()?.result ?: start
 
-@def Xpr3Decoder.readReductionPath() : Path
+@def DataInputStream.readReductionPath() : Path
   val count = readUnsignedField()
-  val start = readTerm()
+  val start = Term.read(this)
   val steps = ArrayList<Step>()
   while (count > steps.size)
-    steps ▸add(Step(readUnsignedField(), readTerm()))
+    steps ▸add(Step(readUnsignedField(), Term.read(this)))
   return Path(start, steps)
 
-@def Xpr3Decoder.readProof() : Proof
-  val tag = readTag()
-  val end = readNodeEnd()
-  val proof = when (tag)
-    SORT ↦ Proof.Sort(readRank())
-    VAR ↦ Proof.Var(readUnsignedField())
-    GLOBAL ↦ Proof.Global(readUnsignedField())
-    PI ↦ Proof.Pi(readProof(), readProof())
-    LAM ↦ Proof.Lam(readProof(), readTerm(), readProof())
-    APP ↦ Proof.App(readTerm(), readTerm(), readProof(), readProof())
-    USE ↦ Proof.Use(readUnsignedField(), readProof())
-    CAST ↦ Proof.Cast(readReductionPath(), readReductionPath(), readProof(), readProof())
-  requireNodeEnd(end)
-  return proof
+@def DataInputStream.readProof() : Proof = when (readTag(Proof.TAGS.entries))
+  Proof.TAGS.Sort ↦ Proof.Sort(readLong() ▸toNat)
+  Proof.TAGS.Var ↦ Proof.Var(readUnsignedField())
+  Proof.TAGS.App ↦ Proof.App(Term.read(this), Term.read(this), readProof(), readProof())
+  Proof.TAGS.Lam ↦ Proof.Lam(readProof(), Term.read(this), readProof())
+  Proof.TAGS.Pi ↦ Proof.Pi(readProof(), readProof())
+  Proof.TAGS.Global ↦ Proof.Global(readUnsignedField())
+  Proof.TAGS.Cast ↦ Proof.Cast(readReductionPath(), readReductionPath(), readProof(), readProof())
+  Proof.TAGS.Use ↦ Proof.Use(readUnsignedField(), readProof())
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:131-191}
+  %source[wat]{checker.wat:131-189}
 
 # Weakening and substitution
 
@@ -229,7 +184,7 @@ A variable's declared type was written before that variable and any younger bind
     is Pi ↦ b is Pi ∧ matchesAfterWeakening(a.domain, b.domain, by, cut) ∧ matchesAfterWeakening(a.codomain, b.codomain, by, cut + 1)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:192-232}
+  %source[wat]{checker.wat:190-230}
 
 For substitution, the distinguished variable has index `cut` after passing under `cut` binders in `body`. A smaller index belongs to one of those binders. An equal index is replaced by the argument lifted across them. A larger index loses one because substitution removes the distinguished binder.
 
@@ -250,11 +205,11 @@ For example, substituting the free variable numbered 0 for $x$ in $λy:A.\,x$ wi
             matchesAfterSubstitution(body.codomain, arg, target.codomain, cut + 1)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:233-280}
+  %source[wat]{checker.wat:231-278}
 
 # Replaying a marked contraction
 
-A mark counts ordinary nodes, whereas the reader's end offsets count bytes. At mark 0 the current subtree itself must be a redex $(λx:A.b)\,u$. Its proposed result must pass `matchesAfterSubstitution(b, u, result, 0)`. For a positive mark, the boundary between the children is one plus the volume of the left child. This tells the checker which child contains the redex. The enclosing tag and the entire other child must agree literally. In the introductory example a change to $P$ would therefore fail even if the contraction inside $v$ were correct.
+A mark is a preorder index in the ordinary term. At mark 0 the current subtree itself must be a redex $(λx:A.b)\,u$. Its proposed result must pass `matchesAfterSubstitution(b, u, result, 0)`. For a positive mark, the boundary between the children is one plus the volume of the left child. This tells the checker which child contains the redex. The enclosing tag and the entire other child must agree literally. In the introductory example a change to $P$ would therefore fail even if the contraction inside $v$ were correct.
 
 @def isContractionAt(a : Term, b : Term, mark : Nat) : Boolean
   if (mark ≥ a.volume) return false
@@ -271,7 +226,7 @@ A mark counts ordinary nodes, whereas the reader's end offsets count bytes. At m
     else ↦ false
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:281-346}
+  %source[wat]{checker.wat:279-344}
 
 For each term in a path the verifier checks that its free variables and global references are in scope. It then verifies the claimed contraction against the preceding term. The final term is available as `path.end` to the cast rule.
 
@@ -321,7 +276,7 @@ For each term in a path the verifier checks that its free variables and global r
     set current = step.result
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:347-368}
+  %source[wat]{checker.wat:345-366}
 
 # Answering a type demand
 
@@ -335,7 +290,7 @@ The optional term `expected` expresses the parent’s demand. A term gives the t
   return 0
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:369-378}
+  %source[wat]{checker.wat:367-376}
 
 For an application under a universe demand, substitution can give a universe at the root in just two ways. The codomain can already be that universe, or the whole codomain can be its bound variable and the argument can erase to that universe. For example, $B=x$ and $u=𝒰_2$ give $B[u/x]=𝒰_2$. If the root of $B$ is a product, substituting in its children leaves it a product. These root tests avoid traversing $B$ merely to discover the rank.
 
@@ -348,7 +303,7 @@ For an application under a universe demand, substitution can give a universe at 
   return arg.rank
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:379-402}
+  %source[wat]{checker.wat:377-400}
 
 # Checking the proof constructors
 
@@ -407,7 +362,7 @@ A successful call to `verifyProof` returns the ordinary term obtained by erasure
     CheckedProof(subject, checkExpectedType(proof.target.start, expected, 0))
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:403-475}
+  %source[wat]{checker.wat:401-473}
 
 # Accepting a closed certificate
 
@@ -417,17 +372,16 @@ Each binder contributes one live domain reference to the context. Each accepted 
 
 The Wasm entry point returns 1 when every entry passes. The host distinguishes a failed certificate requirement from exhaustion of the arena or the call stack. To run the checker on the published consistency witness from this directory, use `node tools/run.mjs check < examples/consistency.xpr`.
 
-@val XPR3 : Nat = 0x33525058
+@val XPR4 : Int32 = 0x58505234
 
 @def DataInputStream.readCertificate(accept : (Term, Proof) -> Unit)
-  val decoder = Xpr3Decoder(this)
-  require(decoder ▸readUnsignedField = XPR3)
-  val entries = decoder ▸readUnsignedField
+  require(readInt() = XPR4)
+  val entries = readUnsignedField()
   for (entry in 0L until entries ▸toLong)
-    accept(decoder ▸readTerm, decoder ▸readProof)
+    accept(Term.read(this), readProof())
   require(this ▸read = -1)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:476-526}
+  %source[wat]{checker.wat:474-524}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}

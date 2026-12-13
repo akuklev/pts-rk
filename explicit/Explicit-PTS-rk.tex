@@ -129,7 +129,7 @@ The rules give $Δ⊢d⇒𝒰₀$ and $Δ⊢\cast(h,d,π)⇒P\,v$. The same step
 
 The certificate length $n$ counts all input words, including the context, the claimed result, all annotations and both lists at every cast. A word holds an address, an index or a rank. The machine is a word RAM with $Θ(\log(n+2))$ bits per word and room for polynomially bounded intermediate counts. One may encode larger rank literals in unary, counting their digits in $n$, and compact each run to its length before checking. There is no bound on the height of a term. We write $\sz{A}$ for the number of tokens in the prefix traversal of an ordinary term. Only the tag and its payload participate in syntactic equality. Absolute file offsets do not.
 
-We use a tree encoding. Each constructor takes constant space and has a fixed number of ordered fields. Lists use separate empty and cons tags. Each subtree stores its exclusive end offset in one word. Check that the first child starts just after the parent token, consecutive children abut, and the last ends at the recorded offset. Leaves have length one. Check the root interval, tags, field kinds and bounds as well. This enforces a genuine tree even on malformed inputs. No arbitrary pointers into the interiors of proof trees are permitted.
+We use a tree encoding. Each constructor takes constant space and has a fixed number of ordered fields. Lists use separate empty and cons tags. The indexed record representation stores each subtree’s exclusive end offset in one word. Check that the first child starts just after the parent token, consecutive children abut, and the last ends at the recorded offset. Leaves have length one. Check the root interval, tags, field kinds and bounds as well. This enforces a genuine tree even on malformed inputs. No arbitrary pointers into the interiors of proof trees are permitted.
 
 ## What has to be compared?
 
@@ -411,21 +411,21 @@ None of these bounds includes discovering a decoration of an ordinary term. In f
 
 ## An implementation and a consistency certificate
 
-The %href{checker.pdf}{literate Kotlin checker} implements the sequential algorithm of Theorem <#mn>, including abbreviated applications of earlier theorems. XPR3 uses one byte per tag, eight per universe rank and four per subtree end, index, count or reduction mark. Subtree ends are absolute byte offsets. The checker recovers binder depth from the syntax. The checker computes the product rank directly in constant time. The %href{elaborator.pdf}{literate Kotlin elaborator} takes the two prefix trees used by the normalizing-substitution checker, the subject $t$ followed by its claimed classifier $K$. It reconstructs the omitted domains and codomains. When a conversion is needed, it records marked contractions from both types to their common normal form. The elaborator can write the certificate directly to the checker through a pipe. Each implementation reads one statement and its decorated proof from standard input, then verifies them before reading the next entry. The Wasm driver refills a single input page. The Kotlin programs share algebraic datatypes for ordinary terms, proofs and reduction paths. Ranks, indices and reduction marks have type `Nat`. The verifier also accepts a statement and proof directly as Kotlin values. Both Wasm translations use packed records in linear memory, initially one 64 KiB page. Each listing includes the corresponding WebAssembly text beside the Kotlin code.
+The %href{checker.pdf}{literate Kotlin checker} implements the sequential algorithm of Theorem <#mn>, including abbreviated applications of earlier theorems. XPR4 uses one byte per tag, eight per universe rank and four per index, count or reduction mark. Multibyte fields are big-endian. Constructor arities and path lengths delimit each subtree in the sequential stream. The reader recovers binder depth from the syntax. The checker computes the product rank directly in constant time. The %href{elaborator.pdf}{literate Kotlin elaborator} takes the two prefix trees used by the normalizing-substitution checker, the subject $t$ followed by its claimed classifier $K$. It reconstructs the omitted domains and codomains. When a conversion is needed, it records marked contractions from both types to their common normal form. The elaborator can write the certificate directly to the checker through a pipe. Each implementation reads one statement and its decorated proof from standard input, then verifies them before reading the next entry. The Wasm driver refills a single input page. The Kotlin programs share algebraic datatypes for ordinary terms, proofs and reduction paths. Ranks, indices and reduction marks have type `Nat`. The verifier also accepts a statement and proof directly as Kotlin values. Both Wasm translations use packed records in linear memory, initially one 64 KiB page. Each listing includes the corresponding WebAssembly text beside the Kotlin code.
 
 $$
 \begin{array}{@{}lrrrr@{}}
  & \text{Literate source} & \text{Kotlin} & \text{Wasm text} & \text{Wasm bytes}\\
 \hline
-\text{Checker} & 332 & 289 & 526 & 3050\\
-\text{Elaborator} & 268 & 230 & 533 & 2748
+\text{Checker} & 297 & 262 & 524 & 3035\\
+\text{Elaborator} & 264 & 227 & 532 & 2756
 \end{array}
 $$
 The first three columns count nonempty lines. Literate source includes the prose and links to the translation. Kotlin counts the extracted JVM source. The final column measures the modules assembled by WABT 1.0.39. The JVM entry points are included. The counts exclude the shared JVM natural-number and I/O support, library dependencies and the Node host.
 
-For the published internal consistency witness $t:K$ %citep{internal}, the elaborator turns 1,930 bytes into a single closed theorem of 54,869 bytes. Erasing its proof and serializing its statement recovers both original byte strings exactly. This witness needs no casts. Its expansion comes from the explicit annotations and node boundaries. The tests exercise nontrivial conversions on other judgments.
+For the published internal consistency witness $t:K$ %citep{internal}, the elaborator turns 1,930 bytes into a single closed theorem of 30,481 bytes. Erasing its proof and serializing its statement recovers both original byte strings exactly. This witness needs no casts. Its expansion comes from the explicit annotations. The tests exercise nontrivial conversions on other judgments.
 
-On an Apple M1 Pro running Node.js 20.2.0, the Wasm checker took $360\,\mu\mathrm{s}$ per verification of this file. This is the median of eleven batches of 500 calls after 500 warm-up calls. Each call parses the entire file and checks the judgment from a fresh logical state. The timer starts after module instantiation and input transfer. Elaboration runs separately.
+On an Apple M1 Pro running Node.js 20.2.0, the Wasm checker took $348\,\mu\mathrm{s}$ per verification of this file. This is the median of eleven batches of 500 calls after 500 warm-up calls. Each call parses the entire file and checks the judgment from a fresh logical state. The timer starts after module instantiation and input transfer. Elaboration runs separately.
 
 %bibliographystyle{plainnat}
 
