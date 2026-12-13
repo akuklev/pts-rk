@@ -8,8 +8,13 @@ trap 'rm -rf -- "$stage"' EXIT
 export PYTHONPATH="${LITERATE_KOTLIN_DIR:-$HOME/air/Literate_Kotlin}${PYTHONPATH:+:$PYTHONPATH}"
 for unit in checker elaborator; do
     python3 -m literate_kotlin.cli --extract-only --jvm-records -o "$build" "$unit.lkt"
-    # JVM projection for System.in and integer literals returned from Nat functions.
+    # The pinned tangler leaves Term's inherited "volume: expression" in the JVM output.
+    # Expand it to a stored property, including the Nat type for literal initializers.
     sed -E -e 's/System\.in([^[:alnum:]_]|$)/System.`in`\1/g' \
+        -e '/^sealed interface Term \{$/,/^\}$/ {
+            s/^    volume: ([0-9]+)$/    override val volume : Nat = Nat(\1)/
+            s/^    volume: /    override val volume = /
+        }' \
         -e '/^fun .*: Nat \{$/,/^\}/s/^([[:space:]]*return )([0-9]+)$/\1Nat(\2)/' \
         "$build/$unit.kt" > "$stage/$unit.kt"
     mv "$stage/$unit.kt" "$build/$unit.kt"

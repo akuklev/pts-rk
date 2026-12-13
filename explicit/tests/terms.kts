@@ -1,3 +1,4 @@
+import java.util.Scanner
 import ptsrk.explicit.cli.Nat
 import ptsrk.explicit.typechecker.*
 import ptsrk.explicit.typechecker.Term.*
@@ -44,10 +45,25 @@ try {
 val wire = java.util.HexFormat.of().parseHex(
     "58505233010000000015000000010000000000000000220000000000000000000000")
 var decoded = 0
-Scanner(wire.inputStream()).readCertificate { statement, proof ->
+Scanner(wire.inputStream(), Charsets.ISO_8859_1).readCertificate { statement, proof ->
     decoded++
     check(statement == Sort(Nat(1)) && proof == Proof.Sort(Nat.ZERO))
     check(runCatching { verifier.verifyAndRegisterEntry(statement, proof) }
         .exceptionOrNull() is IllegalArgumentException)
 }
 check(decoded == 1 && verifier.statementCount == 2)
+
+// Whitespace and high bytes remain data, including at the certificate boundary.
+val binaryRank = wire.clone().also {
+    it[13] = 0xff.toByte()
+    it[14] = 0x20
+    it[15] = 0x0d
+    it[16] = 0x0a
+}
+Scanner(binaryRank.inputStream(), Charsets.ISO_8859_1).readCertificate { term, _ ->
+    check(term == Sort(Nat(0x0a0d20ff)))
+}
+for (suffix in listOf(0x09, 0x0a, 0x0d, 0x20, 0x85, 0xff)) {
+    val scanner = Scanner((wire + suffix.toByte()).inputStream(), Charsets.ISO_8859_1)
+    check(runCatching { scanner.readCertificate { _, _ -> } }.exceptionOrNull() is IllegalArgumentException)
+}

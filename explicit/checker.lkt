@@ -54,7 +54,9 @@ For example, the judgment $𝒰₀ : 𝒰₀$ occupies 34 bytes. Its statement s
 
 The `@Main` annotation makes the primary constructor the entry point. Its initializer checks a single certificate from standard input. Each field is consumed once. The byte position lets the checker verify node boundaries even when the input comes from a pipe.
 
-@import java.io.InputStream
+@import java.util.Scanner
+
+@import java.util.regex.Pattern
 
 @import ptsrk.explicit.cli.*
 
@@ -65,7 +67,7 @@ The `@Main` annotation makes the primary constructor the entry point. Its initia
 The scanner delivers one statement and its proof at a time. The verifier keeps the domains of enclosing binders and the statements of accepted entries. Checking a proof needs only these values and the decoded syntax.
 
 @Main class Typechecker : Application
-  val scanner = Scanner(System.in)
+  val scanner = Scanner(System.in, Charsets.ISO_8859_1)
   val verifier = Verifier()
 
   init
@@ -86,17 +88,17 @@ An application has a function and an argument. A lambda has a domain and a body,
 @data Term
   val volume : Nat
   Sort(rank : Nat)
-    override val volume : Nat = 1
+    volume: 1
   Var(index : Nat)
-    override val volume : Nat = 1
+    volume: 1
   Global(index : Nat)
-    override val volume : Nat = 1
+    volume: 1
   App(function : Term, argument : Term)
-    override val volume = function.volume + argument.volume + 1
+    volume: function.volume + argument.volume + 1
   Lam(domain : Term, body : Term)
-    override val volume = domain.volume + body.volume + 1
+    volume: domain.volume + body.volume + 1
   Pi(domain : Term, codomain : Term)
-    override val volume = domain.volume + codomain.volume + 1
+    volume: domain.volume + codomain.volume + 1
 
 %compiled[Wasm]
   %source[wat]{checker.wat:45-66}
@@ -105,29 +107,26 @@ An application has a function and an argument. A lambda has a domain and a body,
 
 ## Scanning the binary stream
 
-The scanner owns the stream and counts the bytes it consumes. `readByte` returns an unsigned tag-sized value. `readInt` reads an unsigned four-byte field, and `readLong` reads an eight-byte rank. Both assemble the least significant bytes first. Converting the rank to a natural rejects an encoding with its sign bit set.
+ISO-8859-1 maps each input byte to one character with the same numerical value. The standard Java scanner can therefore read a fixed number of bytes, including zero, whitespace and high-bit bytes, in one match. XPR3 integers put the least significant byte first. The decoder counts the bytes in successful matches so that node offsets remain absolute even when the scanner refills its buffer.
 
-@class Scanner(private val input : InputStream)
+@val octetsPattern = Pattern.compile("(?s).+")
+
+@class Xpr3Decoder(private val scanner : Scanner)
   private var bytesRead = 0L
 
-  def readByte() : Int32
-    val byte = input ▸read
-    require(byte ≥ 0)
-    set bytesRead += 1
-    return byte
+  private def readOctets(width : Int32) : String
+    val octets = scanner.findWithinHorizon(octetsPattern, width)
+    if (octets?.length ≠ width)
+      scanner.ioException()?.let { throw it }
+      throw IllegalArgumentException("Incomplete XPR3 field")
+    set bytesRead += width
+    return octets
 
-  private def readUnsigned32() : Int64
-    var value = 0L
-    for (i in 0 until 4)
-      set value = value or ((readByte() ▸toLong) shl (8 · i))
-    return value
+  def readByte() : Int32 = readOctets(1)[0].code
 
-  def readInt() : Nat = readUnsigned32() ▸toNat
+  def readInt() : Nat = readOctets(4).littleEndianNat()
 
-  def readLong() : Nat
-    val low = readUnsigned32()
-    val high = readUnsigned32()
-    return (low or (high shl 32)) ▸toNat
+  def readLong() : Nat = readOctets(8).littleEndianNat()
 
   def readNodeEnd() : Nat
     val end = readInt()
@@ -136,7 +135,11 @@ The scanner owns the stream and counts the bytes it consumes. `readByte` returns
 
   def requireNodeEnd(end : Nat) = require(bytesRead = end ▸toLong)
 
-  def requireEof() = require(input ▸read = -1)
+@def String.littleEndianNat() : Nat
+  var bits = 0L
+  for (i in indices)
+    set bits = bits or ((this[i].code ▸toLong) shl (8 · i))
+  return bits ▸toNat
 
 %compiled[Wasm]
   %source[wat]{checker.wat:67-101}
@@ -157,12 +160,12 @@ A universe node carries its rank as a natural number. For a dependent product wi
 
 A statement, an application annotation and a term along a conversion path use the same ordinary syntax. Each node promises the byte offset immediately following it. The scanner checks that offset after reading the constructor’s fields. Scope and typing belong to the verifier.
 
-@def Scanner.readTag() : Tag
+@def Xpr3Decoder.readTag() : Tag
   val code = readByte()
   require(code < Tag.entries.size)
   return Tag.entries[code]
 
-@def Scanner.readTerm() : Term
+@def Xpr3Decoder.readTerm() : Term
   val tag = readTag()
   val end = readNodeEnd()
   val term = when (tag)
@@ -198,7 +201,7 @@ An ordinary application has two children. Its decorated proof also carries the d
 @data Path(start : Term, steps : List<Step>)
   val end : Term get() = steps.lastOrNull()?.result ?: start
 
-@def Scanner.readReductionPath() : Path
+@def Xpr3Decoder.readReductionPath() : Path
   val count = readInt()
   val start = readTerm()
   val steps = ArrayList<Step>()
@@ -206,7 +209,7 @@ An ordinary application has two children. Its decorated proof also carries the d
     steps ▸add(Step(readInt(), readTerm()))
   return Path(start, steps)
 
-@def Scanner.readProof() : Proof
+@def Xpr3Decoder.readProof() : Proof
   val tag = readTag()
   val end = readNodeEnd()
   val proof = when (tag)
@@ -430,11 +433,13 @@ The Wasm entry point returns 1 when every entry passes. The host distinguishes a
 @val XPR3 : Nat = 0x33525058
 
 @def Scanner.readCertificate(accept : (Term, Proof) -> Unit)
-  require(readInt() = XPR3)
-  val entries = readInt()
+  val decoder = Xpr3Decoder(this)
+  require(decoder ▸readInt = XPR3)
+  val entries = decoder ▸readInt
   for (entry in 0L until entries ▸toLong)
-    accept(readTerm(), readProof())
-  requireEof()
+    accept(decoder ▸readTerm, decoder ▸readProof)
+  require(findWithinHorizon(octetsPattern, 1) = null)
+  ioException()?.let { throw it }
 
 %compiled[Wasm]
   %source[wat]{checker.wat:476-526}

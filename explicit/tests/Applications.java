@@ -1,4 +1,6 @@
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import ptsrk.explicit.typechecker.Typechecker;
@@ -15,15 +17,45 @@ class Applications {
             var checker = new Typechecker();
             if (stream.read() != -1 || checker.getVerifier().getStatementCount() != 1 || checker.getVerifier().getDepth() != 0)
                 throw new AssertionError("Incomplete judgment");
-            byte[] corrupt = certificate.clone();
-            corrupt[0] = 0;
-            var bad = new ByteArrayInputStream(corrupt);
+            // Simulate a pipe delivering one byte at a time, with the writer
+            // still open after a malformed header. Rejection needs no next byte.
+            var bad = new InputStream() {
+                int count;
+                @Override public int read(byte[] b, int off, int len) {
+                    if (len == 0) return 0;
+                    b[off] = (byte) read();
+                    return 1;
+                }
+                @Override public int read() {
+                    if (count == 4) throw new AssertionError("Waited for data after bad header");
+                    count++;
+                    return 0;
+                }
+            };
             System.setIn(bad);
             try {
                 new Typechecker();
                 throw new AssertionError("Accepted bad header");
             } catch (IllegalArgumentException expected) {
-                if (bad.available() != corrupt.length - 4) throw new AssertionError("Read past bad header");
+                if (bad.count != 4) throw new AssertionError("Incomplete header read");
+            }
+            // java.util.Scanner records I/O failures. A broken pipe at the entry
+            // boundary must not be interpreted as clean EOF.
+            var failure = new IOException("broken pipe");
+            System.setIn(new InputStream() {
+                final ByteArrayInputStream source = new ByteArrayInputStream(certificate);
+                @Override public int read(byte[] b, int off, int len) throws IOException {
+                    int n = source.read(b, off, len);
+                    if (n < 0) throw failure;
+                    return n;
+                }
+                @Override public int read() throws IOException { throw failure; }
+            });
+            try {
+                new Typechecker();
+                throw new AssertionError("Accepted failed input as EOF");
+            } catch (Exception ex) {
+                if (ex != failure) throw ex;
             }
         } finally {
             System.setIn(stdin);
