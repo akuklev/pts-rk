@@ -123,15 +123,14 @@ A `Step` records the position of a redex and the claimed result of contracting i
 @data Step(mark : Nat = 0, result : Term)
 
 @data Path(start : Term, steps : List<Step>)
-  val end : Term get() = (steps ▸last?)?.result ?: start
+  def end = (steps ▸last?)?.result ?: start
 
   companion object
     def read(s : DataInputStream) : Path
       val count = s ▸readNat
-      val start = Term.read(s)
-      val steps = buildList
+      return Path(Term.read(s), buildList
         repeat(count) { add(Step(s ▸readNat, Term.read(s))) }
-      return Path(start, steps)
+      )
 
 @data Proof
   Sort(rank : Nat)
@@ -221,8 +220,8 @@ For each term in a path the verifier checks that its free variables and global r
   private val domains = ArrayList<Term>()
   private val statements = ArrayList<Term>()
 
-  val depth : Int32 get() = domains.size
-  val statementCount : Int32 get() = statements.size
+  def depth = domains.size
+  def statementCount = statements.size
 
   def lookupVariableDomain(index : Nat) : Term
     require(index < depth)
