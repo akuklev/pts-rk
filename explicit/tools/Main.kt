@@ -14,14 +14,14 @@ annotation class Main
 // Give the input bytes an ordered NIO view over the same array.
 fun ByteArray.order(order: ByteOrder) = java.nio.ByteBuffer.wrap(this).order(order)
 
-fun writeWords(output: OutputStream, words: Int32List<Int>, start: Int, size: Int) {
+fun writeWords(output: OutputStream, words: Int64List<Long>, start: Long, size: Long) {
     val chunk = ByteArray(DEFAULT_BUFFER_SIZE)
-    var offset = 0
+    var offset = 0L
     while (offset < size) {
-        val count = minOf(size - offset, chunk.size)
+        val count = minOf(size - offset, chunk.size.toLong()).toInt()
         for (i in 0 until count) {
             val at = start + offset + i
-            chunk[i] = (words[at / 4] ushr ((at % 4) shl 3)).toByte()
+            chunk[i] = (words[at / 8] ushr ((at % 8).toInt() shl 3)).toByte()
         }
         output.write(chunk, 0, count)
         offset += count

@@ -10,7 +10,7 @@ export async function kernel(unit, directory = new URL('../bin/', import.meta.ur
 function append(module, bytes, offset) {
   const end = offset + bytes.length;
   if (end > 0x7fffffff) throw new RangeError('Input exceeds signed byte range');
-  module.ensure(Math.ceil(end / 4));
+  module.ensure(Math.ceil(end / 8));
   new Uint8Array(module.memory.buffer, offset, bytes.length).set(bytes);
   return end;
 }

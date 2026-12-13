@@ -20,7 +20,7 @@ for unit in checker elaborator; do
 done
 dep=$(python3 tools/fastutil.py resolve "$build/deps")
 "${KOTLINC:-kotlinc}" -Werror -cp "$dep" "$build/checker.kt" "$build/elaborator.kt" \
-    tools/Main.kt tools/Int32List.kt -include-runtime -d "$stage/kernels.jar"
+    tools/Main.kt tools/Int64List.kt -include-runtime -d "$stage/kernels.jar"
 jar --update --file "$stage/kernels.jar" --main-class ptsrk.explicit.cli.MainKt
 python3 tools/fastutil.py bundle "$dep" "$stage/kernels.jar"
 mv "$stage/kernels.jar" "$build/kernels.jar"

@@ -12,7 +12,7 @@ class Applications {
         try {
             System.setIn(new ByteArrayInputStream(certificate));
             first = new Typechecker();
-            // Split XPR1 words across reads and exercise the no-argument entry.
+            // Split XPR2 words across reads and exercise the no-argument entry.
             System.setIn(new ByteArrayInputStream(certificate) {
                 @Override public int read(byte[] b, int off, int len) {
                     return super.read(b, off, Math.min(3, len));
@@ -24,7 +24,7 @@ class Applications {
         }
 
         int size = first.getStatements().size();
-        second.getInput().put(0, 0); // Corrupt the other application's XPR1 header.
+        second.getInput().put(0, 0); // Corrupt the other application's XPR2 header.
         if (check(first) != 1) throw new AssertionError("Lost first certificate");
         if (first.getStatements().size() != size || !first.getContext().isEmpty())
             throw new AssertionError("Replay retained a stale statement or binder");

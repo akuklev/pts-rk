@@ -13,7 +13,7 @@ const location = pathToFileURL(build + sep);
 const checker = await kernel('checker', location);
 const elaborator = await kernel('elaborator', location);
 const pageBytes = 64 * 1024;
-const pageWords = pageBytes / Int32Array.BYTES_PER_ELEMENT;
+const pageWords = pageBytes / BigInt64Array.BYTES_PER_ELEMENT;
 for (const module of [checker, elaborator]) {
   const initial = module.memory.buffer;
   assert.equal(initial.byteLength, pageBytes);
@@ -49,8 +49,8 @@ function native([tag,a,b]) {
   return [tag,...native(a),...native(b)];
 }
 const pair = (a,b) => Buffer.from([...native(a),...native(b)]);
-function file(entries, digits = [[],[1]]) {
-  const w = [0x31525058,digits.length,...digits.flatMap(d => [d.length,...d]),entries.length];
+function file(entries) {
+  const w = [0x32525058,entries.length];
   function put([tag,...fields]) {
     w.push(tag,0);
     const end = w.length-1;
@@ -64,24 +64,27 @@ function file(entries, digits = [[],[1]]) {
     w[end] = w.length;
   }
   for (const [type,proof] of entries) { put(type); put(proof); }
-  const bytes = Buffer.alloc(w.length*4);
-  w.forEach((value,i) => bytes.writeUInt32LE(value,4*i));
+  const bytes = Buffer.alloc(w.length*8);
+  w.forEach((value,i) => bytes.writeBigInt64LE(BigInt(value),8*i));
   return bytes;
 }
 
-// Independent decoder strips the proof decorations and expands dictionary ranks
+// Independent decoder strips the proof decorations and encodes literal ranks
 // back to their native digits. All offsets are checked against consumed data.
 function inspect(bytes) {
   let i = 0, casts = 0, contractions = 0;
-  function word() { const n = bytes.readUInt32LE(4*i); i++; return n; }
-  assert.equal(word(),0x31525058);
-  const ranks = Array.from({length:word()}, () =>
-    Array.from({length:word()},word).reduce((n,d) => 255n*n+BigInt(d),0n));
+  function integer() { return bytes.readBigInt64LE(8*i++); }
+  function word() {
+    const n = integer();
+    assert.ok(n >= 0n && n <= BigInt(Number.MAX_SAFE_INTEGER));
+    return Number(n);
+  }
+  assert.equal(word(),0x32525058);
   assert.equal(word(),1);
   function node(explicit) {
     const tag = word(), end = word();
     let result;
-    if (tag === 0) result = u(ranks[word()]);
+    if (tag === 0) result = u(integer());
     else if (tag === 1) result = v(word());
     else if (tag === 5 && explicit) {
       casts++;
@@ -101,17 +104,17 @@ function inspect(bytes) {
     return result;
   }
   const type=node(false), subject=node(true);
-  assert.equal(4*i,bytes.length);
+  assert.equal(8*i,bytes.length);
   return {native:pair(subject,type),casts,contractions};
 }
 let cases=0;
-async function both(name,bytes,accept) {
+async function both(name,bytes,accept,nativeAccept=accept) {
   cases++;
   const unit = name === 'check' ? checker : elaborator;
   if (name === 'elaborate' && nativeChecker) {
     nativeChecker.prepare(bytes.length);
     new Uint8Array(nativeChecker.memory.buffer).set(bytes,64);
-    assert.equal(nativeChecker.check(),Number(accept));
+    assert.equal(nativeChecker.check(),Number(nativeAccept));
   }
   let result;
   if (accept) result = run(unit,name,bytes);
@@ -143,7 +146,7 @@ const U=u(), X=v(0), id=lam(U,X), idType=pi(U,U);
 for (const [t,T] of [
   [U,U], [id,idType], [ap(id,u(10)),U], [pi(U,X),u(1)],
   [lam(u(255),pi(X,U)),pi(u(255),u(256))],
-  [lam(u(255n**25n),pi(X,U)),pi(u(255n**25n),u(255n**25n+1n))],
+  [lam(u((2n**53n+1n)),pi(X,U)),pi(u((2n**53n+1n)),u((2n**53n+1n)+1n))],
   [lam(U,lam(X,X)),pi(U,ap(lam(U,pi(X,v(1))),X))],
 ]) await ordinary(pair(t,T));
 
@@ -198,30 +201,33 @@ for (const entries of [
   [[U,cast([U],[u(1)],u(1),U)]], [[U,cast([U],[U],u(1),U)]],
   [[U,toy(2,U,U,asLam(U,U,X),asLam(U,U,X))]],
 ]) await both('check',file(entries),false);
-// A carry crosses the entire rank literal. The last digit distinguishes the gap.
-const longRank = Array(8192).fill(255), nextRank = Array(longRank.length + 1).fill(1);
-const higherProduct = [[pi(u(1),u(2)),asLam(u(1),u(2),pi(X,U))]];
-await both('check',file(higherProduct,[[],longRank,nextRank]),true);
-await both('check',file(higherProduct,[[],longRank,[...nextRank.slice(0,-1),2]]),false);
-const small=file([[U,U]],[[]]);
+// These adjacent ranks collapse to one Number. Compare their literal 64-bit words.
+const largest = (1n << 63n) - 1n;
+function higherProduct(rank, target) {
+  return [[pi(u(rank),u(target)),asLam(u(rank),u(target),pi(X,U))]];
+}
+for (const rank of [1n << 32n, 1n << 53n, largest - 1n]) {
+  await both('check',file(higherProduct(rank,rank+1n)),true);
+  await both('check',file(higherProduct(rank,rank)),false);
+}
+await ordinary(pair(u(largest),U));
+await both('check',file(higherProduct(largest,0)),false);
+await both('elaborate',pair(u(largest+1n),U),false,true);
+const small=file([[U,U]]);
+assert.deepEqual(Array.from({length: small.length / 8}, (_, i) => small.readBigInt64LE(8*i)),
+  [0x32525058n,1n,0n,5n,0n,0n,8n,0n]);
 await both('check',small,true);
-for (let size = 1; size <= 3; size++) {
-  const tail = Buffer.alloc(size, 0xff);
-  await both('check',Buffer.concat([small,tail]),true);
-  await both('check',Buffer.concat([small,Buffer.alloc(4),tail]),false);
+for (let size = 1; size <= 7; size++) {
+  await both('check',Buffer.concat([small,Buffer.alloc(size,0xff)]),true);
 }
-// XPR1, one empty rank, one judgment: the rank-zero universe has its own type.
-assert.deepEqual(Array.from({length: small.length / 4}, (_, i) => small.readUInt32LE(4*i)),
-  [0x31525058,1,0,1,0,7,0,0,10,0]);
-for (const tag of [8, 0xffffffff]) {
-  const unknown=Buffer.from(small);
-  unknown.writeUInt32LE(tag,4*4);
-  await both('check',unknown,false);
+for (const [slot,value] of [[0,0x31525058n], [1,(1n<<32n)+1n], [2,1n<<32n],
+                             [3,(1n<<32n)+5n], [4,-1n], [5,8n], [7,-1n]]) {
+  const malformed=Buffer.from(small);
+  malformed.writeBigInt64LE(value,8*slot);
+  await both('check',malformed,false);
 }
-const wrongOffset=Buffer.from(small); wrongOffset.writeUInt32LE(1,5*4);
-for (const bad of [wrongOffset,small.subarray(0,12),small.subarray(0,-1),small.subarray(0,-4),
-  Buffer.concat([small,Buffer.alloc(4)]),file([[U,U]],[[1]]),
-  file([[U,U]],[[],[],[1]]),file([[U,U]],[[],[2],[1]]),
-  file([[u(1),pi(U,X)]],[[],[2]])]) await both('check',bad,false);
-if (nativeChecker) console.log('Native oracle matched every ordinary judgment');
+for (const bad of [small.subarray(0,12),small.subarray(0,-1),
+                   Buffer.concat([small,Buffer.alloc(8)]),file([[U,global(1n<<32n)]])])
+  await both('check',bad,false);
+if (nativeChecker) console.log('Native oracle checked the original normsubst inputs');
 console.log(cases,'cross-backend checks passed');
