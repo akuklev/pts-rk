@@ -67,14 +67,15 @@ The `@Main` annotation makes the primary constructor the entry point. Its initia
 The decoder delivers one statement and its proof at a time. The verifier keeps the domains of enclosing binders and the statements of accepted entries. Checking a proof needs only these values and the decoded syntax.
 
 @Main class Typechecker : Application
-  val input = DataInputStream(System.in)
+  val cert = DataInputStream(System.in)
   val verifier = Verifier()
 
   init
-    require((input as DataInput) ▸readLine() = "Explicit PTSrk Proof Certificate v5")
-    repeat(input ▸readNat())
-      verifier ▸verifyAndRegisterEntry(Term.read(input), Proof.read(input))
-    require(input ▸read = -1)
+    val header = (cert as DataInput) ▸readLine()
+    require(header = "Explicit PTSrk Proof Certificate v5")
+    repeat(cert ▸readNat())
+      verifier ▸verifyAndRegisterEntry(Term.read(cert), Proof.read(cert))
+    require(cert ▸read = -1)
     exitProcess(0)
 
 %compiled[Wasm]
@@ -250,11 +251,10 @@ For each term in a path the verifier checks that its free variables and global r
 
 @def Verifier.verifyReductionPath(path : Path)
   requireScoped(path.start, depth)
-  var current = path.start
-  for (step in path.steps)
+  path.steps ▸fold(path.start) fun(before, step)
     requireScoped(step.result, depth)
-    require(isContractionAt(current, step.result, step.mark))
-    set current = step.result
+    require(isContractionAt(before, step.result, step.mark))
+    step.result
 
 %compiled[Wasm]
   %source[wat]{checker.wat:339-360}
@@ -348,14 +348,13 @@ A successful call to `verifyProof` returns the ordinary term obtained by erasure
 
 # Helper methods
 
-Read a signed short first. A nonnegative short is the natural itself. A negative short signals six more bytes. Append them in wire order and clear the high bit of the assembled word to recover its 63-bit magnitude. The path reader repeats once per step using this full count and grows its list as steps arrive. A tag selects a constructor from the datatype expected at that position.
+Read a signed short first. A nonnegative short is the natural itself. A negative short signals six more bytes. Mask off the flag to keep the first 15 bits, then append the next 16 bits and the final unsigned 32 bits to recover the magnitude. The path reader repeats once per step using this full count and grows its list as steps arrive. A tag selects a constructor from the datatype expected at that position.
 
 @def DataInputStream.readNat() : Nat
-  var word = readShort() ▸toLong
-  if (word < 0)
-    repeat(3) { set word = (word shl 16) or (readUnsignedShort() ▸toLong) }
-    set word = word and Int64.MAX_VALUE
-  return word ▸toNat
+  val head = readShort() ▸toLong
+  if (head ≥ 0) return head ▸toNat
+  val high = ((head and Int16.MAX_VALUE ▸toLong) shl 16) or (readUnsignedShort() ▸toLong)
+  return ((high shl 32) or Integer.toUnsignedLong(readInt())) ▸toNat
 
 @private inline def repeat(count : Nat, action : () -> Unit)
   for (i in 0L until count ▸toLong) action()

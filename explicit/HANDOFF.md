@@ -45,6 +45,6 @@ The next independent implementation question is the parallel checker. Sections 5
 
 ### Mutable state in the Kotlin implementations
 
-The checker has two reassignable locals. In `verifyReductionPath`, a fold seeded with `path.start` can carry the previous term and return each verified step’s result. Kotlin/JVM inlines this fold into one iterator loop. In `readNat`, the long form can combine the low 15 bits of the first short, one unsigned short and one unsigned 32-bit word using immutable locals. The short form still takes one read.
+The checker uses immutable Kotlin locals throughout. In `verifyReductionPath`, a fold seeded with `path.start` carries the preceding term. In `readNat`, the long form combines 15, 16 and 32 bits. A single `DataInputStream` reads the ASCII header and the binary fields. Kotlin’s `readln()` consumes proof bytes after a bare CR, a valid title terminator.
 
 In the elaborator’s native rank reader, each iteration can read its own `val digit` and break at zero. The accumulated rank is useful loop state. In `journey`, the current term is available as `(steps ▸last?)?.result ?: start`; looking it up is constant-time on the existing array list. The checker’s binder stack and statement table support indexed access, and the path builder appends each new step. Copying these lists at each update would add work proportional to their current length.
