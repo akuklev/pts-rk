@@ -29,7 +29,7 @@ Let $p$ code a proposed derivation in the original rules, and let $A(p, w)$ say 
 There are explicit closed annotated %PTSrk{} terms $K$ and $t$ with $∅ ⊢ K : 𝒰₃$ and $∅ ⊢ t : K$. The type $K$ is the finite-diagram reading of the guarded proof of $C$ described below. For every $p, w$ satisfying $A(p, w)$, we can construct a closed term $u_{p, w}$ with $∅ ⊢ u_{p, w} : K → ⊥$ and $∅ ⊢ u_{p, w} t : ⊥$. The construction uses the same $K$ and $t$ for every input and requires no metatheoretic double-negation elimination.
 :::
 
-This makes %PTSrk{} a noteworthy target language for proof compilers. Proof assistants can emit certificates in the five-constructor annotated syntax of the %PTSrk{} calculus for independent checking %RocqDef{Syntax.Term}. The kernel of the checker by normalizing substitution occupies 80 nonempty lines of literate Kotlin. Its WASM translation occupies 223 nonempty lines in WebAssembly Text Format and assembles to a 1635-byte module that checks the certificate $t : K$ of Theorem <#main> in about $0.041 \mathrm{ms}$.
+This makes %PTSrk{} an attractive target language for proof compilers. Proof assistants can emit certificates in the five-constructor annotated syntax of the %PTSrk{} calculus for independent checking %RocqDef{Syntax.Term}. The kernel of the checker by normalizing substitution occupies 80 nonempty lines of literate Kotlin. Its WASM translation occupies 223 nonempty lines in WebAssembly Text Format and assembles to a 1635-byte module that checks the certificate $t : K$ of Theorem <#main> in about $0.041 \mathrm{ms}$.
 
 %Needspace{7em}
 
