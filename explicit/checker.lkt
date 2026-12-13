@@ -52,9 +52,13 @@ The first line reads `Explicit PTSrk Proof Certificate v5`. The binary entry cou
 
 For example, the judgment $𝒰₀ : 𝒰₀$ occupies 44 bytes with an LF line ending. After the title line and two-byte count, the statement and proof each consist of tag zero followed by a two-byte zero rank. The [format specification](FORMAT.md) gives every field.
 
-The `@Main` annotation makes the primary constructor the entry point. Its initializer checks a single certificate from standard input. Each field is consumed once.
+The `@Main` annotation makes the primary constructor the entry point. Its initializer checks a single certificate from standard input and exits with status zero after verifying EOF. The ASCII title uses the byte-wise line operation of `DataInput` on the same stream as the binary fields.
+
+@import java.io.DataInput
 
 @import java.io.DataInputStream
+
+@import kotlin.system.exitProcess
 
 @import ptsrk.explicit.cli.*
 
@@ -67,10 +71,11 @@ The decoder delivers one statement and its proof at a time. The verifier keeps t
   val verifier = Verifier()
 
   init
-    @Suppress("DEPRECATION")
-    require(input ▸readLine() = "Explicit PTSrk Proof Certificate v5")
-    repeat(input ▸readNat()) { verifier ▸verifyAndRegisterEntry(Term.read(input), Proof.read(input)) }
+    require((input as DataInput) ▸readLine() = "Explicit PTSrk Proof Certificate v5")
+    repeat(input ▸readNat())
+      verifier ▸verifyAndRegisterEntry(Term.read(input), Proof.read(input))
     require(input ▸read = -1)
+    exitProcess(0)
 
 %compiled[Wasm]
   %source[wat]{checker.wat:1-39}

@@ -68,17 +68,6 @@ DataInputStream(hex("000001000000").inputStream()).use { input ->
 check(Term.read(DataInputStream(hex("018123456789abcdef").inputStream())) == Var(Nat(0x0123456789abcdefL)))
 check(Term.read(DataInputStream(hex("00800000000a0d20ff").inputStream())) == Sort(Nat(0x0a0d20ff)))
 
-// Only the title is read as a line. EOF must follow the last valid proof immediately.
-val certificate = "Explicit PTSrk Proof Certificate v5\n".toByteArray() + hex("0001000000000000")
-try {
-    for (suffix in listOf(0x09, 0x0a, 0x0d, 0x20, 0x85, 0xff)) {
-        System.setIn((certificate + suffix.toByte()).inputStream())
-        check(runCatching { Typechecker() }.exceptionOrNull() is IllegalArgumentException)
-    }
-} finally {
-    System.setIn(stdin)
-}
-
 // The term companion reads exactly one tree, leaving the following field available.
 val successive = java.util.HexFormat.of().parseHex("02010001050002ff")
 val input = DataInputStream(successive.inputStream())

@@ -42,3 +42,9 @@ With the previous XPR1 format on an Apple M1 Pro with JBR 25 and a 256 MiB heap,
 Both directions of the JVM/Wasm pipeline reproduce the 12,443-byte consistency certificate. The tests cover adjacent 64-bit ranks through 2⁶³−1, exact erasure and malformed full-width fields. Run `make kernel-test` to check the routine fixtures, arena growth, both binary pipelines and rejection without output.
 
 The next independent implementation question is the parallel checker. Sections 5 and 6 give the mathematical construction and the existing Python examples model its routing. An executable active-pair implementation could measure interaction counts and link occupancy.
+
+### Mutable state in the Kotlin implementations
+
+The checker has two reassignable locals. In `verifyReductionPath`, a fold seeded with `path.start` can carry the previous term and return each verified step’s result. Kotlin/JVM inlines this fold into one iterator loop. In `readNat`, the long form can combine the low 15 bits of the first short, one unsigned short and one unsigned 32-bit word using immutable locals. The short form still takes one read.
+
+In the elaborator’s native rank reader, each iteration can read its own `val digit` and break at zero. The accumulated rank is useful loop state. In `journey`, the current term is available as `(steps ▸last?)?.result ?: start`; looking it up is constant-time on the existing array list. The checker’s binder stack and statement table support indexed access, and the path builder appends each new step. Copying these lists at each update would add work proportional to their current length.

@@ -269,7 +269,9 @@ for (const [offset, byte] of [[1,255], [2,255], [2,6], [2,7], [3,128], [5,8], [6
   malformed[header.length + offset]=byte;
   await both('check',malformed,false);
 }
-await both('check',Buffer.concat([small,Buffer.from([0])]),false);
+// Even whitespace after the last proof is trailing binary data.
+for (const suffix of [0,0x09,0x0a,0x0d,0x20,0x85,0xff])
+  await both('check',Buffer.concat([small,Buffer.from([suffix])]),false);
 await both('check',file([[U,global(0xffffffff)]]),false);
 await both('check',file([[U,global(largest)]]),false);
 

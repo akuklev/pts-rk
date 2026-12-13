@@ -3,64 +3,41 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import ptsrk.explicit.typechecker.Typechecker;
+import ptsrk.explicit.typechecker.CheckerKt;
 
 class Applications {
     public static void main(String[] args) throws Exception {
-        byte[] certificate = Files.readAllBytes(Path.of(args[0]));
-        var stdin = System.in;
-        try {
-            var stream = new ByteArrayInputStream(certificate) {
+        byte[] certificate = Files.readAllBytes(Path.of(args[1]));
+        InputStream input = switch (args[0]) {
+            case "valid" -> new ByteArrayInputStream(certificate) {
                 @Override public byte[] readAllBytes() { throw new AssertionError("Buffered the whole certificate"); }
             };
-            System.setIn(stream);
-            var checker = new Typechecker();
-            if (stream.read() != -1 || checker.getVerifier().getStatementCount() != 1 || checker.getVerifier().getDepth() != 0)
-                throw new AssertionError("Incomplete judgment");
-            // Simulate a pipe delivering one byte at a time, with the writer
-            // still open after the LF of a malformed title. Rejection needs no next byte.
-            var bad = new InputStream() {
+            // The writer is still open after the LF. Reject without asking it for another byte.
+            case "bad-title" -> new InputStream() {
                 int count;
-                @Override public int read(byte[] b, int off, int len) {
-                    if (len == 0) return 0;
-                    b[off] = (byte) read();
-                    return 1;
-                }
                 @Override public int read() {
                     if (count == 4) throw new AssertionError("Waited for data after bad header");
                     return ++count == 4 ? '\n' : 'x';
                 }
             };
-            System.setIn(bad);
-            try {
-                new Typechecker();
-                throw new AssertionError("Accepted bad header");
-            } catch (IllegalArgumentException expected) {
-                if (bad.count != 4) throw new AssertionError("Incomplete header read");
-            }
-            // Report a broken pipe even if it breaks just after the last proof.
-            var failure = new IOException("broken pipe");
-            System.setIn(new InputStream() {
+            // Report the broken pipe even when it breaks just after the last proof.
+            case "broken-pipe" -> new InputStream() {
                 final ByteArrayInputStream source = new ByteArrayInputStream(certificate);
                 @Override public int read(byte[] b, int off, int len) throws IOException {
                     int n = source.read(b, off, len);
-                    if (n < 0) throw failure;
+                    if (n < 0) throw new IOException("broken pipe");
                     return n;
                 }
                 @Override public int read() throws IOException {
                     int b = source.read();
-                    if (b < 0) throw failure;
+                    if (b < 0) throw new IOException("broken pipe");
                     return b;
                 }
-            });
-            try {
-                new Typechecker();
-                throw new AssertionError("Accepted failed input as EOF");
-            } catch (Exception ex) {
-                if (ex != failure) throw ex;
-            }
-        } finally {
-            System.setIn(stdin);
-        }
+            };
+            default -> throw new IllegalArgumentException(args[0]);
+        };
+        System.setIn(input);
+        CheckerKt.main();
+        throw new AssertionError("Checker main returned to its caller");
     }
 }

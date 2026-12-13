@@ -32,4 +32,16 @@ for runtime in js jvm; do
     { cat "$expected"; printf '\000'; } | "${cmd[@]}" check > "$work/out" 2> "$work/err" || status=$?
     [[ $status == 1 ]]
 done
+# Each invocation owns its process. A successful main must exit before returning.
+probe() {
+    local status=0
+    java -cp "$jar" tests/Applications.java "$1" "$expected" > "$work/out" 2> "$work/err" || status=$?
+    [[ $status == "$2" && ! -s "$work/out" ]]
+}
+probe valid 0
+[[ ! -s "$work/err" ]]
+probe bad-title 1
+grep -Fxq 'Certificate rejected' "$work/err"
+probe broken-pipe 2
+grep -Fxq 'broken pipe' "$work/err"
 echo 'Both binary pipelines and rejection cases passed.'
