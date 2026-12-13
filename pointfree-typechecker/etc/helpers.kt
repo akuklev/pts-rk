@@ -24,3 +24,5 @@ operator fun <T> List<T>.get(i: Nat): T = get(i.value.intValueExact())
 fun <T> List<T>.getOrNull(i: Nat): T? = if (i < size) this[i] else null
 fun <T> List<T>.subList(start: Int, end: Nat): List<T> = subList(start, end.value.intValueExact())
 fun <T> List<T>.subList(start: Nat, end: Int): List<T> = subList(start.value.intValueExact(), end)
+
+fun Long.toNat() = Nat(toBigInteger())

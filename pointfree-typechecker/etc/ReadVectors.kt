@@ -5,25 +5,29 @@ import java.io.File
 import java.math.BigInteger
 import java.util.HexFormat
 
+private fun ByteArrayOutputStream.writeNat(value: Nat) {
+    var n = value.value.longValueExact()
+    if (n < 128) { write(n.toInt()); return }
+    var length = 1
+    var bits = 7
+    while (length < 16 && n ushr bits > 0) { bits += length * 8 - 1; length *= 2 }
+    val field = ByteArray(length)
+    for (pos in length downTo 1) {
+        val boundary = pos and (pos - 1) == 0
+        val marker = if (boundary && pos < length) 128 else 0
+        field[pos - 1] = ((n.toInt() and (if (boundary) 127 else 255)) or marker).toByte()
+        n = n ushr (if (boundary) 7 else 8)
+    }
+    write(field)
+}
+
 private fun ByteArrayOutputStream.emit(term: NormalTerm) {
     when (term) {
-        is NormalTerm.Sort -> {
-            write(0)
-            val digits = ArrayList<Int>()
-            var rank = term.rank.value
-            while (rank.signum() > 0) {
-                val (rest, digit) = (rank - BigInteger.ONE).divideAndRemainder(BigInteger.valueOf(255))
-                digits += digit.toInt() + 1
-                rank = rest
-            }
-            digits.asReversed().forEach(::write)
-            write(0)
-        }
+        is NormalTerm.Sort -> { write(0); writeNat(term.rank) }
         is NormalTerm.Head -> {
             repeat(term.arguments.size) { write(2) }
             write(1)
-            val index = term.index.value.longValueExact()
-            repeat(4) { write((index ushr (8 * it)).toInt()) }
+            writeNat(term.index)
             term.arguments.forEach(::emit)
         }
         is NormalTerm.Bind -> {

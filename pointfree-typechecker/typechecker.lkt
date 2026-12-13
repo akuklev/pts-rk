@@ -20,13 +20,13 @@
 The recently introduced pure type system PTSrk is an attractive target language for
 exporting proofs from general-purpose proof assistants into independently checkable
 certificates.
-We present a normalizer and bidirectional typechecker for PTSrk in 158 non-empty lines of
+We present a normalizer and bidirectional typechecker for PTSrk in 178 non-empty lines of
 Literate Kotlin. A closed pointfree certificate consists of universes, catalogue axioms
 and applications. First-order combinator rewrites compute both its subject and its
 dependent type. The maximum term size depends on the memory available on the host machine.
 The literate source yields the checker, its %LaTeX.md exposition, and the complete
-compiled code in WebAssembly Text Format, aligned with original listings. The 350
-non-empty WAT lines assemble to 2,624 bytes.
+compiled code in WebAssembly Text Format, aligned with original listings. The 424
+non-empty WAT lines assemble to 3,207 bytes.
 :::
 
 # Introduction {#introduction}
@@ -303,7 +303,7 @@ argument.
   Readback opens a binder with a fresh neutral at the current depth. A neutral level
   becomes an index. The writer emits the resulting annotated tree in prefix order.
 
-  %source[wat]{typechecker.wat:194-219}
+  %source[wat]{typechecker.wat:194-259}
 
 `eval` reads an annotated normal form, starting at depth zero for a closed term. A neutral
 introduced at level $l$ becomes a head with index $d-1-l$, followed by its recursively
@@ -319,7 +319,7 @@ context, evaluate at that depth and print the resulting normal form.
   Equal addresses return true immediately. Otherwise `$equal` reads back both terms at
   the given depth, compares their encoded normal forms and releases the temporary storage.
 
-  %source[wat]{typechecker.wat:220-231}
+  %source[wat]{typechecker.wat:260-271}
 
 Two terms are definitionally equal when their annotated β-normal forms agree.
 `convertibleTo` compares them at the current binder depth, or at zero for closed terms.
@@ -349,7 +349,7 @@ type from the supplied product.
   The four cases dispatch on the kind of head. A product checks the universe of its
   body in the extended context and combines the two ranks.
 
-  %source[wat]{typechecker.wat:232-257}
+  %source[wat]{typechecker.wat:272-297}
 
   The product rule takes the maximum of the domain rank plus one and the codomain rank.
   Rank digits are compared by length and then lexicographically. Successor propagates a
@@ -380,7 +380,7 @@ result $𝒰_{\max(a+1,b)}$ by the rule in Section 1.1. The sort case implements
   To check a lambda, compare its domain with the expected domain, then check both
   bodies under the same neutral. Conversion compares the two annotated normal forms.
 
-  %source[wat]{typechecker.wat:258-272}
+  %source[wat]{typechecker.wat:298-312}
 
 `checkTy` requires a product when the subject is a lambda. The two domain annotations may
 mention outer binders, so it compares their normal forms at the current depth. Passing the
@@ -406,7 +406,7 @@ its inferred and expected types. Here inference retrieves $𝒰₀$ from the con
   Constructing a judgement checks the classifier and the subject. Applying a judgement
   checks the operand type, advances both spines and validates the new judgement.
 
-  %source[wat]{typechecker.wat:273-291}
+  %source[wat]{typechecker.wat:313-331}
 
 `Judgement(term, type)` uses both directions. Its first `require` infers a universe for
 the proposed type. Its second checks the subject against it. Once both judgements have
@@ -536,11 +536,11 @@ $\max(a+1,b)$.
   Each admissible prefix includes the family's rank-bearing domains. The family record
   stores their count. A universe tail increments it before the rank-reading loop.
 
-  %source[wat]{typechecker.wat:314-314}
+  %source[wat]{typechecker.wat:389-389}
 
-  %source[wat]{typechecker.wat:330-330}
+  %source[wat]{typechecker.wat:405-405}
 
-  %source[wat]{typechecker.wat:334-338}
+  %source[wat]{typechecker.wat:409-413}
 
 The domains `Ua`, `Ub`, `Family` and `Motive` each introduce one rank parameter.
 A `LastUniverse` tail introduces one more.
@@ -610,7 +610,7 @@ the four declarations below.
   The shortest lambda prefix of a computational body is its full length, except that
   the Π-type combinator may leave its last binder as a product.
 
-  %source[wat]{typechecker.wat:317-322}
+  %source[wat]{typechecker.wat:392-397}
 
 @def Telescope.result(cut : Nat) : Rule
   require(this ≠ Telescope.P ∧ cut > 0 ∧ cut ≤ domains.size)~ Invalid result boundary
@@ -620,7 +620,7 @@ the four declarations below.
   The metadata selects the result type of identity, constant or substitution. A zero
   descriptor rejects this form for the Π-type combinator.
 
-  %source[wat]{typechecker.wat:323-326}
+  %source[wat]{typechecker.wat:398-401}
 
 @def Telescope.universe(length : Nat, cut : Nat) : Rule
   require(length ≥ shortest ∧ length ≤ domains.size)~ Invalid telescope prefix
@@ -631,9 +631,9 @@ the four declarations below.
   The prefix must lie within the family's length interval. After the tail is selected,
   all three instruction forms share the check on the lambda boundary.
 
-  %source[wat]{typechecker.wat:327-329}
+  %source[wat]{typechecker.wat:402-404}
 
-  %source[wat]{typechecker.wat:331-333}
+  %source[wat]{typechecker.wat:406-408}
 
 The implementation and result use the full domain list. A universe truncates the list
 to the requested prefix. All three construct the same rule type, so the evaluator
@@ -660,11 +660,11 @@ stores four family descriptions and computes each requested rule on demand.
   that length. The bottom three give the lambda count. The first two bytes of each
   family record locate its domains and give the full telescope length.
 
-  %source[wat]{typechecker.wat:302-305}
+  %source[wat]{typechecker.wat:377-380}
 
-  %source[wat]{typechecker.wat:310-313}
+  %source[wat]{typechecker.wat:385-388}
 
-  %source[wat]{typechecker.wat:315-316}
+  %source[wat]{typechecker.wat:390-391}
 
 @def u(rank : Nat) = Judgement(Sort(rank), Sort(0))
 
@@ -672,16 +672,36 @@ stores four family descriptions and computes each requested rule on demand.
   The universe instruction reads one rank. Its judgement pairs that universe with
   the shared zero universe.
 
-  %source[wat]{typechecker.wat:306-309}
+  %source[wat]{typechecker.wat:381-384}
 
 @def verify(byte : ()-> Int32) : Judgement
   def rank() : Nat
-    var acc : Nat = 0
+    def octet() : Int32
+      val b = byte()
+      require(b in 0..255)~ Incomplete Nat
+      return b
+    val first = octet()
+    if (first < 128) return Nat(first)
+    var n = (first and 127).toLong()
+    var end = 2
+    var pos = 1
+    var previousBits = 7
+    var bits = 7
     while (true)
-      val digit = byte()
-      if (digit = 0) return acc
-      require(digit in 1..255)~ Incomplete rank
-      set acc = acc * 255 + Nat(digit)
+      val b = octet()
+      set pos += 1
+      val boundary = (pos = end)
+      val width = if (boundary) 7 else 8
+      if (n > (Int64.MAX_VALUE ushr width)) throw ArithmeticException~ Nat overflow
+      set n = (n shl width) or (if (boundary) b and 127 else b).toLong()
+      set bits += width
+      if (boundary)
+        if (b < 128)
+          require(n ushr previousBits > 0)~ Nonminimal Nat
+          return n ▸toNat
+        if (end = 16) throw ArithmeticException~ Nat overflow
+        set previousBits = bits
+        set end += end
   val stack = ArrayDeque<Judgement>()
   while (true)
     when (val tag = byte())
@@ -698,21 +718,22 @@ stores four family descriptions and computes each requested rule on demand.
         stack.addLast(rule ▸instantiate((1..rule.fields) ▸map { rank() }))
 
 %compiled[Wasm]
-  Read each rank as a zero-terminated slice of bijective base-255 digits. The universe
+  Read each rank in its shortest big-endian form. The high bits at byte positions
+  1, 2, 4, 8, … request further groups. Values through 127 take one byte. The universe
   head consumes one rank. A scheme consumes its family's ranks and, for a universe
   prefix, the rank of the tail.
 
-  %source[wat]{typechecker.wat:292-301}
+  %source[wat]{typechecker.wat:332-376}
 
-  %source[wat]{typechecker.wat:339-341}
+  %source[wat]{typechecker.wat:414-416}
 
   Prepare reserves the input at byte 96. Run reads to the exact end, checks stack
   arities, and returns both normal forms. A rejected certificate has result and size zero.
-  For example, `42 00 01 00 00 01 07 00 00` checks the identity applied to the
+  For example, `42 00 01 00 00 01 07 00` checks the identity applied to the
   universes of ranks zero and seven. The type of identity, assembled from the Π-type
-  combinator and its exposed family, has the encoding `02 00 01 00 01 00 00 79 00 00`.
+  combinator and its exposed family, has the encoding `02 00 01 01 00 00 79 00 00`.
 
-  %source[wat]{typechecker.wat:342-377}
+  %source[wat]{typechecker.wat:417-452}
 
 Reading a universe constructs its judgement directly. Reading a scheme instantiates the
 generated rule with its ranks. Application combines the last two judgements on the stack
@@ -747,7 +768,9 @@ certificate leaves one judgement.
     def read(vararg bytes : Int32) : Judgement
       val input = bytes.iterator()
       return verify { if (input.hasNext()) input.nextInt() else -1 }
-    assertEquals(u(7).term ▸eval, read(66, 0, 1, 0, 0, 1, 7, 0, 0).term ▸eval)
+    assertEquals(u(7).term ▸eval, read(66, 0, 1, 0, 0, 1, 7, 0).term ▸eval)
+    assertFailsWith<ArithmeticException> { read(1, *IntArray(16) { 255 }) }
+    assertFailsWith<IllegalArgumentException> { read(1, 128, 0) }
     assertFailsWith<IllegalArgumentException> { read(16) }
     assertFailsWith<IllegalArgumentException> { read(1, 255) }
     assertFailsWith<IllegalArgumentException> { read(0) }

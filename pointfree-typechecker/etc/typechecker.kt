@@ -194,12 +194,35 @@ fun u(rank : Nat) = Judgement(Sort(rank), Sort(Nat.ZERO))
 
 fun verify(byte : ()-> Int) : Judgement {
   fun rank() : Nat {
-    var acc : Nat = Nat.ZERO
+    fun octet() : Int {
+      val b = byte()
+      require(b in 0..255) { "Incomplete Nat" }
+      return b
+    }
+    val first = octet()
+    if (first < 128) return Nat(first)
+    var n = (first and 127).toLong()
+    var end = 2
+    var pos = 1
+    var previousBits = 7
+    var bits = 7
     while (true) {
-      val digit = byte()
-      if (digit == 0) return acc
-      require(digit in 1..255) { "Incomplete rank" }
-      acc = acc * 255 + Nat(digit)
+      val b = octet()
+      pos += 1
+      val boundary = (pos == end)
+      val width = if (boundary) 7 else 8
+      if (n > (Long.MAX_VALUE ushr width)) throw ArithmeticException("Nat overflow")
+      n = (n shl width) or (if (boundary) b and 127 else b).toLong()
+      bits += width
+      if (boundary) {
+        if (b < 128) {
+          require(n ushr previousBits > 0) { "Nonminimal Nat" }
+          return n.toNat()
+        }
+        if (end == 16) throw ArithmeticException("Nat overflow")
+        previousBits = bits
+        end += end
+      }
     }
   }
   val stack = ArrayDeque<Judgement>()
@@ -250,7 +273,9 @@ internal class TypecheckerTest {
       val input = bytes.iterator()
       return verify { if (input.hasNext()) input.nextInt() else -1 }
     }
-    assertEquals(u(Nat(7)).term.eval(), read(66, 0, 1, 0, 0, 1, 7, 0, 0).term.eval())
+    assertEquals(u(Nat(7)).term.eval(), read(66, 0, 1, 0, 0, 1, 7, 0).term.eval())
+    assertFailsWith<ArithmeticException> { read(1, *IntArray(16) { 255 }) }
+    assertFailsWith<IllegalArgumentException> { read(1, 128, 0) }
     assertFailsWith<IllegalArgumentException> { read(16) }
     assertFailsWith<IllegalArgumentException> { read(1, 255) }
     assertFailsWith<IllegalArgumentException> { read(0) }

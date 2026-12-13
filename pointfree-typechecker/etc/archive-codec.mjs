@@ -12,6 +12,66 @@ function digits(value) {
 export const leaf = (tag, ranks) => [tag, ...ranks.flatMap(digits)];
 export const universe = rank => leaf(1, [rank]);
 export const apply = (f, ...xs) => xs.reduce((fn, x) => [...fn, ...x, 0], f);
+// Canonical PTS certificate Nats. Positions on the wire are numbered from one.
+export function encodeNat(value) {
+  let n = BigInt(value);
+  if (n < 0n || n >= 1n << 63n) throw new RangeError("Nat overflow");
+  let length = 1, bits = 7n;
+  while (n >> bits) {
+    bits += BigInt(8 * length - 1);
+    length *= 2;
+  }
+  const bytes = Buffer.alloc(length);
+  for (let pos = length; pos; --pos) {
+    const boundary = (pos & (pos - 1)) === 0;
+    bytes[pos - 1] = Number(n & (boundary ? 127n : 255n)) | (boundary && pos < length ? 128 : 0);
+    n >>= boundary ? 7n : 8n;
+  }
+  return bytes;
+}
+
+export function readNat(bytes, start) {
+  let n = 0n, end = 1, bits = 0n, previous = 0n;
+  for (let pos = 1; pos <= 16; ++pos) {
+    if (start + pos > bytes.length) throw new RangeError("Truncated Nat");
+    const b = bytes[start + pos - 1], boundary = pos === end;
+    const width = boundary ? 7n : 8n;
+    n = (n << width) | BigInt(boundary ? b & 127 : b);
+    if (n >= 1n << 63n) throw new RangeError("Nat overflow");
+    bits += width;
+    if (boundary) {
+      if (!(b & 128)) {
+        if (pos > 1 && n >> previous === 0n) throw new RangeError("Nonminimal Nat");
+        return [n, start + pos];
+      }
+      previous = bits;
+      end *= 2;
+    }
+  }
+  throw new RangeError("Nat overflow");
+}
+
+export function nativeForms(hex) {
+    if (hex === "!") return hex;
+    const bytes = Buffer.from(hex, "hex"), parts = [];
+    let pending = 2, pos = 0;
+    while (pending--) {
+        const tag = bytes[pos++];
+        parts.push(Buffer.of(tag));
+        if (tag === 0) {
+            let n = 0n;
+            while (bytes[pos]) n = n * 255n + BigInt(bytes[pos++]);
+            assert.equal(bytes[pos++], 0);
+            parts.push(encodeNat(n));
+        } else if (tag === 1) {
+            parts.push(encodeNat(bytes.readUInt32LE(pos))); pos += 4;
+        } else { assert.ok(tag >= 2 && tag <= 4); pending += 2; }
+    }
+    assert.equal(pos, bytes.length);
+    return Buffer.concat(parts).toString("hex");
+}
+const wireLeaf = (tag, ranks) => [tag, ...ranks.flatMap(r => [...encodeNat(r)])];
+export const wireUniverse = rank => wireLeaf(1,[rank]);
 export function shapeTag(r) {
     const prefix = r.tail === 3 ? r.domains.length : [4, 11].includes(r.tail) ? 7 : 0;
     return (r.family << 6) | (prefix << 3) | r.cut;
@@ -47,7 +107,7 @@ export function fullCatalogue(memory) {
 
     // Implement the application witnesses from CatalogueProductCompression and CatalogueCompact.
     function expand(r, ranks) {
-        if (retained(r)) return leaf(shapeTag(r), ranks);
+        if (retained(r)) return wireLeaf(shapeTag(r), ranks);
         const [a,b,c] = ranks;
         const atom = (f, no, ...rs) => expand(row(f, no), rs);
         if (!r.cut) {
@@ -55,14 +115,14 @@ export function fullCatalogue(memory) {
                 s.domains.length === r.domains.length && s.tail === r.tail);
             assert.ok(family);
             const q = r.domains.slice(1).reduceRight((u,d) => max(rank(d,ranks)+1n, u), rank(r.tail,ranks));
-            return apply(atom(P,1,0n,q), universe(a), expand(family, ranks));
+            return apply(atom(P,1,0n,q), wireUniverse(a), expand(family, ranks));
         }
         if (r.family === P && r.no === 4)
-            return apply(atom(K,1,0n,0n), universe(0), universe(a), universe(b));
+            return apply(atom(K,1,0n,0n), wireUniverse(0), wireUniverse(a), wireUniverse(b));
         if (r.family === K && r.no === 13)
-            return apply(atom(K,1,0n,0n), universe(1), universe(a), atom(P,5,b,c));
+            return apply(atom(K,1,0n,0n), wireUniverse(1), wireUniverse(a), atom(P,5,b,c));
         assert.ok(r.family === K && r.no === 14);
-        return apply(atom(K,1,1n,0n), atom(P,5,b,0n), universe(a), atom(P,4,b,c));
+        return apply(atom(K,1,1n,0n), atom(P,5,b,0n), wireUniverse(a), atom(P,4,b,c));
     }
 
     function translate(bytes) {
@@ -85,7 +145,7 @@ export function fullCatalogue(memory) {
                 i++;
                 ranks.push(value);
             }
-            for (const byte of (tag === 1 ? universe(ranks[0]) : expand(r, ranks))) output.push(byte);
+            for (const byte of (tag === 1 ? wireUniverse(ranks[0]) : expand(r, ranks))) output.push(byte);
         }
         return Uint8Array.from(output);
     }

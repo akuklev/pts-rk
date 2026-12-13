@@ -12,17 +12,17 @@ results are the annotated subject and its type. [Paper](typechecker.pdf) ·
 | Production measure | Telescope checker | 66-scheme checker |
 | --- | ---: | ---: |
 | Primitive schemes | 49 | 66 |
-| Literate Kotlin lines in the paper | 158 | 145 |
+| Literate Kotlin lines in the paper | 178 | 145 |
 | Literate Kotlin lines excluding the reader | 136 | 145 |
-| Extracted Kotlin lines in the paper | 199 | 178 |
-| Kotlin lines including the reader functions | 199 | 207 |
-| WAT lines | 350 | 354 |
-| Assembled Wasm, bytes | 2,624 | 2,883 |
+| Extracted Kotlin lines in the paper | 222 | 178 |
+| Kotlin lines including the reader functions | 222 | 207 |
+| WAT lines | 424 | 354 |
+| Assembled Wasm, bytes | 3,207 | 2,883 |
 | Of those bytes, domain and scheme tables | 41 | 281 |
 
 Code counts omit blank lines, examples, test imports and JVM support for predefined
 types. They include the module declaration and production imports. The telescope
-edition includes its 22-line reader in the literate source. The 66-scheme edition
+edition includes its 42-line reader in the literate source. The 66-scheme edition
 defines 29 lines of reader functions in its helpers. The WAT totals include
 comment-only lines. The telescope count includes the exported Rocq printers.
 Both modules were assembled with WABT 1.0.39 and default options.
@@ -51,12 +51,12 @@ bits select the Π-type combinator $P$, identity $I$, constant $K$ or substituti
 Prefix selector 0 requests its implementation, 7 requests its result type,
 and 1 through 6 request a universe-ended prefix of that length. The bottom three bits give
 the number of leading lambdas. The checker validates the combination and then
-reads the ranks as zero-terminated bijective base-255 digit strings. All the
+reads each rank using the [canonical Nat format](https://github.com/akuklev/pts-rk/blob/cbeaf2610556ef556986fff29a5332fbac9e1cdd/explicit/FORMAT.md#nat-fields). All the
 allowed choices and rank counts are in the [literate source](typechecker.lkt).
 
-For example, `42 00 01 00 00 01 07 00 00` checks the identity applied to
+For example, `42 00 01 00 00 01 07 00` checks the identity applied to
 the universe of rank zero and then to the universe of rank seven. The output
-bytes `00 07 00 00 00` represent the judgement 𝒰₇ : 𝒰₀. To run it in Node
+bytes `00 07 00 00` represent the judgement 𝒰₇ : 𝒰₀. To run it in Node
 from this directory use
 
 ```sh
@@ -64,7 +64,7 @@ node --input-type=module <<'JS'
 import { readFile } from "node:fs/promises";
 const { instance } = await WebAssembly.instantiate(await readFile("typechecker.wasm"));
 const { memory, prepare, run, size } = instance.exports;
-const input = Buffer.from("420001000001070000", "hex");
+const input = Buffer.from("4200010000010700", "hex");
 const start = prepare(input.length) >>> 0;
 new Uint8Array(memory.buffer, start, input.length).set(input);
 const result = run() >>> 0;
@@ -75,7 +75,7 @@ JS
 
 The checker's Wasm ABI exports `memory`, `prepare`, `run` and `size`. A malformed
 or ill-typed input returns address and length zero. The normal-form output
-encoding is shared with the published checker. The telescope checker uses its own
+encoding is shared with the current normsubst checker. The telescope checker uses its own
 input instruction format. [Wasm source](typechecker.wat)
 
 ## Reproduction
@@ -100,10 +100,10 @@ and aligned WAT), the extracted Kotlin, the JVM helpers and its preamble.
 The catalogue example generates all 66 reference shapes from four seeds and
 compares its retained set with all possible instruction bytes. The differential
 suite checks both normal forms for each of the 66 reference schemes at seven
-rank assignments, including an 81-bit rank, and all 4,489 ordered rank-zero
+rank assignments, including a rank above 2⁶⁰, and all 4,489 ordered rank-zero
 applications. It exercises dependent substitution, conversion, malformed
-streams and all 256 first bytes at six arities. Across 6,589 distinct inputs,
-both backends agreed on 578 acceptances and 6,011 rejections.
+streams and all 256 first bytes at six arities. Across 6,582 distinct inputs,
+both backends agreed on 578 acceptances and 6,004 rejections.
 The Rocq equivalence theorem concerns the mathematical catalogues. [Test driver](etc/compare.mjs) · [Rocq theorem](https://github.com/akuklev/pts-rk/blob/2990dd5527a4f6fad99f72a3fceb97a96f1209bd/theories/CombinatoryLogic-rk/CatalogueProductCompression.v)
 
 For a checked judgement `j`, `j.term.toString()` and `j.type.toString()` print the same Rocq syntax as
