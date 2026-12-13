@@ -30,7 +30,7 @@ When two types differ syntactically, reduce each to normal form, recording one m
 
 # Program entry and storage
 
-The input gives the subject and claimed classifier as two consecutive normsubst prefix trees. The output is an XPR4 certificate. The eight-byte header includes the entry count. Tags take one byte, ranks eight bytes and indices, counts and marks four bytes. Multibyte output fields are big-endian. The judgment stores the original classifier followed by its fully decorated proof, including any marked conversion paths.
+The input gives the subject and claimed classifier as two consecutive normsubst prefix trees. The output is an XPR5 certificate. After the four-byte magic comes the entry count. Tags take one byte. Every natural uses the same two- or eight-byte encoding. The judgment stores the original classifier followed by its fully decorated proof, including any marked conversion paths.
 
 The JVM enters `main`, which calls the constructor marked `@Main`. The constructor reads standard input when the input path is omitted or is `-`. A named file uses the same byte reader. With no output path it writes the completed binary certificate to standard output. Each invocation creates an Elaborator with its own storage and cursors. In Wasm, instantiating the module creates the corresponding state; the Node driver supplies bytes at offset zero.
 
@@ -76,7 +76,7 @@ The elaborator uses the ordinary terms, explicit proofs and paths defined in the
 
 # Reading the native wire
 
-Read one subject and one literal classifier, consuming exactly their two prefix trees. A variable carries four little-endian bytes. The normsubst input spells a universe rank in bijective base 255, most significant digit first, followed by a zero byte. Decode it into a natural and check that it fits an eight-byte XPR4 rank.
+Read one subject and one literal classifier, consuming exactly their two prefix trees. A variable carries four little-endian bytes. The normsubst input spells a universe rank in bijective base 255, most significant digit first, followed by a zero byte. Decode it into a natural and check that it fits a nonnegative signed long.
 
 @def InputStream.octet() : Int32
   val byte = read()
@@ -261,36 +261,37 @@ The local context contains one ordinary domain per binder. Lookup weakens the st
 
 # Writing the explicit certificate
 
-The constructor tag and its ordered fields form a prefix code. The writer emits each field once, in the order the checker reads it. `DataOutputStream` writes big-endian integers directly. The four-byte fields admit values through 2³²−1.
+The constructor tag and its ordered fields form a prefix code. The writer emits each field once, in the order the checker reads it. `DataOutputStream` writes big-endian integers directly. Through 32,767 the value fits in a nonnegative signed short. Above that boundary the writer sets the high bit of the eight-byte magnitude.
 
-@def DataOutputStream.writeUnsignedField(value : Nat)
-  require(value ≤ 0xffff_ffffL)
-  writeInt(value ▸toLong ▸toInt)
+@def DataOutputStream.writeNat(value : Nat)
+  val n = value ▸toLong
+  if (n ≤ Int16.MAX_VALUE) writeShort(n ▸toInt)
+  else writeLong(n or Int64.MIN_VALUE)
 
 @def DataOutputStream.node(tag : Enum<*>, fields : () -> Unit)
   writeByte(tag.ordinal)
   fields()
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:425-440}
+  %source[wat]{elaborator.wat:425-443}
 
 @def DataOutputStream.writeRaw(term : Term)
   when (term)
-    is Sort ↦ node(Term.TAGS.Sort) { writeLong(term.rank ▸toLong) }
-    is Var ↦ node(Term.TAGS.Var) { writeUnsignedField(term.index) }
-    is Global ↦ node(Term.TAGS.Global) { writeUnsignedField(term.index) }
+    is Sort ↦ node(Term.TAGS.Sort) { writeNat(term.rank) }
+    is Var ↦ node(Term.TAGS.Var) { writeNat(term.index) }
+    is Global ↦ node(Term.TAGS.Global) { writeNat(term.index) }
     is App ↦ node(Term.TAGS.App) { writeRaw(term.function); writeRaw(term.argument) }
     is Lam ↦ node(Term.TAGS.Lam) { writeRaw(term.domain); writeRaw(term.body) }
     is Pi ↦ node(Term.TAGS.Pi) { writeRaw(term.domain); writeRaw(term.codomain) }
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:441-452}
+  %source[wat]{elaborator.wat:444-452}
 
 @def DataOutputStream.writePath(path : Path)
-  writeInt(path.steps.size)
+  writeNat(path.steps.size ▸toLong ▸toNat)
   writeRaw(path.start)
   for (step in path.steps)
-    writeUnsignedField(step.mark)
+    writeNat(step.mark)
     writeRaw(step.result)
 
 %compiled[Wasm]
@@ -298,10 +299,10 @@ The constructor tag and its ordered fields form a prefix code. The writer emits 
 
 @def DataOutputStream.writeProof(proof : Proof)
   when (proof)
-    is Proof.Sort ↦ node(Proof.TAGS.Sort) { writeLong(proof.rank ▸toLong) }
-    is Proof.Var ↦ node(Proof.TAGS.Var) { writeUnsignedField(proof.index) }
-    is Proof.Global ↦ node(Proof.TAGS.Global) { writeUnsignedField(proof.index) }
-    is Proof.Use ↦ node(Proof.TAGS.Use) { writeUnsignedField(proof.index); writeProof(proof.argument) }
+    is Proof.Sort ↦ node(Proof.TAGS.Sort) { writeNat(proof.rank) }
+    is Proof.Var ↦ node(Proof.TAGS.Var) { writeNat(proof.index) }
+    is Proof.Global ↦ node(Proof.TAGS.Global) { writeNat(proof.index) }
+    is Proof.Use ↦ node(Proof.TAGS.Use) { writeNat(proof.index); writeProof(proof.argument) }
     is Proof.Pi ↦ node(Proof.TAGS.Pi) { writeProof(proof.domain); writeProof(proof.codomain) }
     is Proof.Lam ↦ node(Proof.TAGS.Lam) { writeProof(proof.domain); writeRaw(proof.bodyType); writeProof(proof.body) }
     is Proof.App ↦ node(Proof.TAGS.App) {
@@ -325,8 +326,8 @@ The constructor tag and its ordered fields form a prefix code. The writer emits 
   val checked = convert(infer(subject), statement)
   val certificate = ByteArrayOutputStream(64 · 1024)
   val output = DataOutputStream(certificate)
-  output ▸writeInt(XPR4)
-  output ▸writeInt(1)
+  output ▸writeInt(XPR5)
+  output ▸writeNat(1)
   output ▸writeRaw(statement)
   output ▸writeProof(checked)
   return certificate

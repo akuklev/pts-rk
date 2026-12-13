@@ -1,26 +1,34 @@
-# XPR4 certificates
+# XPR5 certificates
 
-XPR4 encodes an ordered list of closed PTS-rk judgments with their typing and conversion evidence. The checker reads one certificate from standard input. The elaborator can write it directly into a pipe.
+XPR5 encodes an ordered list of closed PTS-rk judgments with their typing and conversion evidence. The checker reads one certificate from standard input. The elaborator can write it directly into a pipe.
 
 | Field | Bytes | Encoding |
 |---|---:|---|
-| Magic | 4 | ASCII `XPR4` (hex `58 50 52 34`) |
-| Entry count | 4 | Unsigned big-endian |
+| Magic | 4 | ASCII `XPR5` (hex `58 50 52 35`) |
+| Entry count | 2 or 8 | Nat |
 | Constructor tag | 1 | Ordinary term 0–5, explicit proof 0–7 |
-| Universe rank | 8 | Big-endian integer in 0…2⁶³−1 |
-| Local or global index, path length, reduction mark | 4 | Unsigned big-endian |
+| Universe rank, local or global index, path length, reduction mark | 2 or 8 | Nat |
+
+**Nat.** Read the first two bytes as a big-endian signed short. If it is nonnegative, return it. Otherwise read six more bytes and clear the high bit of the combined eight-byte word. The remaining 63 bits are the magnitude. Writers use the two-byte form through 32,767. Readers also accept the long form of a small value.
+
+| Value | Bytes emitted |
+|---|---|
+| 0 | `00 00` |
+| 32,767 | `7f ff` |
+| 32,768 | `80 00 00 00 00 00 80 00` |
+| 2⁶³−1 | `ff ff ff ff ff ff ff ff` |
 
 Fields are adjacent. Each entry consists of a raw statement and an explicit proof at binder depth zero. The tag and the expected kind of node determine exactly which fields follow. For example, an ordinary application has two term children, while a proof of an application has two term children followed by two proofs. Reading the last child completes the node. Paths carry their step counts. The enclosing syntax determines binder depth. Global indices start at zero and refer to completed entries. EOF follows the final proof, or the count in an empty certificate.
 
-The 26 bytes below encode 𝒰₀ : 𝒰₀. Each universe consists of its tag and its rank.
+The 12 bytes below encode 𝒰₀ : 𝒰₀. Each universe consists of its tag and its rank.
 
 ```text
-58 50 52 34   00 00 00 01
-00   00 00 00 00 00 00 00 00
-00   00 00 00 00 00 00 00 00
+58 50 52 35   00 01
+00   00 00
+00   00 00
 ```
 
-XPR4 supersedes XPR3. Regenerate older certificates from their normsubst inputs with the elaborator. The wire tags are the declaration-order ordinals of `Term.TAGS` and `Proof.TAGS`. A subscript + means the binder depth increases by one.
+XPR5 supersedes XPR4. Regenerate older certificates from their normsubst inputs with the elaborator. The wire tags are the declaration-order ordinals of `Term.TAGS` and `Proof.TAGS`. A subscript + means the binder depth increases by one.
 
 | Tag | Raw term fields | Explicit proof fields |
 |---|---|---|
@@ -39,7 +47,7 @@ The elaborator reads the normsubst wire directly. The subject precedes the class
 
 ## Module interface
 
-The command-line checker consumes stdin sequentially. On the JVM, `Term.read(s)` reads one prefix tree from a `DataInputStream`. Tags use `readUnsignedByte()`, four-byte fields use `readInt()` with unsigned widening, and ranks use `readLong()`. The verifier checks scope, typing and conversions on those values. The Wasm checker exports `checkStdin()` and imports `stdin.read(offset, capacity) → count`. The host writes up to `capacity` bytes at `offset` in exported linear memory and returns the count, with zero at EOF. The checker keeps up to one 64 KiB page of input, retains a partial field across refills and grows the statement and binder tables as needed.
+The command-line checker consumes stdin sequentially. On the JVM, `Term.read(s)` reads one prefix tree from a `DataInputStream`. Tags use `readUnsignedByte()`. All natural-number fields use `readNat()`. The verifier checks scope, typing and conversions on those values. The Wasm checker exports `checkStdin()` and imports `stdin.read(offset, capacity) → count`. The host writes up to `capacity` bytes at `offset` in exported linear memory and returns the count, with zero at EOF. The checker keeps up to one 64 KiB page of input, retains a partial field across refills and grows the statement and binder tables as needed.
 
 For the preloaded checker and the elaborator, before copying input bytes, call `ensure(ceil(byteLength / 8))` on the module. For chunked preloading, pass the cumulative word count before each append. The first byte goes at offset zero in the exported `memory`. Obtain a fresh view of `memory.buffer` after any call that may grow memory, including `elaborate`. The checker exports `check(byteLength)`, returning 1 on acceptance. The elaborator exports `elaborate(byteLength)`, returning the byte offset of the result, and `outputSize()`, giving its length in bytes. Copy the result before loading the next input. Each entry point resets its scratch state. A failed requirement traps. The host runner reports malformed data with exit code 1 and arena or stack exhaustion with exit code 2. A resource failure gives no decision on the judgment.
 

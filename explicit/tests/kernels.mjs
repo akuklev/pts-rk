@@ -51,13 +51,15 @@ function native([tag,a,b]) {
 const pair = (a,b) => Buffer.from([...native(a),...native(b)]);
 function file(entries) {
   const w = [];
-  function field(value, width = 4) {
-    const bytes = Buffer.alloc(width);
-    if (width === 8) bytes.writeBigInt64BE(BigInt(value));
-    else bytes.writeUInt32BE(Number(value));
+  function field(value) {
+    const n = BigInt(value);
+    assert.ok(n >= 0n && n < 1n << 63n);
+    const bytes = Buffer.alloc(n < 0x8000n ? 2 : 8);
+    if (bytes.length === 2) bytes.writeUInt16BE(Number(n));
+    else bytes.writeBigUInt64BE((1n << 63n) | n);
     w.push(...bytes);
   }
-  w.push(...Buffer.from('XPR4'));
+  w.push(...Buffer.from('XPR5'));
   field(entries.length);
   function put([tag,...fields]) {
     w.push(tag);
@@ -67,7 +69,7 @@ function file(entries) {
         for (const [mark,next] of steps) { field(mark); put(next); }
       }
       put(fields[2]); put(fields[3]);
-    } else for (const x of fields) Array.isArray(x) ? put(x) : field(x, tag === 0 ? 8 : 4);
+    } else for (const x of fields) Array.isArray(x) ? put(x) : field(x);
   }
   for (const [type,proof] of entries) { put(type); put(proof); }
   return Buffer.from(w);
@@ -77,21 +79,26 @@ function file(entries) {
 // back to their native digits. The final cursor must reach EOF.
 function inspect(bytes) {
   let i = 0, casts = 0, contractions = 0;
-  function integer() { const n = bytes.readBigInt64BE(i); i += 8; return n; }
-  function word() { const n = bytes.readUInt32BE(i); i += 4; return n; }
-  assert.equal(bytes.toString('ascii', 0, 4), 'XPR4');
+  function nat() {
+    const first = bytes.readUInt16BE(i);
+    if (first < 0x8000) { i += 2; return BigInt(first); }
+    const value = bytes.readBigUInt64BE(i) & ((1n << 63n) - 1n);
+    i += 8;
+    return value;
+  }
+  assert.equal(bytes.toString('ascii', 0, 4), 'XPR5');
   i = 4;
-  assert.equal(word(),1);
+  assert.equal(nat(),1n);
   function node(explicit) {
     const tag = bytes[i++];
     let result;
-    if (tag === 0) result = u(integer());
-    else if (tag === 1) result = v(word());
+    if (tag === 0) result = u(nat());
+    else if (tag === 1) result = v(Number(nat()));
     else if (tag === 6 && explicit) {
       casts++;
       for (let side=0; side<2; side++) {
-        const steps=word(); node(false);
-        for (let j=0; j<steps; j++) { contractions++; word(); node(false); }
+        const steps=nat(); node(false);
+        for (let j=0n; j<steps; j++) { contractions++; nat(); node(false); }
       }
       node(true); result = node(true);
     } else {
@@ -216,24 +223,37 @@ for (const rank of [1n << 32n, 1n << 53n, largest - 1n]) {
 await ordinary(pair(u(largest),U));
 await both('check',file(higherProduct(largest,0)),false);
 await both('elaborate',pair(u(largest+1n),U),false,true);
+// A literal prefix contains one entry, the ordinary U0 classifier and the proof's Sort tag.
+const sortPrefix = Buffer.from('58505235000100000000','hex');
+for (const [value,hex] of [[0n,'0000'], [32767n,'7fff'], [32768n,'8000000000008000'],
+                          [0x0123456789abcdefn,'8123456789abcdef'], [largest,'ffffffffffffffff']]) {
+  const expected = Buffer.concat([sortPrefix,Buffer.from(hex,'hex')]);
+  const {xpr} = await ordinary(pair(u(value),U));
+  assert.deepEqual(xpr,expected);
+}
 const small=file([[U,U]]);
-assert.equal(small.toString('hex'), '5850523400000001000000000000000000000000000000000000');
+assert.equal(small.toString('hex'), '585052350001000000000000');
 await both('check',small,true);
-// Genuine XPR3 and an obsolete node-end payload carrying an XPR4 header.
-const legacy = Buffer.from('58505233010000000015000000000000000000000000220000000000000000000000','hex');
-await both('check',legacy,false);
-await both('check',Buffer.concat([small.subarray(0,8),legacy.subarray(8)]),false);
-for (let size = 0; size < small.length; size++) await both('check',small.subarray(0,size),false);
-for (const [offset, byte] of [[3,51], [7,255], [8,255], [8,6], [8,7], [9,128], [17,8], [18,128]]) {
+const longRank = Buffer.concat([sortPrefix,Buffer.from('8000000000008000','hex')]);
+// Readers follow the flag even for small magnitudes; writers always choose the shorter form.
+await both('check',Buffer.concat([sortPrefix,Buffer.from('8000000000000000','hex')]),true);
+await both('check',Buffer.from('585052358000000000000001000000000000','hex'),true);
+for (let size = 0; size < longRank.length; size++) await both('check',longRank.subarray(0,size),false);
+for (const legacy of ['58505233010000000015000000000000000000000000220000000000000000000000',
+                      '5850523400000001000000000000000000000000000000000000'])
+  await both('check',Buffer.from(legacy,'hex'),false);
+for (const [offset, byte] of [[3,52], [5,255], [6,255], [6,6], [6,7], [7,128], [9,8], [10,128]]) {
   const malformed=Buffer.from(small);
   malformed[offset]=byte;
   await both('check',malformed,false);
 }
 await both('check',Buffer.concat([small,Buffer.from([0])]),false);
 await both('check',file([[U,global(0xffffffff)]]),false);
+await both('check',file([[U,global(largest)]]),false);
 
-// Cross a 64 KiB input page and exercise short reads at field boundaries.
-const large = file(Array.from({length:4000}, () => [U,U]));
+// A long entry count and multiple 64 KiB input pages.
+const large = file(Array.from({length:32768}, () => [U,U]));
+assert.equal(large.subarray(4,12).toString('hex'),'8000000000008000');
 await both('check',large,true);
 let source, offset, chunk;
 const streaming = await kernel('checker',location, target => {
@@ -242,7 +262,7 @@ const streaming = await kernel('checker',location, target => {
   offset += n;
   return n;
 });
-for (const [bytes, maxRead, valid] of [[small,1,true],[large,3,true],[large,65536,true],
+for (const [bytes, maxRead, valid] of [[small,1,true],[longRank,1,true],[longRank.subarray(0,-1),2,false],[large,3,true],[large,65536,true],
                                        [large.subarray(0,-1),7,false],[Buffer.concat([small,Buffer.alloc(1)]),1,false]]) {
   source=bytes; offset=0; chunk=maxRead;
   if (valid) assert.equal(streaming.checkStdin(),1);

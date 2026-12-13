@@ -41,9 +41,9 @@ try {
 }
 
 
-// A well-framed XPR4 entry may still fail typing: decode U₀ : U₁, then verify it.
+// A well-framed XPR5 entry may still fail typing: decode U₀ : U₁, then verify it.
 val wire = java.util.HexFormat.of().parseHex(
-    "5850523400000001000000000000000001000000000000000000")
+    "585052350001000001000000")
 var decoded = 0
 DataInputStream(wire.inputStream()).readCertificate { statement, proof ->
     decoded++
@@ -53,20 +53,15 @@ DataInputStream(wire.inputStream()).readCertificate { statement, proof ->
 }
 check(decoded == 1 && verifier.statementCount == 2)
 
-// A four-byte index retains its unsigned value before the verifier checks scope.
+// Keep all 63 magnitude bits of an index until the verifier checks its scope.
 val wideIndex = java.util.HexFormat.of().parseHex(
-    "585052340000000101ffffffff000000000000000000")
+    "585052350001018123456789abcdef000000")
 DataInputStream(wideIndex.inputStream()).readCertificate { statement, _ ->
-    check(statement == Var(Nat(0xffffffffL)))
+    check(statement == Var(Nat(0x0123456789abcdefL)))
 }
 
 // Whitespace and high bytes remain data, including at the certificate boundary.
-val binaryRank = wire.clone().also {
-    it[13] = 0x0a
-    it[14] = 0x0d
-    it[15] = 0x20
-    it[16] = 0xff.toByte()
-}
+val binaryRank = java.util.HexFormat.of().parseHex("58505235000100800000000a0d20ff000000")
 DataInputStream(binaryRank.inputStream()).readCertificate { term, _ ->
     check(term == Sort(Nat(0x0a0d20ff)))
 }
@@ -76,7 +71,7 @@ for (suffix in listOf(0x09, 0x0a, 0x0d, 0x20, 0x85, 0xff)) {
 }
 
 // The term companion reads exactly one tree, leaving the following field available.
-val successive = java.util.HexFormat.of().parseHex("0201000000010500000002ff")
+val successive = java.util.HexFormat.of().parseHex("02010001050002ff")
 val input = DataInputStream(successive.inputStream())
 check(Term.read(input) == App(Var(Nat(1)), Global(Nat(2))))
 check(input.readUnsignedByte() == 255)
