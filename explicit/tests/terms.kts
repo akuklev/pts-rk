@@ -76,5 +76,20 @@ val input = DataInputStream(successive.inputStream())
 check(Term.read(input) == App(Var(Nat(1)), Global(Nat(2))))
 check(input.readUnsignedByte() == 255)
 
+// Read two unframed paths and a recursive proof consecutively from one stream.
+val readerBytes = java.util.HexFormat.of().parseHex(
+    "0000" + "000002" +                             // empty path starting at U₂
+    "0002" + "000000" + "0003" + "000001" + "0004" + "000002" +
+    "07" + "0003" + "01" + "0002" + "ff")           // Use(3, Var(2)), sentinel
+DataInputStream(readerBytes.inputStream()).use { s ->
+    val empty = Path.read(s)
+    check(empty.steps.isEmpty() && empty.end == Sort(Nat(2)))
+    val path = Path.read(s)
+    check(path == Path(universe, listOf(Step(Nat(3), Sort(Nat(1))), Step(Nat(4), Sort(Nat(2))))))
+    check(path.end == Sort(Nat(2)))
+    check(Proof.read(s) == Proof.Use(Nat(3), Proof.Var(Nat(2))))
+    check(s.readUnsignedByte() == 255)
+}
+
 check(Term.TAGS.entries.map { it.name } == listOf("Sort","Var","App","Lam","Pi","Global"))
 check(Proof.TAGS.entries.map { it.name } == listOf("Sort","Var","App","Lam","Pi","Global","Cast","Use"))

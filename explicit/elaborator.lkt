@@ -57,13 +57,13 @@ The JVM enters `main`, which calls the constructor marked `@Main`. The construct
     require(args.size ≤ 2)
     val source = args ▸first? ?: "-"
     val certificate = if (source = "-") elaborate(System.in)
-                      else File(source).inputStream().use { elaborate(it) }
-    val target = args.getOrNull(1) ?: "-"
+                      else File(source) ▸inputStream ▸use { elaborate(it) }
+    val target = args[1]? ?: "-"
     if (target = "-")
       certificate ▸writeTo(System.out)
-      check(¬System.out.checkError())
+      check(¬System.out ▸checkError)
     else
-      File(target).outputStream().use { certificate.writeTo(it) }
+      File(target) ▸outputStream ▸use { certificate ▸writeTo(it) }
 
 %compiled[Wasm]
   %source[wat]{elaborator.wat:1-38}
@@ -97,7 +97,7 @@ Read one subject and one literal classifier, consuming exactly their two prefix 
     Sort(rank)
   1 ↦
     val bits = octet() or (octet() shl 8) or (octet() shl 16) or (octet() shl 24)
-    val index = Integer.toUnsignedLong(bits) ▸toNat
+    val index = Integer ▸toUnsignedLong(bits) ▸toNat
     require(index < depth)
     Var(index)
   2 ↦ App(native(depth), native(depth))
@@ -116,16 +116,16 @@ Weakening and substitution visit the same constructors. At a variable the operat
   is Sort, is Global ↦ this
   is Var ↦ image(this, cut)
   is App ↦
-    val f = function.walk(cut, image)
-    val a = argument.walk(cut, image)
+    val f = function ▸walk(cut, image)
+    val a = argument ▸walk(cut, image)
     if (f === function ∧ a === argument) this else App(f, a)
   is Lam ↦
-    val a = domain.walk(cut, image)
-    val b = body.walk(cut + 1, image)
+    val a = domain ▸walk(cut, image)
+    val b = body ▸walk(cut + 1, image)
     if (a === domain ∧ b === body) this else Lam(a, b)
   is Pi ↦
-    val a = domain.walk(cut, image)
-    val b = codomain.walk(cut + 1, image)
+    val a = domain ▸walk(cut, image)
+    val b = codomain ▸walk(cut + 1, image)
     if (a === domain ∧ b === codomain) this else Pi(a, b)
 
 %compiled[Wasm]
@@ -140,7 +140,7 @@ Weakening and substitution visit the same constructors. At a variable the operat
 
 @def Term.substitute(arg : Term) : Term
   def image(v : Var, at : Nat) : Term = when
-    v.index = at ↦ arg.lift(at)
+    v.index = at ↦ arg ▸lift(at)
     v.index > at ↦ Var(v.index - 1)
     else ↦ v
   return walk(0, ::image)
@@ -161,12 +161,12 @@ Search for the first redex in preorder, including binder annotations. A step rec
 
 @def Term.nextStep() : Step?
   def inside(left : Term, right : Term, build : (Term, Term) -> Term) : Step?
-    val first = left.nextStep()
+    val first = left ▸nextStep
     if (first ≠ null) return Step(first.mark + 1, build(first.result, right))
-    val second = right.nextStep() ?: return null
+    val second = right ▸nextStep ?: return null
     return Step(left.volume + 1 + second.mark, build(left, second.result))
   return when (this)
-    is App ↦ if (function is Lam) Step(result: function.body.substitute(argument))
+    is App ↦ if (function is Lam) Step(result: function.body ▸substitute(argument))
              else inside(function, argument, ::App)
     is Lam ↦ inside(domain, body, ::Lam)
     is Pi ↦ inside(domain, codomain, ::Pi)
@@ -180,7 +180,7 @@ Search for the first redex in preorder, including binder annotations. A step rec
   val steps = ArrayList<Step>()
   var term = start
   while (true)
-    val step = term.nextStep() ?: return Path(start, steps)
+    val step = term ▸nextStep ?: return Path(start, steps)
     steps ▸add(step)
     set term = step.result
 
@@ -237,7 +237,7 @@ The local context contains one ordinary domain per binder. Lookup weakens the st
   is Var ↦
     val distance = raw.index + 1
     val domain = context[context.size - distance ▸toInt]
-    Judgement(Proof.Var(raw.index), domain.lift(distance))
+    Judgement(Proof.Var(raw.index), domain ▸lift(distance))
   is Global ↦ throw IllegalArgumentException("Global in a normsubst input")
   is Lam ↦
     val domain = asType(raw.domain)
@@ -254,7 +254,7 @@ The local context contains one ordinary domain per binder. Lookup weakens the st
     val function = convert(f, product)
     val argument = convert(infer(raw.argument), product.domain)
     Judgement(Proof.App(product.domain, product.codomain, function, argument),
-              product.codomain.substitute(raw.argument))
+              product.codomain ▸substitute(raw.argument))
 
 %compiled[Wasm]
   %source[wat]{elaborator.wat:330-424}
@@ -319,8 +319,8 @@ The constructor tag and its ordered fields form a prefix code. The writer emits 
 
 @def Elaborator.elaborate(input : InputStream) : ByteArrayOutputStream
   val bytes = input ▸buffered
-  val subject = bytes.native(0)
-  val statement = bytes.native(0)
+  val subject = bytes ▸native(0)
+  val statement = bytes ▸native(0)
   require(bytes ▸read = -1)
   asType(statement)
   val checked = convert(infer(subject), statement)

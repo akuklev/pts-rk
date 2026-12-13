@@ -1,4 +1,4 @@
-"""Add associated constructor enums to the pinned Literate Kotlin JVM projection."""
+"""Project associated constructor enums and their companion readers to Kotlin."""
 from pathlib import Path
 import re
 import sys
@@ -28,6 +28,10 @@ def project(literate, kotlin):
             continue
         enum = '  enum class TAGS { ' + ', '.join(tags.pop(root[2])) + ' }'
         body = declaration.rstrip()
+        # Kotlin needs the result type for a recursive expression-bodied reader.
+        # The pinned tangler also emits == at that nested definition sign.
+        body = re.sub(r'^(    fun read\(s : DataInputStream\)) ==? when ',
+                      rf'\1 : {root[2]} = when ', body, flags=re.MULTILINE)
         if body.endswith('}'):
             body = body[:-1].rstrip()
         else:
