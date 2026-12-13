@@ -52,33 +52,59 @@ The first line reads `Explicit PTSrk Proof Certificate v5`. The title ends with 
 
 For example, the judgment $𝒰₀ : 𝒰₀$ occupies 44 bytes with an LF line ending. After the title line and two-byte count, the statement and proof each consist of tag zero followed by a two-byte zero rank. The [format specification](FORMAT.md) gives every field.
 
-The `@Main` annotation makes the primary constructor the entry point. Its initializer checks a single certificate from standard input and exits with status zero after verifying EOF. Kotlin reads the title with `readln()` before opening the binary reader on standard input.
+The companion method `Checker.main` checks one certificate from standard input. It first validates the title, then reads each statement and its proof. One `Checker` instance retains accepted statements, so later entries can cite them. After the last entry, `main` checks EOF and returns.
 
 @import java.io.DataInputStream
 
-@import kotlin.system.exitProcess
+@import ptsrk.explicit.cli.Nat
 
-@import ptsrk.explicit.cli.*
+@import ptsrk.explicit.cli.toNat
+
+@import ptsrk.explicit.cli.launch
 
 @import ptsrk.explicit.typechecker.Term.*
 
-The decoder delivers one statement and its proof at a time. The verifier keeps the domains of enclosing binders and the statements of accepted entries. Checking a proof needs only these values and the decoded syntax.
+@class Checker
+  companion object
+    @JvmStatic
+    def main(args : Array<String>) = launch
+      require(readln() = "Explicit PTSrk Proof Certificate v5")
+      val cert = DataInputStream(System.in)
+      val checker = Checker()
+      repeat(cert ▸readNat())
+        checker ▸verifyAndRegisterEntry(Term.read(cert), Proof.read(cert))
+      require(cert ▸read = -1)
 
-@Main class Typechecker : Application
-  val header = readln()
-  val cert = DataInputStream(System.in)
-  val verifier = Verifier()
+  private val domains = ArrayList<Term>()
+  private val statements = ArrayList<Term>()
 
-  init
-    require(header = "Explicit PTSrk Proof Certificate v5")
-    repeat(cert ▸readNat())
-      verifier ▸verifyAndRegisterEntry(Term.read(cert), Proof.read(cert))
-    require(cert ▸read = -1)
-    exitProcess(0)
+  def depth = domains.size
+  def statementCount = statements.size
+
+  def lookupVariableDomain(index : Nat) : Term
+    require(index < depth)
+    return domains[domains.lastIndex - index ▸toInt]
+
+  def lookupStatement(index : Nat) : Term
+    require(index < statementCount)
+    return statements[index ▸toInt]
+
+  def <T> withBinder(domain : Term, verify : () -> T) : T
+    domains ▸add(domain)
+    try
+      return verify()
+    finally
+      domains ▸removeAt(domains.lastIndex)
+
+  def verifyAndRegisterEntry(statement : Term, proof : Proof)
+    require(depth = 0)
+    requireScoped(statement, 0)
+    verifyProof(proof, statement)
+    statements ▸add(statement)
 
 %compiled[Wasm]
   %source[wat]{checker.wat:1-39}
-  %source[wat]{checker.wat:489-534}
+  %source[wat]{checker.wat:470-534}
 
 ## Ordinary terms
 
@@ -210,35 +236,7 @@ A mark is a preorder index in the ordinary term. At mark 0 the current subtree i
 
 For each term in a path the verifier checks that its free variables and global references are in scope. It then verifies the claimed contraction against the preceding term. The final term is available as `path.end` to the cast rule.
 
-@class Verifier
-  private val domains = ArrayList<Term>()
-  private val statements = ArrayList<Term>()
-
-  def depth = domains.size
-  def statementCount = statements.size
-
-  def lookupVariableDomain(index : Nat) : Term
-    require(index < depth)
-    return domains[domains.lastIndex - index ▸toInt]
-
-  def lookupStatement(index : Nat) : Term
-    require(index < statementCount)
-    return statements[index ▸toInt]
-
-  def <T> withBinder(domain : Term, verify : () -> T) : T
-    domains ▸add(domain)
-    try
-      return verify()
-    finally
-      domains ▸removeAt(domains.lastIndex)
-
-  def verifyAndRegisterEntry(statement : Term, proof : Proof)
-    require(depth = 0)
-    requireScoped(statement, 0)
-    verifyProof(proof, statement)
-    statements ▸add(statement)
-
-@def Verifier.requireScoped(term : Term, depth : Int32)
+@def Checker.requireScoped(term : Term, depth : Int32)
   when (term)
     is Sort ↦ require(term.rank ≤ Int64.MAX_VALUE)
     is Var ↦ require(term.index < depth)
@@ -247,7 +245,7 @@ For each term in a path the verifier checks that its free variables and global r
     is Lam ↦ { requireScoped(term.domain, depth); requireScoped(term.body, depth + 1) }
     is Pi ↦ { requireScoped(term.domain, depth); requireScoped(term.codomain, depth + 1) }
 
-@def Verifier.verifyReductionPath(path : Path)
+@def Checker.verifyReductionPath(path : Path)
   requireScoped(path.start, depth)
   path.steps ▸fold(path.start) fun(before, step)
     requireScoped(step.result, depth)
@@ -256,7 +254,6 @@ For each term in a path the verifier checks that its free variables and global r
 
 %compiled[Wasm]
   %source[wat]{checker.wat:339-360}
-  %source[wat]{checker.wat:470-488}
 
 # Answering a type demand
 
@@ -299,11 +296,11 @@ A successful call to `verifyProof` returns the ordinary term obtained by erasure
 
 @data CheckedProof(erasure : Term, rank : Nat)
 
-@def Verifier.verifyApplication(function : Term, product : Pi, argument : Proof, expected : Term?) : CheckedProof
+@def Checker.verifyApplication(function : Term, product : Pi, argument : Proof, expected : Term?) : CheckedProof
   val operand = verifyProof(argument, product.domain).erasure
   return CheckedProof(App(function, operand), checkApplicationResult(product.codomain, operand, expected))
 
-@def Verifier.verifyProof(proof : Proof, expected : Term?) : CheckedProof = when (proof)
+@def Checker.verifyProof(proof : Proof, expected : Term?) : CheckedProof = when (proof)
   is Proof.Sort ↦
     require(proof.rank ≤ Int64.MAX_VALUE)
     CheckedProof(Sort(proof.rank), checkExpectedType(Sort(0), expected, 0))

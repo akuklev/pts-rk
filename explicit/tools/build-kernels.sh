@@ -21,11 +21,6 @@ for unit in checker elaborator; do
         "$build/$unit.kt" > "$stage/$unit.kt"
     python3 tools/constructor-tags.py "$unit.lkt" "$stage/$unit.kt"
     mv "$stage/$unit.kt" "$build/$unit.kt"
-    # Project an @Main application class to the JVM's file-level entry point.
-    app=$(sed -nE 's/^@Main class ([[:alpha:]_][[:alnum:]_]*) : Application \{.*/\1/p' "$build/$unit.kt")
-    if [[ -n $app ]]; then
-        printf '\nfun main() = launch { %s() }\n' "$app" >> "$build/$unit.kt"
-    fi
     wat2wasm "$unit.wat" -o "$build/$unit.wasm"
 done
 "${KOTLINC:-kotlinc}" -Werror "$build/checker.kt" "$build/elaborator.kt" \

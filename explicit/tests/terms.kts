@@ -8,14 +8,14 @@ import ptsrk.explicit.elaborator.substitute
 // Intermediate product ranks can exceed the largest XPR5 literal.
 val maxWord = Nat(Long.MAX_VALUE)
 val wideRank = maxWord + 1
-val rankVerifier = Verifier()
-rankVerifier.withBinder(Sort(maxWord)) {
+val rankChecker = Checker()
+rankChecker.withBinder(Sort(maxWord)) {
     val sort = Proof.Sort(Nat.ZERO)
     val domain = Proof.Pi(Proof.Var(Nat.ZERO), sort)
     val underBinder = Proof.Pi(Proof.Var(Nat(1)), sort)
-    check(rankVerifier.verifyProof(domain, null).rank == wideRank)
-    check(rankVerifier.verifyProof(Proof.Pi(sort, underBinder), null).rank == wideRank)
-    check(rankVerifier.verifyProof(Proof.Pi(domain, underBinder), null).rank == wideRank + 1)
+    check(rankChecker.verifyProof(domain, null).rank == wideRank)
+    check(rankChecker.verifyProof(Proof.Pi(sort, underBinder), null).rank == wideRank)
+    check(rankChecker.verifyProof(Proof.Pi(domain, underBinder), null).rank == wideRank + 1)
 }
 
 // A small shared tree can have an unfolded volume greater than a machine word.
@@ -33,21 +33,21 @@ check(result == Lam(Var(Nat(2)), App(Var(Nat(3)), Var(Nat.ZERO))))
 check(!matchesAfterWeakening(Global(Nat.ZERO), Var(Nat.ZERO), Nat.ZERO, Nat.ZERO))
 
 // Verify already-decoded proofs without consulting any input stream.
-val verifier = Verifier()
+val checker = Checker()
 val stdin = System.`in`
 try {
     System.setIn(object : java.io.InputStream() {
-        override fun read(): Int = error("Verifier tried to read stdin")
+        override fun read(): Int = error("Checker tried to read stdin")
     })
-    verifier.verifyAndRegisterEntry(Sort(Nat.ZERO), Proof.Sort(Nat.ZERO))
-    verifier.verifyAndRegisterEntry(Sort(Nat.ZERO), Proof.Global(Nat.ZERO))
+    checker.verifyAndRegisterEntry(Sort(Nat.ZERO), Proof.Sort(Nat.ZERO))
+    checker.verifyAndRegisterEntry(Sort(Nat.ZERO), Proof.Global(Nat.ZERO))
     val badBody = Proof.Lam(Proof.Sort(Nat.ZERO), Sort(Nat.ZERO), Proof.Var(Nat(1)))
-    check(runCatching { verifier.verifyAndRegisterEntry(Pi(Sort(Nat.ZERO), Sort(Nat.ZERO)), badBody) }
+    check(runCatching { checker.verifyAndRegisterEntry(Pi(Sort(Nat.ZERO), Sort(Nat.ZERO)), badBody) }
         .exceptionOrNull() is IllegalArgumentException)
     check(runCatching {
-        verifier.withBinder(Sort(Nat.ZERO)) { verifier.verifyAndRegisterEntry(Sort(Nat.ZERO), Proof.Var(Nat.ZERO)) }
+        checker.withBinder(Sort(Nat.ZERO)) { checker.verifyAndRegisterEntry(Sort(Nat.ZERO), Proof.Var(Nat.ZERO)) }
     }.exceptionOrNull() is IllegalArgumentException)
-    check(verifier.depth == 0 && verifier.statementCount == 2)
+    check(checker.depth == 0 && checker.statementCount == 2)
 } finally {
     System.setIn(stdin)
 }
@@ -59,9 +59,9 @@ DataInputStream(hex("000001000000").inputStream()).use { input ->
     val statement = Term.read(input)
     val proof = Proof.read(input)
     check(statement == Sort(Nat(1)) && proof == Proof.Sort(Nat.ZERO))
-    check(runCatching { verifier.verifyAndRegisterEntry(statement, proof) }
+    check(runCatching { checker.verifyAndRegisterEntry(statement, proof) }
         .exceptionOrNull() is IllegalArgumentException)
-    check(input.read() == -1 && verifier.statementCount == 2)
+    check(input.read() == -1 && checker.statementCount == 2)
 }
 
 // Keep all 63 magnitude bits of an index and preserve binary whitespace inside a rank.

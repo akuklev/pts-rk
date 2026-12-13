@@ -15,7 +15,7 @@ expected=examples/consistency.xpr
 
 # The two literate mains also work as standalone JVM programs.
 java -cp "$jar" ptsrk.explicit.elaborator.ElaboratorKt < "$input" | cmp - "$expected"
-java -cp "$jar" ptsrk.explicit.typechecker.CheckerKt < "$expected"
+java -cp "$jar" ptsrk.explicit.typechecker.Checker < "$expected"
 
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
@@ -37,11 +37,16 @@ status=0
 "${jvm[@]}" check < /dev/null > "$work/out" 2> "$work/err" || status=$?
 [[ $status == 1 && ! -s "$work/out" && -s "$work/err" ]]
 if grep -q '^Exception in thread' "$work/err"; then exit 1; fi
-# Each invocation owns its process. A successful main must exit before returning.
+# The Java probe prints a marker after a successful call to the static main.
 probe() {
     local status=0
     java -cp "$jar" tests/Applications.java "$1" "$expected" > "$work/out" 2> "$work/err" || status=$?
-    [[ $status == "$2" && ! -s "$work/out" ]]
+    [[ $status == "$2" ]]
+    if [[ $status == 0 ]]; then
+        grep -Fxq 'Checker.main returned' "$work/out"
+    else
+        [[ ! -s "$work/out" ]]
+    fi
 }
 probe valid 0
 [[ ! -s "$work/err" ]]
