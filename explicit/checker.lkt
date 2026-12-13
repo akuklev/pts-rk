@@ -84,7 +84,7 @@ Read a signed short first. A nonnegative short is the natural itself. A negative
   return word ▸toNat
 
 @def <T> DataInputStream.readTag(tags : List<T>) : T =
-  tags.getOrNull(readUnsignedByte()) ?: throw IllegalArgumentException("Unknown constructor tag")
+  tags[readUnsignedByte()]? ?: throw IllegalArgumentException~ Unknown constructor tag
 
 %compiled[Wasm]
   %source[wat]{checker.wat:40-85}
