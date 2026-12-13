@@ -233,7 +233,7 @@ The local context contains one ordinary domain per binder. Lookup weakens the st
   %source[wat]{elaborator.wat:313-329}
 
 @def Elaborator.infer(raw : Term) : Judgement = when (raw)
-  is Sort ↦ Judgement(Proof.Sort(raw.rank), universe)
+  is Sort ↦ Judgement(Proof.Sort(raw.rank), Sort(0))
   is Var ↦
     val distance = raw.index + 1
     val domain = context[context.size - distance ▸toInt]
@@ -246,7 +246,7 @@ The local context contains one ordinary domain per binder. Lookup weakens the st
   is Pi ↦
     val domain = asType(raw.domain)
     val body = under(raw.domain) { asType(raw.codomain) }
-    Judgement(Proof.Pi(domain.proof, body.proof), Sort(productRank(domain.rank, body.rank)))
+    Judgement(Proof.Pi(domain.proof, body.proof), Sort(maxOf(domain.rank + 1, body.rank)))
   is App ↦
     val f = infer(raw.function)
     val product = if (f.type is Pi) f.type else journey(f.type).end

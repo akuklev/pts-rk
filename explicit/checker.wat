@@ -122,9 +122,6 @@
     (call $readLeaf (local.get $tag)))
   (func $readLeaf (param $tag i64) (result i64)
     (call $tree (local.get $tag) (call $readNat) (i64.const 0)))
-  (func $productRank (param $a i64) (param $b i64) (result i64)
-    (if (i64.lt_u (local.get $a) (local.get $b)) (then (return (local.get $b))))
-    (i64.add (local.get $a) (i64.const 1)))
   ;; Path header: starting term, first step, final term. Step: next, mark, proposed result.
   (func $readReductionPath (result i64) (local $path i64) (local $link i64) (local $step i64)
     (local $count i64) (local $term i64)
@@ -437,7 +434,9 @@
       (if (i64.eq (local.get $tag) (i64.const 4)) (then
         (call $verifyProof (call $second (local.get $p)) (i64.add (local.get $depth) (i64.const 1)) (i64.const 0))
         (local.set $bodyRank) (local.set $body)
-        (local.set $type (call $tree (i64.const 0) (call $productRank (local.get $domainRank) (local.get $bodyRank)) (i64.const 0))))
+        (local.set $type (call $tree (i64.const 0)
+          (select (i64.add (local.get $domainRank) (i64.const 1)) (local.get $bodyRank)
+            (i64.ge_u (local.get $domainRank) (local.get $bodyRank))) (i64.const 0))))
       (else
         (local.set $type (call $tree (i64.const 4) (local.get $domain) (call $second (local.get $p))))
         (call $requireScoped (call $second (local.get $p)) (i64.add (local.get $depth) (i64.const 1)))

@@ -102,17 +102,6 @@ The constructor order defines the entries of `Term.TAGS`. The companion method `
 %compiled[Wasm]
   %source[wat]{checker.wat:86-124}
 
-## Universe ranks
-
-A universe node carries its rank as a natural number. For a dependent product with domain rank $i$ and codomain rank $j$, the product rule gives $\max(i+1,j)$. XPR5 encodes literal ranks in 63 bits. An intermediate product rank can be larger.
-
-@val universe = Sort(0)
-
-@def productRank(a : Nat, b : Nat) = maxOf(a + 1, b)
-
-%compiled[Wasm]
-  %source[wat]{checker.wat:125-127}
-
 ## Reading reduction paths and proofs
 
 A `Step` records the position of a redex and the claimed result of contracting it. `Path.read(s)` consumes the step count, the starting term and then each mark and result in order. A path with no steps ends at its starting term. The `Proof` constructors use these paths as evidence for a cast. For an application, the decorated proof carries the function’s domain and codomain as well as the two child proofs.
@@ -150,7 +139,7 @@ A `Step` records the position of a redex and the claimed result of contracting i
       Proof.TAGS.Use ↦ Use(s ▸readNat, read(s))
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:128-186}
+  %source[wat]{checker.wat:125-183}
 
 # Weakening and substitution
 
@@ -167,7 +156,7 @@ A variable's declared type was written before that variable and any younger bind
     is Pi ↦ b is Pi ∧ matchesAfterWeakening(a.domain, b.domain, by, cut) ∧ matchesAfterWeakening(a.codomain, b.codomain, by, cut + 1)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:187-227}
+  %source[wat]{checker.wat:184-224}
 
 For substitution, the distinguished variable has index `cut` after passing under `cut` binders in `body`. A smaller index belongs to one of those binders. An equal index is replaced by the argument lifted across them. A larger index loses one because substitution removes the distinguished binder.
 
@@ -188,7 +177,7 @@ For example, substituting the free variable numbered 0 for $x$ in $λy:A.\,x$ wi
             matchesAfterSubstitution(body.codomain, arg, target.codomain, cut + 1)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:228-275}
+  %source[wat]{checker.wat:225-272}
 
 # Replaying a marked contraction
 
@@ -209,7 +198,7 @@ A mark is a preorder index in the ordinary term. At mark 0 the current subtree i
     else ↦ false
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:276-341}
+  %source[wat]{checker.wat:273-338}
 
 For each term in a path the verifier checks that its free variables and global references are in scope. It then verifies the claimed contraction against the preceding term. The final term is available as `path.end` to the cast rule.
 
@@ -259,7 +248,7 @@ For each term in a path the verifier checks that its free variables and global r
     set current = step.result
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:342-363}
+  %source[wat]{checker.wat:339-360}
 
 # Answering a type demand
 
@@ -273,7 +262,7 @@ The optional term `expected` expresses the parent’s demand. A term gives the t
   return 0
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:364-373}
+  %source[wat]{checker.wat:361-370}
 
 For an application under a universe demand, substitution can give a universe at the root in just two ways. The codomain can already be that universe, or the whole codomain can be its bound variable and the argument can erase to that universe. For example, $B=x$ and $u=𝒰_2$ give $B[u/x]=𝒰_2$. If the root of $B$ is a product, substituting in its children leaves it a product. These root tests avoid traversing $B$ merely to discover the rank.
 
@@ -286,7 +275,7 @@ For an application under a universe demand, substitution can give a universe at 
   return arg.rank
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:374-397}
+  %source[wat]{checker.wat:371-394}
 
 # Checking the proof constructors
 
@@ -294,7 +283,7 @@ A successful call to `verifyProof` returns the ordinary term obtained by erasure
 
 **Variables, universes and globals.** Local index $k$ denotes the declaration at slot $\mathit{depth}-k-1$. Its domain was written just before that declaration, so the distance to the use site is $k+1$. A global statement is already closed and the corresponding shift is zero. Every universe $𝒰_i$, including $𝒰_0$, has type $𝒰_0$.
 
-**Products and lambdas.** Check that the domain is a type and enter its erasure at the current depth. For a product, the body must also be a type. Its rank and the domain's rank determine the product rank. For a lambda, the certificate supplies a literal body type $B$. Checking the body against $B$ under the new binder justifies the result $Π(x:A).B$.
+**Products and lambdas.** Check that the domain is a type and enter its erasure at the current depth. For a product, the body must also be a type. For domain rank $i$ and body rank $j$, the product has rank $\max(i+1,j)$. This intermediate rank can exceed the 63 bits available for a literal rank in XPR5. For a lambda, the certificate supplies a literal body type $B$. Checking the body against $B$ under the new binder justifies the result $Π(x:A).B$.
 
 **Applications.** The ordinary instruction supplies the two fields of the function's product type. The abbreviated instruction `USE` obtains those same fields from an earlier theorem whose statement begins with a product. In either case the argument must meet the domain demand. Its erasure is then available for the codomain comparison. A `USE` erases to an application of the rigid global symbol, so checking the new application requires only the stored statement.
 
@@ -309,7 +298,7 @@ A successful call to `verifyProof` returns the ordinary term obtained by erasure
 @def Verifier.verifyProof(proof : Proof, expected : Term?) : CheckedProof = when (proof)
   is Proof.Sort ↦
     require(proof.rank ≤ Int64.MAX_VALUE)
-    CheckedProof(Sort(proof.rank), checkExpectedType(universe, expected, 0))
+    CheckedProof(Sort(proof.rank), checkExpectedType(Sort(0), expected, 0))
   is Proof.Var ↦
     val domain = lookupVariableDomain(proof.index)
     CheckedProof(Var(proof.index), checkExpectedType(domain, expected, proof.index + 1))
@@ -319,7 +308,7 @@ A successful call to `verifyProof` returns the ordinary term obtained by erasure
   is Proof.Pi ↦
     val domain = verifyProof(proof.domain, null)
     val body = withBinder(domain.erasure) { verifyProof(proof.codomain, null) }
-    val type = Sort(productRank(domain.rank, body.rank))
+    val type = Sort(maxOf(domain.rank + 1, body.rank))
     CheckedProof(Pi(domain.erasure, body.erasure), checkExpectedType(type, expected, 0))
   is Proof.Lam ↦
     val domain = verifyProof(proof.domain, null).erasure
@@ -345,7 +334,7 @@ A successful call to `verifyProof` returns the ordinary term obtained by erasure
     CheckedProof(subject, checkExpectedType(proof.target.start, expected, 0))
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:398-470}
+  %source[wat]{checker.wat:395-469}
 
 # Helper methods
 
@@ -385,6 +374,6 @@ The Wasm entry point returns 1 when every entry passes. The host distinguishes a
   require(this ▸read = -1)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:471-521}
+  %source[wat]{checker.wat:470-520}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}

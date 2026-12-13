@@ -8,9 +8,15 @@ import ptsrk.explicit.elaborator.substitute
 // Intermediate product ranks can exceed the largest XPR5 literal.
 val maxWord = Nat(Long.MAX_VALUE)
 val wideRank = maxWord + 1
-check(productRank(maxWord, Nat.ZERO) == wideRank)
-check(productRank(Nat.ZERO, wideRank) == wideRank)
-check(productRank(wideRank, wideRank) == wideRank + 1)
+val rankVerifier = Verifier()
+rankVerifier.withBinder(Sort(maxWord)) {
+    val sort = Proof.Sort(Nat.ZERO)
+    val domain = Proof.Pi(Proof.Var(Nat.ZERO), sort)
+    val underBinder = Proof.Pi(Proof.Var(Nat(1)), sort)
+    check(rankVerifier.verifyProof(domain, null).rank == wideRank)
+    check(rankVerifier.verifyProof(Proof.Pi(sort, underBinder), null).rank == wideRank)
+    check(rankVerifier.verifyProof(Proof.Pi(domain, underBinder), null).rank == wideRank + 1)
+}
 
 // A small shared tree can have an unfolded volume greater than a machine word.
 var tree: Term = Sort(Nat.ZERO)
@@ -33,13 +39,13 @@ try {
     System.setIn(object : java.io.InputStream() {
         override fun read(): Int = error("Verifier tried to read stdin")
     })
-    verifier.verifyAndRegisterEntry(universe, Proof.Sort(Nat.ZERO))
-    verifier.verifyAndRegisterEntry(universe, Proof.Global(Nat.ZERO))
-    val badBody = Proof.Lam(Proof.Sort(Nat.ZERO), universe, Proof.Var(Nat(1)))
-    check(runCatching { verifier.verifyAndRegisterEntry(Pi(universe, universe), badBody) }
+    verifier.verifyAndRegisterEntry(Sort(Nat.ZERO), Proof.Sort(Nat.ZERO))
+    verifier.verifyAndRegisterEntry(Sort(Nat.ZERO), Proof.Global(Nat.ZERO))
+    val badBody = Proof.Lam(Proof.Sort(Nat.ZERO), Sort(Nat.ZERO), Proof.Var(Nat(1)))
+    check(runCatching { verifier.verifyAndRegisterEntry(Pi(Sort(Nat.ZERO), Sort(Nat.ZERO)), badBody) }
         .exceptionOrNull() is IllegalArgumentException)
     check(runCatching {
-        verifier.withBinder(universe) { verifier.verifyAndRegisterEntry(universe, Proof.Var(Nat.ZERO)) }
+        verifier.withBinder(Sort(Nat.ZERO)) { verifier.verifyAndRegisterEntry(Sort(Nat.ZERO), Proof.Var(Nat.ZERO)) }
     }.exceptionOrNull() is IllegalArgumentException)
     check(verifier.depth == 0 && verifier.statementCount == 2)
 } finally {
@@ -91,7 +97,7 @@ DataInputStream(readerBytes.inputStream()).use { s ->
     val empty = Path.read(s)
     check(empty.steps.isEmpty() && empty.end == Sort(Nat(2)))
     val path = Path.read(s)
-    check(path == Path(universe, listOf(Step(Nat(3), Sort(Nat(1))), Step(Nat(4), Sort(Nat(2))))))
+    check(path == Path(Sort(Nat.ZERO), listOf(Step(Nat(3), Sort(Nat(1))), Step(Nat(4), Sort(Nat(2))))))
     check(path.end == Sort(Nat(2)))
     check(Proof.read(s) == Proof.Use(Nat(3), Proof.Var(Nat(2))))
     check(s.readUnsignedByte() == 255)
