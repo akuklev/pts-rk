@@ -257,11 +257,11 @@ The local context contains one ordinary domain per binder. Lookup weakens the st
               product.codomain ▸substitute(raw.argument))
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:330-424}
+  %source[wat]{elaborator.wat:330-421}
 
 # Writing the explicit certificate
 
-The constructor tag and its ordered fields form a prefix code. The writer emits each field once, in the order the checker reads it. `DataOutputStream` writes big-endian integers directly. Through 32,767 the value fits in a nonnegative signed short. Above that boundary the writer sets the high bit of the eight-byte magnitude.
+The constructor tag and its ordered fields form a prefix code. The writer emits each field once, in the order the checker reads it. `DataOutputStream` writes big-endian integers directly. Through 32,767 the value fits in a nonnegative signed short. For larger values the writer sets the high bit of the eight-byte field. If an inferred annotation needs more than 63 magnitude bits, the writer reports that it cannot encode the certificate.
 
 @def DataOutputStream.writeNat(value : Nat)
   val n = value ▸toLong
@@ -273,7 +273,7 @@ The constructor tag and its ordered fields form a prefix code. The writer emits 
   fields()
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:425-443}
+  %source[wat]{elaborator.wat:422-441}
 
 @def DataOutputStream.writeRaw(term : Term)
   when (term)
@@ -285,7 +285,7 @@ The constructor tag and its ordered fields form a prefix code. The writer emits 
     is Pi ↦ node(Term.TAGS.Pi) { writeRaw(term.domain); writeRaw(term.codomain) }
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:444-452}
+  %source[wat]{elaborator.wat:442-450}
 
 @def DataOutputStream.writePath(path : Path)
   writeNat(path.steps.size ▸toLong ▸toNat)
@@ -295,7 +295,7 @@ The constructor tag and its ordered fields form a prefix code. The writer emits 
     writeRaw(step.result)
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:453-465}
+  %source[wat]{elaborator.wat:451-463}
 
 @def DataOutputStream.writeProof(proof : Proof)
   when (proof)
@@ -315,7 +315,7 @@ The constructor tag and its ordered fields form a prefix code. The writer emits 
     }
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:466-499}
+  %source[wat]{elaborator.wat:464-497}
 
 @def Elaborator.elaborate(input : InputStream) : ByteArrayOutputStream
   val bytes = input ▸buffered
@@ -333,6 +333,6 @@ The constructor tag and its ordered fields form a prefix code. The writer emits 
   return certificate
 
 %compiled[Wasm]
-  %source[wat]{elaborator.wat:500-532}
+  %source[wat]{elaborator.wat:498-530}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}

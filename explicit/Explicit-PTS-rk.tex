@@ -417,15 +417,15 @@ $$
 \begin{array}{@{}lrrrr@{}}
  & \text{Literate source} & \text{Kotlin} & \text{Wasm text} & \text{Wasm bytes}\\
 \hline
-\text{Checker} & 303 & 272 & 522 & 3035\\
-\text{Elaborator} & 265 & 228 & 532 & 2772
+\text{Checker} & 300 & 268 & 521 & 3017\\
+\text{Elaborator} & 265 & 228 & 530 & 2763
 \end{array}
 $$
 The first three columns count nonempty lines. Literate source includes the prose and links to the translation. Kotlin counts the extracted JVM source. The final column measures the modules assembled by WABT 1.0.39. The JVM entry points are included. The counts exclude the shared JVM natural-number and I/O support, library dependencies and the Node host.
 
 For the published internal consistency witness $t:K$ %citep{internal}, the elaborator turns 1,930 bytes into a single closed theorem of 12,411 bytes. Erasing its proof and serializing its statement recovers both original byte strings exactly. This witness needs no casts. Its expansion comes from the explicit annotations. The tests exercise nontrivial conversions on other judgments.
 
-On an Apple M1 Pro running Node.js 20.2.0, the Wasm checker took $344\,\mu\mathrm{s}$ per verification of this file. This is the median of eleven batches of 500 calls after 500 warm-up calls. Each call parses the entire file and checks the judgment from a fresh logical state. The timer starts after module instantiation and input transfer. Elaboration runs separately.
+On an Apple M1 Pro running Node.js 20.2.0, the Wasm checker took $332\,\mu\mathrm{s}$ per verification of this file. This is the median of eleven batches of 500 calls after 500 warm-up calls. Each call parses the entire file and checks the judgment from a fresh logical state. The timer starts after module instantiation and input transfer. Elaboration runs separately.
 
 %bibliographystyle{plainnat}
 

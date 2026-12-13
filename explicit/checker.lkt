@@ -104,17 +104,14 @@ The constructor order defines the entries of `Term.TAGS`. The companion method `
 
 ## Universe ranks
 
-A universe node carries its rank as a natural number. For a dependent product with domain rank $i$ and codomain rank $j$, the product rule gives $\max(i+1,j)$. XPR5 uses the range of a nonnegative signed 64-bit word for both literal and computed ranks.
+A universe node carries its rank as a natural number. For a dependent product with domain rank $i$ and codomain rank $j$, the product rule gives $\max(i+1,j)$. XPR5 encodes literal ranks in 63 bits. An intermediate product rank can be larger.
 
 @val universe = Sort(0)
 
-@def productRank(a : Nat, b : Nat) : Nat
-  val rank = maxOf(a + 1, b)
-  require(rank ≤ Int64.MAX_VALUE)
-  return rank
+@def productRank(a : Nat, b : Nat) = maxOf(a + 1, b)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:125-128}
+  %source[wat]{checker.wat:125-127}
 
 ## Reading reduction paths and proofs
 
@@ -153,7 +150,7 @@ A `Step` records the position of a redex and the claimed result of contracting i
       Proof.TAGS.Use ↦ Use(s ▸readNat, read(s))
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:129-187}
+  %source[wat]{checker.wat:128-186}
 
 # Weakening and substitution
 
@@ -170,7 +167,7 @@ A variable's declared type was written before that variable and any younger bind
     is Pi ↦ b is Pi ∧ matchesAfterWeakening(a.domain, b.domain, by, cut) ∧ matchesAfterWeakening(a.codomain, b.codomain, by, cut + 1)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:188-228}
+  %source[wat]{checker.wat:187-227}
 
 For substitution, the distinguished variable has index `cut` after passing under `cut` binders in `body`. A smaller index belongs to one of those binders. An equal index is replaced by the argument lifted across them. A larger index loses one because substitution removes the distinguished binder.
 
@@ -191,7 +188,7 @@ For example, substituting the free variable numbered 0 for $x$ in $λy:A.\,x$ wi
             matchesAfterSubstitution(body.codomain, arg, target.codomain, cut + 1)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:229-276}
+  %source[wat]{checker.wat:228-275}
 
 # Replaying a marked contraction
 
@@ -212,7 +209,7 @@ A mark is a preorder index in the ordinary term. At mark 0 the current subtree i
     else ↦ false
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:277-342}
+  %source[wat]{checker.wat:276-341}
 
 For each term in a path the verifier checks that its free variables and global references are in scope. It then verifies the claimed contraction against the preceding term. The final term is available as `path.end` to the cast rule.
 
@@ -262,7 +259,7 @@ For each term in a path the verifier checks that its free variables and global r
     set current = step.result
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:343-364}
+  %source[wat]{checker.wat:342-363}
 
 # Answering a type demand
 
@@ -276,7 +273,7 @@ The optional term `expected` expresses the parent’s demand. A term gives the t
   return 0
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:365-374}
+  %source[wat]{checker.wat:364-373}
 
 For an application under a universe demand, substitution can give a universe at the root in just two ways. The codomain can already be that universe, or the whole codomain can be its bound variable and the argument can erase to that universe. For example, $B=x$ and $u=𝒰_2$ give $B[u/x]=𝒰_2$. If the root of $B$ is a product, substituting in its children leaves it a product. These root tests avoid traversing $B$ merely to discover the rank.
 
@@ -289,7 +286,7 @@ For an application under a universe demand, substitution can give a universe at 
   return arg.rank
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:375-398}
+  %source[wat]{checker.wat:374-397}
 
 # Checking the proof constructors
 
@@ -348,7 +345,7 @@ A successful call to `verifyProof` returns the ordinary term obtained by erasure
     CheckedProof(subject, checkExpectedType(proof.target.start, expected, 0))
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:399-471}
+  %source[wat]{checker.wat:398-470}
 
 # Helper methods
 
@@ -388,6 +385,6 @@ The Wasm entry point returns 1 when every entry passes. The host distinguishes a
   require(this ▸read = -1)
 
 %compiled[Wasm]
-  %source[wat]{checker.wat:472-522}
+  %source[wat]{checker.wat:471-521}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}

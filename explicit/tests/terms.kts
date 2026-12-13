@@ -5,8 +5,14 @@ import ptsrk.explicit.typechecker.Term.*
 import ptsrk.explicit.typechecker.matchesAfterWeakening
 import ptsrk.explicit.elaborator.substitute
 
-// A small shared tree can have an unfolded volume greater than a machine word.
+// Intermediate product ranks can exceed the largest XPR5 literal.
 val maxWord = Nat(Long.MAX_VALUE)
+val wideRank = maxWord + 1
+check(productRank(maxWord, Nat.ZERO) == wideRank)
+check(productRank(Nat.ZERO, wideRank) == wideRank)
+check(productRank(wideRank, wideRank) == wideRank + 1)
+
+// A small shared tree can have an unfolded volume greater than a machine word.
 var tree: Term = Sort(Nat.ZERO)
 repeat(63) { tree = App(tree, tree) }
 check(tree.volume == maxWord + maxWord + 1)

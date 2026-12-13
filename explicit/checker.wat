@@ -123,8 +123,7 @@
   (func $readLeaf (param $tag i64) (result i64)
     (call $tree (local.get $tag) (call $readNat) (i64.const 0)))
   (func $productRank (param $a i64) (param $b i64) (result i64)
-    (if (i64.lt_s (local.get $a) (local.get $b)) (then (return (local.get $b))))
-    (if (i64.eq (local.get $a) (i64.const 0x7fff_ffff_ffff_ffff)) (then unreachable))
+    (if (i64.lt_u (local.get $a) (local.get $b)) (then (return (local.get $b))))
     (i64.add (local.get $a) (i64.const 1)))
   ;; Path header: starting term, first step, final term. Step: next, mark, proposed result.
   (func $readReductionPath (result i64) (local $path i64) (local $link i64) (local $step i64)

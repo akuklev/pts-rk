@@ -222,6 +222,17 @@ for (const rank of [1n << 32n, 1n << 53n, largest - 1n]) {
 }
 await ordinary(pair(u(largest),U));
 await both('check',file(higherProduct(largest,0)),false);
+// Under X : U_max, the domain Π(_:X).U₀ has rank 2⁶³. Its identity uses only encodable annotations.
+const domainAt = index => pi(v(index),U);
+const identityAt = domain => pair(lam(u(largest),lam(domain(0),X)),
+                                  pi(u(largest),pi(domain(0),domain(1))));
+await ordinary(identityAt(domainAt));
+// A rank of 2⁶³ in the codomain must win over the domain's successor 1.
+const wideBody = pi(U,domainAt(1));
+await both('check',file([[pi(u(largest),u(1)),asLam(u(largest),u(1),wideBody)]]),false);
+await both('elaborate',pair(lam(u(largest),wideBody),pi(u(largest),u(1))),false);
+// This equivalent domain forces the elaborator to write U_(2⁶³) as a lambda body annotation.
+await both('elaborate',identityAt(index => ap(lam(U,domainAt(index+1)),U)),false,true);
 await both('elaborate',pair(u(largest+1n),U),false,true);
 // A literal prefix contains one entry, the ordinary U0 classifier and the proof's Sort tag.
 const sortPrefix = Buffer.from('58505235000100000000','hex');

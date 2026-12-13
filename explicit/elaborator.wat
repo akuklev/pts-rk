@@ -376,11 +376,8 @@
                 (i64.const 0)))))
         (local.set $body (call $asType (local.get $b) (i64.add (local.get $depth) (i64.const 1))))
         (local.set $rank (global.get $kindRank))
-        (if
-          (i64.ge_s (local.get $domainRank) (local.get $rank))
-          (then
-            (if (i64.eq (local.get $domainRank) (i64.const 0x7fff_ffff_ffff_ffff)) (then unreachable))
-            (local.set $rank (i64.add (local.get $domainRank) (i64.const 1)))))
+        (if (i64.ge_u (local.get $domainRank) (local.get $rank))
+          (then (local.set $rank (i64.add (local.get $domainRank) (i64.const 1)))))
         (global.set $inferred (call $tree (i64.const 0) (local.get $rank) (i64.const 0)))
         (return
           (call $proof
@@ -438,6 +435,7 @@
       (br_if $digits (i64.ne (local.get $width) (i64.const 0))))
     (if (i64.ne (local.get $value) (i64.const 0)) (then unreachable)))
   (func $writeNat (param $value i64)
+    (if (i64.lt_s (local.get $value) (i64.const 0)) (then unreachable))
     (if (i64.le_u (local.get $value) (i64.const 0x7fff))
       (then (call $writeField (local.get $value) (i64.const 2)))
       (else (call $writeField (i64.or (local.get $value) (i64.const 0x8000000000000000)) (i64.const 8)))))
