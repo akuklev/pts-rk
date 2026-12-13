@@ -74,7 +74,7 @@ The decoder delivers one statement and its proof at a time. The verifier keeps t
 
 ## Ordinary terms
 
-The constructor order defines the entries of `Term.TAGS`. The companion method `Term ▸read(s)` consumes one prefix tree. A leaf has one integer field and a binary constructor has two children. Returning from the last child therefore places the stream at the next field. Each compound term caches its volume so the verifier can locate a marked redex without recounting a subtree.
+The constructor order defines the entries of `Term.TAGS`. The companion method `Term.read(s)` consumes one prefix tree. A leaf has one integer field and a binary constructor has two children. Returning from the last child therefore places the stream at the next field. Each compound term caches its volume so the verifier can locate a marked redex without recounting a subtree.
 
 @data Term
   val volume : Nat
@@ -116,9 +116,23 @@ A universe node carries its rank as a natural number. For a dependent product wi
 %compiled[Wasm]
   %source[wat]{checker.wat:125-128}
 
-## Reading proofs and reduction paths
+## Reading reduction paths and proofs
 
-An ordinary application has two children. Its decorated proof also carries the domain and codomain of the function. The `Proof` constructors distinguish these fields by type. In a cast, `Step` records the position of a redex and the claimed result of contracting it. The path reader consumes the step count, the starting term and then each mark and result in order. A path with no steps ends at its starting term.
+A `Step` records the position of a redex and the claimed result of contracting it. `Path.read(s)` consumes the step count, the starting term and then each mark and result in order. A path with no steps ends at its starting term. The `Proof` constructors use these paths as evidence for a cast. For an application, the decorated proof carries the function’s domain and codomain as well as the two child proofs.
+
+@data Step(mark : Nat = 0, result : Term)
+
+@data Path(start : Term, steps : List<Step>)
+  val end : Term get() = (steps ▸last?)?.result ?: start
+
+  companion object
+    def read(s : DataInputStream) : Path
+      val count = s ▸readNat
+      val start = Term.read(s)
+      val steps = ArrayList<Step>()
+      while (count > steps.size)
+        steps ▸add(Step(s ▸readNat, Term.read(s)))
+      return Path(start, steps)
 
 @data Proof
   Sort(rank : Nat)
@@ -133,26 +147,12 @@ An ordinary application has two children. Its decorated proof also carries the d
     def read(s : DataInputStream) = when (s ▸readTag(Proof.TAGS.entries))
       Proof.TAGS.Sort ↦ Sort(s ▸readNat)
       Proof.TAGS.Var ↦ Var(s ▸readNat)
-      Proof.TAGS.App ↦ App(Term ▸read(s), Term ▸read(s), read(s), read(s))
-      Proof.TAGS.Lam ↦ Lam(read(s), Term ▸read(s), read(s))
+      Proof.TAGS.App ↦ App(Term.read(s), Term.read(s), read(s), read(s))
+      Proof.TAGS.Lam ↦ Lam(read(s), Term.read(s), read(s))
       Proof.TAGS.Pi ↦ Pi(read(s), read(s))
       Proof.TAGS.Global ↦ Global(s ▸readNat)
-      Proof.TAGS.Cast ↦ Cast(Path ▸read(s), Path ▸read(s), read(s), read(s))
+      Proof.TAGS.Cast ↦ Cast(Path.read(s), Path.read(s), read(s), read(s))
       Proof.TAGS.Use ↦ Use(s ▸readNat, read(s))
-
-@data Step(mark : Nat = 0, result : Term)
-
-@data Path(start : Term, steps : List<Step>)
-  val end : Term get() = (steps ▸last?)?.result ?: start
-
-  companion object
-    def read(s : DataInputStream) : Path
-      val count = s ▸readNat
-      val start = Term ▸read(s)
-      val steps = ArrayList<Step>()
-      while (count > steps.size)
-        steps ▸add(Step(s ▸readNat, Term ▸read(s)))
-      return Path(start, steps)
 
 %compiled[Wasm]
   %source[wat]{checker.wat:129-187}
@@ -383,7 +383,7 @@ The Wasm entry point returns 1 when every entry passes. The host distinguishes a
   require(readInt() = XPR5)
   val entries = readNat()
   for (entry in 0L until entries ▸toLong)
-    accept(Term ▸read(this), Proof ▸read(this))
+    accept(Term.read(this), Proof.read(this))
   require(this ▸read = -1)
 
 %compiled[Wasm]

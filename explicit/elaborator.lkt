@@ -97,7 +97,7 @@ Read one subject and one literal classifier, consuming exactly their two prefix 
     Sort(rank)
   1 ↦
     val bits = octet() or (octet() shl 8) or (octet() shl 16) or (octet() shl 24)
-    val index = Integer ▸toUnsignedLong(bits) ▸toNat
+    val index = Integer.toUnsignedLong(bits) ▸toNat
     require(index < depth)
     Var(index)
   2 ↦ App(native(depth), native(depth))
