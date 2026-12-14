@@ -1,4 +1,29 @@
-# Live proof-development state — 2026-11-26
+# Live proof-development state — 2026-12-14
+
+## 14 December 2026 — integrate the published developments
+
+Fork main incorporates upstream `92e3e26ea` and PRs 1–4 and 6–10. All 5,341
+Rocq sources in the published self-consistency library and all 91 in the
+reference ZFC model match the preceding main byte for byte. The independent
+constructive theorem and its certificate are indexed in the
+[internal-consistency paper](../../internal-consistency/README.md). The original
+program's November proof obligations are recorded below. Unpublished variants
+and superseded editions have their own [archive index](https://github.com/akuklev/pts-rk/blob/4bbcefe65aea578603f2802dbc253d32f8c52cea/ARCHIVE.md).
+
+The two kernel import paths expose definitionally equal terms, typing, reduction
+and context reduction. Recursive Rocq checks of pristine upstream and the
+integrated kernel with compatibility imports produced identical assumption
+inventories (150 and 155 libraries respectively). The thirteen active literate
+papers and two listings display and link their own source revisions. The
+pointfree and substitution checker suites passed, as did the explicit kernel's
+188 cross-backend checks. The MM0 corpus passed for all 111 public theorems
+and 444 compilations. Three clean reproductions of bundle 0.4.0 gave SHA-256
+`85bac1a1483da19f762102e8aba5a89f1e05e93c99ad6f77dcefecfe7fac14f4`.
+[Checker tests](../../pointfree-typechecker/README.md) · [MM0 reproduction](../../mm0-compiler/README.md#use-and-reproduce-the-standalone-release)
+
+Run `bash tools/check-local-ci.sh` for the staged repository build and pristine
+comparison. Its log directory contains `stages.tsv` and the per-stage compiler
+output. [Pinned toolchain and driver](../DirectR-CI.md)
 
 ## 26 November 2026 — portable shutdown checkpoint
 
