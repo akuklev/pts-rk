@@ -26,7 +26,9 @@ The new local `PTSrk.Cumulative` subproject proves strict nonconservativity on o
 
 ## 14 December 2026 — integrate the published developments
 
-Fork main incorporates upstream `92e3e26ea` and PRs 1–4 and 6–10. All 5,341
+Fork main incorporates upstream `92e3e26ea`, upstream PRs 1–4 and 6–10,
+and the [cumulative project](https://github.com/akuklev/pts-rk/pull/1) through
+`e28180c13`. All 5,341
 Rocq sources in the published self-consistency library and all 91 in the
 reference ZFC model match the preceding main byte for byte. The independent
 constructive theorem and its certificate are indexed in the
@@ -45,12 +47,13 @@ and 444 compilations. Three clean reproductions of bundle 0.4.0 gave SHA-256
 `85bac1a1483da19f762102e8aba5a89f1e05e93c99ad6f77dcefecfe7fac14f4`.
 [Checker tests](../../pointfree-typechecker/README.md) · [MM0 reproduction](../../mm0-compiler/README.md#use-and-reproduce-the-standalone-release)
 
-On integrated revision `cb32fb77b`, fresh builds passed pristine upstream,
-normalization complexity, the combinatory library and the self-interpreter.
-Separate builds passed the reference ZFC and ordered-semiring audits. The
-first hosted self-consistency audit reached its twenty-minute limit (exit 124).
-The same audit now has four hours. All 174 driver stage invocations retain
-their targets and order. [Hosted diagnostic](https://github.com/akuklev/pts-rk/actions/runs/49338650218/job/151827417277)
+All 175 CI stages passed on integrated source `46213a266`. The self-consistency
+audit compiled all 5,328 modules in its dependency graph. The cumulative stage
+compiled 30 modules, including the classification of Church functions of every
+finite arity. Its separate recursive check covered 258 libraries, reported 82
+closed cumulative declarations and matched the pristine assumption inventory.
+The reference ZFC and ordered-semiring audits also passed.
+[Build record](BUILD.md#14-december-2026--integrated-repository-and-cumulative-checks) · [Stage results](verification/integration-2026-12-14/stages.tsv)
 
 Run `bash tools/check-local-ci.sh` for the staged repository build and pristine
 comparison. Its log directory contains `stages.tsv` and the per-stage compiler

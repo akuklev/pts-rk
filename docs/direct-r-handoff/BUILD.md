@@ -1,5 +1,35 @@
 # Build, logs, and recovery
 
+## 14 December 2026 — integrated repository and cumulative checks
+
+Rocq 9.2.0, Equations 1.3.2+9.2, OCaml 4.14.2 and Dune 3.23.1 compiled the
+integrated sources. Each invocation of `bash tools/check-local-ci.sh` ran
+actionlint and built pristine upstream in a separate directory.
+
+| Source | Command in the isolated checkout | Result |
+| --- | --- | --- |
+| `cb32fb77b` | `DIRECT_R_JOBS=4 DIRECT_R_STAGE_SECONDS=7200 bash tools/check-local-ci.sh` | Four stages passed. The two-hour local limit interrupted the self-consistency stage, exit 124. |
+| `12491a5a0` | `DIRECT_R_JOBS=4 bash tools/check-local-ci.sh` | All 174 stages passed, exit 0. The run continued in the same initially empty Dune build directory with identical proof sources. |
+| `46213a266` | `DIRECT_R_JOBS=4 bash tools/check-local-ci.sh` | All 175 stages passed, exit 0. Dune reused the verified objects and compiled the 30 cumulative modules. |
+| `46213a266` | `bash cumulative/check.sh` in the pinned switch | A separate fresh build and recursive kernel check passed. All 11 prototype tests passed, exit 0. |
+
+The two local compilations of the self-consistency stage took 7,200 and 6,907
+seconds. All 5,328 modules reachable through its 228 Dune aliases yielded
+compiled objects. The original hosted run stopped at its twenty-minute stage
+limit. The driver now allows five hours for this library.
+[Hosted diagnostic](https://github.com/akuklev/pts-rk/actions/runs/49338650218/job/151827417277)
+
+The independent cumulative check produced 82 closed cumulative reports and one
+closed original report. The recursive inventories of 258 cumulative and 150
+pristine libraries had identical assumption summaries. All 34 proof and support
+files embedded in the 11-page paper matched their sources byte for byte.
+[Proof and paper verification](../../cumulative/VERIFICATION.md)
+
+The final [stage receipt](verification/integration-2026-12-14/stages.tsv) has
+SHA-256 `825252fd7dadd1b4c3b17caf91a5a7bf7d761f3dba25bc436d8248b116654730`.
+The corresponding local log directories are `ci-accept`, `ci-continued` and
+`ci-integrated-final` under `~/Library/Caches/pts-rk/integration-ci-20261214/` on the build host.
+
 ## 26 November 2026 — portable shutdown verification
 
 Gate 35 passed all 552 stable targets, including the immediate indexed prices, selected-variable law, signed-neutral proof, physical spine arrival and paid read. The fresh audit of earlier snapshot `ff9001f4` built 4,272 objects, recursively checked 4,507 libraries and reported 201 closed declarations. Its complete assumption footer matched pristine upstream. A subsequent snapshot completed its pristine checks and was stopped during the current build for the requested shutdown (exit 143). Run the portable driver on the pulled commit for fresh recursive acceptance of the final tree. The note build passed and its extracted PDF text includes the new dependent-result paragraph. [Incremental gates](verification/combinatory-goal5-fused-soundness-2026-11-19/milestone84/incremental.json) · [Completed fresh audit](verification/combinatory-goal5-fused-soundness-2026-11-19/milestone84/fresh-normal-class/result.json) · [Interrupted run](verification/combinatory-goal5-fused-soundness-2026-11-19/milestone84/shutdown-audit/status.json)
