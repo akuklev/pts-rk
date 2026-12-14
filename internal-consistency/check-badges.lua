@@ -1,5 +1,5 @@
 -- Run from the build directory, after the last LaTeX pass.
-local pdf = assert(pdfe.open("Internal-consistency.pdf"))
+local pdf = assert(pdfe.open(arg[1] or "PTSrk_internal-consistency.pdf"))
 local catalog = pdfe.getcatalog(pdf)
 local expected, counts, destinations, pages = {}, {}, {}, {}
 for line in io.lines("rocq-links.tsv") do

@@ -1,6 +1,6 @@
 # Checking the internal consistency witness
 
-Theorem 1 constructs a closed annotated PTS-rk term `t` and its type `K`. The construction proves `⊢ K : 𝒰 3` and `⊢ t : K`. For any proof number `p` and trace `w` that the published checker accepts as a derivation of Bottom, it produces a closed `u` with `⊢ u : K → Bottom` and `⊢ u t : Bottom`. Both judgments use the original ranked typing relation and the same witness `t`. [Paper](../../internal-consistency/internal-consisteny.pdf) · [Annotated syntax and typing rules](kernel/) · [Certificate and byte checker](../../internal-consistency/certificate/)
+Theorem 1 constructs a closed annotated PTS-rk term `t` and its type `K`. The construction proves `⊢ K : 𝒰 3` and `⊢ t : K`. For any proof number `p` and trace `w` that the published checker accepts as a derivation of Bottom, it produces a closed `u` with `⊢ u : K → Bottom` and `⊢ u t : Bottom`. Both judgments use the original ranked typing relation and the same witness `t`. [Paper](../../internal-consistency/PTSrk_internal-consistency.pdf) · [Annotated syntax and typing rules](kernel/) · [Certificate and byte checker](../../internal-consistency/certificate/)
 
 | Rocq declaration | What it provides |
 | --- | --- |

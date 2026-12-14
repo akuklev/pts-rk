@@ -88,7 +88,7 @@ def edition(archived):
             raise ValueError(f"Duplicate packaged source in {manifest['source_table']}: {local}")
         pins[local] = {"archive": member, "sha256": digest,
                        "module": manifest["module_aliases"].get(module, Path(local).stem)}
-    return PAPER / "internal-consisteny.tex", CURRENT, pins, manifest["certificate"]
+    return PAPER / "PTSrk_internal-consistency.tex", CURRENT, pins, manifest["certificate"]
 
 
 def collect(article, order, pins, certificates, archived):

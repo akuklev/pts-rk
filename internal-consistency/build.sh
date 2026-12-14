@@ -2,7 +2,7 @@
 set -euo pipefail
 paper=$(cd "$(dirname "$0")" && pwd)
 shared="$paper/style"
-stem=internal-consisteny
+stem=PTSrk_internal-consistency
 edition_dir="$paper"
 if [[ $# -gt 1 ]]; then
   echo "usage: $0 [--archived]" >&2
@@ -26,18 +26,18 @@ else
   cat "$paper/tex/disclosure.tex" >> "$work/tex/preamble.tex"
 fi
 cat "$paper/tex/sources.tex" >> "$work/tex/preamble.tex"
-if [[ $stem == internal-consisteny ]]; then
+if [[ $stem == PTSrk_internal-consistency ]]; then
   cat "$paper/tex/math-notation.tex" >> "$work/tex/preamble.tex"
 fi
-cp "$edition_dir/$stem.tex" "$work/Internal-consistency.tex"
+cp "$edition_dir/$stem.tex" "$work/"
 cp "$edition_dir/bibliography.bib" "$work/"
 mkdir "$work/texmf-var"
 export TEXMFVAR="$work/texmf-var"
 export TEXMFCACHE="$work/texmf-var"
 cd "$work"
-if ! latexmk -lualatex -interaction=nonstopmode -halt-on-error Internal-consistency.tex > build.log 2>&1; then
+if ! latexmk -lualatex -interaction=nonstopmode -halt-on-error "$stem.tex" > build.log 2>&1; then
   tail -60 build.log >&2
   exit 1
 fi
-texlua "$paper/check-badges.lua"
-cp Internal-consistency.pdf "$edition_dir/$stem.pdf"
+texlua "$paper/check-badges.lua" "$stem.pdf"
+cp "$stem.pdf" "$edition_dir/"
