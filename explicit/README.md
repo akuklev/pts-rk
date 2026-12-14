@@ -2,7 +2,9 @@
 
 This subproject contains the 12 December 2026 research note on PTS-rk certificates with explicit β-conversion steps, its typesetting tools and executable checks for the algorithms in the paper.
 
-**[Read the paper](Explicit-PTS-rk.pdf)** · **[Edit the manuscript](Explicit-PTS-rk.tex)** · **[Rocq coverage and verification](../theories/ExplicitPTS/README.md)** · **[Development handoff](HANDOFF.md)**
+**[Read the paper](Explicit-PTS-rk.pdf)** · [Source](Explicit-PTS-rk.tex) · [Rocq coverage and verification](../theories/ExplicitPTS/README.md) · [Development handoff](HANDOFF.md)
+
+The main paper compares sequential and parallel checking of compact theorem files on a direct word RAM and an interaction net reading serial bits. The **[extended version of the paper](Explicit-PTS-rk-extended.pdf)** also covers standalone tree certificates, the PRAM algorithm, two word-input interfaces for interaction nets, and the signal-propagation layout. [Extended source](Explicit-PTS-rk-extended.tex)
 
 ## Build and verify
 
@@ -12,13 +14,14 @@ From the repository root, run the following command. The Markdown parser and sty
 make -C explicit verify
 ```
 
-This runs the example checks, parses the manuscript, rebuilds the PDF and checks the final LaTeX log. The commands below run from the `explicit/` directory.
+This runs the example checks, rebuilds the main PDF, checks its final LaTeX log, and checks the Rocq links in both editions. The commands below run from the `explicit/` directory.
 
 | Task | Command | Dependencies |
 |---|---|---|
 | Compile and kernel-check the Rocq proofs | `make rocq` | Git and the [pinned Rocq toolchain](../theories/ExplicitPTS/README.md#reproduce-the-checks) |
 | Run algorithm checks only | `make test` or `python3 check_examples.py` | Python 3, standard library only |
 | Parse the source and build the PDF | `make pdf` | Python 3, Bash, Make and TeX Live |
+| Rebuild the extended edition from its preserved source | `make pdf-extended` | Same as `make pdf` |
 | Inspect the final typesetting log | Open `_build/Explicit-PTS-rk.log` | A completed build |
 
 The Make targets use XeLaTeX, BibTeX, texlua and kpsewhich. A full TeX Live distribution with Latin Modern, the AMS classes, natbib, orcidlink and the packages listed in [the preamble](tex/preamble.tex) is sufficient. On minimal Debian images with TeX Live installed but missing generated indexes or formats, the wrapper tries a private temporary XeLaTeX format and font maps. It does not install software or change system settings. See `_build/setup.log` if that step fails.
@@ -79,7 +82,7 @@ The checker reads one certificate from stdin through EOF. Both programs use the 
 
 The 1,360-byte input contains the 641-byte annotated subject and the 719-byte classifier of the published consistency witness, both re-encoded with canonical Nat fields for ranks and indices. Its SHA-256 is `2e708a02bb81c4ca80b1e2dd6d7acd55006f166b09f3138221f917b9290c1e17`. The two elaborators emit the same 9,289 bytes, SHA-256 `46fe3b3624a3a20b931ba7e49b6887698bd5643368f5919dbaac99e5cdcf0a96`. The tests independently read the decorations and reproduce both input trees. See the [binary format and module interface](FORMAT.md) and [benchmark samples](examples/benchmark.json).
 
-The implementation measurements in the manuscript describe XPR5. For the current XPR7 sources, the checker has 370 nonempty lines of extracted Kotlin and 609 of WAT, assembling to 3,299 bytes. The elaborator has 328 and 524 lines respectively, assembling to 3,395 bytes.
+The extended edition records the XPR5 implementation. For the current XPR7 sources, the checker has 370 nonempty lines of extracted Kotlin and 609 of WAT, assembling to 3,299 bytes. The elaborator has 328 and 524 lines respectively, assembling to 3,395 bytes.
 
 ### Rebuild and compare the implementations
 

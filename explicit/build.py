@@ -1,12 +1,16 @@
 """Portable renderer for this manuscript's subset of the PTS-rk LaTeX.md syntax."""
 from pathlib import Path
+import argparse
 import re
 import shutil
 import subprocess
 import sys
 
 here = Path(__file__).resolve().parent
-stem = "Explicit-PTS-rk"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("stem", nargs="?", default="Explicit-PTS-rk",
+                    choices=("Explicit-PTS-rk", "Explicit-PTS-rk-extended"))
+stem = parser.parse_args().stem
 source = (here / (stem + ".tex")).read_text(encoding="utf-8")
 head, body = source.split("\n:::Abstract", 1)
 body = ":::Abstract" + body
@@ -35,6 +39,7 @@ out.extend([r"\begin{document}", r"\maketitle"])
 def convert(line):
     line = re.sub(r"%([A-Za-z]+)",r"\\\1",line)
     line = re.sub(r"\[@([a-z]+)\]", r"\\citep{\1}",line)
+    line = re.sub(r"\^\[([^\[\]]+)\]",r"\\footnote{\1}",line)
     line = re.sub(r"<#([\w-]+)>",r"\\ref{\1}",line)
     line = re.sub(r"\*\*([^*]+)\*\*",r"\\textbf{\1}",line)
     return re.sub(r"\*([^*]+)\*",r"\\emph{\1}",line)
@@ -66,7 +71,9 @@ for line in body.splitlines():
 assert not env and not math
 out.append(r"\end{document}")
 build = here / "_build"
-build.mkdir(exist_ok=True)
+if stem == "Explicit-PTS-rk-extended":
+    build = build / "extended"
+build.mkdir(parents=True, exist_ok=True)
 (build / "tex").mkdir(exist_ok=True)
 for asset in ("disclosure.tex", "rocq-badge.pdf"):
     shutil.copyfile(here / "tex" / asset, build / "tex" / asset)

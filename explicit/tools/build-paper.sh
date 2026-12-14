@@ -2,6 +2,12 @@
 # Run from the project root. Only the temporary TeX configuration needs Bash.
 set -euo pipefail
 python_bin="${1:-python3}"
+stem="${2:-Explicit-PTS-rk}"
+case "$stem" in
+    Explicit-PTS-rk) build=_build ;;
+    Explicit-PTS-rk-extended) build=_build/extended ;;
+    *) echo "Unknown manuscript: $stem" >&2; exit 2 ;;
+esac
 for tool in "$python_bin" texlua xelatex bibtex kpsewhich; do
     command -v "$tool" >/dev/null || { echo "Missing $tool. See README.md." >&2; exit 1; }
 done
@@ -32,11 +38,11 @@ if [[ -f "$dist/tex/latex/amscls/amsproc.cls" ]] &&
 fi
 
 "$python_bin" tools/rocq-listing.py
-texlua check_source.lua
-"$python_bin" build.py
-test -s Explicit-PTS-rk.pdf
-texlua tools/check-rocq-links.lua
-log=_build/Explicit-PTS-rk.log
+texlua check_source.lua "$stem.tex"
+"$python_bin" build.py "$stem"
+test -s "$stem.pdf"
+texlua tools/check-rocq-links.lua "$stem.pdf" "$stem.tex"
+log="$build/$stem.log"
 test -s "$log"
 if grep -E 'undefined (references|citations)|Warning: (Reference|Citation) .*undefined|Missing character:|multiply defined|Overfull .[hv]box' "$log"; then
     echo "Review the last XeLaTeX pass in $log." >&2

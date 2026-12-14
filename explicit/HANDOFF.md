@@ -1,6 +1,6 @@
 # Development handoff
 
-The [Rocq coverage map](../theories/ExplicitPTS/README.md) records the verified statements for all 11 manuscript labels, including the parallel and interaction-net bounds. The sequential Kotlin/Wasm implementation and its XPR7 tests are documented below.
+The [main paper](Explicit-PTS-rk.pdf) gives two bounds for compact theorem files. Section 3 proves the sequential word-RAM bound. Section 4 proves the serial interaction-net bound. The [extended version](Explicit-PTS-rk-extended.pdf) includes the standalone tree format. Both editions link their formal statements to the [Rocq coverage map](../theories/ExplicitPTS/README.md) and its source files.
 
 ## What the checker is meant to decide
 
@@ -10,22 +10,25 @@ The two certificate formats differ in what can be shared. A tree certificate con
 
 ## Where the bounds come from
 
-| Manuscript location | Argument to preserve |
+| Location in the extended version | Argument to preserve |
 |---|---|
 | §2, Theorem 1 | Verify explicit contexts, weaken declared types at variable uses and erase casts. The two paths can have zero steps. |
 | §3, Theorem 2 | For tree certificates, charge each comparison to a literal demand of bounded multiplicity. Check substituted lengths before scanning or allocating. This gives linear word time. |
 | §4, Theorem 3 | For compact certificates, charge a scan of statement \(S_i\) to each abbreviated use. The bound is \(O(n+\sum_i u_i\lVert S_i\rVert)\subseteq O(mn)\). The MetaMath Zero comparison concerns this upper bound. |
 | §5, Theorem 4 | Test substitutions against closed targets. Split the bodies at approximately \(\sqrt n\) and reuse one test per large pair. The compact bound is \(\widetilde O(n^{3/2})\) work and polylogarithmic span. |
 | §6, Theorem 5 | Replace indexed reads with partner exchanges. Decode serial bits, pair adjacent roots bottom-up and run the balanced checker. A checker with access only to the head must examine the end marker on valid inputs. |
+| §6.2 | A dedicated tree checker takes linear rounds and work in the number of serial bits, including malformed inputs. |
 | §6.1 and §7 | The separate square layout accounts for propagation delay on hardware provisioned for a given input length. The interaction count alone gives no estimate of energy use. Section 7 compares the models. |
 
-Here \(n\) counts certificate words including proofs and statements, \(m\) is the maximum statement length with a minimum of one, and \(u_i\) counts abbreviated applications of theorem \(i\). For the serial stream \(w(n)=c\lceil\log_2(n+2)\rceil\) with fixed integer \(c\ge2\) large enough for the encoding. The bit count \(B=n\,w(n)\) excludes the final marker. The paper claims optimal \(\Theta(B)\) parallel time on valid serial inputs and \(\widetilde O(B^{3/2})\) work for compact certificates. The lower bound relies on the unindexed single-head interface and rejection of malformed lengths.
+The main edition uses $n$ for RAM words in §3 and serial bits in §4. On the RAM, $m$ is the longest statement length and $u_i$ counts abbreviated applications of theorem $i$. On an interaction net, $q$ is the number of decoded words. The checker uses $O(n+1)$ rounds and $O((n+1)\log(n+2))$ total interactions, independent of $m$. An accepted family realizes the logarithmic factor in the naming sorts. [Radix construction and proofs](../theories/ExplicitPTS/verification/radix-work.md)
+
+The extended edition uses $n$ for certificate words and $B$ for serial bits. Each word has $w(n)=c\lceil\log_2(n+2)\rceil$ bits with a fixed multiplier $c\geq2$. The end marker contributes no bits. The parallel algorithm in §5 and its interaction-net implementation in §6 give $\widetilde O(B^{3/2})$ work for compact certificates. The serial time lower bound follows from head-only input access and rejection of malformed lengths.
 
 ## What has been exercised
 
-The included test run uses fixed seeds. Its baseline is 298 serial input cases, square layouts through 4,096 lanes, 50,000 inline substitution checks, 60,620 negative and 22,484 positive closed-target comparisons, and 108 batched read cases. The native source parser counts 5 theorems, 26 displays, 23 cross-references and 13 citation occurrences. Counts can change as the paper develops.
+The included test run uses fixed seeds. Its baseline is 298 serial input cases, square layouts through 4,096 lanes, 50,000 inline substitution checks, 60,620 negative and 22,484 positive closed-target comparisons, and 108 batched read cases.
 
-The tests use Python lists and trees to compare individual algorithms against simple reference operations. The routing checks model values at the leaves. They do not execute the active-pair rules. The coverage map lists the mechanically verified complexity arguments, including the demand budget, substitution comparisons, compact expansion charges and serial lower bound.
+Rocq executes the serial decision on nested theorem uses, a changed target rank, an empty file and a trailing bit. The proof of the physical checker covers all raw streams. The release receipt records the independent kernel check, assumption comparison and PDF badge checks. [Examples](../theories/ExplicitPTS/research/RadixExamples.v) · [End-to-end theorem](../theories/ExplicitPTS/research/RadixPhysicalVerification.v) · [Verification receipt](../theories/ExplicitPTS/verification/receipt.json)
 
 ## Sequential implementation
 
@@ -41,7 +44,7 @@ With the previous XPR1 format on an Apple M1 Pro with JBR 25 and a 256 MiB heap,
 
 Both directions of the JVM/Wasm pipeline reproduce the 9,289-byte consistency certificate. The tests cover adjacent 64-bit ranks through 2⁶³−1, exact erasure and malformed full-width fields. Run `make kernel-test` to check the routine fixtures, arena growth, both binary pipelines and rejection of incomplete output.
 
-The [Rocq parallel checker](../theories/ExplicitPTS/PRAMTheorem.v) and [finite interaction-net checker](../theories/ExplicitPTS/PRAMPortInteraction.v) implement Sections 5 and 6. The existing Python examples exercise routing. A native simulator could measure interaction counts and link occupancy.
+The [Rocq parallel checker](../theories/ExplicitPTS/PRAMTheorem.v) and [finite interaction-net checker](../theories/ExplicitPTS/PRAMPortInteraction.v) implement Sections 5 and 6 of the extended edition. The existing Python examples exercise routing. A native simulator could measure interaction counts and link occupancy.
 
 ### Mutable state in the Kotlin implementations
 

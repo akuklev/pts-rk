@@ -1,13 +1,21 @@
 PYTHON ?= python3
-.PHONY: verify test pdf
+.PHONY: verify test pdf pdf-extended check-extended
 
 verify: test pdf
+	$(MAKE) check-extended
 
 test:
 	$(PYTHON) check_examples.py
 
 pdf:
 	bash tools/build-paper.sh "$(PYTHON)"
+
+pdf-extended:
+	bash tools/build-paper.sh "$(PYTHON)" Explicit-PTS-rk-extended
+
+check-extended:
+	texlua check_source.lua Explicit-PTS-rk-extended.tex
+	texlua tools/check-rocq-links.lua Explicit-PTS-rk-extended.pdf Explicit-PTS-rk-extended.tex
 
 .PHONY: kernels kernel-test kernel-pdfs benchmark
 

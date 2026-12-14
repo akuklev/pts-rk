@@ -108,7 +108,7 @@ local function coincides(art, link)
 end
 
 local expected, seen = {}, {}
-for name in read("Explicit-PTS-rk.tex"):gmatch("[\\%%]RocqLink{([%w_]+%.[%w_]+)}") do
+for name in read(arg[2] or "Explicit-PTS-rk.tex"):gmatch("[\\%%]RocqLink{([%w_]+%.[%w_]+)}") do
   expected[name] = (expected[name] or 0) + 1
 end
 local listing = read("rocq.html")
