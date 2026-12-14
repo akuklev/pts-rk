@@ -1,5 +1,25 @@
 # Live proof-development state — 2026-12-14
 
+## 14 December 2026 — cumulative subproject publication
+
+Branch `cumulative` adds [the two systems](../../cumulative/FULL.md) to `main` at `12491a5a0`. Proof and prototype commit `059cdab72` includes the earlier growth examples. The [11-page paper](../../cumulative/PTS-crk.pdf) derives the lower bound for exponentiation directly from Theorem 3 in §5.2. Fresh `bash cumulative/check.sh` and `bash cumulative/build-paper.sh` passed (254 libraries, identical pristine inventory, 70 closed cumulative reports, 11 test groups, 11 links). [Run record](../../cumulative/VERIFICATION.md) covers the exact source archive and logs. Next proof goal is correctness and cost of symbolic synthesis including rejection. Start with `bash tools/check-rocq-dev.sh theories/Cumulative/Spectrum.vo`.
+
+## 14 December 2026 — every sort inhabits every sort
+
+The local uncommitted [PTScrk⁺ study](../../cumulative/FULL.md) proves closed conservativity through rank one and separation for each new sort axiom at rank two. [FullAudit](../../theories/Cumulative/FullAudit.v) also checks strong normalization, emptiness, classifier families, numerical reflection for i ≤ j and the original costed automatic normalizer in both extensions. Fresh `bash cumulative/check.sh` passed (254 libraries against 150 pristine, identical inventories, 70 closed cumulative reports, 11 prototype test groups). The [12-page paper](../../cumulative/PTS-crk.pdf) passed `bash cumulative/build-paper.sh` and PDFKit readback. [Logs and scope](../../cumulative/VERIFICATION.md) include `$TMPDIR/ptsrk-cumulative.yG4MNeF4` and `$TMPDIR/ptsrk-cumulative-paper.ukqI4NXX`. Next proof goal is correctness and cost of symbolic synthesis on arbitrary raw inputs, including rejection. Start with `bash tools/check-rocq-dev.sh theories/Cumulative/Spectrum.vo`. The least rank drop for binary length remains open.
+
+## 14 December 2026 — exact unary Church functions at equal ranks
+
+The local uncommitted [cumulative development](../../cumulative/README.md) now checks the equivalence in both calculi. The function on positive inputs is precisely a polynomial with natural coefficients, with arbitrary value at zero. Rank gain forces constancy on all inputs. Parity and halving require and admit one rank of descent. Binary length needs a strict drop. Its least sufficient drop is the next question. The fresh `bash cumulative/check.sh` run exited 0 with 224 libraries, 41 closed reports, a byte-identical pristine inventory (150 libraries) and six passing Python groups. Local logs are in `$TMPDIR/ptsrk-cumulative.1wdm8Iwa`, with the last incremental run in `_build/rocq-dev-logs/run.wrx6OA`. Reproduce the paper with `bash cumulative/build-paper.sh`. [Theorem statements](../../theories/Cumulative/Audit.v) · [Verification record](../../cumulative/VERIFICATION.md)
+
+## 14 December 2026 — rank-preserving Church iteration
+
+The [cumulative paper](../../cumulative/PTS-crk.pdf) proves the same-rank obstruction for eventual exponential growth in both systems. The fixed-degree bound for the cumulative system is a mathematical proof sketch. New Rocq modules check the higher-rank iterator and the arithmetic example that eventually dominates every power while having elementary iterates. All eleven modules passed fresh recursive readback (217 libraries against 150 pristine, identical inventories, 21 closed cumulative reports). The paper and the modules are local and uncommitted. The open question is whether any rank-preserving realizer can eventually dominate every polynomial. Reproduce with `bash cumulative/check.sh` and `bash cumulative/build-paper.sh` in the pinned environments. [Evidence](../../cumulative/VERIFICATION.md) · [Growth control](../../theories/Cumulative/GrowthControl.v)
+
+## 14 December 2026 — cumulative product ranks
+
+The new local `PTSrk.Cumulative` subproject proves strict nonconservativity on old closed statements, strong normalization and emptiness of ΠX:Uⱼ.X for every j. The nine modules passed a fresh recursive kernel check (215 libraries) against a byte-identical pristine context (150 libraries). Six prototype checker test groups passed. The source and study are uncommitted. The next formal goal is correctness of symbolic inference on all five annotated term constructors, followed by the quantitative bound for the greedy pass. Run `bash cumulative/check.sh` in the pinned environment to reproduce the logs. [Study](../../cumulative/README.md) · [Verification](../../cumulative/VERIFICATION.md)
+
 ## 14 December 2026 — integrate the published developments
 
 Fork main incorporates upstream `92e3e26ea` and PRs 1–4 and 6–10. All 5,341

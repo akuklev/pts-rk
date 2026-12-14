@@ -1,5 +1,21 @@
 # Decisions and proof-engineering history
 
+## 14 December 2026 — derive the exponentiation lower bound from classification
+
+In the [cumulative paper](../../cumulative/PTS-crk.pdf), §5.2 gives the exact unary Church classification directly after the one-rank exponentiation program. Use that result for the lower bound. Keep the elementary bound across arbitrary fixed gaps and the tetration example in §5.4. The earlier independent iteration and growth lemmas remain in the attached Rocq sources.
+
+## 14 December 2026 — separate sort axioms from type promotion
+
+Use PTScrk⁺ for arbitrary Uᵢ : Uⱼ together with c ≥ max(a+1,b). Keep ordinary variable lookup and β-conversion. A shared sort specification retaining Uᵢ : U₀ supports the [rank-two test](../../theories/Cumulative/RankTest.v) for each other axiom. Compare provability by closed inhabitation at an old formation rank, allowing the witness to change. In quantitative normalization choose one admissible classifier with a small formation rank per redex head. [Exposure](../../theories/Cumulative/Degree.v) and [greedy descent](../../theories/Cumulative/Rounds.v) then recover the existing operation bounds without assuming unique ranks. Use the independent [prototype](../../cumulative/checker.py) for experiments. Production checkers keep their original meaning.
+
+## 14 December 2026 — observe ordinary Church programs at a free carrier
+
+Use the same closed, annotated numeral type and β-conversion equations at every input. An observation follows one classifier along typed applications to the free carrier X. The lack of uniqueness of typing in PTScrk makes the choice of classifier significant. The simultaneous induction tracks one optional local count plus a natural-coefficient polynomial. It uses qualitative normalization alone. For a strict rank gain even input zero is covered, since every iterator result on a seed then has type strictly below the output carrier. [Invariant](../../theories/Cumulative/Observation.v) · [Induction](../../theories/Cumulative/Polynomial.v) · [Public statements](../../theories/Cumulative/Audit.v)
+
+## 14 December 2026 — give cumulative products their own sort specification
+
+Use the original scoped syntax, typing constructors and β-reduction with a separate `PTSrk.Cumulative` specification. A product derivation may select any result index ≥ max(a+1,b). The sort axioms stay Uᵢ : U₀. Track a convertible sorted representative for the normalization induction, and retain the original subject when synthesizing its possible classifiers. β-reduction can strictly enlarge the set of assignable ranks. [Definition](../../theories/Cumulative/Rules.v) · [Normalization](../../theories/Cumulative/Normalization.v) · [Example](../../theories/Cumulative/Checking.v)
+
 ## 14 December 2026 — integrate published branches and preserve the research checkout
 
 Fork main contains upstream main and every open pull request. The published

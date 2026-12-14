@@ -12,6 +12,7 @@ original typing judgment, without adding term constructors or changing rules.
 | Development | Paper | Source and verification |
 | --- | --- | --- |
 | The ranked calculus | [PTS-rk](latex/PTS-rk.pdf) | [Manuscript](latex/PTS-rk.tex) · [Rocq kernel](theories/README.md) |
+| Cumulative product ranks | [Cumulative product ranks and the limits of Church iteration](cumulative/PTS-crk.pdf) | [Manuscript](cumulative/PTS-crk.tex) · [Proofs and verification](cumulative/VERIFICATION.md) |
 | Pointfree typechecking | [Paper](pointfree-typechecker/typechecker.pdf) | [Literate Kotlin, Wasm and tests](pointfree-typechecker/README.md) |
 | Typechecking by normalizing substitution | [Paper](normsubst-typechecker/typechecker.pdf) | [Literate Kotlin, Wasm and tests](normsubst-typechecker/README.md) |
 | Explicit certificates | [Explicit PTS-rk](explicit/Explicit_PTSrk.pdf) | [Checker, elaborator and verification](explicit/README.md) |
@@ -32,6 +33,7 @@ infrastructure, theorem statements, key proof arguments and limitations.
 | Directory | Rocq library | Main results and boundary |
 | --- | --- | --- |
 | [theories](theories/README.md) | `PTSrk` | Syntax, typing, confluence, preservation, strong normalization |
+| [cumulative](cumulative/README.md) | `PTSrk.Cumulative` | [Products and sort axioms](cumulative/FULL.md), sharp rank-two separation, strong normalization, cost bounds and Church functions |
 | [Interpretation_of_R](theories/Interpretation_of_R/README.md) | `Interpretation_of_R` | Shared annotated builders, checker, logic, telescopes, finite certificates |
 | [relational](theories/Interpretation_of_R/relational/README.md) | `Interpretation_of_R.relational` | Theorem 4: all axioms, deduction preservation, ground correctness, nonfaithfulness |
 | [functional](theories/Interpretation_of_R/functional/README.md) | `Interpretation_of_R.functional` | Theorem 7 and effective original-PTS witnesses, including `Kernel.Theorem5Target` |

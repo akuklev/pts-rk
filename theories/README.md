@@ -37,6 +37,7 @@ directory; BZC is ongoing and the self-interpreter has its separate
 | [internal_consistency](internal_consistency/README.md) | Standalone kernel and constructive witness | `make -C theories/internal_consistency check` |
 | [ZFC_model](ZFC_model/README.md) | `PTSrkModel` | `@theories/ZFC_model/audit` |
 | [NormalizationComplexity](NormalizationComplexity/README.md) | `PTSrk.NormalizationComplexity` | `@theories/NormalizationComplexity/audit` |
+| [Cumulative](../cumulative/README.md) | `PTSrk.Cumulative` | `bash cumulative/check.sh` |
 | [CombinatoryLogic-rk](CombinatoryLogic-rk/README.md) | `PTSrk.Combinatory` | `@theories/CombinatoryLogic-rk/audit` |
 | [self_interpreter](self_interpreter/README.md) | `PTSrk.SelfInterpreter` | `@theories/self_interpreter/audit` |
 | [self_consistency](self_consistency/README.md) | `PTSrk.SelfConsistency` | `@theories/self_consistency/audit` |
