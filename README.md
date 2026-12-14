@@ -7,10 +7,23 @@ The original calculus has annotated, scoped terms, sort axioms
 `U_i : U_0`, and product rank `max (a + 1) b`. The interpretations use its
 original typing judgment, without adding term constructors or changing rules.
 
-## Developments
+## Papers, checkers and compiler
 
-All project Rocq sources are under [theories](theories/README.md). Physical
-directory names and Rocq library names are deliberately independent.
+| Development | Paper | Source and verification |
+| --- | --- | --- |
+| The ranked calculus | [PTS-rk](latex/PTS-rk.pdf) | [Manuscript](latex/PTS-rk.tex) · [Rocq kernel](theories/README.md) |
+| Pointfree typechecking | [Paper](pointfree-typechecker/typechecker.pdf) | [Literate Kotlin, Wasm and tests](pointfree-typechecker/README.md) |
+| Typechecking by normalizing substitution | [Paper](normsubst-typechecker/typechecker.pdf) | [Literate Kotlin, Wasm and tests](normsubst-typechecker/README.md) |
+| Explicit certificates | [Explicit PTS-rk](explicit/Explicit_PTSrk.pdf) | [Checker, elaborator and verification](explicit/README.md) |
+| MM0 to Explicit PTS-rk | [Compiler](mm0-compiler/compiler.pdf) | [Release, correctness and size bounds](mm0-compiler/README.md) |
+| Internal consistency | [Constructive finite-diagram proof](internal-consistency/PTSrk_internal-consistency.pdf) | [Rocq proof and certificate](internal-consistency/README.md) |
+
+Unpublished proof variants, experiments and earlier editions are indexed in the [research archive](https://github.com/akuklev/pts-rk/blob/4bbcefe65aea578603f2802dbc253d32f8c52cea/ARCHIVE.md).
+
+## Rocq developments
+
+The [library index](theories/README.md) gives the import names and audit
+targets. The MM0 compiler also carries its pinned Rocq project.
 
 [Expositions of the finished developments](docs/developments/README.md)
 provide LaTeX–Markdown sources and compiled PDFs explaining their
@@ -27,6 +40,10 @@ infrastructure, theorem statements, key proof arguments and limitations.
 | [CombinatoryLogic-rk](theories/CombinatoryLogic-rk/README.md) | `PTSrk.Combinatory` | Closed original/Hilbert correspondence: Agda literal66/compact61, MM0 literal55/52, and a separately checked Rocq standard-N interpretation; internal consistency remains open |
 | [self_interpreter](theories/self_interpreter/README.md) | `PTSrk.SelfInterpreter` | Shared algebra folds, tag-free dependent unquotation, faithful compatibility codes and numeral-free combinatory CPS; rank-only dependent algebra remains open |
 | [self_consistency](theories/self_consistency/README.md) | `PTSrk.SelfConsistency` | External positive-certificate coverage, all-stage resource bounds and joint native conditional safety; internal admission and consistency remain open |
+
+The separate [constructive internal-consistency proof](theories/internal_consistency/README.md) supplies the witness used in the paper above.
+
+### Original self-consistency program
 
 The [internal consistency takeover](docs/direct-r-handoff/STEP2-TAKEOVER.md)
 identifies the first open proof obligation, the two remaining EA deductions,

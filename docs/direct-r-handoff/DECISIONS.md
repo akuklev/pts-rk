@@ -1,5 +1,14 @@
 # Decisions and proof-engineering history
 
+## 14 December 2026 — integrate published branches and preserve the research checkout
+
+Fork main contains upstream main and every open pull request. The published
+`PTSrk.SelfConsistency` and `PTSrkModel` libraries retain their CI targets.
+Both flat and reorganized kernel imports share a single typing judgment.
+The differential checker tests load the 66-scheme reference implementation
+from its pinned Git revision. The [archive](https://github.com/akuklev/pts-rk/blob/4bbcefe65aea578603f2802dbc253d32f8c52cea/ARCHIVE.md) preserves the working
+research, reference implementations and superseded papers at their original paths.
+
 ## 26 November 2026 — preserve the application path when a copied call returns a function
 
 Use the authenticated term address and its matching mark address to locate the selected application. Retain the signed typing, copied argument and product information of every intervening application during the left-spine induction. The final existential location alone omits these intermediate judgments. For a signed original operand whose root is a non-lambda, the original checker and signed table already imply a variable head at any carrier containing the term. For a copied term already shaped as a lambda, use the stored selected-variable law or the original nested-lambda reading. Focus further induction on copied application terms that acquire lambda shape during subsequent reductions. [Spine fold](../../theories/self_consistency/ArithmeticFusedOccurrenceCopySpineFold.v) · [Signed neutral](../../theories/self_consistency/ArithmeticDevelopedSignedNeutral.v) · [Immediate reading](../../theories/self_consistency/ArithmeticFusedPathDeclarationNestedSite.v)

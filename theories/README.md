@@ -5,7 +5,7 @@ Run all commands below from the repository root in the
 
 ## Original kernel
 
-The files directly in this directory form library `PTSrk`:
+Library `PTSrk` contains the following modules.
 
 - `Syntax`, `Context`: scoped, annotated terms and contexts.
 - `AbstractRewriting`, `Congruence`, `Reduction`, `Confluence`, `DefEq`:
@@ -13,7 +13,10 @@ The files directly in this directory form library `PTSrk`:
 - `Typing`, `Inversions`, `Preservation`: original PTS typing and metatheory.
 - `SN`, `Ranks`: strong normalization and the rank-sort instance.
 
-These kernel files are unchanged by the directory reorganization.
+The current upstream kernel lives in [PTS](PTS/) and [Lib](Lib/), with the rank
+instance in [Ranks.v](Ranks.v). The flat modules, including `PTSrk.Syntax` and
+`PTSrk.Typing`, expose the same declarations for existing proof libraries.
+Their imports preserve the original notation and implicit arguments.
 
 ## Separate developments
 
@@ -28,6 +31,10 @@ directory; BZC is ongoing and the self-interpreter has its separate
 | [Interpretation_of_R](Interpretation_of_R/README.md) | `Interpretation_of_R` (shared) | Used by both independent interpretation audits |
 | [relational](Interpretation_of_R/relational/README.md) | `Interpretation_of_R.relational` | `@theories/Interpretation_of_R/relational/audit` |
 | [functional](Interpretation_of_R/functional/README.md) | `Interpretation_of_R.functional` | `@theories/Interpretation_of_R/functional/audit` |
+| [OrderedSemiring](OrderedSemiring/README.md) | `OrderedSemiring` | `@theories/OrderedSemiring/audit` |
+| [OrderedSemiringFunctional](OrderedSemiringFunctional/README.md) | `OrderedSemiringFunctional` | `@theories/OrderedSemiringFunctional/audit` |
+| [ExplicitPTS](../explicit/README.md) | `PTSrk.ExplicitPTS` | `@theories/ExplicitPTS/audit` |
+| [internal_consistency](internal_consistency/README.md) | Standalone kernel and constructive witness | `make -C theories/internal_consistency check` |
 | [ZFC_model](ZFC_model/README.md) | `PTSrkModel` | `@theories/ZFC_model/audit` |
 | [NormalizationComplexity](NormalizationComplexity/README.md) | `PTSrk.NormalizationComplexity` | `@theories/NormalizationComplexity/audit` |
 | [CombinatoryLogic-rk](CombinatoryLogic-rk/README.md) | `PTSrk.Combinatory` | `@theories/CombinatoryLogic-rk/audit` |

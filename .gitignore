@@ -7,3 +7,4 @@ __pycache__/
 .nia.cache
 *.markdown.body.md
 *.markdown.preamble.tex
+.DS_Store

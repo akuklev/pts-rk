@@ -149,10 +149,11 @@ node mm0-compiler/check-certificate.mjs build tutorial/id.xpr \
 
 With a specification-aware `mm0-c` on PATH, `node mm0-compiler/compile.mjs build PUBLIC.mm0 PROOF.mmb THEOREM OUTPUT.xpr` produces the general certificate. Supply `--interpretation PIN` whenever the public specification omits a required definition body. The guide also shows how to build the included C verifier offline, select the JVM and reproduce the native example. [Bundle guide](release/BUNDLE.md)
 
-From a Git checkout with the pinned build tools, the release test builds two clean copies in different time zones, verifies the extracted archive and rebuilds it from its own sources.
+To reproduce the published 0.4.0 bundle byte for byte, select its release revision. The test builds two clean copies in different time zones, verifies the extracted archive and rebuilds it from its own sources.
 
 ```sh
-bash mm0-compiler/tests/release-repro.sh "$MM0_SOURCE" /tmp/mm0-release
+bash mm0-compiler/tests/release-repro.sh "$MM0_SOURCE" /tmp/mm0-release \
+  f7ec78ab059b29f18bfaba18fcb83f3222dd98d3
 ```
 
 ## Round-trip an original Hilbert typing certificate
