@@ -1,6 +1,6 @@
 # An MM0 proof compiler for PTS-rk
 
-This compiler takes an MM0 specification, its binary proof and the name of a public theorem. It supports hypothesis projection, scoped theorem calls and conversion through public and local definitions. It emits an annotated PTS-rk term and the type of the theorem in the selected interpretation. A recipient can check the pair independently with the existing normalizing-substitution checker. [Compiler design](DESIGN.md) · [Roadmap and acceptance tests](ROADMAP.md) · [Target checker and wire format](https://github.com/TurtlePU/pts-rk/pull/7)
+This compiler takes an MM0 specification, its binary proof and the name of a public theorem. Its `explicit` target emits XPR7 certificates directly for projections, parameterized proofs with shared expressions, binders, private lemmas, proof-local dummies, local definitions and saved conversions, implication chains with constant-size public statements, ground rules with any number of ordered premises and shared proofs, and ground unary proofs under either a supplied interpretation or a public check of their axiom and rule citations. The recipient reconstructs the public claim and runs the stock Explicit PTS-rk checker. The default `native` target emits an annotated term and its classifier, including the compiler's binding and definition-conversion profiles. [Definition conversion and public interpretations](explicit/conversion.md) · [Scope, sharing and freshness](explicit/scoped.md) · [Symbolic calls and linear bounds](explicit/symbolic.md) · [Ground calls and model interpretation](explicit/ground-calls.md) · [Stock-checkable chain theorem](explicit/chain-cuts.md) · [Direct compiler, commands and measured bounds](explicit/README.md) · [Compiler design](DESIGN.md) · [Native target](https://github.com/TurtlePU/pts-rk/pull/7) · [Named-theorem correctness, physical size and replay cost](explicit/release-proof.md)
 
 [Proof paper (PDF)](paper/hilbert-roundtrip.pdf) · [LaTeX–Markdown source](paper/hilbert-roundtrip.LaTeX.md) · [Literate translator](compiler.lkt)
 
@@ -20,9 +20,17 @@ The nine sources share the package `pts-rk.mmzero.compiler`. Start with [the com
 
 Rebuild all nine with `python3 mm0-compiler/paper/build-modules.py` from the repository root. The build uses Literate Kotlin, Pygments, Pandoc, LuaLaTeX and latexmk. It checks every WAT source range and both directions of every comparison link before publishing the PDFs beside their sources. The extractor spells the package `ptsrk.mmzero.compiler` in stock Kotlin.
 
-## Rebuild the Rocq proofs
+## Check the explicit target
 
-Use the [standalone Rocq project](rocq/README.md) to check the exporter, reader and round-trip theorems. The release includes the checker WAT and the two typesetting helpers shared with the normalizing-substitution checker.
+The [direct compiler guide](explicit/README.md) gives the build and export commands. The Wasm checker is included. To run both stock backends from the repository root, build the JVM checker and set its location before running the suite.
+
+```sh
+bash explicit/tools/build-kernels.sh
+export EXPLICIT_CHECKER_JAR="$PWD/explicit/_build/kernels/kernels.jar"
+bash mm0-compiler/tests/check.sh
+```
+
+The [standalone Rocq project](rocq/README.md) contains the proof sources and their dependencies. See the [milestone 6 proof and cost bounds](explicit/release-proof.md) and [release roadmap](ROADMAP.md#linear-explicit-pts-rk-release).
 
 ## Compile a named projection
 
@@ -37,6 +45,8 @@ cmp "$build/second.bin" mm0-compiler/fixtures/second.bin
 ```
 
 The default backend is Wasm. Append `jvm` to the compile command for the Literate Kotlin implementation. Both read the public specification and the proof, and emit the subject followed by its classifier. The host checks the pair with `normsubst-typechecker` and checks the original source bytes with `mm0-c` before publishing a file. Exit status 1 reports a proof, interface or format rejection. Status 2 reports a resource refusal. Both preserve an existing destination.
+
+The compiler and its bundled checker use the [shared Nat encoding](../explicit/FORMAT.md) for universe ranks and de Bruijn indices. Certificates from release 0.2 use base-255 ranks and can be converted with the [migration tool](../normsubst-typechecker/etc/migrate-base255.py).
 
 The default `projection` profile supports one strict provable sort and public theorems with 1–255 independent formula parameters and 1–255 ordered hypotheses. Each hypothesis and conclusion names a single parameter. A proof introduces the hypotheses and returns one of them. Hypotheses can repeat and appear in any order. [Public statement reader](signature.lkt) · [Proof and unification reader](mmb.lkt) · [Certificate emitter](compiler.lkt)
 

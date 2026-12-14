@@ -58,6 +58,14 @@ export function verifyTarget(path, pair, limits = verificationLimits(), mode = "
   if (result.status !== 0) throw new Error(`${stage} failed: ${result.stderr.trim()}`);
 }
 
+export function verifyExplicit(bytes, limits = verificationLimits()) {
+  const runner = fileURLToPath(new URL("../explicit/tools/run.mjs", import.meta.url));
+  const result = run(process.execPath, [`--wasm-max-mem-pages=${limits.memoryMiB * 16}`, runner, "check"],
+                     bytes, limits, "Explicit PTS-rk verification");
+  if (result.status === 2) throw new VerificationLimit("Explicit PTS-rk verifier reached a resource limit");
+  if (result.status !== 0) throw new Error(`Explicit PTS-rk rejected the certificate: ${result.stderr.trim()}`);
+}
+
 export function verifySource(spec, proof, needsSpec, limits = verificationLimits()) {
   const scratch = mkdtempSync(join(tmpdir(), "mm0-verify-"));
   try {
@@ -65,8 +73,12 @@ export function verifySource(spec, proof, needsSpec, limits = verificationLimits
     const verifier = process.env.MM0C || "mm0-c";
     writeFileSync(snapshot, proof);
     const result = run(verifier, [snapshot], spec, limits, "MM0 proof verification");
-    if (result.status !== 0)
-      throw new Error(`MM0 rejected the public specification or the proof: ${result.stderr.trim().slice(0, 4000)}`);
+    if (result.status !== 0) {
+      const diagnostic=result.stderr.trim();
+      if (/^stmt: [0-9a-f]+\r?\ncmd: [0-9a-f]+: Hyp\r?\n\r?\nhypothesis stack overflow(?:\r?\n|$)/i.test(diagnostic))
+        throw new VerificationLimit("MM0 verifier exhausted its hypothesis stack");
+      throw new Error(`MM0 rejected the public specification or the proof: ${diagnostic.slice(0,4000)}`);
+    }
     if (needsSpec) {
       // Some builds of mm0-c ignore stdin. An extra declaration after the
       // full authenticated specification must be refused.

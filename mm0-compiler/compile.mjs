@@ -3,7 +3,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { verificationLimits, VerificationLimit, verifyTarget, verifySource } from "./verification.mjs";
+import { verificationLimits, VerificationLimit, verifyTarget, verifyExplicit, verifySource } from "./verification.mjs";
 
 const limit = 1048576;
 class CompilerLimit extends Error {}
@@ -113,29 +113,82 @@ function jvm(dir, spec, name, proof, profile) {
 }
 
 async function compile(args) {
-  if (args.length < 5 || args.length > 7)
-    throw new Error("Usage: node compile.mjs BUILD SPEC.mm0 PROOF.mmb THEOREM OUTPUT [wasm|jvm] [projection|nonbinding|binding|binding-calls|binding-concrete]");
-  const [dir, specPath, proofPath, theorem, output, backend = "wasm", profile = "projection"] = args;
+  if (args.length < 5 || args.length > 9)
+    throw new Error("Usage: node compile.mjs BUILD SPEC.mm0 PROOF.mmb THEOREM OUTPUT [wasm|jvm] [PROFILE] [native|explicit] [INTERPRETATION]");
+  const [dir, specPath, proofPath, theorem, output, backend = "wasm", profile = "projection", target = "native", modelPath] = args;
   if (backend !== "wasm" && backend !== "jvm") throw new Error("Unknown compiler backend");
-  if (!["projection", "nonbinding", "binding", "binding-calls", "binding-concrete"].includes(profile)) throw new Error("Unknown compiler profile");
+  if (!["projection", "nonbinding", "binding", "binding-calls", "binding-concrete", "ground-unary", "abstract-chain", "tagged-unary", "chain-cuts", "ground-calls","symbolic","scoped","conversion"].includes(profile)) throw new Error("Unknown compiler profile");
+  if (!["native", "explicit"].includes(target)) throw new Error("Unknown target");
+  if (profile === "ground-unary" ? target !== "explicit" || !modelPath : profile!=="conversion" && modelPath !== undefined)
+    throw new Error("Invalid public interpretation argument for this profile");
+  if (["abstract-chain","tagged-unary","chain-cuts","ground-calls","symbolic","scoped","conversion"].includes(profile) && target !== "explicit") throw new Error("This profile requires the explicit target");
+  if (target === "explicit" && !["projection","nonbinding","ground-unary","abstract-chain","tagged-unary","chain-cuts","ground-calls","symbolic","scoped","conversion"].includes(profile))
+    throw new Error("Unsupported profile for the direct explicit target");
+  const declarations = ["scoped","symbolic","conversion"].includes(profile)
+    ? await import("./explicit/symbolic-public.mjs") : null;
+  const resolved = declarations?.resolvePublic(specPath);
   const destination = statSync(output, {throwIfNoEntry: false});
-  if (destination && [specPath, proofPath].some(path => {
+  if (destination && [...(resolved?.paths ?? [specPath]), proofPath, modelPath].filter(Boolean).some(path => {
     const source = statSync(path);
     return source.dev === destination.dev && source.ino === destination.ino;
-  })) throw new Error("Output must be distinct from both source inputs");
-  const spec = readSource(specPath), proof = readSource(proofPath), name = Buffer.from(theorem);
+  })) throw new Error("Output must be distinct from the source inputs and interpretation");
+  const spec = resolved?.bytes ?? readSource(specPath), proof = readSource(proofPath), name = Buffer.from(theorem);
   if (!name.length || spec.length + name.length > limit || proof.length > limit)
     throw new Error("Input outside the compiler's size bounds");
   const limits = verificationLimits();
-  const pair = await (backend === "wasm" ? wasm : jvm)(dir, spec, name, proofStream(proof), profile);
-
-  verifyTarget(join(dir, "checker-bounded.wasm"), pair, limits, profile.startsWith("binding-") ? "split-lets" : "whole");
-  verifySource(spec, proof, profile.startsWith("binding"), limits);
+  let certificate;
+  if (target === "explicit") {
+    const {readPublic} = await import("./explicit/public.mjs");
+    verifySource(spec, proof, true, limits);
+    const model = resolved ? declarations.symbolicPublic(spec,theorem,profile!=="symbolic",profile==="conversion") : await readPublic(dir, spec, name, backend);
+    if (profile==="conversion") {
+      const {compileConversion,pinConversion}=await import("./explicit/conversion.mjs");
+      const expected=modelPath && readSource(modelPath);
+      certificate=compileConversion(model,proof,expected);
+      pinConversion(model,certificate,expected);
+    } else if (modelPath) {
+      const {compileGround,groundModel} = await import("./explicit/ground.mjs");
+      const interpretation = groundModel(model,readSource(modelPath));
+      certificate = compileGround(model,proofStream(proof),interpretation);
+      interpretation.pin(certificate);
+    } else if (profile === "symbolic" || profile === "scoped") {
+      const {compileSymbolic,pinSymbolic} = await import("./explicit/symbolic.mjs");
+      certificate = compileSymbolic(model,proofStream(proof));
+      pinSymbolic(model,certificate);
+    } else if (profile === "ground-calls") {
+      const {compileGroundCalls,pinGroundCalls} = await import("./explicit/ground-calls.mjs");
+      certificate = compileGroundCalls(model,proofStream(proof));
+      pinGroundCalls(model,certificate);
+    } else if (profile === "chain-cuts") {
+      const {compileChainCuts,pinChainCuts} = await import("./explicit/chain-cuts.mjs");
+      certificate = compileChainCuts(model,proofStream(proof));
+      pinChainCuts(model,certificate);
+    } else if (profile === "tagged-unary") {
+      const {compileGround} = await import("./explicit/ground.mjs");
+      const {taggedTheory} = await import("./explicit/tagged.mjs");
+      const theory = taggedTheory(model);
+      certificate = compileGround(model,proofStream(proof),theory);
+      theory.read(certificate);
+    } else {
+      const {compileExplicit,expectedClassifier} = await import("./explicit/compiler.mjs");
+      const {layout} = await import("./explicit/xpr.mjs");
+      const expected = expectedClassifier(model, profile);
+      certificate = compileExplicit(model, proofStream(proof), profile);
+      const last = layout(certificate).at(-1);
+      if (!certificate.subarray(last.classifier,last.end).equals(expected))
+        throw new Error("Explicit certificate differs from the public classifier");
+    }
+    verifyExplicit(certificate, limits);
+  } else {
+    certificate = await (backend === "wasm" ? wasm : jvm)(dir, spec, name, proofStream(proof), profile);
+    verifyTarget(join(dir, "checker-bounded.wasm"), certificate, limits, profile.startsWith("binding-") ? "split-lets" : "whole");
+    verifySource(spec, proof, profile.startsWith("binding"), limits);
+  }
 
   const staging = mkdtempSync(join(dirname(resolve(output)), ".mm0-output-"));
   try {
     const next = join(staging, "pair.bin");
-    writeFileSync(next, pair);
+    writeFileSync(next, certificate);
     renameSync(next, output);
   } finally { rmSync(staging, {recursive: true, force: true}); }
 }
@@ -143,5 +196,6 @@ async function compile(args) {
 try { await compile(process.argv.slice(2)); }
 catch (error) {
   console.error(error.message);
-  process.exitCode = error instanceof VerificationLimit || error instanceof CompilerLimit ? 2 : 1;
+  const stackLimit = error instanceof RangeError && /call stack/i.test(error.message);
+  process.exitCode = error instanceof VerificationLimit || error instanceof CompilerLimit || stackLimit ? 2 : 1;
 }
