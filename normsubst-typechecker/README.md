@@ -85,7 +85,7 @@ For a claimed type, supply a subject followed by its proposed classifier and cal
 
 ### Replaying earlier certificates
 
-Earlier normsubst certificates used zero-terminated bijective base-255 ranks. The original consistency-paper attachment and the MM0 0.2 release use that encoding. To convert a single term or a subject/classifier pair, run the following command. The converter validates the complete input before writing. [Migration tool](etc/migrate-base255.py) · [Verifier for the published bytes](archive/base255/typechecker.wat)
+Earlier normsubst certificates used zero-terminated bijective base-255 ranks. The original consistency-paper attachment and the MM0 0.2 release use that encoding. The [historical checker](https://github.com/akuklev/pts-rk/blob/64f994f244d57f1be7ad0d3ea324430fe95e4683/normsubst-typechecker/archive/base255/typechecker.wat) remains available for replay. To convert a single term or a subject/classifier pair, run the following command. The converter validates the complete input before writing. [Migration tool](etc/migrate-base255.py) · [Verifier for the published bytes](archive/base255/typechecker.wat)
 
 ```sh
 python3 etc/migrate-base255.py < legacy.bin > current.bin

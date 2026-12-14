@@ -5,7 +5,9 @@ reference=${POINTFREE_DIR:-$here/../../pointfree-typechecker}
 out=$(mktemp -d "${TMPDIR:-/tmp}/normsubst-wasm.XXXXXX")
 printf 'Wasm comparison directory %s\n' "$out"
 wat2wasm "$here/../typechecker.wat" -o "$out/normsubst.wasm"
-wat2wasm "$reference/archive/66-scheme/typechecker.wat" -o "$out/catalogue.wasm"
+export POINTFREE_REFERENCE="$out/66-scheme"
+bash "$here/../../tools/pointfree-reference.sh" "$POINTFREE_REFERENCE"
+wat2wasm "$POINTFREE_REFERENCE/typechecker.wat" -o "$out/catalogue.wasm"
 wat2wasm "$reference/typechecker.wat" -o "$out/pointfree.wasm"
 wasm-validate "$out/normsubst.wasm"
 wasm-validate "$out/pointfree.wasm"
