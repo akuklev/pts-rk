@@ -26,3 +26,11 @@
           DirectRTelescopeArguments
           DirectRWitnessSearch)
  (theories Stdlib Equations PTSrk))
+
+(alias
+ (name audit)
+ (deps DirectRCheck.vo DirectRCommonCodes.vo DirectREval.vo
+       DirectRFiniteCertificates.vo DirectRFiniteObservations.vo
+       DirectRFiniteTables.vo DirectRFiniteUp.vo DirectRIterations.vo
+       DirectRKernel.vo DirectRLogic.vo DirectRPositive.vo
+       DirectRStructural.vo DirectRSymbolic.vo))

@@ -32,3 +32,5 @@ dune build @theories/Interpretation_of_R/relational/audit
 See the [shared infrastructure](../README.md) and
 [repository overview](../../../README.md). Physical paths now begin with
 `theories/`; the Rocq import namespace above is unchanged.
+
+The [relational](../../OrderedSemiring/README.md) and [functional](../../OrderedSemiringFunctional/README.md) ordered-semiring developments also use this library.

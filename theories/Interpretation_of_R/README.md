@@ -38,3 +38,5 @@ unchanged, except extracted common definitions now live in `CommonCodes`,
 `Iterations`, `FiniteCertificates`, and `Structural.arrow_beta`.
 Functional `Codes` includes the shared builders; it does not redefine the PTS.
 See the [live handoff STATE](../../docs/direct-r-handoff/STATE.md) for exact build evidence and remaining obligations.
+
+The [relational](../OrderedSemiring/README.md) and [functional](../OrderedSemiringFunctional/README.md) ordered-semiring developments also use this library.

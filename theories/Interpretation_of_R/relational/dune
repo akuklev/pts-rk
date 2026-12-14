@@ -21,4 +21,11 @@
 
 (alias
  (name audit)
- (deps DirectRRelationalAudit.vo DirectRUnaryAudit.vo))
+ (deps DirectRRelationalAudit.vo
+       DirectRUnaryAudit.vo
+       DirectRRelationalSyntax.vo
+       DirectRSeparation.vo
+       DirectRUnary.vo
+       DirectRUnaryAxioms.vo
+       DirectRUnaryBounded.vo
+       DirectRUnaryEvaluation.vo))
