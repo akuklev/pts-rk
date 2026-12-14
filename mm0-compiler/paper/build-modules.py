@@ -12,9 +12,20 @@ from literate_kotlin.overlays import Sources
 from literate_kotlin.paper import weave
 from literate_kotlin.render import markdown
 
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root.parent / "explicit/tools"))
+from listing_scope import paper_parts
+
 
 def build(source, work):
-    entries = parts(source.read_text(encoding="utf-8"), paper=True)
+    text = source.read_text(encoding="utf-8")
+    if source.parent == root:
+        entries = parts(text, paper=True)
+    else:
+        # The stock kernel sources in the 0.4.0 bundle cite the earlier paper filename.
+        paper_url = ("https://github.com/akuklev/pts-rk/blob/"
+                     "0155e6223a29a81ceb26e504590662ac52e21db5/explicit/Explicit-PTS-rk.pdf")
+        entries = paper_parts(text.replace("](Explicit-PTS-rk.pdf)", f"]({paper_url})"))
     sources = Sources(source.parent)
     markdown(entries, sources=sources)
     if sources.complete("wat") != source.with_suffix(".wat").read_bytes():
@@ -30,12 +41,11 @@ def build(source, work):
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parents[1]
     with TemporaryDirectory(prefix="mm0-module-pdfs-") as directory:
         work = Path(directory)
         pdfs = []
-        for source in sorted(root.glob("*.lkt")):
+        for source in sorted([*root.glob("*.lkt"), *(root.parent / "explicit").glob("*.lkt")]):
             print(f"Typesetting {source.name}", flush=True)
-            pdfs.append(build(source, work / source.stem))
-        for pdf in pdfs:
-            copyfile(pdf, root / pdf.name)
+            pdfs.append((build(source, work / source.stem), source.with_suffix(".pdf")))
+        for pdf, destination in pdfs:
+            copyfile(pdf, destination)

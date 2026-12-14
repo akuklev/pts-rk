@@ -18,7 +18,7 @@ The nine sources share the package `pts-rk.mmzero.compiler`. Start with [the com
 | Nonbinding theorem calls | [nonbinding-signature.pdf](nonbinding-signature.pdf) | [nonbinding-mmb.pdf](nonbinding-mmb.pdf) | [nonbinding.pdf](nonbinding.pdf) |
 | Binding and conversion | [binding-signature.pdf](binding-signature.pdf) | [binding-mmb.pdf](binding-mmb.pdf) | [binding.pdf](binding.pdf) |
 
-Rebuild all nine with `python3 mm0-compiler/paper/build-modules.py` from the repository root. The build uses Literate Kotlin, Pygments, Pandoc, LuaLaTeX and latexmk. It checks every WAT source range and both directions of every comparison link before publishing the PDFs beside their sources. The extractor spells the package `ptsrk.mmzero.compiler` in stock Kotlin.
+The bundled Explicit PTS-rk [checker](../explicit/checker.pdf) and [elaborator](../explicit/elaborator.pdf) have companion papers at their pinned source revisions. Rebuild all eleven PDFs with `python3 mm0-compiler/paper/build-modules.py` from the repository root. The build uses Literate Kotlin, Pygments, Pandoc, LuaLaTeX and latexmk. It checks every WAT source range and both directions of every comparison link before publishing the PDFs beside their sources. The extractor spells the package `ptsrk.mmzero.compiler` in stock Kotlin.
 
 ## Check the explicit target
 
