@@ -1,3 +1,5 @@
+(include_subdirs no)
+
 (rocq.theory
  (name PTSrk.SelfConsistency)
  (package pts-rk)

@@ -1,3 +1,5 @@
+(include_subdirs no)
+
 (rocq.theory
  (name Interpretation_of_R)
  (package pts-rk)
