@@ -1,2 +1,2 @@
-From PTSrk.PTS Require Export Congruence.
-Include PTSrk.PTS.Congruence.
+From PTSrk.PTS Require Congruence.
+Include PTSrk.PTS.Congruence.Declarations.

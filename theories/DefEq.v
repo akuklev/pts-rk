@@ -1,2 +1,2 @@
-From PTSrk.PTS Require Export DefEq.
-Include PTSrk.PTS.DefEq.
+From PTSrk.PTS Require DefEq.
+Include PTSrk.PTS.DefEq.Declarations.

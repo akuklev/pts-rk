@@ -1,2 +1,2 @@
-From PTSrk.PTS Require Export Typing.
-Include PTSrk.PTS.Typing.
+From PTSrk.PTS Require Typing.
+Include PTSrk.PTS.Typing.Declarations.

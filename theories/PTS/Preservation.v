@@ -2,6 +2,8 @@ From Equations Require Import Equations.
 Require Import Stdlib.Relations.Relations.
 From PTSrk.PTS Require Export Typing Inversions.
 
+Module Declarations.
+
 Inductive wf {L} {sig: Sort_sig L}:
   forall {n}, Ctx L n -> Type :=
 | wf_empty: wf ε
@@ -151,3 +153,6 @@ apply uniqueness_of_typing with (Γ := Γ) (t := u).
 - apply subject_reduction' with (t := t); auto.
 - apply subject_reduction' with (t := t'); auto.
 Qed.
+
+End Declarations.
+Include Declarations.

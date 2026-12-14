@@ -1,2 +1,2 @@
-From PTSrk.PTS Require Export Context.
+From PTSrk.PTS Require Context.
 Include PTSrk.PTS.Context.

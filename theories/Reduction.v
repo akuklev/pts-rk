@@ -1,2 +1,2 @@
-From PTSrk.PTS Require Export Reduction.
-Include PTSrk.PTS.Reduction.
+From PTSrk.PTS Require Reduction.
+Include PTSrk.PTS.Reduction.Declarations.

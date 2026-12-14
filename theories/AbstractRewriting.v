@@ -1,4 +1,4 @@
-From PTSrk.Lib Require Export AbstractRewriting.
+From PTSrk.Lib Require AbstractRewriting.
 Include PTSrk.Lib.AbstractRewriting.
 
 #[export] Existing Instance rtc_sym_inst.

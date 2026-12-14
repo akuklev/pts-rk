@@ -1,2 +1,2 @@
-From PTSrk.PTS Require Export Confluence.
+From PTSrk.PTS Require Confluence.
 Include PTSrk.PTS.Confluence.

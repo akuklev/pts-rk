@@ -1,2 +1,2 @@
-From PTSrk.PTS Require Export Inversions.
+From PTSrk.PTS Require Inversions.
 Include PTSrk.PTS.Inversions.
