@@ -36,7 +36,7 @@ function run(program, args, {status = 0, input, env, diagnostic} = {}) {
 }
 function compile(spec, mmb, name, out, backend, pin, options) {
   return run(process.execPath, [join(compiler, "compile.mjs"), build, spec, mmb, name, out,
-    backend, "conversion", "explicit", ...(pin ? [pin] : [])], options);
+    backend, ...(pin ? ["--interpretation", pin] : [])], options);
 }
 function check(out, backend, publicArgs = [], options = {}) {
   return run(process.execPath, [join(compiler, "check-certificate.mjs"), build, out, ...publicArgs],
@@ -83,7 +83,7 @@ function rejectionControls() {
     [altered("pending.xpr", validCut, refl[0].start+1, 24, 25), "second", /completed conversion cut/],
     [altered("sorry.xpr", validCut, refl[0].start+1, 24, 32), "second", /proof instruction 32/],
   ];
-  const claim = name => ["--public", spec, name, "conversion"];
+  const claim = name => ["--public", spec, name];
   for (const backend of backends) {
     check(original, backend, claim("first"));
     check(converted, backend, claim("second"));
@@ -186,7 +186,7 @@ function qualify(corpus, count) {
         assert.equal(sha256(cert), digest, name+" certificate");
         if (canonical) assert.ok(cert.equals(canonical), name+" differs across backends or layouts");
         else canonical = cert;
-        assert.equal(check(out, backend, ["--public", spec, name, "conversion", pin]),
+        assert.equal(check(out, backend, ["--public", spec, name, "--interpretation", pin]),
           "Verified "+entries+" explicit entries at a "+width+"-byte final classifier.");
       }
     }
@@ -196,7 +196,7 @@ function qualify(corpus, count) {
       // definition requires a different interpretation in both public commands.
       const mismatch = {status: 1, diagnostic: /Pinned definition interpretation differs/};
       for (const backend of backends) {
-        check(out, backend, ["--public", spec, name, "conversion", firstPin], mismatch);
+        check(out, backend, ["--public", spec, name, "--interpretation", firstPin], mismatch);
         compile(spec, binary("indexed"), name, out, backend, firstPin, mismatch);
         assert.ok(readFileSync(out).equals(canonical), "The mismatched pin changed the destination");
       }

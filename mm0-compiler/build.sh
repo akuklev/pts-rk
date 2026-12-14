@@ -26,7 +26,8 @@ PYTHON
   "${WAT2WASM:-wat2wasm}" "$here/$unit.wat" -o "$out/$unit.wasm"
   sources+=("$out/$unit.kt")
 done
-"${KOTLINC:-kotlinc}" -Werror "${sources[@]}" "$here/Jvm.kt" -include-runtime -d "$out/compiler.jar"
+# Keep the ZIP entries at the same DOS epoch in every build time zone.
+"${KOTLINC:-kotlinc}" -J-Duser.timezone=UTC -Werror "${sources[@]}" "$here/Jvm.kt" -include-runtime -d "$out/compiler.jar"
 stock="$here/../normsubst-typechecker/typechecker.wat"
 "${WAT2WASM:-wat2wasm}" "$stock" -o "$out/checker.wasm"
 python3 - "$stock" "$out/checker-bounded.wat" <<'PYTHON'

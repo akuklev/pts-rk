@@ -5,7 +5,7 @@ import {readBounded, releaseLimits, VerificationLimit, verificationLimits, verif
 try {
   const [build, certificate, classifier, ...extra] = process.argv.slice(2);
   if (!build || !certificate || (classifier !== "--public" && extra.length))
-    throw new Error("Usage: node check-certificate.mjs BUILD CERTIFICATE [EXPECTED_CLASSIFIER | --public SPEC.mm0 THEOREM PROFILE [INTERPRETATION]]");
+    throw new Error("Usage: node check-certificate.mjs BUILD CERTIFICATE [EXPECTED_CLASSIFIER | --public SPEC.mm0 THEOREM [--interpretation PIN | PROFILE [PIN]]]");
   const resources = releaseLimits(), read = path => readBounded(path, resources.input);
   const pair = readBounded(certificate, resources.output);
   if (pair[0] === 0x45) { // 'E' starts the explicit title line.
@@ -15,8 +15,10 @@ try {
     if (classifier === "--public") {
       const {readPublic} = await import("./explicit/public.mjs");
       const {resolvePublic,symbolicPublic} = await import("./explicit/symbolic-public.mjs");
-      const [spec,theorem,profile,modelPath] = extra;
-      if (!["projection","nonbinding","ground-unary","abstract-chain","tagged-unary","chain-cuts","ground-calls","symbolic","scoped","conversion"].includes(profile) || (profile==="conversion" ? ![3,4].includes(extra.length) : extra.length !== (profile === "ground-unary" ? 4 : 3)))
+      const [spec,theorem,selection = "conversion",modelPath] = extra;
+      const profile = selection === "--interpretation" ? "conversion" : selection;
+      if (selection === "--interpretation" && !modelPath) throw new Error("Missing public interpretation");
+      if (!["projection","nonbinding","ground-unary","abstract-chain","tagged-unary","chain-cuts","ground-calls","symbolic","scoped","conversion"].includes(profile) || (profile==="conversion" ? ![2,3,4].includes(extra.length) : extra.length !== (profile === "ground-unary" ? 4 : 3)))
         throw new Error("Expected an MM0 specification, theorem, explicit profile and its public interpretation");
       const model = ["scoped","symbolic","conversion"].includes(profile) ? symbolicPublic(resolvePublic(spec).bytes,theorem,profile!=="symbolic",profile==="conversion") : await readPublic(build,read(spec),Buffer.from(theorem));
       if(profile==="conversion") {

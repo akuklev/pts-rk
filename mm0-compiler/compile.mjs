@@ -106,9 +106,14 @@ function jvm(dir, spec, name, proof, profile) {
 }
 
 async function compile(args) {
-  if (args.length < 5 || args.length > 9)
-    throw new Error("Usage: node compile.mjs BUILD SPEC.mm0 PROOF.mmb THEOREM OUTPUT [wasm|jvm] [PROFILE] [native|explicit] [INTERPRETATION]");
-  const [dir, specPath, proofPath, theorem, output, backend = "wasm", profile = "projection", target = "native", modelPath] = args;
+  const namedPin = args.length >= 7 && args.at(-2) === "--interpretation";
+  const positional = namedPin ? args.slice(0, -2) : args;
+  if (positional.length < 5 || positional.length > (namedPin ? 6 : 9) || (namedPin && !args.at(-1)))
+    throw new Error("Usage: node compile.mjs BUILD SPEC.mm0 PROOF.mmb THEOREM OUTPUT [wasm|jvm] [--interpretation PIN | PROFILE [TARGET [PIN]]]");
+  const [dir, specPath, proofPath, theorem, output, backend = "wasm", profile = "conversion", requestedTarget, positionalPin] = positional;
+  const modelPath = namedPin ? args.at(-1) : positionalPin;
+  const nativeProfiles = ["projection", "nonbinding", "binding", "binding-calls", "binding-concrete"];
+  const target = requestedTarget ?? (nativeProfiles.includes(profile) ? "native" : "explicit");
   if (backend !== "wasm" && backend !== "jvm") throw new Error("Unknown compiler backend");
   if (!["projection", "nonbinding", "binding", "binding-calls", "binding-concrete", "ground-unary", "abstract-chain", "tagged-unary", "chain-cuts", "ground-calls","symbolic","scoped","conversion"].includes(profile)) throw new Error("Unknown compiler profile");
   if (!["native", "explicit"].includes(target)) throw new Error("Unknown target");

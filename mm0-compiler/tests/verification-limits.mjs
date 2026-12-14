@@ -48,18 +48,18 @@ assert.throws(() => verifyTarget(bounded, shared, verificationDefaults), error =
   error instanceof VerificationLimit && error.message === "PTS-rk verification exceeded the 64 MiB Wasm memory budget");
 
 const fixture = join(compiler, "fixtures", "projections");
-const tiny = [fixture + ".mm0", fixture + ".mmb", "first", absent];
-result = compile(tiny, {MM0_VERIFY_TIMEOUT_MS: "1"});
+const tiny = dest => [fixture + ".mm0", fixture + ".mmb", "first", dest, "wasm", "projection", "native"];
+result = compile(tiny(absent), {MM0_VERIFY_TIMEOUT_MS: "1"});
 assert.equal(result.status, 2, result.stderr);
 assert.match(result.stderr, /PTS-rk verification timed out after 1 ms/);
 assert.equal(existsSync(absent), false);
-result = compile([...tiny.slice(0, -1), output], {MM0_VERIFY_TIMEOUT_MS: "1"});
+result = compile(tiny(output), {MM0_VERIFY_TIMEOUT_MS: "1"});
 assert.equal(result.status, 2, result.stderr);
 assert.deepEqual(readFileSync(output), accepted);
 
 const stalled = join(work, "stalled-mm0-c");
 writeFileSync(stalled, "#!/bin/sh\nwhile :; do :; done\n", {mode: 0o700});
-result = compile(tiny, {MM0C: stalled, MM0_VERIFY_TIMEOUT_MS: "1000"});
+result = compile(tiny(absent), {MM0C: stalled, MM0_VERIFY_TIMEOUT_MS: "1000"});
 assert.equal(result.status, 2, result.stderr);
 assert.match(result.stderr, /MM0 proof verification timed out after 1000 ms/);
 assert.equal(existsSync(absent), false);

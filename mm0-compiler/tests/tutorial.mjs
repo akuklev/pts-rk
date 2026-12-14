@@ -18,7 +18,7 @@ execFileSync(process.env.MM0RS || "mm0-rs",
 for (const backend of ["wasm", "jvm"]) {
   const out = join(work, "full-" + backend + ".bin");
   execFileSync(process.execPath, [join(resolve(compiler), "compile.mjs"), resolve(build),
-    join(work, "id.mm0"), full, tutorial.theorem, out, backend, tutorial.profile]);
+    join(work, "id.mm0"), full, tutorial.theorem, out, backend, tutorial.nativeProfile, "native"]);
   assert.deepEqual(readFileSync(out), pair, "full tutorial must emit the same certificate");
 }
 console.log("The full pinned MM0 file yields the same id certificate on both backends.");

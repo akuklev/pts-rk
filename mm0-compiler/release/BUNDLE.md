@@ -1,96 +1,61 @@
-# PTS-rk MM0 compiler 0.3.0
+# MM0 to Explicit PTS-rk 0.4.0
 
-This bundle contains the JVM and Wasm compilers, their Literate Kotlin and WAT
-sources, the PTS-rk checker and one complete certificate from the upstream MM0
-tutorial. The source proof is the dependency-complete MM1 prefix through the
-public theorem `id`, with the original MM0 specification and its stripped MMB.
-The source revision and every file digest are in `manifest.json`. The tutorial
-sources are provided under the accompanying upstream CC0 notice.
+This standalone compiler translates a named public MM0 theorem and its MMB v1 proof into an XPR7 certificate. The recipient reconstructs the claim from the public specification and the chosen interpretation, then runs the stock Explicit PTS-rk checker. The bundle includes both stock backends, the emitter and recipient sources, and the original native exporter.
 
-## Check the certificate
+## Check the example
 
-From the extracted bundle directory, run the following with Node.js.
+From the extracted directory, run the following with Node.js 20 or later.
 
 ```sh
-node mm0-compiler/release/verify.mjs .
+node mm0-compiler/check-certificate.mjs build tutorial/id.xpr \
+  --public tutorial/id.mm0 id --interpretation tutorial/id.pin
 ```
 
-The verifier transcribes the public `id` statement and its theory from the
-pinned specification, reconstructs the expected classifier and checks the
-308-byte subject at that 182-byte classifier. The combined 490-byte file is
-`tutorial/certificate.bin`. It uses the original five-constructor annotated
-encoding. The target check requires only Node.js. To also verify the supplied
-MM0 proof, provide the original `mm0-c` with specification parsing enabled.
+The example proves the MM0 tutorial’s `id`, that every proposition implies itself under the tutorial axioms. The 793-byte certificate has 129 entries and a five-byte final classifier. Its public specification and 35-byte definition interpretation are all the recipient needs besides the certificate and checker. The tutorial uses no opaque public definitions. Setting `MM0_EXPLICIT_BACKEND=jvm` selects the bundled JVM kernel with a compatible Java runtime.
+
+To check the manifest, the explicit example and its native counterpart together, run `node mm0-compiler/release/verify.mjs .`. The manifest identifies the source revision, build tools and SHA-256 of every payload file.
+
+## Compile from MM0
+
+Compilation authenticates the complete public specification and proof using a specification-aware `mm0-c`. Supply the pinned verifier through `MM0C` or build the included C source offline. The C source and tutorial are distributed under their accompanying upstream CC0 notices.
 
 ```sh
-MM0C=/path/to/mm0-c node mm0-compiler/release/verify.mjs . --source
+cc -std=gnu11 -O2 vendor/mm0-c/main.c -o build/mm0-c
+export MM0C="$PWD/build/mm0-c"
+node mm0-compiler/release/verify.mjs . --source
+node mm0-compiler/compile.mjs build tutorial/id.mm0 tutorial/id.mmb id /tmp/id.xpr
+cmp /tmp/id.xpr tutorial/id.xpr
 ```
 
-## What the type says
+General XPR7 is the default. The shared emitter replays the source prefix through the named theorem, including private declarations. The producer checks its output using the stock Wasm kernel by default. Append `jvm` after the output path to select the other kernel. Both produce the same bytes. The general target accepts stripped and indexed MMB v1.
 
-The classified term proves `Π(A : W). Pr (imp A A)` after abstracting over
-these theory parameters in order.
-
-| Parameter | Meaning |
-| --- | --- |
-| `W` | Carrier for formulas, of type `𝒰₀` |
-| `Pr` | Family of rank-zero proof types indexed by formulas |
-| `imp`, `not` | Implication and negation operations on `W` |
-| `ax_1`, `ax_2`, `ax_3` | The three tutorial axiom schemes, in declaration order |
-| `ax_mp` | Modus ponens, taking proofs of `imp a b` and `a` to a proof of `b` |
-| `inhabited` | An element of `W`, furnished by the `binding-calls` interpretation |
-
-The translated theorem is closed as an annotated PTS-rk term because these
-parameters are explicit binders. Any specialization must supply the
-corresponding PTS-rk arguments. The bundled verifier fixes this translation
-for this tutorial statement.
-
-## Compile again
-
-The compiler accepts stripped and indexed MMB v1 in the supported profiles
-`projection`, `nonbinding`, `binding`, `binding-calls` and
-`binding-concrete`. The first three cover hypothesis
-selection, nonbinding theorem composition and conversion under a binder.
-`binding-calls` also handles scoped theorem instantiation, public transparent
-definitions and proof-level dummies. It binds reachable earlier proofs once
-and requires explicit public definition equations. `binding-concrete` also
-accepts omitted equations and takes their interpretations from the verified
-MMB. The binding callers admit up to 128 sorts, 4,096 term declarations,
-4,096 judgments, 55 bound names and expression depth 64. The binary,
-specification plus theorem name, intermediate reader output and target pair
-are each limited to 1 MiB.
+For a specification with opaque public definitions, append `--interpretation PIN` to both commands. The pin fixes the meaning of the hidden definitions and their transitive dependencies. To prepare it from a trusted source proof, run the following command and distribute the chosen pin with the public specification.
 
 ```sh
-MM0C=/path/to/mm0-c node mm0-compiler/compile.mjs build tutorial/id.mm0 \
-  tutorial/id.mmb id /tmp/id.bin wasm binding-calls
+node mm0-compiler/explicit/definition-interpretation.mjs PUBLIC.mm0 PROOF.mmb THEOREM > public.pin
+```
+
+## Native output
+
+The native exporter remains available through its profiles. The following commands reproduce and check its 490-byte annotated proof of the same tutorial theorem.
+
+```sh
+node mm0-compiler/compile.mjs build tutorial/id.mm0 tutorial/id.mmb id /tmp/id.bin \
+  wasm binding-calls native
 cmp /tmp/id.bin tutorial/certificate.bin
 node mm0-compiler/check-certificate.mjs build /tmp/id.bin tutorial/classifier.bin
 ```
 
-Select `jvm` instead of `wasm` to use the Kotlin compiler. Both routes require
-`mm0-c`. The JVM route also needs Java. Verification runs in separate
-processes and allows 4,000 ms per invocation and 64 MiB of Wasm linear memory
-for the target checker by default. It can check annotated lemma lets as
-separate original PTS-rk judgments to avoid expanding reused proofs. Set `MM0_VERIFY_TIMEOUT_MS` and
-`PTSRK_CHECK_MEMORY_MIB` to positive integers to adjust those limits.
-The CLI returns 2 for a resource refusal, 1 for other failures
-and 0 after writing the verified output. All failures preserve an existing
-destination. `build/checker.wasm` is the stock checker. The derived
-`build/checker-bounded.wat` imports the bounded memory and reports allocation
-refusal to the host. Its typing operations are identical to the stock checker.
+The 308-byte subject proves `Π(A : W). Pr (imp A A)` after abstraction over the formula carrier, proof family, implication, negation, four axiom realizers and an inhabitant of the carrier. Its independent classifier takes 182 bytes. The other native profiles are `projection`, `nonbinding`, `binding` and `binding-concrete`.
 
-## Rebuild the archive
+## Limits and rebuilding
 
-The source build uses Python with Pygments, Literate Kotlin, Kotlin/JVM, WABT,
-Node.js and the two MM0 tools. Build `mm0-rs` and `mm0-c` from the revision
-recorded in `manifest.json`, with the C verifier's specification parser enabled.
-Point `LITERATE_KOTLIN_DIR`, `KOTLINC`, `WAT2WASM`, `JAVA_HOME`, `MM0RS` and
-`MM0C` at the matching tools when they are outside the defaults or `PATH`.
-The manifest records the exact versions used for this archive.
+The general compiler defaults to 64 MiB apiece for input and output, a 4,000 ms verification deadline and a 64 MiB Wasm memory or JVM heap budget. Configure these with `MM0_MAX_INPUT_BYTES`, `MM0_MAX_OUTPUT_BYTES`, `MM0_VERIFY_TIMEOUT_MS` and `PTSRK_CHECK_MEMORY_MIB`. The native profiles retain their 1 MiB certificate limit. The command returns 0 on success, 1 on rejection and 2 on resource refusal. It installs the output only after verification succeeds.
+
+The source build uses the MM0 checkout at `0d414c0bfdaaeb7fea571895127abc1fa5a3d956`, its `mm0-rs`, the specification-aware C verifier, Node.js, Python with Pygments, Literate Kotlin, Kotlin/JVM, WABT and a JDK supporting `jar --date`. Set `MM0RS`, `MM0C`, `LITERATE_KOTLIN_DIR`, `KOTLINC`, `WAT2WASM` and `JAVA_HOME` to select tools outside the defaults or PATH. From a source checkout or an extracted bundle, use a fresh output directory.
 
 ```sh
-node mm0-compiler/release/build.mjs /path/to/pinned-mm0-checkout /tmp/ptsrk-rebuild
+node mm0-compiler/release/build.mjs "$MM0_SOURCE" /tmp/mm0-release
 ```
 
-The build checks both backends against the same source, classifier and
-certificate, then archives the files in sorted order with fixed metadata.
+The builder assembles both stock Wasm modules and compares them with their checked-in binaries, fixes the kernel manifest timestamp and packages both JARs in a stable member order. It checks both exports before writing the sorted archive.

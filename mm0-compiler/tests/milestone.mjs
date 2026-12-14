@@ -90,7 +90,7 @@ async function request(files, name, accepted, priorOutput = null) {
   for (const backend of ["jvm", "wasm"]) {
     const out = join(work, `case-${++attempt}-${backend}.bin`);
     if (priorOutput !== null) writeFileSync(out, priorOutput);
-    const proc = run(process.execPath, [cli, build, files.spec, files.mmb, name, out, backend]);
+    const proc = run(process.execPath, [cli, build, files.spec, files.mmb, name, out, backend, "projection", "native"]);
     if (accepted) {
       status(proc, 0, name + "/" + backend);
       const actual = readFileSync(out);
@@ -129,7 +129,7 @@ symlinkSync(work, alias, "dir");
 const sourceBytes = readFileSync(original.spec);
 for (const backend of ["jvm", "wasm"]) {
   const proc = run(process.execPath, [cli, build, original.spec, original.mmb,
-    "middle", join(alias, "original.mm0"), backend]);
+    "middle", join(alias, "original.mm0"), backend, "projection", "native"]);
   assert.notEqual(proc.status, 0, "accepted the source itself as the output");
   assert.deepEqual(readFileSync(original.spec), sourceBytes);
   attempt++;

@@ -24,12 +24,23 @@ export function compileTutorial(build, compiler, upstream, work) {
   const cli = join(compiler, "compile.mjs");
   const wasm = join(work, "certificate.bin"), jvm = join(work, "jvm.bin");
   for (const [backend, dest] of [["wasm", wasm], ["jvm", jvm]]) {
-    execFileSync(process.execPath, [cli, build, mm0, mmb, tutorial.theorem, dest, backend, tutorial.profile]);
+    execFileSync(process.execPath, [cli, build, mm0, mmb, tutorial.theorem, dest, backend, tutorial.nativeProfile, "native"]);
   }
   const pair = readFileSync(wasm);
   assert.deepEqual(pair, readFileSync(jvm), "JVM and Wasm certificates differ");
   assert.deepEqual(pair.subarray(-classifier.length), classifier);
   assert.equal(sha256(pair), tutorial.certificate, "Tutorial certificate bytes changed");
+  unlinkSync(jvm);
+
+  const pin = join(work, "id.pin"), xpr = join(work, "id.xpr");
+  const interpretation = execFileSync(process.execPath, [join(compiler, "explicit/definition-interpretation.mjs"),
+    mm0, mmb, tutorial.theorem]);
+  assert.equal(sha256(interpretation), tutorial.interpretation);
+  writeFileSync(pin, interpretation);
+  execFileSync(process.execPath, [cli, build, mm0, mmb, tutorial.theorem, xpr]);
+  execFileSync(process.execPath, [cli, build, mm0, mmb, tutorial.theorem, jvm, "jvm", "conversion", "explicit", pin]);
+  assert.deepEqual(readFileSync(xpr), readFileSync(jvm), "Default and pinned JVM XPR7 outputs differ");
+  assert.equal(sha256(readFileSync(xpr)), tutorial.xpr);
   unlinkSync(jvm);
 
   const subject = pair.subarray(0, -classifier.length);

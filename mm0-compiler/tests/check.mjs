@@ -45,7 +45,7 @@ for (const [i, name] of ["first", "second"].entries()) {
   for (const backend of ["wasm", "jvm"]) {
     const target = join(out, name + "-" + backend + ".bin");
     execFileSync(process.execPath, [join(fixtures, "..", "compile.mjs"), out,
-      join(fixtures, "projections.mm0"), join(fixtures, "projections.mmb"), name, target, backend]);
+      join(fixtures, "projections.mm0"), join(fixtures, "projections.mmb"), name, target, backend, "projection", "native"]);
     assert.deepEqual(readFileSync(target), expected);
   }
   terms.push(term); types.push(type);

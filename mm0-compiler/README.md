@@ -1,6 +1,6 @@
 # An MM0 proof compiler for PTS-rk
 
-This compiler takes an MM0 specification, its binary proof and the name of a public theorem. Its `explicit` target emits XPR7 certificates directly for projections, parameterized proofs with shared expressions, binders, private lemmas, proof-local dummies, local definitions and saved conversions, implication chains with constant-size public statements, ground rules with any number of ordered premises and shared proofs, and ground unary proofs under either a supplied interpretation or a public check of their axiom and rule citations. The recipient reconstructs the public claim and runs the stock Explicit PTS-rk checker. The default `native` target emits an annotated term and its classifier, including the compiler's binding and definition-conversion profiles. [Definition conversion and public interpretations](explicit/conversion.md) · [Scope, sharing and freshness](explicit/scoped.md) · [Symbolic calls and linear bounds](explicit/symbolic.md) · [Ground calls and model interpretation](explicit/ground-calls.md) · [Stock-checkable chain theorem](explicit/chain-cuts.md) · [Direct compiler, commands and measured bounds](explicit/README.md) · [Compiler design](DESIGN.md) · [Native target](https://github.com/TurtlePU/pts-rk/pull/7) · [Named-theorem correctness, physical size and replay cost](explicit/release-proof.md) [Byte-level correctness, verifier backends and budgets](explicit/runtime-refinement.md)
+The compiler authenticates an MM0 proof, selects a named public theorem and emits an Explicit PTS-rk XPR7 certificate. The independent recipient reconstructs the claim from the public specification and the chosen interpretation, then checks the certificate on Wasm or the JVM. The native profiles emit an annotated term and its classifier. [Download the standalone 0.4.0 bundle](release/ptsrk-mm0-compiler-0.4.0.tar.gz) · [Check the included proof](release/BUNDLE.md) · [Definition conversion and public interpretations](explicit/conversion.md) · [Scope, sharing and freshness](explicit/scoped.md) · [Symbolic calls and linear bounds](explicit/symbolic.md) · [Ground calls and model interpretation](explicit/ground-calls.md) · [Stock-checkable chain theorem](explicit/chain-cuts.md) · [Direct compiler, commands and measured bounds](explicit/README.md) · [Compiler design](DESIGN.md) · [Native target](https://github.com/TurtlePU/pts-rk/pull/7) · [Named-theorem correctness, physical size and replay cost](explicit/release-proof.md) [Byte-level correctness, verifier backends and budgets](explicit/runtime-refinement.md)
 
 [Proof paper (PDF)](paper/hilbert-roundtrip.pdf) · [LaTeX–Markdown source](paper/hilbert-roundtrip.LaTeX.md) · [Literate translator](compiler.lkt)
 
@@ -32,7 +32,7 @@ bash mm0-compiler/tests/check.sh
 
 The [standalone Rocq project](rocq/README.md) contains the proof sources and their dependencies. See the [milestone 6 proof and cost bounds](explicit/release-proof.md) and [release roadmap](ROADMAP.md#linear-explicit-pts-rk-release).
 
-## Compile a named projection
+## Compile a native projection
 
 From the repository root, these commands compile the public theorem `second` and compare the output with its distributed certificate.
 
@@ -40,15 +40,15 @@ From the repository root, these commands compile the public theorem `second` and
 build=$(mktemp -d)
 bash mm0-compiler/build.sh "$build"
 node mm0-compiler/compile.mjs "$build" mm0-compiler/fixtures/projections.mm0 \
-  mm0-compiler/fixtures/projections.mmb second "$build/second.bin"
+  mm0-compiler/fixtures/projections.mmb second "$build/second.bin" wasm projection native
 cmp "$build/second.bin" mm0-compiler/fixtures/second.bin
 ```
 
-The default backend is Wasm. Append `jvm` to the compile command for the Literate Kotlin implementation. Both read the public specification and the proof, and emit the subject followed by its classifier. The host checks the pair with `normsubst-typechecker` and checks the original source bytes with `mm0-c` before publishing a file. Exit status 1 reports a proof, interface or format rejection. Status 2 reports a resource refusal. Both preserve an existing destination.
+Replace `wasm` with `jvm` to run the native compiler on the JVM. Both read the public specification and the proof, and emit the subject followed by its classifier. The host checks the pair with `normsubst-typechecker` and checks the original source bytes with `mm0-c` before publishing a file. Exit status 1 reports a proof, interface or format rejection. Status 2 reports a resource refusal. Both preserve an existing destination.
 
 The compiler and its bundled checker use the [shared Nat encoding](../explicit/FORMAT.md) for universe ranks and de Bruijn indices. Certificates from release 0.2 use base-255 ranks and can be converted with the [migration tool](../normsubst-typechecker/etc/migrate-base255.py).
 
-The default `projection` profile supports one strict provable sort and public theorems with 1–255 independent formula parameters and 1–255 ordered hypotheses. Each hypothesis and conclusion names a single parameter. A proof introduces the hypotheses and returns one of them. Hypotheses can repeat and appear in any order. [Public statement reader](signature.lkt) · [Proof and unification reader](mmb.lkt) · [Certificate emitter](compiler.lkt)
+The native `projection` profile supports one strict provable sort and public theorems with 1–255 independent formula parameters and 1–255 ordered hypotheses. Each hypothesis and conclusion names a single parameter. A proof introduces the hypotheses and returns one of them. Hypotheses can repeat and appear in any order. [Public statement reader](signature.lkt) · [Proof and unification reader](mmb.lkt) · [Certificate emitter](compiler.lkt)
 
 For example, both distributed theorems take parameters `P Q` and hypotheses `p : P`, `q : Q`. Interpreting formula parameters as rank-zero types gives these closed certificates.
 
@@ -138,20 +138,22 @@ The driver prints its output directory and writes `qualification.json` after all
 
 To compare checking costs, run `python3 mm0-compiler/bench/checking_cost.py /tmp/mm0-costs --mm0 "$MM0_SOURCE"` from the repository root with the same toolchain. The comparison records direct MM0 authentication, compilation, independent public reconstruction and both stock kernels on the same proofs. It includes repeated short calls and wide definition bodies. [Measurements, accounting and reproduction](explicit/checking-cost.md)
 
-## Verify and rebuild the 0.3.0 bundle
+## Use and reproduce the standalone release
 
-The bundle includes both compilers and their sources, the pinned tutorial proof, a manifest and an independent checker for the public theorem `id`. Its certificate proves `Π(A : W). Pr (imp A A)` under the nine listed theory parameters. The verifier reconstructs the classifier from the pinned public statement and checks the annotated subject at that type. [Bundle guide and theory parameters](release/BUNDLE.md)
+Release 0.4.0 contains the general producer, independent public recipient, both stock kernels, the native exporters and the pinned MM0 verifier’s portable C source. The tutorial’s `id` compiles to 793 bytes of XPR7. From the extracted bundle, check the certificate with Node.js alone.
 
 ```sh
-node mm0-compiler/release/build.mjs "$MM0_SOURCE" _build/mm0-compiler-release
-release=$(mktemp -d)
-tar -xzf _build/mm0-compiler-release/ptsrk-mm0-compiler-0.3.0.tar.gz -C "$release"
-bundle="$release/ptsrk-mm0-compiler-0.3.0"
-node "$bundle/mm0-compiler/release/verify.mjs" "$bundle"
-node "$bundle/mm0-compiler/release/build.mjs" "$MM0_SOURCE" "$release/rebuilt"
+node mm0-compiler/check-certificate.mjs build tutorial/id.xpr \
+  --public tutorial/id.mm0 id --interpretation tutorial/id.pin
 ```
 
-Set `MM0_SOURCE` to the pinned upstream checkout and configure the build tools below. Add `--source` to the verification command to recheck the MM0 proof with `mm0-c`. Release 0.2.0 was reproduced byte for byte from two fresh build directories and from its extracted source. The tested toolchain used Kotlin/JVM 2.4.0, JDK 25.0.4, WABT 1.0.39, Node.js 20.3.0, Python 3.13.0 with Pygments 2.21.0 and mm0-rs 0.1.0. [Recorded extractor revision](https://github.com/akuklev/Literate_Kotlin/tree/1ab64148532da64ead6a1073c0f5444ddd1ddc08)
+With a specification-aware `mm0-c` on PATH, `node mm0-compiler/compile.mjs build PUBLIC.mm0 PROOF.mmb THEOREM OUTPUT.xpr` produces the general certificate. Supply `--interpretation PIN` whenever the public specification omits a required definition body. The guide also shows how to build the included C verifier offline, select the JVM and reproduce the native example. [Bundle guide](release/BUNDLE.md)
+
+From a Git checkout with the pinned build tools, the release test builds two clean copies in different time zones, verifies the extracted archive and rebuilds it from its own sources.
+
+```sh
+bash mm0-compiler/tests/release-repro.sh "$MM0_SOURCE" /tmp/mm0-release
+```
 
 ## Round-trip an original Hilbert typing certificate
 

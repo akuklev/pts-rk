@@ -25,9 +25,11 @@ for unit in checker elaborator; do
         "$build/$unit.kt" > "$stage/$unit.kt"
     python3 tools/project-jvm.py "$stage/$unit.lkt" "$stage/$unit.kt"
     mv "$stage/$unit.kt" "$build/$unit.kt"
-    wat2wasm "$unit.wat" -o "$build/$unit.wasm"
+    "${WAT2WASM:-wat2wasm}" "$unit.wat" -o "$build/$unit.wasm"
 done
-"${KOTLINC:-kotlinc}" -Werror "$build/checker.kt" "$build/elaborator.kt" \
+# Keep the ZIP entries at the same DOS epoch in every build time zone.
+"${KOTLINC:-kotlinc}" -J-Duser.timezone=UTC -Werror "$build/checker.kt" "$build/elaborator.kt" \
     tools/Main.kt tools/Nat.kt -include-runtime -d "$stage/kernels.jar"
-jar --update --file "$stage/kernels.jar" --main-class ptsrk.explicit.MainKt
+# Kotlin fixes class timestamps. Pin the manifest rewritten to set Main-Class too.
+"${JAVA_HOME:+$JAVA_HOME/bin/}jar" --update --date=1980-01-02T00:00:00Z --file "$stage/kernels.jar" --main-class ptsrk.explicit.MainKt
 mv "$stage/kernels.jar" "$build/kernels.jar"

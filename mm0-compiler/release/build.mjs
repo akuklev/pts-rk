@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import {execFileSync, spawnSync} from "node:child_process";
-import {copyFileSync, linkSync, mkdirSync, mkdtempSync, rmSync, writeFileSync} from "node:fs";
+import {copyFileSync, linkSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {homedir} from "node:os";
 import {dirname, join, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {compileTutorial} from "./compile-tutorial.mjs";
-import {bundleName, declaration, inventory, runtime, sources} from "./manifest.mjs";
+import {bundleName, declaration, inventory, kernelSources, mm0Sources, runtime, sources} from "./manifest.mjs";
 import {tutorial} from "./tutorial.mjs";
 
 const [source, output, ...rest] = process.argv.slice(2);
@@ -48,7 +48,8 @@ const build = join(stage, "build");
 function copy(from, path) {
   const dest = join(bundle, path);
   mkdirSync(dirname(dest), {recursive: true});
-  copyFileSync(from, dest);
+  if (path.endsWith(".jar")) run("python3", [join(compiler, "release/canonical-jar.py"), from, dest]);
+  else copyFileSync(from, dest);
 }
 
 try {
@@ -57,12 +58,31 @@ try {
   copy(join(compiler, "../normsubst-typechecker/typechecker.wat"), "normsubst-typechecker/typechecker.wat");
   for (const path of sources) copy(join(compiler, path), "mm0-compiler/" + path);
   for (const path of runtime) copy(join(build, path), "build/" + path);
+  for (const path of kernelSources)
+    copy(join(compiler, "../explicit", path), "explicit/" + path);
+  const kernels = join(stage, "kernels");
+  run("bash", [join(compiler, "../explicit/tools/build-kernels.sh"), kernels]);
+  for (const unit of ["checker", "elaborator"]) {
+    const name = unit + ".wasm";
+    assert.deepEqual(readFileSync(join(kernels, name)), readFileSync(join(compiler, "../explicit/bin", name)),
+      "Rebuilt stock Wasm differs: " + unit);
+    copy(join(kernels, name), "explicit/bin/" + name);
+  }
+  copy(join(kernels, "kernels.jar"), "explicit/bin/kernels.jar");
+  // Select this build for the JVM checks, including when rebuilding an extracted bundle.
+  process.env.EXPLICIT_CHECKER_JAR = join(bundle, "explicit/bin/kernels.jar");
+  const vendor = join(bundle, "vendor/mm0-c");
+  mkdirSync(vendor, {recursive: true});
+  for (const name of [...mm0Sources, "LICENSE.txt"]) {
+    const path = name === "LICENSE.txt" ? name : "mm0-c/" + name;
+    writeFileSync(join(vendor, name), execFileSync("git", ["-C", upstream, "show", tutorial.revision + ":" + path]));
+  }
   const example = join(bundle, "tutorial");
   mkdirSync(example);
-  compileTutorial(build, compiler, upstream, example);
+  compileTutorial(join(bundle, "build"), join(bundle, "mm0-compiler"), upstream, example);
   writeFileSync(join(bundle, "manifest.json"),
     JSON.stringify({...declaration, buildTools, files: inventory(bundle)}, null, 2) + "\n");
-  run(process.execPath, [join(compiler, "release/verify.mjs"), bundle, "--source"]);
+  run(process.execPath, [join(bundle, "mm0-compiler/release/verify.mjs"), bundle, "--source"]);
   const name = bundleName + ".tar.gz";
   const archive = join(stage, name);
   run("python3", [join(compiler, "release/archive.py"), bundle, archive]);

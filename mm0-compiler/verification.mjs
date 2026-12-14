@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { constants as bufferLimits } from "node:buffer";
-import { closeSync, fstatSync, mkdtempSync, openSync, readFileSync, readSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, fstatSync, mkdtempSync, openSync, readFileSync, readSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -94,7 +94,9 @@ export function verifyTarget(path, pair, limits = verificationLimits(), mode = "
 export function verifyExplicit(bytes, limits = verificationLimits(), backend = process.env.MM0_EXPLICIT_BACKEND ?? "wasm") {
   if (backend !== "wasm" && backend !== "jvm") throw new Error("Unknown explicit checker backend");
   const runner = fileURLToPath(new URL("../explicit/tools/run.mjs", import.meta.url));
-  const jar = process.env.EXPLICIT_CHECKER_JAR ?? fileURLToPath(new URL("../explicit/_build/kernels/kernels.jar", import.meta.url));
+  const bundledJar = fileURLToPath(new URL("../explicit/bin/kernels.jar", import.meta.url));
+  const jar = process.env.EXPLICIT_CHECKER_JAR ?? (existsSync(bundledJar) ? bundledJar :
+    fileURLToPath(new URL("../explicit/_build/kernels/kernels.jar", import.meta.url)));
   const java = process.env.JAVA_HOME ? join(process.env.JAVA_HOME, "bin/java") : "java";
   const result = backend === "wasm"
     ? run(process.execPath, [`--wasm-max-mem-pages=${limits.memoryMiB * 16}`, runner, "check"], bytes, limits, "Explicit Wasm verification")
