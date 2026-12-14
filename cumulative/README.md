@@ -6,16 +6,17 @@
 
 PTScrk changes one relation in PTSrk. It is **strongly normalizing and consistent**, yet **strictly stronger even for inhabitation of closed types already well-formed in PTSrk**. Rocq checks all three statements on the original annotated de Bruijn syntax. The same β-reducer works for both calculi. The old single-result type inference algorithm needs a different interface. [Proofs](../theories/Cumulative/) · [Algorithms and complexity](ALGORITHMS.md) · [Executable checker](checker.py)
 
-[Read the paper](PTS-crk.pdf) · [Markdown–TeX source](PTS-crk.tex). Section 5 gives the exact class of unary Church functions at equal ranks.
+[Read the paper](PTS-crk.pdf) · [Markdown–TeX source](PTS-crk.tex). Theorem 3 in §5.2 classifies Church functions of every finite arity whenever no input rank exceeds the output rank.
 
 ## What can a Church numeral compute?
 
-For ℕⱼ = Π(X : Uⱼ). (X → X) → X → X, Rocq checks the following results for all three systems. Representation means that one closed annotated term, applied to each ordinary Church numeral, is β-convertible to the corresponding output numeral.
+For ℕⱼ = Π(X : Uⱼ). (X → X) → X → X, Rocq checks the following results for all three systems. Representation means that one closed annotated term, applied to any tuple of ordinary Church numerals, is β-convertible to the corresponding output numeral.
 
 | Numerical question | Answer |
 |---|---|
+| Which functions preserve rank in k arguments? | Choose a polynomial with natural coefficients independently for each of the 2ᵏ choices of which inputs are zero. For example, return y if x = 0 and xy otherwise. [Classification and example](../theories/Cumulative/ArityAudit.v) · [Construction](../theories/Cumulative/Many.v) |
 | Which functions have type ℕⱼ → ℕⱼ? | Precisely the functions agreeing with a polynomial with natural coefficients at every positive input. The value at zero is arbitrary. [Original construction](../theories/Cumulative/ExactRank.v) · [All-sort upper bound](../theories/Cumulative/FullAudit.v) |
-| What if the output rank is higher? | Only constant functions, including at zero. [Rank bounds](../theories/Cumulative/FullAudit.v) |
+| What if the input ranks differ but none exceeds the output rank? | Discard all lower-rank arguments, then use the same classification. If every input has lower rank, only constants remain. [Independence and rank gain](../theories/Cumulative/ArityAudit.v) |
 | What do parity and halving cost? | Each requires exactly one rank of descent. [Two explicit programs](../theories/Cumulative/TwoSlots.v) |
 | Can binary length gain one rank? | It requires a strict drop. Its least sufficient drop is open here. [Literal statements](../theories/Cumulative/Audit.v) |
 
@@ -77,7 +78,7 @@ The repaired substitution induction records that a type **has a β-convertible r
 
 ## Reproduce
 
-Run the following from the repository root in the pinned Rocq environment. The first command is independent of Rocq and uses Python 3.10 or later. The second builds the pristine upstream kernel and the 26 cumulative modules in fresh directories, recursively checks both and compares their full assumption inventories. It prints the directory containing the logs. [Toolchain](../docs/DirectR-CI.md) · [Verification record](VERIFICATION.md)
+Run the following from the repository root in the pinned Rocq environment. The first command is independent of Rocq and uses Python 3.10 or later. The second builds the pristine upstream kernel and the 30 cumulative modules in fresh directories, recursively checks both and compares their full assumption inventories. It prints the directory containing the logs. [Toolchain](../docs/DirectR-CI.md) · [Verification record](VERIFICATION.md)
 
 ```sh
 python3 -B cumulative/test_checker.py

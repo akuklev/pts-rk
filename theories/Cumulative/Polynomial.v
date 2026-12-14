@@ -1,7 +1,7 @@
 From Stdlib Require Import PeanoNat Lia.
 From Equations Require Import Equations.
 From PTSrk.PTS Require Import SN.
-From PTSrk.Cumulative Require Export Effects.
+From PTSrk.Cumulative Require Export Effects Arity.
 From PTSrk.Cumulative Require Import Normalization Heads Canonicity.
 
 Module BySort (Law : SortLaw).
@@ -11,28 +11,34 @@ Import Effect Effect.Count Effect.Count.Obs Effect.Count.Obs.View.Spec.
 Local Existing Instance cumulative.
 Local Existing Instance cumulative_total.
 
-Inductive role := local | successor | argument.
+Inductive role (ar : nat) := local | successor | argument (v : Fin ar).
+Arguments local {_}.
+Arguments successor {_}.
+Arguments argument {_} _.
 
-Definition origin {n} (x : Fin n) (r : role) : plan n :=
+Definition origin {ar n} (x : Fin n) (r : role ar) : plan ar n :=
   match r with
   | local => value (project x)
-  | successor => mapping (offset_of (Some fzero) (constant 1))
-  | argument => input
+  | successor => mapping (offset_of (Some fzero) (number 1))
+  | argument v => input v
   end.
 
 Section LogicalRelation.
-Variables i j : nat.
-Hypothesis le : i <= j.
+Context {ar : nat}.
+Variable i : Fin ar -> nat.
+Variable j : nat.
+Variable mask : Fin ar -> bool.
+Hypothesis le : forall v, i v <= j.
 
-Record sample {n} (G : Ctx nat n) (labels : Fin n -> role) m
+Record sample {n} (G : Ctx nat n) (labels : Fin n -> role ar) m
               (d : Fin n -> nat) (r : Fin n -> obj) : Prop := {
-  admissible : 0 < m \/ i < j;
+  admissible : pattern mask (visible i j m);
   typed : fits G (probe j) r;
   meaning : forall x,
     match labels x with
     | local => tracks j (replace r (G !! x)) (r x) (d x)
     | successor => replace r (G !! x) =ᵝ endo X /\ r x =ᵝ next
-    | argument => replace r (G !! x) =ᵝ numeral_type i /\ r x =ᵝ literal i m
+    | argument v => replace r (G !! x) =ᵝ numeral_type (i v) /\ r x =ᵝ literal (i v) (m v)
     end
 }.
 
@@ -73,16 +79,16 @@ Proof.
 Qed.
 
 Definition neutral_case n (t : Term nat n) :=
-  forall G T (labels : Fin n -> role), @wf nat cumulative _ G ->
+  forall G T (labels : Fin n -> role ar), @wf nat cumulative _ G ->
     extended G t T -> exists p,
     forall m d r, sample G labels m d r ->
       explains i j m d (replace r t) (replace r T) p.
 
 Definition general_case n (t : Term nat n) :=
-  forall G T (labels : Fin n -> role), @wf nat cumulative _ G ->
+  forall G T (labels : Fin n -> role ar), @wf nat cumulative _ G ->
     extended G t T -> exists p,
     forall m d r, sample G labels m d r ->
-      predicts j (clock i j m) d (replace r t) (replace r T) p.
+      predicts j (visible i j m) d (replace r t) (replace r T) p.
 
 (** A single induction handles the neutral spine and its arguments.
     Weak-head expansion uses subject reduction and stability of the
@@ -106,7 +112,7 @@ Proof.
     destruct (app_inversion cumulative _ _ _ ht) as [A [B [tf [tu e]]]].
     destruct (ihf G (Π A B) labels w tf) as [p hp].
     destruct (ihu G A labels w tu) as [a ha].
-    exists (advance p a). intros m d r s.
+    exists (advance mask p a). intros m d r s.
     pose proof (replace_equiv r _ _ e) as q. rewrite replace_subst in q.
     eapply explains_apply; [exact le | exact (admissible _ _ _ _ _ s)
       | exact (instance_type G _ _ tu _ _ r (typed _ _ _ _ _ s))
@@ -132,78 +138,97 @@ Proof.
 Qed.
 End LogicalRelation.
 
-Definition roles : Fin 4 -> role :=
-  fin_match argument (fin_match local (fin_match successor (fun _ => local))).
-Definition subst_input i m : Fin 4 -> obj := fin_match (literal i m) (fun x => var x).
-Definition open_program (f : Term nat 0) : Term nat 4 :=
-  shift (shift (shift (shift f))) $ var fzero $ shift X $ shift next $ shift seed.
+(** Open the program at distinct free numeral variables, then at X,s,z.
+    The input tuple is ordered by de Bruijn position, last argument first. *)
+Definition room {k} (i : Fin k -> nat) j :=
+  declarations i & 𝓤 j & endo (var fzero) & var (fsucc fzero).
+Definition roles k : Fin (S (S (S k))) -> role k :=
+  fin_match local (fin_match successor (fin_match local argument)).
+Definition subst_inputs {k} (i m : Fin k -> nat) : Fin (S (S (S k))) -> obj :=
+  fin_match seed (fin_match next (fin_match X (inputs i m))).
+Definition at_vars {k} (f : Term nat 0) : Term nat k :=
+  supply (closed f) (fun x => var x).
+Definition open_program {k} (f : Term nat 0) : Term nat (S (S (S k))) :=
+  shift (shift (shift (at_vars f))) $ var (fsucc (fsucc fzero)) $
+    var (fsucc fzero) $ var fzero.
 
-Lemma initial_sample i j m : 0 < m \/ i < j ->
-  sample i j (probe j & numeral_type i) roles m (fun _ => 0) (subst_input i m).
+Lemma initial_sample {k} (i : Fin k -> nat) j mask m :
+  pattern mask (visible i j m) ->
+  sample i j mask (room i j) (roles k) m (fun _ => 0) (subst_inputs i m).
 Proof.
   intro pos. constructor; [assumption | |].
   - intro x. dependent elimination x as [fzero | fsucc x].
-    + exact (embed _ _ _ (literal_typed (probe j) i m)).
-    + change (extended (probe j) (var x)
-        (replace (subst_input i m) (shift (probe j !! x)))).
-      unfold shift. rewrite replace_rename.
-      change (extended (probe j) (var x) (replace (fun x => var x) (probe j !! x))).
-      rewrite replace_var. apply typ_var.
-  - intro x. dependent elimination x as [fzero | fsucc x].
-    + split; reflexivity.
+    + exact (@typ_var nat cumulative _ (probe j) fzero).
     + dependent elimination x as [fzero | fsucc x].
-      * apply rigid_track; reflexivity.
+      * exact (@typ_var nat cumulative _ (probe j) (fsucc fzero)).
       * dependent elimination x as [fzero | fsucc x].
-        -- split; reflexivity.
-        -- dependent elimination x as [fzero | fsucc x];
-             [apply (sort_track j (𝓤 j) X 0 j); reflexivity | dependent elimination x].
+        -- exact (@typ_var nat cumulative _ (probe j) (fsucc (fsucc fzero))).
+        -- change (extended (probe j) (literal (i x) (m x))
+             (replace (subst_inputs i m) (shift (shift (shift (declarations i !! x)))))).
+           rewrite declaration. apply embed, literal_typed.
+  - intro x. dependent elimination x as [fzero | fsucc x].
+    + apply rigid_track; reflexivity.
+    + dependent elimination x as [fzero | fsucc x].
+      * split; reflexivity.
+      * dependent elimination x as [fzero | fsucc x].
+        -- apply (sort_track j (𝓤 j) X 0 j); reflexivity.
+        -- split; [|reflexivity].
+           change (replace (subst_inputs i m) (shift (shift (shift (declarations i !! x))))
+                     =ᵝ numeral_type (i x)).
+           rewrite declaration. reflexivity.
 Qed.
 
-Definition transform i j : Term nat 0 := arrow (numeral_type i) (numeral_type j).
+Lemma room_wf {k} (i : Fin k -> nat) j : @wf nat cumulative _ (room i j).
+Proof.
+  apply wf_cons with (ℓ:=j); [|lookup_var].
+  apply wf_cons with (ℓ:=S j).
+  - apply wf_cons with (ℓ:=0); [|apply typ_𝓤; apply Law.ground].
+    induction k as [|k ih]; [constructor |].
+    eapply wf_cons with (ℓ:=S (S (i fzero))); [apply ih |apply embed, numeral_formed].
+  - eapply typ_Π with (ℓₜ:=j) (ℓᵤ:=j); [lookup_var | lookup_var |].
+    change (Nat.max (S j) j <= S j). lia.
+Qed.
 
-Lemma open_typed i j f : extended ε f (transform i j) ->
-  extended (probe j & numeral_type i) (open_program f) (shift X).
+Lemma open_typed {k} (i : Fin k -> nat) j f : extended ε f (signature i j) ->
+  extended (room i j) (@open_program k f) (var (fsucc (fsucc fzero))).
 Proof.
   intro h.
-  pose proof (@weakening nat _ _ cumulative _ _ (𝓤 j) h) as a.
+  assert (lift : extended (declarations i) (closed f) (closed (signature i j))).
+  { apply instance_type with (G:=ε); [exact h | intro x; dependent elimination x]. }
+  assert (args : forall x, extended (declarations i) (var x) (numeral_type (i x))).
+  { intro x. rewrite <- (declaration i x). apply typ_var. }
+  pose proof (supply_typed cumulative _ i _ _ (numeral_type j) lift args) as op.
+  change (extended (declarations i) (at_vars f) (numeral_type j)) in op.
+  pose proof (@weakening nat _ _ cumulative _ _ (𝓤 j) op) as a.
   pose proof (@weakening nat _ _ cumulative _ _ (endo (var fzero)) a) as b.
   pose proof (@weakening nat _ _ cumulative _ _ (var (fsucc fzero)) b) as c.
-  pose proof (@weakening nat _ _ cumulative _ _ (numeral_type i) c) as d.
-  pose (G := probe j & numeral_type i).
-  pose proof (@typ_app nat cumulative _ G _ (shift (numeral_type j))
-    _ (numeral_type i) d (@typ_var nat cumulative _ G fzero)) as e.
+  pose (G := room i j).
+  pose (A := @var nat (S (S (S k))) (fsucc (fsucc fzero))).
   pose proof (@typ_app nat cumulative _ G _ (church_family (var fzero))
-    _ (𝓤 j) e (@typ_var nat cumulative _ G (fsucc (fsucc (fsucc fzero))))) as q.
-  pose proof (@typ_app nat cumulative _ G _ (shift (endo (shift X)))
-    _ (endo (shift X)) q (@typ_var nat cumulative _ G (fsucc (fsucc fzero)))) as r.
-  exact (@typ_app nat cumulative _ G _ (shift (shift X)) _ (shift X)
-    r (@typ_var nat cumulative _ G (fsucc fzero))).
+    _ (𝓤 j) c (@typ_var nat cumulative _ G (fsucc (fsucc fzero)))) as q.
+  pose proof (@typ_app nat cumulative _ G _ (shift (endo A))
+    _ (endo A) q (@typ_var nat cumulative _ G (fsucc fzero))) as r.
+  exact (@typ_app nat cumulative _ G _ (shift A) _ A r (@typ_var nat cumulative _ G fzero)).
 Qed.
 
-Definition closed_into_probe (x : Fin 0) : obj := match x with end.
-
-Lemma open_instance i m f : replace (subst_input i m) (open_program f) =
-  replace closed_into_probe f $ literal i m $ X $ next $ seed.
+Lemma open_instance {k} (i m : Fin k -> nat) f :
+  replace (subst_inputs i m) (open_program f) =
+    supply (closed f) (inputs i m) $ X $ next $ seed.
 Proof.
-  unfold open_program, shift. cbn [replace].
-  rewrite !replace_rename. do 4 f_equal. apply replace_ext. intro x. dependent elimination x.
+  unfold open_program, at_vars, shift. cbn [replace].
+  rewrite !replace_rename, supply_replace, closed_subst. reflexivity.
 Qed.
 
-Lemma closed_literal j m :
-  replace closed_into_probe (literal j m) = literal j m.
-Proof. unfold literal. cbn [replace]. rewrite replace_times. reflexivity. Qed.
-
-Theorem count_program i j f : i <= j -> extended ε f (transform i j) ->
-  exists p, forall m, 0 < m \/ i < j ->
-    replace closed_into_probe f $ literal i m $ X $ next $ seed =ᵝ
-      count (eval p (clock i j m)).
+Theorem count_tuple {k} (i : Fin k -> nat) j f :
+  (forall v, i v <= j) -> extended ε f (signature i j) ->
+  forall mask, exists p, forall m, pattern mask (visible i j m) ->
+    supply (closed f) (inputs i m) $ X $ next $ seed =ᵝ count (evaluate p (visible i j m)).
 Proof.
-  intros ij hf. pose proof (open_typed _ _ _ hf) as h.
-  pose proof (wf_cons (S (S i)) (probe_wf j)
-    (embed _ _ _ (numeral_formed (probe j) i))) as w.
-  destruct (analyze i j ij _ (Norm.main_lemma _ _ _ w h) _ _ roles w h) as [p hp].
+  intros ij hf mask. pose proof (open_typed i j f hf) as h.
+  pose proof (room_wf i j) as w.
+  destruct (analyze i j mask ij _ (Norm.main_lemma _ _ _ w h) _ _ (roles k) w h) as [p hp].
   exists (amount (fst p)). intros m pos.
-  destruct (hp _ _ _ (initial_sample i j m pos)) as [hv _].
+  destruct (hp _ _ _ (initial_sample i j mask m pos)) as [hv _].
   rewrite open_instance in hv.
   assert (low : small j X).
   { eapply known_small with (r:=j); [lia |].
@@ -220,6 +245,46 @@ Proof.
   - exfalso. apply def_equiv_prop in e as [w [x y]]. apply var_reduct in y as ->.
     apply var_app_path in x as [u [bad _]]. discriminate.
   - f_equal. apply IHa. eapply var_app_inj. exact e.
+Qed.
+
+Theorem tuple_bound {k} (i : Fin k -> nat) j h :
+  (forall v, i v <= j) -> Arity.represents cumulative i j h -> by_pattern i j h.
+Proof.
+  intros ij [f [tf runs]] mask. destruct (count_tuple i j f ij tf mask) as [p hp].
+  exists p. intros m pos. apply count_unique.
+  pose proof (replace_equiv (@empty_env 3) _ _ (runs m)) as e.
+  rewrite supply_replace, literal_subst in e.
+  assert (prepared : supply (closed f) (inputs i m) =ᵝ @literal 3 j (h m)).
+  { etransitivity; [|exact e]. apply equal_beta, supply_ext.
+    intro x. unfold inputs. symmetry. apply literal_subst. }
+  eapply chain; [|exact (hp m pos)]. symmetry.
+  transitivity (literal j (h m) $ X $ next $ seed).
+  - apply app_congr, app_congr, app_congr. exact prepared.
+  - apply def_equiv_prop. exists (count (h m)).
+    split; [apply literal_iterates | constructor].
+Qed.
+
+(** The original unary interface is recovered by the single positive
+    branch (or the invisible coordinate if the output rank is higher). *)
+Definition transform i j : Term nat 0 := arrow (numeral_type i) (numeral_type j).
+Definition closed_into_probe := @empty_env 3.
+
+Lemma closed_literal j m :
+  replace closed_into_probe (literal j m) = literal j m.
+Proof. apply literal_subst. Qed.
+
+Theorem count_program i j f : i <= j -> extended ε f (transform i j) ->
+  exists p, forall m, 0 < m \/ i < j ->
+    replace closed_into_probe f $ literal i m $ X $ next $ seed =ᵝ
+      count (eval p (clock i j m)).
+Proof.
+  intros ij hf.
+  destruct (count_tuple (fun _ : Fin 1 => i) j f (fun _ => ij) hf
+    (fun _ => Nat.eqb i j)) as [p hp].
+  exists (diagonal p). intros m hm. rewrite <- eval_diagonal.
+  apply (hp (fun _ => m)). intro v. unfold visible, clock.
+  destruct (Nat.eqb i j) eqn:e; [|reflexivity].
+  apply Nat.eqb_eq in e. destruct m; [lia | reflexivity].
 Qed.
 
 Definition computes i j (f : Term nat 0) (h : nat -> nat) :=
@@ -245,3 +310,5 @@ Module Unrestricted := BySort AllSorts.
 
 Print Assumptions count_program.
 Print Assumptions polynomial_bound.
+Print Assumptions tuple_bound.
+Print Assumptions Unrestricted.tuple_bound.

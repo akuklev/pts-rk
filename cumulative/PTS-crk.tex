@@ -13,11 +13,12 @@ rank at most one in the weaker calculus, inhabitation is preserved and
 reflected. At rank two a closed statement can detect each new sort axiom
 individually. Both extensions remain strongly normalizing and consistent.
 We verify the same cost bound for the original normalizer. On ordinary
-Church numerals all three calculi represent exactly the same unary
-functions at equal ranks, namely polynomials with natural coefficients on
-positive inputs and an arbitrary value at zero. A higher output rank forces
-a constant. Parity, halving and exponentiation each require exactly one
-rank of descent.
+Church numerals all three calculi represent exactly the same functions
+of any finite arity at equal ranks. For each choice of which inputs
+are zero, the function is a polynomial with natural coefficients in
+the remaining inputs. If no input rank exceeds the output rank, the
+lower-rank inputs can be discarded. Parity, halving and exponentiation
+each require exactly one rank of descent.
 :::
 
 # Introduction
@@ -41,7 +42,7 @@ Does this extra choice change what can be proved? Each change gives a
 first proof to some statement already expressible in PTSrk. In Section
 <#strength> we identify the lowest rank at which this can happen.
 Does it make previously unavailable numerical algorithms possible?
-For unary functions on Church numerals at equal ranks the answer is no.
+At equal Church ranks the answer is no, whatever the number of inputs.
 Even the last binary digit is inaccessible. We prove this by counting
 applications of a free successor variable in an open term. The count
 identifies an exact class of functions and explains why a change of rank
@@ -271,11 +272,13 @@ For each $j≥0$ the ordinary Church numeral type and its literals are
   \overline n_j=λX\,s\,z.\,s^n z.
 The numeral index $j$ specifies the carriers over which the numeral
 iterates. The type $ℕ_j$ itself belongs to $U_{j+2}$ in all three systems.
-A closed $F:ℕ_i→ℕ_j$ *represents* $f$ if
-$F\,\overline n_i≡_β\overline{f(n)}_j$ for every $n$. We call the
-representation *rank-preserving* when $i=j$. In particular the term, the
-two types, and the reading of the output numeral are fixed before $n$ is
-supplied.
+A closed term $F:ℕ_{i_1}→\cdots→ℕ_{i_k}→ℕ_j$ *represents*
+$f:ℕ^k→ℕ$ if, for every tuple $\vec m=(m_1,\ldots,m_k)$,
+%mathpar
+  F\,\overline{m_1}_{i_1}\cdots\overline{m_k}_{i_k}≡_β\overline{f(\vec m)}_j.
+
+The term and all ranks are fixed before the inputs are supplied. We call
+the representation *rank-preserving* when every $i_r=j$.
 
 ## Exponentiation with a rank drop {#exp}
 
@@ -292,33 +295,38 @@ Addition and multiplication use the carrier $X$ directly and preserve the
 numeral rank. In particular every polynomial with natural coefficients has
 a rank-preserving representation.
 
-## Exact characterization of unary Church functions
+## Exact characterization of Church functions
 
-The construction in Section <#exp> uses a carrier one rank above $X$.
-Could another program compute the same function without that extra
-rank? We answer this by determining all unary functions that preserve
-or increase the numeral rank.
+Could another program compute the exponential of Section <#exp> without
+the extra rank? We answer this for any number of numerical arguments.
 
-:::Theorem[Unary Church functions \checked] {#exact}
-For each $j$, the functions represented at $ℕ_j→ℕ_j$ in PTSrk, PTScrk
-and PTScrk$^+$ coincide. They are exactly the functions $f$ for which there is
-a polynomial $p$ with natural coefficients such that $f(m)=p(m)$ for
-every $m>0$. The value $f(0)$ is arbitrary. If $i<j$, every function
-represented at $ℕ_i→ℕ_j$ is constant, including at zero.
+:::Theorem[Church functions of finite arity \checked] {#exact}
+Let $k≥0$ and suppose $i_r≤j$ for every input. In each of PTSrk,
+PTScrk and PTScrk$^+$ a function $f:ℕ^k→ℕ$ is representable at
+$ℕ_{i_1}→\cdots→ℕ_{i_k}→ℕ_j$ if and only if it has the following
+two properties. It is independent of all arguments of rank less than
+$j$. For each choice of which rank-$j$ arguments are zero, it is a
+polynomial with natural coefficients in the remaining rank-$j$ arguments.
 :::
 
-The class at equal ranks is the unary case of the extended polynomials
-familiar from simply typed Church numerals [@schwichtenberg1976definierbare;
-@statman1979typed]. Here the input can iterate on a type chosen by the
-program. This type can be a dependent product and can itself depend on
-the input. The following argument handles these choices.
+At equal ranks the $2^k$ polynomials can be chosen independently.
+For instance, we can return $y$ when $x=0$ and $xy$ when $x>0$.
+With one argument we recover a single polynomial on the positive
+integers and an arbitrary value at zero. If all $i_r<j$, only constants
+remain.
+
+The equal-rank class consists of the extended polynomials familiar from simply typed
+Church numerals [@schwichtenberg1976definierbare; @statman1979typed].
+Here each input can iterate on a type chosen by the program. This type
+can be a dependent product and can itself depend on all the inputs.
 
 :::Proof
-Work in PTScrk$^+$ and fix $i≤j$. Given a closed $F:ℕ_i→ℕ_j$, study
-$F\,n\,X\,s\,z:X$ with $n:ℕ_i$, $X:U_j$, $s:X→X$ and $z:X$ free.
-Substitute $\overline m_i$ for $n$ but keep $X,s,z$ free. We allow all
-$m>0$, and also $m=0$ when $i<j$. Put $k=m$ when $i=j$ and $k=0$
-otherwise.
+Work in PTScrk$^+$. Given $F$ as above, study $F\,n_1\cdots n_k\,X\,s\,z:X$
+with $n_r:ℕ_{i_r}$, $X:U_j$, $s:X→X$ and $z:X$ free. Substitute
+$\overline{m_r}_{i_r}$ for each $n_r$ but keep $X,s,z$ free. Put
+$y_r=m_r$ if $i_r=j$ and $y_r=0$ otherwise. Fix the set of indices
+for which $y_r>0$. We shall obtain one polynomial $p$ such that
+$f(\vec m)=p(\vec y)$ for all tuples with this pattern.
 
 **Observations.** Say that $t:T$ carries count $d$ if every well-typed
 sequence of applications starting at this classifier and ending at $X$
@@ -333,14 +341,15 @@ count. It also holds at $A→A$ of rank at most $j$, since then $A$
 has rank strictly below $j$.
 
 **Induction invariant.** Allow additional local variables, each replaced
-by an arbitrary typed term carrying a count $d_r$. We predict a count
-by an expression of the form $p(k)$ or $d_r+p(k)$, where $p$ has
-natural coefficients. The choice of expression is uniform
-in the numeral and the substitutions. For a value at a type of rank at
-most $j$ we give one such prediction. For a step of type $A→A$ with
-$A:U_a$ and $a≤j$, we give one for its result on an argument carrying
-an additional count $x$. In the second prediction $x$ may take the
-place of $d_r$. In particular no expression can add two local counts.
+by an arbitrary typed term carrying a count $d_\ell$. We predict a count
+by an expression of the form $p(\vec y)$ or $d_\ell+p(\vec y)$, with
+natural coefficients. The choice of expression depends only on the
+zero pattern, uniformly in the numbers and the local substitutions.
+For a value at a type of rank at most $j$ we give one such prediction.
+For a step of type $A→A$ with $A:U_a$ and $a≤j$, we give one for its
+result on an argument carrying an additional count $x$. In the second
+prediction $x$ may take the place of $d_\ell$. In particular no expression
+can add two local counts.
 
 We prove both assertions simultaneously by induction on the normalization
 derivation of Section 3. Weak-head expansion preserves the predictions
@@ -355,39 +364,52 @@ For a neutral term follow the head and its successive arguments.
 A local variable carries its assigned count through any further arguments
 by the definition of observation. The seed carries zero, and $s$ adds one.
 A sort or product has a sort as classifier, as does $X$, so there is no
-observation ending at $X$ in these cases. It remains to follow $n$.
-After the first argument we have $n\,A$ with $A:U_i$. After the second
-we have $n\,A\,g:A→A$. By induction the step $g$ either sends $x$ to
-$x+p(k)$ or has a prediction $b$ independent of $x$. Iterating the
-first step $m$ times gives $x+m p(k)$. Iterating the second gives $b$
-as soon as $m>0$. At $i=j$ these are permitted expressions in $k$.
-At $i<j$ the result on any seed has type $A$ strictly below rank $j$,
-so any prediction works even for $m=0$. Supplying the seed replaces
+observation ending at $X$ in these cases.
+
+Now follow any numerical head $n_r$. After two arguments we have
+$n_r\,A\,g:A→A$ with $A:U_{i_r}$. If $i_r<j$, the result on any seed
+has type $A$ strictly below rank $j$. Any prediction works, regardless
+of $m_r$. Suppose then that $i_r=j$. If $y_r=0$, iteration keeps the
+seed count $x$. If $y_r>0$, there are two cases. By induction $g$
+either sends $x$ to $x+p(\vec y)$ or has a prediction $b$ independent
+of $x$. Iterating the former gives $x+y_r p(\vec y)$, and iterating
+the latter gives $b$. Both have the required form. The fixed zero
+pattern tells us which iteration rule to use. Supplying the seed replaces
 $x$ by its prediction. Further arguments preserve the resulting count.
 
 This also deals with partial application. An unapplied numeral can be
 observed only by first supplying its carrier. If the numeral type has
 rank at most $j$, the resulting endomap type still has rank at most $j$
 and admits no observation. The numeral type itself cannot be an endomap,
-since its domain is a sort and its codomain a product. If $n\,A$ is used
+since its domain is a sort and its codomain a product. If $n_r\,A$ is used
 as a step on $A→A$ of rank at most $j$, its result again admits no
 observation. These cases exhaust the possible heads.
 
-Initially all local counts are zero. The empty observation at $X$
-therefore gives $F\,\overline m_i\,X\,s\,z≡_β s^{p(k)}z$. If $F$
-represents $f$, confluence and the distinct normal forms $s^d z$ give
-$f(m)=p(k)$. This proves both upper bounds.
+Initially there are no additional local variables. The empty observation
+at $X$ predicts $s^{p(\vec y)}z$. If $F$ represents $f$, confluence and
+the distinct normal forms $s^d z$ give $f(\vec m)=p(\vec y)$, as claimed.
 
-Conversely, construct $s^{p(m)}z$ in PTSrk using constants, sums and
-multiplication of a polynomial by the variable. Use a fixed iterate for
-a constant and compose the two iterates for a sum. For multiplication by
-$m$ replace $s$ by $n\,X\,s$. Write $v$ for the resulting term. To give
-the function value $c$ at zero, abstract $n,X,s,z$ over
-$n\,X\,(λ(\_:X).v)\,(s^c z)$. Every positive number of iterations of
-this constant step returns $v$. Embedding gives the same program in both extensions.
+Conversely, work in PTSrk. Use $n_r$ for the inputs at rank $j$ and
+the literal $\overline 0_j$ in place of each discarded input. Write
+$u_r:ℕ_j$ for these terms. To construct $s^{p(\vec y)}z$, use a fixed
+iterate for each constant and compose iterates for addition. To multiply
+a polynomial by $y_r$, replace $s$ in its construction by $u_r\,X\,s$.
+These three operations suffice for every polynomial with natural
+coefficients.
+
+Arrange the polynomials at the leaves of a finite tree testing the inputs
+for zero in turn. Given bodies $V,U:X$ for the positive and zero branches,
+respectively, use
+%mathpar
+  u_r\,X\,(λ(\_:X).V)\,U.
+
+Zero iterations give $U$ and any positive number gives $V$. Abstract
+$n_1,\ldots,n_k,X,s,z$ over the resulting body. On literal inputs this
+term is β-convertible to the entire output numeral. Embedding gives the
+same program in both extensions.
 :::
 
-In particular, no rank-preserving program can compute a function that
+In particular, no rank-preserving unary program computes a function that
 eventually dominates every power of its input. Since $2^m$ has this
 property and a higher output rank forces a constant, the single rank
 of descent in Section <#exp> is necessary and sufficient.
@@ -581,14 +603,14 @@ The two extensions first change closed provability at rank two. At that
 rank even a single new sort axiom is detectable. The strict inequality between the domain rank and
 the product rank survives and continues to control normalization. The same
 inequality controls which local variables can contribute to a Church
-numeral. At equal ranks the three systems agree on every unary numerical
-function. One rank of descent already suffices for parity, halving and
+numeral. At equal ranks the three systems agree on the numerical functions
+of every finite arity. One rank of descent already suffices for parity, halving and
 exponentiation. The least sufficient descent for binary length remains
 to be determined.
 
 ## Formal statements and source attachment {#checked}
 
-The attached %texttt{Rocq-sources.zip} contains the 26 modules of
+The attached %texttt{Rocq-sources.zip} contains the 30 modules of
 %texttt{PTSrk.Cumulative}, their Dune stanza, the verification script and
 the experimental checker with tests.
 %texttt{Audit.v} independently spells out the sort specification and checks
@@ -607,15 +629,22 @@ annotated terms. The final negation excludes alternative original witnesses.
 ordinary Church literals. The lemma %texttt{literal\_typed} checks the
 typing of every literal in PTSrk. Both extensions inherit this typing.
 
-In the proof of Theorem <#exact> the relation %texttt{sees} in
-%texttt{Observation.v} traces the applications leading to $X$. Each
-count in %texttt{Counts.v} records a polynomial and at most one local
-source. The lemma %texttt{explains\_apply} in %texttt{Effects.v} handles
-application. The induction appears in %texttt{Polynomial.v} and the
-converse construction in %texttt{ExactRank.v}.
+For Theorem <#exact>, %texttt{Arity.v} builds the curried type and applies
+one closed term to a tuple of ordinary literals. The relation %texttt{sees}
+in %texttt{Observation.v} traces the applications leading to $X$.
+Each count in %texttt{Counts.v} records a multivariate polynomial and
+at most one local source. The application lemma %texttt{explains\_apply}
+in %texttt{Effects.v} handles each numerical head separately.
+The induction in %texttt{Polynomial.v} fixes the zero pattern before
+quantifying over the values. For the converse, %texttt{Branches.v}
+assembles the finite decision tree and %texttt{Many.v} constructs and
+types the original program.
 
-In %texttt{Audit.v} the declarations %texttt{classification} and
-%texttt{rank\_gain} check the two parts of Theorem <#exact>. For
+In %texttt{ArityAudit.v}, %texttt{classification} checks the three
+equivalences at once. The declarations %texttt{equal\_ranks} and
+%texttt{independent} give the equal-rank case and independence from
+lower-rank arguments. The example %texttt{binary} checks the two-variable
+program above at $ℕ_j→ℕ_j→ℕ_j$. In %texttt{Audit.v}, for
 Proposition <#digits>, %texttt{lower\_bounds} states the three strict
 inequalities. The declaration %texttt{upper\_bounds} checks the two
 original representations constructed in %texttt{TwoSlots.v}.
@@ -637,8 +666,8 @@ normalizer, including its automatic budget. The argument for the cost of
 type checking and the external hardness theorem are separate from these
 kernel checks.
 
-The fresh recursive check loaded 254 libraries and had the same assumption
-inventory as the 150-library pristine check. All 70 individual cumulative
+The fresh recursive check loaded 258 libraries and had the same assumption
+inventory as the 150-library pristine check. All 82 individual cumulative
 reports were closed.
 
 %printbibliography{}

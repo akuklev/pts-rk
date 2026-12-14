@@ -1,5 +1,9 @@
 # Decisions and proof-engineering history
 
+## 14 December 2026 — one polynomial for each zero pattern
+
+In [Theorem 3](../../cumulative/PTS-crk.tex), assume each numerical input rank is at most the output rank j. Replace lower-rank coordinates by zero and fix which remaining coordinates are positive before choosing a joint polynomial. Zero iterations preserve a seed that a positive iteration may discard. This explains why each coordinate needs its own zero test. A finite tree of those tests gives one closed PTSrk term using only β-conversion. Keep the unary results as special cases and use [ArityAudit](../../theories/Cumulative/ArityAudit.v) for the full statement.
+
 ## 14 December 2026 — derive the exponentiation lower bound from classification
 
 In the [cumulative paper](../../cumulative/PTS-crk.pdf), §5.2 gives the exact unary Church classification directly after the one-rank exponentiation program. Use that result for the lower bound. Keep the elementary bound across arbitrary fixed gaps and the tetration example in §5.4. The earlier independent iteration and growth lemmas remain in the attached Rocq sources.

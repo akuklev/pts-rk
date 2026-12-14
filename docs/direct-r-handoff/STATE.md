@@ -1,5 +1,9 @@
 # Live proof-development state — 2026-12-14
 
+## 14 December 2026 — finite-arity Church classification
+
+On `cumulative`, proof commit `e1969eecd` extends [Theorem 3](../../cumulative/PTS-crk.pdf) to all finite arities, including mixed input ranks at most the output rank. [ArityAudit](../../theories/Cumulative/ArityAudit.v) checks the three equivalences and a binary example. This paper update adds that target alongside `FullAudit` in CI. Fresh `bash cumulative/check.sh`, the two-target CI build and `bash cumulative/build-paper.sh` passed (258 libraries, pristine inventory matched, 82 closed cumulative reports, 11 test groups, 11 links). [Logs and hashes](../../cumulative/VERIFICATION.md) include both builds. The exact numerical classes with a higher-rank input and the least sufficient drop for binary length remain open here. For further numerical work start with `bash tools/check-rocq-dev.sh theories/Cumulative/ArityAudit.vo`.
+
 ## 14 December 2026 — cumulative subproject publication
 
 Branch `cumulative` adds [the two systems](../../cumulative/FULL.md) to `main` at `12491a5a0`. Proof and prototype commit `059cdab72` includes the earlier growth examples. The [11-page paper](../../cumulative/PTS-crk.pdf) derives the lower bound for exponentiation directly from Theorem 3 in §5.2. Fresh `bash cumulative/check.sh` and `bash cumulative/build-paper.sh` passed (254 libraries, identical pristine inventory, 70 closed cumulative reports, 11 test groups, 11 links). [Run record](../../cumulative/VERIFICATION.md) covers the exact source archive and logs. Next proof goal is correctness and cost of symbolic synthesis including rejection. Start with `bash tools/check-rocq-dev.sh theories/Cumulative/Spectrum.vo`.
