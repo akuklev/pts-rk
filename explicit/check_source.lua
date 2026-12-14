@@ -5,7 +5,7 @@ for _,name in ipairs({"markdown","markdown-parser","markdown-unicode-data"}) do
     return assert(loadfile("markdown/"..name..".lua"))()
   end
 end
-local file = assert(io.open(arg[1] or "Explicit-PTS-rk.tex"))
+local file = assert(io.open(arg[1] or "Explicit_PTSrk.tex"))
 local source = file:read("*a")
 file:close()
 local body = source:sub((source:find(":::Abstract")))

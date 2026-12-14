@@ -1,6 +1,6 @@
 # Explicit PTS-rk in Rocq
 
-The development uses the original scoped syntax, β-reduction, rank rules and typing judgment. The [main paper](../../explicit/Explicit-PTS-rk.pdf) covers compact theorem files. The [extended version](../../explicit/Explicit-PTS-rk-extended.pdf) also treats standalone tree certificates and the intermediate parallel algorithms. The Rocq badges in both PDFs link to the same [offline source listing](../../explicit/rocq.html).
+The development uses the original scoped syntax, β-reduction, rank rules and typing judgment. The [main paper](../../explicit/Explicit_PTSrk.pdf) covers compact theorem files and derives the CREW PRAM bound by implementing its radix passes with prefix sums. The [extended version](../../explicit/Explicit-PTS-rk-extended.pdf) also treats standalone tree certificates and the intermediate parallel algorithms. The Rocq badges in both PDFs link to the same [offline source listing](../../explicit/rocq.html).
 
 For a fixed word-width multiplier, a finite interaction net reads any serial stream of $n$ bits and returns one Boolean on its sole output wire. It accepts exactly the encodings of checked theorem files, with $O(n+1)$ parallel rounds and $O((n+1)\log(n+2))$ interactions, including rejection of malformed inputs. The separate tree checker uses $O(n+1)$ rounds and interactions. [End-to-end theorem](research/RadixPhysicalVerification.v) · [Radix construction and work bounds](verification/radix-work.md)
 

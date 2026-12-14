@@ -2,9 +2,9 @@
 
 This subproject contains the 12 December 2026 research note on PTS-rk certificates with explicit β-conversion steps, its typesetting tools and executable checks for the algorithms in the paper.
 
-**[Read the paper](Explicit-PTS-rk.pdf)** · [Source](Explicit-PTS-rk.tex) · [Rocq coverage and verification](../theories/ExplicitPTS/README.md) · [Development handoff](HANDOFF.md)
+**[Read the paper](Explicit_PTSrk.pdf)** · [Source](Explicit_PTSrk.tex) · [Rocq coverage and verification](../theories/ExplicitPTS/README.md) · [Development handoff](HANDOFF.md)
 
-The main paper compares sequential and parallel checking of compact theorem files on a direct word RAM and an interaction net reading serial bits. The **[extended version of the paper](Explicit-PTS-rk-extended.pdf)** also covers standalone tree certificates, the PRAM algorithm, two word-input interfaces for interaction nets, and the signal-propagation layout. [Extended source](Explicit-PTS-rk-extended.tex)
+The main paper gives the sequential word-RAM bound and the linear parallel time bound for a serial bit stream on an interaction net and a CREW PRAM. The [MM0 translator](https://github.com/akuklev/pts-rk/blob/f7ec78ab059b29f18bfaba18fcb83f3222dd98d3/mm0-compiler/explicit/release-proof.md) bounds the size of the certificate and of its longest statement linearly in the corresponding MM0 sizes. The **[extended version](Explicit-PTS-rk-extended.pdf)** also treats standalone tree certificates, a polylogarithmic-span PRAM algorithm, two word-input interfaces for interaction nets, and the signal-propagation layout. [Extended source](Explicit-PTS-rk-extended.tex)
 
 ## Build and verify
 
@@ -22,7 +22,7 @@ This runs the example checks, rebuilds the main PDF, checks its final LaTeX log,
 | Run algorithm checks only | `make test` or `python3 check_examples.py` | Python 3, standard library only |
 | Parse the source and build the PDF | `make pdf` | Python 3, Bash, Make and TeX Live |
 | Rebuild the extended edition from its preserved source | `make pdf-extended` | Same as `make pdf` |
-| Inspect the final typesetting log | Open `_build/Explicit-PTS-rk.log` | A completed build |
+| Inspect the final typesetting log | Open `_build/Explicit_PTSrk.log` | A completed build |
 
 The Make targets use XeLaTeX, BibTeX, texlua and kpsewhich. A full TeX Live distribution with Latin Modern, the AMS classes, natbib, orcidlink and the packages listed in [the preamble](tex/preamble.tex) is sufficient. On minimal Debian images with TeX Live installed but missing generated indexes or formats, the wrapper tries a private temporary XeLaTeX format and font maps. It does not install software or change system settings. See `_build/setup.log` if that step fails.
 
@@ -38,7 +38,7 @@ python3 build.py
 
 | Path | Role |
 |---|---|
-| [Explicit-PTS-rk.tex](Explicit-PTS-rk.tex) | Editable LaTeX.md manuscript, including title block, abstract, proofs and table |
+| [Explicit_PTSrk.tex](Explicit_PTSrk.tex) | Editable LaTeX.md manuscript, including title block, abstract, proofs and table |
 | [bibliography.bib](bibliography.bib) | BibTeX entries for natbib author–year citations with plainnat |
 | [tex/](tex/) | Preamble, disclosure layout and the [outlined Rocq badge used for Astra formalizations in PTS-rk](tex/rocq-badge.pdf) |
 | [check_examples.py](check_examples.py) | Deterministic tests of substitution, input handling, layout and routing |
@@ -52,7 +52,7 @@ python3 build.py
 The portable renderer handles the subset used in this paper. For changes to Markdown syntax, check both the parser and the portable renderer. A full native build also needs LuaLaTeX, latexmk, luacode and lt3luabridge. In a separate working copy, run
 
 ```sh
-latexmk -lualatex -interaction=nonstopmode -halt-on-error Explicit-PTS-rk.tex
+latexmk -lualatex -interaction=nonstopmode -halt-on-error Explicit_PTSrk.tex
 ```
 
 Both the portable XeLaTeX and native LuaLaTeX builds render the linked Rocq badges. To check the artwork and declaration links in either PDF, run `texlua tools/check-rocq-links.lua` in the paper directory after building.

@@ -4,7 +4,7 @@ This is the Explicit PTS-rk research note in the Tav-Systems project. Read [HAND
 
 ## Changes to the paper
 
-- Edit the top-level `Explicit-PTS-rk.tex` in UTF-8. It uses LaTeX.md with a structured header, Markdown headings, fenced theorem environments, Unicode mathematics and smartHybrid commands. The file under `_build/` is generated.
+- Edit the top-level `Explicit_PTSrk.tex` in UTF-8. It uses LaTeX.md with a structured header, Markdown headings, fenced theorem environments, Unicode mathematics and smartHybrid commands. The file under `_build/` is generated.
 - Preserve the authors, affiliations, identifiers and exact disclosure in the source unless the user asks for changes. Preserve the cursive universe notation 𝒰ᵢ. Use `%citet{key}` or `%citep{key}` with entries in `bibliography.bib`.
 - Keep the abstract focused on the internal consistency motivation, Geuvers and collaborators, the MetaMath Zero comparison, and interaction nets on serial binary streams. Array algorithms and tree certificates are discussed in the body.
 - If a bound changes, reconcile its size parameters and assumptions across the abstract, theorem, proof, examples and Section 7. Distinguish parallel rounds, total interactions and physical signal travel.

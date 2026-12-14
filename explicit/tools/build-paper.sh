@@ -2,9 +2,9 @@
 # Run from the project root. Only the temporary TeX configuration needs Bash.
 set -euo pipefail
 python_bin="${1:-python3}"
-stem="${2:-Explicit-PTS-rk}"
+stem="${2:-Explicit_PTSrk}"
 case "$stem" in
-    Explicit-PTS-rk) build=_build ;;
+    Explicit_PTSrk) build=_build ;;
     Explicit-PTS-rk-extended) build=_build/extended ;;
     *) echo "Unknown manuscript: $stem" >&2; exit 2 ;;
 esac

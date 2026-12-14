@@ -108,11 +108,11 @@ local function coincides(art, link)
 end
 
 local expected, seen = {}, {}
-for name in read(arg[2] or "Explicit-PTS-rk.tex"):gmatch("[\\%%]RocqLink{([%w_]+%.[%w_]+)}") do
+for name in read(arg[2] or "Explicit_PTSrk.tex"):gmatch("[\\%%]RocqLink{([%w_]+%.[%w_]+)}") do
   expected[name] = (expected[name] or 0) + 1
 end
 local listing = read("rocq.html")
-local doc = assert(pdfe.open(arg[1] or "Explicit-PTS-rk.pdf"))
+local doc = assert(pdfe.open(arg[1] or "Explicit_PTSrk.pdf"))
 for p = 1, #pdfe.pagestotable(doc) do
   local page = pdfe.getpage(doc, p)
   local drawings = page_badges(page)

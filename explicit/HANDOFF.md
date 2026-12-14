@@ -1,6 +1,6 @@
 # Development handoff
 
-The [main paper](Explicit-PTS-rk.pdf) gives two bounds for compact theorem files. Section 3 proves the sequential word-RAM bound. Section 4 proves the serial interaction-net bound. The [extended version](Explicit-PTS-rk-extended.pdf) includes the standalone tree format. Both editions link their formal statements to the [Rocq coverage map](../theories/ExplicitPTS/README.md) and its source files.
+The [main paper](Explicit_PTSrk.pdf) gives two bounds for compact theorem files. Section 3 proves the sequential word-RAM bound. Section 4 proves the serial interaction-net bound and derives the same time and work bounds for a CREW PRAM. The [extended version](Explicit-PTS-rk-extended.pdf) includes the standalone tree format. Both editions link their formal statements to the [Rocq coverage map](../theories/ExplicitPTS/README.md) and its source files.
 
 ## What the checker is meant to decide
 
@@ -23,6 +23,8 @@ The two certificate formats differ in what can be shared. A tree certificate con
 The main edition uses $n$ for RAM words in §3 and serial bits in §4. On the RAM, $m$ is the longest statement length and $u_i$ counts abbreviated applications of theorem $i$. On an interaction net, $q$ is the number of decoded words. The checker uses $O(n+1)$ rounds and $O((n+1)\log(n+2))$ total interactions, independent of $m$. An accepted family realizes the logarithmic factor in the naming sorts. [Radix construction and proofs](../theories/ExplicitPTS/verification/radix-work.md)
 
 The extended edition uses $n$ for certificate words and $B$ for serial bits. Each word has $w(n)=c\lceil\log_2(n+2)\rceil$ bits with a fixed multiplier $c\geq2$. The end marker contributes no bits. The parallel algorithm in §5 and its interaction-net implementation in §6 give $\widetilde O(B^{3/2})$ work for compact certificates. The serial time lower bound follows from head-only input access and rejection of malformed lengths.
+
+The main paper also gives a word-PRAM implementation of the radix batches. An exclusive prefix sum supplies a distinct destination per record for each stable bit partition. On the same serial bit input this gives linear parallel time and \(O(n\log n)\) total word operations. The array argument is in §4 of the [main paper](Explicit_PTSrk.pdf). The separately mechanized CREW algorithm is in §5 of the [extended edition](Explicit-PTS-rk-extended.pdf).
 
 ## What has been exercised
 

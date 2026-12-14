@@ -8,8 +8,8 @@ import sys
 
 here = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("stem", nargs="?", default="Explicit-PTS-rk",
-                    choices=("Explicit-PTS-rk", "Explicit-PTS-rk-extended"))
+parser.add_argument("stem", nargs="?", default="Explicit_PTSrk",
+                    choices=("Explicit_PTSrk", "Explicit-PTS-rk-extended"))
 stem = parser.parse_args().stem
 source = (here / (stem + ".tex")).read_text(encoding="utf-8")
 head, body = source.split("\n:::Abstract", 1)

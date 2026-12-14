@@ -1,6 +1,6 @@
 # A fixed radix schedule with tight work \(\Theta(n\log n)\)
 
-The [main paper](../../../explicit/Explicit-PTS-rk.pdf) uses stable radix sorting on ordered binary trees. The stream has one accessible head and contains \(n\) bits. At admissible lengths, \(n=bq\ell\), where \(q\) is the decoded word count, \(b\) is fixed and \(\ell=\lceil\log_2(q+2)\rceil\).
+The [main paper](../../../explicit/Explicit_PTSrk.pdf) uses stable radix sorting on ordered binary trees. The stream has one accessible head and contains \(n\) bits. At admissible lengths, \(n=bq\ell\), where \(q\) is the decoded word count, \(b\) is fixed and \(\ell=\lceil\log_2(q+2)\rceil\).
 
 ## Partitioning records by a bit
 
