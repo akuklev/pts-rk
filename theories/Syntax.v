@@ -9,5 +9,5 @@ Arguments rename_replace {L l m n}.
 Arguments replace_rename {L l m n}.
 Arguments replace_var {L n}.
 Arguments replace_replace {L l m n}.
-Arguments rename_subst {L n}.
-Arguments replace_subst {L n}.
+Arguments rename_subst {L n t}.
+Arguments replace_subst {L n t}.

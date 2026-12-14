@@ -25,6 +25,8 @@ Proof.
   apply substitution_lemma_strong with (T := 𝓤 ℓ); auto.
 Qed.
 
+Module ContextReduction.
+
 Reserved Notation "Γ →ˠ Δ" (at level 60).
 Inductive ctx_beta {L}:
   forall {n}, relation (Ctx L n) :=
@@ -37,6 +39,9 @@ Inductive ctx_beta {L}:
 (* -------------- *)
    Γ & T →ˠ Δ & T
 where "Γ →ˠ Δ" := (ctx_beta Γ Δ).
+
+End ContextReduction.
+Include ContextReduction.
 
 Lemma context_reduction_strong {L n Δ} Γ
   (sig: Sort_sig L) (t T: Term L n):
