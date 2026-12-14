@@ -32,8 +32,15 @@ build=(opam exec -- dune build -j "${DIRECT_R_JOBS:-1}" --cache=disabled --displ
 kernel=(opam exec -- rocq check -bytecode-compiler yes -o)
 stage upstream-build "${build[@]}" --root "$proof_dir/upstream" --build-dir "$proof_dir/baseline" theories/Ranks.vo
 stage upstream-kernel "${kernel[@]}" -Q "$proof_dir/baseline/default/theories" PTSrk PTSrk.Ranks
-stage build "${build[@]}" --root "$root" --build-dir "$proof_dir/build" @theories/ExplicitPTS/audit
-stage kernel "${kernel[@]}" -Q "$proof_dir/build/default/theories" PTSrk PTSrk.ExplicitPTS.Audit
+targets=(@theories/ExplicitPTS/audit)
+libraries=(PTSrk.ExplicitPTS.Audit)
+for source in theories/ExplicitPTS/research/*.v; do
+  targets+=("${source%.v}.vo")
+  module="${source##*/}"
+  libraries+=("PTSrk.ExplicitPTS.research.${module%.v}")
+done
+stage build "${build[@]}" --root "$root" --build-dir "$proof_dir/build" "${targets[@]}"
+stage kernel "${kernel[@]}" -Q "$proof_dir/build/default/theories" PTSrk "${libraries[@]}"
 for check in upstream-kernel kernel; do
   sed -n '/^CONTEXT SUMMARY/,$p' "$proof_dir/$check.log" > "$proof_dir/$check.context"
   test -s "$proof_dir/$check.context"
@@ -48,12 +55,18 @@ root, evidence = map(Path, sys.argv[1:])
 src = root / 'theories' / 'ExplicitPTS'
 built = evidence / 'build' / 'default' / 'theories' / 'ExplicitPTS'
 log = (evidence / 'kernel.log').read_text()
-for path in sorted(src.glob('*.v')):
-    assert path.read_bytes() == (built / path.name).read_bytes(), path
-    assert f'Checking library: PTSrk.ExplicitPTS.{path.stem}\n' in log, path
-    print(sha256(path.read_bytes()).hexdigest(), path.name)
 reports = re.findall(r'^Print Assumptions (\w+)\.(\w+)\.$', (src / 'Audit.v').read_text(), re.M)
 assert reports
+research = sorted((src / 'research').glob('*.v'))
+for path in sorted(src.glob('*.v')) + research:
+    relative = path.relative_to(src)
+    module = '.'.join(relative.with_suffix('').parts)
+    assert path.read_bytes() == (built / relative).read_bytes(), path
+    assert f'Checking library: PTSrk.ExplicitPTS.{module}\n' in log, path
+    print(sha256(path.read_bytes()).hexdigest(), relative)
+    if relative.parent == Path('research'):
+        reports.extend((module, name) for name in
+                       re.findall(r'^Print Assumptions (\w+)\.$', path.read_text(), re.M))
 for module, decl in reports:
     assert f'checking cst:PTSrk.ExplicitPTS.{module}.{decl}\n' in log, (module, decl)
 count = (evidence / 'build.log').read_text().count('Closed under the global context')
