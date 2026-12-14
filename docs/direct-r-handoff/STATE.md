@@ -21,6 +21,13 @@ and 444 compilations. Three clean reproductions of bundle 0.4.0 gave SHA-256
 `85bac1a1483da19f762102e8aba5a89f1e05e93c99ad6f77dcefecfe7fac14f4`.
 [Checker tests](../../pointfree-typechecker/README.md) · [MM0 reproduction](../../mm0-compiler/README.md#use-and-reproduce-the-standalone-release)
 
+On integrated revision `cb32fb77b`, fresh builds passed pristine upstream,
+normalization complexity, the combinatory library and the self-interpreter.
+Separate builds passed the reference ZFC and ordered-semiring audits. The
+first hosted self-consistency audit reached its twenty-minute limit (exit 124).
+The same audit now has four hours. All 174 driver stage invocations retain
+their targets and order. [Hosted diagnostic](https://github.com/akuklev/pts-rk/actions/runs/49338650218/job/151827417277)
+
 Run `bash tools/check-local-ci.sh` for the staged repository build and pristine
 comparison. Its log directory contains `stages.tsv` and the per-stage compiler
 output. [Pinned toolchain and driver](../DirectR-CI.md)

@@ -122,6 +122,11 @@ is a resource-limit result, not a typing rejection. The runner attempts to uploa
 `direct-r-logs-<run-id>-<attempt>` after failure as well as success. Ordinary logs
 and version data are uploaded, not the whole opam switch or credentials.
 
+The self-consistency audit reaches 4,749 local proof modules and has a four-hour
+allowance. Other stages have twenty minutes each. Set `DIRECT_R_STAGE_SECONDS`
+to change the limit for all stages, or `DIRECT_R_SELF_CONSISTENCY_SECONDS` to
+set the self-consistency limit independently.
+
 Inspect Actions > DirectR / Rocq > the commit's run. The legacy workflow/job
 names are retained for compatibility; coverage includes all developments.
 The artifact contains:

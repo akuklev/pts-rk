@@ -18,7 +18,7 @@ jobs:
   check:
     name: Compile PTS-rk and DirectR
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 360
     defaults:
       run:
         shell: bash
@@ -26,7 +26,6 @@ jobs:
       OPAMYES: "true"
       OPAMJOBS: "2"
       DIRECT_R_JOBS: "2"
-      DIRECT_R_STAGE_SECONDS: "1200"
       DIRECT_R_BASELINE_REF: "723cf2ec61c737ae82ba33d2e7db44f650122b0e"
 
     steps:

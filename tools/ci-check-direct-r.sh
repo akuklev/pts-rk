@@ -17,8 +17,10 @@ done
 BASELINE_REF="${DIRECT_R_BASELINE_REF:-723cf2ec61c737ae82ba33d2e7db44f650122b0e}"
 JOBS="${DIRECT_R_JOBS:-2}"
 SECONDS_PER_STAGE="${DIRECT_R_STAGE_SECONDS:-1200}"
-[[ "$JOBS" =~ ^[1-9][0-9]*$ && "$SECONDS_PER_STAGE" =~ ^[1-9][0-9]*$ ]] || {
-  echo 'DIRECT_R_JOBS and DIRECT_R_STAGE_SECONDS must be positive integers.' >&2
+SELF_CONSISTENCY_SECONDS="${DIRECT_R_SELF_CONSISTENCY_SECONDS:-${DIRECT_R_STAGE_SECONDS:-14400}}"
+[[ "$JOBS" =~ ^[1-9][0-9]*$ && "$SECONDS_PER_STAGE" =~ ^[1-9][0-9]*$ &&
+   "$SELF_CONSISTENCY_SECONDS" =~ ^[1-9][0-9]*$ ]] || {
+  echo 'DIRECT_R_JOBS, DIRECT_R_STAGE_SECONDS and DIRECT_R_SELF_CONSISTENCY_SECONDS must be positive integers.' >&2
   exit 2
 }
 LOG_DIR="${DIRECT_R_LOG_DIR:-$(mktemp -d "${TMPDIR:-/tmp}/direct-r-ci-logs.XXXXXX")}"
@@ -129,7 +131,8 @@ stage 01-upstream "$BASELINE_DIR" theories/Ranks.vo
 stage 01-normalization-complexity "$ROOT" theories/NormalizationComplexity/Audit.vo
 stage 01-combinatory "$ROOT" @theories/CombinatoryLogic-rk/audit
 stage 01-self-interpreter "$ROOT" @theories/self_interpreter/audit
-stage 01-self-consistency "$ROOT" @theories/self_consistency/audit
+SECONDS_PER_STAGE="$SELF_CONSISTENCY_SECONDS" \
+  stage 01-self-consistency "$ROOT" @theories/self_consistency/audit
 
 stage 02-kernel "$ROOT" theories/Interpretation_of_R/DirectRKernel.vo
 stage 02-common-codes "$ROOT" theories/Interpretation_of_R/DirectRCommonCodes.vo
