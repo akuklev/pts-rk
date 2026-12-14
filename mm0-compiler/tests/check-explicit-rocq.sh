@@ -67,7 +67,7 @@ stage unpack tar -xf "$out/upstream.tar" -C "$out/upstream"
 proof_root="$root/mm0-compiler/rocq"
 cd "$proof_root"
 cp dune-project "$out/project/"
-for dir in theories theories/mm0_compiler theories/mm0_compiler/inhabitation theories/ExplicitPTS theories/mm0_compiler/explicit theories/NormalizationComplexity \
+for dir in theories theories/mm0_compiler theories/mm0_compiler/inhabitation theories/mm0_compiler/binary theories/mm0_compiler/reader theories/ExplicitPTS theories/mm0_compiler/explicit theories/NormalizationComplexity \
     theories/CombinatoryLogic-rk theories/Interpretation_of_R; do
   mkdir -p "$out/project/$dir"
   cp "$dir/dune" "$dir/"*.v "$out/project/$dir/"
@@ -77,14 +77,15 @@ kernel=(opam exec -- rocq check -bytecode-compiler yes -o)
 stage upstream-build "${build[@]}" --root "$out/upstream" --build-dir "$out/baseline" theories/Ranks.vo
 stage upstream-kernel "${kernel[@]}" -Q "$out/baseline/default/theories" PTSrk PTSrk.Ranks
 stage build "${build[@]}" --root "$out/project" --build-dir "$out/build" \
-  theories/mm0_compiler/explicit/{Origin,GroundSize,ChainInterface,Tagged,ChainCutGap,ChainCutTelescope,GroundCalls,GroundCallWire,Symbolic,SymbolicWire,ScopeMasks,Scoped,ScopedWire,Conversion,ConversionMachine,ConversionReplay,ConversionWire,Mixed,PhysicalRelease,ReleaseMeaning,ReplayWork,StockRelease,StockPlan,StockRecords,WordPlan,Release,FileWork,PublicRead}.vo
+  theories/mm0_compiler/explicit/{Origin,GroundSize,ChainInterface,Tagged,ChainCutGap,ChainCutTelescope,GroundCalls,GroundCallWire,Symbolic,SymbolicWire,ScopeMasks,Scoped,ScopedAlpha,ScopedWire,Conversion,ConversionMachine,ConversionReplay,ConversionWire,Mixed,PhysicalRelease,ReleaseMeaning,ReplayWork,StockRelease,StockPlan,StockRecords,WordPlan,Release,FileWork,PublicRead,ByteRelease,MMBRead,StockDispatch,ReleaseStep,DispatchIO,PublicFrames,ArenaChecks,MatchDag,StockStore,MacroInstance,OperatorTable,SchemaRead,HashArena,CallFrame,GateReplay,PortEvidence,PublicScope}.vo
 trees="$out/build/default/theories"
 flags=(-Q "$trees" PTSrk -Q "$trees/mm0_compiler" PTSrk.MM0Compiler
        -Q "$trees/mm0_compiler/inhabitation" PTSrk.MM0Compiler.Inhabitation
+       -Q "$trees/mm0_compiler/binary" PTSrk.MM0Compiler.Binary
        -Q "$trees/Interpretation_of_R" Interpretation_of_R
        -Q "$trees/mm0_compiler/explicit" PTSrk.MM0Compiler.Explicit
        -Q "$trees/CombinatoryLogic-rk" PTSrk.Combinatory)
-stage kernel "${kernel[@]}" "${flags[@]}" PTSrk.MM0Compiler.Explicit.{Origin,GroundSize,ChainInterface,Tagged,ChainCutGap,ChainCutTelescope,GroundCalls,GroundCallWire,Symbolic,SymbolicWire,ScopeMasks,Scoped,ScopedWire,Conversion,ConversionMachine,ConversionReplay,ConversionWire,Mixed,PhysicalRelease,ReleaseMeaning,ReplayWork,StockRelease,StockPlan,StockRecords,WordPlan,Release,FileWork,PublicRead}
+stage kernel "${kernel[@]}" "${flags[@]}" PTSrk.MM0Compiler.Explicit.{Origin,GroundSize,ChainInterface,Tagged,ChainCutGap,ChainCutTelescope,GroundCalls,GroundCallWire,Symbolic,SymbolicWire,ScopeMasks,Scoped,ScopedAlpha,ScopedWire,Conversion,ConversionMachine,ConversionReplay,ConversionWire,Mixed,PhysicalRelease,ReleaseMeaning,ReplayWork,StockRelease,StockPlan,StockRecords,WordPlan,Release,FileWork,PublicRead,ByteRelease,MMBRead,StockDispatch,ReleaseStep,DispatchIO,PublicFrames,ArenaChecks,MatchDag,StockStore,MacroInstance,OperatorTable,SchemaRead,HashArena,CallFrame,GateReplay,PortEvidence,PublicScope}
 for x in upstream-kernel kernel; do
   sed -n '/^CONTEXT SUMMARY/,$p' "$out/$x.log" > "$out/$x.context"
   test -s "$out/$x.context"
@@ -218,6 +219,11 @@ let () =
   Printf.printf "%d\n" (Oracle.file_bytes b); print (Oracle.public_fields b)
 OCAML
 stage link opam exec -- ocamlopt -w -3 -o oracle oracle.mli oracle.ml main.ml
+cp "$root/mm0-compiler/tests/byte-oracle.v.in" ByteOracle.v
+cp "$root/mm0-compiler/tests/byte-oracle.ml" byte_driver.ml
+stage byte-extract opam exec -- rocq compile -q -w -overriding-logical-loadpath "${flags[@]}" ByteOracle.v
+stage byte-link opam exec -- ocamlfind ocamlopt -w -a -package zarith -linkpkg byte_oracle.mli byte_oracle.ml byte_driver.ml -o byte-oracle
+stage byte-compare node "$root/mm0-compiler/tests/release-bytes.mjs" "$(dirname "$fixtures")" "$out/bytes" "$out/oracle/byte-oracle" "$release"
 stage compare node --input-type=module - "$root" "$fixtures" "$out" "$cuts" "$ground" "$symbolic" "$scoped" "$conversion" "$release" <<'JS'
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
@@ -346,4 +352,4 @@ for (const atoms of [1,8,16,32,64]) {
   console.log(atoms,"atoms:",elaborated.length,"original-model proof bytes matched stock elaboration of the Rocq witness");
 }
 JS
-cat "$out/coverage.log" "$out/compare.log"
+cat "$out/coverage.log" "$out/byte-compare.log" "$out/compare.log"

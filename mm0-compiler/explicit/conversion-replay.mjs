@@ -6,7 +6,7 @@ const sameFrame=(a,b)=>a.length===b.length && a.every((x,i)=>pack(x)===pack(b[i]
 
 // Match the schema against the offered DAG. A repeated node is compared
 // once, also when a UTermSave contains an older UDummy.
-function match(root,offered,actuals,dummies,scope,scans) {
+export function matchDefinition(root,offered,actuals,dummies,scope,scans) {
   const todo=[[root,offered]], memo=new Map();
   let used=0n;
   for (const e of actuals) used|=scope.info.get(e).mask;
@@ -17,7 +17,7 @@ function match(root,offered,actuals,dummies,scope,scans) {
     memo.set(p,e);
     if (p.head>=0) {
       if(scans) scans.unfoldEdges+=p.args.length;
-      need(p.head===e.head,"Incorrect unfolding head");
+      need(e && p.head===e.head && p.args.length===e.args.length,"Incorrect unfolding head or arity");
       for (let i=0;i<p.args.length;++i) todo.push([p.args[i],e.args[i]]);
     } else {
       const i=-1-p.head;
@@ -138,7 +138,7 @@ export function declaration(state,record) {
            "Wrong public operation signature");
       if (p.body) {
         const expected=fromPublic(state,p.body,new Map());
-        match(expected,op.body,formals.map((_,i)=>model.expr.parameter(i)),p.dummies,body.scope);
+        matchDefinition(expected,op.body,formals.map((_,i)=>model.expr.parameter(i)),p.dummies,body.scope);
       } else if (p.def) state.hiddenBodies=true;
       publicOps.push(h);
     }
@@ -243,7 +243,7 @@ function proof(model,rows,row,scope,program,scans) {
       const expanded=expression(),{a,b}=obligation(),op=model.ops[a.head];
       need(op?.def,"Unfold requires a definition");
       if(scans) ++scans.unfolds;
-      match(op.body,expanded,a.args,op.dummies,scope,scans); stack.push({pending:true,a:expanded,b}); break;
+      matchDefinition(op.body,expanded,a.args,op.dummies,scope,scans); stack.push({pending:true,a:expanded,b}); break;
     }
     case 28: { const p=obligation(); stack.push({saved:true,a:p.a,b:p.b},p); break; }
     case 30: { const p=stack.pop(); need(p?.saved,"Expected completed conversion cut"); heap.push(p); break; }

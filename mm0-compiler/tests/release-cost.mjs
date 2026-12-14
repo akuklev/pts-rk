@@ -3,6 +3,7 @@ import {spawnSync} from "node:child_process";
 import {mkdirSync,mkdtempSync,readFileSync,writeFileSync} from "node:fs";
 import {join,resolve} from "node:path";
 import {replaceLast} from "./mmb-program.mjs";
+import {shiftedUnfoldings} from "./fixtures/cost-families.mjs";
 import {symbolicPublic} from "../explicit/symbolic-public.mjs";
 import {compileConversion,pinConversion,definitionInterpretation} from "../explicit/conversion.mjs";
 import {layout} from "../explicit/xpr.mjs";
@@ -104,27 +105,10 @@ for(const k of [16,32,64,96]) {
     checked(process.execPath,["mm0-compiler/check-certificate.mjs",build,cli,"--public",spec,"result","conversion"]);
   }
 }
-const axioms="axiom seed (T:wff) (_h:$ g $): $ T $; axiom use (T:wff) (_h:$ T $): $ g $; axiom merge (_h _i:$ g $): $ g $;\n";
-
-// Actual argument j and proposed expansion k+j are different at every use.
-// The source stores the whole spine once, and every later use adds one node.
-function shifted(k,r) {
-  const xs=[],chain=[];let heap=0;
-  const put=(op,i=0)=>xs.push([op,i]), term=h=>{put(17,h);return heap++;};
-  chain.push(term(0));put(22);const hyp=heap++;
-  for(let j=0;j<r;++j) {
-    put(18,chain[j]);const folded=term(2);put(18,hyp);
-    put(18,chain.at(-1));do {chain.push(term(1));} while(chain.length<=k+j);
-    put(18,chain[k+j]);put(20,0);put(23);put(18,chain[k+j]);put(27);put(24);
-    put(18,folded);put(18,chain[0]);put(20,1);
-    if(j){put(18,chain[0]);put(20,2);}
-  }
-  return xs;
-}
 for(const k of [8,16,32,64,128]) {
   const name="shift-"+k;
-  const decl=sort+"term step:wff > wff; def wrap (T:wff):wff = $ "+"step ( ".repeat(k)+"T"+" )".repeat(k)+" $;\n"+axioms;
-  const [pub,base]=input(name,decl,goal,"'h"),r=k,c=check(name,pub,replaceLast(base,shifted(k,r)));
+  const {decl,commands}=shiftedUnfoldings(k,k);
+  const [pub,base]=input(name,decl,goal,"'h"),r=k,c=check(name,pub,replaceLast(base,commands));
   assert.equal(c.scans.unfolds,r); assert.equal(c.scans.unfoldNodes,r*(k+1)); assert.ok(c.scans.unfoldNodes<=r*c.replayM);
   rows.push({name,...c});
 }

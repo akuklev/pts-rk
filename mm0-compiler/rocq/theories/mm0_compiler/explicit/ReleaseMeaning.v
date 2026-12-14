@@ -1,7 +1,7 @@
 From Stdlib Require Import List PeanoNat Bool Lia.
 From PTSrk Require Import -(notations) Syntax Context Typing Ranks.
 From PTSrk Require Import Reduction Congruence DefEq AbstractRewriting.
-From PTSrk.MM0Compiler.Explicit Require Scoped Conversion ConversionReplay Mixed Symbolic.
+From PTSrk.MM0Compiler.Explicit Require Scoped ScopedAlpha Conversion ConversionReplay Mixed Symbolic.
 Import ListNotations.
 
 Record formula := Formula { sort_id:nat; syntax:Scoped.expr }.
@@ -18,7 +18,10 @@ Record fresh c d i : Prop := Fresh {
   declared : forall k a, In a (deps d k) -> In a (frame i);
   disjoint : forall k a, In a (frame i) -> In (rename_atom i a) (Scoped.uses (deps c) (operands i k)) -> In a (deps d k)
 }.
-Definition template c d i a f := arena c a=image i f /\ within d i f.
+Definition same_formula ds a b := sort_id a=sort_id b /\ ScopedAlpha.equivalent ds (syntax a) (syntax b)=true.
+Definition template c d i a f := same_formula (deps c) (arena c a) (image i f) /\ within d i f.
+Lemma literal_template c d i a f : arena c a=image i f -> within d i f -> template c d i a f.
+Proof. intros E U;unfold template,same_formula;rewrite E;repeat split;auto;apply ScopedAlpha.reflex. Qed.
 Inductive origin := axiom_name (name:nat) | derived (trace:Mixed.witness).
 Record law := Law { claim:clause; provenance:origin }.
 (** Bound actuals identify atoms; regular actuals supply the indicated
@@ -39,8 +42,8 @@ Record semantics (library:list law) c (O:Mixed.operations) (at_call:site) : Prop
       Forall2 (template c (claim l) ins) hs (map (arena (claim l)) (hypotheses (claim l))) /\
       template c (claim l) ins goal (arena (claim l) (conclusion (claim l)));
   sorting a b : Mixed.same_sort O a b -> sort_id (arena c a)=sort_id (arena c b);
-  parts a b ps : Mixed.children O a b=Some ps -> ConversionReplay.operands (fun j=>syntax (arena c j)) a b ps;
-  expansion a m : Mixed.matches O a m=true -> ConversionReplay.unfolds (deps c) (fun j=>syntax (arena c j)) a m
+  parts a b ps : Mixed.children O a b=Some ps -> ConversionReplay.operand_views (deps c) (fun j=>syntax (arena c j)) a b ps;
+  expansion a m : Mixed.matches O a m=true -> ConversionReplay.opened (deps c) (fun j=>syntax (arena c j)) a m
 }.
 
 Section Model.
@@ -57,7 +60,8 @@ Definition rebase c d i w := World
 Lemma specialization c d i w a f : fresh c d i -> template c d i a f ->
   classifier c w a=assertion d (rebase c d i w) f.
 Proof.
-  intros [inj dec apart] [A U]. unfold classifier,assertion,val; rewrite A.
+  intros [inj dec apart] [[S A] U]. unfold classifier,assertion,val; rewrite S.
+  rewrite (ScopedAlpha.read_alpha _ _ _ A n carrier primitive (families w) n (fun i=>var i) (atoms w)).
   cbn [image sort_id syntax rebase atoms families]. f_equal.
   apply (Scoped.instantiate_scoped n carrier primitive (deps c) (deps d) (families w)
     (operands i) (rename_atom i) (frame i) (atoms w) inj dec apart _ U).
@@ -134,8 +138,8 @@ Proof.
     - intros j m s rho; reflexivity.
     - intros a b H m s rho; symmetry; apply H.
     - intros a b d AB BD m s rho; transitivity (Scoped.read n carrier primitive (deps c) (families w) (syntax (arena c b)) s rho); [apply AB|apply BD].
-    - intros; eapply ConversionReplay.congruence_step; eauto.
-    - intros; apply ConversionReplay.unfold_step,expands; auto.
+    - intros; eapply ConversionReplay.operand_step; eauto.
+    - intros; apply ConversionReplay.opened_step,expands; auto.
     - intros a b t S AB [u [T D]]. exists u; split; auto. destruct (formation _ _ a W) as [r U].
       eapply (Conversion.transport G u (classifier c w b) _ r); [|exact U|exact T].
       unfold classifier,assertion; rewrite (sorts _ _ S); apply app_cong_r; symmetry; apply AB.

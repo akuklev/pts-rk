@@ -2,7 +2,7 @@ From Stdlib Require Import List PeanoNat.
 From PTSrk Require Import -(notations) Syntax Context Typing Ranks.
 From PTSrk Require Import Reduction Congruence DefEq AbstractRewriting.
 From PTSrk.MM0Compiler.Explicit Require Import Scoped.
-From PTSrk.MM0Compiler.Explicit Require Conversion ConversionMachine Sharing.
+From PTSrk.MM0Compiler.Explicit Require Conversion ConversionMachine ScopedAlpha Sharing.
 Import ListNotations.
 
 (** A witness consists only of syntax, references, and freshness tests. The
@@ -77,3 +77,33 @@ Print Assumptions unfold_step.
 Print Assumptions congruence_step.
 Print Assumptions replay.
 Print Assumptions replay_adapter.
+
+(** A shared caller may choose different private binder names at each
+    occurrence. Two local slots let the original unfolding lemma operate on
+    the proposed bodies. The old library and its global indices are untouched. *)
+Definition pair_expr (x y:expr) i:=if i=?0 then x else y.
+Definition opened ds (es:nat->expr) a m := exists x y,
+ ScopedAlpha.equivalent ds (es a) x=true /\ ScopedAlpha.equivalent ds (es m) y=true /\
+ unfolds ds (pair_expr x y) 0 1.
+Inductive operand_views ds (es:nat->expr) a z (ps:list ConversionMachine.pair) : Prop :=
+| shared body ren xs ys :
+ ScopedAlpha.equivalent ds (es a) (instance ren xs body)=true ->
+ ScopedAlpha.equivalent ds (es z) (instance ren ys body)=true ->
+ (forall k, xs k=ys k \/ exists i j, In (i,j) ps /\ xs k=es i /\ ys k=es j) ->
+ operand_views ds es a z ps.
+Theorem opened_step b car op ds F es a z : opened ds es a z -> eqn_at b car op ds F es a z.
+Proof. intros (x & y & A & Z & U) n s rho.
+ rewrite (ScopedAlpha.read_alpha _ _ _ A b car op F n s rho),
+         (ScopedAlpha.read_alpha _ _ _ Z b car op F n s rho).
+ apply (unfold_step b car op ds F (pair_expr x y) 0 1 U n s rho). Qed.
+Theorem operand_step b car op ds F es a z ps : operand_views ds es a z ps ->
+ Forall (ConversionMachine.holds (eqn_at b car op ds F es)) ps -> eqn_at b car op ds F es a z.
+Proof. intros [body ren xs ys A B K] H n s rho.
+ rewrite (ScopedAlpha.read_alpha _ _ _ A b car op F n s rho),
+ (ScopedAlpha.read_alpha _ _ _ B b car op F n s rho).
+ apply (Conversion.congruent_template b car op ds F ren xs ys body).
+ intro k;destruct (K k) as [E|[i [j [I [L R]]]]].
+ - rewrite E;intros m q f;reflexivity.
+ - rewrite L,R;exact ((proj1 (Forall_forall _ _) H) (i,j) I). Qed.
+Print Assumptions opened_step.
+Print Assumptions operand_step.

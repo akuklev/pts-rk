@@ -9,6 +9,7 @@ export const runtime = [...units.map(unit => unit + ".wasm"), "compiler.jar",
 export const sources = [...units.flatMap(unit => [unit + ".lkt", unit + ".wat"]),
   "Jvm.kt", "build.sh", "compile.mjs", "check-certificate.mjs", "verification.mjs",
   "checker-worker.mjs", "let-check.mjs", "nat.mjs", "tests/target.mjs",
+  "fixtures/projections.mm0", "fixtures/projections.mmb",
   "release/archive.py", "release/build.mjs", "release/BUNDLE.md", "release/compile-tutorial.mjs",
   "release/manifest.mjs", "release/tutorial.mjs", "release/verify.mjs"];
 export const files = ["README.md", "normsubst-typechecker/typechecker.wat",

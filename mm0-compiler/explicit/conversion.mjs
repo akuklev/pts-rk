@@ -1,7 +1,7 @@
 // The program supplies the conversion choices. The public reader reconstructs
 // their endpoints from the statement, definitions and earlier instructions.
 import {encodeNat,readNat} from "../nat.mjs";
-import {certificateLimit,VerificationLimit} from "../verification.mjs";
+import {releaseLimits,budget} from "../verification.mjs";
 import {header,layout} from "./xpr.mjs";
 import {field,tag,ref,arrow,identity} from "./symbolic.mjs";
 import {sourceRows,directory,tableImage,need} from "./conversion-source.mjs";
@@ -108,38 +108,47 @@ function selected(pub,bytes) {
   }
   throw new Error("Missing selected theorem");
 }
-export function definitionInterpretation(pub,bytes) {
+export function definitionInterpretation(pub,bytes,limits=releaseLimits()) {
   const state=start(pub);
   const {table,records,physical,logical}=selected(pub,bytes);
   for(const r of records) declaration(state,r);
   if(state.hiddenBodies && logical>physical) {
     const length=encodeNat(table.length);
-    if(directoryTitle.length+length.length+physical>certificateLimit)
-      throw new VerificationLimit("Definition interpretation exceeds budget");
+    budget(directoryTitle.length+length.length+physical,limits.output,"Definition interpretation");
     return Buffer.concat([directoryTitle,length,table,Buffer.from(records.map(r=>r.kind))]);
   }
   const chunks=[title]; let size=title.length;
+  budget(size,limits.output,"Definition interpretation");
   for(const field of meaning(state)) {
     const encoded=encodeNat(field); size+=encoded.length;
-    if(size>certificateLimit) throw new VerificationLimit("Definition interpretation exceeds budget");
+    budget(size,limits.output,"Definition interpretation");
     chunks.push(encoded);
   }
   return Buffer.concat(chunks);
 }
 
-function gates(plan,io) {
+function* comparisons(plan) {
   if (!plan) return;
-  const tags=new Map(), transports=new Map();
-  function label(e) {
-    if (!tags.has(e)) tags.set(e,io.fresh());
-    return tags.get(e);
+  for (const {a,b,transport} of plan.gates)
+    yield {op:"compare",share:!!transport,a:transport?plan.root(a):a,b:transport?plan.root(b):b};
+}
+
+// Absolute slots survive a reset. Only the two per-proof maps start over.
+// The reader accepts any stock proof of a demanded port at the same slot.
+function dispatcher(io) {
+  let tags=new Map(),transports=new Map();
+  function label(key) {
+    if (!tags.has(key)) tags.set(key,io.fresh());
+    return tags.get(key);
   }
-  for(const g of plan.gates) {
-    if (!g.transport) { io.port(label(g.a),label(g.b)); continue; }
-    const a=label(plan.root(g.a)), b=label(plan.root(g.b));
-    if (transports.has(a)) io.cite(transports.get(a),a,b);
-    else transports.set(a,io.port(a,b));
-  }
+  return r=>{
+    if (r.op==="field") return io.field(r.n);
+    if (r.op==="reset") { tags=new Map(); transports=new Map(); return; }
+    const a=label(r.a), b=label(r.b);
+    if (!r.share) io.port(a,b);
+    else if (transports.has(r.a)) io.cite(transports.get(r.a),a,b);
+    else transports.set(r.a,io.port(a,b));
+  };
 }
 function fields(r,put) {
   const list=xs=>{ put(xs.length); xs.forEach(put); };
@@ -150,37 +159,68 @@ function fields(r,put) {
     put(r.result); put(+(r.body!==null)); if(r.body) list(r.body);
   } else list(r.schema);
 }
-export function compileConversion(pub,bytes,expected,audit) {
-  const entries=[]; let size=header.length, P=0,D=0,proofBytes=0,active=false;
-  function add(b) {
-    size+=b.length; if(size>certificateLimit) throw new VerificationLimit("Conversion output exceeds budget");
-    if(active) proofBytes+=b.length;
-    entries.push(b); return entries.length-1;
-  }
-  const put=x=>add(field(x)), io={fresh:()=>add(tag),port:(a,b)=>add(identity(a,b)),
-    cite:(j,a,b)=>add(Buffer.concat([ref(j),Buffer.of(8),arrow(a,b)]))};
+export function* conversionRequests(pub,bytes,expected,stats={}) {
   const {table,records,physical,logical}=selected(pub,bytes);
-  const pooled=logical>physical, state=start(pub,audit && {calls:0,unfolds:0,callNodes:0,unfoldNodes:0,unfoldEdges:0});
-  put(pooled?76:75); put(pub.wanted);
-  if(pooled) { put(table.length); for(const b of table) put(b); }
-  D=pooled?physical:logical;
+  const pooled=logical>physical, state=start(pub,stats.scans);
+  Object.assign(stats,{D:pooled?physical:logical,P:0,pooled,physical,logical,active:false});
+  const number=n=>({op:"field",n});
+  yield number(pooled?76:75); yield number(pub.wanted);
+  if(pooled) { yield number(table.length); for(const b of table) yield number(b); }
   for(const r of records) {
     const plan=declaration(state,r);
-    if(pooled) put(r.kind); else fields(r,put);
+    if(pooled) yield number(r.kind);
+    else {
+      const row=[];
+      fields(r,n=>row.push(n));
+      for(const n of row) yield number(n);
+    }
     if(plan) {
-      put(r.program.length); P+=r.program.length;
-      active=true; r.program.forEach(put);
-      gates(plan,io); active=false;
+      yield number(r.program.length); stats.P+=r.program.length; stats.active=true;
+      yield {op:"reset"};
+      for(const n of r.program) yield number(n);
+      yield* comparisons(plan); stats.active=false;
     }
   }
   pinMeaning(state,expected);
-  const count=encodeNat(entries.length);
-  if(size+count.length>certificateLimit) throw new VerificationLimit("Conversion output exceeds budget");
-  if(audit) audit({P,D,physical,logical,pooled,scans:state.scans,proofBytes,declarationBytes:size+count.length-proofBytes});
-  return Buffer.concat([header,count,...entries]);
 }
-export function pinConversion(pub,bytes,expected,entries=layout(bytes)) {
-  const state=start(pub); let at=0;
+
+export function emitRequests(requests,limit,account) {
+  // Coalesce short entries so that only one buffer per chunk survives emission.
+  const chunks=[]; let block,used=0,count=0,size=header.length;
+  function add(bytes) {
+    size+=bytes.length; budget(size+1,limit,"Conversion output");
+    if (!block || used+bytes.length>block.length) {
+      if(block) chunks.push(block.subarray(0,used));
+      block=Buffer.allocUnsafe(Math.min(65536,limit)); used=0;
+    }
+    bytes.copy(block,used); used+=bytes.length;
+    if(account) account(bytes.length);
+    return count++;
+  }
+  const issue=dispatcher({field:n=>add(field(n)),fresh:()=>add(tag),port:(a,b)=>add(identity(a,b)),
+    cite:(j,a,b)=>add(Buffer.concat([ref(j),Buffer.of(8),arrow(a,b)]))});
+  for(const r of requests) issue(r);
+  const prefix=encodeNat(count);
+  budget(size+prefix.length,limit,"Conversion output");
+  if(block) chunks.push(block.subarray(0,used));
+  return Buffer.concat([header,prefix,...chunks],size+prefix.length);
+}
+function scanCounts() {
+  return {calls:0,unfolds:0,callNodes:0,unfoldNodes:0,unfoldEdges:0};
+}
+export function compileConversion(pub,bytes,expected,audit,limits=releaseLimits()) {
+  const stats=audit?{scans:scanCounts()}:{};
+  let proofBytes=0;
+  const output=emitRequests(conversionRequests(pub,bytes,expected,stats),limits.output,
+    audit && (n=>{if(stats.active) proofBytes+=n;}));
+  if(audit) {
+    const {active,...counts}=stats;
+    audit({...counts,proofBytes,declarationBytes:output.length-proofBytes});
+  }
+  return output;
+}
+export function pinConversion(pub,bytes,expected,entries=layout(bytes),audit) {
+  const state=start(pub,audit && scanCounts()); let at=0;
   function next() { need(at<entries.length,"Truncated conversion certificate"); return entries[at++]; }
   function nat() {
     const e=next(); const [n,end]=readNat(bytes,e.start+1);
@@ -193,6 +233,7 @@ export function pinConversion(pub,bytes,expected,entries=layout(bytes)) {
     port(a,b){const i=at,e=next(); need(bytes.subarray(e.classifier,e.end).equals(arrow(a,b)),"Wrong transport classifier"); return i;},
     cite(j,a,b){const e=next(); need(bytes.subarray(e.start,e.end).equals(Buffer.concat([ref(j),Buffer.of(8),arrow(a,b)])),
       "Wrong shared transport citation");}};
+  const issue=dispatcher(io);
   const mode=small();
   need((mode===75 || mode===76) && small()===pub.wanted,"Wrong conversion theorem or profile");
   let table;
@@ -212,8 +253,10 @@ export function pinConversion(pub,bytes,expected,entries=layout(bytes)) {
         r.result=nat(); const def=small(); need(def<=1,"Invalid definition flag"); r.body=def?list(small):null;
       } else { need([2,6,14].includes(kind),"Unknown conversion row"); r.schema=list(small); r.program=kind===2?null:list(small); }
     }
-    gates(declaration(state,r),io);
+    const plan=declaration(state,r);
+    if(plan) { issue({op:"reset"}); for(const request of comparisons(plan)) issue(request); }
   }
   need(at===entries.length,"Trailing conversion entries"); pinMeaning(state,expected);
+  if(audit) audit(state.scans);
   return state;
 }

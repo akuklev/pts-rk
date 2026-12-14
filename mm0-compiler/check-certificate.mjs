@@ -1,19 +1,13 @@
-import {readFileSync, statSync} from "node:fs";
 import {join} from "node:path";
 import {classifierOffset} from "./let-check.mjs";
-import {certificateLimit, VerificationLimit, verificationLimits, verifyTarget, verifyExplicit} from "./verification.mjs";
-
-function read(path) {
-  const {size} = statSync(path);
-  if (!size || size > certificateLimit) throw new Error("Input outside the 1 MiB certificate checker limit");
-  return readFileSync(path);
-}
+import {readBounded, releaseLimits, VerificationLimit, verificationLimits, verifyTarget, verifyExplicit} from "./verification.mjs";
 
 try {
   const [build, certificate, classifier, ...extra] = process.argv.slice(2);
   if (!build || !certificate || (classifier !== "--public" && extra.length))
     throw new Error("Usage: node check-certificate.mjs BUILD CERTIFICATE [EXPECTED_CLASSIFIER | --public SPEC.mm0 THEOREM PROFILE [INTERPRETATION]]");
-  const pair = read(certificate);
+  const resources = releaseLimits(), read = path => readBounded(path, resources.input);
+  const pair = readBounded(certificate, resources.output);
   if (pair[0] === 0x45) { // 'E' starts the explicit title line.
     const {layout} = await import("./explicit/xpr.mjs");
     const entries = layout(pair), last = entries.at(-1);

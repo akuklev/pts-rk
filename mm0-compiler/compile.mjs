@@ -3,16 +3,9 @@
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { verificationLimits, VerificationLimit, verifyTarget, verifyExplicit, verifySource } from "./verification.mjs";
+import { budget, certificateLimit as limit, readBounded, releaseLimits, verificationLimits, VerificationLimit, verifyTarget, verifyExplicit, verifySource } from "./verification.mjs";
 
-const limit = 1048576;
 class CompilerLimit extends Error {}
-
-function readSource(path) {
-  const size = statSync(path).size;
-  if (!size || size > limit) throw new Error("Source input outside the 1 MiB limit");
-  return readFileSync(path);
-}
 
 // Ignore the optional MMB debug index during translation. Verify the
 // original bytes, including their original framing, against the source.
@@ -126,25 +119,28 @@ async function compile(args) {
     throw new Error("Unsupported profile for the direct explicit target");
   const declarations = ["scoped","symbolic","conversion"].includes(profile)
     ? await import("./explicit/symbolic-public.mjs") : null;
-  const resolved = declarations?.resolvePublic(specPath);
+  const resources = releaseLimits();
+  const inputLimit = profile === "conversion" ? resources.input : Math.min(limit, resources.input);
+  const readSource = path => readBounded(path, inputLimit);
+  const resolved = declarations?.resolvePublic(specPath, {...resources, input: inputLimit});
   const destination = statSync(output, {throwIfNoEntry: false});
   if (destination && [...(resolved?.paths ?? [specPath]), proofPath, modelPath].filter(Boolean).some(path => {
     const source = statSync(path);
     return source.dev === destination.dev && source.ino === destination.ino;
   })) throw new Error("Output must be distinct from the source inputs and interpretation");
   const spec = resolved?.bytes ?? readSource(specPath), proof = readSource(proofPath), name = Buffer.from(theorem);
-  if (!name.length || spec.length + name.length > limit || proof.length > limit)
-    throw new Error("Input outside the compiler's size bounds");
+  if (!name.length || !spec.length || !proof.length) throw new Error("Empty compiler input");
+  if (profile !== "conversion") budget(spec.length + name.length, inputLimit, "Native signature input");
   const limits = verificationLimits();
   let certificate;
   if (target === "explicit") {
     const {readPublic} = await import("./explicit/public.mjs");
     verifySource(spec, proof, true, limits);
-    const model = resolved ? declarations.symbolicPublic(spec,theorem,profile!=="symbolic",profile==="conversion") : await readPublic(dir, spec, name, backend);
+    const model = resolved ? declarations.symbolicPublic(spec,theorem,profile!=="symbolic",profile==="conversion",resources) : await readPublic(dir, spec, name, backend);
     if (profile==="conversion") {
       const {compileConversion,pinConversion}=await import("./explicit/conversion.mjs");
       const expected=modelPath && readSource(modelPath);
-      certificate=compileConversion(model,proof,expected);
+      certificate=compileConversion(model,proof,expected,undefined,resources);
       pinConversion(model,certificate,expected);
     } else if (modelPath) {
       const {compileGround,groundModel} = await import("./explicit/ground.mjs");
@@ -178,7 +174,8 @@ async function compile(args) {
       if (!certificate.subarray(last.classifier,last.end).equals(expected))
         throw new Error("Explicit certificate differs from the public classifier");
     }
-    verifyExplicit(certificate, limits);
+    budget(certificate.length, resources.output, "Explicit certificate");
+    verifyExplicit(certificate, limits, backend);
   } else {
     certificate = await (backend === "wasm" ? wasm : jvm)(dir, spec, name, proofStream(proof), profile);
     verifyTarget(join(dir, "checker-bounded.wasm"), certificate, limits, profile.startsWith("binding-") ? "split-lets" : "whole");

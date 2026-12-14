@@ -1,6 +1,6 @@
 # An MM0 proof compiler for PTS-rk
 
-This compiler takes an MM0 specification, its binary proof and the name of a public theorem. Its `explicit` target emits XPR7 certificates directly for projections, parameterized proofs with shared expressions, binders, private lemmas, proof-local dummies, local definitions and saved conversions, implication chains with constant-size public statements, ground rules with any number of ordered premises and shared proofs, and ground unary proofs under either a supplied interpretation or a public check of their axiom and rule citations. The recipient reconstructs the public claim and runs the stock Explicit PTS-rk checker. The default `native` target emits an annotated term and its classifier, including the compiler's binding and definition-conversion profiles. [Definition conversion and public interpretations](explicit/conversion.md) · [Scope, sharing and freshness](explicit/scoped.md) · [Symbolic calls and linear bounds](explicit/symbolic.md) · [Ground calls and model interpretation](explicit/ground-calls.md) · [Stock-checkable chain theorem](explicit/chain-cuts.md) · [Direct compiler, commands and measured bounds](explicit/README.md) · [Compiler design](DESIGN.md) · [Native target](https://github.com/TurtlePU/pts-rk/pull/7) · [Named-theorem correctness, physical size and replay cost](explicit/release-proof.md)
+This compiler takes an MM0 specification, its binary proof and the name of a public theorem. Its `explicit` target emits XPR7 certificates directly for projections, parameterized proofs with shared expressions, binders, private lemmas, proof-local dummies, local definitions and saved conversions, implication chains with constant-size public statements, ground rules with any number of ordered premises and shared proofs, and ground unary proofs under either a supplied interpretation or a public check of their axiom and rule citations. The recipient reconstructs the public claim and runs the stock Explicit PTS-rk checker. The default `native` target emits an annotated term and its classifier, including the compiler's binding and definition-conversion profiles. [Definition conversion and public interpretations](explicit/conversion.md) · [Scope, sharing and freshness](explicit/scoped.md) · [Symbolic calls and linear bounds](explicit/symbolic.md) · [Ground calls and model interpretation](explicit/ground-calls.md) · [Stock-checkable chain theorem](explicit/chain-cuts.md) · [Direct compiler, commands and measured bounds](explicit/README.md) · [Compiler design](DESIGN.md) · [Native target](https://github.com/TurtlePU/pts-rk/pull/7) · [Named-theorem correctness, physical size and replay cost](explicit/release-proof.md) [Byte-level correctness, verifier backends and budgets](explicit/runtime-refinement.md)
 
 [Proof paper (PDF)](paper/hilbert-roundtrip.pdf) · [LaTeX–Markdown source](paper/hilbert-roundtrip.LaTeX.md) · [Literate translator](compiler.lkt)
 
@@ -115,6 +115,28 @@ Add a file containing an independently chosen classifier as the final argument t
 The compiler accepts stripped and indexed MMB v1 from the pinned toolchain. Join a specification's imports with `mm0-rs join` before compiling. The source file plus theorem name, the original MMB, the normalized reader output and the certificate each have a 1 MiB limit. The binding caller supports 128 sorts, 4,096 term declarations, 4,096 judgments, 55 atoms per declaration, up to 255 ordinary parameters and a decoded expression depth of 64. [Wide and indexed input tests](tests/wide.mjs)
 
 Each verification process has a 4,000 ms deadline by default. The PTS-rk checker also has a 64 MiB Wasm linear-memory cap. Binding-call checks can verify a chain of annotated lets one lemma at a time using the stock checker. Set `MM0_VERIFY_TIMEOUT_MS` and `PTSRK_CHECK_MEMORY_MIB` to positive integers to adjust the verification bounds. [Verification runner](verification.mjs) · [Resource tests](tests/verification-limits.mjs)
+
+## Qualify the explicit compiler
+
+The release regression rebuilds the tutorial, HOL and Peano in stripped and indexed MMB v1. For each of the 111 public theorem names it checks the interpretation against its recorded SHA-256, compiles on JVM and Wasm, and runs each public recipient in a separate process. The four outputs for each theorem must be byte-identical and reproduce the recorded certificate size and SHA-256. [Regression driver](tests/explicit-corpus.mjs) · [Per-theorem reference data](../docs/direct-r-handoff/verification/mm0-compiler/linear-release-8-preflight-2026-12-14.json)
+
+Set `MM0_SOURCE` to the MM0 checkout at `0d414c0bfdaaeb7fea571895127abc1fa5a3d956`. Use `mm0-rs` and a specification-aware `mm0-c` built at that revision. Set `MM0RS` and `MM0C` to their paths if they are outside `PATH`. With `MM0_SOURCE` set and the Kotlin and WABT tools configured, the full suite builds a missing stock JVM kernel and runs the corpus regression.
+
+```sh
+bash mm0-compiler/tests/check.sh
+```
+
+To run just the corpus regression, use an existing stock JVM kernel or set `EXPLICIT_CHECKER_JAR` to its path. From a fresh checkout the first command builds it.
+
+```sh
+bash explicit/tools/build-kernels.sh
+build=$(mktemp -d)
+node mm0-compiler/tests/explicit-corpus.mjs "$build" "$MM0_SOURCE"
+```
+
+The driver prints its output directory and writes `qualification.json` after all checks pass. The report lists each public name and the opcodes used through the last public theorem in each input. Negative controls cover `Sorry`, unfinished conversions, changed sort flags, wrong theorem names, mismatched interpretation pins and one-byte-short budgets. A failed compilation must preserve the previous certificate.
+
+To compare checking costs, run `python3 mm0-compiler/bench/checking_cost.py /tmp/mm0-costs --mm0 "$MM0_SOURCE"` from the repository root with the same toolchain. The comparison records direct MM0 authentication, compilation, independent public reconstruction and both stock kernels on the same proofs. It includes repeated short calls and wide definition bodies. [Measurements, accounting and reproduction](explicit/checking-cost.md)
 
 ## Verify and rebuild the 0.3.0 bundle
 
