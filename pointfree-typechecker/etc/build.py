@@ -27,7 +27,6 @@ from literate_kotlin.source_pdf import write_source_pdf
 
 root = Path(__file__).resolve().parents[1]
 paper = root / "typechecker.lkt"
-reference = root / "archive/66-scheme"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("action", choices=["jvm", "extract", "measure", "paper", "prose"])
 parser.add_argument("output", nargs="?", type=Path)
@@ -81,9 +80,12 @@ def exposition(entries):
 
 if args.action == "prose":
     print("Edition\tMain text\tSections 1–4\tWasm appendix prose")
-    for edition in (reference, root):
-        document = parts((edition / "typechecker.lkt").read_text(encoding="utf-8"))
-        print(edition.name, *exposition(document), sep="\t")
+    with TemporaryDirectory(prefix="pointfree-comparison-") as directory:
+        reference = Path(directory) / "66-scheme"
+        subprocess.run(["bash", root.parent / "tools/pointfree-reference.sh", reference], check=True)
+        for edition in (reference, root):
+            document = parts((edition / "typechecker.lkt").read_text(encoding="utf-8"))
+            print(edition.name, *exposition(document), sep="\t")
     sys.exit(0)
 
 def counts():

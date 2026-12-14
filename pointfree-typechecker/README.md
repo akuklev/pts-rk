@@ -26,7 +26,7 @@ edition includes its 42-line reader in the literate source. The 66-scheme editio
 defines 29 lines of reader functions in its helpers. The WAT totals include
 comment-only lines. The telescope count includes the exported Rocq printers.
 Both modules were assembled with WABT 1.0.39 and default options.
-[66-scheme checker](archive/66-scheme/README.md) · [Reader functions](archive/66-scheme/etc/helpers.kt#L35)
+[66-scheme checker](https://github.com/akuklev/pts-rk/blob/64f994f244d57f1be7ad0d3ea324430fe95e4683/pointfree-typechecker/archive/66-scheme/README.md) · [Reader functions](https://github.com/akuklev/pts-rk/blob/64f994f244d57f1be7ad0d3ea324430fe95e4683/pointfree-typechecker/archive/66-scheme/etc/helpers.kt#L35)
 
 | Exposition | Telescope checker | 66-scheme checker |
 | --- | ---: | ---: |
@@ -41,6 +41,7 @@ the examples. The word count treats inline code spans as one word and omits form
 citations, code listings, metadata and the bibliography. The telescope edition uses
 185 more words in §§1–4, where it derives the 49 shapes. Its main text is 371 words
 shorter overall, and its Wasm commentary is 618 words shorter.
+The comparison uses the reference edition pinned in `tools/pointfree-reference.sh`.
 Run `python3 etc/build.py prose` to reproduce the word counts for both papers.
 
 ## Certificate format
@@ -104,7 +105,7 @@ rank assignments, including a rank above 2⁶⁰, and all 4,489 ordered rank-zer
 applications. It exercises dependent substitution, conversion, malformed
 streams and all 256 first bytes at six arities. Across 6,582 distinct inputs,
 both backends agreed on 578 acceptances and 6,004 rejections.
-The Rocq equivalence theorem concerns the mathematical catalogues. [Test driver](etc/compare.mjs) · [Rocq theorem](https://github.com/akuklev/pts-rk/blob/2990dd5527a4f6fad99f72a3fceb97a96f1209bd/theories/CombinatoryLogic-rk/CatalogueProductCompression.v)
+The Rocq equivalence theorem concerns the mathematical catalogues. [Test driver](etc/compare.mjs) · [Rocq theorem](https://github.com/akuklev/pts-rk/blob/64f994f244d57f1be7ad0d3ea324430fe95e4683/theories/CombinatoryLogic-rk/CatalogueProductCompression.v)
 
 For a checked judgement `j`, `j.term.toString()` and `j.type.toString()` print the same Rocq syntax as
 `NormalTerm.toString()`. Import `PTSrk.Syntax` and declare

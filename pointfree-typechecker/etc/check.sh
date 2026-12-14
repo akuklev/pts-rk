@@ -2,9 +2,10 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd -P)
 root=$(dirname "$here")
-reference="$root/archive/66-scheme"
 work=$(mktemp -d "${TMPDIR:-/tmp}/telescope-check.XXXXXX")
 printf 'Verification directory %s\n' "$work"
+reference="$work/66-scheme"
+bash "$root/../tools/pointfree-reference.sh" "$reference"
 python3 "$here/build.py" jvm "$work/jvm"
 python3 "$here/build.py" extract "$work/extracted"
 cmp "$work/extracted/typechecker.kt" "$here/typechecker.kt"
