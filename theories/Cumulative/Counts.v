@@ -16,71 +16,119 @@ Fixpoint eval (p : poly) (k : nat) :=
   | scale a => k * eval a k
   end.
 
-(** At most one local source can contribute, and it contributes once. *)
-Record offset n := offset_of { base : option (Fin n); amount : poly }.
-Arguments offset_of {_} _ _.
-Arguments base {_} _.
-Arguments amount {_} _.
-Definition zero {n} : offset n := offset_of None (constant 0).
-Definition project {n} (x : Fin n) := offset_of (Some x) (constant 0).
-Definition readout {n} (a : offset n) k (d : Fin n -> nat) :=
-  match base a with None => 0 | Some x => d x end + eval (amount a) k.
+(** Multivariate Horner syntax. A monomial is a constant scaled once
+    for each factor. Repeated indices give arbitrary powers. *)
+Inductive polynomial (k : nat) :=
+| number (c : nat)
+| sum (a b : polynomial k)
+| factor (v : Fin k) (a : polynomial k).
+Arguments number {_} _.
+Arguments sum {_} _ _.
+Arguments factor {_} _ _.
 
-Definition fixed {n} (a : offset n) : offset (S n) :=
+Fixpoint evaluate {k} (p : polynomial k) (m : Fin k -> nat) :=
+  match p with
+  | number c => c
+  | sum a b => evaluate a m + evaluate b m
+  | factor v a => m v * evaluate a m
+  end.
+
+(** On the diagonal this reduces to the original unary syntax. *)
+Fixpoint diagonal {k} (p : polynomial k) :=
+  match p with
+  | number c => constant c
+  | sum a b => plusP (diagonal a) (diagonal b)
+  | factor _ a => scale (diagonal a)
+  end.
+
+Lemma eval_diagonal {k} (p : polynomial k) m :
+  evaluate p (fun _ => m) = eval (diagonal p) m.
+Proof. induction p; cbn; congruence. Qed.
+
+(** At most one local source can contribute, and it contributes once.
+    k counts numerical inputs and n counts variables in the local context. *)
+Record offset k n := offset_of { base : option (Fin n); amount : polynomial k }.
+Arguments offset_of {_ _} _ _.
+Arguments base {_ _} _.
+Arguments amount {_ _} _.
+Definition zero {k n} : offset k n := offset_of None (number 0).
+Definition project {k n} (x : Fin n) : offset k n := offset_of (Some x) (number 0).
+Definition readout {k n} (a : offset k n) m (d : Fin n -> nat) :=
+  match base a with None => 0 | Some x => d x end + evaluate (amount a) m.
+
+Definition fixed {k n} (a : offset k n) : offset k (S n) :=
   offset_of (option_map fsucc (base a)) (amount a).
-Definition ignore_arg {n} (f : offset (S n)) : offset n :=
+Definition ignore_arg {k n} (f : offset k (S n)) : offset k n :=
   offset_of
     (match base f with
      | None => None
      | Some x => fin_match None (@Some (Fin n)) x end)
     (amount f).
-Definition apply_to {n} (f : offset (S n)) (a : offset n) : offset n :=
+Definition apply_to {k n} (f : offset k (S n)) (a : offset k n) : offset k n :=
   match base f with
   | None => offset_of None (amount f)
-  | Some x => fin_match (offset_of (base a) (plusP (amount a) (amount f)))
+  | Some x => fin_match (offset_of (base a) (sum (amount a) (amount f)))
                           (fun i => offset_of (Some i) (amount f)) x
   end.
-Definition repeat_effect {n} (f : offset (S n)) : offset (S n) :=
-  match base f with
-  | None => f
-  | Some x => fin_match (offset_of (Some fzero) (scale (amount f))) (fun _ => f) x
-  end.
 
-Lemma read_fixed {n} (a : offset n) k d x :
-  readout (fixed a) k (fin_match x d) = readout a k d.
+(** A zero iteration keeps the seed even when a positive iteration
+    would discard it. Only the zero pattern is needed to choose the base. *)
+Definition repeat_effect {k n} (v : Fin k) (live : bool)
+    (f : offset k (S n)) : offset k (S n) :=
+  if live then
+    match base f with
+    | None => f
+    | Some x => fin_match (offset_of (Some fzero) (factor v (amount f))) (fun _ => f) x
+    end
+  else project fzero.
+
+Lemma read_fixed {k n} (a : offset k n) m d x :
+  readout (fixed a) m (fin_match x d) = readout a m d.
 Proof. unfold fixed, readout. destruct (base a); reflexivity. Qed.
 
-Lemma read_ignore {n} (f : offset (S n)) k d :
-  readout (ignore_arg f) k d = readout f k (fin_match 0 d).
+Lemma read_ignore {k n} (f : offset k (S n)) m d :
+  readout (ignore_arg f) m d = readout f m (fin_match 0 d).
 Proof.
   unfold readout, ignore_arg. destruct (base f) as [x |]; [|reflexivity].
   dependent elimination x; reflexivity.
 Qed.
 
-Lemma read_apply {n} (f : offset (S n)) (a : offset n) k d :
-  readout (apply_to f a) k d = readout f k (fin_match (readout a k d) d).
+Lemma read_apply {k n} (f : offset k (S n)) (a : offset k n) m d :
+  readout (apply_to f a) m d = readout f m (fin_match (readout a m d) d).
 Proof.
   unfold readout, apply_to. destruct (base f) as [x |]; [|reflexivity].
   dependent elimination x; [cbn; lia | reflexivity].
 Qed.
 
-Lemma read_repeat {n} (f : offset (S n)) (d : Fin n -> nat) k x :
-  0 < k -> readout (repeat_effect f) k (fin_match x d) =
-    Nat.iter k (fun y => readout f k (fin_match y d)) x.
+Definition positive (x : nat) := negb (Nat.eqb x 0).
+
+Lemma read_repeat {k n} (v : Fin k) (f : offset k (S n)) (d : Fin n -> nat) m x :
+  readout (repeat_effect v (positive (m v)) f) m (fin_match x d) =
+    Nat.iter (m v) (fun y => readout f m (fin_match y d)) x.
 Proof.
-  intro pos. destruct f as [src p]. unfold readout, repeat_effect. cbn [base amount]. destruct src as [y |].
-  - dependent elimination y as [fzero | fsucc y].
-    + change (x + k * eval p k =
-              Nat.iter k (fun y => y + eval p k) x).
-      generalize (eval p k). intros a. clear pos. induction k as [|k ih]; [cbn; lia |].
-      change (x + S k * a = Nat.iter k (fun y => y + a) x + a). lia.
-    + destruct k; [lia | reflexivity].
-  - destruct k; [lia | reflexivity].
+  destruct f as [src p]. unfold readout, repeat_effect. cbn [base amount].
+  destruct (Nat.eq_dec (m v) 0) as [e | ne].
+  - rewrite e. cbn. lia.
+  - assert (pos : positive (m v) = true).
+    { unfold positive. rewrite (proj2 (Nat.eqb_neq _ _) ne). reflexivity. }
+    rewrite pos. destruct src as [y |].
+    + dependent elimination y as [fzero | fsucc y].
+      * change (x + m v * evaluate p m =
+          Nat.iter (m v) (fun y => y + evaluate p m) x).
+        clear ne pos. generalize (evaluate p m), (m v). intros a r.
+        induction r as [|r ih]; [cbn; lia |].
+        change (x + S r * a = Nat.iter r (fun y => y + a) x + a). lia.
+      * destruct (m v); [lia | reflexivity].
+    + destruct (m v); [lia | reflexivity].
 Qed.
 
-(** The input literal iterates [m] times. Its multiplicity is visible in
-    the polynomial only when its index i equals the observation index j. *)
+(** Iteration on a carrier of rank < j is invisible. Its coordinate
+    is set to zero before choosing the pattern or reading a polynomial. *)
 Definition clock i j m := if Nat.eqb i j then m else 0.
+Definition visible {k} (i : Fin k -> nat) j (m : Fin k -> nat) (v : Fin k) :=
+  clock (i v) j (m v).
+Definition pattern {k} (mask : Fin k -> bool) (m : Fin k -> nat) :=
+  forall v, mask v = positive (m v).
 
 Module BySort (Law : SortLaw).
 Module Obs := Observation.BySort Law.
@@ -102,21 +150,23 @@ Proof.
   split; [eapply (@times_typed cumulative); eassumption | apply hg; assumption].
 Qed.
 
-Lemma numeral_step {n} i j m A g (f : offset (S n)) d :
-  i <= j -> (0 < m \/ i < j) -> extended (probe j) A (𝓤 i) ->
+Lemma numeral_step {k n} (v : Fin k) i j m mask A g (f : offset k (S n)) d :
+  i v <= j -> pattern mask (visible i j m) -> extended (probe j) A (𝓤 (i v)) ->
   extended (probe j) g (endo A) ->
-  acts j A g (fun x => readout f (clock i j m) (fin_match x d)) ->
-  acts j A (literal i m $ A $ g)
-    (fun x => readout (repeat_effect f) (clock i j m) (fin_match x d)).
+  acts j A g (fun x => readout f (visible i j m) (fin_match x d)) ->
+  acts j A (literal (i v) (m v) $ A $ g)
+    (fun x => readout (repeat_effect v (mask v) f) (visible i j m) (fin_match x d)).
 Proof.
-  intros ij pos hA tg ag a x ta ha. destruct (Nat.eq_dec i j) as [e | ne].
-  - unfold clock in *. rewrite (proj2 (Nat.eqb_eq _ _) e) in *.
-    rewrite read_repeat by lia.
-    destruct (act_iter _ _ _ _ _ _ m tg ag ta ha) as [_ h].
+  intros ij pos hA tg ag a x ta ha. destruct (Nat.eq_dec (i v) j) as [e | ne].
+  - rewrite (pos v), read_repeat.
+    assert (eq : visible i j m v = m v).
+    { unfold visible, clock. rewrite (proj2 (Nat.eqb_eq _ _) e). reflexivity. }
+    rewrite eq.
+    destruct (act_iter _ _ _ _ _ _ (m v) tg ag ta ha) as [_ h].
     eapply tracks_conv; [exact h | reflexivity |].
-    symmetry. apply def_equiv_prop. exists (times m g a).
+    symmetry. apply def_equiv_prop. exists (times (m v) g a).
     split; [apply literal_iterates | constructor].
-  - eapply invisible with (r:=i); [lia | exists A; split; [reflexivity | assumption]].
+  - eapply invisible with (r:=i v); [lia | exists A; split; [reflexivity | assumption]].
 Qed.
 
 Lemma tracks_app j T t d A B u :

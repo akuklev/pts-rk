@@ -11,8 +11,9 @@ cd "$root"
 git archive "$pin" dune-project theories | tar -xf - -C "$work/pristine"
 (cd "$work/pristine" && dune build -j 2 --no-buffer theories/Ranks.vo) > "$work/pristine-build.log" 2>&1
 units=(Rules Principal Checking RankView Normalization Heads Canonicity Low RankTest Separation
-       ChurchIteration GrowthControl Observation Counts Effects Polynomial RankLimits
-       TwoSlots ExactRank Audit Spectrum Degree Redexes Rounds Scan FullAudit)
+       ChurchIteration GrowthControl Observation Counts Arity Effects Polynomial RankLimits
+       TwoSlots ExactRank Audit Spectrum Degree Redexes Rounds Scan FullAudit
+       Branches Many ArityAudit)
 targets=(); libraries=()
 for unit in "${units[@]}"; do
     targets+=("theories/Cumulative/$unit.vo")
