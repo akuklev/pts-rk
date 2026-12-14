@@ -71,7 +71,7 @@ node mm0-compiler/compile.mjs "$build" "$fixture.mm0" "$build/binding.mmb" \
   folded "$build/folded.bin" wasm binding
 ```
 
-In the `binding` profile, an open metavariable becomes a function of its declared dependencies. The example uses an outer variable `x` and a fresh inner variable `d`. The unfolded body is `all d (conj (P x) (conj Q (atom d)))` in the target notation. The compiler emits the transparent definition as annotated lambdas. The stock checker accepts the projected hypothesis at the folded classifier by β-conversion. Both backends produce the same 462-byte pair. [MM0 statement](tests/fixtures/binding.mm0) · [Literal target tests](tests/binding.mjs) · [Kernel scope and reduction lemmas](rocq/theories/mm0_compiler/DependencyScope.v)
+In the `binding` profile, an open metavariable becomes a function of its declared dependencies. The example uses an outer variable `x` and a fresh inner variable `d`. The unfolded body is `all d (conj (P x) (conj Q (atom d)))` in the target notation. The compiler emits the transparent definition as annotated lambdas. The stock checker accepts the projected hypothesis at the folded classifier by β-conversion. Both backends produce the same 238-byte pair. [MM0 statement](tests/fixtures/binding.mm0) · [Literal target tests](tests/binding.mjs) · [Kernel scope and reduction lemmas](rocq/theories/mm0_compiler/DependencyScope.v)
 
 This profile covers converted hypothesis projections with public transparent definitions. The public file supplies each definition's equation. The selector finds the theorem by name, and `mm0-c` authenticates the public declaration, dependency masks and definition bodies against the binary. The compiler replays `Term`, `TermSave`, `Ref`, `Dummy`, `Hyp`, `Save`, `Conv`, `Refl`, `Sym`, `Cong` and `Unfold`. Its declaration reader accepts `UTerm`, `URef`, `UDummy` and the hypothesis delimiters. [Binding proof reader](binding-mmb.lkt) · [Scope-aware elaboration](binding.lkt)
 
@@ -84,7 +84,7 @@ node mm0-compiler/compile.mjs "$build" "$fixture.mm0" "$build/dummy.mmb" \
   with_dummy "$build/with-dummy.bin" wasm binding-calls
 ```
 
-The `binding-calls` classifier adds one inhabitant per dummy-capable sort after the public axiom parameters. The choice of sorts comes from the declaration flags. Source dummy identities remain distinct for MM0's syntactic dependency checks. In the target, an unbound use of a dummy receives its sort's inhabitant, and a use bound by an operation receives that binder's variable. The 232-byte example proves the translated conclusion by applying `discharge d (point d)` with the supplied inhabitant. [MM0 proof](tests/fixtures/dummy.mm1) · [Original PTS typing](rocq/theories/mm0_compiler/inhabitation/Dummy.v)
+The `binding-calls` classifier adds one inhabitant per dummy-capable sort after the public axiom parameters. The choice of sorts comes from the declaration flags. Source dummy identities remain distinct for MM0's syntactic dependency checks. In the target, an unbound use of a dummy receives its sort's inhabitant, and a use bound by an operation receives that binder's variable. The 124-byte example proves the translated conclusion by applying `discharge d (point d)` with the supplied inhabitant. [MM0 proof](tests/fixtures/dummy.mm1) · [Original PTS typing](rocq/theories/mm0_compiler/inhabitation/Dummy.v)
 
 The profile adds `Thm`, `ThmSave`, `ConvCut` and `ConvSave` to the binding replay and preserves `UTermSave` aliases. The theorem's dependency masks determine which atoms to abstract in each actual argument. The compiler emits each reachable earlier theorem once as an annotated let binding. Sorts, public operators, local definitions and judgments may be interleaved. Public equations and judgment headers use the public term vocabulary. [Binding-call tests](tests/binding-calls.mjs) · [Local-definition tests](tests/local-definitions.mjs)
 
@@ -106,20 +106,20 @@ The compiler accepts stripped and indexed MMB v1 from the pinned toolchain. Join
 
 Each verification process has a 4,000 ms deadline by default. The PTS-rk checker also has a 64 MiB Wasm linear-memory cap. Binding-call checks can verify a chain of annotated lets one lemma at a time using the stock checker. Set `MM0_VERIFY_TIMEOUT_MS` and `PTSRK_CHECK_MEMORY_MIB` to positive integers to adjust the verification bounds. [Verification runner](verification.mjs) · [Resource tests](tests/verification-limits.mjs)
 
-## Verify and rebuild the 0.2.0 bundle
+## Verify and rebuild the 0.3.0 bundle
 
 The bundle includes both compilers and their sources, the pinned tutorial proof, a manifest and an independent checker for the public theorem `id`. Its certificate proves `Π(A : W). Pr (imp A A)` under the nine listed theory parameters. The verifier reconstructs the classifier from the pinned public statement and checks the annotated subject at that type. [Bundle guide and theory parameters](release/BUNDLE.md)
 
 ```sh
-node mm0-compiler/release/build.mjs "$MM0_SOURCE" "$PWD/_build/mm0-compiler-release"
+node mm0-compiler/release/build.mjs "$MM0_SOURCE" _build/mm0-compiler-release
 release=$(mktemp -d)
-tar -xzf _build/mm0-compiler-release/ptsrk-mm0-compiler-0.2.0.tar.gz -C "$release"
-bundle="$release/ptsrk-mm0-compiler-0.2.0"
+tar -xzf _build/mm0-compiler-release/ptsrk-mm0-compiler-0.3.0.tar.gz -C "$release"
+bundle="$release/ptsrk-mm0-compiler-0.3.0"
 node "$bundle/mm0-compiler/release/verify.mjs" "$bundle"
 node "$bundle/mm0-compiler/release/build.mjs" "$MM0_SOURCE" "$release/rebuilt"
 ```
 
-Set `MM0_SOURCE` to the pinned upstream checkout and configure the build tools below. Add `--source` to the verification command to recheck the MM0 proof with `mm0-c`. The archive rebuilt byte for byte from two fresh build directories and from its extracted source. The tested toolchain used Kotlin/JVM 2.4.0, JDK 25.0.4, WABT 1.0.39, Node.js 20.2.0, Python 3.13.0 with Pygments 2.21.0 and mm0-rs 0.1.0. [Recorded extractor revision](https://github.com/akuklev/Literate_Kotlin/tree/1ab64148532da64ead6a1073c0f5444ddd1ddc08)
+Set `MM0_SOURCE` to the pinned upstream checkout and configure the build tools below. Add `--source` to the verification command to recheck the MM0 proof with `mm0-c`. Release 0.2.0 was reproduced byte for byte from two fresh build directories and from its extracted source. The tested toolchain used Kotlin/JVM 2.4.0, JDK 25.0.4, WABT 1.0.39, Node.js 20.3.0, Python 3.13.0 with Pygments 2.21.0 and mm0-rs 0.1.0. [Recorded extractor revision](https://github.com/akuklev/Literate_Kotlin/tree/1ab64148532da64ead6a1073c0f5444ddd1ddc08)
 
 ## Round-trip an original Hilbert typing certificate
 
@@ -150,4 +150,4 @@ Install Python 3 with Pygments, Literate Kotlin, a JDK and Kotlin/JVM, WABT, Nod
 
 The suite rebuilds both compiler backends and the independent checker. Projection checks cover reordered declarations, renamed parameters and repeated premises. The binding suites exercise direct, local, public and saved theorem calls, unfolding and a forbidden dependency in a theorem application. They also compare different proofs at the same classifier and verify the proof-level dummy specialization. The release test replays both compilers from the extracted archive and rejects a well-typed certificate of a different theorem even when its manifest hashes match. [Projection tests](tests/milestone.mjs) · [Composition tests](tests/composition.mjs) · [Binding tests](tests/binding.mjs) · [Binding-call tests](tests/binding-calls.mjs) · [Release tests](tests/release.mjs)
 
-Set `MM0_SOURCE` to the pinned upstream checkout to test the tutorial theorem `id` against its original MM0 specification. Both the dependency-complete prefix and the full upstream MM1 file produce the same 970-byte certificate on both backends. Its independently reconstructed classifier occupies 359 bytes. [Tutorial proof test](tests/tutorial.mjs)
+Set `MM0_SOURCE` to the pinned upstream checkout to test the tutorial theorem `id` against its original MM0 specification. Both the dependency-complete prefix and the full upstream MM1 file produce the same 490-byte certificate on both backends. Its independently reconstructed classifier occupies 182 bytes. [Tutorial proof test](tests/tutorial.mjs)

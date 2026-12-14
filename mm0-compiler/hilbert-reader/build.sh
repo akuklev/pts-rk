@@ -34,5 +34,6 @@ rocq compile -q -w -overriding-logical-loadpath -Q "$base" PTSrk \
   -Q "$base/mm0_compiler/binary" PTSrk.MM0Compiler.Binary \
   -Q "$base/mm0_compiler/binary/native" PTSrk.MM0Compiler.NativeBinary Extract.v
 cp "$here/read.ml" .
-ocamlopt -o read reader.mli reader.ml read.ml
+cp "$here/native_nat.ml" .
+ocamlopt -o read reader.mli reader.ml native_nat.ml read.ml
 "${KOTLINC:-kotlinc}" -Werror -cp "$compiler/compiler.jar" "$here/Trace.kt" -d trace.jar

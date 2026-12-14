@@ -32,22 +32,22 @@ const rows = {
 // the second hypothesis and #3 at the goal. In later, the two Y proofs
 // have indices 2 and 0, and only the latter is the selected proof.
 const gold = {
-  head: ["030000 030000 030101000000 030101000000 0101000000",
-         "040000 040000 040101000000 040101000000 0103000000"],
-  tail: ["030000 030000 030101000000 030101000000 0100000000",
-         "040000 040000 040101000000 040101000000 0102000000"],
-  middle: ["030000 030000 030000 030101000000 030101000000 030104000000 0101000000",
-           "040000 040000 040000 040101000000 040101000000 040104000000 0103000000"],
-  later: ["030000 030000 030100000000 030102000000 030102000000 0100000000",
-          "040000 040000 040100000000 040102000000 040102000000 0103000000"],
+  head: ["0300000300000301010301010101",
+         "0400000400000401010401010103"],
+  tail: ["0300000300000301010301010100",
+         "0400000400000401010401010102"],
+  middle: ["0300000300000300000301010301010301040101",
+           "0400000400000400000401010401010401040103"],
+  later: ["0300000300000301000301020301020100",
+          "0400000400000401000401020401020103"],
 };
 // Every one of the 130 distinct parameters is used in order. At its
 // hypothesis binder each parameter is #129. Under all 260 binders the
 // last hypothesis is #0 and its type is #130. These are target indices;
 // the source proof selects heap slot 259.
 gold.wide = [
-  "030000".repeat(130) + "030181000000".repeat(130) + "0100000000",
-  "040000".repeat(130) + "040181000000".repeat(130) + "0182000000",
+  "030000".repeat(130) + "03018101".repeat(130) + "0100",
+  "040000".repeat(130) + "04018101".repeat(130) + "018102",
 ];
 function pair(name) {
   return gold[name].map(part => Buffer.from(part.replaceAll(" ", ""), "hex"));
@@ -119,7 +119,7 @@ assert.equal(readFileSync(wide.mmb).subarray(-9).toString("hex"), "9203010000000
 await request(wide, "wide", true);
 assert.equal(await check(Buffer.concat([pair("head")[0], pair("tail")[1]])), 0);
 const [escaped, middleType] = pair("middle");
-escaped.writeUInt32LE(6, escaped.length - 4); // Six binders permit indices 0 through 5.
+escaped[escaped.length - 1] = 6; // Six binders permit indices 0 through 5.
 assert.equal(await check(Buffer.concat([escaped, middleType])), 0);
 await request(original, "nonexistent", false, Buffer.from("keep existing artifact")); // Only the compiler takes a name.
 

@@ -12,13 +12,15 @@ Local Open Scope N_scope.
 Lemma unary_length i : length (Statement.heads (quote_nat i))=S i.
 Proof. induction i; cbn; auto. Qed.
 
-(** Any variable in a representable public MM0 statement already fits the
-    four-byte native index. Its quotation contains one successor per index. *)
+(** Quoting a rank or index costs one successor per unit. The MM0 file bound
+    therefore puts every quoted Nat inside the native 63-bit range. *)
+Lemma small_fits n : n < 4294967296 -> NativeWire.fits_nat n = true.
+Proof. intro H. unfold NativeWire.fits_nat. rewrite N.div_small by lia. reflexivity. Qed.
 Lemma index_room n (t:Term nat n) :
   N.of_nat (length (Statement.heads (quote_term t))) < 4294967296 -> NativeWire.fits t=true.
 Proof.
   induction t; cbn [quote_term Statement.heads NativeWire.fits]; intro H; auto.
-  all: try solve [apply N.ltb_lt; cbn [length] in H; rewrite unary_length in H; lia].
+  all: try solve [apply small_fits; cbn [length] in H; rewrite unary_length in H; lia].
   all: apply Bool.andb_true_iff; cbn [length] in H; rewrite length_app in H;
     split; [apply IHt1|apply IHt2]; lia.
 Qed.

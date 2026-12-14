@@ -63,7 +63,7 @@ for (const [i,name] of cases.entries()) {
     const rank=[1,0,31][i-5];
     const nat=Array.from({length:rank}).reduce(x=>"(s "+x+")","z");
     spec=Buffer.concat([base,Buffer.from("\ntheorem certified: $ h (u "+nat+") (u z) $;\n")]);
-    expected=Buffer.from(rank ? [0,rank,0,0,0] : [0,0,0,0]);
+    expected=Buffer.from([0,rank,0,0]);
   }
   writeFileSync(join(d,"theorem.mm0"),spec); writeFileSync(pin,expected);
   await compare(spec,bytes,expected,pin);
@@ -139,7 +139,7 @@ cli(publish(redexPin,redexDir),0);
 assert.deepEqual(reference(readFileSync(join(redexDir,"theorem.mmb"))),redexBytes);
 // A representable file can exceed the bounded front ends' expression depth.
 const high=join(out,"U256"); mkdirSync(high);
-const highPin=Buffer.from([0,1,1,0,0,0]), highPath=join(high,"theorem.mmb");
+const highPin=Buffer.from([0,0x82,0,0,0]), highPath=join(high,"theorem.mmb");
 verifyTarget(join(compiler,"checker-bounded.wasm"),highPin);
 const highClaim=execFileSync(join(reader,"read"),["--export",highPath],{input:highPin});
 const highSpec=Buffer.concat([base,Buffer.from("\ntheorem certified: $ "),highClaim,Buffer.from(" $;\n")]);

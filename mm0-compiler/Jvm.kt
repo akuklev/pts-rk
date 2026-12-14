@@ -12,7 +12,7 @@ private fun limit(message: String): Nothing {
 // Process transport only. The three front-end inputs are immutable snapshots.
 fun main(args: Array<String>) {
     val profile = args.singleOrNull() ?: "projection"
-    require(args.size <= 1 && profile in listOf("projection", "nonbinding", "binding", "binding-calls", "binding-concrete"))
+    require(args.size <= 1 && profile in listOf("projection", "nonbinding", "binding", "binding-calls", "binding-concrete", "explicit-public"))
     val nonbinding = profile == "nonbinding"
     val input = DataInputStream(System.`in`.buffered())
     fun bytes(): ByteArray {
@@ -22,6 +22,13 @@ fun main(args: Array<String>) {
     }
     val spec = bytes()
     val name = bytes()
+    if (profile == "explicit-public") {
+        require(input.read() == -1)
+        val signature = readNonbindingSignature(spec, name)
+        require(signature.isNotEmpty()) { "Invalid public signature or missing theorem" }
+        System.out.write(signature)
+        return
+    }
     val proof = bytes()
     require(input.read() == -1)
     if (profile.startsWith("binding")) {

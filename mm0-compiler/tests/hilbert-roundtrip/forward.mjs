@@ -21,7 +21,7 @@ const p = [["A",u0],["B",pi([["x","A"]],u1)]];
 const examples = [
   ["K1",lam(k,"x"),pi(k,"A"),"coreK"],
   ["S1",lam(s,app("f","x",app("g","x"))),pi(s,app("C","x",app("g","x"))),"coreS"],
-  ["K12",pi(k.slice(0,2),Buffer.from([0,2,0])),u1,"sortK2p"],
+  ["K12",pi(k.slice(0,2),Buffer.from([0,2])),u1,"sortK2p"],
   ["P1",lam(p,pi([["x","A"]],app("B","x"))),pi(p,u1),"coreP"],
   ["UniformI",lam([["A",u0],["x","A"]],"x"),pi([["A",u0],["x","A"]],"A"),"coreI"]
 ];

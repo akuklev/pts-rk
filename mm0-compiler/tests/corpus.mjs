@@ -10,14 +10,14 @@ const build = resolve(buildArg), compiler = resolve(compilerArg);
 const work = mkdtempSync(join(build, "corpus-"));
 const programs = [
   ["hol", "b121aac4e8cae57670e54bbacc3cf826f740abf2643565c0dc9b876618af4602", [
-    ["lamTR", "fdff0e36535c5872f5fdfff11d1522be1877286d59bfb0b99134e8b646962e30"],
-    ["TT", "b2233172cece74e96015add303154ab53a633a60a9ce8778fee60662f24e552d"],
-    ["IMP_TRANS", "d67ca6229fa8022b576d73f6ae499eb367333897770dfef4c521d441a108ead7"],
+    ["lamTR", "e9d2717f23cabd7d88bb6fe7c9348aab53849ece9c492ec68d1abc1b42f3005f"],
+    ["TT", "b379c57572483fd4bdaea3ed7b442b83328842934cf0732781f8e54d0979385d"],
+    ["IMP_TRANS", "32870d87893b157257a896345ae3191ba7bf08c4fcc075de8176b40081d46dd6"],
   ]],
   ["peano", "737f6f8fb28441da73f4df03733cc244cbb23de7e059e82ed3c9f92875541813", [
-    ["ifppos", "399d910684d6f237f12df70cacb02288fa5ce04079e59898200d1a9986fb6681"],
-    ["ifpneg", "d9697bdbd71b073652cf78b1687353a622c944347b173cb71c71453b73034c80"],
-    ["divmod", "890497850287cdc89b496e8b15df46938cf86684038aca3dce76cc0a24dd2276"],
+    ["ifppos", "e80d63cc283b0283f6b8e8fd2e22870e8c34bbb211db58c97c16529cc017e719"],
+    ["ifpneg", "7b96fac40e6dba82a682b7e857d37495251b07a9b11a4c1129417ad690d733a6"],
+    ["divmod", "3b7ad9b6290a443fb9d2a8d9ad72cda34f8afeddab98edb6f3425b4fc863a3bb"],
   ]],
 ];
 for (const [program, binary, theorems] of programs) {
@@ -53,6 +53,6 @@ execFileSync(process.env.MM0RS || "mm0-rs", ["compile", "--strip", "-W", source,
 for (const backend of ["wasm", "jvm"]) {
   const out = join(work, "many-" + backend + ".bin");
   execFileSync(process.execPath, [join(compiler, "compile.mjs"), build, spec, mmb, "many", out, backend, "binding-calls"]);
-  assert.equal(sha256(readFileSync(out)), "8329e53994f1740e97f5f7fd38a5fc0e481a3ca084078fe4aaeefcc58df6bb47");
+  assert.equal(sha256(readFileSync(out)), "44ecea1589b95b926c3c1d3c5ce7e58a758aadc21687ca5a350f30807ea3e56b");
 }
 console.log("Full pinned HOL and Peano inputs passed for six named theorems on both backends. Artifacts:", work);

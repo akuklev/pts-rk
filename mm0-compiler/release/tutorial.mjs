@@ -15,7 +15,7 @@ export const tutorial = {
   fullProof: "777fc66789be40ab67fd32248d45d01cf8b2999ba02b9adb1d537f62d16071d6",
   proofPrefix: "091a2fd238843b7caf8eb11500300aec5e37f3dd963a504ff8f1a9e86dfc943b",
   binary: "2c6e2a417a72ef9352a6a0fc37316468fe5fb7b3fa2b94794da5a2fdb49564dd",
-  certificate: "f275867c20fa94f31988caa4b3386d49af9fd2d41cc1f7a9a51ea8527986b1ec",
+  certificate: "28a901d39108178d79797a08a8f0ddacbac1f9b823af8c19c4c89c94c912afcc",
 };
 
 const holds = p => app("Pr", p);

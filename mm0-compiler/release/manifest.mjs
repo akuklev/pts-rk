@@ -8,7 +8,7 @@ export const runtime = [...units.map(unit => unit + ".wasm"), "compiler.jar",
   "checker.wasm", "checker-bounded.wasm", "checker-bounded.wat"];
 export const sources = [...units.flatMap(unit => [unit + ".lkt", unit + ".wat"]),
   "Jvm.kt", "build.sh", "compile.mjs", "check-certificate.mjs", "verification.mjs",
-  "checker-worker.mjs", "let-check.mjs", "tests/target.mjs",
+  "checker-worker.mjs", "let-check.mjs", "nat.mjs", "tests/target.mjs",
   "release/archive.py", "release/build.mjs", "release/BUNDLE.md", "release/compile-tutorial.mjs",
   "release/manifest.mjs", "release/tutorial.mjs", "release/verify.mjs"];
 export const files = ["README.md", "normsubst-typechecker/typechecker.wat",
@@ -18,7 +18,7 @@ export const files = ["README.md", "normsubst-typechecker/typechecker.wat",
 
 export const declaration = {
   format: 1,
-  version: "0.2.0",
+  version: "0.3.0",
   mm0Revision: tutorial.revision,
   mm0Specification: tutorial.specFile,
   mm1Proof: tutorial.proofFile,
@@ -32,10 +32,10 @@ export const declaration = {
 export const bundleName = "ptsrk-mm0-compiler-" + declaration.version;
 
 export const fixedHashes = {
-  "normsubst-typechecker/typechecker.wat": "2f9f8a531223e96a097a76741c198d7948f0ce389b7ec20fa0bb7e6cd251af1f",
-  "build/checker.wasm": "0b19b43869c9b05a19ece24aeb709cdc6428989a1f46bcb71dd4c9aee1411b83",
-  "build/checker-bounded.wat": "b4c80efc9af1c77ce2d9796b06dc710e26abfd4ff034c43d86ff7d4f6c14f694",
-  "build/checker-bounded.wasm": "a5a7e67052315d6e551c31374f1099c8b584d258bc4db0aed902abf6c8cfb183",
+  "normsubst-typechecker/typechecker.wat": "c931328d4bb8abb497db6e12a47c314b189b70d077a868b577b3fad9d1f22571",
+  "build/checker.wasm": "e946e45444b179d392e1a7e7375fc2090ec898e684a694bc3b382bc4733e504d",
+  "build/checker-bounded.wat": "eb99ecf0dc142590b21c23e1a69ad552f96a4033218aa19f2ae5d643883b730d",
+  "build/checker-bounded.wasm": "bf1b60eee3891de6917c46dcc5e4bf6d7294638ca5b80a50f1a8e55a90283103",
   "tutorial/id.mm0": tutorial.spec,
   "tutorial/id.mm1": tutorial.proofPrefix,
   "tutorial/id.mmb": tutorial.binary,

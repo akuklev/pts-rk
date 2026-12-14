@@ -167,14 +167,14 @@ of writing.
 
   def universe(rank : Int32)
     put(0)
-    if (rank != 0)
-      put(rank)
-    put(0)
+    if (rank >= 128) put(128 or (rank ushr 7))
+    put(rank and 127)
 
   def variable(level : Int32, depth : Int32)
-    require(level in 0..<depth && written <= bytes.size - 5)
-    writeVariable(bytes, written, depth - 1 - level)
-    written += 5
+    require(level in 0..<depth)
+    val index = depth - 1 - level
+    if (written > bytes.size - 1 - natWidth(index)) throw java.nio.BufferOverflowException()
+    written ≔ writeVariable(bytes, written, index)
 
   def theory(tag : Int32)
     for (i in 0..<program.sorts)
@@ -233,7 +233,7 @@ of writing.
       proposition(words, start, base, decl.params, wire, depth)
 
 %compiled[Wasm]
-  %source[wat]{nonbinding.wat:201-322}
+  %source[wat]{nonbinding.wat:201-326}
 
 # Proof replay and lemma bindings
 
@@ -327,7 +327,7 @@ The independent target checker checks the resulting applications.
         stack.add(value.left)
 
 %compiled[Wasm]
-  %source[wat]{nonbinding.wat:323-469}
+  %source[wat]{nonbinding.wat:327-473}
 
 @def linkNonbinding(signature : ByteArray, binary : ByteArray) : ByteArray
   if (signature.size % 4 != 0 || binary.size % 4 != 0 || signature.size > 1048576 || binary.size > 1048576)
@@ -363,6 +363,6 @@ The independent target checker checks the resulting applications.
   Their arguments are emitted in reverse order after the selected proof.
   The classifier is generated from the public rows, with the same theory
   parameter order in both backends.
-  %source[wat]{nonbinding.wat:470-517}
+  %source[wat]{nonbinding.wat:474-521}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}

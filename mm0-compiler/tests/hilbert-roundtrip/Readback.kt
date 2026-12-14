@@ -11,21 +11,25 @@ private fun numeral(e: BindingExpr): Int = when (e.head - 256) {
     else -> error("expected a constructor numeral")
 }
 
+private fun writePilotNat(out: ByteArrayOutputStream, n: Int) {
+    require(n in 0..255)
+    if (n >= 128) out.write(128 or (n ushr 7))
+    out.write(n and 127)
+}
+
 private fun native(out: ByteArrayOutputStream, e: BindingExpr, depth: Int) {
     val op = e.head - 256
     when (op) {
         2 -> {
             out.write(0)
             val n = numeral(e.children.single())
-            require(n <= 255)
-            if (n != 0) out.write(n)
-            out.write(0)
+            writePilotNat(out, n)
         }
         3 -> {
             val i = numeral(e.children.single())
             require(i < depth)
             out.write(1)
-            repeat(4) { out.write(i ushr (8 * it)) }
+            writePilotNat(out, i)
         }
         4, 5, 6 -> {
             val tag = when (op) { 4 -> 2; 5 -> 4; else -> 3 }

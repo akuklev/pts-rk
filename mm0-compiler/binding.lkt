@@ -213,7 +213,7 @@ The definition reader gives each dummy its own slot after the parameters.
   %source[wat]{binding.wat:1-171}
   The call-aware reader also checks the proof graph and marks the reachable rows.
 
-  %source[wat]{binding.wat:488-632}
+  %source[wat]{binding.wat:490-634}
 
 # Abstraction with the declared dependencies
 
@@ -238,15 +238,14 @@ appears in its result mask.
 
   def universe(rank : Int32)
     put(0)
-    if (rank != 0)
-      put(rank)
-    put(0)
+    if (rank >= 128) put(128 or (rank ushr 7))
+    put(rank and 127)
 
   def variable(level : Int32, depth : Int32)
     require(level in 0..<depth)
-    if (size > out.size - 5) throw java.nio.BufferOverflowException()
-    writeVariable(out, size, depth - 1 - level)
-    size += 5
+    val index = depth - 1 - level
+    if (size > out.size - 1 - natWidth(index)) throw java.nio.BufferOverflowException()
+    size ≔ writeVariable(out, size, index)
 
   def domain(env : BindingTelescope, arg : BindingArg, depth : Int32)
     var inside = depth
@@ -334,7 +333,7 @@ appears in its result mask.
         argument(expr.children[i], op.env, i, expr.children, scope, depth, fuel - 1)
 
 %compiled[Wasm]
-  %source[wat]{binding.wat:172-374}
+  %source[wat]{binding.wat:172-376}
 
 # Converted hypotheses and theorem calls
 
@@ -356,7 +355,7 @@ Required earlier theorems each receive a single annotated let binding.
   expression(expr, scope, depth, 128)
 
 %compiled[Wasm]
-  %source[wat]{binding.wat:375-384}
+  %source[wat]{binding.wat:377-386}
 
 @def BindingWriter.proof(judgment : BindingJudgment, scope : BindingScope, first : Int32, depth : Int32)
   val pending = ArrayDeque<Int32>()
@@ -375,7 +374,7 @@ Required earlier theorems each receive a single annotated let binding.
         pending.add(node.premises[i])
 
 %compiled[Wasm]
-  %source[wat]{binding.wat:672-750}
+  %source[wat]{binding.wat:674-752}
 
 @def BindingWriter.clause(judgment : BindingJudgment, base : Int32, tag : Int32)
   val scope = BindingScope(judgment.frame)
@@ -400,8 +399,8 @@ Required earlier theorems each receive a single annotated let binding.
     proposition(judgment.formulas.last(), scope, depth)
 
 %compiled[Wasm]
-  %source[wat]{binding.wat:385-423}
-  %source[wat]{binding.wat:633-651}
+  %source[wat]{binding.wat:387-425}
+  %source[wat]{binding.wat:635-653}
 
 @def BindingWriter.theoryPrefix(tag : Int32)
   prefix(tag)
@@ -416,7 +415,7 @@ Required earlier theorems each receive a single annotated let binding.
       variable(program.carriers[i], inhabitant)
 
 %compiled[Wasm]
-  %source[wat]{binding.wat:652-671}
+  %source[wat]{binding.wat:654-673}
 
 @def BindingWriter.certificate(calls : Boolean)
   val selected = program.judgments[program.selected]
@@ -458,7 +457,7 @@ Required earlier theorems each receive a single annotated let binding.
   The two entry points share expression lowering and clause emission. The
   extended linker restores the normalized proof graph, assigns theory and
   lemma levels, and emits reachable proofs in lexical order.
-  %source[wat]{binding.wat:424-487}
-  %source[wat]{binding.wat:751-804}
+  %source[wat]{binding.wat:426-489}
+  %source[wat]{binding.wat:753-806}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}

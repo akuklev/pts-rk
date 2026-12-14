@@ -1,3 +1,4 @@
+import {readNat} from "../nat.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -147,8 +148,7 @@ console.log("Binding calls: source proofs, matched DV control and independent PT
 // check that even two uses of relay bind its implementation only once.
 function termEnd(bytes, i) {
   switch (bytes[i]) {
-    case 0: { let k = i + 1; while (bytes[k] === 1) k++; assert.equal(bytes[k],0); return k + 1; }
-    case 1: return i + 5;
+    case 0: case 1: return readNat(bytes, i+1)[1];
     case 2: case 3: case 4: return termEnd(bytes, termEnd(bytes, i + 1));
     default: assert.fail("unknown term tag at " + i);
   }

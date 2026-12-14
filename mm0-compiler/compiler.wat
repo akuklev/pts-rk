@@ -1,9 +1,14 @@
 (module
   (memory (export "memory") 33)
-  (func $var (param $dst i32) (param $index i32)
+  (func $var (param $dst i32) (param $index i32) (result i32)
     (i32.store8 (local.get $dst) (i32.const 1))
-    (i32.store offset=1 align=1 (local.get $dst) (local.get $index)))
-
+    (local.set $dst (i32.add (local.get $dst) (i32.const 1)))
+    ;; Projection has at most 255 parameters and 255 hypotheses.
+    (if (i32.ge_u (local.get $index) (i32.const 128)) (then
+      (i32.store8 (local.get $dst) (i32.or (i32.const 128) (i32.shr_u (local.get $index) (i32.const 7))))
+      (local.set $dst (i32.add (local.get $dst) (i32.const 1)))))
+    (i32.store8 (local.get $dst) (i32.and (local.get $index) (i32.const 127)))
+    (i32.add (local.get $dst) (i32.const 1)))
   ;; Emit one complete term at dst; return the first unused address.
   (func $emit (param $tag i32) (param $n i32) (param $h i32) (param $premises i32)
               (param $tail i32) (param $dst i32) (result i32) (local $i i32)
@@ -16,14 +21,13 @@
     (local.set $i (i32.const 0))
     (loop $hypotheses
       (i32.store8 (local.get $dst) (local.get $tag))
-      (call $var (i32.add (local.get $dst) (i32.const 1))
+      (local.set $dst (call $var (i32.add (local.get $dst) (i32.const 1))
         (i32.sub (i32.add (local.get $n) (local.get $i))
                  (i32.add (i32.const 1) (i32.load8_u (i32.add (local.get $premises) (local.get $i))))))
-      (local.set $dst (i32.add (local.get $dst) (i32.const 6)))
+      )
       (local.set $i (i32.add (local.get $i) (i32.const 1)))
       (br_if $hypotheses (i32.lt_u (local.get $i) (local.get $h))))
-    (call $var (local.get $dst) (local.get $tail))
-    (i32.add (local.get $dst) (i32.const 5)))
+    (call $var (local.get $dst) (local.get $tail)))
 
   ;; The original ordered-premise backend entry.
   (func (export "encode") (param $tag i32) (param $n i32) (param $sel i32)

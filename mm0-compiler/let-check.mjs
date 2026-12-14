@@ -1,3 +1,4 @@
+import {encodeNat, readNat} from "./nat.mjs";
 // Index the ends of the subterms of one annotated prefix term.
 function indexTerm(bytes, ends, at) {
   const parents = [];
@@ -8,12 +9,8 @@ function indexTerm(bytes, ends, at) {
       parents.push(start);
       continue;
     }
-    if (tag === 0) {
-      const end = bytes.indexOf(0, at);
-      if (end < 0) return 0;
-      at = end + 1;
-    } else if (tag === 1 && at + 4 <= bytes.length) at += 4;
-    else return 0;
+    if (tag > 1) return 0;
+    try { [, at] = readNat(bytes, at); } catch { return 0; }
     ends[start] = at;
     while (parents.length) {
       const parent = parents.at(-1);
@@ -33,22 +30,26 @@ export function classifierOffset(bytes) {
 
 // Insert the let binders between the public context and the classifier.
 function raise(bytes, ends, start, by) {
-  const copy = Buffer.from(bytes.subarray(start, ends[start]));
+  const chunks = [];
+  let copied = start;
   const todo = [[start, 0]];
   while (todo.length) {
     const [at, cutoff] = todo.pop();
     const tag = bytes[at];
     if (tag === 1) {
-      const index = bytes.readUInt32LE(at + 1);
-      if (index >= cutoff) {
-        if (index + by > 0xffffffff) return null;
-        copy.writeUInt32LE(index + by, at + 1 - start);
+      const [index, end] = readNat(bytes, at + 1);
+      if (index >= BigInt(cutoff)) {
+        const raised = index + BigInt(by);
+        if (raised >= 1n << 63n) return null;
+        chunks.push(bytes.subarray(copied, at + 1), encodeNat(raised));
+        copied = end;
       }
     } else if (tag >= 2) {
       todo.push([ends[at + 1], cutoff + (tag === 2 ? 0 : 1)], [at + 1, cutoff]);
     }
   }
-  return copy;
+  chunks.push(bytes.subarray(copied, ends[start]));
+  return Buffer.concat(chunks);
 }
 
 const lambda = Buffer.from([3]);

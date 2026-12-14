@@ -23,6 +23,7 @@ Extraction "pilot.ml" from_wire_trees cut MM0FiniteAxioms.all_axioms.
 EOF
 rocq compile -q -w -overriding-logical-loadpath "${flags[@]}" Extract.v > extract.log 2>&1
 cp "$here/driver.ml" .
-ocamlopt -o produce pilot.mli pilot.ml driver.ml
+cp "$here/../../hilbert-reader/native_nat.ml" .
+ocamlopt -o produce pilot.mli pilot.ml native_nat.ml driver.ml
 "${KOTLINC:-kotlinc}" -Werror -cp "$build/compiler.jar" "$here/Readback.kt" -d readback.jar
 node "$here/test.mjs" "$build" "$out" | tee tests.log

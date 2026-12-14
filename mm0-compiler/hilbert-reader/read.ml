@@ -39,16 +39,14 @@ let read_pin ic =
   in
   let numeral n = charge (n + 1); MM0NativeSyntax.quote_nat n in
   let byte () = input_byte ic in
-  let rec rank n = match byte () with
-    | 0 -> numeral n
-    | d -> let next = n * 255 + d in
-           if next > 65535 then raise (Limit "rank exceeds pin limit") else rank next
+  let native_numeral () =
+    let n = Native_nat.read ic in
+    if n > 65535L then raise (Limit "numeral exceeds pin limit");
+    numeral (Int64.to_int n)
   in
   let rec tree () = charge 1; match byte () with
-    | 0 -> EU (rank 0)
-    | 1 -> let i = Int32.to_int (String.get_int32_le (really_input_string ic 4) 0) in
-           if i < 0 || i > 65535 then raise (Limit "index exceeds pin limit");
-           EV (numeral i)
+    | 0 -> EU (native_numeral ())
+    | 1 -> EV (native_numeral ())
     | 2 -> let a = tree () in EApp (a, tree ())
     | 3 -> let a = tree () in ELam (a, tree ())
     | 4 -> let a = tree () in EPi (a, tree ())

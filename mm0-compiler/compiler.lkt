@@ -43,14 +43,26 @@ twice. The proof determines which hypothesis is used. The statement determines
 the result type. Check agreement for every declaration before returning the
 selected closed judgement.
 
-@def writeVariable(out : ByteArray, pos : Int32, index : Int32)
-  out.set(pos, 1)
-  for (k in 0..3)
-    out.set(pos + 1 + k, (index ushr (8 * k)).toByte())
+@def natWidth(n : Int32) = when
+  n < 128 ↦ 1
+  n < 16384 ↦ 2
+  n < (1 shl 29) ↦ 4
+  else ↦ 8
 
+@def writeVariable(out : ByteArray, pos : Int32, index : Int32) : Int32
+  val width = natWidth(index)
+  out[pos] ≔ 1
+  var n = index
+  for (i in width downTo 1)
+    val boundary = ((i and (i - 1)) == 0)
+    val mask = if (boundary) 127 else 255
+    val marker = if (boundary && i < width) 128 else 0
+    out[pos + i] ≔ ((n and mask) or marker).toByte()
+    n ≔ n ushr (if (boundary) 7 else 8)
+  return pos + 1 + width
 %compiled[Wasm]
-  Variables use four little-endian bytes after their tag.
-  %source[wat]{compiler.wat:1-6}
+  Variable indices use doubling-width natural numbers after their tag.
+  %source[wat]{compiler.wat:1-11}
 
 @def projectionTerm(tag : Int32, n : Int32, premises : ByteArray, tail : Int32) : ByteArray
   val out = ByteArray(3 * n + 6 * premises.size + 5)
@@ -61,16 +73,14 @@ selected closed judgement.
   for (i in premises.indices)
     out.set(pos, tag.toByte())
     val param = premises[i].toInt() and 255
-    writeVariable(out, pos + 1, n + i - 1 - param)
-    pos += 6
-  writeVariable(out, pos, tail)
-  return out
+    pos ≔ writeVariable(out, pos + 1, n + i - 1 - param)
+  return out.copyOf(writeVariable(out, pos, tail))
 
 %compiled[Wasm]
   At hypothesis $i$, formula parameter $j$ has de Bruijn index $n+i-1-j$.
   The annotation is written outside the new binder. Both source and type use
   this telescope, with lambda and product tags respectively.
-  %source[wat]{compiler.wat:7-27}
+  %source[wat]{compiler.wat:12-31}
 
 @def encode(binder : Int32, n : Int32, selected : Int32) : ByteArray
   if (binder !in 3..4 || n !in 1..255 || selected !in 0..<n) return ByteArray(0)
@@ -81,7 +91,7 @@ selected closed judgement.
 %compiled[Wasm]
   This entry retains the ordered-premise interface for callers that supply
   exactly one hypothesis per formula, in declaration order.
-  %source[wat]{compiler.wat:28-44}
+  %source[wat]{compiler.wat:32-48}
 
 @def linkProjection(signature : ByteArray, proof : ByteArray) : ByteArray
   if (signature.size !in 4..1048576 || proof.size > 1048576) return ByteArray(0)
@@ -124,6 +134,6 @@ selected closed judgement.
   mismatch after the requested theorem invalidates the pair of files.
   Under all $h$ hypotheses the selected proof is $h-1-i$; the requested
   conclusion parameter $j$ is $n+h-1-j$.
-  %source[wat]{compiler.wat:45-96}
+  %source[wat]{compiler.wat:49-100}
 
 %printcompiledappendix{Appendix I: WebAssembly translation}

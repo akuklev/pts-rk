@@ -1,4 +1,4 @@
-# PTS-rk MM0 compiler 0.2.0
+# PTS-rk MM0 compiler 0.3.0
 
 This bundle contains the JVM and Wasm compilers, their Literate Kotlin and WAT
 sources, the PTS-rk checker and one complete certificate from the upstream MM0
@@ -17,7 +17,7 @@ node mm0-compiler/release/verify.mjs .
 
 The verifier transcribes the public `id` statement and its theory from the
 pinned specification, reconstructs the expected classifier and checks the
-611-byte subject at that 359-byte classifier. The combined 970-byte file is
+308-byte subject at that 182-byte classifier. The combined 490-byte file is
 `tutorial/certificate.bin`. It uses the original five-constructor annotated
 encoding. The target check requires only Node.js. To also verify the supplied
 MM0 proof, provide the original `mm0-c` with specification parsing enabled.

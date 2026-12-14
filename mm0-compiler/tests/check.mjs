@@ -1,3 +1,4 @@
+import {encodeNat} from "../nat.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { delimiter, join } from "node:path";
@@ -30,8 +31,8 @@ function observed(tag, n, i) {
   return result;
 }
 const goals = {
-  P: "0400000400000401010000000401010000000103000000",
-  Q: "0400000400000401010000000401010000000102000000"
+  P: "0400000400000401010401010103",
+  Q: "0400000400000401010401010102"
 };
 for (const [i, name] of ["first", "second"].entries()) {
   const goal = ["P", "Q"][i];
@@ -56,8 +57,9 @@ for (const n of [1, 3, 7, 129, 255]) {
   for (const i of new Set([0, Math.floor(n / 2), n - 1])) {
     const term = observed(3, n, i);
     const type = observed(4, n, i);
-    assert.equal(term.length, 9 * n + 5);
-    assert.equal(type.readUInt32LE(type.length - 4), 2 * n - 1 - i);
+    assert.equal(term.length, 3*n + n*(2 + encodeNat(n-1).length) + 1 + encodeNat(n-1-i).length);
+    const last = encodeNat(2*n-1-i);
+    assert.deepEqual(type.subarray(-last.length), last);
     // Keep the live normalization test small; the two large cases exercise
     // the emitter and four-byte indices independently of checker resources.
     if (n <= 7) assert.equal(verdict(term, type), 1);

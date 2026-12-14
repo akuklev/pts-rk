@@ -31,7 +31,7 @@ const output = join(work, "output.bin"), absent = join(work, "absent.bin");
 let result = compile([spec, light, "top", output, "wasm", "binding-calls"]);
 assert.equal(result.status, 0, result.stderr);
 const accepted = readFileSync(output);
-assert.equal(accepted.length, 1696);
+assert.equal(accepted.length, 853);
 
 let shared;
 for (const backend of ["wasm", "jvm"]) {
@@ -42,7 +42,7 @@ for (const backend of ["wasm", "jvm"]) {
   if (shared) assert.deepEqual(proof, shared);
   shared = proof;
 }
-assert.equal(shared.length, 2080);
+assert.equal(shared.length, 1045);
 const bounded = join(build, "checker-bounded.wasm");
 assert.throws(() => verifyTarget(bounded, shared, verificationDefaults), error =>
   error instanceof VerificationLimit && error.message === "PTS-rk verification exceeded the 64 MiB Wasm memory budget");

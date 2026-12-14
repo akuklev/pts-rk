@@ -46,7 +46,7 @@ const tables = readFileSync(largeMmb);
 assert.equal(tables[5], 128);
 assert.equal(tables.readUInt32LE(8), 260);
 const checked = app("Pr", "k259");
-const largeFields = [...extraSorts.map(name => [name, u0]), ["W", u0], ["Pr", arrow("W", Buffer.from([0,127,0]))],
+const largeFields = [...extraSorts.map(name => [name, u0]), ["W", u0], ["Pr", arrow("W", Buffer.from([0,127]))],
   ...terms.map(name => [name, "W"]), ["before", checked]];
 const largeExpected = Buffer.concat([encode(lam(largeFields, "before")), encode(pi(largeFields, checked))]);
 for (const backend of ["wasm", "jvm"]) {

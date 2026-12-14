@@ -104,11 +104,11 @@ Definition native_round_trip m a (d:@typ nat RankSorts 0 ε m a) :
     NativeWire.decode (NativeWire.pair m a)=Some(m,a) } := RoundTrip.exact m a d.
 
 Example rank_boundaries :
-  NativeWire.pair (𝓤 255%nat) (𝓤 256%nat) = [0;255;0;0;1;1;0].
+  NativeWire.pair (𝓤 255%nat) (𝓤 256%nat) = [0;129;127;0;130;0].
 Proof. vm_compute; reflexivity. Qed.
 
 Example broken_scope :
-  NativeWire.decode [3;0;0;1;1;0;0;0;0;0] = None /\
+  NativeWire.decode [3;0;0;1;1;0;0] = None /\
   NativeWire.decode [0;0;0;0;0] = None /\ NativeWire.decode [0;255] = None.
 Proof. vm_compute; auto. Qed.
 Print Assumptions native_round_trip.

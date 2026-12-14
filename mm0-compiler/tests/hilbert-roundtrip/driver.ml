@@ -13,20 +13,15 @@ and op name args = "(" ^ name ^ " " ^ String.concat " " (List.map expr args) ^ "
 
 let read_tree input =
   let byte () = input_byte input in
-  let rec numeral n =
-    match byte () with
-    | 0 -> MM0NativeSyntax.quote_nat n
-    | d -> let next = n * 255 + d in
-           if next > 255 then failwith "rank outside unary pilot";
-           numeral next
+  let numeral () =
+    let n = Native_nat.read input in
+    if n > 255L then failwith "numeral outside unary pilot";
+    MM0NativeSyntax.quote_nat (Int64.to_int n)
   in
   let rec read () =
     match byte () with
-    | 0 -> EU (numeral 0)
-    | 1 -> let digits = really_input_string input 4 in
-           let i = String.get_int32_le digits 0 in
-           if Int32.unsigned_compare i 255l > 0 then failwith "index outside unary pilot";
-           EV (MM0NativeSyntax.quote_nat (Int32.to_int i))
+    | 0 -> EU (numeral ())
+    | 1 -> EV (numeral ())
     | 2 -> let f = read () in EApp (f, read ())
     | 3 -> let a = read () in ELam (a, read ())
     | 4 -> let a = read () in EPi (a, read ())
