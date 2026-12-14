@@ -20,7 +20,7 @@ An ordinary PTSrk certificate gives a closed annotated term and its claimed type
 
 # Introduction
 
-Consider the identity $λ(x:𝒰₀).x$. Its inferred type is $Π(x:𝒰₀).𝒰₀$. A certificate may instead claim $Π(x:𝒰₀).((λ(z:𝒰₀).z)\,𝒰₀)$. The two types agree after one contraction in the claimed codomain. The ordinary certificate leaves that step implicit. The elaborator locates it, records its position and supplies the intermediate terms. An independent checker can then verify the conversion by following the mark.^[The rules and the erasure theorem are given in [Explicit PTS-rk, §§2–4](Explicit-PTS-rk.pdf).]
+Consider the identity $λ(x:𝒰₀).x$. Its inferred type is $Π(x:𝒰₀).𝒰₀$. A certificate may instead claim $Π(x:𝒰₀).((λ(z:𝒰₀).z)\,𝒰₀)$. The two types agree after one contraction in the claimed codomain. The ordinary certificate leaves that step implicit. The elaborator locates it, records its position and supplies the intermediate terms. An independent checker can then verify the conversion by following the mark.^[The rules and the erasure theorem are given in [Explicit PTS-rk, §§2–4](Explicit_PTSrk.pdf).]
 
 # Typechecking by normalizing substitution
 

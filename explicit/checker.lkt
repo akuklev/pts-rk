@@ -34,7 +34,7 @@ $$
 $$
 The first path has zero steps. The second has one, marked at the occurrence of $v$. The checker verifies that step and compares the endpoints. Erasure removes the cast and its evidence. The function still receives $h$.
 
-A certificate contains an ordered list of closed judgments, each with a statement and a decorated proof. Binding $X,a,P,h$ in that order closes our example and places the marked step under four binders.^[The calculus and its erasure theorem are developed in [Explicit PTS-rk, §§2–4](Explicit-PTS-rk.pdf).]
+A certificate contains an ordered list of closed judgments, each with a statement and a decorated proof. Binding $X,a,P,h$ in that order closes our example and places the marked step under four binders.^[The calculus and its erasure theorem are developed in [Explicit PTS-rk, §§2–4](Explicit_PTSrk.pdf).]
 
 # The sequential algorithm
 
