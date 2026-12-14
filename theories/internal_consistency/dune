@@ -1,2 +1,2 @@
 (include_subdirs no)
-(data_only_dirs kernel rocq pakhomov)
+(data_only_dirs kernel rocq)

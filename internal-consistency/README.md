@@ -14,6 +14,4 @@ bash internal-consistency/build.sh
 
 The build requires Python 3, LuaLaTeX, latexmk, Biber, minted and the packages used by the paper’s class and preamble. It checks 34 verbatim Rocq extracts before typesetting. It then verifies all 107 badge links to 106 source declarations and reads the source and certificate attachment back from the finished PDF. The script prints the temporary build directory containing the log.
 
-## Earlier edition
-
-The [archived H/R paper](archive/h-r/Internal-consistency.pdf) and its [LaTeX source](archive/h-r/Internal-consistency.tex) present the earlier proof through set theory and arithmetic. Use `bash internal-consistency/build.sh --archived` to rebuild that edition. [Archived proof and build notes](archive/h-r/README.md)
+The [earlier H/R edition](https://github.com/akuklev/pts-rk/tree/64f994f244d57f1be7ad0d3ea324430fe95e4683/internal-consistency/archive/h-r) and its [standalone build](https://github.com/akuklev/pts-rk/tree/00bdbb707703cfbee38e2aea529a7eae8d9c9ff6/internal-consistency) are available in the research archive.

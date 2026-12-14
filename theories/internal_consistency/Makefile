@@ -1,26 +1,20 @@
 ROCQ ?= rocq
 LOADPATH = -Q rocq '' -R kernel PTSrk
 CONSTRUCTIVE = DirectConstructiveWindow.DirectStatement
-ARCHIVED = FiniteReflection.Use
 PAPER_OBJECTS := $(patsubst %.v,%.vo,$(shell awk '!/^\#/ {print $$2}' checks/paper-sources.tsv))
 PAPER_MODULES := $(shell awk '!/^\#/ {print $$3}' checks/paper-sources.tsv)
 SOURCES := $(shell find kernel rocq -type f -name '*.v')
 
-.PHONY: all constructive archived paper check check-constructive check-archived check-paper
+.PHONY: all constructive paper check check-constructive check-paper
 
-all: constructive archived
+all: constructive paper
 constructive: rocq/DirectConstructiveWindow/DirectStatement.vo
-archived: rocq/FiniteReflection/Use.vo
 paper: $(PAPER_OBJECTS)
 
-check: all
-	$(ROCQ) check -bytecode-compiler yes -o $(LOADPATH) $(CONSTRUCTIVE) $(ARCHIVED)
+check: check-constructive check-paper
 
 check-constructive: constructive
 	$(ROCQ) check -bytecode-compiler yes -o $(LOADPATH) $(CONSTRUCTIVE)
-
-check-archived: archived
-	$(ROCQ) check -bytecode-compiler yes -o $(LOADPATH) $(ARCHIVED)
 
 check-paper: paper
 	$(ROCQ) check -bytecode-compiler yes -o $(LOADPATH) $(PAPER_MODULES)

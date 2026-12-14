@@ -18,12 +18,6 @@ Endpoint Sequent Ports Sheet Witness Export Frontier Query Query Export Export O
 Public Public Rectangle WindowSearch Reading Reading Bounded Cover WindowWitness WindowWitness
 DirectStatement DirectStatement
 """.split()
-ARCHIVED = """
-NativeProofCodes ExplicitBinaryProofs ExplicitBinaryProofs ExplicitBinaryProofs ArithmeticCheckerArithmetization
-Trace Use ArithmeticCutCheckerTrace Endpoint EAHReverseTranslation HConsistencyNativeComplete Trace
-Direct Instance Reading Reading Reading Inference Diagram Diagram Specialize Trace Witness Witness Witness
-DirectRFirstOrder DirectRFirstOrder DirectRTheorem7 Use Witness Use Use
-""".split()
 DECLARATION = re.compile(r"^(Definition|Fixpoint|Inductive|Instance|Lemma|Theorem|Example) (\w+)", re.M)
 PROOF_END = re.compile(r"\b(?:Qed|Defined)\.\s*$")
 
@@ -41,7 +35,7 @@ class Entry:
         return f"{self.module}.{self.name}"
 
 
-def locate(module, content, name, full_definitions):
+def locate(module, content, name):
     lines = content.splitlines()
     starts = [(i, m[1]) for i, line in enumerate(lines)
               if (m := DECLARATION.match(line)) and m[2] == name]
@@ -57,7 +51,7 @@ def locate(module, content, name, full_definitions):
         else:
             ended = lines[i].rstrip().endswith(".")
         if ended:
-            if (badge == "Def" and full_definitions and i + 1 < len(lines)
+            if (badge == "Def" and i + 1 < len(lines)
                     and lines[i + 1].lstrip().startswith("Proof.")):
                 for j in range(i + 1, len(lines)):
                     if PROOF_END.search(lines[j]):
@@ -74,10 +68,7 @@ def verified(path, digest):
     return data
 
 
-def edition(archived):
-    if archived:
-        pins = json.loads((PAPER / "badge-sources.json").read_text())
-        return PAPER / "archive/h-r/Internal-consistency.tex", ARCHIVED, pins, {}
+def edition():
     manifest = json.loads((PAPER / "badge-sources-current.json").read_text())
     pins = {}
     for line in (PROOF / manifest["source_table"]).read_text(encoding="utf-8").splitlines():
@@ -91,7 +82,7 @@ def edition(archived):
     return PAPER / "PTSrk_internal-consistency.tex", CURRENT, pins, manifest["certificate"]
 
 
-def collect(article, order, pins, certificates, archived):
+def collect(article, order, pins, certificates):
     modules, members = {}, {}
     for local, pin in sorted(pins.items(), key=lambda item: item[1]["archive"]):
         module = pin.get("module", Path(local).stem)
@@ -101,8 +92,7 @@ def collect(article, order, pins, certificates, archived):
         members[member] = verified(PROOF / local, pin["sha256"])
         modules[module] = members[member].decode("utf-8")
     for member in ("certificate/t.bin", "certificate/K.bin", "certificate/witness.bin"):
-        if not archived:
-            members[member] = verified(PAPER / member, certificates[member])
+        members[member] = verified(PAPER / member, certificates[member])
 
     article = article.read_text(encoding="utf-8")
     blocks = re.findall(r"^```coq\n(.*?)\n```$", article, re.M | re.S)
@@ -118,7 +108,7 @@ def collect(article, order, pins, certificates, archived):
         if not matches:
             raise ValueError(f"No badge target for extract {listing}")
         for match in matches:
-            entry = locate(module, content, match[2], not archived)
+            entry = locate(module, content, match[2])
             line = block.count("\n", 0, match.start()) + 1
             if start + line != entry.first:
                 raise ValueError(f"Misplaced badge for {entry.key}")
@@ -127,7 +117,7 @@ def collect(article, order, pins, certificates, archived):
             expected[entry.key] += 1
     for badge, key in re.findall(r"Rocq(Def|Proof)\{([\w.]+)\}", article):
         module, name = key.split(".")
-        entry = locate(module, modules[module], name, not archived)
+        entry = locate(module, modules[module], name)
         if entry.badge != badge:
             raise ValueError(f"Wrong badge kind for {key}")
         entries[key] = entry
@@ -162,12 +152,10 @@ def write_sources(work, modules, members, entries, marks, expected):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build-dir", type=Path)
-    editions = parser.add_mutually_exclusive_group()
-    editions.add_argument("--archived", action="store_true", help="check the archived H/R edition")
-    editions.add_argument("--updated", action="store_true", help="check the current edition (default)")
+    parser.add_argument("--updated", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
-    article, order, pins, certificates = edition(args.archived)
-    result = collect(article, order, pins, certificates, args.archived)
+    article, order, pins, certificates = edition()
+    result = collect(article, order, pins, certificates)
     expected = result[-1]
     if args.build_dir:
         write_sources(args.build_dir, *result)
