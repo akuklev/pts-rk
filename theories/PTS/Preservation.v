@@ -2,6 +2,9 @@ From Equations Require Import Equations.
 Require Import Stdlib.Relations.Relations.
 From PTSrk.PTS Require Export Typing Inversions.
 
+Lemma eq_sym {L n} (t t': Term L n): t =ᵝ t' -> t' =ᵝ t.
+Proof. symmetry. auto. Qed.
+
 Module Declarations.
 
 Inductive wf {L} {sig: Sort_sig L}:
@@ -96,9 +99,6 @@ Proof. intros H1 X. depind H1.
   auto.
 - exists ℓ. auto.
 Qed.
-
-Lemma eq_sym {L n} (t t': Term L n): t =ᵝ t' -> t' =ᵝ t.
-Proof. symmetry. auto. Qed.
 
 (* TODO: improve situation with names in typ_inversion
 *)

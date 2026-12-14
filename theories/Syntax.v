@@ -11,3 +11,11 @@ Arguments replace_var {L n}.
 Arguments replace_replace {L l m n}.
 Arguments rename_subst {L n t}.
 Arguments replace_subst {L n t}.
+
+(* Legacy developments use this tactic to close substitution identities. *)
+Create Rewrite HintDb legacy_pts_syntax.
+#[export] Hint Rewrite @rename_id @rename_comp @rename_replace @replace_rename
+  @replace_var @replace_replace @rename_subst @replace_subst : legacy_pts_syntax.
+Ltac syntax_simp ::=
+  simpl; unfold shift, push, subst, subst_at; simpl;
+  autorewrite with legacy_pts_syntax; auto.
