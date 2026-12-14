@@ -85,9 +85,9 @@ Software Science}
 \begin{abstract}
 We present a dependently typed pure type system that
 contains a circular axiom $s:s$ for a certain sort $s$
-and is nonetheless normalizing. Girard's
+and is nonetheless strongly normalizing. Girard's
 paradox is avoided because our sorts are not closed
-under $\Pi$-former: function types are placed in
+under a $\Pi$-former: function types are placed in
 sorts according to their \textit{rank}. Turns out that
 this system has a unique set of characteristics: it has
 similar normalization behaviour as STLC (so complexity
@@ -330,7 +330,7 @@ byproduct of our study on complexity, we built a sound
 set-theoretic model for PTS-$rk$ (see
 Section~\ref{rk-model}) which assumes \emph{Generalized
 Continuum Hypothesis} \cite{jech2003set,hausdorff1908,
-godel1938consistency} which is an
+godel1938consistency,godel1940consistency} which is an
 unusual pick for dependently typed systems where
 \emph{inaccessible cardinals} are a more common
 assumption \cite{werner1997sets,lee2011proof}. Before
@@ -1402,10 +1402,11 @@ dependently typed PTS:
     normalizer for $(B+1)$-bounded terms and compare
     the results; $B$ has to be bound by an elementary
     recursive function on the size of input. We present
-    such a function below: $\mathtt{estimateRank}\;t$
+    such a function in Figure~\ref{rank-bound-algorithm}: $\mathtt{estimateRank}\;t$
     provides a bound on ranks of redex arguments in
     $t$.
 
+    \begin{figure}[htb]
     \begin{minted}{agda}
 maxRankLiteral rkᵣ      = r
 maxRankLiteral Π(x:T).U =
@@ -1436,6 +1437,9 @@ estimateRank t =
         traversal [] t (maxRankLiteral t)
      in aᵗ
     \end{minted}
+    \caption{Computing a bound on ranks of redex arguments}
+    \label{rank-bound-algorithm}
+    \end{figure}
 
     The function $\mathtt{maxRankLiteral}\;t$ computes
     maximal rank which is contained as a subterm in the

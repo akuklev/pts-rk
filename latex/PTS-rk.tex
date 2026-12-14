@@ -1397,23 +1397,23 @@ maxRankLiteral λ(x:T).t =
 maxRankLiteral (t u)    =
     maxRankLiteral t ⊔ maxRankLiteral u
 
-traversal _ rkᵣ      _ = (r , 0 , 0)
+traversal _ rkᵣ      _ = (r, 0, 0)
 traversal Γ Π(x:T).U d =
-    let (vᵀ , rᵀ , aᵀ) = traversal Γ T d
-        (vᵁ , rᵁ , aᵁ) = traversal (x := vᵀ, Γ) U d
-     in (vᵁ , suc rᵀ ⊔ rᵁ , aᵀ ⊔ aᵁ)
-traversal Γ x        d = (d , Γ[x] , 0)
+    let (vᵀ, rᵀ, aᵀ) = traversal Γ T d
+        (vᵁ, rᵁ, aᵁ) = traversal (x:= vᵀ, Γ) U d
+     in (vᵁ, suc rᵀ ⊔ rᵁ, aᵀ ⊔ aᵁ)
+traversal Γ x        d = (d, Γ[x], 0)
 traversal Γ λ(x:T).t d =
-    let (vᵀ , rᵀ , aᵀ) = traversal Γ T d
-        (vᵗ , rᵗ , aᵗ) = traversal (x := vᵀ, Γ) t d
-     in (vᵗ , rᵗ , rᵀ ⊔ aᵀ ⊔ aᵗ)
+    let (vᵀ, rᵀ, aᵀ) = traversal Γ T d
+        (vᵗ, rᵗ, aᵗ) = traversal (x:= vᵀ, Γ) t d
+     in (vᵗ, rᵗ, rᵀ ⊔ aᵀ ⊔ aᵗ)
 traversal Γ (t u)    d =
-    let (vᵗ , rᵗ , aᵗ) = traversal Γ t d
-        (_  , _  , aᵘ) = traversal Γ u d
-     in (vᵗ , rᵗ , aᵗ ⊔ aᵘ)
+    let (vᵗ, rᵗ, aᵗ) = traversal Γ t d
+        (_, _, aᵘ) = traversal Γ u d
+     in (vᵗ, rᵗ, aᵗ ⊔ aᵘ)
 
 estimateRank t =
-    let (vᵗ , rᵗ , aᵗ) =
+    let (vᵗ, rᵗ, aᵗ) =
         traversal [] t (maxRankLiteral t)
      in aᵗ
 ```
@@ -1606,7 +1606,8 @@ non-normal term.
 
 :::Theorem {#uniform-elementary}
 A family of elementary recursive functions is
-**not** uniformly representable in %PTSrk{}.
+**not** uniformly representable in %PTSrk{} with elementary recursive
+natural number encodings.
 :::
 
 :::Proof
@@ -2006,10 +2007,10 @@ this follows from Theorems <#non-uniform-rep>,
 :::
 
 Two questions remain open: a) whether there are
-non-elementary functions which are non-uniformly
-computable in %PTSrk{} because of non-elementary
-input encoding and b) whether there are any
-functions which are not in $\mathcal{E}^2$ and are
+non-elementary functions which are computable in
+%PTSrk{} because of non-elementary input encoding and
+b) whether there are other interesting families of
+functions besides unary $\mathcal{E}^2$ which are
 uniformly computable in %PTSrk{}.
 
 # Set-theoretical model of %PTSrk{} {#rk-model}
@@ -2060,7 +2061,10 @@ That is,
 (Note that $x ∈ U_i ⇒ |\mathrm{El}(x)| ≤ ℵ_i$
 since all $U_i$ are countable.)
 
-Interpretation then goes as follows:
+We build an interpretation $⟦\_⟧$ such that, if $\cdot ⊢ t:T$, then
+$⟦t⟧ ∈ \mathrm{El}(⟦T⟧)$.
+
+It goes as follows:
 
 - Interpret $\rk{i}$ as $s_i$.
   The sort axiom holds because
