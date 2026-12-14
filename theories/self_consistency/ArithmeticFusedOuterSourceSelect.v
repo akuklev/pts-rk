@@ -1,7 +1,7 @@
 (** The two selected source rules use the same singleton, identity bound and
     physical table choice. A neutral function needs only its codomain checked. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticSourceBinderOffsets ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedSingleSetup ArithmeticTypedSingleFrame ArithmeticIdentityReplaceSyntax ArithmeticFusedZeroFrameWitnesses ArithmeticFusedZeroFrameProvider ArithmeticDomainSyntax
  ArithmeticFusedOuterRootIdentity ArithmeticFusedOuterRootNames ArithmeticFusedOuterRootSelect ArithmeticFusedOuterRootOutput
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticTypedEnvironmentSyntax ArithmeticFusedIdentityLimit ArithmeticFusedFutureFrameEntries ArithmeticSingleModelSelection ArithmeticTypedSingleModelLimits.
 Module ArithmeticFusedOuterSourceSelect.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ext:=(binary GExtend). Local Abbreviation one:=(Succ Zero).
 Local Abbreviation src:=ArithmeticTypedSingleSetup.source. Local Abbreviation hs:=ArithmeticTypedSingleSetup.conditions.
 Local Abbreviation single:=ArithmeticTypedSingleSetup.rename_parameters. Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
@@ -17,7 +17,6 @@ Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation 
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation sorted:=ArithmeticSelectedCodomainLeaves.sorted.
 Local Abbreviation frm:=ArithmeticTypedSingleFrame.frame. Local Abbreviation selected:=ArithmeticFusedOuterRootOutput.selected.
 Local Abbreviation phys:=ArithmeticFusedOuterRootNames.physical_root. Local Abbreviation price:=ArithmeticFusedOuterRootSelect.priced.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 Definition work (both:bool) P n D A t B c:=And (sorted P (Succ n)(ext D A)B c)
  (if both then And (nf P (Succ n)t)(ty P (Succ n)(ext D A)t B) else Eq Zero Zero).
 Lemma work_ren both P n D A t B c f:rename_formula f (work both P n D A t B c)=

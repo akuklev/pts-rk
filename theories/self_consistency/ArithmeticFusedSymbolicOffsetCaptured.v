@@ -3,7 +3,7 @@
     any number of retained lambda and product binders is discharged
     inside the same fixed allocation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters ArithmeticTypedSourceTransfer
  ArithmeticSourceBinderOffsets ArithmeticSourceModelWitnesses ArithmeticParallelPassObservation ArithmeticTypedSourceParallelContractum ArithmeticCapturedLowerEntry
  ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicOffsetEvidence ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetFrontier
@@ -21,7 +21,7 @@ Local Abbreviation xt:=(binary GExtend). Local Abbreviation src:=ArithmeticFused
 Local Abbreviation pair:=ArithmeticFusedSymbolicRecursivePair.pair. Local Abbreviation slots:=ArithmeticFusedSymbolicCapturedRoot.slots.
 Local Abbreviation remaining:=ArithmeticFusedSymbolicOffsetFrontier.remaining. Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next.
 Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
+Import EAProofTactics.ProjectField.
 Definition initial G Q Z F T H budget r t x h y j (room:derives G(limits Q Z budget))(call:derives G(row Q r t x h y j))(made:prepared G Q Z budget r F T H):
  (derives G(ready Q F T H budget r)*derives G(site Q F r(r 0) Zero (xt(r 1)(r 3))(r 1)(r 2)))%type.
 Proof.

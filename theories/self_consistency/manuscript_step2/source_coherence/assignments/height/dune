@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptAssignmentHeight)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptSourceAssignments ManuscriptSourceStageTyping
+   ManuscriptFormationBounds ManuscriptArithmeticDecoration ManuscriptUntaggedEquality))

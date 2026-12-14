@@ -2,7 +2,7 @@
     offset or binder depth. This rule uses the shifted operand's two
     physical rank rows and the least raw and offset checkers only. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticScopeViews ArithmeticBinaryConstructors ArithmeticOffsetShiftProgram ArithmeticOffsetSubstitutionSetup ArithmeticOffsetShiftCoherenceSetup
  ArithmeticRankedCompactRows ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedSubstitutionNodeData ArithmeticRankedOccurrenceInduction ArithmeticUniformStampObservers ArithmeticUniformRankedNodes
  ArithmeticFusedOccurrenceCopyHead ArithmeticFusedOccurrenceCopyRequests ArithmeticFusedOccurrenceCopyCanonicalBinders ArithmeticFusedOccurrenceCopyCanonicalQuery
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedOccurrenceCopyShiftClosure.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation obs:=ArithmeticUniformStampObservers.models.
 Local Abbreviation rm:=ArithmeticCheckerFacts.model. Local Abbreviation om:=ArithmeticOffsetShiftProgram.model. Local Abbreviation off:=ArithmeticOffsetShiftProgram.fact.
@@ -21,7 +21,6 @@ Local Abbreviation key:=ArithmeticFusedOccurrenceCopyRequests.key. Local Abbrevi
 Local Abbreviation tables:=ArithmeticFusedOccurrenceCopyShiftPrices.tables. Local Abbreviation loc:=ArithmeticFusedOccurrenceCopyShiftLayer.location.
 Local Abbreviation route:=ArithmeticFusedOccurrenceCopyShiftLayer.route. Local Abbreviation fields:=ArithmeticFusedOccurrenceCopyShiftSelected.fields.
 Local Abbreviation routes:=ArithmeticFusedOccurrenceCopyShiftLayer.routes. Local Abbreviation cond:=ArithmeticOffsetSubstitutionSetup.conditions.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let r:=constr:(and_right _ _ _ H) in get r].
 Theorem forward G Q p W R O Y U n t l i j k a m u d g h cap fg fh
  (M:derives G(obs p))(N:derives G(rm W R(Succ W)))(C:derives G(om O Y(Succ O)U(Succ O)))(Y0:derives G(rm O Y(Succ O)))
  (L:derives G(off U(Succ O)k a t u))(src:derives G(entry(pars p)cap n t l fg fh))(D:derives G(entry(pars p)d m u l g h))(sc:derives G(raw R(Succ W)Scope[m;u]))

@@ -1,0 +1,75 @@
+{
+  "mode": "Local one-job direct Rocq compilation with existing dependency objects",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "project_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "dune_sha256": "7e3b63707d4eed196b346c6e2a3b822a0e94ffb45c9093f9d6a5cdace62fca7c",
+  "objects": {
+    "Cuts": {
+      "source": "ba5e6e239c5ba43ead3db070e34fce8306f96400639e5dc9b4d4a098bd5416b9",
+      "object": "87bdc8da458b14741657c086a4433bfe497ecbdb0bb36b284e16eef1618e48e9",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Bank": {
+      "source": "fab21d6f92ca810c3697c45d76577cedae984ecba486baf3fe0475907feada2f",
+      "object": "9775c4a1b188aad206d6fb51a172be53aae4a8f81a504222524011707309fac7",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Coordinates": {
+      "source": "731d75fc3e17a610726487c035febbd20feaa465560ec0694a1e7bd3aeb74d44",
+      "object": "ea172826e119faab318bb5b91e5ef3d233d01e0a7f007e2d3632e8a375ef82c4",
+      "closed_reports": 0,
+      "exit": 0
+    },
+    "Visit": {
+      "source": "5a4699af49b18aea31db0371b0e64cd48afc4ec86d41364957b9c59add38c16f",
+      "object": "7b9f2e8c6d4456b0245b5c7a9c95bcba4a84df195358f29cf0864d131ac999e6",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Fund": {
+      "source": "08f9018e2e0444d87d448bee71c81ce2fcd66ad492faac5468cedb42f1f22dae",
+      "object": "e5f8205e3d0776d0f9bd1ec0254af6d6bd1ab87414cd1810547560a530d83105",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Chosen": {
+      "source": "5b586bfbbea33680afdbd006ae2c2213dd56623340ab11055f5107a85d515333",
+      "object": "ea4f0e3e8ad485841df191a7bc421e1fd9df70684a21a7a087652127f9fb213e",
+      "closed_reports": 0,
+      "exit": 0
+    },
+    "Cost": {
+      "source": "fa27985a1f9c07bff5610a01c9ad1f41d6a1e9e08139be59564ce013d62aac60",
+      "object": "fbb10de123baa6a29d302926e5643f70af6fe70695b9eff420f61df790eda9cd",
+      "closed_reports": 0,
+      "exit": 0
+    },
+    "Select": {
+      "source": "cacd0896ab58ff8486639360262ec878249dcdeecb6a5bdfe995efd53a3973a3",
+      "object": "ebc843fc4fc994f446b72b3e3657f65fbba38b921399baa3b461134619569f18",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Launch": {
+      "source": "83a060ff772ffac5b0102d529005840e3f636b717104a193115554d3edc9dd1d",
+      "object": "ed94391b2c609840b6df93a60edc536d541f2a127fd73d752f6238e55382415d",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Output": {
+      "source": "da0ae94d80259c8efdca2f41b1e64a4854de6f2e379d666d61b61a89d639fb7f",
+      "object": "378349ed75435717e4015ee27d0255445f8476a4c8a8ad1b624d2730e1b4087c",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Root": {
+      "source": "dcdccd5c1cc55a58bbc40c18dd6e50f439abeff315b34fb51ee0fc9fd0bb9bca",
+      "object": "3d8f28463c374d5ca278173c05bcfb3ecc6d2f3792c82a435d2845d94239d5f8",
+      "closed_reports": 1,
+      "exit": 0
+    }
+  },
+  "archive_sha256": "db5286cad909b4df9635f48950417c1fd11ff204609a6508b602d1612bcae180"
+}

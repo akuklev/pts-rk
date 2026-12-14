@@ -1,6 +1,6 @@
 (** Bounded source induction for constructing auxiliary offset witnesses. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules
   ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
   ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOffsetShiftOutputSyntax.
@@ -29,10 +29,10 @@ Lemma point_subst B S W T d n k t f : subst_formula f (point B S W T d n k t)=
 Proof. unfold point;cbn [subst_formula];rewrite fact_subst,certificate_subst;reflexivity. Qed.
 Lemma at_rename B S W T d t f : rename_formula f (at_code B S W T d t)=
   at_code (rename_term f B) (rename_term f S) (rename_term f W) (rename_term f T) (rename_term f d) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst B S W T d t f : subst_formula f (at_code B S W T d t)=
   at_code (subst_term f B) (subst_term f S) (subst_term f W) (subst_term f T) (subst_term f d) (subst_term f t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst B S W T d t : inst t (property B S W T d)=at_code B S W T d t.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename B S W T d f : rename_formula (lift_rename f) (property B S W T d)=

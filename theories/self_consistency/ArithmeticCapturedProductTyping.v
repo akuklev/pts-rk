@@ -2,12 +2,12 @@
     The old product rule fixes their grades, and the actual classifier
     substitution and readback leave its sort unchanged. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticNormalizedProgram ArithmeticTypedSourcePackets ArithmeticFactTransport ArithmeticArgumentPruning ArithmeticBinaryConstructors
  ArithmeticTermTowerBounds ArithmeticCallBounds ArithmeticPairDeductions ArithmeticTypedSourceProductTyping ArithmeticBetaProductTyping ArithmeticProductEndpointTyping ArithmeticCapturedSortTyping ArithmeticCapturedGeneratedHeads
  ArithmeticCapturedLowerEntry ArithmeticCapturedPairedBinders ArithmeticCapturedBinderRows ArithmeticCapturedBinderRead ArithmeticCapturedBetaEndpoint ArithmeticTypedSourceTransfer ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticParallelPassBounds ArithmeticFusedCompactVariableOrigin.
 Module ArithmeticCapturedProductTyping.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticParallelPassBounds.acted.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
@@ -25,10 +25,9 @@ Local Abbreviation raw Q op xs:=(fact (syntax_table Q)(Succ(syntax_bound Q)) op 
 Local Abbreviation move:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac near H:=first [get H|let a:=constr:(and_left _ _ _ H) in get a|let a:=constr:(and_right _ _ _ H) in near a].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac carry m H law:=let c:=fresh in pose proof (m _ H) as c;rewrite law in c;exact c.
+Local Ltac carry m H law := ea_transport m H law.
 Definition on_pair G Q Z v s body x h y j A B c cv a av b bv p
  (M:derives G (conditions Z))(I:derives G (inc Q Z))(P:derives G (limits Q v s))(R:derives G (row Q s body x h y j))
  (O:derives G (comp Q (Succ(s 0))(xt(s 1)(s 3)) A B cv a av b bv))(E:derives G (Eq (s 4)(srt c)))(NC:derives G (raw Q Natural [c;cv]))

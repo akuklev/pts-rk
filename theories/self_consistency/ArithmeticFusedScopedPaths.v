@@ -2,7 +2,7 @@
     small lookups. The final observation is still an arbitrary guarded
     insertion; only retained edges carry the recovery certificate. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticInductionSyntax ArithmeticClauseRenaming ArithmeticSuccessorDeductions ArithmeticCallBounds ArithmeticFiniteSets ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
   ArithmeticDiscreteOrder ArithmeticDigitBounds ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts
   ArithmeticStructuralCallBounds ArithmeticFiniteComprehension ArithmeticFiniteSetActions ArithmeticBoundedDigits
@@ -22,7 +22,7 @@ Module Q:=ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
 Module I:=ArithmeticFusedFutureInsertions.ArithmeticFusedFutureInsertions.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation sb:=subst_term.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in field K].
+Import EAProofTactics.ProjectField.
 Local Abbreviation box:=ArithmeticFusedInsertionPaths.box.
 Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation limit:=ArithmeticFusedInsertionPaths.limit.

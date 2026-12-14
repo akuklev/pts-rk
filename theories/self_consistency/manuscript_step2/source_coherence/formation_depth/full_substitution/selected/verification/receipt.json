@@ -1,0 +1,114 @@
+{
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "theory": "ManuscriptFullCutSelected",
+  "declared_imports": [
+    "ManuscriptArithmeticDecoration",
+    "ManuscriptArithmeticPass",
+    "ManuscriptCutOffset",
+    "ManuscriptFormationGraph",
+    "ManuscriptFullCutObserver",
+    "ManuscriptFullCutSyntax",
+    "ManuscriptFundedDepth",
+    "ManuscriptFundedFrame",
+    "ManuscriptFundedReplay",
+    "ManuscriptFundedStructural",
+    "ManuscriptFundedVariable",
+    "ManuscriptObservationCost",
+    "ManuscriptOriginalReplay",
+    "ManuscriptPassRounds",
+    "ManuscriptShiftHandler",
+    "ManuscriptShiftInduction",
+    "ManuscriptShiftNodes",
+    "ManuscriptShiftOlder",
+    "ManuscriptShiftReadback",
+    "ManuscriptShiftSchema",
+    "ManuscriptSourceSix",
+    "PTSrk.SelfConsistency",
+    "SourceInduction",
+    "Stdlib"
+  ],
+  "observer_depends_on_selected": false,
+  "stanza_sha256": "4d606b45102bf96dccca9839e61bd332b1e63091b54ed3775e015dc0cfde2aee",
+  "units": {
+    "Context": {
+      "exit": 0,
+      "begin_ns": 1796220551727452000,
+      "end_ns": 1796220558272748000,
+      "log": "Context.log",
+      "log_sha256": "dad7b38226b25ad1790c9cd9c536623b17e97b8dc09807eb7eb22badc8ec33d6",
+      "source_sha256": "0091c9bb0451143bb5c3c9928c02b6c3b69e7a06991f4fcbf18140f2c49468f5",
+      "vo_sha256": "4ddeb3583e3d614eddba74993e161ddf832b493b0cfc8942f511056080e8e575",
+      "closed": 1
+    },
+    "Raised": {
+      "exit": 0,
+      "begin_ns": 1796220558274025000,
+      "end_ns": 1796220564901899000,
+      "log": "Raised.log",
+      "log_sha256": "f473aeaa1690528eab4c03116730d5516e157f50c84ffeff600f7dbc72d0ffa3",
+      "source_sha256": "1bfccec1ac64eba17e2cc73043243c95a7917efeff5cb916f5590b4b08eea224",
+      "vo_sha256": "7a8f54847ac2c89144ed399a876eda19808340c10be2e32c1143bc08c4920ae9",
+      "closed": 1
+    },
+    "Write": {
+      "exit": 0,
+      "begin_ns": 1796220564903386000,
+      "end_ns": 1796220568244663000,
+      "log": "Write.log",
+      "log_sha256": "dad7b38226b25ad1790c9cd9c536623b17e97b8dc09807eb7eb22badc8ec33d6",
+      "source_sha256": "ff37e254b6240cae40b3fe0c1ed7a267731494efea05690aaf4c862f68259a08",
+      "vo_sha256": "64a1005f0d887e9a713eabd734b392d47dc9cfa4a4fd124eb563ec173135c836",
+      "closed": 1
+    },
+    "Packet": {
+      "exit": 0,
+      "begin_ns": 1796220568246167000,
+      "end_ns": 1796220570891027000,
+      "log": "Packet.log",
+      "log_sha256": "2fab4f5abc26a742d7b65e24fb795df81588abff1fdf7faba67bc77a1be83d98",
+      "source_sha256": "c11c3541c477c0ecd24493d34545a857b4c0f26b89a6fae11694b730883daad2",
+      "vo_sha256": "181fee147ca6e1c4c4d7a3eb45880e11ed30815be3dfd188e6025b29558411c0",
+      "closed": 0
+    },
+    "Endpoint": {
+      "exit": 0,
+      "begin_ns": 1796220570892720000,
+      "end_ns": 1796220577765618000,
+      "log": "Endpoint.log",
+      "log_sha256": "dad7b38226b25ad1790c9cd9c536623b17e97b8dc09807eb7eb22badc8ec33d6",
+      "source_sha256": "276d30406f0e06097bc6e7ed79748c661e5b8abb41d539da661c14942ec1c8b9",
+      "vo_sha256": "8f55baf4e9375787b51c2dd7786cb5b6bb7d4bc1957dd1fe1926e90c8a21dc2f",
+      "closed": 1
+    },
+    "Agree": {
+      "exit": 0,
+      "begin_ns": 1796220577767337000,
+      "end_ns": 1796220582657592000,
+      "log": "Agree.log",
+      "log_sha256": "dad7b38226b25ad1790c9cd9c536623b17e97b8dc09807eb7eb22badc8ec33d6",
+      "source_sha256": "9dd6cd6de51519e108adf1fe8d9630e202b1bbacb5b9f1fd8d4bf6b824c56cd8",
+      "vo_sha256": "e35c57ef2084d88061e479d4ea6b57fcd72ee30cd7ea22773da7580297d7c203",
+      "closed": 1
+    },
+    "AtKey": {
+      "exit": 0,
+      "begin_ns": 1796220582658991000,
+      "end_ns": 1796220589308879000,
+      "log": "AtKey.log",
+      "log_sha256": "0d3f194165d444199721e75bf0ff2bd89e7fb154a1d82f587c88fd177ec95d58",
+      "source_sha256": "56bee0b810ec3bb172c175aad5fd822b7b90eff1e529a007050f36f0416e0cf5",
+      "vo_sha256": "5d912e6a06223560c240879633e74f7e8305afbf34ac3d0b08c5eabd0ea8af74",
+      "closed": 2
+    }
+  },
+  "kernel": {
+    "exit": 0,
+    "begin_ns": 1796220589309802000,
+    "end_ns": 1796220595319641000,
+    "log": "kernel.log",
+    "log_sha256": "2c696c2f69d4f6673d2d6c09298ad60162b75cd4b190cc12da8a1dd2169ff223"
+  },
+  "compiler": "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq",
+  "archive_sha256": "30b291de5144170b865e468593cb077642aa50b71f212665a1cc7782554a63db",
+  "scope": "Seven selected modules checked directly on their declared dependency closure with previously built dependency objects."
+}

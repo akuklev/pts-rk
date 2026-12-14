@@ -1,0 +1,123 @@
+{
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "source_files": {
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Bank.v": "53786457df454f0a56d38307363496d4577b8291114b5e82190f7d36e6cdc71f",
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Board.v": "db31aa7eaafad4d09045cbca577b2c1293d8ae525623cb5c88e90ee9dc37e1a4",
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Rows.v": "9ff2879637c4ae1aa3c3544c8c9d9fb7b18683dc3cf3331613c2c52df8e56db3",
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Children.v": "bf321d0de4a3770818ce7427801d507fb7e99fea4fb053320e58e1df55c1b467",
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Join.v": "dfe077990e8acc241a29b80f6b0f0ae3cd434400881ba26aa35e6fb54630301d",
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Selected.v": "3f67c8592829fd2a9df5c7bdfc75b9b2624da4fe4df0b95ebc6577e5f5d594f2",
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Input.v": "0b54691b5ce814553785e014f755a6ac615495cd01ac1b22917b2b1071ce39ca",
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Projection.v": "716998c51018fd38f3be759d9cdcf0168ff9bd6a7f752e300ee4ccae183493cc",
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/caller/FromParts.v": "7bf91ef31b80f355018075e375bb8705b893df12639ade7e8221db7474591a36"
+  },
+  "steps": {
+    "ManuscriptMeasuredCongruence.Bank": {
+      "exit": 0,
+      "begin": 1796224421.2921128,
+      "end": 1796224424.4900951,
+      "log_sha256": "12fefeea2999e99100fb42d6c5e0a610880f3ecbdc6605764262876cc1bd4d35"
+    },
+    "ManuscriptMeasuredCongruence.Board": {
+      "exit": 0,
+      "begin": 1796224656.5724218,
+      "end": 1796224660.359061,
+      "log_sha256": "032a23cdc2f5ddedba14504d9954c474d4b5cce48e12dcb944ce8e4f47e5640d"
+    },
+    "ManuscriptMeasuredCongruence.Rows": {
+      "exit": 0,
+      "begin": 1796224741.6518881,
+      "end": 1796224743.7336252,
+      "log_sha256": "211b00392007f6dfd0b6aaaf4a71c7a6b3dae3723e466ef1b38ca2bc43a5f434"
+    },
+    "ManuscriptMeasuredCongruence.Children": {
+      "exit": 0,
+      "begin": 1796224807.7614331,
+      "end": 1796224811.1624,
+      "log_sha256": "89f9becb6cb6ba48cde9c90538dc977b78ba5afd9413735a755370b452fc7aba"
+    },
+    "ManuscriptMeasuredCongruence.Join": {
+      "exit": 0,
+      "begin": 1796224920.6354911,
+      "end": 1796224925.30001,
+      "log_sha256": "dcd0b4529665475686c2f748c73eeab40942cd8da698178cfdc4ef5e347a64cf"
+    },
+    "ManuscriptMeasuredCongruence.Selected": {
+      "exit": 0,
+      "begin": 1796225058.3658729,
+      "end": 1796225062.7354612,
+      "log_sha256": "b42aa1851d9bed052d4001de2e27a053e73f47993d39d0f11e80d5c861fc2d87"
+    },
+    "ManuscriptMeasuredCongruence.Input": {
+      "exit": 0,
+      "begin": 1796225170.6154728,
+      "end": 1796225173.660635,
+      "log_sha256": "b2bd8f5bd7a5a0c8ff23739dc40406075022106d51bab253b792ffc98a8c5b2a"
+    },
+    "ManuscriptMeasuredCongruence.Projection": {
+      "exit": 0,
+      "begin": 1796225262.785753,
+      "end": 1796225267.295585,
+      "log_sha256": "3760c2c963f78d598bbac6de1da3de21aab8608412eb0c85a3b3fa838944a7bc"
+    },
+    "FromParts": {
+      "exit": 0,
+      "begin_ns": 1796225732330997000,
+      "end_ns": 1796225736426951000,
+      "log_sha256": "f4918f13b71923af1b79e9efc0d671e1cc0be052c6026dad4b960df807818a4e"
+    },
+    "kernel": {
+      "exit": 0,
+      "begin_ns": 1796225736428192000,
+      "end_ns": 1796225742884604000,
+      "log_sha256": "2e347b33d71eb1cc7ad66f2f12c20d25febb7f231473217d0b6364aa1b0f11e8"
+    }
+  },
+  "proofs": {
+    "ManuscriptMeasuredCongruence.Bank": {
+      "vo_sha256": "f2bebb2a9b87c99b6f6ada51934f6a601f9672dc85f0e71e9da658c8b088186b",
+      "assumption_reports_closed": 2
+    },
+    "ManuscriptMeasuredCongruence.Board": {
+      "vo_sha256": "7c00aa7849c0831937624dd7809a3aa3386707f14295332f64d6042385b9f870",
+      "assumption_reports_closed": 1
+    },
+    "ManuscriptMeasuredCongruence.Rows": {
+      "vo_sha256": "513b50b2b9c2204fc9197b4813a7637afd7a80532fa2e6ea4d267a852374b509",
+      "assumption_reports_closed": 0
+    },
+    "ManuscriptMeasuredCongruence.Children": {
+      "vo_sha256": "9d7a001f44df263080e619ecf39b1151a86d39364b9b59071fa0ab7f5907c3f7",
+      "assumption_reports_closed": 1
+    },
+    "ManuscriptMeasuredCongruence.Join": {
+      "vo_sha256": "d1617d4b863859732fbf50aee0c41331e589a53feaf6e81fcd83e756cb0538d1",
+      "assumption_reports_closed": 1
+    },
+    "ManuscriptMeasuredCongruence.Selected": {
+      "vo_sha256": "420eebdd9f1dfcbebbd63808c191d09c29f0fbec6b8e48c78411f782fb0e0460",
+      "assumption_reports_closed": 1
+    },
+    "ManuscriptMeasuredCongruence.Input": {
+      "vo_sha256": "44e9db70c2757b2f154654f2dce5e202f5a5bf5280f1217c5eecafad45648ed9",
+      "assumption_reports_closed": 0
+    },
+    "ManuscriptMeasuredCongruence.Projection": {
+      "vo_sha256": "57f764ae77d312a0df90cb8b10d29a20aa86bbf365848e8e104f52fa923b34c8",
+      "assumption_reports_closed": 1
+    },
+    "ManuscriptMeasuredEqualityCaller.FromParts": {
+      "vo_sha256": "2698747d7eab7eb84398a6bc2408729a9b749b7434993f01d4e8881677ee8938",
+      "assumption_reports_closed": 1
+    }
+  },
+  "scope": "Eight base modules and one rehomed optional caller module, individually kernel-checked with private pinned dependencies.",
+  "archive_sha256": "1fe3a73730a3538e456a18496259479f0f001f122d867ff17f3e520bc8b54e11",
+  "stage": "/Users/akuklev/air/pts-rk/_build/dec2-measured-congruence/seal-1796225732294514000",
+  "context": {
+    "pinned_dependency_imports_norec_footer_matches": true,
+    "pinned_dependency_imports_norec_context_set_matches": true,
+    "historical_recursive_pristine_footer_matches": false,
+    "historical_recursive_pristine_reference": "_build/nov30-source-pass-scope/pristine-footer.txt"
+  }
+}

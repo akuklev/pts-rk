@@ -1,7 +1,7 @@
 (** Produce a bounded rank-and-guard witness from a genuine raw substitution
     and its two guarded source labels. All auxiliary models are constructed. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticCheckerFacts ArithmeticRankedRedexProgram ArithmeticRankedSubstitutionBudget ArithmeticRankedSubstitutionSupply ArithmeticOffsetSubstitutionSetup ArithmeticOffsetShiftCoherenceSetup ArithmeticGuardedContractumStore ArithmeticContractumStampStore ArithmeticStampCopyGuardedAllocation ArithmeticStampCopyGuardedSetup ArithmeticStampCopyGuardedSource ArithmeticStampCopyLexicalWorkspace ArithmeticStampCopyProgram ArithmeticStampCopyResult ArithmeticStampCopySupply ArithmeticRankedSubstitutionResult ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticSourceModelWitnesses.
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticCheckerFacts ArithmeticRankedRedexProgram ArithmeticRankedSubstitutionBudget ArithmeticRankedSubstitutionSupply ArithmeticOffsetSubstitutionSetup ArithmeticOffsetShiftCoherenceSetup ArithmeticGuardedContractumStore ArithmeticContractumStampStore ArithmeticStampCopyGuardedAllocation ArithmeticStampCopyGuardedSetup ArithmeticStampCopyGuardedSource ArithmeticStampCopyLexicalWorkspace ArithmeticStampCopyProgram ArithmeticStampCopyResult ArithmeticStampCopySupply ArithmeticRankedSubstitutionResult ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticSourceModelWitnesses.
 Module ArithmeticStampCopyGuardedSupply.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticStampCopyGuardedSource.ArithmeticStampCopyGuardedSource.
 Local Abbreviation fs:=(nat->term).
@@ -28,7 +28,7 @@ Proof. unfold copy_at;rewrite ArithmeticStampCopyProgram.copied_rename,Arithmeti
 Definition rank_at (s:fs) Z l h:=ArithmeticContractumStampStore.row (s 7) (s 6) (s 9) (s 35) (s 36) (s 32) (Zcost s (s 22)) Z l h.
 Lemma rank_ren s Z l h f:rename_formula f (rank_at s Z l h)=rank_at (ren f s) (rn f Z) (rn f l) (rn f h).
 Proof. unfold rank_at;rewrite ArithmeticContractumStampStore.row_ren,ArithmeticRankedSubstitutionBudget.cost_rename;reflexivity. Qed.
-Local Ltac move_with v H L:=let e:=fresh in pose proof (v _ H) as e;rewrite L in e;exact e.
+Local Ltac move_with v H L := ea_transport v H L.
 Definition marked_in G s o P N R0 B Z C l h (F:fam G s P) (SF:derives G (scoped s N R0)) (A:derives G (origins s o)) (U:derives G (Le (budget_at s N) B))
  (Zb:derives G (small (Zcost s (s 22)) Z)) (M:derives G (rank_at s Z l h))
  (CM:derives G (CG s C)) (CP:derives G (copy_at s C l)):derives G (output s B).

@@ -2,7 +2,7 @@
     chosen stamp. Its typing determines the exact requested grade,
     whether the parent is selecting its operator or its operand. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticOrderDeductions ArithmeticInductionSyntax ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments
  ArithmeticWitnessAssignments ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticRankStampWitness ArithmeticRankStampNodes
@@ -15,13 +15,12 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax.ArithmeticBoundedClauseSyntax
  ArithmeticGroundHornSyntax.ArithmeticGroundHornSyntax ArithmeticLocalAssignments.ArithmeticLocalAssignments
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation st:=subst_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation app:=(binary TApp). Local Abbreviation model:=ArithmeticFusedSelectedSpineTable.model.
 Local Abbreviation orig:=ArithmeticOriginalApplicationOccurrences.origin. Local Abbreviation label:=ArithmeticFusedSelectedApplication.label.
 Local Abbreviation request:=ArithmeticRankStampRequest.request. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation branch:=ArithmeticFusedSelectedSpineView.branch.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in field V].
 Definition available X Z t T:=exists_block 1 (width X)(row (lift 1 X)(up 1 Z)(up 1 t)(up 1 T)(Var 0)).
 Definition choice X Z t T:=Or (Not(app_head t))(available X Z t T).
 Lemma available_ren X Z t T f:rename_formula f (available X Z t T)=available (ren f X)(rn f Z)(rn f t)(rn f T).

@@ -4,7 +4,7 @@
     compact checker. *)
 From Stdlib Require Import Lists.List Lia.
 From PTSrk.SelfConsistency Require Import
- ArithmeticFusedSymbolicOffsetMove ArithmeticFusedSymbolicOffsetMap ArithmeticSortedLookupExtension ArithmeticProjectedSortedLookup ArithmeticScopeSerialization
+ EAProofTactics ArithmeticFusedSymbolicOffsetMove ArithmeticFusedSymbolicOffsetMap ArithmeticSortedLookupExtension ArithmeticProjectedSortedLookup ArithmeticScopeSerialization
  ArithmeticTypingOffsetInsertion ArithmeticOffsetSubstitutionCarrier ArithmeticModelCarrier ArithmeticFusedSymbolicReachedSort ArithmeticFusedPathDeclarationHead
  ArithmeticFusedPathDeclarationSortRanks ArithmeticFusedPathDeclarationVariableRank ArithmeticFusedPathDeclarationSquarePrice ArithmeticFusedPathDeclarationAllocation ArithmeticTypingContext
  ArithmeticFusedSymbolicOffsetLambdaPath ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicTargetWindow ArithmeticCallBounds StructuralCodes
@@ -28,7 +28,7 @@ Local Abbreviation alloc:=ArithmeticProjectedBinderBudget.allocation. Local Abbr
 Local Abbreviation typed:=ArithmeticProjectedBinderWeakening.typed. Local Abbreviation num:=ArithmeticTypedSourcePackets.nat_value.
 Local Abbreviation dst F:=(ArithmeticFusedSymbolicOffsetRoot.target F Zero Zero). Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
 Local Abbreviation ev:=ArithmeticFusedSymbolicOffsetEvidence.evidence. Local Abbreviation pt:=ArithmeticFusedSymbolicOffsetEvidence.point. Local Abbreviation depth:=ArithmeticFusedSymbolicVariableDepth.depth.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Local Abbreviation map0:=ArithmeticFusedSymbolicOffsetRoot.map0.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.

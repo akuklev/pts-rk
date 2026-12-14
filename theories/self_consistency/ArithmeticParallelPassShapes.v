@@ -1,6 +1,6 @@
 (** The scoped computed head selects either an actual contraction or the unique rigid shape, including when the lambda only appears during the pass. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticOffsetContextData ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticOffsetContextData ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticTreeCodes ArithmeticTreeDeductions ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticTermNodesProgram ArithmeticShiftNodesSyntax
  ArithmeticCallSyntax ArithmeticCallBounds ArithmeticBinaryConstructors ArithmeticStructuralCallBounds ArithmeticAdditionOrder ArithmeticAdditionCancellation
@@ -21,7 +21,7 @@ Local Notation output:=ArithmeticWorkerBodyRankOneResult.code.
 Import ArithmeticParallelPassData.ArithmeticParallelPassData.
 Import ArithmeticParallelPassNodes.ArithmeticParallelPassNodes.
 Import ArithmeticHornCases.ArithmeticHornCases ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticClauseArguments.ArithmeticClauseArguments ArithmeticClauseFormula.ArithmeticClauseFormula.
+ ArithmeticClauseArguments.ArithmeticClauseArguments ArithmeticClauseFormula.ArithmeticClauseFormula EAProofTactics.ProjectGet.
 Inductive form:=leaf (variable:bool)|node (q:mode).
 Definition term_of c a b:=match c with leaf var=>unary (ArithmeticNormalConstructors.leaf_tag var) a|node q=>binary (tag q) a b end.
 Definition inspect G W R n t B (M:derives G (model W R (Succ W))) (S:derives G (fact R (Succ W) Scope [n;t]))
@@ -45,7 +45,6 @@ Proof.
  assert (L:forall j,subst_term (replace_zero b) (acted Datatypes.S p j)=p j) by (intro j;apply instantiate_shift_term).
  rewrite (point_ext _ _ _ _ _ _ K),(point_ext _ _ _ _ _ _ L) in F;exact (F E P).
 Defined.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Theorem apply_head G w p n f u F U (M:derives G (ready w p)) (N:derives G (Le n w)) (B:derives G (Le (binary StructuralCodes.TApp f u) w))
  (L:derives G (all_data w p n f F)) (R:derives G (all_data w p n u U)):derives G (next w p n (binary StructuralCodes.TApp f u)).
 Proof.

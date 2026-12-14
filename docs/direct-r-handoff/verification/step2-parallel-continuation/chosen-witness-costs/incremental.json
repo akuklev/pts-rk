@@ -1,0 +1,72 @@
+{
+  "archive": "incremental.tar.gz",
+  "mode": "module compilation in private overlays",
+  "sha256": "699fb7fb67141b5cfac9b88d941decbb405fc16f6fcd0db365e3a506bdd5f8ce",
+  "units": {
+    "priced_projection/Body": {
+      "object": "8fae2b5422c725c36890cbfb2994814d02db38b5733c9e34db37d96cd8390f98",
+      "reports": 1,
+      "source": "38000d612d02aede6e57500025665dc741890e713dc94f3c9db80f8071ade755"
+    },
+    "priced_projection/Copy": {
+      "object": "c5927c60505ef0e40f504eb11b477aa30a6c47378e06a935e45b4d17fb2f9fca",
+      "reports": 1,
+      "source": "307783bfaf6e99215272425a4f1925e147be7560151663278474d8d8477570b9"
+    },
+    "priced_projection/Endpoint": {
+      "object": "315ef028531d7186e505a507b7527e42c6192fce21a471ee4d0ce2c5981134a2",
+      "reports": 2,
+      "source": "6671b258297de7110dbe73805af60fd8029d082cd0d519032bb56719c65ed257"
+    },
+    "priced_projection/Field": {
+      "object": "ff032f9dcd3cb8754d723f8ffc14598e1a20a153f2b3f98e5aa599756fb0175a",
+      "reports": 1,
+      "source": "20443e6b242ab2c3c5af2a5cc841917ebfbfd761b9e3998102beb5e513e3a4e1"
+    },
+    "priced_projection/Inputs": {
+      "object": "6c518e88a2f4abdefa54cc1f386d4312d3400c47a1068ec9609e9c7a6e6633ff",
+      "reports": 1,
+      "source": "634c6e7221818ebba25f1c07e4061cbc2a3e12cae6545f9164152422a2100d00"
+    },
+    "priced_projection/Join": {
+      "object": "01de648104ae74abc005a303e96f86ef83de02bb8358dced63f5a1ef96325201",
+      "reports": 1,
+      "source": "bd3805df3beba3013dfb20780574646c820ba6be343ed2ac00fc8a11cd3d5c48"
+    },
+    "priced_projection/OpenJoin": {
+      "object": "d71253eae2d6850ff4cf0c658221571a882bb8765499a5317064103a2013034b",
+      "reports": 0,
+      "source": "36b6018db4a1a8fc13aec9e4b4b03bba61d96dcb86e07e96b6b3afe8ee4a0fc9"
+    },
+    "priced_projection/OpenLeaf": {
+      "object": "5066055c74d5264f7afadf0481fab92516c914889f9dd80b8a3d4fd3cc41e23d",
+      "reports": 2,
+      "source": "38a9d6c7e13f827fb17d55c870f78f965163191b8447a143ca0416fed94be0d3"
+    },
+    "priced_projection/Selectors": {
+      "object": "44c6337a6c5d70d00fe9635815d7c9018aa44b369883ad9729bc177edb94ae53",
+      "reports": 3,
+      "source": "9e6882b09ec2f87009dcabcd4ccc36007b3c61441e27691543a2365e26ed3bc9"
+    },
+    "priced_projection/Shift": {
+      "object": "8195c1d12fc09e7a4cb2077bbf38ef353bec8eff25e4ad64495ff9f8c0dd4ca0",
+      "reports": 1,
+      "source": "07a4b109da1f67fc72a10c5d463000ffc29249cdd3a848ac7bf41312ff8792de"
+    },
+    "priced_projection/Transfer": {
+      "object": "a83441436d63f405f66827323d5805aa7671de1691d48b16310d6910f1cdf8bd",
+      "reports": 1,
+      "source": "41b3ce0d9d17cebf2f791562586d349556acc6b5b6561f83cbe9bd2fbf6ad679"
+    },
+    "priced_start/Endpoint": {
+      "object": "8b9b30a5b62c147ca0058152265da441cc9410133cc9453e9ae649c895f5e0a0",
+      "reports": 1,
+      "source": "c6151e31775401cd73db042e2e8fd2a9b2e33be0b395f52fd2809038192a73fd"
+    },
+    "priced_start/Wires": {
+      "object": "9ae7e89b49037878977f7136a3085b20d834fab36f7f7e55b4101d8c7fe4b052",
+      "reports": 2,
+      "source": "ea702c69a53c7fe039a9d1cc9c98297321903f4292df3fe2b620e3f40435beaa"
+    }
+  }
+}

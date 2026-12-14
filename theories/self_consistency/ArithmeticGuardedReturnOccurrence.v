@@ -2,7 +2,7 @@
     computed child typings and its two observed histories determine the
     next typed row and identify the classifier with the preceding return. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticEquality ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticCapturedLowerEntry ArithmeticTypedSourceTransfer ArithmeticTypingFunctionality ArithmeticGuardedMixedChain
  ArithmeticGuardedMixedCharge ArithmeticGuardedOperandCases ArithmeticSourceModelWitnesses ArithmeticBinaryConstructors ArithmeticTypedSourcePackets
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedReturnOccurrence.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation row:=ArithmeticCapturedLowerEntry.row. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation lam:=(binary TLam). Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
@@ -19,7 +19,6 @@ Local Abbreviation nat0 Q a b:=(fact (syntax_table Q) (Succ (syntax_bound Q)) Na
 Local Abbreviation pair Q:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound Q)(syntax_table Q)(normal_bound Q)(normal_table Q)).
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation slots:=ArithmeticCapturedLiteralEntry.slots.
 Local Abbreviation count:=ArithmeticGuardedMixedCharge.count. Local Abbreviation mark_head:=ArithmeticGuardedMixedCharge.head.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition same_model G Q (mq:derives G (conditions Q)):derives G (inc Q Q).
 Proof. pose (m:=ArithmeticTypedSourceTransfer.joint _ _ mq);unfold inc;repeat first [exact m|apply reflexive|apply and_intro]. Defined.
 (** Retain the physical row behind each selected link when the caller needs

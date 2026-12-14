@@ -1,0 +1,23 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/binary-six-d_wbehh2",
+  "platform": "darwin",
+  "source_sha256": "a7d6016c6a0be9e8a5ccf303058a9b1c2879bbcb9a893b36a7ad719dc09ef04c",
+  "compile_reports": 2,
+  "probes": [
+    "marked_grade",
+    "telescope_for",
+    "from_binary",
+    "grade_within_input",
+    "degree_within_input",
+    "written_head",
+    "root_is_input",
+    "sentinel_length"
+  ],
+  "fully_checked": 408,
+  "pristine_checked": 150,
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "e7af1d4627e502720dfbba8275942fda320367a15194b8663f961db12ab9d993",
+  "driver_sha256": "ad910183b2a9cd3be728c5317daced08ca77f0af95b3f642b99498288e1e78b2",
+  "evidence_sha256": "5a9a712c63e9b92fce73d81e561b7c89222bc26d79ea449b13d0878667ca6e39"
+}

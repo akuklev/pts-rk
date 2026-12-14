@@ -1,7 +1,7 @@
 (** Move a successful rank-one classifier call to a shifted simultaneous
     environment, returning to the same compact worker at each binder. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCallBounds ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryCarrier ArithmeticModelCarrier ArithmeticFactTransport ArithmeticShiftFunctionality
  ArithmeticOffsetEnvironmentSetup ArithmeticOffsetEnvironmentSyntax ArithmeticOffsetEnvironmentCoherenceSyntax ArithmeticOffsetEnvironmentCoherence ArithmeticOffsetShiftCoherenceSetup
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedFutureEnvironmentStep.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation K:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation T:=ArithmeticWorkerConstructionSetup.transport.
 Local Abbreviation dest:=ArithmeticWorkerConstructionSetup.destination_bound.
@@ -32,7 +32,6 @@ Local Abbreviation eshift Q E F:=(ArithmeticHereditaryFacts.fact (worker_table Q
 Local Abbreviation raw Q z y:=(ArithmeticCheckerFacts.fact (syntax_table Q) (Succ (syntax_bound Q)) Shift [Zero;z;y]).
 Local Abbreviation sc Q k t:=(ArithmeticCheckerFacts.fact (syntax_table Q) (Succ (syntax_bound Q)) Scope [k;t]).
 Local Abbreviation one:=(Succ Zero).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition fixed P L J m:=And (ccond P) (And (lcond L) (And (ArithmeticOffsetEnvironmentCoherenceSyntax.cover L)
  (And (Le (lw L) (worker_bound (K P))) (And (Le (ls L) (syntax_bound (K P)))
  (And (ArithmeticFusedRankOneReplaySyntax.room J (K P) m) (And (Le (normal_bound (K P)) (normal_bound J))

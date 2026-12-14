@@ -1,7 +1,7 @@
 (** Lift an actual retained insertion while preserving the bound needed
     to lift it again. The annotation's typing is the strict source premise. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax
  ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticSuccessorDeductions ArithmeticAdditionCancellation ArithmeticCallCongruence
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticPairEnvelope
@@ -26,7 +26,7 @@ Local Abbreviation off P := (ArithmeticTypingOffsetOrigin.offset (W.core P)).
 Local Abbreviation normal P n A := (fact (Q.src_aux (W.core P)) (Succ (Q.src_bound (W.core P)))
  (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.Normal) [n;A]).
 Local Abbreviation ext := (binary StructuralCodes.GExtend).
-Local Ltac field H := first [exact H|exact (and_left _ _ _ H)|let J:=constr:(and_right _ _ _ H) in field J].
+Import EAProofTactics.ProjectField.
 Definition annotation_limit h price := Exp (ArithmeticOffsetShiftEnvelopes.exponent h price price).
 
 Definition shift_price G P n D d I k X B V h (m:derives G (valid P))

@@ -1,14 +1,14 @@
 (** Weak endpoint and superdevelopment image scopes in the fixed store,
     and a genuinely computed replacement in that same raw table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticProjectedRawInput ArithmeticSourceModelWitnesses ArithmeticFusedSymbolicHeadStore ArithmeticFusedSymbolicHeadOperations
  ArithmeticScopeCarrier ArithmeticScopeModelRecovery ArithmeticSubstitutionModelRecovery ArithmeticExistingRawSubstitution ArithmeticGuardedSubstitutionSweep
  ArithmeticReadbackScopeSyntax ArithmeticReadbackScopes ArithmeticWeakTargetModelRecovery ArithmeticNormalizedProgram ArithmeticNormalizedFacts
  ArithmeticSuperdevelopmentSubstitutionScope ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticSuccessorDeductions ArithmeticModelCarrier ArithmeticFormulaActions.
 Module ArithmeticFusedSymbolicHeadData.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation ready:=ArithmeticFusedSymbolicHeadStore.ready. Local Abbreviation step:=ArithmeticFusedSymbolicHeadStore.step. Local Abbreviation action:=ArithmeticFusedSymbolicHeadStore.action.
 Local Abbreviation raw:=ArithmeticGuardedSubstitutionSweep.raw. Local Abbreviation pRen:=ArithmeticFusedSymbolicHeadStore.ren.
@@ -17,7 +17,6 @@ Local Abbreviation query:=ArithmeticNormalizedProgram.query. Local Abbreviation 
 Definition stored (p:nat->term)n t:=fact (p 3)(Succ(p 1)) Scope [n;t].
 Definition expose G b p n t (M:derives G (ready b p))(s:derives G (stored p n t)):sc G n t.
 Proof. exists (p 1),(p 3);split;[exact (and_left _ _ _ M)|exact s]. Defined.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition models G b p (M:derives G (ready b p)):derives G (ArithmeticWeakTargetModelRecovery.models
  (p 1)(p 3)(p 2)(p 5)(p 1)(p 3)(p 2)(p 5)(Add b(p 0))b).
 Proof. unfold ArithmeticWeakTargetModelRecovery.models;pose (pay:=and_right _ _ _ (and_right _ _ _ (and_right _ _ _ M)));repeat first [field M|field pay|apply and_intro]. Defined.

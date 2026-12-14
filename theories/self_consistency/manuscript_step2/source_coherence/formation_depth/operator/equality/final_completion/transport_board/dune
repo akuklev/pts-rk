@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptTransportBoard)
+ (package pts-rk)
+ (modules Boards Prepared Gather Widths)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticDecoration ManuscriptSourceSix ManuscriptFormationGraph ManuscriptFormationHeight
+  ManuscriptFormationOperator ManuscriptFormationStages ManuscriptChangedBinders ManuscriptFundedBoard ManuscriptFundedFrame ManuscriptStandaloneWeak
+  ManuscriptChangedDomain ManuscriptMeasuredRebase ManuscriptMeasuredRoot ManuscriptMeasuredCut
+  ManuscriptShiftNodes ManuscriptShiftSchema ManuscriptShiftReadback ManuscriptShiftAllocator
+  ManuscriptCutOffset ManuscriptFullCutFunding ManuscriptFullCutObserver ManuscriptAnnotatedRetag))

@@ -1,0 +1,151 @@
+{
+  "namespace": "ManuscriptTaggedProduct",
+  "verification": "Isolated one-job Rocq compilation and Print Assumptions. Joint fresh kernel and pristine comparison owned by receiving verifier.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "units": [
+    "Parts",
+    "Principal",
+    "Occurrence",
+    "Action",
+    "Rule6",
+    "Children",
+    "Specimen",
+    "Caller"
+  ],
+  "dependencies_recompiled": [
+    "Cut",
+    "Writer",
+    "QuotedEndpoint"
+  ],
+  "results": {
+    "Parts": {
+      "source_sha256": "698038fc1fd1b8f146dc8773a3aa3a6e01f730cea7a86d58f7c9652ba5f2bb58",
+      "object_sha256": "9f5c58fe8322793d204cd6bd39b923519123668649556f1e8cd739d63d56418f",
+      "exit": 0,
+      "start": 1796183986.680166,
+      "end": 1796183988.009374,
+      "closed_reports": [],
+      "log": "Parts-1796183986680157000.log"
+    },
+    "Principal": {
+      "source_sha256": "ee991f46e189206ca5a5cd8ae03179f00cab567309b27a1cf8226712a85db2ba",
+      "object_sha256": "24d7247e359eef1da3318c9dd9a37251db3594694283b915b53f681fd5f75c55",
+      "exit": 0,
+      "start": 1796184129.750474,
+      "end": 1796184131.559509,
+      "closed_reports": [
+        "product"
+      ],
+      "log": "Principal-1796184129750463000.log"
+    },
+    "Occurrence": {
+      "source_sha256": "78c0f17ae952ec04b6c2af2211e7db5aefbfc9b42fc7a0f2b256b1ff4ec2125e",
+      "object_sha256": "5f785838f8c1080b5da673d0f17070e7c585dea7c352d8e509612841f94e1c94",
+      "exit": 0,
+      "start": 1796184164.978558,
+      "end": 1796184166.859264,
+      "closed_reports": [
+        "from_tree"
+      ],
+      "log": "Occurrence-1796184164978548000.log"
+    },
+    "Action": {
+      "source_sha256": "6fdd4a20d976e1ca7e16d20f1eb075eea4edcd345d83044fb00286acdf4fcf3b",
+      "object_sha256": "6911a8256a4752db8f2a06319d3763df85c9e03b821cdeb85019dea87cc687d3",
+      "exit": 0,
+      "start": 1796184511.8435168,
+      "end": 1796184530.445591,
+      "closed_reports": [
+        "lift",
+        "cut"
+      ],
+      "log": "Action-1796184511843505000.log"
+    },
+    "Rule6": {
+      "source_sha256": "d9bffbdc258a61fb3b6095b8135db448d575db25510c6b93f8e6d7c78acfe0a8",
+      "object_sha256": "1764811e17300931e38f989f824a631ae58e6dbd3a0133c017aa0397f0ae54c2",
+      "exit": 0,
+      "start": 1796185037.185708,
+      "end": 1796185039.130293,
+      "closed_reports": [
+        "operand",
+        "result",
+        "select_at"
+      ],
+      "log": "Rule6-1796185037185695000.log"
+    },
+    "Children": {
+      "source_sha256": "a38058bd5d6446fe4f6b7709199afbbd4a9fd7ddc4719ba8211b07725dada782",
+      "object_sha256": "960362b3ce76fc236dd262082a9dfad62f66d04fc6271caf325ec4efdd87d99e",
+      "exit": 0,
+      "start": 1796185360.179324,
+      "end": 1796185363.245813,
+      "closed_reports": [
+        "domain",
+        "family"
+      ],
+      "log": "Children-1796185360179307000.log"
+    },
+    "Specimen": {
+      "source_sha256": "be49d0fc963225efeecc36d0193cc261f4c0fa84bde363076e5740735125cb25",
+      "object_sha256": "2562c5ca79c3b9825f00d14ba52355ffc9ba76437839cdc35627f93a782dd701",
+      "exit": 0,
+      "start": 1796185185.7126558,
+      "end": 1796185191.4186409,
+      "closed_reports": [
+        "selected_cut"
+      ],
+      "log": "Specimen-1796185185712650000.log"
+    },
+    "Caller": {
+      "source_sha256": "4fc340a8be4cef9eabb09db9d8ff5875e90e8d074b8bdc2266989d586b304903",
+      "object_sha256": "30d3cff8a109230fe2ef3da11e55335009e5e6c139c933f030aa2fc3b2cc93d7",
+      "exit": 0,
+      "start": 1796185405.7618592,
+      "end": 1796185414.6630762,
+      "closed_reports": [
+        "raw_result",
+        "from_site"
+      ],
+      "log": "Caller-1796185405761841000.log"
+    },
+    "Cut": {
+      "source_sha256": "f6e9dd958adf86c26d01a167bc3a81ac9ef3abc14a108ebf74f5d557d06a607e",
+      "object_sha256": "85e094d35609bb92404a32f5596609e113d87388112f554794df3ec14f49e249",
+      "exit": 0,
+      "start": 1796185181.7075489,
+      "end": 1796185185.711754,
+      "closed_reports": [
+        "reference",
+        "identifies"
+      ],
+      "log": "Cut-1796185181707539000.log"
+    },
+    "Writer": {
+      "source_sha256": "07c9649b7434cb3db5a08af8fda23f33d2e9b5337b02fd2c41feff3dbb7f6437",
+      "object_sha256": "7550702a90e8dea716223bc5a503960be1db665961de6f76c2798a3352d83636",
+      "exit": 0,
+      "start": 1796185345.078496,
+      "end": 1796185352.2217531,
+      "closed_reports": [
+        "receive",
+        "at_formation"
+      ],
+      "log": "Writer-1796185345078474000.log"
+    },
+    "QuotedEndpoint": {
+      "source_sha256": "4ffbe963a3da7fade675a6166cf53cb5608d219ad9d3d6bf7d3d585bd29be533",
+      "object_sha256": "88814ccd9134c7ed1888a00622dfe05a98578ef416eca4a1f266f8457c8c9f6d",
+      "exit": 0,
+      "start": 1796185352.223233,
+      "end": 1796185360.177939,
+      "closed_reports": [
+        "compact",
+        "from_children"
+      ],
+      "log": "QuotedEndpoint-1796185352223209000.log"
+    }
+  },
+  "dune_sha256": "0d94e421fbdf59cb92f68c6b70a800549b60f82362ac2ae1a68108c87a22bcf5",
+  "direct_log_archive_sha256": "28fd5bb9dbdab70c8b5daa2ce976223f129e2cd241693ffb0af2b09663e29e7c"
+}

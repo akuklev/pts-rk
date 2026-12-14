@@ -1,7 +1,7 @@
 (** Assemble the resources of the remembered induction at its selected
     physical prefix. The source worker and its terminal observer stay fixed. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCallSyntax ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup ArithmeticFusedCapturedPrefix ArithmeticFusedCapturedNumerics ArithmeticFusedZeroSelection
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureGuardedCompletion ArithmeticFusedFutureWindow
@@ -10,14 +10,13 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedFramedPhysical.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation x0:=ArithmeticFusedCapturedNumerics.carrier.
 Local Abbreviation price0:=ArithmeticFusedFramedFunding.price0.
 Local Abbreviation seed0:=ArithmeticFusedFramedFunding.seed.
 Local Abbreviation phase:=ArithmeticFusedCapturedPrefix.phase.
 Local Abbreviation absolute:=ArithmeticFusedPrepaidBudgetScale.absolute.
 Local Abbreviation worker0:=ArithmeticFusedZeroFrameSyntax.terminal.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 Definition parameters O s v H g:=ArithmeticFusedPrepaidRows.Parameters H (target s) (target_depth v) (price0 (x0 s)) (seed0 s) (absolute O g).
 Definition ready G O s v k C Rs Ns sel Rt Nt Wt It g y V a kc Cc
  (F0:=phase O s v k C Rs Ns sel Rt Nt Wt It)

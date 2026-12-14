@@ -2,7 +2,7 @@
     in the final observer. The two sequential substitutions, the common
     environment and the intermediate original binder are all constructed. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticUniformRawReplacement
  ArithmeticFusedMixedSubstitutions ArithmeticFusedMixedWorker ArithmeticFusedMixedAdvance ArithmeticFusedMixedExport ArithmeticFusedSpineAdvance ArithmeticFusedSpineAllowance
@@ -13,7 +13,7 @@ Module ArithmeticFusedMixedCompletion.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation resource:=ArithmeticFusedSpineAdvance.resource.
 Local Abbreviation earlier:=ArithmeticFusedSpineAdvance.earlier.
@@ -33,7 +33,6 @@ Local Abbreviation scope:=ArithmeticFusedSpineContinue.scope.
 Local Abbreviation calls:=ArithmeticFusedMixedSubstitutions.calls.
 Local Abbreviation allowance:=ArithmeticFusedMixedAdvance.allowance.
 Local Abbreviation reserve:=ArithmeticWorkerBodyAtomicResult.reserve.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition start I P O Q N T J w m (f:nat->term):=let K:=src P in
  And (resource I P O N N T w m f) (And (earlier O P T w f) (And (bare O P Q m f)
  (And (allowance K Q N m) (And (reserve N m) (And (inc K Q) (And (view K J) (And (view N J)

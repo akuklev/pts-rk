@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptCompoundWeak)
+ (package pts-rk)
+ (theories Stdlib PTSrk PTSrk.SelfConsistency ManuscriptWeakHead ManuscriptSourceDecoration
+  ManuscriptArithmeticDecoration ManuscriptArithmeticElaboration ManuscriptSourceSix
+  ManuscriptSourceCoherence ManuscriptSourceAssignments ManuscriptAssignmentWeakening
+  ManuscriptSourceTyping ManuscriptFormationDepth ManuscriptFullTagActions ManuscriptFormationHeight ManuscriptGeneratedComparison
+  ManuscriptComparisonNodes ManuscriptComparisonCases ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptArithmeticEquations ManuscriptObservationCost))

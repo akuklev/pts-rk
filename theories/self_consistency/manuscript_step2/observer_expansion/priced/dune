@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ObserverExpansionPriced)
+ (package pts-rk)
+ (theories Stdlib PTSrk PTSrk.SelfConsistency PTSrk.FiniteObservations
+  ManuscriptObservationCost ObserverExpansion ManuscriptObserverWindow))

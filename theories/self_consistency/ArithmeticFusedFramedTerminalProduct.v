@@ -1,7 +1,7 @@
 (** Form the original product at a reached vertex from its two terminal
     observations. The accumulated cost is shared by the two projections. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts
@@ -38,7 +38,7 @@ Local Abbreviation nat0 q r i:=(fact (Q.src_original q) (Succ (Q.src_bound q)) N
 Local Abbreviation read q n b c:=(fact (Q.src_aux q) (Succ (Q.src_bound q)) (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.ReadN) [n;b;c;b]).
 Local Abbreviation quoted q n b:=(ArithmeticQuoteOutputSyntax.certificate true (Q.src_bound q) (Q.src_aux q) n b).
 Local Abbreviation small:=ArithmeticFusedDomainQuotation.small.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let h':=constr:(and_right _ _ _ h) in field h'].
+Import EAProofTactics.ProjectField.
 
 Definition at_price (p:W.parameters) price:=W.Parameters (W.core p) (W.root p) (W.reach p) price.
 Lemma price_ren p price f:W.ren f (at_price p price)=at_price (W.ren f p) (rn f price).

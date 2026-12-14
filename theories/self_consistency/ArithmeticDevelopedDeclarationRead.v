@@ -2,7 +2,7 @@
     The selected operand and every older variable use genuine canceling
     substitutions. Newer variables use the observation saved at the binder. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedSourceLeafPackets ArithmeticCapturedBinderRows ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticFactTransport
  ArithmeticTypedModelSyntax ArithmeticFusedSymbolicDeclarationRead ArithmeticFusedZeroSelection ArithmeticNormalLookup ArithmeticFusedHigherSweepWorker
@@ -21,7 +21,7 @@ Local Abbreviation get Q E i V:=(fact(syntax_table Q)(Succ(syntax_bound Q))Looku
 Local Abbreviation dst:=ArithmeticFusedSymbolicOffsetRoot.target. Local Abbreviation room:=ArithmeticFusedSymbolicDeclarationRead.room.
 Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbreviation pt:=ArithmeticFusedSymbolicOffsetEvidence.point. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation depth:=ArithmeticFusedSymbolicVariableDepth.depth. Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path. Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex.
-Local Ltac lift m h law:=let v:=fresh in pose proof(m _ h)as v;rewrite law in v;exact v.
+Import EAProofTactics.TransportLift.
 Local Ltac pay P:=eapply transitive with(t:=room P);[unfold room;ArithmeticFusedZeroSelection.pick|first[apply ArithmeticTypedModelSyntax.syntax_cover|apply ArithmeticTypedModelSyntax.normal_cover]].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition output G n k u X Z:=forall J f K raw d V,mv G J f->derives J(conditions K)->

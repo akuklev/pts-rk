@@ -1,7 +1,7 @@
 (** Shifting f x beneath its newest declaration leaves x at index zero.
     No top insertion, of any amount, produces that same application. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions
  ArithmeticAdditionOrder ArithmeticPairDeductions ArithmeticTreeDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram
@@ -23,7 +23,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticBinaryConstructors.ArithmeticBinaryConstructors.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticBinaryConstructors.ArithmeticBinaryConstructors EAProofTactics.ProjectField.
 Local Abbreviation one := (Succ Zero).
 Local Abbreviation two := (Succ one).
 Local Abbreviation var := (unary StructuralCodes.TVar).
@@ -56,7 +56,6 @@ Definition capacity := sum [invoke Natural [nc 0;Zero];invoke Positive [nc 1;one
  invoke Scope [two;v0];invoke Scope [two;v1];invoke Scope [two;subject];
  query one one v0 v0;query one one v1 v2;query one one subject image].
 Local Ltac paid h := eapply transitive with (t:=capacity);[unfold capacity;ArithmeticFusedZeroSelection.pick|exact h].
-Local Ltac field h := first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
 
 Definition grade_rows G W R (m:derives G (model W R (Succ W))) (room:derives G (Le capacity W)):
  derives G (And (natf R W (nc 0) Zero) (And (natf R W (nc 1) one) (natf R W (nc 2) (Add one one)))).

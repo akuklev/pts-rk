@@ -1,18 +1,17 @@
 (** Re-enter a retained binder with its original substitution table, its
     original readback table, and its original sweep observer. The only
     fresh arithmetic witnesses are the smaller scripts and finite histories. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticCapturedBinderRead ArithmeticCapturedPairedBinders ArithmeticFusedSymbolicRecursiveBinder
  ArithmeticFusedSymbolicFixedHistory ArithmeticFusedSymbolicPlateauSweep ArithmeticGreedyProductProjection ArithmeticParallelPassObservation ArithmeticBinaryConstructors
  ArithmeticNormalHistorySyntax ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticCapturedBetaEndpoint ArithmeticDomainSyntax.
 Module ArithmeticFusedSymbolicFixedCell.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation cell:=ArithmeticFusedSymbolicRecursiveBinder.cell. Local Abbreviation children:=ArithmeticFusedSymbolicRecursiveBinder.children.
 Local Abbreviation binder:=ArithmeticCapturedBinderRead.binder. Local Abbreviation node:=ArithmeticCapturedBinderRead.node.
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in field a].
 Lemma frame_comp p f g:frm (ren g (ren f p))=frm (ren (fun i=>g(f i))p).
 Proof. unfold frm,ren;rewrite !ArithmeticEquality.rename_term_comp;reflexivity. Qed.
 Definition descend G Q pass mode n k U t A B raw h val rounds H X (mq:derives G (conditions Q))

@@ -2,7 +2,7 @@
     the source induction using the frozen terminal worker. *)
 From Stdlib Require Import Lists.List Lia.
 From Ltac2 Require Import Ltac2.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
  ArithmeticSuccessorDeductions ArithmeticDigitBounds ArithmeticDiscreteOrder ArithmeticCallSyntax ArithmeticCheckerFacts
  ArithmeticCheckerProgram ArithmeticScopeCarrier ArithmeticPolynomialWorkerScope ArithmeticScopePolynomialRecovery
@@ -27,7 +27,7 @@ Local Abbreviation Hn x:=(ArithmeticTypedModelSyntax.normal_limit (ArithmeticFus
 Local Abbreviation code:=ArithmeticWorkerBodyRankOneResult.code.
 Local Abbreviation expt:=ArithmeticOffsetShiftEnvelopes.exponent.
 Local Abbreviation sz s:=(invoke Scope [B.price0 (x0 s);B.price0 (x0 s)]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
+Import EAProofTactics.ProjectField.
 Definition horizon G s:derives G (Le (duration s) (x0 s)).
 Proof. exact (ArithmeticFusedReentryCarrier.depth G (origin s) (worker s) (duration s)
  (ArithmeticFusedFutureBinderChoice.data (worker s) (original_ctx s) (original_target s) (duration s))

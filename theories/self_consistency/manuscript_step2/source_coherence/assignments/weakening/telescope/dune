@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptWeakeningTelescope)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptProbeEntry ManuscriptSourceCoherence
+  ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptArithmeticDecoration
+  ManuscriptSourceSix ManuscriptComparisonNodes ManuscriptFormationHeight ManuscriptSourceTyping
+  ManuscriptObservationCost ManuscriptChosenClassifier ManuscriptAssignmentWeakening))

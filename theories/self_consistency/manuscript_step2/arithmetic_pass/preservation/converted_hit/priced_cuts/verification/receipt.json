@@ -1,0 +1,54 @@
+{
+  "namespace": "ManuscriptPricedCuts",
+  "mode": "Single-job direct compilation of each changed source against the local warm dependency closure. Combined recursive and pristine acceptance belongs to the integration run.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed_reports": 6,
+  "units": {
+    "Binary": {
+      "source_sha256": "5889c6306e277fe163fa368ffbe3bd30f7dca5738d07cc50d6645ce40f899ced",
+      "object_sha256": "a7ec2cd4c5cf2ac2cf12de49d8690bfecb8a2157c41b5f17f1d00fb5d06a0bef",
+      "closed": [
+        "levels",
+        "rebuild"
+      ],
+      "stage": "stages/Binary-1796101532885852000.json",
+      "log": "stages/Binary-1796101532885852000.log",
+      "start": 1796101532.885854,
+      "end": 1796101534.509313,
+      "exit": 0
+    },
+    "Cut": {
+      "source_sha256": "f5da8c8a557e3671d5ef6c54fd49f6184f2c8b9e25c122a06f19f419d4fdd248",
+      "object_sha256": "25dfb35db7f137710890109b701dc26a54ae9256816ca05acd74a465187b5e57",
+      "closed": [
+        "accepted"
+      ],
+      "stage": "stages/Cut-1796101603070614000.json",
+      "log": "stages/Cut-1796101603070614000.log",
+      "start": 1796101603.070616,
+      "end": 1796101605.109469,
+      "exit": 0
+    },
+    "Selected": {
+      "source_sha256": "fb06b33b821ad8b7f8ed5da1e066df3c16ec3d45f7a3795ecd8fcef1fe310602",
+      "object_sha256": "3950f347a7564cf49c26af712e6226c14fa4cfd007d929d550d74f7d2e84769a",
+      "closed": [
+        "erased",
+        "paired",
+        "application"
+      ],
+      "stage": "stages/Selected-1796101725115198000.json",
+      "log": "stages/Selected-1796101725115198000.log",
+      "start": 1796101725.1152,
+      "end": 1796101728.370511,
+      "exit": 0
+    }
+  },
+  "earlier_errors": [
+    {
+      "unit": "Binary",
+      "exit": 1,
+      "log": "stages/Binary-1796101519605540000.log"
+    }
+  ]
+}

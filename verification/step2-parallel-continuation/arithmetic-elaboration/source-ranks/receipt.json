@@ -1,0 +1,27 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/source-ranks-186dm_4b",
+  "platform": "darwin",
+  "sources": {
+    "OriginalRowRanks": "ebbad9ba2dc46d80206e41e0ad66c8d57589353cb9ce8c203ddfd513aa83c9ad",
+    "PhysicalOccurrence": "5da70aad5ba58e678bbd6780aeb2bc6d6ea06a18429413262ff5bf93bcd94009",
+    "FieldSelection": "7024c299be0ea766550806c53d82ce9e6a38dea44cc7df7f563e417c4288417a"
+  },
+  "compile_reports": 8,
+  "probes": [
+    "OriginalRowRanks.original_prices",
+    "OriginalRowRanks.maximum",
+    "OriginalRowRanks.tree",
+    "PhysicalOccurrence.root",
+    "PhysicalOccurrence.children",
+    "PhysicalOccurrence.below_root",
+    "FieldSelection.physical_child",
+    "FieldSelection.marker"
+  ],
+  "fully_checked": 1923,
+  "pristine_checked": 150,
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "ec785c9073dcebb4d337acdae3338c5a2a9299e99c584e99a416e81d15b1b075",
+  "driver_sha256": "4c5182407869b88cdd6d33a9b6d477cf6561bbfcff1b366799c00c0cd2fc620a",
+  "evidence_sha256": "ee052a2bcdbc37ff7797093a759d1d6120c40d6cec8bfdb472f66e028ac9926f"
+}

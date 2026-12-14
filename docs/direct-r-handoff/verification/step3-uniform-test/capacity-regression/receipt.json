@@ -1,0 +1,61 @@
+{
+  "archive_readback": true,
+  "baseline": {
+    "auxiliary_direct": {
+      "closed": 2,
+      "exit": 0,
+      "printed": [
+        "elaborate",
+        "consistency"
+      ],
+      "source_sha256": "39a121f48b8668a56be9532b8bdc6a8d1cd4c881b85025cf558cd5c9d343c007",
+      "vo_sha256": "efcea5e7757e94f80985aa7bd2332906f75e8e65a6c8f5fc946a0fdea5a919f7"
+    },
+    "covered": 4788,
+    "external_modules": 412,
+    "fixed_level_receipt": "798838f12862cf8be5ab1eb9a678531de34d74abb86ea783517fa7c324872c6d",
+    "frozen_project_objects": 4587,
+    "hw_source_matches": 193,
+    "native_receipt": "a5905f9ebf61b47c9263901860780eb60fa0a1a7f0b81ee7223c7845e5ed69da",
+    "native_sources": "4674568099295eeb33e14257fefd95e579faad8da289513e1e3c5c97bdd26105",
+    "previous": "b1a8775baff8d618069f10d4e0827155dedcffd658da93f171a07a2525ef748c",
+    "previous_root": {
+      "object": "e5dc4651deb6c34c0205d5def3da4a0c9c8120faa020aead72dcceb88d8d1785",
+      "path": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/complete/Endpoint.v",
+      "source": "39a121f48b8668a56be9532b8bdc6a8d1cd4c881b85025cf558cd5c9d343c007"
+    }
+  },
+  "complete": "2026-12-02T21:16:48.064426+00:00",
+  "context_matches": true,
+  "coverage_sha256": "f740a24fa659c952134c00bd2f3c7da502aa94703b7e763856999972c7fa8d54",
+  "direct": 9,
+  "evidence_archive": {
+    "members": 64,
+    "sha256": "7440b58da364c51435a75b549eb7107b683f3073294901a66aaa78a25ba84b24"
+  },
+  "inherited": 217,
+  "kernel_log_sha256": "360feaa0380ce1fcd3121af4363bad3f68b69da026472def71d3c39588a569db",
+  "loaded": 226,
+  "previous": "stage-A",
+  "previous_receipt_sha256": "2df9f2229c22fe2d97b8928e0f1a795ecd4addf5c0d84428419b101e34fe4515",
+  "pristine": 150,
+  "pristine_context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "readback": "2026-12-02T21:17:39.834312+00:00",
+  "roots": [
+    "CapacityRegression.Cycle",
+    "Uniform.Certificates"
+  ],
+  "source_archive": {
+    "members": 7,
+    "sha256": "dbbdb80470f84dbf9609847c6bde606c23972a92906b0228210c35ddfd8527fc"
+  },
+  "weekly": {
+    "cap": 55,
+    "latest": [
+      "2026-12-02T21:17:39.061Z",
+      48.0
+    ],
+    "peak": 48.0,
+    "start": 45
+  }
+}

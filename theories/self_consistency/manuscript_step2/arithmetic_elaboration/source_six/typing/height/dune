@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptHeightComparison)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptProbeEntry ManuscriptSourceStageTyping ManuscriptFormationHeight ManuscriptHeightSchedule))

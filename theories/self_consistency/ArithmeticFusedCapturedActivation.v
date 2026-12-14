@@ -2,7 +2,7 @@
     All ORIGINAL grades are recovered from actual zero computation; no
     source top-typehood or future call result is part of the memory. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticBoundedBlockMapping ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup
@@ -14,10 +14,9 @@ Module ArithmeticFusedCapturedActivation.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation pi:=(ArithmeticCheckerProgram.binary TPi).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let A:=constr:(and_right _ _ _ H) in field A].
 Record requirements G O s v:Type:=Requirements {
  width_bound:derives G (Le (width s) (bound s));
  funded:derives G (ArithmeticFusedFutureCompactChoice.funded (maps s) (worker s) (width s) (duration s));

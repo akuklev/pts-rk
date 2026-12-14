@@ -1,0 +1,101 @@
+Fresh build and full logs in /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5
+Repository 2990dd5527a4f6fad99f72a3fceb97a96f1209bd
+The Rocq Prover, version 9.2
+compiled with OCaml 4.14.2
+4.14.2
+3.23.1
+Darwin arm64
+19c96eeb7c2e53f7c5a068214deba8fdd665abd98175f92f5608011b2be81b66  hw/Syntax.v
+2026-11-30T03:55:11Z rocq compile -q -Q hw Hw hw/Syntax.v 
+2026-11-30T03:55:12Z exit=0 log=Syntax.log
+f02ae497055309fcad522fa0213f41aeba06c3c75b6d1d1433f17288cc300168  hw/Hilbert.v
+2026-11-30T03:55:12Z rocq compile -q -Q hw Hw hw/Hilbert.v 
+2026-11-30T03:55:12Z exit=0 log=Hilbert.log
+8b6097f9a01c55edd9ff604c27418bf8f27b476ce0bc78a17fb05c82ba4a4617  hw/Theories.v
+2026-11-30T03:55:12Z rocq compile -q -Q hw Hw hw/Theories.v 
+2026-11-30T03:55:13Z exit=0 log=Theories.log
+3c5a5f433537fd984fd6e3d33e5cba304b646c34019548fedc9c66e0febafa70  hw/BinaryCodec.v
+2026-11-30T03:55:13Z rocq compile -q -Q hw Hw hw/BinaryCodec.v 
+2026-11-30T03:55:15Z exit=0 log=BinaryCodec.log
+d60d647e395f6403d62b11b9fb8f84192b0aa7977f03e7e4ac0f57dc8b2deb38  hw/SyntaxCodec.v
+2026-11-30T03:55:15Z rocq compile -q -Q hw Hw hw/SyntaxCodec.v 
+2026-11-30T03:55:17Z exit=0 log=SyntaxCodec.log
+b64f60870b3f3c51e1773431070fc22edc2f8247987e8d2115c9aa47f9fa0a1a  hw/ProofCode.v
+2026-11-30T03:55:17Z rocq compile -q -Q hw Hw hw/ProofCode.v 
+2026-11-30T03:55:19Z exit=0 log=ProofCode.log
+128f4d7002c71fd0a4ee86548785d6b6f3f1c6fcd1c12e4ca33eb47cbdb3204d  hw/RelationalInterpretation.v
+2026-11-30T03:55:19Z rocq compile -q -Q hw Hw hw/RelationalInterpretation.v 
+2026-11-30T03:55:19Z exit=0 log=RelationalInterpretation.log
+c6ff4166b375e030d6024c977ff302892c164484bc2e2d235a0f8a82df962953  hw/HInterpretation.v
+2026-11-30T03:55:19Z rocq compile -q -Q hw Hw hw/HInterpretation.v 
+2026-11-30T03:55:19Z exit=0 log=HInterpretation.log
+1a135430c3c05dcd1bed65aaaf20c28e27d4c0a2e7119e33f2e5261fb3bba0b5  hw/ArithmeticGraphs.v
+2026-11-30T03:55:19Z rocq compile -q -Q hw Hw hw/ArithmeticGraphs.v 
+2026-11-30T03:55:20Z exit=0 log=ArithmeticGraphs.log
+6ab17259da4551251df58090df0049c97b7b70c8606e533025eca9684d80b70a  hw/BitAccess.v
+2026-11-30T03:55:20Z rocq compile -q -Q hw Hw hw/BitAccess.v 
+2026-11-30T03:55:22Z exit=0 log=BitAccess.log
+c94867fa8430489b47ad3a9e90c8cd9c7e8be37e47e170b0e052338fce91e725  hw/ArithmeticSemantics.v
+2026-11-30T03:55:22Z rocq compile -q -Q hw Hw hw/ArithmeticSemantics.v 
+2026-11-30T03:55:23Z exit=0 log=ArithmeticSemantics.log
+812dddaa0d3d21279553cc68b4caafdf7cdde409c0f3cb86b6fcda25413dda3e  hw/ComputationTraces.v
+2026-11-30T03:55:23Z rocq compile -q -Q hw Hw hw/ComputationTraces.v 
+2026-11-30T03:55:25Z exit=0 log=ComputationTraces.log
+6afe1875ab2252af7a2bd5ddf79dd2b3f1c0aeaeba719fc46c9dbd0057a32efc  hw/TraceFormulas.v
+2026-11-30T03:55:25Z rocq compile -q -Q hw Hw hw/TraceFormulas.v 
+2026-11-30T03:55:28Z exit=0 log=TraceFormulas.log
+b5aa4e5742daaef9f02229fbb2987f420c6c5ae4f20988a0c66271253571947b  hw/SuperexponentialCut.v
+2026-11-30T03:55:28Z rocq compile -q -Q hw Hw hw/SuperexponentialCut.v 
+2026-11-30T03:55:29Z exit=0 log=SuperexponentialCut.log
+31412226ee7e680948b3eb9112636c0954039cf8710b69703cb771136426ef5b  hw/EAInterpretation.v
+2026-11-30T03:55:29Z rocq compile -q -Q hw Hw hw/EAInterpretation.v 
+2026-11-30T03:55:30Z exit=0 log=EAInterpretation.log
+2825f9ab54fbb1a7d5dbbfc4a904825021f34cc292a5828350a90d68b2a746c5  hw/generated/ForwardCandidateCertificates.v
+2026-11-30T03:55:30Z rocq compile -q -Q hw Hw hw/generated/ForwardCandidateCertificates.v 
+2026-11-30T03:55:34Z exit=0 log=ForwardCandidateCertificates.log
+77146fc02286055a560f559e5784a8c8a541153706fafbb0c8f654fff83c7f50  hw/generated/HFullNatGraphSyntax.v
+2026-11-30T03:55:34Z rocq compile -q -Q hw Hw hw/generated/HFullNatGraphSyntax.v 
+2026-11-30T03:55:34Z exit=0 log=HFullNatGraphSyntax.log
+2026-11-30T03:55:34Z dune build --root /Users/akuklev/air/pts-rk --build-dir /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/pts --display=quiet -j 2 theories/Interpretation_of_R/DirectRCheck.vo theories/Interpretation_of_R/DirectRStructural.vo 
+2026-11-30T03:55:38Z exit=0 log=build-pts.log
+466b688332882ca67f0c1f63d799321d1f8105cdef35296724fc07755ecbbc5b  HInterpretCertificate.v
+2026-11-30T03:55:38Z rocq compile -q -Q hw Hw -Q /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/pts/default/theories PTSrk -Q /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/pts/default/theories/Interpretation_of_R Interpretation_of_R HInterpretCertificate.v 
+2026-11-30T03:55:39Z exit=0 log=HInterpretCertificate.log
+4 closed assumption reports for HInterpretCertificate
+2c916bf889a185245a31399f7c21258be230a6f52cc190febcd35e73644967c1  HInterpretExamples.v
+2026-11-30T03:55:39Z rocq compile -q -Q hw Hw -Q /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/pts/default/theories PTSrk -Q /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/pts/default/theories/Interpretation_of_R Interpretation_of_R HInterpretExamples.v 
+2026-11-30T03:55:39Z exit=0 log=HInterpretExamples.log
+3 closed assumption reports for HInterpretExamples
+cf6c2cdee6723c27f265304dc9f45694becc63b7e207ce1061d86bfc1b1b853c  HInterpretWFDomain.v
+2026-11-30T03:55:39Z rocq compile -q -Q hw Hw -Q /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/pts/default/theories PTSrk -Q /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/pts/default/theories/Interpretation_of_R Interpretation_of_R HInterpretWFDomain.v 
+2026-11-30T03:55:40Z exit=0 log=HInterpretWFDomain.log
+10 closed assumption reports for HInterpretWFDomain
+2026-11-30T03:55:40Z rocq check -o -bytecode-compiler yes -Q hw Hw -Q /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/pts/default/theories PTSrk -Q /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/pts/default/theories/Interpretation_of_R Interpretation_of_R HInterpretExamples HInterpretCertificate HInterpretWFDomain 
+2026-11-30T03:55:54Z exit=0 log=kernel.log
+2026-11-30T03:55:54Z git -C /Users/akuklev/air/pts-rk archive --output=/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/pristine.tar 723cf2ec61c737ae82ba33d2e7db44f650122b0e 
+2026-11-30T03:55:54Z exit=0 log=archive.log
+2026-11-30T03:55:54Z tar -xf /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/pristine.tar -C pristine 
+2026-11-30T03:55:54Z exit=0 log=extract.log
+2026-11-30T03:55:54Z dune build --root pristine --build-dir /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/upstream --display=quiet -j 2 theories/Ranks.vo 
+2026-11-30T03:55:58Z exit=0 log=build-pristine.log
+2026-11-30T03:55:58Z rocq check -o -bytecode-compiler yes -Q /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/HInterpret.sVS5Q5/upstream/default/theories PTSrk PTSrk.Ranks 
+2026-11-30T03:56:05Z exit=0 log=kernel-pristine.log
+2026-11-30T03:56:05Z diff -u kernel-pristine.summary kernel.summary 
+2026-11-30T03:56:05Z exit=0 log=compare.log
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+  
+* Theory: Rewrite rules are not allowed
+  
+* Axioms:
+    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep
+  
+* Constants/Inductives relying on type-in-type: <none>
+  
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+  
+* Inductives whose positivity is assumed: <none>
+  
+PASS

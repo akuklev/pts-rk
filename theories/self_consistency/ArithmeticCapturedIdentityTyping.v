@@ -2,7 +2,7 @@
     terminal lambda forces the dependent codomain to be the weakening of the
     argument type. Cancellation determines the actual classifier readback. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticCallCongruence ArithmeticNormalViews
  ArithmeticTypedLambdaBody ArithmeticSelectedVariableClassifier ArithmeticShiftCancellation ArithmeticNormalReadIdentity ArithmeticTypedEnvironmentSyntax
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticFusedCompactVariableOrigin ArithmeticSourceTypedEndpoint ArithmeticNeutralClassifierReadback
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticParallelPassObservation ArithmeticTypedSourceParallelContractum ArithmeticApplicationResidualCases.
 Module ArithmeticCapturedIdentityTyping.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal.
@@ -26,7 +26,6 @@ Local Abbreviation raw Q t xs:=(ArithmeticCheckerFacts.fact (syntax_table Q)(Suc
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation sh:=ArithmeticTypedSourceParallelContractum.shared.
 Local Abbreviation capture:=ArithmeticApplicationResidualCases.capture.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let u:=constr:(and_right _ _ _ H) in get u].
 Local Ltac near H:=first [get H|let u:=constr:(and_left _ _ _ H) in get u|let u:=constr:(and_right _ _ _ H) in near u].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition numeric G Q W R n D name B (M:derives G (conditions Q))(P:derives G (ArithmeticCheckerFacts.model W R (Succ W)))

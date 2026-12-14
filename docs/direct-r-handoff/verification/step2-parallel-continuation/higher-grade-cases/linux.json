@@ -1,0 +1,22 @@
+{
+  "checked": {
+    "candidate": 1963,
+    "upstream": 150
+  },
+  "context_matches": true,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "reports": [
+    "ManuscriptPrincipalLambda.Body.principal_data",
+    "ManuscriptConvertedOperator.Path.join_size",
+    "ManuscriptConvertedOperator.Path.append",
+    "ManuscriptConvertedOperator.Spine.from_pair"
+  ],
+  "source_inventory": "ac15b3aee51b2e6fbc3aa3b5e8b6290f11a08b28203726c487d6e569d16f6e13",
+  "version": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

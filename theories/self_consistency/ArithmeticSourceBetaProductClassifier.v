@@ -1,7 +1,7 @@
 (** A product-valued beta body fixes the classifier endpoint and its
     destination typing, even when the domain has positive grade. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticArgumentPruning ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticSourceLocations ArithmeticSourceModelWitnesses
  ArithmeticSourceBetaSelection ArithmeticSourceTypedEndpoint ArithmeticTypedSourceLocalSweeps ArithmeticParallelPassBounds ArithmeticSelectedSourceHistories ArithmeticBoundedDigits
  ArithmeticSourcePremiseInduction ArithmeticBoundedDigitSubstitution ArithmeticTypedSourceLocalWindows ArithmeticVariableIndexObservation ArithmeticSourceBetaOuterVariable
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import ArithmeticBetaProductTyping Arithmetic
 Module ArithmeticSourceBetaProductClassifier.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation act:=ArithmeticSourcePremiseInduction.acted.
 Local Abbreviation rn:=rename_term.
@@ -28,7 +28,6 @@ Local Abbreviation obs:=ArithmeticSourceBetaLeafCases.observations.
 Local Abbreviation Pi:=(binary TPi).
 Local Abbreviation sorted:=ArithmeticSelectedCodomainLeaves.sorted.
 Local Abbreviation components:=ArithmeticTypedSourceProductTyping.components.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Definition sorted_at G e a b c r d i k w p wa wc wt wx v q j h u z sc (O:obs G e a b c r d i k w p wa wc wt wx v q j h u z)
  (E:derives G (Eq (wc 7)(srt sc))):derives G (And (Eq z (srt sc)) (sorted (at_model b)(p 2)(p 3) z (p 13))).
 Proof.

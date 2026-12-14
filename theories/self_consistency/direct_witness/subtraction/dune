@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectSubtraction)
+ (package pts-rk)
+ (theories DirectSymbolic DirectLoops DirectAlgebra DirectPremise DirectWitness DirectBinder DirectBinary DirectWord PTSrk Interpretation_of_R PTSrk.SelfConsistency PTSrk.NormalizationComplexity))

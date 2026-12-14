@@ -3,7 +3,7 @@
     binders, the effective operand's rank is furnished by the offset
     construction at this very cutoff. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticRankedRedexCases ArithmeticRankedOffsetSupply ArithmeticOffsetShiftCoherenceSetup ArithmeticOffsetShiftEnvelopes
  ArithmeticOffsetSubstitutionSetup ArithmeticSelectedStampProgram ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta ArithmeticOffsetShiftProgram ArithmeticRankedRedexProgram
  ArithmeticOccurrenceCopyDescent ArithmeticFusedSymbolicGuardedCopyGrade ArithmeticFusedOccurrenceCopyActiveSite ArithmeticFusedOccurrenceCopyOperand
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedOccurrenceCopyActiveGrades.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation model:=ArithmeticRankedRedexCases.model_at. Local Abbreviation ent:=ArithmeticRankedRedexCases.entry.
 Local Abbreviation guard:=ArithmeticUniformStampObservers.guard_size. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size.
@@ -20,7 +20,6 @@ Local Abbreviation moves:=ArithmeticOccurrenceCopyDescent.move. Local Abbreviati
 Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame. Local Abbreviation table:=ArithmeticFusedOccurrenceCopyOperandRank.table.
 Local Abbreviation extras:=ArithmeticFusedOccurrenceCopyOperand.extras. Local Abbreviation settings:=ArithmeticFusedOccurrenceCopyActiveSite.settings.
 Local Abbreviation action:=ArithmeticFusedOccurrenceCopyOperand.action. Local Abbreviation limit:=ArithmeticOffsetShiftEnvelopes.limit.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem child G p v s r P cb d n k y l g t b u a c g0 h0 c' g1 h1
  (F:frame G p v s d r P)(M:derives G(cm cb))(room:derives G(Le n(rank p)))
  (on:derives G(action(settings 6 p cb(extras P(s 1)(r 6)(r 7)(s 7)))k n y l g Zero))

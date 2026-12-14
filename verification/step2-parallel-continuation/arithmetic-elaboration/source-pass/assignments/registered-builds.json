@@ -1,0 +1,184 @@
+{
+  "archive_sha256": "c6a7f846fc9b10042be3d52cd7fb590fe5fd60032fccdd0be2a67684ce7a8860",
+  "conversion": {
+    "command": "opam exec -- timeout 5400 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 1 theories/self_consistency/manuscript_step2/source_coherence/assignments/Acted.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ApplicationCut.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ApplicationSites.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/BinderLookup.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/BinderTags.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ConversionAction.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/CutFamily.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/CutPacket.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/LeafPackets.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/LookupCut.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ProductTags.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/Raising.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/SelectedCut.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/SelectedShift.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/SignedSites.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/TaggedLeaves.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/TopOperand.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/WeakeningTags.vo",
+    "elapsed-seconds": "28",
+    "end": "2026-11-30T16:44:47Z",
+    "exit": "0",
+    "log_sha256": "ed4efeadadf0fee857ba281d4d83e7ef15ef562a2a3da11b149796d6df71acb2",
+    "start": "2026-11-30T16:44:19Z"
+  },
+  "independent-operand": {
+    "command": "opam exec -- timeout 7200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 1 theories/self_consistency/manuscript_step2/source_coherence/assignments/Acted.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ApplicationCut.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ApplicationSites.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/BinderLookup.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/BinderTags.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ConversionAction.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/CutFamily.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/CutPacket.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/LeafPackets.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/LookupCut.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ProductTags.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/Raising.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/SelectedCut.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/SelectedShift.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/SignedSites.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/TaggedLeaves.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/TopOperand.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/WeakeningTags.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/height/Operand.vo",
+    "elapsed-seconds": "24",
+    "end": "2026-11-30T16:46:41Z",
+    "exit": "0",
+    "log_sha256": "5624b56e415229b640745a7d9021dce7125baba4969237a17479b13ca15355d4",
+    "start": "2026-11-30T16:46:17Z"
+  },
+  "initial": {
+    "command": "opam exec -- timeout 7200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 1 theories/self_consistency/manuscript_step2/source_coherence/assignments/Acted.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ApplicationCut.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ApplicationSites.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/BinderLookup.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/BinderTags.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/CutFamily.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/CutPacket.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/LeafPackets.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/LookupCut.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ProductTags.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/Raising.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/SelectedCut.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/SelectedShift.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/SignedSites.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/TaggedLeaves.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/TopOperand.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/WeakeningTags.vo",
+    "elapsed-seconds": "266",
+    "end": "2026-11-30T16:42:31Z",
+    "exit": "0",
+    "log_sha256": "1e9b06675483fc8b131e20cbebe90999af662827e834342f4a859d5c6e940801",
+    "start": "2026-11-30T16:38:05Z"
+  },
+  "logs": [
+    {
+      "directory": "run.57dxLC",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    }
+  ],
+  "normal": [
+    {
+      "directory": "run.47qNsW",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.8sHhun",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.A2CNhA",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.AAtSbg",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.CZbkTx",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.CvAeHF",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.FsXIwk",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.HMAcPh",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.IHLPrV",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.JeZokj",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.L4J49A",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.LjEM9a",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.UDnrfw",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.W9Vhpd",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.ayug6j",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.cJf2Cy",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.dVMRRY",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.jSSzX5",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.ktUWiN",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.lt1sDo",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.ncTMFl",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.oP8ZdZ",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.p3Mwwt",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.qOnEE0",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.qWHs3C",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.sQflDJ",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.tKybzc",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "directory": "run.vOQMGO",
+      "exit": 1,
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    }
+  ],
+  "separate-tag-table": {
+    "command": "opam exec -- timeout 7200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 1 theories/self_consistency/manuscript_step2/source_coherence/assignments/Acted.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ApplicationCut.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ApplicationSites.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/BinderLookup.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/BinderTags.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ConversionAction.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/CutFamily.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/CutPacket.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/LeafPackets.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/LookupCut.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/ProductTags.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/Raising.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/SelectedCut.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/SelectedShift.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/SignedSites.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/TaggedLeaves.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/TopOperand.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/WeakeningTags.vo theories/self_consistency/manuscript_step2/source_coherence/assignments/height/Operand.vo",
+    "elapsed-seconds": "24",
+    "end": "2026-11-30T16:51:04Z",
+    "exit": "0",
+    "log_sha256": "88b7939b391a402b0e7b494d5071a9a3d1c03535831963939938a277e318b863",
+    "start": "2026-11-30T16:50:40Z"
+  }
+}

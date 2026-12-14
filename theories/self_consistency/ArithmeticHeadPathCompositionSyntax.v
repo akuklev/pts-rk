@@ -2,7 +2,7 @@
     The two conclusions have the same literal four-field query; their actual
     least models distinguish the path and standard meanings. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDiscreteOrder ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticDigitSubstitution
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments
@@ -47,9 +47,9 @@ Proof. unfold point;cbn [rename_formula rename_term];rewrite ArithmeticHeadPathP
 Lemma point_subst N V H W S j n t u k v f : subst_formula f (point N V H W S j n t u k v)=point (subst_term f N) (subst_term f V) (subst_term f H) (subst_term f W) (subst_term f S) (subst_term f j) (subst_term f n) (subst_term f t) (subst_term f u) (subst_term f k) (subst_term f v).
 Proof. unfold point;cbn [subst_formula subst_term];rewrite ArithmeticHeadPathProgram.fact_subst,!ArithmeticStandardProgram.fact_subst;reflexivity. Qed.
 Lemma at_rename N V H W S j f : rename_formula f (at_code N V H W S j)=at_code (rename_term f N) (rename_term f V) (rename_term f H) (rename_term f W) (rename_term f S) (rename_term f j).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst N V H W S j f : subst_formula f (at_code N V H W S j)=at_code (subst_term f N) (subst_term f V) (subst_term f H) (subst_term f W) (subst_term f S) (subst_term f j).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst N V H W S j : inst j (property N V H W S)=at_code N V H W S j.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename N V H W S f : rename_formula (lift_rename f) (property N V H W S)=

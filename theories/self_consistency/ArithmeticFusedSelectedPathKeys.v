@@ -2,7 +2,7 @@
     actual physical depth. The bounds use the original typing, the
     preceding selected copy and the real shifted operand in that copy. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticAdditionCancellation ArithmeticAdditionOrder
  ArithmeticDigitBounds ArithmeticStructuralCallBounds ArithmeticPairDeductions ArithmeticBinaryConstructors ArithmeticTreeCodes ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticRankStampWitness ArithmeticRankStampNodes ArithmeticRankStampChildren ArithmeticSelectedStampWitness ArithmeticRankedRedexProgram
@@ -11,12 +11,11 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSelectedPathKeys.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedPathQuery.ArithmeticFusedSelectedPathQuery.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedPathQuery.ArithmeticFusedSelectedPathQuery EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation B:=ArithmeticFusedSelectedQuerySource.width. Local Abbreviation V:=ArithmeticFusedSelectedQuerySource.cap.
 Local Abbreviation vals:=ArithmeticFusedSelectedQuerySource.values. Local Abbreviation marks:=ArithmeticFusedSelectedQuerySource.labels.
 Local Abbreviation D:=ArithmeticFusedSelectedSpineSyntax.data. Local Abbreviation code:=ArithmeticFusedSelectedQuery.code. Local Abbreviation cell:=ArithmeticFusedSelectedQuery.cell.
 Local Abbreviation book:=ArithmeticFusedSelectedPathTable.book. Local Abbreviation pair:=ArithmeticTreeCodes.pair_term.
-Local Ltac field H:=first[exact H|exact(and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in field q].
 Definition outputs G X P w s(H:derives G(whole X P w s)):derives G(And(Le(vals s)(B X w))(Le(marks s)(B X w))).
 Proof.
  pose (copy:=and_right _ _ _ (and_right _ _ _ (and_right _ _ _ (and_right _ _ _ H)))).

@@ -1,0 +1,33 @@
+{
+  "archive_sha256": "c42eedec3a07ed861cd69f131ff8a2371c2abd27ffb92f788aa27baf2118da21",
+  "predecessor": "953a2f831036641804deca446d63e359cc877cea2328659e5049fc533d24e991",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "source": "80a8d719c1f1625e3fe342778cd7b3c4881442e862a507b6e4118358e942a14d",
+  "object": "b95348fa48fbf245143a8ea6cccfacbc5f98a99b7e87cd7fa07111d615bbb68c",
+  "source_library": "Pi1Limits.GroundOpenCode",
+  "reports": [
+    "root",
+    "open_wires",
+    "split_wires"
+  ],
+  "loaded": 814,
+  "direct": [
+    "Pi1Limits.GroundOpenCode",
+    "Stdlib.Arith.PeanoNat",
+    "Corelib.ssr.ssrunder"
+  ],
+  "inherited": 811,
+  "uncovered": 0,
+  "files": {
+    "GroundOpenCode.v": "80a8d719c1f1625e3fe342778cd7b3c4881442e862a507b6e4118358e942a14d",
+    "GroundOpenWireAssumptions.v": "9c9b1a5c24b2f8a76b857f836a00a1879e042ca2ffc00a9b0c44bb3e07fd9b2f",
+    "verify-open-wires.py": "2aff82c8da8325347fdd4cd0a1218e7ce9e627277a5fbbd210e06af5ac009160",
+    "open-wire-coverage.json": "713e4a8a3a98c5c3028a2ada35cd85ff5b60be0f53523139e99d3be8b7aafffa",
+    "open-wire-kernel.log": "717159a1b530d61ee0d7168989431693e862f524c669faafb141ef124b303d4d",
+    "open-wire-kernel.json": "9107ff11bbe8e30b096be2c4590628b0e93e077f058399f51a412274412eec8b",
+    "open-wire-assumptions.log": "d869a7c8599be490784b70f539bb0d5e0c3ae5f0f416573a6a53e2641eebc9fd",
+    "open-wire-assumptions.json": "b7b390c5ad5b4388d1b9240ff27636c35334faad4ef7d615bb057922884e3562",
+    "open-wire-version.log": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76"
+  },
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+}

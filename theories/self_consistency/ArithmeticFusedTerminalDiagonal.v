@@ -2,7 +2,7 @@
     argument u : U0 has terminal type u. The classifier can contain free
     variables, and the query can insert at any permitted cutoff. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticArgumentPruning ArithmeticBinaryConstructors
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts
  ArithmeticQuoteOutputSyntax ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormalSetup
@@ -28,7 +28,7 @@ Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation fact:=ArithmeticCheckerFacts.fact.
 Local Abbreviation cert:=ArithmeticQuoteOutputSyntax.certificate.
 Local Abbreviation q0:=ArithmeticFusedTerminalProductSorts.read0.
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
+Import EAProofTactics.ProjectField.
 Definition inputs P n D f u:=let q:=W.core P in And (ArithmeticTypingOffsetSetup.conditions q)
  (And (W.all P n D f prod0) (And (W.all P n D u s0)
  (And (T.domain (retained P) n D s0 (nc 0) Zero q0) (And (T.codomain (retained P) n D s0 v0 (nc 0) Zero)

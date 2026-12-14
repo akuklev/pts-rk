@@ -1,7 +1,7 @@
 (** Instantiate strict remembered rows at the actual fifteen fields. For an
     open codomain the three derived fields come from the selected child. *)
 From Stdlib Require Import Lists.List Arith.Compare_dec Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal ArithmeticTypedEnvironmentSyntax ArithmeticFusedZeroFrameSyntax
  ArithmeticFusedZeroFrameBounds ArithmeticFusedZeroFrameLift ArithmeticFusedZeroFrameLeaves ArithmeticFusedZeroStructuralInputs
@@ -19,7 +19,7 @@ Module M:=ArithmeticFusedZeroFrameLeaves.ArithmeticFusedZeroFrameLeaves.
 Local Abbreviation ext:=(binary GExtend). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation N F0:=(R.B.T.carrier (F.origin F0)).
 Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
+Import EAProofTactics.ProjectField.
 Definition bounds G F0 (z:nat->term) k C A n D E X0
  (bs:forall i,i<13->derives G (Le (z i) (F.box F0))) (ch:derives G (L.at_child F0 z k C A n D E X0))
  (cap:derives G (Le (B.data F0) (F.box F0))):forall i,i<15->derives G (Le (L.child z n D X0 i) (F.box F0)).

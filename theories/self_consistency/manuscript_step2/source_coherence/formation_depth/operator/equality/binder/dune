@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptEqualityDeclaration)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost
+  ManuscriptFormationGraph ManuscriptFormationOffer ManuscriptFormationOperator
+  ManuscriptSingleWeakening ManuscriptFormationEquality))

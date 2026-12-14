@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "candidate": 2230,
+    "pristine": 150
+  },
+  "evidence_sha256": "cf9bf25bc50360c58e9e4429e3984b70fc5996d3873a43ed2161e08d501f01d7",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "identical_context": true,
+  "inputs_sha256": "0c3ca05aed5ea2fa8dba17b71f1602740fc7f8c3839f6c1ac207cb6299779869",
+  "objects_sha256": "f7607032411fb091803a8865443066dbd0842689fab5d0e65ac2f64ceccd2d7f",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "registered_exit": 0,
+  "registration_sha256": "6b5d8bdd39e124d17329154542420e5338e35de7d757b702e96f432f89ee1931",
+  "reports": [
+    "Allocated.at_receiver",
+    "BetaRows.shifted_substitution",
+    "Branch.build",
+    "Edges.shifted",
+    "Edges.certificate",
+    "Endpoint.shifted",
+    "Endpoint.original",
+    "Existence.construct",
+    "Gather.collect",
+    "History.prior",
+    "Induction.walk",
+    "Install.install",
+    "Requests.clause",
+    "Schedule.ready",
+    "Schedule.heights",
+    "ScopedShift.shifted",
+    "ScopedShift.contractum",
+    "ShiftFrame.size",
+    "Tickets.term_ticket"
+  ],
+  "source_archive_sha256": "c27a28a696ae0551601c4e6bc962d452d3e1a909e179e0c1e715f8f46b730989",
+  "source_count": 2030,
+  "status": "passed",
+  "system": "Darwin"
+}

@@ -1,0 +1,166 @@
+{
+  "head": "2990dd55",
+  "source": "neutral-operator-spine.json",
+  "prior_archive_sha256": "62db9bb231d733040872c85e9ebfc03bce9ec08c446ff093c24441c93ac340e9",
+  "total_objects": 3209,
+  "new_kernel_checked": 8,
+  "supplement": [],
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "closed_reports": 16,
+  "stages": {
+    "JointInput": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-joint.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/joint-read-uykj0v4n/JointInput.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:59:17.124585+00:00",
+      "end": "2026-11-29T16:59:20.423823+00:00",
+      "seconds": 3.3,
+      "log_sha256": "97439eb53ffe78119a48254f041c2710d0c5066190af8fc1b3eee087d9a9f005",
+      "closed": 1,
+      "source_sha256": "dbfb2c4cec276b15d00cbf06396bb251ece038f49133df1a5bfd2e553d98b84c",
+      "object_sha256": "de9f17fc8a89a79d6da7b287c48dec21a638cc528b27a1fd3be701cb78cf4e2b"
+    },
+    "JointDescent": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-joint.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/joint-read-uykj0v4n/JointDescent.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:59:20.425370+00:00",
+      "end": "2026-11-29T16:59:24.025767+00:00",
+      "seconds": 3.6,
+      "log_sha256": "fb58c1ae2c8065e9948ac78952ac561130ac1f5312e70f82189dbb9ecdd8f83d",
+      "closed": 1,
+      "source_sha256": "1d7b70981675ba262abec5713e414e52ab8df91527b226eed626e3e57c3b6be3",
+      "object_sha256": "c9ed4d6808a5afc0e70feb8652d2d12c23c4b65e3ff5f21cf1535a8600b9f49e"
+    },
+    "JointEdges": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-joint.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/joint-read-uykj0v4n/JointEdges.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:59:24.029505+00:00",
+      "end": "2026-11-29T16:59:28.483497+00:00",
+      "seconds": 4.45,
+      "log_sha256": "473a4d8d85237f439f00faedbb06dc34902e4e05bf2d6d11d11a6cdb4f1fa37b",
+      "closed": 2,
+      "source_sha256": "34578c316fce4009ecbb891ecdba9c5ce8eb5f9e3a8ed07f941ff35c4ffaeb2d",
+      "object_sha256": "fb492b6e233010254886d11a9199b2b2a92ef6bf3545ad1589a8fd5ee7c6d23d"
+    },
+    "JointFragments": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-joint.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/joint-read-uykj0v4n/JointFragments.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:59:28.485132+00:00",
+      "end": "2026-11-29T16:59:32.526345+00:00",
+      "seconds": 4.04,
+      "log_sha256": "884465063f1f52d033447687fb070c9be71c70fb6f5c8a4ee3da7ef223bdb2b7",
+      "closed": 2,
+      "source_sha256": "93204d042dfda039df75790c0098b74b721fac9b2ac4d416396424164b856f00",
+      "object_sha256": "ff36c714cb21d6e01797b2b56663f94166fe398dc5773f60acf442f24f4b4dc3"
+    },
+    "JointWeak": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-joint.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/joint-read-uykj0v4n/JointWeak.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:59:32.528078+00:00",
+      "end": "2026-11-29T16:59:36.412557+00:00",
+      "seconds": 3.88,
+      "log_sha256": "d0e0b656f2030e61e247048c504e61cdb439e22c2b5d3a3de3dae46f46cb67fb",
+      "closed": 2,
+      "source_sha256": "829788cc9bf63c0a9bb02c5a5540f66b70e6e0fd7a1dfcdd543e7e2efecd92b9",
+      "object_sha256": "5a5393bcb10661803043c26f6806c25de9a54b5be1903a2062e80e332fce16a4"
+    },
+    "Inputs": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-joint.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/joint-read-uykj0v4n/jointapp/Inputs.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:59:36.414875+00:00",
+      "end": "2026-11-29T16:59:44.162079+00:00",
+      "seconds": 7.75,
+      "log_sha256": "40169329d4601bf6e476b9362dd270f0dfa125c49440b4fbd1d957a927e6b258",
+      "closed": 2,
+      "source_sha256": "f960a9b6e85dd4235af20c1fb822c38d388a46e520ff055ad5b5ce2fdb2e18c1",
+      "object_sha256": "a8bb17331cba4f9bfd34067e1e25082326cba7308dac22e3855a1d5880aaa19b"
+    },
+    "Step": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-joint.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/joint-read-uykj0v4n/jointapp/Step.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:59:44.164612+00:00",
+      "end": "2026-11-29T16:59:53.139305+00:00",
+      "seconds": 8.97,
+      "log_sha256": "99f41dbd9a38e58f24083a2666df8a6da1748900c8038b5cd8f9e6115fbac6d8",
+      "closed": 4,
+      "source_sha256": "a889d901cd80b1e18799f7f76e64475314297d5f68702f42e88abd92be3e0318",
+      "object_sha256": "b969db933b353e0810cec024975cf92d00e02d3473a3c420d74171b50c666e0b"
+    },
+    "JointRead": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-joint.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/joint-read-uykj0v4n/JointRead.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:59:53.141184+00:00",
+      "end": "2026-11-29T16:59:59.749262+00:00",
+      "seconds": 6.61,
+      "log_sha256": "376497b7ea92fc6ceb7151cf5f7c618d9affad7161d7b7e6e3f98a677646a9fe",
+      "closed": 2,
+      "source_sha256": "a9f88cdb4cb703cd2c5ece91679e87dba07c33b0aae17d8d90c45eb59dcef192",
+      "object_sha256": "86ff96393dfb7039540b5dd6c2dc86267931f3ca466513359c48a530a76a67a1"
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-joint.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "LocalLookup.JointInput",
+        "-norec",
+        "LocalLookup.JointDescent",
+        "-norec",
+        "LocalLookup.JointEdges",
+        "-norec",
+        "LocalLookup.JointFragments",
+        "-norec",
+        "LocalLookup.JointWeak",
+        "-norec",
+        "JointApp.Inputs",
+        "-norec",
+        "JointApp.Step",
+        "-norec",
+        "LocalLookup.JointRead"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:59:59.750480+00:00",
+      "end": "2026-11-29T17:00:19.007482+00:00",
+      "seconds": 19.26,
+      "log_sha256": "40ad477fe661de35d7363dd296627f505259be7aad10ed1b27b61366200a2c1a"
+    }
+  },
+  "archive": "joint-read-descent.tar.gz",
+  "archive_sha256": "bbeda68914669541b1084cbfef7e9fa83956f89125e2ace769f2837719f8d249",
+  "scope": "One bounded EA induction on the true read script simultaneously handles ReadN and ReadA at arbitrary expected classifiers. Both actual child calls of a changing application get their original typing and decrease strictly. Residuals are the two child histories at that same normalized introduction, the structural binder clauses and the signed changing weak edge. Only distinct nonfinal weak successors need a working typing, at any classifier. No unconditional public high gate or consistency theorem follows yet."
+}

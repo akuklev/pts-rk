@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+    "-u",
+    "/Users/akuklev/air/pts-rk/_build/step2-remote/returning-portable/selected/unpacked/selected-original-cuts/replay.py",
+    "--repo",
+    "/Users/akuklev/air/pts-rk/_build/step2-remote/returning-portable/with-entry/standalone/official-sources",
+    "--work",
+    "/Users/akuklev/air/pts-rk/_build/step2-remote/returning-portable/selected/build",
+    "--dune-output",
+    "/Users/akuklev/air/pts-rk/_build/step2-remote/returning-portable/selected/official",
+    "--jobs",
+    "4",
+    "--recursive"
+  ],
+  "exit": 0,
+  "utc_start": "2026-11-29T10:41:01.590740+00:00",
+  "utc_end": "2026-11-29T10:58:23.039605+00:00",
+  "wall_seconds": 1041.4431309580104,
+  "child_user_seconds": 1683.544009,
+  "child_system_seconds": 242.862275,
+  "child_maxrss_platform_units": 5746917376,
+  "platform": "darwin"
+}

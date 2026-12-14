@@ -1,7 +1,7 @@
 (** A computed flat endpoint carries the original proper lambda body and
     its exact domain/codomain grades whenever used again as a function. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticArgumentPruning StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticArgumentPruning StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticBoundedClauseSyntax
  ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedBinderAssembly ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameLeaves ArithmeticFusedZeroFrameProvider ArithmeticFusedZeroFrameWitnesses ArithmeticFusedReturnedOrigin ArithmeticFusedReturnedSpine
@@ -11,7 +11,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedZeroFrameSyntax.ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameLeaves.ArithmeticFusedZeroFrameLeaves ArithmeticFusedZeroFrameProvider.ArithmeticFusedZeroFrameProvider.
+ ArithmeticFusedZeroFrameSyntax.ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameLeaves.ArithmeticFusedZeroFrameLeaves ArithmeticFusedZeroFrameProvider.ArithmeticFusedZeroFrameProvider EAProofTactics.ProjectGet.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation sort:=(unary TSort).
 Local Abbreviation lam:=(binary TLam).
@@ -20,7 +20,6 @@ Local Abbreviation origin:=ArithmeticFusedReturnedOrigin.origin.
 Local Abbreviation grd:=ArithmeticFusedBinderAssembly.grade.
 Local Abbreviation rn:=rename_term.
 Local Definition act g (w:nat->term):=(fun i=>rn g (w i)).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition data O N Q k C n D E t T c j x V:=And (typing O k C t T) (And (nf O k t) (And (typing O k C T (sort c))
  (And (grd O c j) (And (replaced N Zero n E t x) (And (replaced N Zero n E T V) (And (typing Q n D x V) (nf Q n x))))))).

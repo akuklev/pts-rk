@@ -1,0 +1,34 @@
+{
+  "accepted_main": 238,
+  "added_source_sha256": {
+    "candidate/ManuscriptPricedSubstitution/Degree.v": "fcea91185257e5eaca381ea3a1c9d22ae2a83958bef06479be4f22d58a96a54f",
+    "candidate/ManuscriptPricedSubstitution/Nesting.v": "b9a0704fe1a252b1b33b920e810517529259617db4b78dd7d894ceec8b2b606f",
+    "candidate/ManuscriptPricedSubstitution/Pass.v": "f6be1d02a2a08447f0b8ff1b4ac2c352404bf7cea89e0154c8e311894dd0f832",
+    "candidate/ManuscriptPricedSubstitution/PassJoin.v": "00521614936c31bb8af19ba36058d11d47aa3aa6429ec9def619258e13f2e4aa"
+  },
+  "all_prior_object_mtimes_and_hashes_match": true,
+  "archive_sha256": "2288f690ed1b98912edac1f7f2938a7132fffee0b0a7ca362d55ffd1716a8a91",
+  "closed": [
+    "ManuscriptPricedSubstitution.Degree.budget",
+    "ManuscriptPricedSubstitution.Degree.machine",
+    "ManuscriptPricedSubstitution.Nesting.edge_key",
+    "ManuscriptPricedSubstitution.Nesting.quadratic",
+    "ManuscriptPricedSubstitution.Nesting.slot",
+    "ManuscriptPricedSubstitution.Pass.machine",
+    "ManuscriptPricedSubstitution.Pass.run",
+    "ManuscriptPricedSubstitution.Pass.wires",
+    "ManuscriptPricedSubstitution.PassJoin.application",
+    "ManuscriptPricedSubstitution.PassJoin.site"
+  ],
+  "context_matches_pristine": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "main_receipt_sha256": "b18b4bdb2959f1c51e356dcb5e207aa298d67b314b16f03555ca2c34f351d357",
+  "project_modules": 242,
+  "recursively_checked": 441,
+  "roots": [
+    "ManuscriptPricedSubstitution.Degree",
+    "ManuscriptPricedSubstitution.Nesting",
+    "ManuscriptPricedSubstitution.Pass",
+    "ManuscriptPricedSubstitution.PassJoin"
+  ]
+}

@@ -1,6 +1,6 @@
 (** Selective lambda origins for the very witnesses of a residual leaf. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticCheckerProgram ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticArgumentPruning
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryFunctionLeaves ArithmeticTypedEnvironmentSyntax
@@ -20,14 +20,13 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation rn := rename_term.
 Local Abbreviation joined := ArithmeticFusedFutureComputedEntry.joined.
 Local Abbreviation K s := (ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation uv kind a := (unary (ArithmeticTypingLeafSteps.tag kind) a).
 Local Abbreviation memory := ArithmeticFusedFutureSourceMemory.memory.
 Local Abbreviation funded s := (ArithmeticFusedFutureCompactChoice.funded (maps s) (worker s) (width s) (duration s)).
-Local Ltac field H := first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in field t].
 
 Definition selective O s v t u V := ArithmeticFusedCapturedMemory.selective O (K s) (source s)
  (ArithmeticFusedCapturedPrefix.target s v) (bound s) (tick v) (depth v) (context v) t u V.

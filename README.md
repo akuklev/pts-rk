@@ -22,7 +22,7 @@ infrastructure, theorem statements, key proof arguments and limitations.
 | [Interpretation_of_R](theories/Interpretation_of_R/README.md) | `Interpretation_of_R` | Shared annotated builders, checker, logic, telescopes, finite certificates |
 | [relational](theories/Interpretation_of_R/relational/README.md) | `Interpretation_of_R.relational` | Theorem 4: all axioms, deduction preservation, ground correctness, nonfaithfulness |
 | [functional](theories/Interpretation_of_R/functional/README.md) | `Interpretation_of_R.functional` | Theorem 7 and effective original-PTS witnesses, including `Kernel.Theorem5Target` |
-| [ZFC_model](theories/ZFC_model/README.md) | `PTSrkModel` | Original typing soundness with explicit set-theoretic parameters; material BZC reduction remains open |
+| [Archived Zermelo models](archives/zermelo-model/README.md) | `PTSrkModel`, `PTSrkBZCModel` | Supplied-hierarchy soundness and the unfinished material BZC reduction |
 | [NormalizationComplexity](theories/NormalizationComplexity/README.md) | `PTSrk.NormalizationComplexity` | Costed TOWER upper bound, fixed-rank ELEMENTARY bound, linear rank-bound traversal, STLC reduction preserving and reflecting conversion |
 | [CombinatoryLogic-rk](theories/CombinatoryLogic-rk/README.md) | `PTSrk.Combinatory` | Closed original/Hilbert correspondence: Agda literal66/compact61, MM0 literal55/52, and a separately checked Rocq standard-N interpretation; internal consistency remains open |
 | [self_interpreter](theories/self_interpreter/README.md) | `PTSrk.SelfInterpreter` | Shared algebra folds, tag-free dependent unquotation, faithful compatibility codes and numeral-free combinatory CPS; rank-only dependent algebra remains open |
@@ -89,11 +89,7 @@ record that dependency-closure audit, not full repository CI.
 The earlier [coarse-envelope growth test](docs/direct-r-handoff/verification/combinatory-goal5-positive-source-resources-2026-11-08/GROWTH.md)
 diagnoses that majorant, not actual execution complexity. The accepted
 quantitative construction now supplies the sharper whole-source bound.
-The [current internal-consistency plan](theories/self_consistency/README.md#current-plan)
-prioritizes an explicit EA bounded-soundness deduction, first-order H transfer
-and the specified interpretation. It retains the native route and its checked
-components as an alternative. Native admission, literal `K(C)` and the final
-`J(NAT(C))`/Hilbert-MM0 result remain open.
+The guarded EA consistency deduction and its Hw transfer are complete. The [current internal-consistency plan](docs/direct-r-handoff/GOAL5-ROADMAP.md#remaining-work) reconstructs the specified interpretation to exhibit a closed annotated term at `J(NAT(C))` in original PTS typing. On the successor branch, R proves generalization over coded assignments. R now realizes the [two-variable hierarchy axiom](theories/self_consistency/hw_transfer/RankCut/Hierarchy.v) on a domain containing every standard Ackermann code under the branch assumption. Extensionality and separation on this domain remain open. The direct native route retains its independent admission and comparison obligations.
 
 Stage 1 of the consistency roadmap is complete. The
 [literal arithmetic trace](theories/self_consistency/ArithmeticCheckerArithmetization.v)
@@ -182,7 +178,7 @@ The [earlier resource protocol](docs/direct-r-handoff/verification/combinatory-g
 keeps this status distinct from the target residual. Uniform native execution,
 compatible assembly and general re-entry remain unproved. Resource-accepted
 probe termination is now proved externally; native original-proof coverage,
-internal soundness and the exact consistency/MM0 target remain open.
+internal soundness on that route and the exhibited original consistency term remain open.
 
 The separate [Good interface](theories/self_consistency/ResourceConditionalObservations.v)
 has rank-3 fibres, a rank-4 `Can2` guard, conditional elimination into a low

@@ -1,6 +1,6 @@
 (** The original strict application callback on a frozen frame. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
  ArithmeticCallBounds ArithmeticExponentLaws ArithmeticNumericEnvelopes ArithmeticRawExponentBudget ArithmeticWorkerBodyRankOneResult ArithmeticMultiplicationLaws
  ArithmeticFusedFutureGuardedFrame ArithmeticFusedTerminalProductLift ArithmeticDigitBounds ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticModelCarrier
@@ -26,7 +26,7 @@ Module C0:=ArithmeticFusedIndexedFormationChildren.ArithmeticFusedIndexedFormati
 Local Abbreviation P:=R.R.Parameters. Module B:=R.B. Module RR:=R.R.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation sort:=(unary TSort). Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation one:=(Succ Zero). Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
+Import EAProofTactics.ProjectField.
 Definition row G PF F0 p v z f X Z Fh U V e d h y
  (ready:D0.ready G PF (F0,p)) (setup:U.ready G F0 p)
  (C:I.context G F0 v I.Application f) (bs:forall i,i<13->derives G (Le (z i) (F.box F0)))

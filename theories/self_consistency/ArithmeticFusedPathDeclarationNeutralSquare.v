@@ -2,7 +2,7 @@
     application supplies its literal [a]B and read to T. Only the hidden
     codomain's substituted read must be recovered separately. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourcePackets
  ArithmeticCapturedBinderRows ArithmeticCapturedInnerReadCases ArithmeticProjectedRawInput ArithmeticParallelPassObservation ArithmeticNormalHistorySyntax
  ArithmeticFusedPathDeclarationApplicationSource ArithmeticFusedPathDeclarationClassifier ArithmeticFusedPathDeclarationSquare ArithmeticFusedPathDeclarationSquareRows
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedPathDeclarationNeutralSquare.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation raw W R op xs:=(fact R(Succ W)op xs). Local Abbreviation orig W R:=(model W R(Succ W)).
 Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
@@ -18,8 +18,6 @@ Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation hi
 Local Abbreviation fields:=ArithmeticFusedPathDeclarationApplicationSource.fields. Local Abbreviation ret:=ArithmeticCapturedInnerReadCases.result.
 Local Abbreviation witness:=ArithmeticFusedPathDeclarationSquareRows.witness.
 Local Abbreviation receipt Z:=(ArithmeticNeutralClassifierReadback.receipt(syntax_bound Z)(syntax_table Z)(normal_bound Z)(normal_table Z)).
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
-Local Ltac lift m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
 Definition wmove G op xs J f (m:mv G J f)(old:witness G op xs):witness J op(map(rn f)xs).
 Proof. destruct old as [W [R [mt st]]];exists(rn f W),(rn f R);split;[lift m mt model_rename|lift m st fact_rename]. Defined.
 Definition line G Q op xs (m:derives G(conditions Q))(r:derives G(raw(syntax_bound Q)(syntax_table Q)op xs)):witness G op xs.

@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptSourceStageTyping)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptProbeEntry ManuscriptArithmeticTyping ManuscriptObservationCost
+  ManuscriptArithmeticPass ManuscriptArithmeticDecoration ManuscriptPassRounds ManuscriptPassSize ManuscriptSourceCoherence ManuscriptUntaggedEquality ManuscriptSourceTyping ManuscriptFormationBounds AgreementIntegration))

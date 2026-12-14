@@ -2,7 +2,7 @@
     scope/certificate/output parameters are quantified; their bounds come
     from the guarded auxiliary facts, not from an assumed history. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules
   ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
   ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticCheckerFacts ArithmeticNormalizedProgram.
@@ -34,12 +34,10 @@ Lemma point_subst T n k x d e u v s : subst_formula s (point T n k x d e u v)=
 Proof. unfold point;cbn [subst_formula];rewrite !fact_subst;reflexivity. Qed.
 Lemma at_rename V T n x f : rename_formula f (at_code V T n x)=
   at_code (rename_term f V) (rename_term f T) (rename_term f n) (rename_term f x).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;
-  cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst V T n x s : subst_formula s (at_code V T n x)=
   at_code (subst_term s V) (subst_term s T) (subst_term s n) (subst_term s x).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;
-  cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst V T n x : inst x (property V T n)=at_code V T n x.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename V T n f : rename_formula (lift_rename f) (property V T n)=

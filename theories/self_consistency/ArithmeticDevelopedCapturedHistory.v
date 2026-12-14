@@ -1,7 +1,7 @@
 (** At the actual retained source, charge the original raw substitution
     to its own digit, then use that same code, stamp and physical history. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticNormalizedProgram ArithmeticAuxiliaryTypingConstructors ArithmeticCallBounds
  ArithmeticSourceLocations ArithmeticSourceStageConstruction ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticProjectedSweepWindow ArithmeticParallelPassBounds
  ArithmeticTypedSourceParallelContractum ArithmeticParallelPassObservation ArithmeticProjectedSweepTerms ArithmeticProjectedRawInput ArithmeticProjectedNormalSweeps ArithmeticProjectedNestedHistories
@@ -18,7 +18,7 @@ Local Abbreviation ready:=ArithmeticParallelPassBounds.ready. Local Abbreviation
 Local Abbreviation target:=ArithmeticFusedSymbolicOffsetRoot.target. Local Abbreviation trace:=ArithmeticProjectedSweepTerms.result. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation stamp:=ArithmeticFusedSelectedLive.exact_stamp. Local Abbreviation active:=ArithmeticFusedSelectedQueryStart.active. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation srt:=(unary TSort). Local Abbreviation val:=ArithmeticProjectedRawInput.value.
-Local Ltac lift m H law:=let z:=fresh in pose proof(m _ H)as z;rewrite law in z;exact z.
+Import EAProofTactics.TransportLift.
 Definition offer G mid v pass n k u T d len X:=forall J f y z L p l h,mv G J f->
  val J(src(moved f mid))(rn f n)(rn f k)(rn f u)(rn f T)y->
  derives J(active p(sh(dst(rn f v))(act f pass))(rn f d)(rn f n)y Zero)->

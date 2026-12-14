@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptFaithfulWrites)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticTyping ManuscriptArithmeticDecoration ManuscriptSourceCoherence
+  ManuscriptArithmeticElaboration ManuscriptProbeEntry ManuscriptFormationHeight ManuscriptPassPreservation
+  ManuscriptProbeTelescope ManuscriptFormationDepth ManuscriptSourceSix ManuscriptPassSubstitution
+  ManuscriptSourceTyping ManuscriptFormationGraph ManuscriptVariableFormation ManuscriptStandaloneWeak
+  ManuscriptDeletionWalk ManuscriptFormedBinder ManuscriptCompactGuards ManuscriptCompactContext
+  ManuscriptDeletionConversion ManuscriptLookupPhysical ManuscriptShiftOlder ManuscriptDeletionSeed))

@@ -1,0 +1,17 @@
+{
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "overlay": {
+    "docs/direct-r-handoff/STEP2-AUDIT-ROOTS.txt": "8e73490956d394e9db51f1eb1703757e140c4e84a554134074b95372b5cc92a1",
+    "theories/self_consistency/ArithmeticFusedMarkedCallee.v": "5caea49e118a3b1089abc8b0bbff018e9230e62960d28710a4a0bd4e15bcc326",
+    "theories/self_consistency/ArithmeticFusedMarkedCalleeGrades.v": "ebeea9b4577c7a3a8af988c3acb8bfed92d85ea7a967699ae2c786ef921afe66",
+    "theories/self_consistency/ArithmeticFusedMarkedCalleeHistory.v": "d86d7ea112472eda0bf931b326c721326c18ed262c8b5b37e7acbe89272a65af",
+    "theories/self_consistency/ArithmeticFusedOuterSourceHigh.v": "17a9daac273490b6c01ffc1e01509f1d8cfd2ea41fbf2569d15fabb998378097",
+    "theories/self_consistency/ArithmeticFusedSelectedGuardedFormation.v": "bbc1e46586bcf8a5a945850b08bbeead4ae0df4a4388feedf44fde85dde690d0",
+    "theories/self_consistency/ArithmeticFusedSelectedGuardedProduct.v": "0c9fcd4e77c1440740d26109fbe4dcfff0eaf9b1365f4dc2d7ae04db965cca15",
+    "theories/self_consistency/ArithmeticFusedSelectedProductFrame.v": "5d984b595650c78f5da0d3b000cdd977039089f36fa7e5bc9ebf16adc4a29760",
+    "theories/self_consistency/ArithmeticFusedSelectedResultCaptured.v": "3bb0c34b7f4db939f8533ea36683be9482f05a0d9965b3b1ccf11095df7d22de",
+    "theories/self_consistency/ArithmeticFusedSelectedResultComponents.v": "37a94e061ef74a18fa54740fd2b017b673f670fdf93436345571a9eb57a43606",
+    "theories/self_consistency/ArithmeticFusedSourceLiteralProduct.v": "25fb26b24d5cd5bd10b77492db4375ad8bdbe2476be42fe024bbf7bddf0d309b",
+    "theories/self_consistency/dune": "6068a982aab4f8c1dbc14ef2ef5ad12ecb5bc3e2453123ac03fe4b2cf980b11e"
+  }
+}

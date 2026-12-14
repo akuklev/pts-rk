@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptFormationEdge)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptHeightEquality
+  ManuscriptArithmeticDecoration ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptObservationCost
+  ManuscriptUntaggedEquality ManuscriptPassSize))

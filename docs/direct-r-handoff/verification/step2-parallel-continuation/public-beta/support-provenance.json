@@ -1,0 +1,51 @@
+[
+  {
+    "module": "RetainedCut.Cut",
+    "source_sha256": "e47e3a6e3649b47d76bcd266e76cc0016e9649f1e277e0e80f93ab74c991a7df",
+    "archive": "retained-product-cut-and-limit.tar.gz",
+    "archive_sha256": "200f4adab1639b0ea17d9c283c1922f809f55185d7cea3947413ce82a2cc71bd",
+    "member": "Cut.v"
+  },
+  {
+    "module": "RetainedCut.Lower",
+    "source_sha256": "e1159cc28d85985eb65105d3c62d6f90fff1c1e3dad2b6b4c2f8c6b3f847051d",
+    "archive": "retained-product-cut-and-limit.tar.gz",
+    "archive_sha256": "200f4adab1639b0ea17d9c283c1922f809f55185d7cea3947413ce82a2cc71bd",
+    "member": "Lower.v"
+  },
+  {
+    "module": "RetainedCut.Observed",
+    "source_sha256": "bccde9bb3e24cc464dc1eebc25d350d04790404b0941bbf65d7ed78bbc4ca7dc",
+    "archive": "retained-product-cut-and-limit.tar.gz",
+    "archive_sha256": "200f4adab1639b0ea17d9c283c1922f809f55185d7cea3947413ce82a2cc71bd",
+    "member": "Observed.v"
+  },
+  {
+    "module": "RetainedCut.Seed",
+    "source_sha256": "6a11525011632928e42c2eef797a33a0fcbb4c31b173f9b46a5308739fe909cb",
+    "archive": "retained-product-cut-and-limit.tar.gz",
+    "archive_sha256": "200f4adab1639b0ea17d9c283c1922f809f55185d7cea3947413ce82a2cc71bd",
+    "member": "Seed.v"
+  },
+  {
+    "module": "RetainedCut.Strict",
+    "source_sha256": "70cc09cb89ec44492db6feaebe8b04bffea471bfa37612df4c3dd06dd2271108",
+    "archive": "retained-product-cut-and-limit.tar.gz",
+    "archive_sha256": "200f4adab1639b0ea17d9c283c1922f809f55185d7cea3947413ce82a2cc71bd",
+    "member": "Strict.v"
+  },
+  {
+    "module": "ReturnedFormation.Formed",
+    "source_sha256": "3177bad7dfe8aa2fe84ccbe862bd7ba2f9e09e47ad4e04c84d545f6b93db8843",
+    "archive": "returned-callee-formation.tar.gz",
+    "archive_sha256": "af72b60aab63999bfec4528be2967d307fdc50388c28f8f91e6540a7f5705abd",
+    "member": "Formed.v"
+  },
+  {
+    "module": "ReturnedFormation.Window",
+    "source_sha256": "36f555f3644ba798a2dc54140c8a2cf50af09bfb72edd801d88806d4defa8af5",
+    "archive": "returned-callee-formation.tar.gz",
+    "archive_sha256": "af72b60aab63999bfec4528be2967d307fdc50388c28f8f91e6540a7f5705abd",
+    "member": "Window.v"
+  }
+]

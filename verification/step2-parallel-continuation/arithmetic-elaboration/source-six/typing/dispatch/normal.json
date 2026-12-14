@@ -1,0 +1,16 @@
+{
+  "log": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/lookup-direct/normal-1796059066060602000.log",
+  "sha256": "f87cdfc953266452891bfe18938859587520cbd341b1b1dcecb88e66f2ec100d",
+  "exit": 0,
+  "targets": [
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedChildren.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/TaggerView.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/dispatch/ClauseView.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/dispatch/NodeView.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/dispatch/TaggedNode.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/dispatch/SelectedNode.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/dispatch/PairDispatch.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/root/CanonicalInput.vo"
+  ],
+  "jobs": 1
+}

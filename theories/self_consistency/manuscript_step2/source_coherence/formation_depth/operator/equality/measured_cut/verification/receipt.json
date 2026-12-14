@@ -1,0 +1,38 @@
+{
+  "scope": "Serial private Rocq 9.2 compilation and nonrecursive kernel check of all changed units",
+  "pin": "/Users/akuklev/air/pts-rk/_build/dec2-measured-cut",
+  "object_hashes": {
+    "ManuscriptMeasuredCut.Planning": {
+      "v": "7c674f39ab5c99961ad1555df38881bc2e35b45a405c07a9c51fd9222e20ef44",
+      "vo": "f0ee845276d38e1c9e1b80d39211afe6db02e577ad66643ddc2eae052ae70cc3"
+    },
+    "ManuscriptMeasuredCut.Transport": {
+      "v": "7df216bbac32c33325c811cf3b9d995b4befa13fcd659a19746139f91ad1368e",
+      "vo": "727e42805516d6440fdb052d1ae4914e28241fc1d71d1400296b924ae0825ff3"
+    },
+    "ManuscriptMeasuredCut.Walk": {
+      "v": "ca0305a25ee9fd942868ab7f3c4b603657f48a7aa8e4f047c7dcb74ae5a8d8c1",
+      "vo": "ef79c3fba7fa0a2f5fa5a670288b8cc1d9e9b918d0a5e0e9ee2f7f2a982a9e75"
+    },
+    "ManuscriptMeasuredCut.Raw": {
+      "v": "4695a55a6aa45b46312511545e6b6e644e8d741d10e46818264c2a18a7d22ce9",
+      "vo": "fe04171773be005e86332bdf2a1feda809576642c9de36fc064fddfdf6efcec5"
+    }
+  },
+  "kernel_exit": 0,
+  "checked": [
+    "ManuscriptMeasuredCut.Planning",
+    "ManuscriptMeasuredCut.Transport",
+    "ManuscriptMeasuredCut.Walk",
+    "ManuscriptMeasuredCut.Raw"
+  ],
+  "assumption_reports": {
+    "Planning": 2,
+    "Transport": 1,
+    "Walk": 2,
+    "Raw": 1
+  },
+  "pristine_context_match": true,
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "archive_sha256": "845df24717a931100c7f2ae3affa1edaf7ff0bc4ccbcb82eb0e121ce322477ba"
+}

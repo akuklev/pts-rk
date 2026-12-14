@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptChangedDonor)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost
+  ManuscriptArithmeticDecoration ManuscriptSourceSix ManuscriptSourceTyping
+  ManuscriptChangedDomain ManuscriptMeasuredRebase))

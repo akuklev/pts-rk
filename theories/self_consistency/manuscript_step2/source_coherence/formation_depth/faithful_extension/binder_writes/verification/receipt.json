@@ -1,0 +1,65 @@
+{
+  "namespace": "ManuscriptFaithfulBinderWrites",
+  "mode": "private incremental Rocq compile -time, one job, existing dependency objects",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "loadpath": "-Q _build/dec2-faithful-binder-writes ManuscriptFaithfulBinderWrites",
+  "dune_sha256": "7c117d3c7fc4082a7654a8fe483061a50267a310212370a2c02cd70cddddd8be",
+  "modules": {
+    "AtBinder": {
+      "source_sha256": "c003268e461044357741497563271a0157cf4e3913294afb3f8b38b083977839",
+      "object_sha256": "1b5e3268a70e7b21094abfa7bede21959b370f54a4b90afb5f97ece23b3f809f",
+      "log_sha256": "35960cac45448e7f2706fccef9578a69b017ccbfae6c3d891fed2a0cf0209e5d",
+      "assumption_reports": [
+        "from_context",
+        "from_prefix",
+        "with_children"
+      ],
+      "closed": 3,
+      "start": "2026-12-02T09:02:12.381738+00:00",
+      "end": "2026-12-02T09:02:17.912833+00:00",
+      "exit": 0
+    },
+    "Node": {
+      "source_sha256": "fcb19b772c20eb782c78d4d83c6ebf125086158ceafc3ee553e12aa36eaea8b1",
+      "object_sha256": "39286eab37580d15f3541c56e6f8f7a29ffe6a0e763f47a75413e1eefc8f7f58",
+      "log_sha256": "e7faf4fa6655588f85bb589156d8eca09c8ff126426b25c43ecd318dcd5cc980",
+      "assumption_reports": [
+        "number",
+        "prepare"
+      ],
+      "closed": 2,
+      "start": "2026-12-02T09:03:42.268511+00:00",
+      "end": "2026-12-02T09:03:46.793797+00:00",
+      "exit": 0
+    },
+    "Trace": {
+      "source_sha256": "883a0f2710f1a2cb5c0b9e1967ca993d23c4641029f9b0a2bd80c1e80d428cb9",
+      "object_sha256": "c806b679e553b3b35aa7b35344f56702cddba61010721da756a4bdf13a51c73b",
+      "log_sha256": "ee5f1f66504fcb655a328cb3c7c32a5b39c367cd4669db27956c4226197ff58a",
+      "assumption_reports": [
+        "included",
+        "number"
+      ],
+      "closed": 2,
+      "start": "2026-12-02T09:00:03.897551+00:00",
+      "end": "2026-12-02T09:00:06.630374+00:00",
+      "exit": 0
+    },
+    "Write": {
+      "source_sha256": "92ca67f444bc60c0c6c87f1bded3b31795836604dedb7a517bf3539954b557dc",
+      "object_sha256": "fcda0b6f7fb4c2ec31fdbda835fff4d6615039b57bde85de58a17aa265673168",
+      "log_sha256": "8b30c882187a09f39ad37d4c71f47d0193f35521055389f120cc75353fceaa3e",
+      "assumption_reports": [
+        "move",
+        "zero",
+        "successor"
+      ],
+      "closed": 3,
+      "start": "2026-12-02T09:01:02.609644+00:00",
+      "end": "2026-12-02T09:01:06.408823+00:00",
+      "exit": 0
+    }
+  },
+  "archive": "direct-checks.tar.gz",
+  "archive_sha256": "4aa9e747d383dff88d074afe57a8524c88cd00cdbd6e545c86f9683d3f22f36c"
+}

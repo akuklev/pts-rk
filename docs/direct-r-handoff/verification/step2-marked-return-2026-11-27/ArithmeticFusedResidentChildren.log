@@ -1,0 +1,66 @@
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Warning:
+Cannot open /Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/CombinatoryLogic-rk
+[cannot-open-path,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/self_consistency
+was previously bound to PTSrk.self_consistency; it is remapped to
+PTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]
+Chars 209 - 251 [From~Stdlib~Require~Import~Lis...] 0.175 secs (0.086u,0.039s)
+Chars 252 - 1224 [From~PTSrk.SelfConsistency~Req...] 29.831 secs (21.681u,6.111s)
+Chars 1225 - 1264 [Module~ArithmeticFusedResident...] 0. secs (0.u,0.s)
+Chars 1265 - 1758 [Import~ListNotations~Structura...] 0. secs (0.u,0.s)
+Chars 1759 - 1824 [#[local]~Abbreviation~dst~:=~A...] 0.001 secs (0.u,0.s)
+Chars 1825 - 1885 [#[local]~Abbreviation~scene~:=...] 0. secs (0.u,0.s)
+Chars 1886 - 1963 [#[local]~Abbreviation~res~:=~A...] 0. secs (0.u,0.s)
+Chars 1964 - 2023 [#[local]~Abbreviation~stamp~:=...] 0. secs (0.u,0.s)
+Chars 2024 - 2068 [#[local]~Abbreviation~wide~v:=...] 0.229 secs (0.194u,0.027s)
+Chars 2069 - 2126 [#[local]~Abbreviation~row~:=~A...] 0. secs (0.u,0.s)
+Chars 2127 - 2208 [#[local]~Abbreviation~obs~:=~A...] 0. secs (0.u,0.s)
+Chars 2209 - 2268 [#[local]~Abbreviation~low~:=~A...] 0. secs (0.u,0.s)
+Chars 2269 - 2332 [#[local]~Abbreviation~ty~:=~Ar...] 0. secs (0.u,0.s)
+Chars 2333 - 2369 [#[local]~Abbreviation~pi~:=~(b...] 0. secs (0.u,0.s)
+Chars 2370 - 2410 [#[local]~Abbreviation~xt~:=~(b...] 0. secs (0.u,0.s)
+Chars 2411 - 2449 [#[local]~Abbreviation~srt~:=~(...] 0. secs (0.u,0.s)
+Chars 2450 - 2513 [#[local]~Abbreviation~num~:=~A...] 0. secs (0.u,0.s)
+Chars 2514 - 2594 [#[local]~Abbreviation~mix~:=~A...] 0. secs (0.u,0.s)
+Chars 2595 - 2662 [#[local]~Abbreviation~grades~:...] 0. secs (0.u,0.s)
+Chars 2663 - 2766 [#[local]~Ltac~~field~h~:=~firs...] 0. secs (0.u,0.s)
+Chars 2767 - 2788 [#[local]~Opaque~iterate.] 0. secs (0.u,0.s)
+Chars 2790 - 3542 [Theorem~both~G~Q~K~F~T~R~v~r~j...] 0.032 secs (0.028u,0.001s)
+Chars 3543 - 3549 [Proof.] 0. secs (0.u,0.s)
+Chars 3551 - 3684 [pose~~(au~:=~~~transitive~_~_~...] 0.001 secs (0.u,0.s)
+Chars 3686 - 3820 [pose~~(bu~:=~~~transitive~_~_~...] 0. secs (0.u,0.s)
+Chars 3822 - 3884 [pose~(inc~:=~ArithmeticFusedPa...] 0.002 secs (0.002u,0.s)
+Chars 3885 - 3947 [pose~(m~:=~ArithmeticFusedPath...] 0.001 secs (0.001u,0.s)
+Chars 3949 - 4029 [pose~~(qb~:=~~~and_right~_~_~_...] 0.001 secs (0.001u,0.s)
+Chars 4030 - 4093 [pose~(room~:=~ArithmeticFusedP...] 0.001 secs (0.001u,0.s)
+Chars 4095 - 4141 [pose~(src~:=~and_left~_~_~_~(a...] 0. secs (0.u,0.s)
+Chars 4142 - 4188 [pose~(tgt~:=~and_left~_~_~_~(a...] 0. secs (0.u,0.s)
+Chars 4190 - 4406 [pose~~(da~:=~~~ArithmeticFused...] 0.012 secs (0.011u,0.s)
+Chars 4408 - 4500 [pose~~(dom~:=~~~and_intro~_~_~...] 0. secs (0.u,0.s)
+Chars 4502 - 4632 [pose~~(nd~:=~~~ArithmeticCallB...] 0. secs (0.u,0.s)
+Chars 4634 - 4702 [assert~(nf~:~derives~G~(Arithm...] 0. secs (0.u,0.s)
+Chars 4704 - 4705 [{] 0. secs (0.u,0.s)
+Chars 4705 - 5118 [eapply~~(ArithmeticFusedCallee...] 0.084 secs (0.071u,0.009s)
+Chars 5119 - 5120 [}] 0. secs (0.u,0.s)
+Chars 5122 - 5249 [pose~~(ctx~:=~~~transitive~_~_...] 0.003 secs (0.003u,0.s)
+Chars 5251 - 5456 [pose~~(next~:=~~~ArithmeticFus...] 0.016 secs (0.015u,0.s)
+Chars 5458 - 5573 [apply~and_intro;~~[~exact~dom~...] 0. secs (0.u,0.s)
+Chars 5575 - 5812 [exact~~~(ArithmeticFusedReside...] 0.017 secs (0.016u,0.s)
+Chars 5813 - 5817 [Qed.] 0.076 secs (0.072u,0.001s)
+Chars 5818 - 6502 [Theorem~application~G~Q~K~F~T~...] 0.036 secs (0.034u,0.s)
+Chars 6503 - 6509 [Proof.] 0. secs (0.u,0.s)
+Chars 6511 - 6574 [pose~(mm~:=~ArithmeticFusedPat...] 0.003 secs (0.002u,0.s)
+Chars 6576 - 6883 [pose~~(prod~:=~~~ArithmeticDev...] 0.005 secs (0.005u,0.s)
+Chars 6885 - 6971 [pose~~(norm~:=~~~ArithmeticTyp...] 0. secs (0.u,0.s)
+Chars 6973 - 7298 [eapply~~(both~G~Q~K~F~T~R~v~r~...] 0.137 secs (0.126u,0.007s)
+Chars 7299 - 7303 [Qed.] 0.034 secs (0.029u,0.001s)
+Chars 7304 - 7340 [End~ArithmeticFusedResidentChi...] 0.008 secs (0.002u,0.005s)
+Closed under the global context
+Chars 7341 - 7396 [Print~Assumptions~ArithmeticFu...] 1.152 secs (0.867u,0.12s)
+Closed under the global context
+Chars 7397 - 7459 [Print~Assumptions~ArithmeticFu...] 0.839 secs (0.806u,0.027s)

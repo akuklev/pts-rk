@@ -1,7 +1,7 @@
 (** A paid insertion on a product projects to its domain path and to the
     open codomain path one grade higher, through the same insertion table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDigitBounds
  ArithmeticAdditionCancellation ArithmeticRawNormalRecoverySyntax ArithmeticScopePolynomialRecovery ArithmeticWorkerBodyRankOneResult
  ArithmeticScopeCarrier ArithmeticFusedGradedBinder ArithmeticFusedAnnotationEdge ArithmeticFusedPathClosure ArithmeticStructuralCallBounds
@@ -27,7 +27,7 @@ Local Abbreviation pi:=(binary TPi). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation grd q a i:=(fact (Q.src_original q) (Succ (Q.src_bound q)) Natural [a;i]).
 Local Abbreviation ctx q n D:=(fact (Q.scope_table q) (Succ (Q.scope_bound q)) Context [n;D]).
 Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
+Import EAProofTactics.ProjectField.
 Definition lifted_sort G q d I n D k Y b A j (mq:derives G (ArithmeticTypingOffsetSetup.conditions q))
  (loc:derives G (ArithmeticFusedFutureInsertions.world q d I n D k Y))
  (sc:derives G (ctx q (Succ n) (binary GExtend D A))) (gr:derives G (grd q b j)) (fit:derives G (Le (sort b) (Q.src_bound q))):

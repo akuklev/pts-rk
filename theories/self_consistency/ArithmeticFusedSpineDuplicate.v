@@ -3,7 +3,7 @@
     into an original substitution at cutoff zero whose output is the original
     body. This supplies the source side of the substitution-interchange proof. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticCallBounds ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryCarrier
  ArithmeticHereditaryConstructors ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedEnvironmentRoots
@@ -17,7 +17,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDomainDeductions.ArithmeticDomainDeductions ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation aux:=ArithmeticWorkerConstructionSetup.transport.
 Local Abbreviation range:=ArithmeticWorkerConstructionSyntax.range_bound.
@@ -73,7 +73,6 @@ Proof.
 Defined.
 Definition identity_origin I K:=And (ArithmeticIdentityReplaceSetup.conditions I) (And (conditions K)
  (And (Le (ArithmeticIdentityReplaceSetup.syntax_bound I) (syntax_bound K)) (Le (ArithmeticIdentityReplaceSetup.worker_bound I) (worker_bound K)))).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition old_fact G I K op xs (M:derives G (identity_origin I K)) (A:derives G (ArithmeticHereditaryFacts.fact
  (ArithmeticIdentityReplaceSetup.worker_table I) (Succ (ArithmeticIdentityReplaceSetup.worker_bound I)) op xs)):
  derives G (ArithmeticHereditaryFacts.fact (worker_table K) (Succ (worker_bound K)) op xs).

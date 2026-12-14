@@ -1,0 +1,9 @@
+# Positive firing for an arbitrary operator conversion spine
+
+The weak sentence uses the 53 physical application registers. Register 48 holds the processed operator certificate `c`. The additional premise binds a single body key `k ≤ c`. `Ends.at_ c c k` follows the operator's conversions to its first abstraction and reads the body key there. `Domain.good c k` accepts that same body through any retained abstractions to a physical sort, variable or product leaf. Both source tests use carrier `c`. [Guard and sentence](Physical.v)
+
+The weak conclusion selects a shared typing and label key for the actual outputs in registers 43 and 44, at the caller's classifier and grade in 36 and 34. The strong sentence adds registers 53 through 55 for the old and processed operator erasures and their signed proof. From the physical operator edge and its old-key ticket it also selects a forward signed witness for the whole application. The two parent witnesses each fit the original application allowance. [Register-level ascriptions](verification/Literal.v)
+
+`ManuscriptRetainedOperatorClosed.Endpoint.universal false` and `.universal true` derive the respective sentences from the empty EA context. `Physical.matrix` and `Physical.scoped` prove boundedness of the matrices and scope zero of the closed sentences. The independent physical type checks use register 48 for the bound and both carriers. [Deduction](Endpoint.v) · [Type checks](verification/Ascription.v)
+
+The isolated Rocq 9.2 run produced nine closed assumption reports. An initial join detected a dependency digest mismatch for `ManuscriptRetainedDomain.Domain`. The successful run used the registered `Domain` object consumed by `Firing.from_hit`, recompiled every client module, and checked both literal deductions. The receipt pins the actual firing provider, both domain objects, and all four compiled clients. [Receipt](verification/receipt.json)

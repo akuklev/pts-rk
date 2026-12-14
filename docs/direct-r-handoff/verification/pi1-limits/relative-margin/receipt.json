@@ -1,0 +1,38 @@
+{
+  "archive_sha256": "a785578e2a6582af348ee6f10e4c96c0e56fa82629bf087c41b900a1ba305372",
+  "closed_reports": {
+    "Pi1Limits.ConstructiveMargin": 3,
+    "Pi1Limits.DoubleExponent": 2,
+    "Pi1Limits.ExplodingH": 1,
+    "Pi1Limits.FirstOrderModel": 1,
+    "Pi1Limits.NamedSemantics": 0,
+    "Pi1Limits.RankBudget": 2,
+    "Pi1Limits.RankIteration": 2,
+    "Pi1Limits.RankPadding": 3,
+    "Pi1Limits.RelativeCompact": 2,
+    "Pi1Limits.RelativeDomain": 2,
+    "Pi1Limits.RelativeFOL": 1,
+    "Pi1Limits.RelativeHLogic": 2,
+    "Pi1Limits.RelativeMatrix": 1,
+    "Pi1Limits.RelativeR": 1,
+    "Pi1Limits.RelativeRecovery": 3,
+    "Pi1Limits.ShortcutDenial": 3,
+    "Pi1Limits.ShortcutTuple": 3,
+    "Pi1Limits.TableExtension": 2,
+    "Pi1Limits.TableRecovery": 3,
+    "Pi1LimitsProbe.Margin": 2
+  },
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "direct": 33,
+  "inherited": 838,
+  "loaded": 871,
+  "marked": 39,
+  "members": 110,
+  "parent": "31394b58f63e960f8dbd835cf9a854feddb6f6cc15ca2ba07ebd0626d2e93027",
+  "pristine": 150,
+  "uncovered": 0,
+  "units": {
+    "Pi1Limits": 19,
+    "Pi1LimitsProbe": 1
+  }
+}

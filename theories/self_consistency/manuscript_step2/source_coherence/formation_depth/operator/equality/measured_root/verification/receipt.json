@@ -1,0 +1,132 @@
+{
+  "library": "ManuscriptMeasuredRoot",
+  "private_objects": "_build/dec2-measured-cut-root",
+  "targets": [
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/measured_root/Endpoint.vo",
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/measured_root/Selected.vo"
+  ],
+  "base_commit": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "units": {
+    "Intake": {
+      "exit": 0,
+      "sha256": {
+        "Intake.v": "72b8dbb3ecc7f3a449e757d58c1fb8e28c21f900239f7c952d1b8c953c0e53a0",
+        "Intake.log": "86ef94150192e86298bd5b99702d1f05d16e127a5c542e5bf3ca57822bd3cb27",
+        "Intake.vo": "f0997e678ff0d2523ada5e6900416f6355fa767088c39c80ae1cee58ee0c869e"
+      },
+      "closed": [
+        "slot",
+        "move"
+      ]
+    },
+    "Window": {
+      "exit": 0,
+      "sha256": {
+        "Window.v": "dc8540a5008e688ab63b332bbffd6b17898b846e6f7d64c307b5fb194c670afe",
+        "Window.log": "84edfdfc9a562ea3c0118b605d750597cfda5c0ddb1c85afe674aa2163ded6e6",
+        "Window.vo": "821ab7579ce76474290efdd7286dbaa177c83cbf9fd0fc03f5520dc59da2124b"
+      },
+      "closed": [
+        "setup",
+        "measured_setup",
+        "live"
+      ]
+    },
+    "Start": {
+      "exit": 0,
+      "sha256": {
+        "Start.v": "6d96e798babb4fca73688935dca72b0d3c18efc71edddffb294c1d90b5eb5428",
+        "Start.log": "244a7011a4f5f272b6221481453491bcbffeb61f3c4104ea4cafc803e64a3694",
+        "Start.vo": "c5491766726c7fd755dbea6d0e8bbfeaef96a170ed657d54a0d75157456b1542"
+      },
+      "closed": [
+        "fit",
+        "ready"
+      ]
+    },
+    "Root": {
+      "exit": 0,
+      "sha256": {
+        "Root.v": "c75119ee87427a0045aaa6beca1a10dec206f7ff588307e0daccaf58ad9d353d",
+        "Root.log": "22afd9bbe3bdaa7513b5e679af78e080d154ea0397ec45a1ea10a69129ae2d6e",
+        "Root.vo": "c77cd003c83e4292e40aae7aff25137428b1bf896ae53e2ebc83b043fd1bd06e"
+      },
+      "closed": [
+        "at_seed",
+        "at_tables"
+      ]
+    },
+    "Endpoint": {
+      "exit": 0,
+      "sha256": {
+        "Endpoint.v": "2876d153dc2a1c8597db8724ba90499375444cc0e1a85e58b18973d73651dcf6",
+        "Endpoint.log": "04d47eef4530c2d5dda801c1310084a861215e325ed09ca296eed1adef1aece9",
+        "Endpoint.vo": "6dad6f84b9e4afc80135fd80a72aeb3b97c81467367c4c98f7e62e08b21a8d90"
+      },
+      "closed": [
+        "from_occurrence",
+        "from_slots"
+      ]
+    },
+    "Selected": {
+      "exit": 0,
+      "sha256": {
+        "Selected.v": "877c2c5fd708c05d4e0722532ac8855ac2fac7f5747fd45b0ef653dc526ba73b",
+        "Selected.log": "0246e2ddb0b6268860aa0d2b6df5e9a5d1034371eb8827767256432358f4d9a2",
+        "Selected.vo": "21ff8fbe89bb95edf9dd758fdffffa9887eca96e18c8fd9bb85bbebce8886ad6"
+      },
+      "closed": [
+        "at_tables",
+        "publish",
+        "widened_fee"
+      ]
+    }
+  },
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "stanza_sha256": "7bdbc49f876f3dc5d77f940f08a3bbb6ca0edeaff276c80babec4ab19bf19e49",
+  "integration": "Local Dune stanza supplied. All six units directly compiled in a private one-job check.",
+  "kernel": {
+    "exit": 0,
+    "log_sha256": "491486e551476b6b35c911018aeb211a5450569cc9e3206ae1070cec5ba51d55"
+  },
+  "pristine": {
+    "exit": 0,
+    "log_sha256": "587890a87d8e60d56f5ea1e7cfc73c7c1ee3fae487fea7545ab7ee8db1d88087"
+  },
+  "scope": "rocqchk -norec on all six new modules compared with pristine PTSrk.Ranks. Sorted kernel context entries match.",
+  "source_contract": "Original tree at the physical context donor; raw operand and arbitrary body typing and their two measured heights; depth and successor numerals, raw context and scope of operand, and both actual cutoff-zero substitutes. Both generated proof keys may exceed the original child slot caps.",
+  "result": "Measured original typing of the substituted subject at its independently substituted classifier. Endpoint.from_slots publishes with exact cap q+(2+hu)hb. Selected.publish instead spends the actual selected context key. The 96-level source widening fits the 2442-level interval.",
+  "external_pins": {
+    "ManuscriptMeasuredCut.Planning": {
+      "source": "7c674f39ab5c99961ad1555df38881bc2e35b45a405c07a9c51fd9222e20ef44",
+      "object": "f0ee845276d38e1c9e1b80d39211afe6db02e577ad66643ddc2eae052ae70cc3"
+    },
+    "ManuscriptMeasuredCut.Walk": {
+      "source": "ca0305a25ee9fd942868ab7f3c4b603657f48a7aa8e4f047c7dcb74ae5a8d8c1",
+      "object": "ef79c3fba7fa0a2f5fa5a670288b8cc1d9e9b918d0a5e0e9ee2f7f2a982a9e75"
+    },
+    "ManuscriptMeasuredCut.Raw": {
+      "source": "4695a55a6aa45b46312511545e6b6e644e8d741d10e46818264c2a18a7d22ce9",
+      "object": "fe04171773be005e86332bdf2a1feda809576642c9de36fc064fddfdf6efcec5"
+    },
+    "ManuscriptMeasuredCut.Transport": {
+      "source": "7df216bbac32c33325c811cf3b9d995b4befa13fcd659a19746139f91ad1368e",
+      "object": "727e42805516d6440fdb052d1ae4914e28241fc1d71d1400296b924ae0825ff3"
+    }
+  },
+  "observed_consumer": {
+    "ManuscriptNestedFamily.Publication": {
+      "source": "96f898650ab05c93e20bbf525a270ddcef11fe2e6bac76474371e695f10dff3a",
+      "object": "e7d9994d2e538beaba22ff3b559cf7f6901c16225b74a385018a2468147605d5",
+      "private_peer_receipt": "_build/dec2-nested-family/Publication.json",
+      "exit": 0
+    },
+    "ManuscriptNestedFamily.Endpoint": {
+      "source": "dfb246cb9d800207a69d66cfefabaed51a420d9306cda335c66d8f6ae32f4bfe",
+      "object": "a730988192aa7e085fd9652927521736f3886f2912e869b4e0cee32b77476b53",
+      "private_peer_receipt": "_build/dec2-nested-family/Endpoint.json",
+      "exit": 0
+    }
+  },
+  "archive_sha256": "83e909b12bd7dd803d528be9be4e1cc1e81dd22ab37f29274383d2c5770f7cf9"
+}

@@ -1,0 +1,104 @@
+{
+  "compiler": "Rocq 9.2, OCaml 4.14.2",
+  "mode": "Pinned single-job incremental compile. Full arguments and logs are in checks.tar.gz.",
+  "dune_sha256": "374e59e18baada34151a10000cbc864bf680a55a337a41070bd3e67e0c4f9bc4",
+  "stages": [
+    {
+      "unit": "Guard",
+      "start": "2026-12-01T03:55:03.782120+00:00",
+      "end": "2026-12-01T03:55:06.775534+00:00",
+      "exit": 0,
+      "sha256": {
+        "Guard.v": "89dd1cb73af87df9bcdf06005f4b4135b47765ad1c662bf719713b43e2b79bcb",
+        "Guard.log": "66679ea04720d12a975955009fa56c73645d1c162ec8c49d3ef3021dc2bf5975",
+        "Guard.vo": "c41ded14dda9007a672cfd06284fb79e25c7c72dd42e553edd9cd792fc89a053"
+      },
+      "closed": [
+        "sub",
+        "small",
+        "use"
+      ]
+    },
+    {
+      "unit": "Template",
+      "start": "2026-12-01T03:56:22.796365+00:00",
+      "end": "2026-12-01T03:56:26.313865+00:00",
+      "exit": 0,
+      "sha256": {
+        "Template.v": "318f7c282e4330880d6ce2e0f15be163244acc615c6f77a1be8494cc52b84063",
+        "Template.log": "5b3d9949fbf3aa7d7cf680c62670dd2cac035b1eb0b4fa34d83f00d89f593a0c",
+        "Template.vo": "942cbf466d4d739ffdf61b3909805b03d54add9f8b0cf35f86b51dfc991479dd"
+      },
+      "closed": [
+        "literal"
+      ]
+    },
+    {
+      "unit": "Transfer",
+      "start": "2026-12-01T03:55:36.026576+00:00",
+      "end": "2026-12-01T03:55:39.493639+00:00",
+      "exit": 0,
+      "sha256": {
+        "Transfer.v": "f9da05389d85dff93a754179279d8252a637bb4776cf9ea008e8a4c4e38dc9c0",
+        "Transfer.log": "463ca8311f6a15e88d561455f02e575241e98a6e641a8905d6a1402a7167e1c5",
+        "Transfer.vo": "f40b2200c37bfc6a4fd8c665914846bb9373d44715a10a2c52fab705176c3755"
+      },
+      "closed": [
+        "body"
+      ]
+    },
+    {
+      "unit": "Root",
+      "start": "2026-12-01T03:59:18.031706+00:00",
+      "end": "2026-12-01T03:59:25.517510+00:00",
+      "exit": 0,
+      "sha256": {
+        "Root.v": "556638f1931cdfc7906f1aa7fc5e95c9f838d54a4dae1a465a162ea886eba82b",
+        "Root.log": "78ca8f4da6f4f6319d23d749dc42dab99d21abb19d3e89dc7bb187b1135c8c71",
+        "Root.vo": "a787c1890ff1fadabd3cc33e2b742a7ce0b18603f0f472d4309d1985ca1ee020"
+      },
+      "closed": [
+        "installed_bank",
+        "scheduled"
+      ]
+    },
+    {
+      "unit": "Concrete",
+      "start": "2026-12-01T04:01:34.691133+00:00",
+      "end": "2026-12-01T04:01:38.771601+00:00",
+      "exit": 0,
+      "sha256": {
+        "Concrete.v": "8cc4a0d50fb8c7c9e83e860d7235ed15b963eee198cf46ec0b687045b6855fd0",
+        "Concrete.log": "aefa501e387c20133fd9519bf50cc532874c1f7e4dc036fa50e2279e0f3c4e63",
+        "Concrete.vo": "6de4e64cb5b83ecc13a017cbb180a5142177dd79486fce0d6e95c5e6152161e5"
+      },
+      "closed": [
+        "start"
+      ]
+    },
+    {
+      "unit": "Standalone",
+      "start": "2026-12-01T04:03:41.006292+00:00",
+      "end": "2026-12-01T04:03:44.690591+00:00",
+      "exit": 0,
+      "sha256": {
+        "Standalone.v": "617177a7a9521388edc313169944e01bda216e04b6fcd7a2164b20ff38a22171",
+        "Standalone.log": "8e886a374100d78c3fa5fe4bfeba8e8e3c12f45b0c0f38a43230d93f23845f9a",
+        "Standalone.vo": "1b0fab6f43ec6be096dd1e09146859e3b7c5981ea6caa3bc0fe4e400df5b66ef"
+      },
+      "closed": [
+        "start"
+      ]
+    }
+  ],
+  "archive_sha256": "2ce1956235d86e1675cd9954646793c5c341bbccdbb6e42c8e546db2a32e01dd",
+  "development_retries": [
+    "A preliminary binder-substitution proof named up_subst, corrected to lift_subst.",
+    "The shared dependency directory was updating Application and ApplicationWindow during the first two Root attempts. The successful Root, Concrete and Standalone checks used the pinned compact-prepared and compact-clients dependency snapshots.",
+    "Active.start has a local definition before its raw/six arguments. The proof now reduces that definition before introducing the two models."
+  ],
+  "frozen_dependencies": {
+    "compact-prepared-accept.jsgom0Cp": "d44894b7d534be78546180765ebf6f99f4efdceee9e5c2db2bdcf93d3862bf8a",
+    "compact-clients-accept.firQyetR": "63538a612d09ebaf7b83fb30bb3622b91b4591039e1290debf423aa078dcc348"
+  }
+}

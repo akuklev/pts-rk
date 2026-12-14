@@ -2,7 +2,7 @@
     path. The actual substitution clause selects a retained declaration,
     the replacement, or an older root declaration. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceLeafPackets ArithmeticTypedSourceTransfer ArithmeticTypingContext ArithmeticTypingOffsetParameters
  ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetLambdaPath ArithmeticFusedSymbolicSiteGraph
@@ -23,7 +23,7 @@ Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex. Local Abbrev
 Local Abbreviation live:=ArithmeticFusedSymbolicCapturedFrontier.live. Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 Theorem variable G Q F T A budget r p q root s D C a (ready:derives G(cfg Q F T A budget r))(incl:derives G(inc Q(dst F T A)))
  (pay:derives G(price Q(dst F T A)))(fr:derives G(frame p))(base:derives G(site Q F r(root 0)(root 2)(root 1)(r 1)(root 3)))
  (zero_cut:derives G(Eq(root 2)Zero))(root_ctx:derives G(Eq(root 1)(ext(r 1)(r 3))))

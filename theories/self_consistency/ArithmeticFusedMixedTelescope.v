@@ -2,7 +2,7 @@
     observers for worker facts and auxiliary typings. The target context is
     fixed. Repeated extension retains the same two tables. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDomainDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticClauseFormula ArithmeticClauseAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryConstructors
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticFactTransport ArithmeticBinaryConstructors
@@ -17,7 +17,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDomainDeductions.ArithmeticDomainDeductions ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation Ext:=(binary GExtend).
 Definition get_limit m:=query EnvGet [m;m;m].
@@ -76,7 +76,6 @@ Lemma output_ren O K Q m k C n D E A u i B g:rename_formula g (output O K Q m k 
  (rename_parameters g K) (rename_parameters g Q) (rename_term g m) (rename_term g k) (rename_term g C) (rename_term g n) (rename_term g D)
  (rename_term g E) (rename_term g A) (rename_term g u) (rename_term g i) (rename_term g B).
 Proof. unfold output;rewrite ArithmeticJointEnvironment.witness_rename,!ArithmeticBinaryConstructors.binary_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition worker_for mode G O P N Q m k C n D E A u X (H:derives G (inputs_for mode O P N Q m k C n D E A u X)):derives G (conditions (src P)).
 Proof. assert (S:derives G (ArithmeticFusedSpineExtension.support P N m)) by (get H). eapply ArithmeticWorkerConstructionSetup.source_conditions;get S. Defined.
 Definition base_state_for mode G O P N Q m k C n D E A u X (H:derives G (inputs_for mode O P N Q m k C n D E A u X)):derives G (ArithmeticFusedSpineExtension.state (src P) n k E).

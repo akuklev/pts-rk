@@ -1,0 +1,100 @@
+{
+  "checked": 125,
+  "coverage_sha256": "3b5c6fdd26470e87c4bcaed2939728593cdcb5d7745aafecbf3a51ffab775eb3",
+  "directory": "/home/akuklev/pts-rk-step2.QkHy3sCq/public-lookup.Ch6szpAu/audit.pwszl230",
+  "driver_launch": "2026-11-30T05:21:29Z",
+  "earlier_binder_manifest_verified": 22,
+  "earlier_public_manifest_verified": 15,
+  "end": "2026-11-30T05:26:41.222127+00:00",
+  "existing_checker_sha256": "b47d2762afd416d748b1a490a6da2443871a17cd01185d90e796d12d409066c1",
+  "footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "loaded": 4560,
+  "new_reports": 15,
+  "new_sources": 8,
+  "prior_manifests": {
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/matched-body.06jf4mfa/kernel-author.json": "1f090978601f81da7b21ff3d7cc0d24f34753129deafc19b708fa6a795e0d931",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/step2-pass-product.Yu9YPQFe/audit.lest03k1/kernel.json": "eb70bb8eb899f79bc30cb7f15c6680ce87e617037fe10eb6eddcfc427110e9e8"
+  },
+  "pristine_log": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-successive.6YXFxeDM/native-01/logs/pristine-check.log",
+  "pristine_sha256": "32b615323d3e3a6e9f279b8c9ffd028c2208bec49d6c8015cda4502ea0e49130",
+  "process_returned": "2026-11-30T05:26:41Z",
+  "reports": [
+    "BlockRelay.Bank.signed_bank",
+    "BlockRelay.Bank.signed",
+    "SuffixOrigin.Views.split_row",
+    "SuffixOrigin.Views.at_succ",
+    "SuffixOrigin.Origin.advance",
+    "SuffixOrigin.Common.pair_step",
+    "SuffixOrigin.Common.same_parent",
+    "SuffixOrigin.Suffix.hit_root",
+    "SuffixOrigin.Suffix.extend_answer",
+    "SuffixOrigin.Geometry.unroll",
+    "SuffixOrigin.Trace.one",
+    "SuffixOrigin.Chain.observed",
+    "SuffixOrigin.Chain.affected",
+    "SuffixOrigin.Chain.newer",
+    "SuffixOrigin.Chain.older",
+    "SuffixOrigin.Live.small",
+    "SuffixOrigin.Live.make",
+    "SuffixOrigin.Binder.start",
+    "SuffixOrigin.Binder.push",
+    "SuffixOrigin.Signed.funds",
+    "SuffixOrigin.Signed.at_lookup",
+    "SuffixOrigin.Signed.at_live",
+    "ReturnedFormation.Window.adjacent_excluded",
+    "ReturnedFormation.Window.public_excluded",
+    "PublicLookupStep.SuffixFrame.observed",
+    "PublicLookupStep.SuffixFrame.finish",
+    "PublicLookupStep.SignedLookup.in_world",
+    "PublicLookupStep.OriginalEdge.initial_price",
+    "PublicLookupStep.OriginalEdge.signed",
+    "PublicLookupStep.ProjectedEdge.initial_carrier",
+    "PublicLookupStep.ProjectedEdge.signed",
+    "PublicLookupStep.PublicRepair.physical_at",
+    "PublicLookupStep.PublicRepair.physical",
+    "PublicLookupStep.PublicRepair.projected_at",
+    "PublicLookupStep.PublicRepair.projected",
+    "PublicLookupStep.LookupGuards.work_price",
+    "PublicLookupStep.LookupGuards.both",
+    "PublicLookupStep.Receipt.pack",
+    "PublicLookupStep.AtVariable.at_clause"
+  ],
+  "retrieved": "2026-11-30T05:26:46Z",
+  "root": "PublicLookupStep.AtVariable",
+  "source_manifest_sha256": "44925235c789dbf07f60c1fe63787aa61ffa4d9087e084ec9ee422fda89f7d10",
+  "sources_sha256": "4258af109a8130b80fc80590864a0a15e4ee234c41707d04c5b0381917de0845",
+  "start": "2026-11-30T05:21:30.460375+00:00",
+  "support_reports": 24,
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "uncovered": 0,
+  "worker_exit": 0
+}

@@ -1,7 +1,7 @@
 (** Close the original observation at every reached application and at its
     remaining free insertion, using its actual dependent result calculation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticClauseFormula ArithmeticFormulaActions
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticTypingOffsetParameters ArithmeticTypingOffsetCarrier ArithmeticTypingOffsetSetup
@@ -13,7 +13,7 @@ Module ArithmeticFusedIndexedApplicationValidity.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation joint:=ArithmeticFusedIndexedApplicationVertex.joint.
 Local Abbreviation ren:=ArithmeticFusedIndexedApplicationVertex.ren.
 Local Abbreviation world p:=(ArithmeticFusedJointPathLambda.world (joint p)).
@@ -31,7 +31,6 @@ Local Abbreviation fee:=ArithmeticFusedIndexedProductValidity.fee.
 Local Abbreviation vertex:=ArithmeticFusedIndexedApplicationVertex.vertex.
 Local Abbreviation read q n t c:=(fact (ArithmeticTypingOffsetParameters.src_aux q) (Succ (qlim q)) (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.ReadN) [n;t;c;t]).
 Local Abbreviation quote q n t:=(ArithmeticQuoteOutputSyntax.certificate true (qlim q) (ArithmeticTypingOffsetParameters.src_aux q) n t).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 Definition data p:=And (ArithmeticFusedIndexedApplicationVertex.resources p) (And (Le (fee (price p)) (qlim (core p)))
  (And (V (world p) (seed p) (grade p) (ArithmeticFusedIndexedApplicationVertex.head_node p))
  (And (V (world p) (seed p) (grade p) (ArithmeticFusedIndexedApplicationVertex.arg_node p))

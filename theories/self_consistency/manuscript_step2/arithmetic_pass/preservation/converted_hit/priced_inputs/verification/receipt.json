@@ -1,0 +1,47 @@
+{
+  "mode": "Single-job direct compilation in private scratch against the registered dependency objects, including FromSides.install",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "project_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "dune_sha256": "aa94daa38d11689ae3e2895c028ad144628f2e662366b00eaf98425f06396277",
+  "objects": {
+    "Align": {
+      "source": "Align.v",
+      "source_sha256": "8ef1c8d1600f933520cdf6e1fa00695833e1135b7c1599b017ea96fd64628e2a",
+      "object_sha256": "d23382c2af3850c0d9cb1f74d8ed5d8162d9ce9fb0b79a82d27132ba5f268679",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "Receive": {
+      "source": "Receive.v",
+      "source_sha256": "d4492d6dc2f0d4285c302f8c1e82dcf3d9c151f43e2cd993a44c8920205c3a7d",
+      "object_sha256": "6df40b065a5483243a7d730d389f76460065a0bff629f7219c995b36344f6d35",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "Private": {
+      "source": "Private.v",
+      "source_sha256": "282048e8b98ce2db66620ff2cdbb9ca2db7b8cc15327e5dcc79130975851d24c",
+      "object_sha256": "071b055170bf2771e3278d15d97fc2ff77e1d0fd6d061008717afd5ca0be5124",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "Packed": {
+      "source": "Packed.v",
+      "source_sha256": "37f1e698282248ce4cc61ac0982270fbb2d5e3d9c36378955b625cbe9adce142",
+      "object_sha256": "ddb7c9e9bda6cc88a0a4bc2671ca5a026187e7329ee9cca40de4e83a8b29b392",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "FromSidesProbe": {
+      "source": "verification/FromSidesProbe.v.txt",
+      "source_sha256": "4830ba02e33173f68d063681595e317df6739ad33fd7250689557fcf8695b17b",
+      "object_sha256": "a62ada1dbc5ee0b85c479e9e71fa843f87b941594daf5ad975a9565f299c6de5",
+      "exit": 0,
+      "closed_reports": 1
+    }
+  },
+  "dependency_cache": "_build/nov30-source-pass-scope/build/default",
+  "scratch": "_build/hit-priced-inputs/registered",
+  "archive_sha256": "e5079d6b861913f2d0716331a163258be1a03a70718c61021d30ff81f9a9ed1b",
+  "integration_note": "An earlier isolated Packed compile combined the registered Subject.Result with the separately compiled Lift.Endpoint and Rocq rejected the dependency digest. The final five compiles use one registered dependency closure."
+}

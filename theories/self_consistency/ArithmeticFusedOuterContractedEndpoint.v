@@ -1,6 +1,6 @@
 (** Package the returned physical point in the original caller's bounded result. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionOrder ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureWindow
  ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureApplicationInputs ArithmeticFusedFutureComputedEntry ArithmeticFusedPrepaidBudgetScale ArithmeticFusedMemoryCall
  ArithmeticFusedIndexedNestedRequest ArithmeticFusedIndexedNestedNeutralSupply ArithmeticFusedOuterContractedReturn ArithmeticFusedOuterContractedObserve
@@ -21,7 +21,7 @@ Module Back:=ArithmeticFusedOuterApplicationReadback.ArithmeticFusedOuterApplica
 Local Abbreviation pi:=(binary TPi). Local Abbreviation lam:=(binary TLam). Local Abbreviation app:=(binary TApp).
 Local Abbreviation joint:=ArithmeticFusedFutureComputedEntry.joined. Local Abbreviation one:=(Succ Zero).
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
+Import EAProofTactics.ProjectField.
 Definition arguments X (u:nat->term) B ann h y:=let p:=assignment X in A.Call (remaining (caller X)) (insertion (caller X)) (grade X)
  (p 2)(p 3)(p 4)(p 5) ann h (u 2)(u 0) B one (p 6) y (u 3).
 Lemma caller_frame X u B ann h y:A.next (current X) (arguments X u B ann h y)=caller X.

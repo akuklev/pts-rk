@@ -1,0 +1,44 @@
+{
+  "groups": {
+    "typing/cases": [
+      "CaseContext",
+      "FixedTables",
+      "BinderReads",
+      "ApplicationSelected",
+      "BinderSelected",
+      "LeafSelected",
+      "ConversionSelected",
+      "WindowMove",
+      "MeasuredPair",
+      "RangeHistory",
+      "PairLevel",
+      "Comparison",
+      "FormationAgreement"
+    ],
+    "typing/writes": [
+      "ApplicationWrite",
+      "FormationWrite"
+    ]
+  },
+  "reports": [
+    "CaseContext.baseline",
+    "FixedTables.at_slot",
+    "BinderReads.compare",
+    "ApplicationSelected.compare",
+    "BinderSelected.products",
+    "BinderSelected.abstractions",
+    "LeafSelected.compare",
+    "ConversionSelected.compare",
+    "WindowMove.move",
+    "MeasuredPair.compare",
+    "RangeHistory.through",
+    "PairLevel.at_rank",
+    "Comparison.induction",
+    "Comparison.from_trees",
+    "FormationAgreement.from_formations",
+    "ApplicationWrite.from_cut",
+    "ApplicationWrite.from_scopes",
+    "ApplicationWrite.fits",
+    "FormationWrite.at_formation"
+  ]
+}

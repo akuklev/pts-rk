@@ -1,7 +1,7 @@
 (** Obtain the identity for a real single substitution at grade at most one.
     Its depth-dependent code bound survives the choice of the worker. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticExponentLaws
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedSingleSetup ArithmeticTypedSingleFrame ArithmeticIdentityReplaceSetup ArithmeticIdentityReplaceSyntax
@@ -11,7 +11,7 @@ Module ArithmeticFusedOuterRootIdentity.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation one:=(Succ Zero).
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation srt:=(unary TSort).
@@ -22,7 +22,6 @@ Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation frm:=ArithmeticTypedSingleFrame.frame.
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let r:=constr:(and_right _ _ _ H) in field r].
 Definition data H n D A u a av t B c:=And (ArithmeticTypedSingleSetup.conditions H)
  (And (ty (src H) n D A (srt a)) (And (nf (src H) n A)
  (And (ty (src H) n D u A) (And (nf (src H) n u)

@@ -1,0 +1,23 @@
+{
+  "files": {
+    "docs/direct-r-handoff/verification/constructive-window/ArithmeticStatement.v": "e9b088e1995e6b01956d2cfc12f4dd37a6062fd0ac7a77a48dab678155357cba",
+    "docs/direct-r-handoff/verification/constructive-window/DirectStatement.v": "0b8584742ca00aab96fbe35f14de914ab3282b1a192e687491a41e620af474bb",
+    "theories/self_consistency/direct_witness/constructive_window/Bounded.v": "924028337dab4ee7aff1122ff8418ef3e115c351816d653c089680ebc5584454",
+    "theories/self_consistency/direct_witness/constructive_window/Cover.v": "498d25f18941da228ceef3f1b3268f87f23a681957f25906186b76bd2422207e",
+    "theories/self_consistency/direct_witness/constructive_window/Endpoint.v": "8ed3f90a69e4b5e502f3de6e8a71a64c58b64fe13bf678eba03fcfb73e6fc7ee",
+    "theories/self_consistency/direct_witness/constructive_window/Reading.v": "f3a290fb6634ff0dd28a807be68a6d70d29a0fd7b8e9bb4b19e4b074c4d5413b",
+    "theories/self_consistency/direct_witness/constructive_window/Rules.v": "f8003a53126fe89d3da679df01b7ddb228a64cb37ae94a9c41965bdfafac03bd",
+    "theories/self_consistency/direct_witness/constructive_window/Search.v": "8db87f771165f7749f91f45114216485af9829d4e7135d72dbee1c9ee197d38f",
+    "theories/self_consistency/hw_transfer/FiniteArithmetic/Addition.v": "dbd15527a1c2937408c9602ecc4916e29d8641e605cfd7041918252694f9d386",
+    "theories/self_consistency/hw_transfer/FiniteArithmetic/Atoms.v": "0892d00935f0d318a7426dd3f3808299e590d2884014eaeacfd4e639cf47489a",
+    "theories/self_consistency/hw_transfer/FiniteArithmetic/Boundary.v": "f95233f416da038f87048bc9cfae155974df2194226627e4278720050dc7ff6d",
+    "theories/self_consistency/hw_transfer/FiniteArithmetic/Checker.v": "53bafb26b298ef0c5554bb1bcb1cb68b3d4695bb7c04a8ea635ce28ba712621b",
+    "theories/self_consistency/hw_transfer/FiniteArithmetic/GraphTable.v": "5fc8fd2b4af2f068a70982d5ad6f2498a27c12edffecf263a9b4d2453a328ae1",
+    "theories/self_consistency/hw_transfer/FiniteArithmetic/GuardedUse.v": "b8d942369f2cfcf9755188545dcfb141296fa5a912915661ff6ced2394c92b1c",
+    "theories/self_consistency/hw_transfer/FiniteArithmetic/LevelTwo.v": "b3a92f6ae3b43d7bf5d984d38dbaa75ba6d6884caaa74bae4342e01e5e0c72d6",
+    "theories/self_consistency/hw_transfer/FiniteArithmetic/Quantifiers.v": "9dddb5003414c9dc8ec928f81c3ae50a4c4b0e62433b94206bf5e511d78232cb",
+    "theories/self_consistency/hw_transfer/FiniteArithmetic/TowerGuard.v": "677190db7f0d479facccb5ee6a342b7cee713c116a9fd669d5e66886096eed9d",
+    "theories/self_consistency/hw_transfer/FiniteArithmetic/UniversalOrder.v": "51ba2f0e861941a2704e695616d40293aaf2d19b0682e97be37aafe6bde19bd3",
+    "theories/self_consistency/hw_transfer/FiniteArithmetic/ZeroGraphs.v": "f7c66af703d147fc823b3b16e5c2b3cf74bac4b045c7751bac84d9561588b630"
+  }
+}

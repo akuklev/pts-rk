@@ -1,7 +1,7 @@
 (** From the literal source beta, compute and price the hidden function
     classifier, including the observed codomain after crossing one binder. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticNeutralSourceOrigin ArithmeticNeutralFundedProduct ArithmeticNeutralProjectionBudget
  ArithmeticNeutralProductHistory ArithmeticNeutralRawResult ArithmeticProjectedSweepWindow ArithmeticProjectedClassifierHistory ArithmeticProjectedNormalSweeps ArithmeticProjectedSweepTerms ArithmeticProjectedRawInput
  ArithmeticParallelPassBounds ArithmeticParallelPassModels ArithmeticParallelPassObservation ArithmeticTypedSourceParallelContractum ArithmeticTypedSourceImages ArithmeticSourceBetaLeafCases ArithmeticSourceBetaCommonRoom
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticNeutralLiteralProduct.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectGet.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ren:=ArithmeticParallelPassBounds.acted.
@@ -32,7 +32,6 @@ Local Abbreviation win:=ArithmeticNeutralProjectionBudget.window.
 Local Abbreviation br:=ArithmeticProductResidualHistories.branches.
 Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Opaque iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Definition width G mid v (x:derives G (Le (it 384 (digit mid)) v)):derives G (Le (W0 mid)(it 46 v)).
 Proof. unfold W0,src;rewrite <-!iterate_add;change (derives G (Le (it (46+384)(digit mid))(it 46 v)));rewrite iterate_add;apply monotone;exact x. Qed.
 Definition split G n y a b (H:sc G n y)(E:derives G (Eq y (pi a b))):sc G (Succ n) b.

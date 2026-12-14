@@ -2,7 +2,7 @@
     complete old child rows are projections of the one selected old
     row; the target children are the actual current rank derivation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticFusedOccurrenceCopyPosition ArithmeticFusedOccurrenceCopyPositionTrack ArithmeticFusedOccurrenceCopyAddress ArithmeticFusedOccurrenceCopyRooted ArithmeticFusedOccurrenceCopyRootedSite ArithmeticFusedOccurrenceCopyRootedChildren ArithmeticFusedOccurrenceCopyRootedBinder ArithmeticFusedOccurrenceCopyRootedLayer ArithmeticFusedOccurrenceCopyMatch ArithmeticFusedOccurrenceCopyShiftQuery ArithmeticStampGuardCompaction ArithmeticFactTransport ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedSubstitutionNodeData
  ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepActions ArithmeticUniformLambdaView ArithmeticUniformSweepChildren ArithmeticUniformSweepBetaSource
  ArithmeticSelectedStampProgram ArithmeticOccurrenceCopyDescent ArithmeticFusedOccurrenceCopyTreeView ArithmeticFusedOccurrenceCopyTreeLive ArithmeticFusedOccurrenceCopyInduction
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyRootedMatch.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram
- ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation row:=ArithmeticUniformStampObservers.row. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation current:=ArithmeticFusedOccurrenceCopyShiftReconstruction.current. Local Abbreviation shape:=ArithmeticRankedSubstitutionNodeData.shape.
 Local Abbreviation args:=ArithmeticFusedOccurrenceCopyOperand.extras. Local Abbreviation settings:=ArithmeticFusedOccurrenceCopyActiveSite.settings. Local Abbreviation action:=ArithmeticFusedOccurrenceCopyOperand.action.
@@ -36,7 +36,6 @@ Proof.
    + eapply ArithmeticOrderDeductions.left_equality;[apply symmetry,addition_right;exact T|eapply and_right;exact head].
  - apply and_intro;[eapply ArithmeticOrderDeductions.left_equality;[apply symmetry;exact L|eapply and_left;exact tail]|eapply and_right;exact tail].
 Defined.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem kept G Q p callbit s r P cb d b v z w ov o Z basis
  (F:frame G p callbit s d r P)(M:derives G(cm cb))(T0:derives G(model(size(rank p))Z))(B:room G p basis)(pol:ops G Q p cb P s r Z basis)
  (top:derives G(current p b v z))(after:data G(shape b v)(pars p)z)(stored:derives G(site(fixed Q)p cb P s r b v z w))

@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptStandaloneWeak)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptSourceCoherence ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptFormationDepth ManuscriptFormationGraph ManuscriptFormationHeight ManuscriptFormationOperator
+  ManuscriptOriginalReplay ManuscriptFundedReplay ManuscriptFundedEntrance ManuscriptFundedBoard
+  ManuscriptFundedSource ManuscriptFundedBinders ManuscriptFundedFrame ManuscriptFundedLookup
+  ManuscriptFundedApplication ManuscriptCutOffset ManuscriptFundedBeta ManuscriptPassRounds ManuscriptPassPreservation))

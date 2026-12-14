@@ -2,7 +2,7 @@
     frame bounds its own context head. At a binder the actual rank-one
     annotation supplies the declaration's low scope and code price. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder
  ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticModelCarrier ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels
@@ -24,7 +24,7 @@ Module F := ArithmeticFusedGradedFunding.ArithmeticFusedGradedFunding.
 Module M := ArithmeticFusedGradedFamily.ArithmeticFusedGradedFamily.
 Local Abbreviation sort := (unary StructuralCodes.TSort).
 Local Abbreviation ext := (binary StructuralCodes.GExtend).
-Local Ltac field H := first [exact H|exact (and_left _ _ _ H)|let p:=constr:(and_right _ _ _ H) in field p].
+Import EAProofTactics.ProjectField.
 
 Definition family s v w Z g := M.Family (I.family s (source_depth v) (target_depth v) w (remaining v) Z) (F.seed s) g.
 Section Physical.

@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "rocq",
+    "check",
+    "-o",
+    "-bytecode-compiler",
+    "yes",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-marked-high-products-cold/pristine-build/default/theories",
+    "PTSrk",
+    "PTSrk.Ranks"
+  ],
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-marked-high-products-cold/pristine-sources",
+  "end": "2026-11-26T22:56:45.516485+00:00",
+  "exit": 0,
+  "log_sha256": "50d2a1c46f7da03ff81d0fd5ef9a744816b5848f60ed981e9e71de9d54072610",
+  "seconds": 6.932766291000007,
+  "start": "2026-11-26T22:56:38.583699+00:00"
+}

@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptSourceWrites)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptProbeEntry ManuscriptArithmeticDecoration ManuscriptArithmeticTyping ManuscriptPassLabels
+  ManuscriptPassCertificateCost ManuscriptObservationCost ManuscriptProbeSeed AgreementIntegration ManuscriptUntaggedEquality ManuscriptSourceSix ManuscriptSourceTyping ManuscriptComparisonNodes ManuscriptComparisonCases ManuscriptGeneratedComparison ManuscriptFormationHeight ManuscriptHeightEquality))

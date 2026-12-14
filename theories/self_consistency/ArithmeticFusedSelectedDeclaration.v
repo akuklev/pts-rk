@@ -2,7 +2,7 @@
     copy. Its occurrence in the callee is synthesized from typing; its
     occurrence in the post-pass operand comes from the right child step. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticSuccessorDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticHereditaryNormalSetup ArithmeticRankStampWitness ArithmeticRankStampNodes ArithmeticSelectedStampLeaves
@@ -18,14 +18,13 @@ Module ArithmeticFusedSelectedDeclaration.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term.
 Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation guard:=ArithmeticUniformStampObservers.guard_size. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size.
 Local Abbreviation sel:=ArithmeticSelectedStampProgram.selected. Local Abbreviation mark:=ArithmeticFusedSymbolicClassifierStamp.marked.
 Local Abbreviation formed:=ArithmeticTypedSourceProductTyping.components. Local Abbreviation raw:=ArithmeticCheckerFacts.model.
 Local Abbreviation decl:=ArithmeticSelectedDeclarations.tracks. Local Abbreviation var:=(unary TVar).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in field V].
 
 Theorem eligible G X D A B c a i b j l h p s r old d P new W R C T k g
  (M:derives G (ArithmeticSelectedStampLeaves.ready X))(F:ArithmeticUniformSweepBetaSource.frame G p old s d r P)

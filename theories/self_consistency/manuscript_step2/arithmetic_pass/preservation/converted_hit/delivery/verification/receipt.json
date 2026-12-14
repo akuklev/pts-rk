@@ -1,0 +1,67 @@
+{
+  "closed_reports": {
+    "Delivery": 1,
+    "Install": 0,
+    "Stage": 0
+  },
+  "compile_order": [
+    "Stage",
+    "Install",
+    "Delivery"
+  ],
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "coverage_sha256": "50c81db593cdc0ae94a3b5793ff12870b171e4e7741491e7d2847b42cc210126",
+  "direct": [
+    "Corelib.ssr.ssrunder",
+    "ManuscriptConvertedHit.Case",
+    "ManuscriptHitCaller.CallerCodomain",
+    "ManuscriptHitCaller.Classifier",
+    "ManuscriptHitCaller.ClassifierApplication",
+    "ManuscriptHitCaller.ClassifierProduct",
+    "ManuscriptHitCaller.ClassifierRows",
+    "ManuscriptHitCaller.ClassifierWalk",
+    "ManuscriptHitCaller.FamilyPath",
+    "ManuscriptHitCommon.Orientation",
+    "ManuscriptHitDelivery.Delivery",
+    "ManuscriptHitDelivery.Install",
+    "ManuscriptHitDelivery.Stage",
+    "ManuscriptHitGeneration.Family",
+    "ManuscriptHitGeneration.Report",
+    "ManuscriptHitGeneration.Tables",
+    "ManuscriptHitLookup.Endpoint",
+    "ManuscriptHitLookup.Nodes",
+    "ManuscriptHitLookup.State",
+    "ManuscriptHitLookup.Walk",
+    "Stdlib.Arith.PeanoNat"
+  ],
+  "evidence_sha256": "2e9ae87199f80302112f57bc6413ef90f894506d0600442a5a0a3769dac15f32",
+  "kernel_log_sha256": "280350970303d8ea203c0603f021e1b7e671e1bfd8b60dc1ee9f16bc6489e224",
+  "loaded": 3531,
+  "method": "Single-job private Rocq compilation and focused kernel check. The evidence archive records the executed commands and environment paths. Coverage inheritance requires the same logical name and SHA-256.",
+  "module": "ManuscriptHitDelivery.Delivery",
+  "ocaml": "4.14.2",
+  "parents": {
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/return/verification/receipt.json": "7aaaca1908b55697336a8ae49dd3e1434d2f49694f6adbec3c690604959685f3"
+  },
+  "prior_matches": 3510,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_count": 150,
+  "registered_incremental_command": "bash tools/check-rocq-dev.sh theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/delivery/Delivery.vo",
+  "rocq": "9.2",
+  "uncovered": 0,
+  "units": {
+    "Delivery": {
+      "object": "65c995907a58f53eb2129021c719351b581821d9c389ecbcc30245ace137ffd9",
+      "source": "2d4e4bc3b0d7608b3610662adef525266f62baf58bd223349a80701cbef8a3ad"
+    },
+    "Install": {
+      "object": "2581b88e8048d27c57ca143096e167aadfcede352c3ec0383bdbc3dd9d7a5270",
+      "source": "e83930b02d69fb8c254c859afde4fee791075b828bb9c48d6c2fa198157aa596"
+    },
+    "Stage": {
+      "object": "c857b8ed1cb08a0459c2df6dc4b251f651ad45846de52da702ff54039e45673d",
+      "source": "0eb1b9be64e45abc86a0be0cf8a101fd1c1e226901b4b859bb5fe6a8a505a021"
+    }
+  }
+}

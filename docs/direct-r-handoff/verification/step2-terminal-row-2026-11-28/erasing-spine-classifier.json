@@ -1,0 +1,219 @@
+{
+  "head": "2990dd55",
+  "verification": {
+    "modules": [
+      "Product",
+      "Operations",
+      "Children",
+      "Transfer",
+      "Caller",
+      "Rehost",
+      "Classifier",
+      "Source",
+      "Joined",
+      "Dependent",
+      "Sentence"
+    ],
+    "logical": "SpineClassifier",
+    "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+    "fresh": "fresh-ffmfm855",
+    "stages": [
+      {
+        "command": "SPINE_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855 bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/check.sh Product.v",
+        "start": "2026-11-29T11:57:57.545771+00:00",
+        "end": "2026-11-29T11:58:11.863154+00:00",
+        "exit": 0,
+        "log": "fresh-ffmfm855/Product.log",
+        "sha256": "1d3af810d5d007d8400a55399640a8adb93c5d64443281381eceb4f16328d27e",
+        "closed": 3
+      },
+      {
+        "command": "SPINE_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855 bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/check.sh Operations.v",
+        "start": "2026-11-29T11:58:11.864437+00:00",
+        "end": "2026-11-29T11:58:21.934993+00:00",
+        "exit": 0,
+        "log": "fresh-ffmfm855/Operations.log",
+        "sha256": "fd91e4933827b64c289abcadb9983cda59ec3c3f2acedbfbf398aacec5a6a281",
+        "closed": 0
+      },
+      {
+        "command": "SPINE_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855 bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/check.sh Children.v",
+        "start": "2026-11-29T11:58:21.938889+00:00",
+        "end": "2026-11-29T11:58:31.318668+00:00",
+        "exit": 0,
+        "log": "fresh-ffmfm855/Children.log",
+        "sha256": "a5b3094b2cc4c9ae147f7181c96cc8fa94c74f5916d32c277fe885db11b354eb",
+        "closed": 0
+      },
+      {
+        "command": "SPINE_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855 bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/check.sh Transfer.v",
+        "start": "2026-11-29T11:58:31.321734+00:00",
+        "end": "2026-11-29T11:58:42.627117+00:00",
+        "exit": 0,
+        "log": "fresh-ffmfm855/Transfer.log",
+        "sha256": "fc6f9a453be949244b3f9acbed362b32c14d7a4420705c417e3dd5193299eb29",
+        "closed": 1
+      },
+      {
+        "command": "SPINE_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855 bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/check.sh Caller.v",
+        "start": "2026-11-29T11:58:42.635887+00:00",
+        "end": "2026-11-29T11:58:56.113025+00:00",
+        "exit": 0,
+        "log": "fresh-ffmfm855/Caller.log",
+        "sha256": "b85fd2cfa796e23166d791fa6cb04b9f3700288bb4ec5eb8ec14b9e026a44a04",
+        "closed": 2
+      },
+      {
+        "command": "SPINE_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855 bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/check.sh Rehost.v",
+        "start": "2026-11-29T11:58:56.115129+00:00",
+        "end": "2026-11-29T11:59:04.242282+00:00",
+        "exit": 0,
+        "log": "fresh-ffmfm855/Rehost.log",
+        "sha256": "23ae02201b2f850a8f7e33721d99676c5cb7952ea18d2728284686a9412c2a23",
+        "closed": 1
+      },
+      {
+        "command": "SPINE_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855 bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/check.sh Classifier.v",
+        "start": "2026-11-29T11:59:04.244717+00:00",
+        "end": "2026-11-29T11:59:14.480228+00:00",
+        "exit": 0,
+        "log": "fresh-ffmfm855/Classifier.log",
+        "sha256": "6ddcaeaabcb370dde9abf1b85be0b098ce87c9e01cf08ed0b4c71419d09b642b",
+        "closed": 1
+      },
+      {
+        "command": "SPINE_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855 bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/check.sh Source.v",
+        "start": "2026-11-29T11:59:14.484004+00:00",
+        "end": "2026-11-29T11:59:27.107253+00:00",
+        "exit": 0,
+        "log": "fresh-ffmfm855/Source.log",
+        "sha256": "ddcd49438b65af9d2e8cd52c05f3caeba462979b778a649ce6d7708f43634343",
+        "closed": 3
+      },
+      {
+        "command": "SPINE_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855 bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/check.sh Joined.v",
+        "start": "2026-11-29T11:59:27.113415+00:00",
+        "end": "2026-11-29T11:59:38.739560+00:00",
+        "exit": 0,
+        "log": "fresh-ffmfm855/Joined.log",
+        "sha256": "3244cedf1acdfca2380be722f9bc9f9210a506e6cc4f4c9c68a348029feb0060",
+        "closed": 2
+      },
+      {
+        "command": "SPINE_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855 bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/check.sh Dependent.v",
+        "start": "2026-11-29T11:59:38.741009+00:00",
+        "end": "2026-11-29T11:59:40.138053+00:00",
+        "exit": 0,
+        "log": "fresh-ffmfm855/Dependent.log",
+        "sha256": "d1365b2eb8c5d27be04f705906f03905e9868232f0f03ee56d8b1dd03e371fa4",
+        "closed": 3
+      },
+      {
+        "command": "SPINE_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855 bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/check.sh Sentence.v",
+        "start": "2026-11-29T11:59:40.138974+00:00",
+        "end": "2026-11-29T11:59:49.620116+00:00",
+        "exit": 0,
+        "log": "fresh-ffmfm855/Sentence.log",
+        "sha256": "7524cc976ccbc4c58eaf6aade8e96f9f9c49b5d88bafa8917476d15314d8f878",
+        "closed": 1
+      },
+      {
+        "command": "SPINE_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855 bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-classifier/check.sh kernel -norec SpineClassifier.Product -norec SpineClassifier.Operations -norec SpineClassifier.Children -norec SpineClassifier.Transfer -norec SpineClassifier.Caller -norec SpineClassifier.Rehost -norec SpineClassifier.Classifier -norec SpineClassifier.Source -norec SpineClassifier.Joined -norec SpineClassifier.Dependent -norec SpineClassifier.Sentence",
+        "start": "2026-11-29T11:59:49.623515+00:00",
+        "end": "2026-11-29T12:00:06.112524+00:00",
+        "exit": 0,
+        "log": "fresh-ffmfm855/kernel.log",
+        "sha256": "72a7ade6eb8cf7355f69f4e6de87171e910e67a47d1e2a914547c3f238bb8923",
+        "closed": 0
+      }
+    ],
+    "sources": {
+      "Product.v": "a85d9d853035d38e5b5a0781c2116af0f5bdc32183bb7170cc0a3a60085337a0",
+      "Operations.v": "569096e81353321e5fb419ef9c9429f6ddfd54a174c12e9586daf74297e16392",
+      "Children.v": "b6fd3af2e5f3b72a8cafc6cb4d119ee1795a0f61d764d710994c0fea05c144e6",
+      "Transfer.v": "87dcd6f7263e69ffc2870632c7729b2483f7a7527dd25ae619f57cd24b7c5445",
+      "Caller.v": "328a73c153a7f2cebdf1f2774ee8eecc6b06e36384c223a72fa95e009af88139",
+      "Rehost.v": "9a44f3172b03ecb06e021f7c13503ec0b23c3f8393a83ff4e8df49b9a5c4a1fa",
+      "Classifier.v": "c761e3781d5635af250e114646a15c2a2fa850263d3f4a14890363822380e1ba",
+      "Source.v": "c912273ec8c91e6b3da94d118508af0e1945b2b0237f465232580cd1ba6476cd",
+      "Joined.v": "6e6cb362543996b3302a5250d8c55e8e9e271033ab63959669f8614c9b7e7a2b",
+      "Dependent.v": "20742d302439ba9394987148fdbac62bceb7b6a7357a2af8105372f480ff2b5c",
+      "Sentence.v": "f7c86a31da1c56cf0d2b83755240825b8968d374598e113232cce4a1d1ffeab2"
+    },
+    "objects": {
+      "Product.vo": "d0ddc5000b526dc6cb6aa5305b79786948d44152df3b3a9a38050c76d98d84d9",
+      "Operations.vo": "1a08778b7d5efbb7f768977b154007f00bebafc3bbc62f4f114eeced3a964e06",
+      "Children.vo": "c51dedc5d17ec5f2d47a0fe03fc16c89b1a95a999ca444c60270f249a513b9f8",
+      "Transfer.vo": "2729aeb1deccc0c95933d4159a6fb671080289b9818616e4beb258892d05b5d7",
+      "Caller.vo": "f72c4d153d439e26acc8bc62e9d30edf265ab94473ec4da69f82b6b9db8a1984",
+      "Rehost.vo": "25f7d0a9e49949ea0662a649e84c571fd8004178a2f9788442a79efda085169a",
+      "Classifier.vo": "0bbd8b931ec1338e4e13aaaa16c6fda85c9d6fabad392588956913305ad6aa99",
+      "Source.vo": "b06618d3fa7e8ee8a3e98440c0ad42461359a70a7fb26d95c7cd4225d9b04e97",
+      "Joined.vo": "e14f5f56475466e1c875920eacbfdc276e6d05a50e6087b1f3e04e8be6e1779d",
+      "Dependent.vo": "03f2c853da72c9319e81c5ab77841ed72586c721be8cbf21593972a1e6eec8e0",
+      "Sentence.vo": "801d99e9d25e7ab7ab7c33c101a9186ece6975aa10430453cebdcc994f28319e"
+    },
+    "imports": {
+      "_build/step2-remote/erasing-spine-ea/verified.json": "2736d9ab79f631bd91baaf45fbbc0a30c8393bd02251f7d726ffe29f2df0e870",
+      "_build/step2-remote/erasing-spine-ea/raw-spines.tar.gz": "50b06d7dc3299de93bf3ccfca1bf3cf38d7b58feb7327d5bfe54f3b06163bf6d",
+      "_build/step2-normal-entry/Opening.v": "3dc7acf6a3e0eceb8770afb0e5fca5da4f942ac5645b7082e73ad75ed876056e",
+      "_build/step2-normal-entry/Opening.vo": "1f67f8e2d0d35d5f94f71bcea2151a838641ddba164a381a4cc0d2132183b9d3",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Native.vo": "38525095981e127276c6e30f1f45cbf6315960adb905d6d7df933ea3365b0adc",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Family.vo": "fe60cc905d6f3ab415c24e810a3dd052db4aae08727487c28b8c98eb62853a8a",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Shape.vo": "e142b9ae488ee4e074c659cf0acea8da50bed7350e04a2277881aae28458b590",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Fold.vo": "3bcda61d67562146db68a55bafa3e6900670d68677a2df16e1b45fd14e15199d",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Views.vo": "87267c548673b6a2fb5b9a78e8ad5f23e7a1cdc73e4e52884595f2cd1a5a5a88",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Action.vo": "a2afee18c0d31c0af9c121641a356ffea176e0275915db0af71e7dec7647b5e4",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Map.vo": "c50ee960768acfb92ddff020867540a8790c978f6e9d3e78e6a327c950178485",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Bounds.vo": "34917019604a6e3d9e18b85dd7e90991bb98a7b90bb364f5267e63a9a9e294ca",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Fusion.vo": "7d89001e8343c7acdc1433d7c4fac0871e9f1904fbd98543263682c740767119",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Selected.vo": "1dc4c2118366f0791df57df40d0e17019159f1c26e2f12f65fef57f2494e5c06",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Neutral.vo": "9795d04e02ddc15e4663590014e2f8eca2fbb23cc2539fa56526fd9a3146260d",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/TwoPass.vo": "47fc16b692bf394ec3f95b55b8b7a91af91c6534b7c6415634e7f88961462f56",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Cost.vo": "da884ff47e98f4788364fb287afbf63ebdea2e38b785439be03a6a0f876c1571"
+    },
+    "kernel_roots": [
+      "SpineClassifier.Product",
+      "SpineClassifier.Operations",
+      "SpineClassifier.Children",
+      "SpineClassifier.Transfer",
+      "SpineClassifier.Caller",
+      "SpineClassifier.Rehost",
+      "SpineClassifier.Classifier",
+      "SpineClassifier.Source",
+      "SpineClassifier.Joined",
+      "SpineClassifier.Dependent",
+      "SpineClassifier.Sentence"
+    ],
+    "kernel_prerequisites": "precompiled",
+    "comparison": "_build/step2-remote/erasing-source-classifier/checked-7n1g5mkk/kernel.log",
+    "comparison_sha256": "6e31375bb309cd8c422767f2293fa0f8d2f6e1b5b026971da6306a6655293fa0",
+    "extra_assumptions": [],
+    "closed": 17,
+    "exports": [
+      "Sentence.closed",
+      "Classifier.fixed",
+      "Caller.residual",
+      "Transfer.transfer",
+      "Rehost.copy",
+      "Source.beta",
+      "Source.application",
+      "Source.neutral",
+      "Joined.same_source",
+      "Dependent.checked",
+      "Dependent.reads",
+      "Dependent.replay"
+    ],
+    "inputs": "One normalized model with conditions, four true source typing/normality facts, and two literal same-EA-length shape rows with arbitrary original chart widths. No product classifier shape, codomain readback, price, type agreement, grade or hidden classifier premise. Public beta/application/neutral derive those four facts from their actual source observations.",
+    "conclusions": "Ordinary beta and application derive classifier = sort(nc 0), grade code = nc 0 and decoded grade = Zero. At neutral application both kinds derive sort(w16)=sort(nc 0), w16=nc 0, w17=Zero for the family at w11. Joined.same_source derives both the classifier and result of two actual passes from the same chart witnesses.",
+    "charts": "Three temporary bounded chart witnesses are allocated internally, of bound cap(syntax_bound + (normal_bound + sort(nc 0))). Rehost.copy moves the original literal spines into the local charts from a bound on syntax alone.",
+    "boundary": "A source classifier/formation deduction and conditional raw endpoint. Original certificate reconstruction, pass totality, remaining outer-source cases and unrestricted consistency are separate obligations.",
+    "dependent_example": "At grade 2, second domain is Pi(var 0)(var 1) underneath the first binder. After feeding sort zero the domain is Pi(sort zero)(sort zero). Closed original typing/beta quotations checked at all sg, VM replay at 7.",
+    "compiler": [
+      "The Rocq Prover, version 9.2",
+      "compiled with OCaml 4.14.2"
+    ]
+  },
+  "archive": "erasing-spine-classifier.tar.gz",
+  "archive_sha256": "b73b7fc9fe00b2e2d5d748d82558e07cd34a3775b558ab979ff73dd543b39826"
+}

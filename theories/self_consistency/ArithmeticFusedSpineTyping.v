@@ -2,7 +2,7 @@
     Replay the retained source derivation once with a flat environment; the
     larger observer only supplies operations, never a typing of the outputs. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup ArithmeticWorkerConstructionSyntax ArithmeticIdentityReplaceSetup ArithmeticIdentityReplaceSyntax
@@ -15,7 +15,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation range:=ArithmeticWorkerConstructionSyntax.range_bound.
 Local Abbreviation upI:=ArithmeticIdentityReplaceSetup.rename_parameters.
@@ -28,7 +28,6 @@ Local Abbreviation orig N op xs:=(ArithmeticCheckerFacts.fact (syntax_table N) (
 Local Abbreviation work N op xs:=(ArithmeticHereditaryFacts.fact (worker_table N) (Succ (worker_bound N)) op xs).
 Local Abbreviation raw_model N T:=(ArithmeticRawReplacementProgram.model (worker_bound N) (syntax_table N) (Succ (syntax_bound N)) T (Succ (worker_bound N))).
 Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Lemma cmp_ren P N g:rename_formula g (cmp P N)=cmp (upP g P) (rename_parameters g N).
 Proof. unfold cmp;cbn [rename_formula];rewrite ArithmeticWorkerConstructionSetup.conditions_rename,conditions_rename;reflexivity. Qed.
 Lemma ident_ren I N g:rename_formula g (ident I N)=ident (upI g I) (rename_parameters g N).

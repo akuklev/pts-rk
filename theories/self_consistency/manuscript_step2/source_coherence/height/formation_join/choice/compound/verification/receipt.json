@@ -1,0 +1,72 @@
+{
+  "library": "ManuscriptCompoundWeak",
+  "rocq": "9.2",
+  "ocaml": "4.14.2",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "direct": "One compiler job, direct compile and Print Assumptions",
+  "kernel_scope": "Shared candidate/pristine run pending",
+  "units": {
+    "Readback": {
+      "exit": 0,
+      "sha256": {
+        "Readback.v": "481911bf5c4885fd1bf4185bca4f7c13bf962911a7876d4a0dfc6d6517172425",
+        "Readback.log": "8612c3ebedbe2f80628ee00f504b10acf92c77f7c3ab44594b9f231a0a2c4b93",
+        "Readback.vo": "686a8a6ce0b78177e932ad3dc39d5693510fa48f8cde6451fa247299b6326561"
+      },
+      "closed": 3
+    },
+    "Actions": {
+      "exit": 0,
+      "sha256": {
+        "Actions.v": "1b0b6624a5b946320661bbfe88587daf021819ec916a191f1a2dfeca615c93ba",
+        "Actions.log": "123ab4d3436cd0b7863abcffa5c3ef3e946dbc3e6735563312965a4044b13f78",
+        "Actions.vo": "c84e20eef2a75b8445cc887eb26f404811b083e84669a6538323856bec1a635d"
+      },
+      "closed": 2
+    },
+    "Site": {
+      "exit": 0,
+      "sha256": {
+        "Site.v": "b8ad1f4a1c8d17353a8f71c61291e588e8b6f72a5336b96359409a83aa4c1547",
+        "Site.log": "d758d1e245d5fdfbaaa05c6469957aca96ec2b0b20828c0a988c8d2ff5b8a6ac",
+        "Site.vo": "d9e679b0dccaadcbe8ebbd7bf96bc28722be0c99b87b9ca933ac76dd90f9cabf"
+      },
+      "closed": 1
+    },
+    "Physical": {
+      "exit": 0,
+      "sha256": {
+        "Physical.v": "15defe80dd10feb983f81c3f8a7778e90306535b2189324405cf0ac8be88a84f",
+        "Physical.log": "b6bddeab67237c59996d906e0a72f3b482806c4c8dc29cde302ef29683aa626e",
+        "Physical.vo": "9e30d0360d042356ac90bdc59ae774b217a4297bc370cadea7e8a6517ee72b33"
+      },
+      "closed": 2
+    },
+    "Converted": {
+      "exit": 0,
+      "sha256": {
+        "Converted.v": "606579eb0879a2d33657915dc49b7e84dcc2e3317f4dc9e76cd208b838e9e8c9",
+        "Converted.log": "3b1514d7b7c643eca7461843b2f4af26400a3cb5cdf8cf0904d1901aca636f9f",
+        "Converted.vo": "cdb15a60d790c1477864970088cc3a790ad2ceb8b6ee3dd5b16ea631e0e3a8e9"
+      },
+      "closed": 2
+    },
+    "Example": {
+      "exit": 0,
+      "sha256": {
+        "Example.v": "1a7fd83ea8d0bb74e8b48be24f857c5840647970c5224f8ee01c85895022d88f",
+        "Example.log": "26c70c4ca214a86e24d2acc80fd9a961c9fce8383ce2a96fc4526ba3661feee5",
+        "Example.vo": "52abee746f7cba17add7872a635f9f1b9126560c214be6e97729e4ea941012ef"
+      },
+      "closed": 4
+    }
+  },
+  "targets": [
+    "Physical.vo",
+    "Site.vo",
+    "Example.vo"
+  ],
+  "closure_reports": 14,
+  "archive_sha256": "548f441bd5ba06ae6b151f14ab4a1d50e6c0d866d2efb8265fd04a9a9c969340",
+  "dune_sha256": "3797800c8e5342843c16dc6c16619ed0112475130631c0c03cc3c5a197d18c60"
+}

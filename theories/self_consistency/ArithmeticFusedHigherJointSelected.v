@@ -1,7 +1,7 @@
 (** When the source callee is the selected variable, keep the common
     physical cursor of the two child digits at the actual first firing. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticArgumentPruning ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticProjectedRawInput ArithmeticParallelPassObservation
  ArithmeticDomainSyntax ArithmeticSourceLocations ArithmeticProjectedSweepWindow ArithmeticProjectedNormalSweeps ArithmeticFusedZeroFrameProvider ArithmeticFusedZeroFrameWitnesses
  ArithmeticScopedApplicationCases ArithmeticNeutralApplicationResiduals ArithmeticApplicationResidualCases ArithmeticResidualTriple ArithmeticTypedSourceParallelContractum
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherJointSelected.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticParallelPassObservation.ArithmeticParallelPassObservation.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticParallelPassObservation.ArithmeticParallelPassObservation EAProofTactics.ProjectField EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation cap:=ArithmeticApplicationResidualCases.capture. Local Abbreviation cursor:=ArithmeticGuardedJointCursor.cursor. Local Abbreviation paid:=ArithmeticProjectedSweepWindow.paid.
 Local Abbreviation extra e mid r:=(Le (ArithmeticParallelRoundResources.last (ArithmeticTowerFixedIteration.advance 155 (ArithmeticProjectedSweepWindow.start_at mid))r)(e 3)).
@@ -19,8 +19,6 @@ Local Abbreviation seen:=ArithmeticSelectedSourceHistories.seen. Local Abbreviat
 Local Abbreviation app:=(binary TApp). Local Abbreviation var:=(unary TVar). Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda.
 Local Abbreviation triple:=ArithmeticResidualTriple.Input. Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next.
 Local Abbreviation slots:=ArithmeticFusedHigherSelectedSource.slots.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
-Local Ltac lift m h law:=let e:=fresh in pose proof (m _ h) as e;rewrite law in e;exact e.
 Local Ltac extra_up m h:=let ex:=fresh in pose proof (m _ h) as ex;unfold ArithmeticParallelRoundResources.last in ex;cbn [rename_formula rename_term] in ex;unfold ArithmeticProjectedSweepWindow.start_at in ex;rewrite !ArithmeticTowerFixedIteration.advance_rename in ex;exact ex.
 Definition hit G (e:nat->term)p q n r u F V U k X:=forall J g z f a,mv G J g->sc J (rn g n)f->sc J (rn g n)a->sc J (rn g n)z->
  derives J (Eq f(rn g U))->derives J (cap (ren g p)(ren g q)(ren g q)(rn g n)(rn g r)(rn g u)(rn g F)(rn g V)(rn g k)z f a)->

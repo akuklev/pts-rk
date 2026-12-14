@@ -1,0 +1,43 @@
+{
+  "closed": [
+    "ManuscriptAssignmentWeakening.Graft.measured",
+    "ManuscriptAssignmentWeakening.Constructor.typed",
+    "ManuscriptAssignmentWeakening.SelectedProduct.choose",
+    "ManuscriptChosenAssignments.Top.choose",
+    "ManuscriptChosenAssignments.Top.beta_tags",
+    "ManuscriptChosenAssignments.Thinning.choose",
+    "ManuscriptChosenAssignments.Thinning.compare",
+    "ManuscriptChosenAssignments.Quoted.measured_thinning",
+    "ManuscriptChosenAssignments.Quoted.chosen",
+    "ManuscriptChosenAssignments.Quoted.beta_rows"
+  ],
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "evidence_sha256": "94cde6646a074545f29e6f5044674c973a72aba6a321620bde41a8d71f7e5f93",
+  "inventory_sha256": "4e573de2eb9c208892de76dbeed6eff3f81f5398d2ca276247f169f5f97e7bff",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "project_modules": 2117,
+  "recursive": {
+    "candidate": 2318,
+    "pristine": 150
+  },
+  "registered_directory": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default",
+  "roots": [
+    "ManuscriptAssignmentWeakening.Graft",
+    "ManuscriptAssignmentWeakening.Constructor",
+    "ManuscriptAssignmentWeakening.SelectedProduct",
+    "ManuscriptChosenAssignments.Top",
+    "ManuscriptChosenAssignments.Thinning",
+    "ManuscriptChosenAssignments.Quoted"
+  ],
+  "sources_sha256": "2354e9f141efe1c6934351fe344b48834355a27496ac44ffce0c21a60cdb5331",
+  "verified_with_sha256": "a586455f4caa2a7b81461cd7b10b75b0456975426cc485dbabb61b98546feb2f",
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "root": "ManuscriptRetainedSelection.Endpoint.from_view",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "mode": "Sequential incremental compilation against registered dependencies and the independently checked sibling entry overlay. No shared Dune or recursive/pristine replay.",
+  "replay": "From the repository root, copy the archived driver to _build/dec1-retained-selection/check.py and run python3 _build/dec1-retained-selection/check.py Selection Reach Leaf Charges Endpoint with the same registered cache and retained entry objects.",
+  "registered_replay": "bash tools/check-rocq-dev.sh theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/selection/Endpoint.vo",
+  "key_bounds": {
+    "generic": "Q(score(d,h))",
+    "one_binder": "Q(score(score(Succ d,h),h))",
+    "one_binder_outputs": "Q(score(Succ d,h))"
+  },
+  "pinned_input_objects": {
+    "ManuscriptRetainedEntry.View": "947185b328de2edf343bf95ea0d25c4d156c1895eea22d40d5b9c06ce7e7b666",
+    "ManuscriptRetainedEntry.Parent": "2fa34a1ca861789c0202f5bbd47aa668e226fc458f3faa4e31383d5f921edbde",
+    "ManuscriptRetainedEntry.Carry": "98c3e16112f0cadfb132afaac7a60242afdc919f68ffe60190d5fd17ff3b7a39"
+  },
+  "units": {
+    "Selection": {
+      "source_sha256": "3e99c5ae103ddd9246a2a0b452db60c2d01fcf6f7b558124e9fa291072167236",
+      "object_sha256": "1fd2f57937a5dfba91ac5ef4d0b60eda034b7beb0faf99b849c9ee7b6bcecf84",
+      "assumptions_closed": [
+        "at_request",
+        "read"
+      ],
+      "stage": "stages/Selection-1796152077669169000.json",
+      "log": "stages/Selection-1796152077669169000.log",
+      "start": "2026-12-01T19:07:57.669216+00:00",
+      "end": "2026-12-01T19:08:02.106583+00:00",
+      "exit": 0
+    },
+    "Reach": {
+      "source_sha256": "fbeab5ceb3ced995f2615c5448457a4d00fdd2d8ebb7bfb6efb2415cf8b2f07e",
+      "object_sha256": "f75bebc0a98885357e3cd35845db5170a01a39f306e89f468c48a9d93d44b160",
+      "assumptions_closed": [
+        "guard_room",
+        "select"
+      ],
+      "stage": "stages/Reach-1796152261259900000.json",
+      "log": "stages/Reach-1796152261259900000.log",
+      "start": "2026-12-01T19:11:01.259962+00:00",
+      "end": "2026-12-01T19:11:05.684497+00:00",
+      "exit": 0
+    },
+    "Leaf": {
+      "source_sha256": "794d244cbcfde54bf742528def4344a9dc3303ff10aeb9e3d76f8f6ef079c086",
+      "object_sha256": "c0faed025fef1d343a7f80d6c7abd2cbae4c7d926d4494b7843a514728b862c7",
+      "assumptions_closed": [
+        "with_trace",
+        "at_reached"
+      ],
+      "stage": "stages/Leaf-1796152310875740000.json",
+      "log": "stages/Leaf-1796152310875740000.log",
+      "start": "2026-12-01T19:11:50.875776+00:00",
+      "end": "2026-12-01T19:11:56.074824+00:00",
+      "exit": 0
+    },
+    "Charges": {
+      "source_sha256": "cf9401b3ab0058cff7fb4e6581784c48b9883e9c6ace21e490c2c6fef85d3cbb",
+      "object_sha256": "19dfc8310b1af0b51db884ff818123f879ba883a69d9f032a813592878ca9e1f",
+      "assumptions_closed": [
+        "produce"
+      ],
+      "stage": "stages/Charges-1796152386450774000.json",
+      "log": "stages/Charges-1796152386450774000.log",
+      "start": "2026-12-01T19:13:06.450827+00:00",
+      "end": "2026-12-01T19:13:09.809731+00:00",
+      "exit": 0
+    },
+    "Endpoint": {
+      "source_sha256": "cc08c56bd5512b51bfc0ed08458c62d7b8b2e32ed43091671a902f48cf185417",
+      "object_sha256": "f2f0d883511cf67059805e51aaf68fbb1546a3d88e1e096ccc6869bee7b5a23a",
+      "assumptions_closed": [
+        "from_view"
+      ],
+      "stage": "stages/Endpoint-1796152443316141000.json",
+      "log": "stages/Endpoint-1796152443316141000.log",
+      "start": "2026-12-01T19:14:03.316195+00:00",
+      "end": "2026-12-01T19:14:12.890968+00:00",
+      "exit": 0
+    }
+  },
+  "development_failures": [
+    {
+      "unit": "Reach",
+      "stage": "Reach-1796152191157053000",
+      "exit": 1,
+      "diagnostic": "File \"./Reach.v\", line 55, characters 118-121:\nError: Tactic failure:  Cannot find witness.",
+      "log_sha256": "86ea525b144e4309eebd145f5db94670b39ccf86995e2942b20bb9ec910bfb13"
+    },
+    {
+      "unit": "Reach",
+      "stage": "Reach-1796152212199479000",
+      "exit": 1,
+      "diagnostic": "File \"./Reach.v\", line 68, characters 70-79:\nError: The variable fixed_ren was not found in the current environment.",
+      "log_sha256": "afec4df6f609d86cacb9752becdc50c41c4117b38ad8c527ad04bef07eb3b551"
+    },
+    {
+      "unit": "Reach",
+      "stage": "Reach-1796152239610472000",
+      "exit": 1,
+      "diagnostic": "File \"./Reach.v\", line 77, characters 1-68:\nError: No such goal.",
+      "log_sha256": "a427a0aab3cf2e7f29d434b58550d85894229257a906b104d79186289ecc8e72"
+    },
+    {
+      "unit": "Charges",
+      "stage": "Charges-1796152373126687000",
+      "exit": 1,
+      "diagnostic": "File \"./Charges.v\", line 34, characters 150-151:\nError:",
+      "log_sha256": "b31faea7abc8a32ae09eb5f424d0a5240088e01a91efa165a8c18c47a5163154"
+    }
+  ],
+  "closed_reports": 8,
+  "archive_sha256": "57a96d8d853508adc04bcefa2bd15ca6c2faa0f1aca46b3274cddcdb38ef5290"
+}

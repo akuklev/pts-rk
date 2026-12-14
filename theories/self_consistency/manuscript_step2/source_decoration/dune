@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptSourceDecoration)
+ (package pts-rk)
+ (theories Stdlib Equations PTSrk PTSrk.NormalizationComplexity PTSrk.SelfConsistency ManuscriptWeakHead))

@@ -1,0 +1,22 @@
+{
+  "source": "ArithmeticDevelopedRootPrice.v",
+  "source_sha256": "a372fc35aec50a1ea83b1bf350ac46bebc8ee39cf4e42acd04114bb63a8dbef0",
+  "command": [
+    "bash",
+    "_build/step2-remote/root-price-312w7v7o/check.sh",
+    "ArithmeticDevelopedRootPrice.v"
+  ],
+  "driver_sha256": "7a8ecf29bc9f91ff599c96252f0372c6ac484eefb515ee1c08eeb51654555a6e",
+  "toolchain": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "exit": 0,
+  "log": "root-price-darwin.log",
+  "log_sha256": "9e1e07ce2d4bb3579582e50fc06c80446a331e288326b89ec2e0fd78fed3a5ba",
+  "object_sha256": "a89ddb95448913e2654f2346445e2be10adf082a0723ae66b098408ef8223214",
+  "closed": 4,
+  "log_finished": "2026-11-29T01:44:39.187955+00:00",
+  "sources": "root-price-darwin.tar.gz",
+  "sources_sha256": "074d574e1bcfcf6646b817a9a87c943868c6d052bd2b2fac8690a858b65e6986"
+}

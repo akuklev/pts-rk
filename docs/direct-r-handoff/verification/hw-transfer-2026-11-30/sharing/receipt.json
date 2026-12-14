@@ -1,0 +1,54 @@
+{
+  "command": "bash docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/build.sh \"$PWD/_build/hw-nov30/sharing-receipt\"",
+  "exit": 0,
+  "opened_utc": "Mon Nov 30 04:15:19 UTC 2026",
+  "finished_utc": "Mon Nov 30 04:15:54 UTC 2026",
+  "plan_sha256": "82552f1e2d770493f6e0d12bb9410f3eb9f3f23d930ca94aa9ffbe7f4669aa50",
+  "bytes": 780598,
+  "rows": 32052,
+  "root": 32051,
+  "root_arity": 0,
+  "max_row_arity": 18,
+  "gzip_bytes": 200825,
+  "matcher": [
+    "capture_mutation=true matches=false checker_cpu_seconds=0.000",
+    "capture_mutation=false matches=true checker_cpu_seconds=8.039"
+  ],
+  "kernel_roots": [
+    "PTSPlan",
+    "ExtractInput"
+  ],
+  "checked_libraries": 290,
+  "kernel_log_sha256": "d05fe793edf6439e086ef2ec8d104652aa7a9342af2536ccc1ccde6d246e0ecf",
+  "same_footer_as_formula_audit_pristine": true,
+  "footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "closed_assumption_reports": 4,
+  "restored_sources": {
+    "rocq/ConsistencyTargetSharing.v": "f8957ffc7fdd2bd73b44cb765236310a1a96b87be9103c2d8005447e28baff1d",
+    "ocaml/consistency_target_sharing.ml": "f8fb71a5150d0f9de1378a6225b365d9e6360fcdaf96a8426d9656333a653d2d",
+    "ocaml/consistency_target_sharing.mli": "6d73a115918ca619cda523765ba5bee2c240e828ca6f153495d02bdc555de69b",
+    "ocaml/consistency_target_sharing_io.ml": "855be9d260d20b6cf906279866199858646de58724b783fefd972fcf47314622",
+    "ocaml/consistency_target_metrics.ml": "f41af09facbbd81450435a4c8b228355a97dcee43e68fb89bfa5cc0e9163d849"
+  },
+  "build_sources": {
+    "HwSharingCore.v": "04f1d74f7aa12e98670214e09e3bc5fc954635f4f1c905ce06c91cfcfda12409",
+    "PTSPlan.v": "0b969448f54a2e5e17283b89ae3553cd8c1702a47470cfb1b7fe0829c640f286",
+    "ExtractInput.v": "88e6b49c01c53402e0eb3d8c512a0911ada5edab29696e6c98203692f06337d1",
+    "input.ml": "f56b7582f4d66e349c2c9508c9bd324d6154034eecfea28a639fedf0735287cc",
+    "expected.ml": "15536c3993c9894bcf78596dff9fb98cd21dfc6a9a605cfbab5a0fae4a745c11",
+    "reference.ml": "1618acb63b756648e36a0f6c64d7ff5d77ffbc558028552fb00920547862677c",
+    "reader.ml": "60f7b55969d155c8794fd6dbaeac5707bddfb423853e3d36f746383b6304078a",
+    "alpha.ml": "16f7c77b53e7f4f316b966c8c07bc0444441a128216ef8e4888bf24006c929cb"
+  },
+  "native_executable_sha256": "441d2a4527d00a489622f9a04ecc124b351a04ae6e500c450660e9e7daa282f6",
+  "pts_sources": {
+    "ArithmeticCheckerArithmetization.v": "1d8c8853f1eea77748529c3ff989851a3f26185b5946fc385078a3f4609a8da8",
+    "ArithmeticCheckerRules.v": "86a5955cb9d1ff3a714b2f4a5d58cab9f7faf591c4850415610eb3b665f15af5",
+    "ArithmeticCheckerProgram.v": "8ff975d35b0b14cca3189b665bb8f255aefb9a5dd36a270d38df30ac42660c2a",
+    "ArithmeticTermGraphs.v": "6d36c797481a0aa958dfb3a5903a428f3275875694c7331d58880cbdfc8d4327",
+    "ArithmeticTraceSyntax.v": "4597bf3a25e3da8576f02ec5e1eb0579c580b60191cea4caf6513ba3a20fa580",
+    "ArithmeticProgramTrace.v": "5cbbb39fafe7d3273856104fb4c67b93f605ad5fa2c701544c957ec6d34df13c",
+    "hw_transfer/HWFormulaC.v": "16bf86aaff7c22537f01d68661e9c465b0021f7f03b32506cc0a41db9b8ae20b",
+    "hw_transfer/HWFormulaCodec.v": "682b2263f8aaa38932b9d86b390b66e2b659bf392da7546d1a408fbfe43a2975"
+  }
+}

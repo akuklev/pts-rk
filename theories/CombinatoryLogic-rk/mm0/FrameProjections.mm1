@@ -1,0 +1,18 @@
+import "upstream/peano.mm1";
+
+-- Give one private theorem name per field of a right-associated conjunction.
+-- Read the binders and fields from the frame definition, in declaration order.
+do (def (frame-projections frame names)
+  @ match (get-decl frame) @ ('def _ binders ('wff ()) _ () body)
+  (def source (cons frame (map hd binders)))
+  (def (emit name field proof)
+    (add-tac-thm! name binders () '(im ,source ,field) () (fn () proof)))
+  -- lift takes a proof from the current tail back to the whole frame.
+  @ letrec ([(walk fields names lift)
+    @ match (list fields names)
+    [(('an first rest) (name . more))
+      (emit name first (lift 'anl))
+      (walk rest more (fn (proof) (lift '(syl ,proof anr))))]
+    [(_ (name)) (emit name fields (lift 'id))]
+    [_ (error "expected one projection name per frame field")]])
+  (walk body names id));

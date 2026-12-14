@@ -1,0 +1,597 @@
+{
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "pristine_inventory_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "stages": {
+    "aligned-kernel": {
+      "exit": 0,
+      "command": "bash treecheck.sh kernel -silent Stdlib.Arith.PeanoNat Corelib.ssr.ssrunder -norec CutReplay.DepthFrame -norec CutReplay.AlignedRoot -norec CutReplay.AlignedBeta -norec CutReplay.AlignedConversion -norec CutReplay.OriginalBeta -norec CutReplay.OriginalConversion -norec CutReplay.FinalGate",
+      "start": "2026-11-29T07:17:23Z",
+      "end": "2026-11-29T07:17:51Z",
+      "log": "aligned-kernel.log",
+      "log_sha256": "1a7763b41997fb70a541609af2db7c80a30ecf596d6d7ec9e5330e7193f551ef"
+    },
+    "alignedbeta": {
+      "exit": 0,
+      "command": "bash check.sh AlignedBeta.v",
+      "start": "2026-11-29T07:16:28Z",
+      "end": "2026-11-29T07:16:54Z",
+      "log": "alignedbeta.log",
+      "log_sha256": "df1bbccbc8868a68014946f115981c03d9fcfa7b4f0372cfc51c0daf88ee1650"
+    },
+    "alignedconv": {
+      "exit": 0,
+      "command": "bash check.sh AlignedConversion.v",
+      "start": "2026-11-29T07:16:28Z",
+      "end": "2026-11-29T07:16:46Z",
+      "log": "alignedconv.log",
+      "log_sha256": "49d7b49cc1070d97a0c254ff54260f7ff82f15af283b98abbb3dac34b417075e"
+    },
+    "alignedroot": {
+      "exit": 0,
+      "command": "bash check.sh AlignedRoot.v",
+      "start": "2026-11-29T07:16:28Z",
+      "end": "2026-11-29T07:16:44Z",
+      "log": "alignedroot.log",
+      "log_sha256": "a8a6b509759b6ef24dec214d4f472cdb14b1dca8e631ea1010518df43ac386f0"
+    },
+    "captured-retained": {
+      "exit": 0,
+      "log": "captured-retained.log",
+      "log_sha256": "d1825494729fb0bcd5640c23ef251df17d91c3a96a95a2e8de0c1f547121c87e"
+    },
+    "context1": {
+      "exit": 1,
+      "command": "bash check.sh ContextFrame.v",
+      "start": "2026-11-29T07:06:37Z",
+      "end": "2026-11-29T07:06:43Z",
+      "log": "context1.log",
+      "log_sha256": "e43189864c2a6f354fecad2b40aabeb692f8305bea44c09c9541a95b28812ab5"
+    },
+    "context2": {
+      "exit": 0,
+      "command": "bash check.sh ContextFrame.v",
+      "start": "2026-11-29T07:06:53Z",
+      "end": "2026-11-29T07:07:06Z",
+      "log": "context2.log",
+      "log_sha256": "1297d35ff0ecd97894084107d51ce3d3e2f2f6a524c0af1bb0ea3b0aaac1b600"
+    },
+    "convchildren": {
+      "exit": 1,
+      "command": "bash check.sh ConvChildren135.v",
+      "start": "2026-11-29T07:05:20Z",
+      "end": "2026-11-29T07:09:04Z",
+      "log": "convchildren.log",
+      "log_sha256": "00b7f27cdb9882eecd5f9477168290facd5d56dd1b8e61e5e3db2e00d1a815f6"
+    },
+    "converted": {
+      "exit": 0,
+      "command": "bash treecheck.sh ConversionCode.v",
+      "start": "2026-11-29T07:12:24Z",
+      "end": "2026-11-29T07:12:33Z",
+      "log": "converted.log",
+      "log_sha256": "d5f67b02715e401c9125faa91e05f32cd13035e593ac53ec92b01378e547465e"
+    },
+    "depth1": {
+      "exit": 1,
+      "command": "bash check.sh DepthFrame.v",
+      "start": "2026-11-29T07:15:39Z",
+      "end": "2026-11-29T07:15:44Z",
+      "log": "depth1.log",
+      "log_sha256": "0a785aac21afdd58a1a574174e5b5f0f447d01c49fad54ded2d4c3b95974be88"
+    },
+    "depth2": {
+      "exit": 0,
+      "command": "bash check.sh DepthFrame.v",
+      "start": "2026-11-29T07:16:12Z",
+      "end": "2026-11-29T07:16:26Z",
+      "log": "depth2.log",
+      "log_sha256": "eed6d6f6d026034361eafa75375773704071bc5d22ef1951b07a979e3760ee96"
+    },
+    "envelope1": {
+      "exit": 1,
+      "command": "bash check.sh Envelope.v",
+      "start": "2026-11-29T06:57:25Z",
+      "end": "2026-11-29T06:58:06Z",
+      "log": "envelope1.log",
+      "log_sha256": "55c617ec0384611340ed211265994310529884497a53665392b9aec3efa005ed"
+    },
+    "envelope2": {
+      "exit": 1,
+      "command": "bash check.sh Envelope.v",
+      "start": "2026-11-29T06:58:20Z",
+      "end": "2026-11-29T06:58:22Z",
+      "log": "envelope2.log",
+      "log_sha256": "0b5126b845b9043c199cd20b9ebcf8a34d6fb8c89ddd39e728ec66643e9197c2"
+    },
+    "envelope3": {
+      "exit": 0,
+      "command": "bash check.sh Envelope.v",
+      "start": "2026-11-29T06:58:37Z",
+      "end": "2026-11-29T06:58:39Z",
+      "log": "envelope3.log",
+      "log_sha256": "4b50321c2e0671719a1b7facd9a002674741385eff033a12fba546bd5b559021"
+    },
+    "finalgate": {
+      "exit": 0,
+      "command": "bash treecheck.sh FinalGate.v",
+      "start": "2026-11-29T07:17:03Z",
+      "end": "2026-11-29T07:17:23Z",
+      "log": "finalgate.log",
+      "log_sha256": "4ad4a0dc56294f3908ea521522f2d96a7502c50e1001330d4a2851d17c76da16"
+    },
+    "focused": {
+      "exit": 0,
+      "command": "bash check.sh kernel -silent Stdlib.Arith.PeanoNat Corelib.ssr.ssrunder -norec CutReplay.ContextFrame -norec CutReplay.GuardedRoot -norec CutReplay.PriceValue -norec CutReplay.RuleReplay -norec CutReplay.Present -norec CutReplay.Tight -norec CutReplay.PaidReturning -norec CutReplay.PaidForest -norec CutReplay.PaidNode -norec CutReplay.PaidConvChildren -norec CutReplay.GuardedBeta -norec CutReplay.GuardedConversion",
+      "start": "2026-11-29T07:09:36Z",
+      "end": "2026-11-29T07:10:34Z",
+      "log": "focused.log",
+      "log_sha256": "2dad1fb0dac2db4dcbe03f1ef1ff12bda17948f99500f897c0e9cd7d4600e20c"
+    },
+    "funded1": {
+      "exit": 1,
+      "command": "bash check.sh FundedBeta.v",
+      "start": "2026-11-29T07:08:44Z",
+      "end": "2026-11-29T07:08:59Z",
+      "log": "funded1.log",
+      "log_sha256": "ff7fb4242a80d18aa96c3170bf6d71ef3b993af500bb2b481f1809c69179886e"
+    },
+    "funded2": {
+      "exit": 0,
+      "command": "bash check.sh FundedBeta.v",
+      "start": "2026-11-29T07:09:23Z",
+      "end": "2026-11-29T07:09:34Z",
+      "log": "funded2.log",
+      "log_sha256": "5f4c147bf978049baf00d83de0ccdf6aff2fe9c25c8b272e0842f52d1da5bb32"
+    },
+    "gate": {
+      "exit": 0,
+      "command": "bash treecheck.sh Gate.v",
+      "start": "2026-11-29T07:13:15Z",
+      "end": "2026-11-29T07:13:21Z",
+      "log": "gate.log",
+      "log_sha256": "6ddf4ecc76bc91c9efec042229aec950a4de261f8c756ca336879006e8f58553"
+    },
+    "guardedbeta": {
+      "exit": 0,
+      "command": "bash check.sh GuardedBeta.v",
+      "start": "2026-11-29T07:07:34Z",
+      "end": "2026-11-29T07:09:17Z",
+      "log": "guardedbeta.log",
+      "log_sha256": "703ad0ba08b0653072863393ca00d4763f617a2c8b471f29c43104c06cfd0d9d"
+    },
+    "guardedconv": {
+      "exit": 0,
+      "command": "bash check.sh GuardedConversion.v",
+      "start": "2026-11-29T07:07:34Z",
+      "end": "2026-11-29T07:08:36Z",
+      "log": "guardedconv.log",
+      "log_sha256": "fc62d4a383fae6840cf3844a9789e70d3269f62bdb47de6e6628df1d820db0cb"
+    },
+    "guardedroot": {
+      "exit": 0,
+      "command": "bash check.sh GuardedRoot.v",
+      "start": "2026-11-29T07:07:34Z",
+      "end": "2026-11-29T07:08:25Z",
+      "log": "guardedroot.log",
+      "log_sha256": "2167dd2e954079132590d8b98e6974d884190897b76103a5b9c04b46cafdfcd5"
+    },
+    "heads": {
+      "exit": 0,
+      "command": "bash check.sh HeadCosts.v",
+      "start": "2026-11-29T07:09:36Z",
+      "end": "2026-11-29T07:09:38Z",
+      "log": "heads.log",
+      "log_sha256": "d52f3091d1a0859f54565e6236fe6035ea94372b47cbc30aa4df81b5ee1aee0c"
+    },
+    "imports": {
+      "exit": 1,
+      "command": "bash check.sh ImportTest.v",
+      "start": "2026-11-29T06:57:42Z",
+      "end": "2026-11-29T06:57:43Z",
+      "log": "imports.log",
+      "log_sha256": "9e652e70b4427fcf77038b7852f0dbd9dac1f48e1bc38669d09249793b6d24e4"
+    },
+    "kernel-final": {
+      "exit": 0,
+      "command": "bash treecheck.sh kernel -silent Stdlib.Arith.PeanoNat Corelib.ssr.ssrunder -norec CutReplay.RuleReplay -norec CutReplay.Tight -norec CutReplay.Present -norec CutReplay.PriceValue -norec CutReplay.ContextFrame -norec CutReplay.GuardedRoot -norec CutReplay.PaidReturning -norec CutReplay.PaidForest -norec CutReplay.PaidNode -norec CutReplay.PaidConvChildren -norec CutReplay.SourceFunded -norec CutReplay.SourceConversion -norec TreePilot.Budget -norec TreePilot.Steps -norec TreePilot.Plateau -norec TreePilot.Assemble -norec TreePilot.Closure -norec TreePilot.Complete -norec TreePilot.Price -norec TreePilot.Storage -norec CutReplay.Regrowth -norec CutReplay.ReturnCode -norec CutReplay.ConvertedCode",
+      "start": "2026-11-29T07:13:13Z",
+      "end": "2026-11-29T07:13:50Z",
+      "log": "kernel-final.log",
+      "log_sha256": "1a7763b41997fb70a541609af2db7c80a30ecf596d6d7ec9e5330e7193f551ef"
+    },
+    "local1": {
+      "exit": 1,
+      "command": "bash check.sh LocalRules.v",
+      "start": "2026-11-29T07:03:14Z",
+      "end": "2026-11-29T07:04:29Z",
+      "log": "local1.log",
+      "log_sha256": "206df6269927f7fc7185f821f402056ce57c6b06f5205ec8d319e69671a26f8a"
+    },
+    "matrix-kernel": {
+      "exit": 0,
+      "command": "bash treecheck.sh kernel -silent Stdlib.Arith.PeanoNat Corelib.ssr.ssrunder -norec CutReplay.MatrixBeta -norec CutReplay.MatrixConversion -norec CutReplay.Gate",
+      "start": "2026-11-29T07:14:56Z",
+      "end": "2026-11-29T07:15:12Z",
+      "log": "matrix-kernel.log",
+      "log_sha256": "1a7763b41997fb70a541609af2db7c80a30ecf596d6d7ec9e5330e7193f551ef"
+    },
+    "matrix1": {
+      "exit": 0,
+      "command": "bash treecheck.sh MatrixBeta.v",
+      "start": "2026-11-29T07:14:21Z",
+      "end": "2026-11-29T07:14:31Z",
+      "log": "matrix1.log",
+      "log_sha256": "34d30228213980f86efbc4feb1ef02f3da1a244b14ea056fa63d32bc9178a4f3"
+    },
+    "matrixconv": {
+      "exit": 0,
+      "command": "bash treecheck.sh MatrixConversion.v",
+      "start": "2026-11-29T07:14:49Z",
+      "end": "2026-11-29T07:14:56Z",
+      "log": "matrixconv.log",
+      "log_sha256": "35a42356cb1d0b2109be1b323a771c55b3757c20b0690facd164880ecab86738"
+    },
+    "measure1": {
+      "exit": 1,
+      "command": "bash check.sh Measure.v",
+      "start": "2026-11-29T06:58:39Z",
+      "end": "2026-11-29T06:58:50Z",
+      "log": "measure1.log",
+      "log_sha256": "30898a3b8e0538ae55c4e3e295d8755bcc040103270215b298347c107e8897b0"
+    },
+    "originalbeta": {
+      "exit": 0,
+      "command": "bash treecheck.sh OriginalBeta.v",
+      "start": "2026-11-29T07:16:54Z",
+      "end": "2026-11-29T07:17:02Z",
+      "log": "originalbeta.log",
+      "log_sha256": "078a1e8f8924f4a22fdfb8a4f168de20e55c222d05cc540db41b399a12a7f238"
+    },
+    "originalconv": {
+      "exit": 0,
+      "command": "bash treecheck.sh OriginalConversion.v",
+      "start": "2026-11-29T07:16:46Z",
+      "end": "2026-11-29T07:16:59Z",
+      "log": "originalconv.log",
+      "log_sha256": "24a5b989272ddd77e9601dbdff94d839d16aa9ab581c4d8976af0f5d65a69fb6"
+    },
+    "paidbeta": {
+      "exit": 0,
+      "command": "bash check.sh PaidBeta.v",
+      "start": "2026-11-29T07:07:16Z",
+      "end": "2026-11-29T07:07:33Z",
+      "log": "paidbeta.log",
+      "log_sha256": "6c11347bf9cfbef32b12fc7864fd8671ced30fa18e8d92a4c1d8e3fbbea010f1"
+    },
+    "paidchildren": {
+      "exit": 0,
+      "command": "bash check.sh PaidConvChildren.v",
+      "start": "2026-11-29T07:06:48Z",
+      "end": "2026-11-29T07:06:55Z",
+      "log": "paidchildren.log",
+      "log_sha256": "5597fc6c1519c0c44e9a3a49d30a2194ffc9cd3d12cfd347c24d032ca25d732b"
+    },
+    "paidconv": {
+      "exit": 0,
+      "command": "bash check.sh PaidConversion.v",
+      "start": "2026-11-29T07:06:55Z",
+      "end": "2026-11-29T07:07:09Z",
+      "log": "paidconv.log",
+      "log_sha256": "9ca85e5cba22b2a3a353bd0b7ca71590527b72ebc43f9e2dc9b4d7b209d36dc2"
+    },
+    "paidforest": {
+      "exit": 0,
+      "command": "bash check.sh PaidForest.v",
+      "start": "2026-11-29T07:06:55Z",
+      "end": "2026-11-29T07:07:11Z",
+      "log": "paidforest.log",
+      "log_sha256": "eae9aa324f99ca545bfba5fdb97a308528479f342161ef848e5c348363bb9321"
+    },
+    "paidnode": {
+      "exit": 0,
+      "command": "bash check.sh PaidNode.v",
+      "start": "2026-11-29T07:07:11Z",
+      "end": "2026-11-29T07:07:16Z",
+      "log": "paidnode.log",
+      "log_sha256": "9c5b19cc121b3acf8906c580d18477020de42bf502524a49fe7cd860e4acf96c"
+    },
+    "paidreturning": {
+      "exit": 0,
+      "command": "bash check.sh PaidReturning.v",
+      "start": "2026-11-29T07:06:48Z",
+      "end": "2026-11-29T07:06:55Z",
+      "log": "paidreturning.log",
+      "log_sha256": "bca51dc826c653413e74764144888a225c52844721be1eb8cc536089152602f6"
+    },
+    "present1": {
+      "exit": 1,
+      "command": "bash check.sh Present.v",
+      "start": "2026-11-29T06:59:05Z",
+      "end": "2026-11-29T06:59:06Z",
+      "log": "present1.log",
+      "log_sha256": "698283e82af734416033524033a46941738f6974626ab3f9c475c4e648cb64f7"
+    },
+    "present2": {
+      "exit": 1,
+      "command": "bash check.sh Present.v",
+      "start": "2026-11-29T06:59:46Z",
+      "end": "2026-11-29T07:00:38Z",
+      "log": "present2.log",
+      "log_sha256": "bb927812ff7caca7e4f159662099d99a95631a8fa8251113b9c3c406e15970e0"
+    },
+    "present3": {
+      "exit": 1,
+      "command": "bash check.sh Present.v",
+      "start": "2026-11-29T07:00:50Z",
+      "end": "2026-11-29T07:02:27Z",
+      "log": "present3.log",
+      "log_sha256": "4d35d7027d54f2b2a5d64d5cb0088b16e37d3ac90c0a0e2bed426bf25cd65217"
+    },
+    "present4": {
+      "exit": 1,
+      "command": "bash check.sh Present.v",
+      "start": "2026-11-29T07:02:41Z",
+      "end": "2026-11-29T07:03:05Z",
+      "log": "present4.log",
+      "log_sha256": "4a021cbf4249f5a866660429f15497fb967cbd44cf63437002208a8d7ed098e6"
+    },
+    "present5": {
+      "exit": 0,
+      "command": "bash check.sh Present.v",
+      "start": "2026-11-29T07:03:34Z",
+      "end": "2026-11-29T07:04:16Z",
+      "log": "present5.log",
+      "log_sha256": "65b2955e3af9abb25154e91ebb98370ff75941fc4281467099ab11b579ed938f"
+    },
+    "pricevalue": {
+      "exit": 0,
+      "command": "bash check.sh PriceValue.v",
+      "start": "2026-11-29T07:06:07Z",
+      "end": "2026-11-29T07:06:08Z",
+      "log": "pricevalue.log",
+      "log_sha256": "888f7929a332d9a06c5f196c1d8b82dfa4985519e630ac1d48fbed88b4ae5ebf"
+    },
+    "regen-ArithmeticRelativeHornClosure": {
+      "exit": 0,
+      "command": "bash treecheck.sh tree/support/ArithmeticRelativeHornClosure.v",
+      "start": "2026-11-29T07:11:25Z",
+      "end": "2026-11-29T07:11:26Z",
+      "log": "regen-ArithmeticRelativeHornClosure.log",
+      "log_sha256": "b812ef1a6b18a45d875aef4df0c57060f249e04c2786b2798c318e83e80f2783"
+    },
+    "regen-Assemble": {
+      "exit": 0,
+      "command": "bash treecheck.sh tree/Assemble.v",
+      "start": "2026-11-29T07:11:31Z",
+      "end": "2026-11-29T07:11:34Z",
+      "log": "regen-Assemble.log",
+      "log_sha256": "ffd6c6c33450fa8bc92cb970c60aaf69a0360b1e39b3a7fce7573abd8aae0523"
+    },
+    "regen-Budget": {
+      "exit": 0,
+      "command": "bash treecheck.sh tree/Budget.v",
+      "start": "2026-11-29T07:11:26Z",
+      "end": "2026-11-29T07:11:28Z",
+      "log": "regen-Budget.log",
+      "log_sha256": "c213db695a76091aa650cb3babe90d2282b9898b612896c6bf1572514dc73290"
+    },
+    "regen-Closure": {
+      "exit": 0,
+      "command": "bash treecheck.sh tree/Closure.v",
+      "start": "2026-11-29T07:11:34Z",
+      "end": "2026-11-29T07:11:40Z",
+      "log": "regen-Closure.log",
+      "log_sha256": "0ec96ca56c761b01f96cb202f6dce15fa5efad944663ece666521dd3aed4637d"
+    },
+    "regen-Complete": {
+      "exit": 0,
+      "command": "bash treecheck.sh tree/Complete.v",
+      "start": "2026-11-29T07:11:40Z",
+      "end": "2026-11-29T07:11:42Z",
+      "log": "regen-Complete.log",
+      "log_sha256": "560629dad72ae19dc8d20b71cdc93ffa71379d217e37a02e0ba4629cd55c808f"
+    },
+    "regen-Plateau": {
+      "exit": 0,
+      "command": "bash treecheck.sh tree/Plateau.v",
+      "start": "2026-11-29T07:11:29Z",
+      "end": "2026-11-29T07:11:31Z",
+      "log": "regen-Plateau.log",
+      "log_sha256": "ce81c4d37ab1f4c032fc6f36699d3e8e271617479d004e01a5915409b233069b"
+    },
+    "regen-Price": {
+      "exit": 0,
+      "command": "bash treecheck.sh tree/Price.v",
+      "start": "2026-11-29T07:11:42Z",
+      "end": "2026-11-29T07:11:45Z",
+      "log": "regen-Price.log",
+      "log_sha256": "0373652f6964ee8443cbdc2df3b2a92c41e4a508c803ba6e6a2f0862d9efa1c8"
+    },
+    "regen-Steps": {
+      "exit": 0,
+      "command": "bash treecheck.sh tree/Steps.v",
+      "start": "2026-11-29T07:11:28Z",
+      "end": "2026-11-29T07:11:29Z",
+      "log": "regen-Steps.log",
+      "log_sha256": "e7548442bc566f8c19b15cd71e6df121da8860f71209c38637ce33443ef115a7"
+    },
+    "regen-Storage": {
+      "exit": 0,
+      "command": "bash treecheck.sh tree/Storage.v",
+      "start": "2026-11-29T07:11:45Z",
+      "end": "2026-11-29T07:11:47Z",
+      "log": "regen-Storage.log",
+      "log_sha256": "6eb486ae686a6a1bf13d13638af0307d4b05f3a5caaf4b7ac52f5e06d5c3d1e2"
+    },
+    "regrowth1": {
+      "exit": 0,
+      "command": "bash treecheck.sh Regrowth.v",
+      "start": "2026-11-29T07:12:02Z",
+      "end": "2026-11-29T07:12:06Z",
+      "log": "regrowth1.log",
+      "log_sha256": "a99b651ba5a425832971e06bef1e96e69e0ead63e3b28bdc4a60ad7ad21966ed"
+    },
+    "replay1": {
+      "exit": 0,
+      "command": "bash check.sh RuleReplay.v",
+      "start": "2026-11-29T06:57:53Z",
+      "end": "2026-11-29T06:58:04Z",
+      "log": "replay1.log",
+      "log_sha256": "920833d503c884f1ada42fa4f7d93d786ccb24b9243fa8204a97bb05f2bbe27f"
+    },
+    "returned": {
+      "exit": 0,
+      "command": "bash treecheck.sh ReturnCode.v",
+      "start": "2026-11-29T07:12:24Z",
+      "end": "2026-11-29T07:12:33Z",
+      "log": "returned.log",
+      "log_sha256": "7d815707b41902470c1cea981a459271b74acd5bbedc053e111be5bd396f449d"
+    },
+    "returning": {
+      "exit": 1,
+      "command": "bash check.sh Returning135.v",
+      "start": "2026-11-29T07:04:16Z",
+      "end": "2026-11-29T07:09:57Z",
+      "log": "returning.log",
+      "log_sha256": "0b54e15b29eea88ed4300f1979e6ead6eca6f8d26e6354e27eeeabe87402bd27"
+    },
+    "sourced1": {
+      "exit": 1,
+      "command": "bash check.sh SourceFunded.v",
+      "start": "2026-11-29T07:10:46Z",
+      "end": "2026-11-29T07:10:55Z",
+      "log": "sourced1.log",
+      "log_sha256": "e35ce6759de51a0bb2d8a77b10d54e57e3e3b872a525bdba9a4eb14c1469f8a1"
+    },
+    "sourced2": {
+      "exit": 1,
+      "command": "bash check.sh SourceFunded.v",
+      "start": "2026-11-29T07:11:04Z",
+      "end": "2026-11-29T07:11:11Z",
+      "log": "sourced2.log",
+      "log_sha256": "c9a0b280b3cec156bf0c7fea58df686067a81995ab66b04328a797e6ea8c49e8"
+    },
+    "sourced3": {
+      "exit": 0,
+      "command": "bash check.sh SourceFunded.v",
+      "start": "2026-11-29T07:11:25Z",
+      "end": "2026-11-29T07:11:41Z",
+      "log": "sourced3.log",
+      "log_sha256": "aae2cbfade5912c144289606335464a2c31a40c4e344d54eebe91176a2344dd0"
+    },
+    "strongerconv": {
+      "exit": 0,
+      "command": "bash check.sh SourceConversion.v",
+      "start": "2026-11-29T07:12:44Z",
+      "end": "2026-11-29T07:12:51Z",
+      "log": "strongerconv.log",
+      "log_sha256": "58cd228fede40671fac1c627f06d4225a7067597893c86b43e8200a980818cb5"
+    },
+    "strongerreturn": {
+      "exit": 0,
+      "command": "bash treecheck.sh ConvertedCode.v",
+      "start": "2026-11-29T07:13:05Z",
+      "end": "2026-11-29T07:13:13Z",
+      "log": "strongerreturn.log",
+      "log_sha256": "19d51d5bef171594529e00e8db71410d82ebbb91b5bd5960398cf904be69408a"
+    },
+    "tight1": {
+      "exit": 1,
+      "command": "bash check.sh Tight.v",
+      "start": "2026-11-29T07:00:27Z",
+      "end": "2026-11-29T07:01:51Z",
+      "log": "tight1.log",
+      "log_sha256": "fcc5ac076e570371055ddc6986db40a023c03c7fff7471fefe359f664cad5719"
+    },
+    "tight2": {
+      "exit": 1,
+      "command": "bash check.sh Tight.v",
+      "start": "2026-11-29T07:01:52Z",
+      "end": "2026-11-29T07:02:12Z",
+      "log": "tight2.log",
+      "log_sha256": "9a7e2e551109509ff7765f9f82b8251ea3bf7d61e5c2d132124952e3a17980c3"
+    },
+    "tight3": {
+      "exit": 0,
+      "command": "bash check.sh Tight.v",
+      "start": "2026-11-29T07:02:32Z",
+      "end": "2026-11-29T07:02:36Z",
+      "log": "tight3.log",
+      "log_sha256": "a6e05f854e7fc5bdb3dd4098dc3905121ca6d65e1fa95daac1660fdff83a0f48"
+    },
+    "verify": {
+      "exit": 0,
+      "command": "python3 verify.py",
+      "start": "2026-11-29T07:17:58Z",
+      "end": "2026-11-29T07:17:58Z",
+      "log": "verify.log",
+      "log_sha256": "94200a0435d028cef427fe4ea413fbae237acd8fd5211ee845bb89a5d4a1ece7"
+    }
+  },
+  "source_sha256": {
+    "AlignedBeta.v": "f6b13fa503bca3493f0f338e44118dd2e413f1424f945df16ef2343ae6d73152",
+    "AlignedConversion.v": "3f00ebb37989418affa86ff80edf8b513a7e1736f557d983771ec6ab5b53680c",
+    "AlignedRoot.v": "792f381b48c57a221af6b86943d97af40eb20360b6e3ba266cdfec44feb98a3a",
+    "Beta135.v": "98871d7da2521212dc8e720fa70a598233983282705eb03bcd0c6b191c21ed74",
+    "CHECKS.md": "e60dfe08b994a6f7e3fc0a9713970c8773f7f9bcc9dc84fc23e5eabe59b734e9",
+    "ContextFrame.v": "6d8b1ed52a1481aaa42d2f1a399e791af410a13a15b6f708ce00bfe34c2b6569",
+    "ConvChildren135.v": "a733a63c852e9d3ba5265e51268cceb4042bdef36654086ad93df64f9f6ee3eb",
+    "Conversion135.v": "d15e5829c51432b5b72325a5ed4fd4065e4540811a4fe5bea6c7d59416d70070",
+    "ConversionCode.v": "65a12eed42f9917c7415a14e8a74c6f3438f7838bba3c8caa64fd88fd8a01d00",
+    "ConvertedCode.v": "0b87392066ddf6b3f242761641b5d34edceb3a44b9ff568718fe2ae2de8deee3",
+    "DepthFrame.v": "a5d86cf9e684d7a26973ba94965eee169c35c15fb565f133a61b1c0b7f235a93",
+    "Envelope.v": "c442c0345e092e55ca5afde3b2cd3e320f7424643ef5c759bdcb69f8d090a03f",
+    "FinalGate.v": "78ba690686e7c3303c88a4c6304a03c313f2e9e97fc5606cfa07ef281dd00bb6",
+    "Forest135.v": "2d03a686d70a384e19eb4042ecf44e156e1b164bd54fde6cee9cb82d7c727593",
+    "FundedBeta.v": "cd14332e0d73437e3870635637af19a191d67fe295b1a92bba7c14d906cb39c1",
+    "Gate.v": "66d5c441667342384b973e8b4908b5b483a8d524fc60211e73f97b3466fe8d72",
+    "GuardedBeta.v": "af538a690e00f74f01908db7e067a4437bc9daebf71842ad273a134813ed8aee",
+    "GuardedConversion.v": "f5019e0ee89f0680fadc9bf9d2462aa14ac7b5655762815e5f0b7197f29c6eed",
+    "GuardedRoot.v": "78ff2280f05f5bb5ac6e0b93d113208e8b3edc981d96feff2b0c8b06ce227200",
+    "HeadCosts.v": "e386ea3c59fd1d9c4399c22224de4161387fe9d1c18f38e4d8910ca7a5a173bf",
+    "ImportTest.v": "2eade820f15b12809cbc35876bce3ff46e6163726950001ebe37165c71ddd6ae",
+    "LocalRules.v": "f56115f8fed5b6b67dee8898acaa36dc43fbf9a8b1cc93bc51acb0ce473a13af",
+    "MatrixBeta.v": "f65ac9d93e5bbd6b86ee689dd98d4f126754b28a4e9dcf831591ddabad3d08d5",
+    "MatrixConversion.v": "222410cb71e025ec14012349d16e97d734890d5264995c7aa7b7964c2ac3fd1b",
+    "Measure.v": "853b2f1a08d6127482241f7a5ca593d8fdb1d5173571d5ffb2103fa8d84b86a2",
+    "Node135.v": "0a7cbbe9b8f4400a12134e402e839eba293cfe5e23b91b7a21513270b6df49d2",
+    "OriginalBeta.v": "9854aa1758c1e057e266e0dea93aa2d347da616aa4a3254aad3b6706058904b3",
+    "OriginalConversion.v": "4ed303cebc4edc38eed12bee73a52ecee357ef3fbe8d685b07e10cef4b82767e",
+    "PaidBeta.v": "2c87ac60b61e67b11412ad8efee284cc76d5de21d6e6e772c44229b958b297c7",
+    "PaidConvChildren.v": "84623c767d380bdbd305f2bbac700f93ab9b4ed5df3dabe0cdf329ef0dd995d6",
+    "PaidConversion.v": "dff8409d02435e448382e7db6aa6769378ea6bf804f8253f66766d1a5e25d13e",
+    "PaidForest.v": "64566ef9764b072de44231b12cf81b59c74c1974f04f4e7e0e815ee4dc83222f",
+    "PaidNode.v": "3b2424197687f2f85c5b0a7716de378e1f27d184dfa39bd9ab273c44dbae282d",
+    "PaidReturning.v": "f8bbcb63d984e3e5e77bf0644d90666a7f4d50d97e6fb5c84151dcd5ff0e2222",
+    "Present.v": "cae132adda1bed3949d6ffca36da3ab47be28eb04ddb0b6183e5c9b922051186",
+    "PriceValue.v": "3223f36be692bb8c33b85264ff85c7476d2672a61532e8d1f50e6f0ec8ec9907",
+    "Regrowth.v": "4554f01d1ffe3c9543d0d531293801c424d9794b3587bd69828826395fa6f110",
+    "ReturnCode.v": "f60bb073de16a7b77be923017418e16b4e7db8fd9edc8b0f6d687360198e106c",
+    "Returning135.v": "a318aca590387b8aa29b4df1966986b3ef866438c94cabd45c86f2daae23264d",
+    "RuleReplay.v": "5e719bfe6c023fdaf54915585d1a472294d07d28b04c9b7fb1436bc4f316bdc6",
+    "SourceConversion.v": "39520af608611bb6ab0d6a6cf9ad1951fd8c1c2a14e602de45bb6446af2b87b9",
+    "SourceFunded.v": "d4657d1094a386574e5779b4f560e9d01ceec269177f90c6174555fb204242a3",
+    "Tight.v": "66f2884cafc021d70db4e9fd8a2af921c3abe9a6c5c388b42235df1a0c39f85c",
+    "TimedTight.v": "bf7a7faaa4a1537933fffb902e058963b902b006f44faf25ef3f0efa1e24349d",
+    "check.sh": "a4f921c6bd3acdbc725319d85ca3768b29af518a8136a12cc6b5f261385fe596",
+    "run.sh": "b94eccf82d2cc9a47d40294d15bc0b8bc508d49b604c089955ff68e60fa9cf3e",
+    "timed.sh": "a4f921c6bd3acdbc725319d85ca3768b29af518a8136a12cc6b5f261385fe596",
+    "tree/Assemble.v": "a94a51f1798649aee6422c1bf044e7ab77fe74c66d169b489cab58f627bdb736",
+    "tree/Budget.v": "4c67240325d5eae987c4bd1b02ada3a4fa3e1255a8b97213aedc6b26547532e8",
+    "tree/Closure.v": "d987c06ea6e56d1151b0011752e3c380e5751e6c545dbdceb08d15abc9db21a9",
+    "tree/Complete.v": "da88325d4e69c651ed0188a54be15a584eeb8ccfc1545e9ab49f8c5743c9d328",
+    "tree/Plateau.v": "dc1a6e91271ad84bd76afed0d850e830cb83ca27d5bd73a9b668a4f9237754b1",
+    "tree/Price.v": "9da45151b069f80d9889f70a5d7391e1832a4ce3fd72a56a441a8979815e6654",
+    "tree/Steps.v": "b100ea1eaee757b974876aa1ff12d18c487b3e7359969362d8e12df70d39765c",
+    "tree/Storage.v": "a83196d3e174becc24becdddbee7809404f516ba0c0baf0bd3b0da39f4ec082a",
+    "tree/support/ArithmeticRelativeHornClosure.v": "1931f455dffb9fe4850b370b29a16d8c458e389f8c9011c738b616a5b137dc9c",
+    "treecheck.sh": "b4730a20b630577c7143b71fa789f21cfac270b8efdd09ae7c0d813f96a33b3e",
+    "treerun.sh": "41a04d0081e425531cedcd6eb14f26d37ca816a5953e28e15c11e8ce7f61c7c5",
+    "verify.py": "3f24a17f3ec426034894161c1955b2228f033e93cf5118c5e633d1cb819367f8"
+  },
+  "base": "2990dd55",
+  "scope": "Actual returning beta and conversion carry original trees through a shared 135-level replay and interchange allowance once the source observations and fixed models are supplied. Expansion to the original proof and checker bits costs a further 48 and 53. Both standard captured and retained controls accept. The complete EA source induction and funding from the endpoint remain open.",
+  "scratch": "_build/cut-replay-135.Wam3O9Q1",
+  "archive": "original-substitution-beta-price.tar.gz",
+  "archive_sha256": "54c3b7dd0065afc4fe8766eaba7fe598ad74dadc7137f1eca39742c151ad0680"
+}

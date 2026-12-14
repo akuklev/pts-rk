@@ -1,0 +1,8 @@
+{
+  "finite_manifest_sha256": "eb381fd288a5c629493924ca66e1b67e2b8b870e7ff68c3f90831ff90a720da7",
+  "kernel_libraries": 623,
+  "native_manifest_sha256": "d139116c66e7fab4a4a516b7cde0de5882ebfc7c16be051f933b6f2fde0029b2",
+  "object_sha256": "a01e033cedb41518f4ef72afbd9b89859e28208ca68edc4553922ee550e6af1e",
+  "pristine_context_matches": true,
+  "source_sha256": "829bf177883bb8463dd7c35982c6e6b5aa90294d0bd0b16ad171769d13ff6f12"
+}

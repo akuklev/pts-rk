@@ -1,7 +1,7 @@
 (** Recover the physical typing and every ordinary future prefix of the
     actual compact outputs by observing their residual validity. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticBinderPrefixes ArithmeticCheckerProgram
  ArithmeticModelCarrier ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticHereditaryNormal ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax ArithmeticTypedDestinationCarriers
@@ -16,12 +16,11 @@ Module ArithmeticFusedOuterNeutralJoint.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation rr J v t u:=(replaced J (Succ Zero) (depth v) (env v) t u).
 Local Abbreviation obs s v seed g u V:=(ArithmeticFusedResidualObservation.validity
  (ArithmeticFusedFutureGuardedFrame.worlds s v) seed g (ArithmeticFusedGradedResult.root (local s v) u V)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Section Frame.
 Context (G:list formula) (s:setup) (v:frame) (w z:term) (ready:ArithmeticFusedFutureFamilyContext.ready G s v w z).
 Let st:=ArithmeticFusedFutureFamilyContext.facts ready ArithmeticFusedFutureFamilyContext.Started.

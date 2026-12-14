@@ -1,6 +1,6 @@
 (** Assemble the five original source observations and their computed classifier. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticEquality ArithmeticDiscreteOrder ArithmeticAdditionCancellation ArithmeticClauseFormula ArithmeticFormulaActions ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticSubstitutionModelRecovery
  ArithmeticHeadPathProgram ArithmeticStandardProgram ArithmeticStandardOffsetSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedIndexedApplicationAssembly.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation vv f v:=(fun k=>rn f (v k)).
 Local Abbreviation pi:=(binary TPi). Local Abbreviation app:=(binary TApp). Local Abbreviation sort:=(unary TSort). Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation ren:=ArithmeticFusedFutureGuardedWorld.ren. Local Abbreviation core:=ArithmeticFusedFutureGuardedWorld.core.
@@ -25,7 +25,6 @@ Local Abbreviation ns:=ArithmeticFusedIndexedProductStart.node_size. Local Abbre
 Local Abbreviation fixed:=ArithmeticFusedIndexedApplicationInputs.fixed. Local Abbreviation children:=ArithmeticFusedIndexedApplicationInputs.children.
 Local Abbreviation result:=ArithmeticFusedIndexedApplicationInputs.result. Local Abbreviation models:=ArithmeticFusedIndexedApplicationModels.models.
 Local Abbreviation costs:=ArithmeticFusedIndexedApplicationModels.costs. Local Abbreviation state:=ArithmeticFusedIndexedApplicationSquare.state.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
 Definition witness P (v:nat->term) nt st X D Z j:=let q:=core P in
  let joint:=ArithmeticFusedIndexedProductAssembly.support P (v 0) (v 2) (v 3) (v 4) (v 5) (v 8) (v 9) (v 11) (v 13)
  (ns q (v 0)) nt (ss q (v 0)) st in

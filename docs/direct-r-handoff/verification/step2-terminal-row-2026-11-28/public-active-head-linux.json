@@ -1,0 +1,114 @@
+{
+  "archive": "public-active-head-linux.tar.gz",
+  "archive_sha256": "8b490a1d708d0f1974192820237a2fc79ed7d56a58df00875419b2e39bc2425d",
+  "baseline_evidence_sha256": "c8c67f5f52092c3c3d5f5b95cbe61b3be0f6651b6902969bef4d14caaef16985",
+  "baseline_identical": 3255,
+  "baseline_kernel_manifest_sha256": "001ea66a5e1c7f0f0167549597c1250b8788411453841eca6f5073b56caf381f",
+  "baseline_receipt_sha256": "fcc837b2d1f87659f92433645743bf0cc0a0f601404acdee662f0e764e32ae16",
+  "build_seconds": 26.973,
+  "checked": 90,
+  "closed": 10,
+  "contents_manifest_sha256": "8d89c91fcc7276e11113c8c1734ff6b6ab62b2399117797415f5f00eb40eb5b9",
+  "development_attempts": 18,
+  "development_failures": 11,
+  "direct_imports": 71549,
+  "kernel_manifest_sha256": "3941a43397aa4fb354981f83475dd54f418f217ee4e3e8ca65176ee50884f458",
+  "kernel_seconds": 13.545,
+  "loaded": 3260,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "reports": [
+    "PassStamp.Labels.selected",
+    "PassStamp.Labels.lambda",
+    "PassStamp.RawOrigin.left_child",
+    "PassStamp.RawOrigin.head",
+    "PassStamp.RawOrigin.application_source",
+    "PassStamp.RawOrigin.operator",
+    "PassStamp.AtHead.at_copy",
+    "PassStamp.Live.read_head",
+    "PassStamp.PublicHead.beta",
+    "PassStamp.PublicHead.application"
+  ],
+  "retained_native_directory": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/head/accepted",
+  "roots": {
+    "PassStamp.AtHead": {
+      "object_sha256": "c3061c6db413549233c22ff1c06c79e3a640ab6110bd999dd99341687f2fa6e8",
+      "reports": [
+        "at_copy"
+      ],
+      "seconds": 4.009,
+      "source_sha256": "f96daa2944901837dfb70b86f8c25196a6350e90185844d907da8e4bbd41d96e"
+    },
+    "PassStamp.Labels": {
+      "object_sha256": "4cbca9e54355ba14f1e7119e0e3be2b97edc26d08b766b41cf16c9d20b75b6bc",
+      "reports": [
+        "selected",
+        "lambda"
+      ],
+      "seconds": 4.37,
+      "source_sha256": "ed2106d32451976bd9990ee1f3e54f8f30de2d2732d50d4e452bdeca1473899b"
+    },
+    "PassStamp.Live": {
+      "object_sha256": "3896a38d999b3e0362fc2d350acbe4edaca4ff740dd0dfd1bc2bab261ac87864",
+      "reports": [
+        "read_head"
+      ],
+      "seconds": 4.144,
+      "source_sha256": "17d30f2e1625524e6108c59eec29fa82d9cfffb38d5b12ef19e088ff98a99c5d"
+    },
+    "PassStamp.PublicHead": {
+      "object_sha256": "e75aae8e19b983db130f2ba62c08829e1dc7fe3068f80a546210e6652793eb87",
+      "reports": [
+        "beta",
+        "application"
+      ],
+      "seconds": 9.506,
+      "source_sha256": "bd6580b707498421143425f0d74e54d2120ea557f989b7d4ea6c0df115f4289a"
+    },
+    "PassStamp.RawOrigin": {
+      "object_sha256": "6879aa2aa68df1095f8b8a59e6b3096cb5d8def5026c731d05025c3a56c922d7",
+      "reports": [
+        "left_child",
+        "head",
+        "application_source",
+        "operator"
+      ],
+      "seconds": 4.94,
+      "source_sha256": "d4e8bd670be0d08f19e033e54e921fd1e9a4ed12e7aed4d2b5f1ca07dd4e251f"
+    }
+  },
+  "source_manifest_sha256": "d138ed1c84d6af157753d3704a682ca062990137997b94ba7bf546430a675ccf",
+  "sources_archive": "public-active-head-linux-sources.tar.gz",
+  "sources_archive_sha256": "b25b74e80205893288fa33de9092affb271410c560e032b48c7fe440a72630c6",
+  "stamp_kernel_sha256": "bd7ae715d9306766aee1f27e5aef894a87d858ae2f192c87c67e6acefed24089",
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "uncovered": 0
+}

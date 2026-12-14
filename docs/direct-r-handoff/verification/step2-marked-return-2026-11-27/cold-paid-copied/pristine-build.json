@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "dune",
+    "build",
+    "--root",
+    "/Users/akuklev/air/pts-rk/_build/step2-paid-copied-return-cold/pristine-sources",
+    "--build-dir",
+    "/Users/akuklev/air/pts-rk/_build/step2-paid-copied-return-cold/pristine-build",
+    "--cache=disabled",
+    "--display=short",
+    "--no-buffer",
+    "-j",
+    "4",
+    "theories/Ranks.vo"
+  ],
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-paid-copied-return-cold/pristine-sources",
+  "end": "2026-11-27T01:29:40.472307+00:00",
+  "exit": 0,
+  "log_sha256": "ec20d0a89a9d9f5b914e9ab4205d3a562eb174af223c721c81c56393cd053b46",
+  "seconds": 3.3280809999996563,
+  "start": "2026-11-27T01:29:37.144241+00:00"
+}

@@ -1,17 +1,16 @@
 (** Even an empty residual history agrees with a ranked substitution when
     its actual terminal digit is normal. No positivity premise is needed. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticFactTransport
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticFactTransport
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticFusedHigherNormalRaw ArithmeticGuardedRankTwoSweep
  ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax ArithmeticLambdaWorkerProfile ArithmeticNormalHistorySyntax ArithmeticNormalHistoryTraversal
  ArithmeticFusedZeroFrameWitnesses ArithmeticFusedHigherObserved.
 Module ArithmeticFusedHigherCompletedHistory.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation one:=(Succ Zero). Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation work N r n U t v:=(ArithmeticHereditaryFacts.fact (worker_table N)(Succ (worker_bound N)) ArithmeticHereditaryProgram.SubstituteForm [r;Zero;n;t;U;v]).
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame. Local Abbreviation sub:=ArithmeticParallelPassViewSyntax.contracted. Local Abbreviation hist:=ArithmeticLambdaWorkerProfile.prefix.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition empty G M Q n x z k (pos:derives G (Eq k Zero))(row:derives G (hist M Q n x z k)):derives G (Eq x z).
 Proof.
  eapply ex_elim;[exact row|]. match goal with |-derives (?F::?ctx) _=>pose (r:=and_right _ _ _ (here ctx F)) end.

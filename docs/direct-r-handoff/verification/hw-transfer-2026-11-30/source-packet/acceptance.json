@@ -1,0 +1,65 @@
+{
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "base_receipt": "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/step2-terminal-row-2026-11-28/certified-public-root.json",
+  "base_receipt_sha256": "a480fd312f2e935337052fc165825af19316b5c27fa1958b979ae24818ea26b5",
+  "base_archive_sha256": "5b9a722bf3a084441e1b4e168bfa022534de694e231b401b058280efc0708ca9",
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "scratch": "/Users/akuklev/air/pts-rk/_build/source-packet-conversion.esfkcHSo/accept-as5retge",
+  "source_sha256": {
+    "Graft": "9101e8ca57ea40bb7aa56eff3a1267f225fd680f50987be958533a6ce386a231",
+    "Packet": "ef2b04b0eb39d389ad71758a7cdf7e3d8990b0cad592fa7e688f6f4d920d8e38",
+    "Conversion": "6dcdf3d8d5019c6c4a3be399caee7ebebb1f76346ac062a414194e2cd4517370",
+    "SourceRule": "7fdfe89a364b8a6bf8df09ef1d2687ab24d036bd48602aa0d1d714737e8130e1",
+    "Receipt": "ec232c0701c3e712b0414204142d348f567aa9ddfd4506a7d78bd90451898758"
+  },
+  "new_objects_sha256": {
+    "Graft": "275846dd55d6b1349bd6ee725aa9c7536f1c9fc012bbb28ef75698583553fba2",
+    "Packet": "cb3df51f649564242d1e47be9c3a7ddda9937b3ea4f8838b8dfc381b92f18ea5",
+    "Conversion": "be2299bad862f68e14a7f5e3c73f6f2675b31f7f8790646d1630e9b80e1825ad",
+    "SourceRule": "117b9f828989336c4c6048d962d1b7a163b38d4fdf4b96107c68ca3616609258",
+    "Receipt": "cfa18889c5b4d407b7056bf7ecb42ffad9ef20465ac8acdfa5022f1076834c2d"
+  },
+  "closed_reports": {
+    "Graft": 2,
+    "Packet": 3,
+    "Conversion": 1,
+    "SourceRule": 6,
+    "Receipt": 2
+  },
+  "loaded_objects": 3192,
+  "inputs_sha256": "951bfe476cbb61029e9aeee9e0d2c2be64e9fd8c434ade768a6b183baa3ede26",
+  "new_kernel_roots": [
+    "SignedPacket.Graft",
+    "SignedPacket.Packet",
+    "SignedPacket.Conversion",
+    "SignedPacket.SourceRule",
+    "SignedPacket.Receipt",
+    "SourcePackets.SourceTree"
+  ],
+  "supplemental_checked": [
+    "LocalLookup.BinderOrigin",
+    "LocalLookup.LeanReturn",
+    "LocalLookup.LogWidth",
+    "LocalLookup.ProjectedPair",
+    "LocalLookup.PublicWidth",
+    "LocalLookup.ReplayWidth",
+    "LocalLookup.RuleWidth",
+    "LocalLookup.StoredRows",
+    "RetainedCut.Cut",
+    "RetainedCut.Seed",
+    "ReturnedFormation.Formed",
+    "ReturnedFormation.Window",
+    "SelectedOriginal.OriginalRow"
+  ],
+  "other_objects_matching_prior_kernel_receipt": 3173,
+  "uncovered": 0,
+  "acceptance_exit": 0,
+  "retrieved_success_observed_by": "2026-11-30T03:57:34.390523+00:00",
+  "driver_sha256": {
+    "audit.py": "547338b932167c87be31fa80feda82947b6d5c55a6986b398968981ab8c55a6b",
+    "loadpath.json": "92346bc6f561086058e1fb312341518af3ab5b3c0ad709d3ba0412c48766f155"
+  },
+  "archive_sha256": "b0fa968fcf660f81a17d8dc38216469eed73373b7caa41261d271974ef847245",
+  "starting_receipt_sha256": "8770bedc3d720b194a5a3e8657e9b7af5c62213973a9b60e2da8ae7932e8d887"
+}

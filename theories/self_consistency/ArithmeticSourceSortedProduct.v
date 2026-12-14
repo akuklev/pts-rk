@@ -2,7 +2,7 @@
     actual projected histories and the domain and codomain sorts. The
     recursive child judgments are required in one initialized offset frame. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax
  ArithmeticProjectedSortedHeads ArithmeticSourceBinderOffsets ArithmeticProjectedBinderBudget ArithmeticProjectedBinderOffsets ArithmeticProjectedBinderWeakening
  ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticSelectedCodomainLeaves ArithmeticTypingOffsetParameters ArithmeticSourceApplicationObservations ArithmeticSourceApplicationSelection ArithmeticTypedSourceApplicationCases ArithmeticSourceLocations
@@ -15,7 +15,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax
- ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ren:=ArithmeticTypingOffsetParameters.rename_parameters.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
@@ -38,7 +38,6 @@ Local Abbreviation comp:=ArithmeticTypedSourceProductTyping.components.
 Local Abbreviation obs:=ArithmeticSourceApplicationObservations.observations.
 Local Abbreviation room:=ArithmeticProjectedBinderBudget.depth.
 Local Opaque iterate ArithmeticParallelPassBounds.raw.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac fields:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition leaves F n D a b l r:=And (typed (dst F) n D l (srt a)) (typed (dst F)(Succ n)(exd D l) r (srt b)).
 Definition children:=forall G b e mid stop r d h C p w s mode v q j k u z F A B ca av cb bv q0 y da db l rr0 lh rh,

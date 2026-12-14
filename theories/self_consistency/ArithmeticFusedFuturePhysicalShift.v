@@ -2,7 +2,7 @@
     shifted environment returned by a binder. A source judgment for the
     proper body supplies well-formedness of its extended source context. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax ArithmeticWorkerConstructionSetup ArithmeticOffsetEnvironmentSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup
  ArithmeticTypingOffsetCarrier ArithmeticTypingOffsetInsertion ArithmeticNormalizedProgram ArithmeticTypingContext ArithmeticSupportedLiftInstances ArithmeticSupportedEnvironmentSyntax ArithmeticSupportedLiftResult ArithmeticLiftedEnvironmentSyntax
  ArithmeticJointWorkerData ArithmeticJointFrameSyntax ArithmeticFusedZeroSelection ArithmeticFusedFutureLiftedBudget ArithmeticFusedFutureLiftedReplay ArithmeticFusedFutureCompactChoice ArithmeticFusedFutureFrameEntries ArithmeticFusedFuturePhysicalChild ArithmeticFusedFutureBinderChoice ArithmeticFusedFutureBinderReturn ArithmeticHereditaryProgram ArithmeticTypedDestinationCarriers ArithmeticJointWorkerHelpers.
@@ -18,7 +18,7 @@ Module D:=ArithmeticJointWorkerData.ArithmeticJointWorkerData.
 Local Abbreviation one:=(Succ Zero).
 Local Abbreviation ext x a:=(binary GExtend x a).
 Local Abbreviation wf N c k x:=(fact N (Succ c) (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.Wf) [k;x]).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Module L:=ArithmeticFusedFutureLiftedReplay.ArithmeticFusedFutureLiftedReplay.
 Module T:=ArithmeticFusedFutureBinderReturn.ArithmeticFusedFutureBinderReturn.
 Import Z.

@@ -1,0 +1,53 @@
+{
+  "archive_sha256": "ab0e551669c8e70eb45a5f3406b1dcfb0f506a5c65ad504662e98522cdebfe6e",
+  "closed": [
+    "Walk.run",
+    "Endpoint.priced_lookup",
+    "Endpoint.from_lookup"
+  ],
+  "registered_build": {
+    "build_log_sha256": "9d337ae3d92bf3fa392ebce1f6854be7bb5be40040968aae89de1e69f49e0753",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/lookup/Endpoint.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/common/Orientation.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/common/Finish.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/deletion/Endpoint.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/families/Transport.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/price/TraceAllowance.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/generation/Report.vo",
+    "exit": 0,
+    "log": "_build/rocq-dev-logs/run.WM679g"
+  },
+  "source_directory": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/lookup",
+  "stage": "Isolated incremental Rocq compile",
+  "toolchain": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  },
+  "units": {
+    "Endpoint": {
+      "closed_reports": 2,
+      "last": "Endpoint-3.json",
+      "object_sha256": "f6729c0824dee0e64070f1531bed78c66dee6a218fb99630acf5a01af63e32e5",
+      "registered_object_sha256": "42d067236ef75dd07780bb26458b10f4e6bf1f0b74b3af7740f3dce7f33ff09b",
+      "source_sha256": "f2775749082e2a426fdc7427bc9557eeeccea087fb1d4068202e2cd2b7106524"
+    },
+    "Nodes": {
+      "closed_reports": 0,
+      "last": "Nodes-1.json",
+      "object_sha256": "a9b6f14103256c6aed0fa953175fd15f04f0b4bfeb4152159b99d3a389c72b43",
+      "registered_object_sha256": "ec76fa864730ba32872d0607bae2b4ae44c7650872869db8a1d15d84ecf14dce",
+      "source_sha256": "0f1814e918d5f4ee5e41089cc4099f431156ea869ccd8d8b354825b2ceaebc84"
+    },
+    "State": {
+      "closed_reports": 0,
+      "last": "State-6.json",
+      "object_sha256": "e51dc69bd191548eb9e272e14cc236999ada0ae4cc406c74a32ab77317131cd7",
+      "registered_object_sha256": "68c264a8d5f7f651d988461e2aa9172884f422e3817c1d0bf725eaa8b89f19f4",
+      "source_sha256": "3e73faf15e486c1b6bde58500d64d4582a2f350005380a77038c57ddff76e4d4"
+    },
+    "Walk": {
+      "closed_reports": 1,
+      "last": "Walk-2.json",
+      "object_sha256": "c4d033cfb846e72aa77712b16fc5b4ed8508ca96dff80b2dbfc88aabe737f7ea",
+      "registered_object_sha256": "ad4d27eae259244d2a5f18ef0abc8b98bbb799a110222b584a068e44aa51593a",
+      "source_sha256": "f4c661850bc92bdacc0d3e32e29f780970bcc0091b7f92b6cd7387d93953f1b7"
+    }
+  }
+}

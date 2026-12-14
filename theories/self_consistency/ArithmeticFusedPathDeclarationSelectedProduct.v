@@ -2,7 +2,7 @@
     product classifier of the replacement. No application at the
     cutoff is required. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets ArithmeticTypedSourceTransfer
  ArithmeticRankedLookupInterfaces ArithmeticSourceModelWitnesses ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticModelCarrier ArithmeticFactTransport
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetOperations ArithmeticTypingOffsetOrigin ArithmeticFixedOriginInterpretation ArithmeticTypedOffsetPrefix ArithmeticSelectedDeclarationTransport
@@ -24,7 +24,7 @@ Local Abbreviation seed:=ArithmeticFixedOriginInterpretation.seed. Local Abbrevi
 Local Abbreviation num:=ArithmeticTypedSourcePackets.nat_value. Local Abbreviation get Q C k U:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[C;k;U]).
 Local Abbreviation pt:=ArithmeticFusedSymbolicOffsetEvidence.point. Local Abbreviation wide:=ArithmeticFusedPathDeclarationAllocation.wide.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Record inputs G F n0 D0 k n C D Z Y L H g gv:=Inputs {
  cfg:derives G(cond F);depth:derives G(Eq(Add n0 k)n);

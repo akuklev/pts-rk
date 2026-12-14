@@ -1,0 +1,253 @@
+{
+  "head": "2990dd55",
+  "parent_receipt": "normalized-selected-original-cuts.json",
+  "parent_sha256": "75b2a61b27ae9b9612fe14d77df16b0ce8a00eade6b9724de9382f5ca16a475c",
+  "scope": "The actual public observations select both first digits, preserve their funded original typing and quantifier depth, and supply both physical words at every smaller index. Bounded EA induction returns original typing at digit zero conditional on preservation at the changing pairs in these words and Gate.lambda_comparison. Whole checker storage can vary per digit inside the common level-1100 cap. Stuttering subject steps are immaterial in family-only mode. One principal application/lambda-introduction pair, with fixed components and classifier, reconstructs the new proofs inside level 846 from an original checker at level 531. General changing pairs, normality at the deadline, and terminal normalized typing remain open.",
+  "modules": [
+    "Suffix",
+    "Splice",
+    "Descending",
+    "Paired",
+    "Edges",
+    "Walk",
+    "OriginalRow",
+    "Funded",
+    "Changing",
+    "Schedule",
+    "ApplicationSchedule",
+    "PrincipalEdge"
+  ],
+  "stages": {
+    "Suffix": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "Suffix.v"
+      ],
+      "start": "2026-11-29T11:00:23.420683+00:00",
+      "finish": "2026-11-29T11:00:25.768847+00:00",
+      "seconds": 2.35,
+      "exit": 0,
+      "log": "Suffix.log",
+      "log_sha256": "5a09c6aa74891e88db5313b8f0a064c5652cde943418438d96ea5c2a419dd5c3",
+      "closed": 1,
+      "source_sha256": "6fdf71817a280886a9e27537fe436bbd900cd8d505d427034142906f2142bf16",
+      "vo_sha256": "56fe26c3e6d424719b68fd7ec6ee3692c7edd7de97b5af8eeacfdf64e57fcc12"
+    },
+    "Splice": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "Splice.v"
+      ],
+      "start": "2026-11-29T11:00:25.769831+00:00",
+      "finish": "2026-11-29T11:00:31.840748+00:00",
+      "seconds": 6.07,
+      "exit": 0,
+      "log": "Splice.log",
+      "log_sha256": "1764e3cdba3c2a0d3af98f5017b9aa41e7621586605c5f982c54a117ff16a1a9",
+      "closed": 2,
+      "source_sha256": "bc993f15cda47bc8565c606d66456366f480dfc9d1890fd53099a9b568f230ed",
+      "vo_sha256": "2880a85f3488251861eaf16b05390eac32a3abab8bb2cce44d58620f0f7763f7"
+    },
+    "Descending": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "Descending.v"
+      ],
+      "start": "2026-11-29T11:00:31.842011+00:00",
+      "finish": "2026-11-29T11:00:34.619511+00:00",
+      "seconds": 2.78,
+      "exit": 0,
+      "log": "Descending.log",
+      "log_sha256": "d2221a3fed99327e280b548c2bded94974501efe51998706d0dd3d8ec17d6daa",
+      "closed": 1,
+      "source_sha256": "87576d4db3e454b18b5e00aa6287b032ccd57799e9a0d3fad948156651e49797",
+      "vo_sha256": "d5268778bf57ad949a67e198f50ed004823168dfa366ec839c3a5367782f7629"
+    },
+    "Paired": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "Paired.v"
+      ],
+      "start": "2026-11-29T11:00:34.620504+00:00",
+      "finish": "2026-11-29T11:00:37.717139+00:00",
+      "seconds": 3.1,
+      "exit": 0,
+      "log": "Paired.log",
+      "log_sha256": "ae0ae0bf90d76b275a26cdb49d270e1f7843fd9e3568e137cf5dab8a9adf7f35",
+      "closed": 1,
+      "source_sha256": "b6b51db480e68b5d8db25860b193b48580fb4b9ac08037368ead124ed4d9a9f0",
+      "vo_sha256": "69568c15dce4319914b3c1e96e58ba4ebc90406af8de9312432990109b326d18"
+    },
+    "Edges": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "Edges.v"
+      ],
+      "start": "2026-11-29T11:00:37.718338+00:00",
+      "finish": "2026-11-29T11:00:40.537151+00:00",
+      "seconds": 2.82,
+      "exit": 0,
+      "log": "Edges.log",
+      "log_sha256": "732643c95651dff8f1b4918d983375a5a01a6cd31aa9d528b2ddbab242bf7a2f",
+      "closed": 1,
+      "source_sha256": "008b18bc14ec5ed315021609acf7ef3e1dbf0440db07899695bcc085316d79e6",
+      "vo_sha256": "a486230f471ca216318c55070607d36f0d1cc32493c169dfa85cd2ea8e218d03"
+    },
+    "Walk": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "Walk.v"
+      ],
+      "start": "2026-11-29T11:00:40.538301+00:00",
+      "finish": "2026-11-29T11:00:43.611221+00:00",
+      "seconds": 3.07,
+      "exit": 0,
+      "log": "Walk.log",
+      "log_sha256": "0004b158a9dea8c0cb12eb57093e86d217c9be57e60c78d6af3329fcbaaf36e2",
+      "closed": 1,
+      "source_sha256": "3d7fa7ee6c80da2129bdb1fea60aacaddc25225ed8bf1b915f5e1e4b66e30ec6",
+      "vo_sha256": "b0a36f72e5c5da42c16aa0d5c6212701dbc02ea3e52bfd2c4ad60979eac060d5"
+    },
+    "OriginalRow": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "OriginalRow.v"
+      ],
+      "start": "2026-11-29T11:00:43.612173+00:00",
+      "finish": "2026-11-29T11:00:46.338313+00:00",
+      "seconds": 2.73,
+      "exit": 0,
+      "log": "OriginalRow.log",
+      "log_sha256": "0a228d2ed67419bf6a4da7a2ce204128135b71405987ecc899a16fc294dc5600",
+      "closed": 0,
+      "source_sha256": "106180dfcc88a8c75f58065f477f48d7f2a59f38ffd6121e6352034ca4b5f327",
+      "vo_sha256": "ce0de8e3dc61dd3a70068155b6957e966917ecfca0f56bba5f58c97ac3260e0c"
+    },
+    "Funded": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "Funded.v"
+      ],
+      "start": "2026-11-29T11:00:46.339343+00:00",
+      "finish": "2026-11-29T11:00:49.613185+00:00",
+      "seconds": 3.27,
+      "exit": 0,
+      "log": "Funded.log",
+      "log_sha256": "72803d17f0b0fface4dac87bac20b9085c7fed599ea4b9a8efff7b30407e6be6",
+      "closed": 2,
+      "source_sha256": "fcc41be8e072f647fb5347b903546510b1b38efc6d0e0aee9d51a9df839b674e",
+      "vo_sha256": "10b907b0d88f5434e1ffc8e85e48ebe7273379d6d2489b22666d30f3666101ff"
+    },
+    "Changing": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "Changing.v"
+      ],
+      "start": "2026-11-29T11:00:49.614182+00:00",
+      "finish": "2026-11-29T11:00:52.684290+00:00",
+      "seconds": 3.07,
+      "exit": 0,
+      "log": "Changing.log",
+      "log_sha256": "cee9c986c52939b8057d19e748ad97bc5220068ff6640a4bf108e9e78902ec9d",
+      "closed": 1,
+      "source_sha256": "ac5477f4136c392ac7c3becab0805219351341f83a70a21529b6a6f29dacee97",
+      "vo_sha256": "55baefa183faa56d0abae8c108d85c46ee654c58d5909d2bb9f72886c8ffc415"
+    },
+    "Schedule": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "Schedule.v"
+      ],
+      "start": "2026-11-29T11:00:52.685376+00:00",
+      "finish": "2026-11-29T11:00:57.593690+00:00",
+      "seconds": 4.91,
+      "exit": 0,
+      "log": "Schedule.log",
+      "log_sha256": "2c4a63f12647195bbfefa6ba193389b76b7c016265b41113559e124a6cb51bf6",
+      "closed": 1,
+      "source_sha256": "85e9a733040318b955cbc1adcf32dcc9318f5884a8fc3d0cb244b268587dce77",
+      "vo_sha256": "d13a3049a3bc98176ea55bcc6861481b10a0e40586a995460aad158dab1f464e"
+    },
+    "ApplicationSchedule": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "ApplicationSchedule.v"
+      ],
+      "start": "2026-11-29T11:00:57.594440+00:00",
+      "finish": "2026-11-29T11:01:02.469105+00:00",
+      "seconds": 4.87,
+      "exit": 0,
+      "log": "ApplicationSchedule.log",
+      "log_sha256": "d9b44d6c17132beb7061ac13bb796fa9f4b2eb405de5018094a97d5c3bbf51fc",
+      "closed": 1,
+      "source_sha256": "823e5cfeaad021c2707b8b9aec24233bcaf7b1a716ff19b7c86af890ca11e709",
+      "vo_sha256": "2e5fad8ebd2e7fe02772a84ddaf6c3c431e03d55f3964a8a47ffdc39dcbcbaa2"
+    },
+    "PrincipalEdge": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "PrincipalEdge.v"
+      ],
+      "start": "2026-11-29T11:01:02.469875+00:00",
+      "finish": "2026-11-29T11:01:07.209374+00:00",
+      "seconds": 4.74,
+      "exit": 0,
+      "log": "PrincipalEdge.log",
+      "log_sha256": "26e2d25b2ed60796c26a6da39b589c1f33ca07877ea727a9b2c6169c66ecb342",
+      "closed": 1,
+      "source_sha256": "070b84841906b3b0e64f0ff9c6f2cc3b06650787d1b9284f6b181d885eea0fbd",
+      "vo_sha256": "f6c9857bbc994fabf17014b3f3b99380d99c0726f235e49cf3ceaf20fa44ac66"
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/check.sh",
+        "kernel",
+        "-norec",
+        "SelectedOriginal.Suffix",
+        "-norec",
+        "SelectedOriginal.Splice",
+        "-norec",
+        "SelectedOriginal.Descending",
+        "-norec",
+        "SelectedOriginal.Paired",
+        "-norec",
+        "SelectedOriginal.Edges",
+        "-norec",
+        "SelectedOriginal.Walk",
+        "-norec",
+        "SelectedOriginal.OriginalRow",
+        "-norec",
+        "SelectedOriginal.Funded",
+        "-norec",
+        "SelectedOriginal.Changing",
+        "-norec",
+        "SelectedOriginal.Schedule",
+        "-norec",
+        "SelectedOriginal.ApplicationSchedule",
+        "-norec",
+        "SelectedOriginal.PrincipalEdge"
+      ],
+      "start": "2026-11-29T11:01:07.210020+00:00",
+      "finish": "2026-11-29T11:01:12.536555+00:00",
+      "seconds": 5.33,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "ea954d1eccb64e1c77d6e20b1d2b8e8b23c9c0bb0d68d596d5956572b0f8c57c"
+    }
+  },
+  "archive": "normalized-paired-schedule.tar.gz",
+  "archive_sha256": "462420f72a26bfa60ced042e6673b2d45ad09c707dda64835d4cf766e4f76a0b"
+}

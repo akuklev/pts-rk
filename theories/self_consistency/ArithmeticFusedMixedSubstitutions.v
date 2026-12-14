@@ -2,7 +2,7 @@
     codomain. A zero-sorted argument classifier in the existing typing
     observer excludes a lambda argument in all worker observers. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
  ArithmeticLocalAssignments ArithmeticWitnessAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts
  ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal ArithmeticHereditaryNormalOperations ArithmeticTypedEnvironmentSyntax
@@ -17,7 +17,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation sf N n t u v:=(ArithmeticHereditaryFacts.fact (worker_table N) (Succ (worker_bound N)) SubstituteForm [Zero;Zero;n;t;u;v]).
 Local Abbreviation code:=ArithmeticWorkerBodyRankOneResult.code.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
@@ -33,7 +33,6 @@ Local Abbreviation found:=ArithmeticFusedSpineAdvance.found.
 Local Abbreviation resource:=ArithmeticFusedSpineAdvance.resource.
 Local Abbreviation allowance:=ArithmeticFusedMixedAdvance.allowance.
 Local Abbreviation rawsize:=ArithmeticUniformRawReplacement.size.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition calls N n t C u y Y:=And (sf N n t u y) (sf N n C u Y).
 Definition both N m n t C u:=exists_block 2 (code m) (calls (up_parameters 2 N) (up 2 n) (up 2 t) (up 2 C) (up 2 u) (Var 1) (Var 0)).
 Lemma calls_ren N n t C u y Y g:rename_formula g (calls N n t C u y Y)=calls (rename_parameters g N) (rename_term g n) (rename_term g t) (rename_term g C)

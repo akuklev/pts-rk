@@ -27,33 +27,10 @@ pub theorem mm0ACApplicationFunctionConversion (n X F H: nat):
  '(exp @ mpd (syl ptsScopedChurchRosser anr) acApplicationJoin);
 @_ def mm0ACCanonicalInputs (G a b d e f x B: nat): wff =
  $ mm0ACFormed G d /\ (mm0ACFormed G e /\ (mm0ACFormed G f /\ (mm0ACFormed G x /\ (ptsEquivalentAt (len G) (mm0ACClassifier d) (ptsU a) /\ (ptsEquivalentAt (len G) (mm0ACClassifier e) (ptsPi (mm0ACSubject d) (ptsU b)) /\ (ptsEquivalentAt (len G) (mm0ACClassifier f) (ptsPi (mm0ACSubject d) B) /\ (ptsEquivalentAt (len G) (mm0ACClassifier x) (mm0ACSubject d) /\ (ptsEquivalentAt (len G) (mm0ACSubject e) (ptsLam (mm0ACSubject d) B))))))))) $;
-theorem acCanonicalDForm (G a b d e f x B: nat):
- $ mm0ACCanonicalInputs G a b d e f x B -> mm0ACFormed G d $ =
- 'anl;
-theorem acCanonicalEForm (G a b d e f x B: nat):
- $ mm0ACCanonicalInputs G a b d e f x B -> mm0ACFormed G e $ =
- '(syl anl anr);
-theorem acCanonicalFForm (G a b d e f x B: nat):
- $ mm0ACCanonicalInputs G a b d e f x B -> mm0ACFormed G f $ =
- '(syl (syl anl anr) anr);
-theorem acCanonicalXForm (G a b d e f x B: nat):
- $ mm0ACCanonicalInputs G a b d e f x B -> mm0ACFormed G x $ =
- '(syl (syl (syl anl anr) anr) anr);
-theorem acCanonicalDClass (G a b d e f x B: nat):
- $ mm0ACCanonicalInputs G a b d e f x B -> ptsEquivalentAt (len G) (mm0ACClassifier d) (ptsU a) $ =
- '(syl (syl (syl (syl anl anr) anr) anr) anr);
-theorem acCanonicalEClass (G a b d e f x B: nat):
- $ mm0ACCanonicalInputs G a b d e f x B -> ptsEquivalentAt (len G) (mm0ACClassifier e) (ptsPi (mm0ACSubject d) (ptsU b)) $ =
- '(syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr);
-theorem acCanonicalFClass (G a b d e f x B: nat):
- $ mm0ACCanonicalInputs G a b d e f x B -> ptsEquivalentAt (len G) (mm0ACClassifier f) (ptsPi (mm0ACSubject d) B) $ =
- '(syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr);
-theorem acCanonicalXClass (G a b d e f x B: nat):
- $ mm0ACCanonicalInputs G a b d e f x B -> ptsEquivalentAt (len G) (mm0ACClassifier x) (mm0ACSubject d) $ =
- '(syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr);
-theorem acCanonicalFamily (G a b d e f x B: nat):
- $ mm0ACCanonicalInputs G a b d e f x B -> ptsEquivalentAt (len G) (mm0ACSubject e) (ptsLam (mm0ACSubject d) B) $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl id anr) anr) anr) anr) anr) anr) anr) anr);
+do (frame-projections 'mm0ACCanonicalInputs
+  '(acCanonicalDForm acCanonicalEForm acCanonicalFForm acCanonicalXForm
+    acCanonicalDClass acCanonicalEClass acCanonicalFClass acCanonicalXClass
+    acCanonicalFamily));
 theorem acCanonicalScopeE (G a b d e f x B: nat):
  $ mm0ACCanonicalInputs G a b d e f x B -> ptsScoped (len G) (mm0ACSubject e) $ =
  '(syl anl @ syl ptsEquivalentAtScoped acCanonicalFamily);

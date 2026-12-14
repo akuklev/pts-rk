@@ -2,7 +2,7 @@
     substitution followed by a pure-sweep suffix. Both original observers
     and the actual intermediate decoration are retained. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticEquality ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticCallSyntax ArithmeticFactTransport ArithmeticStampCopyProgram ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteSteps
  ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRouteObservers
@@ -12,14 +12,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicSingleRoute.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation st:=subst_term.
 Local Abbreviation box:=ArithmeticOccurrenceRouteSteps.copy_tables. Local Abbreviation move:=ArithmeticOccurrenceCopyDescent.move.
 Local Abbreviation live:=ArithmeticOccurrenceRouteLive.live. Local Abbreviation code:=ArithmeticOccurrenceRoutes.code.
 Local Abbreviation width:=ArithmeticOccurrenceRouteBudget.width. Local Abbreviation head:=ArithmeticOccurrenceRouteInduction.head.
 Local Abbreviation core:=ArithmeticOccurrenceRouteObservers.with_data. Local Abbreviation Mot:=ArithmeticRankedOccurrenceInduction.Motive.
 Local Abbreviation raw:=ArithmeticCheckerFacts.fact. Local Abbreviation tri:=ArithmeticOccurrenceRouteLive.triple.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in get V].
 Definition wanted (p:fs):=code (p 17)(p 18)(p 19).
 Definition seed (p:fs):=core p (And (Eq (p 14)(Succ(p 20)))(And (Le (Succ (wanted p))(Exp(width(p 12))))(Le(p 20)(p 12)))).
 Lemma wanted_ren p f:rn f (wanted p)=wanted (ren f p).

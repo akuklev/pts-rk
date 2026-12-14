@@ -1,0 +1,111 @@
+CertifiedForwardTranslation.ea_h_double_superexp_conservation
+     : HSetSemantics.h_classical ->
+       forall phi : Syntax.formula,
+       Theories.pi1_pred_sentenceb phi = true ->
+       Theories.Provable Theories.TEA
+         (EAInterpretation.ea_double_superexp_translation phi) ->
+       Theories.Provable Theories.TH
+         (FullNATInterpretation.full_nat_translation 0 phi)
+Closed under the global context
+CertifiedForwardTranslation.translate_ea_2s_total
+     : forall (classic : HSetSemantics.h_classical) 
+         (phi : Syntax.formula)
+         (cert : Hilbert.proof_data Theories.axiom_tag)
+         (candidates : list (nat * Hilbert.proof_data Theories.axiom_tag)),
+       Theories.pi1_pred_sentenceb phi = true ->
+       Theories.check_proof Theories.TEA cert
+         (EAInterpretation.ea_double_superexp_translation phi) =
+       true ->
+       exists
+         result : CertifiedProofSearch.CheckedFamily Theories.TH
+                    (fun n : nat =>
+                     CertifiedForwardTranslation.full_nat_constant n phi),
+         CertifiedForwardTranslation.translate_ea_2s classic phi cert
+           candidates =
+         Some result
+Closed under the global context
+CertifiedForwardTranslation.translate_ea_2s_sound
+     : forall (classic : HSetSemantics.h_classical) 
+         (phi : Syntax.formula)
+         (cert : Hilbert.proof_data Theories.axiom_tag)
+         (candidates : list (nat * Hilbert.proof_data Theories.axiom_tag))
+         (result : CertifiedProofSearch.CheckedFamily Theories.TH
+                     (fun n : nat =>
+                      CertifiedForwardTranslation.full_nat_constant n phi)),
+       CertifiedForwardTranslation.translate_ea_2s classic phi cert
+         candidates =
+       Some result ->
+       CertifiedProofSearch.checked_margin result = 0 /\
+       Theories.check_proof Theories.TH
+         (Hilbert.certificate (CertifiedProofSearch.family_checked result))
+         (FullNATInterpretation.full_nat_translation 0 phi) =
+       true /\
+       ProofCode.check_code_for Theories.TH
+         (FullNATInterpretation.full_nat_translation 0 phi)
+         (CertifiedProofSearch.family_code result) =
+       true
+Closed under the global context
+ForwardTranslationTests.forward_demo_full_nat_checked
+     : Theories.check_proof Theories.TH
+         ForwardCandidateCertificates.forward_demo_h_certificate
+         (FullNATInterpretation.full_nat_translation 0
+            ForwardCandidateCertificates.forward_demo_phi) =
+       true
+Closed under the global context
+ForwardTranslationTests.forward_demo_2s_translates
+     : forall classic : HSetSemantics.h_classical,
+       exists
+         result : CertifiedProofSearch.CheckedFamily Theories.TH
+                    (fun n : nat =>
+                     CertifiedForwardTranslation.full_nat_constant n
+                       ForwardCandidateCertificates.forward_demo_phi),
+         CertifiedForwardTranslation.translate_ea_2s classic
+           ForwardCandidateCertificates.forward_demo_phi
+           ForwardCandidateCertificates.forward_demo_ea_2s_certificate
+           ForwardCandidateCertificates.forward_default_candidates =
+         Some result /\ CertifiedProofSearch.checked_margin result = 0
+Closed under the global context
+Step2Certificate.step2_certificate
+     : (forall P : Prop, ~ ~ P -> P) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives nil
+         ArithmeticCutCheckerTrace.ArithmeticCutCheckerTrace.consistency ->
+       Hilbert.Checked (Theories.axiom_formula Theories.TEA)
+         HWFormulaC.source_2S
+Closed under the global context
+Step2Certificate.step2_code_checked
+     : forall (classic : forall P : Prop, ~ ~ P -> P)
+         (d : ElementaryArithmetic.ElementaryArithmetic.derives nil
+                ArithmeticCutCheckerTrace.ArithmeticCutCheckerTrace.consistency),
+       let cert :=
+         Hilbert.certificate (Step2Certificate.step2_certificate classic d)
+         in
+       ProofCode.check_code_for Theories.TEA HWFormulaC.source_2S
+         (ProofCode.encode_packet_code
+            (ProofCode.Packet Theories.TEA HWFormulaC.source_2S cert)) =
+       true
+Closed under the global context
+PTSTransfer.transfer_step2
+     : forall (classic : forall P : Prop, ~ ~ P -> P)
+         (d : ElementaryArithmetic.ElementaryArithmetic.derives nil
+                ArithmeticCutCheckerTrace.ArithmeticCutCheckerTrace.consistency)
+         (candidates : list (nat * Hilbert.proof_data Theories.axiom_tag)),
+       let source :=
+         Hilbert.certificate (Step2Certificate.step2_certificate classic d)
+         in
+       exists
+         output : CertifiedProofSearch.CheckedFamily Theories.TH
+                    (fun n : nat =>
+                     CertifiedForwardTranslation.full_nat_constant n
+                       HWFormulaC.encoded_C),
+         CertifiedForwardTranslation.translate_ea_2s classic
+           HWFormulaC.encoded_C source candidates =
+         Some output /\
+         CertifiedProofSearch.checked_margin output = 0 /\
+         Theories.check_proof Theories.TH
+           (Hilbert.certificate (CertifiedProofSearch.family_checked output))
+           PTSTransfer.target =
+         true /\
+         ProofCode.check_code_for Theories.TH PTSTransfer.target
+           (CertifiedProofSearch.family_code output) =
+         true
+Closed under the global context

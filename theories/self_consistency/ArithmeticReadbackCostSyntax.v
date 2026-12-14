@@ -1,7 +1,7 @@
 (** Bounded certificate-code induction constructs a count for every original
     accepted normal or atomic readback, with count at most that code. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules
   ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
   ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticCheckerFacts ArithmeticNormalizedProgram
@@ -38,12 +38,10 @@ Lemma point_subst normal V W T U k t d v s : subst_formula s (point normal V W T
 Proof. unfold point;cbn [subst_formula];rewrite fact_subst,measured_subst;reflexivity. Qed.
 Lemma one_rename normal V W T U d f : rename_formula f (one_at normal V W T U d)=
   one_at normal (rename_term f V) (rename_term f W) (rename_term f T) (rename_term f U) (rename_term f d).
-Proof. unfold one_at;rewrite all_block_rename,point_rename,!up_rename;
-  cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold one_at; ea_block point_rename. Qed.
 Lemma one_subst normal V W T U d s : subst_formula s (one_at normal V W T U d)=
   one_at normal (subst_term s V) (subst_term s W) (subst_term s T) (subst_term s U) (subst_term s d).
-Proof. unfold one_at;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;
-  cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold one_at; ea_block point_subst. Qed.
 Lemma both_rename V W T U d f : rename_formula f (both_at V W T U d)=
   both_at (rename_term f V) (rename_term f W) (rename_term f T) (rename_term f U) (rename_term f d).
 Proof. unfold both_at;cbn [rename_formula];rewrite !one_rename;reflexivity. Qed.

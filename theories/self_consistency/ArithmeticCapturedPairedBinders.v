@@ -1,11 +1,11 @@
 (** Pair the projected lambda and dependent-product readbacks. Both traverse
     the same annotation and lift the same argument at the same cutoff. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypedSourcePackets
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypedSourcePackets
  ArithmeticHereditaryNormalSetup ArithmeticCapturedBinderRead ArithmeticCapturedBinderRows ArithmeticCapturedBetaEndpoint ArithmeticSubstitutionFunctionality ArithmeticShiftFunctionality ArithmeticFactTransport
  ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticParallelPassObservation ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticDomainSyntax.
 Module ArithmeticCapturedPairedBinders.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation move:=ArithmeticSourceModelWitnesses.extends.
@@ -20,7 +20,6 @@ Definition fields Q lam n k a A B x d z (p:nat->term):=And (Eq x (binder lam (p 
  (And (Eq d (script lam (p 3)(p 4)))(And (shift Q a (p 0))(And (row Q n k a A (p 1)(p 3)(p 5))(row Q (Succ n)(Succ k)(p 0) B (p 2)(p 4)(p 6)))))).
 Lemma fields_ren Q lam n k a A B x d z p f:rename_formula f (fields Q lam n k a A B x d z p)=fields (rename_parameters f Q) lam (rn f n)(rn f k)(rn f a)(rn f A)(rn f B)(rn f x)(rn f d)(rn f z)(act f p).
 Proof. unfold fields,binder;cbn [rename_formula];rewrite !ArithmeticCapturedBinderRows.row_ren,fact_rename,!ArithmeticBinaryConstructors.binary_rename;destruct lam;unfold script,ArithmeticCapturedBinderRead.inner;rewrite ?ArithmeticArgumentPruning.unary_rename,?ArithmeticBinaryConstructors.binary_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition one G Q lam n k a b A B x h z X (M:derives G (conditions Q))(E:derives G (Eq b(binder lam A B)))(R:derives G (row Q n k a b x h z))
  (use:forall J f p,move G J f->derives J (fields (rename_parameters f Q) lam (rn f n)(rn f k)(rn f a)(rn f A)(rn f B)(rn f x)(rn f h)(rn f z) p)->derives J (rename_formula f X)):derives G X.

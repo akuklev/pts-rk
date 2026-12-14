@@ -1,14 +1,14 @@
 (** Read the beta body's and its classifier's selected endpoints in the
     actual source window. The original cubic reserve funds the three clocks. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticTermTowerBounds
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticTermTowerBounds
  ArithmeticSourceBetaDirect ArithmeticSourceTypedEndpoint ArithmeticSourceLocations ArithmeticSourceStageConstruction ArithmeticSourceBinderTrip ArithmeticSourceBinderDomain
  ArithmeticSourceBetaWindow ArithmeticTypedSourceParallelFunding ArithmeticTypedSourceReadbackWindow ArithmeticSourceWindowBudget ArithmeticTypedSourceSuperStripBudget
  ArithmeticTypedSourceLocalSweeps ArithmeticBoundedDigits ArithmeticTowerFixedIteration ArithmeticSourceBetaChildren ArithmeticTypedSourceBetaDispatch
  ArithmeticTypedSourceParallelContractum ArithmeticParallelPassBounds ArithmeticTypedModelSyntax.
 Module ArithmeticSourceBetaDirectWindow.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation args:=ArithmeticSourceBetaChildren.params.
 Local Abbreviation ready:=ArithmeticParallelPassBounds.ready.
@@ -19,7 +19,6 @@ Local Abbreviation adv:=ArithmeticTowerFixedIteration.advance.
 Local Abbreviation digitF:=ArithmeticBoundedDigits.digitF.
 Local Abbreviation win:=ArithmeticTypedSourceParallelFunding.window.
 Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Definition budget G e mid stop v r (SG:derives G (supplied e)) (O:derives G (ends e stop))
  (W:derives G (win e mid stop 1434 (Succ r))) (V:derives G (digitF (e 6)(e 5)(final mid r) v)):derives G (Le (iterate 1356 v) (seed stop)).
 Proof.

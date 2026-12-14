@@ -1,0 +1,19 @@
+{
+  "predecessor_pins_sha256": "a6b988a22cee8ef7f4b318225c0c5407c96ef696a2fd154d893941cc969036fb",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "extra": {
+    "Uniform/FiniteTable.v": "a96772e0cd6294c7cb992b247cd8ff7565ec381a596e56c6361df3c429ebc5b4",
+    "Uniform/GroundLogic.v": "4bdd4469f4174282639eff1caad7ba695b303135e253acb6f036d3d63433bf87",
+    "Uniform/RowProof.v": "fd1bd0441f6836b7f85053914ac6f06cde418c09e58c85474e31e3f0b94d8aac",
+    "Uniform/StandardLevel.v": "1d9f130e2c894e1dd81e7086a795aea256ff2e65af5ba36bc8598d048ceb8f26",
+    "Uniform/Standard.v": "61727e061864438cc7cf35ae9ec94e29e8fca845f6a61c4fc2d8abf78daf0617",
+    "Uniform/Capacity.v": "bca80767b193d070e553315edccf7f38ad637efe8acab63a13735ce0a1d5bca6",
+    "UniformTarget/Cut.v": "ec0dd574f8b64730498818db42a3451db9c47dd8aa59f01411fef79178a1e509",
+    "Uniform/Readback/Boundary.v": "05e91c84204866e5026ac3532092743662542557bd0f2c9ef6df71e2990d6b13",
+    "UniformLogic/Contract.v": "1f796a53253a0ce6ca8a56a8885579be9ec4460c76f195b648e058cc2b6be462",
+    "UniformEmpty/Carrier.v": "d6f1058072d0a3d35b8b1e430996faa1de1ab2500b5d91fdbf488e5c4cba9b52",
+    "UniformEmpty/Presentation.v": "9c723baef209ada1e3c6587c1f69acb21748e58f132ed70896c7ab2c21363fb7",
+    "UniformEmpty/Deduction.v": "3abfce83b5cafd1bd048113c01dcf4c11492229bfce39bb58b3c839fe22ce0e3",
+    "UniformEmpty/Endpoint.v": "7a4e24af167836bd8099fb9195771dd71910f40c59312b6eb41aedf5699a09e9"
+  }
+}

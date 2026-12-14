@@ -1,20 +1,19 @@
 (** A normal terminal digit also closes an immediate captured return with
     no residual sweep. The original codomain readback stays independent. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticNormalizedProgram
  ArithmeticFusedHigherObserved ArithmeticFusedHigherCompletedHistory ArithmeticFusedHigherCaptured ArithmeticFusedHigherRankTwoHistory ArithmeticFusedHigherRankTwoReturn ArithmeticFusedHigherReturnCost ArithmeticSourceBinderOffsets
  ArithmeticFusedOuterSourceSelect ArithmeticTypedSourceTransfer ArithmeticSourceTypedEndpoint ArithmeticGreedyReturningApplication ArithmeticApplicationResidualCases
  ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax ArithmeticNeutralClassifierReadback.
 Module ArithmeticFusedHigherCapturedNormal.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation one:=(Succ Zero). Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation lam:=(binary TLam).
 Local Abbreviation sub:=ArithmeticParallelPassViewSyntax.contracted. Local Abbreviation beta:=ArithmeticParallelPassViewSyntax.beta. Local Abbreviation cap:=ArithmeticApplicationResidualCases.capture.
 Local Abbreviation room:=ArithmeticFusedHigherReturnCost.room. Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work.
 Local Abbreviation rhs P n U t u x h:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound P)(syntax_table P)(normal_bound P)(normal_table P)n U t u x h).
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame. Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition terminal G P N q qf qu n D A U a av t C c v seen z r F V k raw f y h
  (mp:derives G (conditions P))(fund:derives G (room N v))(bs:derives G (Le (syntax_bound P) v))(bn:derives G (Le (normal_bound P) v))
  (source:derives G (arg P n D U A a av))(grade:derives G (Le av one))(rows:derives G (work true P n D A t C c))(mq:derives G (frm q))

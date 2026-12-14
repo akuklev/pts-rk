@@ -1,7 +1,7 @@
 (** A single cost and the named raw substitution suffice at every edge.
     The count budget is fixed before the path. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticClauseFormula
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHeadPathProgram ArithmeticStandardProgram
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetCarrier
@@ -27,7 +27,7 @@ Local Abbreviation rs:=ArithmeticSubstitutionModelRecovery.size.
 Local Abbreviation low q op xs:=(fact (Q.src_original q) (Succ (Q.src_bound q)) op xs).
 Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset.
 Local Abbreviation tower:=ArithmeticTermTowerBounds.iterate.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 Definition width w c:=Add w (Add (rs w) c).
 Definition room q w c:=And (Le (rs w) (Q.src_bound q)) (And (Le (S1.scope_size w) (Q.src_bound q))
  (And (Le (tower R.fixed_height (width w c)) (P.src_bound (Q.standards q)))

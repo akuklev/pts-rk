@@ -1,0 +1,100 @@
+{
+  "namespace": "ManuscriptFaithfulWrites",
+  "mode": "private incremental Rocq compile -time, one job, existing dependency objects",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "loadpath": "-Q _build/dec2-faithful-writes ManuscriptFaithfulWrites",
+  "dune_sha256": "5770a1ca02837f67413683ef5109fcf56c79d4b36dda17950430de637e54db68",
+  "modules": {
+    "Compact": {
+      "source_sha256": "0a4bdb077fa0d19f677a3ffcd3416162ab83dfb13a62c4fe6073df7ac884ec09",
+      "object_sha256": "f9bcaffe5b00a5c67ee67039297f9c4c41b74be4024dfb8aee9ed9c3b4161126",
+      "log_sha256": "c4c16452bfbc3fa5677a45d81588fe2ae7d4cfa8cb5a9703da24d64428644802",
+      "assumption_reports": [
+        "newest",
+        "older"
+      ],
+      "closed": 2,
+      "start": "2026-12-02T08:25:56.272444+00:00",
+      "end": "2026-12-02T08:26:00.425671+00:00",
+      "exit": 0
+    },
+    "Context": {
+      "source_sha256": "81549a74ff0e6791b59b9eac720c6aa65dac2f963c76980ebf6af22dde0f6588",
+      "object_sha256": "5050f7df3780852c199007c6e2556f149a38dde17f7ad192f19be8fb132f000e",
+      "log_sha256": "53ecf0b472c378859a2950f6399facb8a3506101fa57e6f33200b6e9ec5a3e4b",
+      "assumption_reports": [
+        "from_code",
+        "from_typing"
+      ],
+      "closed": 2,
+      "start": "2026-12-02T08:42:39.026992+00:00",
+      "end": "2026-12-02T08:42:43.155874+00:00",
+      "exit": 0
+    },
+    "Declaration": {
+      "source_sha256": "4c642e451d76e5338038d810d2afa48dc830cf55d441ff45cb9535256006ebe4",
+      "object_sha256": "1ddf322f8eca8749cbf4a152879d468bdbfc44835fb43234bfad8da21dbbc036",
+      "log_sha256": "7a79dfe8dab4d7e12670950abe9ba3757838c6b635a48c7260ead2d98634a6f0",
+      "assumption_reports": [
+        "code"
+      ],
+      "closed": 1,
+      "start": "2026-12-02T08:38:22.177962+00:00",
+      "end": "2026-12-02T08:38:25.802039+00:00",
+      "exit": 0
+    },
+    "Grades": {
+      "source_sha256": "bca79f71f2d8b67a77691ff286ed5ecbfde113a5ff01980b53b4f3a9e5a357cf",
+      "object_sha256": "abeacd692e09a0b9fed5725dfbd76944e06d738bd97ad1d60915584f2dca75c7",
+      "log_sha256": "cd94bf3b412581c44ff45ce34349459c65574b532ca02680351ea3d74ee987d6",
+      "assumption_reports": [
+        "from_row"
+      ],
+      "closed": 1,
+      "start": "2026-12-02T08:22:37.913693+00:00",
+      "end": "2026-12-02T08:22:39.737477+00:00",
+      "exit": 0
+    },
+    "Invert": {
+      "source_sha256": "7ece87e3f9df9d6956a722e518e72e7f4f078b478614d9a0754761711d82b579",
+      "object_sha256": "7c0f3a9e00b2ef8419d78bd7c148311e0cdf53c2db7febfd727f67a91a8331f7",
+      "log_sha256": "37db9f6d0b1b6fbfc0104223789065f23c22a83d5d6e019ec56038172a649cef",
+      "assumption_reports": [
+        "newest",
+        "older"
+      ],
+      "closed": 2,
+      "start": "2026-12-02T08:43:37.004641+00:00",
+      "end": "2026-12-02T08:43:39.082357+00:00",
+      "exit": 0
+    },
+    "Payment": {
+      "source_sha256": "e023fa5d0b32800d0491750cc75c1826ad9fd03e0b4016ad0fba72b0ee9481ab",
+      "object_sha256": "76edc13e116b96736429fd714bee05fdaf7e81c4f00e7a7a1367bf9b2599db1c",
+      "log_sha256": "0ab68b642cef855825ff74259c04d385bf313ab9a6ea37dae2d24edb694400a3",
+      "assumption_reports": [
+        "codes",
+        "lookup"
+      ],
+      "closed": 2,
+      "start": "2026-12-02T08:16:45.320910+00:00",
+      "end": "2026-12-02T08:16:47.468791+00:00",
+      "exit": 0
+    },
+    "Write": {
+      "source_sha256": "ad97ca8eda9a8850fbaa88aee033eb63410352673af478123f96f92081ac189d",
+      "object_sha256": "f7193994ab38f7396b6b37310db1d6c4c42224981b69b9e6d726e4c651506adf",
+      "log_sha256": "703e1122e34c7b83b9b76fd51e0166ea04d072af91e67287d9511b96ad4d2aee",
+      "assumption_reports": [
+        "newest",
+        "older"
+      ],
+      "closed": 2,
+      "start": "2026-12-02T08:17:55.089505+00:00",
+      "end": "2026-12-02T08:17:58.722544+00:00",
+      "exit": 0
+    }
+  },
+  "archive": "direct-checks.tar.gz",
+  "archive_sha256": "d9bded2f4b4be6cc3e118d043fd002ccb21a013ab47b41dbc3f397ecc1c192b2"
+}

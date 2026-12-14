@@ -1,0 +1,52 @@
+{
+  "compiler": "Rocq 9.2, OCaml 4.14.2",
+  "mode": "Pinned single-job incremental compile. Full arguments and logs are in checks.tar.gz.",
+  "dune_sha256": "08bcd43ae6b328a50ef876a83d2a24682ef6373d3cdf62c8fa5685f9574525a6",
+  "stages": [
+    {
+      "unit": "Layout",
+      "start": "2026-12-01T04:02:57.492212+00:00",
+      "end": "2026-12-01T04:02:58.410100+00:00",
+      "exit": 0,
+      "sha256": {
+        "Layout.v": "5eea2a1e320bfa9ad226bcbf67013a3aab178da0c3a0b17da6f523758a61257b",
+        "Layout.log": "10e9df844d304e3144ae50a63ae9609a357d77b3578851b6a6f10f5470e2ea9b",
+        "Layout.vo": "16c93eabe66ba491645121ee6533996fb3677c068083d39ed5d10b3214d06fba"
+      },
+      "closed": []
+    },
+    {
+      "unit": "Test",
+      "start": "2026-12-01T04:05:26.459943+00:00",
+      "end": "2026-12-01T04:05:30.283041+00:00",
+      "exit": 0,
+      "sha256": {
+        "Test.v": "454133141831bcad64cfa9d80e654c751d6dde91f18d4ba8c84b4f8536bf015e",
+        "Test.log": "d809289afa812a269db96b97dd71a3ac36bcf92c5010d7efed7cbf91c72c9d46",
+        "Test.vo": "3d12193ca313eba6d586d54b5992b1c696123213bcbb227b6cadf171f9890185"
+      },
+      "closed": [
+        "from_rows"
+      ]
+    },
+    {
+      "unit": "Entry",
+      "start": "2026-12-01T04:06:17.213321+00:00",
+      "end": "2026-12-01T04:06:20.550624+00:00",
+      "exit": 0,
+      "sha256": {
+        "Entry.v": "463b558e690ac693b01af104a177066a8a9d22d46fa20ba53c3d6ac2bffa6281",
+        "Entry.log": "5502f8ec90146c0226325875e71940bdf01fee6b4e660f6df2aad985c153c1e4",
+        "Entry.vo": "36b5714f31a944506fde6e1ee7024073f180808611264ee28613164e6714f904"
+      },
+      "closed": [
+        "from_compact"
+      ]
+    }
+  ],
+  "archive_sha256": "1e4b8ee0fcaef45b2bc5ac00b3f3efcd9762df73e0bc18afbf541021b476c2ad",
+  "development_retries": [
+    "The first fit tactic failed to instantiate the visible registers. The public proof checks each slot explicitly.",
+    "An intermediate fit proof attempted to eliminate list membership in Prop to produce a deduction in Set. The final proof uses the existing cons_fit/nil_fit constructors."
+  ]
+}

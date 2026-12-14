@@ -3,7 +3,7 @@
     certificate are constructed from the original typing row and three compact
     replacement traces, before the terminal context is chosen. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticHereditaryProgram ArithmeticArgumentPruning
@@ -37,7 +37,7 @@ Local Abbreviation lift:=ArithmeticLiftedEnvironmentSyntax.lifted.
 Local Abbreviation replace:=ArithmeticTypedEnvironmentSyntax.replaced.
 Local Abbreviation read:=ArithmeticFusedZeroTypedApplication.read.
 Local Abbreviation rn:=rename_term.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in field z].
+Import EAProofTactics.ProjectField.
 
 Definition premises O k C f u A B b Ctype raw cert du quoted:=
  And (ty O k C f (pi A B)) (And (ty O (Succ k) (ext C A) B (sort b))

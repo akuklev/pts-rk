@@ -1,0 +1,150 @@
+{
+  "head": "2990dd55",
+  "source": "public-digit-width.json",
+  "prior_archive_sha256": "848f72afc64609f0cd07498be95fe3ce4e44bb8c74a5b102fab0e651c72d09fe",
+  "total_objects": 3180,
+  "new_kernel_checked": 7,
+  "supplement": [
+    "PTSrk.SelfConsistency.ArithmeticGuardedWorkerRate"
+  ],
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "closed_reports": 13,
+  "stages": {
+    "LogWidth": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/two-price-ul7i7c41/LogWidth.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T18:05:51.868387+00:00",
+      "end": "2026-11-29T18:06:03.791963+00:00",
+      "seconds": 11.92,
+      "log_sha256": "7cc810737abdf0399a579a93ed245cdf34c2aef3babd4009320477d671d92ef2",
+      "closed": 4,
+      "source_sha256": "a39ee63c086e1f4582e5a2efb92eeda278f9bcc570d3eba72a28668a771fd12f",
+      "object_sha256": "89077b885e48b93d737adfdbdf76e3b37f3a6ce67ac5ad17abf1c150eedd85d7"
+    },
+    "Slot": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/two-price-ul7i7c41/Slot.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T18:06:03.798576+00:00",
+      "end": "2026-11-29T18:06:10.442331+00:00",
+      "seconds": 6.64,
+      "log_sha256": "adc9067ab8b5189007d8cb8ddaf278b1c269e1f737a0043b6e4c99e21315a37e",
+      "closed": 1,
+      "source_sha256": "7c7f5364eb45fcddc05bc57cc14dd0bcddabe4bd681d72d7669758c499a764a2",
+      "object_sha256": "e28f3dafa3f26a1223bad6f7fb670010d962fc872d4375135150ac5a1b8e40d2"
+    },
+    "PricedState": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/two-price-ul7i7c41/PricedState.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T18:06:10.445401+00:00",
+      "end": "2026-11-29T18:06:33.918430+00:00",
+      "seconds": 23.47,
+      "log_sha256": "35fdac7206da0c71a7969b37e2b2ae6aeeaed2659ee85c7a6baff2ffb563fe62",
+      "closed": 2,
+      "source_sha256": "b7b405cc4a7821aa0347d327e35f6363eeccb500e823fee03084a8d5153deb3b",
+      "object_sha256": "d13075fdd98f0358a8bf5332dc6ece3ce94bea21f32c029487c4ac3234ad41e4"
+    },
+    "PricedWalk": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/two-price-ul7i7c41/PricedWalk.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T18:06:33.922820+00:00",
+      "end": "2026-11-29T18:06:42.077672+00:00",
+      "seconds": 8.15,
+      "log_sha256": "857bd197f72c89207219bbab96f70b220cc167280ad93bd160447df31b2970e6",
+      "closed": 2,
+      "source_sha256": "c2cfe63f1dcb230885c1b353a81d7f079ad0035ed29e5ca2337e7740a8f2ee6a",
+      "object_sha256": "5f8a0da0d73b4492b11d16687865a4e9e1933b2af2b498cbbc360d64addf9a8f"
+    },
+    "PricedWindow": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/two-price-ul7i7c41/PricedWindow.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T18:06:42.080179+00:00",
+      "end": "2026-11-29T18:06:49.725527+00:00",
+      "seconds": 7.65,
+      "log_sha256": "c9e2d398f38d92040bffe5b0be0a2f86bb482a6dfd569573b82d078f81049897",
+      "closed": 2,
+      "source_sha256": "c9a2960461faff70a15f66009a161bc497bc00bcd3aca39f9a17e009f5db83c8",
+      "object_sha256": "1e7f059fccf682f0393c5c4562307c868d9d8874681c3c355f63bb60780567a9"
+    },
+    "PricedDigits": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/two-price-ul7i7c41/PricedDigits.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T18:06:49.729095+00:00",
+      "end": "2026-11-29T18:07:28.979099+00:00",
+      "seconds": 39.25,
+      "log_sha256": "479fc7dd81d5aa4a90467e2e60fd2fe3ed51437da017a3843b37a6c0c64ad02a",
+      "closed": 2,
+      "source_sha256": "460cab5ec5c27e27d4b2dd8af3a3a314041c9697161f87ab089922463d4cb84e",
+      "object_sha256": "ed60ad6b7152071c6d41f21dc145f7b0f563850b2cc7ab922b598aba7b3fe9a3"
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "LocalLookup.LogWidth",
+        "-norec",
+        "LocalLookup.Slot",
+        "-norec",
+        "LocalLookup.PricedState",
+        "-norec",
+        "LocalLookup.PricedWalk",
+        "-norec",
+        "LocalLookup.PricedWindow",
+        "-norec",
+        "LocalLookup.PricedDigits"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T18:07:28.991063+00:00",
+      "end": "2026-11-29T18:08:23.589425+00:00",
+      "seconds": 54.6,
+      "log_sha256": "a429fb1e9bd7020a838e48ffceb2fc17f61ea9c3d698b0cf8060624e46ada52c"
+    },
+    "additional-kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticGuardedWorkerRate"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T18:08:24.978856+00:00",
+      "end": "2026-11-29T18:08:47.595887+00:00",
+      "seconds": 22.62,
+      "log_sha256": "ab29544da91b6316478c9da1c5a217890cf9a4b8ca794fdeec1dd9d984d41904"
+    }
+  },
+  "archive": "public-two-prices.tar.gz",
+  "archive_sha256": "4f7403ff25420a77f01eb69cd26c31fc8440a67c234ff130bfc0aa6ea8338a74",
+  "scope": "The same bounded induction covers both actual public histories for either clock. An additional exponential accommodates a polynomial bound (within the proved syntax-depth limit 135) on the output bitlength, and each of the 16 full original rule calls. The actual joint worker data update has degree 64 and depth 100 and satisfies that update. The doubled slot plus one final tree expansion fits height 594 inside the 1100 public window. The changed projected typing obligation at its allocated width, signed comparison and terminal normalized typing/normality remain open."
+}

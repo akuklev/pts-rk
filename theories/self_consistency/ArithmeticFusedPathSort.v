@@ -2,7 +2,7 @@
     bounded insertion path. The destination head bound comes from the two
     accepted insertion and shift rows. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticTreeCodes ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticAdditionOrder
  ArithmeticCallSyntax ArithmeticCallBounds ArithmeticCallArguments ArithmeticFactTransport ArithmeticStructuralCallBounds
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
@@ -30,7 +30,7 @@ Local Abbreviation sort g:=(unary StructuralCodes.TSort g).
 Local Abbreviation z0:=(nc 0).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation sb:=subst_term.
-Local Ltac field H0:=first [exact H0|exact (and_left _ _ _ H0)|let K:=constr:(and_right _ _ _ H0) in field K].
+Import EAProofTactics.ProjectField.
 Definition doubled G T b op xs i (pos:derives G (Le (Succ Zero) (ArithmeticTreeCodes.numeral (opcode_number op))))
   (h:derives G (fact T (Succ b) op xs)) :
   derives G (Le (Add (nth i xs Zero) (nth i xs Zero)) b).

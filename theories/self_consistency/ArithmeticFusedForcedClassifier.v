@@ -2,7 +2,7 @@
     complete intermediate product classifier to occur in that observer.
     The caller can identify the classifier in a different, larger table. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer ArithmeticFusedCompactDomain
  ArithmeticTypingInversion ArithmeticTypingFunctionality ArithmeticJointApplicationAssembly ArithmeticRelativeHornCases ArithmeticRelativeHornArguments
@@ -11,12 +11,11 @@ Module ArithmeticFusedForcedClassifier.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation ap:=(binary TApp).
 Local Abbreviation pi:=(binary TPi).
 Local Abbreviation Ty:=ArithmeticNormalizedProgram.Typing.
 Local Abbreviation inc:=ArithmeticFusedCompactDomain.inclusion.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition children K n D f u A B:=And (typing K n D f (pi A B)) (And (typing K n D u A) (Le (pi A B) (normal_bound K))).
 Lemma children_ren K n D f u A B g:rename_formula g (children K n D f u A B)=children (rename_parameters g K) (rename_term g n) (rename_term g D)
  (rename_term g f) (rename_term g u) (rename_term g A) (rename_term g B).

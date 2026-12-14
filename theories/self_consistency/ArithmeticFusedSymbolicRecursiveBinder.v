@@ -3,19 +3,18 @@
     ReadN receipt, a strictly smaller script, and its full greedy history at
     the unchanged sweep length. Either child can be projected again. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticCapturedBinderRead ArithmeticCapturedBinderRows ArithmeticCapturedPairedBinders
  ArithmeticFusedSymbolicPlateauSweep ArithmeticFusedSymbolicPlateauReplay ArithmeticNormalHistorySyntax ArithmeticParallelPassObservation ArithmeticProductResidualHistories
  ArithmeticGreedyProductProjection ArithmeticBinaryConstructors ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticCapturedBetaEndpoint ArithmeticDomainSyntax.
 Module ArithmeticFusedSymbolicRecursiveBinder.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation frm:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history.
 Local Abbreviation binder:=ArithmeticCapturedBinderRead.binder. Local Abbreviation script:=ArithmeticCapturedBinderRead.script.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation fields:=ArithmeticCapturedPairedBinders.fields.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in field a].
 Definition cell Q (pass:nat->term) n k U t raw h val rounds L:=And (frm pass)(And (row Q n k U t raw h val)(hist (pass 0)(pass 5)n raw val rounds L)).
 Lemma cell_ren Q pass n k U t raw h val rounds L f:rename_formula f (cell Q pass n k U t raw h val rounds L)=
  cell (rename_parameters f Q)(ren f pass)(rn f n)(rn f k)(rn f U)(rn f t)(rn f raw)(rn f h)(rn f val)(rn f rounds)(rn f L).

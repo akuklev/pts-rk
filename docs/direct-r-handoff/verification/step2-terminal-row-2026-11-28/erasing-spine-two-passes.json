@@ -1,0 +1,225 @@
+{
+  "source_head": "2990dd55",
+  "scope": "Two actual greedy passes, in possibly different finite tables, return the literal universe for an object-variable number of nested erasing lambdas and applications of the selected binder. The source supplies the two observed passes and the structural spine rows. Positive closed original typing and beta-equality examples cover every standard arity. This result concerns the subject. The general companion classifier and normalized public endpoints require further work.",
+  "verification": {
+    "modules": [
+      "Native",
+      "Family",
+      "Shape",
+      "Fold",
+      "Views",
+      "Action",
+      "Map",
+      "Bounds",
+      "Fusion",
+      "Selected",
+      "Neutral",
+      "TwoPass",
+      "Cost"
+    ],
+    "logical": "ErasingSpine",
+    "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+    "fresh": "fresh-eia5nv3g",
+    "stages": [
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh Native.v",
+        "start": "2026-11-29T11:45:01.513184+00:00",
+        "end": "2026-11-29T11:45:02.739359+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/Native.log",
+        "sha256": "428cfa90f16bc6accab751adf785f4e038b0775075002ffb4830a8af41f0919e",
+        "closed": 3
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh Family.v",
+        "start": "2026-11-29T11:45:02.740131+00:00",
+        "end": "2026-11-29T11:45:04.457054+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/Family.log",
+        "sha256": "fe6ae4b68b7f96fd76fbf9cebe6ca6b0c95cbf235c18cdb8f85b7f2440409d54",
+        "closed": 2
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh Shape.v",
+        "start": "2026-11-29T11:45:04.457774+00:00",
+        "end": "2026-11-29T11:45:09.067434+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/Shape.log",
+        "sha256": "dae16483e705b80cd7b6acd70ba95ca41875107306c10331250076858e879b1c",
+        "closed": 3
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh Fold.v",
+        "start": "2026-11-29T11:45:09.068464+00:00",
+        "end": "2026-11-29T11:45:12.120133+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/Fold.log",
+        "sha256": "f1893da7161f77d32c19f9ed79abffbaaad09bcab9c547a3ea3dc2eea1a9977b",
+        "closed": 0
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh Views.v",
+        "start": "2026-11-29T11:45:12.121780+00:00",
+        "end": "2026-11-29T11:45:21.285650+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/Views.log",
+        "sha256": "aa99751f65dddcb2315f440d3ea38a0ef3736646176bc6ebca9713c1bf7eafbf",
+        "closed": 1
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh Action.v",
+        "start": "2026-11-29T11:45:21.287578+00:00",
+        "end": "2026-11-29T11:45:29.414404+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/Action.log",
+        "sha256": "68eaf837fc233cc3edd80e97a8be0db6ea82ebb0b65596bcc1ec6e5feae4336a",
+        "closed": 0
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh Map.v",
+        "start": "2026-11-29T11:45:29.416925+00:00",
+        "end": "2026-11-29T11:45:47.121715+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/Map.log",
+        "sha256": "4dbfbe9bdc0c29455a7589ffa930e3a3919fc29dff518af1594442205a574df9",
+        "closed": 1
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh Bounds.v",
+        "start": "2026-11-29T11:45:47.126453+00:00",
+        "end": "2026-11-29T11:45:59.069054+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/Bounds.log",
+        "sha256": "d67385e5b07753ccc66e1a379829a4afb929fd523d8a8de1ba5829cd9ba85018",
+        "closed": 1
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh Fusion.v",
+        "start": "2026-11-29T11:45:59.070946+00:00",
+        "end": "2026-11-29T11:46:21.535936+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/Fusion.log",
+        "sha256": "888d23d26e607b9398321f0c46658017700796305e53f7f38ec3aa202fc85e8c",
+        "closed": 2
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh Selected.v",
+        "start": "2026-11-29T11:46:21.540649+00:00",
+        "end": "2026-11-29T11:46:36.115678+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/Selected.log",
+        "sha256": "9ba287090b7bd0f0d0ce4ac5f483e1fc5999ec2fbe17576fb0f432aa4570d405",
+        "closed": 1
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh Neutral.v",
+        "start": "2026-11-29T11:46:36.125040+00:00",
+        "end": "2026-11-29T11:46:49.151060+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/Neutral.log",
+        "sha256": "3f76caf302231006801d8b99bec2b25c4dcd2eb7765ae34c8d6104e1402e4f7d",
+        "closed": 1
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh TwoPass.v",
+        "start": "2026-11-29T11:46:49.153915+00:00",
+        "end": "2026-11-29T11:47:03.091457+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/TwoPass.log",
+        "sha256": "cc1c5c148c09293349a51f664d148b43790e07149c2c3f3a996a3355eaac22c9",
+        "closed": 1
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh Cost.v",
+        "start": "2026-11-29T11:47:03.094125+00:00",
+        "end": "2026-11-29T11:47:34.228348+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/Cost.log",
+        "sha256": "c52c0c04a7234028bc26537199b486c5853a87173af5d4df4d0cf913e32bc17d",
+        "closed": 1
+      },
+      {
+        "command": "ERASING_SPINE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-ea/check.sh kernel -norec ErasingSpine.Native -norec ErasingSpine.Family -norec ErasingSpine.Shape -norec ErasingSpine.Fold -norec ErasingSpine.Views -norec ErasingSpine.Action -norec ErasingSpine.Map -norec ErasingSpine.Bounds -norec ErasingSpine.Fusion -norec ErasingSpine.Selected -norec ErasingSpine.Neutral -norec ErasingSpine.TwoPass -norec ErasingSpine.Cost",
+        "start": "2026-11-29T11:47:34.236887+00:00",
+        "end": "2026-11-29T11:47:56.255065+00:00",
+        "exit": 0,
+        "log": "fresh-eia5nv3g/kernel.log",
+        "sha256": "39188259aec30f76f946acc1b542d4b9cc0276f8a0a6f6d17ba6d66aa97e22fd",
+        "closed": 0
+      }
+    ],
+    "sources": {
+      "Native.v": "12d9dc3fd568b3503f1d49f395ddd85c8efdc2ea7b9583980ca21ec10061d049",
+      "Family.v": "d2c8f86e9e484fb4ddb0f9995818752568169cc3f53f9402c554302c3589f0b6",
+      "Shape.v": "1e2b2fb1ab363c4e3a1ed81e47961b623a75e5fa100e835bd1c6d009b407b299",
+      "Fold.v": "bfb1cad9e2da3ba8df7389e492874e41c8db9f464e87a50199011923b4c96ac4",
+      "Views.v": "f19392b4bf80307c6edd5d6dbdb45fedae805bd6891757a11a7c3b797648283c",
+      "Action.v": "8566d68855cbe58e4eff52a58b29b7c0ffe642e0b838b0f76b6bdff74868124f",
+      "Map.v": "0258f67896d5fbc4b91c3efff14ca70e1e7d9a6bbda03c85e098c0d7fd22ff56",
+      "Bounds.v": "d9a7e318aed5a2fd27f62f2cb4a183ed2818fd5fd64abb165cd0a169892d832c",
+      "Fusion.v": "926e13a110c7f952b2a8c1238526992c43a8c3767f2e063218b32fef86f82c2b",
+      "Selected.v": "0c2ebcee34a50306c83f3d63714d9773a7a6127d005023f955c98f9ae0400ab5",
+      "Neutral.v": "f7325ad00e39472975d37150fcc8b2833602e401ed94b47b16d514e6a9f64675",
+      "TwoPass.v": "52323e3cfc15b16e074542521d7567b00d56bf22c986f59247a19391c07bf5f1",
+      "Cost.v": "ce7a98f81ac98056211669b63b90f6f7d4dab6638a795271f33660e368572766"
+    },
+    "objects": {
+      "Native.vo": "38525095981e127276c6e30f1f45cbf6315960adb905d6d7df933ea3365b0adc",
+      "Family.vo": "fe60cc905d6f3ab415c24e810a3dd052db4aae08727487c28b8c98eb62853a8a",
+      "Shape.vo": "e142b9ae488ee4e074c659cf0acea8da50bed7350e04a2277881aae28458b590",
+      "Fold.vo": "3bcda61d67562146db68a55bafa3e6900670d68677a2df16e1b45fd14e15199d",
+      "Views.vo": "87267c548673b6a2fb5b9a78e8ad5f23e7a1cdc73e4e52884595f2cd1a5a5a88",
+      "Action.vo": "a2afee18c0d31c0af9c121641a356ffea176e0275915db0af71e7dec7647b5e4",
+      "Map.vo": "c50ee960768acfb92ddff020867540a8790c978f6e9d3e78e6a327c950178485",
+      "Bounds.vo": "34917019604a6e3d9e18b85dd7e90991bb98a7b90bb364f5267e63a9a9e294ca",
+      "Fusion.vo": "7d89001e8343c7acdc1433d7c4fac0871e9f1904fbd98543263682c740767119",
+      "Selected.vo": "1dc4c2118366f0791df57df40d0e17019159f1c26e2f12f65fef57f2494e5c06",
+      "Neutral.vo": "9795d04e02ddc15e4663590014e2f8eca2fbb23cc2539fa56526fd9a3146260d",
+      "TwoPass.vo": "47fc16b692bf394ec3f95b55b8b7a91af91c6534b7c6415634e7f88961462f56",
+      "Cost.vo": "da884ff47e98f4788364fb287afbf63ebdea2e38b785439be03a6a0f876c1571"
+    },
+    "imports": {
+      "_build/step2-erasing-high/ErasingPass.v": "bf2e3bdb8634ddb77a9fecd1564d599108e1626b618a9d2b712cea85769c73b2",
+      "_build/step2-erasing-high/ErasingPass.vo": "4a02bbe7f1634dc960a88d0601b320cd4b74ccb5f02093ffd9ca91debd70af24"
+    },
+    "kernel_roots": [
+      "ErasingSpine.Native",
+      "ErasingSpine.Family",
+      "ErasingSpine.Shape",
+      "ErasingSpine.Fold",
+      "ErasingSpine.Views",
+      "ErasingSpine.Action",
+      "ErasingSpine.Map",
+      "ErasingSpine.Bounds",
+      "ErasingSpine.Fusion",
+      "ErasingSpine.Selected",
+      "ErasingSpine.Neutral",
+      "ErasingSpine.TwoPass",
+      "ErasingSpine.Cost"
+    ],
+    "kernel_prerequisites": "precompiled",
+    "comparison": "_build/step2-remote/erasing-source-classifier/checked-7n1g5mkk/kernel.log",
+    "comparison_sha256": "6e31375bb309cd8c422767f2293fa0f8d2f6e1b5b026971da6306a6655293fa0",
+    "extra_assumptions": [],
+    "closed": 17,
+    "profiles": {
+      "carrier": [
+        0,
+        46
+      ],
+      "one_table": [
+        1,
+        48
+      ]
+    },
+    "width": "q0+q4 + (q2 + (s2 + (s0+s4)))",
+    "positive": "Family.checked for all arities, input and argument sort indices, domain grade 2 at every positive arity. Native test exercises changing annotations and arguments.",
+    "boundary": "Two observed actual rows from any two finite pass frames. Computes their result. No pass totality, original proof tree reconstruction or normalized typing inversion is assumed or supplied by the raw theorem.",
+    "compiler": [
+      "The Rocq Prover, version 9.2",
+      "compiled with OCaml 4.14.2"
+    ]
+  },
+  "archive": "erasing-spine-two-passes.tar.gz",
+  "archive_sha256": "50b06d7dc3299de93bf3ccfca1bf3cf38d7b58feb7327d5bfe54f3b06163bf6d"
+}

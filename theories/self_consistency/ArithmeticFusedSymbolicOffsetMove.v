@@ -2,7 +2,7 @@
     telescope lookup map together, using the one fixed offset allocation
     at arbitrary source cutoff. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetSetup
  ArithmeticProjectedBinderBudget ArithmeticProjectedBinderOffsets ArithmeticProjectedBinderWeakening ArithmeticOffsetSubstitutionSetup ArithmeticOffsetSubstitutionCarrier
  ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicOffsetEvidence ArithmeticFusedSymbolicOffsetMap ArithmeticFusedSymbolicVariableDepth ArithmeticFusedSymbolicTargetWindow
@@ -19,7 +19,7 @@ Local Abbreviation alloc:=ArithmeticProjectedBinderBudget.allocation. Local Abbr
 Local Abbreviation typed:=ArithmeticProjectedBinderWeakening.typed. Local Abbreviation num:=ArithmeticTypedSourcePackets.nat_value.
 Local Abbreviation dst F:=(ArithmeticFusedSymbolicOffsetRoot.target F Zero Zero). Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
 Local Abbreviation ev:=ArithmeticFusedSymbolicOffsetEvidence.evidence. Local Abbreviation pt:=ArithmeticFusedSymbolicOffsetEvidence.point. Local Abbreviation depth:=ArithmeticFusedSymbolicVariableDepth.depth.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition local G F v Q n d E b c cv (mf:derives G (alloc F v))(space:derives G (Le (syntax_bound Q) v))
  (d0:derives G (Le (Succ d)(width v)))(e0:derives G (Le (xt E b)(width v)))(n0:derives G (Le (Add n d)(data v)))(b0:derives G (Le b(data v)))

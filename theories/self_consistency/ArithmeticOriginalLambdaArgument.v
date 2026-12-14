@@ -2,7 +2,7 @@
     a lambda. Its actual classifier selects the formation witnesses used by
     both the stored label and the variable declaration. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticArgumentPruning
  ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda
  ArithmeticLambdaClassifierComponents ArithmeticSourceBinderOffsets ArithmeticLambdaGradeDecoration ArithmeticLambdaCallOrigin ArithmeticFreshProductGrades
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticOriginalLambdaArgument.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation lam:=(binary TLam).
@@ -23,7 +23,6 @@ Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation frame S1 X:=(ArithmeticSelectedDeclarationHead.inputs S1 (prefixes X)(obs X)).
 Local Abbreviation product:=ArithmeticLambdaCallOrigin.input.
 Local Abbreviation mark:=ArithmeticLambdaCallOrigin.origin.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition args (n D A C c cv a i b j:term) (k:nat):=match k with 0=>n|1=>D|2=>A|3=>C|4=>c|5=>cv|6=>a|7=>i|8=>b|_=>j end.
 Definition basis X n D A t C c cv a i b j:=product X (args n D A C c cv a i b j) t.
 Definition extracted G X n D T c cv A t Z:=forall K f C a i b j,ext G K f->

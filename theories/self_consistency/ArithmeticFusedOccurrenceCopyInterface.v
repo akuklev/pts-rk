@@ -3,7 +3,7 @@
     Passing through a reducer consumes the actual child edge and stores
     its returned body reading. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticContextInsertionSyntax
  ArithmeticCallSyntax ArithmeticCallCongruence ArithmeticFactTransport ArithmeticRankedRedexProgram ArithmeticRankedRedexCases
  ArithmeticRankedOccurrenceInduction ArithmeticRankedCompactRows ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticFusedZeroApplication
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyInterface.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation st:=subst_term.
 Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp. Local Abbreviation lam:=(binary TLam).
 Local Abbreviation rk:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation models:=ArithmeticUniformStampObservers.models.
@@ -39,7 +39,6 @@ Lemma reading_sub p n t l i j f:subst_formula f(reading p n t l i j)=reading(sub
 Proof. apply ArithmeticOccurrenceRouteAlternatives.branch_sub. Qed.
 Lemma reading_bounded p n t l i j:bounded(reading p n t l i j).
 Proof. apply ArithmeticOccurrenceRouteAlternatives.branch_bounded. Qed.
-Local Ltac get H:=first[exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition pack G p n t l i j s k (B:forall x,x<7->derives G(Le(s(x+k))(p 0)))(H:derives G(side(p 0)(p 1)n t l i j s k)):
  derives G(reading p n t l i j).
 Proof.

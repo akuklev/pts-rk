@@ -1,7 +1,7 @@
 (** Replace an arbitrary original normal term through the actual offset
     identity. In particular a lambda domain need not be a context lookup. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticRelativeModelCarrier ArithmeticHereditaryProgram
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticScopeCarrier ArithmeticNormalCallBounds
@@ -17,7 +17,7 @@ Local Abbreviation K:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation Q:=ArithmeticTypingOffsetParameters.substitutions.
 Local Abbreviation common:=ArithmeticOffsetIdentityEnvironment.common.
 Local Abbreviation current:=ArithmeticOffsetIdentityEnvironment.current.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition frame W L P J m h n E A:=ArithmeticFusedFutureOffsetEntries.Frame W L (Q P) J m h n n E Zero A A A.
 Definition prepare_scoped G O I W L P J m h n C E t T A
  (H:derives G (common O I W L P J m h n C E t T))

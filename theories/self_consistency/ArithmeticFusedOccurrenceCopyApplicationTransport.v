@@ -1,7 +1,7 @@
 (** Carry an arbitrary already-generated application through an actual
     substitution. Its input and output rank observers may differ. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticCallSyntax ArithmeticCallCongruence ArithmeticTreeDeductions
  ArithmeticSelectedStampProgram ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedOccurrenceInduction ArithmeticUniformRankedNodes
  ArithmeticUniformStampObservers ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceApplicationImages ArithmeticOccurrenceRouteAlternatives
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyApplicationTransport.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation app:=(binary TApp).
 Local Abbreviation stamp:=ArithmeticRankedRedexProgram.app_stamp. Local Abbreviation op:=ArithmeticRankedRedexProgram.Application.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation ent:=ArithmeticRankedRedexCases.entry. Local Abbreviation model:=ArithmeticRankedRedexCases.model_at.
@@ -17,7 +17,6 @@ Local Abbreviation models:=ArithmeticUniformStampObservers.models. Local Abbrevi
 Local Abbreviation sel p n k t l g:=(ArithmeticSelectedStampProgram.selected (p 9)(guard p)n k t l g).
 Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models. Local Abbreviation move:=ArithmeticOccurrenceCopyDescent.move.
 Local Abbreviation reading:=ArithmeticFusedOccurrenceCopyApplicationView.reading. Local Abbreviation lang:=ArithmeticFusedOccurrenceCopyApplicationView.language.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Local Ltac lift_fact mv H:=let u:=fresh in pose proof (mv _ H) as u;repeat first[
  rewrite ArithmeticUniformStampObservers.models_ren in u|rewrite ArithmeticOccurrenceCopyDescent.models_ren in u|rewrite ArithmeticOccurrenceCopyDescent.move_ren in u|
  rewrite ArithmeticSelectedStampProgram.selected_rename in u|rewrite ArithmeticUniformStampObservers.guard_ren in u|rewrite ArithmeticBinaryConstructors.binary_rename in u|

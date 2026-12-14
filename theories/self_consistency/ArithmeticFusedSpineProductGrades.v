@@ -2,14 +2,14 @@
     children. Recover all codes and the exact Maximum in an independent
     model selected solely from that fixed numerical bound. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDomainDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticCallSyntax ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticNaturalModelRecovery ArithmeticNumericEnvelopes ArithmeticMaximumFunctionality ArithmeticTypedSourceProductGrade
  ArithmeticFusedSpineVariableResult ArithmeticFactTransport ArithmeticStructuralCallBounds ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticModelCarrier ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticWitnessAssignments ArithmeticLocalAssignments ArithmeticClauseRenaming ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax ArithmeticTypedSortRule ArithmeticTypedSourceProductTyping ArithmeticTypedSourcePackets ArithmeticArgumentPruning ArithmeticContextInsertionSyntax ArithmeticBinaryConstructors.
 Module ArithmeticFusedSpineProductGrades.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation model:=ArithmeticCheckerFacts.model.
 Local Abbreviation fact:=ArithmeticCheckerFacts.fact.
 Definition capacity r:=Add (ArithmeticNumericEnvelopes.head_limit r) (invoke Maximum [r;r;r]).
@@ -41,7 +41,6 @@ Definition limited r a av b bv c cv:=And (Le (Succ av) cv) (And (Le bv cv) (And 
 Lemma limited_ren r a av b bv c cv f:rename_formula f (limited r a av b bv c cv)=limited (rename_term f r) (rename_term f a) (rename_term f av)
  (rename_term f b) (rename_term f bv) (rename_term f c) (rename_term f cv).
 Proof. unfold limited;cbn [rename_formula rename_term];rewrite capacity_ren;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition small G S R T r a av b bv c cv (MS:derives G (model S R (Succ S))) (MT:derives G (model (capacity r) T (Succ (capacity r))))
  (N:derives G (numbers S R a av b bv c cv)) (C:derives G (Le cv r)):
  derives G (And (numbers (capacity r) T a av b bv c cv) (limited r a av b bv c cv)).

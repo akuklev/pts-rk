@@ -1,7 +1,7 @@
 (** The actual selected body and codomain residues come with their original
     substitution facts and the remaining sweeps to the same endpoints. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticFormulaActions ArithmeticDomainSyntax
  ArithmeticWorkerBodyParallelRoot ArithmeticParallelPassObservation ArithmeticParallelPassBounds ArithmeticParallelRoundStep ArithmeticParallelRoundSyntax
@@ -15,7 +15,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
- ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation parts:=ArithmeticTypedSourceParallelEntries.parts.
 Local Abbreviation root:=ArithmeticWorkerBodyParallelRoot.root.
@@ -50,7 +50,6 @@ Definition certificate M n a t C x r:=exists_block 7 (space 7 M)
  (let p:=slots (Var 0) (Var 1) (Var 2) (Var 3) (Var 4) (Var 5) (Var 6) in
  And (ready (up 7 M) p) (And (result (up 7 M) p (up 7 n) (up 7 a) (up 7 t) (up 7 x) (up 7 r))
  (result (up 7 M) p (up 7 n) (up 7 a) (up 7 C) (up 7 x) (up 7 r)))).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Theorem refine G P h M b T n a t C x r (MP:derives G (conditions P)) (NF:derives G (parts P n a t C x))
  (H:derives G (ArithmeticTypedSourceParallelEntries.certificate h M b T n a t C x (Succ r))):derives G (certificate M n a t C x r).
 Proof.

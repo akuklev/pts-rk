@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptAssignmentWeakening)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptProbeEntry ManuscriptSourceCoherence ManuscriptArithmeticTyping
+  ManuscriptArithmeticPass ManuscriptArithmeticDecoration ManuscriptObservationCost
+  ManuscriptErasureShift ManuscriptSignedShift ManuscriptUntaggedEquality ManuscriptSourceAssignments
+  ManuscriptComparisonNodes ManuscriptHeightComparison ManuscriptGeneratedComparison ManuscriptFormationHeight ManuscriptHeightEquality ManuscriptSourceTyping ManuscriptSourceStageTyping))

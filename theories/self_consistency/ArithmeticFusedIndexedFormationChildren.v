@@ -1,7 +1,7 @@
 (** The exact frame and answers to use for the earlier structural rows.
     All replacements are observed in the one frozen terminal worker. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameActions
@@ -25,7 +25,7 @@ Local Abbreviation ext:=(binary GExtend). Local Abbreviation sort:=(unary TSort)
 Local Abbreviation lift:=ArithmeticLiftedEnvironmentSyntax.lifted.
 Local Abbreviation ty:=ArithmeticFusedCompactVariableOrigin.typed.
 Local Abbreviation item:=ArithmeticFusedZeroTypedApplication.point.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
+Import EAProofTactics.ProjectField.
 Definition at_named G O N Q r k C n D E t A x V y (eq:derives G (Eq x y))
  (h:derives G (item O N Q r k C n D E t A x V)):derives G (item O N Q r k C n D E t A y V).
 Proof.

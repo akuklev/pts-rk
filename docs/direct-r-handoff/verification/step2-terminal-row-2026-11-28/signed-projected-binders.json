@@ -1,0 +1,237 @@
+{
+  "head": "2990dd55",
+  "source": "application-read-residual.json",
+  "prior_archive_sha256": "e945f1e4660cf375b05738f9e044e56518fe3895e10ca2cb68135e4664688de4",
+  "total_objects": 3177,
+  "new_kernel_checked": 22,
+  "supplement": [
+    "PTSrk.SelfConsistency.ArithmeticFusedPathClosure",
+    "PTSrk.SelfConsistency.ArithmeticFusedScopedPaths",
+    "PTSrk.SelfConsistency.ArithmeticFusedLookupRecovery",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureAnchor",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureRebase",
+    "PTSrk.SelfConsistency.ArithmeticFusedFuturePrefixComposition",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureOffsetComposition",
+    "PTSrk.SelfConsistency.ArithmeticFusedLookupIndex",
+    "PTSrk.SelfConsistency.ArithmeticFusedInsertionPaths",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureGuardedWorld",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionEnvelope",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionBinder",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertions"
+  ],
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "closed_reports": 12,
+  "stages": {
+    "SignedRoute": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "SignedRoute.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:58:28.071857+00:00",
+      "end": "2026-11-29T15:58:30.975333+00:00",
+      "seconds": 2.9,
+      "log_sha256": "13c1c785036d4291343c68edd96cbd2fbf9b1f21efe787711094cf2f61579701",
+      "closed": 1,
+      "source_sha256": "0b2b4a8209f9661d95eb79c6dd2ffd87c1ec7d06d964d8f480cace4c5df43281",
+      "object_sha256": "6026a43e0ecbe7a63e006767bf7824a0da344c4735988e408375208a033a759d"
+    },
+    "AbsentSubject": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "AbsentSubject.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:58:30.976510+00:00",
+      "end": "2026-11-29T15:58:34.106429+00:00",
+      "seconds": 3.13,
+      "log_sha256": "8bd3bb28ca5f00e39f5b166e272ead99249e7921026772c34e8ef71dbe199cd8",
+      "closed": 1,
+      "source_sha256": "de0f907c7a55b47fb47fe743960852fb88e37aab476253d03101f65902c90666",
+      "object_sha256": "e95ea9dc0c7d2e0a78b0a1c66c62175c2c30d13f355da6b819b91748ce691a72"
+    },
+    "OriginalIntroduction": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "OriginalIntroduction.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:58:34.107758+00:00",
+      "end": "2026-11-29T15:58:37.390540+00:00",
+      "seconds": 3.28,
+      "log_sha256": "a65929bd80f736e5dc3cbe5e7444db3f473431a0a9d1bacd501c67eb5697c6e0",
+      "closed": 1,
+      "source_sha256": "8b1fb68c99126115d8e36e07a2a9b7758c57811c96f7b20b6b9d11606d817f31",
+      "object_sha256": "b364f73ad69afcd69a2b300dcade4b69d3cc765fc31a083868d62f40455b0363"
+    },
+    "LiteralIntroduction": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "LiteralIntroduction.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:58:37.391757+00:00",
+      "end": "2026-11-29T15:58:40.939024+00:00",
+      "seconds": 3.55,
+      "log_sha256": "e32357b01ce1cf84914ea14c4b601a39b8368fa5f25e15118f29d30638dbd6e2",
+      "closed": 1,
+      "source_sha256": "23b44ec096f2fc860133fe6a73116c00306d51924811365e07d66d5a725e251d",
+      "object_sha256": "592d7841a22d03813f528fd4fd450997532e0e5c85b43c4a4d4328515b0a3f8b"
+    },
+    "BinderFields": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "BinderFields.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:58:40.940362+00:00",
+      "end": "2026-11-29T15:59:43.943795+00:00",
+      "seconds": 63.0,
+      "log_sha256": "23686aabf609d4a9e3d45f23795cd8fbaa16104f4509256861bb2dde9c899930",
+      "closed": 2,
+      "source_sha256": "7b135529d8e6d5793debbe855f3554939b2dfa35b8227da6779076f260d6f0fe",
+      "object_sha256": "7f55d94e450c902f58984437b18843902b3ca85477fc43e4fd9c61673b0073c1"
+    },
+    "BinderOrigin": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "BinderOrigin.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:59:43.945356+00:00",
+      "end": "2026-11-29T15:59:50.129961+00:00",
+      "seconds": 6.18,
+      "log_sha256": "c6b0bd2c09aa0159b125be81936efe86fc265d07a2932230dbb7948172cc01f4",
+      "closed": 2,
+      "source_sha256": "03be5ab0ab3500ffb5a2ca9455ec5fef03de1d14a2878340dcf68ab61157f39c",
+      "object_sha256": "4683745aac8e2607392d144193e9987d37df8f3009f768200c1d8d77f687c1f7"
+    },
+    "PrincipalRead": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "PrincipalRead.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:59:50.131066+00:00",
+      "end": "2026-11-29T15:59:53.402869+00:00",
+      "seconds": 3.27,
+      "log_sha256": "f060897bea3720783c7d8f15520e5596a355cb0d5b36a18f474d1a30807e196b",
+      "closed": 1,
+      "source_sha256": "0218a852b71602605cce4a17707026bb45d9beb63356a86effe5563b3e22c5df",
+      "object_sha256": "a885f2cc410eda613559f6f921de2ef4ca4224db3992f545b695fbd67855cdc8"
+    },
+    "IdentityReturn": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "IdentityReturn.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:59:53.404203+00:00",
+      "end": "2026-11-29T15:59:56.662004+00:00",
+      "seconds": 3.26,
+      "log_sha256": "8f409e21c9882d324873901e49a5243394743ba17289d36123c9aa92f2712abf",
+      "closed": 1,
+      "source_sha256": "e71c9c1648ddbf7bd9ad274fe8d763676941cae7f46989e1035669806748961f",
+      "object_sha256": "2cdee0f7c5b2e861b10f3d306175a0e7a00ed5f9bce47289d858d5be4db6d9b1"
+    },
+    "ResidualBeta": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "ResidualBeta.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:59:56.663234+00:00",
+      "end": "2026-11-29T16:00:00.343195+00:00",
+      "seconds": 3.68,
+      "log_sha256": "195682af86386617b3bcf30131d3d7a02fff9970a44fc383d797cef0e8d69d8a",
+      "closed": 2,
+      "source_sha256": "8c50ff08b28db67051be3417cefc20a5986efcdfb2f0b720c3893461855b984c",
+      "object_sha256": "bf94fc39e4c9ce9ac7cdfeee29be2f89ed3b8dd0cd58e0836938cd0284f6b9a0"
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "LocalLookup.SignedRoute",
+        "-norec",
+        "LocalLookup.AbsentSubject",
+        "-norec",
+        "LocalLookup.OriginalIntroduction",
+        "-norec",
+        "LocalLookup.LiteralIntroduction",
+        "-norec",
+        "LocalLookup.BinderFields",
+        "-norec",
+        "LocalLookup.BinderOrigin",
+        "-norec",
+        "LocalLookup.PrincipalRead",
+        "-norec",
+        "LocalLookup.IdentityReturn",
+        "-norec",
+        "LocalLookup.ResidualBeta"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:00:00.343835+00:00",
+      "end": "2026-11-29T16:00:41.895203+00:00",
+      "seconds": 41.55,
+      "log_sha256": "063170cf6751fb145c5ee6e54bd4a16d1421ac37746c130ec38b81a65ca093e5"
+    },
+    "additional-kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedPathClosure",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedScopedPaths",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedLookupRecovery",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureAnchor",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureRebase",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFuturePrefixComposition",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureOffsetComposition",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedLookupIndex",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedInsertionPaths",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureGuardedWorld",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionEnvelope",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionBinder",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertions"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:00:42.376941+00:00",
+      "end": "2026-11-29T16:00:51.884878+00:00",
+      "seconds": 9.51,
+      "log_sha256": "90aee15cb65174bbbcf33c15ff73303b6f0f916ce4dfc8eed43bb80ce81597be"
+    }
+  },
+  "archive": "signed-projected-binders.tar.gz",
+  "archive_sha256": "02633b2b758a1183749d6a3ce813ea41a77321dd1ee5a08136596795e7a36e69",
+  "scope": "Original projected binder generation recovers principal and child typings, actual depth and grade guards and a bounded signed path from the principal classifier to the caller classifier. Each edge is a projected original equality at its own universe. PrincipalRead.application recovers both products, the operand, application substitution and body in the actual projected beta case. IdentityReturn.typed derives successor typing when the lambda returns its operand and the actual classifier is its domain or the family is its weakening. ResidualBeta.shrinking integrates both results at the active fixed-table caller. Transport at a general product path, small-table equality and growing intermediate typing remain open."
+}

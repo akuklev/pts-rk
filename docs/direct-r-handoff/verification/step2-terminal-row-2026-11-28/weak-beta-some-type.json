@@ -1,0 +1,114 @@
+{
+  "Vacuous": {
+    "start": "2026-11-29T17:00:46.094196+00:00",
+    "argv": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-beta-some.5PvzXb6P/check.sh",
+      "Vacuous.v"
+    ],
+    "source_sha256": "59359dd54352a35d5caba43bc37815a00f526b4398e610c4241a8ff43262d944",
+    "end": "2026-11-29T17:00:51.272611+00:00",
+    "seconds": 5.178456333989743,
+    "exit": 0,
+    "log_sha256": "21c1bf06af63e92e3b9870987051e350db40ce73e16b7af0c385c2715edaa392",
+    "object_sha256": "2b7a3d64173eb3f0e5c0b13f45189462ff432214332a74643d48ef378dea06a8"
+  },
+  "SortOrigin": {
+    "start": "2026-11-29T17:06:06.350416+00:00",
+    "argv": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-beta-some.5PvzXb6P/check.sh",
+      "SortOrigin.v"
+    ],
+    "source_sha256": "8db9b80d7b0f795cf9c2a391e46c5a0b5b2c6e1417feca265b275eb91f528381",
+    "end": "2026-11-29T17:06:16.295350+00:00",
+    "seconds": 9.945712374988943,
+    "exit": 0,
+    "log_sha256": "aa5be6287040ca433b4819a4682847c5261fdfa76522810ece8dda6b063141cc",
+    "object_sha256": "317ba31abef274f7528013861577f83a651b8104785534002415630828a11a3b"
+  },
+  "Caller": {
+    "start": "2026-11-29T17:07:08.326562+00:00",
+    "argv": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-beta-some.5PvzXb6P/check.sh",
+      "Caller.v"
+    ],
+    "source_sha256": "a300d294760bd6bc01b5ce22edc81a8c603367de95c312d726f1a379707b57ab",
+    "end": "2026-11-29T17:07:16.569992+00:00",
+    "seconds": 8.24344116699649,
+    "exit": 0,
+    "log_sha256": "717b0288594484aeeec86eaf76a2312f6011462849e01c4ba201cb15aff1a22d",
+    "object_sha256": "5407ea7be879a3f707007b1f2f19d16ad987e993842ccf9c1ab5a57028bb9fd8"
+  },
+  "Constant": {
+    "start": "2026-11-29T17:08:03.535221+00:00",
+    "argv": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-beta-some.5PvzXb6P/check.sh",
+      "Constant.v"
+    ],
+    "source_sha256": "fd62e234ce5a56dcc8e1810bf903f96056f8041feb9a1d51fafa540be704934d",
+    "end": "2026-11-29T17:08:09.257610+00:00",
+    "seconds": 5.722432583977934,
+    "exit": 0,
+    "log_sha256": "3d0d8e8d83be78701d23805effcbbfab5926608cc8fb6513dff16de0f99c3c18",
+    "object_sha256": "3e2ba394ff50c72cef883bc2f02b8462e68603804549a1f545c6e46ac7a30fd0"
+  },
+  "kernel": {
+    "start": "2026-11-29T17:08:29.167533+00:00",
+    "argv": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-beta-some.5PvzXb6P/check.sh",
+      "kernel",
+      "Stdlib.Arith.PeanoNat",
+      "Corelib.ssr.ssrunder",
+      "-norec",
+      "BetaSome.Vacuous",
+      "-norec",
+      "BetaSome.Booking",
+      "-norec",
+      "BetaSome.SortOrigin",
+      "-norec",
+      "BetaSome.Principal",
+      "-norec",
+      "BetaSome.Caller",
+      "-norec",
+      "BetaSome.Constant"
+    ],
+    "end": "2026-11-29T17:09:18.436311+00:00",
+    "seconds": 49.268931750033516,
+    "exit": 0,
+    "log_sha256": "ac143dba0969a5eab59adf5d46ac542ff7db5a7e8f990f58e0f08be23d4f8cf1"
+  },
+  "Booking": {
+    "start": "2026-11-29T17:04:20.179932+00:00",
+    "argv": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-beta-some.5PvzXb6P/check.sh",
+      "Booking.v"
+    ],
+    "source_sha256": "60e97a61e5ccc0956842aaaf0d427f90bb6a6604ebe350dcb3715b6f4bb6f147",
+    "end": "2026-11-29T17:04:25.312883+00:00",
+    "seconds": 5.133030917029828,
+    "exit": 0,
+    "log_sha256": "11afc11afaf709d6a9883fcbb5ef96ce4bb2a889b36f8d56419adc6815183475",
+    "object_sha256": "1980954fed2af579130d47e287be6ca8ea23bad715e4d0f0efc5d850e0fb9999"
+  },
+  "Principal": {
+    "start": "2026-11-29T17:04:25.357944+00:00",
+    "argv": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-beta-some.5PvzXb6P/check.sh",
+      "Principal.v"
+    ],
+    "source_sha256": "296182bf73f3abef4c6f6842c335c36b19c5cd02bbbe00160d2f7b6bc2fb9b34",
+    "end": "2026-11-29T17:06:18.480273+00:00",
+    "seconds": 113.1218550420017,
+    "exit": 0,
+    "log_sha256": "483d26801e274e6c883d296f91147e2d1b272af23a6fc27ce0feb2020f151422",
+    "object_sha256": "608aa1acea9a626c23e7ac575d67120ad2f875e22d8d74c9064155deb1842f9f"
+  },
+  "archive": "weak-beta-some-type.tar.gz",
+  "archive_sha256": "d44faf241fe58beef603003711e2ea4a23f5ede2a9151fa2a306d5037bf4931d"
+}

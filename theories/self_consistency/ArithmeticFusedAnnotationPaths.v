@@ -2,7 +2,7 @@
     The existential annotation at the destination follows the very same
     insertions while retaining low normality and its source code price. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticCallArguments
  ArithmeticCallBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticBoundedQuantifierBlocks
@@ -24,7 +24,7 @@ Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation limit P:=(ArithmeticFusedInsertionPaths.limit (T.world P)).
 Local Abbreviation box P:=(ArithmeticFusedInsertionPaths.box (T.world P)).
 Definition lift n:=T.ren (fun j=>n+j).
-Local Ltac field H0:=first [exact H0|exact (and_left _ _ _ H0)|let J:=constr:(and_right _ _ _ H0) in field J].
+Import EAProofTactics.ProjectField.
 Lemma lift_ren n P f:T.ren (lift_many n f) (lift n P)=lift n (T.ren f P).
 Proof. destruct P;unfold lift,T.ren,T.action;cbn;f_equal;first [apply W.ren_up|apply ArithmeticBoundedClauseSyntax.up_rename]. Qed.
 Lemma lift_sub n P f:T.sub (ArithmeticGroundHornSyntax.lifts n f) (lift n P)=lift n (T.sub f P).

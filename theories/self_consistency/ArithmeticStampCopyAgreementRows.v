@@ -1,7 +1,7 @@
 (** Compare the roots supplied by two literal stamp-copy tables. The
     variable case uses the same decoded numeral in both raw observers. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticTreeDeductions ArithmeticCallCongruence
  ArithmeticSourceModelWitnesses ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticRankedRedexCases
  ArithmeticRankedSubstitutionNodeData ArithmeticRankStampShiftFrame ArithmeticStampCopyAgreementSyntax ArithmeticStampCopyProgram ArithmeticStampCopyCases
@@ -10,7 +10,7 @@ Module ArithmeticStampCopyAgreementRows.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction
- ArithmeticStampCopyAgreementSyntax.ArithmeticStampCopyAgreementSyntax.
+ ArithmeticStampCopyAgreementSyntax.ArithmeticStampCopyAgreementSyntax EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
@@ -27,7 +27,6 @@ Lemma observers_ren p f:rename_formula f (observers p)=observers (ren f p).
 Proof. unfold observers;cbn [rename_formula];rewrite !ArithmeticStampCopyProgram.model_rename,!ArithmeticCheckerFacts.model_rename;reflexivity. Qed.
 Lemma cp_ren p flag k t l a f:rename_formula f (cp p flag k t l a)=cp (ren f p) flag (rn f k)(rn f t)(rn f l)(rn f a).
 Proof. destruct flag;unfold cp;rewrite ArithmeticStampCopyProgram.copied_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in get v].
 Definition variable G p k c l a b (M:derives G (observers p))(A:derives G (cp p false k (var c) l a))(B:derives G (cp p true k (var c) l b)):derives G (Eq a b).
 Proof.
  eapply (ArithmeticStampCopyCases.invert G (ArithmeticStampCopyViews.parameters (p 4)(p 5)(p 7)(p 6)) (p 12) k (var c) l a);[get M|exact A|].

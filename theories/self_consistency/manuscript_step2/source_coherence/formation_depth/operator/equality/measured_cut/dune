@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptMeasuredCut)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass ManuscriptSourceCoherence
+  ManuscriptPassRounds ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptFormationGraph
+  ManuscriptFundedFrame ManuscriptFundedApplication ManuscriptFundedSource ManuscriptFundedReplay
+  ManuscriptFundedStructural ManuscriptOriginalReplay ManuscriptFundedBoard ManuscriptFormationStages))

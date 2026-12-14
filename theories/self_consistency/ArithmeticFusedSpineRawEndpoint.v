@@ -2,7 +2,7 @@
     replacement directly in the fixed earlier worker. Only the argument's
     bare normality and the original substitution trace are used. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticFusedRawEndpoint ArithmeticFusedZeroReentry ArithmeticFusedZeroReplaySyntax
  ArithmeticFusedSpineFusion ArithmeticFusedSpineTyping ArithmeticFusedSpineDuplicate ArithmeticFusedSpineHead ArithmeticFusedRankOneEnvironmentReplay
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSpineRawEndpoint.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation common:=ArithmeticFusedSpineTyping.common.
 Local Abbreviation trace:=ArithmeticFusedSpineTyping.trace.
 Local Abbreviation upI:=ArithmeticIdentityReplaceSetup.rename_parameters.
@@ -24,7 +24,6 @@ Local Abbreviation resource:=ArithmeticFusedSpineHead.room.
 Local Abbreviation dims:=ArithmeticFusedRankOneEnvironmentReplay.inputs.
 Local Abbreviation reserve:=ArithmeticFusedZeroReentry.reserve.
 Local Abbreviation scope N n t:=(ArithmeticCheckerFacts.fact (syntax_table N) (Succ (syntax_bound N)) Scope [n;t]).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition recognizes G I P N k n J E F u w t h v y ds dy T (C:derives G (common I P N k n J E F u w))
  (H:derives G (trace I P N k n F u t h v y ds dy)) (MT:derives G (raw_model N (worker_bound N) T)):
  derives G (rec N T n (ext E u) t y).

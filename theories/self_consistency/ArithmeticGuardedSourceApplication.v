@@ -1,7 +1,7 @@
 (** The two original application rules, including a dependent codomain at
     a neutral head, with a nonlambda operand or a zero formation grade. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticCheckerProgram ArithmeticPairDeductions ArithmeticCallBounds
  ArithmeticGuardedPriceTemplate ArithmeticGuardedArgumentPrice ArithmeticGuardedSourceReserve ArithmeticGuardedArgumentEndpoint ArithmeticGuardedArgumentSelection ArithmeticGuardedArgumentWorker
  ArithmeticSourceModelWitnesses ArithmeticSourceBetaSelection ArithmeticSourceBetaLeafCases ArithmeticSourceBetaCommonRoom ArithmeticSourceLocations ArithmeticSourceTypedEndpoint ArithmeticTypedModelSyntax ArithmeticTermTowerBounds
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import ArithmeticGuardedSourceArgument Arithm
 From PTSrk.SelfConsistency Require Import ArithmeticGuardedApplicationFunding.
 Module ArithmeticGuardedSourceApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation ti:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation nm:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda.
@@ -24,7 +24,6 @@ Local Abbreviation endpt:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation obs:=ArithmeticSourceApplicationObservations.observations.
 Local Abbreviation fields:=ArithmeticGuardedPriceTemplate.fields.
 Local Abbreviation sz:=ArithmeticGuardedArgumentSelection.size.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Local Ltac near H:=first [get H|let z:=constr:(and_left _ _ _ H) in get z|let z:=constr:(and_right _ _ _ H) in near z].
 
 Local Abbreviation target:=ArithmeticSourceApplicationSelection.target.

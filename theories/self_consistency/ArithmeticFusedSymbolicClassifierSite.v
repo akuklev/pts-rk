@@ -1,7 +1,7 @@
 (** The original variable-headed application supplies both the substitution
     square and its scopes at the selected slot. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticSelectedStampWitness ArithmeticOriginalApplicationOccurrences
  ArithmeticFusedSymbolicSelectedAlignment ArithmeticSelectedVariableClassifier ArithmeticFusedSymbolicInnerClassifier ArithmeticFusedSymbolicTypedClassifier
  ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceVariableAction ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
@@ -11,13 +11,12 @@ Module ArithmeticFusedSymbolicClassifierSite.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation typed:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation var:=(unary TVar). Local Abbreviation pi:=(binary TPi).
 Local Abbreviation lam:=(binary TLam). Local Abbreviation env:=(binary GExtend). Local Abbreviation site:=ArithmeticFusedSymbolicTypedClassifier.data.
 Local Abbreviation width:=ArithmeticFusedSymbolicTypedClassifier.width. Local Abbreviation size:=ArithmeticFusedSymbolicTypedClassifier.size.
 Local Abbreviation both:=ArithmeticNormalCallBounds.both_head. Local Abbreviation rnP:=rename_parameters.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in get v].
 Definition input G X K n E A B c x U V v body (M:derives G (conditions(obs X)))(K0:derives G (ArithmeticOccurrenceCopyDescent.models K))
  (idx:derives G (ArithmeticOccurrenceVariableAction.num K c Zero))
  (src:derives G (ArithmeticOriginalApplicationOccurrences.origin X (Succ n)(env E (pi A B))(var c)x (pi U V) v))

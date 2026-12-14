@@ -1,0 +1,207 @@
+{
+  "head": "2990dd55",
+  "sources": [
+    "ReadInduction",
+    "PathSyntax",
+    "PositiveInputs",
+    "OriginalStep",
+    "CallerRead",
+    "ProductRules",
+    "FiberRead",
+    "ShapeInduction",
+    "ProductTree",
+    "TreeWord"
+  ],
+  "source_lines": 2530,
+  "stages": {
+    "ReadInduction": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "ReadInduction.v"
+      ],
+      "start": "2026-11-29T13:12:07.655552+00:00",
+      "end": "2026-11-29T13:12:13.222732+00:00",
+      "seconds": 5.6,
+      "exit": 0,
+      "log_sha256": "f0219d39074a8f7cf49b6a1cc5f982bce3ec39f6a55ef64a8a6cb36b43dd206e",
+      "closed": 2,
+      "source_sha256": "a32c04e4fd2ecc8cbc1514e861ed7f0c2f37ab7e14434c5cde3948784ee81f9a",
+      "object_sha256": "853ee257fc0c93415eff168e7696f872d19f958b2a29694825845e7c8c343f43"
+    },
+    "PathSyntax": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "PathSyntax.v"
+      ],
+      "start": "2026-11-29T13:12:07.655832+00:00",
+      "end": "2026-11-29T13:12:12.881492+00:00",
+      "seconds": 5.2,
+      "exit": 0,
+      "log_sha256": "181485874fcca0259498d0bf403169f99659c82aa71957674a7419444bfc48b2",
+      "closed": 2,
+      "source_sha256": "133ba1cda40b2b45f04e2b28a16ab4e5b7e7f35376995951e66fe46acad2219b",
+      "object_sha256": "f072932cc9318f88d239f926761c591e4c74b1446894e8428fdb79d52429374c"
+    },
+    "PositiveInputs": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "PositiveInputs.v"
+      ],
+      "start": "2026-11-29T13:12:12.883053+00:00",
+      "end": "2026-11-29T13:12:14.695432+00:00",
+      "seconds": 1.8,
+      "exit": 0,
+      "log_sha256": "19571d1bd6de958aaa7287464ab53aecfc73f4940f90e12f32a7dcb2b929c8ff",
+      "closed": 12,
+      "source_sha256": "1f70e3727d68224dc72b2e7bea5d0e8a1d7837b1b12ad945606c8a762979b2e3",
+      "object_sha256": "e2375c986973a2b64a991e1e5a690179e240621c1dd1901ff0b164357f386ad9"
+    },
+    "OriginalStep": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "OriginalStep.v"
+      ],
+      "start": "2026-11-29T13:12:14.697093+00:00",
+      "end": "2026-11-29T13:12:19.629523+00:00",
+      "seconds": 4.9,
+      "exit": 0,
+      "log_sha256": "2bdb9e26a168ddda009afe3106b176e9eaf2493e80c766b785f150cfccc64cc8",
+      "closed": 4,
+      "source_sha256": "4a9d21cac3b6198ce593de34ac731f05f4e4c08c1cb22de466651f82b4f7877c",
+      "object_sha256": "b246c2283b3113f1d7c2226acb3bf121670916cf0d6bfd149d4f97ccf7e757cf"
+    },
+    "CallerRead": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "CallerRead.v"
+      ],
+      "start": "2026-11-29T13:12:19.631030+00:00",
+      "end": "2026-11-29T13:12:25.343318+00:00",
+      "seconds": 5.7,
+      "exit": 0,
+      "log_sha256": "826f3e98212984159bc907b13dd618335625d587ac9c5bafb2011df87f8f2a57",
+      "closed": 4,
+      "source_sha256": "a2343f5a4ea63ce423f6912d5446d3260295c96347292b45ba09e9b0d32a3f8e",
+      "object_sha256": "8494f44fe5fb38b6b5c23c759b875dc2c6ffe3268e3eeb9b3a859f8d39e51d43"
+    },
+    "ProductRules": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "ProductRules.v"
+      ],
+      "start": "2026-11-29T13:12:25.345021+00:00",
+      "end": "2026-11-29T13:12:33.627805+00:00",
+      "seconds": 8.3,
+      "exit": 0,
+      "log_sha256": "9a4e2ec4cd4317b2d7723431a8a6b6d0db44f77d856c42f3c32c7e0fb5cc5c6f",
+      "closed": 3,
+      "source_sha256": "56336d9a9ae24bff8269104c5f61de1d3b4cb65d2b4d16ff45bb8002b4b69c83",
+      "object_sha256": "50ecc51aa3029d5494d63a3ae2c8e34f7d18f1f3708aadd56a8ac440cd3c25df"
+    },
+    "FiberRead": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "FiberRead.v"
+      ],
+      "start": "2026-11-29T13:12:33.629454+00:00",
+      "end": "2026-11-29T13:12:39.773827+00:00",
+      "seconds": 6.1,
+      "exit": 0,
+      "log_sha256": "971f0b5eb7232fb804952577c56523bb97eab7b67be9cc06e0604bb9857149d2",
+      "closed": 5,
+      "source_sha256": "ac771aa468b1b434e11fbbf61e41d0f13e1fe607e23de90c49af693db6d4ad74",
+      "object_sha256": "7a221d3f42d4dcfecbcd82e9bf18afa87b54dcdcb065de5b641d9d3383df242a"
+    },
+    "ShapeInduction": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "ShapeInduction.v"
+      ],
+      "start": "2026-11-29T13:12:39.775768+00:00",
+      "end": "2026-11-29T13:12:43.531055+00:00",
+      "seconds": 3.8,
+      "exit": 0,
+      "log_sha256": "b919f43461618c1c854a6da1476837b3060ed80ea476629b5b205c39449a039b",
+      "closed": 2,
+      "source_sha256": "b5a6d03f0fabec1868eade29227ea42657a66b75e0a22da9db46df61245c55dc",
+      "object_sha256": "981421e93785ab1bc723548511c63282ef1a18ce9551367fda9489fcac98030d"
+    },
+    "ProductTree": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "ProductTree.v"
+      ],
+      "start": "2026-11-29T13:12:43.532309+00:00",
+      "end": "2026-11-29T13:12:48.792254+00:00",
+      "seconds": 5.3,
+      "exit": 0,
+      "log_sha256": "85cb43460dfb12f73ee97fae27c721e8b1e6c5c270cf35126c8cbbe39c0855d6",
+      "closed": 4,
+      "source_sha256": "18c00c19c2d003dafed6fd181cb3463784f3d6cebeab56b50f5957bd1e90cf2d",
+      "object_sha256": "2094822051f18e65adb89d1cfd987ff8adc21cf19c6b6537576ef9442dfd64e9"
+    },
+    "TreeWord": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "TreeWord.v"
+      ],
+      "start": "2026-11-29T13:12:48.793747+00:00",
+      "end": "2026-11-29T13:12:52.316528+00:00",
+      "seconds": 3.5,
+      "exit": 0,
+      "log_sha256": "e6e8986d08854fdaac415d8ceda1770665d48210ea33598893e1eb56792194d7",
+      "closed": 2,
+      "source_sha256": "9d9bc0b36c03e879bb1f265f5519f7b2ba302db56f48b9ce9c03374b91c689f1",
+      "object_sha256": "0be7f0034217c7b40e5ee6752ba2f3631041eb20c296bee9794ca93f7d309205"
+    }
+  },
+  "kernel": {
+    "command": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+      "kernel",
+      "-norec",
+      "BinderRead.ReadInduction",
+      "-norec",
+      "BinderRead.PathSyntax",
+      "-norec",
+      "BinderRead.PositiveInputs",
+      "-norec",
+      "BinderRead.OriginalStep",
+      "-norec",
+      "BinderRead.CallerRead",
+      "-norec",
+      "BinderRead.ProductRules",
+      "-norec",
+      "BinderRead.FiberRead",
+      "-norec",
+      "BinderRead.ShapeInduction",
+      "-norec",
+      "BinderRead.ProductTree",
+      "-norec",
+      "BinderRead.TreeWord"
+    ],
+    "start": "2026-11-29T13:12:52.317328+00:00",
+    "end": "2026-11-29T13:12:59.500131+00:00",
+    "seconds": 7.2,
+    "exit": 0,
+    "log_sha256": "e4fc40dfe00eb09d39adcd3b904cae0af627c7c6dde613bb60f306dedcc04fbb"
+  },
+  "comparison": "Focused VM check of ten integrated roots. The input inventory pins every loaded prerequisite object. Whole-project CI and a fresh recursive check of this new package are separate.",
+  "setup": "Source mappings of the preceding five-source audit are retained for external dependencies.",
+  "loaded_objects": 3019,
+  "closed_reports": 40,
+  "archive": "structural-product-reads.tar.gz",
+  "archive_sha256": "8c2400649c5891c12f57c9ac426505e5355826e9ef358f366651605d5615467c",
+  "scope": "A bounded EA induction on the normal type code types and equates raw and normalized classifiers across arbitrary binary trees of changing products. Both child requests use the normalized binder. Leaf cases use typed identity-chain replay at a sort/variable. The marker records only pairs of expressions. FromWord.from_word constructs a finite marker and its certificate by comprehension from a word of pairs with explicit child occurrences and sort-leaf syntax; there are no intermediate original typings, equalities, height parameters or extra read scripts in this word. The full live caller gate excludes the prior single-chain and two-sided classes as well as this structural class. Native accepted original applications and reads cover all finite binary sort-leaf trees with arbitrarily chosen leaf chain lengths and universe literals. Unrestricted neutral and substitution-generated lambda cases, high beta/application, and the closed consistency sentence remain open."
+}

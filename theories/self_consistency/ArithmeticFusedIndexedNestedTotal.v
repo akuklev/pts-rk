@@ -1,6 +1,6 @@
 (** Restart the independent original typing induction on the returned body using the fully paid physical argument. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedIndexedNestedRestart ArithmeticFusedIndexedNestedSelection ArithmeticFusedGradedFunding ArithmeticFusedPhysicalPrices ArithmeticFusedFutureObserverChoice ArithmeticFusedFutureBinderChoice ArithmeticCallSyntax ArithmeticOffsetShiftEnvelopes ArithmeticWorkerBodyRankOneResult ArithmeticFusedCapturedMemory ArithmeticFusedCapturedSlots ArithmeticFusedEnvironmentWidth ArithmeticTypingOffsetParameters ArithmeticBinaryConstructors ArithmeticFusedZeroFrameWitnesses StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedIndexedNestedRestart ArithmeticFusedIndexedNestedSelection ArithmeticFusedGradedFunding ArithmeticFusedPhysicalPrices ArithmeticFusedFutureObserverChoice ArithmeticFusedFutureBinderChoice ArithmeticCallSyntax ArithmeticOffsetShiftEnvelopes ArithmeticWorkerBodyRankOneResult ArithmeticFusedCapturedMemory ArithmeticFusedCapturedSlots ArithmeticFusedEnvironmentWidth ArithmeticTypingOffsetParameters ArithmeticBinaryConstructors ArithmeticFusedZeroFrameWitnesses StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedModelSyntax ArithmeticTypingOffsetSetup ArithmeticWorkerConstructionSetup
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureGuardedFrame ArithmeticFusedFutureGuardedWorld
  ArithmeticFusedCapturedPrefix ArithmeticFusedCapturedNumerics ArithmeticFusedReentryCarrier ArithmeticFusedMemoryCall ArithmeticFusedResidualResult ArithmeticTypedEnvironmentSyntax
@@ -30,7 +30,7 @@ Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation prev s v e:=(W.Parameters (target s) (target_depth v) e (W.price (worlds s v))).
 Local Abbreviation N:=ArithmeticTypingRowDescent.carrier.
 Local Abbreviation ext:=(binary GExtend). Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi).
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term.
 Lemma price_ren x f:rn f (ArithmeticFusedFramedFunding.price0 x)=ArithmeticFusedFramedFunding.price0 (rn f x).
 Proof. unfold ArithmeticFusedFramedFunding.price0,ArithmeticFusedFramedFunding.width0;cbn [rename_term];rewrite ArithmeticWorkerBodyRankOneResult.code_rename;

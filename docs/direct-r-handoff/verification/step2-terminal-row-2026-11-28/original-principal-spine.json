@@ -1,0 +1,43 @@
+{
+  "environment": [
+    "Sun Nov 29 08:24:53 UTC 2026",
+    "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2",
+    "4.14.2"
+  ],
+  "exits": {
+    "Access": 0,
+    "Cases": 0,
+    "Cells": 0,
+    "Forest": 0,
+    "Gate": 0,
+    "Generation": 0,
+    "History": 0,
+    "Incoming": 0,
+    "Induction": 0,
+    "Interfaces": 0,
+    "Layouts": 0,
+    "kernel": 0
+  },
+  "kernel_scope": "rocq check -o with -norec on every new module",
+  "fresh_closed_reports": 16,
+  "kernel_finished_utc": "2026-11-29T08:25:34Z",
+  "sources_sha256": {
+    "Access.v": "d958a0a2c61b5806684f255b808605b46a40e8388aff4ee5d16c2694e9cba0d7",
+    "Cases.v": "681ff051fcc775647206a687c7aef44d38b6708b5fcff039c0ce96c117cc6c84",
+    "Cells.v": "a1c9d5f62e5bd8a6af17749cde2a5480da4110861d7a41de0b898e093bec949c",
+    "Forest.v": "5dc97dbfbfa6a5b7f2cfeacea2172ae7836661bfe5742af715bf1686edd911e2",
+    "Gate.v": "f33f13d9248ae697d6ffca93fcbedb172acc83d3aea2f5a2ffd8924d8e31bd96",
+    "Generation.v": "ed9bc20dc6fb2b23dc98a889841daffc2cfd1f8c7d053582a22d333cf3c6462a",
+    "History.v": "7268ae96c9055f9955ea233ec46938582df325177f05d3a62e50aca1f73ad734",
+    "Incoming.v": "8d83595ba0aa279400993cfa74985389ab27ee446844017c1bc162f11218807f",
+    "Induction.v": "98effec14583b86bfa07c763855819543faae58daeab4316d9c81ed609a44731",
+    "Interfaces.v": "f328814c6f5a6a311551be8bc8c5a8ccb0e581d59cbaa7dcc315583e569e86fb",
+    "Layouts.v": "c102be378361404b61e090abdafa13a234a627953dcf4bc5cc26c622b0a4d36d"
+  },
+  "source_manifest_sha256": "863efe83c44b248d79c45e194ec42d20fcc26fe13cd8fb31ffa769dd35ebd40a",
+  "prior_archive_sha256": "76d128783c176e4ff4f1dcb053d2157e5eb5785b745230b0c34c7fb656bca485",
+  "archive": "original-principal-spine.tar.gz",
+  "archive_sha256": "a5330e9e91e7f8d059a43e57d3ceb0386ea9ccc42fb153c002763053c4a9492e"
+}

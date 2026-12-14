@@ -2,7 +2,7 @@
     first endpoint is normal the second endpoint is identical, even for a
     weak-step certificate in an independently chosen original checker. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticOrderDeductions ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticTowerSyntax ArithmeticTowerRowSyntax ArithmeticParallelRoundResources ArithmeticParallelPassBounds ArithmeticParallelPassData ArithmeticParallelPassObservation ArithmeticNormalHistorySyntax ArithmeticTermTowerBounds ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticSuperdevelopmentFundedHistories ArithmeticNormalReductionInvariant ArithmeticSuperdevelopmentComparisonSupply.
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticOrderDeductions ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticTowerSyntax ArithmeticTowerRowSyntax ArithmeticParallelRoundResources ArithmeticParallelPassBounds ArithmeticParallelPassData ArithmeticParallelPassObservation ArithmeticNormalHistorySyntax ArithmeticTermTowerBounds ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticSuperdevelopmentFundedHistories ArithmeticNormalReductionInvariant ArithmeticSuperdevelopmentComparisonSupply.
 Module ArithmeticSuperdevelopmentWeakEndpoint.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticParallelPassBounds.ArithmeticParallelPassBounds ArithmeticBoundedDigits.ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution.ArithmeticBoundedDigitSubstitution.
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
@@ -12,7 +12,7 @@ Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation scope:=ArithmeticParallelPassData.scope.
 Local Abbreviation seg:=ArithmeticTowerSyntax.segment.
 Local Abbreviation model:=ArithmeticCheckerFacts.model.
-Local Ltac moved mv hh lem:=let z:=fresh in pose proof (mv _ hh) as z;rewrite lem in z;exact z.
+Local Ltac moved mv hh lem := ea_transport mv hh lem.
 Local Opaque ArithmeticTermTowerBounds.iterate.
 Theorem endpoint G (p q r:nat->term) h M b T n x y l L a Y K j w s c U C0 R0 T0 cert N0 Q0 m0 Z0 d0
  (R:derives G (ready M p)) (N:derives G (frame q)) (P:derives G (frame r))

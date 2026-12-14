@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptChangedBinders)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptArithmeticPass ManuscriptObservationCost
+  ManuscriptSourceCoherence ManuscriptFormationDepth ManuscriptFormationHeight ManuscriptFormationGraph
+  ManuscriptFormationOperator ManuscriptStandaloneWeak ManuscriptFormationJoin ManuscriptSourceDescendants
+  ManuscriptFormationEquality ManuscriptChangedDomain ManuscriptMeasuredCongruence ManuscriptMeasuredBinder
+  ManuscriptEqualityFamily ManuscriptMeasuredRebase ManuscriptMeasuredCut ManuscriptFundedBoard
+  ManuscriptFundedBeta))

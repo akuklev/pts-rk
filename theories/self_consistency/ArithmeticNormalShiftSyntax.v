@@ -2,7 +2,7 @@
     Quantified fields use the sum of the two carriers. Original Scope and
     the combined normal-query bounds are separate explicit premises. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticAdditionCancellation ArithmeticDigitBounds
   ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming
   ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments
@@ -47,12 +47,10 @@ Lemma point_subst normal V W R T n k t u s : subst_formula s (point normal V W R
 Proof. unfold point;cbn [subst_formula];rewrite !fact_subst,invoke_subst,both_subst;reflexivity. Qed.
 Lemma at_rename normal V W R T t f : rename_formula f (at_code normal V W R T t)=
   at_code normal (rename_term f V) (rename_term f W) (rename_term f R) (rename_term f T) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;
-  cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst normal V W R T t s : subst_formula s (at_code normal V W R T t)=
   at_code normal (subst_term s V) (subst_term s W) (subst_term s R) (subst_term s T) (subst_term s t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;
-  cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma joint_rename V W R T t f : rename_formula f (joint V W R T t)=
   joint (rename_term f V) (rename_term f W) (rename_term f R) (rename_term f T) (rename_term f t).
 Proof. unfold joint;cbn [rename_formula];rewrite !at_rename;reflexivity. Qed.

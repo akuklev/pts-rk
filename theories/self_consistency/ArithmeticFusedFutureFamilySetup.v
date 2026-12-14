@@ -2,7 +2,7 @@
     arbitrary accepted sixteen-coordinate frame reconstructs the physical
     execution context; no child-output premise is added to that frame. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticFormulaActions
  ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureMapChoice ArithmeticFusedFutureLiftedBudget
  ArithmeticFusedFutureCompactChoice ArithmeticFusedFuturePhysicalChild ArithmeticFusedFuturePhysicalAssembly ArithmeticFusedFutureGuardedCompletion
  ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureFamilyInstance ArithmeticFusedFutureFamilyLeaves ArithmeticFusedFutureFamilyInduction
@@ -10,8 +10,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedFutureFamilySetup.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Definition requirements s k0 n0 w e Z:=And (conditions (origin s))
  (And (ArithmeticFusedFutureCompactChoice.funded (maps s) (worker s) (width s) (duration s))
  (And (ArithmeticFusedFutureFamilyInstance.common s k0 n0)

@@ -1,7 +1,7 @@
 (** The annotation follows the same insertion as the main path. Its
     classifier is the unchanged literal sort of the strict source premise. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticEquality ArithmeticAdditionOrder ArithmeticAdditionAssociativity
  ArithmeticAdditionCancellation ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypingOffsetParameters
  ArithmeticTypingOffsetSetup ArithmeticTypingOffsetOrigin ArithmeticFusedFutureEntry ArithmeticFusedFutureGuardedWorld
@@ -19,7 +19,7 @@ Local Abbreviation sort:=(unary StructuralCodes.TSort).
 Local Abbreviation ctx P n X:=(fact (Q.scope_table P) (Succ (Q.scope_bound P)) Context [n;X]).
 Local Abbreviation ty P:=(ArithmeticTypedEnvironmentSyntax.typing (ArithmeticFusedFutureEntry.readout (W.core P))).
 Local Abbreviation off P:=(ArithmeticTypingOffsetOrigin.offset (W.core P)).
-Local Ltac field H0:=first [exact H0|exact (and_left _ _ _ H0)|let J:=constr:(and_right _ _ _ H0) in field J].
+Import EAProofTactics.ProjectField.
 
 Definition request G P n D d I k X t u rank i
  (m:derives G (ArithmeticTypingOffsetSetup.conditions (W.core P)))

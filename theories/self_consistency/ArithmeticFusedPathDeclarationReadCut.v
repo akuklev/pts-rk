@@ -2,7 +2,7 @@
     original ReadN derivation. Identity on the fixed replacement costs
     zero, so the lifted path uses at most the source ReadN script. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypedSourcePackets ArithmeticHereditaryNormalSetup ArithmeticProjectedRawInput
  ArithmeticReadbackCommonChain ArithmeticUniformSubstitutionReadback ArithmeticStandardChainSyntax ArithmeticStandardProgram ArithmeticStandardIdentity ArithmeticStandardBounds
  ArithmeticConstructedSubstitution ArithmeticConstructedSubstitutionInput ArithmeticConstructedSubstitutionSyntax ArithmeticCountedModelBounds
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedPathDeclarationReadCut.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation std:=ArithmeticStandardProgram.fact. Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
 Local Abbreviation cm:=ArithmeticStandardChainSyntax.common. Local Abbreviation path:=ArithmeticStandardChainSyntax.chain.
@@ -19,7 +19,6 @@ Local Abbreviation res:=ArithmeticReadbackCommonChain.result. Local Abbreviation
 Local Abbreviation sub W R k u x y:=(fact R(Succ W)Substitute[k;u;x;y]). Local Abbreviation orig W R:=(model W R(Succ W)).
 Local Abbreviation rooms:=ArithmeticFusedSymbolicReadSubstitution.rooms.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition counted G W R N H S n k u t h T X (m:derives G(cm W R N H S))(d:derives G(Le k n))(rd:derives G(res W R N S(Succ n)t h T))
  (su:derives G(fact R(Succ W)Scope[n;u]))(id0:derives G(std W S n u Zero u))
  (go:forall J g i,mv G J g->derives J(Le i(rn g h))->derives J(pkg(rn g W)(rn g n)(rn g k)(rn g u)(rn g u)Zero(rn g t)i(rn g T))->derives J(rename_formula g X)):derives G X.

@@ -1,0 +1,262 @@
+{
+  "base": "2990dd55",
+  "toolchain": "pinned Rocq 9.2.0 with OCaml 4.14.2",
+  "stages": {
+    "SourceStart": {
+      "command": [
+        "bash",
+        "check.sh",
+        "SourceStart.v"
+      ],
+      "start": "2026-11-29T07:31:13.347938+00:00",
+      "end": "2026-11-29T07:31:18.354949+00:00",
+      "elapsed_s": 5.0,
+      "exit": 0,
+      "log": "SourceStart.log",
+      "sha256": "26d7bb75f1ed9912c2eca5404b188f35334a373ae3a14962869f085e52e0843c",
+      "closed": 1,
+      "source_sha256": "5fdd280ae973c1d7bddc8ec9a70cd7f4478d2814cba4fcf55f47b1eb9799b397",
+      "object_sha256": "e461ec30a1f7280c4a716f34c05a6266fe062a08fb722f1c45e919e22547d6bb"
+    },
+    "CaseData": {
+      "command": [
+        "bash",
+        "check.sh",
+        "CaseData.v"
+      ],
+      "start": "2026-11-29T07:31:18.357564+00:00",
+      "end": "2026-11-29T07:31:24.305746+00:00",
+      "elapsed_s": 5.95,
+      "exit": 0,
+      "log": "CaseData.log",
+      "sha256": "daca56f0d456402764b1be37f5cc9f4642eb4c106b2d59c72d1f174380189c3b",
+      "closed": 1,
+      "source_sha256": "adeb7bf3e310075127a28e6dfa1f4c6cc512f948562a0f5969208fe9592960fb",
+      "object_sha256": "2562b37dce02c5c33036b36665d5894cab4c4895812efa19bc1861d678e3b2f2"
+    },
+    "EmptyCase": {
+      "command": [
+        "bash",
+        "check.sh",
+        "EmptyCase.v"
+      ],
+      "start": "2026-11-29T07:31:24.312026+00:00",
+      "end": "2026-11-29T07:31:33.062976+00:00",
+      "elapsed_s": 8.75,
+      "exit": 0,
+      "log": "EmptyCase.log",
+      "sha256": "705875d716bbd1f3f7d49a2be48d9077b63a4929440dac1baff96218e954bec2",
+      "closed": 1,
+      "source_sha256": "2254ad41045be6948836c15a421bf7027f5bd53196cc92fec95e3cd6f2e5f63c",
+      "object_sha256": "2ac4d65b2787b6d53e68f6a1b4f6b186ece41f61c3d61dc630468d1164dfa081"
+    },
+    "VariableCase": {
+      "command": [
+        "bash",
+        "check.sh",
+        "VariableCase.v"
+      ],
+      "start": "2026-11-29T07:31:33.071477+00:00",
+      "end": "2026-11-29T07:31:39.669494+00:00",
+      "elapsed_s": 6.6,
+      "exit": 0,
+      "log": "VariableCase.log",
+      "sha256": "33acf9dd5a34ef24855b9e1b24d3f8da2b7fbf6baa57ca81ea341484a2ecee7d",
+      "closed": 1,
+      "source_sha256": "fa11a68399746a61022a9e447745257d3a1318a4ba8504c74d1035d498fce86a",
+      "object_sha256": "d0f982af54e318fcda4e79105c5538512ff93fdf1ae79e1baad7e4e8db4e7078"
+    },
+    "ChildRequest": {
+      "command": [
+        "bash",
+        "check.sh",
+        "ChildRequest.v"
+      ],
+      "start": "2026-11-29T07:31:39.682382+00:00",
+      "end": "2026-11-29T07:31:45.715229+00:00",
+      "elapsed_s": 6.03,
+      "exit": 0,
+      "log": "ChildRequest.log",
+      "sha256": "8e8a4067610ee53cc3c996098d6982755387598ee7cea57f3cdf1c7ce842d391",
+      "closed": 1,
+      "source_sha256": "bd5ed7e197f529ed8b0a7b1bda12bfb8747984dd1bb2387f552e6e9d2fea682f",
+      "object_sha256": "434d9641474aa39c55e451958506ba9c6d9c5da6a3548a7c284a17c157838e8e"
+    },
+    "OpenProduct": {
+      "command": [
+        "bash",
+        "check.sh",
+        "OpenProduct.v"
+      ],
+      "start": "2026-11-29T07:31:45.718376+00:00",
+      "end": "2026-11-29T07:31:52.848771+00:00",
+      "elapsed_s": 7.13,
+      "exit": 0,
+      "log": "OpenProduct.log",
+      "sha256": "497eb255d8af4e9005b1e23491906d742e99080ee36a2592636cc7c5770b0852",
+      "closed": 1,
+      "source_sha256": "5fe1a49a219a5db3e3b357af5e45e5c5fe78fc1cd2765662cdc8a75fadc73dfe",
+      "object_sha256": "216f345e3d2443050a757d05907f7691ee577ba4efef50a573ecbf73494c817f"
+    },
+    "AppReplay": {
+      "command": [
+        "bash",
+        "check.sh",
+        "AppReplay.v"
+      ],
+      "start": "2026-11-29T07:31:52.853805+00:00",
+      "end": "2026-11-29T07:32:19.084557+00:00",
+      "elapsed_s": 26.23,
+      "exit": 0,
+      "log": "AppReplay.log",
+      "sha256": "bffbf18038cc640e42c194d5ea9a2d2d1c1855fa2078c4c65526469943a04737",
+      "closed": 1,
+      "source_sha256": "a7cd2300eb86719c66bb2a95f9d4bcda76f990997ed39c25b4477230e991b648",
+      "object_sha256": "0081b6a2a6f4d5a95c59822388d1fbe56cc1a5cd03c4901756148aa495e34e05"
+    },
+    "AppOrigin": {
+      "command": [
+        "bash",
+        "check.sh",
+        "AppOrigin.v"
+      ],
+      "start": "2026-11-29T07:32:19.102311+00:00",
+      "end": "2026-11-29T07:32:39.709595+00:00",
+      "elapsed_s": 20.61,
+      "exit": 0,
+      "log": "AppOrigin.log",
+      "sha256": "b8a19dc19c640d58ba041b10d5725f0f0fa3792e7cdcae09d2ffb52d1857f651",
+      "closed": 1,
+      "source_sha256": "96a60ac9fb54f3f02b782837ecce43ada6bab52eb061d73b926b76d02d40b465",
+      "object_sha256": "6509f1611d6e48815eb34a2182ee9a09e6bd21f7d6ac1b746c62ff230dc21fa6"
+    },
+    "AppFinish": {
+      "command": [
+        "bash",
+        "check.sh",
+        "AppFinish.v"
+      ],
+      "start": "2026-11-29T07:32:39.720392+00:00",
+      "end": "2026-11-29T07:32:45.630166+00:00",
+      "elapsed_s": 5.91,
+      "exit": 0,
+      "log": "AppFinish.log",
+      "sha256": "7deac60986576a1ab9c1c3500c278795f0ddc82f93105b2590568d8216dd6565",
+      "closed": 1,
+      "source_sha256": "3ee940c6c93a71f6daa4e174b00ea3840ea1f97fd569c5ec8671b76097b450f0",
+      "object_sha256": "bc7a318cbc794733347ee2396cd9c4f62bf2032df20ee39eb442171e64487bcb"
+    },
+    "ApplicationCase": {
+      "command": [
+        "bash",
+        "check.sh",
+        "ApplicationCase.v"
+      ],
+      "start": "2026-11-29T07:32:45.635039+00:00",
+      "end": "2026-11-29T07:32:50.359830+00:00",
+      "elapsed_s": 4.72,
+      "exit": 0,
+      "log": "ApplicationCase.log",
+      "sha256": "fe2843a0055dae55f43d59fa0bd0c5c510703d083726f707d2ea2d5be6c0592b",
+      "closed": 1,
+      "source_sha256": "30c9235486ed4671f7c00970277669d546a19ebeb7800f6b6c884dbea2365ed8",
+      "object_sha256": "4a76bb720a3fabaa0d2fdc298503bc54862ac8898f95fa78ccec86e33d80ae0a"
+    },
+    "Slots": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Slots.v"
+      ],
+      "start": "2026-11-29T07:32:50.366002+00:00",
+      "end": "2026-11-29T07:32:55.209724+00:00",
+      "elapsed_s": 4.84,
+      "exit": 0,
+      "log": "Slots.log",
+      "sha256": "349cfd910f172966b31a419afd80c08c931f06b6d69cf5ab054d34d0854b4495",
+      "closed": 1,
+      "source_sha256": "a9ba87f5da0a0b8feda75c3a0ea2320f15124d219288cdb57c16fe680cb5b91c",
+      "object_sha256": "05a5e2b89940e0cbe9846d3124739a7f78125c792fb67bae35c98ccaaef0370f"
+    }
+  },
+  "prerequisite": "original-weakening-transitivity",
+  "existing_source_objects": {
+    "RuleReplay.vo": "a98a2245f12fd16cc6ed7fa59747d8bf9e3a1ebf7979f605605d3bf9150fe6d0",
+    "Layout.vo": "fc96e6eee6b84bc22a3774f7cd2ac3abb8344ae3e16dd4c2f49d8c1d340fd71f",
+    "EqualityStep.vo": "32e8402ce28c7821d1f64e15d100545ad67b387bde9509a3b1ae1c6eb30a8fbb",
+    "Request.vo": "9b477c920a779c6199477f846c4bbdec757ca4bc649459f634a0adf66f9ccc90",
+    "Environment.vo": "ef09d847779b63932f1f784a92c60e6d6777f5fb965e40606316149ad6064ec9",
+    "Midpoint.vo": "39389bb9880184192c628b9540c2f85f03f835e23b0d5936f8b4adf0df1e6fb4",
+    "MiddleCalls.vo": "59a11c34cc40daf0571fdbdcb2c479aa554129239ed56bd66ce6f1acddbe2f72",
+    "AtMiddle.vo": "c8c5a37ff3581b67ec015d0f31e7b980c4894810d181640cf3dd3f5cfde64659",
+    "OpenRequest.vo": "e6de3948bad5f8a59b1f3d991b7b761a46b6a0b10702ac38a77358108c0c8de3",
+    "SourceTrans.vo": "619077bfc87ae0806e1fc4c91ef008738606b2b28da32756bde2e5b68449c247"
+  },
+  "prerequisite_sources": {
+    "RuleReplay": "5e719bfe6c023fdaf54915585d1a472294d07d28b04c9b7fb1436bc4f316bdc6",
+    "Layout": "78e7f0501812f02fbb38051b50bcaf12bb7186d5ff5e3b117870fa9c21b00de2",
+    "EqualityStep": "591fcbe0e1880ccf4275459bbb7a086de499b38f34531d69fbd364ec691ecf3b",
+    "Request": "816aa4938a479702a3570ead535406f89f4037d11d6832f55d5c30982eee9539",
+    "Environment": "beddb5ed4be425ed394095508db77bec32ad6e07ea779633a027191904a64ecf",
+    "Midpoint": "97673afbfc83a1bd987524db0cca26742614df90855453ac27f374bfbcd41e5c",
+    "MiddleCalls": "cfe4f9ff82fa57189e8157c98604d8039a9052a65a2c0ea213e2e08b80c25586",
+    "AtMiddle": "18506205a9daa637b7c4c59417b3888bfca98f853da3102d604c2da0e83c8bc6",
+    "OpenRequest": "5a2eec3597f358b06d41b3519ce207ad6f19f37f6d7490cf30dab6d41a8553aa",
+    "SourceTrans": "a957aad6eb5c527df67feda9c8d6b67f3ffbc2a6d61c08b00ce24ee5486f9112"
+  },
+  "scope": "Three additional original weakening branches and transitivity verified in the exact source slots. The hidden product, actual two child typings and dependent codomain are rebuilt by EA in the common model at arbitrary cutoff. Full weakening and Step 2 remain open.",
+  "kernel": {
+    "command": [
+      "bash",
+      "check.sh",
+      "kernel",
+      "-norec",
+      "OriginalTraversal.SourceStart",
+      "-norec",
+      "OriginalTraversal.CaseData",
+      "-norec",
+      "OriginalTraversal.EmptyCase",
+      "-norec",
+      "OriginalTraversal.VariableCase",
+      "-norec",
+      "OriginalTraversal.ChildRequest",
+      "-norec",
+      "OriginalTraversal.OpenProduct",
+      "-norec",
+      "OriginalTraversal.AppReplay",
+      "-norec",
+      "OriginalTraversal.AppOrigin",
+      "-norec",
+      "OriginalTraversal.AppFinish",
+      "-norec",
+      "OriginalTraversal.ApplicationCase",
+      "-norec",
+      "OriginalTraversal.Slots"
+    ],
+    "start": "2026-11-29T07:32:55.211626+00:00",
+    "end": "2026-11-29T07:33:06.358636+00:00",
+    "elapsed_s": 11.16,
+    "exit": 0,
+    "log": "kernel.log",
+    "sha256": "9a07befe5757ed90cf457e22307e9e74d8caa21cc969fb30712c3d5b8b8f57ce"
+  },
+  "archive": "original-weakening-application.tar.gz",
+  "archive_sha256": "90f2cb2df6b0ac6568d2fe2e4fa717a875cd4c615537a0b3df51a8a36d913fc9",
+  "recursive": {
+    "command": [
+      "bash",
+      "check.sh",
+      "kernel",
+      "-silent",
+      "OriginalTraversal.Slots"
+    ],
+    "start": "2026-11-29T07:33:06.759266+00:00",
+    "end": "2026-11-29T07:58:34.945393+00:00",
+    "elapsed_s": 1528.18,
+    "exit": 0,
+    "log": "recursive.log",
+    "sha256": "bdbd80217e6cd43562edf345d02aaff2befc8c6176bcd8d88f79c0ad4ceb178b",
+    "pristine_sha256": "f8d07a2a39d7c3c4a4377cbad3efadbff50cd7db9877aa8f210562d5c86aa489",
+    "pristine_match": true
+  }
+}

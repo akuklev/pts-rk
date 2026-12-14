@@ -1,0 +1,29 @@
+{
+  "checked": {
+    "candidate": 3473,
+    "upstream": 150
+  },
+  "context_matches": true,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "reports": [
+    "ManuscriptSourceDescendants.Binary.from_occurrence",
+    "ManuscriptSourceDescendants.SizeHeight.from_code",
+    "ManuscriptChosenClassifier.ProofSize.measured",
+    "ManuscriptChosenClassifier.ProofSize.closed_source",
+    "ManuscriptChosenClassifier.Representatives.empty",
+    "ManuscriptChosenClassifier.Representatives.select",
+    "ManuscriptChosenClassifier.Telescope.extend",
+    "ManuscriptChosenClassifier.Choice.agreement",
+    "ManuscriptChosenClassifier.Bottom.from_formation",
+    "ManuscriptNewestApplication.Write.from_original",
+    "ManuscriptNewestApplication.Write.at_height"
+  ],
+  "source_inventory": "c8e77cd1c480330ec0b5e32a9289676f239a816ddda6d65592326e865aae7df1",
+  "version": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

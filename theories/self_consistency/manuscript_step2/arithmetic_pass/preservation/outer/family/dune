@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptOuterFamily)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptPassCertificateCost
+  ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptArithmeticDecoration
+  ManuscriptHitCaller ManuscriptHitCommon ManuscriptHitFamilies ManuscriptErasureLifting
+  ManuscriptPricedJoin ManuscriptPricedLift ManuscriptPricedInputs ManuscriptPricedReturn
+  ManuscriptPricedErasure ManuscriptPricedCuts ManuscriptDeletionSeed ManuscriptCompactContext
+  ManuscriptPassJoins ManuscriptSourceSix ManuscriptUntaggedEquality AgreementIntegration
+  ManuscriptFixedSubstitute ManuscriptErasureSubstitute))

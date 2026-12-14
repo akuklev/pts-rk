@@ -1,7 +1,7 @@
 (** Compare an arbitrary-grade accepting worker with an original checker
     substitution/readback, even when they were computed in different tables. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticNormalizedProgram
  ArithmeticFusedHigherReadbackRows ArithmeticTypedSourceSubstituteReadback ArithmeticTypedSourceSingletonReadback ArithmeticFusedOuterComparison ArithmeticFusedZeroModelChoice
  ArithmeticFusedZeroSelection ArithmeticFusedDomainQuotation ArithmeticPolynomialWorkerScope ArithmeticVariableListBounds ArithmeticTypedSourceLeafPackets ArithmeticNeutralClassifierReadback
@@ -9,13 +9,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherReadback.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum.
 Local Abbreviation work P op xs:=(ArithmeticHereditaryFacts.fact (worker_table P)(Succ(worker_bound P)) op xs).
 Local Abbreviation rhs P n U t u x h:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound P)(syntax_table P)(normal_bound P)(normal_table P)n U t u x h).
 Local Abbreviation extent:=ArithmeticFusedOuterComparison.extent. Local Abbreviation lim:=ArithmeticVariableListBounds.limit.
 Local Abbreviation sh:=ArithmeticTypedSourceSubstituteReadback.scope_heads. Local Abbreviation wh:=ArithmeticTypedSourceSingletonReadback.heads.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition cost P N n U t:=let d:=extent n U t in sum [syntax_bound P;syntax_bound N;normal_bound N;worker_bound N;ArithmeticPolynomialWorkerScope.capacity d;
  ArithmeticFusedDomainQuotation.capacity d;lim n;sum (sh n U U t);sum (wh n (lim n) U U)].
 Lemma cost_ren P N n U t f:rn f (cost P N n U t)=cost (rename_parameters f P)(rename_parameters f N)(rn f n)(rn f U)(rn f t).

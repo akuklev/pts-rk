@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "dune",
+    "build",
+    "--root",
+    "/Users/akuklev/air/pts-rk/_build/step2-marked-high-products-cold/current-sources",
+    "--build-dir",
+    "/Users/akuklev/air/pts-rk/_build/step2-marked-high-products-cold/current-build",
+    "--cache=disabled",
+    "--display=short",
+    "--no-buffer",
+    "-j",
+    "4",
+    "theories/self_consistency/PortableStep2Audit.vo"
+  ],
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-marked-high-products-cold/current-sources",
+  "end": "2026-11-27T01:08:23.435661+00:00",
+  "exit": 0,
+  "log_sha256": "88b59a4fc63f62c80e61ea628d7a048391672a01847f0f0abab553eaf63e5a56",
+  "seconds": 7897.860015207996,
+  "start": "2026-11-26T22:56:45.521553+00:00"
+}

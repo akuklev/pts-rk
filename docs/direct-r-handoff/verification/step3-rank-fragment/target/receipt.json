@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "7c4aae7c443a4842b4cc36213c14e8413796a7c298efb34a222b73da14434da1",
+  "closed_reports": 223,
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "direct": 250,
+  "inherited": 5134,
+  "kernel": "324c1e586afa102b9673adf94bc0d2986fcbee75014c1f140462cc2f711f1d4b",
+  "loaded": 5384,
+  "members_read_back": 408,
+  "pristine": 150,
+  "uncovered": 0,
+  "units": 130
+}

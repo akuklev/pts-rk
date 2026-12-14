@@ -1,0 +1,48 @@
+{
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "mode": "Local compiled targets and scoped VM kernel check; existing objects for dependencies. The final kernel command also checks the two upstream modules that own abstract stdlib constants in the scoped initial run.",
+  "compiled": [
+    "Price",
+    "Replay",
+    "Endpoint"
+  ],
+  "checked": [
+    "Corelib.ssr.ssrunder",
+    "Stdlib.Arith.PeanoNat",
+    "ManuscriptCompactLabels.Price",
+    "ManuscriptCompactLabels.Replay",
+    "ManuscriptCompactLabels.Endpoint"
+  ],
+  "closed_reports": {
+    "Price": 2,
+    "Replay": 1,
+    "Endpoint": 4
+  },
+  "pristine": "_build/native-priced-main/evidence/upstream-kernel.log",
+  "same_context": true,
+  "source_sha256": {
+    "Price": "4b397683342af04b1dbf1fade3d4e3ca1841110745381f1b8203b73ea86fbc17",
+    "Replay": "b7bec1733724406511a754bec82c025503e4e967d0a25402e8ab1bf111c64188",
+    "Endpoint": "568c384922b0d0cbc1e289ec6465c097a46645028fc5c1dcc787e57ca54c799b"
+  },
+  "object_sha256": {
+    "Price": "8edb2c7dbb777d653e569f0185fc1a0933a280a6f663cf90c4401ea7fefd0abb",
+    "Replay": "b97f51e9336d16c068b04ce9e41463e48428d482ecbc64ca1ee12e939819fd14",
+    "Endpoint": "96d186afab843803370ba64aa8579685b59616d9e43a0004fe3b18b4358c15c6"
+  },
+  "exit_codes": {
+    "Price": 0,
+    "Replay": 0,
+    "Endpoint": 0,
+    "kernel": 0,
+    "stdlib-context": 0
+  },
+  "kernel_log_sha256": "d6d3b058d96bfeeafe8872fc67127500e0811c6190e5e11fb4611b7b6ebd68b2",
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "development_errors_resolved": [
+    "Replay.v used an unavailable Nat order split; the proof uses the decidable lt_dec split.",
+    "Endpoint.v needed an explicit ArithmeticTermTowerBounds import for the 30-stage corollary."
+  ],
+  "price": "Exp(level 3(Storage.exponent z)) = 2^(8 * 2^(16 * (z+1)) + 14)",
+  "archive_sha256": "14077128449811225aa243ef619b6d45c87d8100f43e0f211b3660ef3ca35660"
+}

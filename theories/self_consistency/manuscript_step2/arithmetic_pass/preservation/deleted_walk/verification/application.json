@@ -1,0 +1,185 @@
+{
+  "verification": "Single-job local incremental compile and assumptions. Candidate/pristine acceptance pending.",
+  "rocq": "9.2",
+  "ocaml": "4.14.2",
+  "workdir": "_build/arith-marked-pass/typed/deletion-walk-incremental",
+  "library": "ManuscriptDeletionWalk",
+  "implementation_modules": 10,
+  "closed_probes": 17,
+  "checks": [
+    {
+      "unit": "Application",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/Application.v",
+      "exit": 0,
+      "assumptions_closed": [
+        "from_children"
+      ],
+      "sha256": {
+        "Application.v": "fc79b941308fa8507093acc52484ead4ca2cbc7d83eef2e277288638663cd761",
+        "Application.log": "a9bf5b835ec6f2a075e3d506bd0b23f281fff7953f17db88471619b8a0861ce2",
+        "Application.vo": "e0a27310f830e13651bd55e5db90710399c3a523379c3d6af4a478edb293f6e2"
+      },
+      "command_record_sha256": "969793948315835f37d60072eb54627fface154145afff56a14abecd7b3ebeb8"
+    },
+    {
+      "unit": "ApplicationChildren",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/ApplicationChildren.v",
+      "exit": 0,
+      "assumptions_closed": [
+        "apply_child"
+      ],
+      "sha256": {
+        "ApplicationChildren.v": "a8b4291608eb945804fa8e321cadba16a5bada9acc7b517d9b8830bb8e858835",
+        "ApplicationChildren.log": "a1dce3c111ac487756cdb611c48895eb4813f93fb565c2decb4a1a17c9b50c06",
+        "ApplicationChildren.vo": "341452a9c6627ba7a29820437ff66868ba932fefb3235a65d8951c357f6dfeed"
+      },
+      "command_record_sha256": "b4603ad4839e43009fe9f6859b93f8bca729058130dc826cc3b6fe5408683318"
+    },
+    {
+      "unit": "ApplicationData",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/ApplicationData.v",
+      "exit": 0,
+      "assumptions_closed": [
+        "result_cut"
+      ],
+      "sha256": {
+        "ApplicationData.v": "d4f19a1373ef98b563e71cb0bc65d53000e961f466afbf50d7a9afee4dc5fa90",
+        "ApplicationData.log": "c613fcdae0d78ccc7c5fd4116f1b73acb1a3422046ce9e63a4be2cc8ed4291c0",
+        "ApplicationData.vo": "be6c70ac87b9d76f170fb3c61c9d9201e0ff10a530ac6711d5cca31ea8f0b7b8"
+      },
+      "command_record_sha256": "295420c43c754ea2b3e66ac84282ca4267f15f490c2db0310abf66c4e481bf0f"
+    },
+    {
+      "unit": "ApplicationHidden",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/ApplicationHidden.v",
+      "exit": 0,
+      "assumptions_closed": [
+        "choose",
+        "inspect"
+      ],
+      "sha256": {
+        "ApplicationHidden.v": "7611a292dcd2ad44a27a5277a8909c65e1618d8d09e99e4da1cd17acabb61418",
+        "ApplicationHidden.log": "c396d3e338b7b20b99d556f4d17f5f2bff5ce03043b2a68c4738e9653fd1cb5a",
+        "ApplicationHidden.vo": "df04e8073ecfcd85b446c90ca7064ab1fc720c8450db4377eb3faaefeec8da6b"
+      },
+      "command_record_sha256": "892c6897826f18a1ae8d172cb1beef08f80940d58cea5adf6bc5e3882879d885"
+    },
+    {
+      "unit": "ApplicationOperand",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/ApplicationOperand.v",
+      "exit": 0,
+      "assumptions_closed": [
+        "enter",
+        "from_domain",
+        "deduct",
+        "from_pass"
+      ],
+      "sha256": {
+        "ApplicationOperand.v": "ca8a93f296cbfff17db4e502547b01ba120378b87960d82c91ff7bd52f475add",
+        "ApplicationOperand.log": "16fdab5c6fcd9fddcf070642ccb1a8a944269161e68746921b795c502c3fa503",
+        "ApplicationOperand.vo": "0696d86f2805cf6cf2fa9f94ff772f5c5ccde758d6e2ea8526dd83c960948731"
+      },
+      "command_record_sha256": "39fb83eeb1a06542eec242a197321a9f78a1df6d1cf4e866ab34356a31e61ed6"
+    },
+    {
+      "unit": "ApplicationPremises",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/ApplicationPremises.v",
+      "exit": 0,
+      "assumptions_closed": [
+        "scopes"
+      ],
+      "sha256": {
+        "ApplicationPremises.v": "fec47bf8f285db6a7810aaf9b113bd2ee42f74d35f71a71dfbc45b975a688bd9",
+        "ApplicationPremises.log": "f280d6adbffb634fc5dc56cba95d9e213eeea237e590d7dc85bc9b74cce5350b",
+        "ApplicationPremises.vo": "725c58d91ad6e94c6006412f265672c7882ae0ebeea1f48e00f11d38f8c0805c"
+      },
+      "command_record_sha256": "fc53c3af419540ecf3d4d95af18a567f207587198d8272b930922849e5a9f693"
+    },
+    {
+      "unit": "ApplicationRule",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/ApplicationRule.v",
+      "exit": 0,
+      "assumptions_closed": [
+        "apply_at",
+        "deduct"
+      ],
+      "sha256": {
+        "ApplicationRule.v": "a9e94ac901e4a3121fddbb42ade2708c42c289680edfd985e2cc0d9a9d5006bd",
+        "ApplicationRule.log": "5c1b273764d8d4e23a67672051ba895686a5890395b8a894cce9b233b8a52adc",
+        "ApplicationRule.vo": "a8f204a404beeb5a21780fd34b4b6dbf0284782505b958c1f2a8d2bdb2f8a29a"
+      },
+      "command_record_sha256": "f86976b803329d46b9ea2a0e6fbab8d6d48b83bdd420d402e3c9b60217e12d41"
+    },
+    {
+      "unit": "ApplicationScope",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/ApplicationScope.v",
+      "exit": 0,
+      "assumptions_closed": [
+        "recover"
+      ],
+      "sha256": {
+        "ApplicationScope.v": "3c70c8b840ac3c15cb0126f16dc3189ada610f05f6d5be17efc61adf9aa98e6c",
+        "ApplicationScope.log": "52b45c49df280b69cf7046b129de0e79995b19cd17410e4d21034177d56ae0f8",
+        "ApplicationScope.vo": "75d0d07957f1a86cb8fc2c023e55e5498e191aa6069e9f33f8de4c30346609dd"
+      },
+      "command_record_sha256": "e4251fb5fe356f16e6e6d6cd21de8efed5be478aaac67528ed2c020fead5461c"
+    },
+    {
+      "unit": "ApplicationWindow",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/ApplicationWindow.v",
+      "exit": 0,
+      "assumptions_closed": [
+        "sufficient",
+        "deduct"
+      ],
+      "sha256": {
+        "ApplicationWindow.v": "2fead17cce043b31d6356c1b0c202740bbd3a8d24358eb979de60e1ee93f8a1b",
+        "ApplicationWindow.log": "89e203b96985ccc48ff0c7e417d73eee1d112cc93c4ef724166edb70c5f9e1e4",
+        "ApplicationWindow.vo": "1f50a3001edce33177b2d82b7f1f0858e76a202294b4594ef08a56506f1d356f"
+      },
+      "command_record_sha256": "fc2e41e7a448c3107547281c761a4f943d083b13dbe23e4ffbe262a580dff449"
+    },
+    {
+      "unit": "ApplicationWires",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/ApplicationWires.v",
+      "exit": 0,
+      "assumptions_closed": [
+        "inspect"
+      ],
+      "sha256": {
+        "ApplicationWires.v": "8dd4145ecbf035958d37f1d07116e13acc6adfb9a21d830d5677c948e52277e0",
+        "ApplicationWires.log": "58bd1407330632c9bdd158d0016c1515c71e08b195e36e4df28042c911982035",
+        "ApplicationWires.vo": "5c84d43f5e01c64439f74e7a0806c3d7820f12135f08b8f44c8355558e30dca2"
+      },
+      "command_record_sha256": "68db99817d89bf993540f59848ae85c252c56b965e80dd7cfadd58a2c635aaf1"
+    },
+    {
+      "unit": "WalkApplicationClient",
+      "source": "_build/arith-marked-pass/typed/deletion-walk-incremental/WalkApplicationClient.v",
+      "exit": 0,
+      "assumptions_closed": [
+        "walk_with_application"
+      ],
+      "sha256": {
+        "WalkApplicationClient.v": "533e9e5b0ae5b9b0d3098393d94c3b56e194cc6c14bd3af64dda22de0d2bf8de",
+        "WalkApplicationClient.log": "c282c93797e09395e980de195e26daca82b56627fcc898af0bceb148945dd223",
+        "WalkApplicationClient.vo": "98d1d92c16bff26d96c412a12ea5236702fc61c342c699a417557b98d236c393"
+      },
+      "command_record_sha256": "292cd3037942bc57aa16ca2799b088b82a098055f82d36ae96e3ffe74caf5e7d"
+    }
+  ],
+  "unchanged_dependency_recompiled": {
+    "ArithmeticDevelopedRawValueBound.v": "855ba79c7aeeaacff2f87c1db90d610be5c52ebbbdf98853dc05450bac980db1",
+    "ArithmeticDevelopedRawValueBound.log": "30a4dd128a00eea2b6039148a26f087e7d5fa3e5602ec1e0cb3b7367cde27613",
+    "ArithmeticDevelopedRawValueBound.vo": "e756c984afab4360ddda925f96b7304351a6e7bf842de00f452aeb1dd652a167"
+  },
+  "recovery": [
+    "Recompiled the unchanged ArithmeticDevelopedRawValueBound into the scratch load path after a cache inconsistency.",
+    "Two composition-client attempts exited 1 on missing ManuscriptSourceSix.SignedApplication and ManuscriptPassOutputs.Retained in the receiving cache. The successful client used existing registered-compound/installed objects and the incremental candidate objects."
+  ],
+  "logs_archive": {
+    "file": "application-logs.tar.gz",
+    "sha256": "794ae28ac7d0731c54e699b3a99ca3fb43a59f8c7fead239c8f4683e34dbab36",
+    "bytes": 81528
+  }
+}

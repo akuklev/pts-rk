@@ -1,6 +1,6 @@
 (** A bounded identity invariant for replacement and atomic application. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ArithmeticBinaryConstructors ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticInductionSyntax ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticHereditaryIdentitySetup.
+From PTSrk.SelfConsistency Require Import EAFormulaTactics StructuralCodes ArithmeticBinaryConstructors ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticInductionSyntax ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticHereditaryIdentitySetup.
 Module ArithmeticHereditaryIdentitySyntax.
 Import ListNotations StructuralCodes ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDigitSubstitution.ArithmeticDigitSubstitution ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticClauseRenaming.ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax.ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax.ArithmeticGroundHornSyntax ArithmeticLocalAssignments.ArithmeticLocalAssignments ArithmeticCallSyntax.ArithmeticCallSyntax ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticInductionSyntax.ArithmeticInductionSyntax ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks.ArithmeticUniversalBlocks ArithmeticHereditaryIdentitySetup.ArithmeticHereditaryIdentitySetup.
 Definition normal P n t:=fact (normal_table P) (Succ (normal_bound P)) Lookup [n;t].
@@ -62,10 +62,10 @@ Lemma replace_at_bounded P x : bounded (replace_at P x).
 Proof. apply alls_bounded,replace_case_bounded. Qed.
 Lemma replace_at_rename P x rho : rename_formula rho (replace_at P x)=
   replace_at (rename_parameters rho P) (rename_term rho x).
-Proof. unfold replace_at;rewrite all_block_rename,replace_case_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold replace_at; ea_block_with ltac:(rewrite replace_case_rename, up_parameters_rename). Qed.
 Lemma replace_at_subst P x sigma : subst_formula sigma (replace_at P x)=
   replace_at (subst_parameters sigma P) (subst_term sigma x).
-Proof. unfold replace_at;rewrite ArithmeticUniversalBlocks.block_subst,replace_case_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold replace_at; ea_block_with ltac:(rewrite replace_case_subst, up_parameters_subst). Qed.
 Definition apply_case P x r n f u v:=Imp (Eq x (query Apply [r;n;f;u;v])) (apply_result P r n f u v).
 Definition apply_at P x:=alls 5 (worker_bound P) (apply_case (up_parameters 5 P) (up 5 x) (Var 4) (Var 3) (Var 2) (Var 1) (Var 0)).
 Lemma apply_case_bounded P x r n f u v : bounded (apply_case P x r n f u v).
@@ -80,10 +80,10 @@ Lemma apply_at_bounded P x : bounded (apply_at P x).
 Proof. apply alls_bounded,apply_case_bounded. Qed.
 Lemma apply_at_rename P x rho : rename_formula rho (apply_at P x)=
   apply_at (rename_parameters rho P) (rename_term rho x).
-Proof. unfold apply_at;rewrite all_block_rename,apply_case_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold apply_at; ea_block_with ltac:(rewrite apply_case_rename, up_parameters_rename). Qed.
 Lemma apply_at_subst P x sigma : subst_formula sigma (apply_at P x)=
   apply_at (subst_parameters sigma P) (subst_term sigma x).
-Proof. unfold apply_at;rewrite ArithmeticUniversalBlocks.block_subst,apply_case_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold apply_at; ea_block_with ltac:(rewrite apply_case_subst, up_parameters_subst). Qed.
 Definition joint P x:=And (replace_at P x) (apply_at P x).
 Definition property P:=joint (rename_parameters Datatypes.S P) (Var 0).
 Lemma joint_bounded P x : bounded (joint P x).

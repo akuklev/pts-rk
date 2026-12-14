@@ -1,0 +1,148 @@
+{
+  "root": "ManuscriptPricedFireClosed.Endpoint.universal",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "mode": "Single-job incremental Rocq compilation with a warm dependency closure. No shared Dune invocation or recursive candidate/pristine replay.",
+  "registers": {
+    "bank": [
+      0,
+      21
+    ],
+    "elimination": [
+      22,
+      36
+    ],
+    "physical": [
+      37,
+      52
+    ]
+  },
+  "closedness": "Endpoint.scoped proves ArithmeticFormulaScopes.formula_scope 0 sentence. Endpoint.matrix proves boundedness before universal closure.",
+  "registered_replay": "bash tools/check-rocq-dev.sh theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/closed/Endpoint.vo",
+  "focused_replay": "From the workspace root with the archived driver in _build/dec1-fire-closed/check.py, and the five matching registered ManuscriptPricedFire objects copied to _build/dec1-fire-frame-pin, run python3 _build/dec1-fire-closed/check.py SiteMatrix Matrix Registers Endpoint.",
+  "pinned_input_objects": {
+    "ManuscriptPricedFire.Exposure": "2500ec60010475c651b40b8c3956d81686e4bc1cd9fd0d3b171854abba04f246",
+    "ManuscriptPricedFire.Classify": "7f6a63593f91155c3c7ca6af694efae270ecc66f28cdc66c7dca5a94df58cfbb",
+    "ManuscriptPricedFire.Bills": "b75cd140fbbb7c8532e557ec2d10ac48475da8dd3a16756b2ae7cfddf073ca65",
+    "ManuscriptPricedFire.Frame": "115411bb6d4fc1eb71149fd8be7b749f18ffbd226a7c6e1ad8fffadc591e4691",
+    "ManuscriptPricedFire.Selected": "ebc8000bc11d44eaba831cf5d68883a64a7169457c2e926126e7796417697b41",
+    "ManuscriptPricedOutcome.Outcome": "273f8cc7f4b6796c8afa55b27eb7e32ce41b4b74de1db27df2d56f82bc55abff"
+  },
+  "units": {
+    "SiteMatrix": {
+      "source_sha256": "651f453b5093efb131277bd3ed22059d8401c7f2a36d9a94e0155a41cb9e54e7",
+      "object_sha256": "72cd8ad5f96d738c028dd581095b96f7079f02d476ce837e5276908749a2ff88",
+      "assumptions_closed": [
+        "unpack"
+      ],
+      "stage": "stages/SiteMatrix-1796103519077917000.json",
+      "log": "stages/SiteMatrix-1796103519077917000.log",
+      "start": "2026-12-01T05:38:39.077950+00:00",
+      "end": "2026-12-01T05:38:41.861484+00:00",
+      "exit": 0
+    },
+    "Matrix": {
+      "source_sha256": "4a64a7566cff1418b785aa3a047c8afc13a92a374e5cd49dbc8dd75990d49a50",
+      "object_sha256": "90a222b882b60338725af81e6b3e2cefd78a06842e988f8d4775a0f7e18637f7",
+      "assumptions_closed": [
+        "unpack",
+        "small"
+      ],
+      "stage": "stages/Matrix-1796103676745075000.json",
+      "log": "stages/Matrix-1796103676745075000.log",
+      "start": "2026-12-01T05:41:16.745119+00:00",
+      "end": "2026-12-01T05:41:19.639866+00:00",
+      "exit": 0
+    },
+    "Registers": {
+      "source_sha256": "0ece8b2de07c219a6b371e3091b0bf2cde72d41e5dd3dde0ac0c8838e59f32ed",
+      "object_sha256": "699460ac770926d62a87d72f2aab931a435335d6453091f6b8477962a17fa246",
+      "assumptions_closed": [],
+      "stage": "stages/Registers-1796103679641077000.json",
+      "log": "stages/Registers-1796103679641077000.log",
+      "start": "2026-12-01T05:41:19.641123+00:00",
+      "end": "2026-12-01T05:41:20.675732+00:00",
+      "exit": 0
+    },
+    "Endpoint": {
+      "source_sha256": "b490abb69c62feb92cebaeeb99a2b70cd80015ed549b47bc7f98595279b10040",
+      "object_sha256": "9e0fe86943a943b5b10d8469337c982e2c75420c0afa6b865111631ee0b62ee5",
+      "assumptions_closed": [
+        "matrix",
+        "universal",
+        "scoped"
+      ],
+      "stage": "stages/Endpoint-1796103718525178000.json",
+      "log": "stages/Endpoint-1796103718525178000.log",
+      "start": "2026-12-01T05:41:58.525211+00:00",
+      "end": "2026-12-01T05:42:04.367356+00:00",
+      "exit": 0
+    }
+  },
+  "development_failures": [
+    {
+      "unit": "SiteMatrix",
+      "stage": "SiteMatrix-1796103466401173000",
+      "exit": 1,
+      "diagnostic": "File \"./SiteMatrix.v\", line 36, characters 1-184:\nError: No applicable tactic.",
+      "log_sha256": "1b88bfea4e3cc6e2d2b89a3553c1829c422791694c8d26e22efe808570a3b488"
+    },
+    {
+      "unit": "SiteMatrix",
+      "stage": "SiteMatrix-1796103492817900000",
+      "exit": 1,
+      "diagnostic": "File \"./SiteMatrix.v\", line 8, characters 34-39:\nError: Unable to locate library",
+      "log_sha256": "502f3231047c44c655889290446ccdc3bcee85f32bad09b09eef5402471c359e"
+    },
+    {
+      "unit": "Matrix",
+      "stage": "Matrix-1796103547575536000",
+      "exit": 130,
+      "diagnostic": "File \"./Matrix.v\", line 33, characters 1-221:\nError: User interrupt.",
+      "log_sha256": "7e654a9e5a393d4a2e0da78765e2ee791f9697d21c92fdb9ab687a9984aa5c96"
+    },
+    {
+      "unit": "Matrix",
+      "stage": "Matrix-1796103609806016000",
+      "exit": 1,
+      "diagnostic": "File \"./Matrix.v\", line 39, characters 0-4:\nError:  (in proof models_small): Attempt to save an incomplete proof",
+      "log_sha256": "0467da86ed8ae5e2fae974a533ab6eeb64ee18a3d853fcd6047e9c21f9b13d27"
+    },
+    {
+      "unit": "Matrix",
+      "stage": "Matrix-1796103628625709000",
+      "exit": 1,
+      "diagnostic": "File \"./Matrix.v\", line 40, characters 0-4:\nError:  (in proof models_small): Attempt to save an incomplete proof",
+      "log_sha256": "bc41d82a97130a873e606c2c64e3734bb5249e73927c4259bad40e42ec287dad"
+    },
+    {
+      "unit": "Matrix",
+      "stage": "Matrix-1796103643372997000",
+      "exit": 1,
+      "diagnostic": "File \"./Matrix.v\", line 11, characters 34-39:\nError: Unable to locate library",
+      "log_sha256": "7c06ed57a17f54aa1380b4317360dd03ff3931c8eca29ced8f41e8ba4c5104c3"
+    },
+    {
+      "unit": "Matrix",
+      "stage": "Matrix-1796103663402682000",
+      "exit": 1,
+      "diagnostic": "File \"./Matrix.v\", line 11, characters 34-39:\nError: Cannot find a physical path bound to logical path",
+      "log_sha256": "4242654aa020d4e292fa5b243a7759e0d6c9d1b9651cedf174d3d36cce49ad3b"
+    },
+    {
+      "unit": "Registers",
+      "stage": "Registers-1796103569522313000",
+      "exit": 1,
+      "diagnostic": "File \"./Registers.v\", line 14, characters 83-93:\nError: The reference term_bound was not found in the current environment.",
+      "log_sha256": "e34e4d0c538cd5a70fc3567b743fef1f9406479596082313c981afec692f2088"
+    },
+    {
+      "unit": "Endpoint",
+      "stage": "Endpoint-1796103680676984000",
+      "exit": 1,
+      "diagnostic": "File \"./Endpoint.v\", line 16, characters 82-86:\nError: The variable here was not found in the current environment.",
+      "log_sha256": "5995f12f1121c76733564def88c573d387c969ebe467c79597e014fc8e7d5c73"
+    }
+  ],
+  "closed_reports": 6,
+  "archive_sha256": "02fbebc085a3fb2ebe07ba2033240802a368f1c67eefa9382c68a933093a2664"
+}

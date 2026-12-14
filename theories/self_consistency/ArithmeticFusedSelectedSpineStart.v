@@ -2,7 +2,7 @@
     source table for its entire original applicative subtree. Each row
     recovers the original product and its two stamped children. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticCallBounds ArithmeticFactTransport
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticGroundHornSyntax ArithmeticLocalAssignments
  ArithmeticWitnessAssignments ArithmeticSelectedStampStorage ArithmeticTypedSourceProductTyping ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead
@@ -16,7 +16,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticGroundHornSyntax.ArithmeticGroundHornSyntax
- ArithmeticLocalAssignments.ArithmeticLocalAssignments ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax.
+ ArithmeticLocalAssignments.ArithmeticLocalAssignments ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation app:=(binary TApp). Local Abbreviation env:=(binary GExtend). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation model:=ArithmeticFusedSelectedSpineTable.model. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
@@ -26,7 +26,6 @@ Local Abbreviation orig:=ArithmeticOriginalApplicationOccurrences.origin. Local 
 Local Abbreviation formed:=ArithmeticTypedSourceProductTyping.components. Local Abbreviation slots:=ArithmeticFusedSymbolicClassifierRank.slots.
 Local Abbreviation owners:=ArithmeticFusedSelectedClassifier.owners. Local Abbreviation ask:=ArithmeticFusedSelectedObserver.output.
 Local Abbreviation sweep:=ArithmeticUniformSweepBetaSource.frame. Local Abbreviation adv:=ArithmeticFusedSymbolicClassifierAdvance.advanced.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in field v].
 Definition present G f x:derives G(app_head(app f x)).
 Proof.
  pose (p:=fun i:nat=>match i with 0=>x|_=>f end).

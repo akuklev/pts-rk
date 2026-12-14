@@ -2,7 +2,7 @@
     the actual retained source codomain. For a function of grade at most a successor, the next sibling's domain
     lies below that successor and the source and returned codomain share their grade. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticLocalAssignments ArithmeticWitnessAssignments
  ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticTypedVariable ArithmeticContextInsertionSyntax ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedEnvironment ArithmeticTypedProductGrades
  ArithmeticFusedBinderAssembly ArithmeticFusedReturnedProduct ArithmeticFusedReturnedOrigin ArithmeticFusedObservedReturn ArithmeticFusedZeroFrameWitnesses ArithmeticWorkerBodyParallelResetGrade.
@@ -18,7 +18,7 @@ Local Abbreviation sort:=(unary TSort).
 Local Abbreviation grd:=ArithmeticFusedBinderAssembly.grade.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation st:=subst_term.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
+Import EAProofTactics.ProjectGet.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition at_grade O Q k C n D A B X Z q r c j:=And (classified Q q n D X) (And (typing O (Succ k)(ext C A) B (sort c))
  (And (grd O c j) (And (Le j r) (And (typing Q (Succ n)(ext D X) Z (sort c)) (grd Q c j))))).

@@ -1,6 +1,6 @@
 (** Evaluate the remembered typing row on the exact two outputs returned by the extended closure. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticHereditaryProgram ArithmeticTypedEnvironmentSyntax ArithmeticTypedModelSyntax ArithmeticTypingOffsetSetup ArithmeticWorkerConstructionSetup ArithmeticTypingRowDescent
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureGuardedFrame ArithmeticFusedFutureGuardedCompletion
@@ -31,7 +31,7 @@ Local Abbreviation seed0:=ArithmeticFusedFramedFunding.seed. Local Abbreviation 
 Local Abbreviation pr s:=(ArithmeticFusedFramedFunding.price0 (numer s)).
 Local Abbreviation N:=ArithmeticTypingRowDescent.carrier.
 Local Abbreviation prev s v e:=(W.Parameters (target s) (target_depth v) e (W.price (ArithmeticFusedFutureGuardedFrame.worlds s v))).
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Definition result G O s v P0 q k CT E t T rs ns sel rt nt wt it g w z PF e x Y m clock b r
  (F0:=P.phase O s v k CT rs ns sel rt nt wt it) (p:=B.parameters O s v (F.terminal F0) g)
  (h:=Add (N O) e)

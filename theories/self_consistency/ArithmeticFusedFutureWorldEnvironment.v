@@ -2,7 +2,7 @@
     Each original image carries either its checked typing or a future typing
     obtained from the proper child. Intermediate worker calls need no typing. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticCallSyntax ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticGroundHornSyntax ArithmeticBoundedClauseSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticLocalAssignments ArithmeticWitnessAssignments
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticScopeCarrier ArithmeticLookupScope ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedDestinationCarriers ArithmeticJointEnvironment ArithmeticWorkerConstructionSetup ArithmeticHereditaryNaturalitySetup
@@ -40,7 +40,7 @@ Local Abbreviation getH0 P i u:=(ArithmeticTypedEnvironmentSyntax.get (K P) (env
 Local Abbreviation look P i A:=(lookup (source P) (domain P) i A).
 Local Abbreviation Ctx P:=(ArithmeticCheckerFacts.fact (syntax_table (source P)) (Succ (syntax_bound (source P))) Context [arity P;domain P]).
 Local Abbreviation head m:=(ArithmeticHereditaryProgram.query ArithmeticHereditaryProgram.EnvGet [m;m;m]).
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition frame P i A u V:=ArithmeticFusedFutureOffsetEntries.Frame (construction P) (maps P) (Q P) (target P) (ceiling P) (h P)
  (depth P) (arity P) (env P) i A u V.
 Definition models P:=let O:=source P in let J:=target P in let L:=maps P in let m:=ceiling P in

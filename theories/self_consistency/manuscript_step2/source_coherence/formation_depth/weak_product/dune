@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptWeakProduct)
+ (package pts-rk)
+ (theories Stdlib Equations PTSrk PTSrk.NormalizationComplexity PTSrk.SelfConsistency FiniteSoundness
+  ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptArithmeticDecoration
+  ManuscriptArithmeticEquations ManuscriptSourceAssignments ManuscriptSourceCoherence
+  ManuscriptSourceSix ManuscriptSourceTyping ManuscriptFormationDepth ManuscriptFormationHeight
+  ManuscriptSourceDecoration ManuscriptWeakHead ManuscriptObservationCost))

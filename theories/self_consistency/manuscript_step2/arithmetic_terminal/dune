@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptArithmeticTerminal)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency PTSrk.FiniteObservations))

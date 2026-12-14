@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptPricedBodyConversion)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptArithmeticEquations ManuscriptPassPreservation ManuscriptErasureLifting
+  AgreementIntegration ManuscriptHitCommon ManuscriptHitFamilies ManuscriptSourceSix
+  ManuscriptPassCertificateCost ManuscriptPricedJoin ManuscriptPricedErasure
+  ManuscriptPricedCuts ManuscriptPricedReturn ManuscriptOperandWeakening
+  ManuscriptReachSetup ManuscriptPassLabels ManuscriptPassRounds))

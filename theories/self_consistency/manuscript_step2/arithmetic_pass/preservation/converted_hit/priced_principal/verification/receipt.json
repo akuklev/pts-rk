@@ -1,0 +1,159 @@
+{
+  "root": "ManuscriptPricedPrincipal.LeafReturn.derive",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "mode": "Sequential incremental compilation against registered dependencies and a private four-module rebuild of ManuscriptPricedLabels. Recursive and pristine checks are separate.",
+  "replay": [
+    "Place the two archived check.py drivers at the corresponding _build paths in the working tree.",
+    "python3 _build/dec1-principal-labels/check.py Budget Marks Subject Outputs",
+    "python3 _build/dec1-priced-principal/check.py Bill Witness Prices Return LeafReturn"
+  ],
+  "units": {
+    "labels.Budget": {
+      "source_sha256": "9cce2b610f5df2e4d47e1ba3c8e9c527e960a78f324b10a35c3c9dfa2141c3a5",
+      "object_sha256": "be2e7052c482e1c5d820379521f234e0df6ff24da23165898513131704207b2a",
+      "assumptions_closed": [],
+      "stage": "stages/Budget-1796102877509225000.json",
+      "log": "stages/Budget-1796102877509225000.log",
+      "start": "2026-12-01T05:27:57.509259+00:00",
+      "end": "2026-12-01T05:27:58.138201+00:00",
+      "exit": 0
+    },
+    "labels.Marks": {
+      "source_sha256": "115b14e6e2b68251f78ef985f8f2335ec109c78f9ea2fa7a061dbc2a5c058753",
+      "object_sha256": "bbbbc683fcfc76ded3213761589b68c4ed810ebf0adce23ec52254df78661896",
+      "assumptions_closed": [
+        "bound"
+      ],
+      "stage": "stages/Marks-1796102878139103000.json",
+      "log": "stages/Marks-1796102878139103000.log",
+      "start": "2026-12-01T05:27:58.139139+00:00",
+      "end": "2026-12-01T05:27:59.496005+00:00",
+      "exit": 0
+    },
+    "labels.Subject": {
+      "source_sha256": "7cf32231f18a55f4e8d29532dac7703c2fc8c0f960f9e88a73d1ec0bb7341218",
+      "object_sha256": "82e17e7936718e93a0dbbc96f98f1d8fd3467b3a1864690eb20a9072014a52bc",
+      "assumptions_closed": [
+        "bound"
+      ],
+      "stage": "stages/Subject-1796102879497006000.json",
+      "log": "stages/Subject-1796102879497006000.log",
+      "start": "2026-12-01T05:27:59.497047+00:00",
+      "end": "2026-12-01T05:28:00.917804+00:00",
+      "exit": 0
+    },
+    "labels.Outputs": {
+      "source_sha256": "0d9e222741abf409592e44e2c8a2d6d3f86eee7edb4939fbcc3b4e22a6f930ce",
+      "object_sha256": "7549d05b07ada99cc4df7c94613d0470337c5999442474410a735f1289642320",
+      "assumptions_closed": [
+        "from_fields",
+        "from_principal",
+        "from_cuts",
+        "from_link"
+      ],
+      "stage": "stages/Outputs-1796102880918741000.json",
+      "log": "stages/Outputs-1796102880918741000.log",
+      "start": "2026-12-01T05:28:00.918777+00:00",
+      "end": "2026-12-01T05:28:06.086697+00:00",
+      "exit": 0
+    },
+    "principal.Bill": {
+      "source_sha256": "e3b67596efa2a4aee67aee9b902b1b38a85aac589a9c90bd544402de1e7cc684",
+      "object_sha256": "07596abc4b6447def5d987f6ae5d4325b819d871e5c1042260fa7dc334b745e2",
+      "assumptions_closed": [
+        "output",
+        "fields"
+      ],
+      "stage": "stages/Bill-1796102791474346000.json",
+      "log": "stages/Bill-1796102791474346000.log",
+      "start": "2026-12-01T05:26:31.474390+00:00",
+      "end": "2026-12-01T05:26:34.636938+00:00",
+      "exit": 0
+    },
+    "principal.Witness": {
+      "source_sha256": "97c181c969d06b4110acf22d8a3e252cc7f53f8b682087cebabf1bc6cbf12a82",
+      "object_sha256": "c783352085d12494c1d70d43b9c6c37bcd8fa8db203ad5905eb3df3ce8fe3ebc",
+      "assumptions_closed": [],
+      "stage": "stages/Witness-1796102721240946000.json",
+      "log": "stages/Witness-1796102721240946000.log",
+      "start": "2026-12-01T05:25:21.240982+00:00",
+      "end": "2026-12-01T05:25:22.376103+00:00",
+      "exit": 0
+    },
+    "principal.Prices": {
+      "source_sha256": "fdf11476a8455d0f7a9ec1c3ad5698fa55730be8c654cdae3b450c2ee8d4dfb2",
+      "object_sha256": "6b4896cf4450a92d09c4bf1951bfd643379b90c05daa02712b3803b7b740a97e",
+      "assumptions_closed": [
+        "key"
+      ],
+      "stage": "stages/Prices-1796102886188426000.json",
+      "log": "stages/Prices-1796102886188426000.log",
+      "start": "2026-12-01T05:28:06.188469+00:00",
+      "end": "2026-12-01T05:28:09.389373+00:00",
+      "exit": 0
+    },
+    "principal.Return": {
+      "source_sha256": "d7863dce1d02a8351256b4239ce391cf0f964fb56aa645be7d2e401d71066afd",
+      "object_sha256": "8d0554695d2d35ad94875ee0972db91c6ca3731393f32b1a5121ab92d8810f1e",
+      "assumptions_closed": [
+        "install"
+      ],
+      "stage": "stages/Return-1796102819354140000.json",
+      "log": "stages/Return-1796102819354140000.log",
+      "start": "2026-12-01T05:26:59.354187+00:00",
+      "end": "2026-12-01T05:27:03.928167+00:00",
+      "exit": 0
+    },
+    "principal.LeafReturn": {
+      "source_sha256": "fd9cf90f7be810322d82fa65702eb6dd39cc341661f17dfde8a110194fe3dd47",
+      "object_sha256": "ae85333550442b7b58e52ff4483a0f564b6133830d4c207a9cce5f559f51249c",
+      "assumptions_closed": [
+        "derive"
+      ],
+      "stage": "stages/LeafReturn-1796102907862180000.json",
+      "log": "stages/LeafReturn-1796102907862180000.log",
+      "start": "2026-12-01T05:28:27.862227+00:00",
+      "end": "2026-12-01T05:28:32.297663+00:00",
+      "exit": 0
+    }
+  },
+  "failed_development_attempts": [
+    {
+      "unit": "Bill",
+      "stage": "Bill-1796102686828499000",
+      "exit": 1,
+      "diagnostic": "File \"./Bill.v\", line 9, characters 0-45:\nError: Required library Ledger matches several files in path (found",
+      "log_sha256": "9f6121547faf07a087a24b1823ef3c97ce68e08592df69f426629a7d3b63ef5b"
+    },
+    {
+      "unit": "Prices",
+      "stage": "Prices-1796102823929923000",
+      "exit": 1,
+      "diagnostic": "File \"./Prices.v\", line 8, characters 0-43:\nError:",
+      "log_sha256": "08250942300b15bbf54e35bf35c0462e3746b363b8cb5e5916bb68bfd4758e64"
+    },
+    {
+      "unit": "Return",
+      "stage": "Return-1796102750351251000",
+      "exit": 1,
+      "diagnostic": "File \"./Return.v\", line 49, characters 60-61:\nError:",
+      "log_sha256": "e614c8595d522f26e8c18fe90b2818945615fed5e6babe231acd3844d69c4a9d"
+    },
+    {
+      "unit": "Return",
+      "stage": "Return-1796102794638027000",
+      "exit": 1,
+      "diagnostic": "File \"./Return.v\", line 52, characters 72-78:\nError:",
+      "log_sha256": "29c69a565af9bdfd843fedc4a5daee7f8c4dca964654de9c69233be77bfeef9b"
+    },
+    {
+      "unit": "LeafReturn",
+      "stage": "LeafReturn-1796102889390631000",
+      "exit": 1,
+      "diagnostic": "File \"./LeafReturn.v\", line 64, characters 54-66:\nError:",
+      "log_sha256": "a255458abc4f67b58a9b614e5c2e0da94e9a0d57ec733e0cf0a1f56778dd7e68"
+    }
+  ],
+  "closed_reports": 11,
+  "archive_sha256": "5522e1a89122e9b3d6621e6df25639694a52c46c3e5be7163449eabee283c567"
+}

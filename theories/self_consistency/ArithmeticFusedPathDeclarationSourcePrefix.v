@@ -2,7 +2,7 @@
     and every retained declaration above it. Each source extension is
     certified by its actual well-formedness row in the source checker. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticHereditaryNormalSyntax ArithmeticTypedSourcePackets ArithmeticTypedSourceLeafPackets ArithmeticTypedSourceTransfer ArithmeticTypingContext ArithmeticTypingOffsetParameters
  ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypingOffsetCarrier ArithmeticSelectedDeclarationTransport ArithmeticFixedOriginInterpretation ArithmeticTypedOffsetPrefix
@@ -26,7 +26,7 @@ Local Abbreviation frame:=ArithmeticParallelPassObservation.frame. Local Abbrevi
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation typed:=ArithmeticProjectedBinderWeakening.typed.
 Local Abbreviation num:=ArithmeticTypedSourcePackets.nat_value. Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf.
 Local Abbreviation slots:=ArithmeticFusedSymbolicPathPrices.slots. Local Abbreviation val:=ArithmeticFusedSymbolicVectorClock.value.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 
 Definition includes G F (m:derives G(ow F)):derives G(ArithmeticTypedSourceTransfer.includes(src F)(dst F)).

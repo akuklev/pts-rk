@@ -1,7 +1,7 @@
 (** Pay the identity basis from the actual compact/prefix selection. The
     additional reserve depends only on the retained ORIGINAL observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup ArithmeticIdentityReplaceSetup ArithmeticIdentityReplaceChoice
@@ -28,7 +28,7 @@ Definition seed_price G O:derives G (Le (seed O) (reserve O)).
 Proof. eapply transitive;[apply ArithmeticAdditionCancellation.extend_right|apply ArithmeticIdentityReplaceChoice.syntax_price]. Defined.
 Definition syntax_price G O:derives G (Le (syntax_bound O) (reserve O)).
 Proof. eapply transitive;[apply ArithmeticFusedFutureSourceReserve.syntax|apply seed_price]. Defined.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in getH T].
+Local Ltac getH H := ea_project H.
 Definition base_completion G L (M:derives G (ArithmeticOffsetEnvironmentSetup.conditions L)):
  derives G (Le (ArithmeticOffsetEnvironmentSetup.base_bound L) (ArithmeticOffsetEnvironmentSetup.completion_bound L)).
 Proof.

@@ -2,7 +2,7 @@
     Changing the latter constructs its insertion table; the original source
     observer, physical frame and stored environment remain the same. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder
  ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetReamount
@@ -11,9 +11,8 @@ Module ArithmeticFusedFutureFrameWindow.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks.
+ ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Definition window v e I:=ArithmeticFusedFutureFrameEntries.Frame
  (ArithmeticFusedFutureFrameEntries.tick v) (ArithmeticFusedFutureFrameEntries.cost v)
  (ArithmeticFusedFutureFrameEntries.clock v) (ArithmeticFusedFutureFrameEntries.source_depth v)

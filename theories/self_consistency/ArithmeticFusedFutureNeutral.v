@@ -2,7 +2,7 @@
     The suffix map moves its lookup, and the literal variable-offset clause
     identifies its output numeral and index. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions ArithmeticDomainDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions ArithmeticDomainDeductions
  ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticArgumentPruning ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticNormalizedProgram ArithmeticRelativeModelCarrier ArithmeticStructuralCallBounds
  ArithmeticIndexOffset ArithmeticOffsetShiftIndexView ArithmeticOffsetShiftIndexSyntax ArithmeticOffsetLookupSyntax ArithmeticOffsetSubstitutionSetup ArithmeticOffsetSubstitutionSyntax
@@ -25,7 +25,7 @@ Local Abbreviation view P0 e i v b j:=(ArithmeticOffsetShiftIndexSyntax.point (U
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation nr:=ArithmeticHereditaryNormalSetup.rename_parameters.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Local Ltac pair:=apply ArithmeticStructuralCallBounds.pair_monotone.
 Definition start P0 J n D u A a i h:=And (F.interpretation P0 J) (And (sp P0 Context [n;D]) (And (Eq u (unary TVar a))
  (And (obs P0 Natural [a;i]) (And (sp P0 Lookup [D;i;A]) (Le h (U.source_bound (sub P0))))))).

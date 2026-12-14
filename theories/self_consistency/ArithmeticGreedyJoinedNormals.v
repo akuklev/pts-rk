@@ -2,13 +2,13 @@
     same independently observed normal endpoints when both continuations
     have been produced. No comparison of history lengths is required. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticParallelPassObservation ArithmeticParallelHistoryInvariantSyntax ArithmeticParallelHistoryInvariant ArithmeticParallelHistoryMembership ArithmeticNormalHistorySyntax ArithmeticGreedyNormalMembership ArithmeticParallelNormalEndpoint.
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticParallelPassObservation ArithmeticParallelHistoryInvariantSyntax ArithmeticParallelHistoryInvariant ArithmeticParallelHistoryMembership ArithmeticNormalHistorySyntax ArithmeticGreedyNormalMembership ArithmeticParallelNormalEndpoint.
 Module ArithmeticGreedyJoinedNormals.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticParallelHistoryInvariantSyntax.ArithmeticParallelHistoryInvariantSyntax ArithmeticParallelHistoryInvariant.ArithmeticParallelHistoryInvariant ArithmeticParallelHistoryMembership.ArithmeticParallelHistoryMembership ArithmeticGreedyNormalMembership.ArithmeticGreedyNormalMembership.
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation shifted:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation fixed:=ArithmeticParallelPassObservation.fixed.
-Local Ltac carry m H law:=let h:=fresh in pose proof (m _ H) as h;rewrite law in h;exact h.
+Local Ltac carry m H law := ea_transport m H law.
 Definition normal_at G q s n x b l L a (N:derives G (frm q)) (S0:derives G (frm s)) (F:derives G (fixed s n a)) (H:derives G (journey q n x b l L)) (O:derives G (occurs L (q 0) l a)):derives G (Eq a b).
 Proof.
  eapply at_member;[exact O|];intros K g m i I D;cbn [rename_formula];apply symmetry.

@@ -1,12 +1,12 @@
 (** Read either kind of original product query at a later call. The
     equalities identifying its two stored tables and their capacity are
     deductions in EA. The witnesses name the exact source judgment. *)
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDigitConstructors
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDigitConstructors
  ArithmeticFusedSelectedQuery ArithmeticFusedSelectedQuerySource ArithmeticFusedSelectedIndexedTable ArithmeticFusedSelectedIndexedQuery ArithmeticFusedSelectedTypedMarkQuery
  ArithmeticFusedSelectedOperandLookup ArithmeticFusedSelectedQueryPolicy ArithmeticFusedOccurrenceCopyRequests ArithmeticDevelopedSourceDecode ArithmeticDevelopedSourcePolicy
  ArithmeticClauseAssignments ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticSelectedStampWitness ArithmeticOffsetSubstitutionSetup ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticUniformSweepSite.
 Module ArithmeticDevelopedIssuedSource.
-Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions.
+Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation st:=subst_term. Local Abbreviation rr:=ArithmeticSuperdevelopmentSubstitutionInduction.ren. Local Abbreviation ss:=ArithmeticSuperdevelopmentSubstitutionInduction.sub.
 Local Abbreviation sx:=ArithmeticSelectedStampWitness.sub. Local Abbreviation rx:=ArithmeticSelectedStampWitness.ren. Local Abbreviation sp:=ArithmeticOffsetSubstitutionSetup.subst_parameters. Local Abbreviation rp:=ArithmeticOffsetSubstitutionSetup.rename_parameters.
 Local Abbreviation key:=ArithmeticFusedOccurrenceCopyRequests.key. Local Abbreviation seed:=ArithmeticFusedSelectedOperandLookup.motive. Local Abbreviation rho:=ArithmeticFusedSelectedQueryPolicy.env.
@@ -17,7 +17,6 @@ Definition transferred G p B V d n t l i j (E:derives G(Eq(p 29)B))(F:derives G(
  derives G(cell(store p B V)d n t l i j).
 Proof. apply and_intro;[eapply ArithmeticOrderDeductions.right_equality;[apply successor;exact F|exact(and_left _ _ _ H)]|eapply ArithmeticDigitConstructors.table_equality;[exact E|exact(and_right _ _ _ H)]]. Defined.
 Definition issued X Z P w k:=Or(index X Z P w k)(prior X Z k).
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H)in get a].
 Theorem at_seed G X Z P w base Q U D V T oh th p q n t l i j (R:derives G(allow(permit X Z P w base Q U D V T oh th)p q))(K:derives G(key seed true p n t l i j))(f:=rho p):
  derives G(issued(sx f X)(st f Z)(sp f P)(ss f w)(code Zero n t l i j)).
 Proof.

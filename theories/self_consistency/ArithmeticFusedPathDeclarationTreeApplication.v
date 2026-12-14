@@ -1,7 +1,7 @@
 (** A neutral application with variable operator and operand, for arbitrary
     application-free classifier components. The original result inherits their grammar. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticFusedPathDeclarationProductSite ArithmeticFusedPathDeclarationProductClock ArithmeticFusedPathDeclarationProductRanks
  ArithmeticFusedPathDeclarationProductChildren ArithmeticFusedPathDeclarationProductSource ArithmeticFusedPathDeclarationProductWindow ArithmeticFusedPathDeclarationApplicationSource
@@ -23,8 +23,8 @@ Local Abbreviation dep:=ArithmeticFusedSymbolicVariableDepth.depth. Local Abbrev
 Local Abbreviation low:=ArithmeticTypingRowDescent.carrier. Local Abbreviation occ:=ArithmeticFusedPathDeclarationApplicationSource.occurrence.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation src:=ArithmeticFusedPathDeclarationProductSource.fields.
 Local Abbreviation op:=ArithmeticCapturedBinderRows.row. Local Abbreviation srt:=(unary TSort). Local Abbreviation pi:=(binary TPi). Local Abbreviation xt:=(binary GExtend).
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
-Local Ltac take m h law:=let x:=fresh in pose proof(m _ h)as x;rewrite law in x;exact x.
+Import EAProofTactics.ProjectField.
+Local Ltac take m h law := ea_transport m h law.
 Module I:=ArithmeticFusedPathDeclarationProductInduction.ArithmeticFusedPathDeclarationProductInduction. Module B:=ArithmeticFusedPathDeclarationHead.ArithmeticFusedPathDeclarationHead.
 Module S:=ArithmeticFusedPathDeclarationSortRanks.ArithmeticFusedPathDeclarationSortRanks. Module A0:=ArithmeticFusedPathDeclarationApplicationSource.ArithmeticFusedPathDeclarationApplicationSource.
 Module V:=ArithmeticFusedPathDeclarationNeutralVariables.ArithmeticFusedPathDeclarationNeutralVariables.

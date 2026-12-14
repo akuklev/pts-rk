@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectBinder)
+ (package pts-rk)
+ (theories DirectWitness PTSrk Interpretation_of_R PTSrk.NormalizationComplexity PTSrk.SelfConsistency))

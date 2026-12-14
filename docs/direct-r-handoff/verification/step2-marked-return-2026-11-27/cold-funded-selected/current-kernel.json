@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "rocq",
+    "check",
+    "-o",
+    "-bytecode-compiler",
+    "yes",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/current-build/default/theories",
+    "PTSrk",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/current-build/default/theories/Interpretation_of_R",
+    "Interpretation_of_R",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/current-build/default/theories/NormalizationComplexity",
+    "PTSrk.NormalizationComplexity",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/current-build/default/theories/self_consistency",
+    "PTSrk.SelfConsistency",
+    "PTSrk.SelfConsistency.PortableStep2Audit"
+  ],
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/current-sources",
+  "end": "2026-11-27T14:59:17.132069+00:00",
+  "exit": 0,
+  "log_sha256": "5ef246fc44cb67e60c396d0bbbe99de949488d881ab7ee3e746b72256a512ad9",
+  "seconds": 1747.816685334008,
+  "start": "2026-11-27T14:30:09.304724+00:00"
+}

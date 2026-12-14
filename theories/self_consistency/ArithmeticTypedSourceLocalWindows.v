@@ -1,7 +1,7 @@
 (** Construct the locally priced residuals of both genuine graded source
     windows and retain the digit and unused rows for subsequent deductions. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticTowerSyntax ArithmeticTowerRowSyntax ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticDigitSubstitution ArithmeticClauseRenaming
  ArithmeticTermTowerBounds ArithmeticParallelTypedSpines ArithmeticTowerFixedIteration ArithmeticParallelRoundResources ArithmeticAdditionOrder ArithmeticSourceBinderLayout
  ArithmeticSourceLocations ArithmeticSourceStageConstruction ArithmeticTypedSourceParallelFunding ArithmeticTypedSourceParallelEntries ArithmeticTypedSourceParallelResiduals
@@ -21,7 +21,7 @@ Local Abbreviation cert:=ArithmeticTypedSourceParallelResiduals.certificate.
 Local Abbreviation digitF:=ArithmeticBoundedDigits.digitF.
 Local Abbreviation advance:=ArithmeticTowerFixedIteration.advance.
 Local Abbreviation last:=ArithmeticParallelRoundResources.last.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Lemma window_ren e mid stop offset r f:rename_formula f (win e mid stop offset r)=win (acted f e) (moved f mid) (moved f stop) offset (rename_term f r).
 Proof. unfold win;cbn [rename_formula];rewrite ArithmeticParallelTypedSpines.paid_rename;unfold last;cbn [rename_term];rewrite !ArithmeticTowerFixedIteration.advance_rename,ArithmeticTermTowerBounds.iterate_rename;reflexivity. Qed.
 Lemma final_ren mid r f:rename_term f (final mid r)=final (moved f mid) (rename_term f r).

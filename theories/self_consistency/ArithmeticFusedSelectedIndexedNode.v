@@ -2,7 +2,7 @@
     A source variable exposing an arbitrary compound result inherits the
     shifted argument tree. The other cases retain the original constructor. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticRankedRedexProgram ArithmeticRankedRedexCases
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticRankedRedexProgram ArithmeticRankedRedexCases
  ArithmeticRankStampShiftFrame ArithmeticRankedSubstitutionNodeData ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedLambdaComparison ArithmeticUniformRankedNodes
  ArithmeticFusedOccurrenceCopyActiveOrigin ArithmeticFusedOccurrenceCopyMatch ArithmeticFusedOccurrenceCopyShiftChildren ArithmeticFusedOccurrenceCopyShiftReconstruction ArithmeticOccurrenceCopyDescent
  ArithmeticFusedSelectedQuerySource ArithmeticFusedSelectedQueryTable ArithmeticFusedSelectedIndexedPosition ArithmeticFusedSelectedIndexedActivation ArithmeticFusedSelectedIndexedBasis
@@ -10,13 +10,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSelectedIndexedNode.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness
- ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases.
+ ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rr:=ArithmeticSuperdevelopmentSubstitutionInduction.ren. Local Abbreviation rp:=ArithmeticOffsetSubstitutionSetup.rename_parameters.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation kind:=ArithmeticFusedOccurrenceCopyShiftChildren.node. Local Abbreviation shape:=ArithmeticRankedSubstitutionNodeData.shape.
 Local Abbreviation old:=ArithmeticFusedOccurrenceCopyMatch.old_rule. Local Abbreviation src:=ArithmeticSelectedLambdaComparison.source. Local Abbreviation cap:=ArithmeticFusedSelectedQuerySource.cap.
 Local Abbreviation input:=ArithmeticFusedSelectedIndexedActivation.contents. Local Abbreviation state:=ArithmeticFusedSelectedIndexedBasis.basis. Local Abbreviation goal:=ArithmeticFusedSelectedIndexedLayer.goal.
 Local Abbreviation box:=ArithmeticFusedSelectedQuerySource.box. Local Abbreviation current:=ArithmeticFusedOccurrenceCopyShiftReconstruction.current.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem node G X Z P w p A B h0 rootT b v s N E a c x t l T g h
  (H:state G X Z P w p A B h0 rootT)(top:derives G(current p b v s))(kids:data G(shape b v)(pars p)s)
  (stored:derives G(input X Z P w N E a c(s 1)x t l(source(shape b v)s)(stamp(shape b v)s)T g h)):derives G(goal A(cap X w)p b v s).

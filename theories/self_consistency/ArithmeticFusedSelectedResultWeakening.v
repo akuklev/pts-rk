@@ -1,7 +1,7 @@
 (** The two prices of a product weakened across an arbitrary typed
     declaration agree with independently observed prices in its extension. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticNormalizedProgram ArithmeticFactTransport
  ArithmeticFreshProductGrades ArithmeticWorkerBodyLabelledLambda ArithmeticRankedLookupInterfaces ArithmeticTypedInsertion ArithmeticTypedSourceWeakening ArithmeticTypingShiftSetup
  ArithmeticTypingShiftCarrier ArithmeticShiftNodeView ArithmeticRankedSubstitutionOffset ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticClauseFormula
@@ -20,8 +20,8 @@ Local Abbreviation ranks:=ArithmeticRankedLookupInterfaces.grades. Local Abbrevi
 Local Abbreviation src:=ArithmeticTypedSourceWeakening.source. Local Abbreviation dst:=ArithmeticTypedSourceWeakening.target.
 Local Abbreviation op F k t y:=(fact(S.shift_table F)(Succ(S.shift_bound F))Shift[k;t;y]).
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac get h:=first [exact h|exact(and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h)in get v].
-Local Ltac lift m h law:=let z:=fresh in pose proof(m _ h)as z;rewrite law in z;exact z.
+Import EAProofTactics.ProjectGet.
+Import EAProofTactics.TransportLift.
 Definition named G F n D t T k y (M:derives G(S.conditions F))(rd:derives G(ty(src F)n D t T))(cut:derives G(Le k n))(old:wit G Shift[k;t;y]):derives G(op F k t y).
 Proof.
  destruct old as [W [R [mr raw]]];eapply ex_elim;[exact(ArithmeticTypingShiftCarrier.subject_shift G F n D t T k M cut rd)|].

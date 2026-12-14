@@ -1,0 +1,64 @@
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Warning:
+Cannot open /Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/CombinatoryLogic-rk
+[cannot-open-path,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/self_consistency
+was previously bound to PTSrk.self_consistency; it is remapped to
+PTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]
+Chars 115 - 157 [From~Stdlib~Require~Import~Lis...] 0.268 secs (0.1u,0.059s)
+Chars 158 - 2370 [From~PTSrk.SelfConsistency~Req...] 240.736 secs (26.828u,41.677s)
+Chars 2371 - 2407 [Module~ArithmeticFusedBinderNe...] 0.017 secs (0.u,0.001s)
+Chars 2408 - 2902 [Import~ListNotations~Structura...] 0.02 secs (0.u,0.002s)
+Chars 2903 - 2968 [#[local]~Abbreviation~dst~:=~A...] 0.036 secs (0.u,0.003s)
+Chars 2971 - 3034 [#[local]~Abbreviation~ty~:=~Ar...] 0. secs (0.u,0.s)
+Chars 3036 - 3072 [#[local]~Abbreviation~pi~:=~(b...] 0.002 secs (0.u,0.s)
+Chars 3077 - 3136 [#[local]~Abbreviation~low~:=~A...] 0.001 secs (0.u,0.s)
+Chars 3140 - 3198 [#[local]~Abbreviation~stamp~:=...] 0. secs (0.u,0.s)
+Chars 3201 - 3222 [#[local]~Opaque~iterate.] 0.003 secs (0.u,0.s)
+Chars 3224 - 3259 [#[local]~Abbreviation~rn~:=~re...] 0. secs (0.u,0.s)
+Chars 3260 - 3321 [#[local]~Abbreviation~rr~:=~Ar...] 0. secs (0.u,0.s)
+Chars 3322 - 3398 [#[local]~Abbreviation~Oren~:=~...] 0. secs (0.u,0.s)
+Chars 3403 - 3491 [#[local]~Ltac~~lift~m~h~law~:=...] 0.018 secs (0.u,0.001s)
+Chars 3493 - 3560 [#[local]~Abbreviation~basis~:=...] 0. secs (0.u,0.s)
+Chars 3561 - 3624 [#[local]~Abbreviation~inc~:=~A...] 0. secs (0.u,0.s)
+Chars 3625 - 3706 [#[local]~Abbreviation~parts~:=...] 0. secs (0.u,0.s)
+Chars 3707 - 3773 [#[local]~Abbreviation~pay~:=~A...] 0. secs (0.u,0.s)
+Chars 3774 - 3883 [#[local]~Abbreviation~seen0~:=...] 0.004 secs (0.u,0.s)
+Chars 3884 - 3982 [#[local]~Abbreviation~raw~Q~k~...] 0.003 secs (0.u,0.s)
+Chars 3983 - 4049 [#[local]~Abbreviation~frame~:=...] 0. secs (0.u,0.s)
+Chars 4050 - 4135 [#[local]~Abbreviation~observer...] 0. secs (0.u,0.s)
+Chars 4136 - 4201 [#[local]~Abbreviation~cfg~:=~A...] 0. secs (0.u,0.s)
+Chars 4205 - 4997 [Theorem~application~G~Q~F~T~R~...] 0.106 secs (0.01u,0.013s)
+Chars 4998 - 5004 [Proof.] 0.004 secs (0.u,0.s)
+Chars 5006 - 5102 [pose~~(path~:=~~~and_left~_~_~...] 0. secs (0.u,0.s)
+Chars 5104 - 5335 [pose~~(site~:=~~~ArithmeticFus...] 0.001 secs (0.u,0.s)
+Chars 5337 - 5428 [pose~~(wf~:=~~~ArithmeticFused...] 0.004 secs (0.u,0.s)
+Chars 5430 - 5458 [pose~(mq~:=~and_left~_~_~_~sm).] 0. secs (0.u,0.s)
+Chars 5459 - 5505 [pose~(mk~:=~and_left~_~_~_~(an...] 0. secs (0.u,0.s)
+Chars 5507 - 5598 [pose~~(mm~:=~~~and_left~_~_~_~...] 0.002 secs (0.u,0.s)
+Chars 5600 - 5667 [pose~(alloc~:=~and_left~_~_~_~...] 0. secs (0.u,0.s)
+Chars 5669 - 5795 [pose~~(sz~:=~~~ArithmeticFused...] 0. secs (0.u,0.s)
+Chars 5797 - 5918 [pose~~(res~:=~~~ArithmeticFuse...] 0.008 secs (0.001u,0.s)
+Chars 5920 - 5982 [pose~(space~:=~ArithmeticOffse...] 0. secs (0.u,0.s)
+Chars 5983 - 6042 [pose~(qsize~:=~ArithmeticFused...] 0. secs (0.u,0.s)
+Chars 6044 - 6080 [assert~(transfer~:~derives~G~(...] 0.01 secs (0.u,0.s)
+Chars 6082 - 6083 [{] 0. secs (0.u,0.s)
+Chars 6083 - 6235 [apply~and_intro;~~[~exact~(Ari...] 0.007 secs (0.u,0.s)
+Chars 6238 - 6239 [-] 0. secs (0.u,0.s)
+Chars 6240 - 6353 [eapply~transitive;~~[~exact~(a...] 0.005 secs (0.002u,0.s)
+Chars 6356 - 6357 [-] 0. secs (0.u,0.s)
+Chars 6358 - 6473 [eapply~transitive;~~[~exact~(a...] 0.005 secs (0.001u,0.s)
+Chars 6474 - 6475 [}] 0. secs (0.u,0.s)
+Chars 6477 - 6540 [pose~(fn~:=~and_left~_~_~_~(an...] 0. secs (0.u,0.s)
+Chars 6542 - 6595 [pose~(height~:=~height_monoton...] 0.101 secs (0.01u,0.015s)
+Chars 6597 - 6875 [eapply~~(ArithmeticFusedBinder...] 0.009 secs (0.006u,0.002s)
+Chars 6877 - 7015 [intros~J~e~xp~dp~m~row0;~~rewr...] 0.011 secs (0.001u,0.s)
+Chars 7017 - 8093 [exact~~~(ArithmeticFusedOperan...] 0.438 secs (0.033u,0.11s)
+Chars 8094 - 8098 [Qed.] 0.046 secs (0.022u,0.012s)
+Chars 8099 - 8132 [End~ArithmeticFusedBinderNeutral.] 0.241 secs (0.003u,0.033s)
+Closed under the global context
+Chars 8133 - 8192 [Print~Assumptions~ArithmeticFu...] 14.408 secs (2.531u,2.265s)

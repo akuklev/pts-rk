@@ -2,7 +2,7 @@
     of greedy sweeps. At a normal endpoint that very substitution has a
     literal ReadN, with a uniform carrier independent of the contractum. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOriginalStepProgram
  ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticGreedyResidualReadback ArithmeticGreedyContractumScope ArithmeticParallelPassObservation
  ArithmeticParallelPassViewSyntax ArithmeticTypedSourceParallelContractum ArithmeticConstructedStandardReadbackSyntax ArithmeticLambdaWorkerProfile
@@ -40,7 +40,7 @@ Defined.
 Definition price P q N n r:=ArithmeticGreedyResidualReadback.budget q (ArithmeticGreedyContractumScope.carrier P (q 2)) (syntax_bound N) (normal_bound N) n r.
 Lemma price_ren P q N n r f:rename_term f (price P q N n r)=price (rename_parameters f P) (ren f q) (rename_parameters f N) (rename_term f n) (rename_term f r).
 Proof. unfold price;rewrite ArithmeticGreedyResidualReadback.budget_ren,ArithmeticGreedyContractumScope.carrier_ren;reflexivity. Qed.
-Local Ltac carry m H law:=let e:=fresh in pose proof (m _ H) as e;rewrite law in e;exact e.
+Local Ltac carry m H law := ea_transport m H law.
 Definition contractum G P q N n t x y u r (MP:derives G (conditions P)) (M:derives G (frame q)) (MN:derives G (conditions N))
  (T:derives G (normal P (Succ n) t)) (X:derives G (normal P n x)) (NF:derives G (normal N n u))
  (Bound:derives G (Le y (q 0))) (F:derives G (subbed q t x y)) (H:derives G (prefix (q 0) (q 5) n y u r)):derives G (out (price P q N n r) n y u).

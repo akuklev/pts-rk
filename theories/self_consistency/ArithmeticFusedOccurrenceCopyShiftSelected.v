@@ -3,7 +3,7 @@
     inside that operand and agrees with the effective replacement of
     the actual enclosing copy. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDigitBounds
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDigitBounds
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticRankedCompactRows ArithmeticRankedRedexCases ArithmeticUniformRankedNodes ArithmeticUniformStampObservers
  ArithmeticOffsetSubstitutionSetup ArithmeticOffsetShiftCoherenceSetup ArithmeticOffsetSubstitutionCarrier ArithmeticUniformSweepFamily ArithmeticUniformSweepBetaSource
  ArithmeticUniformSweepProvenance ArithmeticOccurrenceCopyDescent ArithmeticFusedOccurrenceCopyTreeLive ArithmeticFusedOccurrenceCopyChoice ArithmeticFusedOccurrenceCopyDeep
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
  ArithmeticFusedOccurrenceCopyShiftPrices ArithmeticFusedOccurrenceCopyShiftChildren ArithmeticFusedOccurrenceCopyShiftLayer ArithmeticFusedOccurrenceCopyShiftReconstruction.
 Module ArithmeticFusedOccurrenceCopyShiftSelected.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size.
 Local Abbreviation ent:=ArithmeticRankedRedexCases.entry. Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models. Local Abbreviation moves:=ArithmeticOccurrenceCopyDescent.move.
 Local Abbreviation picked:=ArithmeticFusedOccurrenceCopyChoice.picked. Local Abbreviation raw:=ArithmeticCheckerFacts.fact.
@@ -23,7 +23,6 @@ Local Abbreviation S0:=ArithmeticOffsetSubstitutionSetup.source_bound. Local Abb
 Local Abbreviation W:=ArithmeticOffsetSubstitutionSetup.raw_source_bound. Local Abbreviation R:=ArithmeticOffsetSubstitutionSetup.raw_source_table.
 Local Abbreviation O:=ArithmeticOffsetSubstitutionSetup.offset_bound. Local Abbreviation Y:=ArithmeticOffsetSubstitutionSetup.offset_syntax. Local Abbreviation U:=ArithmeticOffsetSubstitutionSetup.offset_table.
 Definition fields P amount:=fun j=>nth j[W P;R P;O P;Y P;U P;amount] Zero.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem operand G Q A p v s r P cb d k n y l g D I H
  (F:frame G p v s d r P)(V:derives G(call(observed A Q)p d v s r))
  (on:derives G(action(settings 6 p cb(extras P(s 1)(r 6)(r 7)(s 7)))k n y l g Zero))

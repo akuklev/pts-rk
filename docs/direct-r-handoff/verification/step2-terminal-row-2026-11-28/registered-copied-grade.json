@@ -1,0 +1,112 @@
+{
+  "generated_utc": "2026-11-29T04:07:42.348530+00:00",
+  "toolchain": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "working_directory": "_build/step2-remote/registered-copied-grade-production",
+  "inherited_objects": {
+    "from": "_build/step2-remote/registered-copied-grade-independent",
+    "verified_hardlinks": 4880
+  },
+  "drivers": {
+    "check.sh": "7a8ecf29bc9f91ff599c96252f0372c6ac484eefb515ee1c08eeb51654555a6e",
+    "focused-check.sh": "a1c70f61096c975e6851edfe6aadfb8bf047e81da6780aac37a9cfa915598413"
+  },
+  "production_modules": {
+    "ArithmeticDevelopedOffsetHeadGrade.v": {
+      "production_path": "theories/self_consistency/ArithmeticDevelopedOffsetHeadGrade.v",
+      "compile": {
+        "command": [
+          "bash",
+          "check.sh",
+          "ArithmeticDevelopedOffsetHeadGrade.v"
+        ],
+        "log": "ArithmeticDevelopedOffsetHeadGrade-1.log",
+        "start": "2026-11-29T04:01:20.918356+00:00",
+        "source_sha256": "8cb1cb489e1042c0900627d91b0fcc6a4a17da071372e148b92e15eeb766b3cc",
+        "exit": 0,
+        "end": "2026-11-29T04:01:29.078717+00:00",
+        "seconds": 8.159,
+        "log_sha256": "3659d9c0ee3abd0bee5062b5aa28b9c6f3eed27628f4bcab8efb1e170f628306",
+        "vo_sha256": "dc4057e893c6f4869d60235969f27cb53c5094a37b421da40ab25f08a9e37e10"
+      }
+    },
+    "ArithmeticDevelopedRegisteredCopiedGrade.v": {
+      "production_path": "theories/self_consistency/ArithmeticDevelopedRegisteredCopiedGrade.v",
+      "compile": {
+        "command": [
+          "bash",
+          "check.sh",
+          "ArithmeticDevelopedRegisteredCopiedGrade.v"
+        ],
+        "log": "ArithmeticDevelopedRegisteredCopiedGrade-2.log",
+        "start": "2026-11-29T04:06:41.204047+00:00",
+        "source_sha256": "c28d1e260ab000aaf14c50f78e6660542abe00ffa1b3f697efec0fcb8f52fb99",
+        "exit": 0,
+        "end": "2026-11-29T04:07:01.529971+00:00",
+        "seconds": 20.325,
+        "log_sha256": "4d166527a82293b54731668566404e94df02005aa5beb04700da455d687a5089",
+        "vo_sha256": "b974909b548b0a81adbd7dabf597a2b8d968d1f6819f5a6c4ab529e61b3db0c5"
+      }
+    }
+  },
+  "declarations": {
+    "ArithmeticDevelopedOffsetHeadGrade.against": {
+      "print_assumptions": "Closed under the global context",
+      "log": "ArithmeticDevelopedOffsetHeadGrade-1.log",
+      "line": 115,
+      "kernel_log_line": 19734
+    },
+    "ArithmeticDevelopedRegisteredCopiedGrade.at_depth": {
+      "print_assumptions": "Closed under the global context",
+      "log": "ArithmeticDevelopedRegisteredCopiedGrade-2.log",
+      "line": 266,
+      "kernel_log_line": 19830
+    },
+    "ArithmeticDevelopedRegisteredCopiedGrade.parent_prices": {
+      "print_assumptions": "Closed under the global context",
+      "log": "ArithmeticDevelopedRegisteredCopiedGrade-2.log",
+      "line": 268,
+      "kernel_log_line": 19831
+    },
+    "ArithmeticDevelopedRegisteredCopiedGrade.at_retained": {
+      "print_assumptions": "Closed under the global context",
+      "log": "ArithmeticDevelopedRegisteredCopiedGrade-2.log",
+      "line": 270,
+      "kernel_log_line": 19832
+    },
+    "ArithmeticDevelopedRegisteredCopiedGrade.from_parent": {
+      "print_assumptions": "Closed under the global context",
+      "log": "ArithmeticDevelopedRegisteredCopiedGrade-2.log",
+      "line": 272,
+      "kernel_log_line": 19833
+    }
+  },
+  "kernel": {
+    "command": [
+      "bash",
+      "focused-check.sh"
+    ],
+    "log": "kernel-1.log",
+    "start": "2026-11-29T04:07:01.541156+00:00",
+    "exit": 0,
+    "end": "2026-11-29T04:07:20.855469+00:00",
+    "seconds": 19.314,
+    "log_sha256": "68b615c783d508bdb975543b9a1c382c2d02cc72804480328648d105b1d6b6b4"
+  },
+  "kernel_success_line": 19834,
+  "focus": "Both production modules freshly compiled, then checked with rocq check -o -bytecode-compiler yes -norec for each root.",
+  "compile_and_kernel_attempts": "runs.jsonl",
+  "abandoned_dependency_check": {
+    "command": [
+      "bash",
+      "check.sh",
+      "ArithmeticDevelopedRootFiring.v"
+    ],
+    "log": "ArithmeticDevelopedRootFiring-1.log",
+    "driver_exit": 130,
+    "reason": "Interrupted exploratory dependency rebuild. The final proof projects the offset spine directly."
+  },
+  "archive_sha256": "13a85c86058bea58e95972fdfbc7e26007dd1948ee8e8fa961b18eb9eddc483a"
+}

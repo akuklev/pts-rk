@@ -1,0 +1,33 @@
+{
+  "toolchain": "Rocq 9.2, isolated one-job incremental compile",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "cwd": "/Users/akuklev/air/pts-rk/_build/retained-app-join-dec2",
+  "units": {
+    "Join": {
+      "start": "2026-12-01T23:33:17.250198+00:00",
+      "end": "2026-12-01T23:33:21.155065+00:00",
+      "exit": 0,
+      "sha256": {
+        "Join.v": "f2f53f7ad709aacbfa09c21fb94e13ff147cbf62a5a23e51234f519f4e566179",
+        "Join.log": "2ff030efac1e92d942a82bff602338befdee9b9e15755a331b66dcfb061659a7",
+        "Join.vo": "ba3f34c5cafee37a70eb5d806f0a73521d2fc9ba97d98b10849d5abe9d040a53"
+      },
+      "closed": 1
+    },
+    "Shell": {
+      "start": "2026-12-01T23:33:36.968431+00:00",
+      "end": "2026-12-01T23:33:40.437072+00:00",
+      "exit": 0,
+      "sha256": {
+        "Shell.v": "903678f5873bc5cf3060ce2070f621832e74063d4724b3bd597efb90d6cb3b35",
+        "Shell.log": "b72457783e9513ede61addab1418cb38b8ced410532fb2749e567fc5256041af",
+        "Shell.vo": "6ecc350acce5818b3fdcc3621886616b2294291577bf32a27d1d1d43cd964998"
+      },
+      "closed": 1
+    }
+  },
+  "focus": "rocq check -o -norec on both new objects; dependencies loaded from cache. Combined recursive/pristine acceptance separate.",
+  "dune": "8861b7cf9f968fe04b3b7c2a1b4e3f7f375fd94e388c2d78e039d37852d503b8",
+  "archive_sha256": "889fcb31c866de05b198c678a5308fa8ed4416ccdaa6b397271a84bbc7e34958",
+  "intermediate_failures": []
+}

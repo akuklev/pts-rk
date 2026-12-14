@@ -1,9 +1,9 @@
 (** A normal, zero-cap stamped input takes an actual diagonal edge in the
     ordinary lifted pass. The raw term and the whole stamp are preserved. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedCompactRows ArithmeticRankedOccurrenceInduction ArithmeticStationaryPassNodes ArithmeticLiftedPassProgram ArithmeticLiftedPassConstructors ArithmeticLiftedPassFunctionality ArithmeticWorkerBodyParallelProgram ArithmeticSourceModelWitnesses ArithmeticCallSyntax ArithmeticSuperdevelopmentSubstitutionInduction.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedCompactRows ArithmeticRankedOccurrenceInduction ArithmeticStationaryPassNodes ArithmeticLiftedPassProgram ArithmeticLiftedPassConstructors ArithmeticLiftedPassFunctionality ArithmeticWorkerBodyParallelProgram ArithmeticSourceModelWitnesses ArithmeticCallSyntax ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticZeroCapStationary.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
@@ -14,7 +14,6 @@ Local Abbreviation cap:=ArithmeticStationaryPassNodes.cap.
 Local Abbreviation app:=(binary TApp).
 Local Abbreviation rigid:=ArithmeticWorkerBodyParallelProgram.rigid.
 Local Abbreviation mark:=app_stamp.
-Local Ltac get A:=first [exact A|exact (and_left _ _ _ A)|let B:=constr:(and_right _ _ _ A) in get B].
 Definition inspect G (p:fs) d n t l g Z (M:derives G (model_at p))(O:derives G (entry p d n t l g Zero))
  (go:forall K f v x z,ext G K f->derives K (Eq(rn f t)(rigid v x z))->derives K (Le x(rn f(p 0)))->derives K (Le z(rn f(p 0)))->derives K (rename_formula f Z)):derives G Z.
 Proof.

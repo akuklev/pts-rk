@@ -2,7 +2,7 @@
     The retained observer and its reserve are fixed before the horizon; the
     source-memory query supplies the original lambda and classifier offsets. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticJointFrameSyntax ArithmeticBinderPrefixes ArithmeticTypedOffsetPrefix
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureSourceMemory ArithmeticFusedFutureComputedEntry
@@ -15,8 +15,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Definition variable G O s v a i A u V
  (size:bound s=ArithmeticFusedFutureMapChoice.visible (width s) (duration s))
  (MO:derives G (conditions (origin s))) (MT:derives G (conditions O))

@@ -1,7 +1,7 @@
 (** Activate the closure at its actual physical prefix. The same enlarged
     insertion allowance pays the observer's span and the two execution ticks. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder
  ArithmeticAdditionCancellation ArithmeticSuccessorDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedEnvironment
@@ -32,7 +32,7 @@ Local Abbreviation pi:=(ArithmeticCheckerProgram.binary TPi).
 Local Abbreviation app:=(ArithmeticCheckerProgram.binary TApp).
 Local Abbreviation sort:=(ArithmeticCheckerProgram.unary TSort).
 Local Abbreviation source_limit:=ArithmeticFusedSourceRange.reserve.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
+Import EAProofTactics.ProjectField.
 
 Definition charge O:=Succ (Succ (normal_bound O)).
 Definition strict_credit G O M e j budget (step:derives G (Le (Succ (normal_bound O)) M))

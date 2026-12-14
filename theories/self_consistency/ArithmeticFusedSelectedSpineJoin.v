@@ -2,7 +2,7 @@
     their chosen stamps. Its reconstructed source typing is the same rule
     with the same dependent product and the same numerical grades. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticSelectedStampLeaves ArithmeticSelectedStampWitness
  ArithmeticRankStampRequest ArithmeticRankStampNodes ArithmeticRankedLookupInterfaces ArithmeticApplicationGradeDecoration ArithmeticOriginalApplicationOccurrences
  ArithmeticFusedSelectedApplication ArithmeticFusedSelectedSpineSyntax ArithmeticFusedSelectedSpineTable ArithmeticFusedSelectedSpineRows
@@ -10,14 +10,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSelectedSpineJoin.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation app:=(binary TApp). Local Abbreviation pi:=(binary TPi). Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation orig:=ArithmeticOriginalApplicationOccurrences.origin. Local Abbreviation label:=ArithmeticFusedSelectedApplication.label.
 Local Abbreviation model:=ArithmeticFusedSelectedSpineTable.model. Local Abbreviation branch:=ArithmeticFusedSelectedSpineView.branch.
 Local Abbreviation choice:=ArithmeticFusedSelectedSpineChoice.choice. Local Abbreviation available:=ArithmeticFusedSelectedSpineChoice.available.
 Local Abbreviation req:=ArithmeticRankStampRequest.request.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in field v].
 Definition labels (o:fs) l h r z j:=match j with 10=>l|11=>h|12=>r|13=>z|_=>o j end.
 Definition join G X n D Z f x T o l h r z (M:derives G (ready X))(S:derives G (model X n D Z))
  (O:derives G(orig X n D f x T o))(L:derives G(payload X n D f(o 9)l h))(R:derives G(payload X n D x(o 3)r z))

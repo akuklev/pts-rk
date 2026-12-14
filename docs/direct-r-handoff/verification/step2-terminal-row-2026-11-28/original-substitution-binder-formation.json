@@ -1,0 +1,19 @@
+{
+  "archive": "original-substitution-binder-formation.tar.gz",
+  "sha256": "cf4e13ae9615120281a9c237f030639d0f7d47cfffbfa6ae4551413422b52be4",
+  "verified_files": 133,
+  "packages": {
+    "verified-liPRVh5l": "9dbf15d989c18e99d1d7123b44de16d3d99b1a1d2e489d06e9c655d008cff4a5",
+    "link-verified-4_j9kqhg": "317eb465c3734a172e61110cf413ff84b0c8a87a28298d1e6da02f79bfd984c8",
+    "prior-verified-T0onqE91": "14a5a1267bdc676d920fa098121d9ef398f1e8b0f2bdc08fc45e54c45d63ee2e",
+    "actual-verified-WCXSHIHW": "d3dac45e4857220c22011c4fbfb5804e063fdfe91d48fa5023d49d7a8a575a2a"
+  },
+  "actual_source": {
+    "Actual.v": "f5fa50c5ac20a7ef9b1f9cd56ecb6d8a92b07d5591d4c80a1fc5c58e434f17bc"
+  },
+  "actual_object": {
+    "Actual.vo": "da152718ea8d1748b256da6cee8f83ddedc40a07c1afe7688e32f9cf50a2580c"
+  },
+  "archive_sha256": "cf4e13ae9615120281a9c237f030639d0f7d47cfffbfa6ae4551413422b52be4",
+  "scope": "Four original binder substitution slots in the typed-operand frame, with their one remaining fixed-checker operand transport parameter. EA recovers declaration formation from a real proper subtree of each original body, including binder equalities. Last compiler/kernel delta closure inventory contains 2780 libraries."
+}

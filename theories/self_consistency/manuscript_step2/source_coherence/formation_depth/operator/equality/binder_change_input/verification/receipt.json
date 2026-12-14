@@ -1,0 +1,24 @@
+{
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "private_path": "_build/dec2-binder-change-input",
+  "modules": {
+    "Inputs": {
+      "source_sha256": "82789a56532d9a70ce970327bc77db609cc71d7fdfa3b9988962f952c809b50b",
+      "object_sha256": "1894ce6e65663dbff7daeaf186a601a0d7e32033456defddd5b73cb9619f568a",
+      "closed_reports": 4,
+      "exit": 0
+    }
+  },
+  "focused_kernel": {
+    "target": "ManuscriptBinderChangeInput.Inputs",
+    "mode": "-norec",
+    "pristine": "PTSrk.Ranks",
+    "context_match": true
+  },
+  "direct_dependencies": {
+    "_build/dec2-changed-domain/ManuscriptChangedBinders/Change.vo": "917e40c76e0972b5569c3b2f5ee852eb868bf3844d037bfd5056a21fd7319236",
+    "/tmp/pts-rk-dec2-source-assembly/ManuscriptBinderSources/Intake.vo": "013dbed48863a353c54d6633b83f992fc12b9849ca13b9e8023df9ba5bf428f0"
+  },
+  "checks_sha256": "c0a0f64521c398872830531bdb297f31f6c427a4b6c2ec2d6c40a44a06684397"
+}

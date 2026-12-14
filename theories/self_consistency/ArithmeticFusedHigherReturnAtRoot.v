@@ -1,7 +1,7 @@
 (** At the genuine physical root, lift both compact replacements and the
     original singleton Push into the larger worker before constructing Apply. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticTermTowerBounds ArithmeticCheckerProgram ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup
  ArithmeticTypedSingleSetup ArithmeticTypedSingleFrame ArithmeticTypedLiftOperations ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax
  ArithmeticFusedOuterSourceSelect ArithmeticFusedOuterPassSingleFrame ArithmeticFusedOuterRootSelect ArithmeticFusedOuterRootOutput
@@ -12,13 +12,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherReturnAtRoot.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation one:=(Succ Zero). Local Abbreviation ext:=(binary GExtend). Local Abbreviation tower:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation Hsrc:=ArithmeticTypedSingleSetup.source. Local Abbreviation root:=ArithmeticFusedOuterRootNames.physical_root.
 Local Abbreviation bounds:=ArithmeticFusedContractedPriceSingle.bounds. Local Abbreviation convert:=ArithmeticFusedContractedPriceDestination.convert.
 Local Abbreviation orig:=ArithmeticFusedContractedPriceCoordinates.source. Local Abbreviation coords:=ArithmeticFusedContractedPriceCoordinates.coordinates.
 Local Abbreviation estimated:=ArithmeticFusedHigherReturnCost.output.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition widen G v i (small:i<=10000):derives G (Le (tower i v)(tower 10000 v)).
 Proof. apply ArithmeticTermTowerBounds.height_monotone;exact small. Defined.
 Section Root.

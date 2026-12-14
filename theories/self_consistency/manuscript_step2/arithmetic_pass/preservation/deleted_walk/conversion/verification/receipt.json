@@ -1,0 +1,56 @@
+{
+  "root": "ManuscriptDeletionConversion.Bank.deduct",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "mode": "Single-job compilation in a separate registered logical namespace over coherent existing objects. Six implementation units and the Walk.run application checked directly using rocq check -norec. Imported libraries were not recursively rechecked. No pristine comparison or full Dune run in this receipt.",
+  "stanza_sha256": "0699cf80072326b4af835b4fbc19d8dd6614d5fefe1f3b18ebd07747671616ff",
+  "objects": {
+    "Assemble": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/Assemble.v",
+      "source_sha256": "29de48b3926a4cc190cef52b2fa28f2de503af91e2443bbf3ecd45fbaba98a5e",
+      "object_sha256": "51bce32444dd6e7890e68aef64c2bfbf2f625d636f0a4795ccbb24cc68deb757"
+    },
+    "CutCodes": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/CutCodes.v",
+      "source_sha256": "9306529b5187551283361bb1ae7e8b4e7acbe6c0b716b9c87e5feaccf8b62270",
+      "object_sha256": "97b6bb644df8a24a12515b17972530a5d468dfcad0caf99a06b631d87cca1215"
+    },
+    "Renew": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/Renew.v",
+      "source_sha256": "55b6f5fb31693f476af2ce655fa859b04679d798c12efd21659a6cdb5d543516",
+      "object_sha256": "30992e210603ca25dd7c70d9b4ff18c12208a7d5e4b97566a864163e854b8972"
+    },
+    "Case": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/Case.v",
+      "source_sha256": "62bffcbfea79fec656f68c5d9d8fbb0b0c61ecca4f2e752eff99075b46b55bdd",
+      "object_sha256": "c4a7b7f758db25896b92f2280c50949d79d3920145f0596433dcc40f103aa9af"
+    },
+    "Hidden": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/Hidden.v",
+      "source_sha256": "acbfc26e4bb421d20a22566e8aa558fccb99f73fa75737c58b247b73eddbd839",
+      "object_sha256": "cf7d3a181c09194b8ae794ab2c2214319f1bf624b9b2cdaf40515d6573bc6011"
+    },
+    "Bank": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/Bank.v",
+      "source_sha256": "bcefb9ea78186b35aa6d61ba1d96371e905fa777526bb1f1173afae4c02601c0",
+      "object_sha256": "eb8c3dfca652fc6b4049276f3ad5e00478ff1e3a677c9aea249253d4de50f47c"
+    },
+    "Probe": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/verification/Probe.v.in",
+      "source_sha256": "88af47d7caf9814a7170e0f4f2b3bade8d49b351a159f391992f849418ad7dc8",
+      "object_sha256": "a29bc41723f5d53badcf2fb0111291c7e7556fb559819f8ad6deba16693ab4f5"
+    }
+  },
+  "closed_under_global_context": [
+    "ManuscriptDeletionConversion.Assemble.post",
+    "ManuscriptDeletionConversion.CutCodes.choose",
+    "ManuscriptDeletionConversion.Renew.fields",
+    "ManuscriptDeletionConversion.Case.deduct",
+    "ManuscriptDeletionConversion.Hidden.deduct",
+    "ManuscriptDeletionConversion.Bank.allocate",
+    "ManuscriptDeletionConversion.Bank.deduct",
+    "ManuscriptDeletionConversion.Probe.run"
+  ],
+  "check_exit": 0,
+  "evidence_sha256": "cd536f2953ea9c0c25334e22334e6ac447143001e233f707628e8460e12f81d0"
+}

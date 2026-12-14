@@ -2,7 +2,7 @@
     The only recursive input is the earlier subject row. The old joint
     environment, typing and target context come from the original tables. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticStructuralCallBounds ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticJointEnvironment ArithmeticJointEnvironmentTransfer ArithmeticJointApplicationAssembly ArithmeticFusedTerminalEnvironment
  ArithmeticOffsetEnvironmentSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticFixedOriginInterpretation ArithmeticOffsetContextData ArithmeticWorkerConstructionSetup ArithmeticWorkerConstructionOperations
@@ -30,7 +30,7 @@ Local Abbreviation tr:=C.transport.
 Local Abbreviation env:=ArithmeticJointEnvironment.environment.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation wf:=ArithmeticFusedWorkerRow.wf.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+Import EAProofTactics.ProjectField.
 Local Ltac piece H:=solve [field H].
 Section Child.
 Variables (G:list formula) (O K T:parameters) (W:C.parameters) (L:ArithmeticOffsetEnvironmentSetup.parameters) (Q0:Q.parameters) (J:parameters)

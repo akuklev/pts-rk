@@ -1,0 +1,68 @@
+{
+  "mode": "isolated local compilation, one job, Rocq 9.2 / OCaml 4.14.2",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "cwd": "/Users/akuklev/air/pts-rk/_build/retained-entry-dec1",
+  "units": {
+    "View": {
+      "exit": 0,
+      "source": "15447cf806fcef8175dfb279a71807339abd14a010f35f161a52cfcc3d0826e9",
+      "object": "947185b328de2edf343bf95ea0d25c4d156c1895eea22d40d5b9c06ce7e7b666",
+      "closed": 1,
+      "start": "2026-12-01T19:09:07.931302+00:00",
+      "end": "2026-12-01T19:09:11.269290+00:00"
+    },
+    "Raised": {
+      "exit": 0,
+      "source": "89a37130f234cfb75f825d3e60c872abb70fe591a347c2661ef118686798aecb",
+      "object": "57ae30b9f9b6e1c232c346da102bb5fe25812375635aacfb904d22183385fd0b",
+      "closed": 1,
+      "start": "2026-12-01T19:09:54.489628+00:00",
+      "end": "2026-12-01T19:09:58.921118+00:00"
+    },
+    "Entry": {
+      "exit": 0,
+      "source": "d24224334fa4ab8d43ec578c9aa59d3a099c4f20872a2d546c05d440ca35c046",
+      "object": "225bb69195e6f99bde2af38ae8562230363f587f61671a633c9bcbcc56c56f74",
+      "closed": 1,
+      "start": "2026-12-01T19:09:59.011455+00:00",
+      "end": "2026-12-01T19:10:03.712761+00:00"
+    },
+    "Parent": {
+      "exit": 0,
+      "source": "3c772a2878131802523f838c3ba95948917f015370f56c2d4415d0a94e459f9f",
+      "object": "2fa34a1ca861789c0202f5bbd47aa668e226fc458f3faa4e31383d5f921edbde",
+      "closed": 1,
+      "start": "2026-12-01T19:10:54.047478+00:00",
+      "end": "2026-12-01T19:10:58.113757+00:00"
+    },
+    "Carry": {
+      "exit": 0,
+      "source": "92b03730c0c25d3ee1234aac6d046c16fadafc30293072a1466b8dd3aaedf534",
+      "object": "98c3e16112f0cadfb132afaac7a60242afdc919f68ffe60190d5fd17ff3b7a39",
+      "closed": 1,
+      "start": "2026-12-01T19:11:53.110451+00:00",
+      "end": "2026-12-01T19:11:56.471129+00:00"
+    },
+    "Credit": {
+      "exit": 0,
+      "source": "b8af212a1be379fa204ec8d09e5421212feb25bb0ce08aa81e2c57b5ea653273",
+      "object": "a27e45bc4f9a619228e2ade87539f00bfd80f514eda0a6eeaaacbd3ee066bafc",
+      "closed": 1,
+      "start": "2026-12-01T19:13:29.889653+00:00",
+      "end": "2026-12-01T19:13:33.519216+00:00"
+    },
+    "Paid": {
+      "exit": 0,
+      "source": "ae95ae22c06b6ec33339a33cb09e1fa7031c590edff1e78cfc69da7d55c80291",
+      "object": "638b6ecd7974a20f767226a8c33769e7d1e064a03501dd179402cbfeb3daf126",
+      "closed": 1,
+      "start": "2026-12-01T19:15:09.560464+00:00",
+      "end": "2026-12-01T19:15:12.673971+00:00"
+    }
+  },
+  "dune": "483d262e454d4f03ed14868d4be2a754badb834a7445e00433703e24ad05fcf3",
+  "intermediate_failures": [
+    "Two Credit proof checks exited 1 while applying the visible-field projection to a repriced register. Explicit aliases and the original index inequality resolved the first 14 registers."
+  ],
+  "archive_sha256": "2ce984b196ab10fc11efe4bd1444d9998e615105295d8f0b410b418bec039520"
+}

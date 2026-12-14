@@ -2,7 +2,7 @@
     square in one data-sized table. The supplied shift and codomain
     substitution may have been obtained in arbitrarily large observers. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticTermTowerBounds ArithmeticFusedZeroBinderPrice
  ArithmeticScopePolynomialRecovery ArithmeticShiftHeadRecovery ArithmeticShiftScope ArithmeticShiftPolynomial ArithmeticPolynomialShiftSyntax ArithmeticPairSquaring
  ArithmeticProjectedRawInput ArithmeticNeutralCommonSubstitutions ArithmeticFusedPathDeclarationSquareRows ArithmeticFusedPathDeclarationSquare
@@ -16,7 +16,7 @@ Local Abbreviation witness:=ArithmeticFusedPathDeclarationSquareRows.witness. Lo
 Local Abbreviation row W R op xs:=(fact R(Succ W)op xs). Local Abbreviation poly:=ArithmeticPolynomialShiftSyntax.capacity.
 Local Abbreviation diagram:=ArithmeticFusedPathDeclarationSquare.diagram.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Definition named G V W R n k u t x (mw:derives G(orig W R))(room:derives G(Le(iterate 153 V)W))(cut:derives G(Le k n))
  (su:sc G n u)(st:sc G(Succ n)t)(nn:derives G(Le n V))(uu:derives G(Le u V))(tt:derives G(Le t V))

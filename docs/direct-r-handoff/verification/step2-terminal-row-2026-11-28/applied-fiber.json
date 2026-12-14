@@ -1,0 +1,125 @@
+{
+  "audit_exit": 0,
+  "binding": "AppliedFiber",
+  "boolean_stage": "run-Boolean.u5gwg3",
+  "generator_roundtrip_exit": 0,
+  "kernel": "run-kernel.Keo2w9",
+  "loaded_and_checked": 315,
+  "modules": {
+    "Across": {
+      "closed_reports": 2,
+      "compile": "run-Across.RfuVTi",
+      "exit": 0,
+      "object": "a8261a7440bf5f60e94b727fef49f6ef0474609b446495e51a354682850ec99d",
+      "source": "0936c2848a1463c6fe70bbebfd44183531d572d3394aa74544bb990c6201a9da"
+    },
+    "Application": {
+      "closed_reports": 3,
+      "compile": "run-Application.XYOCZS",
+      "exit": 0,
+      "object": "f9a1255514d74e1ca9bbafe282f74e4340a341e5ad5dae720e9de94bf1973fe8",
+      "source": "61678febb4d4d767974d3065d47bd8f66ca72174153962017f4b80c73f96b0ba"
+    },
+    "Boolean": {
+      "closed_reports": 1,
+      "compile": "run-Boolean.u5gwg3",
+      "exit": 0,
+      "object": "43951f114a4d53ced2f96084e736ee40950207cf0d6458b62a14569ff810a1b5",
+      "source": "26e10484100b065d39c9829d2b8bc705278d9728bbc0c65c8692151a667861d0"
+    },
+    "Boundary": {
+      "closed_reports": 1,
+      "compile": "run-Boundary.nFX9G0",
+      "exit": 0,
+      "object": "a0cd45d24b81d53dd41c490e90948f5e96659eaeee9f8d14c136554a9d9bac71",
+      "source": "2c1e00378b40315ad909cd01e87dfac351f5523f39bf6850bc8dca1dc3b83a46"
+    },
+    "Decision": {
+      "closed_reports": 1,
+      "compile": "run-Decision.P2PE88",
+      "exit": 0,
+      "object": "1cda41700edf52ce86a01a83c3a74b585331a79243365ebd3ec54ce7b09abf38",
+      "source": "4941bcc40e7382538fbc94d09a8b0ba5dfe2510e2331fd85957a497180ad434e"
+    },
+    "Direct": {
+      "closed_reports": 1,
+      "compile": "run-Direct.FauEEU",
+      "exit": 0,
+      "object": "2e527fb802e2e7e249d2f3741ce7770da38aaeaaecad858cc345a0d1ecc6b845",
+      "source": "4bfe218a8452273339c1fced677b648722c285c6edaf215d18cd7e7960977b86"
+    },
+    "Endpoint": {
+      "closed_reports": 2,
+      "compile": "run-Endpoint.xrpLVk",
+      "exit": 0,
+      "object": "ae04bdd74d9e18155de0d245a3c041394ff2266d7563b8d30c5fbb894777b221",
+      "source": "910058c3843f819e584d505ea5027e4ff78f4a694843c533f1cda5f8442acf32"
+    },
+    "FromTree": {
+      "closed_reports": 1,
+      "compile": "run-FromTree.eR0lOn",
+      "exit": 0,
+      "object": "04fd428ec13a17130fffbc6ed0a52ea358aabfc679eb330d3bbe4cfebee84e66",
+      "source": "3fc4d2cd0952285db57952c04597087fa9a0513184e310f22ec1a60ad971a1a6"
+    },
+    "Ground": {
+      "closed_reports": 4,
+      "compile": "run-Ground.PoNh9l",
+      "exit": 0,
+      "object": "ac35d888d8bf5ce10bda1009fca574cbfcd901e4a3dc3ed738bb6b3402ab5d28",
+      "source": "404f47def43db3efcd4ce3b3a42318ad6d253228d1bfc02f09fce19728138c31"
+    },
+    "Literal": {
+      "closed_reports": 0,
+      "compile": "run-Literal.uc6tQA",
+      "exit": 0,
+      "object": "d82749fde2eea01a7cfdeba88299f3fe3325eee272aa8117f17a519dcf77964f",
+      "source": "59193f4b14cf6377b49d3d9d1928c492bc7aac939a537d815179b717bae37366"
+    },
+    "Physical": {
+      "closed_reports": 1,
+      "compile": "run-Physical.SCP7lS",
+      "exit": 0,
+      "object": "95671613258a5aeb34bf1efc2d29a7f2783d5049bb100c3c345523ef5b0c0057",
+      "source": "7be75d4534ccb05afcc84407017aa7c54b75f7d802552211346c5012240a520c"
+    },
+    "Probe": {
+      "closed_reports": 1,
+      "compile": "run-Probe.69kYSr",
+      "exit": 0,
+      "object": "05896d0b0e15d442692b281288b4b74ea57fd329a830331406c17a24990c0e6e",
+      "source": "14aee62101b66abdad414ae759847db0a2909288c6ce4a19f2924f4896026b75"
+    },
+    "Rigid": {
+      "closed_reports": 1,
+      "compile": "run-Rigid.bV4CiB",
+      "exit": 0,
+      "object": "e4aca4d24f18d09c5c30464982ce2c0c570bdd18df069d097a19793c5690fdf4",
+      "source": "73dfc91c01f538898b58e61727dc9aed1c4b97ca1eab29ee0ae630b98498ff6f"
+    },
+    "RigidInput": {
+      "closed_reports": 0,
+      "compile": "run-RigidInput.1hI4eT",
+      "exit": 0,
+      "object": "23134c13871da9cb6c13ddb5f1d323b8d1616cf2fe2a9de0be9a84d867df7b91",
+      "source": "114e377101555a509c1d9a85b1f375571397ea3cb48d411ce5f7c9180c380d5c"
+    },
+    "Witness": {
+      "closed_reports": 1,
+      "compile": "run-Witness.SOiseJ",
+      "exit": 0,
+      "object": "28eb753938783af3ce6b60d0b2633c33e9d458f27a5fde5211756035e229de85",
+      "source": "77d11062ffb238887830290194ae02d0a8d8422ca96f365f8493389d609dc8df"
+    }
+  },
+  "pristine_footer": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "recursive_kernel_exit": 0,
+  "references": {
+    "OperatorRule.v": "345014b52f3bb481339789d3e97c98d35baaa4cd721c3993bee5da0e791dda43",
+    "PrincipalRead.v": "0218a852b71602605cce4a17707026bb45d9beb63356a86effe5563b3e22c5df",
+    "SavedApplication.v": "3873386b1f0bfe1f655a2eb09fad81b8fb8f64800c283444f97f4d8d0aab4c6d",
+    "SignedRoute.v": "0b2b4a8209f9661d95eb79c6dd2ffd87c1ec7d06d964d8f480cace4c5df43281"
+  },
+  "archive": "applied-fiber.tar.gz",
+  "archive_sha256": "7c55eac1063e0b7b2410454f158252b6010da2732d3d98bcd3ceabee3d53ab97"
+}

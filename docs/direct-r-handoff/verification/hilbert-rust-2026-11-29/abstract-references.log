@@ -1,0 +1,51 @@
+29 November 2026. Local main 2990dd55. LuaHBTeX 1.24.0, latexmk 4.88,
+Biber 2.21 and Ghostscript 10.07.0.
+
+$ wc -l hilbert-rust/hilbert.rs hilbert-rust/hilbert.table hilbert-rust/verify.rs
+Exit 0. 127, 116 and 163 physical lines respectively. The Rust and WAT
+size sections now each occupy one paragraph on page 3. A full byte
+address space of 2^64 bytes is 16 EiB. 16 PiB would be 2^54 bytes.
+https://www.ibm.com/docs/en/zos/3.1.0?topic=space-what-is-64-bit-address
+https://doc.rust-lang.org/std/vec/
+
+$ export TMPDIR=/private/tmp/hilbert-refs.3qfcsg
+$ export TEXMFCACHE=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache TEXMFVAR=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache
+$ bash hilbert-rust/build-paper.sh rust
+$ bash hilbert-rust/build-paper.sh wat
+The initial concurrent builds both exited 1 when macOS Biber unpacked
+its executable into the same cold PAR cache. LaTeX's working directory
+now supplies a separate temporary directory for each Biber invocation.
+The concurrent rebuilds passed. The final Rust build (hilbert-paper.3WtqVG)
+and WAT build (hilbert-paper.rpCjNp) both exited 0. Rust has 17 pages
+and 195531 bytes. WAT has 17 pages and 193791 bytes. Each build compared
+the distributed sources, tangled files and PDF attachments. The recorders
+loaded the project's local markdown.cls, markdown.sty and markdown/markdown.tex.
+
+$ texlua docs/direct-r-handoff/verification/hilbert-rust-2026-11-29/paper-references.lua hilbert-rust/references.bib hilbert-rust/Hilbert-PTS-rk.tex hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex
+Exit 0. In each PDF every cited key has a clickable destination in its
+References section on page 17 and a link to its recorded DOI, preprint
+or source URL. Rust cites 8 works, WAT cites 11.
+$ gs -q -dBATCH -dNOPAUSE -sDEVICE=txtwrite -sOutputFile="$TMPDIR/rust-final-%02d.txt" hilbert-rust/Hilbert-PTS-rk.pdf
+$ gs -q -dBATCH -dNOPAUSE -sDEVICE=txtwrite -sOutputFile="$TMPDIR/wat-final-%02d.txt" hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+Both exited 0. The Rust text contains 5, 4 and 4 U+21DD signs on pages
+1, 2 and 3. WAT has 5 on page 1. Each PDF has one U+2192 in the function
+type on page 1. The PDF font is the AMS MSAM10 glyph squiggleright.
+The abstract, equations, compact limit sections and references were
+also inspected as rendered pages.
+$ python3 docs/direct-r-handoff/verification/hilbert-rust-2026-11-29/listing-audit.py hilbert-rust/Hilbert-PTS-rk.tex hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex
+Exit 0. Rust has 406 visible numbered lines in 31 listings and WAT
+has 369 in 29 listings. All listing pages retain 2–5 syntax colours.
+$ texlua /private/tmp/hilbert-authors.JYKs6p/check-info.lua hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+Exit 0. Each PDF has three multiline author records and both ORCID and email links.
+$ env HILBERT_ROCQ_THEORIES=/private/tmp/hilbert-rust.mcTkc7/build/default/theories ROCQ=/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq bash hilbert-rust/check.sh
+Exit 0. One documentation test, seven unit tests and 396 Rocq comparisons.
+Rocq reported the existing loadpath remapping.
+$ node hilbert-rust/wasm/verify.mjs hilbert-rust/wasm/hilbert.wasm hilbert-rust/wasm/rust-baseline.wasm
+Exit 0. Both modules agreed on 622 accepted and 4701 rejected inputs.
+
+$ shasum -a 256 hilbert-rust/Hilbert-PTS-rk.tex hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf hilbert-rust/references.bib
+d6bfad2fdc0e0b20bcb0786cceaba794d82d10690eda53dcae68c2f0b4316396  hilbert-rust/Hilbert-PTS-rk.tex
+0c4c023d121de2cb4a35d81f2f8c01e4c88e9206b479ddf63d8c75ef4390c00e  hilbert-rust/Hilbert-PTS-rk.pdf
+e9e81859ed34d1524f25a0a2fe1b83f6c0d8308b41e4d285776fbc57d1cd9933  hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex
+22f2fc37185ce67e3eae927ea22dea02d8cdadc8eb7bbb7f394c48cd57ccf599  hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+649bee605fd762293be4edfe67511f9aa31ecc6f866be2d6902d3280aa6a45da  hilbert-rust/references.bib

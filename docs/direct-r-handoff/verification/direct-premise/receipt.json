@@ -1,0 +1,116 @@
+{
+  "archive_sha256": "9ad5d1605e5bb53472db0e24deda2c0b7cbc76544433ccf83f3c42af3d47ee5e",
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "direct": 16,
+  "independent_reports": 9,
+  "inherited": 405,
+  "loaded": 421,
+  "members": 105,
+  "predecessor": "9dfa758b779cb4bf78a73eb9d6e9a0867e1c67f4fe3665dbdd552ad36ada7ed9",
+  "pristine": 150,
+  "reports": 40,
+  "uncovered": 0,
+  "units": 11,
+  "wasm_sha256": "0b19b43869c9b05a19ece24aeb709cdc6428989a1f46bcb71dd4c9aee1411b83",
+  "wire": {
+    "actual-nil": {
+      "bytes": 9743,
+      "check_ms": 1,
+      "classifier": 9735,
+      "memory_bytes": 327680,
+      "result": 1,
+      "sha256": "12b8928bf78ecae9e3a0c2a02b567d757257ef1968fe2a1c7b1ef88bfc999ddb",
+      "subject": 8
+    },
+    "bottom": {
+      "bytes": 15801126,
+      "check_ms": 6649,
+      "classifier": 3,
+      "memory_bytes": 519962624,
+      "result": 1,
+      "sha256": "1918f335aeb07a00180cc5a3b38ce5e6f882635eb9bfdee4a0ff7c29fb37fb68",
+      "subject": 15801123
+    },
+    "false-nil": {
+      "bytes": 11913,
+      "check_ms": 1,
+      "classifier": 11905,
+      "memory_bytes": 393216,
+      "result": 0,
+      "sha256": "5c86e54cf5139b899b41b06f72bceaefe3242e6e05b98eb7fec98f9c200d6f1d",
+      "subject": 8
+    },
+    "finite-worker": {
+      "bytes": 1418,
+      "check_ms": 0,
+      "classifier": 448,
+      "memory_bytes": 65536,
+      "result": 1,
+      "sha256": "a07b1daf3061d5135861cc2969f619b7474eda6a9d5724e26a4fe1b8a1aea46e",
+      "subject": 970
+    },
+    "forget": {
+      "bytes": 1150541,
+      "check_ms": 38,
+      "classifier": 214569,
+      "memory_bytes": 29097984,
+      "result": 1,
+      "sha256": "5ce7c2749f08d2fc15e473391015729a948f784cbec8c7b436a9466c1c8f1b9a",
+      "subject": 935972
+    },
+    "guarded-one": {
+      "bytes": 1868,
+      "check_ms": 0,
+      "classifier": 36,
+      "memory_bytes": 65536,
+      "result": 0,
+      "sha256": "df76093a1056c76c6b858f327a1e1476978d0687624499d9ea8431a3d9201b1b",
+      "subject": 1832
+    },
+    "guarded-seven": {
+      "bytes": 1868,
+      "check_ms": 0,
+      "classifier": 36,
+      "memory_bytes": 65536,
+      "result": 1,
+      "sha256": "6a69b6f7a85ed895c66e52ba84045595cddfe19b082e9b611aa77cc5c6cfd011",
+      "subject": 1832
+    },
+    "installed-reader": {
+      "bytes": 1650736,
+      "check_ms": 130,
+      "classifier": 383001,
+      "memory_bytes": 68616192,
+      "result": 1,
+      "sha256": "356f5263b491abc4866b6513e3bb9b4b2b4e1dae9e10d7c6f200a320b087651c",
+      "subject": 1267735
+    },
+    "proof": {
+      "bytes": 15801114,
+      "check_ms": 9241,
+      "classifier": 3,
+      "memory_bytes": 519962624,
+      "result": 1,
+      "sha256": "e7b1f37b0cb8cc38d8b58e9a927e7f4f0b4b545df56f26cd7855173b7d8df633",
+      "subject": 15801111
+    },
+    "reuse": {
+      "bytes": 202823,
+      "check_ms": 6,
+      "classifier": 81195,
+      "memory_bytes": 4784128,
+      "result": 1,
+      "sha256": "4dd07be6784f7798dd379d9177419e573dea35382f206aed2298d036dfac7ae1",
+      "subject": 121628
+    },
+    "wrong-universe": {
+      "bytes": 15801126,
+      "check_ms": 6649,
+      "classifier": 3,
+      "memory_bytes": 519962624,
+      "result": 0,
+      "sha256": "74ba25eb8583bcb0f831b9db60f7acbde72857a9d5d339049b454ed79ba50f7a",
+      "subject": 15801123
+    }
+  }
+}

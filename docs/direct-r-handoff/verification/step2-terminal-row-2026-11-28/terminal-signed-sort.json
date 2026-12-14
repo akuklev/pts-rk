@@ -1,0 +1,224 @@
+{
+  "namespace": "TerminalOriginal",
+  "suite": "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci",
+  "versions": {
+    "rocq --version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+    "ocamlc -version": "4.14.2",
+    "dune --version": "3.23.1",
+    "switch_packages": [
+      "rocq-core.9.2.0",
+      "rocq-equations.1.3.2+9.2",
+      "rocq-prover.meta.1",
+      "rocq-stdlib.9.1.0"
+    ]
+  },
+  "loadpath": [
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src",
+    "TerminalOriginal"
+  ],
+  "source_sha256": {
+    "CongruenceSite.v": "bad1197856450efabd2e7aea5d71751982ff826c3836abc98671f94a68a2f9a7",
+    "PhysicalPeak.v": "9a96d9b25012e800fd70674e6ad1bc6b1bf06dcdad81278bca2b367ef86764ba",
+    "Presented.v": "c8ea2f4d561fab3954aec5122362630f181a32b94beb7ecfdad09caef9b7816a",
+    "NormalChain.v": "7a9b05edbd87be3148d6df423a250508bb399a7636187df3b229265f6e084668",
+    "SelectedSort.v": "62fc0e78e89d56a7b39cb023811eb5cabf9aee762d33c62847474b569e338638",
+    "Cells.v": "39c5715b1072459e442652359e1ee2b1fb33770b3e21e97eb83b3edd1616fa6b",
+    "Quotation.v": "41c1f06fc53b844c572ee2f0e9675d284d17ba082d3245feafd03dd8e2da6423",
+    "SignedEndpoint.v": "37c2030cd4418a17e458e46de6a433f56c62e096ccd47e098b4e26e24fdb6fab",
+    "SignedSpine.v": "8dcbb8e897e24253942dea7e0dc6b630b7f1738b29dff07de650468d58381c20"
+  },
+  "vo_sha256": {
+    "Cells.vo": "85445c29f7f340518359d08717f2e0b75a5293ca8bf323a13f45c538543d5e34",
+    "CongruenceSite.vo": "9f99411bb70c95e9dcf11b821f044cd12d16b16301c3f1da6819addff102661d",
+    "NormalChain.vo": "0f8f1cb316c1b84408820019553c8872654fa83db08daaa889432914a7e49fcb",
+    "PhysicalPeak.vo": "51f76181b4cba31652f46dbed9968516d24b48749f2fb29432716cbee0ee5002",
+    "Presented.vo": "30d29e34007a0d945084029c9be21f190effa0b7441abb7535a623a377a5f869",
+    "Quotation.vo": "03bebfdcae7f92b238459206b7cbd5f4ae54f9c8ea1b1165f30bf73abedecb9b",
+    "SelectedSort.vo": "59190339a358d0ab34837ca7b5101e5c66dd4f8e0a299fa83b7c487b1cd383bd",
+    "SignedEndpoint.vo": "fdc0cf5dc18c4dd82ed4bcd2e1483886f4c1c4ae83fb3fb9078ae3e057a51578",
+    "SignedSpine.vo": "075085f24b06f5a06947fc192bb5943047d87183ab6be41e214eeb2143973858"
+  },
+  "stages": {
+    "Cells": {
+      "command": "rocq compile -q -time -q -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F Probe -Q /Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF TerminalProbe -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl Universal -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-cut CutTransform -Q /Users/akuklev/air/pts-rk/_build/terminal-equality.uQcVgjg1 TerminalEquality -Q /Users/akuklev/air/pts-rk/_build/terminal-chain.SVB9Gyt5 Chain -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q /Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src TerminalOriginal Cells.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src",
+      "start": "2026-11-29T10:05:59.642064+00:00",
+      "end": "2026-11-29T10:06:01.822848+00:00",
+      "seconds": 2.181,
+      "exit": 0,
+      "sha256": "7a78bebbed9ba4bda92f4ec4d100f5edb868b87549bdbc5043b02820c9ba7624"
+    },
+    "SelectedSort": {
+      "command": "rocq compile -q -time -q -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F Probe -Q /Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF TerminalProbe -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl Universal -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-cut CutTransform -Q /Users/akuklev/air/pts-rk/_build/terminal-equality.uQcVgjg1 TerminalEquality -Q /Users/akuklev/air/pts-rk/_build/terminal-chain.SVB9Gyt5 Chain -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q /Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src TerminalOriginal SelectedSort.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src",
+      "start": "2026-11-29T10:06:01.823472+00:00",
+      "end": "2026-11-29T10:06:07.950525+00:00",
+      "seconds": 6.127,
+      "exit": 0,
+      "sha256": "c3716b3d447bcd2c79166c569ff791945051c012b6e3736e246d07afde08e0c0"
+    },
+    "Quotation": {
+      "command": "rocq compile -q -time -q -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F Probe -Q /Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF TerminalProbe -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl Universal -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-cut CutTransform -Q /Users/akuklev/air/pts-rk/_build/terminal-equality.uQcVgjg1 TerminalEquality -Q /Users/akuklev/air/pts-rk/_build/terminal-chain.SVB9Gyt5 Chain -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q /Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src TerminalOriginal Quotation.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src",
+      "start": "2026-11-29T10:06:07.951371+00:00",
+      "end": "2026-11-29T10:06:08.720688+00:00",
+      "seconds": 0.769,
+      "exit": 0,
+      "sha256": "95bfd504f73806d05295694774f2302dd839cb1f6a44ca2b61906c2333fb25dc"
+    },
+    "Presented": {
+      "command": "rocq compile -q -time -q -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F Probe -Q /Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF TerminalProbe -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl Universal -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-cut CutTransform -Q /Users/akuklev/air/pts-rk/_build/terminal-equality.uQcVgjg1 TerminalEquality -Q /Users/akuklev/air/pts-rk/_build/terminal-chain.SVB9Gyt5 Chain -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q /Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src TerminalOriginal Presented.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src",
+      "start": "2026-11-29T10:06:08.721068+00:00",
+      "end": "2026-11-29T10:06:12.393120+00:00",
+      "seconds": 3.672,
+      "exit": 0,
+      "sha256": "9735f93c6417fc344d8f52754bb94076e674b8c710828161d52470352606c965"
+    },
+    "NormalChain": {
+      "command": "rocq compile -q -time -q -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F Probe -Q /Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF TerminalProbe -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl Universal -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-cut CutTransform -Q /Users/akuklev/air/pts-rk/_build/terminal-equality.uQcVgjg1 TerminalEquality -Q /Users/akuklev/air/pts-rk/_build/terminal-chain.SVB9Gyt5 Chain -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q /Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src TerminalOriginal NormalChain.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src",
+      "start": "2026-11-29T10:06:12.393804+00:00",
+      "end": "2026-11-29T10:06:15.956913+00:00",
+      "seconds": 3.563,
+      "exit": 0,
+      "sha256": "300c312d23abe9be2c026682be94af408164023d11632ac2ac76552730770748"
+    },
+    "PhysicalPeak": {
+      "command": "rocq compile -q -time -q -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F Probe -Q /Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF TerminalProbe -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl Universal -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-cut CutTransform -Q /Users/akuklev/air/pts-rk/_build/terminal-equality.uQcVgjg1 TerminalEquality -Q /Users/akuklev/air/pts-rk/_build/terminal-chain.SVB9Gyt5 Chain -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q /Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src TerminalOriginal PhysicalPeak.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src",
+      "start": "2026-11-29T10:06:15.957320+00:00",
+      "end": "2026-11-29T10:06:20.619433+00:00",
+      "seconds": 4.662,
+      "exit": 0,
+      "sha256": "d79fa1d92b329cead9eca0f7c57112ed3222dc41a7382a8a04dd766ba984c8c4"
+    },
+    "SignedSpine": {
+      "command": "rocq compile -q -time -q -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F Probe -Q /Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF TerminalProbe -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl Universal -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-cut CutTransform -Q /Users/akuklev/air/pts-rk/_build/terminal-equality.uQcVgjg1 TerminalEquality -Q /Users/akuklev/air/pts-rk/_build/terminal-chain.SVB9Gyt5 Chain -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q /Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src TerminalOriginal SignedSpine.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src",
+      "start": "2026-11-29T10:06:20.619991+00:00",
+      "end": "2026-11-29T10:06:25.995447+00:00",
+      "seconds": 5.375,
+      "exit": 0,
+      "sha256": "4b51cef491eaf468aa19be45ab96271c9ca413dfb692af23634fa47b9734f1ae"
+    },
+    "SignedEndpoint": {
+      "command": "rocq compile -q -time -q -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F Probe -Q /Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF TerminalProbe -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl Universal -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-cut CutTransform -Q /Users/akuklev/air/pts-rk/_build/terminal-equality.uQcVgjg1 TerminalEquality -Q /Users/akuklev/air/pts-rk/_build/terminal-chain.SVB9Gyt5 Chain -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q /Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src TerminalOriginal SignedEndpoint.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src",
+      "start": "2026-11-29T10:06:25.996217+00:00",
+      "end": "2026-11-29T10:06:30.156219+00:00",
+      "seconds": 4.16,
+      "exit": 0,
+      "sha256": "c99a4f8c65c755b29fd2027f298b792e5b169b3d19f273809be45f6cf17903aa"
+    },
+    "CongruenceSite": {
+      "command": "rocq compile -q -time -q -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F Probe -Q /Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF TerminalProbe -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl Universal -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-cut CutTransform -Q /Users/akuklev/air/pts-rk/_build/terminal-equality.uQcVgjg1 TerminalEquality -Q /Users/akuklev/air/pts-rk/_build/terminal-chain.SVB9Gyt5 Chain -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q /Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src TerminalOriginal CongruenceSite.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src",
+      "start": "2026-11-29T10:06:30.156688+00:00",
+      "end": "2026-11-29T10:06:33.636908+00:00",
+      "seconds": 3.48,
+      "exit": 0,
+      "sha256": "51411e4558a184d745ade9169b5e8cfd3356f523ead43d4fd710aa5145ff32a5"
+    },
+    "root-kernel": {
+      "command": "rocq check -o -bytecode-compiler yes -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F Probe -Q /Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF TerminalProbe -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl Universal -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-cut CutTransform -Q /Users/akuklev/air/pts-rk/_build/terminal-equality.uQcVgjg1 TerminalEquality -Q /Users/akuklev/air/pts-rk/_build/terminal-chain.SVB9Gyt5 Chain -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q /Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src TerminalOriginal -norec TerminalOriginal.SignedEndpoint -norec TerminalOriginal.CongruenceSite",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src",
+      "start": "2026-11-29T10:06:33.637346+00:00",
+      "end": "2026-11-29T10:06:38.490741+00:00",
+      "seconds": 4.853,
+      "exit": 0,
+      "sha256": "011dd4b5c71f1ce42491660c7542b5d847ea3854e3550285ec9c57d9c6f24786"
+    },
+    "delta-kernel": {
+      "command": "rocq check -o -bytecode-compiler yes -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F Probe -Q /Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF TerminalProbe -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl Universal -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-cut CutTransform -Q /Users/akuklev/air/pts-rk/_build/terminal-equality.uQcVgjg1 TerminalEquality -Q /Users/akuklev/air/pts-rk/_build/terminal-chain.SVB9Gyt5 Chain -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q /Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src TerminalOriginal -norec PTSrk.SelfConsistency.ArithmeticReadbackHeadForward -norec Signed.Access -norec Signed.Frame -norec Signed.Grammar -norec Signed.Midpoint -norec Signed.Observed -norec Signed.Paths -norec Signed.Peel -norec Signed.Prior -norec Signed.Run -norec Signed.SortRead -norec Signed.Sym -norec Signed.Trace -norec TerminalEquality.Family -norec TerminalEquality.NativeAudit -norec TerminalOriginal.SignedSpine",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-signed-reification/verified-txoO6YCb/src",
+      "start": "2026-11-29T10:06:39.065569+00:00",
+      "end": "2026-11-29T10:06:44.880332+00:00",
+      "seconds": 5.815,
+      "exit": 0,
+      "sha256": "95124ff328da71716b7ad681e15b9749172f9a0c8b0b0a6f9023a4a37cdc5aa9"
+    }
+  },
+  "fresh_closed": {
+    "Cells": [
+      "rooted",
+      "children",
+      "split"
+    ],
+    "SelectedSort": [
+      "context",
+      "from_normal_sort",
+      "at_zero",
+      "necessary"
+    ],
+    "Quotation": [
+      "nonnormal"
+    ],
+    "Presented": [
+      "actual_label",
+      "from_sort",
+      "from_presented_trees"
+    ],
+    "NormalChain": [
+      "quote_budget",
+      "paid_label",
+      "read"
+    ],
+    "PhysicalPeak": [
+      "same_endpoint",
+      "compare",
+      "at_observation"
+    ],
+    "SignedSpine": [
+      "across",
+      "read",
+      "identifies"
+    ],
+    "SignedEndpoint": [
+      "actual",
+      "at_observation"
+    ],
+    "CongruenceSite": [
+      "discriminator",
+      "endpoint"
+    ]
+  },
+  "closure_count": 2804,
+  "delta": [
+    "PTSrk.SelfConsistency.ArithmeticReadbackHeadForward",
+    "Signed.Access",
+    "Signed.Frame",
+    "Signed.Grammar",
+    "Signed.Midpoint",
+    "Signed.Observed",
+    "Signed.Paths",
+    "Signed.Peel",
+    "Signed.Prior",
+    "Signed.Run",
+    "Signed.SortRead",
+    "Signed.Sym",
+    "Signed.Trace",
+    "TerminalEquality.Family",
+    "TerminalEquality.NativeAudit",
+    "TerminalOriginal.SignedSpine"
+  ],
+  "baseline": "/Users/akuklev/air/pts-rk/_build/step2-remote/terminal-original-reification/verified-bak6pN1S/receipt.json",
+  "baseline_sha256": "e631e089750d4ba46604cfb9807d4701efc9c820bfc2ce2277e6b42691cf26da",
+  "closure_sha256": "6d535c23fd81ecc8943e2b8a3b65fc41e48ffe0cf42015b5eb0b7b3e19efed93",
+  "scope": "Verified terminal signed-spine specialization and proper original application-congruence discriminator. Two physical original typing certificates at the actual normalized public telescope. Complete literal-sort endpoint for natively presented accepted proofs, or symbolically for any presented finite spine of rule-7 conversions from the canonical classifier whose symbolic equality codes use only reachable tags 8,9,10,11. The original forest pays for every transfer, with independent intermediate classifiers and grades. Arbitrary symbolic original equality and arbitrary neutral applications remain open.",
+  "pristine_comparison": {
+    "operation": "mode-matched rocq check -norec PTSrk.Ranks using the preserved pristine checkout, verified all local pristine .v against its source",
+    "exit": 0,
+    "footer": "three complete CONTEXT SUMMARY footers are identical",
+    "footer_sha256": "610b6b533b00c8d6a326fe864d8c0c6ae8bfffd143c9aee7c2fd6d7c7e3b8514",
+    "files": {
+      "root-kernel.log": "011dd4b5c71f1ce42491660c7542b5d847ea3854e3550285ec9c57d9c6f24786",
+      "delta-kernel.log": "95124ff328da71716b7ad681e15b9749172f9a0c8b0b0a6f9023a4a37cdc5aa9",
+      "pristine-focused.log": "482ce4d05afa5476fdc18e39cbd8280358d47643f213bb23d2b2488c09e3f442",
+      "pristine-check.sh": "1796d6990d20bd779233f62c2bf5b21bf31eeaf6299e33aee67384b943b1e128"
+    }
+  },
+  "archive": "terminal-signed-sort.tar.gz",
+  "archive_sha256": "7a0f356fff8bcedf047fdd9cd69570711bd6766d9dedf01fdf0b53991abe9c7c"
+}

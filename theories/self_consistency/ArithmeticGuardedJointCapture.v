@@ -2,7 +2,7 @@
     function history in its original table. The firing body and argument
     may both reduce before their ordinary terminal substitution is normal. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticAdditionOrder ArithmeticSuccessorDeductions ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticBinaryConstructors ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax ArithmeticParallelRoundResources ArithmeticTowerFixedIteration
  ArithmeticTowerRowSyntax ArithmeticTowerSyntax ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticNormalHistorySyntax ArithmeticLambdaWorkerProfile
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedJointCapture.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticBinaryConstructors.ArithmeticBinaryConstructors.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticBinaryConstructors.ArithmeticBinaryConstructors EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation lam:=(binary TLam). Local Abbreviation beta:=ArithmeticParallelPassViewSyntax.beta.
 Local Abbreviation raw:=ArithmeticGuardedSubstitutionSweep.raw. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history. Local Abbreviation pre:=ArithmeticLambdaWorkerProfile.prefix.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation seg:=ArithmeticTowerSyntax.segment.
@@ -31,7 +31,6 @@ Lemma data_ren N p q s v f:rename_formula f (data N p q s v)=data (rename_parame
 Proof. unfold data;cbn [rename_formula];rewrite conditions_rename,!frame_rename,funds_ren,binary_rename,ArithmeticGuardedSubstitutionSweep.raw_ren,
  ArithmeticHereditaryNormalSyntax.normal_rename,ArithmeticParallelPassViewSyntax.beta_rename,!ArithmeticLambdaWorkerProfile.prefix_rename;reflexivity. Qed.
 Local Ltac field h:=first [exact h|let x:=constr:(and_left _ _ _ h) in field x|let x:=constr:(and_right _ _ _ h) in field x].
-Local Ltac lift m e law:=let H:=fresh in pose proof (m _ e) as H;rewrite law in H;exact H.
 Definition body_size G n f A b w (shape:derives G (Eq f(lam A b)))(size:derives G (Le (Add n f)w)):derives G (Le (Add (Succ n)b)w).
 Proof.
  eapply transitive;[|exact size];eapply left_equality;[apply symmetry|].

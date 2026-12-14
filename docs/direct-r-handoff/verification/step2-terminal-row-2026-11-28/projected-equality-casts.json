@@ -1,0 +1,267 @@
+{
+  "fresh": "checked-r9ldpzt3",
+  "stages": [
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-equality.eXiekX0f/check.sh",
+        "Obstruction.v"
+      ],
+      "start": "2026-11-29T15:35:20.789635+00:00",
+      "end": "2026-11-29T15:35:24.227604+00:00",
+      "exit": 0,
+      "log": "Obstruction.log",
+      "sha256": "6b1ff1f870625dd3a09e82a9e62074319530de15b98713ae4cb9bbbb72766570"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-equality.eXiekX0f/check.sh",
+        "Price.v"
+      ],
+      "start": "2026-11-29T15:35:24.228546+00:00",
+      "end": "2026-11-29T15:35:27.699271+00:00",
+      "exit": 0,
+      "log": "Price.log",
+      "sha256": "726a0dc66f6bc2c385e1b1a70e91919fee8cb4d2025c198f6c907ab3f71c82b8"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-equality.eXiekX0f/check.sh",
+        "SmallCast.v"
+      ],
+      "start": "2026-11-29T15:35:27.699859+00:00",
+      "end": "2026-11-29T15:35:30.812742+00:00",
+      "exit": 0,
+      "log": "SmallCast.log",
+      "sha256": "a6d9a5e2c3f6fa8920df0024079126e8dbc01fbf13309b9c3624a43580f5b37a"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-equality.eXiekX0f/check.sh",
+        "CallerCast.v"
+      ],
+      "start": "2026-11-29T15:35:30.813423+00:00",
+      "end": "2026-11-29T15:35:36.818315+00:00",
+      "exit": 0,
+      "log": "CallerCast.log",
+      "sha256": "899ff1ba976728a5f0477e0300cc21569fac8bdb5b1bf29f6f634be4b5a4364c"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-equality.eXiekX0f/check.sh",
+        "Proxy.v"
+      ],
+      "start": "2026-11-29T15:35:36.820021+00:00",
+      "end": "2026-11-29T15:35:43.625969+00:00",
+      "exit": 0,
+      "log": "Proxy.log",
+      "sha256": "0fd78117c9179ea328715496439a1a21c7d2746e1c97c9221ad6b43d9c6f45cd"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-equality.eXiekX0f/check.sh",
+        "Detour.v"
+      ],
+      "start": "2026-11-29T15:35:43.627350+00:00",
+      "end": "2026-11-29T15:35:44.328403+00:00",
+      "exit": 0,
+      "log": "Detour.log",
+      "sha256": "f299b89d7a8de00f153c8a95a865ece149a3c68074684742b7e7834b07c34922"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-equality.eXiekX0f/check.sh",
+        "Grounded.v"
+      ],
+      "start": "2026-11-29T15:35:44.329359+00:00",
+      "end": "2026-11-29T15:35:48.480285+00:00",
+      "exit": 0,
+      "log": "Grounded.log",
+      "sha256": "5baf7d240d64c29fb8f3553bbab29277bc5d2b49b951c020ff2746b76b10b7d0"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-equality.eXiekX0f/check.sh",
+        "WeakExample.v"
+      ],
+      "start": "2026-11-29T15:35:48.481291+00:00",
+      "end": "2026-11-29T15:35:52.542573+00:00",
+      "exit": 0,
+      "log": "WeakExample.log",
+      "sha256": "29224f3d5d402e28743b9ceb7608bfcde252837cfb080b52f2a8c49228c36750"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-equality.eXiekX0f/check.sh",
+        "Installed.v"
+      ],
+      "start": "2026-11-29T15:35:52.543875+00:00",
+      "end": "2026-11-29T15:35:56.982950+00:00",
+      "exit": 0,
+      "log": "Installed.log",
+      "sha256": "bc1463bf83d5d82657a20567651c0f5f3111f9ec5c1b4f3f156bde3e1072fc06"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-equality.eXiekX0f/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "ProjectedEquality.Obstruction",
+        "-norec",
+        "ProjectedEquality.Price",
+        "-norec",
+        "ProjectedEquality.SmallCast",
+        "-norec",
+        "ProjectedEquality.CallerCast",
+        "-norec",
+        "ProjectedEquality.Proxy",
+        "-norec",
+        "ProjectedEquality.Detour",
+        "-norec",
+        "ProjectedEquality.Grounded",
+        "-norec",
+        "ProjectedEquality.WeakExample",
+        "-norec",
+        "ProjectedEquality.Installed"
+      ],
+      "start": "2026-11-29T15:35:56.983541+00:00",
+      "end": "2026-11-29T15:36:08.731397+00:00",
+      "exit": 0,
+      "log": "kernel.log",
+      "sha256": "d13359a8dd10d145890d3756ab6c764ac9cd857d0e069ba84dea0beb964c7c55"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-equality.eXiekX0f/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "ProjectedEquality.Obstruction",
+        "-norec",
+        "ProjectedEquality.Price",
+        "-norec",
+        "ProjectedEquality.SmallCast",
+        "-norec",
+        "ProjectedEquality.CallerCast",
+        "-norec",
+        "ProjectedEquality.Proxy",
+        "-norec",
+        "ProjectedEquality.Detour",
+        "-norec",
+        "ProjectedEquality.Grounded",
+        "-norec",
+        "ProjectedEquality.WeakExample",
+        "-norec",
+        "ProjectedEquality.Installed",
+        "-norec",
+        "CutTransform.CheckedCut",
+        "-norec",
+        "CutTransform.Ground",
+        "-norec",
+        "CutTransform.OriginalCut",
+        "-norec",
+        "EqualityEdge.Budget",
+        "-norec",
+        "EqualityEdge.Edge",
+        "-norec",
+        "EqualityEdge.Guards",
+        "-norec",
+        "LocalLookup.CastFunds",
+        "-norec",
+        "LocalLookup.NormalDescent",
+        "-norec",
+        "LocalLookup.PinnedJoin",
+        "-norec",
+        "LocalLookup.SiteCast",
+        "-norec",
+        "PairRank.GroundRows",
+        "-norec",
+        "Stdlib.Logic.ConstructiveEpsilon"
+      ],
+      "start": "2026-11-29T15:36:09.109000+00:00",
+      "end": "2026-11-29T15:36:29.023697+00:00",
+      "exit": 0,
+      "log": "complete-kernel.log",
+      "sha256": "2591fadd2746983ae975b349d4e6d604bf249a297d57d78d7aec56d6e8ab33a7"
+    }
+  ],
+  "kernel_roots": [
+    "ProjectedEquality.Obstruction",
+    "ProjectedEquality.Price",
+    "ProjectedEquality.SmallCast",
+    "ProjectedEquality.CallerCast",
+    "ProjectedEquality.Proxy",
+    "ProjectedEquality.Detour",
+    "ProjectedEquality.Grounded",
+    "ProjectedEquality.WeakExample",
+    "ProjectedEquality.Installed"
+  ],
+  "version": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "closed": {
+    "Obstruction": 7,
+    "Price": 2,
+    "SmallCast": 1,
+    "CallerCast": 1,
+    "Proxy": 3,
+    "Detour": 3,
+    "Grounded": 3,
+    "WeakExample": 3,
+    "Installed": 4
+  },
+  "total_objects": 3143,
+  "fresh_objects": 9,
+  "explicitly_checked_live": {
+    "Stdlib.Logic.ConstructiveEpsilon": "70238db1ed9a866245e15eb1e8acb72a5c3938f6e83dced5360a2b3e52d6b13e",
+    "CutTransform.CheckedCut": "f0e3f925f94ea4e16a76503e4a537dfec5a2114c2762eb3fadda5e6d9c50fb71",
+    "CutTransform.Ground": "c79aae8435425e58dcfbaa65d1286e82a4f22ca954c162a55fb40b4c1d5ed382",
+    "CutTransform.OriginalCut": "b9f705081a844a7365d1a58659cb6ac4c4e2907148a1db16247bcab8a7c17599",
+    "LocalLookup.CastFunds": "ce914f36e2d67f5a95ff76f6030a8400b5251145d675cc0394eed44493fd2513",
+    "LocalLookup.NormalDescent": "c6a5a1fb6ce07e9c469dcc804c81ab973ea08aa10b36955ad982de9d26141f62",
+    "LocalLookup.PinnedJoin": "d4063b32c560eac83a71ab6d361a2c223351761b7f026b309bc698b7ce3ff989",
+    "LocalLookup.SiteCast": "3ca75d26e092e21f4c4713203dd21b175746944ab2cb65007874d7d7d2dc4e39",
+    "EqualityEdge.Budget": "76acd444ecda554df3ad0a71001b960ceb2dc703002a004536f1c3a2810209c3",
+    "EqualityEdge.Edge": "c017a4eeb934e47d76b57c4fbb9947103809e80aa2fdbc4e0da743dddddcd7c3",
+    "EqualityEdge.Guards": "cbb32410727cbb67006e93f984d2040e700e0edd4f14bfd4a14a17a8232e0430",
+    "PairRank.GroundRows": "5097f0e10f528aedec61b7fb301159dfd8dda7689409ff6784f27df55c57929b"
+  },
+  "uncovered": 0,
+  "object_manifest_sha256": "9714ef28e6c9bc2339113390b2eaa758b666408ad9cc3d44211cbdfa4156ee18",
+  "paired_baseline_sha256": "4e779c8623a1b46508382a656726d57ac063e0069fc53555e8c316481ea89f8b",
+  "baseline_archive": "fixed-selected-read.tar.gz",
+  "baseline_archive_sha256": "7c9b5e465f78365a80f9b31fa104ae5dc9612c2aec1b07569593a8a992f055bb",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "sources": {
+    "Obstruction.v": "1eb5aa7b4b406baab7f7fb6af3c134305827a27ee87996de0444e2399aa0fc34",
+    "Price.v": "f5e8c1486923629effd138c3585241bca46b986b8d97b5d6e001d694d1999ce5",
+    "SmallCast.v": "04e6fc17c87cfe5636e3a052d5c18c7932298d45d5d0ebaea3de029bf15a4eca",
+    "CallerCast.v": "7a1f11211dfde92af337cf028f7eeb037dbae0f61b897f9d450bd4b8e13c9137",
+    "Proxy.v": "bca69cf1b0a7b68cb7ffba86cb2459a64df67657fd644fcda409e911d0079c83",
+    "Detour.v": "ee979050dd4335670ea82e3fc7a1db37c739e4d3aca0d35a250cbfb662dcacf0",
+    "Grounded.v": "dc73083e170b8ae11c44f26aeffd66d730e7739e5c8963b7034137b293a7000c",
+    "WeakExample.v": "70e8a4460711d7fb5c45eecc4eb12549ca6df2ecab855e5dea161e90f3e7e3aa",
+    "Installed.v": "15d0a7d20cfaf4036cacb151c856dbd5ebbf77b123ba3ccde8010a48aaf3777a"
+  },
+  "scripts": {
+    "replay.py": "214eac790a55285a6fe34e41b2e588dade9037defb19fcfe067a28dca0d8ce9f",
+    "check.sh": "3cb157cc6ce605b13e5eca1ffbe7ca3db8fb9dbb6bf06ae6302af4a4a6ad2bde"
+  },
+  "live_driver_sha256": "0679d5d93366b5bd289a1f6e8523e88f1b044b4a438c0fb8ff4a0385a66fe09b",
+  "archive": "projected-equality-casts.tar.gz",
+  "archive_sha256": "8a10553acc4e7368e8128babd2618c83d7f6aa05cad9ffecabc2d6209cb76317"
+}

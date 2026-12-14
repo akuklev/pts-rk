@@ -1,7 +1,7 @@
 (** The original source typing bounds both computed outputs of every indexed
     application point at the caller's existing result allowance. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticWorkerConstructionSetup ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext
  ArithmeticFusedCapturedNumerics ArithmeticFusedFutureLiftedReplay ArithmeticFusedFutureRankOneResult
@@ -10,10 +10,9 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedOuterNeutralResult.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
 Definition pack G O s v w z seed g t A u V (ready:ArithmeticFusedFutureFamilyContext.ready G s v w z)
  (input:derives G (typing (origin s) (arity v) (domain v) t A))
  (point:derives G (ArithmeticFusedIndexedMemoryResult.point O (source s) (tick v) (local s v) (worlds s v) seed g t A u V)):

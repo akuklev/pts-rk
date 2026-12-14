@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptCompactPrice)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptArithmeticDecoration ManuscriptPassCertificateCost ManuscriptOperandWeakening ManuscriptProbeTelescope))

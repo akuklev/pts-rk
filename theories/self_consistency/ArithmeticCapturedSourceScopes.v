@@ -2,7 +2,7 @@
     be the one chosen in the small scope model. Original checker functionality
     identifies the two, giving scope at every captured contraction digit. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticProjectedRawInput ArithmeticProjectedNormalInputs ArithmeticProjectedNormalSweeps ArithmeticProjectedSweepWindow
  ArithmeticCapturedDigitScope ArithmeticParallelPassObservation ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourceTransfer ArithmeticTypedSourceParallelEntries
  ArithmeticNeutralApplicationResiduals ArithmeticNormalHistorySyntax ArithmeticNeutralLiteralProduct ArithmeticSourceModelWitnesses ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution
@@ -27,7 +27,7 @@ Local Abbreviation out:=ArithmeticProjectedSweepWindow.end_value.
 Local Abbreviation dig:=ArithmeticBoundedDigits.digitF.
 Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Opaque iterate.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Definition at_input G mid p n x t y r u H y' (M:derives G (frame p))(R:derives G (row p n t x r u y H))
  (N:derives G (Le n (src mid)))(T:val G (it 21 (src mid)) n Zero x t y'):
  (sc G n y * derives G (Le (Add n y)(start mid)))%type.

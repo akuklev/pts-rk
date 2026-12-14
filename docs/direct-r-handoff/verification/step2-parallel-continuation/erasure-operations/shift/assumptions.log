@@ -1,0 +1,893 @@
+Warning: /Users/akuklev/air/pts-rk/_build/erasure-shift.X2M0saod/verification
+was previously bound to ManuscriptErasureShift.verification; it is remapped
+to ErasureShiftReceipt [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/weak_head
+was previously bound to PTSrk.self_consistency.manuscript_step2.weak_head; it
+is remapped to PTSrk.SelfConsistency.manuscript_step2.weak_head
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/source_decoration
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_decoration; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_decoration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/raw_observation
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.raw_observation; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.raw_observation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/telescope
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.probe_entry.telescope; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.probe_entry.telescope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/signed_shift
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.probe_entry.signed_shift; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.probe_entry.signed_shift
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/seed/entry
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.probe_entry.seed.entry; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.probe_entry.seed.entry
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/seed
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.probe_entry.seed; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.seed
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/depth
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.probe_entry.depth; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.depth
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry
+was previously bound to PTSrk.self_consistency.manuscript_step2.probe_entry;
+it is remapped to PTSrk.SelfConsistency.manuscript_step2.probe_entry
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_window
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_window; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.observer_window
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_substitution/measured
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_substitution.measured; it is
+remapped to
+PTSrk.SelfConsistency.manuscript_step2.observer_substitution.measured
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_substitution/forward
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_substitution.forward; it is
+remapped to
+PTSrk.SelfConsistency.manuscript_step2.observer_substitution.forward
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_substitution
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_substitution; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.observer_substitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_expansion/roots
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_expansion.roots; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.observer_expansion.roots
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_expansion/priced
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_expansion.priced; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.observer_expansion.priced
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_expansion
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_expansion; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.observer_expansion
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observation_cost
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observation_cost; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.observation_cost
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/costed_terminal
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.costed_terminal; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.costed_terminal
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/costed_context
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.costed_context; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.costed_context
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/constant_separation
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.constant_separation; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.constant_separation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_typing
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_typing; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_typing
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_transport
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_transport; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.arithmetic_transport
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_terminal
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_terminal; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.arithmetic_terminal
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/size
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.size; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.size
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.rounds.propagation;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds.propagation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.rounds; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/substitution
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.substitution;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.substitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/labels
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.labels;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.labels
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation; it is
+remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/fixed
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.fixed; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.fixed
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/descent
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.descent; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.descent
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_equations
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_equations; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.arithmetic_equations
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_decoration
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_decoration; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.arithmetic_decoration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2
+was previously bound to PTSrk.self_consistency.manuscript_step2; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency
+was previously bound to PTSrk.self_consistency; it is remapped to
+PTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/costed_context
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.costed_context; it is remapped to
+ManuscriptCostedContext [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/source_decoration
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_decoration; it is remapped to
+ManuscriptSourceDecoration [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/size
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.size; it is remapped
+to ManuscriptArithmeticPass.size
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds.propagation; it
+is remapped to ManuscriptArithmeticPass.rounds.propagation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds; it is remapped
+to ManuscriptArithmeticPass.rounds
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/substitution
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.substitution;
+it is remapped to ManuscriptArithmeticPass.preservation.substitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/labels
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.labels;
+it is remapped to ManuscriptArithmeticPass.preservation.labels
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation; it is
+remapped to ManuscriptArithmeticPass.preservation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/fixed
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.fixed; it is remapped
+to ManuscriptArithmeticPass.fixed
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/descent
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.descent; it is
+remapped to ManuscriptArithmeticPass.descent
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass; it is remapped to
+ManuscriptArithmeticPass [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/telescope
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.telescope; it is remapped
+to ManuscriptProbeEntry.telescope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/signed_shift
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.signed_shift; it is
+remapped to ManuscriptProbeEntry.signed_shift
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/seed/entry
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.seed.entry; it is remapped
+to ManuscriptProbeEntry.seed.entry
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/seed
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.seed; it is remapped to
+ManuscriptProbeEntry.seed [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/depth
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.depth; it is remapped to
+ManuscriptProbeEntry.depth [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry
+was previously bound to PTSrk.SelfConsistency.manuscript_step2.probe_entry;
+it is remapped to ManuscriptProbeEntry
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_transport
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_transport; it is remapped
+to ManuscriptArithmeticTransport
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/constant_separation
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.constant_separation; it is remapped to
+PTSrk.FiniteObservations [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_window
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_window; it is remapped to
+ManuscriptObserverWindow [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/costed_terminal
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.costed_terminal; it is remapped to
+ManuscriptCostedTerminal [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/weak_head
+was previously bound to PTSrk.SelfConsistency.manuscript_step2.weak_head; it
+is remapped to ManuscriptWeakHead
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observation_cost
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observation_cost; it is remapped to
+ManuscriptObservationCost [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_expansion/roots
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_expansion.roots; it is
+remapped to ObserverExpansion.roots
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_expansion/priced
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_expansion.priced; it is
+remapped to ObserverExpansion.priced
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_expansion
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_expansion; it is remapped to
+ObserverExpansion [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_decoration
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_decoration; it is remapped
+to ManuscriptArithmeticDecoration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_substitution/measured
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_substitution.measured; it is
+remapped to ObserverSubstitution.measured
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_substitution/forward
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_substitution.forward; it is
+remapped to ObserverSubstitution.forward
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_substitution
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_substitution; it is remapped
+to ObserverSubstitution [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/raw_observation
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.raw_observation; it is remapped to
+ManuscriptRawObservation [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_typing
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_typing; it is remapped to
+ManuscriptArithmeticTyping [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_terminal
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_terminal; it is remapped to
+ManuscriptArithmeticTerminal [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_substitution/measured
+was previously bound to ObserverSubstitution.measured; it is remapped to
+ObserverForwardCost [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_substitution/forward
+was previously bound to ObserverSubstitution.forward; it is remapped to
+ObserverContraction [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_expansion/roots
+was previously bound to ObserverExpansion.roots; it is remapped to
+ObserverExpansionRoots [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/observer_expansion/priced
+was previously bound to ObserverExpansion.priced; it is remapped to
+ObserverExpansionPriced [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/seed/entry
+was previously bound to ManuscriptProbeEntry.seed.entry; it is remapped to
+ManuscriptProbeSeed.entry [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/seed
+was previously bound to ManuscriptProbeEntry.seed; it is remapped to
+ManuscriptProbeSeed [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/depth
+was previously bound to ManuscriptProbeEntry.depth; it is remapped to
+ManuscriptProbeDepth [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/telescope
+was previously bound to ManuscriptProbeEntry.telescope; it is remapped to
+ManuscriptProbeTelescope [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/substitution
+was previously bound to ManuscriptArithmeticPass.preservation.substitution;
+it is remapped to ManuscriptPassPreservation.substitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/labels
+was previously bound to ManuscriptArithmeticPass.preservation.labels; it is
+remapped to ManuscriptPassPreservation.labels
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation
+was previously bound to ManuscriptArithmeticPass.preservation; it is remapped
+to ManuscriptPassPreservation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/fixed
+was previously bound to ManuscriptArithmeticPass.fixed; it is remapped to
+ManuscriptFixedPass [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation
+was previously bound to ManuscriptArithmeticPass.rounds.propagation; it is
+remapped to ManuscriptPassRounds.propagation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds
+was previously bound to ManuscriptArithmeticPass.rounds; it is remapped to
+ManuscriptPassRounds [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/size
+was previously bound to ManuscriptArithmeticPass.size; it is remapped to
+ManuscriptPassSize [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/descent
+was previously bound to ManuscriptArithmeticPass.descent; it is remapped to
+ManuscriptDegreeDescent [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/probe_entry/seed/entry
+was previously bound to ManuscriptProbeSeed.entry; it is remapped to
+ManuscriptSeedEntry [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation
+was previously bound to ManuscriptPassRounds.propagation; it is remapped to
+ManuscriptRoundPropagation [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/labels
+was previously bound to ManuscriptPassPreservation.labels; it is remapped to
+ManuscriptPassLabels [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/observer-expansion.5jtoHMCb/dune/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/substitution
+was previously bound to ManuscriptPassPreservation.substitution; it is
+remapped to ManuscriptPassSubstitution
+[overriding-logical-loadpath,filesystem,default]
+DigitRoom.room
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (AgreementScope.scope_width 5)
+            (ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.iterate 7 z))
+BEGIN ManuscriptErasureShift.DigitRoom.room
+Closed under the global context
+END ManuscriptErasureShift.DigitRoom.room
+Carrier.ready
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (V H W R z M X U P T
+          L : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le V z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le W z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Carrier.receiver z) U) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Carrier.receiver z) T) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.models (Carrier.params V H W R z M X U P T L)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Resources.funded (Carrier.params V H W R z M X U P T L))
+BEGIN ManuscriptErasureShift.Carrier.ready
+Closed under the global context
+END ManuscriptErasureShift.Carrier.ready
+Carrier.heights
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.And
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+               (Carrier.receiver z)
+               (ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.iterate
+                  832 z))
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+               (Carrier.storage z)
+               (ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.iterate
+                  840 z)))
+BEGIN ManuscriptErasureShift.Carrier.heights
+Closed under the global context
+END ManuscriptErasureShift.Carrier.heights
+Square.complete
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (a : RoundLogic.env)
+         (n k t s u
+          v : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Resources.funded a) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.scope (a 4) (a 5) n t) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (a 2) (a 3)
+            ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero t s) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (a 6) (a 7) k t u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (a 6) (a 7)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ k) s
+            v) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (a 8) (a 9)
+            ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero u v)
+BEGIN ManuscriptErasureShift.Square.complete
+Closed under the global context
+END ManuscriptErasureShift.Square.complete
+Plan.offers
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (a : RoundLogic.env) (s : ErasureFunctionViews.shape)
+         (x : nat ->
+              ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (k : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Resources.funded a) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k (x 0)) ->
+       Plan.regs_fit G a s x ->
+       ErasureFunctionViews.sites G (a 0) (a 3)
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (a 2))
+         (a 1) s x ->
+       forall (j : nat) (t : Tickets.job),
+       List.nth_error (Plan.jobs s x k) j = Some t ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Tickets.ticket a t)
+BEGIN ManuscriptErasureShift.Plan.offers
+Closed under the global context
+END ManuscriptErasureShift.Plan.offers
+Rebuild.graphs
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (a : RoundLogic.env) (s : ErasureFunctionViews.shape)
+         (x : RoundLogic.env)
+         (k : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (w : RoundLogic.env),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Resources.funded a) ->
+       Plan.regs_fit G a s x ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k (x 0)) ->
+       Rebuild.arcs G a s x k w ->
+       ErasureFunctionViews.sites G (a 0) (a 3)
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (a 2))
+         (a 1) s x ->
+       s <> ErasureFunctionViews.evar -> Rebuild.out G a s x k w
+BEGIN ManuscriptErasureShift.Rebuild.graphs
+Closed under the global context
+END ManuscriptErasureShift.Rebuild.graphs
+VarTransport.transport
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (a : RoundLogic.env)
+         (n k c i u
+          v : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Resources.funded a) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases (a 0) (a 1) n 
+            (TypingProgram.var c) (TypingProgram.var c)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.raw (a 2) (a 3)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (c :: i :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (a 6) (a 7) k (TypingProgram.var c) u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (a 6) (a 7) k (TypingProgram.var c) v) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases (a 10) (a 11)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ n) u
+            v)
+BEGIN ManuscriptErasureShift.VarTransport.transport
+Closed under the global context
+END ManuscriptErasureShift.VarTransport.transport
+Install.write
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (a : RoundLogic.env) (s : ErasureFunctionViews.shape)
+         (x : RoundLogic.env)
+         (k : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (w : RoundLogic.env)
+         (u v : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Resources.funded a) ->
+       Plan.regs_fit G a s x ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k (x 0)) ->
+       Rebuild.arcs G a s x k w ->
+       ErasureFunctionViews.sites G (a 0) (a 3)
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (a 2))
+         (a 1) s x ->
+       History.smaller G a (ErasureFunctionViews.full s x) ->
+       s <> ErasureFunctionViews.evar ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (a 6) (a 7) k (ErasureFunctionViews.full s x) u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (a 6) (a 7) k (ErasureFunctionViews.raw s x) v) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases (a 10) (a 11)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (x 0))
+            u v)
+BEGIN ManuscriptErasureShift.Install.write
+Closed under the global context
+END ManuscriptErasureShift.Install.write
+Clause.joined
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : RoundLogic.env) (s : ErasureFunctionViews.shape)
+         (x : nat ->
+              ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (k d u
+          v : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Resources.funded (History.flip e)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ManuscriptErasureShift.History.past e d) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq
+            (ErasureFunctionViews.full s x) d) ->
+       Plan.regs_fit G (History.flip e) s x ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k (x 0)) ->
+       ErasureFunctionViews.sites G (History.flip e 0) 
+         (History.flip e 3)
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+            (History.flip e 2))
+         (History.flip e 1) s x ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (History.flip e 6) (History.flip e 7) k
+            (ErasureFunctionViews.full s x) u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (History.flip e 6) (History.flip e 7) k
+            (ErasureFunctionViews.raw s x) v) ->
+       s <> ErasureFunctionViews.evar ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases (History.flip e 10) 
+            (History.flip e 11)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (x 0))
+            u v)
+BEGIN ManuscriptErasureShift.Clause.joined
+Closed under the global context
+END ManuscriptErasureShift.Clause.joined
+ManuscriptErasureShift.Induction.walk
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (a : RoundLogic.env)
+         (n t y k u
+          v : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Resources.funded a) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases (a 0) (a 1) n t y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (a 6) (a 7) k t u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (a 6) (a 7) k y v) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases (a 10) (a 11)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ n) u
+            v)
+BEGIN ManuscriptErasureShift.Induction.walk
+Closed under the global context
+END ManuscriptErasureShift.Induction.walk
+Allocated.original
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (a : RoundLogic.env)
+         (n k t y
+          t' : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Resources.funded a) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases (a 0) (a 1) n t y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph (a 2) (a 3) k t t') ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Allocated.written (a 8) (a 9) (a 10) (a 11) n k t' y)
+BEGIN ManuscriptErasureShift.Allocated.original
+Closed under the global context
+END ManuscriptErasureShift.Allocated.original
+Allocated.at_receiver
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (V H W R z U P T L n k t y
+          t' : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le V z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le W z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Carrier.receiver z) U) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Carrier.receiver z) T) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model V R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W) H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model U P
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ U)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model T P
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ U) L) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases V H n t y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph W R k t t') ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Allocated.written U P T L n k t' y)
+BEGIN ManuscriptErasureShift.Allocated.at_receiver
+Closed under the global context
+END ManuscriptErasureShift.Allocated.at_receiver
+Existence.construct
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (V H W R n k t y
+          u : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model V R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W) H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases V H n t y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ShiftFrame.graph W R k t u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Existence.result
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Add V W) n
+            k u y)
+BEGIN ManuscriptErasureShift.Existence.construct
+Closed under the global context
+END ManuscriptErasureShift.Existence.construct
+Scope.scope
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (V H W R U
+          P : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model V R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W) H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model U P
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ U)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le W U) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Workspace.price V) U) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (AgreementScope.scope_width 5) U) ->
+       forall
+         n t y : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term,
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact H
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ V)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Code
+            (n :: t :: y :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact P
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ U)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Scope
+            (n :: y :: nil))
+BEGIN ManuscriptErasureScope.Scope.scope
+Closed under the global context
+END ManuscriptErasureScope.Scope.scope
+Six.write
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (V H W R
+          D : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (s : ErasureFunctionViews.shape)
+         (a : nat ->
+              ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model V R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W) H) ->
+       Workspace.small G a D ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Workspace.price D) V) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (EquationRows.rows H
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ V)
+            (TypingProgram.recursive_rows (ErasureFunctionViews.rule s) a)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (EquationRows.rows R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            (TypingProgram.original (ErasureFunctionViews.rule s) a)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingRows.condition (ErasureFunctionViews.rule s) a) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases V H (a 0)
+            (ErasureFunctionViews.full s a) (ErasureFunctionViews.raw s a))
+BEGIN ManuscriptErasureScope.Six.write
+Closed under the global context
+END ManuscriptErasureScope.Six.write

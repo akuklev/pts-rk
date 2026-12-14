@@ -1,7 +1,7 @@
 (** Joint original input/output scope for weak targets and both readback
     forms. The induction index is the literal certificate code. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
   ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula
   ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
   ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts
@@ -43,7 +43,7 @@ Proof. apply bounded_and;[apply sides_bounded|apply bounded_and;apply sides_boun
 Lemma point_rename q out V W T U k t d v f : rename_formula f (point q out V W T U k t d v)=point q out (rename_term f V) (rename_term f W) (rename_term f T) (rename_term f U) (rename_term f k) (rename_term f t) (rename_term f d) (rename_term f v).
 Proof. unfold point;cbn [rename_formula];rewrite !fact_rename,invoke_rename;destruct out;reflexivity. Qed.
 Lemma one_rename q out V W T U d f : rename_formula f (one_at q out V W T U d)=one_at q out (rename_term f V) (rename_term f W) (rename_term f T) (rename_term f U) (rename_term f d).
-Proof. unfold one_at;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold one_at; ea_block point_rename. Qed.
 Lemma sides_rename q V W T U d f : rename_formula f (sides q V W T U d)=sides q (rename_term f V) (rename_term f W) (rename_term f T) (rename_term f U) (rename_term f d).
 Proof. unfold sides;cbn [rename_formula];rewrite !one_rename;reflexivity. Qed.
 Lemma joint_rename V W T U d f : rename_formula f (joint V W T U d)=joint (rename_term f V) (rename_term f W) (rename_term f T) (rename_term f U) (rename_term f d).
@@ -51,7 +51,7 @@ Proof. unfold joint;cbn [rename_formula];rewrite !sides_rename;reflexivity. Qed.
 Lemma point_subst q out V W T U k t d v f : subst_formula f (point q out V W T U k t d v)=point q out (subst_term f V) (subst_term f W) (subst_term f T) (subst_term f U) (subst_term f k) (subst_term f t) (subst_term f d) (subst_term f v).
 Proof. unfold point;cbn [subst_formula];rewrite !fact_subst,invoke_subst;destruct out;reflexivity. Qed.
 Lemma one_subst q out V W T U d f : subst_formula f (one_at q out V W T U d)=one_at q out (subst_term f V) (subst_term f W) (subst_term f T) (subst_term f U) (subst_term f d).
-Proof. unfold one_at;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold one_at; ea_block point_subst. Qed.
 Lemma sides_subst q V W T U d f : subst_formula f (sides q V W T U d)=sides q (subst_term f V) (subst_term f W) (subst_term f T) (subst_term f U) (subst_term f d).
 Proof. unfold sides;cbn [subst_formula];rewrite !one_subst;reflexivity. Qed.
 Lemma joint_subst V W T U d f : subst_formula f (joint V W T U d)=joint (subst_term f V) (subst_term f W) (subst_term f T) (subst_term f U) (subst_term f d).

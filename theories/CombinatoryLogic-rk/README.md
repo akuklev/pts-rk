@@ -21,6 +21,19 @@ This development uses the original annotated `Syntax.Term nat`,
 original calculus with constants or eta conversion. Combinator names denote
 closed original terms.
 
+The Rust checker reads a closed Hilbert application tree in postfix binary
+form using the literal 66-scheme catalogue. `check` returns a checked term. Its `normal()`
+and `ty()` methods return the annotated beta normal forms of the subject and
+its inferred type. `apply` builds a checked application and `as_bytes()`
+returns its encoding. For example, `I₀ U₀ U₇` reads back as `U₇ : U₀`.
+[Literate paper and tests](../../pointfree-typechecker/Rust-port/README.md) · [Paper (PDF)](../../pointfree-typechecker/Rust-port/Typechecker-for-pointfree-PTSrk-in-Rust.pdf) · [Verification](../../docs/direct-r-handoff/verification/hilbert-rust-2026-11-29/CHECKS.md)
+
+The standard Rust compiler builds the library from the repository root.
+
+```sh
+rustc --edition=2021 --crate-type=lib pointfree-typechecker/Rust-port/hilbert.rs -o /tmp/libhilbert.rlib
+```
+
 The concise [LaTeX–Markdown note](CombinatoryPTS-rk.tex) and
 [compiled PDF](CombinatoryPTS-rk.pdf) give a rank-typed SK interface, a full
 dependent Hilbert catalogue, and generalized algebraic presentations. The Rocq

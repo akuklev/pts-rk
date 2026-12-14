@@ -2,14 +2,14 @@
     Each substitution and readback lives in the same paid pair of tables.
     Preservation for the generated body then needs only its typing judgment. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticSourceModelWitnesses
  ArithmeticTermTowerBounds ArithmeticTypedSourcePackets ArithmeticFusedCompactVariableOrigin ArithmeticSourceTypedEndpoint ArithmeticNeutralClassifierReadback ArithmeticNeutralLiteralEndpoint
  ArithmeticCapturedBetaEndpoint ArithmeticTypedSourceTransfer ArithmeticSourceStageSelection ArithmeticCapturedIntermediate ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticArgumentPruning ArithmeticDomainSyntax ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticQuantifierBlocks ArithmeticLocalAssignments ArithmeticWitnessAssignments
  ArithmeticTypedSourceParallelContractum ArithmeticApplicationResidualCases ArithmeticProjectedRawInput ArithmeticParallelPassViewSyntax ArithmeticParallelPassBounds ArithmeticCallCongruence.
 Module ArithmeticCapturedLowerEntry.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticParallelPassBounds.acted.
 Local Abbreviation shr:=ArithmeticTypedSourceParallelContractum.shared.
@@ -32,7 +32,6 @@ Local Abbreviation recpt Q n a b z:=(ArithmeticNeutralClassifierReadback.receipt
 Local Abbreviation rhs Q n a b z x h:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound Q)(syntax_table Q)(normal_bound Q)(normal_table Q) n a b z x h).
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac near H:=first [get H|let a:=constr:(and_left _ _ _ H) in get a|let a:=constr:(and_right _ _ _ H) in near a].
 (** n, context, operand, domain, codomain, body result, classifier result,
     and the codes and values of the domain and codomain grades. *)

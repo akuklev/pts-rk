@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptApplicationSelect)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptPositiveRouting
+  ManuscriptArithmeticDecoration ManuscriptPassCertificateCost ManuscriptHitCommon
+  ManuscriptReachSetup ManuscriptPricedReturn ManuscriptPricedFire ManuscriptPricedFireBody
+  ManuscriptRetainedBudget ManuscriptApplicationDomain ManuscriptApplicationRoot))

@@ -2,7 +2,7 @@
     The input supplies only the saved codomain shift, the original
     application's substitution and the scopes of its three inputs. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticRankedOccurrenceInduction ArithmeticDomainSyntax ArithmeticModelCarrier ArithmeticScopeCarrier ArithmeticSubstitutionScope ArithmeticExistingRawSubstitution
  ArithmeticRawSubstitutionModelSyntax ArithmeticSubstitutionInterchangeConstruction ArithmeticFusedSymbolicClassifierSquare
@@ -11,7 +11,7 @@ Module ArithmeticFusedSymbolicClassifierCopies.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs := (nat -> term).
 Local Abbreviation rn := rename_term.
 Local Abbreviation raw W R op xs := (fact R (Succ W) op xs).
@@ -22,7 +22,6 @@ Local Abbreviation cap := ArithmeticFusedSymbolicClassifierSquare.cap.
 Local Abbreviation target := ArithmeticRawSubstitutionModelSyntax.target.
 Local Abbreviation res := ArithmeticSubstitutionInterchangeConstruction.result.
 Local Abbreviation fresh := ArithmeticFusedSymbolicClassifierSquare.fresh.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in get q].
 Definition base (p:fs) := And (raw (p 0)(p 1) Scope [Succ(Succ(p 6));p 8])
  (And (raw (p 0)(p 1) Scope [Succ(p 6);p 9])
  (And (raw (p 0)(p 1) Scope [p 6;p 10])

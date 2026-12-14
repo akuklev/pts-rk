@@ -2,13 +2,13 @@
     An arbitrary number of enclosing binders changes its raw code and
     depth while retaining the operand's original stamp, grade and flag. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticRankedRedexProgram ArithmeticRankedRedexCases
  ArithmeticRankStampShiftSupply ArithmeticRankedOffsetSupply ArithmeticOffsetGradeRecovery ArithmeticOffsetSubstitutionSetup ArithmeticUniformRankedNodes
  ArithmeticUniformStampObservers ArithmeticUniformSweepFamily ArithmeticUniformSweepBetaSource ArithmeticFusedOccurrenceCopyActiveSite ArithmeticFusedOccurrenceCopyOperand.
 Module ArithmeticFusedOccurrenceCopyOperandRank.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation ent:=ArithmeticRankedRedexCases.entry. Local Abbreviation model:=ArithmeticRankedRedexCases.model_at.
 Local Abbreviation size:=ArithmeticRankStampShiftSupply.size. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation raw:=ArithmeticCheckerFacts.fact. Local Abbreviation bounds:=ArithmeticOffsetSubstitutionSetup.raw_source_bound. Local Abbreviation tbl:=ArithmeticOffsetSubstitutionSetup.raw_source_table.
@@ -17,7 +17,6 @@ Local Abbreviation ready:=ArithmeticUniformSweepFamily.ready. Local Abbreviation
 Local Abbreviation action:=ArithmeticFusedOccurrenceCopyOperand.action. Local Abbreviation extras:=ArithmeticFusedOccurrenceCopyOperand.extras. Local Abbreviation settings:=ArithmeticFusedOccurrenceCopyActiveSite.settings.
 Definition table p P Z:=ArithmeticOffsetGradeRecovery.table(size(rank p)(bounds P))Z(tbl P)(Succ(bounds P)).
 Definition scope P n t:=raw(tbl P)(Succ(bounds P))Scope[n;t].
-Local Ltac get H:=first[exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem at_depth G p P cb Z d n0 x label price h k n y l g
  (F:derives G(ready p P))(B:derives G(model(pars p)))(D:derives G(ent(pars p)d n0 x label price h))
  (U:derives G(raw(src P)(Succ(base P))Scope[n0;x]))(M:derives G(model(table p P Z)))(room:derives G(Le n(rank p)))

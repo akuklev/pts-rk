@@ -2,7 +2,7 @@
     public captured-call result refers only to the compact worker and the
     already selected destination; no binder provider is an input. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedModelSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureCompactChoice ArithmeticFusedZeroSelection
@@ -14,7 +14,7 @@ Module ArithmeticFusedCapturedIndexCall.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Definition core from_type witness O S0 s v q k C Env t A:=And (Le (width s) (bound s))
  (And (ArithmeticFusedFutureCompactChoice.funded (maps s) (worker s) (width s) (duration s))
  (And (start s v) (And (Le (ArithmeticFusedZeroSelection.old O) (width s))
@@ -40,7 +40,6 @@ Lemma inputs_ren from_type witness O S0 s v q k C Env t A f:rename_formula f (in
  inputs from_type (rename_term f witness) (rename_parameters f O) (ArithmeticTypingOffsetParameters.rename_parameters f S0)
  (move_setup f s) (move_frame f v) (rename_term f q) (rename_term f k) (rename_term f C) (rename_term f Env) (rename_term f t) (rename_term f A).
 Proof. unfold inputs;cbn [rename_formula];rewrite core_ren;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
 Definition at_models from_type witness G O S0 s v q k C Env t A Rs Ns p Rt Nt Wt It
  (IN:derives G (inputs from_type witness O S0 s v q k C Env t A))
  (MP:derives G (ArithmeticTypingOffsetSetup.conditions (ArithmeticFusedCapturedPrefix.source O s v Rs Ns p)))

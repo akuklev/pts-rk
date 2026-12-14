@@ -2,7 +2,7 @@
     actual physical frame. A variable reads the same image as the compact
     worker, without remembering its changing classifier. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticArgumentPruning
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryFunctionLeaves
@@ -22,8 +22,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
-Import ArithmeticOrderDeductions.ArithmeticOrderDeductions.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+Import ArithmeticOrderDeductions.ArithmeticOrderDeductions EAProofTactics.ProjectField.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Definition memory O s v:=ArithmeticRetainedLambdaMemory.entries (origin s) O (target s) (physical s)
  (storage v) (target_depth v) (original_target s) (passed v) (arity v) (domain v) (env v).

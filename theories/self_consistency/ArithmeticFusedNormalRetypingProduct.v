@@ -2,7 +2,7 @@
     same bounded induction row and the same earlier observer; the codomain
     call uses the actual declaration just checked there. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticInductionSyntax
  ArithmeticFusedNormalRetyping ArithmeticFusedWorkerRow ArithmeticFusedSpineLength ArithmeticFusedSpineIteration ArithmeticFusedSpineProductGrades ArithmeticTypedSourcePackets
@@ -14,7 +14,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticInductionSyntax.ArithmeticInductionSyntax ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed.
 Local Abbreviation natf:=ArithmeticTypedSourcePackets.nat_value.
 Local Abbreviation srt:=(unary TSort).
@@ -25,7 +25,6 @@ Local Abbreviation lim:=ArithmeticFusedSpineLength.limit.
 Local Abbreviation cap:=ArithmeticFusedSpineProductGrades.capacity.
 Local Abbreviation prior S K w root r t:=(before (ArithmeticFusedNormalRetyping.property S K w root r) t).
 Local Abbreviation input:=ArithmeticFusedNormalRetyping.input.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition room S K w root r:=And (conditions S) (And (conditions K) (And (Le (cap r) (syntax_bound K))
  (And (Le (ArithmeticPolynomialWorkerScope.capacity root) (syntax_bound K)) (And (Le (ArithmeticFusedDomainQuotation.capacity root) (normal_bound K))
  (And (Le (query ArithmeticNormalizedProgram.Wf [Succ root;ext (lim w root) root]) (normal_bound K))

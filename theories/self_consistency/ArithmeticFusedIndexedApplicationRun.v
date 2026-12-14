@@ -1,6 +1,6 @@
 (** Choose all auxiliary tables before following the observed application. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticModelTelescope ArithmeticHeadPathProgram ArithmeticStandardProgram
  ArithmeticStandardOffsetSetup ArithmeticTypingOffsetParameters ArithmeticFusedFutureGuardedWorld ArithmeticFusedZeroFrameWitnesses
  ArithmeticFusedPathAnnotation ArithmeticSubstitutionModelRecovery ArithmeticFusedIndexedProductStart ArithmeticFusedIndexedApplicationInputs
@@ -8,7 +8,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
  ArithmeticFusedIndexedApplicationAssembly ArithmeticElementaryNaturalityResult.
 Module ArithmeticFusedIndexedApplicationRun.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation vv f v:=(fun k=>rn f (v k)).
 Local Abbreviation ren:=ArithmeticFusedFutureGuardedWorld.ren. Local Abbreviation core:=ArithmeticFusedFutureGuardedWorld.core.
 Local Abbreviation price:=ArithmeticFusedFutureGuardedWorld.price. Local Abbreviation std q:=(ArithmeticTypingOffsetParameters.standards q).
@@ -18,7 +18,6 @@ Local Abbreviation nf:=ArithmeticFusedPathAnnotation.normal. Local Abbreviation 
 Local Abbreviation children:=ArithmeticFusedIndexedApplicationInputs.children. Local Abbreviation result:=ArithmeticFusedIndexedApplicationInputs.result.
 Local Abbreviation models:=ArithmeticFusedIndexedApplicationModels.models. Local Abbreviation costs:=ArithmeticFusedIndexedApplicationModels.costs.
 Local Abbreviation sq:=ArithmeticFusedIndexedApplicationSquare.state.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
 Definition tables P (v:nat->term) R T X D Z:=models (v 15) (rs (price P)) (size (core P)) (aux (core P)) R T X D Z.
 Lemma tables_ren P v R T X D Z f:rename_formula f (tables P v R T X D Z)=tables (ren f P) (vv f v) (rn f R) (rn f T) (rn f X) (rn f D) (rn f Z).
 Proof. unfold tables,models;cbn [rename_formula];rewrite !ArithmeticModelTelescope.certificate_rename;

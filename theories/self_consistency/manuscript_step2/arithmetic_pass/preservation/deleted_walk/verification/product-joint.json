@@ -1,0 +1,66 @@
+{
+  "verification": "Single-job local incremental compile using existing compatible dependencies. Candidate/pristine acceptance pending.",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "workspace": "_build/arith-marked-pass/typed/deletion-walk-incremental",
+  "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk",
+  "checks": [
+    {
+      "module": "ProductRule",
+      "exit": 0,
+      "probes": [
+        "at_cut"
+      ],
+      "start": "2026-12-01T01:57:05.430041+00:00",
+      "end": "2026-12-01T01:57:09.811042+00:00",
+      "sha256": {
+        "ProductRule.v": "3bad5f7be5b2730ed8a5756aa2e3449f510d693d031864b7a7a0e76f9651b2c4",
+        "ProductRule.log": "fd0079f56b4ebe6c6f1083acbd8978ca0ca4a2088bffc918a7b7d0f00afd5a14",
+        "ProductRule.vo": "d53334026a547125d72a6392f2498762108e74b46b3b41f80d92de0e806752b7"
+      },
+      "command_record_sha256": "caee9946b28fac729f0d11192617d4c3cd26a917f4b2101e4d48e09698c281ed"
+    },
+    {
+      "module": "ProductFunding",
+      "exit": 0,
+      "probes": [
+        "cap",
+        "deduct"
+      ],
+      "start": "2026-12-01T01:58:30.401428+00:00",
+      "end": "2026-12-01T01:58:34.504491+00:00",
+      "sha256": {
+        "ProductFunding.v": "d78d03e5c14d7fe0c073449b7e686321ce950dd0289e624bad2d2804f1a2c7b5",
+        "ProductFunding.log": "f38fe71ed64364a751ca0641ebd1ec401371ecfd1d3bdcac2d0eb52496c32f56",
+        "ProductFunding.vo": "063a8a41ddf099b0feefaee9875e5e742fabd7d4837888b61391b9a46044ec49"
+      },
+      "command_record_sha256": "05bb782ba768c6d4bd8aa0b0863026dd70b059b57923cbd284049bf768b07e7a"
+    },
+    {
+      "module": "joint/Six",
+      "exit": 0,
+      "probes": [
+        "run"
+      ],
+      "start": "2026-12-01T01:59:46.757472+00:00",
+      "end": "2026-12-01T01:59:50.894520+00:00",
+      "sha256": {
+        "Six.v": "839d02109ff7fca11c2c486dc7b205eae5bc6a7f824427796fdefec4f1b03e24",
+        "Six.log": "7dbb85bd53e762cf127c2bf54f6334a1d75fc7e387eeaf538fcf01292247fbef",
+        "Six.vo": "84828ecb6b81cf82dd815e10d30284410f4653129c6f7df3bb19065bb1b5435d"
+      },
+      "command_record_sha256": "575717fa5424aad899b0b38e6eefbdbe74b8f32ff186681b020024d06d1b8f89"
+    }
+  ],
+  "closed_reports": 4,
+  "joint_dune_sha256": "2e21118322738737ea08bbf72d5f50235fcf46e9124c902d7c9ee85386692338",
+  "logs": {
+    "file": "product-joint-logs.tar.gz",
+    "sha256": "f7991566cf6ee4ca106682f6764cd6a2a48d0af8d1eaece2c7ad3b0b1aab2f6e",
+    "bytes": 8256
+  },
+  "development_retries": [
+    "Resolved duplicate PTSrk.SelfConsistency mapping in the scratch runner.",
+    "Added the direct ArithmeticSubstitutionModelRecovery import to ProductFunding.",
+    "Corrected tactic punctuation in the joint client."
+  ]
+}

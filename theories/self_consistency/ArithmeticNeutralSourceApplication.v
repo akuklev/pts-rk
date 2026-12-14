@@ -1,6 +1,6 @@
 (** Select all original and hidden data of the neutral beta application. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets
  ArithmeticSourceModelWitnesses ArithmeticSourceLocations ArithmeticNeutralScopeInputs ArithmeticNeutralDependentSquare ArithmeticNeutralRawResult ArithmeticNeutralCompletedSquare ArithmeticNeutralLiteralProduct
  ArithmeticNeutralReadbackChildren ArithmeticNeutralTraceReadback ArithmeticNeutralProjectionBudget ArithmeticNeutralProductHistory ArithmeticNeutralCommonSubstitutions ArithmeticNeutralApplicationTyping ArithmeticNeutralClassifierReadback
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 From PTSrk.SelfConsistency Require Import ArithmeticNeutralLiteralEndpoint ArithmeticNeutralSourceOrigin ArithmeticParallelPassModels ArithmeticSourcePremiseInduction ArithmeticTypedEnvironmentSyntax.
 Module ArithmeticNeutralSourceApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation pi:=(binary TPi).
@@ -36,7 +36,6 @@ Local Abbreviation endpt:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation lambda:=ArithmeticTypedEnvironmentSyntax.lambda.
 Local Abbreviation tcost:=ArithmeticNeutralTraceReadback.budget.
 Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac near H:=first [get H|let a:=constr:(and_left _ _ _ H) in get a|let a:=constr:(and_right _ _ _ H) in near a].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|exact tt|assumption].
 Definition child_cases:=forall G e a b c r d i k w p wa wc wt wx v q j h u z f arg q0 F V I K A B ca av cb bv s dc du R q1 lift ar br0 aa bb L H prod,
@@ -50,7 +49,7 @@ Local Abbreviation act:=ArithmeticSourcePremiseInduction.acted.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Ltac perm m O:=let z:=fresh "obs0" in pose proof (ArithmeticSourceBetaLeafCases.lift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ m O) as z;z.
 Local Ltac term_eq m E:=let z:=fresh in pose proof (m _ E) as z;cbn [rename_formula] in z;rewrite ArithmeticBinaryConstructors.binary_rename in z;exact z.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Local Ltac nlambda m H:=let z:=fresh in pose proof (m _ H) as z;unfold Not in z;cbn [rename_formula] in z;rewrite ArithmeticTypedEnvironmentSyntax.lambda_rename in z;exact z.
 Local Ltac source_parts m P:=let z:=fresh in pose proof (m _ P) as z;rewrite ArithmeticNormalizedApplicationOrigin.parts_ren,at_model_rename,ArithmeticBinaryConstructors.binary_rename in z;exact z.
 Definition at_frame (step:child_cases) G e a b c r d i k w p wa wc wt wx v q j h u z f arg q0 F V I K A B ca av cb bv s dc du pp

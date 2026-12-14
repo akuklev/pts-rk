@@ -2,7 +2,7 @@
     the initial successful call. No target context or auxiliary typing is
     needed at intermediate depths. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionCancellation ArithmeticAdditionOrder ArithmeticDigitBounds ArithmeticDigitSubstitution ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticGroundHornSyntax
  ArithmeticBoundedClauseSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticLocalAssignments ArithmeticWitnessAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticModelCarrier
  ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryCarrier ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNaturalitySetup ArithmeticTypedEnvironmentSyntax
@@ -23,7 +23,7 @@ Local Abbreviation one:=(Succ Zero).
 Local Abbreviation sc J k t:=(ArithmeticCheckerFacts.fact (syntax_table J) (Succ (syntax_bound J)) Scope [k;t]).
 Local Abbreviation raw J u v:=(ArithmeticCheckerFacts.fact (syntax_table J) (Succ (syntax_bound J)) Shift [Zero;u;v]).
 Local Abbreviation map_at P d F:=(ArithmeticOffsetEnvironmentBridge.output (maps P) d (depth P) (arity P) (env P) F).
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition start P t v:=And (initial P) (And (Le t (ceiling P)) (And (sc (target P) (arity P) t) (replaced (K P) one (depth P) (env P) t v))).
 Definition box P:=Add (lb (maps P)) (worker_bound (K P)).
 Definition selected P t d F y:=And (ms (maps P) d (env P) F) (And (normal (K P) (Add (depth P) d) F) (replaced (K P) one (Add (depth P) d) F t y)).

@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptOuterPass)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptRoundPropagation
+  ManuscriptPositiveRouting ManuscriptFormationJoin ManuscriptOuterService ManuscriptOuterComplete))

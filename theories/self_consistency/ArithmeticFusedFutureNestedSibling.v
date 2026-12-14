@@ -3,7 +3,7 @@
     parent. Future joint environments are assembled from their original
     substitution entries. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticCallSyntax ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticNormalizedProgram ArithmeticOffsetSubstitutionSetup
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNaturalitySetup ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedReplacementSyntax ArithmeticScopeCarrier ArithmeticNormalCallBounds ArithmeticWorkerConstructionSetup ArithmeticFusedRankOneReplaySyntax
@@ -29,7 +29,7 @@ Local Abbreviation world P d X:=(observed (prefixes P) (depth P) (context P) d X
 Local Abbreviation map_at P d F:=(ArithmeticOffsetEnvironmentBridge.output (maps P) d (depth P) (arity P) (env P) F).
 Local Abbreviation nr:=ArithmeticHereditaryNaturalitySetup.rename_parameters.
 Local Abbreviation nu:=ArithmeticHereditaryNaturalitySetup.up_parameters.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition start P K I B t A parent:=And (initial P) (And (entries P)
  (And (fixed K (maps P) (prefixes P) (source P) (small P) (target P) (ceiling P) B (arity P) (depth P) t A)
  (And (typing (source P) (arity P) (domain P) t A) (And (ArithmeticHereditaryNormalSyntax.normal (source P) (arity P) t)

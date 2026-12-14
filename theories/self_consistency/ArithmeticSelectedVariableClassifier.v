@@ -1,7 +1,7 @@
 (** The classifier actually accepted for de Bruijn zero is the weakening
     of the head declaration, with the same classifier sort. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport
  ArithmeticNaturalFunctionality ArithmeticLookupViews ArithmeticLookupCases ArithmeticHornCases ArithmeticCheckerRules ArithmeticNormalizedProgram ArithmeticNormalizedFacts
  ArithmeticRelativeHornCases ArithmeticRelativeHornArguments ArithmeticTypingInversion ArithmeticTreeDeductions ArithmeticArgumentPruning ArithmeticBinaryConstructors
@@ -24,7 +24,7 @@ Local Abbreviation src:=ArithmeticTypedSourceWeakening.source.
 Local Abbreviation dst:=ArithmeticTypedSourceWeakening.target.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation ty:=ArithmeticNormalizedProgram.Typing.
-Local Ltac carry m H law:=let h:=fresh in pose proof (m _ H) as h;rewrite law in h;exact h.
+Local Ltac carry m H law := ea_transport m H law.
 Definition zero_shift G W R D A C (M:derives G (model W R (Succ W))) (L:derives G (fact R (Succ W) Lookup [ext D A;Zero;C])):
  derives G (fact R (Succ W) Shift [Zero;A;C]).
 Proof.

@@ -1,7 +1,7 @@
 (** Single substitution at an arbitrary cutoff agrees with the independently
     evaluated simultaneous replacement on a related environment. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticInductionSyntax ArithmeticStrongInduction
  ArithmeticRawInterchangeOperations ArithmeticRawInterchangeLeaves ArithmeticFusedIndexedNestedShape ArithmeticFusedIndexedNestedLookup
@@ -15,7 +15,7 @@ Module C:=ArithmeticFusedIndexedCompositionSyntax.ArithmeticFusedIndexedComposit
 Module S0:=C.S0. Module T:=C.T. Module R:=C.R.
 Module O:=ArithmeticRawInterchangeOperations.ArithmeticRawInterchangeOperations.
 Local Abbreviation rn:=rename_term.
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
+Import EAProofTactics.ProjectField.
 Definition source G P tab t s n d w E F x h y (eq:derives G (Eq t s)) (f:derives G (C.fields P tab t n d w E F x h y)):
  derives G (C.fields P tab s n d w E F x h y).
 Proof.

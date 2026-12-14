@@ -1,7 +1,7 @@
 (** A retained typing initializes its own original finite row pool. Compare
     the full stage demand with the charge actually prepaid for one capture. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticSuccessorDeductions
  ArithmeticDiscreteOrder ArithmeticMultiplicationLaws ArithmeticMultiplicationOrder ArithmeticHereditaryNormalSetup
  ArithmeticNormalizedProgram ArithmeticTypedEnvironmentSyntax ArithmeticTypingRowDescent ArithmeticFusedCapturedMemory
@@ -9,13 +9,12 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedTerminalSourceRestart.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ListNotations.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ListNotations EAProofTactics.ProjectField.
 Local Abbreviation N:=ArithmeticTypingRowDescent.carrier.
 Local Abbreviation charge:=ArithmeticFusedMemoryActivation.charge.
 Local Abbreviation reserve:=ArithmeticFusedSourceRange.reserve.
 Local Abbreviation one:=(Succ Zero).
 Local Abbreviation two:=(Succ one).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 
 Definition initialize G O K P Q m tick n D u V q k C E t B
  (model:derives G (ArithmeticHereditaryNormalSetup.conditions O))

@@ -2,7 +2,7 @@
     original predecessor. The codomain uses the valuation constructed
     by the normalized domain and the literal lifted substitution. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticFusedPathDeclarationProductSite ArithmeticFusedPathDeclarationProductClock ArithmeticFusedPathDeclarationProductRanks
  ArithmeticFusedPathDeclarationProductSource ArithmeticFusedPathDeclarationProductWindow ArithmeticFusedPathDeclarationApplicationSource
@@ -22,8 +22,8 @@ Local Abbreviation dep:=ArithmeticFusedSymbolicVariableDepth.depth. Local Abbrev
 Local Abbreviation low:=ArithmeticTypingRowDescent.carrier. Local Abbreviation occ:=ArithmeticFusedPathDeclarationApplicationSource.occurrence.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation src:=ArithmeticFusedPathDeclarationProductSource.fields.
 Local Abbreviation op:=ArithmeticCapturedBinderRows.row. Local Abbreviation srt:=(unary TSort). Local Abbreviation pi:=(binary TPi). Local Abbreviation xt:=(binary GExtend).
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
-Local Ltac take m h law:=let x:=fresh in pose proof(m _ h)as x;rewrite law in x;exact x.
+Import EAProofTactics.ProjectField.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Definition at_clock flag G Q K N F T A budget v r j n k C D0 u B b br db nb
  (sup:R.resources G Q K N F T A budget v r)(ih:derives G(H.grow flag Q K N F v r j))(keep:H.witness flag G r B)

@@ -1,7 +1,7 @@
 (** Bounded subject induction for recovering the literal well-formed context
     from auxiliary typing. No new context fact or carrier bound is assumed. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules
   ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
   ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticCheckerFacts ArithmeticNormalizedProgram.
@@ -31,12 +31,10 @@ Lemma point_subst T n k D t A s : subst_formula s (point T n k D t A)=
 Proof. unfold point;cbn [subst_formula];rewrite !fact_subst;reflexivity. Qed.
 Lemma at_rename V T n t f : rename_formula f (at_code V T n t)=
   at_code (rename_term f V) (rename_term f T) (rename_term f n) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;
-  cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst V T n t s : subst_formula s (at_code V T n t)=
   at_code (subst_term s V) (subst_term s T) (subst_term s n) (subst_term s t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;
-  cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst V T n t : inst t (property V T n)=at_code V T n t.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename V T n f : rename_formula (lift_rename f) (property V T n)=

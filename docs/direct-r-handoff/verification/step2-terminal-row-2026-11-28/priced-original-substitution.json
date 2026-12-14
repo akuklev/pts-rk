@@ -1,0 +1,347 @@
+{
+  "base": "2990dd55",
+  "scope": "Fixed-model beta and conversion build their own transformed typing and equality children from the original forest with explicit arithmetic guard and model premises. Elementary numerical bounds are uniform for standard certificates. Genuine EA induction at every original source rule and terminal reification remain open. Wide recursive attempt interrupted.",
+  "checks": {
+    "toolchain": "Rocq 9.2, OCaml 4.14.2",
+    "pristine": "../../docs/direct-r-handoff/verification/self-consistency-finite-fragments-2026-10-23/audit-final/pristine-inventory.txt",
+    "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "stages": {
+      "checked3": {
+        "exit": 0,
+        "log": "checked3.log",
+        "log_sha256": "7155f74150247b4d104374ca4a60e6b56b55de53a53d06760bd98c1ee0981eca",
+        "command": "bash check.sh CheckedCut.v",
+        "start": "2026-11-29T05:46:46Z",
+        "end": "2026-11-29T05:46:47Z"
+      },
+      "subrules2": {
+        "exit": 0,
+        "log": "subrules2.log",
+        "log_sha256": "7155f74150247b4d104374ca4a60e6b56b55de53a53d06760bd98c1ee0981eca",
+        "command": "bash check.sh SubstRules.v",
+        "start": "2026-11-29T06:04:02Z",
+        "end": "2026-11-29T06:05:21Z"
+      },
+      "branch2": {
+        "exit": 0,
+        "log": "branch2.log",
+        "log_sha256": "7155f74150247b4d104374ca4a60e6b56b55de53a53d06760bd98c1ee0981eca",
+        "command": "bash check.sh Branch.v",
+        "start": "2026-11-29T06:07:14Z",
+        "end": "2026-11-29T06:07:22Z"
+      },
+      "varcut2": {
+        "exit": 0,
+        "log": "varcut2.log",
+        "log_sha256": "7155f74150247b4d104374ca4a60e6b56b55de53a53d06760bd98c1ee0981eca",
+        "command": "bash check.sh VarCut.v",
+        "start": "2026-11-29T06:18:09Z",
+        "end": "2026-11-29T06:18:17Z"
+      },
+      "rb1": {
+        "exit": 0,
+        "log": "rb1.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh ReturningBinder.v",
+        "start": "2026-11-29T06:19:18Z",
+        "end": "2026-11-29T06:19:26Z"
+      },
+      "price2": {
+        "exit": 0,
+        "log": "price2.log",
+        "log_sha256": "670a5990ace223ed4a47c4a6e7cb396c01b14f028668b2ea42c63e32ea9a9cc6",
+        "command": "bash check.sh PricedCut.v",
+        "start": "2026-11-29T06:13:59Z",
+        "end": "2026-11-29T06:14:10Z"
+      },
+      "paidtest1": {
+        "exit": 0,
+        "log": "paidtest1.log",
+        "log_sha256": "9aef9f391c5484ff48df4d98cf2fedc71c13bfc1d3174b922bb65740080380db",
+        "command": "bash check.sh PaidTest.v",
+        "start": "2026-11-29T06:16:02Z",
+        "end": "2026-11-29T06:16:05Z"
+      },
+      "optimized1": {
+        "exit": 0,
+        "log": "optimized1.log",
+        "log_sha256": "d1825494729fb0bcd5640c23ef251df17d91c3a96a95a2e8de0c1f547121c87e"
+      },
+      "calls6": {
+        "exit": 0,
+        "log": "calls6.log",
+        "log_sha256": "7155f74150247b4d104374ca4a60e6b56b55de53a53d06760bd98c1ee0981eca",
+        "command": "bash check.sh Calls.v",
+        "start": "2026-11-29T06:26:35Z",
+        "end": "2026-11-29T06:26:42Z"
+      },
+      "cc2": {
+        "exit": 0,
+        "log": "cc2.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh CallConversion.v",
+        "start": "2026-11-29T06:26:56Z",
+        "end": "2026-11-29T06:27:07Z"
+      },
+      "hidden4": {
+        "exit": 0,
+        "log": "hidden4.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh Hidden.v",
+        "start": "2026-11-29T06:28:26Z",
+        "end": "2026-11-29T06:28:32Z"
+      },
+      "rf1": {
+        "exit": 0,
+        "log": "rf1.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh ReturningForest.v",
+        "start": "2026-11-29T06:31:09Z",
+        "end": "2026-11-29T06:31:17Z"
+      },
+      "redex2": {
+        "exit": 0,
+        "log": "redex2.log",
+        "log_sha256": "7155f74150247b4d104374ca4a60e6b56b55de53a53d06760bd98c1ee0981eca",
+        "command": "bash check.sh Redex.v",
+        "start": "2026-11-29T06:32:55Z",
+        "end": "2026-11-29T06:32:56Z"
+      },
+      "bn2": {
+        "exit": 0,
+        "log": "bn2.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh BetaNode.v",
+        "start": "2026-11-29T06:34:43Z",
+        "end": "2026-11-29T06:34:51Z"
+      },
+      "bo4": {
+        "exit": 0,
+        "log": "bo4.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh BetaOpen.v",
+        "start": "2026-11-29T06:36:37Z",
+        "end": "2026-11-29T06:36:46Z"
+      },
+      "frame3": {
+        "exit": 0,
+        "log": "frame3.log",
+        "log_sha256": "8620f5aa96f2f741e0f52ffea8f5298abaf1be7edfa3043df338358e9f1258f9",
+        "command": "bash check.sh CutFrames.v",
+        "start": "2026-11-29T06:38:43Z",
+        "end": "2026-11-29T06:38:53Z"
+      },
+      "same3": {
+        "exit": 0,
+        "log": "same3.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh NoSameCarrier.v",
+        "start": "2026-11-29T06:40:06Z",
+        "end": "2026-11-29T06:40:06Z"
+      },
+      "off2": {
+        "exit": 0,
+        "log": "off2.log",
+        "log_sha256": "6b631837b9c5c74433d4a31fdc0db3dcd973a962c49107ce34f9b93624f0bd2c",
+        "command": "bash check.sh OffsetFrame.v",
+        "start": "2026-11-29T06:41:10Z",
+        "end": "2026-11-29T06:41:12Z"
+      },
+      "live1": {
+        "exit": 0,
+        "log": "live1.log",
+        "log_sha256": "6b631837b9c5c74433d4a31fdc0db3dcd973a962c49107ce34f9b93624f0bd2c",
+        "command": "bash check.sh LiveFrames.v",
+        "start": "2026-11-29T06:42:42Z",
+        "end": "2026-11-29T06:42:46Z"
+      },
+      "livebeta1": {
+        "exit": 0,
+        "log": "livebeta1.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh LiveBeta.v",
+        "start": "2026-11-29T06:43:10Z",
+        "end": "2026-11-29T06:43:15Z"
+      },
+      "liveconv1": {
+        "exit": 0,
+        "log": "liveconv1.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh LiveConversion.v",
+        "start": "2026-11-29T06:43:58Z",
+        "end": "2026-11-29T06:44:05Z"
+      },
+      "ctxprice1": {
+        "exit": 0,
+        "log": "ctxprice1.log",
+        "log_sha256": "6b631837b9c5c74433d4a31fdc0db3dcd973a962c49107ce34f9b93624f0bd2c",
+        "command": "bash check.sh ContextPrice.v",
+        "start": "2026-11-29T06:45:58Z",
+        "end": "2026-11-29T06:45:59Z"
+      },
+      "pf1": {
+        "exit": 0,
+        "log": "pf1.log",
+        "log_sha256": "8f740ac2d8805fc043aaf13e37153f8a7e100fdc4e316c34c16a324c244a62de",
+        "command": "bash check.sh PricedFrame.v",
+        "start": "2026-11-29T06:46:34Z",
+        "end": "2026-11-29T06:46:37Z"
+      },
+      "pricedbeta2": {
+        "exit": 0,
+        "log": "pricedbeta2.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh PricedBeta.v",
+        "start": "2026-11-29T06:47:47Z",
+        "end": "2026-11-29T06:47:52Z"
+      },
+      "pricedconv1": {
+        "exit": 0,
+        "log": "pricedconv1.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh PricedConversion.v",
+        "start": "2026-11-29T06:47:38Z",
+        "end": "2026-11-29T06:47:42Z"
+      },
+      "pricedd0": {
+        "exit": 0,
+        "log": "pricedd0.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh PricedRoot.v",
+        "start": "2026-11-29T06:47:42Z",
+        "end": "2026-11-29T06:47:45Z"
+      },
+      "kernelFinal": {
+        "exit": 1,
+        "log": "kernelFinal.log",
+        "log_sha256": "4469127e03265e6140bb611fd025aa72b4ac3bfb5c5ef287c2102333e0b73201",
+        "command": "bash check.sh kernel -silent Stdlib.Arith.PeanoNat Corelib.ssr.ssrunder -norec CutTransform.OriginalCut -norec CutTransform.CheckedCut -norec CutTransform.EntrySemantics -norec CutTransform.Returns -norec CutTransform.ReturnsEq -norec CutTransform.SingleCut -norec CutTransform.WeightedCut -norec CutTransform.WeightedSingle -norec CutTransform.FastCode -norec CutTransform.InputPrice -norec CutTransform.Serial -norec CutTransform.Ground -norec CutTransform.NumeralCut -norec CutTransform.PricedCut -norec CutTransform.PaidTest -norec CutTransform.Projected -norec CutTransform.SubstRules -norec CutTransform.VarCut -norec CutTransform.Expansion -norec CutTransform.Branch -norec CutTransform.ReturningBinder -norec CutTransform.Calls -norec CutTransform.CallConversion -norec CutTransform.Hidden -norec CutTransform.Redex -norec CutTransform.ReturningForest -norec CutTransform.BetaNode -norec CutTransform.BetaOpen -norec CutTransform.CutFrames -norec CutTransform.OffsetFrame -norec CutTransform.FrameRoot -norec CutTransform.LiveFrames -norec CutTransform.LiveConversion -norec CutTransform.LiveBeta -norec CutTransform.NoSameCarrier",
+        "start": "2026-11-29T06:44:29Z",
+        "end": "2026-11-29T06:45:06Z"
+      },
+      "semanticRefresh": {
+        "exit": 0,
+        "log": "semanticRefresh.log",
+        "log_sha256": "22f2e37113ce4e1d3a360cef3b0e9b04970564478cd9d650981f74ddd01735b9",
+        "command": "bash check.sh EntrySemantics.v",
+        "start": "2026-11-29T06:45:21Z",
+        "end": "2026-11-29T06:45:22Z"
+      },
+      "kernelFinal2": {
+        "exit": 0,
+        "log": "kernelFinal2.log",
+        "log_sha256": "2dad1fb0dac2db4dcbe03f1ef1ff12bda17948f99500f897c0e9cd7d4600e20c",
+        "command": "bash check.sh kernel -silent Stdlib.Arith.PeanoNat Corelib.ssr.ssrunder -norec CutTransform.OriginalCut -norec CutTransform.CheckedCut -norec CutTransform.EntrySemantics -norec CutTransform.Returns -norec CutTransform.ReturnsEq -norec CutTransform.SingleCut -norec CutTransform.WeightedCut -norec CutTransform.WeightedSingle -norec CutTransform.FastCode -norec CutTransform.InputPrice -norec CutTransform.Serial -norec CutTransform.Ground -norec CutTransform.NumeralCut -norec CutTransform.PricedCut -norec CutTransform.PaidTest -norec CutTransform.Projected -norec CutTransform.SubstRules -norec CutTransform.VarCut -norec CutTransform.Expansion -norec CutTransform.Branch -norec CutTransform.ReturningBinder -norec CutTransform.Calls -norec CutTransform.CallConversion -norec CutTransform.Hidden -norec CutTransform.Redex -norec CutTransform.ReturningForest -norec CutTransform.BetaNode -norec CutTransform.BetaOpen -norec CutTransform.CutFrames -norec CutTransform.OffsetFrame -norec CutTransform.FrameRoot -norec CutTransform.LiveFrames -norec CutTransform.LiveConversion -norec CutTransform.LiveBeta -norec CutTransform.NoSameCarrier",
+        "start": "2026-11-29T06:45:22Z",
+        "end": "2026-11-29T06:45:51Z",
+        "inventory_matches_archived_pristine": true
+      },
+      "offsetRecursive": {
+        "exit": 0,
+        "log": "offsetRecursive.log",
+        "log_sha256": "2dad1fb0dac2db4dcbe03f1ef1ff12bda17948f99500f897c0e9cd7d4600e20c",
+        "command": "bash check.sh kernel -silent CutTransform.NoSameCarrier CutTransform.OffsetFrame",
+        "start": "2026-11-29T06:44:29Z",
+        "end": "2026-11-29T06:44:58Z",
+        "inventory_matches_archived_pristine": true
+      },
+      "kernelFramePrice": {
+        "exit": 0,
+        "log": "kernelFramePrice.log",
+        "log_sha256": "2dad1fb0dac2db4dcbe03f1ef1ff12bda17948f99500f897c0e9cd7d4600e20c",
+        "command": "bash check.sh kernel -silent Stdlib.Arith.PeanoNat Corelib.ssr.ssrunder -norec CutTransform.ContextPrice -norec CutTransform.PricedFrame -norec CutTransform.PricedRoot -norec CutTransform.PricedBeta -norec CutTransform.PricedConversion",
+        "start": "2026-11-29T06:48:17Z",
+        "end": "2026-11-29T06:48:29Z",
+        "inventory_matches_archived_pristine": true
+      },
+      "recursive": {
+        "exit": 130,
+        "log": "recursive.log",
+        "log_sha256": "93eaad92956312ff70d0c1a7d4235fb06f7f07031303f9332d0e5427b54c63cb",
+        "command": "bash check.sh kernel CutTransform.PaidTest CutTransform.ReturningBinder CutTransform.VarCut CutTransform.Expansion CutTransform.SingleCut",
+        "start": "2026-11-29T06:19:44Z"
+      },
+      "return_replay": {
+        "exit": 0,
+        "log": "return_replay.log",
+        "log_sha256": "d1825494729fb0bcd5640c23ef251df17d91c3a96a95a2e8de0c1f547121c87e",
+        "command": "./optimized_probe",
+        "start": "2026-11-29T06:49:34.116769+00:00",
+        "end": "2026-11-29T06:49:34.144062+00:00"
+      },
+      "pass_four": {
+        "exit": 0,
+        "log": "pass_four.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "command": "python3 verify_cases.py return_replay.log",
+        "start": "2026-11-29T06:49:34.144703+00:00",
+        "end": "2026-11-29T06:49:34.176677+00:00"
+      },
+      "mutant_rejected": {
+        "exit": 1,
+        "log": "mutant_rejected.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "command": "python3 verify_cases.py false_control.txt",
+        "start": "2026-11-29T06:49:34.177605+00:00",
+        "end": "2026-11-29T06:49:34.209297+00:00"
+      }
+    },
+    "sources": {
+      "ActualBeta.v": "9b2851b92a21a980858a7dbd5a48fe84e89b5b3ae8732ae61306acf9e467b22c",
+      "BetaCalls.v": "8e555cbb10393469919b08472055be19d483ca96c3b9f91da71f0e9d71312725",
+      "BetaForest.v": "7a222a15379b3435157c210e40d0ec9832b749663ac53d45bea23070832e3951",
+      "BetaNode.v": "b9a164faeaaa0a9fb50de7620e66fe5effb24e011b03ca45dba58e85b3148f0b",
+      "BetaOpen.v": "120dcf26dc0634a7b7ab5ca623e61f27038450042bd7ade7efcd54a4e851f068",
+      "Branch.v": "241242360ed1de4326b14159ab2fae593061786c68f88f800cddf80092774fea",
+      "CallConversion.v": "92331e6c978f7ae1c3b66e6759c79314af68c85ccb5eeaa1c33181100fd0e6a8",
+      "Calls.v": "66cd9b7b5b8e402a7217e1d61ffe8de491ac774202a5ad43cca391ade9155000",
+      "CheckedCut.v": "1069d14bb57880c8e990fe5065aa654bf544eae6b28155895c8c9db8aa3353e2",
+      "ContextPrice.v": "89914779c1962b8d371c81c51525c84b5dafbf2938bd544e0008afcb560d375b",
+      "CutFrames.v": "702dc213b10409f2726a464fa19eab4d8b94373243c11d0894e4ffeaf3cd7c19",
+      "Debug.v": "b1880ae4363728041ff0d9ea351d78ba2932430f28d6892310c0e67263c50b78",
+      "EntrySemantics.v": "8c2b3e1f47c8724e24d1f3729aef7b3742fb88e1cbd9dc994cbbc5324d31414b",
+      "Expansion.v": "7af189b1b9a8a6221e5861c15051c02d31b96c52b985c9f6255848232b451338",
+      "Extract.v": "b366a54ba15438e7ff6a58cff45ee2db442d8977259f0cb6582f9aea415b1284",
+      "FastCode.v": "553eefb8e50bbc3353cbb3d836360bfea0ee5549529ffc757e742f07cb26f9a6",
+      "FixedBeta.v": "f635741fcad2ff4377c8bbd4df7c47a24413c1de0bd7d7b00fcaa37d4ce905f3",
+      "FrameRoot.v": "b079e0b874a5b894854af74e1995f04fe7ca9ef15adb0ef7f286927a386228ae",
+      "Ground.v": "7dbf42cca17754a4310727436c8898e7b3f039216ee88a88ef09712e89296ee3",
+      "HeightCut.v": "461b43e2d81add6b39a54a08e20374f7d03a33125ea87baea878464f7f316265",
+      "Hidden.v": "f14f82e49b07bbb99b12db23f8ae4e221c21d3813fd4d9feba0feb8b692117f7",
+      "InputPrice.v": "b059b02d77a14ad1ab34b17ddf077bb6bc2ed55d75da5a52a9fddf0dfa267a30",
+      "LiveBeta.v": "bf3a1b1626fb491886d4a5b96ba58eac1115a5d9330d08eccceae163cabaff13",
+      "LiveConversion.v": "b5d37b7eb039c4dc2349e805bb4528849d888898f4fd47ec63a06086b3c4fbd5",
+      "LiveFrames.v": "a813fe8783adfd17fcd6699d86a2a824fe4bb3025b97fc1c9e32dad09c801e31",
+      "NoSameCarrier.v": "44187478c6b15108601a22b3271b2434e29eba0a4ea170c05e69dd8a7e3cbbc1",
+      "NumeralCut.v": "ba0bc08494868928d424fec5e8e2c8875eaf1ef971c435e919a8984683f84cea",
+      "OffsetFrame.v": "88fb6719a8482ede04a10081439b60e80bf21683e25ecd335f3eb92bda30a962",
+      "OriginalCut.v": "e1242e6407e1bb389c88e178b6e0ff724212a4a22fb06a9412d70d09c53dda62",
+      "PaidTest.v": "817a5204f9d036be32d3087d56bb172ac5679d1deabb2882c79885ceed04bd3a",
+      "PricedBeta.v": "c0ea17d4f4f8b0af0997d52d9483f6282f92ef9b3d91531a936649321a95b031",
+      "PricedConversion.v": "a167a5e18388af7ec9d6eb4f904101ce21998400f442dbe83ead2d2656953f4b",
+      "PricedCut.v": "b83362d3e6b0333dee69e74fb207838a22326379b7732f151627b9ccc92da63b",
+      "PricedFrame.v": "8c077d84b3658067bb41863b99156a5590e0fdc152d5e3d0c45e084f82682357",
+      "PricedRoot.v": "803dbff66ae42a65d9f59ec0d987ab1161746ce000e4f81cafbf383c04db5ae3",
+      "Projected.v": "461fe1b2812378506530cf28135441f6ba0396a8b657b1b8eb5dc3954b6c570b",
+      "Redex.v": "691bf84513fcbbec3dfaa565c3cfe5f5369ad0c963d805c822534e3f7d741fc9",
+      "ReturningBinder.v": "10f715559b79f25351aefbbd51dfad585f5208853f22955251bdba483d994a32",
+      "ReturningForest.v": "7176b278b6862b4eeea404987a2b806f49c65f7460c0453994e5feb5dfbcc399",
+      "Returns.v": "26ecc92551e336af4ada3530bfd1833140835d02d355b2e04c8c9575d6775391",
+      "ReturnsEq.v": "f36b2ce6d8c9e64cb3e528aee9b96efbd82a695caa9f5cd6f1a39d3874c3d9c5",
+      "Serial.v": "023d7ac8d0be07e1ea3bff2f5b1ee6d2b926c9fe4380a57bdcd3cb3223932b0c",
+      "SingleCut.v": "8703b9dae0f7d3df83d3707818e1d35479e59925031e7120aa38b127ce30b147",
+      "SubstRules.v": "3b2c19f86b22ee2443f8efa317114c1bfd23ee212eef77473e45269e2db64f31",
+      "TimeBeta.v": "7a222a15379b3435157c210e40d0ec9832b749663ac53d45bea23070832e3951",
+      "UniformCode.v": "261285d2b01141eb1de30d66cbd71ad360760c5c659ca6b2d916ae9e41882503",
+      "VarCut.v": "a0502c8aa2d3f487ba910a6f1d26d5e5e36c62d8529903af98e9ba1ee33db809",
+      "ViewApp.v": "fd300cd330bf40e7b99bf14de84eb26b48e15eb20d74e247631d28d9fedb3c4d",
+      "ViewH.v": "219616f970ad3faa4ad847debd83abb6ee1acdedaa1266116b3a365a836cb27d",
+      "ViewInput.v": "d1aa097f0c6e7a6822e1e4f821cd6bcc33435f348600a5513b1e6c0b341d8f85",
+      "WeightedCut.v": "be95e38a82e02fcd3154fe711118c9f3b1d4f779afa52b8f81e315aa780c1878",
+      "WeightedSingle.v": "828e955090e7ef76be071bba9ca1b8406fafc31e7759c929a7bcb33b19d5f959"
+    }
+  },
+  "archive": "priced-original-substitution.tar.gz",
+  "archive_sha256": "cb88f86964d3e74a090d3e5e3895a5ead393bf687e104128567a62940a594747",
+  "scratch": "_build/cut-transform.WTGPY7N8"
+}

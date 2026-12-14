@@ -2,7 +2,7 @@
     from a raw replacement whose output is normal. Only the small raw
     carrier controls the hereditary heads. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAFormulaTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticGroundHornSyntax ArithmeticLocalAssignments
@@ -32,20 +32,24 @@ Module Ranked.
 Definition point r P W T t n E u:=Imp (raw W T n E t u) (Imp (normal P n u) (replaced P r n E t u)).
 Definition at_code r P W T t:=alls 3 W (point (up 3 r) (up_parameters 3 P) (up 3 W) (up 3 T) (up 3 t) (Var 2) (Var 1) (Var 0)).
 Definition property r P W T:=at_code (shift_term r) (rename_parameters S P) (shift_term W) (shift_term T) (Var 0).
+#[local] Hint Resolve ArithmeticRawReplacementProgram.fact_bounded normal_bounded replaced_bounded : ea_bounds.
+#[local] Hint Rewrite ArithmeticRawReplacementProgram.fact_rename normal_rename replaced_rename
+  ArithmeticRawReplacementProgram.fact_subst normal_subst replaced_subst : ea_formula.
 Lemma point_bounded r P W T t n E u:bounded (point r P W T t n E u).
-Proof. apply bounded_imp;[apply fact_bounded|apply bounded_imp;[apply normal_bounded|apply replaced_bounded]]. Qed.
+Proof. unfold point,raw; ea_formula_bounded. Qed.
 Lemma point_rename r P W T t n E u f:rename_formula f (point r P W T t n E u)=point (rename_term f r) (rename_parameters f P)
  (rename_term f W) (rename_term f T) (rename_term f t) (rename_term f n) (rename_term f E) (rename_term f u).
-Proof. unfold point,raw;cbn [rename_formula];rewrite ArithmeticRawReplacementProgram.fact_rename,normal_rename,replaced_rename;reflexivity. Qed.
+Proof. unfold point,raw; ea_formula_action. Qed.
 Lemma point_subst r P W T t n E u f:subst_formula f (point r P W T t n E u)=point (subst_term f r) (subst_parameters f P)
  (subst_term f W) (subst_term f T) (subst_term f t) (subst_term f n) (subst_term f E) (subst_term f u).
-Proof. unfold point,raw;cbn [subst_formula];rewrite ArithmeticRawReplacementProgram.fact_subst,normal_subst,replaced_subst;reflexivity. Qed.
+Proof. unfold point,raw; ea_formula_action. Qed.
+#[local] Hint Rewrite up_parameters_rename up_parameters_subst : ea_formula.
 Lemma at_bounded r P W T t: bounded (at_code r P W T t).
 Proof. apply alls_bounded,point_bounded. Qed.
 Lemma at_rename r P W T t f:rename_formula f (at_code r P W T t)=at_code (rename_term f r) (rename_parameters f P) (rename_term f W) (rename_term f T) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst r P W T t f:subst_formula f (at_code r P W T t)=at_code (subst_term f r) (subst_parameters f P) (subst_term f W) (subst_term f T) (subst_term f t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst r P W T t:inst t (property r P W T)=at_code r P W T t.
 Proof. unfold property,inst;rewrite at_subst,parameters_inst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename r P W T f:rename_formula (lift_rename f) (property r P W T)=property (rename_term f r) (rename_parameters f P) (rename_term f W) (rename_term f T).

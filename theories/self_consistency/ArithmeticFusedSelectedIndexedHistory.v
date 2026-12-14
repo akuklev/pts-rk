@@ -1,6 +1,6 @@
 (** Obtain the selected checker and the authentic retained operand point
     on the captured path before starting the complete physical history. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax ArithmeticCheckerProgram
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedSelectedIndexedHigh StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticSelectedStampSupply
  ArithmeticTypedSourceTransfer ArithmeticTypingOffsetParameters ArithmeticArgumentPruning ArithmeticCapturedBetaEndpoint ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicOffsetLambdaPath ArithmeticFusedSymbolicOffsetEvidence
  ArithmeticFusedPathDeclarationAllocation ArithmeticFusedPathDeclarationHead ArithmeticFusedPathDeclarationSquarePrice ArithmeticFusedPathDeclarationSortRanks ArithmeticFusedSelectedIndexedAtPoint
@@ -13,11 +13,14 @@ Local Abbreviation basis:=ArithmeticFusedPathDeclarationHead.basis. Local Abbrev
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation srt:=(unary TSort). Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation val:=ArithmeticProjectedRawInput.value.
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame. Local Abbreviation endpoint:=ArithmeticFusedSelectedIndexedEndpoint.use. Local Abbreviation bounds:=ArithmeticFusedPathDeclarationSquarePrice.bounds.
 Definition consumer G q n y d result:=forall K f X,mv G K f->endpoint K X(rr f q)(rn f n)(rn f y)(rn f d)(rename_formula f result).
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
-Theorem observed G Q F T A v r p q root s D C t U c d w control y result (base:basis G Q F T A(wide v)v r p q root s D C)
+Local Ltac take m h law := ea_transport m h law.
+Definition consumer_with (linked:bool) G q n k C y d result:Type:=if linked then
+ forall K f X V,mv G K f->ArithmeticFusedSelectedIndexedHigh.receive true K X(rr f q)(rn f n)(rn f k)(rn f C)V(rn f y)(rn f d)(rename_formula f result)
+ else consumer G q n y d result.
+Theorem observed_with linked G Q F T A v r p q root s D C t U c d w control y result (base:basis G Q F T A(wide v)v r p q root s D C)
  (depth:derives G(Eq(r 0)(root 0)))(paid:derives G(bounds Q w))(classified:derives G(ty Q(Succ(s 0))(s 1)t U))
  (formation:derives G(ty(dst F T A)(Succ(s 0))(s 1)U(srt c)))(credit:derives G(Le(r 8)d))(clock:derives G(frm control))
- (scope:sc G(s 0)(s 3))(raw:val G w(s 0)(s 2)(s 3)U y)(use:consumer G control(s 0)y d result):derives G result.
+ (scope:sc G(s 0)(s 3))(raw:val G w(s 0)(s 2)(s 3)U y)(use:consumer_with linked G control(s 0)(s 2)(s 1)y d result):derives G result.
 Proof.
  pose(ready:=ArithmeticFusedPathDeclarationHead.ready base). pose(phys:=ArithmeticFusedPathDeclarationHead.physical base);pose(path:=and_left _ _ _ (and_right _ _ _ phys)).
  pose(site:=ArithmeticFusedSymbolicOffsetLambdaPath.travel G Q F T A(wide v)r p q root(r 1)s D ready(ArithmeticFusedPathDeclarationHead.frame base)(ArithmeticFusedPathDeclarationHead.start base)path).
@@ -33,13 +36,17 @@ Proof.
  pose proof(more _ located)as loc;rewrite ArithmeticFusedSymbolicOffsetEvidence.point_ren in loc;assert(renF:op g(op f F)=op fg F).
  { unfold op;rewrite ArithmeticTypingOffsetParameters.map_parameters_compose;apply ArithmeticTypingOffsetParameters.map_parameters_ext;intro x;exact(rename_term_comp x g f). }
  rewrite renF,ArithmeticCapturedBetaEndpoint.model_comp in loc;repeat rewrite rename_term_comp in loc.
- eapply(ArithmeticFusedSelectedIndexedAtPoint.history K(rename_parameters fg Q)(op fg F)(rn fg T)(rn fg A)(rn fg v)(rr fg r)(rr fg p)(rr fg q)(rr fg root)(rr fg s)(rn fg D)(rn fg C)(rn g V)(rn fg t)(rn fg U)(rn fg c)(rn fg d)(rn fg w)(rr fg control)(rn fg y)S P R W B(rename_formula fg result)held);
+ assert(receive:ArithmeticFusedSelectedIndexedHigh.receive linked K Y(rr fg control)(rn fg(s 0))(rn fg(s 2))(rn fg(s 1))(rn g V)(rn fg y)(rn fg d)(rename_formula fg result)).
+ { destruct linked;[exact(use K fg Y(rn g V)join)|exact(use K fg Y join)]. }
+ eapply(ArithmeticFusedSelectedIndexedAtPoint.history_with linked K(rename_parameters fg Q)(op fg F)(rn fg T)(rn fg A)(rn fg v)(rr fg r)(rr fg p)(rr fg q)(rr fg root)(rr fg s)(rn fg D)(rn fg C)(rn g V)(rn fg t)(rn fg U)(rn fg c)(rn fg d)(rn fg w)(rr fg control)(rn fg y)S P R W B(rename_formula fg result)held);
  first[exact(join _ depth)|exact M|exact fr|take join paid ArithmeticFusedPathDeclarationSquarePrice.bounds_ren|take join classified ArithmeticTypedEnvironmentSyntax.typing_rename|
    pose proof(join _ formation)as t0;rewrite ArithmeticTypedEnvironmentSyntax.typing_rename,ArithmeticArgumentPruning.unary_rename in t0;exact t0|
    exact(join _ credit)|take join clock ArithmeticParallelPassObservation.frame_rename|exact(ArithmeticProjectedRawInput.scoped_up _ _ _ _ _ join scope)|
-   exact(ArithmeticProjectedNestedHistories.value_up _ _ _ _ _ _ _ K fg join raw)|exact(use K fg Y join)|idtac].
+   exact(ArithmeticProjectedNestedHistories.value_up _ _ _ _ _ _ _ K fg join raw)|exact receive|idtac].
  unfold ArithmeticFusedSymbolicOffsetEvidence.point in loc|-*;unfold ArithmeticParallelPassObservation.ren in loc;cbn beta in loc;repeat rewrite rename_term_comp in loc;exact loc.
 Qed.
+Definition observed:=observed_with false.
+Definition located:=observed_with true.
 Theorem original G Q F T A v r p q root s D C t U c d control y result (base:basis G Q F T A(wide v)v r p q root s D C)
  (depth:derives G(Eq(r 0)(root 0)))(classified:derives G(ty Q(Succ(s 0))(s 1)t U))(formation:derives G(ty Q(Succ(s 0))(s 1)U(srt c)))
  (credit:derives G(Le(r 8)d))(clock:derives G(frm control))(scope:sc G(s 0)(s 3))(raw:val G v(s 0)(s 2)(s 3)U y)(use:consumer G control(s 0)y d result):derives G result.
@@ -49,3 +56,4 @@ Proof.
 Qed.
 End ArithmeticFusedSelectedIndexedHistory.
 Print Assumptions ArithmeticFusedSelectedIndexedHistory.original.
+Print Assumptions ArithmeticFusedSelectedIndexedHistory.located.

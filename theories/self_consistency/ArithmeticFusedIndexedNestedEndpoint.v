@@ -1,6 +1,6 @@
 (** Identify the completed parent in its advertised table and validate it using the independently typed captured body. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticTypingOffsetSetup ArithmeticFusedFramedPaid ArithmeticFusedFutureWindow StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticTypingOffsetSetup ArithmeticFusedFramedPaid ArithmeticFusedFutureWindow StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureGuardedFrame ArithmeticFusedMemoryCall ArithmeticFusedApplicationRange
  ArithmeticFusedFutureComputedEntry ArithmeticFusedPrepaidRows ArithmeticFusedFramedSetup ArithmeticFusedFramedRowsDispatch ArithmeticFusedZeroFrameSyntax
@@ -23,7 +23,7 @@ Local Abbreviation seed0:=ArithmeticFusedFramedFunding.seed. Local Abbreviation 
 Local Abbreviation ext:=(binary GExtend). Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi).
 Local Abbreviation app:=(binary TApp). Local Abbreviation joint:=ArithmeticFusedFutureComputedEntry.joined.
 Local Abbreviation wr:=ArithmeticFusedFutureGuardedFrame.worlds.
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Definition body_return O s v p q k CT E ann tm Cod b x Y:=B.returned O (low s) (interpretation s) (source s) (ArithmeticFusedCapturedPrefix.target s v)
  (wr s v) (bound s) (Succ q) (tick v) (seed0 s) (L O (Succ (grade p))) (Succ k) (ext CT ann) (depth v) (context v)
  (ext E (value0 p)) tm Cod b (rank0 p) x Y.

@@ -1,7 +1,7 @@
 (** Execute the two physical binder cases using only their actual ORIGINAL
     typing premises and family IHs. Bounded witnesses are opened below. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticModelCarrier
  ArithmeticTypingOffsetModels ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureBinderChoice ArithmeticFusedFutureBinderReturn
@@ -16,8 +16,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext.ArithmeticFusedFutureFamilyContext
- ArithmeticFusedFutureBinderInputs.ArithmeticFusedFutureBinderInputs.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+ ArithmeticFusedFutureBinderInputs.ArithmeticFusedFutureBinderInputs EAProofTactics.ProjectField.
 Definition point s v t A u V:=ArithmeticFusedFutureGuardedResult.point (local s v) (ArithmeticFusedFutureGuardedFrame.worlds s v) t A u V.
 Definition result s v t A:=ArithmeticFusedFutureGuardedResult.result (local s v) (ArithmeticFusedFutureGuardedFrame.worlds s v)
  (ArithmeticFusedEnvironmentWidth.limit (bound s)) t A.

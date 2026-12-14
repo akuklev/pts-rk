@@ -2,7 +2,7 @@
     selected original application. All required component typings and
     the maximum are derived inside the captured checker. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticTypedSourcePackets ArithmeticSelectedDeclarationTransport ArithmeticTypingOffsetParameters
  ArithmeticProjectedBinderOffsets ArithmeticProjectedBinderWeakening ArithmeticTypingOffsetModels ArithmeticTypedOffsetPrefix ArithmeticFusedSymbolicVariableDepth ArithmeticFusedSymbolicTargetWindow
@@ -24,8 +24,8 @@ Local Abbreviation dst:=ArithmeticFusedSymbolicOffsetRoot.target. Local Abbrevia
 Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready. Local Abbreviation frame S X:=(ArithmeticSelectedDeclarationHead.inputs S(prefixes X)(obs X)).
 Local Abbreviation view:=ArithmeticMaximumFunctionality.view.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let e:=constr:(and_right _ _ _ h)in field e].
+Local Ltac take m h law := ea_transport m h law.
+Import EAProofTactics.ProjectField.
 Definition actual_at G Q F T A budget v r p q root s D C V (base:H.basis G Q F T A budget v r p q root s D C)(point:derives G(pt Q F r(s 0)(s 2)(s 1)D(s 3)V)):
  derives G(actual(dst F T A)(s 0)D(s 3)V(r 7)(r 8)).
 Proof.

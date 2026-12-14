@@ -1,7 +1,7 @@
 (** Select the checker, hidden product and actual dependent substitution at
     a contraction of the original source application. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets
  ArithmeticSourceModelWitnesses ArithmeticSourceLocations ArithmeticNeutralScopeInputs ArithmeticNeutralDependentSquare ArithmeticNeutralRawResult ArithmeticNeutralCompletedSquare ArithmeticNeutralLiteralProduct
  ArithmeticNeutralReadbackChildren ArithmeticNeutralTraceReadback ArithmeticNeutralProjectionBudget ArithmeticNeutralProductHistory ArithmeticNeutralCommonSubstitutions ArithmeticNeutralApplicationTyping ArithmeticNeutralClassifierReadback
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import ArithmeticNeutralLiteralEndpoint Arith
 From PTSrk.SelfConsistency Require Import ArithmeticCapturedApplicationOrigin ArithmeticCapturedIntermediate ArithmeticCapturedLiteralEntry ArithmeticCapturedLowerEntry ArithmeticCapturedBetaEndpoint ArithmeticScopedApplicationCases ArithmeticJointBetaInputs ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticNeutralSourceApplication.
 Module ArithmeticCapturedSourceApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation pi:=(binary TPi).
@@ -38,7 +38,6 @@ Local Abbreviation endpt:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation lambda:=ArithmeticTypedEnvironmentSyntax.lambda.
 Local Abbreviation tcost:=ArithmeticNeutralTraceReadback.budget.
 Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac near H:=first [get H|let a:=constr:(and_left _ _ _ H) in get a|let a:=constr:(and_right _ _ _ H) in near a].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|exact tt|assumption].
 Definition child_cases:=forall G Q e a b c r d i k w p wa wc wt wx v q j h u z f arg q0 F V I K A B ca av cb bv s dc du R q1 lift ar br0 aa bb L H prod,
@@ -57,7 +56,7 @@ Local Abbreviation store:=ArithmeticCapturedIntermediate.room.
 Local Abbreviation lam:=(binary TLam).
 Local Abbreviation slots:=ArithmeticCapturedLiteralEntry.slots.
 Local Abbreviation rows:=ArithmeticCapturedLowerEntry.bounded_rows.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Local Ltac reduce_moves H:=unfold ArithmeticSourcePremiseInduction.acted,act in H;repeat first [rewrite ArithmeticCapturedApplicationOrigin.moved_comp in H|rewrite ArithmeticEquality.rename_term_comp in H].
 Lemma rows_ext Q v s t b (E:forall i,s i=t i):rows Q v s b=rows Q v t b.
 Proof. unfold rows,ArithmeticCapturedLowerEntry.row,ArithmeticParallelPassBounds.acted;repeat rewrite E;reflexivity. Qed.

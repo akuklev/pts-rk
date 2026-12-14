@@ -1,0 +1,137 @@
+{
+  "source_head": "2990dd55",
+  "verification": {
+    "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+    "logical_root": "ErasingSource",
+    "fresh": "checked-7n1g5mkk",
+    "source_sha256": {
+      "Classifier.v": "a3190110a21104b9128a9e393c25deeed30f640e54dd296a3667c67e6817b13f",
+      "Source.v": "ae4d36df5c00844d0789326f3626c2cb2e931a744272a389ea7ae58338c87d8d",
+      "Native.v": "f35b334246d33b2e5323e292bb42b9f1a9ec75d5ef505079cbdce2de9d2dab52",
+      "Runs.v": "e49b4f8162ad4b1659e5824263c1eec8957e99ae37a1be79ae1b40b7fe049680"
+    },
+    "opening_sha256": {
+      "_build/step2-normal-entry/Opening.v": "3dc7acf6a3e0eceb8770afb0e5fca5da4f942ac5645b7082e73ad75ed876056e",
+      "_build/step2-normal-entry/Opening.vo": "1f67f8e2d0d35d5f94f71bcea2151a838641ddba164a381a4cc0d2132183b9d3"
+    },
+    "exports": [
+      "Classifier.operand",
+      "Classifier.application",
+      "Classifier.at_opening",
+      "Source.beta",
+      "Source.application",
+      "Native.checked",
+      "Native.payload",
+      "Native.normal_source",
+      "Runs.evaluations"
+    ],
+    "inputs": "Classifier.at_opening takes conditions P, Opening.data in the same P, and exactly the two EA equalities t=app(var(nc0),right) and x=lam Ann (sort sg). Source.beta and Source.application (None, both values of the equality-mode flag) recover the model and Opening.data from the existing observations.",
+    "conclusion": "A=pi Ann (sort(nc0)), B=sort(nc0), g=nc0, gv=Zero. Domain formation grade av is unrestricted; right and sg are arbitrary. No comparison law, shift, substitute, endpoint or readback witness is an additional premise.",
+    "native": "For all k,sg the original quoted closed typing source and its rule-11 equality check at literal sort zero. The encoded rule instance has grades S(S k),0. Its four source expressions also pass the native annotated normalb test.",
+    "evaluated": [
+      {
+        "domain_grade": 2,
+        "sort_index": 7,
+        "typing_nodes": 5457,
+        "beta_nodes": 5361
+      },
+      {
+        "domain_grade": 3,
+        "sort_index": 0,
+        "typing_nodes": 33257,
+        "beta_nodes": 33115
+      },
+      {
+        "domain_grade": 4,
+        "sort_index": 11,
+        "typing_nodes": 1093461,
+        "beta_nodes": 1093241
+      }
+    ],
+    "scope": "Only the source classifier and its formation grade are proved in EA. The native checks concern original typed trees and their syntactic normal inputs.",
+    "stages": [
+      {
+        "command": "ERASING_SOURCE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-source-classifier/checked-7n1g5mkk bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-source-classifier/check.sh Classifier.v",
+        "start": "2026-11-29T11:15:12.715854+00:00",
+        "finish": "2026-11-29T11:15:17.378085+00:00",
+        "exit": 0,
+        "log": "checked-7n1g5mkk/Classifier.log",
+        "log_sha256": "21d0795e3649ed565ad73fe5ecb7456e5e388d860598cd378c18cd732912ce38",
+        "closed": 3
+      },
+      {
+        "command": "ERASING_SOURCE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-source-classifier/checked-7n1g5mkk bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-source-classifier/check.sh Source.v",
+        "start": "2026-11-29T11:15:17.379183+00:00",
+        "finish": "2026-11-29T11:15:21.809435+00:00",
+        "exit": 0,
+        "log": "checked-7n1g5mkk/Source.log",
+        "log_sha256": "a902ac7b18a6e0e7314d3a97759b14457cdc69867039b72de35802970ae5a541",
+        "closed": 2
+      },
+      {
+        "command": "ERASING_SOURCE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-source-classifier/checked-7n1g5mkk bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-source-classifier/check.sh Native.v",
+        "start": "2026-11-29T11:15:21.810407+00:00",
+        "finish": "2026-11-29T11:15:22.420885+00:00",
+        "exit": 0,
+        "log": "checked-7n1g5mkk/Native.log",
+        "log_sha256": "798047f466780b026d80b0991e3459e810dff1877610ad1b2656a171732d3353",
+        "closed": 3
+      },
+      {
+        "command": "ERASING_SOURCE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-source-classifier/checked-7n1g5mkk bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-source-classifier/check.sh Runs.v",
+        "start": "2026-11-29T11:15:22.421429+00:00",
+        "finish": "2026-11-29T11:15:28.379909+00:00",
+        "exit": 0,
+        "log": "checked-7n1g5mkk/Runs.log",
+        "log_sha256": "e208c3e83e70812c7d43c5045ea4322d228b4b231d0c2694cd445599f06bf929",
+        "closed": 1
+      },
+      {
+        "command": "ERASING_SOURCE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-source-classifier/checked-7n1g5mkk bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-source-classifier/check.sh kernel -norec NormalEntry.Opening -norec ErasingSource.Classifier -norec ErasingSource.Source -norec ErasingSource.Native -norec ErasingSource.Runs",
+        "start": "2026-11-29T11:15:28.380686+00:00",
+        "finish": "2026-11-29T11:15:37.403000+00:00",
+        "exit": 0,
+        "log": "checked-7n1g5mkk/kernel.log",
+        "log_sha256": "6e31375bb309cd8c422767f2293fa0f8d2f6e1b5b026971da6306a6655293fa0",
+        "closed": 0
+      }
+    ],
+    "kernel": {
+      "roots": [
+        "NormalEntry.Opening",
+        "ErasingSource.Classifier",
+        "ErasingSource.Source",
+        "ErasingSource.Native",
+        "ErasingSource.Runs"
+      ],
+      "imports": "precompiled",
+      "baseline": "_build/step2-normal-entry/checked-ss8h27ov/kernel.log",
+      "baseline_log_sha256": "6691eb6bc1eb1fb473ab2b31067994cfceefaec5610aaa761cb259b0b49ba9df",
+      "matches_inventory": true,
+      "added": [],
+      "removed": []
+    },
+    "compiler": [
+      "The Rocq Prover, version 9.2",
+      "compiled with OCaml 4.14.2"
+    ],
+    "closed_reports": 9,
+    "object_sha256": {
+      "Classifier.vo": "8a12a94af60c932f641a4e01d369c1ec757226d7cb04c1e129079f3903819c35",
+      "Source.vo": "8a1483fbe7f550d7420e37f48ac528dad4255916d25657c43e6cf7fc80556f53",
+      "Native.vo": "e4bcb67ba03cf19146e5699a8a80bffa4ada21895add2bf855badecb4a66eb18",
+      "Runs.vo": "a49a4901ed03c500e30b6e429c1a99bd1f7dfd4aa15bc5af0e64269ec7e26e54"
+    },
+    "scripts_sha256": {
+      "check.sh": "d1fe0a206d520893c00c08c9d1a68838673d63d124559900e44c9b41fdcbdc85",
+      "verify.py": "684230f245597a57f710ed7a7ac1af96d7db8c6117ea7edf1a3d0fd36edbaa7c"
+    },
+    "development_diagnostic": {
+      "status": "The first diagnostic compile exited on SIGSEGV after the checker evaluations had passed, during the additional Eval of unary code_size. The final replay uses binary node counts for display.",
+      "source_sha256": "9a12c482e4ad9057ffef4ec4a8dd0ba737666182d0aa6bc65cdb594e986419ab",
+      "log_sha256": "71fe204833f68b23f9ab6935237f013547721274bd6b410674981344dd6ae586"
+    }
+  },
+  "archive": "erasing-source-classifier.tar.gz",
+  "archive_sha256": "1dac083afe8245c86a5f617cd3a5f7e834f5f040062246dbc1f89fdcdda681af"
+}

@@ -1,0 +1,29 @@
+{
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "covered_by_prior": 3121,
+  "kernel": "run-kernel.BTw6gE",
+  "loaded": 3135,
+  "new_objects": {
+    "EqualityEdge.Budget": "76acd444ecda554df3ad0a71001b960ceb2dc703002a004536f1c3a2810209c3",
+    "EqualityEdge.Edge": "c017a4eeb934e47d76b57c4fbb9947103809e80aa2fdbc4e0da743dddddcd7c3",
+    "EqualityEdge.Guards": "cbb32410727cbb67006e93f984d2040e700e0edd4f14bfd4a14a17a8232e0430",
+    "LocalLookup.CastDescent": "3d57220d9fd734bd847864d998cf920a9eee1c8d8c584260314a320dcc94f120",
+    "LocalLookup.CastFunds": "ce914f36e2d67f5a95ff76f6030a8400b5251145d675cc0394eed44493fd2513",
+    "LocalLookup.CastOpen": "09ec41cdf21fb2236501413f50d59e07a14bd432a0c152be81b222126a6b65cd",
+    "LocalLookup.CastReplay": "79c5bc269be10c05900c59959a1fd060ea0e665bd492ff732e2d7a90c90c1f82",
+    "LocalLookup.CastRule": "23eefb1ec52cf83cccdaa82d449b88c95eecdd2da9a88578b3a8d4e69ab2836a",
+    "LocalLookup.NormalDescent": "c6a5a1fb6ce07e9c469dcc804c81ab973ea08aa10b36955ad982de9d26141f62",
+    "LocalLookup.SiteCast": "3ca75d26e092e21f4c4713203dd21b175746944ab2cb65007874d7d7d2dc4e39",
+    "PTSrk.SelfConsistency.ArithmeticFusedSymbolicVectorClock": "b9bfb5feb9ee8125fe2ef790243c86c7e4d4550804d9ae7f6c5c29c05c05b366",
+    "PTSrk.SelfConsistency.ArithmeticTypedSourceGeneration": "f344f7a9ef159f7caf989d107b5721769d907137d770fd2ed43d2b83198ef0cb",
+    "WeakCast.SiteWeak": "e922902f024f20441231a36ebe7c0542c51bd4b6bf1e61cb02bdae295aec5e86",
+    "WeakCast.WeakApplication": "d55b09bd0584c0b5fde3e523a62947305e7b4fa64fa2b5c1e4011025ddebdada"
+  },
+  "prior": "typed-classifier-first-step-closure.tar.gz",
+  "pristine_match": true,
+  "uncovered": [],
+  "prior_sha256": "fd009c0a003157c615ce115e37d60776bd36fc963c887ed6d15f14ebabd3d977",
+  "archive": "weak-original-application.tar.gz",
+  "archive_sha256": "13f9358df2fc470525e4d92461f5a15c5f83c680913715374a6afce2bf94eca5",
+  "scope": "Every weak target has an application input. An original typing tree for it ends either in a typing conversion or in the literal application clause. The paid conversion proof reduces the obligation to a genuine original application induction case."
+}

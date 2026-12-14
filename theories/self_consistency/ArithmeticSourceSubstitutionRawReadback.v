@@ -2,7 +2,7 @@
     the stored normal-operand redex history whenever that endpoint is normal.
     The model for endpoint normality can be chosen independently. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticFusedZeroFrameWitnesses
  ArithmeticSourceSubstitutionPrefixPoint ArithmeticSourceSubstitutionPrefixModels ArithmeticSourceSubstitutionGreedyReadback
  ArithmeticGreedyBoundedEndpoint ArithmeticTypedSourceParallelContractum ArithmeticParallelPassObservation ArithmeticNormalizedFacts ArithmeticNormalizedProgram
@@ -12,7 +12,7 @@ Module ArithmeticSourceSubstitutionRawReadback.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next.
@@ -24,8 +24,7 @@ Local Abbreviation model_at:=ArithmeticTypedModelSyntax.instance.
 Local Abbreviation seed:=ArithmeticGreedyBoundedEndpoint.seed.
 Local Abbreviation normalized_model:=ArithmeticNormalizedFacts.model.
 Local Abbreviation charge:=ArithmeticSourceSubstitutionGreedyReadback.price.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
+Local Ltac carry m H law := ea_transport m H law.
 Definition raw P (a:fs):=And (conditions P) (And (model (a 0) (a 1) (Succ(a 0))) (And (subrow (a 0) (a 1) (a 5) (a 7) (a 9))
  (And (read P (Succ(a 4)) (a 7) (a 11) (a 8)) (read P (a 4) (a 5) (a 12) (a 6))))).
 Lemma raw_ren P a f:rename_formula f (raw P a)=raw (rename_parameters f P) (ren f a).

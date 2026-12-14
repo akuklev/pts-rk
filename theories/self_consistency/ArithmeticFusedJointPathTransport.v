@@ -1,7 +1,7 @@
 (** Follow a lambda and its product classifier along one retained path.
     The vertex equation pays for the actual target depth. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder
  ArithmeticAdditionAssociativity ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
@@ -37,7 +37,7 @@ Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation sb:=subst_term.
 Local Abbreviation core p:=(W.core (T.world p)).
-Local Ltac field H0:=first [exact H0|exact (and_left _ _ _ H0)|let J:=constr:(and_right _ _ _ H0) in field J].
+Import EAProofTactics.ProjectField.
 
 Definition lift n:=T.ren (fun i=>n+i).
 Lemma lift_ren n p f:T.ren (ArithmeticClauseRenaming.lift_many n f) (lift n p)=lift n (T.ren f p).

@@ -3,7 +3,7 @@
     Construction setups and their auxiliary table-selector functions are
     not part of this object-language certificate. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticModelCarrier ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedEnvironment ArithmeticTypingOffsetParameters ArithmeticFusedClosureEnvironment
@@ -13,7 +13,7 @@ Module ArithmeticFusedRetainedClosure.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
- ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation sort:=(ArithmeticCheckerProgram.unary TSort).
 Definition inputs O K J P Q m q k C n D E t B b bv r:=And (conditions O) (And (conditions K) (And (conditions J)
  (And (Le (syntax_bound O) (syntax_bound J))
@@ -92,7 +92,6 @@ Proof. unfold result;rewrite ArithmeticGroundHornSyntax.block_subst,point_sub,!u
  !ArithmeticTypingOffsetParameters.up_parameters_subst,!ArithmeticGroundHornSyntax.lifted_up;reflexivity. Qed.
 Lemma result_bounded O K J P Q m q L k C n D E t B b r:bounded (result O K J P Q m q L k C n D E t B b r).
 Proof. apply exists_bounded,point_bounded. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
 Definition point_build G O K J P Q m q k C n D E t B b bv r u V
  (IN:derives G (inputs O K J P Q m q k C n D E t B b bv r))
  (OUT:derives G (ArithmeticFusedZeroSortedResult.point J K k C n D E t B b u V)):

@@ -1,7 +1,7 @@
 (** Read the literal source application in the designated destination.
     The zero-length suffix also covers applications with a normal head. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticReadbackWitness ArithmeticClauseFormula ArithmeticParallelPassBounds ArithmeticParallelPassObservation
  ArithmeticWorkerBodyParallelProgram ArithmeticGreedyBoundedEndpoint ArithmeticLambdaWorkerProfile ArithmeticNormalHistoryConstructors ArithmeticCallBounds ArithmeticPairDeductions ArithmeticStructuralCallBounds
  ArithmeticTypedSourcePackets ArithmeticTypedSourceParallelContractum ArithmeticTypedSourceApplicationReadback ArithmeticTermTowerBounds ArithmeticSourceModelWitnesses
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticSourceApplicationDestination.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticClauseFormula.ArithmeticClauseFormula
- ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectGet.
 Local Abbreviation app:=(binary TApp).
 Local Abbreviation prefix:=ArithmeticLambdaWorkerProfile.prefix.
 Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
@@ -23,7 +23,6 @@ Local Abbreviation readable:=ArithmeticTypedSourceApplicationReadback.readable.
 Local Abbreviation win:=ArithmeticTypedSourceParallelFunding.window.
 Local Abbreviation digitF:=ArithmeticBoundedDigits.digitF.
 Local Abbreviation final:=ArithmeticTypedSourceLocalSweeps.final.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Definition accept G P Z N v p n f d F x g X u l (MP:derives G (conditions P)) (MZ:derives G (conditions Z)) (MN:derives G (conditions N))
  (M:derives G (ready v p)) (S0:derives G (Le (syntax_bound P) v)) (N0:derives G (Le (normal_bound P) v))
  (BS:derives G (Le (iterate 1100 v) (syntax_bound Z))) (BN:derives G (Le (iterate 1100 v) (normal_bound Z)))

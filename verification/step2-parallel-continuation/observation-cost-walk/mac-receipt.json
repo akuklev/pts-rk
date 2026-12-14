@@ -1,0 +1,37 @@
+{
+  "checked": {
+    "candidate": 821,
+    "pristine": 150
+  },
+  "closed": [
+    "arbitrary_accumulator",
+    "from_arbitrary_cost_table",
+    "WalkMass.project",
+    "WalkCost.quantitative_at",
+    "WalkCostGraft.from_walk",
+    "WalkCostGraft.from_walk_at",
+    "ScratchPrice.from_source",
+    "ScratchPrice.join_observed",
+    "PairedProbe.at_written_graft",
+    "PairedProbe.from_priced_contractum"
+  ],
+  "identical_context": true,
+  "input_count": 622,
+  "inputs_sha256": "48546e2308193501ec2c68ccb4e83f3349d9b21b5cb9fd2d6f07e811063d44e5",
+  "objects_sha256": "d6f84863d7ca98658903766e855b09a21153e6cd45f2ff29c855a6404d38c9f9",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  },
+  "host": "localhost",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "staged_sha256": "91147de7a9ac8d1a54f9b172c43745e8fbacdc69f8189c939a28d667132de18a",
+  "sources_archive_sha256": "b8ca0233ec6e619506c2e95d671b1ef6703bb57a184912833f754277d1fdcc42",
+  "evidence_archive_sha256": "c130a38abb454d26f4465268c1cd61639529c9d9f376b9fb95a151ad5cebca66",
+  "same_linux_context": true
+}

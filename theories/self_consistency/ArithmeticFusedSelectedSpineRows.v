@@ -2,7 +2,7 @@
     installation. All witness bounds come from the specified typing and
     rank observers, including both original readback lengths. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticPairDeductions ArithmeticStructuralCallBounds ArithmeticSuccessorDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticAuxiliaryTypingConstructors ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets ArithmeticNormalizedProgram
  ArithmeticRankStampWitness ArithmeticRankStampNodes ArithmeticRankStampChildren ArithmeticSelectedStampWitness ArithmeticBinaryConstructors
@@ -13,13 +13,12 @@ Module ArithmeticFusedSelectedSpineRows.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation act:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation app:=(binary TApp). Local Abbreviation pi:=(binary TPi).
 Local Abbreviation orig:=ArithmeticOriginalApplicationOccurrences.origin. Local Abbreviation label:=ArithmeticFusedSelectedApplication.label.
 Local Abbreviation model:=ArithmeticFusedSelectedSpineTable.model. Local Abbreviation typed:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation readN:=ArithmeticTypedSourcePackets.read. Local Abbreviation used:=ArithmeticRankStampNodes.used.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in field V].
 Definition cells f x T (o:fs) j:=match j with 0=>f|1=>x|2=>T|S(S(S i))=>o i end.
 Definition field_types G X n D f x T o (H:derives G (orig X n D f x T o)):
  forall j,j<17->derives G (Le (cells f x T o j)(width X)).

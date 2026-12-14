@@ -1,7 +1,7 @@
 (** A single well-formed sort declaration at an empty root can exceed the
     context cap of every physical restart with the same selected setup. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder
  ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticPairDeductions ArithmeticBinaryConstructors
  ArithmeticFormulaActions ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallBounds
@@ -18,7 +18,7 @@ Module ArithmeticFusedCapturedOversize.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.ProjectField.
 Local Abbreviation W := ArithmeticFusedFutureGuardedWorld.parameters.
 Local Abbreviation core := ArithmeticFusedFutureGuardedWorld.core.
 Local Abbreviation Q := ArithmeticTypingOffsetParameters.parameters.
@@ -56,7 +56,6 @@ Lemma heads_mono G a b (h:derives G (Le a b)) : derives G (Le (heads a) (heads b
 Proof. pose proof (ArithmeticParallelPassBudget.expression_monotone (heads (Var 0)) G (fun _=>a) (fun _=>b) (fun _=>h)) as k.
  rewrite !heads_sub in k;exact k. Qed.
 Local Ltac pay h := lazymatch type of h with derives _ (Le ?b _) => eapply transitive with (t:=b) end;[unfold heads;ArithmeticFusedZeroSelection.pick|exact h].
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
 Definition point (P:W) i I a := And (ArithmeticFusedFutureGuardedWorld.possible P one (extend0 empty0) s0 s0 one I one (extend0 (destination a)) s0 s0)
  (Le (Succ i) (extend0 (destination a))).
 Definition build G (P:W) i I a

@@ -1,0 +1,12 @@
+; The original occurrence proof is also used by clients outside this library.
+; Its source library has a selective module list.
+(copy_files ../../../../../arithmetic_elaboration/SortOccurrence.v)
+
+(rocq.theory
+ (name ManuscriptSingleWeakening)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptChosenClassifier ManuscriptPassRounds
+  ManuscriptArithmeticElaboration ManuscriptArithmeticDecoration ManuscriptSourceSix ManuscriptSourceTyping
+  ManuscriptArithmeticPass ManuscriptArithmeticTerminal ManuscriptArithmeticTyping
+  ManuscriptFormationDepth ManuscriptFormationGraph ManuscriptFormationHeight ManuscriptComparisonNodes
+  ManuscriptObservationCost ManuscriptProbeEntry ManuscriptBottomFormation))

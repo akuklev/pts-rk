@@ -1,0 +1,218 @@
+{
+  "status": "diagnostic-errors",
+  "end": "2026-11-28T11:51:33.167651+00:00",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/shifted-tree-history-345b0051",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "snapshot_sha256": "345b0051dde4fef007d0004d7a0e9f49cecec62fd4aea901910336831d55f5e7",
+  "archive_sha256": "accc813bc471d8c6757dcd12db45f6634b7215c87449a25dfc084d264a160d50",
+  "tree": {
+    "files": 6088,
+    "sha256": "c197c8caad64ecfac4c579b04e2ad80e8f497396d8a6811287ae450175bfd91b"
+  },
+  "outputs": {
+    "ArithmeticDevelopedReadTreeTypingHistory": {
+      "prior_object_sha256": null,
+      "input_sha256": "f27ea46b036a14c8a5cc20da66b7dd4bd1db6878bb6dc533f50de917c6ec8b3e",
+      "object_sha256": "07fda6ebb880456c6ea249ab46b6af637d3f7f397fc83a06fe5ad56fdf94d779",
+      "object_bytes": 11422,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    },
+    "ArithmeticDevelopedReadTreeOffsetHistory": {
+      "prior_object_sha256": null,
+      "input_sha256": "6805a39927c32177be92318ffa9782ceadba9a83edceeea51bc20639b7b622b3",
+      "object_sha256": "93a9c3d2c0a0089a43bfcb80048aeba8d3bf931ce592877a48438a7dbdf2a492",
+      "object_bytes": 18932,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    },
+    "ArithmeticDevelopedReadTreeSourceClock": {
+      "prior_object_sha256": null,
+      "input_sha256": "9a8c49546442f8646ff1cc136e1d536de0da74550c7d3e041324ec5a15a886d4",
+      "object_sha256": "d6bb794b1b2b9fa784dec3f8dcbe408901cf7b68915a03840b4797403bb24b0f",
+      "object_bytes": 5931,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    }
+  },
+  "errors": {
+    "ArithmeticDevelopedReadTreeCases": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeCases.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T11:51:02.804264+00:00",
+      "exit": 1,
+      "end": "2026-11-28T11:51:29.190206+00:00",
+      "seconds": 26.386,
+      "log_sha256": "c0360d68d589a49501940028777ee1dc6ae24e613ae8b28f63d368bcb34b2865"
+    }
+  },
+  "group_build": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "dune",
+      "build",
+      "--root",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "--build-dir",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+      "--cache=disabled",
+      "--display=short",
+      "-j",
+      "8",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeCases.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeTypingHistory.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeOffsetHistory.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeSourceClock.vo"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+    "start": "2026-11-28T11:49:24.438798+00:00",
+    "exit": 1,
+    "end": "2026-11-28T11:51:02.803469+00:00",
+    "seconds": 98.365,
+    "log_sha256": "7a19ace35d4b039ff360b3ae98a4c66f50e8dfd18977f62081d4e6022a09b077"
+  },
+  "group_compiled_modules": [
+    "theories/self_consistency/ArithmeticDevelopedJoinedWindowRead",
+    "theories/self_consistency/ArithmeticDevelopedClockedReadFields",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeSourceClock",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeLeaves",
+    "theories/self_consistency/ArithmeticDevelopedBinderPredecessor",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeTrace",
+    "theories/self_consistency/ArithmeticDevelopedTypingBinderSuccessor",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeOffsetHistory",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeTypingHistory"
+  ],
+  "stages": {
+    "ArithmeticDevelopedReadTreeCases": {
+      "input_sha256": "326a943df69ae880067a61cd177df04ca5a094c844eca442690c36c3a657b90e",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeCases.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T11:51:02.804264+00:00",
+      "exit": 1,
+      "end": "2026-11-28T11:51:29.190206+00:00",
+      "seconds": 26.386,
+      "log_sha256": "c0360d68d589a49501940028777ee1dc6ae24e613ae8b28f63d368bcb34b2865",
+      "diagnostic": "File \"theories/self_consistency/dune\", lines 1-5760, characters 0-210425:\n   1 | (rocq.theory\n   2 |  (name PTSrk.SelfConsistency)\n   3 |  (package pts-rk)\n......\n5758 |    FiniteFragmentAudit FiniteDictionaryAudit ComparisonExecutionAudit Audit)\n5759 |  (theories Stdlib Equations Ltac2 PTSrk PTSrk.NormalizationComplexity\n5760 |    PTSrk.Combinatory Interpretation_of_R))\n        rocq theories/self_consistency/ArithmeticDevelopedReadTreeCases.{glob,vo} (exit 1)\nWarning:\n/home/akuklev/pts-rk-step2.QkHy3sCq/build/default/theories/Interpretation_of_R\nwas previously bound to PTSrk.Interpretation_of_R; it is remapped to\nInterpretation_of_R [overriding-logical-loadpath,filesystem,default]\nWarning:\n/home/akuklev/pts-rk-step2.QkHy3sCq/build/default/theories/self_consistency\nwas previously bound to PTSrk.self_consistency; it is remapped to\nPTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]\nFile \"./theories/self_consistency/ArithmeticDevelopedReadTreeCases.v\", line 79, characters 104-106:\nError:\nIn environment\nG : list formula\nQ, K : parameters\nF : ArithmeticFusedSymbolicOffsetRoot.O.parameters\nT, R, budget, v : term\nr : nat -> term\nj, n, k, E, D, u, t, W : term\nM := dst F T R : parameters\nres : sup G Q K M F T R budget v r\npaid : derives G (cash v K)\nclock : derives G (stamp Q K M F v r (low Q))\nprevious : derives G (tick Q K M F v r (cap Q) j)\nroot : derives G (ty Q (r 0) (r 1) (r 2) (r 3))\npoint : derives G (input Q M F v r (cap Q) (Succ j) n k E D u t W)\napplication :\n  forall (J : list formula) (f : nat -> nat) (a b : term),\n  mv G J f ->\n  derives J (Eq (rn f t) (app a b)) ->\n  derives J (lambda (rn f u)) ->\n  derives J\n    (input (rm f Q) (rm f M) (rf f F) (rn f v) (rr f r) \n       (cap (rm f Q)) (Succ (rn f j)) (rn f n) (rn f k) \n       (rn f E) (rn f D) (rn f u) (app a b) (rn f W)) ->\n  derives J\n    (result true (rm f K) (rn f v) (rn f n) (rn f k) (rn f u) (app a b))\nseen :=\n  and_right G (Le (Succ j) (low Q)) (obs Q M (Succ j) (Succ n) E t W)\n    (and_right G (Le u (cap Q))\n       (And (Le (Succ j) (low Q)) (obs Q M (Succ j) (Succ n) E t W))\n       (and_right G (scene Q F v r n k E D u)\n          (And (Le u (cap Q))\n             (And (Le (Succ j) (low Q)) (obs Q M (Succ j) (Succ n) E t W)))\n          point))\n  : derives G (obs Q M (Succ j) (Succ n) E t W)\ntyped :=\n  and_left G (ty Q (Succ n) E t W)\n    (ArithmeticHereditaryNormalSyntax.normal M (Succ n) t)\n    (and_left G\n       (And (ty Q (Succ n) E t W)\n          (ArithmeticHereditaryNormalSyntax.normal M (Succ n) t))\n       (ArithmeticTypingRowDescent.result false Q \n          (Succ j)\n          (ArithmeticGuardedPlateauDescent.ArithmeticGuardedPlateauDescent.key\n             (Succ n) E t W))\n       seen)\n  : derives G (ty Q (Succ n) E t W)\nJ : list formula\nf : nat -> nat\na, b : term\nmore : mv G J f\nshape :\n  derives J\n    (Eq (rn f t)\n       (binary\n          (ArithmeticBinaryConstructors.tag\n             ArithmeticBinaryConstructors.PiNode)\n          a b))\nrs :=\n  ArithmeticFusedPathDeclarationProductRanks.later G Q K M F T R budget v r J\n    f more res\n  : sup J (rm f Q) (rm f K) (rm f M) (rf f F) (rn f T) \n      (rn f R) (rn f budget) (rn f v) (rr f r)\nmoney : derives J (cash (rn f v) (rm f K))\nsorts :\n  derives J\n    (stamp (rm f Q) (rm f K) (rm f M) (rf f F) (rn f v) \n       (rr f r) (rn f (low Q)))\nprev :\n  derives J\n    (ArithmeticDevelopedTypingReadClock.Witness.line\n       ArithmeticDevelopedReadTreeClock.reading (rm f Q) \n       (rm f K) (rm f M) (rf f F) (rn f v) (rr f r) \n       (cap (rm f Q)) (rn f j))\nseed :\n  derives J (ty (rm f Q) (rn f (r 0)) (rn f (r 1)) (rn f (r 2)) (rn f (r 3)))\ni :\n  derives J\n    (input (rm f Q) (rm f M) (rf f F) (rn f v) (rr f r) \n       (cap (rm f Q)) (rn f (Succ j)) (rn f n) (rn f k) \n       (rn f E) (rn f D) (rn f u)\n       (binary\n          (ArithmeticBinaryConstructors.tag\n             ArithmeticBinaryConstructors.PiNode)\n          a b)\n       (rn f W))\nThe term \"rs\" has type\n \"sup J (rm f Q) (rm f K) (rm f M) (rf f F) (rn f T) \n    (rn f R) (rn f budget) (rn f v) (rr f r)\"\nwhile it is expected to have type\n \"sup J (rm f Q) (rm f K) (dst ?F ?T ?R) ?F ?T ?R ?budget ?v ?r\".\n\n"
+    },
+    "ArithmeticDevelopedReadTreeTypingHistory": {
+      "input_sha256": "f27ea46b036a14c8a5cc20da66b7dd4bd1db6878bb6dc533f50de917c6ec8b3e",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeTypingHistory.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T11:51:29.191033+00:00",
+      "exit": 0,
+      "end": "2026-11-28T11:51:30.455932+00:00",
+      "seconds": 1.265,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    },
+    "ArithmeticDevelopedReadTreeOffsetHistory": {
+      "input_sha256": "6805a39927c32177be92318ffa9782ceadba9a83edceeea51bc20639b7b622b3",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeOffsetHistory.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T11:51:30.456663+00:00",
+      "exit": 0,
+      "end": "2026-11-28T11:51:31.696609+00:00",
+      "seconds": 1.24,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    },
+    "ArithmeticDevelopedReadTreeSourceClock": {
+      "input_sha256": "9a8c49546442f8646ff1cc136e1d536de0da74550c7d3e041324ec5a15a886d4",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeSourceClock.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T11:51:31.697174+00:00",
+      "exit": 0,
+      "end": "2026-11-28T11:51:32.936275+00:00",
+      "seconds": 1.239,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    }
+  },
+  "receipt_bundle_sha256": "59927ebdd48cd4a97bb9221e626db80b9266cb347192f7a07ca9aa1bf6072a4b",
+  "verified_utc": "2026-11-28T11:51:36.153349+00:00"
+}

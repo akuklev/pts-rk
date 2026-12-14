@@ -2,7 +2,7 @@
     original caller data. The path carries a raw target context and scope;
     its map can be opened regardless of the checker used for target typing. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticClauseRenaming ArithmeticTypingOffsetParameters
  ArithmeticFusedSymbolicOffsetTemplate ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicVectorEquality ArithmeticFusedSymbolicVectorClock
  ArithmeticFusedSymbolicSite ArithmeticFusedSymbolicSiteGraph ArithmeticFusedSymbolicSiteStep ArithmeticFusedSymbolicPathInvariant ArithmeticFusedSymbolicPathPrices
@@ -21,8 +21,8 @@ Local Abbreviation slots:=ArithmeticFusedSymbolicPathPrices.slots. Local Abbrevi
 Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window. Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path.
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame. Local Abbreviation st:=ArithmeticFusedSymbolicSite.state. Local Abbreviation edge:=ArithmeticFusedSymbolicSiteStep.point.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Import EAProofTactics.ProjectField.
+Local Ltac take m h law := ea_transport m h law.
 Definition track Q F n k C D u:=And(win(normal_bound Q)C D)(pt Q F n k C D u).
 Lemma track_sub Q F n k C D u f:subst_formula f(track Q F n k C D u)=track(subst_parameters f Q)(O.subst_parameters f F)(subst_term f n)(subst_term f k)(subst_term f C)(subst_term f D)(subst_term f u).
 Proof. unfold track;cbn [subst_formula];rewrite ArithmeticFusedSymbolicTargetWindow.window_sub,ArithmeticFusedPathDeclarationCompactStep.point_sub;reflexivity. Qed.

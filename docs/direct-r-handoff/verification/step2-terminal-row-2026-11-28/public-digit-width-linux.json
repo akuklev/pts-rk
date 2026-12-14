@@ -1,0 +1,327 @@
+{
+  "arch": "x86_64",
+  "archive": "public-digit-width-linux.tar.gz",
+  "archive_sha256": "4d399a3f33281ad4b3eacd587f98b54a1e379de32425e29822265bc82b7d17a1",
+  "compiled": 41,
+  "compiler_manifest_sha256": "7b59b1147ac7ed87f769f3243e94de436b8f4a1e7bc8d8974e7a0c2fd279a0ab",
+  "covered_by_prior_only": 3047,
+  "direct_imports": 69234,
+  "end": "2026-11-29T18:15:36.020428+00:00",
+  "endpoint_types_sha256": "1c64144a9603ced93ae08cf82881482f14ea735abe727695433f787ea5a2079b",
+  "endpoints": [
+    "LocalLookup.ClockWalk.step",
+    "LocalLookup.ClockWalk.drain",
+    "LocalLookup.DigitWindow.price",
+    "LocalLookup.DigitWindow.terminal",
+    "LocalLookup.DigitWindow.follow",
+    "LocalLookup.ElapsedRows.save",
+    "LocalLookup.ElapsedRows.stable",
+    "LocalLookup.PaidPair.enter",
+    "LocalLookup.PaidPair.leave",
+    "LocalLookup.ProjectedPair.enter",
+    "LocalLookup.ProjectedPair.leave",
+    "LocalLookup.PublicDigits.beta",
+    "LocalLookup.PublicDigits.application",
+    "LocalLookup.PublicWidth.seed",
+    "LocalLookup.PublicWidth.below_runs",
+    "LocalLookup.PublicWidth.terminal",
+    "LocalLookup.ReplayWidth.ceiling",
+    "LocalLookup.ReplayWidth.replay",
+    "LocalLookup.RuleWidth.legal",
+    "LocalLookup.RuleWidth.price",
+    "LocalLookup.StoredRows.retrieve",
+    "LocalLookup.StoredRows.enlarge"
+  ],
+  "evidence_archive_sha256": "4d399a3f33281ad4b3eacd587f98b54a1e379de32425e29822265bc82b7d17a1",
+  "fresh_receipt_reports": 22,
+  "host": "l2hab",
+  "inherited_receipt_reports": 0,
+  "kernel_checked": 126,
+  "kernel_manifest_sha256": "b5d3d03581777dfd4ff3d80095e7bbcef03a4386adde03850af40a2aa5528d20",
+  "kernel_seconds": 25.307,
+  "loaded": 3173,
+  "mac_archive_sha256": "848f72afc64609f0cd07498be95fe3ce4e44bb8c74a5b102fab0e651c72d09fe",
+  "mac_graph_sha256": "c0866f4eb583a29545bb260221d4a1dd21853dfbe7fc88a63fbb831d9077e0e5",
+  "mac_receipt_sha256": "08edcf64d0b8bee9c6829e53c4c52f08ff5d9183b36e6ff7595a445ed3c06862",
+  "mac_scope": "All 16 complete original rule heads are polynomial and fit the next clock slot on bounded fields. The physical count of both public words bounds the clock within height 540 and the one-time tree reconstruction within height 593 over the public parameter. A bounded two-word induction carries the two literal projected judgments, pays only for changing required values and returns a physical original receipt. The public application and beta inputs supply the initial proofs and count. Changing parallel pairs still require original projected preservation at the next width. This does not prove signed dependent beta, normality or the public high gates.",
+  "official_kernel_checked": 0,
+  "original_mac_kernel_log_sha256": "98493534de4dff6f893d999cd5d9c6adb5db35e2200b8681cf88cd5e39e2f28a",
+  "phase": "final",
+  "preflight_seconds": 2.234,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pristine_log_sha256": "32b615323d3e3a6e9f279b8c9ffd028c2208bec49d6c8015cda4502ea0e49130",
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "providers": {
+    "nov29-certified-root.dvRD7ffY/final": {
+      "archive_sha256": "c8c67f5f52092c3c3d5f5b95cbe61b3be0f6651b6902969bef4d14caaef16985",
+      "kernel_manifest_sha256": "001ea66a5e1c7f0f0167549597c1250b8788411453841eca6f5073b56caf381f",
+      "source_manifest_sha256": "872af73408d250b97a3cb36da74db76bc4647efcad1542c3d5e1b901894ab99c"
+    }
+  },
+  "reused": 3132,
+  "root_compiles": {
+    "LocalLookup.ClockWalk": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src/LocalLookup/ClockWalk.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/compile/LocalLookup.ClockWalk",
+      "end": "2026-11-29T18:14:54.171597+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "5c3e8d7f37e55efae2c5e191f4f1857a53119bd3de1ccb39d583268d15a6bcc6",
+      "seconds": 4.005,
+      "source_sha256": "87fcdadbba13dfd39a721b2a2c7b178b244df2d6549eb4aaf4266a67762461db",
+      "start": "2026-11-29T18:14:50.166493+00:00"
+    },
+    "LocalLookup.DigitWindow": {
+      "closed": 3,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src/LocalLookup/DigitWindow.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/compile/LocalLookup.DigitWindow",
+      "end": "2026-11-29T18:14:58.799224+00:00",
+      "exit": 0,
+      "log_sha256": "e70ed2b02bbb05140ba7ad843b0286e87e58d01206b3dd29392066a9b0b9e012",
+      "object_sha256": "1f731bc5ca5cd44c8e1647d5db3deb991550a84a8e329ef5e2d29b32d344cd92",
+      "seconds": 4.627,
+      "source_sha256": "484687f9ab37398d06c399b5072340b901156eb1d9e32296ff7c1c9ac453cb59",
+      "start": "2026-11-29T18:14:54.172322+00:00"
+    },
+    "LocalLookup.ElapsedRows": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src/LocalLookup/ElapsedRows.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/compile/LocalLookup.ElapsedRows",
+      "end": "2026-11-29T18:14:50.165851+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "747844fbd7841e6a4b56534d6d1447b11cae8200e5f7c5eabce53214665c8016",
+      "seconds": 3.96,
+      "source_sha256": "f7faa0f74be90f215e53d9b1e815b17b7f9ccbe3fd794089055a8304f63c663a",
+      "start": "2026-11-29T18:14:46.206070+00:00"
+    },
+    "LocalLookup.PaidPair": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src/LocalLookup/PaidPair.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/compile/LocalLookup.PaidPair",
+      "end": "2026-11-29T18:14:46.205452+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "12b5222736f463aa64acdba92b6a9d45b0de8eb1ce2ce3ff9768df2f641b67b1",
+      "seconds": 4.196,
+      "source_sha256": "fae2a660ea93e10f3206f45c2ee2316ecd5fb1df7a2636601227fc91a3dd6250",
+      "start": "2026-11-29T18:14:42.008996+00:00"
+    },
+    "LocalLookup.ProjectedPair": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src/LocalLookup/ProjectedPair.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/compile/LocalLookup.ProjectedPair",
+      "end": "2026-11-29T18:14:42.008338+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "0cb21e68e1c3358ddab24639974e5b2c8d78400db2c7e9f91f0f22c15ba21c85",
+      "seconds": 4.265,
+      "source_sha256": "640c425f8258151faa1dc49143ce59793757599ba3cd0eacc903fedad5db11e3",
+      "start": "2026-11-29T18:14:37.742960+00:00"
+    },
+    "LocalLookup.PublicDigits": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src/LocalLookup/PublicDigits.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/compile/LocalLookup.PublicDigits",
+      "end": "2026-11-29T18:15:06.722151+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "fe180b00abcb7c40b2a87554cb5c49df5719683ecece340b047d9b16a9465650",
+      "seconds": 7.922,
+      "source_sha256": "790bfc3d86f5e01d1f9bdf00bfad4ead9416b0ab9373d447b3aac8085a4ff97d",
+      "start": "2026-11-29T18:14:58.799850+00:00"
+    },
+    "LocalLookup.PublicWidth": {
+      "closed": 3,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src/LocalLookup/PublicWidth.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/compile/LocalLookup.PublicWidth",
+      "end": "2026-11-29T18:13:15.467798+00:00",
+      "exit": 0,
+      "log_sha256": "2b539af97f7b39c12f3df895739f9937f745a5ac9e945e74c03da2bcc2057c4a",
+      "object_sha256": "72002bed6e6c4f68668d3cda492e3c443cdf4eccb58d9e03c06b1ca787102b4a",
+      "seconds": 4.933,
+      "source_sha256": "19ee9843ae4bf8fc8c7de318eff80a5155143831fd14a298cc672dc22bbf2f84",
+      "start": "2026-11-29T18:13:10.535068+00:00"
+    },
+    "LocalLookup.ReplayWidth": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src/LocalLookup/ReplayWidth.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/compile/LocalLookup.ReplayWidth",
+      "end": "2026-11-29T18:13:10.534372+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "887db6c493b4b10f9f3f10e10d1eabc19654313df938ee07c82af7abde541c2a",
+      "seconds": 4.296,
+      "source_sha256": "1fb06098d9a195d82ef19aa08d7efb8cf141d527284ff21a473607c003d94195",
+      "start": "2026-11-29T18:13:06.238349+00:00"
+    },
+    "LocalLookup.RuleWidth": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src/LocalLookup/RuleWidth.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/compile/LocalLookup.RuleWidth",
+      "end": "2026-11-29T18:13:06.237149+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "5b5b8ab357265c1f81388e7344e68319e09589dd114b6afdcd6058710a293912",
+      "seconds": 1.059,
+      "source_sha256": "ed38eb92abec9036cb1816b79ef36f750ab1975ab6ae02eea265ddd4cf18a3a5",
+      "start": "2026-11-29T18:13:05.178183+00:00"
+    },
+    "LocalLookup.StoredRows": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/src/LocalLookup/StoredRows.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-public-digit.aWPE5Yhq/final/run/compile/LocalLookup.StoredRows",
+      "end": "2026-11-29T18:14:37.742341+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "9a846b37131c48dce6b92e67118f64170c0cc1a80e5189512ade22f8518a59b8",
+      "seconds": 4.079,
+      "source_sha256": "636f450a6197a7d444c09b8f11fa6e56aecbc5b04e896411c9091bcfef177573",
+      "start": "2026-11-29T18:14:33.663311+00:00"
+    }
+  },
+  "root_source_sha256": {
+    "LocalLookup.ClockWalk": "87fcdadbba13dfd39a721b2a2c7b178b244df2d6549eb4aaf4266a67762461db",
+    "LocalLookup.DigitWindow": "484687f9ab37398d06c399b5072340b901156eb1d9e32296ff7c1c9ac453cb59",
+    "LocalLookup.ElapsedRows": "f7faa0f74be90f215e53d9b1e815b17b7f9ccbe3fd794089055a8304f63c663a",
+    "LocalLookup.PaidPair": "fae2a660ea93e10f3206f45c2ee2316ecd5fb1df7a2636601227fc91a3dd6250",
+    "LocalLookup.ProjectedPair": "640c425f8258151faa1dc49143ce59793757599ba3cd0eacc903fedad5db11e3",
+    "LocalLookup.PublicDigits": "790bfc3d86f5e01d1f9bdf00bfad4ead9416b0ab9373d447b3aac8085a4ff97d",
+    "LocalLookup.PublicWidth": "19ee9843ae4bf8fc8c7de318eff80a5155143831fd14a298cc672dc22bbf2f84",
+    "LocalLookup.ReplayWidth": "1fb06098d9a195d82ef19aa08d7efb8cf141d527284ff21a473607c003d94195",
+    "LocalLookup.RuleWidth": "ed38eb92abec9036cb1816b79ef36f750ab1975ab6ae02eea265ddd4cf18a3a5",
+    "LocalLookup.StoredRows": "636f450a6197a7d444c09b8f11fa6e56aecbc5b04e896411c9091bcfef177573"
+  },
+  "roots": [
+    "LocalLookup.ClockWalk",
+    "LocalLookup.DigitWindow",
+    "LocalLookup.ElapsedRows",
+    "LocalLookup.PaidPair",
+    "LocalLookup.ProjectedPair",
+    "LocalLookup.PublicDigits",
+    "LocalLookup.PublicWidth",
+    "LocalLookup.ReplayWidth",
+    "LocalLookup.RuleWidth",
+    "LocalLookup.StoredRows"
+  ],
+  "seconds": 153.104,
+  "source_build_seconds": 121.548,
+  "source_manifest_sha256": "7820f028a1b6be6a5d00330c0f079b5e8281ad7e44f8f1d06e3d333cfb70ca2d",
+  "sources_archive_sha256": "ce677edf2200255a65ab6aae2790d39e5ffa47f852dcceac4d7d2f109fa5da6e",
+  "start": "2026-11-29T18:13:02.916563+00:00",
+  "support_reports": 53,
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "uncovered": 0,
+  "verified_local": "2026-11-29T18:16:52.663193+00:00",
+  "warm_seconds": 121.573
+}

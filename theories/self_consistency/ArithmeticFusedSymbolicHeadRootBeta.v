@@ -1,7 +1,7 @@
 (** Both outcomes of stripping one original head beta. A retained lambda
     computes its residual contractum and keeps the two original script shapes. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticCallBounds ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticTermTowerBounds
  ArithmeticProjectedRawInput ArithmeticFusedSymbolicHeadStore ArithmeticFusedSymbolicHeadOperations ArithmeticFusedSymbolicHeadBetaSquare ArithmeticFusedSymbolicHeadResidual
  ArithmeticFusedSymbolicHeadData ArithmeticGuardedSubstitutionSweep ArithmeticSuperdevelopmentSubstitutionScope ArithmeticNormalizedFacts ArithmeticNormalizedProgram
@@ -9,13 +9,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicHeadRootBeta.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticBinaryConstructors.ArithmeticBinaryConstructors.
+ ArithmeticBinaryConstructors.ArithmeticBinaryConstructors EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ready:=ArithmeticFusedSymbolicHeadStore.ready. Local Abbreviation step:=ArithmeticFusedSymbolicHeadStore.step.
 Local Abbreviation action:=ArithmeticFusedSymbolicHeadStore.action. Local Abbreviation after:=ArithmeticFusedSymbolicHeadResidual.result. Local Abbreviation stored:=ArithmeticFusedSymbolicHeadData.stored.
 Local Abbreviation raw:=ArithmeticGuardedSubstitutionSweep.raw. Local Abbreviation lam:=(binary TLam). Local Abbreviation app:=(binary TApp). Local Abbreviation cert:=(binary SContract).
 Definition shape (p:nat->term) t:=(ArithmeticNormalizedFacts.fact (p 5)(Succ (p 2)) ArithmeticNormalizedProgram.NShape [t]).
 Local Abbreviation pRen:=ArithmeticFusedSymbolicHeadStore.ren. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition depth G n u b (h:derives G (Le(Add n u)b)):derives G (Le n b).
 Proof. eapply transitive;[apply ArithmeticAdditionCancellation.extend_right|exact h]. Defined.
 Definition destination G b p n u (M:derives G (ready b p))(h:derives G (Le(Add n u)b)):derives G (Le u (p 0)).

@@ -1,21 +1,20 @@
 (** An accepting zero-cutoff SubstituteForm and the original Substitute plus
     ReadN receipt have the same output at every worker grade. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticFusedOuterReadback
  ArithmeticTypedSourceTransfer ArithmeticTypedSourcePackets ArithmeticTypedSourceReadbackBudget ArithmeticTypedSourceSingletonReadback ArithmeticTypedSourceSubstituteReadback
  ArithmeticTypedSourceLeafPackets ArithmeticTypedSourceLambda ArithmeticNeutralClassifierReadback ArithmeticFusedOuterCompareRows ArithmeticQuoteOutputSyntax ArithmeticNormalizedProgram
  ArithmeticFusedZeroModelChoice ArithmeticFusedZeroSelection ArithmeticTypedModelSyntax ArithmeticVariableListBounds.
 Module ArithmeticFusedHigherReadbackRows.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation lim:=ArithmeticVariableListBounds.limit.
 Local Abbreviation work P op xs:=(ArithmeticHereditaryFacts.fact (worker_table P)(Succ(worker_bound P)) op xs).
 Local Abbreviation sh:=ArithmeticTypedSourceSubstituteReadback.scope_heads. Local Abbreviation wh:=ArithmeticTypedSourceSingletonReadback.heads.
 Local Abbreviation fits:=ArithmeticTypedSourceLeafPackets.fits. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation rhs P n U t u x h:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound P)(syntax_table P)(normal_bound P)(normal_table P)n U t u x h).
 Local Abbreviation cert:=(ArithmeticQuoteOutputSyntax.certificate true). Local Abbreviation ceil:=ArithmeticFusedOuterCompareRows.ceiling.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition packet P L rank n U t out seen x h:=And (conditions L)(And (conditions P)(And (Le (syntax_bound P)(syntax_bound L))
  (And (Le (lim n)(syntax_bound L))(And (Le (lim n)(worker_bound L))(And (fits (syntax_bound L)(sh n U U t))
  (And (fits (worker_bound L)(wh n (lim n) U U))(And (work L ArithmeticHereditaryProgram.SubstituteForm [rank;Zero;n;t;U;out])(rhs P n U t seen x h)))))))).

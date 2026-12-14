@@ -2,14 +2,14 @@
     history. Recover a path at the price of its input and its count, even
     when its original scope is known in an entirely separate observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHeadPathProgram ArithmeticCountedModelCarrier
  ArithmeticHeadRecoveryCapacity ArithmeticTermTowerBounds ArithmeticScopeModelRecovery ArithmeticScopeCarrier ArithmeticModelCarrier ArithmeticRelativeModelCarrier
  ArithmeticProjectedRawInput ArithmeticFusedZeroSelection ArithmeticSourceModelWitnesses ArithmeticStandardChainSyntax ArithmeticFusedSymbolicReadSubstitution
  ArithmeticSuccessorDeductions.
 Module ArithmeticFusedSymbolicRoundHeadStore.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum. Local Abbreviation hp:=ArithmeticHeadPathProgram.fact. Local Abbreviation small:=ArithmeticHeadRecoveryCapacity.limit.
 Local Abbreviation mod W R:=(model W R (Succ W)). Local Abbreviation norm W R N T:=(ArithmeticNormalizedFacts.model N R (Succ W) T (Succ N)).
@@ -17,7 +17,6 @@ Local Abbreviation head N T P H:=(ArithmeticHeadPathProgram.model P T (Succ N) H
 Definition models C R N H:=And (mod C R)(And (norm C R C N)(head C N C H)).
 Lemma models_ren C R N H f:rename_formula f (models C R N H)=models (rn f C)(rn f R)(rn f N)(rn f H).
 Proof. unfold models;cbn [rename_formula];rewrite model_rename,ArithmeticNormalizedFacts.model_rename,ArithmeticHeadPathProgram.model_rename;reflexivity. Qed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition fresh G C Z (go:forall J f R N H,ext G J f->derives J (models (rn f C)R N H)->derives J (rename_formula f Z)):derives G Z.
 Proof.
  eapply (ArithmeticFusedSymbolicReadSubstitution.fresh G C);intros J f R N H S m cm;apply (go J f R N H m).

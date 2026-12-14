@@ -1,0 +1,9 @@
+# Physical comparison inputs
+
+`PairDispatch.inspect` opens two original typing proofs in the same context for the same written subject. Its inputs are their two literal `Tree` rows and two actual `SubjectTags.row` occurrences in the same tagger model. In each branch both `SelectedNode.view` records identify the original rule, judgment, guards, bounded registers, physical child codes and typing rows. The tagger fields, both parent outputs and every recursive tagger row come from the supplied tag occurrences. The dispatcher excludes distinct principal constructors by the raw subject. Either side may use conversion. The callback still has to construct the comparison for the remaining seven cases.
+
+`CanonicalInput.from_entry` obtains the concrete right-hand formation at height four, using `Canonical.from_entry` on the given tagger. From one supplied formation of the raw Bottom type, its measured height `h ≤ c` and its tag row, it selects the actual digit at `h + 4` and returns the bounded inputs of `DepthQuery` there. This query can be specialized after the height induction is proved. The public terminal typing interface remains `TypingGoal.lift`.
+
+`SignedChildren.physical` and the former `TaggerSplit` inversion proofs now build in the registered `ManuscriptSourceSix` library as `SignedChildren` and `TaggerView`. The historical `TaggerSplit` module includes these definitions and preserves its `TypingGoal` reexport. The [root list](roots.json) pins the declarations exercised by the fresh check.
+
+Eight fresh source compiles and nine named probes passed. The kernel checked 101 libraries directly and 2,451 matched prior object digests. All 2,552 were covered and the pristine context matched. The historical wrapper and its existing client were separately replayed. [Receipt](receipt.json) · [Compatibility check](legacy-wrapper.json)

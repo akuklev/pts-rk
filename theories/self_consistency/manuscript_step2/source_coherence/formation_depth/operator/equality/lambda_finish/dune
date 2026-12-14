@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptLambdaFinish)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptSourceCoherence ManuscriptObservationCost
+  ManuscriptArithmeticPass ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptFormationGraph
+  ManuscriptFormationOperator ManuscriptFormationJoin ManuscriptSourceDescendants ManuscriptFormationEquality
+  ManuscriptChangedDomain ManuscriptBinderSources ManuscriptMeasuredCongruence ManuscriptEqualityFamily
+  ManuscriptMeasuredRules ManuscriptBinderChangeInput ManuscriptPhysicalLeftLambda ManuscriptBinderBudget
+  ManuscriptChangedBinders))

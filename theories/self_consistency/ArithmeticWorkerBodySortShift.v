@@ -1,7 +1,7 @@
 (** Transport the literal-support relation through an actual shift at any
     binder cutoff. New variable indices do not introduce sort literals. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticDigitSubstitution
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticCallSyntax ArithmeticCallBounds
@@ -48,10 +48,10 @@ Lemma point_subst W T V H t k u s f : subst_formula f (point W T V H t k u s)=
 Proof. unfold point,supported,query,ArithmeticWorkerBodySortSupport.query;cbn [subst_formula];rewrite !ArithmeticWorkerBodySortSupport.fact_subst,fact_subst,invoke_subst;reflexivity. Qed.
 Lemma at_rename W T V H t f : rename_formula f (at_code W T V H t)=
  at_code (rename_term f W) (rename_term f T) (rename_term f V) (rename_term f H) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst W T V H t f : subst_formula f (at_code W T V H t)=
  at_code (subst_term f W) (subst_term f T) (subst_term f V) (subst_term f H) (subst_term f t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst W T V H t : inst t (property W T V H)=at_code W T V H t.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename W T V H f : rename_formula (lift_rename f) (property W T V H)=

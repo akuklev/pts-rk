@@ -2,7 +2,7 @@
     retained binders. A later beta needs its two classifier equalities to
     run; transferring the actual surviving occurrence needs no new premise. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors
  ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedCompactRows ArithmeticRankedSubstitutionNodeData ArithmeticRankStampShiftFrame
  ArithmeticUniformStampObservers ArithmeticUniformRankedNodes ArithmeticUniformSweepSite ArithmeticRankedLabelViews
@@ -13,13 +13,12 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram
  ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticFusedSelectedLexical.ArithmeticFusedSelectedLexical
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation sel:=ArithmeticSelectedStampProgram.selected.
 Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation guard:=ArithmeticUniformStampObservers.guard_size.
 Local Abbreviation models:=ArithmeticUniformStampObservers.models. Local Abbreviation carries:=ArithmeticUniformSweepStep.carries.
 Local Abbreviation site:=ArithmeticUniformSweepSite.site. 
 Local Abbreviation shape:=ArithmeticRankedSubstitutionNodeData.shape.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in field v].
 Definition depth_room G A p q d k s u (S:site G A p q d k s u):derives G (Le (s 1)(rank p)).
 Proof.
  exact (ArithmeticRankedCompactRows.field G (ArithmeticUniformRankedNodes.pars p) (s 0)(s 1)(source k s)(stamp k s)(grade k s)(flag k) 1

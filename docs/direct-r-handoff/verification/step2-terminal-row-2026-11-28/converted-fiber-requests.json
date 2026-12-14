@@ -1,0 +1,21 @@
+{
+  "completed": "2026-11-29T09:37:17.344099+00:00",
+  "scope": "fresh compilation and focused rocq check -o -norec of every new module",
+  "compiles": 7,
+  "kernel_exit": 0,
+  "fresh_closed_reports": 14,
+  "predecessor_archive": "fe8a4f2d6caa77e92aab3b4c6eb61e25af430770d3ec037f6b325472d685c7b3",
+  "source_hashes": {
+    "Walk.v": "9235fa9a705feeadc40d186f895ce83584e76d983d1746b76908392b1db65fe5",
+    "Need.v": "9188f057d763423c91f3be1125b8d7c2e78c0afee6f35ba4419dd74cd06fb84b",
+    "Replay.v": "9abb43b2193e44237cc2251893e7ad178a6c56b0d42bd71a1a6b49a852fc33c8",
+    "Dispatch.v": "61b7c4a0afea1ec7e2cc5f3a84c10036374eaba4bd28e2bcd63af85cd5667b16",
+    "AtFamily.v": "e09755b2ba99782fbfd6ed47643c06552a1b4de9adc67f4e1fd43c8c6782d43d",
+    "Observed.v": "79a8f2bc48e61f1e0d2e1b0c81c2f22d137dead7586a2c9c2c5d467719fa6448",
+    "Interfaces.v": "ab2e8c292b591debc623d935ee842c5d2040422c03724375081f0f3c985e2a4f"
+  },
+  "manifest_sha256": "9ef961562c9a28be0f07c7c311f9d772a96151189d17cd21a3cb9e50687e71ec",
+  "kernel_inventory_matches_predecessor": true,
+  "archive": "converted-fiber-requests.tar.gz",
+  "archive_sha256": "e5ca5691cf09a80c0804e189cd99b9eeb5935ef57e9621ddace80c508f7eff0a"
+}

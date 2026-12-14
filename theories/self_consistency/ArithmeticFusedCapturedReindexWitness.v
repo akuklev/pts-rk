@@ -1,7 +1,7 @@
 (** An optional ordinary environment map records the unit instance of the
     same lookup map, so hereditary naturality can consume its exact list. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions
  ArithmeticDigitSubstitution ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts
@@ -65,7 +65,7 @@ Proof. destruct P as [p [m|]];unfold mapped,rename_parameters,move;cbn [observer
 Lemma mapped_subst P c d A B f:subst_formula f (mapped P c d A B)=mapped (subst_parameters f P) (sb f c) (sb f d) (sb f A) (sb f B).
 Proof. destruct P as [p [m|]];unfold mapped,subst_parameters,move;cbn [observer ordinary option_map subst_formula];
  rewrite E.mapped_subst,?M.mapped_subst;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in field z].
+Import EAProofTactics.ProjectField.
 Definition empty G P c d n (h:derives G (conditions P)) (cut:derives G (Le c n)) (hn:derives G (Le n (O.source_bound P)))
  (he:derives G (Le (ArithmeticCheckerProgram.atom GEmpty) (O.source_bound P))):
  derives G (mapped P c d (ArithmeticCheckerProgram.atom GEmpty) (ArithmeticCheckerProgram.atom GEmpty)).

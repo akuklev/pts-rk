@@ -1,0 +1,28 @@
+{
+  "checked": {
+    "candidate": 2159,
+    "upstream": 150
+  },
+  "context_matches": true,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "reports": [
+    "ManuscriptPassSize.PassMass.node",
+    "ManuscriptPassSize.PassMass.fire",
+    "ManuscriptPassSize.PassSpace.fixed_height",
+    "ManuscriptPassSize.PassSpace.from_entry",
+    "ManuscriptPassSize.StageBudget.fits",
+    "ManuscriptPassSize.StageBudget.from_root",
+    "ManuscriptPassSize.TraceWindow.from_funded",
+    "ManuscriptPassSize.TraceRoot.from_matrix",
+    "ManuscriptPassSize.RankReserve.positions",
+    "ManuscriptPassSize.RankWindow.from_matrix"
+  ],
+  "source_inventory": "9b627e495ee6970a9cd3f86f982a776ce4ba7967f255f70ca5251a44b1346501",
+  "version": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

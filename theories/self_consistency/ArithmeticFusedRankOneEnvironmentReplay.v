@@ -3,7 +3,7 @@
     Functionality identifies the recomputed entries with those observed in the
     larger hereditary table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticSuccessorDeductions ArithmeticCallSyntax ArithmeticClauseFormula
  ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryConstructors
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedDestinationCarriers ArithmeticUniformRawReplacement
@@ -16,7 +16,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Definition seed:=ArithmeticUniformRawReplacement.data_limit.
 Definition field w:=ArithmeticLiftedEnvironmentSyntax.lifted (ArithmeticPairSquaring.square w).
 Definition cost w:=let b:=seed w in ArithmeticFusedZeroSelection.sum
@@ -45,7 +45,6 @@ Lemma getf_ren N E i u f:rename_formula f (getf N E i u)=getf (rename_parameters
 Proof. unfold getf;rewrite ArithmeticHereditaryFacts.fact_rename;reflexivity. Qed.
 Lemma lifted_ren N n k E F f:rename_formula f (lifted N n k E F)=lifted (rename_parameters f N) (rename_term f n) (rename_term f k) (rename_term f E) (rename_term f F).
 Proof. unfold lifted;cbn [rename_formula];rewrite ArithmeticSupportedLiftResult.shifted_rename,scoped_rename,ArithmeticLiftedEnvironmentSyntax.lifted_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Local Ltac pay X:=eapply transitive;[|exact X];unfold cost;ArithmeticFusedZeroSelection.pick.
 Definition scope G S N w X n k E (M:derives G (models S N w X)) (I:derives G (inputs S w n k E)):
  derives G (ArithmeticHereditaryFacts.fact X (Succ (seed w)) EnvScope [n;k;E]).

@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptPositiveRouting)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticDecoration
+  ManuscriptArithmeticTyping ManuscriptArithmeticPass ManuscriptObservationCost
+  ManuscriptPassLabels ManuscriptDegreeDescent ManuscriptPositiveDescent
+  ManuscriptPassPreservation ManuscriptPassRounds ManuscriptRoundPropagation ManuscriptStableRound))

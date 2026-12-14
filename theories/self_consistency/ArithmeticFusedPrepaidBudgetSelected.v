@@ -1,7 +1,7 @@
 (** A paid strict outer application whose captured lambda returns an environment variable. *)
 From Stdlib Require Import Lists.List.
 From PTSrk.SelfConsistency Require Import
- StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+ EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticUniversalBlocks ArithmeticLocalAssignments
  ArithmeticBoundedBlockMapping ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
@@ -31,7 +31,7 @@ Local Abbreviation rr s v x y:=(replaced (K0 s) (Succ Zero) (depth v) (env v) x 
 Local Abbreviation pr:=ArithmeticTypingOffsetParameters.rename_parameters.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation cap s:=(ArithmeticFiniteSetActions.capacity (Succ (ArithmeticTypingOffsetParameters.context_bound (target s)))).
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
+Import EAProofTactics.ProjectField.
 Local Abbreviation ext:=(ArithmeticCheckerProgram.binary GExtend).
 Local Abbreviation lam:=(ArithmeticCheckerProgram.binary TLam).
 Local Abbreviation pi:=(ArithmeticCheckerProgram.binary TPi).

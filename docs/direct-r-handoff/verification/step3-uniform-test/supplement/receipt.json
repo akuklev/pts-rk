@@ -1,0 +1,85 @@
+{
+  "added_modules": [
+    "StepThreeAudit.Additions",
+    "UniformBoundary.Henkin",
+    "UniformEmpty.Carrier",
+    "UniformEmpty.Deduction",
+    "UniformEmpty.Endpoint",
+    "UniformEmpty.Presentation",
+    "UniformLogic.StandardCapacity"
+  ],
+  "archive_readback": true,
+  "baseline": {
+    "auxiliary_direct": {
+      "closed": 2,
+      "exit": 0,
+      "printed": [
+        "elaborate",
+        "consistency"
+      ],
+      "source_sha256": "39a121f48b8668a56be9532b8bdc6a8d1cd4c881b85025cf558cd5c9d343c007",
+      "vo_sha256": "efcea5e7757e94f80985aa7bd2332906f75e8e65a6c8f5fc946a0fdea5a919f7"
+    },
+    "covered": 4788,
+    "external_modules": 412,
+    "fixed_level_receipt": "798838f12862cf8be5ab1eb9a678531de34d74abb86ea783517fa7c324872c6d",
+    "frozen_project_objects": 4587,
+    "hw_source_matches": 193,
+    "native_receipt": "a5905f9ebf61b47c9263901860780eb60fa0a1a7f0b81ee7223c7845e5ed69da",
+    "native_sources": "4674568099295eeb33e14257fefd95e579faad8da289513e1e3c5c97bdd26105",
+    "previous": "b1a8775baff8d618069f10d4e0827155dedcffd658da93f171a07a2525ef748c",
+    "previous_root": {
+      "object": "e5dc4651deb6c34c0205d5def3da4a0c9c8120faa020aead72dcceb88d8d1785",
+      "path": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/complete/Endpoint.v",
+      "source": "39a121f48b8668a56be9532b8bdc6a8d1cd4c881b85025cf558cd5c9d343c007"
+    }
+  },
+  "complete": "2026-12-02T21:30:49.220435+00:00",
+  "context_matches": true,
+  "coverage_sha256": "e191ac8b4f1be88e5ab677e1dba25d2ba760c2b1e7970ff112371f44fcae2eea",
+  "direct": 11,
+  "evidence_archive": {
+    "members": 156,
+    "sha256": "afe8b6cc9bc6ae536f5e47fa20caa01d8db489c5281317f789f83b0dee46d3d0"
+  },
+  "external_objects": 239,
+  "focus": 8,
+  "inherited": 5127,
+  "kernel_log_sha256": "7a8c548cf79bf14d7e4b731d277aa4ea513c0e75285b7c9c13f1a1390a6f9f22",
+  "loaded": 5138,
+  "previous": "joint",
+  "previous_receipt_sha256": "61cb00077a8e017222e936b0191484725e561a776a237f33f2abd104ffe57df3",
+  "pristine": 150,
+  "pristine_context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "probes": 1,
+  "readback": "2026-12-02T21:31:48.451209+00:00",
+  "repaired_selector_source": "f17f5e067f93fdadfdb9eaafe0e436e5ae97b424ac0708ddd0e69a20ba6ed4c6",
+  "reports_closed": 28,
+  "reports_total": 28,
+  "roots": [
+    "UniformBoundary.Carrier",
+    "UniformBoundary.Henkin",
+    "UniformEmpty.Carrier",
+    "UniformEmpty.Deduction",
+    "UniformEmpty.Endpoint",
+    "UniformEmpty.Presentation",
+    "UniformLogic.CarrierTest",
+    "UniformLogic.StandardCapacity",
+    "StepThreeAudit.Additions"
+  ],
+  "source_archive": {
+    "members": 9,
+    "sha256": "3c23446f23f386be8eb581ddbe8c0adbad4d23ec66b3e673dc82f4a31c4bbf70"
+  },
+  "source_freeze_sha256": "86433442871d5399dc179dfeba536d3b7c1d5d56866f599237fb0e50abf61305",
+  "uncovered": 0,
+  "weekly": {
+    "cap": 55,
+    "latest": [
+      "2026-12-02T21:31:40.647Z",
+      49.0
+    ],
+    "peak": 49.0,
+    "start": 45
+  }
+}

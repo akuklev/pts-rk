@@ -2,7 +2,7 @@
     Consequently any funded source row can choose its full prepaid window
     even if the original observer asked for much less. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticEquality ArithmeticAdditionOrder ArithmeticDigitBounds ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries
  ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureFamilySetup ArithmeticFusedFutureFamilyInstance ArithmeticFusedFutureFrameFamily
@@ -12,13 +12,12 @@ Module ArithmeticFusedOuterWindow.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation floor0:=ArithmeticFusedFutureBinderChoice.source.
 Local Abbreviation cap:=ArithmeticFusedApplicationRange.capacity.
 Local Abbreviation ready:=ArithmeticFusedFutureFamilyContext.ready.
 Local Abbreviation configured:=ArithmeticFusedFutureFamilySetup.configured.
 Local Abbreviation narrow:=ArithmeticFusedFutureWindow.narrow.
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let c:=constr:(and_right _ _ _ a) in field c].
 Definition elapsed G s v t A (st:derives G (start s v))
  (typed:derives G (ArithmeticTypedEnvironmentSyntax.typing (origin s) (arity v) (domain v) t A)):
  derives G (Le (passed v) (floor0 (origin s))).

@@ -1,0 +1,55 @@
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Warning:
+Cannot open /Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/CombinatoryLogic-rk
+[cannot-open-path,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/self_consistency
+was previously bound to PTSrk.self_consistency; it is remapped to
+PTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]
+Chars 206 - 248 [From~Stdlib~Require~Import~Lis...] 0.102 secs (0.081u,0.019s)
+Chars 249 - 973 [From~PTSrk.SelfConsistency~Req...] 37.982 secs (23.548u,11.157s)
+Chars 974 - 1014 [Module~ArithmeticFusedMovingPr...] 0.001 secs (0.u,0.s)
+Chars 1015 - 1462 [Import~ListNotations~Structura...] 0.002 secs (0.u,0.s)
+Chars 1463 - 1498 [#[local]~Abbreviation~rn~:=~re...] 0. secs (0.u,0.s)
+Chars 1499 - 1561 [#[local]~Abbreviation~mv~:=~Ar...] 0. secs (0.u,0.s)
+Chars 1562 - 1621 [#[local]~Abbreviation~read~:=~...] 0. secs (0.u,0.s)
+Chars 1622 - 1658 [#[local]~Abbreviation~pi~:=~(b...] 0. secs (0.u,0.s)
+Chars 1659 - 1733 [#[local]~Abbreviation~adv~:=~A...] 0. secs (0.u,0.s)
+Chars 1734 - 1806 [#[local]~Abbreviation~site~:=~...] 0. secs (0.u,0.s)
+Chars 1807 - 1874 [#[local]~Abbreviation~paired~:...] 0. secs (0.u,0.s)
+Chars 1875 - 1933 [#[local]~Abbreviation~sc~:=~Ar...] 0. secs (0.u,0.s)
+Chars 1934 - 1955 [#[local]~Opaque~iterate.] 0. secs (0.u,0.s)
+Chars 1956 - 2044 [#[local]~Ltac~~lift~m~h~law~:=...] 0.001 secs (0.u,0.s)
+Chars 2045 - 2165 [#[local]~Ltac~~funds~m~h~:=~~~...] 0. secs (0.u,0.s)
+Chars 2167 - 2651 [Lemma~diminished~G~M~w~n~B~y~o...] 0.003 secs (0.002u,0.s)
+Chars 2652 - 2658 [Proof.] 0. secs (0.u,0.s)
+Chars 2660 - 2715 [destruct~ad~as~[V0~T0~mt~sub~W...] 0. secs (0.u,0.s)
+Chars 2717 - 2832 [eapply~~(ArithmeticDevelopedRe...] 0. secs (0.u,0.s)
+Chars 2834 - 2868 [intros~J~f~Q~k~m~mq~_~bound~af...] 0. secs (0.u,0.s)
+Chars 2870 - 2894 [apply~(go~J~f~k~m~bound).] 0. secs (0.u,0.s)
+Chars 2896 - 3138 [exact~~~(ArithmeticFusedPaidRe...] 0.002 secs (0.002u,0.s)
+Chars 3139 - 3143 [Qed.] 0.002 secs (0.002u,0.s)
+Chars 3144 - 3528 [Definition~route~G~M~n~old~new...] 0.001 secs (0.001u,0.s)
+Chars 3529 - 3907 [Theorem~from_one~G~M~w~n~B~y~o...] 0.001 secs (0.001u,0.s)
+Chars 3908 - 3914 [Proof.] 0. secs (0.u,0.s)
+Chars 3916 - 3992 [eapply~~(diminished~G~M~w~n~B~...] 0. secs (0.u,0.s)
+Chars 3994 - 4079 [intros~J~f~k~m~bound~next;~~re...] 0. secs (0.u,0.s)
+Chars 4081 - 4113 [pose~(M1~:=~rename_parameters~...] 0. secs (0.u,0.s)
+Chars 4114 - 4185 [pose~(mm1~:=~ltac:(lift~m~mm~c...] 0. secs (0.u,0.s)
+Chars 4187 - 4314 [pose~proof~(m~_~r)~as~first;~~...] 0. secs (0.u,0.s)
+Chars 4316 - 4526 [eapply~~(ArithmeticFusedMoving...] 0. secs (0.u,0.s)
+Chars 4528 - 4602 [intros~K~g~e~more~both;~rewrit...] 0. secs (0.u,0.s)
+Chars 4604 - 4628 [pose~(fg~:=~fun~i~=>~g~(f~i)).] 0. secs (0.u,0.s)
+Chars 4629 - 4698 [pose~(shift~:=~ArithmeticSourc...] 0. secs (0.u,0.s)
+Chars 4700 - 4789 [pose~proof~(more~_~bound)~as~c...] 0. secs (0.u,0.s)
+Chars 4791 - 4978 [pose~proof~(more~_~next)~as~rd...] 0.001 secs (0.u,0.s)
+Chars 4980 - 5056 [unfold~M1~in~both;~rewrite~Ari...] 0. secs (0.u,0.s)
+Chars 5058 - 5121 [generalize~dependent~e;~rewrit...] 0.001 secs (0.001u,0.s)
+Chars 5123 - 5165 [exact~(go~K~fg~(rn~g~k)~e~shif...] 0. secs (0.u,0.s)
+Chars 5166 - 5170 [Qed.] 0.003 secs (0.003u,0.s)
+Chars 5171 - 5208 [End~ArithmeticFusedMovingProdu...] 0.01 secs (0.002u,0.007s)
+Closed under the global context
+Chars 5209 - 5269 [Print~Assumptions~ArithmeticFu...] 1.635 secs (0.822u,0.427s)

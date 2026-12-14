@@ -1,0 +1,433 @@
+--- a/Hw/HNativeAdditionBase.v
++++ b/Hw/HNativeAdditionBase.v
+@@ -93,9 +93,15 @@
+ Theorem hna_good_template_denote M (classic : h_classical) rho :
+   hs_formula_denote M rho hna_good_template <-> hna_good M (rho 0) (rho 1).
+ Proof.
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   unfold hna_good_template, hna_good, hna_forward.
+   rewrite (hss_denote_and M classic), (hnb_no_junk_formula_denote M classic).
+-  repeat setoid_rewrite hss_denote_all. setoid_rewrite hss_denote_imp.
++  repeat setoid_rewrite all_law. setoid_rewrite imp_law.
+   setoid_rewrite (hss_denote_and M classic).
+   setoid_rewrite (hnb_relation_formula_denote M classic).
+   setoid_rewrite (hna_down_formula_denote M classic).
+@@ -179,6 +185,12 @@
+   hna_forward M f -> hna_forward M g -> forall b c v,
+   hnb_rel M f a b c -> hnb_rel M g a b v -> hs_equality M c v.
+ Proof.
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   intros Hf Hg.
+   apply (hn_definable_induction M classic HM (fun b => forall c v,
+     hnb_rel M f a b c -> hnb_rel M g a b v -> hs_equality M c v)).
+@@ -186,8 +198,8 @@
+       (Imp (h_relation_formula (Var 4) (Var 5) (Var 2) (Var 0))
+         (Eq (Var 1) (Var 0)))))),
+       (fun n => match n with 0 => f | 1 => g | _ => a end).
+-    split; [reflexivity|]. intro b. repeat setoid_rewrite hss_denote_all.
+-    repeat setoid_rewrite hss_denote_imp.
++    split; [reflexivity|]. intro b. repeat setoid_rewrite all_law.
++    repeat setoid_rewrite imp_law.
+     repeat setoid_rewrite (hnb_relation_formula_denote M classic).
+     cbn [hs_formula_denote hs_term_denote hs_extend]. reflexivity.
+   - intros b IH c v Hc Hv.
+--- a/Hw/HNativeAdditionLaws.v
++++ b/Hw/HNativeAdditionLaws.v
+@@ -171,6 +171,9 @@
+   hnb_rel M f a b c -> hs_membership M a e -> hs_membership M b e ->
+   hs_membership M c e -> hnb_rel M g a b c.
+ Proof.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   intros Hf Hg. apply (hn_definable_induction M classic HM (fun b => forall c,
+     hnb_rel M f a b c -> hs_membership M a e -> hs_membership M b e ->
+     hs_membership M c e -> hnb_rel M g a b c)).
+@@ -180,7 +183,7 @@
+           (h_relation_formula (Var 3) (Var 4) (Var 1) (Var 0))))))),
+       (fun n => match n with 0 => f | 1 => g | 2 => a | _ => e end).
+     split; [reflexivity|]. intro b. rewrite hss_denote_all.
+-    repeat setoid_rewrite hss_denote_imp.
++    repeat setoid_rewrite imp_law.
+     repeat setoid_rewrite (hnb_relation_formula_denote M classic).
+     cbn [hs_formula_denote hs_term_denote hs_extend mem]. reflexivity.
+   - intros b IH c Hsum Ha Hb Hc.
+--- a/Hw/HNativeAdditionSyntax.v
++++ b/Hw/HNativeAdditionSyntax.v
+@@ -92,8 +92,14 @@
+ Theorem hna_functional_template_denote M (classic : h_classical) rho :
+   hs_formula_denote M rho h_graph_functional_template <-> hna_functional M (rho 0).
+ Proof.
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   unfold h_graph_functional_template, hna_functional.
+-  repeat setoid_rewrite hss_denote_all. setoid_rewrite hss_denote_imp.
++  repeat setoid_rewrite all_law. setoid_rewrite imp_law.
+   setoid_rewrite (hss_denote_and M classic).
+   repeat setoid_rewrite (hnb_relation_formula_denote M classic).
+   cbn [hs_formula_denote hs_term_denote hs_extend]. split.
+@@ -115,8 +121,11 @@
+   hnb_no_junk M (rho 0) (rho 1) ->
+   (hs_formula_denote M rho h_add_recursion_template <-> hna_recursion M (rho 0) (rho 1)).
+ Proof.
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
+   intro Hnj. unfold h_add_recursion_template, hna_recursion.
+-  repeat setoid_rewrite hss_denote_all. setoid_rewrite (hss_denote_iff M classic).
++  repeat setoid_rewrite all_law. setoid_rewrite (hss_denote_iff M classic).
+   repeat setoid_rewrite (hss_denote_and M classic).
+   setoid_rewrite (hnb_relation_formula_denote M classic).
+   setoid_rewrite (hna_bounded_down_formula_denote M classic).
+--- a/Hw/HNativeArithmeticSyntax.v
++++ b/Hw/HNativeArithmeticSyntax.v
+@@ -33,6 +33,9 @@
+   (hs_formula_denote M rho (hns_iter_rec_template base step) <->
+     hni_rec M (rho 0) (fun _ => rho 1) base (hnas_fixed_step_template step) (rho 2)).
+ Proof.
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
+   intros Hb Hs. unfold hns_iter_rec_template, hni_rec, hni_step_value.
+   setoid_rewrite (hnas_base_eval M _ base _ _ Hb).
+   setoid_rewrite (hnas_fixed_step_eval M _ step _ _ _ _ Hs).
+@@ -44,7 +47,7 @@
+     |progress setoid_rewrite (hss_successor_denote M classic)
+     |progress setoid_rewrite hss_empty_denote
+     |progress setoid_rewrite hss_denote_mem
+-    |progress setoid_rewrite hss_denote_all
++    |progress setoid_rewrite all_law
+     |progress setoid_rewrite (hss_denote_iff M classic)
+     |progress setoid_rewrite (hss_denote_and M classic)
+     |progress setoid_rewrite (hss_denote_or M classic)
+--- a/Hw/HNativeArithmeticWindows.v
++++ b/Hw/HNativeArithmeticWindows.v
+@@ -449,6 +449,9 @@
+   hnw_exp_spec M d h f -> forall a b c a', hnb_rel M f a b c ->
+     hs_membership M a' d -> hnb_rel M f a' b c.
+ Proof.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   intro Hspec. destruct Hspec as [Hh [Hnj [Hfun Hr]]].
+   assert (Hall : forall a b c, hnb_rel M f a b c -> forall a',
+     hs_membership M a' d -> hs_membership M b d -> hs_membership M c d -> hnb_rel M f a' b c).
+@@ -459,7 +462,7 @@
+         (Imp (mem (Var 3) (Var 4)) (h_relation_formula (Var 5) (Var 0) (Var 2) (Var 3)))))),
+         (fun n => match n with 0 => d | _ => f end).
+       split; [reflexivity|]. intros a b c. unfold hnb_eval3.
+-      rewrite hss_denote_all. repeat setoid_rewrite hss_denote_imp.
++      rewrite hss_denote_all. repeat setoid_rewrite imp_law.
+       setoid_rewrite (hnb_relation_formula_denote M classic).
+       cbn [hs_formula_denote hs_term_denote hs_extend mem]. reflexivity.
+     - exact (hni_rec_forward M d _ _ _ f Hr).
+--- a/Hw/HNativeBoundedGraphs.v
++++ b/Hw/HNativeBoundedGraphs.v
+@@ -123,11 +123,17 @@
+   hnb_no_junk M (rho 0) (rho 1).
+ Proof.
+   unfold h_graph_no_junk_template, hnb_no_junk.
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   repeat first [progress setoid_rewrite (hnb_triple_formula_denote M classic)
+     |progress setoid_rewrite (hss_denote_ex M classic)
+     |progress setoid_rewrite (hss_denote_and M classic)
+-    |progress setoid_rewrite hss_denote_all
+-    |progress setoid_rewrite hss_denote_imp].
++    |progress setoid_rewrite all_law
++    |progress setoid_rewrite imp_law].
+   cbn [hs_formula_denote hs_term_denote hs_extend mem].
+   split; intros H t Ht; specialize (H t Ht).
+   - destruct H as [a [Ha [b [Hb [c [Hc H]]]]]]. exists a,b,c. auto.
+--- a/Hw/HNativeFullNatSyntax.v
++++ b/Hw/HNativeFullNatSyntax.v
+@@ -52,8 +52,14 @@
+       hs_term_denote M rho c] p).
+ Proof.
+   intro Hp. unfold hns_rec_apply3.
+-  repeat first [progress setoid_rewrite hss_denote_all
+-    |progress setoid_rewrite hss_denote_imp|progress setoid_rewrite hss_denote_eq].
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
++  repeat first [progress setoid_rewrite all_law
++    |progress setoid_rewrite imp_law|progress setoid_rewrite hss_denote_eq].
+   setoid_rewrite (hs_instance_slots_denote M _ p
+     [ren_term (fun x => S (S (S (S x)))) a;Var 2;Var 0] Hp).
+   repeat setoid_rewrite hs_term_denote_ren.
+@@ -82,8 +88,14 @@
+     hs_template_denote M [hs_term_denote M rho b; hs_term_denote M rho c] p).
+ Proof.
+   intro Hp. unfold hns_rec_apply2.
+-  repeat first [progress setoid_rewrite hss_denote_all
+-    |progress setoid_rewrite hss_denote_imp|progress setoid_rewrite hss_denote_eq].
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
++  repeat first [progress setoid_rewrite all_law
++    |progress setoid_rewrite imp_law|progress setoid_rewrite hss_denote_eq].
+   setoid_rewrite (hs_instance_slots_denote M _ p [Var 2;Var 0] Hp).
+   repeat setoid_rewrite hs_term_denote_ren.
+   cbn [hs_extend hs_term_denote map].
+@@ -261,8 +273,14 @@
+       hs_term_denote M rho b; hs_term_denote M rho c; hs_term_denote M rho d] p).
+ Proof.
+   intro Hp. unfold hns_eval4_fixed.
+-  repeat first [progress setoid_rewrite hss_denote_all
+-    |progress setoid_rewrite hss_denote_imp|progress setoid_rewrite hss_denote_eq].
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
++  repeat first [progress setoid_rewrite all_law
++    |progress setoid_rewrite imp_law|progress setoid_rewrite hss_denote_eq].
+   setoid_rewrite (hs_instance_slots_denote M _ p
+     [ren_term (fun x => 8 + x) h;Var 6;Var 4;Var 2;Var 0] Hp).
+   repeat setoid_rewrite hs_term_denote_ren.
+--- a/Hw/HNativeHierarchy.v
++++ b/Hw/HNativeHierarchy.v
+@@ -57,11 +57,17 @@
+   hs_formula_denote M rho hn_regularity_template <-> hn_regular M (rho 0).
+ Proof.
+   unfold hn_regularity_template, hn_regular, hn_minimal.
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   repeat first [progress setoid_rewrite hss_subset_denote
+     |progress setoid_rewrite (hss_denote_ex M classic)
+     |progress setoid_rewrite (hss_denote_and M classic)
+-    |progress setoid_rewrite hss_denote_all
+-    |progress setoid_rewrite hss_denote_imp
++    |progress setoid_rewrite all_law
++    |progress setoid_rewrite imp_law
+     |progress setoid_rewrite hss_denote_not].
+   setoid_rewrite hss_denote_mem. cbn [hs_term_denote hs_extend]. reflexivity.
+ Qed.
+--- a/Hw/HNativeIteration.v
++++ b/Hw/HNativeIteration.v
+@@ -169,11 +169,17 @@
+     hnb_rel M (rho 1) a (rho 0) c -> hnb_rel M (rho 2) a (rho 0) c' ->
+     hs_equality M c c').
+ Proof.
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   unfold hni_agreement_template.
+   rewrite hss_denote_imp, (hss_nat_template_denote M classic).
+   repeat first [progress setoid_rewrite (hnb_relation_formula_denote M classic)
+-    |progress setoid_rewrite hss_denote_all
+-    |progress setoid_rewrite hss_denote_imp
++    |progress setoid_rewrite all_law
++    |progress setoid_rewrite imp_law
+     |progress setoid_rewrite hss_denote_eq].
+   cbn [hs_term_denote hs_extend]. reflexivity.
+ Qed.
+@@ -182,10 +188,16 @@
+   hs_formula_denote M rho hni_inclusion_template <->
+   (forall a c, hnb_rel M (rho 1) a (rho 0) c -> hnb_rel M (rho 2) a (rho 0) c).
+ Proof.
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   unfold hni_inclusion_template.
+   repeat first [progress setoid_rewrite (hnb_relation_formula_denote M classic)
+-    |progress setoid_rewrite hss_denote_all
+-    |progress setoid_rewrite hss_denote_imp].
++    |progress setoid_rewrite all_law
++    |progress setoid_rewrite imp_law].
+   cbn [hs_term_denote hs_extend]. reflexivity.
+ Qed.
+ 
+--- a/Hw/HNativeIterationInduction.v
++++ b/Hw/HNativeIterationInduction.v
+@@ -28,11 +28,17 @@
+   (forall a c, hnb_rel M (rho 1) a (rho 0) c ->
+     hnb_eval3 M (fun n => rho (2+n)) theta a (rho 0) c).
+ Proof.
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   unfold hni_row_template.
+   repeat first [progress setoid_rewrite (hnb_relation_formula_denote M classic)
+     |progress setoid_rewrite hnb_embed3_denote
+-    |progress setoid_rewrite hss_denote_all
+-    |progress setoid_rewrite hss_denote_imp].
++    |progress setoid_rewrite all_law
++    |progress setoid_rewrite imp_law].
+   cbn [hs_term_denote hs_extend]. reflexivity.
+ Qed.
+ 
+@@ -69,6 +75,9 @@
+   forall a b c, hnb_rel M f a b c -> hs_membership M a e ->
+     hs_membership M b e -> hs_membership M c e -> hnb_rel M g a b c.
+ Proof.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   intros Hf Hg He Hbase Hstep.
+   apply (hni_row_induction M classic HM rho base step f
+     (fun a b c => hs_membership M a e -> hs_membership M b e ->
+@@ -77,7 +86,7 @@
+       (Imp (mem (Var 2) (Var 3)) (h_relation_formula (Var 4) (Var 0) (Var 1) (Var 2))))),
+       (fun n => match n with 0 => e | _ => g end).
+     split; [reflexivity|]. intros a b c. unfold hnb_eval3.
+-    repeat setoid_rewrite hss_denote_imp.
++    repeat setoid_rewrite imp_law.
+     rewrite (hnb_relation_formula_denote M classic).
+     cbn [hs_formula_denote hs_term_denote hs_extend mem]. reflexivity.
+   - exact Hf.
+--- a/Hw/HNativePositiveRecursion.v
++++ b/Hw/HNativePositiveRecursion.v
+@@ -58,12 +58,18 @@
+   hs_formula_denote M rho (hnp_good_template op) <->
+   hnp_good M (rho 1) (fun n => rho (2+n)) op (rho 0).
+ Proof.
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   unfold hnp_good_template, hnp_good.
+   rewrite (hss_denote_and M classic), (hnb_no_junk_formula_denote M classic).
+   repeat first [progress setoid_rewrite (hnb_relation_formula_denote M classic)
+     |progress setoid_rewrite hnb_embed4_denote
+-    |progress setoid_rewrite hss_denote_all
+-    |progress setoid_rewrite hss_denote_imp].
++    |progress setoid_rewrite all_law
++    |progress setoid_rewrite imp_law].
+   cbn [hs_term_denote hs_extend]. reflexivity.
+ Qed.
+ 
+--- a/Hw/HSetSemantics.v
++++ b/Hw/HSetSemantics.v
+@@ -402,10 +402,12 @@
+   h_formula_denote M rho h_graph_functional_template <-> hs_functional M (rho 0).
+ Proof.
+   unfold h_graph_functional_template, hs_functional.
+-  repeat setoid_rewrite h_denote_all. setoid_rewrite h_denote_imp.
+-  setoid_rewrite (h_denote_and M classic).
+-  setoid_rewrite (h_relation_formula_denote M classic). setoid_rewrite h_denote_eq.
+-  cbn [h_term_denote h_extend]. reflexivity.
++  assert (pointwise : forall (A : Type) (P Q : A -> Prop),
++      (forall x, P x <-> Q x) -> ((forall x, P x) <-> (forall x, Q x))).
++  { intros A P Q equiv. split; intros H x; apply equiv, H. }
++  do 4 (rewrite h_denote_all; apply pointwise; intro).
++  rewrite h_denote_imp, (h_denote_and M classic),
++    !(h_relation_formula_denote M classic), h_denote_eq. reflexivity.
+ Qed.
+ 
+ Theorem h_graph_functional_formula_denote M (classic : h_classical) rho f :
+@@ -485,12 +487,13 @@
+   h_formula_denote M rho h_add_recursion_template <-> hs_add_recursion M (rho 0) (rho 1).
+ Proof.
+   unfold h_add_recursion_template, hs_add_recursion.
+-  repeat setoid_rewrite h_denote_all. setoid_rewrite (h_denote_iff M classic).
+-  repeat setoid_rewrite (h_denote_and M classic).
+-  setoid_rewrite h_denote_mem. setoid_rewrite (h_relation_formula_denote M classic).
+-  setoid_rewrite (h_add_predecessors_formula_denote M classic).
+-  setoid_rewrite (h_add_union_formula_denote M classic).
+-  cbn [h_term_denote h_extend]. reflexivity.
++  assert (pointwise : forall (A : Type) (P Q : A -> Prop),
++      (forall x, P x <-> Q x) -> ((forall x, P x) <-> (forall x, Q x))).
++  { intros A P Q equiv. split; intros H x; apply equiv, H. }
++  do 3 (rewrite h_denote_all; apply pointwise; intro).
++  rewrite (h_denote_iff M classic), !(h_denote_and M classic), !h_denote_mem,
++    (h_relation_formula_denote M classic), (h_add_predecessors_formula_denote M classic),
++    (h_add_union_formula_denote M classic). reflexivity.
+ Qed.
+ 
+ Theorem h_add_recursion_formula_denote M (classic : h_classical) rho delta f :
+--- a/Hw/HSetoidCardinalRelations.v
++++ b/Hw/HSetoidCardinalRelations.v
+@@ -80,7 +80,14 @@
+   hs_formula_denote M rho hcs_functional_template <->
+   forall x y z, hcs_edge M (rho 0) x y -> hcs_edge M (rho 0) x z -> hs_equality M y z.
+ Proof.
+-  unfold hcs_functional_template. hcs_semantics M classic.
++  unfold hcs_functional_template.
++  assert (all_law : forall env body, hs_formula_denote M env (All body) <->
++      @all (hs_carrier M) (fun x => hs_formula_denote M (hs_extend M x env) body))
++    by (intros; reflexivity).
++  repeat setoid_rewrite all_law.
++  setoid_rewrite hss_denote_imp. setoid_rewrite (hss_denote_and M classic).
++  setoid_rewrite (hcs_edge_formula_denote M classic). setoid_rewrite hss_denote_eq.
++  cbn [hs_term_denote hs_extend].
+   split; intros H x y z.
+   - intros H1 H2. apply (H x y z). split; assumption.
+   - intros [H1 H2]. exact (H x y z H1 H2).
+@@ -90,7 +97,14 @@
+   hs_formula_denote M rho hcs_injective_template <->
+   forall x y z, hcs_edge M (rho 0) x z -> hcs_edge M (rho 0) y z -> hs_equality M x y.
+ Proof.
+-  unfold hcs_injective_template. hcs_semantics M classic.
++  unfold hcs_injective_template.
++  assert (all_law : forall env body, hs_formula_denote M env (All body) <->
++      @all (hs_carrier M) (fun x => hs_formula_denote M (hs_extend M x env) body))
++    by (intros; reflexivity).
++  repeat setoid_rewrite all_law.
++  setoid_rewrite hss_denote_imp. setoid_rewrite (hss_denote_and M classic).
++  setoid_rewrite (hcs_edge_formula_denote M classic). setoid_rewrite hss_denote_eq.
++  cbn [hs_term_denote hs_extend].
+   split; intros H x y z.
+   - intros H1 H2. apply (H x y z). split; assumption.
+   - intros [H1 H2]. exact (H x y z H1 H2).
+--- a/Hw/HSetoidFiniteSets.v
++++ b/Hw/HSetoidFiniteSets.v
+@@ -154,10 +154,16 @@
+   hs_formula_denote M rho hcs_finite_template <-> hcs_finite M (rho 0).
+ Proof.
+   unfold hcs_finite_template, hcs_finite.
++  pose proof (hss_denote_all M) as all_law.
++  change (forall env body, hs_formula_denote M env (All body) <->
++    @all _ (fun x => hs_formula_denote M (hs_extend M x env) body)) in all_law.
++  pose proof (hss_denote_imp M) as imp_law.
++  change (forall env l r, hs_formula_denote M env (Imp l r) <->
++    Basics.impl (hs_formula_denote M env l) (hs_formula_denote M env r)) in imp_law.
+   repeat first [progress setoid_rewrite (hcs_adjoin_formula_denote M classic)
+     |progress setoid_rewrite hss_empty_denote
+-    |progress setoid_rewrite hss_denote_all
+-    |progress setoid_rewrite hss_denote_imp].
++    |progress setoid_rewrite all_law
++    |progress setoid_rewrite imp_law].
+   setoid_rewrite hss_denote_mem. cbn [hs_term_denote hs_extend]. reflexivity.
+ Qed.
+ 

@@ -1,0 +1,19 @@
+From ManuscriptSignedSubstitution Require Receiver ConversionUse.
+Print Assumptions Fold.run.
+Print Assumptions Scopes.from_row.
+Print Assumptions Operand.deeper.
+Print Assumptions Logical.trans_case.
+Print Assumptions Congruence.left_case.
+Print Assumptions Congruence.right_case.
+Print Assumptions Contract.beta.
+Print Assumptions Endpoint.from_rows.
+Print Assumptions Endpoint.signed.
+Print Assumptions Inputs.prepare.
+Print Assumptions Actual.from_rows.
+Print Assumptions Window.funded.
+Print Assumptions Allocate.services.
+Print Assumptions Bank.with_bank.
+Print Assumptions Receipt.structural.
+Print Assumptions Receipt.paid.
+Print Assumptions Receiver.at_receiver.
+Print Assumptions ConversionUse.install.

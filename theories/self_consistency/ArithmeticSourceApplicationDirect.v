@@ -2,7 +2,7 @@
     child outputs. A lambda uses its whole selected subject history. A
     neutral application uses its own normal form and an empty suffix. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticTermTowerBounds
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticTermTowerBounds
  ArithmeticModelCarrier ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticBinaryConstructors ArithmeticSourceTreeInduction ArithmeticTypedSourceApplicationCases
  ArithmeticTypedSourceApplicationDispatch ArithmeticTypedSourceImages ArithmeticTypedSourcePackets ArithmeticTypedSourceTransfer ArithmeticTypedSourceBinderPackets
  ArithmeticSourceSubstitutionReadbackInputs ArithmeticSourceSubstitutionReadbackPrice ArithmeticSourceSubstitutionDestination ArithmeticSelectedSourceHistories
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticSourceApplicationDirect.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticClauseFormula.ArithmeticClauseFormula.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticClauseFormula.ArithmeticClauseFormula EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation app:=(binary TApp).
 Local Abbreviation pi:=ArithmeticTypedSourceBinderPackets.pi.
@@ -27,7 +27,6 @@ Local Abbreviation prefix:=ArithmeticLambdaWorkerProfile.prefix.
 Local Abbreviation ready:=ArithmeticParallelPassBounds.ready.
 Local Abbreviation runs:=ArithmeticParallelPassBounds.runs.
 Local Abbreviation grade:=ArithmeticTypedSourceGradeCertificate.grade.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Local Opaque iterate.
 Definition output mode (w:fs) u:=match mode with None=>u|Some k=>app (node (Some k)(w 0)(w 1))(w 2) end.
 Definition length (mode:option ArithmeticWorkerTransportNeutral.kind) r:=match mode with None=>Succ r|Some _=>Zero end.

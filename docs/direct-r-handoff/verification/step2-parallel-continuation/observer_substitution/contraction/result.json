@@ -1,0 +1,45 @@
+{
+  "checked": {
+    "candidate": 780,
+    "pristine": 150
+  },
+  "identical_context": true,
+  "input_sha256": "d26e324e0bf5c0112a8e2d795287a60c784c6938e48bab3e0d63114b0daddebb",
+  "objects_sha256": "aebceea71811361d8deb3c76f83257199dac4bd1295c427a8013067309a4af5e",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "reports": [
+    "ObserverSubstitution.ForwardWitness.checked",
+    "ObserverSubstitution.ForwardLookup.extend",
+    "ObserverSubstitution.ForwardBudget.descend",
+    "ObserverSubstitution.ForwardBudget.cell_next",
+    "ObserverSubstitution.ForwardShiftBranches.lambda_case",
+    "ObserverSubstitution.ForwardShiftBranches.app_case",
+    "ObserverSubstitution.ForwardShiftBranches.cons_case",
+    "ObserverSubstitution.ForwardShift.transport",
+    "ObserverSubstitution.ForwardShift.insert_head",
+    "ObserverSubstitution.ForwardBank.initial",
+    "ObserverSubstitution.ForwardBank.under_binder",
+    "ObserverContraction.Leaves.selected_case",
+    "ObserverContraction.Nodes.lambda",
+    "ObserverContraction.Nodes.application",
+    "ObserverContraction.Tree.step",
+    "ObserverContraction.Children.step",
+    "ObserverContraction.Graft.all_witnesses",
+    "ObserverContraction.Graft.substitute",
+    "ObserverContraction.Contract.contract",
+    "ObserverContraction.Endpoint.at_width",
+    "ObserverContraction.Endpoint.universal"
+  ],
+  "revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "source_objects": 581,
+  "status": "passed",
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  },
+  "archive_sha256": "e641acde7eafe3991416cabbd14d78c0ad29e2207d7499d9be54ca4f35015af2",
+  "scoped_dependencies": 580
+}

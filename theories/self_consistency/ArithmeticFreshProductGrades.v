@@ -2,7 +2,7 @@
     grades of its declared product. Compute the adjacent shift and its
     lookup from the declaration before comparing the caller's product. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticArgumentPruning
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda ArithmeticTypedSourceTransfer
  ArithmeticTypedSourceWeakening ArithmeticTypingShiftSetup ArithmeticTypingShiftCarrier ArithmeticTypingShiftTransport ArithmeticTypingShiftWitnesses
@@ -54,7 +54,7 @@ Definition premises F Y (p:fs):=And (S.conditions F)(And (mods Y)
 Definition agree (p:fs):=And (Eq (p 14)(p 7))(Eq (p 16)(p 9)).
 Lemma premises_ren F Y p f:rename_formula f (premises F Y p)=premises (S.rename_parameters f F)(ArithmeticHereditaryNormalSetup.rename_parameters f Y)(ren f p).
 Proof. unfold premises,ctx,decl,use_pi;cbn [rename_formula];rewrite S.conditions_rename,ArithmeticTypedSourceTransfer.models_rename,ArithmeticHereditaryNormalSyntax.normal_rename,sorted_rename,!ArithmeticRankedLookupInterfaces.grades_ren,typing_rename,number_rename,!ArithmeticBinaryConstructors.binary_rename,ArithmeticArgumentPruning.unary_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
+Import EAProofTactics.ProjectGet.
 Definition at_parts G F Y p z U V (P:derives G (premises F Y p)) (H:derives G (shift F Zero (decl p) z))
  (E:derives G (Eq z (pi U V))) (A:derives G (shift F Zero (p 2) U)) (B:derives G (shift F (Succ Zero)(p 3) V)):derives G (agree p).
 Proof.

@@ -1,0 +1,59 @@
+{
+  "toolchain": "Rocq 9.2, isolated one-job incremental compile",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "cwd": "/Users/akuklev/air/pts-rk/_build/retained-domain-dec1",
+  "units": {
+    "Program": {
+      "start": "2026-12-01T19:22:19.239079+00:00",
+      "end": "2026-12-01T19:22:21.104492+00:00",
+      "exit": 0,
+      "sha256": {
+        "Program.v": "a21581adf912a2587f45a5e6b36c97f13ad78872fb7b9e2121ee9c9159ba953d",
+        "Program.log": "b276c4a466febd114ebf78a84102235baa855fd997bac98cfb941dc9b3b906dd",
+        "Program.vo": "9d6dcdb062ba42c39fd1652de0732370b9aee4bb86b841d02de16b0a0580358b"
+      },
+      "closed": 3
+    },
+    "Domain": {
+      "start": "2026-12-01T19:23:12.227924+00:00",
+      "end": "2026-12-01T19:23:13.909928+00:00",
+      "exit": 0,
+      "sha256": {
+        "Domain.v": "bed078a2f150ccb82d9ed14f059e985d97ce560a5d2c37d0a4a45f611783a55a",
+        "Domain.log": "498851cf715ee5f0feef0676c42be53f0a656dd6826d3139b9b29699302eca09",
+        "Domain.vo": "eba7818e310811099c8554a76f24b4f63d11052bc2178abb0b9af0987d84315b"
+      },
+      "closed": 4
+    },
+    "Construct": {
+      "start": "2026-12-01T19:24:05.900042+00:00",
+      "end": "2026-12-01T19:24:07.916381+00:00",
+      "exit": 0,
+      "sha256": {
+        "Construct.v": "bc62756c068ae122e3ed492a91950b6d890a6414b1d33cb507aa9e42dfba0806",
+        "Construct.log": "1ad0a1bb157b220e235e4c506f9acc2de5d393864e6559bf01a9c800ade644e0",
+        "Construct.vo": "d6cf19da6a77628eb2327c999be53d328e0acbcc03f40e16aef436174641405e"
+      },
+      "closed": 3
+    },
+    "Canonical": {
+      "start": "2026-12-01T19:25:16.229624+00:00",
+      "end": "2026-12-01T19:25:17.931314+00:00",
+      "exit": 0,
+      "sha256": {
+        "Canonical.v": "ea4647e407723c0461ab5eb1319c0f804be20558a9941c131ef00038d030879f",
+        "Canonical.log": "428e4c93c5ad1e4fdb6ff49aa2bf0fd3f1dcc29553de2f1979163bdc18a05f3d",
+        "Canonical.vo": "7623590800efe43e574a744a71780a08f7ba6d9ae427cacb77e9d5c91e701c46"
+      },
+      "closed": 2
+    }
+  },
+  "focus": "rocq check -o -norec on all four new objects; dependencies loaded from cache. Combined recursive/pristine acceptance separate.",
+  "dune": "9c0668a2d14cb6080fdc3b730ded834ecd21bc27ac00ed9ce178efff0544f7c1",
+  "archive_sha256": "a702be50f33b46515a3a73bb8c84759dfbdebff61fa9eb6b2f6516ebacc9d06f",
+  "intermediate_failures": [
+    "Program: missing imported name, predicate instantiation and namespace, exits 1.",
+    "Domain: implicit constructor in tag comparison, exit 1.",
+    "Canonical: tactic sequencing on biconditional, exit 1."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "groups": {
+    "typing/stage": [
+      "ComparisonQuery", "ComparisonRows", "HeightQuery", "StageSorts", "ScopedSorts", "SortSites",
+      "ProductPair", "AllocatedIndices", "ProductFormation", "ConversionPair", "LeafPairs", "PhaseAnchor",
+      "AbstractionPair", "ProductChoice", "CodomainView", "SelectedCodomain", "CodomainProjection",
+      "CodomainPacket", "ApplicationSites", "InstanceFrame", "InstancePacket", "ApplicationPair"
+    ],
+    "typing/application": ["Application"],
+    "typing/height": ["DepthQuery", "History", "ChildRead", "PairRead"]
+  },
+  "reports": [
+    "ComparisonRows.at_pair", "HeightQuery.read", "ProductFormation.from_children", "LeafPairs.sorts", "LeafPairs.variables",
+    "ConversionPair.left", "ConversionPair.right", "AbstractionPair.from_children", "CodomainPacket.allocated",
+    "Application.from_children", "Application.fits", "DepthQuery.introduce", "DepthQuery.read",
+    "History.induction", "ChildRead.physical", "PairRead.physical"
+  ]
+}

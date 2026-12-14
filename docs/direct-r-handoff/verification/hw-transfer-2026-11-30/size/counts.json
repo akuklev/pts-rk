@@ -1,0 +1,92 @@
+{
+  "counts": {
+    "encoded_C": {
+      "formulas": 234953246,
+      "terms": 105805874,
+      "parser_nodes": 838150578,
+      "depth": 951,
+      "cells": 3010856301,
+      "maxvar": 149,
+      "tree_nodes": 994782915,
+      "tree_depth": 1300,
+      "ast_nodes": 340759120,
+      "text_with_LF": 2454393402,
+      "minified_text_no_LF": 2113634282,
+      "formula_code_bit_length": 2974206704,
+      "formula_code_min_bytes": 371775838
+    },
+    "DoubleS": {
+      "formulas": 5064537901,
+      "terms": 4881792887,
+      "parser_nodes": 25635948596,
+      "depth": 1154,
+      "cells": 8915511235,
+      "maxvar": 149,
+      "tree_nodes": 31379235615,
+      "tree_depth": 1671,
+      "ast_nodes": 9946330788,
+      "text_with_LF": 71838233592,
+      "minified_text_no_LF": 61891902804,
+      "formula_code_bit_length": 81945013453,
+      "formula_code_min_bytes": 10243126682,
+      "canonical_proof_text_lower_bound": 143676467182,
+      "any_accepted_text_proof_bytes_lower_bound": 123783805608,
+      "binary_proof_bytes_lower_bound": 20486253364
+    },
+    "NAT0": {
+      "formulas": 20704064058,
+      "terms": 11531653664,
+      "parser_nodes": 79620457295,
+      "depth": 1303,
+      "cells": 23183603400,
+      "maxvar": 149,
+      "tree_nodes": 94769479145,
+      "tree_depth": 1841,
+      "ast_nodes": 32235717722,
+      "text_with_LF": 225545707413,
+      "minified_text_no_LF": 193309989691,
+      "formula_code_bit_length": 243903160053,
+      "formula_code_min_bytes": 30487895007,
+      "canonical_proof_text_lower_bound": 451091414824,
+      "any_accepted_text_proof_bytes_lower_bound": 386619979382,
+      "binary_proof_bytes_lower_bound": 60975790014
+    },
+    "small_proof_comparison": {
+      "EA": {
+        "proof_lines": 12,
+        "v1_bytes": 11505,
+        "text_bytes": 80933
+      },
+      "H": {
+        "proof_lines": 12,
+        "v1_bytes": 3886,
+        "text_bytes": 29719
+      }
+    }
+  },
+  "work": {
+    "input_term_DAG": 6203,
+    "trace_constructors": 3775,
+    "graph_states": 50757,
+    "predicate_DAG": 36015
+  },
+  "controls": {
+    "literal_control": {
+      "formulas": 110,
+      "terms": 51,
+      "parser_nodes": 391,
+      "depth": 57,
+      "cells": 114,
+      "maxvar": 10,
+      "tree_nodes": 459,
+      "tree_depth": 76,
+      "ast_nodes": 161,
+      "text_with_LF": 1116,
+      "minified_text_no_LF": 955,
+      "formula_code_bit_length": 1279,
+      "formula_code_min_bytes": 160
+    },
+    "extracted_atomic_cases": 21,
+    "CLI_fixture": "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01"
+  }
+}

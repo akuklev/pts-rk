@@ -1,7 +1,7 @@
 (** Read the original, unnormalized substitution by following its counted
     source prefix and the actual stored greedy suffix to a normal endpoint. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticFusedZeroFrameWitnesses ArithmeticSeededGreedyReadback
  ArithmeticSourceSubstitutionPrefixModels ArithmeticStandardChainSyntax ArithmeticStandardProgram ArithmeticReadbackCommonChain ArithmeticLambdaWorkerProfile ArithmeticParallelPassObservation
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticConstructedStandardReadbackSyntax ArithmeticHereditaryNormalSetup ArithmeticFiniteSetActions.
@@ -24,7 +24,7 @@ Local Abbreviation site:=ArithmeticSourceSubstitutionPrefixModels.site.
 Local Abbreviation limit:=ArithmeticSourceSubstitutionPrefixModels.limit.
 Local Abbreviation storage:=ArithmeticFiniteSetActions.capacity.
 Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Definition observers B U F H L i:=nth i [B;B;B;B;U;F;H;L] Zero.
 Definition from_path G q J T N C n s y u r B U F H L k
  (M:derives G (frame q)) (CM:derives G (common B U F H L)) (A:derives G (path B U L n s y k)) (MJ:derives G (model J T (Succ J)))

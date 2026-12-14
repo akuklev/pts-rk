@@ -2,7 +2,7 @@
     may type the previous result there. Alternatively its original classifier
     substitution and readback can identify the very same computed product. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticTypingFunctionality ArithmeticReadbackFunctionality ArithmeticSubstitutionFunctionality ArithmeticFactTransport ArithmeticTypedSourceTransfer
  ArithmeticCapturedIntermediate ArithmeticCapturedLowerEntry ArithmeticGuardedCapturedStream ArithmeticGuardedReturnOccurrence ArithmeticGuardedStreamStart
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticBinaryConstructors ArithmeticParallelPassObservation ArithmeticSourceModelWitnesses ArithmeticDomainSyntax.
 Module ArithmeticGuardedCapturedAlignment.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation row:=ArithmeticCapturedLowerEntry.row. Local Abbreviation pi:=(binary TPi). Local Abbreviation lam:=(binary TLam).
 Local Abbreviation pair Q:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound Q)(syntax_table Q)(normal_bound Q)(normal_table Q)).
 Local Abbreviation receipt Q:=(ArithmeticNeutralClassifierReadback.receipt (syntax_bound Q)(syntax_table Q)(normal_bound Q)(normal_table Q)).
@@ -19,7 +19,6 @@ Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviati
 Local Abbreviation act:=ArithmeticParallelPassObservation.ren. Local Abbreviation rn:=rename_term.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation cont:=ArithmeticGuardedCapturedStream.continuation.
 Local Abbreviation cap:=ArithmeticGuardedCapturedStream.cap.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition same_room G P Q Z v (pl:room G P Q Z v):room G Q Q Z v.
 Proof. destruct pl as [mq _ tail a b c d e f];constructor;first [assumption|exact (ArithmeticGuardedReturnOccurrence.same_model _ _ mq)]. Defined.
 Definition by_typing G Q Z n D F T V A B z ca cb (qz:derives G (inc Q Z))

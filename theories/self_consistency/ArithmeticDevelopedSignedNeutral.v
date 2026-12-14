@@ -1,21 +1,20 @@
 (** A non-lambda request from the signed operand table has a variable
     at the head of its entire left spine, on the actual pass carrier. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCallArguments ArithmeticFusedSelectedQuery ArithmeticFusedSelectedQueryTable ArithmeticFusedSelectedTypedMarkQuery ArithmeticFusedSelectedQuerySource
  ArithmeticFusedSelectedQueryPolicy ArithmeticFusedSelectedOperandLookup ArithmeticFusedSelectedTypedMarkTable ArithmeticFusedOccurrenceCopyRequests ArithmeticFusedOccurrenceCopyHead
  ArithmeticFusedOccurrenceCopySpineDemand ArithmeticFusedOccurrenceCopySpineGenerated ArithmeticFusedOccurrenceCopySpineNeutralSource ArithmeticFusedOccurrenceCopySpineClosed
  ArithmeticDevelopedSourcePolicy ArithmeticDevelopedSourceDecode ArithmeticDevelopedIssuedSource ArithmeticUniformSweepSite ArithmeticLiftedPassRows ArithmeticUniformStampObservers
  ArithmeticSelectedStampWitness ArithmeticHereditaryNormalSetup ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticDevelopedSignedNeutral.
-Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions.
+Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation st:=subst_term. Local Abbreviation rho:=ArithmeticFusedSelectedQueryPolicy.env.
 Local Abbreviation sx:=ArithmeticSelectedStampWitness.sub. Local Abbreviation ss:=ArithmeticSuperdevelopmentSubstitutionInduction.sub.
 Local Abbreviation permit:=ArithmeticDevelopedSourcePolicy.permission. Local Abbreviation allow:=ArithmeticUniformSweepSite.allowed.
 Local Abbreviation aux:=ArithmeticFusedSelectedOperandLookup.aux. Local Abbreviation cell:=ArithmeticFusedSelectedQuery.cell. Local Abbreviation code:=ArithmeticFusedSelectedQuery.code.
 Local Abbreviation cap:=ArithmeticFusedSelectedQuerySource.cap. Local Abbreviation prior:=ArithmeticFusedSelectedTypedMarkQuery.value. Local Abbreviation shape:=ArithmeticFusedOccurrenceCopyHead.shape.
 Local Abbreviation inert:=ArithmeticFusedOccurrenceCopySpineClosed.inert. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H)in get a].
 Theorem signed G X Z n t l i j B (checker:derives G(ArithmeticHereditaryNormalSetup.conditions(ArithmeticSelectedStampWitness.obs X)))
  (graph:derives G(ArithmeticFusedSelectedTypedMarkTable.model X Z))(source:derives G(prior X Z(code Zero n t l i j)))
  (bound:derives G(Le t B))(neutral:derives G(Not(shape true t))):derives G(inert B t).

@@ -3,7 +3,7 @@
     Its operand cannot itself be that variable: its two types would be a
     product and that product's proper first subterm. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticArgumentPruning
  ArithmeticTreeDeductions ArithmeticCallCongruence ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticTypingFunctionality ArithmeticNaturalModelRecovery ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticUniformRankedNodes
@@ -15,7 +15,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicApplicationGrade.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation var:=(unary TVar). Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi). Local Abbreviation app:=(binary TApp).
 Local Abbreviation rn:=rename_term. Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation typed:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models.
@@ -25,7 +25,6 @@ Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp. Local Abbrev
 Local Abbreviation orig:=ArithmeticOriginalApplicationOccurrences.origin. Local Abbreviation src:=ArithmeticSelectedLambdaComparison.source.
 Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready. Local Abbreviation ent:=ArithmeticRankedRedexCases.entry.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in get V].
 Local Ltac fields:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition numeral G box k c old x mark u b fp n A t z (M:derives G (cm box))(L:derives G (sm fp))
  (copy:derives G (move box k x mark (var c) old u b))(step:derives G (swept fp n u b (lam A t) z)):

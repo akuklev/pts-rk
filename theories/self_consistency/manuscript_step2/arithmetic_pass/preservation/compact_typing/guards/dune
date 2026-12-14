@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptCompactGuards)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptArithmeticDecoration ManuscriptErasureLifting ManuscriptPhysicalSigned
+  ManuscriptSignedSubstitution AgreementIntegration))

@@ -2,7 +2,7 @@
     body stamp at the original typing rule. The same stamp initializes both
     child histories in the contractum of the generated beta firing. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticBinaryConstructors
  ArithmeticCallSyntax ArithmeticRankedRedexProgram ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves
  ArithmeticSelectedDeclarationHead ArithmeticSelectedStampTyping ArithmeticSelectedStampSynthesis ArithmeticSelectedStampInduction
@@ -16,7 +16,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term.
 Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation env:=(binary GExtend). Local Abbreviation app:=(binary TApp).
@@ -28,7 +28,6 @@ Local Abbreviation orig:=ArithmeticOriginalApplicationOccurrences.origin. Local 
 Local Abbreviation inp X S1:=(ArithmeticSelectedDeclarationHead.inputs S1 (prefixes X)(obs X)).
 Local Abbreviation ty:=ArithmeticLambdaGradeDecoration.typed. Local Abbreviation mk:=ArithmeticLambdaGradeDecoration.marked.
 Local Abbreviation site:=ArithmeticApplicationOccurrenceReturn.at_site.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let u:=constr:(and_right _ _ _ H) in field u].
 
 Definition body_mark (a:fs):=label (a 5)(a 10)(a 12).
 Lemma body_mark_ren s f:rn f (body_mark s)=body_mark (rs f s).

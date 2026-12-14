@@ -1,0 +1,119 @@
+{
+  "archive_readback": true,
+  "baseline": {
+    "auxiliary_direct": {
+      "closed": 2,
+      "exit": 0,
+      "printed": [
+        "elaborate",
+        "consistency"
+      ],
+      "source_sha256": "39a121f48b8668a56be9532b8bdc6a8d1cd4c881b85025cf558cd5c9d343c007",
+      "vo_sha256": "efcea5e7757e94f80985aa7bd2332906f75e8e65a6c8f5fc946a0fdea5a919f7"
+    },
+    "covered": 4788,
+    "external_modules": 412,
+    "fixed_level_receipt": "798838f12862cf8be5ab1eb9a678531de34d74abb86ea783517fa7c324872c6d",
+    "frozen_project_objects": 4587,
+    "hw_source_matches": 193,
+    "native_receipt": "a5905f9ebf61b47c9263901860780eb60fa0a1a7f0b81ee7223c7845e5ed69da",
+    "native_sources": "4674568099295eeb33e14257fefd95e579faad8da289513e1e3c5c97bdd26105",
+    "previous": "b1a8775baff8d618069f10d4e0827155dedcffd658da93f171a07a2525ef748c",
+    "previous_root": {
+      "object": "e5dc4651deb6c34c0205d5def3da4a0c9c8120faa020aead72dcceb88d8d1785",
+      "path": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/complete/Endpoint.v",
+      "source": "39a121f48b8668a56be9532b8bdc6a8d1cd4c881b85025cf558cd5c9d343c007"
+    }
+  },
+  "capacity_regression_receipt_sha256": "c7bae14e4eaef08da500a5e7f3619111bf982eed525cda70be63d420344b18d3",
+  "complete": "2026-12-02T21:26:06.532607+00:00",
+  "context_matches": true,
+  "coverage_sha256": "4e6c82850594507aa75e97f1fc1b0ea1fcc898e109b3a649994312672e89d53b",
+  "direct": 48,
+  "evidence_archive": {
+    "members": 148,
+    "sha256": "dec6c50c1f8f7e1760a2f9651eb21c5477002b1d5945bfcc55f6d871258f376f"
+  },
+  "external_objects": 239,
+  "focus": 41,
+  "full_sources": {
+    "bytes": 5633644,
+    "members": 4942,
+    "order_sha256": "bca96f082a47c3ad448603e3583dc82a56642da9af7e9afa4164a0dfdd9239be",
+    "sha256": "de17c92c5ca89d8def56ab47f254957141cfca3e04df071f081d9791f6a41e09"
+  },
+  "inherited": 5105,
+  "kernel_log_sha256": "e3ba1aa9a83a601e1e039323d0aa56ffa9fac71c18a71181f578ed352afef971",
+  "loaded": 5153,
+  "main_six_source_freeze_sha256": "ab367b3097fa5b5be51ae2616570cdbf9fb3d8d5bfb4592389f8af00ddd01ba7",
+  "previous": "stage-A",
+  "previous_receipt_sha256": "2df9f2229c22fe2d97b8928e0f1a795ecd4addf5c0d84428419b101e34fe4515",
+  "pristine": 150,
+  "pristine_context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "probes": 3,
+  "readback": "2026-12-02T21:27:48.209762+00:00",
+  "replay_sha256": "0b0c34b428ee246342149a982464ee261974cd7f1a9533208f1ee62670149e91",
+  "reports_closed": 119,
+  "reports_total": 119,
+  "roots": [
+    "ClassifierTest.Admission",
+    "ClassifierTest.Comparison",
+    "ClassifierTest.FiniteLevel",
+    "ClassifierTest.Observation",
+    "Fragments.LevelBoundary",
+    "HRealization.HInterpretWFDomain",
+    "Uniform.Capacity",
+    "Uniform.Certificates",
+    "Uniform.FiniteTable",
+    "Uniform.GroundLogic",
+    "Uniform.Language",
+    "Uniform.RowProof",
+    "Uniform.Selector",
+    "Uniform.Standard",
+    "Uniform.StandardLevel",
+    "Uniform.Validation",
+    "UniformBoundary.Carrier",
+    "UniformBoundary.GuardedAddition",
+    "UniformBoundary.Orders",
+    "UniformBoundary.Padding",
+    "UniformInstance.Trial",
+    "UniformLogic.Branch",
+    "UniformLogic.CarrierTest",
+    "UniformLogic.Contract",
+    "UniformLogic.Control",
+    "UniformLogic.Replay",
+    "UniformReadback.Boundary",
+    "UniformTarget.Actual",
+    "UniformTarget.Cut",
+    "UniformTarget.Order",
+    "UniformTarget.Partial",
+    "UniformTarget.Successor",
+    "UniformTest.Admission",
+    "UniformTest.Diagram",
+    "UniformTest.Endpoint",
+    "UniformTest.Hierarchy",
+    "UniformTest.Order",
+    "UniformTest.Ordinal",
+    "UniformTest.Selected",
+    "UniformTest.Separation",
+    "UniformTest.Threshold",
+    "StepThreeAudit.ClassifierGate",
+    "StepThreeAudit.Gates",
+    "StepThreeAudit.Repaired"
+  ],
+  "source_archive": {
+    "members": 46,
+    "sha256": "c06d85b6682c0d002ed291a05fd4f0f7f589a18b65732343b276f043770da2c6"
+  },
+  "source_freeze_sha256": "cb912cb97eda656914e81699ee4acc5aa163cd3e9a09f5311518dac2abf65830",
+  "uncovered": 0,
+  "weekly": {
+    "cap": 55,
+    "latest": [
+      "2026-12-02T21:26:00.996Z",
+      49.0
+    ],
+    "peak": 49.0,
+    "start": 45
+  }
+}

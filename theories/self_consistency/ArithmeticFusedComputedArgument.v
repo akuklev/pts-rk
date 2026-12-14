@@ -1,7 +1,7 @@
 (** Recover the atomic argument from the actual computed child and retained
     original typing. Compact scope is derived, not stored as an extra invariant. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
  ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticHereditaryProgram
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypingScopes
@@ -26,7 +26,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticFusedFutureWorldEnvironment.ArithmeticFusedFutureWorldEnvironment.
 Local Abbreviation K P:=(ArithmeticWorkerConstructionSetup.source (construction P)).
 Local Abbreviation budget:=ArithmeticFusedAtomicAppendBudget.budget.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in getH T].
+Local Ltac getH H := ea_project H.
 Definition normal_start G P (M:derives G (initial P)):
  derives G (ArithmeticFusedFutureOffsetNormals.start (frame P Zero Zero Zero Zero)).
 Proof. pose proof (and_left _ _ _ M) as R;apply and_intro;[getH R|apply and_intro;[getH R|apply and_intro;getH M]]. Defined.

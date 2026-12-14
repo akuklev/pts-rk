@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptShiftHandler)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticDecoration ManuscriptSourceSix ManuscriptPassRounds ManuscriptFormationGraph ManuscriptFundedFrame ManuscriptFundedReplay
+  ManuscriptShiftInduction ManuscriptShiftSchema ManuscriptShiftNodes ManuscriptShiftSyntax ManuscriptShiftChoice))

@@ -3,7 +3,7 @@
     observer an independently successful target classifier reading suffices,
     with its value identified from the two original paths. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedSourcePackets ArithmeticTypedSourceTransfer ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedSymbolicSite ArithmeticFusedSymbolicLambdaReturn ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicProductReturn ArithmeticCapturedInnerReadCases
  ArithmeticFusedPathDeclarationApplicationSource ArithmeticFusedPathDeclarationNeutralSquare ArithmeticFusedPathDeclarationNeutralEndpoint ArithmeticFusedPathDeclarationSquareRows
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedPathDeclarationNeutral.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
 Local Abbreviation st:=ArithmeticFusedSymbolicSite.state. Local Abbreviation pay:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window.
@@ -22,8 +22,7 @@ Local Abbreviation witness:=ArithmeticFusedPathDeclarationSquareRows.witness. Lo
 Local Abbreviation children:=ArithmeticFusedPathDeclarationNeutralEndpoint.children. Local Abbreviation ext:=(binary GExtend). Local Abbreviation srt:=(unary TSort).
 Local Abbreviation raw Q op xs:=(fact(syntax_table Q)(Succ(syntax_bound Q))op xs).
 Local Abbreviation res Z:=(ArithmeticNeutralClassifierReadback.receipt(syntax_bound Z)(syntax_table Z)(normal_bound Z)(normal_table Z)).
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Local Ltac take m h law := ea_transport m h law.
 Definition scope_room G Q Z (incl:derives G(inc Q Z))(fund:derives G(pay Q Z)):derives G(And(Le(syntax_bound Q)(syntax_bound Z))(Le(ArithmeticScopeCarrier.scope_limit(normal_bound Q))(syntax_bound Z))).
 Proof.
  apply and_intro;[field incl|]. pose(n:=normal_bound Q).

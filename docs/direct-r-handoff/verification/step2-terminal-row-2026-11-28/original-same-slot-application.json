@@ -1,0 +1,50 @@
+{
+  "application_head_degree": 2048,
+  "application_head_depth": 74,
+  "archive": "original-same-slot-application.tar.gz",
+  "archive_sha256": "1375d992867e8b50f2b991d5a283c2ba58e44d463fe3101ed20db25f5bec7ca7",
+  "assumptions_reports": {
+    "Application": 4,
+    "Caller": 2,
+    "Public": 2,
+    "Slack": 3
+  },
+  "callable_theorem": "SubApplication.Public.individual",
+  "checked": 3201,
+  "closed_reports": 11,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "guaranteed_additional_levels": 192,
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "kernel_exit": 0,
+  "kernel_s": 611.533,
+  "kernel_sha256": "9b6225a022b98d3f8aec80c7bb4a4670917410ee51f5b25f7f424b3718ecbcc2",
+  "key_tag": 6,
+  "literal_rule_position": 71,
+  "loaded": 3201,
+  "original_rate": 544,
+  "pristine_equal": true,
+  "private_loadpaths": [
+    "repo/_build/step2-substitution-application.RdEVtLBL/verified/src"
+  ],
+  "project_sources": 2966,
+  "public_theorem": "SubApplication.Public.universal",
+  "rebuilt_modules": [
+    "SubApplication.Slack",
+    "SubApplication.Application",
+    "SubApplication.Public",
+    "SubApplication.Caller"
+  ],
+  "source_sha256": {
+    "Application": "bbcbd55f3ea565612c4d4b4482257db292081731163231f3b68c456a3ca22327",
+    "Caller": "0a9d3f492d20eb4b0cb7883eb61e6d9252128ab6923224ffb24dc7fed6cb3b22",
+    "Public": "5a496b407e4ee0ef6cf0bdc3af5fd802ba2d94e751ac319412b8c8170d233cd0",
+    "Slack": "07258268a72b6cb33f2e9d285bb17a727562fb1282ac9d4a77cef65ca2b852b2"
+  },
+  "substitution_scale": 64,
+  "target": "SubApplication.Caller",
+  "versions": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ]
+}

@@ -2,7 +2,7 @@
     source binder. The strict original child supplies its own arity,
     declaration lookup scopes and a bound on the fresh term code. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticAdditionCancellation
  ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNumeralDeductions
  ArithmeticStructuralCallBounds ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
@@ -27,7 +27,7 @@ Local Abbreviation live:=ArithmeticFusedClosureIndex.live.
 Local Abbreviation stored:=ArithmeticFusedClosureBudget.stored.
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation fresh:=(unary TVar (nc 0)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
+Import EAProofTactics.ProjectField.
 
 Section Child.
 Context (G:list formula) (O J:parameters) (W:ArithmeticWorkerConstructionSetup.parameters)

@@ -1,14 +1,14 @@
 (** A returned lambda inherits its exact domain and body grades from the
     callee body or the argument of this very contraction. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticRankedSubstitutionSupply
  ArithmeticSourceModelWitnesses ArithmeticStampCopyViews ArithmeticStampCopySupply ArithmeticGuardedContractumAmbient ArithmeticCopiedLambdaOrigin ArithmeticWorkerLambdaInterface ArithmeticLambdaProfile
  ArithmeticUniformStampObservers ArithmeticUniformLambdaView ArithmeticOffsetSubstitutionSetup ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticWorkerLambdaOrigins.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation lam:=(binary TLam).
@@ -28,7 +28,6 @@ Lemma live_ren p s f:rename_formula f (live p s)=live (ren f p)(ren f s).
 Proof. unfold live;cbn [rename_formula];rewrite ArithmeticUniformStampObservers.models_ren,!ArithmeticUniformStampObservers.row_ren;reflexivity. Qed.
 Lemma answer_ren p s i j f:rename_formula f (answer p s i j)=answer (ren f p)(ren f s)(rn f i)(rn f j).
 Proof. unfold answer;cbn [rename_formula];rewrite !ArithmeticLambdaProfile.has_ren;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Local Ltac move_shape mv E:=let z:=fresh in pose proof (mv _ E) as z;cbn [rename_formula] in z;rewrite binary_rename in z;exact z.
 Definition retained G p s P C A t B u l v al bl ag bg dom ah bh
  (F:fam G s P)(M:derives G (live p s))(CM:derives G (graph s C))(H:derives G (copy s C l))(E:derives G (Eq (s 30)(lam A t)))(D:derives G (Eq (s 36)(lam B u)))

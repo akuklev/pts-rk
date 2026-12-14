@@ -1,0 +1,119 @@
+{
+  "utc": "2026-11-29T04:40:16.415064+00:00",
+  "source": "theories/self_consistency/ArithmeticDevelopedRegionalChildQuery.v",
+  "source_sha256": "2cbf11284b8bb076df7f9c88b80765a76603e8be1f112ac247e1f095567108c2",
+  "vo_sha256": "021b136a3f9475d138c0564678e23707d214d0d45fa1f5d3305f3c4d38c68975",
+  "toolchain": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "overlay": {
+    "directory": "_build/step2-remote/regional-child-query-independent",
+    "kernel_snapshot": "kernel-first-return-9rqfiuu3",
+    "supplement": "regional-booking-audit",
+    "verified_hardlinks": {
+      "kernel_snapshot": 4889,
+      "regional_supplement": 55
+    }
+  },
+  "drivers": {
+    "check.sh": "7a8ecf29bc9f91ff599c96252f0372c6ac484eefb515ee1c08eeb51654555a6e",
+    "focused-check.sh": "395f82a7dcecfc6841dfcb59b5dffcae57dbbe09fc8d62cc81606d9294302aab"
+  },
+  "accepted_compile": {
+    "command": [
+      "bash",
+      "check.sh",
+      "ArithmeticDevelopedRegionalChildQuery.v"
+    ],
+    "log": "ArithmeticDevelopedRegionalChildQuery-9.log",
+    "start": "2026-11-29T04:38:41.043279+00:00",
+    "source_sha256": "2cbf11284b8bb076df7f9c88b80765a76603e8be1f112ac247e1f095567108c2",
+    "exit": 0,
+    "end": "2026-11-29T04:39:00.825881+00:00",
+    "seconds": 19.783,
+    "log_sha256": "8db5213f77f8e8444685c080d17a6f0d2d58c3bf1ae10ca52e16b710c8ac1304",
+    "vo_sha256": "021b136a3f9475d138c0564678e23707d214d0d45fa1f5d3305f3c4d38c68975"
+  },
+  "assumptions": {
+    "ArithmeticDevelopedRegionalChildQuery.lambda_along": {
+      "result": "Closed under the global context",
+      "compile_log_line": 267,
+      "kernel_log_line": 19897
+    },
+    "ArithmeticDevelopedRegionalChildQuery.from_cell": {
+      "result": "Closed under the global context",
+      "compile_log_line": 269,
+      "kernel_log_line": 19899
+    },
+    "ArithmeticDevelopedRegionalChildQuery.ordinary_from_source": {
+      "result": "Closed under the global context",
+      "compile_log_line": 271,
+      "kernel_log_line": 19900
+    },
+    "ArithmeticDevelopedRegionalChildQuery.from_source": {
+      "result": "Closed under the global context",
+      "compile_log_line": 273,
+      "kernel_log_line": 19901
+    },
+    "ArithmeticDevelopedRegionalChildQuery.right_cell": {
+      "result": "Closed under the global context",
+      "compile_log_line": 275,
+      "kernel_log_line": 19902
+    },
+    "ArithmeticDevelopedRegionalChildQuery.signed_cell": {
+      "result": "Closed under the global context",
+      "compile_log_line": 277,
+      "kernel_log_line": 19904
+    },
+    "ArithmeticDevelopedRegionalChildQuery.right_history": {
+      "result": "Closed under the global context",
+      "compile_log_line": 279,
+      "kernel_log_line": 19906
+    },
+    "ArithmeticDevelopedRegionalChildQuery.selected_at_firing": {
+      "result": "Closed under the global context",
+      "compile_log_line": 281,
+      "kernel_log_line": 19908
+    }
+  },
+  "focused_kernel": {
+    "command": [
+      "bash",
+      "focused-check.sh"
+    ],
+    "log": "kernel-2.log",
+    "start": "2026-11-29T04:39:00.850225+00:00",
+    "exit": 0,
+    "end": "2026-11-29T04:39:22.071186+00:00",
+    "seconds": 21.222,
+    "log_sha256": "ed6052ca9ed96947f1f809a52fbcf98864aab1a4e770efdfb9d22abdc862c224"
+  },
+  "kernel_success_line": 19909,
+  "interface": {
+    "start": "2026-11-29T04:39:28.126380+00:00",
+    "command": [
+      "bash",
+      "check.sh",
+      "CheckIssues.v"
+    ],
+    "log": "interface.log",
+    "source_sha256": "8a2fcfd2a3531821ace8964984d7600b032187945719fd956454dfba400a7183",
+    "exit": 0,
+    "end": "2026-11-29T04:39:42.502040+00:00",
+    "seconds": 14.376,
+    "log_sha256": "b8a135ca7a82c9ed9c78902feb88230f28feb29aec1392f3d2c1bb62080e17da",
+    "probe": "CheckIssues.v",
+    "proof": "issues_signature by reflexivity",
+    "assumptions_line": 112,
+    "regional_returns_vo_sha256": "5248e56c9e6a628ceba318b7b34dd73a186eecd604b5263cd7b7fc6c6f9fff73"
+  },
+  "all_attempts": "runs.jsonl",
+  "scope": {
+    "ordinary_from_source": "ready p q, IndexedOrigin.source at the final code, final non-lambda. The encoded destination bound carried by the path suffices for lookup. Depths are independent.",
+    "selected_at_firing": "Returns the regional key at (s 1, s 3, s 5), BetaEdge.origins of the exact booked family, and the selected term/stamp equalities (r 9 = r 6, a = r 7) at the original operand formation pair (z 25, z 27).",
+    "inputs": "Actual declaration-gated site, beta frame and certified substitution, ready original observer, signed operand packet z at the funded root term and stamp, ranked copied parent, mixed right-child path or offset prefix of the entire parent, neutral physical right input, actual zero selection.",
+    "remaining": "Relating an arbitrary incoming price pair to this original operand formation and supplying the remaining issues cases, including a lambda right input and a retained lambda body."
+  },
+  "archive_sha256": "9efe6285be086be28207a659ee2b5c871a4dab008788ab30dda49941658122a5"
+}

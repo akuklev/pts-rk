@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptBinderBudget)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost ManuscriptArithmeticDecoration
+  ManuscriptArithmeticPass ManuscriptSourceCoherence ManuscriptFormationDepth ManuscriptFormationHeight
+  ManuscriptFormationGraph ManuscriptFormationOperator ManuscriptFormationOffer ManuscriptFormationJoin
+  ManuscriptTraceRegularity ManuscriptFormationEquality ManuscriptFormationPairs ManuscriptSourceDescendants
+  ManuscriptFormationStages ManuscriptMeasuredRules))

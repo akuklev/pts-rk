@@ -1,7 +1,7 @@
 (** The ordinary result exactly identifies the noncontracting case, irrespective
     of the grades or shapes of the substituted entries. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticPrefixRules ArithmeticLocalAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal ArithmeticTypedEnvironmentSyntax
@@ -12,9 +12,8 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticPrefixRules.ArithmeticPrefixRules ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticSourcePremiseInduction.ArithmeticSourcePremiseInduction.
+ ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticSourcePremiseInduction.ArithmeticSourcePremiseInduction EAProofTactics.ProjectGet.
 
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition eq_normal G P n u v (E:derives G (Eq u v)) (N:derives G (normal P n v)):derives G (normal P n u).
 Proof. eapply ArithmeticFactTransport.transport;[|exact N];split;[apply eq_reflexivity|split;[apply symmetry;exact E|exact tt]]. Defined.
 Definition normal_result G S N p (H:derives G (ArithmeticPositiveBinderReplay.request S N p)) (EN:derives G (environment S (p 1) (p 3))):derives G (normal S (p 1) (p 5)).

@@ -1,0 +1,81 @@
+{
+  "mode": "Local one-job direct Rocq compilation with existing dependency objects",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "project_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "dune_sha256": "cd05d9c969f5bc511cded10b400ce0045d9057c303311990a9303249b560ecd5",
+  "objects": {
+    "Ticket": {
+      "source": "fcf613c86eecc963804f222799ae524202eb925f4ac54e69c304970f9806ede9",
+      "object": "ba4da533a86930d03b267aa4dc42fad11c43feeb2e57f7f9030e24d971655b5a",
+      "closed_reports": 0,
+      "exit": 0
+    },
+    "Request": {
+      "source": "4355cf13e174640e67c074dc1b5aaff1faf944410665e54d109baaee7e15060f",
+      "object": "bde4714d72efeb1352c5f805c0334c9d3c1e934a86270e6449232c300fda0d26",
+      "closed_reports": 0,
+      "exit": 0
+    },
+    "Cost": {
+      "source": "d5716af8c6807bde4b59f4de3e38ee8f752d075697a97df7c59492c5e2ac1d3b",
+      "object": "f499a4076056404306d88432b128b6aef96474c92001d66003e72aff64141d81",
+      "closed_reports": 0,
+      "exit": 0
+    },
+    "Branch": {
+      "source": "e7e688e782c541ab583199ea3c1813437c4e108f6b65e029dc7b21e4a46dfd35",
+      "object": "b46d6dc6e523753820f672ad81165e19dd6e67fc163ded782ef84a0d694bb5d7",
+      "closed_reports": 0,
+      "exit": 0
+    },
+    "Contraction": {
+      "source": "e7a2c36fed2b7cb08c16fc9df858d35ed3482dcebefa9346decc87678ce0e5ea",
+      "object": "e901bebdbec59a28bc36dc7281bf324e66847703153b9cf4fc341655ff600354",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Induction": {
+      "source": "a85abc4a76a523ead174337c0b3a5ca27ac33e62e473b7a5d16319bc4f5136f4",
+      "object": "8e6aed5509fc3e7675e290e3b038124824ec875ece07f06bace735bcc93a2076",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Funding": {
+      "source": "e5859ddd1d40347c1a2bc19dbf865537dd904e757486c3a3f5c2aa3ce6b1eb27",
+      "object": "ee72f20760bd20de88e45a5de2ae5eefc74d9715cc46263370f59bb12e542b99",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Logic": {
+      "source": "b04bbb0476766ec1a799f22521cfdfbed1a41f3349dfe334a940d9b967bf6eb1",
+      "object": "1865d47383ccf853692a716134b2fff7ceb4ad2677a9f276ff27a67bfb51a071",
+      "closed_reports": 4,
+      "exit": 0
+    },
+    "Contexts": {
+      "source": "4f743a2f95d3a33eeb2a4d6d98e403a5a67a87657e248c7c3521c6f1885f197a",
+      "object": "9271300a30eba50a3f85b5013c7ac5f01367b9b45850d6d54f9e1442058534d7",
+      "closed_reports": 2,
+      "exit": 0
+    },
+    "Service": {
+      "source": "fd2454eec1b89a83a62f3988303f7094abd665f0cd10d6f5f983ca51d1cb16aa",
+      "object": "1c6c9d96fb973c46a02967934611fbde0da375a2c11051e78a8ee32da193f019",
+      "closed_reports": 2,
+      "exit": 0
+    },
+    "Endpoint": {
+      "source": "90fe2f449b73e3dff3f5462a03a85929b88f55a880bb6045c31b50d10378befe",
+      "object": "996c23008fdf5302a26a4bd69b67a6e08669dfcc3692079d031929a24de6e854",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Private": {
+      "source": "0e9e128cb9751e65a9475e6c9256db9f5586f76eaad8de4538849d4e000249fa",
+      "object": "eacaec4d33ea621628a5f9aaac1021ec1bd80f3c85f6cdaeef2f4ad2950c3610",
+      "closed_reports": 2,
+      "exit": 0
+    }
+  },
+  "archive_sha256": "b369d515db004a9b8b1b15aab84aac4ef113230903d10fbfc0a16053598aa146"
+}

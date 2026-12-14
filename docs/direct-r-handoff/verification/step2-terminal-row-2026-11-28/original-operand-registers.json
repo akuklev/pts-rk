@@ -1,0 +1,83 @@
+{
+  "archive": "original-operand-registers.tar.gz",
+  "archive_sha256": "d38f1db5e8abf0485b3133cd61e9703b00f2ec4939ff1e323939b960bb064453",
+  "assumptions_reports": {
+    "CancelDetour.Circuit": 1,
+    "CancelDetour.Instructions": 0,
+    "LocalLookup.PassCircuit": 1,
+    "OperandRegisters.Basis": 2,
+    "OperandRegisters.Caller": 1,
+    "OperandRegisters.Meter": 1,
+    "OperandRegisters.OperandTrace": 0,
+    "OperandRegisters.Original": 2,
+    "OperandRegisters.Principal": 1,
+    "OperandRegisters.Tape": 1,
+    "SignedDescent.Operand": 5
+  },
+  "checked": 3228,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "frozen_closed_reports": 7,
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "kernel_elapsed_s": 777.173,
+  "kernel_exit": 0,
+  "kernel_options": [
+    "-o",
+    "-bytecode-compiler",
+    "yes"
+  ],
+  "kernel_sha256": "6e4430330d982417cdb42aefc6cfd9edf28875921bacb1e107d41d461c7e5688",
+  "loaded": 3228,
+  "new_closed_reports": 8,
+  "pristine_match": true,
+  "private_loadpaths": [
+    "repo/_build/step2-operand-registers.Ax7K30uc/frozen/CancelDetour",
+    "repo/_build/step2-operand-registers.Ax7K30uc/frozen/SignedDescent",
+    "repo/_build/step2-operand-registers.Ax7K30uc/frozen/LocalLookup",
+    "repo/_build/step2-operand-registers.Ax7K30uc/src"
+  ],
+  "project_sources": 2993,
+  "rebuilt_modules": [
+    "CancelDetour.Circuit",
+    "CancelDetour.Instructions",
+    "SignedDescent.Operand",
+    "LocalLookup.PassCircuit",
+    "OperandRegisters.Tape",
+    "OperandRegisters.OperandTrace",
+    "OperandRegisters.Meter",
+    "OperandRegisters.Caller",
+    "OperandRegisters.Principal",
+    "OperandRegisters.Basis",
+    "OperandRegisters.Original"
+  ],
+  "source_sha256": {
+    "CancelDetour.Circuit": "593a72baaad3cad325af97dab58223f01201dbb94feaabe6cb4d65ecfb0e74d1",
+    "CancelDetour.Instructions": "49722128ff41cc408c8d5dd3fe9c479b5a1c4412a12eae6e420b69ff07a6d1a4",
+    "LocalLookup.PassCircuit": "1c7e509bb3b0563d504ae1a941fe93d6bc67d79a52725f7e527ed5f2fbd4baba",
+    "OperandRegisters.Basis": "10dfebc753a49b253bb60e709bc7e3525fb6e1f403922e684aa6c6ca2877b642",
+    "OperandRegisters.Caller": "1eaaa8131545634e51c48b7fb2ab42a53f9b7bcb57f1f5064140bd4523f43b84",
+    "OperandRegisters.Meter": "f3761ec0b6fe80e562879a2762a9ed8d58eefebc5411209cefe286087e6c58b6",
+    "OperandRegisters.OperandTrace": "06ad579a003a5a22b84e0308d4642da7def91e9beef1d196cd40ab64374b5a57",
+    "OperandRegisters.Original": "756a381368f7c50c75fa62fc92b6dee2788f68c586cb6ca16567daac4ce75c8e",
+    "OperandRegisters.Principal": "26a3ac466142c9768114016af6cf1f0a67bdb2ceb58a5a41356526c5ade49f90",
+    "OperandRegisters.Tape": "3a3392da3b7710abf835c0fea9bbd558adac36267dc9dcc92c14282c6e1284b3",
+    "SignedDescent.Operand": "0de3b933c9d3c97e427bc0947ec246988f27fd967aeceea9bee98858f2e6c1bf"
+  },
+  "syntactic_check": {
+    "caller_field_bounds": 17,
+    "caller_raw_rows": 17,
+    "funded_queries": 29,
+    "instructions": 25,
+    "raw_occurrences": 153,
+    "raw_query_depth": 58,
+    "register_depth": 46,
+    "register_occurrences": 215,
+    "typed_leaves": 7
+  },
+  "target": "OperandRegisters.Original",
+  "target_source_sha256": "756a381368f7c50c75fa62fc92b6dee2788f68c586cb6ca16567daac4ce75c8e",
+  "version": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ]
+}

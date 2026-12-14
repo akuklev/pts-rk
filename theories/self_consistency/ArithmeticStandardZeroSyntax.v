@@ -1,6 +1,6 @@
 (** Bounded output-code induction for zero counted standard reduction. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds
  ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticInductionSyntax ArithmeticPrefixRules
  ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
@@ -32,10 +32,10 @@ Lemma point_subst V S u n t f : subst_formula f (point V S u n t)=
 Proof. unfold point;cbn [subst_formula];rewrite ArithmeticStandardProgram.fact_subst;reflexivity. Qed.
 Lemma at_rename V S u f : rename_formula f (at_code V S u)=
  at_code (rename_term f V) (rename_term f S) (rename_term f u).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst V S u f : subst_formula f (at_code V S u)=
  at_code (subst_term f V) (subst_term f S) (subst_term f u).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst V S u : inst u (property V S)=at_code V S u.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename V S f : rename_formula (lift_rename f) (property V S)=

@@ -2,7 +2,7 @@
     every lambda vertex. The depth of the body is written as [Succ n] both
     before and after an insertion, so the result can feed the next edge. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions
  ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticBoundedClauseSyntax
@@ -38,7 +38,7 @@ Local Abbreviation sort:=(unary StructuralCodes.TSort).
 Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation sb:=subst_term.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let J:=constr:(and_right _ _ _ H) in field J].
+Import EAProofTactics.ProjectField.
 
 Record parameters:=Parameters {world:W.parameters; width0:term; seed:term; grade:term;
  nodes:term; nt:term; supp:term; st:term; rank:term; ann:term; child:term}.

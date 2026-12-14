@@ -2,7 +2,7 @@
     domain and codomain observations at that same vertex and quote the domain
     for the ordinary final insertion. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticAdditionOrder ArithmeticDigitBounds
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticFormulaActions
  ArithmeticBoundedClauseSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallSyntax ArithmeticArgumentPruning
@@ -26,7 +26,7 @@ Local Abbreviation pi:=(binary TPi). Local Abbreviation sort:=(unary TSort). Loc
 Local Abbreviation node:=ArithmeticFusedInsertionPaths.node. Local Abbreviation rn:=rename_term.
 Local Abbreviation grd p c l:=(fact (Q.src_original (core p)) (Succ (Q.src_bound (core p))) Natural [c;l]).
 Local Abbreviation qsmall:=ArithmeticFusedDomainQuotation.small.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
+Import EAProofTactics.ProjectField.
 Definition fee price:=Add (ArithmeticPolynomialWorkerScope.capacity price) (ArithmeticFusedDomainQuotation.capacity price).
 Lemma fee_ren price f:rn f (fee price)=fee (rn f price).
 Proof. unfold fee;cbn [rename_term];rewrite ArithmeticPolynomialWorkerScope.capacity_rename,ArithmeticFusedDomainQuotation.capacity_rename;reflexivity. Qed.

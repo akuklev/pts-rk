@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptOuterWalk)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptPassRounds
+  ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptPassLabels ManuscriptPassCertificateCost
+  ManuscriptPositiveRouting ManuscriptHitCommon ManuscriptHitSite ManuscriptProbeTelescope
+  ManuscriptOperandWeakening ManuscriptPricedLift ManuscriptPricedReturn ManuscriptPricedSubject
+  ManuscriptPricedFire ManuscriptPricedNested ManuscriptConversionCaller))

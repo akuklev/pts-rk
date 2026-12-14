@@ -1,0 +1,11 @@
+# Recursion and the witness bound
+
+`Accumulator.rejects_change` checks two closed annotated PTS terms. For arbitrary fuel and arbitrary branches of a fork, the graph of `Loop Id (Then Tail Head)` cannot return a fork from an empty environment or return empty from a fork environment. The recursive child relates the preceding accumulator to the environment. The update child relates that accumulator to the result. In `Controls.countermodels`, keeping either child alone permits a concrete tree assignment in which the parent invariant fails. The modified loop `Loop Id Id` actually changes the result after one step.
+
+`Paths` represents a bounded tree query by a word of stop, left and right selectors. `Search` searches the finite signed clauses for a proof. `Emit` builds annotated proof terms for each evaluator rule. Original PTS typing checks every generated method, the two complete refuters and their classifiers. The loop analysis concerns the outer constructor. The Rocq theorem `run_preserves` states the stronger tree equality for the native evaluator.
+
+`Bound.input_bound` derives `p ≤ w` from a successful arithmetic trace at its literal query cell. `Collision.no_finite_reader` uses genuine proofs of the sort axioms to show that no finite summary of the proof number can decide the published positive proof query at every witness bound. `Collision.graph_collision` applies this result to a finite fold of the assembled success claim. For a given external bound, `Slice.reader` uses a saturated counter of `w+2` states. Its argument is a symbolic tree with structural evidence. On every canonical proof number its result is β-equivalent to the flag for the actual published test. The compiler constructs a different finite table for each bound.
+
+`Target.classifier` binds a structural generator for the assembled claim followed by the algebra-first success proof. `Target.instance` gives the specialization at every standard pair. `Target.attack` constructs the attacker for any genuine success, including the positive proof query. `Target.use_bottom` requires an inhabitant of the classifier. Constructing that inhabitant still requires a uniform argument about symbolic success.
+
+[Roadmap](../../../../docs/direct-r-handoff/DIRECT-WITNESS-ROADMAP.md) · [Verification](../../../../docs/direct-r-handoff/verification/direct-loops/)

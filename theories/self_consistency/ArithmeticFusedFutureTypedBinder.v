@@ -2,7 +2,7 @@
     original child judgment pays for the next physical tick; the returned
     four tables and shifted environment are the witnesses used by the child. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDomainSyntax ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticClauseAssignments
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup
  ArithmeticJointFrameSyntax ArithmeticJointWorkerStorage ArithmeticJointWorkerData ArithmeticJointWorkerDataGuards ArithmeticSupportedLiftInstances ArithmeticSupportedLiftActions ArithmeticSupportedLiftModelResult ArithmeticSupportedLiftResult
@@ -14,11 +14,10 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation norm s op xs:=(fact (ArithmeticFusedFutureFrameEntries.src_normal s)(Succ(ArithmeticFusedFutureBinderChoice.source(ArithmeticFusedFutureFrameEntries.origin s)))(ArithmeticNormalizedProgram.slot op) xs).
-Local Ltac field H:=first [exact H|exact(and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Definition reserve s:=ArithmeticJointWorkerStorage.reserved (ArithmeticFusedFutureBinderChoice.base(ArithmeticFusedFutureFrameEntries.origin s)(ArithmeticFusedFutureFrameEntries.worker s))
  (ArithmeticFusedFutureBinderChoice.logarithm(ArithmeticFusedFutureFrameEntries.worker s)(ArithmeticFusedFutureFrameEntries.original_ctx s)(ArithmeticFusedFutureFrameEntries.original_target s))(ArithmeticFusedFutureFrameEntries.duration s).
 Definition next_storage s v:=ArithmeticJointWorkerData.next_data (ArithmeticFusedFutureFrameEntries.physical s)(ArithmeticFusedFutureFrameEntries.clock v)(ArithmeticFusedFutureFrameEntries.cost v).

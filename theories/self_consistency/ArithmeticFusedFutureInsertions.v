@@ -2,12 +2,12 @@
     binders. The realization table is shared by both sides of a binder.
     Only the original zero-cutoff entry needs the numerical seed guard. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFiniteSetActions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFiniteSetActions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetReamount ArithmeticTypingOffsetOrigin ArithmeticTypedOffsetPrefix ArithmeticTypingOffsetTransport ArithmeticTypingOffsetHeads ArithmeticOffsetContextData
  ArithmeticTypingOffsetModels ArithmeticOffsetContextSyntax ArithmeticOffsetContextParameters ArithmeticLeastModelSubstitution ArithmeticPositiveSyntax ArithmeticHornModelSubstitution ArithmeticDigitSubstitution ArithmeticContextInsertionBounds ArithmeticFusedFutureTyping ArithmeticFusedFutureEntry ArithmeticFusedZeroSelection.
 Module ArithmeticFusedFutureInsertions.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectField.
 Local Abbreviation tr:=rename_term.
 Local Abbreviation change:=ArithmeticTypingOffsetReamount.at_amount.
 Local Abbreviation cap:=ArithmeticFiniteSetActions.capacity.
@@ -18,7 +18,6 @@ Local Abbreviation offset:=ArithmeticTypingOffsetOrigin.offset.
 Local Abbreviation scope P n D:=(fact (scope_table P) (Succ (scope_bound P)) Context [n;D]).
 Local Abbreviation ins P I n D k E:=(ArithmeticOffsetContextData.insertion I (Succ (context_bound P)) n D k E).
 Local Abbreviation wf P n E:=(fact (out_aux P) (Succ (out_aux_bound P)) (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.Wf) [n;E]).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
 Definition table P d I:=ArithmeticOffsetContextSyntax.model (contexts (change P d I)) I (Succ (context_bound P)).
 Lemma table_ren P d I f:rename_formula f (table P d I)=table (rename_parameters f P) (tr f d) (tr f I).
 Proof. unfold table;rewrite ArithmeticOffsetContextSyntax.model_rename,contexts_rename,ArithmeticTypingOffsetReamount.at_amount_rename;reflexivity. Qed.

@@ -1,7 +1,7 @@
 (** Evaluate the original subject and its classifier on the same singleton
     root. Both names leave the insertion-table quantifier together. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticOffsetEnvironmentSetup ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedSingleSetup ArithmeticTypedSingleFrame ArithmeticWorkerConstructionSetup ArithmeticTypingOffsetSetup
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureCompactChoice ArithmeticFusedFutureBinderChoice ArithmeticFusedFutureBinderActions
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOuterRootOutput.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation sort:=(unary TSort).
@@ -24,7 +24,6 @@ Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation root:=ArithmeticFusedOuterRootNames.physical_root.
 Local Abbreviation loc:=ArithmeticFusedOuterRootNames.frame0.
 Local Abbreviation cap:=ArithmeticFusedApplicationRange.capacity.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let r:=constr:(and_right _ _ _ H) in field r].
 Definition input H n D A u a av I t B c:=And (ArithmeticTypedSingleSetup.conditions H)
  (And (ArithmeticTypedSingleFrame.frame H one n D A u a av I)
  (And (nf (src H) (Succ n) t) (And (ty (src H) (Succ n) (ext D A) t B)

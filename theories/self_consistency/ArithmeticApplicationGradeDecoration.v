@@ -2,7 +2,7 @@
     label has the domain grade in its typing rule, and the parent has that
     rule's codomain grade. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticInductionSyntax ArithmeticCheckerProgram ArithmeticBinaryConstructors
  ArithmeticMaximumFunctionality ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda
  ArithmeticRankedLookupInterfaces ArithmeticRankedRedexProgram ArithmeticRankStampChildren ArithmeticSelectedDeclarationHead ArithmeticFusedZeroHead
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticApplicationGradeDecoration.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation app:=(binary TApp).
@@ -31,7 +31,6 @@ Lemma typed_ren X n D f x T A B a i b j g:rename_formula g (typed X n D f x T A 
 Proof. unfold typed;cbn [rename_formula];rewrite ArithmeticHereditaryNormalSyntax.normal_rename,!typing_rename,ArithmeticRankedLookupInterfaces.grades_ren,!ArithmeticBinaryConstructors.binary_rename;reflexivity. Qed.
 Definition marked X n D f x i j v l h r z:=And (view (Succ i) j v)(And (payload X n D (app f x) j (code j l r) Zero)
  (And (payload X n D f v l h)(payload X n D x i r z))).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition label G X n D f x T A B a i b j v l h r z (M:derives G (ready X))
  (T0:derives G (typed X n D f x T A B a i b j)) (V:derives G (view (Succ i) j v))
  (L:derives G (payload X n D f v l h)) (R:derives G (payload X n D x i r z)):derives G (marked X n D f x i j v l h r z).

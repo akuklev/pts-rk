@@ -2,7 +2,7 @@
     subject induction requirements simultaneously, including its leaf price.
     The starting environment may have been computed in a separate worker. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
  ArithmeticDomainSyntax ArithmeticEquality ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticOffsetEnvironmentSetup ArithmeticTypingOffsetParameters ArithmeticWorkerConstructionSetup ArithmeticWorkerConstructionOperations ArithmeticHereditaryNaturalitySetup
  ArithmeticHereditaryProgram ArithmeticTypedModelSyntax ArithmeticUniformRawReplacement ArithmeticFusedEnvironmentWidth ArithmeticJointEnvironment ArithmeticFusedTerminalEnvironment
@@ -32,7 +32,7 @@ Local Abbreviation tr:=C.transport.
 Local Abbreviation ctx O k A:=(ArithmeticCheckerFacts.fact (syntax_table O) (Succ (syntax_bound O)) ArithmeticCheckerProgram.Context [k;A]).
 Local Abbreviation env:=ArithmeticJointEnvironment.environment.
 Local Abbreviation one:=(Succ Zero).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+Import EAProofTactics.ProjectField.
 Definition start O K T w k D n X E z:=And (conditions O) (And (conditions K) (And (conditions T) (And (ctx O k D)
  (And (env O K T z one k D n X E) (And (Le k w) (And (Le n w) (And (Le E w) (And (Le (syntax_bound O) w)
  (And (Le (syntax_bound K) w) (And (Le (worker_bound K) w) (And (Le (normal_bound K) w) (And (Le (entry_bound K) w)

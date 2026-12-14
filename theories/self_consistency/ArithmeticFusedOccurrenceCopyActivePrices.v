@@ -2,7 +2,7 @@
     recovers the fresh operand price by its literal guarded copy.
     Lambda queries can be read against concrete ranked body rows. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCallCongruence ArithmeticFactTransport ArithmeticCallSyntax ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedOccurrenceInduction
  ArithmeticSelectedStampProgram ArithmeticSelectedStampViews ArithmeticOffsetShiftEnvelopes ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepBetaSource
  ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRouteAlternatives ArithmeticFusedOccurrenceCopySweepCode ArithmeticFusedOccurrenceCopySweepChain
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticFusedOccurrenceCopyOperand ArithmeticFusedOccurrenceCopyActiveGrades ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticFusedOccurrenceCopyActivePrices.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation app:=(binary TApp). Local Abbreviation lam:=(binary TLam).
 Local Abbreviation stamp:=ArithmeticRankedRedexProgram.app_stamp. Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size.
@@ -24,7 +24,6 @@ Local Abbreviation settings:=ArithmeticFusedOccurrenceCopyActiveSite.settings. L
 Local Abbreviation moves:=ArithmeticOccurrenceCopyDescent.move. Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models.
 Local Abbreviation reading:=ArithmeticFusedOccurrenceCopyInterface.reading. Local Abbreviation side:=ArithmeticFusedOccurrenceCopySweepCode.side.
 Local Abbreviation answers:=ArithmeticFusedOccurrenceCopyMotive.answers. Local Abbreviation backward:=ArithmeticFusedOccurrenceCopyNodes.backward.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem application G Q p v s r P cb d n k y l g f x a b j fn z fl zl J c i h c' I h'
  (F:frame G p v s d r P)(M:derives G(cm cb))(room:derives G(Le n(rank p)))
  (on:derives G(action(settings 6 p cb(extras P(s 1)(r 6)(r 7)(s 7)))k n y l g Zero))

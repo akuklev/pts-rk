@@ -1,6 +1,6 @@
 (** Numerical room supplied by the selected source beta histories. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticSourceLocations ArithmeticSourceBetaLeafCases ArithmeticSourceBinderTrip
  ArithmeticTypedSourceBetaFrame ArithmeticTypedSourceImageBinders ArithmeticTypedSourceParallelFunding ArithmeticTypedSourceReadbackWindow ArithmeticTypedSourceImages
  ArithmeticAuxiliaryTypingConstructors ArithmeticNormalizedProgram ArithmeticTypedModelSyntax ArithmeticSourceBinderPass ArithmeticTypedSourceTransfer
@@ -8,11 +8,10 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticSourceBetaCommonRoom.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation srt:=(unary TSort).
 Local Abbreviation extend:=(binary GExtend).
 Local Abbreviation obs:=ArithmeticSourceBetaLeafCases.observations.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Local Abbreviation ty:=ArithmeticNormalizedProgram.Typing.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Record room G P Q v n D:=Room {

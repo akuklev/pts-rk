@@ -2,7 +2,7 @@
     application square. Its two formation rows follow from the original
     sort rule in the ordinary and extended destination contexts. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceLeafPackets
  ArithmeticTypedSourceTransfer ArithmeticCapturedBinderRows ArithmeticParallelPassObservation ArithmeticTypingOffsetParameters ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetRoot
  ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicSortedChildren ArithmeticFusedSymbolicLambdaReturn ArithmeticFusedSymbolicProductReturn ArithmeticFusedSymbolicReachedSort
@@ -22,9 +22,9 @@ Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviati
 Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation radius:=ArithmeticFusedPathDeclarationSquarePrice.radius. Local Abbreviation bp:=ArithmeticFusedPathDeclarationSquarePrice.bounds.
 Local Abbreviation parts:=ArithmeticFusedPathDeclarationApplicationSource.fields. Local Abbreviation sort:=(unary TSort). Local Abbreviation ext:=(binary GExtend).
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Definition copy G Q Z v n D n0 E t c X z
  (mq:derives G(conditions Q))(mz:derives G(conditions Z))(size:derives G(bp Q v))(fund:derives G(radius v Z))

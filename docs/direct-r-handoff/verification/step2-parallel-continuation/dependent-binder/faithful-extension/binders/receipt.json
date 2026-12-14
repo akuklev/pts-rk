@@ -1,0 +1,48 @@
+{
+  "archive_readback": true,
+  "closed": 7,
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "coverage_sha256": "4c3ec21980cf65f5a216e490d3cc39ac781657f888fdd63718a6d7c40b6b775c",
+  "direct": [
+    "Corelib.ssr.ssrunder",
+    "FaithfulSpecimen.BothBinders",
+    "Stdlib.Arith.PeanoNat"
+  ],
+  "evidence_archive_sha256": "8bc638d4316cea02a08ca21c81c1fc5a2b0b07a3c0ff9360b1d0b37c4a0fcbd0",
+  "inputs": {
+    "BothBinders": {
+      "command": "BothBinders6",
+      "object": "50ed77b03aede19caa731fd2ac74db174c67080e3edbd29a4b49d58ee30af962",
+      "reports": 7,
+      "source": "0d5193d1162b78ee0fe3ce7949364a17c7e834659de6176507faf42d86237b1b"
+    }
+  },
+  "kernel_end": "2026-12-02T09:15:17.071406+00:00",
+  "loaded": 2885,
+  "parents": {
+    "full-shift": {
+      "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "evidence": "5de8c255e197c788ee427d7407f0e4a966f9ef82302bc5d5ff01213f3adf0d2d",
+      "objects": 3685,
+      "receipt": "8ccb65f05ef41975da8836392a34baf37c522a737aec7a894d863e8601d5fdf6"
+    },
+    "regression": {
+      "evidence": "68df55df62cb4605703dbbccb5953d46426fdf670493eafccfbeec71c73d2267",
+      "receipt": "d1475bebfbfb4f7e873e5fef72cdbedeb1d69859a5150c17d189345cc38dfe71"
+    }
+  },
+  "prior_only": 2882,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_count": 150,
+  "uncovered": 0,
+  "weekly": {
+    "cap": 19,
+    "latest": [
+      "2026-12-02T08:39:22.026Z",
+      10.0
+    ],
+    "peak": 11.0,
+    "start": 9
+  }
+}

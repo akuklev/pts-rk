@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectDiagramTests)
+ (package pts-rk)
+ (theories DirectWindow DirectWitness DirectCounted DirectAlgebra DirectBinary DirectBinder DirectSubtraction PTSrk.Combinatory PTSrk Interpretation_of_R PTSrk.NormalizationComplexity))

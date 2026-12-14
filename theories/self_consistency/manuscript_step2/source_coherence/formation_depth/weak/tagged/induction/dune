@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptShiftInduction)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptPassRounds
+  ManuscriptArithmeticPass ManuscriptArithmeticDecoration ManuscriptSourceSix
+  ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptFormationGraph
+  ManuscriptFormationOperator ManuscriptFundedBoard ManuscriptCutOffset ManuscriptFundedFrame
+  ManuscriptFundedEntrance ManuscriptFundedSource ManuscriptFundedReplay ManuscriptOriginalReplay
+  ManuscriptStandaloneWeak))

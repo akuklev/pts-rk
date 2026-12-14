@@ -2,7 +2,7 @@
     Its projected body and the operand and contractum all retain the same
     remaining number of steps. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallBounds ArithmeticBinaryConstructors ArithmeticNormalHistorySyntax ArithmeticNormalHistoryNodeSyntax ArithmeticParallelPassBounds
  ArithmeticParallelPassObservation ArithmeticApplicationResidualCases ArithmeticLambdaWorkerProfile ArithmeticGreedyProductProjection ArithmeticGreedyProductExposure ArithmeticGreedyProjectionObserver
  ArithmeticNeutralProjectionBudget ArithmeticNeutralTraceReadback ArithmeticNeutralFundedProduct ArithmeticNeutralLiteralProduct ArithmeticGreedyBoundedEndpoint ArithmeticGreedyLocalPrice
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticTypedSourceSuperReplayHeight ArithmeticTypedSourceGreedyReplay ArithmeticTermTowerBounds ArithmeticProjectedSweepWindow.
 Module ArithmeticCapturedLambdaProjection.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation it:=iterate.
@@ -27,7 +27,6 @@ Local Abbreviation graph:=ArithmeticGreedyProjectionObserver.graph.
 Local Abbreviation shr:=ArithmeticTypedSourceParallelContractum.shared.
 Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Opaque iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac grow h:=eapply transitive;[exact h|apply height_monotone;lia].
 Definition start_bound G p n t u r (H:derives G (pre (p 0)(p 5) n t u r)):derives G (Le t (Exp(Succ(p 0)))).
 Proof. eapply ex_elim;[exact H|];eapply ArithmeticNormalHistoryNodeSyntax.digit_range,ArithmeticNormalHistorySyntax.last,and_right,here. Defined.

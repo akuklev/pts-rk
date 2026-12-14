@@ -3,7 +3,7 @@
     hidden classifier premise whose syntax is larger than the application.
     The bounded typing invariant is still the recursive induction input. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNaturalitySetup ArithmeticWorkerConstructionSetup ArithmeticTypedEnvironmentSyntax ArithmeticJointEnvironment
  ArithmeticOffsetEnvironmentBridge ArithmeticOffsetEnvironmentSetup ArithmeticOffsetEnvironmentTotality ArithmeticOffsetSubstitutionSetup ArithmeticTypingOffsetParameters ArithmeticTypedReplacementSyntax
  ArithmeticFusedWorkerRow ArithmeticFusedFutureTyping ArithmeticFusedFutureSibling ArithmeticFusedFutureRankOne ArithmeticFusedFutureWorldEnvironment ArithmeticFusedFutureNestedSibling ArithmeticFusedFutureComputedEntry ArithmeticFusedFutureSupportedPrior.
@@ -28,7 +28,7 @@ Local Abbreviation outcome:=ArithmeticFusedFutureComputedEntry.result.
 Local Abbreviation allocation:=ArithmeticFusedFutureComputedEntry.allocation.
 Local Abbreviation world P d X:=(ArithmeticFusedFutureSibling.world (prefixes P) (depth P) (context P) d X).
 Local Abbreviation obs P d F:=(ArithmeticOffsetEnvironmentBridge.output (maps P) d (depth P) (arity P) (env P) F).
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition start P N I B t A:=And (resources P N B t A) (And (entries P) (And (ArithmeticHereditaryNormalSyntax.normal (source P) (arity P) t)
  (And (data I t A (cap P)) (spec P I B t A)))).
 Lemma start_ren P N I B t A f:rename_formula f (start P N I B t A)=start (ren f P) (nr f N) (rename_term f I) (rename_term f B) (rename_term f t) (rename_term f A).

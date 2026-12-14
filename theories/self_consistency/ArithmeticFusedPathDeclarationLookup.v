@@ -1,7 +1,7 @@
 (** At a reached variable below the cutoff the bounded path map supplies
     the original target lookup for its actual classifier readback. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticHereditaryNormalSetup ArithmeticTypedSourceLeafPackets ArithmeticFusedPathDeclaration
  ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicDeclarationMap
@@ -11,13 +11,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedPathDeclarationLookup.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbreviation site:=ArithmeticFusedSymbolicOffsetSite.site.
 Local Abbreviation dst:=ArithmeticFusedSymbolicOffsetRoot.target. Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path.
 Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex. Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
 Local Abbreviation get Q D i X:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[D;i;X]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let rest:=constr:(and_right _ _ _ h) in field rest].
 Theorem below G Q F T A budget r p q root D0 s D i X x h V
  (ready:derives G(cfg Q F T A budget r))(incl:derives G(ArithmeticTypedSourceTransfer.includes Q(dst F T A)))
  (fr:derives G(frame p))(base:derives G(site Q F r(root 0)(root 2)(root 1)D0(root 3)))

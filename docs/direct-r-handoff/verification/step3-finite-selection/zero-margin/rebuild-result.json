@@ -1,0 +1,12 @@
+{
+  "completed": "2026-12-03T01:33:37.715611+00:00",
+  "exit": 0,
+  "compiled": 123,
+  "root": "Algebraic.Actual.stopped",
+  "source_sha256": "d4135de4010b28bd7ce6733e1b14f4eaf36e473446f0fae47b45209ecb7bd780",
+  "object_sha256": "990238e72a009572a97017a4a5f9b6ef35497e21697f301db0857a790fabda85",
+  "start": "2026-12-03T01:31:00.957882+00:00",
+  "compiler_transcript": "Closed under the global context",
+  "command": "python3 -B docs/direct-r-handoff/verification/step3-finite-selection/zero-margin/rebuild.py docs/direct-r-handoff/verification/step3-finite-selection/complete _build/step3-uniform-audit.LwGTMBQX/joint _build/finite-selection-dec3/zero-fresh",
+  "stages_sha256": "0516b251181263ab57ec99e89319f4c9942affd24018f6c7deca21c5f1f8f751"
+}

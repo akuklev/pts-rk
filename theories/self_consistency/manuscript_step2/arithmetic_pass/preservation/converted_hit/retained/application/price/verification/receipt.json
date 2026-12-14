@@ -1,0 +1,52 @@
+{
+  "namespace": "ManuscriptApplicationPrice",
+  "roots": [
+    "Prices.children_at",
+    "Prices.at_height",
+    "Prices.lambda",
+    "Clocks.start",
+    "Clocks.shell_room"
+  ],
+  "mode": "single-job incremental rocq compile -time; registered cached dependencies",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "workspace": "_build/dec2-application-price",
+  "dune_sha256": "38002dbb60433a88f37f29e706c2694ba4a066ba86c3b71e90079b3b2272ae75",
+  "compile_records": {
+    "Clocks": {
+      "start": "2026-12-01T23:35:14.353424+00:00",
+      "end": "2026-12-01T23:35:15.592071+00:00",
+      "exit": 0,
+      "sha256": {
+        "Clocks.v": "42105595a0d732f8703204ab81fa062e73627f5fcd860d74cccef9077c6a9572",
+        "Clocks.log": "784f0402a4710b9125fb4f4b55c113560e19cecc202148af02806f5ded8ce750",
+        "Clocks.vo": "3ccb74b76dcfcd524c8d4fd6fc8e0374f387ab90176e73e20f6b68c85f4daf14"
+      },
+      "closed_reports": 2
+    },
+    "Product": {
+      "start": "2026-12-01T23:35:29.044634+00:00",
+      "end": "2026-12-01T23:35:32.939203+00:00",
+      "exit": 0,
+      "sha256": {
+        "Product.v": "d493de703bbde3037a061eba11f6e0dd8791f1780d84f3a10bc40632a82f5188",
+        "Product.log": "72c0d5857812a7b8acb14f2c9846a6f00b25dcd436c32d1b5c5fb335fe9a8f45",
+        "Product.vo": "cea57e528cd0109b04c015398af40beb00fe66d2a32f8f7af4df4edd702b8a9b"
+      },
+      "closed_reports": 2
+    },
+    "Prices": {
+      "start": "2026-12-01T23:36:52.940709+00:00",
+      "end": "2026-12-01T23:36:57.814669+00:00",
+      "exit": 0,
+      "sha256": {
+        "Prices.v": "f47db31422bd177485eafcba896a499c9e93ad15acf84b2564b3d876c6c48c71",
+        "Prices.log": "9326eceba1116936d6244e39a0ab955eaf088e2885999f07fd015dad0aab6b2b",
+        "Prices.vo": "2b5b43597be05f86395183156e29bf077622782ffa3ba4e32fefb7a75215836c"
+      },
+      "closed_reports": 4
+    }
+  },
+  "closed_reports": 8,
+  "commands_and_logs": "incremental.tar.gz",
+  "archive_sha256": "61964406e694d74efdbb801cb5e2516bf5b967ffbb7936b7fcee66079fcacb4f"
+}

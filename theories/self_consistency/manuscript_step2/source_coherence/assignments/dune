@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptSourceAssignments)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptLookupCoherence ManuscriptArithmeticTyping
+   ManuscriptErasedCutAgreement ManuscriptFixedSubstitute ManuscriptSourceCoherence ManuscriptErasureShift
+   ManuscriptSignedShift ManuscriptSignedSubstitution ManuscriptArithmeticDecoration ManuscriptArithmeticPass
+   ManuscriptUntaggedEquality ManuscriptObservationCost))

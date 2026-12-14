@@ -2,7 +2,7 @@
     normalized domain and codomain formations. Each child's normality is
     recovered independently from its own physical ReadN certificate. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedSymbolicLambdaReturn ArithmeticFusedSymbolicSite ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicReachedSort ArithmeticFusedSymbolicProductSource
  ArithmeticFusedSymbolicRecursiveBinder ArithmeticCapturedBinderRows ArithmeticReadbackNormalTransport ArithmeticNormalCarrier ArithmeticFusedZeroBinderPrice
@@ -11,14 +11,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicProductReturn.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectField.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation srt:=(unary TSort).
 Local Abbreviation state:=ArithmeticFusedSymbolicSite.state. Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
 Local Abbreviation radius:=ArithmeticFusedSymbolicTargetWindow.radius. Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation fields:=ArithmeticFusedSymbolicProductSource.fields.
 Local Abbreviation children:=ArithmeticFusedSymbolicRecursiveBinder.children. Local Abbreviation cell:=ArithmeticFusedSymbolicRecursiveBinder.cell.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation xt:=(binary GExtend).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition normal G Q Z n k U t raw h z (mq:derives G (conditions Q))(mz:derives G (conditions Z))(incl:derives G (inc Q Z))(pay:derives G (price Q Z))
  (rr:derives G (row Q n k U t raw h z)):derives G (nf Z n z).

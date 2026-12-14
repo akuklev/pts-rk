@@ -1,0 +1,32 @@
+{
+  "archive": "original-cut-allocation.tar.gz",
+  "sha256": "5364d2a72b163c1c71664542fb5a2fe67f8923ff8e9a924b46cc804d0aad133e",
+  "verified_members": 30,
+  "report": "OriginalCutAllocation",
+  "release": "verified-EuwyVlyR",
+  "receipt_sha256": "ec9ef402ad39ad11fc9193a59d63acab7c65e730384b004c8a053c1329f7ae32",
+  "fresh_closed": 12,
+  "closure": 2838,
+  "delta_checked": 59,
+  "root_checked": 1,
+  "source_sha256": {
+    "Tables.v": "9b7116f2262341824716b371ce1b074b5514bb381528b564d209ffa3fa7310f7",
+    "Root.v": "bd1a100d9e6eef7972acf679cbdb5f8f31cca94ef4890bb1ccc16f27d207ed75",
+    "AtRoot.v": "db1d537090980f498ec095de1ed88c135fa83709ec59377b7e516657f962e0de",
+    "Price.v": "e65137449c9f3204ffbd7e9700c894b9fcbf3b08f311fc1f05d470fa2ec5cd02"
+  },
+  "object_sha256": {
+    "AtRoot.vo": "3759402b990b399c38b1b3c69048f567db764cd452b8ab38c099cc787735ff01",
+    "Price.vo": "dbdf3b08b745c6810090ff75cac02902291888524191bb17b5c27d3c6cced905",
+    "Root.vo": "bf4fdf5b0d9b9b9ffdcf18c6ee09f542f2b34f12ff816cb190c30cf6ba5ad497",
+    "Tables.vo": "fb470d8f835d0be882b87507986aad1ae5e2fce4fdcc4682a9fbf58398fd0160"
+  },
+  "cost": {
+    "source": 301,
+    "working": 416,
+    "frame": 506,
+    "destination": 551,
+    "regenerated_storage": 604,
+    "window": 1100
+  }
+}

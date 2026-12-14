@@ -2,7 +2,7 @@
     derivation has never inspected it. A compact independent observer
     records the lookup along the actual physical path. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticSourceModelWitnesses ArithmeticTypedModelSyntax ArithmeticSourceStageSelection ArithmeticTypedSourceTransfer
  ArithmeticContextLookupComplete ArithmeticContextLookupModelSyntax ArithmeticTypedSourceCanonicalGrade ArithmeticFusedContextRecovery ArithmeticOriginalModelExistence ArithmeticStructuralCallBounds ArithmeticCallSyntax
  ArithmeticSuccessorDeductions ArithmeticTermTowerBounds ArithmeticDiscreteOrder ArithmeticBinaryConstructors ArithmeticCallBounds ArithmeticAdditionCancellation ArithmeticPrefixRules
@@ -21,8 +21,8 @@ Local Abbreviation offset:=ArithmeticContextLookupModelSyntax.offset_limit. Loca
 Local Abbreviation get Q C k U:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[C;k;U]).
 Local Abbreviation wide:=ArithmeticFusedPathDeclarationAllocation.wide. Local Abbreviation it:=iterate. Local Abbreviation inst:=ArithmeticTypedModelSyntax.instance.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let e:=constr:(and_right _ _ _ h)in field e].
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
+Import EAProofTactics.ProjectField.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Definition scope_lookup G K B T W R n C i (m:derives G(model B T(Succ B)))(mp:derives G(model W R(Succ W)))
  (ctx:derives G(fact T(Succ B)Context[n;C]))(bn:derives G(Le n K))(bc:derives G(Le C K))(cap:derives G(Le(it 177 K)W))(ix:derives G(Le(Succ i)n)):

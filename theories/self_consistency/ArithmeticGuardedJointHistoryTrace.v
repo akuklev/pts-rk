@@ -1,7 +1,7 @@
 (** Construct the requested subject history in the original shared pass
     graph, using the remaining part of a physical tower segment. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticParallelPassBounds ArithmeticParallelPassExistence ArithmeticParallelPassData ArithmeticParallelRoundStep
  ArithmeticParallelRoundSyntax ArithmeticParallelRoundResources ArithmeticParallelRounds ArithmeticNormalHistorySyntax ArithmeticTowerRowSyntax ArithmeticTowerSyntax
  ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticProjectedRawInput
@@ -11,7 +11,7 @@ Module ArithmeticGuardedJointHistoryTrace.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticParallelPassObservation.ArithmeticParallelPassObservation
- ArithmeticGuardedJointHistorySyntax.ArithmeticGuardedJointHistorySyntax ArithmeticGuardedJointHistorySupply.ArithmeticGuardedJointHistorySupply.
+ ArithmeticGuardedJointHistorySyntax.ArithmeticGuardedJointHistorySyntax ArithmeticGuardedJointHistorySupply.ArithmeticGuardedJointHistorySupply EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation seg:=ArithmeticTowerSyntax.segment. Local Abbreviation digit:=ArithmeticBoundedDigits.digitF. Local Abbreviation last:=ArithmeticParallelRoundResources.last.
 Local Abbreviation ready:=ArithmeticParallelPassBounds.ready. Local Abbreviation runs:=ArithmeticParallelPassBounds.runs. Local Abbreviation scopes:=ArithmeticParallelPassBounds.scopes.
@@ -31,7 +31,6 @@ Proof.
  eapply ArithmeticBoundedQuantifierBlocks.eliminate;[|exact tr];unfold ArithmeticQuantifierBlocks.raise.
  eapply (go _ (fun j=>2+j)(ArithmeticSourceModelWitnesses.under_block _ _ _ _)(Var 1)(Var 0));rewrite ArithmeticParallelPassBounds.runs_rename;apply here.
 Defined.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Theorem witness G p h M B T q j w i b a x (I:layout p M q)(mr:derives G (ready M q))(sg:derives G (seg h M B T))
  (room:derives G (Le (last j i)h))(dw:derives G (digit T B j w))(sz:derives G (Le (Add(p 0)x)w))
  (sx:sc G (p 0)x)(at0:derives G (inputs p i b a x)):derives G (request p i b a).

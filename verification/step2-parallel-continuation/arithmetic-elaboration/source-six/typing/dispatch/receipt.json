@@ -1,0 +1,66 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/typing-sites-d0nk66h7",
+  "sources": {
+    "ManuscriptSourceSix.SignedChildren": "9959b17b766940f899f04d7a6029e9e8aec0a7a14073d939a05667d3e34d9434",
+    "ManuscriptSourceSix.TaggerView": "62fcf19ab461b6e85b28ce1d194924c11e5ff1a351a0e478de6b840af8b8ee7d",
+    "ManuscriptComparisonNodes.ClauseView": "7b622936f1ebf9953255cd0e69f74d30f2b794c8a099ef3e3831858ce55684a6",
+    "ManuscriptComparisonNodes.NodeView": "4160a3dfab1060444549e4238d84aecca5de0c3c67a5bc78a7ed9e7f6ea3140a",
+    "ManuscriptComparisonNodes.TaggedNode": "8d133dc34731e0ff6e30493fae562b0f575434a3f11e094850793bb0390922ea",
+    "ManuscriptComparisonNodes.SelectedNode": "e75f2fdc823d3e578aa3360fb6a2dcbaab987cbe752b04a729375d3bef3e090b",
+    "ManuscriptComparisonNodes.PairDispatch": "10db66ccdb5d88120ce4c6c6c958b7b8910d60faa0cb097e1593ce11b66e0bf7",
+    "ManuscriptRootComparison.CanonicalInput": "b89d24dc26cf186b656c7c094a93c6a2aa2446a9162cec1c70af67218e697af9"
+  },
+  "normal_objects": {
+    "ManuscriptSourceSix.SignedChildren": "ca08c45ead337337bd6b94a551b2805179f6eaec0d755d49b5267c925edd7a2b",
+    "ManuscriptSourceSix.TaggerView": "47f6d8170844ab22c96cedb4b0749d9d800b1ef21553dd9d36f6919e4e9aaf94",
+    "ManuscriptComparisonNodes.ClauseView": "f798a2a2da60fd8bea3ec91a432137f8806cbe6845d62a3eaa3f818aac5ffcee",
+    "ManuscriptComparisonNodes.NodeView": "9ceb69ee5c08a4ab32a1085a767e7aac48d95651a6e80e02d555e36b89738cdf",
+    "ManuscriptComparisonNodes.TaggedNode": "efbf9cab8c921538b5a567d940c0f3fd9c3d422a805938af1e5cd2a208ef7b82",
+    "ManuscriptComparisonNodes.SelectedNode": "bbcd8fd430435cbb4d145ab05fa7896e872bb1910d2394a781403da54897138e",
+    "ManuscriptComparisonNodes.PairDispatch": "1545eea2e4d0139295be1445fb550038731f83e5083011323656f23be4b9cb85",
+    "ManuscriptRootComparison.CanonicalInput": "985e23c3a7a7cd2edb2ae7603530aad08e0842ceb8546f31e2169c4cbfd3195a"
+  },
+  "probes": [
+    "SignedChildren.physical",
+    "TaggerView.at_node",
+    "TaggerView.conversion_child",
+    "ClauseView.from_rule",
+    "NodeView.from_tree",
+    "TaggedNode.at_clause",
+    "SelectedNode.inspect",
+    "PairDispatch.inspect",
+    "CanonicalInput.from_entry"
+  ],
+  "reports": {
+    "ManuscriptSourceSix.SignedChildren": 1,
+    "ManuscriptSourceSix.TaggerView": 3,
+    "ManuscriptComparisonNodes.ClauseView": 1,
+    "ManuscriptComparisonNodes.NodeView": 2,
+    "ManuscriptComparisonNodes.TaggedNode": 1,
+    "ManuscriptComparisonNodes.SelectedNode": 1,
+    "ManuscriptComparisonNodes.PairDispatch": 1,
+    "ManuscriptRootComparison.CanonicalInput": 1
+  },
+  "loaded": 2552,
+  "kernel_checked": 101,
+  "prior_by_digest": 2451,
+  "uncovered": 0,
+  "pristine_checked": 150,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "snapshot_sha256": "125b6808727d9d8682524134dda4451a0ffc945c20ff56948a34fadb8099ff7e",
+  "prior_receipts": {
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/receipt.json": "48f43bafb7aad032fd4eac8666a9f9cc1e2129fce86946bcb661f181441e4896",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/children/receipt.json": "90872874a85871324ffd72faacce1cc5c63176bcf386a782fb5ab8031bc2a3c6",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/occurrences/receipt.json": "4f1e30d621299ecdbf1dfc29a58c2b88f93b4749bb0ff6704291c8f6662ed546",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/comparison/receipt.json": "1bc86fa354aea89a7d98d16785a6dc955226e75214b0550d0d6f6f1a63f24c66",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/registered/port/receipt.json": "f4e41adff53d38a1e36830c674edfc9558cd26442cb3a171e6d43bdbef0b8324",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/typing/receipt.json": "4f39bfbcf6561b441c13bd159a471ebd5d41714bc9683b85d3015d7a6689be3c",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/typing/bounds/receipt.json": "4027b94ac39b175007f3aab615210ed1cfbcefe10976132f8a02e24204d985b3",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/typing/joins/receipt.json": "38f7332efc2022e2e38bde9d8b7f003882ac7eaab1804ab07e82912d8c4d8e14",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/typing/stage/receipt.json": "95904a0a5a43cd61422ff59b8361f3118b122833b58ac757abed9f596448e41d",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/typing/generated/receipt.json": "0be161c1ffb5a1242e774617c4cad4b812113fd71b3febdb041015c8e9e092ce"
+  },
+  "inputs_sha256": "d6cfdf41861f965bf2c399d4ea3ff5b7b88deb9b0cb7917c6e749d18cc416a21",
+  "driver_sha256": "1618c6dbd2804ffaa64e4269f1ced796980bafc8d610b87deafcb261988866b7",
+  "evidence_sha256": "75017214db7f059edb5e1114a40f67f2d98bd9f11597eb2201c4a07d4a5be60d"
+}

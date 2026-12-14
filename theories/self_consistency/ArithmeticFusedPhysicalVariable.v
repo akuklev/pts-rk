@@ -2,7 +2,7 @@
     An arbitrary terminal insertion can therefore use the same dependent
     classifier, including when its cutoff lies beyond the physical prefix. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
   ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions
   ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticClauseFormula
   ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticArgumentPruning ArithmeticTreeDeductions
@@ -32,8 +32,8 @@ Local Abbreviation num P a i:=(fact (obs P) (Succ (Q.offset_bound P)) Natural [a
 Local Abbreviation lookup P D i A:=(fact (Q.scope_table P) (Succ (Q.scope_bound P)) Lookup [D;i;A]).
 Local Abbreviation ty P:=(ArithmeticTypedEnvironmentSyntax.typing (ArithmeticFusedFutureEntry.readout P)).
 Local Abbreviation pre:=ArithmeticFusedFutureAnchor.start.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let Z:=constr:(and_right _ _ _ H) in field Z].
-Local Ltac carried move H law:=let z:=fresh in pose proof (move _ H) as z;rewrite law in z;exact z.
+Import EAProofTactics.ProjectField.
+Local Ltac carried move H law := ea_transport move H law.
 
 Definition witness P n D t A a i:=
   And (Eq t (var a)) (And (num P a i) (And (lookup P D i A) (Le (Succ i) n))).

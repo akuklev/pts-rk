@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptStableRound)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticDecoration ManuscriptArithmeticPass
+   ManuscriptDegreeDescent ManuscriptPassLabels ManuscriptRoundPropagation))

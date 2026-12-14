@@ -1,0 +1,94 @@
+{
+  "base": "2990dd55",
+  "scope": "Original Bottom-root demand, selective dependent application dispatch, and a typed counterexample to unique environment-free variable return. Two recursive inventories match archived pristine. General domain choice and equality transport remain open.",
+  "checks": {
+    "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+    "version_exit": 0,
+    "sources": {
+      "Dispatch": {
+        "sha256": "6046cd375a563c8a7b7ff4e087dedef7ac94f65d0666283e4e43895379eea460",
+        "vo": "74da1da2f7fd8a5d42f10c07ba475b68d0c80d541b8de6356e8b294a1491ac84",
+        "compile": "run-Dispatch.IAOjUO",
+        "closed": 1
+      },
+      "Shortcut": {
+        "sha256": "5766ba06032aedea1cda5a6a34b82a000b2b3163f242fd12137f31f54d8c0a32",
+        "vo": "dfbaf73b705d0309e2989bc580fa7d8419686d01e8e8c05eca9d6b0f69293dea",
+        "compile": "run-Shortcut.fKVaOF",
+        "closed": 1
+      },
+      "Policy": {
+        "sha256": "02ceed683a4c9701b64a99070019defb0acc0cefade9620329c6be6d99294e4d",
+        "vo": "9bb0edb5a9dac56d9b3b7ea8a362dda8da135cfa9fcc4684da49391d5ed8a1ae",
+        "compile": "run-Policy.a7iQRI",
+        "closed": 2
+      },
+      "Collision": {
+        "sha256": "24f46a91cf5ff48a4b82981e7a6487cc773ae405eafb15f0340e09c5995473cb",
+        "vo": "1e16f2f5e35713aafca2fa44f1af9ba0fab74b51841cb9cfc0720250438687b7",
+        "compile": "run-Collision.vBAyVB",
+        "closed": 3
+      },
+      "Cost": {
+        "sha256": "e5e81dfcb4edbe098aae53ad276c24c3848f20f27f98d928afd0131490a1ad18",
+        "vo": "fa39de39165862961da3777f3d4d33bc2a3fcafab76826119c964b5c47c5fe25",
+        "compile": "run-Cost.8OhA26",
+        "closed": 2
+      },
+      "Entry": {
+        "sha256": "e57273f5945610a2165cf80bb87c15211d5015aa64353b43ea69083e668d6be0",
+        "vo": "37c41e4ff8ec9eb269a8644062d931241cc49763d095bbcc9de7eef9fdd4aa89",
+        "compile": "run-Entry.k56WZW",
+        "closed": 1
+      },
+      "Graph": {
+        "sha256": "7668a114e2af0b72a91efddfd3ebe0e933553945936c8990c8f6a1c758e0c9af",
+        "vo": "f6bda28d0f2afb029cd0404fbfd2201914cc13d536c116cc843c29c3faf41e49",
+        "compile": "run-Graph.f1D3ru",
+        "closed": 2
+      },
+      "Return": {
+        "sha256": "fb20b43fc3f16d96c2a1d22a730dcbdb96ff863bd94fb9b7dd1064946c1767cf",
+        "vo": "1c8c63e508b0b13d35ef8abf31809f27a89b73c8f93339fd2eb5eee2670c74a1",
+        "compile": "run-Return.R1zEZp",
+        "closed": 2
+      }
+    },
+    "compile_and_kernel_exit_counts": {
+      "1": 10,
+      "0": 12
+    },
+    "kernel": {
+      "run-recursive.SY0bz2": {
+        "exit": 0,
+        "mode": "focused",
+        "inventory": "799a6fc68a94e9a8c4a29ded96e8ee6f0a1bc02bf9e582580990c5188f20f360"
+      },
+      "run-recursive.gc6x6L": {
+        "exit": 0,
+        "mode": "recursive",
+        "cmp": 0,
+        "inventory": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+      },
+      "run-recursive.5yR56U": {
+        "exit": 0,
+        "mode": "recursive",
+        "cmp": 0,
+        "inventory": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+      }
+    },
+    "pristine": "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/combinatory-goal5-reentry-revision-2026-11-07/acceptance/pristine-inventory.txt",
+    "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "matched_project_source_count": 1717,
+    "different_cached_source": [],
+    "missing_project_glob": [],
+    "external_library_namespaces": [
+      "Corelib",
+      "Equations",
+      "Stdlib"
+    ]
+  },
+  "archive": "selective-bottom-demand.tar.gz",
+  "archive_sha256": "f4379c674be5d104c975a4a4d759b76655d2dc537dc3d5e843e4341f7f8d4882",
+  "scratch": "_build/step2-selective-demand.VdFKJb"
+}

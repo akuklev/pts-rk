@@ -1,7 +1,7 @@
 (** Original-context induction simultaneously establishes every insertion's
     envelope and raw target Context. All quantifiers range over literal carriers. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
   ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
   ArithmeticBoundedQuantifierBlocks ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticBinaryConstructors
   ArithmeticContextInsertionSyntax ArithmeticFiniteComprehension ArithmeticFiniteSets ArithmeticFiniteSetActions.
@@ -57,9 +57,9 @@ Proof.
   unfold point;cbn [subst_formula];rewrite ArithmeticContextInsertionSyntax.insertion_subst,fact_subst,result_subst;reflexivity.
 Qed.
 Lemma at_rename P D f : rename_formula f (at_code P D)=at_code (rename_parameters f P) (rename_term f D).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma at_subst P D f : subst_formula f (at_code P D)=at_code (subst_parameters f P) (subst_term f D).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma property_inst P D : inst D (property P)=at_code P D.
 Proof. unfold property,inst;rewrite at_subst,parameters_inst;reflexivity. Qed.
 Lemma property_rename P f : rename_formula (lift_rename f) (property P)=property (rename_parameters f P).

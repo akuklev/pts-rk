@@ -2,7 +2,7 @@
     appended to their original application path, with an independent model
     witnessing normality of the selected endpoint. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticCheckerFacts
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticFusedZeroFrameWitnesses ArithmeticSourceApplicationPrefix
  ArithmeticCommonStandardChain ArithmeticSourceSubstitutionGreedyReadback ArithmeticStandardChainSyntax ArithmeticFiniteSetActions ArithmeticTypedSourcePackets
  ArithmeticClauseFormula ArithmeticGreedyBoundedEndpoint ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedModelSyntax ArithmeticSourceModelWitnesses
@@ -25,7 +25,7 @@ Local Abbreviation package:=ArithmeticConstructedStandardReadbackSyntax.package.
 Local Abbreviation site:=ArithmeticSourceApplicationPrefix.site.
 Local Abbreviation model_at:=ArithmeticTypedModelSyntax.instance.
 Local Abbreviation seed:=ArithmeticGreedyBoundedEndpoint.seed.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Definition price P q J N n f x d g r:=budget q (site P) J N n (app f x) (Add d g) r.
 Lemma price_ren P q J N n f x d g r h:rename_term h (price P q J N n f x d g r)=
  price (rename_parameters h P) (ren h q) (rename_term h J)(rename_term h N)(rename_term h n)(rename_term h f)(rename_term h x)(rename_term h d)(rename_term h g)(rename_term h r).

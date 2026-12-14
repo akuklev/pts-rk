@@ -1,0 +1,55 @@
+{
+  "pdf": "492141aab9570626b839294b8b97efd32a832364a37b5dfecb6544d11761ee08",
+  "editable": "b65919059312696c82e7c734a45d21616708eaa598bac3b64ff1c00c0cc6f5a4",
+  "pages": 16,
+  "verbatim_extracts": 32,
+  "proof_receipt": "d5a77005ff85532811721eb622ce3db57b59d88a07945cc73f7c765b39676bf1",
+  "build": "bash internal-consistency/build.sh",
+  "build_directory": "/private/tmp/pts-rk-internal-paper.bnN60x",
+  "exit": 0,
+  "tex_log": "c790368256957195a4b0119d7548a328aa41979a54399e529975dc77c8a6c853",
+  "page_one": [
+    "A finite-diagram internal consistency proof for PTS-rk",
+    "Alexander Kuklev",
+    "Pavel Sokolov",
+    "AI-Use Disclosure",
+    "GPT5.2 Astra"
+  ],
+  "companion_checker": {
+    "directory": "normsubst-typechecker",
+    "kernel_nonempty_kotlin_lines": 80,
+    "wat_physical_lines": 245,
+    "wat_nonempty_lines": 223,
+    "wasm_bytes": 1635,
+    "assembler": "WABT 1.0.39 (wat2wasm, default options)",
+    "kotlin_sha256": "58657e1d17b12d4cc3a3cebfd3dfb76f430f8701b9fe082febd2204fa58d9df0",
+    "wat_sha256": "2f9f8a531223e96a097a76741c198d7948f0ce389b7ec20fa0bb7e6cd251af1f",
+    "wasm_sha256": "0b19b43869c9b05a19ece24aeb709cdc6428989a1f46bcb71dd4c9aee1411b83"
+  },
+  "link_check": {
+    "borderless_annotations": 72,
+    "internal_destinations_resolved": 65,
+    "checked_email_uris": [
+      "mailto:a@kuklev.com",
+      "mailto:ppsokolov@hse.ru"
+    ],
+    "url_rgb": "2A6F97",
+    "cross_reference_rgb": "1F4E79",
+    "citation_rgb": "6E2C3A",
+    "shared_preamble_sha256": "9601ee052db6c67b36a0a21c52c4c61b0e2f4e7e74642f417b0c1bb0c35faaaa",
+    "shared_class_sha256": "82bf4e3d6e4fece6b9168b1e1b6fdb098866cb477e77546348eefb6432ac69d3"
+  },
+  "pdf_title": "A finite-diagram internal consistency proof for PTS-rk",
+  "rocq_badges": {
+    "annotations": 57,
+    "declarations": 50,
+    "margin_links_at_declarations": 37,
+    "destinations_at_numbered_source_lines": 50,
+    "source_files": 25,
+    "source_pages_begin": 10,
+    "source_attachment_sha256": "1de61ea3c47e8803505cfb8295991893af87284f46d95f59e8f8cb7e6b3cf178",
+    "verified_source_inventory_sha256": "d17b293cfc80161d15e8512ecdb98b54e0c8a10f799385482a812a91798fa7d1",
+    "focused_check_archive_sha256": "64c9e35b12f714f0d16468fa97762cbe966067e080c2b1a187bad4179a1c35bb"
+  },
+  "bibliography": "4ac250e98c527436d1144b4ff156b9e97d7ccc395030ee13093f287fa278e4f0"
+}

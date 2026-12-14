@@ -1,0 +1,264 @@
+{
+  "namespace": "ManuscriptFundedStructural",
+  "compiler": "Rocq 9.2, OCaml 4.14.2",
+  "mode": "Private incremental, one compiler job",
+  "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/structural",
+  "objects": "_build/dec2-funded-structural",
+  "roots": {
+    "0": "Empty.rule",
+    "1": "Extend.rule",
+    "2": "Sort.rule",
+    "8": "Logical.refl",
+    "9": "Logical.sym",
+    "10": "Logical.trans"
+  },
+  "status": "Six public Rules.at_rule signatures checked. Each reported closed under the global context.",
+  "dependencies": "Frozen funded-source objects under _build/funded-source-accept.MHYZCMIw/frozen, ManuscriptFundedImages from _build/dec2-funded-binders/images, registered remaining libraries as specified in the per-unit command lines. This run uses the earlier CutBranches donor interface.",
+  "scope": "Incremental evidence only. The shared candidate, pristine and full-kernel acceptance are separate.",
+  "dune_sha256": "f04ef84e5e25b286544dbcd4a643c7b492989e0216606ef1de5e350bc1a14089",
+  "units": {
+    "Batch": {
+      "start": "2026-12-02T03:02:55.085770+00:00",
+      "end": "2026-12-02T03:02:57.631788+00:00",
+      "exit": 0,
+      "sha256": {
+        "Batch.v": "537e7a6fa33d11fe39b3fc42964e03c518039d296fcf9db692f4cd054ee1b4bd",
+        "Batch.log": "361477606d18db6aabc22bdc0be691a79b18befe12328905116eaa45c3d9aad9",
+        "Batch.vo": "6a28e935d1eef8f96aca6bab6f4944f2cfa4282e42a625316a85fa86f39a3755"
+      },
+      "closed": [
+        "take"
+      ]
+    },
+    "Empty": {
+      "start": "2026-12-02T03:15:37.564796+00:00",
+      "end": "2026-12-02T03:15:41.276145+00:00",
+      "exit": 0,
+      "sha256": {
+        "Empty.v": "8d665d6d850a09a5cbf213bda535ea5cdac789646afe728d34b92877384ae5b8",
+        "Empty.log": "278d49bdbdddca36fb67225ec490d8a28a6687e97ef9bc7cd61da6b52d5155d8",
+        "Empty.vo": "1f75c4755739c0de98229df934335cabc1bbec0a05be2a2aeb9b818c7f8f9269"
+      },
+      "closed": [
+        "rule"
+      ]
+    },
+    "Envelope": {
+      "start": "2026-12-02T02:46:17.981414+00:00",
+      "end": "2026-12-02T02:46:20.968807+00:00",
+      "exit": 0,
+      "sha256": {
+        "Envelope.v": "cda1e06ff57fe039339f96292cb0a88ca556306ca6ce5e806ae5a0fb6f9301c7",
+        "Envelope.log": "d1f4a874c5a8839c62670fca523093141262dcf9806f28d0ffccb7d24a360dce",
+        "Envelope.vo": "2a1109cc562c69f09242da5828677546a9c405a61b71002625e23e3f9db1b23d"
+      },
+      "closed": [
+        "rule"
+      ]
+    },
+    "Extend": {
+      "start": "2026-12-02T03:18:40.721359+00:00",
+      "end": "2026-12-02T03:18:44.593790+00:00",
+      "exit": 0,
+      "sha256": {
+        "Extend.v": "15ee890cb71f30c2689e5d474d503da73bc3e85797609313206452302765d5f7",
+        "Extend.log": "438fbb0d139f514dc3413e35f140a6110479b582070fee48fc7388609a93b86c",
+        "Extend.vo": "2a2b43c5cdf83218ad11fd20edc6026a000bf66369d38f84307d48970bb44c7f"
+      },
+      "closed": [
+        "rule"
+      ]
+    },
+    "ExtendStep": {
+      "start": "2026-12-02T03:18:14.982182+00:00",
+      "end": "2026-12-02T03:18:19.580822+00:00",
+      "exit": 0,
+      "sha256": {
+        "ExtendStep.v": "8a4d4e3af01303318899a4f0c31c6a7d3c07ff3a2056c27123f2e7b659bdbff9",
+        "ExtendStep.log": "00422121cd0331b55e07c0eb07d70ab34d98856268f74c4c421993646a8bc469",
+        "ExtendStep.vo": "08d113940f3fdd98b94b433919c464aa182ab56a0ecb3b9c921a8055e06960ab"
+      },
+      "closed": [
+        "replay"
+      ]
+    },
+    "Flat": {
+      "start": "2026-12-02T03:03:38.521526+00:00",
+      "end": "2026-12-02T03:03:43.585718+00:00",
+      "exit": 0,
+      "sha256": {
+        "Flat.v": "d282130c4d02162fa3b081d2020bd0c4d4d652d92f16cbd936d67bb0da923e51",
+        "Flat.log": "bc657e3c9017efba1bc30d21133100826a539fdc633feadadee963695b3154c7",
+        "Flat.vo": "58106eaa071201828da2142e12f3b75403c573411146f0a39bcd24a4793cc38b"
+      },
+      "closed": [
+        "run"
+      ]
+    },
+    "Last": {
+      "start": "2026-12-02T03:12:28.483152+00:00",
+      "end": "2026-12-02T03:12:31.393724+00:00",
+      "exit": 0,
+      "sha256": {
+        "Last.v": "80f0346775b4169964d7d4cb882bd52b7814b7995bcb9a66ff898edc18422b2f",
+        "Last.log": "f5ce2cd18b8809fb1b96b5b0587b4800268aabfd06d63f61092525c2008a7e59",
+        "Last.vo": "d3cec92474f0aa6a2b612ee4cd3e4fb12a0fd0fc40f62fd04bb09715fdcf14b4"
+      },
+      "closed": [
+        "classify"
+      ]
+    },
+    "Logical": {
+      "start": "2026-12-02T03:11:03.881592+00:00",
+      "end": "2026-12-02T03:11:09.934757+00:00",
+      "exit": 0,
+      "sha256": {
+        "Logical.v": "90e5b4778953f8261a468c032d2f1b91b03e511a18460326f3b3662071c09c3d",
+        "Logical.log": "3f91e726bc173b3d32e075ab49a4f1999376d1a6db161afa21bb15f53d75f371",
+        "Logical.vo": "f5828452265195045b407c86a458adefc9db80aabc8a7ac97c3bf4fdf822bb4e"
+      },
+      "closed": [
+        "rule"
+      ]
+    },
+    "Moves": {
+      "start": "2026-12-02T02:45:57.522859+00:00",
+      "end": "2026-12-02T02:46:02.640294+00:00",
+      "exit": 0,
+      "sha256": {
+        "Moves.v": "0464d5e98dfcaf976f70a3552c8180adf1943a9e3575d65b2c495ad76b7ad44e",
+        "Moves.log": "72d7f4ee0fd8ab6692b58b66b803823c525736633d29b2ebc7269ce0364e32a6",
+        "Moves.vo": "06ad91805b75765bbf693b4699f35d70db375cdab5979db3887f15e4ad470ffd"
+      },
+      "closed": [
+        "twice"
+      ]
+    },
+    "Peel": {
+      "start": "2026-12-02T03:14:29.777631+00:00",
+      "end": "2026-12-02T03:14:32.869997+00:00",
+      "exit": 0,
+      "sha256": {
+        "Peel.v": "0c38e8f65c45272c3f20e1961cabb188538f3756baaae0440232a5e7e6cf428f",
+        "Peel.log": "48f2946e782a032078081f5995053a23c1ae97d0ec0dac0bf60cd531e47ee532",
+        "Peel.vo": "0043c3cd310f9034a2c65bbff9e9f8985649fd970e49fca219b06b4ff36aaadc"
+      },
+      "closed": [
+        "cases"
+      ]
+    },
+    "Ports": {
+      "start": "2026-12-02T02:47:20.562804+00:00",
+      "end": "2026-12-02T02:47:23.696788+00:00",
+      "exit": 0,
+      "sha256": {
+        "Ports.v": "c1aa68863c149ecaa59a0141ab24e983e44078abeb0bc9f562b8f3bf0634ece6",
+        "Ports.log": "13659bc480353cbbdb0ffcc80a34aca1b3ef90daa6eb8d9df0ea7118d16638fd",
+        "Ports.vo": "0416d5ea3e8d895d341f675ebb956186e93d003e02482cd7335baf76bad15247"
+      },
+      "closed": [
+        "equality",
+        "context"
+      ]
+    },
+    "Prefix": {
+      "start": "2026-12-02T03:04:37.333045+00:00",
+      "end": "2026-12-02T03:04:38.089516+00:00",
+      "exit": 0,
+      "sha256": {
+        "Prefix.v": "7a74c80d153c1f8c1b868ce3e1771e57bb1b4370f14942dae23481d870d6b35c",
+        "Prefix.log": "a17ff0174ab7bb2a9032fd1d1c1114bbfbc40e15448f6ce85e9b4bdc2c1362f9",
+        "Prefix.vo": "1cc50ef3709781e8902806cc82610b45dbd8ce8893fd28272ed169cf7d4d3826"
+      },
+      "closed": [
+        "intact_at"
+      ]
+    },
+    "Previous": {
+      "start": "2026-12-02T03:15:09.543034+00:00",
+      "end": "2026-12-02T03:15:12.429430+00:00",
+      "exit": 0,
+      "sha256": {
+        "Previous.v": "df5abab9e356c41b3b716d1a8af03104a096f28840133bcfe9c1d949c8a5d391",
+        "Previous.log": "bcd79b1cce667803933abe66a1e4cc87c1de84fde41366ddea2a304e90f2bbd7",
+        "Previous.vo": "4640e89902490c0e495bf6ef1b9b1642b0fc70691ae76f4219a27da62967a6df"
+      },
+      "closed": [
+        "shorten"
+      ]
+    },
+    "Rank": {
+      "start": "2026-12-02T02:55:40.013658+00:00",
+      "end": "2026-12-02T02:55:42.788782+00:00",
+      "exit": 0,
+      "sha256": {
+        "Rank.v": "bc9bd943879022244934b91ce9c106b5aca9838aad07b253558c153a46a6d1d6",
+        "Rank.log": "e8b507c7446a6e31815d8ecfda551445553782d997733f4d9b8a8741617ae04b",
+        "Rank.vo": "2ddf2ca380521c6494a690c64be090300164ed4b819b03ae5479ff7d09af3d02"
+      },
+      "closed": [
+        "action"
+      ]
+    },
+    "Sort": {
+      "start": "2026-12-02T02:55:25.943938+00:00",
+      "end": "2026-12-02T02:55:29.144365+00:00",
+      "exit": 0,
+      "sha256": {
+        "Sort.v": "bef3934b4f46df1bf3686a1fead66a49f3de7021b469dceb8e16c39ae90502ac",
+        "Sort.log": "dfb40c3c86dced5355573d6fa5b01a878d254c0f31cd5f6d77de14c36a4aee3f",
+        "Sort.vo": "571a7590677bce09753664f349713ae4b6921eabaa0cffc94d109f9ddb5494bb"
+      },
+      "closed": [
+        "rule"
+      ]
+    },
+    "Stage": {
+      "start": "2026-12-02T02:54:48.189256+00:00",
+      "end": "2026-12-02T02:54:50.691889+00:00",
+      "exit": 0,
+      "sha256": {
+        "Stage.v": "8545e14302c7400eb5ccf1f62a27f8648b1b1cfa5680a855ec6abca604d999e5",
+        "Stage.log": "3595eeb43504c49b3db365f04ae070120293215d3eaf00d305fa3ec1ff68ca4a",
+        "Stage.vo": "87c447020d526adf58f312650b02b3dc03324f12a734665e2265b2576d759689"
+      },
+      "closed": [
+        "positive"
+      ]
+    },
+    "Visible": {
+      "start": "2026-12-02T02:53:43.194275+00:00",
+      "end": "2026-12-02T02:53:45.621514+00:00",
+      "exit": 0,
+      "sha256": {
+        "Visible.v": "cd06734123b1b4027310d4ee44035038aa99f8a03e657e1db4954e67534df82f",
+        "Visible.log": "aa9555bbb70ed81c918f38300cb15d935d8ea0e95829df04298b8274aaf5937a",
+        "Visible.vo": "9656e1addbd56df9b4bad5c4a4006d0f5a473e6d0e6ccd39dff35903bb719360"
+      },
+      "closed": [
+        "signed"
+      ]
+    },
+    "Public": {
+      "start": "2026-12-02T03:19:54.435792+00:00",
+      "end": "2026-12-02T03:20:03.493365+00:00",
+      "exit": 0,
+      "sha256": {
+        "Public.v": "2e3b503d733dceaf9ee56c8fe95fdcd4dcbf32c69495f70cf5e6961033130fb8",
+        "Public.log": "4ec5d3ec80efa75cfad72044b71c681a9cf67e5c02086a0a4dd12f071cd6e3c4",
+        "Public.vo": "2c4947327640f30fb2e1fa4520221c38742598757292fbb9d3a837b521d48824"
+      },
+      "closed": [
+        "Empty.rule",
+        "Extend.rule",
+        "Sort.rule",
+        "Logical.refl",
+        "Logical.sym",
+        "Logical.trans"
+      ]
+    }
+  },
+  "archive": {
+    "incremental.tar.gz": "c774e31ecf80d66b1b25144abdaa98731d65b6951c4b8a1ac663249d2447e492"
+  }
+}

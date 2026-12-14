@@ -2,7 +2,7 @@
     smaller observer. The context may be extended on descent. Its code
     retains a single elementary bound throughout a branch. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDomainDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticUniversalBlocks ArithmeticGroundHornSyntax ArithmeticClauseFormula ArithmeticBoundedClauseSyntax ArithmeticClauseRenaming ArithmeticLocalAssignments ArithmeticInductionSyntax ArithmeticPrefixRules
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticFusedWorkerRow
@@ -14,7 +14,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticInductionSyntax.ArithmeticInductionSyntax ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation wf:=ArithmeticFusedWorkerRow.wf.
 Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed.
@@ -22,7 +22,6 @@ Local Abbreviation natf:=ArithmeticTypedSourcePackets.nat_value.
 Local Abbreviation sort:=ArithmeticTypedSourcePackets.sort.
 Local Abbreviation entry:=ArithmeticFusedSpineLength.entry.
 Local Abbreviation ext:=(binary GExtend).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition width S:=Add (normal_bound S) (syntax_bound S).
 Definition frame w root t n D:=And (Le (Add n t) root) (entry w root n D).
 Definition input S K w root r t n D a av:=And (frame w root t n D) (And (Le av r) (And (natf S a av) (And (wf K n D)

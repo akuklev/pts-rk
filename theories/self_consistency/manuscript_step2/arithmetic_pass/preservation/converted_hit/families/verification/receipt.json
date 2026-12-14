@@ -1,0 +1,57 @@
+{
+  "mode": "Local one-job direct Rocq compilation with existing dependency objects",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "project_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "dune_sha256": "29ae2e5a2e4d5b6ff59e9f72ed443eceb4d91ae82df46072a23b76ce3559abf5",
+  "objects": {
+    "Rows": {
+      "source": "17a13b98c4ea9d94ba50609499781b2377a420bf24933d82a85ce18141e82011",
+      "object": "9d5a747475ab80f84f9133f713adacba1cf43902a05b6927a26bfe426e01cd9c",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Cuts": {
+      "source": "f3439252e9ffbc3f87c840b68ffd3ad25be0436ca5654d067e654ed920854e09",
+      "object": "e0ee66dd35f1dcda5cc100e78305c70e8aa98c49fc2f79367ac8248aaa540e0e",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Edges": {
+      "source": "deefe889350ce02d464fd18fdebacdeeb71dca01360c3c1d7bc5e38dd2958f90",
+      "object": "a6ae12644e86e7349557a90dfbc9228b9ab35e61cc2eae9ebf3a9f45fbf6bdf8",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Receive": {
+      "source": "45c082fb4436e4da6a2f26abbf7a5684a50d6beee9a868be52d4e65ba4b2f3fe",
+      "object": "87f5688932b0b2b2cda099a424eb25e0deb67f6fcd204be7f6180c31b29409b9",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Bank": {
+      "source": "8f75bddd3c4e5eceff7ee52da14cfdad1ceac69034ff5b096200d8b2634a9162",
+      "object": "0faa7bb24f163497f7b1a1dbadb5325455b3d4d86fc092e085558af7d7d31fbf",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Transport": {
+      "source": "3b8f6c53920a5a80cf4b0e3e9b9dae9a1c5eb71cb747800bdcd5496c35d89544",
+      "object": "c88428122538cafc1c0805644d3c66cf6d1471d4e0a8654d33f51d33b018fd58",
+      "closed_reports": 3,
+      "exit": 0
+    },
+    "Literal": {
+      "source": "bea4c741d2f2a2bbc9e51d76773c16694447c925cd6b3adccfad2894b371016d",
+      "object": "6446f73ae3e90665220f1578b8831bfeadd1deafebca835967d2d55287bd9197",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Allocated": {
+      "source": "28b03dab4039f7e37038bf442632d96ea3c2aa717a64fc2343cd718a4e5a9397",
+      "object": "be92e94f5b4c5247a17478fe390d7af45c63d0072b1b69f91434cb826d6f6a7d",
+      "closed_reports": 2,
+      "exit": 0
+    }
+  },
+  "archive_sha256": "919799a2c5ab750ef63eb6683143d5eecca9a60d644fa269b6f0b975aee90c73"
+}

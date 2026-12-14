@@ -1,19 +1,18 @@
 (** These are the original application's two modes and the original beta rule.
     Each supplies the compact output and its two actual greedy observations. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticFusedOuterSourceSelect ArithmeticFusedOuterSourceRows ArithmeticFusedOuterSourcePass ArithmeticFusedOuterSourceTrace
  ArithmeticSourceBinderOffsets ArithmeticFusedOuterApplicationFamily ArithmeticSourceBetaLeafCases ArithmeticSourceBetaCommonRoom
  ArithmeticSourceApplicationObservations ArithmeticSourceApplicationSelection ArithmeticTypedSourceParallelEntries ArithmeticTypedSourceParallelContractum
  ArithmeticSourceLocations ArithmeticEquality ArithmeticWorkerTransportNeutral ArithmeticMaximumFunctionality ArithmeticSelectedCodomainLeaves ArithmeticHereditaryNormalSetup.
 Module ArithmeticFusedOuterSourceRules.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectField.
 Local Abbreviation one:=(Succ Zero). Local Abbreviation share:=ArithmeticTypedSourceParallelContractum.shared.
 Local Abbreviation joint:=ArithmeticFusedOuterSourceTrace.joint. Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work.
 Local Abbreviation choices:=ArithmeticFusedOuterSourceSelect.root_case. Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input.
 Local Abbreviation method:=ArithmeticFusedOuterApplicationFamily.physical. Local Abbreviation sub:=ArithmeticTypedSourceParallelEntries.subject.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition beta (run:method) G e a b c r d i k w p wa wc wt wx v q j h u z lo hi budget X
  (obs:ArithmeticSourceBetaLeafCases.observations G e a b c r d i k w p wa wc wt wx v q j h u z)
  (mx:derives G (ArithmeticMaximumFunctionality.view (Succ lo) hi (p 12)))(low:derives G (Le (p 12) one))

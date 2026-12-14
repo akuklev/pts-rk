@@ -2,7 +2,7 @@
     typing and the two physical child reads construct both target child
     typings. Only formation of domain, codomain and result is used below. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticFusedPathDeclarationHead ArithmeticFusedPathDeclarationFunded
  ArithmeticProjectedRawInput ArithmeticFusedPathDeclarationCompact ArithmeticFusedPathDeclarationCompactStep ArithmeticTypingOffsetModels ArithmeticTypingOffsetParameters
  ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicLambdaReturn ArithmeticFusedSymbolicSiteGraph ArithmeticFusedSymbolicCapturedFrontier
@@ -23,8 +23,8 @@ Local Abbreviation bp:=ArithmeticFusedPathDeclarationSquarePrice.bounds. Local A
 Local Abbreviation parts:=ArithmeticFusedPathDeclarationApplicationSource.fields. Local Abbreviation neutral:=(ArithmeticCapturedInnerReadCases.result ArithmeticCapturedInnerReadCases.Neutral).
 Local Abbreviation fields:=ArithmeticNeutralTraceReadback.fields. Local Abbreviation var:=(unary TVar). Local Abbreviation sort:=(unary TSort). Local Abbreviation pi:=(binary TPi).
 Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation ext:=(binary GExtend). Local Abbreviation wit:=ArithmeticFusedPathDeclarationSquareRows.witness.
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Import EAProofTactics.ProjectField.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Definition observer (q:nat->term)v:=And(Le(q 0)(iterate 650 v))(And(Le(q 2)(iterate 650 v))(Le(q 4)(iterate 650 v))).
 Lemma observer_ren q v g:rename_formula g(observer q v)=observer(ren g q)(rn g v).

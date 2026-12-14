@@ -2,7 +2,7 @@
     their typing in the independent observer interpreting prefix support.
     The terminal worker may be arbitrarily larger than this observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticNormalizedProgram ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticHereditaryNormalOperations ArithmeticHereditaryFunctionLeaves ArithmeticHereditaryFunctionality ArithmeticTypedEnvironmentSyntax ArithmeticTypedDestinationCarriers
@@ -13,7 +13,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Definition observers W K N:=And (conditions W) (And (conditions K) (And (conditions N)
  (And (Le (syntax_bound W) (syntax_bound N)) (And (Le (worker_bound W) (worker_bound N))
  (And (Le (syntax_bound W) (syntax_bound K)) (Le (normal_bound W) (normal_bound K))))))).
@@ -27,7 +27,6 @@ Lemma leaf_ren N r n E a i A u V f:rename_formula f (leaf N r n E a i A u V)=lea
 Proof. unfold leaf;cbn [rename_formula];rewrite ArithmeticCheckerFacts.fact_rename,!replaced_rename,ArithmeticArgumentPruning.unary_rename;reflexivity. Qed.
 Lemma typed_ren K n D u V f:rename_formula f (typed K n D u V)=typed (rename_parameters f K) (rename_term f n) (rename_term f D) (rename_term f u) (rename_term f V).
 Proof. unfold typed;cbn [rename_formula];rewrite typing_rename,ArithmeticHereditaryNormalSyntax.normal_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition from_entry G P W K N r k C n D E a i A u V x X (M:derives G (observers W K N)) (H:derives G (leaf N r n E a i A u V))
  (NE:derives G (ArithmeticHereditaryNormalSyntax.environment W n E)) (J:derives G (ArithmeticJointEnvironment.value P W K r k C n D E i A x X)):
  derives G (typed K n D u V).

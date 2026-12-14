@@ -3,7 +3,7 @@
     compact zero row on the retained source, and give the actual large
     worker outputs their typing in the requested compact observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticJointEnvironment ArithmeticFusedWorkerRow ArithmeticFusedZeroObserved ArithmeticWorkerConstructionSetup ArithmeticIdentityReplaceSetup
  ArithmeticFusedSpineTyping ArithmeticFusedSpineTrace ArithmeticFusedSpineComparison ArithmeticFusedCompactVariableOrigin ArithmeticBinaryConstructors.
@@ -11,7 +11,7 @@ Module ArithmeticFusedSpineStep.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation upI:=ArithmeticIdentityReplaceSetup.rename_parameters.
 Local Abbreviation upP:=ArithmeticWorkerConstructionSetup.rename_parameters.
 Local Abbreviation Ext:=(binary GExtend).
@@ -19,7 +19,6 @@ Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed.
 Local Abbreviation trace:=ArithmeticFusedSpineTyping.trace.
 Local Abbreviation common:=ArithmeticFusedSpineTyping.common.
 Local Abbreviation data:=ArithmeticFusedSpineTrace.data.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 (** k, extended source context C, n, D, E, map(E), u, environment bound,
     common visible size m, entry bound L, original b,c, old images v,V,
     actual sequential outputs y,Y. *)

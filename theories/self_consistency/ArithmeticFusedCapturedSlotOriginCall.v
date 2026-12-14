@@ -1,7 +1,7 @@
 (** Execute a graded captured origin without exposing its witnesses to the
     caller. A lambda returned by the call carries its extended graded slots. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticBoundedClauseSyntax ArithmeticBoundedBlockMapping ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedLiftFresh ArithmeticBinaryConstructors ArithmeticWorkerConstructionSetup ArithmeticTypingOffsetParameters
@@ -16,7 +16,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K0 s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation dst:=ArithmeticFusedCapturedPrefix.target.
 Local Abbreviation cap:=ArithmeticFusedCapturedNumerics.width.
@@ -37,7 +37,6 @@ Local Abbreviation mem O s v fn X Y q k C E t T:=(ArithmeticFusedMemoryCall.C.or
 Local Abbreviation slot s v seed g E:=(ArithmeticFusedCapturedSlots.slots (K0 s) (interpretation s) (W s v)
  seed g (depth v) (context v) E).
 Local Abbreviation argat s v seed g arg T u X:=(ArithmeticFusedResidualResult.point (local s v) (W s v) seed g arg T u X).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
 
 Definition returned O K J P Q W0 m tick seed g n D y V r:=
  And (typing J n D y V) (And (classified J r n D V)

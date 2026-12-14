@@ -1,0 +1,44 @@
+{
+  "base": "2990dd55",
+  "scope": "Standalone zero-cutoff original typing weakening, with all nine auxiliary tables, shifted subject and classifier, the destination original checker and accepted proof code constructed in EA. Inputs are original typing and context-extension trees, length, scope and context rows in one original checker. Explicitly funded inside the 1100-level allowance from level 301",
+  "stages": {
+    "Standalone": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/allocate.sh",
+        "Standalone.v"
+      ],
+      "start": "2026-11-29T08:05:46.831493+00:00",
+      "end": "2026-11-29T08:06:04.546586+00:00",
+      "seconds": 17.71,
+      "exit": 0,
+      "log": "Standalone.log",
+      "log_sha256": "5148041e183fbe604925ccdf3ddb02e75ca3022248c0a275777c3851956cdef7",
+      "source_sha256": "adfcd884b00315899d66a65773dc6c19310cf27121f943f27248de2506b7d2cf",
+      "vo_sha256": "7f79dabcf12d25f49f4e51cc38d02bce44ab5bc49b914e41e3a876373320ff01",
+      "closed": 3
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/allocate.sh",
+        "kernel",
+        "-norec",
+        "OriginalRules.Standalone"
+      ],
+      "start": "2026-11-29T08:06:04.547598+00:00",
+      "end": "2026-11-29T08:06:15.232195+00:00",
+      "seconds": 10.68,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "b4c9c0929d08bca9e261e73c4cc70a298e76f20a74441c98b57efd8e28b7e3d0"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "original-weakening-typing-root",
+    "original-weakening-allocation"
+  ],
+  "archive": "original-weakening-standalone.tar.gz",
+  "archive_sha256": "a99eda8d759c5e1f4fb0bf8d9e14b270aa385233bc8a1667dfb8a82bdc86640a"
+}

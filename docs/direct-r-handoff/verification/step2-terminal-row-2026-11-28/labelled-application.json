@@ -1,0 +1,122 @@
+{
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "fresh_dir": "fresh-hogr_c3o",
+  "prior_receipt_sha256": "06f28defbe77f1bbcaad897d4418b6152fcc527f99f6528e9971161334eb2a5b",
+  "prior_archive_sha256": "7b8088c8a16065ebbeb206a03debbcbf06556f0b4b58664747b759cbecb778c0",
+  "prior_pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "product_join_evidence": {
+    "verified.json": "fe3830ce3e07f78e9a1d34d128ee64e1f7f21369b5d367da1a1003e8fabf2ca1",
+    "signed-components.json": "3d24485917912c13100dbd1520c93c1ba00f406153e6f006822e202f4afe8d14",
+    "signed-product-decomposition.tar.gz": "b5b10c57101341aef691499bd21801b1c4ea5cc5114a7d8c6effa1e5ee5fe8e8"
+  },
+  "modules": [
+    "Blueprint",
+    "Parallel",
+    "Upper",
+    "Paths",
+    "Corners",
+    "Typed",
+    "Pilot",
+    "Positive",
+    "Rounds",
+    "Serial",
+    "Caller",
+    "Benchmark",
+    "Digits",
+    "Accounts",
+    "TwoArms",
+    "ReadArms",
+    "Alternating",
+    "AlternatingBook",
+    "AlternatingMoves",
+    "SelectedCell",
+    "LocalDiamond",
+    "Descriptor"
+  ],
+  "closed_reports": 40,
+  "checked_inputs": 336,
+  "previously_checked_hash_matches": 303,
+  "new_checked_inputs": 33,
+  "extra_imports": [
+    "/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb/Book.vo",
+    "/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb/Colours.vo",
+    "/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb/Common.vo",
+    "/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb/Measured.vo",
+    "/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb/Payment.vo",
+    "/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb/Price.vo",
+    "/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb/Separation.vo",
+    "/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb/Signed.vo",
+    "/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb/Slice.vo",
+    "/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb/Syntax.vo",
+    "/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb/Window.vo"
+  ],
+  "unchecked_inputs": 0,
+  "object_manifest_sha256": "2706d207267781762a16520499ce9c6608264006b0a8670618944a24449d8912",
+  "archive": "labelled-application.tar.gz",
+  "archive_sha256": "905a1b7969033861b1d05cbc433f2757616b18b547c30bd7e0c4c7fbbf09c49a",
+  "archive_files": 321,
+  "manifest_sha256": "1271c28d361b815e38adec2ee3f96aad433ba1450d1a4ec2ee24bbec2db0c0a1",
+  "timestamp": "2026-11-29T16:44:57.877488+00:00",
+  "verification": "fresh-hogr_c3o/verified.json",
+  "archive_verified_bytewise": true,
+  "compiler": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "literal_source_domain_fiber_heights": {
+    "alternating_16_by_49": [
+      660,
+      650,
+      557
+    ],
+    "squaring_9": [
+      322,
+      304,
+      221
+    ],
+    "dependent_orthogonal": [
+      72,
+      17,
+      54
+    ]
+  },
+  "alternating_classifier_heights": {
+    "expanded": 169,
+    "principal": 234,
+    "caller": 234,
+    "contracted": 1574
+  },
+  "descriptor_parameters": [
+    16,
+    24
+  ],
+  "descriptor_height": 5,
+  "descriptor_read_from_original": true,
+  "alternating_unique_join_spine": 784,
+  "alternating_literal_cutoff": "2^(6*4^663)",
+  "ground_ea_deductions": true,
+  "bounded_horn_execution": false,
+  "uniform_1100_bound": false,
+  "theorems": [
+    "Descriptor.from_operator",
+    "Descriptor.family",
+    "Descriptor.replay",
+    "LocalDiamond.local_witness",
+    "LocalDiamond.classifier_diamond",
+    "LocalDiamond.measured_corners",
+    "SelectedCell.issue",
+    "ReadArms.checked",
+    "Typed.lower",
+    "Pilot.signed_call",
+    "Positive.measured",
+    "Accounts.upper_budget",
+    "Accounts.actual_budget",
+    "Benchmark.no_product_top",
+    "Benchmark.no_product_bottom",
+    "Benchmark.outside_source",
+    "Parallel.no_local_diamond",
+    "Serial.signed_site"
+  ],
+  "scope": "Typed labelled parallel comparisons in original application examples. One certified diamond fits the original proof budget. A different original caller admits no single-round common corner. The universal extractor and a cost for compressed arbitrarily many rounds remain open."
+}

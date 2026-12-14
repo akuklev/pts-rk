@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptOperandWeakening)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticEquations
+  ManuscriptArithmeticTyping ManuscriptArithmeticPass ManuscriptArithmeticDecoration
+  ManuscriptPassPreservation ManuscriptPassSubstitution ManuscriptPassLabels ManuscriptPassRounds ManuscriptObservationCost ManuscriptSignedShift ManuscriptErasureShift))

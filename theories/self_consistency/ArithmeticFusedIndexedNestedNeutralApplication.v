@@ -1,7 +1,7 @@
 (** Original rank-one application data pays all of the fixed conditions and
     the counted dependent readback needed by the residual-path theorem. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureGuardedFrame
  ArithmeticFusedFutureWindow ArithmeticFusedIndexedMemoryResult ArithmeticFusedFutureComputedEntry ArithmeticFusedGradedLeaves
@@ -25,7 +25,7 @@ Local Abbreviation rn:=rename_term. Local Abbreviation abs0:=ArithmeticFusedPrep
 Local Abbreviation pi:=(binary TPi). Local Abbreviation app:=(binary TApp). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation core s:= (ArithmeticTypingOffsetParameters.src_bound (target s)).
 Local Abbreviation num s a i:=(fact (ArithmeticTypingOffsetParameters.src_original (target s)) (Succ (core s)) Natural [a;i]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
+Import EAProofTactics.ProjectField.
 Definition terms O s v g fn (p:nat->term):=A.arguments (B.width0 s)(B.size s)(seed s)(abs0 O g)(depth v)(context v)
  fn (p 18)(p 15)(p 17)(p 19)(p 9)(p 10)(p 11)(p 12)(ArithmeticFusedIndexedNestedNeutralSupply.cost s).
 Definition available G O s v w z a p g fn (ready:C.ready G s v w z) (req:derives G (ArithmeticFusedIndexedNestedNeutralSupply.data s v a p)):

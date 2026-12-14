@@ -2,7 +2,7 @@
     computed argument. Old images retain their exact target-side support;
     source lookup and replacement move across the new declaration. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDomainDeductions ArithmeticDiscreteOrder
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDomainDeductions ArithmeticDiscreteOrder
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseAssignments ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticLookupViews ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticCallBounds ArithmeticHereditaryProgram ArithmeticHereditaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticJointEnvironment
  ArithmeticWorkerConstructionSetup ArithmeticTypingOffsetParameters ArithmeticPrefixTypingSupport ArithmeticSupportedEnvironmentSyntax ArithmeticFusedSpineImages ArithmeticFusedMixedTelescope ArithmeticFusedFutureWorldEnvironment ArithmeticFusedFutureComputedEntry ArithmeticFusedFutureZeroImage.
 Module ArithmeticFusedFutureZeroAppend.
@@ -21,7 +21,7 @@ Local Abbreviation joined S Q K m k C n D E i B:=(ArithmeticSupportedEnvironment
 Local Abbreviation value S Q K m k C n D E j A u V:=(ArithmeticSupportedEnvironmentSyntax.value S Q K m Zero k C n D Zero n D E j A u V).
 Local Abbreviation out S Q K m k C n D E A u i B:=(joined S Q K m (Succ k) (ext C A) n D (ext E u) i B).
 Local Abbreviation target O S Q K m k C n D E A u:=(ArithmeticSupportedEnvironmentSyntax.environment O S Q K m Zero (Succ k) (ext C A) n D Zero (Succ k) (ext C A) n D (ext E u)).
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition ready_for mode O W N J S0 Q m k C n D E A u V:=And (input mode O W N J m k C n D E A u V) (And (old O S0 Q (src W) m k C n D E) (support Q m n D Zero n D u V)).
 Lemma ready_ren_for mode O W N J S0 Q m k C n D E A u V g:rename_formula g (ready_for mode O W N J S0 Q m k C n D E A u V)=ready_for mode (rename_parameters g O) (ArithmeticWorkerConstructionSetup.rename_parameters g W)
  (rename_parameters g N) (rename_parameters g J) (typeren g S0) (typeren g Q) (rename_term g m) (rename_term g k) (rename_term g C) (rename_term g n) (rename_term g D) (rename_term g E) (rename_term g A) (rename_term g u) (rename_term g V).

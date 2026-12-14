@@ -1,7 +1,7 @@
 (** Source lookup returns the actual joined replacement. Its stored row
     distinguishes an image from the protected base and a retained variable. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticArgumentPruning ArithmeticCallArguments
  ArithmeticFactTransport ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup
@@ -31,7 +31,7 @@ Local Abbreviation joined:=ArithmeticFusedFutureComputedEntry.joined.
 Local Abbreviation var a:=(unary TVar a).
 Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation rn:=rename_term.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let P:=constr:(and_right _ _ _ H) in field P].
+Import EAProofTactics.ProjectField.
 
 Definition move_root G Q seed g n D u B n' u' B'
  (en:derives G (Eq n n')) (eu:derives G (Eq u u')) (eb:derives G (Eq B B'))

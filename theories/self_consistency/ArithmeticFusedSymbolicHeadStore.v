@@ -2,7 +2,7 @@
     head-path terms. Restriction of a superdevelopment bounds its output
     before recovery of the surviving weak step and its original script. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticTermTowerBounds ArithmeticCallSyntax
  ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticSourceModelWitnesses ArithmeticFusedZeroFrameProvider ArithmeticFusedZeroSelection ArithmeticDomainSyntax
  ArithmeticSuperdevelopment ArithmeticWorkerBodyParallelProgram ArithmeticSuperdevelopmentComparisonTables ArithmeticSuperdevelopmentSubstitutionScope
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
  ArithmeticSubstitutionModelRecovery ArithmeticShapeModelRecovery ArithmeticFusedSymbolicTypedClassifier.
 Module ArithmeticFusedSymbolicHeadStore.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation fs:=(nat->term).
 Local Abbreviation mod W R:=(model W R (Succ W)). Local Abbreviation supr V R W H:=(ArithmeticSuperdevelopment.model V R (Succ W)H).
 Local Abbreviation norm N R W T:=(ArithmeticNormalizedFacts.model N R (Succ W) T (Succ N)). Local Abbreviation weak:=ArithmeticWeakTargetModelRecovery.weak.
@@ -34,7 +34,6 @@ Definition ren f (p:fs) i:=rn f(p i).
 Definition ready b (p:fs):=And (mod(p 1)(p 3))(And (supr (p 0)(p 3)(p 1)(p 4))(And (norm (p 2)(p 3)(p 1)(p 5))(prices b (p 0)(p 1)(p 2)))).
 Lemma ready_ren b p f:rename_formula f (ready b p)=ready (rn f b)(ren f p).
 Proof. unfold ready;cbn [rename_formula];rewrite model_rename,ArithmeticSuperdevelopment.model_rename,ArithmeticNormalizedFacts.model_rename,prices_ren;reflexivity. Qed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition fresh G b Z (go:forall J f p,ext G J f->derives J (ready (rn f b)p)->derives J (rename_formula f Z)):derives G Z.
 Proof.
  pose (V:=V0 b);pose (W:=W0 b);pose (N:=N0 b).

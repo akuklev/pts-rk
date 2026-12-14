@@ -1,0 +1,46 @@
+{
+  "archive_readback": true,
+  "checked": {
+    "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "direct": [
+      "Corelib.ssr.ssrunder",
+      "Stdlib.Arith.PeanoNat",
+      "ManuscriptQuotedShift.Shift"
+    ],
+    "names": [
+      "bound",
+      "selected"
+    ],
+    "reports": 4,
+    "total": 2888
+  },
+  "context_matches": true,
+  "direct": 3,
+  "evidence_archive_sha256": "660d5bf11b2df0c5509af1e94011fa18c2487148acc259f580a4e1b3fa1874c6",
+  "focus": {
+    "module": "ManuscriptQuotedShift.Shift",
+    "object": "4534d51551abeddbea80de245dfba5188be36f4845c98a9b8d8169eee296da05",
+    "path": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/formed_binder/quoted/shift/Shift.v",
+    "registration": "75f539bcf4b9241252f55b085f45f4b98694ec33a3a64d526678f6d9795022fd",
+    "source": "cf4a901b79910ea124ded7e3693304a0d1a70e8750561569efff6492ee9ff60c"
+  },
+  "loaded": 2888,
+  "normal": {
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/formed_binder/quoted/shift/Shift.vo",
+    "elapsed_seconds": 26,
+    "end": "2026-12-02T04:32:34Z",
+    "exit": 0,
+    "log_sha256": "413c4b99c72243d0f4a764deda963cfc8b0732e6e928b78f2e047887c2d21eba",
+    "run": "run.LtS9ka",
+    "start": "2026-12-02T04:32:08Z"
+  },
+  "previous_receipt_sha256": "e504b6d47eba208889cc3cab6316b1099cc0d544354f707678dcbef87e0bb289",
+  "prior_only": 2885,
+  "pristine": 150,
+  "uncovered": 0,
+  "weekly": {
+    "time": "2026-12-02T04:28:51.784Z",
+    "used_percent": 70.0,
+    "window_minutes": 10080
+  }
+}

@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptRetainedEntry)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptArithmeticDecoration ManuscriptPassRounds ManuscriptProbeTelescope ManuscriptPassTelescope
+  ManuscriptPassLabels ManuscriptPassCertificateCost ManuscriptPassDeletedRules ManuscriptOperandWeakening
+  ManuscriptDeletionWalk ManuscriptDeletionJoint ManuscriptDeletionReach ManuscriptCompactBinder
+  ManuscriptReachAbstraction ManuscriptReachPrice ManuscriptReachInduction ManuscriptRetainedPrice))

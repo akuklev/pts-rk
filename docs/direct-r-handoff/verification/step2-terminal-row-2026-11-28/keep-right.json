@@ -1,0 +1,739 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "sources": {
+    "ArithmeticDevelopedKeepRight.v": "01ef35189c8f58424178fbd16ba18a871462d579e942cb6c6f88e3430f8d3ef8",
+    "ArithmeticDevelopedKeepRightExample.v": "82505cfd8e59dc0f76ebcb887554a9d024616aec5b22674fba5ea96bc0fd1b8b"
+  },
+  "objects": {
+    "ArithmeticDevelopedKeepRight.vo": "82c1373d4e2f4a6c7463484918e564854578bf1e066e12c46efe80bad05ab1fa",
+    "ArithmeticDevelopedKeepRightExample.vo": "c30b95a65fa32b76fd67a9bce4a1ce4efa085733c3ed72b43252a3054f264ffe"
+  },
+  "closed": [
+    "ArithmeticDevelopedKeepRight.keep_edge",
+    "ArithmeticDevelopedKeepRight.along_suffix",
+    "ArithmeticDevelopedKeepRight.price_along",
+    "ArithmeticDevelopedKeepRight.at_physical",
+    "ArithmeticDevelopedKeepRight.normal_at_keep",
+    "ArithmeticDevelopedKeepRight.at_predecessor",
+    "ArithmeticDevelopedKeepRight.normal_along_child",
+    "ArithmeticDevelopedKeepRight.right_route",
+    "ArithmeticDevelopedKeepRight.normal_price_along",
+    "ArithmeticDevelopedKeepRight.price_before_beta",
+    "ArithmeticDevelopedKeepRight.at_recorded",
+    "ArithmeticDevelopedKeepRightExample.right_lambda",
+    "ArithmeticDevelopedKeepRightExample.at_keep",
+    "ArithmeticDevelopedKeepRightExample.along",
+    "ArithmeticDevelopedKeepRightExample.at_two_firings",
+    "ArithmeticDevelopedKeepRightExample.changing_keep"
+  ],
+  "stages": {
+    "pins": {
+      "argv": [
+        "/Users/akuklev/.local/share/pts-rk-ci/bin/opam",
+        "list",
+        "--root",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam",
+        "--switch",
+        "pts-rk-ci",
+        "--installed",
+        "--short",
+        "--columns=name,version",
+        "dune",
+        "ocaml-base-compiler",
+        "rocq-core",
+        "rocq-stdlib",
+        "rocq-equations"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh",
+      "start": "2026-11-29T02:29:45.015542+00:00",
+      "seconds": 0.463,
+      "exit": 0,
+      "log_sha256": "3abd04975ee47c28750d2ac6533e5afb2be545321bdc5b95d6bad205a7b939ce"
+    },
+    "locate": {
+      "argv": [
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq",
+        "repl",
+        "-q",
+        "-R",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories",
+        "Corelib",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib",
+        "Stdlib",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2",
+        "Ltac2",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations",
+        "Equations",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories",
+        "PTSrk",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/Interpretation_of_R",
+        "Interpretation_of_R",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/CombinatoryLogic-rk",
+        "PTSrk.Combinatory",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/native-prior-x4_ofuv5",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh",
+        "PTSrk.SelfConsistency"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh",
+      "start": "2026-11-29T02:29:45.479520+00:00",
+      "seconds": 0.208,
+      "exit": 0,
+      "log_sha256": "ff373214006ffd038d15728a4f78dd4a2635e55fbc7aac2e0df0efc5512b5b03"
+    },
+    "ArithmeticDevelopedKeepRight": {
+      "argv": [
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq",
+        "compile",
+        "-q",
+        "-R",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories",
+        "Corelib",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib",
+        "Stdlib",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2",
+        "Ltac2",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations",
+        "Equations",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories",
+        "PTSrk",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/Interpretation_of_R",
+        "Interpretation_of_R",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/CombinatoryLogic-rk",
+        "PTSrk.Combinatory",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/native-prior-x4_ofuv5",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh",
+        "PTSrk.SelfConsistency",
+        "-time",
+        "ArithmeticDevelopedKeepRight.v"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh",
+      "start": "2026-11-29T02:29:45.709770+00:00",
+      "seconds": 112.992,
+      "exit": 0,
+      "log_sha256": "56d230e74bd05eb68d692071f92f1206b46df13cece4c6c46b3a1d485e61f3c2"
+    },
+    "ArithmeticDevelopedKeepRightExample": {
+      "argv": [
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq",
+        "compile",
+        "-q",
+        "-R",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories",
+        "Corelib",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib",
+        "Stdlib",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2",
+        "Ltac2",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations",
+        "Equations",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories",
+        "PTSrk",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/Interpretation_of_R",
+        "Interpretation_of_R",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/CombinatoryLogic-rk",
+        "PTSrk.Combinatory",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/native-prior-x4_ofuv5",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh",
+        "PTSrk.SelfConsistency",
+        "-time",
+        "ArithmeticDevelopedKeepRightExample.v"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh",
+      "start": "2026-11-29T02:31:38.709102+00:00",
+      "seconds": 0.789,
+      "exit": 0,
+      "log_sha256": "5a4455aecfc18ee499b6fefb50cc57ed1a2fcabf48585069f283f06d229e185c"
+    },
+    "reports": {
+      "argv": [
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq",
+        "compile",
+        "-q",
+        "-R",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories",
+        "Corelib",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib",
+        "Stdlib",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2",
+        "Ltac2",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations",
+        "Equations",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories",
+        "PTSrk",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/Interpretation_of_R",
+        "Interpretation_of_R",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/CombinatoryLogic-rk",
+        "PTSrk.Combinatory",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/native-prior-x4_ofuv5",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh",
+        "PTSrk.SelfConsistency",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh/KeepRightReports.v"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh",
+      "start": "2026-11-29T02:31:39.499392+00:00",
+      "seconds": 113.424,
+      "exit": 0,
+      "log_sha256": "883f39df748d89d644fe3c4fa4c3ccaf4d0d7d58b2abc6494dec5c875e148d30"
+    },
+    "kernel": {
+      "argv": [
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq",
+        "check",
+        "-R",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories",
+        "Corelib",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib",
+        "Stdlib",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2",
+        "Ltac2",
+        "-Q",
+        "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations",
+        "Equations",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories",
+        "PTSrk",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/Interpretation_of_R",
+        "Interpretation_of_R",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/CombinatoryLogic-rk",
+        "PTSrk.Combinatory",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/native-prior-x4_ofuv5",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh",
+        "PTSrk.SelfConsistency",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticDevelopedKeepRight",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticDevelopedKeepRightExample"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh",
+      "start": "2026-11-29T02:33:32.938143+00:00",
+      "seconds": 28.658,
+      "exit": 0,
+      "log_sha256": "a1ec66f326e76fd804e82d2220bba1d202f23117f8092de94bdb56d7bba9e83b"
+    }
+  },
+  "exit": 0,
+  "prior_native_source": "ba01de3badc3a20e3a0f52cdfb08236d4bc001372730cd095862d3c4c39aaf6b",
+  "dependencies": {
+    "PTSrk.SelfConsistency.ArithmeticAdditionCancellation": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticAdditionCancellation.vo",
+      "sha256": "5bac743eaea86cd1dee38b1cda070e1a4e583534086c29d02b9b6caf6692fc61"
+    },
+    "PTSrk.SelfConsistency.ArithmeticBinaryConstructors": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticBinaryConstructors.vo",
+      "sha256": "f7233db38c67fddab61e2b5975129854dd5b4cc3c78d2d1675829a4891977a81"
+    },
+    "PTSrk.SelfConsistency.ArithmeticBoundedClauseSyntax": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticBoundedClauseSyntax.vo",
+      "sha256": "0b4f83f7ac3edae3e20de244b2fae1af8ca4e350d7a7c1749a722020d3f002fe"
+    },
+    "PTSrk.SelfConsistency.ArithmeticBoundedQuantifierBlocks": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticBoundedQuantifierBlocks.vo",
+      "sha256": "1ae2051c6be2bf12657157b3ae425bfdd6c8297f16b3b7fef48165ca8b6ab77f"
+    },
+    "PTSrk.SelfConsistency.ArithmeticCallCongruence": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticCallCongruence.vo",
+      "sha256": "3d69ceb5c094bc726af2cf23698b283d26a2c34080004237ca34f09f08145978"
+    },
+    "PTSrk.SelfConsistency.ArithmeticCallSyntax": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticCallSyntax.vo",
+      "sha256": "eeb059c2783890d3bc39899063eed7d857d7314978759608a713f6b8d33f1a88"
+    },
+    "PTSrk.SelfConsistency.ArithmeticCheckerFacts": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticCheckerFacts.vo",
+      "sha256": "c87813bf066fab3abb405798c38c9c5bff0ff60dbdf322bc2615d1849eec2ce9"
+    },
+    "PTSrk.SelfConsistency.ArithmeticCheckerProgram": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticCheckerProgram.vo",
+      "sha256": "f4ce2cbb74969370d05aeca9a87a4a5630ddba2e6a04e771be98487eb23b09cd"
+    },
+    "PTSrk.SelfConsistency.ArithmeticClauseAssignments": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticClauseAssignments.vo",
+      "sha256": "a84b11a1da1715571bb9f2a54f21aefdb75ead67c05bc9c5d7f80b6e17c4cd38"
+    },
+    "PTSrk.SelfConsistency.ArithmeticClauseFormula": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticClauseFormula.vo",
+      "sha256": "2c39b655c3dd608b1bcede4772f2d592e0f8aa4fc104573090c4fbe9be0974e8"
+    },
+    "PTSrk.SelfConsistency.ArithmeticClauseRenaming": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticClauseRenaming.vo",
+      "sha256": "0f3b1d01699366810075cbe5422de2383b562503a5c36559988123254fb12553"
+    },
+    "PTSrk.SelfConsistency.ArithmeticContextInsertionSyntax": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticContextInsertionSyntax.vo",
+      "sha256": "18cdd03eb52919f77fbb0b8864a3afdb0e067f38d5c32096d4bb176ea4a2f41b"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedFiringApplication": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedFiringApplication.vo",
+      "sha256": "cad815ab6e51777350537d4da91d6a3ce6d809f3d9642681062d8a768888844a"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedFiringPlacementExample": {
+      "object": "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/native-prior-x4_ofuv5/ArithmeticDevelopedFiringPlacementExample.vo",
+      "sha256": "2a1b6a443d8d3874d386c8eab2ed208a8baf24f65833cacb2748b4981472c21d",
+      "adjacent_source_sha256": "ba01de3badc3a20e3a0f52cdfb08236d4bc001372730cd095862d3c4c39aaf6b"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedFirstFiring": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedFirstFiring.vo",
+      "sha256": "4490dbfe8497a906ac49313d51ce28327bdba05f5764cdc81393549be8d62f90"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedKeptFiring": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedKeptFiring.vo",
+      "sha256": "16ce6f03fbac0fe107a69df0a6498f67a3f1d75f0f4423ac5c4809fae2c7de45"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedNormalMarkedPass": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedNormalMarkedPass.vo",
+      "sha256": "3eef023614d0636b196760cc3d7add0ebe08bfea1654074855eb1ff3dc4b27a6"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedObservedNode": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedObservedNode.vo",
+      "sha256": "b8e294ae9e9671cd7aa9746be4e6f4ee7fa32bcb60c3849906b02a8f66a7cd71"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedOffsetApplication": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedOffsetApplication.vo",
+      "sha256": "b924de3f131eb5615dac64fbcfb034146872c33221d2d06c53a14fbe09529d65"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedOffsetChildren": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedOffsetChildren.vo",
+      "sha256": "fa149dacf09376ff292f4c57f7d57d73619eef87d0e74595e98dbd077a29fc6a"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedOffsetFrame": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedOffsetFrame.vo",
+      "sha256": "ee300701a43dd4c2e3bfb5982874d7c44ac409cbb331638b833cf296c9a50488"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedOffsetPrefix": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedOffsetPrefix.vo",
+      "sha256": "1f0845eb57989eda018d9e2fd5d76649a167dedc28a10ae0d2695557cfc7ba32"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedOffsetSpine": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedOffsetSpine.vo",
+      "sha256": "642ea04f358195baa10fb6b7e10a31182cdd8e9d1ac2086a0ecefa56f3db5141"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedPassProjectionExample": {
+      "object": "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/native-prior-x4_ofuv5/ArithmeticDevelopedPassProjectionExample.vo",
+      "sha256": "9f85411403adbcc5f725fd4911972337f1716680833bc585b31ae97244336b94",
+      "adjacent_source_sha256": "9e08a4e025751b38ea2aec6ee7a15c45d1c59817b03c15bc0a27d5c03bf8fde1"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedPathInvariant": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedPathInvariant.vo",
+      "sha256": "76678de27448c6bafd11a05414c88b15c387cbcf6ff910353e95f88d1b5f2a5e"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedPrefixSweep": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedPrefixSweep.vo",
+      "sha256": "0b00bd1284d968b1cf8c61acc0dd0a4aa2425f158f1c90e28b752194925ca4fa"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedPrefixedSpineFrame": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedPrefixedSpineFrame.vo",
+      "sha256": "f7a14bda78fea7c5500c37d006e5459052dac24891ebc3a924632ecc4ad655f4"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedQueryPath": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedQueryPath.vo",
+      "sha256": "f38e5b8542e9ef25cdc36bebbe9f95b7fc51fc7dd00b2b2a268254c273391da1"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedRegisteredBeta": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedRegisteredBeta.vo",
+      "sha256": "3248b4bb470234588be70fae7cf8444b6f3c5cbede1bd92306985ba105cdc8df"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedRegisteredLeaf": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedRegisteredLeaf.vo",
+      "sha256": "d77404409880f59b47305603b7261faa4672971a6dc0f6d2df374183f6f52f48"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedSelectedBody": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedSelectedBody.vo",
+      "sha256": "433bd136ce4688ef7cdb6f26d1df8065a338cd504b7a0fea75c09e6dc39a21ca"
+    },
+    "PTSrk.SelfConsistency.ArithmeticDevelopedUnchangedDepth": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticDevelopedUnchangedDepth.vo",
+      "sha256": "8e45032bebce41b52df9f2779f6803566d049051b7297cd35bef043e950bc8b8"
+    },
+    "PTSrk.SelfConsistency.ArithmeticEquality": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticEquality.vo",
+      "sha256": "8aa1b6d9e77cb3bfcef0ba530528de937e2c85208c2a9f240e07d88f7ae6060e"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFactTransport": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFactTransport.vo",
+      "sha256": "ca2ad06596a20cde2f1db3a9afbbb6a27c516d5a6361192f8b2d8c855f33a0cc"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFormulaActions": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFormulaActions.vo",
+      "sha256": "3d4a5620b804557953934f52f1dd5ec468ce1df32df3a84c0974e03d8bd127ec"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyBetaEdge": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyBetaEdge.vo",
+      "sha256": "8a2664749d86a31ae3e839d15783f1e9cd545b1794358f289fbb4997cffa21b8"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyCanonicalQuery": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyCanonicalQuery.vo",
+      "sha256": "dbef370a52337adcc6c45c7d7d2b6f30bb8170ab8af3e2afa39cf89dfc238647"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyDeep": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyDeep.vo",
+      "sha256": "ea247c69bfdbd1f4dda0d6b928fbd9ab8d9132a2f7c3c339704ce279e1dff4c8"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyHead": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyHead.vo",
+      "sha256": "e96512f506e412ecaabcee6d92abb970084d0bdce58f50eae5f99fa6b3b55ec2"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyInterface": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyInterface.vo",
+      "sha256": "7a49e466ab8d824a190c8f9564a9b3ac6c51aa7a499bb67175e649f73832d3cb"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyInterfaceUse": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyInterfaceUse.vo",
+      "sha256": "a64aa08301a05193362a9bb78c33e7b54127b8c7f6ac97fa470e93af5e3fbdd2"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyPolicy": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyPolicy.vo",
+      "sha256": "2c2dedf41390222ffd6ee9ea32927ccdeb08f5f21b6154d09b1a25aac5fa2855"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyPositionTrack": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyPositionTrack.vo",
+      "sha256": "7bd4f23890e8c93ffa4198c67156991446b32a86019b1f9e0e4b64b25b60204d"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyQuerySpan": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyQuerySpan.vo",
+      "sha256": "868ff850f75ca5053301d5f3955a674ec7fc91868315b2c1bbda540e4fd63630"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyRequests": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyRequests.vo",
+      "sha256": "10b3e77653eaafd10b7a55c6fbf052bc8b07313b49d6160a24864957052a3dcd"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyShiftQuery": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyShiftQuery.vo",
+      "sha256": "928c933f69a75ecfba93ab913df7f85e9f45a3d4510cf4c31dd60abf68b76636"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopySweep": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopySweep.vo",
+      "sha256": "e8fe096d2f5fd49d7589aaa6b96304265f7ebfb7d634a499e223e2244b53470c"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyTree": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyTree.vo",
+      "sha256": "7e7eba82278493e8e9d38684cf139221141d4cdeccdf10fa3fa5ee07ba618081"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedOccurrenceCopyUniform": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedOccurrenceCopyUniform.vo",
+      "sha256": "bd445c2de460f1353b54e7f43d0963ef17d3781951482cab52b86b63959487a8"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedPathClosure": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedPathClosure.vo",
+      "sha256": "48a97c81d5270318bbc9d0e1356728ef7bd22bdbd0b05e69838e7a01d83b1082"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedSymbolicSweepErasure": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticFusedSymbolicSweepErasure.vo",
+      "sha256": "8b621e881436a20ce27723fc78bf19eb7efe55635165585584deaf0f2a42a917"
+    },
+    "PTSrk.SelfConsistency.ArithmeticGroundHornSyntax": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticGroundHornSyntax.vo",
+      "sha256": "3188d0a4a0bc39d90058dc97f222cea2471cbf8adf18e51608995c837e7c109c"
+    },
+    "PTSrk.SelfConsistency.ArithmeticHereditaryNormalSetup": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticHereditaryNormalSetup.vo",
+      "sha256": "5b52c307fec5dc427cb2553a68bac9e24353422d6e1e9d13f4b2a17d7a0f4441"
+    },
+    "PTSrk.SelfConsistency.ArithmeticHereditaryNormalSyntax": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticHereditaryNormalSyntax.vo",
+      "sha256": "cb828ae2729eb3752286d42c87d30429c849e2d605f5f1c0fa580f53598bd26a"
+    },
+    "PTSrk.SelfConsistency.ArithmeticInductionSyntax": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticInductionSyntax.vo",
+      "sha256": "ed1b8d072ff528ce35c5f40b600e642267356700cb9bfcd80627b79a82c6b9ca"
+    },
+    "PTSrk.SelfConsistency.ArithmeticLiftedPassAgreementEffects": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticLiftedPassAgreementEffects.vo",
+      "sha256": "c099bbb890b1b4efedf5c1c15b8ec6683c18a77995e067be16f8c653846cb4de"
+    },
+    "PTSrk.SelfConsistency.ArithmeticLiftedPassCases": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticLiftedPassCases.vo",
+      "sha256": "8926fe7e6602d75d45a59a483da9bfbc13d6b7c7444a8dbd31ebb94c8ddb767e"
+    },
+    "PTSrk.SelfConsistency.ArithmeticLiftedPassConstructors": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticLiftedPassConstructors.vo",
+      "sha256": "e304bf0f1d3f2d2cf5de450831192ca638cb40da2eacddc168b1ae103d3c4a80"
+    },
+    "PTSrk.SelfConsistency.ArithmeticLiftedPassFunctionality": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticLiftedPassFunctionality.vo",
+      "sha256": "21dd8f0d80d105fe16bda50b7ea011d99a46c8f1d6bc4bdb316c6000d260255d"
+    },
+    "PTSrk.SelfConsistency.ArithmeticLiftedPassInvariant": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticLiftedPassInvariant.vo",
+      "sha256": "ed1fb2b17930fe48838a7d6b0dc3fc6aeb99806c6b0b1f7a29fb84415d873666"
+    },
+    "PTSrk.SelfConsistency.ArithmeticLiftedPassProgram": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticLiftedPassProgram.vo",
+      "sha256": "7da2a715278be138016cfb076bd4dbb2a3d870a81f32088d1f0db92bb8180266"
+    },
+    "PTSrk.SelfConsistency.ArithmeticLiftedPassRows": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticLiftedPassRows.vo",
+      "sha256": "3aac05401fc4770eb75c4f7a91d0301ef6abe967e37bcb43882685954199a2f1"
+    },
+    "PTSrk.SelfConsistency.ArithmeticLiftedPassStorage": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticLiftedPassStorage.vo",
+      "sha256": "c49cf4ed12d7aa6cb0c284bd4cf779f42b3f6b1487eca427e30181cf184aac73"
+    },
+    "PTSrk.SelfConsistency.ArithmeticLiftedPassSupply": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticLiftedPassSupply.vo",
+      "sha256": "324ae1e8b8fbd21750a8481b63d0511412e4a025cd851fc7718af09a2fbd30bd"
+    },
+    "PTSrk.SelfConsistency.ArithmeticLocalAssignments": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticLocalAssignments.vo",
+      "sha256": "408c9603687effae39b5df46882d13c2f031eef0e910d810adaa756828066290"
+    },
+    "PTSrk.SelfConsistency.ArithmeticLogicalDeductions": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticLogicalDeductions.vo",
+      "sha256": "368717ca6a440b2877c440286699a6cf886c8bf45ec9edd876de0dac5bcc2386"
+    },
+    "PTSrk.SelfConsistency.ArithmeticMaximumFunctionality": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticMaximumFunctionality.vo",
+      "sha256": "ade061de352ee3198eb84cee0834cbdb6320c86e26326002478dcead45e8c2fc"
+    },
+    "PTSrk.SelfConsistency.ArithmeticOrderDeductions": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticOrderDeductions.vo",
+      "sha256": "d8e6f6a19c7ff6826661fc41ac68abdebe0587a0c79bc23a2ad1c12f77ade999"
+    },
+    "PTSrk.SelfConsistency.ArithmeticPairDeductions": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticPairDeductions.vo",
+      "sha256": "0666efa1fbf3812175ba28e73425553bec5d4a989d8bad3d7b72e1b455ec0ac6"
+    },
+    "PTSrk.SelfConsistency.ArithmeticParallelPassNodeAgreement": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticParallelPassNodeAgreement.vo",
+      "sha256": "a18bcfa753731874ea063b716da883fd92e74c5604f984e83958c9806c724186"
+    },
+    "PTSrk.SelfConsistency.ArithmeticParallelPassNodeView": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticParallelPassNodeView.vo",
+      "sha256": "41a2fce04e0bdf2a00b04db8b9da28352fca2ba7e14fb38facda835be9de29f6"
+    },
+    "PTSrk.SelfConsistency.ArithmeticParallelPassObservation": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticParallelPassObservation.vo",
+      "sha256": "660cebc171a076c518e9057168df61b956f341413f7eff31107d5e936c4a6497"
+    },
+    "PTSrk.SelfConsistency.ArithmeticQuantifierBlocks": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticQuantifierBlocks.vo",
+      "sha256": "eaaa4a71a0bb9b407fd718cc9dc3cc4214d85c2a3a57d2480b44e55188708ff5"
+    },
+    "PTSrk.SelfConsistency.ArithmeticRankedOccurrenceInduction": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticRankedOccurrenceInduction.vo",
+      "sha256": "3dacb45c71fdee77bdeb755967d95d21c4f20c3d89e58c700acdf3f1e10f6db0"
+    },
+    "PTSrk.SelfConsistency.ArithmeticRankedRedexCases": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticRankedRedexCases.vo",
+      "sha256": "deb5839adbe4b439efcb160296130f6b5d74b150fb61dee872851786ee29a9d1"
+    },
+    "PTSrk.SelfConsistency.ArithmeticRankedRedexProgram": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticRankedRedexProgram.vo",
+      "sha256": "f79ca452b2c42f82337f5f4dce908cb2be30f0faf76d8f68d1a7f5e95ae0c6a6"
+    },
+    "PTSrk.SelfConsistency.ArithmeticScopeViews": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticScopeViews.vo",
+      "sha256": "e3ee8446724f799e7a11c944b2bb869061671a0db7c0a880a9abbf7dc61ac11f"
+    },
+    "PTSrk.SelfConsistency.ArithmeticSourceModelWitnesses": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticSourceModelWitnesses.vo",
+      "sha256": "50fc08a4ca67ac84cf2cbbf2e862f3277476d7601c4dba57b71ee3a9ade28322"
+    },
+    "PTSrk.SelfConsistency.ArithmeticSuperdevelopmentSubstitutionInduction": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionInduction.vo",
+      "sha256": "571f3b26edbbcc61e197584f054203f4acb28ad933d7ee5dafe60bee109e7d6d"
+    },
+    "PTSrk.SelfConsistency.ArithmeticTreeCodes": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticTreeCodes.vo",
+      "sha256": "ae6ad21aa9dbab720d07ffda6f708c95a9709f2f52808b976c92459e5bc173cb"
+    },
+    "PTSrk.SelfConsistency.ArithmeticTreeDeductions": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticTreeDeductions.vo",
+      "sha256": "002dcb22989c9afb69ebbac9b9c9503d985b44a4c4c91fdf348e856a54a8086b"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformContractumSupply": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformContractumSupply.vo",
+      "sha256": "f647096091baf2ce3c51892118f4df811dd120fec5d7f8e60913ed5b59051da2"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformRankedNodes": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformRankedNodes.vo",
+      "sha256": "6905b86c0b6c2304e6c78f03bc9954178accb6de0b72d4e6f50cc322dbdfbb3b"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformStampObservers": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformStampObservers.vo",
+      "sha256": "00978112545a62ee5cd5149889778fc1a17d462c6440b0a64b77eb5738629d25"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformSweep": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformSweep.vo",
+      "sha256": "277888b1ce5e0da4e5a780ea7910fd67c902c86a99f5f02e20369c53b61e533a"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformSweepActions": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformSweepActions.vo",
+      "sha256": "73d6be5a8e12749914c2d26027f88f57e75478d9c193b9d61698170f2b0eff89"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformSweepBetaSource": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformSweepBetaSource.vo",
+      "sha256": "a289add90dcf278d676d6ac002cd48f0aaf948c735444e531cd28a60066a3104"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformSweepChildren": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformSweepChildren.vo",
+      "sha256": "e1a87017945d780a00febe917b556a97c6487efb9277d2333f0a46f7f4938914"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformSweepInduction": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformSweepInduction.vo",
+      "sha256": "76324944add5431b909f545b5883f14772ec815836af54dd35a3ef35b97d3ad4"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformSweepNodeFrame": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformSweepNodeFrame.vo",
+      "sha256": "ab946a15143fc446efdd0bc6957b11c31199a321344b794789a3344c6577fa73"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformSweepProvenance": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformSweepProvenance.vo",
+      "sha256": "3cce040e0ab121487f1cad2d756547cd8e4a67dcafbe8032fa41741d61ded07a"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformSweepSite": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformSweepSite.vo",
+      "sha256": "9fad08326e9161323a7e60a3a9fd51588ceafce8da9cf0a65607344b98f98a7e"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformSweepStructural": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformSweepStructural.vo",
+      "sha256": "c8397f78663bcb9e30553bab8790ab10060b8a478c281b2763b9dfa48e86a702"
+    },
+    "PTSrk.SelfConsistency.ArithmeticUniformSweepWitness": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticUniformSweepWitness.vo",
+      "sha256": "95fbc503b87a26a823414d5ec3543ec152401c6c0e2ba3e4343e96f835aff410"
+    },
+    "PTSrk.SelfConsistency.ArithmeticWitnessAssignments": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticWitnessAssignments.vo",
+      "sha256": "0c63a90d9da756bc24ed3736fcd73a1cb945da994d810f437090a110dfed144b"
+    },
+    "PTSrk.SelfConsistency.ArithmeticWorkerBodyParallelProgram": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ArithmeticWorkerBodyParallelProgram.vo",
+      "sha256": "9d589e5693d28c0d9b130cdf70ca901b3f020f63de132aa26bc8c2cd467c3e2b"
+    },
+    "PTSrk.SelfConsistency.EAProofTactics": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/EAProofTactics.vo",
+      "sha256": "46b59a09aa61c7005ac88f4d0aee0c38e40f5622c68dd79df6c033c955e62a79"
+    },
+    "PTSrk.SelfConsistency.ElementaryArithmetic": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ElementaryArithmetic.vo",
+      "sha256": "24f06398cac0fb4a9f4cfc47791121baed773f4f19c173ee0fa61b3d0d5ae171"
+    },
+    "PTSrk.SelfConsistency.ElementaryArithmeticSyntax": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/ElementaryArithmeticSyntax.vo",
+      "sha256": "821cb853c3722a2b445b1da4e7ccef025c38f8de84209ef04a46d9a85a8d80c4"
+    },
+    "PTSrk.SelfConsistency.StructuralCodes": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/StructuralCodes.vo",
+      "sha256": "13608b80f6c32f251a2399472875408e353db9a85eb5db697043db3bc7c46ace"
+    },
+    "PTSrk.SelfConsistency.WorkerBodyLabelledDescent": {
+      "object": "/Users/akuklev/air/pts-rk/_build/proof-cleanup/compat-base/theories/self_consistency/WorkerBodyLabelledDescent.vo",
+      "sha256": "9f1b575429f9ba0b63ab9edc5ad666fe564c28483d9a6bfbbd66eaa00c861116"
+    }
+  },
+  "focus_directory": "/Users/akuklev/air/pts-rk/_build/step2-remote/keep-right-62317a4d/mac-recl97rh",
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  },
+  "base_git": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "previous_receipt_sha256": "2aa54ee7da4e7b48fd2fbf5ed4e73b6ef3813d6eb9a62fa82827337fd1f808b5",
+  "patch_sha256": "217bc998b26a6a32501f33727c9a36437196d2cb5ff3617c427f433549691693",
+  "raw_receipt": "mac-recl97rh/receipt.tar.gz",
+  "raw_sha256": "81853cbae055f7c90ba3b92cd07b2d21844fef1f9ea6437dee9572023b399158",
+  "worker_status": {
+    "started": "2026-11-29T02:30:29.451478+00:00",
+    "argv": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "-o",
+      "ConnectTimeout=6",
+      "akuklev@100.94.101.11",
+      "uptime"
+    ],
+    "exit": 255,
+    "output": "ssh: connect to host 100.94.101.11 port 22: Operation timed out\n",
+    "finished": "2026-11-29T02:30:35.529803+00:00",
+    "tailnet_state": {
+      "Online": false,
+      "Active": true,
+      "LastSeen": "2026-11-29T02:10:00.1Z",
+      "LastHandshake": "0001-01-01T00:00:00Z"
+    }
+  },
+  "remaining": "A bare marked history supplies the child route and its numerical query span through Keeps and offsets. For a full lambda reading of a changing right child, at_predecessor uses the structural prefix and physical site at the Keep input. At a root beta the path reaches its operand; tracing into the contractum needs the beta copy address.",
+  "local_dependency_cache": "_build/proof-cleanup/compat-base plus three privately recompiled native dependencies",
+  "linux_replay": "python3 _build/step2-remote/keep-right-62317a4d/submit.py",
+  "verified_utc": "2026-11-29T02:34:04.944314+00:00",
+  "scope": "two pinned standalone compiles, fresh named Print Assumptions, focused kernel recheck of the two new objects",
+  "production_changes": []
+}

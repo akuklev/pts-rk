@@ -1,7 +1,7 @@
 (** Construct product validity from its two strict observations in the
     actual parent and child contexts. Domain-shape tables are chosen here. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticDiscreteOrder
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallSyntax ArithmeticBinaryConstructors ArithmeticArgumentPruning
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetSetup ArithmeticOffsetSubstitutionSetup ArithmeticOffsetShiftEnvelopes
@@ -23,7 +23,7 @@ Local Abbreviation node:=H.node. Local Abbreviation rn:=rename_term.
 Local Abbreviation grd q a i:=(fact (Q.src_original q) (Succ (Q.src_bound q)) Natural [a;i]).
 Local Abbreviation ctx q n D:=(fact (Q.scope_table q) (Succ (Q.scope_bound q)) Context [n;D]).
 Local Abbreviation fee:=ArithmeticFusedIndexedProductValidity.fee.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
+Import EAProofTactics.ProjectField.
 Definition offset_room G q (mq:derives G (ArithmeticTypingOffsetSetup.conditions q)):derives G (Le (Q.src_bound q) (Q.offset_bound q)).
 Proof. eapply transitive;[exact (ArithmeticTypingOffsetModels.source_input_bound G q mq)|]. eapply transitive;
  [apply ArithmeticOffsetShiftEnvelopes.carrier_bound|exact (ArithmeticOffsetSubstitutionSetup.offset_capacity _ _ (ArithmeticTypingOffsetModels.substitution_conditions _ _ mq))]. Defined.

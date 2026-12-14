@@ -2,7 +2,7 @@
     simultaneous weakenings start at the declaration's original observed
     substitution, so their number can be symbolic. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticCapturedBinderRows ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypingOffsetOrigin
  ArithmeticFusedSymbolicLowerOffset ArithmeticFusedSymbolicOffsetRead ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicVariableDepth ArithmeticSelectedDeclarationTransport ArithmeticTypedSourcePackets
  ArithmeticTermTowerBounds ArithmeticFixedOriginOperations ArithmeticOffsetSubstitutionSyntax ArithmeticOffsetShiftProgram ArithmeticOffsetSubstitutionSetup ArithmeticOffsetSubstitutionWitnesses ArithmeticOffsetShiftExtension ArithmeticOffsetShiftCoherence ArithmeticTypingOffsetCarrier
@@ -10,13 +10,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicDeclarationOrigin.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup.ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels.ArithmeticTypingOffsetModels.
+ ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup.ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels.ArithmeticTypingOffsetModels EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation sub:=ArithmeticParallelPassObservation.sub.
 Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset. Local Abbreviation sh:=ArithmeticTypingOffsetOrigin.shifted. Local Abbreviation sc:=ArithmeticTypingOffsetOrigin.type_scope.
 Local Abbreviation dpth:=ArithmeticFusedSymbolicVariableDepth.depth. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
 Local Abbreviation src:=ArithmeticSelectedDeclarationTransport.source. Local Abbreviation dst F:=(ArithmeticFusedSymbolicOffsetRoot.target F Zero Zero).
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let hh:=constr:(and_right _ _ _ h) in field hh].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|exact tt|assumption].
 (* n0, j0, operand, declaration, raw result, script, normal result. *)
 Definition basis F (p:nat->term):=And (Le (p 1)(p 0))(And (sc F (p 0)(p 2))

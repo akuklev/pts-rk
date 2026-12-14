@@ -1,7 +1,7 @@
 (** Bounded count induction for insertion through a counted head path.
     Both endpoint insertions use the ORIGINAL Shift table. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDiscreteOrder ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticDigitSubstitution
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks
  ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
@@ -46,9 +46,9 @@ Proof. unfold point;cbn [rename_formula rename_term];rewrite !ArithmeticHeadPath
 Lemma point_subst P V H W K j n k t u a b f : subst_formula f (point P V H W K j n k t u a b)=point (subst_parameters f P) (subst_term f V) (subst_term f H) (subst_term f W) (subst_term f K) (subst_term f j) (subst_term f n) (subst_term f k) (subst_term f t) (subst_term f u) (subst_term f a) (subst_term f b).
 Proof. unfold point;cbn [subst_formula subst_term];rewrite !ArithmeticHeadPathProgram.fact_subst,!fact_subst;reflexivity. Qed.
 Lemma at_rename P V H W K j f : rename_formula f (at_code P V H W K j)=at_code (rename_parameters f P) (rename_term f V) (rename_term f H) (rename_term f W) (rename_term f K) (rename_term f j).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma at_subst P V H W K j f : subst_formula f (at_code P V H W K j)=at_code (subst_parameters f P) (subst_term f V) (subst_term f H) (subst_term f W) (subst_term f K) (subst_term f j).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma property_inst P V H W K j : inst j (property P V H W K)=at_code P V H W K j.
 Proof. unfold property,inst;rewrite at_subst,parameters_inst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename P V H W K f : rename_formula (lift_rename f) (property P V H W K)=

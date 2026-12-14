@@ -1,0 +1,11 @@
+(rocq.theory
+ (name ManuscriptSignedAnchor)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticElaboration ManuscriptArithmeticDecoration
+  ManuscriptObservationCost ManuscriptBottomFormation ManuscriptArithmeticPass ManuscriptSourceCoherence
+  ManuscriptArithmeticTyping ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptPassPreservation
+  ManuscriptMeasuredBottom ManuscriptSourceSix ManuscriptPassLabels ManuscriptSourceExit
+  ManuscriptFormationOperator ManuscriptFormationJoin ManuscriptSourceTyping ManuscriptHeightEquality
+  ManuscriptFormationGraph ManuscriptComparisonNodes ManuscriptFormedBinder ManuscriptSourceDescendants
+  ManuscriptFormationEquality ManuscriptFinalConv ManuscriptWholePair ManuscriptFinalWalk ManuscriptFinalChild
+  ManuscriptAnnotatedEquality ManuscriptFinalChildStrong))

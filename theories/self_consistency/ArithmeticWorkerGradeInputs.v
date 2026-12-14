@@ -1,6 +1,6 @@
 (** The incoming carrier pays for every raised label at once. Unranked environment operations keep their original computations. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticDomainDeductions ArithmeticFormulaActions
  ArithmeticTreeCodes ArithmeticPairDeductions ArithmeticCallSyntax ArithmeticCallBounds ArithmeticCallCongruence ArithmeticAdditionOrder ArithmeticStructuralCallBounds
  ArithmeticClauseFormula ArithmeticBoundedClauseSyntax ArithmeticClauseRenaming ArithmeticInductionSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
@@ -16,11 +16,10 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticUniversalBlocks.ArithmeticUniversalBlocks ArithmeticLocalAssignments.ArithmeticLocalAssignments ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticFiniteComprehension.ArithmeticFiniteComprehension
  ArithmeticFiniteSetActions.ArithmeticFiniteSetActions.
-Import ArithmeticWorkerGradeSyntax.ArithmeticWorkerGradeSyntax ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+Import ArithmeticWorkerGradeSyntax.ArithmeticWorkerGradeSyntax ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Definition setup P N d:=And (conditions P) (And (conditions N) (And (Le (syntax_bound P) (syntax_bound N)) (Le (ceiling (worker_bound P) d) (worker_bound N)))).
 Lemma setup_rename P N d f:rename_formula f (setup P N d)=setup (rename_parameters f P) (rename_parameters f N) (rename_term f d).
 Proof. unfold setup;cbn [rename_formula];rewrite !conditions_rename,ceiling_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition worker_source G P N d (S:derives G (setup P N d)):derives G (Le (worker_bound P) (worker_bound N)).
 Proof. eapply transitive;[|do 3 eapply and_right;exact S];apply forget_successor,ArithmeticPairDeductions.left_bound. Defined.
 Definition external G P N d op xs (S:derives G (setup P N d)) (H:derives G (fact (syntax_table P) (Succ (syntax_bound P)) op xs)):

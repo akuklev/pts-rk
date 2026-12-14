@@ -1,7 +1,7 @@
 (** Open the physical substitution and readback witnesses once. Their two
     hidden codes can then serve every terminal query of the captured app. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticArgumentPruning
  ArithmeticBinaryConstructors ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticFusedFutureGuardedWorld
@@ -11,7 +11,7 @@ Module ArithmeticFusedTerminalApplicationRead.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectField.
 Local Abbreviation core:=ArithmeticFusedFutureGuardedWorld.core.
 Local Abbreviation ren:=ArithmeticFusedFutureGuardedWorld.ren.
 Local Abbreviation rn:=rename_term.
@@ -26,7 +26,6 @@ Local Abbreviation slots:=ArithmeticFusedCapturedSlots.slots.
 Local Abbreviation output P n D f u C:=(all P n D (app f u) C).
 Local Abbreviation st P u B s:=(fact (syn P) (Succ (src P)) Substitute [Zero;u;B;s]).
 Local Abbreviation certs P n u B C:=(ArithmeticElementaryNaturalityResult.result (src P) (syn P) (src P) (aux P) n u B C).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 
 Lemma fields_ren P n D u A B C a av b bv q qu h:rename_formula h (fields P n D u A B C a av b bv q qu)=
  fields (ren h P) (rn h n) (rn h D) (rn h u) (rn h A) (rn h B) (rn h C) (rn h a) (rn h av)

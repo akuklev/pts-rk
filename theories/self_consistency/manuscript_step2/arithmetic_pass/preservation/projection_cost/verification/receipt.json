@@ -1,0 +1,197 @@
+{
+  "archive": "direct-mac-evidence.tar.gz",
+  "archive_sha256": "17f36087a8215dd85e116fb468ef67e0a19a21f0e7d102ede6c0f2b434cbde5a",
+  "closed_reports": 23,
+  "direct_build_failures_and_interruptions": {
+    "Bare-1796080422114324000": 1,
+    "Bare-1796080428179893000": 1,
+    "Endpoint-1796080733604636000": 1,
+    "Endpoint-1796080743606380000": 1,
+    "Endpoint-1796080766844606000": 1,
+    "GraftRows-1796079801807416000": 1,
+    "GraftRows-1796079824353635000": 1,
+    "Join-1796080066576853000": 1,
+    "Join-1796080209328103000": 1,
+    "Join-1796080222099702000": 1,
+    "OpenBody-1796080345236489000": 1,
+    "OpenBody-1796080354516437000": 1,
+    "OpenBody-1796080382150818000": 1,
+    "Payload-1796080527628418000": 1,
+    "Payload-1796080543195832000": 1,
+    "Payload-1796080555162551000": 1,
+    "Payload-1796080573418032000": 1,
+    "Payload-1796080619451407000": 1,
+    "Payload-1796080658820014000": 1,
+    "Payload-1796080673893934000": 1,
+    "Projected-1796080284270960000": 1,
+    "Projected-1796080296591931000": 1,
+    "SelectorKey-1796079534626653000": 1,
+    "SelectorKey-1796079631263977000": 1,
+    "SelectorKey-1796079643491759000": 1,
+    "SelectorKey-1796079666776195000": 1,
+    "SelectorKey-1796079702873610000": 1,
+    "SelectorKey-1796079746070023000": 1,
+    "SelectorRows-1796079855918743000": 1,
+    "SelectorRows-1796079888451435000": 1,
+    "SelectorRows-1796079923455836000": 1
+  },
+  "entrypoints": [
+    "Accepted.fields",
+    "Accepted.at_slot",
+    "Accepted.processed",
+    "Receiver.next_digit"
+  ],
+  "host": "macOS",
+  "logical_library": "ManuscriptProjectionCost",
+  "modules": 17,
+  "object": "/private/tmp/forward-observer/projection-cost-v1/Accepted.vo",
+  "registered_v1": "failed before compilation; extraneous nested audit namespaces in physical library mount",
+  "registered_v2": "interrupted on explicit stop (driver exit 130) during registered compilation; no recursive kernel or pristine replay started",
+  "retrieved_utc": "2026-11-30T23:23:04.880140+00:00",
+  "sources": {
+    "Accepted": {
+      "closed_reports": 3,
+      "command_record": "direct/Accepted-1796080851655354000.json",
+      "direct_log_sha256": "300ea8a2b8709302de99c1a38f9c641160273c22f9671c6b3a388b9a4e0b2041",
+      "exit": 0,
+      "object_sha256": "ce1af0291ea83e68002e850ce4b3d1d5077b309b42e989117a93ffcbe0ba6110",
+      "source_sha256": "4e7c7724afa60e9c7bb6cfd4d329f3e3773f25ed8376cb7f34364834f78773fe"
+    },
+    "Bare": {
+      "closed_reports": 1,
+      "command_record": "direct/Bare-1796080449867642000.json",
+      "direct_log_sha256": "bae4f43f86f7c784a9d5b2abb37ed2d8d406b2eca2126ebb800cc260dc5c2959",
+      "exit": 0,
+      "object_sha256": "850ba341139f59f263d1e0b3aacf064f777bf6b003177d13d98015a317e94f0d",
+      "source_sha256": "fdfcd04b89206a5847183e921987586b0a59aefac332205ca95933db06b772d2"
+    },
+    "Endpoint": {
+      "closed_reports": 1,
+      "command_record": "direct/Endpoint-1796080801902842000.json",
+      "direct_log_sha256": "f4bd96a1e88d538295f13dd49262844cce6070ddde31856053000bc7ca640d4e",
+      "exit": 0,
+      "object_sha256": "09bf0b4ae68ebee245ccdfa63a1f59164960e49c60065e38d9a5684d8d210124",
+      "source_sha256": "89211fc0dd7fba2ece8f92e652dde31788f7f84a4ddb817ca6c87de1bbe523cb"
+    },
+    "Graft": {
+      "closed_reports": 1,
+      "command_record": "direct/Graft-1796079842158079000.json",
+      "direct_log_sha256": "0d510dcec5dc838454fd07032fae51654175de067b0b16881536bae529b2cf50",
+      "exit": 0,
+      "object_sha256": "d8656ef61ad90468e775aeb85406f644799dc8fd70488c983538a79a2f941420",
+      "source_sha256": "4a570e097c1450b4b5481f58ff1ca40182121b41e269e96db7652ec6f5f20b21"
+    },
+    "GraftRows": {
+      "closed_reports": 1,
+      "command_record": "direct/GraftRows-1796079840966037000.json",
+      "direct_log_sha256": "956cd16b903a36fc7d9a4ea885aa229a81dcd4e0fe16e2c47360807d2b743717",
+      "exit": 0,
+      "object_sha256": "ab06ce86e8da6a3df18bd55795d4922b8e775371e41f283f037672cc1f9cefaa",
+      "source_sha256": "7ba850c281c29ad8390d2579d642f38d2f238f16edce8e63629d916e6879ed9e"
+    },
+    "Join": {
+      "closed_reports": 1,
+      "command_record": "direct/Join-1796080241798816000.json",
+      "direct_log_sha256": "2211f565e3aa41b12cc274050a242701cd4252783aea8d09faa64e2fdf8514d0",
+      "exit": 0,
+      "object_sha256": "d0e488b9bfc738f5f3a3b5b205103ef2ebf94461da3c4ab1f88fe361ca81c3c7",
+      "source_sha256": "dcc74fc3d9704ac9f24f859c1329073642b93758bca078f784a3930003b10739"
+    },
+    "OpenBody": {
+      "closed_reports": 2,
+      "command_record": "direct/OpenBody-1796080426344323000.json",
+      "direct_log_sha256": "1e360a01e3f525dc3dd86afba4da956f017c0709b3687c652a2a44b95aa045a7",
+      "exit": 0,
+      "object_sha256": "d25b80381c87aab23cf8052dcfe9fa09b87efb6871e6813d91b1b32d69575941",
+      "source_sha256": "952c89b643c7d338841ec02e2fe3b63fee52e8df94b64d48b60be30ce14cf801"
+    },
+    "Packet": {
+      "closed_reports": 1,
+      "command_record": "direct/Packet-1796080688906182000.json",
+      "direct_log_sha256": "1609a494bd01265764dddc4b5cc73e77b2dfdd3c9f0a0b5fee5b45f3739ea633",
+      "exit": 0,
+      "object_sha256": "f70e7edb8c621fee592f4f46f8f030bf7653f8f7fa2c9a0efdcad8403b5127cf",
+      "source_sha256": "7dfe48d7e5844e053fcb8d1d7f5a186ffb52d42857aee20a76747fd9a38af273"
+    },
+    "Payload": {
+      "closed_reports": 1,
+      "command_record": "direct/Payload-1796080687564088000.json",
+      "direct_log_sha256": "c896e530229cdf7f080889ac419e653d353454bc0feb68dc367a8dbfb9cded87",
+      "exit": 0,
+      "object_sha256": "8be21f216c8116887c9de3156936219f691318f904e8e1ede67b438ec88f3315",
+      "source_sha256": "e74efeb85082018f7f7fb3b46e558e53fe5eaa088b76064e3ecebd0bfa85fb15"
+    },
+    "Prices": {
+      "closed_reports": 2,
+      "command_record": "direct/Prices-1796080065268664000.json",
+      "direct_log_sha256": "5fc247a84a01b0ece2dd2a37c904ddebedc774091952bc045c20bc31a21f1358",
+      "exit": 0,
+      "object_sha256": "3e95dc9b70a649de8080fac318012abf4a6f9a43056c1573c2c2f1feff474062",
+      "source_sha256": "2753fdd6a31cd39a1a5060182f1753cf9e1b966a3e0578ebc72dd4bc9299bf7d"
+    },
+    "ProductSelector": {
+      "closed_reports": 1,
+      "command_record": "direct/ProductSelector-1796080035298907000.json",
+      "direct_log_sha256": "6bd444206ed503c47a7b833997c78689d264216ffb426c2f5fca8821e42ab405",
+      "exit": 0,
+      "object_sha256": "3206411a08acc95389fbbb6c9e437e6f082e44af3107a2b9e953dd4a5ccb857f",
+      "source_sha256": "a028c8732c4ed9a3636a0ae6ae2159cba2212fe73cd8bbf0677b75c0c41568a5"
+    },
+    "Projected": {
+      "closed_reports": 1,
+      "command_record": "direct/Projected-1796080306861367000.json",
+      "direct_log_sha256": "25e4fed0455e7251dd9c73e97922c4ecda26e1a74d1e1adf0530fbd8c6ad2aee",
+      "exit": 0,
+      "object_sha256": "0b16bd2ee9f6032aa7352f202bbdd03e35622292a31b1333610cfa8c834f84f6",
+      "source_sha256": "ca374e293dbc540d741e75ab543de6bee69bf8eebb72f2f169049b3e041949e9"
+    },
+    "Receiver": {
+      "closed_reports": 2,
+      "command_record": "direct/Receiver-1796080604452483000.json",
+      "direct_log_sha256": "80a873c74fe988d81f9295559ceb75c1c8b36771a436a40de9f4833f9c207ff2",
+      "exit": 0,
+      "object_sha256": "ecc33fdffd98f644a03ac99c191177cf925f2b0951248b178726774e68b5aa51",
+      "source_sha256": "a67665a747c67edd50eb7233a6a23a9859352c15cf24ba76e3aa48441c20c38a"
+    },
+    "ScopedSelector": {
+      "closed_reports": 1,
+      "command_record": "direct/ScopedSelector-1796079968667671000.json",
+      "direct_log_sha256": "2ee798c8a9ef6449b7e41f3490cdf1655f7849504011e2ef67007b1e6fbfd3ab",
+      "exit": 0,
+      "object_sha256": "10a60c2ead2e08ec7541e52e2ab5ab27867907ad82daa346675e17807e771969",
+      "source_sha256": "8cb066328de99ef02f27d9ef238e70d8cf8f061863e1c917a4db10345c3e4738"
+    },
+    "SelectorKey": {
+      "closed_reports": 1,
+      "command_record": "direct/SelectorKey-1796079843460665000.json",
+      "direct_log_sha256": "ad0ad60c7ac18de3d5f60d45045d52e27ea598fd3284741df09b4e905882f336",
+      "exit": 0,
+      "object_sha256": "8fa27938c36f70fab0be31bba08a4d06632a7d02e3bdf88f89f0becdd2d11689",
+      "source_sha256": "818404716dd66aa2cc18a24478cc5c9135e99ed79064af697dc6414f13fc3e0c"
+    },
+    "SelectorRows": {
+      "closed_reports": 1,
+      "command_record": "direct/SelectorRows-1796079967004593000.json",
+      "direct_log_sha256": "8f7436ca7e68746752f74e557d52bf203fbd300e27580080fa828e8d4cb60e7d",
+      "exit": 0,
+      "object_sha256": "23cec0e187e8e5af8c7bb8052671a69b960eda1101d63b60a9dd430ae98b3649",
+      "source_sha256": "11638727c87aca6070abdb78f0cd150a51842fd4eeeb3557c6ab1ddae3d36f1a"
+    },
+    "ShiftBody": {
+      "closed_reports": 2,
+      "command_record": "direct/ShiftBody-1796080372237525000.json",
+      "direct_log_sha256": "3c49c59b8636a13840517b9c6297bc9b3982e2620f46c6284e8dfb30dfedaa2b",
+      "exit": 0,
+      "object_sha256": "09060918697b1537da5dcca63b4b7f1e387f45e722c053bffbaae2e125059d89",
+      "source_sha256": "96ca4fc0ac1a03ac30cc3ccd67cff608590767da01dfd9e97ab94f5dd721b20b"
+    }
+  },
+  "status": "all new modules directly compiled; recursive acceptance pending",
+  "toolchain": [
+    "dune                3.23.1",
+    "ocaml-base-compiler 4.14.2",
+    "rocq-core           9.2.0",
+    "rocq-equations      1.3.2+9.2",
+    "rocq-stdlib         9.1.0"
+  ]
+}

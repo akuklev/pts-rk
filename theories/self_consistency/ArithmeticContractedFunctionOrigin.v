@@ -2,12 +2,12 @@
     component grades were present on one of the two actual inputs to that
     contraction. The two inputs can have independent head flags. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticFactTransport ArithmeticRankedSweepBeta ArithmeticUniformStampObservers ArithmeticUniformLambdaView ArithmeticUniformSweepBetaSource
  ArithmeticUniformContractumSupply ArithmeticWorkerLambdaOrigins ArithmeticRankedSubstitutionSupply ArithmeticSourceModelWitnesses.
 Module ArithmeticContractedFunctionOrigin.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation worker:=ArithmeticUniformSweepBetaSource.worker.
 Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame.
 Local Abbreviation aligned:=ArithmeticUniformSweepBetaSource.align.
@@ -17,7 +17,6 @@ Local Abbreviation live:=ArithmeticWorkerLambdaOrigins.live.
 Local Abbreviation answer:=ArithmeticWorkerLambdaOrigins.answer.
 Local Abbreviation row:=ArithmeticUniformStampObservers.row.
 Local Abbreviation lam:=(binary TLam).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Definition live_inputs G p old s d r P (F:frame G p old s d r P)(A:derives G (aligned s r)):derives G (live p (worker p s r d)).
 Proof.
  destruct F as [m f tests pr pd raw op sc dst left right lam0].

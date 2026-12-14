@@ -3,7 +3,7 @@
     be lifted at an arbitrary terminal insertion, without a graded lookup
     or a second physical frame at the destination. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticOrderDeductions ArithmeticSuccessorDeductions
  ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCallBounds ArithmeticMultiplicationLaws ArithmeticMultiplicationOrder
  ArithmeticTermTowerBounds ArithmeticJointWorkerHelpers ArithmeticTreeCodes ArithmeticPairDeductions ArithmeticCallSyntax ArithmeticCheckerProgram
@@ -44,7 +44,7 @@ Local Abbreviation ctx p n D:=(ArithmeticCheckerFacts.fact (Q.scope_table p) (Su
 Local Abbreviation norm p n:=(ArithmeticNormalizedFacts.fact (Q.src_aux p) (Succ (low p)) nrm [n;s0]).
 Definition read0:=unary CVar (atom TSort).
 Local Abbreviation read p n:=(ArithmeticNormalizedFacts.fact (Q.src_aux p) (Succ (low p)) rn [n;s0;read0;s0]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
+Import EAProofTactics.ProjectField.
 Definition heads n D:=ArithmeticFusedZeroSelection.sum
  [invoke Positive [nc 1;one];invoke Natural [nc 1;one];invoke Natural [nc 0;Zero];invoke Maximum [one;Zero;one];
   invoke Scope [n;s0];qn atm [n;s0];qn nrm [n;s0];qn ra [n;s0;atom TSort;s0];qn rn [n;s0;read0;s0];

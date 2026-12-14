@@ -1,0 +1,606 @@
+{
+  "started": "2026-11-30T13:45:14.614237+00:00",
+  "upstream": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "claims": {
+    "BinderLookup": [
+      "shifted_classifier",
+      "previous_shift",
+      "store_lookup",
+      "newest",
+      "older"
+    ],
+    "BinderResult": [
+      "construct",
+      "uniform"
+    ]
+  },
+  "sources": {
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.v": "80df2fe96d569c892ab3354187f360a37414b3a6967ca0544e842371f04e51be",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.v": "c9d1b750444efc80aca2275c41d3d54cdfab834fa82e8c4681db3ca2bc91e91e",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/dune": "6521ce040d706e770d706f320e4ca91b928e586c25a19e5748a01f9638f336ab",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/verify.py": "304516774c9b4ccc35b7e0647644a88a6e7955d297b41e55a44ee7bef5ccf6ce"
+  },
+  "commands": [
+    {
+      "stage": "head",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/akuklev/air/pts-rk",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final",
+      "start": "2026-11-30T13:45:14.631442+00:00",
+      "end": "2026-11-30T13:45:15.558059+00:00",
+      "exit": 0,
+      "sha256": "40e98d09fce009b7855f783c5206c84c4150777ef759f9bae3f0cd37941b681e"
+    },
+    {
+      "stage": "rocq",
+      "argv": [
+        "rocq",
+        "--version"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final",
+      "start": "2026-11-30T13:45:15.607745+00:00",
+      "end": "2026-11-30T13:45:15.691234+00:00",
+      "exit": 0,
+      "sha256": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76"
+    },
+    {
+      "stage": "ocaml",
+      "argv": [
+        "ocamlc",
+        "-version"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final",
+      "start": "2026-11-30T13:45:15.708059+00:00",
+      "end": "2026-11-30T13:45:16.140761+00:00",
+      "exit": 0,
+      "sha256": "adb2e521b42258280c3d33f0baa7a21ec82c893443fcd1b44ebda0e92af5dd2d"
+    },
+    {
+      "stage": "dune",
+      "argv": [
+        "dune",
+        "--version"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final",
+      "start": "2026-11-30T13:45:16.144312+00:00",
+      "end": "2026-11-30T13:45:17.175835+00:00",
+      "exit": 0,
+      "sha256": "947ca8bdf5cec21d543a67385489ef90438a02cd83dc068bc1d7f56345db6ca7"
+    },
+    {
+      "stage": "BinderLookup",
+      "argv": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories",
+        "PTSrk",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R",
+        "Interpretation_of_R",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_decoration",
+        "ManuscriptArithmeticDecoration",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_equations",
+        "ManuscriptArithmeticEquations",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_typing",
+        "ManuscriptArithmeticTyping",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass",
+        "ManuscriptArithmeticPass",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation",
+        "ManuscriptPassPreservation",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/lookup",
+        "ManuscriptPassLookup",
+        "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/lookup/BinderLookup.v"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/lookup",
+      "start": "2026-11-30T13:45:17.188435+00:00",
+      "end": "2026-11-30T13:47:40.366643+00:00",
+      "exit": 0,
+      "sha256": "b29d1d27f7075a1ff6a0b845e3166793a57b7aa38d3db5b31a13c174955eab7a"
+    },
+    {
+      "stage": "BinderResult",
+      "argv": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories",
+        "PTSrk",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R",
+        "Interpretation_of_R",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_decoration",
+        "ManuscriptArithmeticDecoration",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_equations",
+        "ManuscriptArithmeticEquations",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_typing",
+        "ManuscriptArithmeticTyping",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass",
+        "ManuscriptArithmeticPass",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation",
+        "ManuscriptPassPreservation",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/lookup",
+        "ManuscriptPassLookup",
+        "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/lookup/BinderResult.v"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/lookup",
+      "start": "2026-11-30T13:47:40.465082+00:00",
+      "end": "2026-11-30T13:49:33.978767+00:00",
+      "exit": 0,
+      "sha256": "19bc38e2ad88ef81a2dc272332f9add807ac1b3999db84c2632d3af90a393ed4"
+    },
+    {
+      "stage": "assumptions",
+      "argv": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories",
+        "PTSrk",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R",
+        "Interpretation_of_R",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_decoration",
+        "ManuscriptArithmeticDecoration",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_equations",
+        "ManuscriptArithmeticEquations",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_typing",
+        "ManuscriptArithmeticTyping",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass",
+        "ManuscriptArithmeticPass",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation",
+        "ManuscriptPassPreservation",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/lookup",
+        "ManuscriptPassLookup",
+        "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/Audit.v"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final",
+      "start": "2026-11-30T13:49:34.119651+00:00",
+      "end": "2026-11-30T13:55:09.038164+00:00",
+      "exit": 0,
+      "sha256": "3946fa41e90aeb34a542845c7e5e70f213f7bb7986fd74bca170091cd9ef0cc7"
+    },
+    {
+      "stage": "kernel",
+      "argv": [
+        "rocq",
+        "check",
+        "-bytecode-compiler",
+        "yes",
+        "-o",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories",
+        "PTSrk",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R",
+        "Interpretation_of_R",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_decoration",
+        "ManuscriptArithmeticDecoration",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_equations",
+        "ManuscriptArithmeticEquations",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_typing",
+        "ManuscriptArithmeticTyping",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass",
+        "ManuscriptArithmeticPass",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation",
+        "ManuscriptPassPreservation",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/lookup",
+        "ManuscriptPassLookup",
+        "ManuscriptPassLookup.BinderLookup",
+        "ManuscriptPassLookup.BinderResult"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final",
+      "start": "2026-11-30T13:55:09.483037+00:00",
+      "end": "2026-11-30T14:29:08.511323+00:00",
+      "exit": 0,
+      "sha256": "c7ceffbf89bf140f17fd3126bfb4f1740fb3052826f70bd0ff8678667a300077"
+    },
+    {
+      "stage": "pristine-export",
+      "argv": [
+        "git",
+        "-C",
+        "/Users/akuklev/air/pts-rk",
+        "archive",
+        "-o",
+        "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/upstream.tar",
+        "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+        "theories",
+        "dune-project"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final",
+      "start": "2026-11-30T14:29:08.888104+00:00",
+      "end": "2026-11-30T14:29:08.981072+00:00",
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "pristine-extract",
+      "argv": [
+        "tar",
+        "-xf",
+        "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/upstream.tar",
+        "-C",
+        "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/pristine"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final",
+      "start": "2026-11-30T14:29:08.983294+00:00",
+      "end": "2026-11-30T14:29:09.041752+00:00",
+      "exit": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "pristine-build",
+      "argv": [
+        "dune",
+        "build",
+        "--cache=disabled",
+        "--root",
+        "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/pristine",
+        "theories/Ranks.vo"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/pristine",
+      "start": "2026-11-30T14:29:09.059245+00:00",
+      "end": "2026-11-30T14:29:20.989663+00:00",
+      "exit": 0,
+      "sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf"
+    },
+    {
+      "stage": "pristine-kernel",
+      "argv": [
+        "rocq",
+        "check",
+        "-bytecode-compiler",
+        "yes",
+        "-o",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/pristine/_build/default/theories",
+        "PTSrk",
+        "PTSrk.Ranks"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/lookup-audit-final/pristine",
+      "start": "2026-11-30T14:29:20.990835+00:00",
+      "end": "2026-11-30T14:29:46.815374+00:00",
+      "exit": 0,
+      "sha256": "0612655a4cd4411be2c3acdc1ff2630506a17f17b3aff8acd6bc030dd7d94e38"
+    }
+  ],
+  "closed_reports": 7,
+  "libraries_checked": 1929,
+  "objects": {
+    "BinderResult.vo": "167b9d68134ef6cd4419abf78f32c3817f007a28fb0b6ddf5303be267a068ede",
+    "BinderLookup.vo": "aece0615c182ca0da3972db42096c145a176ac674e9dd0c5f63a70a359986f9b"
+  },
+  "ended": "2026-11-30T14:29:47.230538+00:00",
+  "pristine_context_matches": true,
+  "context": "===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms:\n    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>",
+  "logs_sha256": "a7b156f3ab9d9336938266d7b5948c8920cd3a551c97f7188752c798461376f5",
+  "single_binder_budget": {
+    "source_sha256": "884a552237ffb08347ee7659f389602cbbe08b73f3604fc811123eafd341f831",
+    "runner_sha256": "1dff67f8117200c71957f3811553697e404c452e6129b28fbfaef704c7f04282",
+    "commands": [
+      {
+        "stage": "compile",
+        "argv": [
+          "rocq",
+          "compile",
+          "-q",
+          "-Q",
+          "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories",
+          "PTSrk",
+          "-Q",
+          "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency",
+          "PTSrk.SelfConsistency",
+          "-Q",
+          "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/height-audit",
+          "LookupAudit",
+          "LookupHeight.v"
+        ],
+        "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/height-audit",
+        "start": "2026-11-30T13:52:14.920091+00:00",
+        "end": "2026-11-30T13:52:42.392910+00:00",
+        "exit": 0,
+        "sha256": "965f828eea5e618cfb2580079d594e9b628ab4cd509b8c40fdcc9dd2477daaa3"
+      },
+      {
+        "stage": "kernel",
+        "argv": [
+          "rocq",
+          "check",
+          "-bytecode-compiler",
+          "yes",
+          "-o",
+          "-Q",
+          "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories",
+          "PTSrk",
+          "-Q",
+          "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency",
+          "PTSrk.SelfConsistency",
+          "-Q",
+          "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/height-audit",
+          "LookupAudit",
+          "LookupAudit.LookupHeight",
+          "PTSrk.Ranks"
+        ],
+        "cwd": "/Users/akuklev/air/pts-rk/_build/arith-marked-pass/typed/height-audit",
+        "start": "2026-11-30T13:52:42.441757+00:00",
+        "end": "2026-11-30T13:54:36.967205+00:00",
+        "exit": 0,
+        "sha256": "1f8a83c5340829c929cc2f6407f29a69f007d278c71ba7e3cd62ee6467f0411a"
+      }
+    ],
+    "closed_reports": 1,
+    "libraries_checked": 434,
+    "object_sha256": "099820854470c286642e869c55abcd60612e379466097b76ac9b4fec4eb6312f",
+    "context": "===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms:\n    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>",
+    "ended": "2026-11-30T13:54:37.542413+00:00"
+  },
+  "dune": [
+    {
+      "end": "2026-11-30T13:25:54Z",
+      "elapsed-seconds": "9",
+      "start": "2026-11-30T13:25:45Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:33:20Z",
+      "elapsed-seconds": "8",
+      "start": "2026-11-30T13:33:12Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:34:02Z",
+      "elapsed-seconds": "16",
+      "start": "2026-11-30T13:33:46Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:34:36Z",
+      "elapsed-seconds": "9",
+      "start": "2026-11-30T13:34:27Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:35:03Z",
+      "elapsed-seconds": "1",
+      "start": "2026-11-30T13:35:02Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:35:43Z",
+      "elapsed-seconds": "14",
+      "start": "2026-11-30T13:35:29Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:36:25Z",
+      "elapsed-seconds": "17",
+      "start": "2026-11-30T13:36:08Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:36:58Z",
+      "elapsed-seconds": "8",
+      "start": "2026-11-30T13:36:50Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:37:24Z",
+      "elapsed-seconds": "1",
+      "start": "2026-11-30T13:37:23Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:38:05Z",
+      "elapsed-seconds": "15",
+      "start": "2026-11-30T13:37:50Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:38:41Z",
+      "elapsed-seconds": "10",
+      "start": "2026-11-30T13:38:31Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:39:19Z",
+      "elapsed-seconds": "12",
+      "start": "2026-11-30T13:39:07Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:39:46Z",
+      "elapsed-seconds": "1",
+      "start": "2026-11-30T13:39:45Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:40:25Z",
+      "elapsed-seconds": "13",
+      "start": "2026-11-30T13:40:12Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:41:04Z",
+      "elapsed-seconds": "13",
+      "start": "2026-11-30T13:40:51Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:41:30Z",
+      "elapsed-seconds": "0",
+      "start": "2026-11-30T13:41:30Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:42:11Z",
+      "elapsed-seconds": "15",
+      "start": "2026-11-30T13:41:56Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:42:49Z",
+      "elapsed-seconds": "13",
+      "start": "2026-11-30T13:42:36Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:43:26Z",
+      "elapsed-seconds": "11",
+      "start": "2026-11-30T13:43:15Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:44:01Z",
+      "elapsed-seconds": "10",
+      "start": "2026-11-30T13:43:51Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:44:37Z",
+      "elapsed-seconds": "11",
+      "start": "2026-11-30T13:44:26Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:45:20Z",
+      "elapsed-seconds": "16",
+      "start": "2026-11-30T13:45:05Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:46:01Z",
+      "elapsed-seconds": "12",
+      "start": "2026-11-30T13:45:49Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:46:38Z",
+      "elapsed-seconds": "11",
+      "start": "2026-11-30T13:46:27Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:47:14Z",
+      "elapsed-seconds": "10",
+      "start": "2026-11-30T13:47:04Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "1",
+      "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2"
+    },
+    {
+      "end": "2026-11-30T13:50:44Z",
+      "elapsed-seconds": "185",
+      "start": "2026-11-30T13:47:39Z",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderLookup.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup/BinderResult.vo",
+      "exit": "0",
+      "log_sha256": "b6642efee13770ba10bd11761d14983b1ad606f558025134bb148b52da75717b"
+    }
+  ],
+  "retrieved": "2026-11-30T14:30:40.084428+00:00",
+  "archived_runner": "runner/verify.py"
+}

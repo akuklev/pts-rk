@@ -1,0 +1,16 @@
+{
+  "status": "SELECTED_PATHS_RESTORED_AND_VERIFIED",
+  "manifest_sha256": "9ba1c59df4531ffa3aeea8a5f1f59d014ce7485c0227dd4d934ecb5d6a46123b",
+  "destination": "/Users/akuklev/air/pts-rk/_build/hw-nov30/work",
+  "profile": "workspace",
+  "selected_files": 19489,
+  "selected_logical_bytes": 4570562334,
+  "already_identical_files": 0,
+  "created_files": 19489,
+  "created_managed_symlinks": 37,
+  "existing_files_replaced": 0,
+  "external_downloads_required": false,
+  "proof_compilation_performed": false,
+  "mathematical_verification_rerun": false,
+  "seconds": 129.10637745802524
+}

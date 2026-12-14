@@ -1,0 +1,85 @@
+{
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "version_exit": 0,
+  "sources": {
+    "Fire": {
+      "sha256": "5067141a8a5a7976a37406aaf95b9875744abcc50ce15f548208d3d089e3db64",
+      "vo": "8f961a6c5cd8d5967e94c3b9d6e59268ef415277f9446d5cd51176d5494812f3",
+      "compile": "run-Fire.2kqBJ4",
+      "closed": 5
+    },
+    "Replay": {
+      "sha256": "93374c473549ab54b7186dd4bd142e107453cfcec517b681d13ad5cbe893d7d2",
+      "vo": "cf9c9d42b0f3ccb521775ef000b5e58d5dd8ed31705eaa07a0c4ae46a19d652e",
+      "compile": "run-Replay.JSeLL3",
+      "closed": 1
+    },
+    "ClashEA": {
+      "sha256": "fc9480ef9e557dbd11c34a2dcb9be8fdc9115f5e7519fb970b8cc5a36b8376f5",
+      "vo": "dc361daae89b7d48707dd1f185b40c7b179b66de3a91ff095ab3f8b9e5e43b1d",
+      "compile": "run-ClashEA.hQpdE0",
+      "closed": 1
+    },
+    "Mixed": {
+      "sha256": "4b5a38e03326055f04bb5ab3349dda6a684952ceef6f8cd1f3af718eec7dd4ed",
+      "vo": "e87e5f40f305868d5f49038c178997f8ce8d615ffcdcd9b7eb5fee800d6f5b23",
+      "compile": "run-Mixed.x6HpSX",
+      "closed": 5
+    },
+    "Gate": {
+      "sha256": "db2b2abef12cc52a390ec73118e3c0ef5a86e16aca694bded1076ab8049c227c",
+      "vo": "862ae4b601683388dca06e1a6cf108b357ee716958a437aa9970a6c4d2759326",
+      "compile": "run-Gate.4otIJX",
+      "closed": 1
+    },
+    "Direct": {
+      "sha256": "5fb61225564dff549b7ed3008aa1a1e2b970f99a0d42bc781f7520bb44070159",
+      "vo": "bd42a3cad1639e35a7179ba678d81f63cc967c5a26819236949f369ff7cdca90",
+      "compile": "run-Direct.rQWUyu",
+      "closed": 4
+    },
+    "Fusion": {
+      "sha256": "50ea0206c2880a5d5abaf04a027a1918752bb9da5fb89c606f4b89a555179a86",
+      "vo": "423ae83f26a3dde7355d5fa2cc0c472e4b8170cb4742a8162394a92395620eb3",
+      "compile": "run-Fusion.pJ2kzN",
+      "closed": 3
+    }
+  },
+  "compile_and_kernel_exit_counts": {
+    "1": 7,
+    "0": 10
+  },
+  "kernel": {
+    "run-recursive.13KFIb": {
+      "exit": 0,
+      "mode": "recursive",
+      "cmp": 0,
+      "inventory": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+    },
+    "run-recursive.HUSsLU": {
+      "exit": 0,
+      "mode": "recursive",
+      "cmp": 0,
+      "inventory": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+    },
+    "run-recursive.kZtMR7": {
+      "exit": 0,
+      "mode": "recursive",
+      "cmp": 0,
+      "inventory": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+    }
+  },
+  "pristine": "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/combinatory-goal5-reentry-revision-2026-11-07/acceptance/pristine-inventory.txt",
+  "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "matched_project_source_count": 506,
+  "different_cached_source": [],
+  "missing_project_glob": [],
+  "external_library_namespaces": [
+    "Corelib",
+    "Equations",
+    "Stdlib"
+  ],
+  "scope": "Finite demand transport through an open beta with captured and retained variables. Every application-only schedule tested by the universal obstruction admits its own marked completion. An original rule for sort typing at a variable must be conversion with two bounded children. The general EA exclusion of such a Tree and root coverage remain open.",
+  "archive": "open-beta-demand-and-clash.tar.gz",
+  "archive_sha256": "707b8cfe135e632ebb869cfa54c49d89827074b707707a4ce4106a7a4ab431cf"
+}

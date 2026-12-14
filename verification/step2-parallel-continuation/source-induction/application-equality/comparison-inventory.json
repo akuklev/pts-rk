@@ -1,0 +1,184 @@
+{
+  "roots": [
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/base",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/generations/build.v3p5xq0v/lib",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/step2-pass-product.Yu9YPQFe/src"
+  ],
+  "comparison": {
+    "LocalLookup.PassInstance": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassInstance.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassInstance.v": "6297fc0f2c320361b70c7c18e3c8c860d74f7450910485426addc02e660383d9"
+      },
+      "mac_source": "6297fc0f2c320361b70c7c18e3c8c860d74f7450910485426addc02e660383d9"
+    },
+    "LocalLookup.PassProductApp": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassProductApp.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassProductApp.v": "eeb056010506932e2c37f490a436c5860daae94561de136fa3b954705e67b639",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/family-product.jt4y7nxe/sources/LocalLookup/PassProductApp.v": "eeb056010506932e2c37f490a436c5860daae94561de136fa3b954705e67b639"
+      },
+      "mac_source": "eeb056010506932e2c37f490a436c5860daae94561de136fa3b954705e67b639"
+    },
+    "LocalLookup.PassCast": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/generations/build.v3p5xq0v/lib/LocalLookup/PassCast.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/generations/build.v3p5xq0v/lib/LocalLookup/PassCast.v": "30e7ed3f9c12bdc406cc0e359f00f2bbf94f524b80b9b7948022c821ac24a920"
+      },
+      "mac_source": "30e7ed3f9c12bdc406cc0e359f00f2bbf94f524b80b9b7948022c821ac24a920"
+    },
+    "LocalLookup.PassValueScope": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassValueScope.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassValueScope.v": "599d8e34a043e2898ea42d8cb38abd9209a60ad783f4426abfdb150d1179a6bc"
+      },
+      "mac_source": "599d8e34a043e2898ea42d8cb38abd9209a60ad783f4426abfdb150d1179a6bc"
+    },
+    "LocalLookup.PassAppTransport": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassAppTransport.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassAppTransport.v": "990f9c3e508780e15b84d0f109cabf17eda9f8169b4b96ae76411c9f8658d03d"
+      },
+      "mac_source": "990f9c3e508780e15b84d0f109cabf17eda9f8169b4b96ae76411c9f8658d03d"
+    },
+    "LocalLookup.PassResultScope": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassResultScope.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassResultScope.v": "e5681c7f3e7b53bb7e6f2dc354f1f527f49e7bc446fd25c5af12d6000723fdc5"
+      },
+      "mac_source": "e5681c7f3e7b53bb7e6f2dc354f1f527f49e7bc446fd25c5af12d6000723fdc5"
+    },
+    "LocalLookup.PassFamilyFire": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassFamilyFire.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassFamilyFire.v": "418868c0ff9d1866eb8c1d39fa8f055ab0f63476d9bcd65124c89822db15ad9d",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/family-product.jt4y7nxe/sources/LocalLookup/PassFamilyFire.v": "418868c0ff9d1866eb8c1d39fa8f055ab0f63476d9bcd65124c89822db15ad9d"
+      },
+      "mac_source": "418868c0ff9d1866eb8c1d39fa8f055ab0f63476d9bcd65124c89822db15ad9d"
+    },
+    "LocalLookup.PassFamilyDiagram": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassFamilyDiagram.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassFamilyDiagram.v": "dd44f838f29942071a218a09877e8a2f5f679d35edf6d31ede054874f67e6ca8",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/family-product.jt4y7nxe/sources/LocalLookup/PassFamilyDiagram.v": "dd44f838f29942071a218a09877e8a2f5f679d35edf6d31ede054874f67e6ca8"
+      },
+      "mac_source": "dd44f838f29942071a218a09877e8a2f5f679d35edf6d31ede054874f67e6ca8"
+    },
+    "LocalLookup.PassFamilyGuards": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassFamilyGuards.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassFamilyGuards.v": "57d3d061e1c7e58bfd128c02ccb29d84ba375bd21bcecb4462846b7f537b219b",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/family-product.jt4y7nxe/sources/LocalLookup/PassFamilyGuards.v": "57d3d061e1c7e58bfd128c02ccb29d84ba375bd21bcecb4462846b7f537b219b"
+      },
+      "mac_source": "57d3d061e1c7e58bfd128c02ccb29d84ba375bd21bcecb4462846b7f537b219b"
+    },
+    "LocalLookup.PassFormedApp": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassFormedApp.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassFormedApp.v": "b969b49f092fb63796592df14164be2c5e62095588b1d00aabc1542f46029d8a",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/family-product.jt4y7nxe/sources/LocalLookup/PassFormedApp.v": "b969b49f092fb63796592df14164be2c5e62095588b1d00aabc1542f46029d8a"
+      },
+      "mac_source": "b969b49f092fb63796592df14164be2c5e62095588b1d00aabc1542f46029d8a"
+    },
+    "LocalLookup.PassOne": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/generations/build.v3p5xq0v/lib/LocalLookup/PassOne.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/generations/build.v3p5xq0v/lib/LocalLookup/PassOne.v": "4a91e8e05228138ba128dc069899388e3ce53f618de5219c380b355619ee15c5"
+      },
+      "mac_source": "4a91e8e05228138ba128dc069899388e3ce53f618de5219c380b355619ee15c5"
+    },
+    "LocalLookup.PassFamilyInputs": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassFamilyInputs.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/LocalLookup/PassFamilyInputs.v": "66db92540faaaf86da52396fd49f96606520e5520fc4b81752b32bd72f918284",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/family-product.jt4y7nxe/sources/LocalLookup/PassFamilyInputs.v": "66db92540faaaf86da52396fd49f96606520e5520fc4b81752b32bd72f918284"
+      },
+      "mac_source": "66db92540faaaf86da52396fd49f96606520e5520fc4b81752b32bd72f918284"
+    },
+    "SubApplication.Caller": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/SubApplication/Caller.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/SubApplication/Caller.v": "0a9d3f492d20eb4b0cb7883eb61e6d9252128ab6923224ffb24dc7fed6cb3b22"
+      },
+      "mac_source": "0a9d3f492d20eb4b0cb7883eb61e6d9252128ab6923224ffb24dc7fed6cb3b22"
+    },
+    "SubApplication.Public": {
+      "objects": [
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/SubApplication/Public.vo"
+      ],
+      "sources": {
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src/SubApplication/Public.v": "5a496b407e4ee0ef6cf0bdc3af5fd802ba2d94e751ac319412b8c8170d233cd0"
+      },
+      "mac_source": "5a496b407e4ee0ef6cf0bdc3af5fd802ba2d94e751ac319412b8c8170d233cd0"
+    }
+  },
+  "missing_externals": [],
+  "project_objects": {
+    "SourceInduction.SourceLengths": [],
+    "SourceInduction.PacketSchedule": [],
+    "SourceInduction.LiteralChildren": [],
+    "SourceInduction.Assembler": [],
+    "SourceInduction.OriginalPackets": [],
+    "SourceInduction.PacketRows": [],
+    "SourceInduction.RuleAssembly": [],
+    "ReturnedFormation.Window": [],
+    "ReturnedFormation.Formed": [],
+    "RetainedCut.Cut": [],
+    "RetainedCut.Seed": [],
+    "SignedPacket.Graft": [],
+    "SignedPacket.Packet": [],
+    "SignedPacket.Conversion": [],
+    "SignedPacket.SourceRule": [],
+    "SourceInduction.ArchiveRules": [],
+    "RetainedCut.Strict": [],
+    "RetainedCut.Family": [],
+    "SourcePackets.SourceTree": [],
+    "SourcePackets.Application": [],
+    "OriginalCutAllocation.AtRoot": [],
+    "BinderConstruction.Weakening": [],
+    "BinderConstruction.CutRows": [],
+    "BinderConstruction.PhysicalCut": [],
+    "BinderConstruction.LocalRules": [],
+    "BinderConstruction.Insertion": [],
+    "BinderConstruction.ChangedBinder": [],
+    "BinderConstruction.ShiftOne": [],
+    "BinderConstruction.SourceTree": [],
+    "BinderConstruction.Induction": [],
+    "SourceInduction.ApplicationRule": [],
+    "SourceInduction.SortRows": [],
+    "BinderConstruction.RightCodomain": [],
+    "SourceInduction.ProductRule": [],
+    "SourceInduction.LambdaRule": [],
+    "SourceInduction.BetaRule": [],
+    "SourceInduction.ApplicationEqualityRows": [],
+    "SourceInduction.ApplicationEqualityTransport": [],
+    "SourceInduction.ApplicationEquality": []
+  }
+}

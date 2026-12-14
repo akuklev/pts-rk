@@ -2,7 +2,7 @@
     insertion table chosen from the existing physical observer. The strict
     source-row hypothesis returns residual validity for both worker outputs. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds
   ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
   ArithmeticFiniteSetActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
@@ -41,7 +41,7 @@ Local Abbreviation slot:=ArithmeticNormalizedProgram.slot.
 Local Abbreviation Typing:=ArithmeticNormalizedProgram.Typing.
 Local Abbreviation profile s v w:=(ArithmeticFusedFutureLiftedBudget.state (ArithmeticWorkerConstructionSetup.source (worker s))
   (physical s) w (passed v) (depth v) (arity v) (env v)).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in field K].
+Import EAProofTactics.ProjectField.
 
 Definition selected s v input seed g t A I:=And (ArithmeticFusedFutureWindow.point s v input I)
  (result0 (local s (narrow v input I)) (worlds s (narrow v input I)) (price0 s) seed g t A).

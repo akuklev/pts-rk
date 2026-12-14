@@ -1,0 +1,311 @@
+{
+  "library": "PTSrk.SelfConsistency",
+  "toolchain": "Rocq 9.2 / OCaml 4.14.2",
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "frozen_receipt": "07881603d2b82ca1ca28fbf9f723ff0f4a44018740839947198d75649427bf32",
+  "frozen_archive": "7eb25fe13b90c5e09955eeb4b9f2cc83e6a677e6ed3b77978a1331937931a470",
+  "roots": {
+    "WindowAtoms": {
+      "source": "1ea06e0fb6cd0697489a1f33f07be48c71d52adedbb69471120ff3eaa5d65898",
+      "object": "69b218ff19cb2033e17cef2f638ce3485560fedb6e6c6bdbfd106a313747af95",
+      "compile_exit": 0,
+      "log": "c8fccebbaf5fd39704b91f564a71cd3a6a85a463732c6a1873f9959362aee4e2",
+      "closed": []
+    },
+    "WindowBudget": {
+      "source": "7b7240bbfca3c230ca8a40ade606c417baa041a0666960ed8c3165116ec97d09",
+      "object": "f2bb61f0541c510bfb8f12ed2f9692006a15e873be90a7e49ef4bd71febfd2cb",
+      "compile_exit": 0,
+      "log": "7435065e83a1012a8c7362cfcad0ea63670137869ffa5e118bd08d995424c968",
+      "closed": []
+    },
+    "WindowFrame": {
+      "source": "cf13099d8ab2c77aaf52af9d085215c61d52aa4631d98b14b2d998e736b0cdb0",
+      "object": "3c2acc93a5e2d9d61b311956f95681468fca2c1962fc267f38deafe6f2295b24",
+      "compile_exit": 0,
+      "log": "6dc658d27ac10c4748e4fd26ff23b90cb229dca3fdefd00737fb1c19024efda5",
+      "closed": [
+        "WindowFrame.frame"
+      ]
+    },
+    "WindowSquare": {
+      "source": "762cfe9f6bf639b8647f8c11a6e40f22c2174a91cd8f195e744d0e454ea0e42c",
+      "object": "514fd21f8a95167d40f8b06185678e055f1c02dc32e63874aa9b0766dc8ddf98",
+      "compile_exit": 0,
+      "log": "7f4f2a03098dad33c783f81691562a56f53025f0d7903f37db8b4e9d1a4f3cbc",
+      "closed": [
+        "WindowSquare.square"
+      ]
+    },
+    "WindowComparison": {
+      "source": "22fc0169fd90b250c2861158bb65b234b400875e65afed6110d0f9d474b6d9f1",
+      "object": "8571a47e335d21401921aecec492b5f80b063e513cd1e3dc4b06b33341d7f617",
+      "compile_exit": 0,
+      "log": "977cdb001f5c36e3b9a763fd97b70d4b5a8702dd46d856103f7f0e8fa2ea8d63",
+      "closed": [
+        "WindowComparison.supply"
+      ]
+    },
+    "MiddleClock": {
+      "source": "ee057277d6241dd07507f68e9d10c404f3fb30a432e4d7bef8acf1d56fa3a2c2",
+      "object": "c90555beb3c29c4f7b1405051e88ae8b1066cde4dd706f66c55d9c36af828014",
+      "compile_exit": 0,
+      "log": "244af03f81a684097bf6d4b9a9f294aa5cb7ea4a6745dbd1280dd4ded9e23797",
+      "closed": [
+        "MiddleClock.compare"
+      ]
+    },
+    "MiddleHistory": {
+      "source": "d329a30d9739150ce11e3829eb84d91e4f87e21d807c810c495a4013d7c3084b",
+      "object": "46298f3c6c57e156af36fa0bba3e844873b606beaa78ca737831bec8ffd3ecc5",
+      "compile_exit": 0,
+      "log": "0ae739d9c19c5dc64dbcb483091ea04ae41a41182e52182e9aa2ae190b5dbbcf",
+      "closed": [
+        "MiddleHistory.step"
+      ]
+    },
+    "MiddleDescendants": {
+      "source": "f6d0a655996b0785fa97e6b46a0da5ec75848eceedde7d2fd4567c089324d855",
+      "object": "1353c180f94f916c27d4b12d06a0944d2371ef40b40d2932a872654123a43329",
+      "compile_exit": 0,
+      "log": "04ccdb7332b6077c2ab2e3fb421b74d5923c1835128a1aacd72d4c8278361b8a",
+      "closed": [
+        "MiddleDescendants.follow"
+      ]
+    },
+    "MiddleAttach": {
+      "source": "af3dfb2b721746f34d003c53a7cbf7d1445b4e1c1a30392a5dff8b49a1729d6c",
+      "object": "4602b247087c9170138845832e4866f4ef7a285748d7b09b73227198339dfa22",
+      "compile_exit": 0,
+      "log": "9e8e812f02e475cea5b423fc282a5dd50fb34c11cd93d19a8e7c9779d12b84f4",
+      "closed": [
+        "MiddleAttach.leg"
+      ]
+    },
+    "MiddleRule10": {
+      "source": "d81d6f476b3dab36693fb4f5b52a90abd97333bdbd34e57e2c03f960e7cceff6",
+      "object": "c514c5de2684e745bbf4cb913c4c3a26179d6516c7d5b740471008261272859c",
+      "compile_exit": 0,
+      "log": "ba4dd6c02624aab751714c91e8c9903ac68e4feb2a1006d0cdc437731367cf13",
+      "closed": [
+        "MiddleRule10.join"
+      ]
+    },
+    "MiddleReplay": {
+      "source": "046367f2241bdc7230de922fa2f68b31fbfde55b30f5677004dfbea9ab52a4d4",
+      "object": "23cb9d523c1275339fe9d1a038cd809ceaaaa866c7b4fc64a1cfad7b79b52764",
+      "compile_exit": 0,
+      "log": "e68068416a396d116d3f2971129362030d616dcc9170ab64312b6a0b8bea3db3",
+      "closed": [
+        "MiddleReplay.same",
+        "MiddleReplay.start"
+      ]
+    },
+    "FundedMiddle": {
+      "source": "f2fd8afd84f7563ec037e0fc65b57084cfa7eced4dff7de2510eedbeed3868a8",
+      "object": "072ec7fc7ca6640c1c20a31d5e13fd5de69e504d716e99aaa52bb2052a627d31",
+      "compile_exit": 0,
+      "log": "d9da8729f9a36c86c9071c66685bf061d7451fe141f3e59bb74579e4457e5ef2",
+      "closed": [
+        "FundedMiddle.rule_10"
+      ]
+    },
+    "WindowStorage": {
+      "source": "896187b4fc090819f293fb9de3e7a270d8101bcbc190fd01373c02b872430854",
+      "object": "beaf399939415ccd4bd6481870a62c4bed79582f9ca635cbe2f560bc4666d687",
+      "compile_exit": 0,
+      "log": "99c009171cbd52ef4f8c2c48eb295fcc40f7e7d2c5eff36fef2022ee99a2e2e8",
+      "closed": [
+        "WindowStorage.bill_fits",
+        "WindowStorage.peak_fits",
+        "WindowStorage.comparison_window"
+      ]
+    },
+    "WindowTriangle": {
+      "source": "3d232309987cb1c0443138bdf82ff9abbd8f2306637793a0d12b149538403905",
+      "object": "d071c0a2a859813f32fe2cd4c2c826dbe3dbdc801afd7c9de0d3c608144db98e",
+      "compile_exit": 0,
+      "log": "7f0bda92f6e1460ea762673242146c7ddc6e27bc1eaa7eebe3aede60d5f8ad91",
+      "closed": []
+    },
+    "MiddleBackward": {
+      "source": "40d8a294bd816967cbec6cfe0538485f20eb3e5bbc3c36c3e5b8567fdf154c81",
+      "object": "c6710bb5ae93f652df557eeb38d2116029d4f10c20acbd5fdb3209f580376c3a",
+      "compile_exit": 0,
+      "log": "306ff0500ee934257a68d7e18e08c43439f2d5c383949a329d548fa90abfe23b",
+      "closed": []
+    },
+    "MiddleInverse": {
+      "source": "71d2ccc9653d8b816142134b3df0a182fa339f17ac7e988e6ccc787b789f3063",
+      "object": "6c79a592f9b90220e4e1036c7508bb1348226ed8f173bcefb3f3c476889c570c",
+      "compile_exit": 0,
+      "log": "59b39a0b11f73423d83621ce0297a44fbaf791fdfe12df0fffe1e8c4ec0d2931",
+      "closed": [
+        "MiddleInverse.invert"
+      ]
+    },
+    "NormalChildHistory": {
+      "source": "5d9eaa4a7e044a1d20580eda6d0ae81c1fd0e02d236e311e6b5f14c9dce3fb67",
+      "object": "f5fc0b5a7a1b5a8f0c905ae8a79a568af0b84b0e34f2c1804e5138c1242c28eb",
+      "compile_exit": 0,
+      "log": "9b1ca9ac96f6c6ad6ef3dd886d42d3f632995b199541bd672efd0cb29710276f",
+      "closed": [
+        "NormalChildHistory.endpoint",
+        "NormalChildHistory.common"
+      ]
+    },
+    "FundedChild": {
+      "source": "47cdde717e3222c00cf9418ddc05c10b630a21dabe325c6b5e387bda00a2ca83",
+      "object": "5c655c18f62e61d4d42ea49ca288297b4ebb1bd9df2fd85f0592189191a3d820",
+      "compile_exit": 0,
+      "log": "7c8c83b6302dbc76d177c06cb1595ecaf8f3761bc9b8c6109d3b450745486e72",
+      "closed": [
+        "FundedChild.rule_10"
+      ]
+    },
+    "OuterFunding": {
+      "source": "c5a140fe7e9c0008bf149c1b33f08313628bbe283392ada7fb5a8703b44f21d1",
+      "object": "352abd33345ff003b78af0ca42a11e6c80362525cc84d1e51c4065f670f4b469",
+      "compile_exit": 0,
+      "log": "dbb1406123cc6723cbd8924e27833113c2d733673211477bcf3b73c480f9a885",
+      "closed": [
+        "OuterFunding.follow",
+        "OuterFunding.rule_10"
+      ]
+    },
+    "LiteralEndpoint": {
+      "source": "0ba1ed93db218a43beabe3c9c914ba31eb605703ec0f8f8d6a3966fe28852ff0",
+      "object": "d3bd33139e82e7778c7fc3ce03d4eeda0e2f6b9d911bb297d632018c6272702a",
+      "compile_exit": 0,
+      "log": "6816a59fa71d6c14f8c01a37f84b5e81a87125988bf001b2831c02060fd69b64",
+      "closed": [
+        "LiteralEndpoint.rule_10"
+      ]
+    },
+    "PhysicalRule10": {
+      "source": "262d3b9d40e10459c23c5a691e6a79620c7ed63a9f1763f60c3dcc78ceea89d5",
+      "object": "5b7b3761ed8669a0638bdfb720f68e6b9a0a0f20ebf1b82c89229fe2e6f755af",
+      "compile_exit": 0,
+      "log": "98899f84744b3673af2d23a14bb17a5f6f6847b89773cc545241548207e1a855",
+      "closed": [
+        "PhysicalRule10.rule_10"
+      ]
+    },
+    "TapeWindow": {
+      "source": "e2984dc22775e6499299569634da345800d8f7d891fc3fa5d72a174f76fe27c0",
+      "object": "a241ea792438336efaeab126565e85324b01be54e14da9765500531e71488a7d",
+      "compile_exit": 0,
+      "log": "929918bf8043c175eec6ebc966b0684871cf5e15aa1c05f48bd766f3a6681319",
+      "closed": [
+        "TapeWindow.stage",
+        "TapeWindow.source_store"
+      ]
+    },
+    "SourceStageRule10": {
+      "source": "660da80affb6f259ab5aae5f73b6ce9f314cfb9584f6bd74da7a7a1b35f8688d",
+      "object": "9a9a9855ce67ebbb7a41e9d1ff2ad2c2210bb27906e08c42ec08370309a9a2db",
+      "compile_exit": 0,
+      "log": "5c9abe09a4132ee8a20d758def2563bd4a86522f8c5c8646ec72586232569df3",
+      "closed": [
+        "SourceStageRule10.rule_10"
+      ]
+    },
+    "TreePriceRule10": {
+      "source": "6c9501b61cb1e1b2a12faf73f5e8775db186fb0fadebbce48db9bf998d34eef5",
+      "object": "82dc2eef0d2065f443d779fb7cdb3b35d6c30aa88118504712b298b063c43498",
+      "compile_exit": 0,
+      "log": "4ff6ff9afd793ffbfc030922025169486d57225ca1c51ecb35096273b8f2772b",
+      "closed": [
+        "TreePriceRule10.pay",
+        "TreePriceRule10.rule_10"
+      ]
+    },
+    "ChildJoinRows": {
+      "source": "c481a41a4747f51a654e32e42abd0306afde427d6892be776648bf3357fb0295",
+      "object": "872f37104370b3cc684f6657782d7842a0439602d2a3646f6f8492a557d933f5",
+      "compile_exit": 0,
+      "log": "2ecc6fcc632fd300fe8b4a7e839b5d6179c1f38f8a55b0eef80e8a7d3daafefc",
+      "closed": [
+        "ChildJoinRows.open"
+      ]
+    },
+    "CarrierStage": {
+      "source": "edba728a520abf47b0b09778352fd4f220629906058aa203a9a6bbc4345ffdc4",
+      "object": "78b6344cca4a4c7af275d3d94e589c1cf854a02dde9827adf792af23af6d03e9",
+      "compile_exit": 0,
+      "log": "302583c9f835564467b31aefd12692a671829bb2f5b70e9c3344ba4640b74339",
+      "closed": [
+        "CarrierStage.from_rows"
+      ]
+    },
+    "PacketStageRule10": {
+      "source": "ff818229be3c7c4983f1491eaff6c19f705f96b78aa84c06a37bdec6d39fbbc8",
+      "object": "abaa6ce849fd5c49e531a154011fee884272a70abcf4daf9619159ede632585a",
+      "compile_exit": 0,
+      "log": "3451230074c436632a05e487d4537163fb133076b4fdb95917e9abcc6a9065d5",
+      "closed": [
+        "PacketStageRule10.combine",
+        "PacketStageRule10.rule_10"
+      ]
+    },
+    "FixedOuter": {
+      "source": "447a82ce7494c04ea998463d7b3dd7c6cdb821539cb6ff0efc705b7b5afe64b3",
+      "object": "eacb20ffb87c188de8dd02b4329d49d9e4cc0fa4ff405b2cae005b1f08fd531d",
+      "compile_exit": 0,
+      "log": "7423b5439bb5f5145ec8071fa4ff79deea12e3a542e880ccdea531da74eecf45",
+      "closed": [
+        "FixedOuter.from_join"
+      ]
+    },
+    "OriginalBottomJoin": {
+      "source": "4b2737213d2d57732e83ef894790d4a562df3fdc029d5a370b19f1079f329d47",
+      "object": "8dc922376cb6ac0565ebb7ef3df0453d5e9a32a11de6f30caf3fc920c35ddd86",
+      "compile_exit": 0,
+      "log": "ac33b69be14320659598b8842cf0a6d343200c68ebf1ed1c31320bb5d2e6d678",
+      "closed": [
+        "OriginalBottomJoin.rule_10"
+      ]
+    }
+  },
+  "kernel": {
+    "command": "bash kernel-packet.sh",
+    "exit": 0,
+    "log_sha256": "78832ea4784012354edf2b498d984b8021b8ca7b342953f64dffeed2c8d3b5b0",
+    "mode": "rocq check -o -bytecode-compiler yes, explicit -norec for all 29 new modules, on the pinned loaded dependencies"
+  },
+  "outcomes": {
+    "actual_signed_rule": "FundedChild.rule_10 takes the actual first child and its arbitrary original inner history. Its physical normal meet and actual number of original rows determine the common result and greedy clock. The second child length is independent. Signed rule 10 supplies scope of the written middle from field 3. No greedy history is assumed.",
+    "external_run": "FundedMiddle.rule_10 can use an independently framed normal middle run at any paid round count; all four child histories can have independent lengths.",
+    "funding": "First digit w pays n+middle, and for each child either n+inside step carrier or n+inside physical history code. D pays for outside checker and step carriers. For FundedChild k is first inner length; source tape must satisfy j+26*k <= s <= h. A checked normal/atomic-normal fact at meet is required. These premises have not been derived for arbitrary signed equality.",
+    "cost": "When c is ending digit the compact comparison carrier is at 426 above c and comparison scopes at 538 above c. Output carrier <=17 levels and each checked table / encoded history storage <=18 levels above a common bound of c,k,D. WindowStorage.comparison_window assumes c<=iterate 301 w. No blanket price is asserted for all auxiliary tables.",
+    "actual_stage": "TreePriceRule10.rule_10 uses the physical rule-10 parent equation from ArithmeticSourceTreeInduction.local, the signed premises, ArithmeticSourcePacketWindow.stage, and the original parent allocation. The variable first child length k is sufficient if k <= data cs, the literal rule/children pair. The parent equation proves 26*k+547 <= original parent code in EA. The two middle history codes plus depth and, separately, the sum of four outer carriers must fit the first digit. The result existentially recovers the actual cut value, bounds comparison scope storage and joined table/history storage by the final stage digit, and returns original histories at the physical first meet. The left endpoint must have the shape Pi(Sort i,Var b).",
+    "endpoint": "LiteralEndpoint constructs the scoped endpoint normality table from signed field 2. It uses both_head n x as carrier. Storage profile (1,45) costs at most nine rows over the original source checker. OuterFunding.follow carries normality across the outside original path. All four path lengths are variable; no input greedy history or normal meet.",
+    "comparison": "Comparison graph 426 and scope 538 above ending digit. Storage for a scope table <=547 above that digit. SourceStageRule10.packet_bounded checks boundedness of the returned EA formula.",
+    "residual": "The current source forest does not supply directed child joins with the count and first-digit bills above. Arbitrary outer types are also not covered by the literal entry. No general EA equality-to-join or head-termination theorem is claimed.",
+    "strongest": "OriginalBottomJoin.rule_10 takes the actual signed premises, local parent equation and stage/allocation, left endpoint identified as literal Bottom, and two previous bounded original joins in the source order left-middle and middle-right. It proves the left meet equals literal Bottom and gives original endpoint histories to literal Bottom in a syntactically bounded EA result. PacketStageRule10.rule_10 generalizes to a product of an arbitrary sort and a variable with arbitrary indices.",
+    "packet_finance": "Let W and U be the two stored child checkers, w the incoming first digit, cs the actual children code. Require W<=w, U<=w, Succ W<=pair_term(rule,cs); W<=cs suffices for the latter. No inequality on the child history codes; no requested normality, greedy runs, input middle size or cut digit. The step models for each child use their actual common syntax checker. Signed source scope and checker_start pay n and middle. Two initial rows pay for their sums with a child carrier. After opening the actual k-row middle path of the first packet, the selected cut is last(advance 2 index, k); budget ceiling uses W. The four lengths are variable and the second packet length is independent. The parent comparison is paid via TreePriceRule10.pay at Succ W. Remaining 547 rows bound comparison scope table storage. Output packet bounds original table and each history storage by the actual final digit. The equality forest has not yet been proved to produce both compact original child joins with these carrier bounds.",
+    "terminal": "FixedOuter.from_join proves equality of the physical first meet with the presented normal literal endpoint by induction along the actual original outside arm. No normalized auxiliary endpoint is assumed; a bounded normality lookup for the written outer syntax is constructed.",
+    "limits": "Only the exposed output bills, the comparison scopes/table, and the literal endpoint normal table are priced. No claim of blanket resource accounting for every transient auxiliary graph. No general root head termination, arbitrary endpoint equality-to-join, or external strong normalization is used or concluded."
+  },
+  "prior_milestone_sha256": "6e78914d36878a1c749060b7f2900f03e9cd27968dfc03977a32d0802c44d32c",
+  "import_map": {
+    "library": "PTSrk.SelfConsistency",
+    "entry": "From PTSrk.SelfConsistency Require Import OriginalBottomJoin PacketStageRule10.",
+    "private_overlay": "/Users/akuklev/air/pts-rk/_build/step2-remote/rule10-window.VrNl4R4C",
+    "predecessor": "/Users/akuklev/air/pts-rk/_build/step2-remote/ea-join.1NfZYH7M",
+    "cache": "_build/rocq-dev-step2-receiving/default/theories",
+    "compile": "bash compile.sh <module>.v",
+    "replay": "bash replay-packet.sh"
+  },
+  "source_stage_archive_sha256": "8a4542eda3a603d38791142508bca332b7695c604dd4ebc4e9dbd588b11649c0",
+  "coverage": {
+    "modules": 29,
+    "closed_reports": 33,
+    "source_bytes": 189340,
+    "source_lines": 2091,
+    "finite_examples": 0
+  },
+  "predecessor_hash_verified": true,
+  "archive": "original-equality-transitivity-joins.tar.gz",
+  "archive_sha256": "127fb2743f98cecce8eee82abc0de49688999ba4c34ad19337238ebdc2a2dd09"
+}

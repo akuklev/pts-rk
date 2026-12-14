@@ -2,7 +2,7 @@
     Each entry shift is recovered in the compact syntax table from its three
     bounded fields. The output stays in the original environment invariant. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions
  ArithmeticDigitSubstitution ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula
  ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
@@ -35,7 +35,7 @@ Local Abbreviation env:=ArithmeticHereditaryNormalSyntax.environment.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation capacity:=ArithmeticPolynomialShiftSyntax.capacity.
 Local Abbreviation ext:= (ArithmeticCheckerProgram.binary GExtend).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
+Import EAProofTactics.ProjectField.
 Definition ready K B W R T n b:=And (conditions K) (And (ArithmeticCheckerFacts.model B R (Succ B))
  (And (M.model W R (Succ B) T (Succ W)) (And (Le n b)
  (And (Le b (worker_bound K)) (Le (capacity b b) (syntax_bound K)))))).

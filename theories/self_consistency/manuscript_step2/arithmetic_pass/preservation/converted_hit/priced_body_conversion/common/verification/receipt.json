@@ -1,0 +1,38 @@
+{
+  "compiler": "Rocq 9.2, OCaml 4.14.2",
+  "mode": "Three isolated local compilations against registered dependencies, one compiler job at a time",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "cwd": "/Users/akuklev/air/pts-rk/_build/body-conversion-common",
+  "units": {
+    "Donor": {
+      "exit": 0,
+      "source": "da20fc28c8e4d2c38d5c7883da98227ec72d8f0e10c04f4e0ce246900fa1250d",
+      "object": "d4d2853d797cd842d874acf857fbe55393cc08a1b257e54b8ccbfb00a3644fe9",
+      "closed": 1,
+      "start": "2026-12-01T05:44:56.784211+00:00",
+      "end": "2026-12-01T05:45:00.314063+00:00"
+    },
+    "Return": {
+      "exit": 0,
+      "source": "0922c71d87d69acecbc209ef1d6e60197e617d6ef0c03b13b237d73329425c50",
+      "object": "409788f33970cbe6c447f91f9ede9e35398eb544367bde9953abb1b9f23b3377",
+      "closed": 1,
+      "start": "2026-12-01T05:45:00.392904+00:00",
+      "end": "2026-12-01T05:45:03.324891+00:00"
+    },
+    "Common": {
+      "exit": 0,
+      "source": "aca260890773ac033e1e74609b5ab6edf66ae5d213f2de683ce0d9104258486d",
+      "object": "ba903f74144f35e08555ddb04318f5f9fe5b27f6cd5d59c929a3808d33b501e5",
+      "closed": 1,
+      "start": "2026-12-01T05:45:53.867080+00:00",
+      "end": "2026-12-01T05:45:57.832000+00:00"
+    }
+  },
+  "dune_sha256": "a9bbd27b787f142e1b6b11a0e78d629f8aae58ae1a3455e923e2cb10b19edcb2",
+  "intermediate_failures": [
+    "Donor source iterations corrected a local definition cast and qualified a renaming lemma. An expanding reverse rewrite was interrupted and replaced by forward composition.",
+    "The first Common check attempted to clear witnesses referenced by the cut vector. Both subject and label witnesses are now named across elimination."
+  ],
+  "archive_sha256": "6c7e4487f7bcf29e0e145d07d1319e6eac73ae5456c13bba82da0649106f1f6e"
+}

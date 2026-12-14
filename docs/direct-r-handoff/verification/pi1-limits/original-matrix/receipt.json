@@ -1,0 +1,98 @@
+{
+  "archive_sha256": "0661e1a89c2c1051d7bb8ff08119ab4238491d970fe76be644ac711777634b2c",
+  "predecessor": "77ff66995475773cb14e31fdecfa9fa6693b5203384b4966262e4f18bce01838",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "units": {
+    "GroundBinderAtom": {
+      "source": "e71bb295605c9c93fac673527929bf30f97e86fd019cc269f77ab48370267a62",
+      "object": "d2fecdcd0dadccc54326b72d995d74896be2646be36cf0922dd7e4bd717a5698",
+      "closed": 1
+    },
+    "GroundBinderPick": {
+      "source": "5a67ea3e04e268c99de7c266f2b360e3f2ef6d6033ecb8bd9e9d43a59d67aa2c",
+      "object": "0744effb6269c0b8944017117de1d0321e6eaa3a48e7bbdfdac197468588b0af",
+      "closed": 2
+    },
+    "GroundBinderProposition": {
+      "source": "9ce29243d0af19d46b90bf855c14e43cd8154698aecc635e418155603ed4dd7e",
+      "object": "28b9bccf4052307f56aaf2a0c2a3ebed35c7f550db84722e99ce19dd11670784",
+      "closed": 1
+    },
+    "GroundBinderDecision": {
+      "source": "f6e4c3a963f0efc18f831073e8dfc3692e7de21c89ffd674ca27fb97beb8c116",
+      "object": "cecec27da906a65c44feb7507b7933cfdd27269b8c4e4f13200a3a311bdfd714",
+      "closed": 1
+    },
+    "GroundBinderQuantifier": {
+      "source": "78ba83221793ba6c9a032909f7a32c11913b782b6a241a26e3a38a5167449085",
+      "object": "7cf6b339879fa9cd1c32070f5a2a70d4ac36eaa172d871439566fd50f3c5ee36",
+      "closed": 1
+    },
+    "GroundBinderClash": {
+      "source": "b9c0de304db4204896021d3c7c4402310529143508f43580cfe871667e842012",
+      "object": "6cb145c8bb28624ad3b3a4a7092350feb771315d21f386425cfcb94fc563b3dd",
+      "closed": 2
+    },
+    "GroundBinderCanonical": {
+      "source": "297d07ee8c686754e03fe83831a16e22592d77eb90bb92f64e004ff1ea972f5f",
+      "object": "951830a0e4271f7a3801e269ede0c3c9fe59d3d4b46705a5402dfd30e304866f",
+      "closed": 2
+    }
+  },
+  "dependency_rechecks": [
+    "Pi1Limits.GroundProofDiagram",
+    "Pi1Limits.GroundProofMatrix",
+    "Pi1Limits.GroundProofBinders",
+    "Pi1Limits.GroundProofLogic",
+    "Pi1Limits.GroundProofOriginalOrder",
+    "Pi1Reflection.DiagramMatrix"
+  ],
+  "ascription_object": "a80284d5a54ed9ed75097aaf975f245e146f4da5b29880aa84376207f4d06eaf",
+  "reports": 12,
+  "loaded": 843,
+  "direct": [
+    "Pi1Limits.GroundBinderAtom",
+    "Pi1Limits.GroundBinderPick",
+    "Pi1Limits.GroundBinderProposition",
+    "Pi1Limits.GroundBinderDecision",
+    "Pi1Limits.GroundBinderQuantifier",
+    "Pi1Limits.GroundBinderClash",
+    "Pi1Limits.GroundBinderCanonical",
+    "Pi1Limits.GroundProofDiagram",
+    "Pi1Limits.GroundProofMatrix",
+    "Pi1Limits.GroundProofBinders",
+    "Pi1Limits.GroundProofLogic",
+    "Pi1Limits.GroundProofOriginalOrder",
+    "Pi1Reflection.DiagramMatrix",
+    "OpenRangeAudit.GroundCanonicalAscription",
+    "Stdlib.Arith.PeanoNat",
+    "Corelib.ssr.ssrunder"
+  ],
+  "inherited": 827,
+  "uncovered": 0,
+  "files": {
+    "GroundCanonicalAscription.v": "ef00dedd8031238f9704e66591b1d00c92aba5c6c50edb99ecad13579f0f5643",
+    "verify-original-matrix.py": "0ea0ddb0b517e37e53f5e3299fbca8f02073a3c85d9f277266dac09c89e83dd7",
+    "canonical-coverage.json": "07d454f0fcc53bebbe11db0b8dc16ad868ba194953a745069de44fb10826819d",
+    "canonical-kernel.log": "09fb9e468f073eef2bea36be4125095db1541a8fac28628e778905b7909ec6ee",
+    "canonical-kernel.json": "aca4ee10661ac91c69c02b33633c454a0ab1254dffec1388367dd1ac0f53ba09",
+    "canonical-ascription.log": "098b79330b1c5bdbfff2cd603b413ba0c17a70d1c0b9393e764d5d67f19296cf",
+    "canonical-ascription.json": "c9a070f6d2b8fc1238fd57ed4234976103f3b82bba12d390b424799e13263238",
+    "canonical-version.log": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76",
+    "GroundBinderAtom.v": "e71bb295605c9c93fac673527929bf30f97e86fd019cc269f77ab48370267a62",
+    "GroundBinderAtom-producer.log": "33d8fcd23135e65c5baed70b7c534ae00e5024a389400e9a8fa438026d4ae97e",
+    "GroundBinderPick.v": "5a67ea3e04e268c99de7c266f2b360e3f2ef6d6033ecb8bd9e9d43a59d67aa2c",
+    "GroundBinderPick-producer.log": "f709364d20bd71e16d93272ac78cd910494195a1ff89c6d94140ea06b6b88490",
+    "GroundBinderProposition.v": "9ce29243d0af19d46b90bf855c14e43cd8154698aecc635e418155603ed4dd7e",
+    "GroundBinderProposition-producer.log": "33d8fcd23135e65c5baed70b7c534ae00e5024a389400e9a8fa438026d4ae97e",
+    "GroundBinderDecision.v": "f6e4c3a963f0efc18f831073e8dfc3692e7de21c89ffd674ca27fb97beb8c116",
+    "GroundBinderDecision-producer.log": "33d8fcd23135e65c5baed70b7c534ae00e5024a389400e9a8fa438026d4ae97e",
+    "GroundBinderQuantifier.v": "78ba83221793ba6c9a032909f7a32c11913b782b6a241a26e3a38a5167449085",
+    "GroundBinderQuantifier-producer.log": "33d8fcd23135e65c5baed70b7c534ae00e5024a389400e9a8fa438026d4ae97e",
+    "GroundBinderClash.v": "b9c0de304db4204896021d3c7c4402310529143508f43580cfe871667e842012",
+    "GroundBinderClash-producer.log": "f709364d20bd71e16d93272ac78cd910494195a1ff89c6d94140ea06b6b88490",
+    "GroundBinderCanonical.v": "297d07ee8c686754e03fe83831a16e22592d77eb90bb92f64e004ff1ea972f5f",
+    "GroundBinderCanonical-producer.log": "f709364d20bd71e16d93272ac78cd910494195a1ff89c6d94140ea06b6b88490"
+  },
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+}

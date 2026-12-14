@@ -2,7 +2,7 @@
     on the source classifier.  The returning function can be the value of an
     earlier application.  Both comparisons use the same finite worker table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticOrderDeductions ArithmeticArgumentPruning
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedEnvironment ArithmeticTypedReplacementSyntax ArithmeticHereditaryFunctionLeaves ArithmeticHereditaryFunctionality
@@ -10,14 +10,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedReturnedClassifier.
 Import ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
- ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation sort:=(ArithmeticCheckerProgram.unary TSort).
 Local Abbreviation lam:=(ArithmeticCheckerProgram.binary TLam).
 Local Abbreviation point:=ArithmeticFusedZeroTypedApplication.point.
 Local Abbreviation res P N Q B:=(ArithmeticTypedReplacementSyntax.result P Q B (worker_bound N) (worker_table N)).
 Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed.
 Local Abbreviation exposed:=ArithmeticWorkerBodyParallelResetGrade.exposed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Local Ltac fields:=repeat first [split|apply eq_reflexivity|assumption|exact tt].
 Definition exact_point G P N Q q k C n D E t A u V y Z (M:derives G (conditions N))
  (Y:derives G (point P N Q q k C n D E t A y Z)) (R:derives G (replaced N q n E t u)) (S:derives G (replaced N q n E A V)):

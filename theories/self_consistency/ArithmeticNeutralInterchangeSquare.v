@@ -2,12 +2,12 @@
     give the same raw term in EA. The independently observed argument, body
     and result readbacks then determine the new classifier readback. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticNeutralSquarePackages ArithmeticElementarySubstitutionReadbackSyntax ArithmeticUniformSubstitutionReadback ArithmeticConstructedStandardReadbackSyntax
  ArithmeticSubstitutionInterchangeConstruction ArithmeticSubstitutionInterchangeModelBounds ArithmeticSourceModelWitnesses ArithmeticFormulaActions.
 Module ArithmeticNeutralInterchangeSquare.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticNeutralSquarePackages.act.
@@ -28,8 +28,7 @@ Definition destination p W:=And (model (p 5)(p 6)(Succ(p 5))) (And (ArithmeticNo
  (And (Le (cost p W)(p 5))(Le (cost p W)(p 7)))).
 Lemma destination_ren p W f:rename_formula f (destination p W)=destination (act f p)(rn f W).
 Proof. unfold destination;cbn [rename_formula];rewrite model_rename,ArithmeticNormalizedFacts.model_rename,cost_ren;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
-Local Ltac take m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac take m H law := ea_transport m H law.
 Local Opaque model fact ArithmeticNormalizedFacts.model ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.iterate ArithmeticSubstitutionInterchangeModelBounds.output
  ArithmeticReadbackCommonChain.ArithmeticReadbackCommonChain.limit ArithmeticElementaryForwardCapacity.ArithmeticElementaryForwardCapacity.limit.
 Lemma fill_same p R R' W : ArithmeticNeutralSquarePackages.cost (fill p W R) = ArithmeticNeutralSquarePackages.cost (fill p W R').

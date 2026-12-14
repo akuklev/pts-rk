@@ -1,0 +1,16 @@
+--- proof_term_runtime.ml
++++ proof_term_runtime.ml
+@@ -203,10 +203,10 @@
+   if not !complete then CErrors.user_err (Pp.str "Untrusted producer stopped without a candidate; no proof certificate was accepted.")
+ 
+ 
+-let () = Mltop.add_known_module "hw_proof_producer.runtime"
+-let () = Vernacextend.static_vernac_extend
++
++let () = Vernacextend.static_vernac_extend ~ignore_kw:false
+   ~plugin:(Some "hw_proof_producer.runtime") ~command:"RunProofProducer"
+-  ~classifier:(fun _ -> Vernacextend.classify_as_query) ?entry:None
++  ~classifier:(fun ~atts:_ _ -> Vernacextend.classify_as_query) ?entry:None
+   [Vernacextend.TyML (false,
+     Vernacextend.TyTerminal ("RunProofProducer", Vernacextend.TyNil),
+     (fun ?loc:_ ~atts () -> Attributes.unsupported_attributes atts;

@@ -2,7 +2,7 @@
     has its requested two grades. Raw substitution identifies its two
     possible origins at this very occurrence. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticCheckerProgram StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticCheckerProgram StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticSelectedStampWitness ArithmeticSelectedLambdaComparison ArithmeticRankedRedexCases ArithmeticRankedOccurrenceInduction ArithmeticUniformRankedNodes ArithmeticUniformStampObservers
  ArithmeticFusedSelectedIndexedQuery ArithmeticFusedSelectedTypedMarkTable ArithmeticFusedSelectedTypedMarkWitness ArithmeticFusedSelectedPathStart ArithmeticFusedSelectedQuerySource
  ArithmeticFusedPathDeclarationVariableLaw ArithmeticFusedPathDeclarationVariableCopy ArithmeticFusedPathDeclarationNestedFunding ArithmeticFusedPathDeclarationNestedBook
@@ -19,7 +19,7 @@ Local Abbreviation lam:=(binary TLam). Local Abbreviation rank:=ArithmeticRanked
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation src:=ArithmeticSelectedLambdaComparison.source. Local Abbreviation law:=ArithmeticFusedPathDeclarationVariableLaw.law.
 Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models. Local Abbreviation box:=ArithmeticFusedSelectedQuerySource.box. Local Abbreviation signed:=ArithmeticFusedSelectedTypedMarkWitness.signed.
 Local Abbreviation graph:=ArithmeticFusedSelectedTypedMarkTable.model. Local Abbreviation funds:=ArithmeticFusedSelectedPathStart.funded.
-Local Ltac take m h law0:=let e:=fresh in pose proof(m _ h)as e;rewrite law0 in e;exact e.
+Local Ltac take m h law0 := ea_transport m h law0.
 Definition retained G X Z P w p v B oh k s d g h(S:F.basis G X Z P w p v B oh)
  (line:derives G(matrix X Z P w k s))(old:derives G(shape true(s 6)))(target:derives G(rank(pars p)d(s 4)(s 8)(s 9)g h)):
  derives G(read0(pars p)(s 4)(s 8)(s 9)(s 13)(s 15)).

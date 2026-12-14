@@ -1,7 +1,7 @@
 (** Companion paths for the hidden product, the argument and the classifier
     of an application. All three use the insertion of the actual query. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDigitBounds ArithmeticWorkerBodyRankOneResult ArithmeticAdditionCancellation ArithmeticSuccessorDeductions
  ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticNormalizedProgram
  ArithmeticNormalizedFacts ArithmeticNormalViews ArithmeticNormalAtomicView ArithmeticBinaryConstructors ArithmeticArgumentPruning
@@ -13,12 +13,11 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedIndexedApplicationVertex.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.ProjectField.
 Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation app:=(binary TApp). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset.
 Local Abbreviation rn:=rename_term.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 Record parameters:=Parameters {joint:ArithmeticFusedJointPathLambda.parameters; cost:term; number:term; sort_b:term; index_b:term; index_a:term;
  head_node:term; arg_node:term; class_node:term; small_table:term; heads:term; standard:term; size:term}.
 Definition map (f:term->term) (t:ArithmeticFusedJointPathLambda.parameters) p:=Parameters t (f (cost p)) (f (number p)) (f (sort_b p)) (f (index_b p)) (f (index_a p))

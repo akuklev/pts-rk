@@ -2,7 +2,7 @@
     original scope and bounds are sufficient even when the history observer
     and the temporary scope table are different. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticTermTowerBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticParallelPassModels ArithmeticParallelPassBounds ArithmeticParallelPassObservation ArithmeticParallelPassData
  ArithmeticProjectedSweepWindow ArithmeticProjectedRawInput ArithmeticProjectedNormalSweeps ArithmeticSuperdevelopmentHistoryBounds ArithmeticParallelRoundsCertificate ArithmeticParallelRoundSortAgreement
  ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticNormalHistorySyntax ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticTowerRowSyntax
@@ -37,7 +37,7 @@ Proof.
  eapply (ArithmeticSuperdevelopmentHistoryBounds.any_digit G p q (e 3)(e 4)(e 5)(e 6) n y u r H (start mid)(value mid) k x (finish mid r)(out v));[exact P|exact M|exact sg|exact rows|exact ew|exact T|exact a|exact b|exact N|do 3 eapply and_right;exact ss|exact EQ|exact D].
 Qed.
 Local Abbreviation act:=ArithmeticParallelPassBounds.acted.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Theorem at_digit G e mid r v q n y u H k x X (W:paid G e mid r v)(M:derives G (ArithmeticParallelPassObservation.frame q))
  (src0:sc G n y)(N:derives G (Le (Add n y)(value mid)))(T:derives G (hist (q 0)(q 5) n y u r H))(EQ:derives G (Le k r))(D:derives G (digit0 H (Succ(q 0)) k x))
  (go:forall J g,ext G J g->sc J (rn g n)(rn g x)->derives J (Le (Add (rn g n)(rn g x))(out (rn g v)))->derives J (rename_formula g X)):derives G X.

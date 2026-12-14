@@ -2,7 +2,7 @@
     witnesses. Every shift of that pair under the captured prefix has guarded
     typing for all insertions rooted at the argument's physical depth. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticDigitBounds
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
  ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
@@ -35,7 +35,7 @@ Local Abbreviation ext D A:=(binary StructuralCodes.GExtend D A).
 Local Abbreviation sort g:=(unary StructuralCodes.TSort g).
 Local Abbreviation fact:=ArithmeticCheckerFacts.fact.
 Local Abbreviation ty P:=(ArithmeticTypedEnvironmentSyntax.typing (ArithmeticFusedFutureEntry.readout P)).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in field K].
+Import EAProofTactics.ProjectField.
 
 Definition shifted P n a X e m u V y B:=Imp (off P Zero a u y) (Imp (off P Zero a V B)
   (Wd.all (Wd.Parameters P n e m) (Add n a) X y B)).

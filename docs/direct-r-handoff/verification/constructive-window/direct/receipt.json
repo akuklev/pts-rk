@@ -1,0 +1,17 @@
+{
+  "archive_sha256": "2d8ea4cffb7809a17c809001b6738244469b65f8101152b540eeb8954280ae21",
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "members": 39,
+  "pristine": 150,
+  "tracks": {
+    "DirectConstructiveWindow": {
+      "direct": 858,
+      "inherited": 3971,
+      "loaded": 4829,
+      "outer_sha256": "d41bc682a24842258e65eff62b6fcb62be9c6c8f17a3464ab559dbcacc97ce3c",
+      "parent_sha256": "4546dc0d16f21f52c63c09fa946cc9700cf6001c76a9fbcde2086d95adccce39",
+      "reports": 15,
+      "uncovered": 0
+    }
+  }
+}

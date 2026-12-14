@@ -1,7 +1,7 @@
 (** The fixed-rank receipt for a hidden normal type, with a real raw
     substitution and arbitrary de Bruijn cutoff, from original typings. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticArgumentPruning
  ArithmeticWorkerBodyLabelledLambda ArithmeticSelectedStampLeaves ArithmeticSelectedStampWitness ArithmeticSelectedDeclarationHead ArithmeticSelectedStampSupply
  ArithmeticProjectedRawInput ArithmeticTermTowerBounds ArithmeticProjectedNormalInputs ArithmeticProjectedNestedHistories ArithmeticTypedSourceTransfer ArithmeticTypedSourceParallelEntries
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticDevelopedHiddenRank.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField EAProofTactics.TransportLift.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation rn:=rename_term. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation srt:=(unary TSort). Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation lk:=ArithmeticTypedEnvironmentSyntax.lookup. Local Abbreviation sorted:=ArithmeticWorkerBodyLabelledLambda.sorted. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
@@ -21,8 +21,6 @@ Lemma inputs_ren P n k C D T c A a u V b i d f:rename_formula f(inputs P n k C D
  inputs(rename_parameters f P)(rn f n)(rn f k)(rn f C)(rn f D)(rn f T)(rn f c)(rn f A)(rn f a)(rn f u)(rn f V)(rn f b)(rn f i)(rn f d).
 Proof. unfold inputs,lk;cbn [rename_formula rename_term];rewrite !ArithmeticHereditaryNormalSyntax.normal_rename,!ArithmeticTypedEnvironmentSyntax.typing_rename,
  !ArithmeticWorkerBodyLabelledLambda.sorted_rename,ArithmeticArgumentPruning.unary_rename,fact_rename;reflexivity. Qed.
-Local Ltac field H:=first[exact H|exact(and_left _ _ _ H)|let u:=constr:(and_right _ _ _ H)in field u].
-Local Ltac lift m H law:=let a:=fresh in pose proof(m _ H)as a;rewrite law in a;exact a.
 Definition offer G P n k u T d Z:=forall J f y,mv G J f->val J(rn f(normal_bound P))(rn f n)(rn f k)(rn f u)(rn f T)y->
  ranked J(rn f d)(rn f n)y->derives J(rename_formula f Z).
 Definition at_rows G X S n k C D T c A a u V b i d Z (M:derives G(ready X))(F:derives G(frm S X))

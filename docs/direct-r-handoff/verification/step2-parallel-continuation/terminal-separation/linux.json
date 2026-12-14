@@ -1,0 +1,24 @@
+{
+  "checked": {
+    "candidate": 942,
+    "upstream": 150
+  },
+  "context_matches": true,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "reports": [
+    "ManuscriptTerminalSeparation.StoppedContradiction.exclude",
+    "ManuscriptTerminalSeparation.StoppedContradiction.universal",
+    "ManuscriptTerminalSeparation.QueryRoom.from_typing",
+    "ObserverContextWalk.Checked.contextual_action",
+    "ObserverExpansionRoots.Roots.both",
+    "ManuscriptCostedContext.TerminalAction.exclude"
+  ],
+  "source_inventory": "5edfdfe329401e123cb176b23ec9ae71e628426cd9f29c7e6a367258b0db9fb5",
+  "version": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

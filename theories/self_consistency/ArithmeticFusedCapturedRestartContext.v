@@ -1,7 +1,7 @@
 (** The physical observer funds the separating insertion using its existing
     re-entry reserve. Only one declaration and one unit of reach are used. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticDiscreteOrder ArithmeticEquality ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCallBounds
  ArithmeticMultiplicationOrder ArithmeticMultiplicationLaws ArithmeticTermTowerBounds ArithmeticJointWorkerHelpers
  ArithmeticBoundedWorkerLimits ArithmeticCallEnvelope ArithmeticSourceDepthExport ArithmeticInterchangeCarrier
@@ -13,12 +13,11 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedCapturedRestartContext.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation data s := (ArithmeticFusedFutureBinderChoice.data (worker s) (original_ctx s) (original_target s) (duration s)).
 Local Abbreviation world := ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation size := ArithmeticFusedCapturedOversize.size.
 Local Abbreviation one := (Succ Zero).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
 Local Abbreviation ht := ArithmeticTermTowerBounds.height.
 Local Lemma add_left k t u : k <= ht t -> S (S k) <= ht (Add t u).
 Proof. cbn [ht];intros h;do 2 apply le_n_S;eapply Nat.le_trans;[exact h|apply Nat.le_max_l]. Qed.

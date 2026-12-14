@@ -17,7 +17,8 @@ The set-model exposition lives here because the entire reference directory
 `theories/ZFC_model` is frozen at PR #1 revision `ffa7131`. Its source and
 existing documentation remain byte-for-byte unchanged. The new exposition
 describes the completed supplied-model theorem and explicitly distinguishes
-the ongoing BZC foundation reduction.
+the unfinished BZC foundation reduction. Both developments are now in the
+[Zermelo model archive](../../archives/zermelo-model/README.md).
 
 The original handwritten kernel is described by the main paper. The unfinished
 `BZC_model` and `self_interpreter` developments are outside this documentation

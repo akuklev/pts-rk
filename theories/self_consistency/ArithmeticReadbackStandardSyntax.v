@@ -1,6 +1,6 @@
 (** Bounded certificate induction for original readback-to-standard witnesses. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments
@@ -79,9 +79,9 @@ Lemma point_subst normal P n t d u f : subst_formula f (point normal P n t d u)=
  point normal (subst_parameters f P) (subst_term f n) (subst_term f t) (subst_term f d) (subst_term f u).
 Proof. unfold point;cbn [subst_formula];rewrite readback_subst,result_subst;reflexivity. Qed.
 Lemma one_rename normal P d f : rename_formula f (one_at normal P d)=one_at normal (rename_parameters f P) (rename_term f d).
-Proof. unfold one_at;rewrite all_block_rename,point_rename,up_parameters_rename,up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold one_at; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma one_subst normal P d f : subst_formula f (one_at normal P d)=one_at normal (subst_parameters f P) (subst_term f d).
-Proof. unfold one_at;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold one_at; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma both_rename P d f : rename_formula f (both_at P d)=both_at (rename_parameters f P) (rename_term f d).
 Proof. unfold both_at;cbn [rename_formula];rewrite !one_rename;reflexivity. Qed.
 Lemma both_subst P d f : subst_formula f (both_at P d)=both_at (subst_parameters f P) (subst_term f d).

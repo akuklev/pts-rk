@@ -1,0 +1,165 @@
+{
+  "head": "2990dd55",
+  "source": "paired-weak-edge-closure.json",
+  "prior_archive_sha256": "4e779c8623a1b46508382a656726d57ac063e0069fc53555e8c316481ea89f8b",
+  "total_objects": 3170,
+  "new_kernel_checked": 8,
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "closed_reports": 10,
+  "stages": {
+    "OpenPair": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "OpenPair.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T14:43:29.533855+00:00",
+      "end": "2026-11-29T14:43:32.344963+00:00",
+      "seconds": 2.81,
+      "log_sha256": "df0e856bb6f33a79d994311bc7a324984d0a7c0ca392f7b2d578cd7d931f8a5b",
+      "closed": 1,
+      "source_sha256": "56b9dd573ddc91553f1f1708937125359df61d8ff4dfd5666027623a324c3029",
+      "object_sha256": "d3ffee940a70b86012df130aa28020ab3c68c30b56fda0dcf62d112a4f617eb8"
+    },
+    "Advance": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "Advance.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T14:43:32.346205+00:00",
+      "end": "2026-11-29T14:43:35.705562+00:00",
+      "seconds": 3.36,
+      "log_sha256": "35b72dfdf1dee7b4507cda23b46f63567314d8fcf32b8fd27147686d257b76b7",
+      "closed": 1,
+      "source_sha256": "290ade9a177dd1113c82c4b68e527cec8c7bf36f761d9a941b5885ce8c9ed976",
+      "object_sha256": "ee9ac9e9f3dcdc8fd1976e10a02c30ceeadd164f8ae75c039dc9f59389fc7d0d"
+    },
+    "Carry": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "Carry.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T14:43:35.706776+00:00",
+      "end": "2026-11-29T14:43:39.013378+00:00",
+      "seconds": 3.31,
+      "log_sha256": "08f6bd3553f44b16590f2e6074019b50d451cf3ff1d6e5615e243c2cbb1f1b50",
+      "closed": 1,
+      "source_sha256": "fafef9fb3d56a6911e5dc0087ccad53cf6343af4d63b9ba1a13b7af697e1513e",
+      "object_sha256": "6f69f79371996ceee67cb738734c321f355a297a9d4cf7d8ab574cccad08f253"
+    },
+    "Cursor": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "Cursor.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T14:43:39.014514+00:00",
+      "end": "2026-11-29T14:43:42.477004+00:00",
+      "seconds": 3.46,
+      "log_sha256": "b63b13d41b44fb0f327d5aa1a8e4382e2bf08ce82af6b871e320cf0f87bf5b3e",
+      "closed": 2,
+      "source_sha256": "5808e5667192f3b943677b620c2528433e7cf3435c309e41e5bd21698bbea3ac",
+      "object_sha256": "66ae043563cf8cc08dfa9cb6a5342389a2c9fa797ca1b71c32ef0b621880b609"
+    },
+    "HistoryPrice": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "HistoryPrice.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T14:43:42.478127+00:00",
+      "end": "2026-11-29T14:43:52.642800+00:00",
+      "seconds": 10.16,
+      "log_sha256": "bab18e2ecd65f4e1aa28d49ccaef1dcca7105837ea975597cebcee38345b4b14",
+      "closed": 1,
+      "source_sha256": "42840980fe3bd557ef971686a613cd55b6f6a422a4680e5f99abbca999c7a585",
+      "object_sha256": "0d2e8929d58b69c7bce907759bef27c225ead656a6534698306bec0bf0658549"
+    },
+    "Feedback": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "Feedback.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T14:43:52.645192+00:00",
+      "end": "2026-11-29T14:43:56.518373+00:00",
+      "seconds": 3.87,
+      "log_sha256": "29ead73ab01374ecf949729feddc80d3f5ec45eddf62843bfd3efe5272770d57",
+      "closed": 2,
+      "source_sha256": "2f627852c7d5bd478236bde983f9760fb82780c8ad1d42cba2afa531b4f6ee19",
+      "object_sha256": "ffa02fcd3abf014e37d46759a50b46e3525f2e32a9a6c5e39e372196d7bc4b11"
+    },
+    "Chain": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "Chain.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T14:43:56.519695+00:00",
+      "end": "2026-11-29T14:44:00.976769+00:00",
+      "seconds": 4.46,
+      "log_sha256": "e2b25c1634aa5446f1891d05ec11255a7e8803f30065904746b218a26d843f09",
+      "closed": 1,
+      "source_sha256": "57c0e5408ed7019b35bde13954d227031bd76ad34495ed1f84385925f144c317",
+      "object_sha256": "b73cd85d2bd6a891192f04199e0f9bd67881d004f9391fc90bad5f7cc3e2de4b"
+    },
+    "ReadEnd": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "ReadEnd.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T14:44:00.978081+00:00",
+      "end": "2026-11-29T14:44:05.390074+00:00",
+      "seconds": 4.41,
+      "log_sha256": "c625054ea6eb6966903cd4cef754c20edc27acc5d51b77926a5bdd626ec81ab3",
+      "closed": 1,
+      "source_sha256": "a7067b737059995460817913b975a51c7b523df6d10d0d4d3290c7f4c40423e5",
+      "object_sha256": "a0851a70a48490f71a6ace4937aca78b82962c2fb02c18cbd14d3bf3b8381a5a"
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "LocalLookup.OpenPair",
+        "-norec",
+        "LocalLookup.Advance",
+        "-norec",
+        "LocalLookup.Carry",
+        "-norec",
+        "LocalLookup.Cursor",
+        "-norec",
+        "LocalLookup.HistoryPrice",
+        "-norec",
+        "LocalLookup.Feedback",
+        "-norec",
+        "LocalLookup.Chain",
+        "-norec",
+        "LocalLookup.ReadEnd"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T14:44:05.390780+00:00",
+      "end": "2026-11-29T14:44:17.345258+00:00",
+      "seconds": 11.95,
+      "log_sha256": "fd5a56c47a93abba5dbe90246622b27854d5112d49699382db3af8d2875a4a2e"
+    }
+  },
+  "archive": "successive-weak-steps.tar.gz",
+  "archive_sha256": "79e1bfc34ea6e72f8da5600dd71c54b1375c241c9831262036271a2936a78a2d",
+  "scope": "A Rocq theorem schema constructs an EA deduction for any explicit list of genuine successive weak steps, conditional on principal beta. The final named projection and endpoint equality use the stored residual read and endpoint normality. Physical rebuilding adds at most 185 levels per further step, estimated storage 716, 901, 1086, 1271. Feedback.nine proves nine further rebuilds cannot fit 1100 from a starting checker at least as large as the seed. This concerns the named allocation scheme; general beta and the public endpoints remain open."
+}

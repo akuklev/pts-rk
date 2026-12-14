@@ -2,7 +2,7 @@
     single-substitution environment for its next (possibly functional)
     argument at the strictly lower rank. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticFormulaActions
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSingleSetup ArithmeticIdentityReplaceSetup
  ArithmeticFusedBetaReset ArithmeticFusedFlatGrades ArithmeticFusedReturnedOrigin ArithmeticFusedSpineOrigin ArithmeticFusedFutureComputedEntry ArithmeticFusedFutureWorldEnvironment ArithmeticFusedZeroHead ArithmeticBinaryConstructors ArithmeticTypedLambdaBody ArithmeticTypedReplacementSyntax ArithmeticNormalizedProgram ArithmeticTypedLiftSetup ArithmeticWorkerBodyParallelRoot.
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import ArithmeticFusedWorkerRow ArithmeticFus
 Module ArithmeticFusedGradedReset.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticClauseFormula.ArithmeticClauseFormula
- ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation single:=ArithmeticTypedSingleSetup.source.
 Local Abbreviation model:=ArithmeticTypedSingleSetup.conditions.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
@@ -19,7 +19,6 @@ Local Abbreviation newenv:=ArithmeticFusedBetaReset.result.
 Local Abbreviation grades:=ArithmeticFusedFlatGrades.bounded.
 Local Abbreviation origin:=ArithmeticFusedReturnedOrigin.origin.
 Local Abbreviation pi:=(binary TPi).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Definition reset G H q n D A u (M:derives G (model H)) (C:derives G (classified (single H) q n D A)) (NA:derives G (nf (single H) n A))
  (TU:derives G (typing (single H) n D u A)) (NU:derives G (nf (single H) n u)) (R:derives G (Le q (limit H))):derives G (newenv H q n D A u).
 Proof.

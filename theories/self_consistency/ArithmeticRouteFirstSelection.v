@@ -2,9 +2,9 @@
     one-digit history. The equality of its before/after depths and original
     variable code is derived by inverting the zero-length prefix. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFactTransport ArithmeticCheckerProgram ArithmeticArgumentPruning ArithmeticTreeDeductions ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteInversion ArithmeticOccurrenceRouteInduction ArithmeticSingletonActionWord ArithmeticVariableRouteSyntax ArithmeticVariableRouteBounds ArithmeticSuperdevelopmentSubstitutionInduction.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFactTransport ArithmeticCheckerProgram ArithmeticArgumentPruning ArithmeticTreeDeductions ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteInversion ArithmeticOccurrenceRouteInduction ArithmeticSingletonActionWord ArithmeticVariableRouteSyntax ArithmeticVariableRouteBounds ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticRouteFirstSelection.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation var:=(unary TVar).
@@ -13,7 +13,6 @@ Local Abbreviation code:=ArithmeticOccurrenceRoutes.code.
 Local Abbreviation track:=ArithmeticOccurrenceRoutes.track.
 Local Abbreviation seed:=ArithmeticVariableRouteBounds.seed.
 Local Abbreviation selected:=ArithmeticVariableRouteSyntax.selected.
-Local Ltac get A:=first [exact A|exact (and_left _ _ _ A)|let x:=constr:(and_right _ _ _ A) in get x].
 Definition empty G p b w m t l n u a (M:derives G (ArithmeticOccurrenceRoutes.tables p))(P:derives G (track p b Zero w m t l n u a)):derives G (And (Eq w Zero)(And (Eq n m)(And (Eq u t)(Eq a l)))).
 Proof.
  eapply (ArithmeticOccurrenceRouteInversion.invert G p b Zero w m t l n u a);[exact M|exact P|];intros J g mv k s E O;destruct k;[|apply false_elim;eapply imp_elim;[apply arithmetic,successor_nonzero|exact (E 1)]|apply false_elim;eapply imp_elim;[apply arithmetic,successor_nonzero|exact (E 1)]].

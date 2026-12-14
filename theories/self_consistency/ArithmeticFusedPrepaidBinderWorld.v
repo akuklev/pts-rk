@@ -2,7 +2,7 @@
     The selected table, extended context, and its typing are constructed
     before any older captured slot spends its binder credit. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticOrderDeductions ArithmeticAdditionCancellation
  ArithmeticSuccessorDeductions ArithmeticDigitBounds ArithmeticDiscreteOrder ArithmeticFactTransport ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticNormalizedFacts ArithmeticFiniteSetActions ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
@@ -36,7 +36,7 @@ Local Abbreviation seed:=ArithmeticFixedOriginInterpretation.seed.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation X:=ArithmeticFusedCapturedNumerics.carrier.
 Local Abbreviation world s v e:=(W.Parameters (target s) (target_depth v) (Succ e) (W.price (ArithmeticFusedFutureGuardedFrame.worlds s v))).
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
+Import EAProofTactics.ProjectField.
 Definition heads n D A:=ArithmeticFusedZeroSelection.sum [ext D A;one;
  ArithmeticNormalizedProgram.query ArithmeticNormalizedProgram.Typing [n;D;s0;s0];invoke Scope [A;A]].
 Lemma heads_sub n D A f:subst_term f (heads n D A)=heads (subst_term f n) (subst_term f D) (subst_term f A).

@@ -1,0 +1,29 @@
+{
+  "objects_sha256": "ce1b474eab8fe772363bdc6f0a0da7a042133401e7dea5e11e7c3127d8053ea5",
+  "roots_sha256": "f11750ab0667322cc32a5e8bb7aa26ea08de497d36ce88aa4b1d0fcc031b71df",
+  "host": "l2hab",
+  "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "checked": {
+    "pristine": 150,
+    "candidate": 2231
+  },
+  "identical_context": true,
+  "closed": [
+    "RoundPath.advance",
+    "RoundChain.run",
+    "RoundSlot.budgets",
+    "RoundTransition.construct",
+    "RoundStep.available",
+    "RoundStep.rule",
+    "RoundRun.construct",
+    "descending_rounds",
+    "RoundRun.round_at",
+    "RoundRun.open_edge",
+    "RoundSource.from_previous",
+    "RoundSource.all_degrees"
+  ],
+  "staged_sha256": "ad23ceba25fe27f516380cfdd2da96ff24038f49e1165de7dff95ffa1281814b",
+  "source_inputs": 2032,
+  "worker": "/home/akuklev/pts-rk-step2.QkHy3sCq/descending-rounds.YKByCNXn"
+}

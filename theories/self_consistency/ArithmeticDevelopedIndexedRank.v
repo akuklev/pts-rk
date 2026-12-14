@@ -3,7 +3,7 @@
     original typing observers. Their common datum is the grade of the
     declaration being replaced. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticHereditaryNormalSetup
  ArithmeticRankStampWitness ArithmeticSelectedStampStorage ArithmeticSelectedStampProgram ArithmeticSelectedStampLeaves ArithmeticSelectedStampWitness ArithmeticSelectedStampPrefixSupply
  ArithmeticRankedSubstitutionSupply ArithmeticFusedSymbolicClassifierRank ArithmeticOffsetSubstitutionSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticDevelopedIndexedRank.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation act:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation cap:=ArithmeticRankStampWitness.carrier. Local Abbreviation size:=ArithmeticSelectedStampStorage.size.
@@ -23,8 +23,6 @@ Definition slots X Y n k u T l h arg flag i d y W R C M j:=match j with
  |0=>cap(obs X)|1=>ranks X|2|21=>syntax_table(obs X)|3=>Succ(syntax_bound(obs X))|6=>M|7=>C|9=>d|10=>i|11=>arg|12=>flag|13=>W|14=>R|17=>u
  |18=>size(obs X)|19=>selections X|20=>syntax_bound(obs X)|22=>cap(obs Y)|23=>ranks Y|24=>syntax_table(obs Y)|25=>Succ(syntax_bound(obs Y))
  |26|35=>n|29=>Succ n|30=>T|31=>l|33=>h|34=>k|36=>y|_=>Zero end.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let w:=constr:(and_right _ _ _ H)in get w].
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
 Definition family G X Y n k C D u T l h arg flag i d y W R Z (MX:derives G(ready X))(MY:derives G(ready Y))
  (big:derives G(payload X(Succ n)C T Zero l h))(dec:derives G(sel(obs X)(selections X)(Succ n)k T l i))
  (operand:derives G(payload Y n D u i arg flag))(credit:derives G(Le i d))(su:sc G n u)(sy:sc G n y)

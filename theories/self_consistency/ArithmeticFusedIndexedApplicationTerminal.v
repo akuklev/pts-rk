@@ -1,7 +1,7 @@
 (** A reached application uses five original formation/typing observations
     on the same residual window and the computed dependent classifier. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticClauseFormula ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticTypingOffsetSetup ArithmeticTypingOffsetParameters
  ArithmeticFusedFutureGuardedWorld ArithmeticFusedResidualObservation ArithmeticFusedFutureModalWorld ArithmeticFusedFutureModalProducts
@@ -23,7 +23,7 @@ Local Abbreviation sc q op xs:=(fact (Q.scope_table q) (Succ (Q.scope_bound q)) 
 Local Abbreviation nf:=ArithmeticFusedPathAnnotation.normal.
 Local Abbreviation nat0 q a i:=(fact (Q.src_original q) (Succ (Q.src_bound q)) Natural [a;i]).
 Local Abbreviation read q n t c:=(fact (Q.src_aux q) (Succ (Q.src_bound q)) (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.ReadN) [n;t;c;t]).
-Local Ltac field z:=first [exact z|exact (and_left _ _ _ z)|let t:=constr:(and_right _ _ _ z) in field t].
+Import EAProofTactics.ProjectField.
 Definition observed p l n D f u A B C a b:=
  And (O.terminal p l n D f (pi A B)) (And (O.terminal p l n D u A)
  (And (O.terminal p l n D A (sort a)) (And (O.terminal p l (Succ n) (ext D A) B (sort b))

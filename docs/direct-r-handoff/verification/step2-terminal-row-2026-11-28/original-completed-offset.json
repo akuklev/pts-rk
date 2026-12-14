@@ -1,0 +1,209 @@
+{
+  "namespace": "CompletedOffset",
+  "suite": "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci",
+  "versions": {
+    "rocq --version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+    "ocamlc -version": "4.14.2",
+    "dune --version": "3.23.1",
+    "switch_packages": [
+      "rocq-core.9.2.0",
+      "rocq-equations.1.3.2+9.2",
+      "rocq-prover.meta.1",
+      "rocq-stdlib.9.1.0"
+    ]
+  },
+  "loadpath": [
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src",
+    "CompletedOffset"
+  ],
+  "source_sha256": {
+    "Lambda.v": "b5c2104bec4a316be8fcf56ce17c1fa30252645a0ac5e39ac049dc65116b26cd",
+    "Table.v": "fc65cc2d1075559aa80fb2890f62376b53458798d7c4d7244e172e5cc7d9de84",
+    "Crossing.v": "0d2d651790a9f600538eff3b50cd8140428b03f9faba3214bdfe896db405e2a5",
+    "Product.v": "5bf6091afc16b890c3ddbe628de4fa2c6b5453ffd83d8b5f4ce3ad011751d727",
+    "ProductEquality.v": "123edf81d0784db3f8f9589c610fe02abd89b018cf1b9e13aa6f2100756d8b59",
+    "LambdaEquality.v": "f1cadcb577cb5ff402f6fb42bca4dfdc401253087236a623e3e096f0696b06bd"
+  },
+  "vo_sha256": {
+    "Crossing.vo": "cde2c98784dacbf76dd95de230c57cad9bf8c9ed594893d2b8aaa9b97625b3bc",
+    "Lambda.vo": "0a7c004dbbaabff09bae04804f537a461054672aa2c9ccbe1d1c07d35bac12a7",
+    "LambdaEquality.vo": "fd9db875cb0520c4cd5b348e766620c361bf29d556f9db3125ec1ec5e92a56d3",
+    "Product.vo": "892bd0977830902c3d3ac95f329c02191ebfbfec8f706cd6e4a22f17b85e3109",
+    "ProductEquality.vo": "2ef9bfd626cf4b972afc838be17522fd25092485e0f79df5510627fa875977fd",
+    "Table.vo": "351209a6390ea65e09d5305abd93d8ca2e1cbfa5523586ca01e0b91c11582cc7"
+  },
+  "stages": {
+    "Crossing": {
+      "command": "rocq compile -q -time -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/step2-remote/captured-first-root.f0ZzieI3/checked PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/cut-transform.WTGPY7N8 CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-traversal OriginalTraversal -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1 CutReplay -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree/support PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/cut-local.EzM8RUF1 CutLocal -Q /Users/akuklev/air/pts-rk/_build/step2-cut-conversions CutConversion -Q /Users/akuklev/air/pts-rk/_build/step2-cut-application CutApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I ProjectedWF -Q /Users/akuklev/air/pts-rk/_build/step2-cut-simple CutSimple -Q /Users/akuklev/air/pts-rk/_build/step2-original-context OriginalContext -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/verified-liPRVh5l/src SubstitutionBinders -Q /Users/akuklev/air/pts-rk/_build/cut-operand-port.GuDdDNRT CutPort -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/link-verified-4_j9kqhg/src SubstitutionBinderLink -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/prior-verified-T0onqE91/src SubstitutionPrior -Q /Users/akuklev/air/pts-rk/_build/step2-original-substitution/checked-fr1eek5l OriginalSubstitution -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x OperandOffset -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-offset-binders/verified-Bl5WKBX6/src OffsetBinders -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame OperandFrameWork -Q /Users/akuklev/air/pts-rk/_build/block-variable.lqguQGf7 BlockVariable -Q /Users/akuklev/air/pts-rk/_build/step2-offset-app OffsetApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src CompletedOffset Crossing.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src",
+      "start": "2026-11-29T09:29:49.764160+00:00",
+      "end": "2026-11-29T09:29:54.037410+00:00",
+      "seconds": 4.273,
+      "exit": 0,
+      "sha256": "ab865d64645cb31ae11981f23d8b1dbf7b0f98fb115d2c5655c63f3a3c1e50ff"
+    },
+    "Product": {
+      "command": "rocq compile -q -time -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/step2-remote/captured-first-root.f0ZzieI3/checked PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/cut-transform.WTGPY7N8 CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-traversal OriginalTraversal -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1 CutReplay -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree/support PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/cut-local.EzM8RUF1 CutLocal -Q /Users/akuklev/air/pts-rk/_build/step2-cut-conversions CutConversion -Q /Users/akuklev/air/pts-rk/_build/step2-cut-application CutApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I ProjectedWF -Q /Users/akuklev/air/pts-rk/_build/step2-cut-simple CutSimple -Q /Users/akuklev/air/pts-rk/_build/step2-original-context OriginalContext -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/verified-liPRVh5l/src SubstitutionBinders -Q /Users/akuklev/air/pts-rk/_build/cut-operand-port.GuDdDNRT CutPort -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/link-verified-4_j9kqhg/src SubstitutionBinderLink -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/prior-verified-T0onqE91/src SubstitutionPrior -Q /Users/akuklev/air/pts-rk/_build/step2-original-substitution/checked-fr1eek5l OriginalSubstitution -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x OperandOffset -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-offset-binders/verified-Bl5WKBX6/src OffsetBinders -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame OperandFrameWork -Q /Users/akuklev/air/pts-rk/_build/block-variable.lqguQGf7 BlockVariable -Q /Users/akuklev/air/pts-rk/_build/step2-offset-app OffsetApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src CompletedOffset Product.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src",
+      "start": "2026-11-29T09:29:54.038110+00:00",
+      "end": "2026-11-29T09:30:03.764996+00:00",
+      "seconds": 9.727,
+      "exit": 0,
+      "sha256": "4439bbd42b3763232fb0ab8e61f7eda6e0e21cb2637408bb4c876b4f260d85ba"
+    },
+    "Lambda": {
+      "command": "rocq compile -q -time -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/step2-remote/captured-first-root.f0ZzieI3/checked PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/cut-transform.WTGPY7N8 CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-traversal OriginalTraversal -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1 CutReplay -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree/support PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/cut-local.EzM8RUF1 CutLocal -Q /Users/akuklev/air/pts-rk/_build/step2-cut-conversions CutConversion -Q /Users/akuklev/air/pts-rk/_build/step2-cut-application CutApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I ProjectedWF -Q /Users/akuklev/air/pts-rk/_build/step2-cut-simple CutSimple -Q /Users/akuklev/air/pts-rk/_build/step2-original-context OriginalContext -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/verified-liPRVh5l/src SubstitutionBinders -Q /Users/akuklev/air/pts-rk/_build/cut-operand-port.GuDdDNRT CutPort -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/link-verified-4_j9kqhg/src SubstitutionBinderLink -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/prior-verified-T0onqE91/src SubstitutionPrior -Q /Users/akuklev/air/pts-rk/_build/step2-original-substitution/checked-fr1eek5l OriginalSubstitution -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x OperandOffset -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-offset-binders/verified-Bl5WKBX6/src OffsetBinders -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame OperandFrameWork -Q /Users/akuklev/air/pts-rk/_build/block-variable.lqguQGf7 BlockVariable -Q /Users/akuklev/air/pts-rk/_build/step2-offset-app OffsetApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src CompletedOffset Lambda.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src",
+      "start": "2026-11-29T09:30:03.765729+00:00",
+      "end": "2026-11-29T09:30:14.074336+00:00",
+      "seconds": 10.309,
+      "exit": 0,
+      "sha256": "2573c412e5e2375b07dfa714a66fbfd2d7ef60369d1bd5f040ba8ef13ae315f2"
+    },
+    "ProductEquality": {
+      "command": "rocq compile -q -time -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/step2-remote/captured-first-root.f0ZzieI3/checked PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/cut-transform.WTGPY7N8 CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-traversal OriginalTraversal -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1 CutReplay -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree/support PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/cut-local.EzM8RUF1 CutLocal -Q /Users/akuklev/air/pts-rk/_build/step2-cut-conversions CutConversion -Q /Users/akuklev/air/pts-rk/_build/step2-cut-application CutApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I ProjectedWF -Q /Users/akuklev/air/pts-rk/_build/step2-cut-simple CutSimple -Q /Users/akuklev/air/pts-rk/_build/step2-original-context OriginalContext -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/verified-liPRVh5l/src SubstitutionBinders -Q /Users/akuklev/air/pts-rk/_build/cut-operand-port.GuDdDNRT CutPort -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/link-verified-4_j9kqhg/src SubstitutionBinderLink -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/prior-verified-T0onqE91/src SubstitutionPrior -Q /Users/akuklev/air/pts-rk/_build/step2-original-substitution/checked-fr1eek5l OriginalSubstitution -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x OperandOffset -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-offset-binders/verified-Bl5WKBX6/src OffsetBinders -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame OperandFrameWork -Q /Users/akuklev/air/pts-rk/_build/block-variable.lqguQGf7 BlockVariable -Q /Users/akuklev/air/pts-rk/_build/step2-offset-app OffsetApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src CompletedOffset ProductEquality.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src",
+      "start": "2026-11-29T09:30:14.074981+00:00",
+      "end": "2026-11-29T09:30:24.381610+00:00",
+      "seconds": 10.307,
+      "exit": 0,
+      "sha256": "da6542f607efaf6a835bc48ecc93aac8ea51b103f5ff655d35f62198977ea0d9"
+    },
+    "LambdaEquality": {
+      "command": "rocq compile -q -time -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/step2-remote/captured-first-root.f0ZzieI3/checked PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/cut-transform.WTGPY7N8 CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-traversal OriginalTraversal -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1 CutReplay -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree/support PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/cut-local.EzM8RUF1 CutLocal -Q /Users/akuklev/air/pts-rk/_build/step2-cut-conversions CutConversion -Q /Users/akuklev/air/pts-rk/_build/step2-cut-application CutApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I ProjectedWF -Q /Users/akuklev/air/pts-rk/_build/step2-cut-simple CutSimple -Q /Users/akuklev/air/pts-rk/_build/step2-original-context OriginalContext -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/verified-liPRVh5l/src SubstitutionBinders -Q /Users/akuklev/air/pts-rk/_build/cut-operand-port.GuDdDNRT CutPort -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/link-verified-4_j9kqhg/src SubstitutionBinderLink -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/prior-verified-T0onqE91/src SubstitutionPrior -Q /Users/akuklev/air/pts-rk/_build/step2-original-substitution/checked-fr1eek5l OriginalSubstitution -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x OperandOffset -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-offset-binders/verified-Bl5WKBX6/src OffsetBinders -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame OperandFrameWork -Q /Users/akuklev/air/pts-rk/_build/block-variable.lqguQGf7 BlockVariable -Q /Users/akuklev/air/pts-rk/_build/step2-offset-app OffsetApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src CompletedOffset LambdaEquality.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src",
+      "start": "2026-11-29T09:30:24.382333+00:00",
+      "end": "2026-11-29T09:30:48.042351+00:00",
+      "seconds": 23.66,
+      "exit": 0,
+      "sha256": "17bfa302a56a0fc0d9473d5d225c1ba75faa8fc40c316c16399bc4c588208283"
+    },
+    "Table": {
+      "command": "rocq compile -q -time -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/step2-remote/captured-first-root.f0ZzieI3/checked PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/cut-transform.WTGPY7N8 CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-traversal OriginalTraversal -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1 CutReplay -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree/support PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/cut-local.EzM8RUF1 CutLocal -Q /Users/akuklev/air/pts-rk/_build/step2-cut-conversions CutConversion -Q /Users/akuklev/air/pts-rk/_build/step2-cut-application CutApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I ProjectedWF -Q /Users/akuklev/air/pts-rk/_build/step2-cut-simple CutSimple -Q /Users/akuklev/air/pts-rk/_build/step2-original-context OriginalContext -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/verified-liPRVh5l/src SubstitutionBinders -Q /Users/akuklev/air/pts-rk/_build/cut-operand-port.GuDdDNRT CutPort -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/link-verified-4_j9kqhg/src SubstitutionBinderLink -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/prior-verified-T0onqE91/src SubstitutionPrior -Q /Users/akuklev/air/pts-rk/_build/step2-original-substitution/checked-fr1eek5l OriginalSubstitution -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x OperandOffset -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-offset-binders/verified-Bl5WKBX6/src OffsetBinders -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame OperandFrameWork -Q /Users/akuklev/air/pts-rk/_build/block-variable.lqguQGf7 BlockVariable -Q /Users/akuklev/air/pts-rk/_build/step2-offset-app OffsetApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src CompletedOffset Table.v",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src",
+      "start": "2026-11-29T09:30:48.044141+00:00",
+      "end": "2026-11-29T09:30:57.171575+00:00",
+      "seconds": 9.127,
+      "exit": 0,
+      "sha256": "43c713eec1d9990d746b9e54b0dbb856bd76b8eb2ef47a982d25ab174ef5bd72"
+    },
+    "root-kernel": {
+      "command": "rocq check -o -bytecode-compiler yes -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/step2-remote/captured-first-root.f0ZzieI3/checked PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/cut-transform.WTGPY7N8 CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-traversal OriginalTraversal -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1 CutReplay -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree/support PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/cut-local.EzM8RUF1 CutLocal -Q /Users/akuklev/air/pts-rk/_build/step2-cut-conversions CutConversion -Q /Users/akuklev/air/pts-rk/_build/step2-cut-application CutApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I ProjectedWF -Q /Users/akuklev/air/pts-rk/_build/step2-cut-simple CutSimple -Q /Users/akuklev/air/pts-rk/_build/step2-original-context OriginalContext -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/verified-liPRVh5l/src SubstitutionBinders -Q /Users/akuklev/air/pts-rk/_build/cut-operand-port.GuDdDNRT CutPort -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/link-verified-4_j9kqhg/src SubstitutionBinderLink -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/prior-verified-T0onqE91/src SubstitutionPrior -Q /Users/akuklev/air/pts-rk/_build/step2-original-substitution/checked-fr1eek5l OriginalSubstitution -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x OperandOffset -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-offset-binders/verified-Bl5WKBX6/src OffsetBinders -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame OperandFrameWork -Q /Users/akuklev/air/pts-rk/_build/block-variable.lqguQGf7 BlockVariable -Q /Users/akuklev/air/pts-rk/_build/step2-offset-app OffsetApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src CompletedOffset -norec CompletedOffset.Table",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src",
+      "start": "2026-11-29T09:30:57.175994+00:00",
+      "end": "2026-11-29T09:31:05.138607+00:00",
+      "seconds": 7.963,
+      "exit": 0,
+      "sha256": "514eec8e0504439ae652598789830fca2587d92f374cbdc9bd50e5a918e69a4c"
+    },
+    "delta-kernel": {
+      "command": "rocq check -o -bytecode-compiler yes -R /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories Corelib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2 Ltac2 -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib Stdlib -Q /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations Equations -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/step2-remote/captured-first-root.f0ZzieI3/checked PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/cut-transform.WTGPY7N8 CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-traversal OriginalTraversal -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1 CutReplay -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/cut-replay-135.Wam3O9Q1/tree/support PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/cut-local.EzM8RUF1 CutLocal -Q /Users/akuklev/air/pts-rk/_build/step2-cut-conversions CutConversion -Q /Users/akuklev/air/pts-rk/_build/step2-cut-application CutApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I ProjectedWF -Q /Users/akuklev/air/pts-rk/_build/step2-cut-simple CutSimple -Q /Users/akuklev/air/pts-rk/_build/step2-original-context OriginalContext -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/verified-liPRVh5l/src SubstitutionBinders -Q /Users/akuklev/air/pts-rk/_build/cut-operand-port.GuDdDNRT CutPort -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/link-verified-4_j9kqhg/src SubstitutionBinderLink -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-substitution-binders/prior-verified-T0onqE91/src SubstitutionPrior -Q /Users/akuklev/air/pts-rk/_build/step2-original-substitution/checked-fr1eek5l OriginalSubstitution -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x OperandOffset -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-offset-binders/verified-Bl5WKBX6/src OffsetBinders -Q /Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame OperandFrameWork -Q /Users/akuklev/air/pts-rk/_build/block-variable.lqguQGf7 BlockVariable -Q /Users/akuklev/air/pts-rk/_build/step2-offset-app OffsetApp -Q /Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src CompletedOffset -norec BlockVariable.Actions -norec BlockVariable.Compressed -norec BlockVariable.Concrete -norec BlockVariable.Image -norec BlockVariable.Names -norec BlockVariable.Rebase -norec BlockVariable.Slot -norec BlockVariable.Tables -norec CompletedOffset.Crossing -norec CompletedOffset.Lambda -norec CompletedOffset.LambdaEquality -norec CompletedOffset.Product -norec CompletedOffset.ProductEquality -norec CutApp.Emit -norec CutApp.Replay -norec CutLocal.AgreeIntro -norec CutLocal.CutProjection -norec CutLocal.LookupBases -norec CutLocal.Lower -norec CutLocal.NamesLift -norec CutLocal.OperandRoot -norec CutLocal.PositiveLookup -norec CutLocal.SelectedStep -norec CutLocal.StartEvidence -norec CutLocal.Survivor -norec CutLocal.SurvivorPrice -norec CutLocal.VarAccess -norec CutLocal.VarRule -norec CutPort.Anchor -norec CutPort.ChildContext -norec CutPort.Extension -norec CutPort.Lift -norec CutPort.Named -norec CutPort.NamedRoot -norec CutPort.Offer -norec CutPort.OriginClassifier -norec CutPort.RootFromBeta -norec CutPort.VariablePath -norec CutReplay.AlignedRoot -norec CutReplay.GuardedRoot -norec CutTransform.Expansion -norec CutTransform.FrameRoot -norec CutTransform.PricedRoot -norec OffsetApp.Align -norec OffsetApp.Joint -norec OffsetApp.Run -norec OffsetApp.Slots -norec OffsetApp.Source -norec OperandFrameWork.Booking -norec OperandFrameWork.DepthChoice -norec OperandFrameWork.External -norec OperandFrameWork.Fixed -norec OperandFrameWork.Internal -norec OperandFrameWork.Resources -norec OperandFrameWork.SuffixPrice -norec OperandFrameWork.Tables -norec OperandFrameWork.UnderDomain -norec OperandOffset.Caller -norec PTSrk.SelfConsistency.ArithmeticOffsetVariableProvenance -norec PTSrk.SelfConsistency.ArithmeticRelativeHornClosure -norec ProjectedWF.RuleContext -norec ProjectedWF.SameW -norec ProjectedWF.Support -norec TreePilot.Assemble -norec TreePilot.Budget -norec TreePilot.Closure -norec TreePilot.Complete -norec TreePilot.Plateau -norec TreePilot.Steps",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/completed-offset/checked/src",
+      "start": "2026-11-29T09:31:06.284272+00:00",
+      "end": "2026-11-29T09:31:24.052216+00:00",
+      "seconds": 17.768,
+      "exit": 0,
+      "sha256": "33858662a3da5a007579f584847d0d36a14c3088856944e425b761257210b832"
+    }
+  },
+  "fresh_closed": {
+    "Crossing": [
+      "body_context",
+      "from_body"
+    ],
+    "Product": [
+      "at_slot"
+    ],
+    "Lambda": [
+      "at_slot"
+    ],
+    "ProductEquality": [
+      "at_slot"
+    ],
+    "LambdaEquality": [
+      "at_slot"
+    ],
+    "Table": [
+      "fixed_rules"
+    ]
+  },
+  "closure_count": 2849,
+  "delta": [
+    "BlockVariable.Actions",
+    "BlockVariable.Compressed",
+    "BlockVariable.Concrete",
+    "BlockVariable.Image",
+    "BlockVariable.Names",
+    "BlockVariable.Rebase",
+    "BlockVariable.Slot",
+    "BlockVariable.Tables",
+    "CompletedOffset.Crossing",
+    "CompletedOffset.Lambda",
+    "CompletedOffset.LambdaEquality",
+    "CompletedOffset.Product",
+    "CompletedOffset.ProductEquality",
+    "CutApp.Emit",
+    "CutApp.Replay",
+    "CutLocal.AgreeIntro",
+    "CutLocal.CutProjection",
+    "CutLocal.LookupBases",
+    "CutLocal.Lower",
+    "CutLocal.NamesLift",
+    "CutLocal.OperandRoot",
+    "CutLocal.PositiveLookup",
+    "CutLocal.SelectedStep",
+    "CutLocal.StartEvidence",
+    "CutLocal.Survivor",
+    "CutLocal.SurvivorPrice",
+    "CutLocal.VarAccess",
+    "CutLocal.VarRule",
+    "CutPort.Anchor",
+    "CutPort.ChildContext",
+    "CutPort.Extension",
+    "CutPort.Lift",
+    "CutPort.Named",
+    "CutPort.NamedRoot",
+    "CutPort.Offer",
+    "CutPort.OriginClassifier",
+    "CutPort.RootFromBeta",
+    "CutPort.VariablePath",
+    "CutReplay.AlignedRoot",
+    "CutReplay.GuardedRoot",
+    "CutTransform.Expansion",
+    "CutTransform.FrameRoot",
+    "CutTransform.PricedRoot",
+    "OffsetApp.Align",
+    "OffsetApp.Joint",
+    "OffsetApp.Run",
+    "OffsetApp.Slots",
+    "OffsetApp.Source",
+    "OperandFrameWork.Booking",
+    "OperandFrameWork.DepthChoice",
+    "OperandFrameWork.External",
+    "OperandFrameWork.Fixed",
+    "OperandFrameWork.Internal",
+    "OperandFrameWork.Resources",
+    "OperandFrameWork.SuffixPrice",
+    "OperandFrameWork.Tables",
+    "OperandFrameWork.UnderDomain",
+    "OperandOffset.Caller",
+    "PTSrk.SelfConsistency.ArithmeticOffsetVariableProvenance",
+    "PTSrk.SelfConsistency.ArithmeticRelativeHornClosure",
+    "ProjectedWF.RuleContext",
+    "ProjectedWF.SameW",
+    "ProjectedWF.Support",
+    "TreePilot.Assemble",
+    "TreePilot.Budget",
+    "TreePilot.Closure",
+    "TreePilot.Complete",
+    "TreePilot.Plateau",
+    "TreePilot.Steps"
+  ],
+  "baseline": "/Users/akuklev/air/pts-rk/_build/step2-remote/original-offset-binders/verified-Bl5WKBX6/receipt.json",
+  "baseline_sha256": "8ced8a1035b89282c139dae9971c09dfc097adb5a966f6516df6cd791da86a96",
+  "closure_sha256": "18002be1ab78cd254d9ac9e04a1f0a6afc91566719e1974ccb3f292a00e6dfb9",
+  "scope": "Closed Original.remaining Fixed.template. Each of the four binder slots derives Context at the original extended depth from the actual proper child. Concrete.variable, OffsetApp.Slots, and UnderDomain.lift/beta fill the other fields.",
+  "archive": "original-completed-offset.tar.gz",
+  "archive_sha256": "04390e34ebe01ee443dccad350f2725a8735b655a4f906d59e5779e2afa0ccac"
+}

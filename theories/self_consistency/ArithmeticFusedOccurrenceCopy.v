@@ -3,7 +3,7 @@
     Project the actual returned lambda and append the substitution recorded
     by this firing, using the same stamp as the contracted worker. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticBinaryConstructors
  ArithmeticRankedRedexProgram ArithmeticSelectedStampWitness ArithmeticRankStampWitness
  ArithmeticLambdaGradeDecoration ArithmeticTypedEnvironmentSyntax ArithmeticTypedRetainedRoute
@@ -15,7 +15,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopy.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term.
 Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
@@ -30,7 +30,6 @@ Local Abbreviation cert:=ArithmeticUniformContractumSupply.certified. Local Abbr
 Local Abbreviation box:=ArithmeticOccurrenceRouteSteps.copy_tables. Local Abbreviation width:=ArithmeticOccurrenceRouteBudget.width.
 Local Abbreviation append:=ArithmeticOccurrenceRoutes.append. Local Abbreviation typed:=ArithmeticLambdaGradeDecoration.typed.
 Local Abbreviation marked:=ArithmeticLambdaGradeDecoration.marked.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let u:=constr:(and_right _ _ _ H) in field u].
 
 Definition actual G p q fp init z B H d old s r P A C l h
  (space:derives G (shared p fp init z B H))(S:site G (decorate A) p q d (op old) s (r 9))

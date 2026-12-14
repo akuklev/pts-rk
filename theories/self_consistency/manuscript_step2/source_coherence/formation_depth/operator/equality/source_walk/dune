@@ -1,0 +1,11 @@
+(rocq.theory
+ (name ManuscriptWholeSourceWalk)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost ManuscriptArithmeticDecoration
+  ManuscriptArithmeticPass ManuscriptSourceCoherence ManuscriptArithmeticElaboration ManuscriptFormationDepth
+  ManuscriptFormationHeight ManuscriptSourceSix ManuscriptUntaggedEquality ManuscriptFormationGraph
+  ManuscriptFormationOperator ManuscriptFormationOffer ManuscriptSourceTyping ManuscriptVariableFormation
+  ManuscriptHeightEquality ManuscriptFormationJoin ManuscriptTraceRegularity ManuscriptFormationEquality
+  ManuscriptFormationPairs ManuscriptSourceDescendants ManuscriptMeasuredRules ManuscriptLookupInduction
+  ManuscriptSourceTypingCases ManuscriptMeasuredBeta ManuscriptMeasuredEqConversion ManuscriptNestedFamily
+  ManuscriptBinderBudget))

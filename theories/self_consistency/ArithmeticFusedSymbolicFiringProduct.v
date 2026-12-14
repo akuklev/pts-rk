@@ -2,7 +2,7 @@
     It develops to the runtime codomain and has a counted standard path
     to the substitution into the product read by the original typing. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticDomainSyntax ArithmeticSuperdevelopment ArithmeticWorkerBodyParallelProgram
  ArithmeticLiftedPassConstructors ArithmeticGuardedSubstitutionSweep ArithmeticFusedSymbolicClassifierAdvance ArithmeticFusedSymbolicClassifierSite
  ArithmeticFusedSymbolicReadProduct ArithmeticFusedSymbolicFiringClassifier ArithmeticFusedSymbolicSelectedFire ArithmeticRetainedRouteSyntax
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicFiringProduct.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation mod W R:=(model W R (Succ W)).
 Local Abbreviation raw:=ArithmeticGuardedSubstitutionSweep.raw. Local Abbreviation pi:=(binary TPi). Local Abbreviation lam:=(binary TLam).
 Local Abbreviation env:=(binary GExtend). Local Abbreviation var:=(unary TVar). Local Abbreviation typed:=ArithmeticTypedEnvironmentSyntax.typing.
@@ -20,7 +20,6 @@ Local Abbreviation product:=ArithmeticFusedSymbolicReadProduct.product. Local Ab
 Local Abbreviation pass:=ArithmeticRetainedRouteSyntax.pass. Local Abbreviation tables:=ArithmeticLiftedPassConstructors.tables.
 Local Abbreviation fire:=ArithmeticFusedSymbolicSelectedFire.joined. Local Abbreviation origin:=ArithmeticOriginalApplicationOccurrences.origin.
 Local Abbreviation copies:=ArithmeticOccurrenceCopyDescent.models. Local Abbreviation num:=ArithmeticOccurrenceVariableAction.num.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in field v].
 Definition up G n B v old new J f (m:ext G J f)(a:advanced G n B v old new):
  advanced J (rn f n)(rn f B)(rn f v)(rn f old)(rn f new).
 Proof.

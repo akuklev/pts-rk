@@ -1,7 +1,7 @@
 (** If the shifted input of a completed read is normal, it is also the
     actual shift of that read's output. The output need only be typed. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDomainSyntax
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDomainSyntax
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets
  ArithmeticTypedSourceTransfer ArithmeticTypedModelSyntax ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticFusedZeroSelection ArithmeticTypingShiftSetup ArithmeticTypingShiftTransport
  ArithmeticReadbackScopeSyntax ArithmeticTypingShiftCarrier ArithmeticTypingShiftOperations ArithmeticTypedSourceWeakening ArithmeticSelectedStampPrefixSupply ArithmeticModelCarrier
@@ -16,7 +16,7 @@ Local Abbreviation wit:=ArithmeticFusedPathDeclarationSquareRows.witness. Local 
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation rd:=ArithmeticTypedSourcePackets.read.
 Local Abbreviation src:=ArithmeticTypedSourceWeakening.source. Local Abbreviation dst:=ArithmeticTypedSourceWeakening.target.
 Local Abbreviation op F k t y:=(fact(S.shift_table F)(Succ(S.shift_bound F))Shift[k;t;y]).
-Local Ltac lift m h law:=let z:=fresh in pose proof(m _ h)as z;rewrite law in z;exact z.
+Import EAProofTactics.TransportLift.
 Definition identity G P Q n t d u (mp:derives G(models P))(mq:derives G(models Q))(normal:derives G(nf P n t))(reading:derives G(rd Q n t d u)):derives G(Eq t u).
 Proof.
  pose(W:=ArithmeticFusedZeroSelection.sum[syntax_bound P;normal_bound P;syntax_bound Q;normal_bound Q]).

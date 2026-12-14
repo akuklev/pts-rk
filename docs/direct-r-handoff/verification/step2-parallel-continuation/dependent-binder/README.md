@@ -1,0 +1,11 @@
+# Dependent binder acceptance
+
+The 58 registered modules in 13 Dune libraries passed the normal build in `run.NqQdma` (34 seconds). The independent pinned Rocq 9.2.0 check directly checked 80 libraries, including all 58 focus modules. The other 3,653 objects have exact accepted hashes. All 105 public assumption reports closed. The candidate assumption footer was byte-identical to the fresh 150-library pristine footer. Each source and each final registration was checked again on archive readback. [Receipt](receipt.json) · [Frozen source and Dune files](sources.tar.gz) · [Commands, logs and coverage](macos-evidence.tar.gz)
+
+* The physical `Caller.from_site` probe checks the cut on the actual operand wire, the original raw classifier equality, and the same parent six/label proof on the selected grade and result wire. It requires two native input representatives, a funded trace and reference quotation budget, independent measured family/result formations, the operand height, and the paired child rows. The reference result is generated from the two input representatives.
+* `Equality.from_child` consumes the actual first rule-12 or rule-13 equality child and its joint packet. It also consumes an independently measured old typing with its height paid by a physical slot. The result weakens that typing and pays the resulting height from the parent. An independent one-child probe places both charges on the same slot and recovers the literal bound `(h_decl + 1) + h_old ≤ c`.
+* The numerical probe checks the receiving scope at a ticket of exactly 3,364 stages, within the 4,070-stage reserve. It verifies the receipt, scope and shift levels of 3,337, 3,364 and 519. The price concerns this receiving construction.
+
+The literal specimen and arbitrary-choice checks retain separate sources and receipts. The specimen changes the operand's free index under the retained binder, then writes the physical application at an independently converted result of height 19. [Literal specimen](specimen/README.md) · [Arbitrary choices](choices/README.md)
+
+The separate one-module Shift supplement checks arbitrary independently selected formations under a real extension, including the receiver row and the height of the generated native reference. [Shift supplement](shift/README.md)

@@ -2,7 +2,7 @@
     of operands. Compare them with the two independent source witnesses,
     and retain the resulting Standard prefix with its original scope. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticStandardChainSyntax ArithmeticReadbackCommonChain
  ArithmeticSubstitutionReadbackSquare ArithmeticConstructedSubstitutionSyntax ArithmeticCountedModelBounds ArithmeticStandardSubstitutionBudget
  ArithmeticSubstitutionScope ArithmeticScopeCarrier ArithmeticModelCarrier ArithmeticSubstitutionFunctionality ArithmeticFactTransport
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticSourceSubstitutionPrefixPoint.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation common:=ArithmeticStandardChainSyntax.common.
 Local Abbreviation chain:=ArithmeticStandardChainSyntax.chain.
@@ -21,7 +21,6 @@ Local Abbreviation charge:=ArithmeticStandardSubstitutionBudget.charge.
 Local Abbreviation cost:=ArithmeticReadbackCommonChain.counted.
 Local Abbreviation cap:=ArithmeticSubstitutionReadbackSquare.capacities.
 Local Abbreviation point:=ArithmeticConstructedSubstitutionSyntax.point.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let k:=constr:(and_right _ _ _ H) in get k].
 Definition subrow W R x t s:=fact R (Succ W) Substitute [Zero;x;t;s].
 Definition scopes (p:fs):=And (fact (p 1) (Succ(p 0)) Scope [Succ(p 11);p 14]) (fact (p 1) (Succ(p 0)) Scope [p 11;p 12]).
 Definition sources (p:fs):=And (model (p 2) (p 3) (Succ(p 2))) (And (subrow (p 2) (p 3) (p 12) (p 14) (p 16))

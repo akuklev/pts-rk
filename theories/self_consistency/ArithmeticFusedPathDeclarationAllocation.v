@@ -2,7 +2,7 @@
     retained declarations; the wide one supplies the fixed checker for
     dependent application. Their exact common ceiling is 3590. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds ArithmeticTypedModelSyntax ArithmeticSourceLocations ArithmeticSourceBinderOffsets
  ArithmeticSourceBetaLeafCases ArithmeticSourceBetaCommonRoom ArithmeticSourceApplicationObservations ArithmeticSourceApplicationSelection
  ArithmeticTypedSourceReadbackWindow ArithmeticProjectedSourceReserve ArithmeticProjectedBinderBudget ArithmeticProjectedBinderHeight ArithmeticOffsetOutputObserver
@@ -21,8 +21,8 @@ Local Abbreviation dst:=ArithmeticFusedSymbolicOffsetRoot.target. Local Abbrevia
 Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbreviation stage:=ArithmeticFusedPathDeclarationFrontier.stage.
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame. Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next.
 Local Abbreviation row:=ArithmeticCapturedLowerEntry.row. Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed.
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Import EAProofTactics.ProjectField.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Definition wide v:=iterate 2471 v.
 Lemma wide_ren v f:rn f(wide v)=wide(rn f v). Proof. apply iterate_rename. Qed.

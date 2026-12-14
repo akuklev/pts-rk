@@ -2,7 +2,7 @@
     of a captured worker. In the source it follows the actual binder
     path. In the target it follows the real offset valuation. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticWorkerBodyLabelledLambda ArithmeticTypedSourceTransfer ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticTermTowerBounds
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypingOffsetInsertion ArithmeticSelectedDeclarationHead ArithmeticSelectedDeclarationTransport
@@ -23,7 +23,7 @@ Local Abbreviation typed:=ArithmeticProjectedBinderWeakening.typed. Local Abbrev
 Local Abbreviation tr:=ArithmeticSelectedDeclarations.tracks. Local Abbreviation frame:=ArithmeticSelectedDeclarationTransport.frame.
 Local Abbreviation ready:=ArithmeticSelectedDeclarationHead.inputs. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path. Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex.
-Local Ltac field H:=first[exact H|exact(and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H)in field v].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
 Local Opaque iterate.
 Definition original G Q F T A v r (b:derives G(cfg Q F T A v r)):

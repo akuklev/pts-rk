@@ -1,0 +1,161 @@
+{
+  "theory": "ManuscriptFullCutObserver",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "mode": "private incremental compilation",
+  "loadpath": "/Users/akuklev/air/pts-rk/_build/dec2-full-cut-observer",
+  "pinned_dependencies": [
+    "_build/dec2-full-cut-syntax ManuscriptFullCutSyntax",
+    "_build/dec2-full-cut-walk ManuscriptFullCutWalk"
+  ],
+  "units": {
+    "Binder": {
+      "source": "29bcbad50ce354a5f0e20a01ce977f7e1a3014f1c05f5a25b8a115975bc42931",
+      "object": "2a57aaaccee1a85d9a1f49ab56c146c7f7498a80cb68c6cccb60e150ec639af8",
+      "log": "f202c2b1f5e68d2a206515d1b8eb24a4cc62016ea474ec96b413063293cf3c7d",
+      "closed": 1,
+      "exit": 0,
+      "start": 1796218886.761096,
+      "end": 1796218891.328471
+    },
+    "Case": {
+      "source": "98a9d37f4917814df8fe5414974a5a2f8663d2eea8aa36ed28ccc7b6d5890071",
+      "object": "b3eebfa501e4b38345a4a46dfea3843661521135b6f49bdbf5135d1552f7e5a9",
+      "log": "40c7c077c466066eaa125a95c42f65631fc85afe764d6e323d77f73ac47a7dfc",
+      "closed": 1,
+      "exit": 0,
+      "start": 1796219818.1625369,
+      "end": 1796219824.951673
+    },
+    "Children": {
+      "source": "cb7765456158b37e759cdbab2a61a772ba3c4c03d18ab104ad396d682f3fc084",
+      "object": "f7d13753d374a7bda091a646c1da24d0027ed2e082b95f30df666cfdb75ec58b",
+      "log": "cc2816d487db5f18c1463ea195614cd7799260a193b5b8e70a74a0bc63beeb0e",
+      "closed": 1,
+      "exit": 0,
+      "start": 1796219595.3304372,
+      "end": 1796219598.961778
+    },
+    "Evidence": {
+      "source": "a656d5fbcf55250d14dc9a8ed0109dcfa87ac7f2f86c8bd1cd16025501a6e61f",
+      "object": "9c8e173143f9b75a1b7a73fb61bb4c20f103d139b173cd53002a9807d862acf7",
+      "log": "78e6cf11fae861df11e32ca6785c0bf58a92a42b2478c6541c16b4a629f4e2d7",
+      "closed": 2,
+      "exit": 0,
+      "start": 1796220412.781646,
+      "end": 1796220416.9671612
+    },
+    "Handler": {
+      "source": "158bee9ff62b8df9d09d40123f6bae1fbf12b0a2498577a4a76fc7e768f543f5",
+      "object": "7ae02ec2427e882ddd2bf3515e930cf9e53a639ae0ff61f73334d4561ed56634",
+      "log": "2e9ce230b35b3459e013f3badd7d384cf34176d66557a1cd1b2dbbaadfcfbc98",
+      "closed": 2,
+      "exit": 0,
+      "start": 1796220571.240278,
+      "end": 1796220578.4418612
+    },
+    "Observe": {
+      "source": "601f897b76226bb74d93dd63ba149a691e53b5a04b721fe74361d34604ebcc6d",
+      "object": "333c264074cb047a774b8117c7c3a6be8ce48791f342c6c42dc70f4276802445",
+      "log": "39923d76748337c7e53c68478a5b2d09cd692a9db50a6a96f6ce37fde048f023",
+      "closed": 2,
+      "exit": 0,
+      "start": 1796220210.000096,
+      "end": 1796220218.529045
+    },
+    "Point": {
+      "source": "b20783a8ad6523e1fc66751a74871fe338b87c66b85153fd48358593a6aa96ce",
+      "object": "6b484cb62c4f9231d6c833a8bf1ffe72a61e6801a06f9dcaed0265f5d4a402d7",
+      "log": "55d51c9e7259db8f7dc1b5ddbbd85d1d3bfdae703d01e0cb508eb39270bb394d",
+      "closed": 1,
+      "exit": 0,
+      "start": 1796220021.015627,
+      "end": 1796220026.074868
+    },
+    "Ports": {
+      "source": "92a4521dcb202ce54347ffeb10700a62f208089ff61d9ef624c109c0351f9054",
+      "object": "daf0e810c9d3b86ec9f6cabda0bb65648201e26b13f27391b3d6bff48596048d",
+      "log": "df5807ecad8bfebe7011426ba41d2ed68ad23d4514f1d12453ba72f218fa69f2",
+      "closed": 1,
+      "exit": 0,
+      "start": 1796218883.6355782,
+      "end": 1796218886.759716
+    },
+    "Read": {
+      "source": "e211ebf1b565946b20f06f859647b5b2433cecabadd5540f78e60f6a71317a1d",
+      "object": "86f53d41dece925675e31ae94f77e467f2022e56fa0905684ca998b185cef559",
+      "log": "0616d0b7b8118593b241d7e7ccb464b0274619f61073543d6f3e68a9eca4030f",
+      "closed": 2,
+      "exit": 0,
+      "start": 1796219201.529862,
+      "end": 1796219205.405306
+    },
+    "Rows": {
+      "source": "977982e1f034ae99ea2ef2dd77b903e291288536fd2c33229ac06a66695143a6",
+      "object": "eb946ddcc62d313583e8777e65a1067c6b27d4a61c85d156513d57e0f6c003ec",
+      "log": "f477ca93a4f90068bfa4552de45053d0b664f74430b77408e2e53b4441b946bf",
+      "closed": 1,
+      "exit": 0,
+      "start": 1796219458.1026108,
+      "end": 1796219462.1253388
+    },
+    "Schema": {
+      "source": "c385add06a0a3b33c38e540f8267f0a016ca1c83cf82e5810c9b3c055a41dede",
+      "object": "458f1f8efed4b806bd15556d12e5a951d06bb5c41750549f0cf56514363ff1bb",
+      "log": "5c903aae6e61a01b25eab9f942156c35804a26bceb0b46908accc10f7e6e6d06",
+      "closed": 3,
+      "exit": 0,
+      "start": 1796219021.5706902,
+      "end": 1796219025.382347
+    },
+    "Seal": {
+      "source": "4e982a16615750baaa97cf1f5429272504cab78335286f15e3610a672c2436c6",
+      "object": "23c5723daa3f9a7794cdaccfe0acaeeeb67309e37d6fa5649c45fcb0431417a1",
+      "log": "90b902301cff5b736bfe7d1447ca30db757b5f8dd91debb4800f07ab7133e58c",
+      "closed": 1,
+      "exit": 0,
+      "start": 1796220466.9251049,
+      "end": 1796220473.370285
+    },
+    "Sort": {
+      "source": "6edd204ab05449456f80ea570d66d9542cee96d92a4632a0f274818ee524c061",
+      "object": "985e5487ae206c39da98edd2a1e7f2eeb7dda9016b4d544d0a5bb939d4be5fb9",
+      "log": "fb565c75d6f44f894ba66ba94a495cbef1a5b7a522e73b002186000291aa8a02",
+      "closed": 1,
+      "exit": 0,
+      "start": 1796220473.3714812,
+      "end": 1796220476.925219
+    },
+    "Survivor": {
+      "source": "7b315e1aa9827250174e66d6ce682007effcf1c997b2260627744a160ad64de1",
+      "object": "90bc4ffd6859fa01097976b691bcc70e8a64c599cf3991a3bcbfca1285d3246f",
+      "log": "371f81ac2eab9937cd57511fe197972bdbdb6000e501fd1a94dea62bcf8e1f55",
+      "closed": 1,
+      "exit": 0,
+      "start": 1796220959.151823,
+      "end": 1796220966.152854
+    },
+    "Tables": {
+      "source": "93f7f22656575a54728d7da2fdbf175252aa2960bfb74f2e6549837bd72cc541",
+      "object": "5a3818cd634dafdf50cb5792379d8ce391162978d6534d32ea9d384683cc3266",
+      "log": "2af040792dc661a033172c05b05ee98189be7aed58d12221ffc80bff6717e8b2",
+      "closed": 1,
+      "exit": 0,
+      "start": 1796219620.531851,
+      "end": 1796219623.633136
+    }
+  },
+  "assumption_reports": 21,
+  "commands_and_logs": "incremental.tar.gz",
+  "archive_sha256": "d134ce44afb56695329861284e981eda498c9c853719edb85653b049fc53a2da",
+  "joint_probe": {
+    "entry": "Scheduled.from_family with Formation.worker Tables.X instantiated by ManuscriptPhysicalCutWalk.Walk.run at true",
+    "exit": 0,
+    "closed": 2,
+    "source_sha256": "ee4d31a39fcc2b0c4a55dbab6093e65808908560b096b40387f6e45ffbc4aeff",
+    "object_sha256": "f2103981212b25115243bfd2415d356d5afb2e382882d4718feec2e246a5ee9c",
+    "walk_object_sha256": "11e14cdc51fc406d4228bf2074263a8b545c3ac16685acf54f03c322264684a2",
+    "scheduled_object_sha256": "2b019486fa685cc32181de0f36ad9eafb893e7e5167f827934eded2b649fb7c7",
+    "commands_source_and_log": "joint.tar.gz",
+    "archive_sha256": "16b23d98842e778b7454bfb22cf550cda14bf1970db3526d1114acff5ae16a80"
+  }
+}

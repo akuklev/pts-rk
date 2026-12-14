@@ -1,0 +1,27 @@
+# Dependent application at a finite set of source occurrences
+
+`DemandReturn.caller_ea` constructs both original checker judgments at the caller's classifier for a class of changing operands. Take any accepted standard binary source and a premise path to a typed application with operator premise proving $f:\Pi X:U_h.\,X$. Suppose the operand premise is the literal application of the identity lambda introduction to $x:U_h$, with its four source proofs. Write $u=(\lambda X:U_h.\,X)\,x$. At a common later stage EA proves the two guarded original `Tree` facts for
+
+$$\Gamma\vdash f\,x:u,\qquad \Gamma\vdash f\,u=f\,x:u.$$
+
+The first tree applies $f$ to $x$ at its new classifier $x$. It then uses symmetry of the operand's typed β edge and the original conversion rule to return to $u$. The second tree uses signed application with reflexivity on $f$. Both certificates contain the actual source premise trees. The stage also answers every previously selected request. `actual_return` instantiates the result on an accepted open source whose context declares the polymorphic function, with $h=1$ and $x=\Pi d:U_0.\,U_0$. [Caller proof and specialization](../../../../../../theories/self_consistency/manuscript_step2/finite_soundness/DemandReturn.v)
+
+For an arbitrary open codomain $B$, `DemandExample.returned_operand_ea` handles an operand $u=(\lambda y:D.\,t)\,x$ contracting to $v=t[x]$ with a stationary operator and the specified literal introductions. Its new rows certify $t[x]$, $B[u]$ and $B[v]$, and prove the signed conclusion $f\,u=f\,v$ at **both** $B[u]$ and $B[v]$. For a signed application already present in the source, the construction works for different operators $f,g$ as well. It reverses both child equalities, applies congruence at $B[v]$, and reverses the result to restore the original orientation. The separate closed example proves that the two classifier terms can be syntactically different. [Occurrence proofs](../../../../../../theories/self_consistency/manuscript_step2/finite_soundness/ApplicationDemands.v) · [General transition and closed example](../../../../../../theories/self_consistency/manuscript_step2/finite_soundness/DemandExample.v)
+
+## Quantifiers and stage bounds
+
+Given an externally fixed accepted binary number and any finite list of premise-index paths, `binary_stage` returns a natural price $w$ and deductions in the project's actual EA calculus. The model table and carrier $V$ can be arbitrary EA terms. From a deduction of $\bar w\le V$ and a deduction that the table is the original model at $V$, the compiler produces the conjunction of every requested guarded fact there. `binary_model` supplies a closed EA deduction of bounded model existence with the whole packet at each standard $v\ge w$. `advance` takes the maximum of the old price and the price of new observations. Paths distinguish repeated subtrees and can be selected explicitly or enumerated up to a chosen depth by `paths_exact`. Rule 11 contributes the four actual premise judgments and both substitution calls. [Table construction](../../../../../../theories/self_consistency/manuscript_step2/finite_soundness/ApplicationTableEA.v)
+
+The price comes from constructive search on the decidable bounded predicate trace of a standard original Horn computation. Numeralwise reflection compiles the bounded predicate, including both quantifiers, to an EA deduction. The original bounded trace invariant gives the carrier guard and membership bit in the small model. EA constructs that model and transports the guarded fact to the requested model. The proof uses no extra choice or truth axiom. No numerical evaluation or feasible time bound for this search is claimed. [Numeral deductions](../../../../../../theories/self_consistency/manuscript_step2/finite_soundness/DemandNumerals.v) · [Guarded replay](../../../../../../theories/self_consistency/manuscript_step2/finite_soundness/DemandStage.v)
+
+## Remaining Step 2 obligations
+
+These results supply fixed-source typing and signed evidence for a contracting-operand subcase of rule 6, a matching introduction β edge for rule 11, and the opposite dependent fibre for rule 14. The fixed-source EA conclusion uses original guarded `Tree` rows. The public interfaces additionally require projected worker outputs within the prescribed adjacent slot. The witness search gives no estimate in the supplied tower. Arbitrary returned operators and operands, classifier conversion for a general dependent family, and uniform recovery of the priced projected rows in EA remain open. The general public coverage is still 13 of 16 rules.
+
+The six new sources were staged as the separate Rocq library `FiniteSoundness`, with the earlier `RankOneTests` as the example dependency. The fresh build closed all 23 marked assumption reports. Recursive checking covered 363 candidate libraries and 150 pristine libraries. Both kernel contexts match, including the inherited dependent functional extensionality entry. The four earlier proof files and the previous obstruction archive match their recorded hashes. [Receipt](result.json) · [Sources, object hashes, commands, timings and diagnostics](acceptance.tar.gz)
+
+The driver builds a fresh isolated dependency closure and checks assumption markers, complete recursive kernel coverage, pristine upstream PTS source identity and the pristine kernel context. Use a fresh output directory when replaying.
+
+```sh
+python3 docs/direct-r-handoff/verification/step2-parallel-continuation/finite-soundness/demands/replay.py /private/tmp/pts-demand-fresh
+```

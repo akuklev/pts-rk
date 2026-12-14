@@ -2,7 +2,7 @@
     computes the raw substitution. Only the following sweeps are serialized.
     The source, pass, and endpoint observers may all be distinct. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOriginalStepProgram ArithmeticNormalizedFacts ArithmeticNormalizedProgram
  ArithmeticGreedyWalkBudget ArithmeticGreedyWalkWitness ArithmeticGreedySweepHistorySyntax ArithmeticGreedySweepHistory ArithmeticGreedySeparateReadback
@@ -29,7 +29,7 @@ Local Abbreviation orig:=ArithmeticOriginalStepProgram.model.
 Local Abbreviation norm:=ArithmeticNormalizedFacts.fact.
 Local Abbreviation normal_model:=ArithmeticNormalizedFacts.model.
 Local Abbreviation subbed:=ArithmeticParallelPassViewSyntax.contracted.
-Local Ltac carry m H law:=let e:=fresh in pose proof (m _ H) as e;rewrite law in e;exact e.
+Local Ltac carry m H law := ea_transport m H law.
 Definition slots (q:nat->term) n t v r L Q i:=match i with 8=>n|9=>t|10=>v|11=>r|12=>L|13=>Q|_=>q i end.
 Definition budget (q:nat->term) I J N n r:=let p:=slots q n Zero Zero r Zero Zero in cap (q 2) (width p) I J N n (q 0) (fee p r).
 Lemma budget_ren q I J N n r f:rename_term f (budget q I J N n r)=budget (ren f q) (rename_term f I) (rename_term f J) (rename_term f N) (rename_term f n) (rename_term f r).

@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectPremise)
+ (package pts-rk)
+ (theories DirectWord DirectBinary DirectBinder DirectWitness PTSrk Interpretation_of_R PTSrk.SelfConsistency))

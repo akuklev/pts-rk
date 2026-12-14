@@ -1,7 +1,7 @@
 (** Bounded finite original/offset models with uniform construction for all
     source codes, context lengths, cutoffs and offsets within the source bound. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
   ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticClauseAssignments
   ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticWitnessAssignments
   ArithmeticFiniteSetActions ArithmeticCheckerFacts ArithmeticOffsetShiftProgram ArithmeticHornModelSubstitution ArithmeticOffsetShiftTotalitySyntax ArithmeticUniversalBlocks.
@@ -19,10 +19,10 @@ Lemma uniform_bounded B S W T : bounded (uniform B S W T).
 Proof. apply alls_bounded,ArithmeticOffsetShiftTotalitySyntax.at_bounded. Qed.
 Lemma uniform_rename B S W T f : rename_formula f (uniform B S W T)=
  uniform (rename_term f B) (rename_term f S) (rename_term f W) (rename_term f T).
-Proof. unfold uniform;rewrite all_block_rename,ArithmeticOffsetShiftTotalitySyntax.at_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold uniform; ea_block ArithmeticOffsetShiftTotalitySyntax.at_rename. Qed.
 Lemma uniform_subst B S W T f : subst_formula f (uniform B S W T)=
  uniform (subst_term f B) (subst_term f S) (subst_term f W) (subst_term f T).
-Proof. unfold uniform;rewrite ArithmeticUniversalBlocks.block_subst,ArithmeticOffsetShiftTotalitySyntax.at_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold uniform; ea_block ArithmeticOffsetShiftTotalitySyntax.at_subst. Qed.
 Definition point B S W R T:=And (ArithmeticCheckerFacts.model W R (Succ W))
  (And (ArithmeticOffsetShiftProgram.model W R (Succ W) T (Succ W)) (uniform B S W T)).
 Definition package B S W:=exists_block 2 (capacity (Succ W))

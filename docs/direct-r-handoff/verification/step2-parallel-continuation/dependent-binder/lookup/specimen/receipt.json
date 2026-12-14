@@ -1,0 +1,82 @@
+{
+  "archive_readback": true,
+  "archive_sha256": "12d5210029e4c151ca15f3b2b45e3352919ef31fac7c8daa4ee837166aa839a6",
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "coverage_sha256": "75ba1e68ae37a8b7052cbd377c9960a8aa157732a530b4d43cd14f0f8b5788f6",
+  "direct": [
+    "Corelib.ssr.ssrunder",
+    "LookupStress.Closed",
+    "LookupStress.Digits",
+    "LookupStress.Forced",
+    "LookupStress.Literal",
+    "LookupStress.Product",
+    "LookupStress.Whole",
+    "ManuscriptVariableFormation.Board",
+    "ManuscriptVariableFormation.Endpoint",
+    "ManuscriptVariableFormation.Links",
+    "ManuscriptVariableFormation.Origin",
+    "ManuscriptVariableFormation.Physical",
+    "ManuscriptVariableFormation.Walk",
+    "ManuscriptVariablePacket.Receiver",
+    "PTSrk.SelfConsistency.ArithmeticTypedSourceContextStep",
+    "Stdlib.Arith.PeanoNat"
+  ],
+  "heads": {
+    "Closed": {
+      "closed": 2,
+      "object": "5d4dc8d84f908879f8c1e16f6adc0a8c001a83fb5ecd9f7fb72c12011ddab1f8",
+      "phase": "Closed6",
+      "source": "74af7e1f5fcfa02c59cb7966ac524b5688778cd43f0eeaa1f858b93791997b4e"
+    },
+    "Digits": {
+      "closed": 1,
+      "object": "64c250b203dab29dc032ad54863d495eb3937d871659fcc84e308f1765cffc94",
+      "phase": "Digits1",
+      "source": "089a6c3b867b2ebcc863dff0722e4afe25847c9d2cc2d4cfcbd7888f2ce3ed9c"
+    },
+    "Forced": {
+      "closed": 2,
+      "object": "e90565d216f71b94b7b12e6b510885e0f8031ec9ebbc2a3a1d54b1a251651849",
+      "phase": "Forced1",
+      "source": "3fc2c88ec694bf7bc9e4537774ae9a47c81147c3c08d257ae081d15f166f4443"
+    },
+    "Literal": {
+      "closed": 1,
+      "object": "cb0dd7eb0badf18e0e98a6b67961b6e49f8c75fefcf049255f4e76a8cd0d8399",
+      "phase": "Literal1",
+      "source": "09ec262b257682403e5a624a7517a026c94128b6e70ff91dde7e4fecef2bfa6c"
+    },
+    "Product": {
+      "closed": 0,
+      "object": "7ef746273f36f6858497283d3451eceab9d39892b2c5c861837d0df9dc492a8f",
+      "phase": "Product1",
+      "source": "1b3322722afaec76da1ba6d609f47c76d1d85275e904a5fde204a07b44e0c229"
+    },
+    "Whole": {
+      "closed": 3,
+      "object": "6cdcfda41c35d6d5fe8eea01a2f3e1b3a26f56c0f3dd70d2cc451e4d7eff7fd6",
+      "phase": "Whole5",
+      "source": "a990618f8c0a1327d0b7e1212f94652dfcd58cdededc4065813f8eacef25cab4"
+    }
+  },
+  "loaded": 3412,
+  "parents": {
+    "dependent-binder": {
+      "archive": "7e48428ab847ae08e51f8a5d918a090db1d6282fbff051968728c89aecbb9d95",
+      "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "libraries": 3733,
+      "receipt": "e504b6d47eba208889cc3cab6316b1099cc0d544354f707678dcbef87e0bb289"
+    },
+    "shift": {
+      "archive": "660d5bf11b2df0c5509af1e94011fa18c2487148acc259f580a4e1b3fa1874c6",
+      "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "libraries": 2888,
+      "receipt": "7543be90897379f5cf94c3c0adaff7422a704bc82135ac4332150c12ac29344d"
+    }
+  },
+  "prior_only": 3396,
+  "pristine": 150,
+  "source_reports": 9,
+  "uncovered": 0
+}

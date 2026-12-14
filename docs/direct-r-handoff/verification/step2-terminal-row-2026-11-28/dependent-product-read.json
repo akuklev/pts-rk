@@ -1,0 +1,153 @@
+{
+  "head": "2990dd55",
+  "sources": [
+    "ReadInduction",
+    "PathSyntax",
+    "PositiveInputs",
+    "OriginalStep",
+    "CallerRead",
+    "ProductRules",
+    "FiberRead"
+  ],
+  "source_lines": 1556,
+  "stages": {
+    "ReadInduction": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "ReadInduction.v"
+      ],
+      "start": "2026-11-29T12:34:47.113032+00:00",
+      "end": "2026-11-29T12:34:57.198390+00:00",
+      "seconds": 10.1,
+      "exit": 0,
+      "log_sha256": "fe1f097c86581a12424080ea1b71d6a38072769cbab2f5757e13656b2c13007a",
+      "closed": 2,
+      "source_sha256": "a32c04e4fd2ecc8cbc1514e861ed7f0c2f37ab7e14434c5cde3948784ee81f9a",
+      "object_sha256": "853ee257fc0c93415eff168e7696f872d19f958b2a29694825845e7c8c343f43"
+    },
+    "PathSyntax": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "PathSyntax.v"
+      ],
+      "start": "2026-11-29T12:34:47.122207+00:00",
+      "end": "2026-11-29T12:34:56.832808+00:00",
+      "seconds": 9.7,
+      "exit": 0,
+      "log_sha256": "06993691a5df5bd9c80151aa95bc5d7b57a12232fb50d48d63c864f2c006d8d1",
+      "closed": 2,
+      "source_sha256": "133ba1cda40b2b45f04e2b28a16ab4e5b7e7f35376995951e66fe46acad2219b",
+      "object_sha256": "f072932cc9318f88d239f926761c591e4c74b1446894e8428fdb79d52429374c"
+    },
+    "PositiveInputs": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "PositiveInputs.v"
+      ],
+      "start": "2026-11-29T12:34:56.837206+00:00",
+      "end": "2026-11-29T12:34:58.793188+00:00",
+      "seconds": 2.0,
+      "exit": 0,
+      "log_sha256": "e7991ea59b03d300f67f86985efea649c9328ddb3f1f3d18d9620277b35ee654",
+      "closed": 8,
+      "source_sha256": "df397bad2c3b7596af94f524adc1221b3d3570df720de96b66661743311ac70c",
+      "object_sha256": "acf96b1ee2cfc91876d50691e99bedd916b908c24257e0a8894c42d133570874"
+    },
+    "OriginalStep": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "OriginalStep.v"
+      ],
+      "start": "2026-11-29T12:34:58.796596+00:00",
+      "end": "2026-11-29T12:35:11.131941+00:00",
+      "seconds": 12.3,
+      "exit": 0,
+      "log_sha256": "0b76ab4cebcd1e086d5cecdfff6fd66ff704646ae35fd58c41712075239adacc",
+      "closed": 4,
+      "source_sha256": "4a9d21cac3b6198ce593de34ac731f05f4e4c08c1cb22de466651f82b4f7877c",
+      "object_sha256": "b246c2283b3113f1d7c2226acb3bf121670916cf0d6bfd149d4f97ccf7e757cf"
+    },
+    "CallerRead": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "CallerRead.v"
+      ],
+      "start": "2026-11-29T12:35:11.133723+00:00",
+      "end": "2026-11-29T12:35:23.001840+00:00",
+      "seconds": 11.9,
+      "exit": 0,
+      "log_sha256": "657ad01ea97c1e361cdad8101fd7da0f261716c0f0bcb8bde5c2fe7f0afa82fa",
+      "closed": 4,
+      "source_sha256": "a2343f5a4ea63ce423f6912d5446d3260295c96347292b45ba09e9b0d32a3f8e",
+      "object_sha256": "8494f44fe5fb38b6b5c23c759b875dc2c6ffe3268e3eeb9b3a859f8d39e51d43"
+    },
+    "ProductRules": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "ProductRules.v"
+      ],
+      "start": "2026-11-29T12:35:23.004059+00:00",
+      "end": "2026-11-29T12:35:40.528053+00:00",
+      "seconds": 17.5,
+      "exit": 0,
+      "log_sha256": "c588b1e8f724c356c45b1749438c6849a31c24c30d57994d062e3f74ecc4e9af",
+      "closed": 3,
+      "source_sha256": "fd110558122b36aabd87b68a5c0a29260146dc0dd1ba15cd99c537c76e6b60c1",
+      "object_sha256": "2bf5f5d6c6082feefe22dbdd1ce2fa1516ac496acce450ec5779c87a595a83d4"
+    },
+    "FiberRead": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+        "FiberRead.v"
+      ],
+      "start": "2026-11-29T12:35:40.531960+00:00",
+      "end": "2026-11-29T12:35:52.581473+00:00",
+      "seconds": 12.0,
+      "exit": 0,
+      "log_sha256": "4f2bb9652ce1fe4bb74db5fc24d92e2d7bc016d1ad8ddade9848e5f6a001f67e",
+      "closed": 4,
+      "source_sha256": "c54bbdb3130e13a62e5b8db32430173f165727237c97550b82194a7f5bdeee48",
+      "object_sha256": "c97941299bf5479cc552d6412cbbe9d5ac6b263a1060b485162036816259d211"
+    }
+  },
+  "kernel": {
+    "command": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-binder-read/suite.sh",
+      "kernel",
+      "-norec",
+      "BinderRead.ReadInduction",
+      "-norec",
+      "BinderRead.PathSyntax",
+      "-norec",
+      "BinderRead.PositiveInputs",
+      "-norec",
+      "BinderRead.OriginalStep",
+      "-norec",
+      "BinderRead.CallerRead",
+      "-norec",
+      "BinderRead.ProductRules",
+      "-norec",
+      "BinderRead.FiberRead"
+    ],
+    "start": "2026-11-29T12:35:52.583006+00:00",
+    "end": "2026-11-29T12:36:07.138431+00:00",
+    "seconds": 14.6,
+    "exit": 0,
+    "log_sha256": "3445ea0370130adf3bc3939b347cdd396088feb23bbe6b1fb365ce8691175531"
+  },
+  "comparison": "Focused VM check of seven integrated roots. The input inventory pins every loaded prerequisite object. Whole-project CI and a fresh recursive check of this new package are separate.",
+  "setup": "Source mappings of the preceding five-source audit are retained for external dependencies.",
+  "loaded_objects": 3016,
+  "closed_reports": 27,
+  "archive": "dependent-product-read.tar.gz",
+  "archive_sha256": "a525e32c9887da01d648e46cd53f644600984792b9a4885d08e6ebe1c6b8067e",
+  "scope": "ProductGate.source_comparison excludes both the previous identity-chain class and dependent products whose codomain is an arbitrary chain ending in the bound variable. Raw read inversion, product formation, grade arithmetic, normalized leaf typing inversion, both original equalities under their proper contexts and every checker guard are derived. The genuine original family is accepted at every standard universe index and chain length. High beta, high application and the closed target remain open."
+}

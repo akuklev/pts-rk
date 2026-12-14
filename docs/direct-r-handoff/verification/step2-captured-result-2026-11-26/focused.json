@@ -1,0 +1,58 @@
+{
+  "run.HWzpnW": {
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev --display=short --no-buffer -j 2 theories/self_consistency/ArithmeticFusedOccurrenceCopySpineArrival.vo theories/self_consistency/ArithmeticFusedPathDeclarationNestedSite.vo theories/self_consistency/ArithmeticFusedSelectedResultPoint.vo theories/self_consistency/ArithmeticDevelopedSignedNeutral.vo theories/self_consistency/ArithmeticDevelopedIndexedRead.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo",
+    "started": "2026-11-26T12:55:52Z",
+    "ended": "2026-11-26T12:55:56Z",
+    "exit": "1",
+    "seconds": "4",
+    "log_sha256": "954ae62302259d181a018ccdc1f572200505ac4c6c47c855ed9a58b0646bd8da"
+  },
+  "run.fdMuHq": {
+    "command": "opam exec -- timeout 7200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 4 theories/self_consistency/ArithmeticFusedOccurrenceCopySpineArrival.vo theories/self_consistency/ArithmeticFusedPathDeclarationNestedSite.vo theories/self_consistency/ArithmeticFusedSelectedResultPoint.vo theories/self_consistency/ArithmeticDevelopedSignedNeutral.vo theories/self_consistency/ArithmeticDevelopedIndexedRead.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo",
+    "started": "2026-11-26T12:56:20Z",
+    "ended": "2026-11-26T18:24:27Z",
+    "exit": "124",
+    "seconds": "19687",
+    "log_sha256": "92f1dab62a685c50418cbbc653c93d3e0c20a6daf2c29ee3aed0f8e1fcdffef5"
+  },
+  "run.egnI4o": {
+    "command": "opam exec -- timeout 10800 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 6 theories/self_consistency/ArithmeticFusedSelectedResultCaptured.vo theories/self_consistency/ArithmeticFusedOccurrenceCopySpineArrival.vo theories/self_consistency/ArithmeticFusedPathDeclarationNestedSite.vo theories/self_consistency/ArithmeticFusedSelectedResultPoint.vo theories/self_consistency/ArithmeticDevelopedSignedNeutral.vo theories/self_consistency/ArithmeticDevelopedIndexedRead.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo",
+    "started": "2026-11-26T19:49:35Z",
+    "ended": "2026-11-26T19:53:47Z",
+    "exit": "130",
+    "seconds": "252",
+    "log_sha256": "6179fdc8833a174b6e37ff700284f79a88634f95255d67dd92970829da0c8170"
+  },
+  "run.RYABUk": {
+    "command": "opam exec -- timeout 14400 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/ArithmeticFusedSelectedResultCaptured.vo theories/self_consistency/ArithmeticFusedOccurrenceCopySpineArrival.vo theories/self_consistency/ArithmeticFusedPathDeclarationNestedSite.vo theories/self_consistency/ArithmeticFusedSelectedResultPoint.vo theories/self_consistency/ArithmeticDevelopedSignedNeutral.vo theories/self_consistency/ArithmeticDevelopedIndexedRead.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo",
+    "started": "2026-11-26T19:56:17Z",
+    "ended": "2026-11-26T20:25:46Z",
+    "exit": "0",
+    "seconds": "1769",
+    "log_sha256": "662016caf508c09afc0b6ff3e3088f158af0831cb22943e155f1200f57be7b4c"
+  },
+  "run.Q9joFT": {
+    "command": "opam exec -- timeout 14400 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/ArithmeticFusedSelectedGuardedFormation.vo theories/self_consistency/ArithmeticFusedSelectedResultCaptured.vo theories/self_consistency/ArithmeticFusedSelectedResultComponents.vo theories/self_consistency/ArithmeticFusedOccurrenceCopySpineArrival.vo theories/self_consistency/ArithmeticFusedPathDeclarationNestedSite.vo theories/self_consistency/ArithmeticFusedSelectedResultPoint.vo theories/self_consistency/ArithmeticDevelopedSignedNeutral.vo theories/self_consistency/ArithmeticDevelopedIndexedRead.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo",
+    "started": "2026-11-26T20:26:28Z",
+    "ended": "2026-11-26T20:27:08Z",
+    "exit": "0",
+    "seconds": "40",
+    "log_sha256": "e5234465e80083372619b2d29e6f3f9a1f8372c9cf96d5a5341773a3a09edd3e"
+  },
+  "run.nNZbJh": {
+    "command": "opam exec -- timeout 14400 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/ArithmeticFusedSelectedGuardedProduct.vo",
+    "started": "2026-11-26T20:27:59Z",
+    "ended": "2026-11-26T20:28:50Z",
+    "exit": "0",
+    "seconds": "51",
+    "log_sha256": "126765a34d71bf8341b94f02dd685f2fda5beee2de17c54cc5b548e1294d88b2"
+  },
+  "run.1xkMB1": {
+    "command": "opam exec -- timeout 14400 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/ArithmeticFusedSelectedProductFrame.vo theories/self_consistency/ArithmeticFusedSelectedGuardedProduct.vo theories/self_consistency/ArithmeticFusedSelectedGuardedFormation.vo theories/self_consistency/ArithmeticFusedSelectedResultComponents.vo theories/self_consistency/ArithmeticFusedSelectedResultCaptured.vo theories/self_consistency/ArithmeticFusedOccurrenceCopySpineArrival.vo theories/self_consistency/ArithmeticFusedPathDeclarationNestedSite.vo theories/self_consistency/ArithmeticFusedSelectedResultPoint.vo theories/self_consistency/ArithmeticDevelopedSignedNeutral.vo theories/self_consistency/ArithmeticDevelopedIndexedRead.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo",
+    "started": "2026-11-26T20:32:48Z",
+    "ended": "2026-11-26T20:33:16Z",
+    "exit": "0",
+    "seconds": "28",
+    "log_sha256": "52da31c33ce43baf21d70e055307a3893196576ceac0ef4b47663fe6192be896"
+  }
+}

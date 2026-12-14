@@ -1,6 +1,6 @@
 (** Run an actual rank-two beta call when its consumed operand has grade at
     most one. The body and its classifier are total in the prescribed worker. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup ArithmeticFusedOuterApplication
  ArithmeticFusedOuterSourceSelect ArithmeticFusedOuterRootIdentity ArithmeticTypedSingleSetup ArithmeticTypedSingleFrame
  ArithmeticFusedContractedPriceOrigins ArithmeticFusedContractedPriceCoordinates ArithmeticFusedContractedPriceSingle
@@ -8,11 +8,10 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticSourceBinderOffsets ArithmeticBinaryConstructors.
 Module ArithmeticFusedHigherRankTwoReturn.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation one:=(Succ Zero).
 Local Abbreviation single:=ArithmeticTypedSingleSetup.rename_parameters. Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work.
 Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation room:=ArithmeticFusedHigherReturnCost.room.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Lemma estimate_ren v f:rn f (ArithmeticFusedHigherReturnCost.output v)=ArithmeticFusedHigherReturnCost.output (rn f v).
 Proof. apply ArithmeticTermTowerBounds.iterate_rename. Qed.
 Definition run G P N n D A U a av t C c v (mp:derives G (conditions P))(rn0:derives G (room N v))

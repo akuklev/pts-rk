@@ -1,0 +1,39 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/dependent-application",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed": {
+    "Action": 2,
+    "Family": 2,
+    "Source": 1,
+    "Write": 1,
+    "Children": 2,
+    "High": 1
+  },
+  "loaded": 3340,
+  "prior_matching": 3334,
+  "directly_checked": {
+    "ManuscriptDependentApplication.Action": "cfa2daebf854447ac53c9fcb5134f6736d034502d3c686aa411be293cb962a49",
+    "ManuscriptDependentApplication.Family": "c8213ce27d72fdaecd34bddf3dbe3318867d1a5ece72c89978f14639900d72fb",
+    "ManuscriptDependentApplication.Source": "511b6220a784a499dcc7745ca84ae80938b22a1266403a7350c74dffa88823e9",
+    "ManuscriptDependentApplication.Write": "756aa35b1f4a1c7e8a852e7edd12637f384c223ecf6951573d15256f8d49373d",
+    "ManuscriptDependentApplication.Children": "ca15b89a753adc3e49820ceee0d72d68957895106230268c064716fd37c0317d",
+    "ManuscriptDependentApplication.High": "74b94482c280caeb7090fcb7bd9de1981085c019ec86592d5fa651a3b1091a57"
+  },
+  "kernel_checked": 91,
+  "uncovered": 0,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "source_sha256": {
+    "Action": "9da7bfa54d7d1a32467f7cafb0d84fd44b8bdbc64789199695622bcd8f7f34a9",
+    "Family": "d0e084d20104c779ee95c31431b0b29c2d02bf51611e1d153d9693fab5688615",
+    "Source": "7bb1293be56e3eeed197edca20130a804405213457372f8e2405fbc150e9f6c8",
+    "Write": "02a720c3e6bc25b20a7184d9cbd881a0dfed12ce4507bc4fbf9b55ab2e5fb679",
+    "Children": "428ad02c5243df68c89fcc96e5409d2dba4cfd1ff5f42a55a1c2c3b4b75b04f3",
+    "High": "c1d2ab95078f2d2212f8f4ef023277df17775460fb5b1b3f609dbec65350f599"
+  },
+  "parent_receipts_sha256": {
+    "newest": "729f7f777302ddbb3f992306aaf633d6dde72a9c2296781ed5e69684d722080e",
+    "shifted-application": "19e083b27b984a0ad58fbc599c41b0b471215b661f9517b99ef011b332853c0f"
+  },
+  "signatures_sha256": "95dc9e2c92cc527cc64e73807552dfb57a2abca5723779bc3b445d02cfa3bd0d",
+  "archive_sha256": "17bab76a2eb92f476d46515fbe50a237853a7418cd242e9e876a5e631636f0c9"
+}

@@ -1,6 +1,6 @@
 (** Install the computed argument in the original closure, then move its actual slots to the frozen worker. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticAdditionOrder ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup
  ArithmeticWorkerConstructionSetup ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureGuardedFrame
  ArithmeticFusedFutureGuardedWorld ArithmeticFusedFutureGuardedCompletion ArithmeticFusedCapturedPrefix ArithmeticFusedCapturedNumerics
@@ -26,7 +26,7 @@ Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation grade:=S.absolute.
 Local Abbreviation N:=ArithmeticTypingRowDescent.carrier.
 Local Abbreviation ext:=(binary GExtend). Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi).
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Definition freeze G O s v w z seed0 g h price0 K P q k CT E (ready:C.ready G s v w z)
  (models:derives G (H0.models (low s) K)) (paid:derives G (Le h (remaining v)))
  (env:derives G (ArithmeticFusedClosureEnvironment.enveloped O P (dst s v) (low s) (bound s) q k CT (depth v) (context v) E))

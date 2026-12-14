@@ -1,0 +1,65 @@
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Warning:
+Cannot open /Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/CombinatoryLogic-rk
+[cannot-open-path,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/self_consistency
+was previously bound to PTSrk.self_consistency; it is remapped to
+PTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]
+Chars 150 - 188 [From~Stdlib~Require~Import~Lis...] 0.262 secs (0.037u,0.024s)
+Chars 189 - 1096 [From~PTSrk.SelfConsistency~Req...] 6.768 secs (2.182u,0.843s)
+Chars 1097 - 1137 [Module~ArithmeticFusedCopiedFi...] 0. secs (0.u,0.s)
+Chars 1138 - 1527 [Import~ListNotations~Structura...] 0. secs (0.u,0.s)
+Chars 1528 - 1563 [#[local]~Abbreviation~rn~:=~re...] 0.002 secs (0.u,0.s)
+Chars 1564 - 1626 [#[local]~Abbreviation~mv~:=~Ar...] 0. secs (0.u,0.s)
+Chars 1627 - 1691 [#[local]~Abbreviation~join~:=~...] 0. secs (0.u,0.s)
+Chars 1692 - 1754 [#[local]~Abbreviation~ren~:=~A...] 0. secs (0.u,0.s)
+Chars 1755 - 1793 [#[local]~Abbreviation~lam~:=~(...] 0.001 secs (0.u,0.s)
+Chars 1794 - 1830 [#[local]~Abbreviation~pi~:=~(b...] 0. secs (0.u,0.s)
+Chars 1831 - 1871 [#[local]~Abbreviation~xt~:=~(b...] 0. secs (0.u,0.s)
+Chars 1872 - 1909 [#[local]~Abbreviation~var~:=~(...] 0. secs (0.u,0.s)
+Chars 1910 - 1969 [#[local]~Abbreviation~obs~:=~A...] 0. secs (0.u,0.s)
+Chars 1970 - 2028 [#[local]~Abbreviation~sc~:=~Ar...] 0. secs (0.u,0.s)
+Chars 2029 - 2093 [#[local]~Abbreviation~sc_up~:=...] 0. secs (0.u,0.s)
+Chars 2094 - 2157 [#[local]~Abbreviation~ty~:=~Ar...] 0. secs (0.u,0.s)
+Chars 2158 - 2231 [#[local]~Abbreviation~orig~:=~...] 0. secs (0.u,0.s)
+Chars 2232 - 2299 [#[local]~Abbreviation~hit~:=~A...] 0. secs (0.u,0.s)
+Chars 2300 - 2360 [#[local]~Abbreviation~pass~:=~...] 0. secs (0.u,0.s)
+Chars 2361 - 2428 [#[local]~Abbreviation~tables~:...] 0. secs (0.u,0.s)
+Chars 2429 - 2492 [#[local]~Abbreviation~raw~:=~A...] 0. secs (0.u,0.s)
+Chars 2493 - 2581 [#[local]~Ltac~~lift~m~h~law~:=...] 0. secs (0.u,0.s)
+Chars 2583 - 3246 [Theorem~at_copy~G~X~p~K~n~D~A~...] 0.008 secs (0.002u,0.001s)
+Chars 3247 - 3253 [Proof.] 0. secs (0.u,0.s)
+Chars 3255 - 3341 [pose~~(child~:=~~~and_left~_~_...] 0. secs (0.u,0.s)
+Chars 3343 - 3375 [pose~(im~:=~and_left~_~_~_~eve...] 0. secs (0.u,0.s)
+Chars 3376 - 3442 [pose~(sub~:=~and_left~_~_~_~(a...] 0. secs (0.u,0.s)
+Chars 3444 - 3513 [pose~(edge~:=~and_left~_~_~_~(...] 0. secs (0.u,0.s)
+Chars 3515 - 3630 [eapply~~(ArithmeticFusedSymbol...] 0. secs (0.u,0.s)
+Chars 3632 - 3659 [intros~J~f~m0~scope0~sb~sx.] 0. secs (0.u,0.s)
+Chars 3661 - 3722 [rewrite~ArithmeticBinaryConstr...] 0. secs (0.u,0.s)
+Chars 3724 - 3766 [assert~(st~:~sc~J~(Succ~(rn~f~...] 0. secs (0.u,0.s)
+Chars 3768 - 3769 [{] 0. secs (0.u,0.s)
+Chars 3770 - 3837 [destruct~scope0~as~[W~[R~[mr~s...] 0.001 secs (0.u,0.s)
+Chars 3841 - 3981 [exact~~~(and_right~_~_~_~~~~~~...] 0. secs (0.u,0.s)
+Chars 3982 - 3983 [}] 0. secs (0.u,0.s)
+Chars 3985 - 4192 [pose~proof~(m0~_~sub)~as~raw0;...] 0. secs (0.u,0.s)
+Chars 4194 - 4392 [eapply~~(ArithmeticFusedSymbol...] 0. secs (0.u,0.s)
+Chars 4394 - 4465 [intros~C~g~more~sx0;~rewrite~A...] 0. secs (0.u,0.s)
+Chars 4467 - 4503 [pose~(both~:=~join~_~_~_~_~_~m...] 0.44 secs (0.306u,0.087s)
+Chars 4504 - 4528 [pose~(fg~:=~fun~i~=>~g~(f~i)).] 0. secs (0.u,0.s)
+Chars 4530 - 4569 [repeat~rewrite~rename_term_com...] 0. secs (0.u,0.s)
+Chars 4571 - 4701 [pose~proof~(both~_~tp)~as~tp1;...] 0. secs (0.u,0.s)
+Chars 4703 - 4932 [eapply~~(ArithmeticFusedSymbol...] 0.001 secs (0.001u,0.s)
+Chars 4934 - 5015 [intros~H~h~q~last~fq~seen~vsc;...] 0. secs (0.u,0.s)
+Chars 5017 - 5055 [pose~(rest~:=~join~_~_~_~_~_~m...] 0. secs (0.u,0.s)
+Chars 5057 - 5141 [pose~proof~(sc_up~_~_~_~_~_~re...] 0. secs (0.u,0.s)
+Chars 5143 - 5215 [cbn[rename_term]~in~tst,~tsb;~...] 0. secs (0.u,0.s)
+Chars 5217 - 5273 [unfold~fg~in~vsc;~repeat~rewri...] 0. secs (0.u,0.s)
+Chars 5275 - 5329 [exact~(use~H~_~(join~_~_~_~_~_...] 0. secs (0.u,0.s)
+Chars 5330 - 5334 [Qed.] 0.004 secs (0.003u,0.s)
+Chars 5335 - 5372 [End~ArithmeticFusedCopiedFirin...] 0.002 secs (0.001u,0.s)
+Closed under the global context
+Chars 5373 - 5432 [Print~Assumptions~ArithmeticFu...] 0.758 secs (0.607u,0.055s)

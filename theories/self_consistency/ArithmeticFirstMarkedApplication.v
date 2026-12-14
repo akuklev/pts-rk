@@ -1,7 +1,7 @@
 (** Choose the original application typing and its operand labels, using
     a specified original argument label in the actual first contraction. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticSelectedStampPrefixSupply ArithmeticTypedContractumStamps ArithmeticTypedUniformContractum ArithmeticTypingShiftSetup ArithmeticOriginalApplicationOccurrences ArithmeticOriginalApplicationBody ArithmeticInitialApplicationCopy ArithmeticFirstApplicationFixedSource ArithmeticRankedOccurrenceInduction ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticUniformSweepActions.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticSelectedStampPrefixSupply ArithmeticTypedContractumStamps ArithmeticTypedUniformContractum ArithmeticTypingShiftSetup ArithmeticOriginalApplicationOccurrences ArithmeticOriginalApplicationBody ArithmeticInitialApplicationCopy ArithmeticFirstApplicationFixedSource ArithmeticRankedOccurrenceInduction ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticUniformSweepActions.
 Module ArithmeticFirstMarkedApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
 Local Abbreviation fs:=(nat->term).
@@ -15,7 +15,7 @@ Local Abbreviation space X:=(ArithmeticSelectedStampPrefixSupply.space (prefixes
 Local Abbreviation win:=ArithmeticTypedContractumStamps.window.
 Local Abbreviation target:=ArithmeticTypedUniformContractum.target.
 Local Abbreviation first:=ArithmeticInitialApplicationCopy.first.
-Local Ltac moved m H L:=let tmp:=fresh in pose proof (m _ H) as tmp;rewrite L in tmp;exact tmp.
+Local Ltac moved m H L := ea_transport m H L.
 Definition continuation G X p s f x l h Z:=forall K g r V C a v,ext G K g->derives K (first (ren g X)(rs g p)(rs g s)(rn g f)(rn g x) r (rn g l)(rn g h) V C a v)->derives K (rename_formula g Z).
 Definition lift G X p s f x l h Z K g (m:ext G K g)(go:continuation G X p s f x l h Z):continuation K (ren g X)(rs g p)(rs g s)(rn g f)(rn g x)(rn g l)(rn g h)(rename_formula g Z).
 Proof.

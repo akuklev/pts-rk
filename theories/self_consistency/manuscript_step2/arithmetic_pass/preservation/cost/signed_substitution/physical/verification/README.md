@@ -1,0 +1,7 @@
+# Physical signed substitution verification
+
+Pinned Rocq 9.2 and OCaml 4.14.2 on macOS freshly compiled all 14 modules of `ManuscriptPhysicalSigned` and the marked probe. All 16 assumption reports closed. Recursive kernel checking covered 2,796 candidate libraries and 150 pristine libraries with matching context summaries. The pristine source came from commit `723cf2ec61c737ae82ba33d2e7db44f650122b0e`. The single-job replay reused 2,580 hash-matched project dependency objects and rebuilt 12 pristine project modules. [Receipt](receipt.json) · [Marked roots](Probe.v) · [Compiler commands and exits](compile.json)
+
+The registered single-job Dune build completed successfully. A preceding lookup of the unregistered elaboration module `ConversionInput` encountered a busy Dune cache and then an unknown target. The final implementation opens the registered typing and label views directly. Both diagnostic runs and the final registered build are in the evidence archive. [Build and kernel logs](evidence.tar.gz)
+
+To reproduce from frozen sources, extract the input archive in a fresh directory with the pinned toolchain active and run `python3 worker.py`. For a source-matched dependency replay, first run `python3 registered.py /absolute/repo /absolute/dune-build/default`, then `python3 worker.py --registered`. The worker freshly compiles the entire physical signed library and probe, independently rebuilds the pristine baseline, compares assumption contexts and checks recursive coverage. [Frozen inputs](inputs.tar.gz) · [Checksums](SHA256SUMS)

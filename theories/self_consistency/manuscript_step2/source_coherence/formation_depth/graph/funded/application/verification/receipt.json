@@ -1,0 +1,93 @@
+{
+  "check": "Private incremental source compilation",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "root": "ManuscriptFundedApplication.Endpoint.at_layout",
+  "units": {
+    "Compact": {
+      "source_sha256": "845224752d2b37592733257900ef01fba3d5dfd3e43bd3293ff455f54ad240b0",
+      "object_sha256": "38f07660470a1eb038532b437e5c16c4afe77ed9c45ae02a4736b8eaae63fdc5",
+      "last_stage": "Compact-1796175865554366000.json",
+      "closed_reports": 1,
+      "attempts": 1
+    },
+    "Cut": {
+      "source_sha256": "90a32a0de5583a261d7128929b35837df34e8fc3a1cd49e41725425583ba53cc",
+      "object_sha256": "fb771543ebef7dc71c8a441fc1e4fd6cd13cf69f82b29cec9ca39d09267c82f0",
+      "last_stage": "Cut-1796176503753816000.json",
+      "closed_reports": 1,
+      "attempts": 4
+    },
+    "Endpoint": {
+      "source_sha256": "c5b94ad9507b99d99784b7d628f397b8586d8f8387a7b36f8ef618f1614d3c2a",
+      "object_sha256": "13acdfefb975f626b14d00801573298c1b82fef8bdcf843bbd320794bb8bc367",
+      "last_stage": "Endpoint-1796177116079895000.json",
+      "closed_reports": 1,
+      "attempts": 1
+    },
+    "Images": {
+      "source_sha256": "8836b263c1ee9deec147923c62c6b608527ce2d89344cb75b7508e4fdfd4d2ea",
+      "object_sha256": "e84c85ed383e171e874a3bfe82728afe2fc88accac47fcfbf68c30aa0ac42af9",
+      "last_stage": "Images-1796175914063372000.json",
+      "closed_reports": 1,
+      "attempts": 1
+    },
+    "Issued": {
+      "source_sha256": "994c2741637808f7a5f1d974ce78e84df26a91e4aeb395f8f726366a37b98ed8",
+      "object_sha256": "0e3eea0cf5b59aa1ab9d02a08677b811e381d34608e582a3bfb5c07dcd7ada6a",
+      "last_stage": "Issued-1796176382480135000.json",
+      "closed_reports": 1,
+      "attempts": 1
+    },
+    "Packed": {
+      "source_sha256": "61c6f827f74346a980e3358f83771f3eb6f354363406776122b977156c0fa884",
+      "object_sha256": "443ea6b6be911be630fbab3a4c88d67d85764a5c38038d73837500a798b9d6f9",
+      "last_stage": "Packed-1796176863479847000.json",
+      "closed_reports": 0,
+      "attempts": 4
+    },
+    "Payment": {
+      "source_sha256": "7ad1ccef4805639cddad5435f413aae177a5f26a38781f04df45e007584bb5d3",
+      "object_sha256": "30bfc8bc2edf176dc471efdbcaa08c0205e9e18f8532c73b1be7113a2165227a",
+      "last_stage": "Payment-1796175840867560000.json",
+      "closed_reports": 2,
+      "attempts": 3
+    },
+    "Ports": {
+      "source_sha256": "e816a49d28ed0d0c79fe8250e4f9f973ed2614f06736267a7dda93c9199acdc4",
+      "object_sha256": "cd05dea3646a42798d7a106892b55e1d4ee649491dfe993d19142d91d6ddef91",
+      "last_stage": "Ports-1796175973913613000.json",
+      "closed_reports": 1,
+      "attempts": 1
+    },
+    "Replay": {
+      "source_sha256": "8dece7c0092d906fbb6245482a5c8e6bea8259f7632620b12f517ddf25cf00d0",
+      "object_sha256": "24cf1b785e5a6a4f758daf0ac624d07c716e93ed124f6135345afd59f0408c46",
+      "last_stage": "Replay-1796176065003337000.json",
+      "closed_reports": 2,
+      "attempts": 1
+    },
+    "Select": {
+      "source_sha256": "697831299ac01c5e401c7268525a2934829ee80e1c6ae0d1e5463afc6fb90c6b",
+      "object_sha256": "a1c36139dbf4343d305d05be223cb07c147611f040e7b3334ec1640200a19611",
+      "last_stage": "Select-1796177106192792000.json",
+      "closed_reports": 1,
+      "attempts": 3
+    },
+    "Site": {
+      "source_sha256": "12f0a8ec9aef3839f9d392b980422ba40e1177ad4222e223add116b492ff4c9c",
+      "object_sha256": "6d3ad7c0983e1b12816e993cad7b0888ef1c09ba719ec5713ad28aa88080233e",
+      "last_stage": "Site-1796177044343169000.json",
+      "closed_reports": 0,
+      "attempts": 3
+    },
+    "Weak": {
+      "source_sha256": "6bad0771d9d4e41b53673429755f826e79dc8c0a0cb5d19053ec29635231f20c",
+      "object_sha256": "885307c50244b55b8b2a16cb511bbc071130b3c891b0a035c58ffa4d60cea6fa",
+      "last_stage": "Weak-1796176927425997000.json",
+      "closed_reports": 1,
+      "attempts": 2
+    }
+  },
+  "closed_reports": 12,
+  "scope": "Single-job warm compiler. The coordinated parent acceptance owns recursive kernel coverage and pristine comparison."
+}

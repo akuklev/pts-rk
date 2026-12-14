@@ -1,6 +1,6 @@
 (** The auxiliary equality checker can cover both physical workers and the ordinary substitution normalization price. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryCarrier
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticAuxiliaryScope ArithmeticAuxiliaryTypingConstructors
@@ -30,7 +30,7 @@ Definition cover G K J Z (b:derives G (Le (reserve K J) Z)):derives G
 Proof.
  unfold reserve in b;repeat apply and_intro. all: eapply transitive;[|exact b];part.
 Defined.
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Definition worker G K J Q op xs (mk:derives G (conditions K)) (mq:derives G (P.conditions Q))
  (b:derives G (Le (reserve K J) (P.bound Q)))
  (h:derives G (ArithmeticHereditaryFacts.fact (worker_table K) (Succ (worker_bound K)) op xs)):

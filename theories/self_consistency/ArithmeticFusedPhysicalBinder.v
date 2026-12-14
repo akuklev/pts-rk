@@ -2,7 +2,7 @@
     traversing an arbitrary terminal insertion. The recovery reserves concern
     actual query codes; no intermediate typing or normality is assumed. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticTypedEnvironmentSyntax
  ArithmeticOffsetSubstitutionSetup ArithmeticOffsetShiftCoherenceSetup ArithmeticOffsetScope
@@ -28,7 +28,7 @@ Local Abbreviation ctx P n D:=(fact (Q.scope_table P) (Succ (Q.scope_bound P)) C
 Local Abbreviation ext:=(binary StructuralCodes.GExtend).
 Local Abbreviation sort:=(unary StructuralCodes.TSort).
 Local Abbreviation ty P:=(ArithmeticTypedEnvironmentSyntax.typing (ArithmeticFusedFutureEntry.readout P)).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let Z:=constr:(and_right _ _ _ H) in field Z].
+Import EAProofTactics.ProjectField.
 
 Definition extension_envelope G B n X V
  (bn:derives G (Le (Succ n) B)) (bx:derives G (Le X B)) (bv:derives G (Le V B))

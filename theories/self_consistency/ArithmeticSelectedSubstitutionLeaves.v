@@ -2,7 +2,7 @@
     restored, is already normal at the first contractum. Thus the endpoint
     of the actual residual history is determined at every replay length. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticArgumentPruning ArithmeticSubstitutionVariableValues ArithmeticOperationLeaves
  ArithmeticShiftCancellation ArithmeticOriginalModelExistence ArithmeticModelCarrier ArithmeticAdditionCancellation ArithmeticDigitBounds
@@ -19,7 +19,7 @@ Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next.
 Local Abbreviation contracted:=ArithmeticParallelPassViewSyntax.contracted.
 Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac carry m H law:=let h:=fresh in pose proof (m _ H) as h;rewrite law in h;exact h.
+Local Ltac carry m H law := ea_transport m H law.
 Definition pinned G P q n t x v L r u (M:derives G (conditions P)) (Q:derives G (frame q)) (V:derives G (normal P n v))
  (H:derives G (next q n t x L r u))
  (compute:forall J f y,move G J f->derives J (contracted (ren f q)(rn f t)(rn f x) y)->derives J (Eq y (rn f v))):

@@ -2,7 +2,7 @@
     the earlier completed application, and the genuine computed sibling.
     The new worker outcomes are never supplied. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticDomainDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticDomainDeductions
  ArithmeticCallBounds ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticModelCarrier ArithmeticBinaryConstructors ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticStructuralCallBounds ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormalOperations ArithmeticTypedDestinationCarriers ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup ArithmeticIdentityReplaceSetup ArithmeticSupportedLiftResult ArithmeticNormalizedProgram
  ArithmeticFusedSpineOrigin ArithmeticFusedSpineReplay ArithmeticFusedSpineHead ArithmeticFusedSpineImages ArithmeticFusedSpineExtension ArithmeticFusedSpineTelescope ArithmeticFusedSpineComparison ArithmeticFusedSpineTrace ArithmeticFusedSpineTyping ArithmeticFusedMixedTelescope
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedFlatRequest.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation lam:=(binary TLam).
 Local Abbreviation pi:=(binary TPi).
@@ -24,7 +24,6 @@ Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum.
 Local Abbreviation look:=ArithmeticFusedSpineTelescope.scope.
 Local Abbreviation shifted:=ArithmeticSupportedLiftResult.shifted.
 Local Abbreviation rf:=ArithmeticFusedFlatFuture.fields.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Definition maximum m z E:=sum [m;square E;raw z].
 Definition charge I P O S N m z k n E u t T:=let d:=maximum m z E in
  And (ArithmeticFusedSpineComparison.resources I P N (K P) d n u) (And (ArithmeticFusedSpineTrace.resources I P N O d)

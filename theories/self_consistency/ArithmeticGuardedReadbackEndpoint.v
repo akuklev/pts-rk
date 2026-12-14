@@ -1,14 +1,14 @@
 (** The two real dependent readbacks determine the guarded worker outputs.
     This also applies when both substituted terms contain applications. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedSingleSetup ArithmeticFusedRankOneBeta ArithmeticGuardedArgumentWorker
  ArithmeticGuardedArgumentEndpoint ArithmeticGuardedArgumentSelection ArithmeticGuardedSubstitutionSort ArithmeticGuardedArgumentCarriers ArithmeticNormalReadIdentity
  ArithmeticNeutralClassifierReadback ArithmeticTypedSourceTransfer ArithmeticSourceTypedEndpoint ArithmeticFactTransport ArithmeticCapturedLowerEntry
  ArithmeticTypedEnvironmentSyntax ArithmeticSingleModelSelection ArithmeticTypedSingleModelLimits ArithmeticHereditaryNormalSyntax ArithmeticArgumentPruning ArithmeticSourceModelWitnesses.
 Module ArithmeticGuardedReadbackEndpoint.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation source:=ArithmeticTypedSingleSetup.source.
 Local Abbreviation width:=ArithmeticFusedRankOneBeta.output.
@@ -21,7 +21,6 @@ Local Abbreviation srt:=(unary TSort).
 Local Abbreviation size:=ArithmeticGuardedArgumentSelection.size.
 Local Abbreviation funded:=ArithmeticGuardedArgumentSelection.funded.
 Local Abbreviation rhs P n U t u x h:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound P)(syntax_table P)(normal_bound P)(normal_table P) n U t u x h).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let p:=constr:(and_right _ _ _ H) in get p].
 Local Ltac near H:=first [get H|let p:=constr:(and_left _ _ _ H) in get p|let p:=constr:(and_right _ _ _ H) in near p].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|assumption|exact tt].
 Definition at_rows G H N n D A U a av t C c u z x h y j

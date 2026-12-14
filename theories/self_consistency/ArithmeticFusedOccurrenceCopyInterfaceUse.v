@@ -3,7 +3,7 @@
     lambda with that interface, its real calling application compares and
     pays the next contractum. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedOccurrenceInduction ArithmeticUniformRankedNodes ArithmeticUniformStampObservers
  ArithmeticUniformLambdaView ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta ArithmeticUniformSweepProvenance ArithmeticUniformSweepSite
@@ -15,7 +15,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyInterfaceUse.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation lam:=(binary TLam).
 Local Abbreviation app:=(binary TApp). Local Abbreviation var:=(unary TVar). Local Abbreviation stamp:=ArithmeticRankedRedexProgram.app_stamp.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation model:=ArithmeticRankedRedexCases.model_at.
@@ -31,7 +31,6 @@ Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready. Local Abbreviatio
 Local Abbreviation site:=ArithmeticUniformSweepSite.site. Local Abbreviation call:=ArithmeticUniformSweepProvenance.call.
 Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame. Local Abbreviation op:=ArithmeticRankedRedexProgram.Application.
 Local Abbreviation align:=ArithmeticUniformSweepBetaSource.align.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem at_copy G fp w (F:firing G fp) N i j (W:derives G(model w))
  (L:derives G(reading w N (after F 3)(after F 11)i j))
  (E:derives G(post(obs F)(before F)(after F)(price F)(mark F)(ArithmeticFusedOccurrenceCopyFlow.flag G fp F))):

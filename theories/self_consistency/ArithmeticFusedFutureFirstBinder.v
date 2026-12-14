@@ -3,7 +3,7 @@
     rank-one child. The source typing and target Wf may come from different
     finite tables. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticRelativeModelCarrier ArithmeticModelCarrier ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticJointEnvironment ArithmeticFusedTerminalEnvironment ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticWorkerConstructionSetup ArithmeticOffsetEnvironmentSetup
  ArithmeticJointFrameSyntax ArithmeticJointFrameInitial ArithmeticJointWorkerStorage ArithmeticSupportedEnvironmentInitial ArithmeticSupportedEnvironmentSyntax ArithmeticFusedWorkerRow
@@ -27,7 +27,7 @@ Local Abbreviation wf:=ArithmeticFusedWorkerRow.wf.
 Local Abbreviation env:=ArithmeticJointEnvironment.environment.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation startlog:=ArithmeticFusedZeroInitialFrame.log_start.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+Import EAProofTactics.ProjectField.
 Module Z:=ArithmeticFusedFutureBinderActions.ArithmeticFusedFutureBinderActions.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.

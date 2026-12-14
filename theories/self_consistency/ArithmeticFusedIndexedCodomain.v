@@ -1,7 +1,7 @@
 (** Open a retained physical binder and recover its original-context
     joint interpretation on the same compact shifted list and domain. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticClauseFormula ArithmeticArgumentPruning ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryProgram
  ArithmeticTypedEnvironmentSyntax ArithmeticSupportedLiftResult ArithmeticLiftedEnvironmentSyntax ArithmeticTypedVariable
@@ -29,7 +29,7 @@ Local Abbreviation lift:=ArithmeticLiftedEnvironmentSyntax.lifted.
 Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation shift:=ArithmeticSupportedLiftResult.shifted.
 Local Abbreviation joint O K D k C n E Y:=(J.environment O K D (worker_bound K) Zero k C n E Y).
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
+Import EAProofTactics.ProjectField.
 Definition basis O K S b n k C E:=And (Z.support O K S b n k C E)
  (And (scoped K n k E) (ArithmeticHereditaryNormalSyntax.environment K n E)).
 Lemma basis_ren O K S b n k C E f:rename_formula f (basis O K S b n k C E)=

@@ -2,7 +2,7 @@
     normal output with a script at most as large, in a checker shared by all
     positions. No premise about the endpoint's shape or typing is needed. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticHereditaryNormalSetup ArithmeticDevelopedReadbackFixed ArithmeticDevelopedReadbackSupply ArithmeticFusedZeroSelection
  ArithmeticRankedHistoryAtDigit ArithmeticRankedHistoryDescent ArithmeticRankedOccurrenceInduction ArithmeticParallelPassObservation
  ArithmeticNormalHistorySyntax ArithmeticNormalHistoryNodeSyntax ArithmeticSuperdevelopment ArithmeticSourceModelWitnesses
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticDevelopedReadbackHistory.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation read:=ArithmeticDevelopedReadbackSupply.reading.
 Local Abbreviation cert:=ArithmeticDevelopedReadbackFixed.cert. Local Abbreviation room:=ArithmeticDevelopedReadbackFixed.room.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history.
@@ -28,7 +28,6 @@ Defined.
 Definition fields (q:nat->term) n L len v Q d u (i:nat):=match i with
  |0=>q 0|1=>q 5|2=>n|3=>L|4=>len|5=>v|6=>normal_bound Q|7=>normal_table Q|8=>d|_=>u end.
 Definition width (q:nat->term)n t u:=sum[n;t;u;Exp(Succ(q 0))].
-Local Ltac lift m a law:=let h:=fresh in pose proof(m _ a) as h;rewrite law in h;exact h.
 Definition supplied G b q P Q H n t v len L u d j z X (mp:derives G(conditions P))(mq:derives G(conditions Q))(fund:derives G(room Q X d))
  (fr:derives G(frame q))(sh:derives G(sup (syntax_bound Q)(syntax_table Q)(Succ(syntax_bound Q))H))
  (outer:derives G(Le(q 0)(syntax_bound Q)))(inner:derives G(Le(q 2)(syntax_bound Q)))(cap:derives G(Le(Exp(Succ(q 0)))X))

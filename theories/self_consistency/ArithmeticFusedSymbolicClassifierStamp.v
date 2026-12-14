@@ -2,7 +2,7 @@
     root has grade zero because it is typed by a sort. Occurrences of the
     bound variable retain the grade of the actual domain. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticArgumentPruning ArithmeticCheckerProgram ArithmeticCapturedBetaEndpoint ArithmeticOrderDeductions ArithmeticDomainDeductions ArithmeticInductionSyntax ArithmeticDomainSyntax ArithmeticBinaryConstructors
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda
  ArithmeticSelectedStampWitness ArithmeticSelectedStampStorage ArithmeticSelectedStampTyping ArithmeticSelectedStampSynthesis
@@ -11,14 +11,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicClassifierStamp.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready. Local Abbreviation frame S1 X:=(ArithmeticSelectedDeclarationHead.inputs S1 (prefixes X)(obs X)).
 Local Abbreviation parts:=ArithmeticTypedSourceProductTyping.components. Local Abbreviation typ:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sorted:=ArithmeticWorkerBodyLabelledLambda.sorted.
 Local Abbreviation xt:=(binary GExtend). Local Abbreviation pi:=(binary TPi). Local Abbreviation lam:=(binary TLam).
 Local Abbreviation sel:=ArithmeticSelectedStampStorage.sel.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in field v].
 
 Definition marked X n D A B i l h:=And (payload X (Succ n)(xt D A)B Zero l h)(sel (obs X)(selections X)(Succ n)Zero B l i).
 Lemma marked_ren X n D A B i l h f:

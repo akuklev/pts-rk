@@ -2,7 +2,7 @@
     cutoff. The target lookup determines its normal value even when the
     source occurrence, for instance an intermediate operator, has no read. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticCapturedBinderRows ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection
  ArithmeticDomainSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticFusedSymbolicVariableDepth ArithmeticFusedSymbolicDeclarationPackage
  ArithmeticFusedSymbolicDeclarationMap ArithmeticFusedSymbolicOffsetRoot ArithmeticDevelopedDeclarationLift ArithmeticFusedPathDeclaration ArithmeticFusedSymbolicOffsetSite
@@ -16,7 +16,7 @@ Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation dst
 Local Abbreviation get Q E i T:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[E;i;T]).
 Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbreviation site:=ArithmeticFusedSymbolicOffsetSite.site.
 Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path. Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 Definition output G F n k u T D i Z:=forall J f raw script V,mv G J f->
  derives J(row(dst(O.rename_parameters f F))(rn f n)(rn f k)(rn f u)(rn f T)raw script V)->
  derives J(get(dst(O.rename_parameters f F))(rn f D)(rn f i)V)->derives J(rename_formula f Z).

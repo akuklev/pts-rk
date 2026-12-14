@@ -1,6 +1,6 @@
 (** The two sequential rows of a retained dependent application come from running the combined-environment worker once at a fixed observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedZeroSelection ArithmeticGroundHornSyntax ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticFusedZeroFrameWitnesses ArithmeticFusedFlatPreparation ArithmeticFusedFlatTrace ArithmeticTypedDestinationCarriers ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormal ArithmeticTypedReplacementSyntax StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedZeroSelection ArithmeticGroundHornSyntax ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticFusedZeroFrameWitnesses ArithmeticFusedFlatPreparation ArithmeticFusedFlatTrace ArithmeticTypedDestinationCarriers ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormal ArithmeticTypedReplacementSyntax StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticJointEnvironment ArithmeticFusedWorkerRow ArithmeticFusedZeroObserved ArithmeticWorkerConstructionSetup ArithmeticIdentityReplaceSetup
  ArithmeticFusedSpineTyping ArithmeticFusedSpineTrace ArithmeticFusedSpineComparison ArithmeticFusedCompactVariableOrigin ArithmeticBinaryConstructors.
@@ -8,7 +8,7 @@ Module ArithmeticFusedFlatPair.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation upI:=ArithmeticIdentityReplaceSetup.rename_parameters.
 Local Abbreviation upP:=ArithmeticWorkerConstructionSetup.rename_parameters.
 Local Abbreviation Ext:=(binary GExtend).
@@ -16,7 +16,6 @@ Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed.
 Local Abbreviation trace:=ArithmeticFusedSpineTyping.trace.
 Local Abbreviation common:=ArithmeticFusedSpineTyping.common.
 Local Abbreviation data:=ArithmeticFusedSpineTrace.data.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition state I P O K S N Q (f:nat->term):=And (ArithmeticFusedSpineComparison.resources I P N Q (f 8) (f 2) (f 6))
  (And (ArithmeticFusedSpineComparison.input I N Q (f 8) (f 0) (f 2) (f 4) (f 5) (f 6))
  (And (ArithmeticFusedSpineTrace.resources I P N O (f 8))

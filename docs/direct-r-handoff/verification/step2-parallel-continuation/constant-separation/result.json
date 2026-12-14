@@ -1,0 +1,32 @@
+{
+  "checked": 398,
+  "context_matches": true,
+  "inventory_sha256": "988e3be19b85bd8a94dac89c5a4190bd622f9aa9a11d548c2ea2e67db094265b",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_checked": 150,
+  "reports": [
+    "ArgumentSelection.universal",
+    "ArithmeticEnvelope.start",
+    "ArithmeticEnvelope.advance",
+    "CheckedEquality.written_edges",
+    "CheckedEquality.checked_equality",
+    "CheckedEquality.constant_separation",
+    "CheckedEquality.sort_product_separation",
+    "CostHistory.universal",
+    "FiniteObservations.raw_step",
+    "ObservationCases.membership",
+    "ObservationCases.newest",
+    "ObservationChecker.read_observation",
+    "ObservationChecker.write_observation",
+    "ObservationChecker.written_price",
+    "ObservationProgram.build_table",
+    "ObservationProgram.sort_observed",
+    "ObservationProgram.sort_inversion",
+    "SourceObservations.source_transport",
+    "SourceObservations.transport_witness_checked",
+    "VariableCut.read_variable",
+    "VariableCut.variable_cut",
+    "VariableCut.lambda_body",
+    "VariableCut.identity_redex"
+  ]
+}

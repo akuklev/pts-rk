@@ -1,0 +1,151 @@
+{
+  "namespace": "ManuscriptCompactPassInput",
+  "endpoints": [
+    "ManuscriptCompactPassInput.Wires.from_row",
+    "ManuscriptCompactPassInput.Wires.universal",
+    "ManuscriptCompactPassInput.Seed.erased",
+    "ManuscriptCompactPassInput.HitOperand.wire",
+    "ManuscriptCompactPassInput.HitOperand.price"
+  ],
+  "checked_site_premise": "Incoming site and models; genuine arbitrary-model six typing of processed U at depth a0. The price also consumes the round funding formula.",
+  "price": "ambient(U) <= Q(Succ entering_digit); Q(Succ v) <= iterate 3 v",
+  "mode": "Local single-job Rocq compilation and focused object checking against existing dependency objects.",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "scratch": "/Users/akuklev/air/pts-rk/_build/compact-pass-input.pTXMeYSr",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "dune_sha256": "343f63bfeb8150d56eee1abcc1650a8607e4e720dd67199416ac41ef75e48a39",
+  "modules": {
+    "InputMass": {
+      "source_sha256": "d09b58ac7666439a58543a234427b3dda13d28061bfd2decabe8cde027ff5b6b",
+      "object_sha256": "8acedbf1d2d0dd68a9f1eafb817086f74b4c809cd981ac93c88a3d35e413a8ec",
+      "compile_log_sha256": "83c79dadc3bc37d4703273088f6d58b0b8a11107362f1e92586ab3d34c9416b7",
+      "object_mtime_utc": "2026-12-01T03:21:12.976023+00:00",
+      "flags": "args-first",
+      "compile_exit": 0,
+      "closed_assumption_reports": 1
+    },
+    "ScopePrice": {
+      "source_sha256": "9212093a51bae41f27e4f717041a8ce084c2a53838cd3201f49f44bc2361f83d",
+      "object_sha256": "d779fadcf2f26a762360b6b27fca89673932017ff22f0dafee46e3120849dd39",
+      "compile_log_sha256": "fae98d29678a10d23afa172740bbd4190bdd4753e74a46fae2bcbe429667eb68",
+      "object_mtime_utc": "2026-12-01T03:21:35.790929+00:00",
+      "flags": "args-first",
+      "compile_exit": 0,
+      "closed_assumption_reports": 0
+    },
+    "Recover": {
+      "source_sha256": "dbd9329247dcf1c46dc51dbae97a424673439e622816f12d86d1ade820c578e5",
+      "object_sha256": "bb99040eaa1941c774c1d4fee2e80786bfe86a0d57735c148101cfd7ff0c8452",
+      "compile_log_sha256": "dacff85814ddce9877d841e5a687f0c7d32c6635926ed0b202f8e6295e3d2443",
+      "object_mtime_utc": "2026-12-01T03:19:21.991062+00:00",
+      "flags": "args-first",
+      "compile_exit": 0,
+      "closed_assumption_reports": 0
+    },
+    "Measured": {
+      "source_sha256": "04ec5cbd3def926856eabb0bd9c5d583fa576c7de39f617a5e9905a6cf215689",
+      "object_sha256": "1a12f668f3d3391302e9c56f5e90b7b1b6315e3fff3ba8bea2065f67e989dace",
+      "compile_log_sha256": "4afdcb64d03dbb5e6b0c017f96a7cbcf7a0e9e3f534514e27f3875d16c521f11",
+      "object_mtime_utc": "2026-12-01T03:24:04.377468+00:00",
+      "flags": "args-first",
+      "compile_exit": 0,
+      "closed_assumption_reports": 0
+    },
+    "Wires": {
+      "source_sha256": "e5b78ec69184151d6c0a7c54997e2745b4c06fc46d83faeaf440a9ceabdfda9e",
+      "object_sha256": "9d59bd1cababd213ffe61a609d5d4781cc57722cfb04e06cf4fdc773b8af79fc",
+      "compile_log_sha256": "b8d561b072db8d07a3e251d5539601233173bad8f82be3c29e27776071f4bb75",
+      "object_mtime_utc": "2026-12-01T03:24:13.521046+00:00",
+      "flags": "args-first",
+      "compile_exit": 0,
+      "closed_assumption_reports": 2
+    },
+    "Seed": {
+      "source_sha256": "a431db148a7f4ea33d3c296720143cf5eb61e27ad08c13b5744499214c0e2c46",
+      "object_sha256": "dcc89808ebb26e4855e632f42a7afd53cd5aa601023c175409beb23b632e8d76",
+      "compile_log_sha256": "fa9390578d908d1ee1df09751e8fb023b25023397abbfe978d372fc3bf4d6755",
+      "object_mtime_utc": "2026-12-01T03:34:08.671144+00:00",
+      "flags": "args",
+      "compile_exit": 0,
+      "closed_assumption_reports": 3
+    },
+    "HitMass": {
+      "source_sha256": "007f19c77bc8a6f7ad0b92cefa2cf10272106ab317b50af36a34212affc93779",
+      "object_sha256": "156b2ac70bcde669572d8cb4cc06895eb07884668e2bbffdc9c48d53c6eefe16",
+      "compile_log_sha256": "3b34426c5b03dc78e9d88632898f522976f4c3f515b340c60ab42bf7582b47dc",
+      "object_mtime_utc": "2026-12-01T03:33:01.098443+00:00",
+      "flags": "args",
+      "compile_exit": 0,
+      "closed_assumption_reports": 0
+    },
+    "TypedInput": {
+      "source_sha256": "48f4a73b6f61220e93e2989e981cc7aaf9543045de103666b78ea25badeb9b05",
+      "object_sha256": "8b56bf331d0ba9ab3b1209dddbb9eac9665780804b64e50427f5cbfdaec6d625",
+      "compile_log_sha256": "313bb5ae9644d8847cfb7c543c933cb7d8c45578d36d217dfe7e33abf5220474",
+      "object_mtime_utc": "2026-12-01T03:32:41.851615+00:00",
+      "flags": "args",
+      "compile_exit": 0,
+      "closed_assumption_reports": 1
+    },
+    "TypedWire": {
+      "source_sha256": "30f02dd84dcc1c545ea07eeac689b0a0e5006cd32d6b23fb468bf4c4bd3b859f",
+      "object_sha256": "1efe42d28658cec9f408f677c8be21869a9175d3786e237626e17b3052a01beb",
+      "compile_log_sha256": "0e7e398642a0b48e918f13e6db45ff07c17bfaf59dc86ade69973b07ef5a09d9",
+      "object_mtime_utc": "2026-12-01T03:33:45.698632+00:00",
+      "flags": "args",
+      "compile_exit": 0,
+      "closed_assumption_reports": 1
+    },
+    "HitOperand": {
+      "source_sha256": "21950675eae43a0959ed5a72ff4c4512d07f5c5711aae41afacbf7d62f7f0695",
+      "object_sha256": "fa5f43df1d82bd4fc95b6d04f569dbfa6553e688f0f82dc20f640456630549cb",
+      "compile_log_sha256": "90055bfe512c2a740ee4c462a8e131afbeb95074c9d39aba1cefd37418c40c50",
+      "object_mtime_utc": "2026-12-01T03:34:54.434760+00:00",
+      "flags": "args",
+      "compile_exit": 0,
+      "closed_assumption_reports": 2
+    }
+  },
+  "compile_command": "rocq compile -q -time <module flags, one argument per line> Module.v",
+  "kernel": {
+    "exit": 0,
+    "start_utc": "2026-12-01T03:38:13.492856+00:00",
+    "end_utc": "2026-12-01T03:38:17.832129+00:00",
+    "exact_command": "candidate-command.json in archive",
+    "coverage": [
+      "InputMass",
+      "ScopePrice",
+      "Recover",
+      "Measured",
+      "Wires",
+      "Seed",
+      "HitMass",
+      "TypedInput",
+      "TypedWire",
+      "HitOperand"
+    ],
+    "additional_norec": [
+      "Corelib.ssr.ssrunder",
+      "Stdlib.Arith.PeanoNat"
+    ],
+    "context_matches_existing_pristine": true,
+    "pristine_log": "_build/native-priced-main/evidence/upstream-kernel.log",
+    "pristine_log_sha256": "c212847fc878736ff8335f924a492038049d7478c7fb0553349be54b564abdb1",
+    "candidate_log_sha256": "55e1cb160db78c114d0aae099edd584ef26a075d76205183aa285c7b492dba39"
+  },
+  "consumer": {
+    "name": "ManuscriptCompactDonor.Hit.from_site",
+    "source_sha256": "c087709effe78694b23fc73a0fd07c0e54f1e8cbf3116a55be96e66ab7407e51",
+    "evidence": "_build/compact-donor-hit/Hit.json",
+    "evidence_sha256": "8919ad4dea5f3fb10f0aa7d9805e1fdadbcddc0f4a525bcfca0d3b19fbddbad8"
+  },
+  "evidence_archive": {
+    "file": "candidate.tar.gz",
+    "sha256": "029918ffefa2bccbf463bbaf4ddfaaa1f758c59533f3dd233e0cc60a72d8946a"
+  },
+  "development_notes": [
+    "Direct checks resolved import names, numeral inference, and context renaming in the bounded blocks.",
+    "First -norec pass checked all ten project objects. Checking the two standard-library objects used by the pristine comparison resolves their opaque constants in the final context.",
+    "Unrequested continuation toward dropping processed typing was stopped and excluded from this candidate."
+  ]
+}

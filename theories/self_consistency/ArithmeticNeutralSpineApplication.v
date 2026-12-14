@@ -1,6 +1,6 @@
 (** If substitution makes an original neutral application contract, the genuine weak step triggers the proper source-operator induction hypothesis. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticNormalizedProgram ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax
  ArithmeticParallelPassBounds ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticArgumentPruning ArithmeticCapturedLowerEntry ArithmeticCapturedGeneratedHeads ArithmeticCapturedBinderRead ArithmeticCapturedBinderRows
  ArithmeticCapturedPairedBinders ArithmeticCapturedBinderSources ArithmeticCapturedLambdaTyping ArithmeticCapturedProductTyping ArithmeticCapturedBetaEndpoint ArithmeticTypedSourceTransfer.
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import ArithmeticQuantifierBlocks ArithmeticC
 From PTSrk.SelfConsistency Require Import ArithmeticNeutralSpineInduction ArithmeticCapturedApplicationSubstitution ArithmeticCapturedWeakApplication ArithmeticNormalizedApplicationOrigin ArithmeticJointBetaInputs ArithmeticSourceBetaApplicationParts ArithmeticTreeDeductions.
 Module ArithmeticNeutralSpineApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
-Import ArithmeticDomainDeductions.ArithmeticDomainDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticInductionSyntax.ArithmeticInductionSyntax ArithmeticStrongInduction.ArithmeticStrongInduction ArithmeticClauseFormula.ArithmeticClauseFormula.
+Import ArithmeticDomainDeductions.ArithmeticDomainDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticInductionSyntax.ArithmeticInductionSyntax ArithmeticStrongInduction.ArithmeticStrongInduction ArithmeticClauseFormula.ArithmeticClauseFormula EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation action:=ArithmeticSuperdevelopmentSubstitutionInduction.sub.
@@ -32,7 +32,6 @@ Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation app:=(binary TApp).
 Local Abbreviation pi:=(binary TPi).
 Local Abbreviation orig:=ArithmeticNormalizedApplicationOrigin.parts.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition smaller P (p:nat->term) t F T x:=And (ty P (p 0)(p 1) F T)(And (nf P (p 0) F)(And (Not (lambda F))
  (And (sub P (p 2)(p 3) F x)(Le (Succ F) t)))).

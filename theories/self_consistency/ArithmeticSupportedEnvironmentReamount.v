@@ -1,7 +1,7 @@
 (** Restrict destination prefix support to a smaller future range. All
     carriers, offset maps, witnesses and worker facts remain the same. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetReamount ArithmeticTypedOffsetPrefix
@@ -17,7 +17,7 @@ Local Abbreviation reamount:=ArithmeticTypingOffsetReamount.at_amount.
 Local Abbreviation scope:=ArithmeticTypingOffsetOrigin.type_scope.
 Local Abbreviation future:=ArithmeticFusedFutureTyping.all_prefixes.
 Local Abbreviation typed:=ArithmeticTypedEnvironmentSyntax.typing.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in getH T].
+Local Ltac getH H := ea_project H.
 Lemma at_up P a I k:up_parameters k (reamount P a I)=reamount (up_parameters k P) (up k a) (up k I).
 Proof. destruct P;reflexivity. Qed.
 Definition query G P J n D t A a I d E u V

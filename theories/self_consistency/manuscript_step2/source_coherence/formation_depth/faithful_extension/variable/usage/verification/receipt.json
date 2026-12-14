@@ -1,0 +1,86 @@
+{
+  "public": "ManuscriptFaithfulUsage.Caller.paired",
+  "registered_build": "run.F6A5AB",
+  "registered_exit": 0,
+  "checks": "Focused rocq check on the registered objects. Dependencies outside the listed check set were loaded from the pinned cache.",
+  "modules": {
+    "ManuscriptFaithfulDispatch.Introduce": {
+      "v": "93284c699128d9a57d62358dec1601de451b409c525031401457a755051714db",
+      "vo": "e2f906d1fd5dc50877811694c9978ed4d4b78dcd6fe8fcb3f934538b368de995",
+      "assumptions": [
+        "put"
+      ],
+      "build_report": "run.XaodO4"
+    },
+    "ManuscriptFaithfulDispatch.Split": {
+      "v": "99c6d38b994ccc7359276d05fdeffac77d44755845f232fcc9d3786298780f0e",
+      "vo": "1d9b8e02d6254dc2181dbece60661832dbdddcafa5789a8aec9075b014dd9c78",
+      "assumptions": [
+        "lookup",
+        "input"
+      ],
+      "build_report": "run.XaodO4"
+    },
+    "ManuscriptFaithfulDispatch.Dispatch": {
+      "v": "24f59d88687f3febdedee61eb366358f5464c6f9972e2404ec2766d3413c441e",
+      "vo": "f3197816f928c1b2de3daba059b05a96a29f39877848752cbe9ee0389e0af979",
+      "assumptions": [
+        "extend"
+      ],
+      "build_report": "run.XaodO4"
+    },
+    "ManuscriptFaithfulDispatch.Banks": {
+      "v": "0123526cb5466c01f0455662f031fccfd55c6dc2062268ef99681e8798d604ea",
+      "vo": "d814d6342c23a6adba6754ed2635263db595b730f860d2949e8d64eb589618d5",
+      "assumptions": [
+        "prefix"
+      ],
+      "build_report": "run.XaodO4"
+    },
+    "ManuscriptFaithfulCases.Measured": {
+      "v": "d18c211ddb5eebb6802379c3e0146e4a52b469c33fd00e983bc6e0d4daa539be",
+      "vo": "f55d34cec9f209f40147176cdefe78a60b67b72582c295af6511af50606a3284",
+      "assumptions": [
+        "extend"
+      ],
+      "build_report": "run.XaodO4"
+    },
+    "ManuscriptFaithfulCases.Literal": {
+      "v": "99754f2e2591d8dc212537e3ceb18e6f4b609a578dff20c67f5de7630094e57b",
+      "vo": "b8a6d883e9ed5067fce7d2777ce3455186ae61e9c0f352ab00bf952c9f5f1c64",
+      "assumptions": [
+        "select",
+        "restrict"
+      ],
+      "build_report": "run.XaodO4"
+    },
+    "ManuscriptFaithfulVariable.Endpoint": {
+      "v": "4a69598f15be23852c12f3b1d3e182cbb0bffb93ba9f7a9487dfdea7e6abbee6",
+      "vo": "e0883246a7d00dedb62385f81fbef5af38d0a0326a4c6ae7818b5d8cbaf72100",
+      "assumptions": [
+        "paired"
+      ],
+      "build_report": "run.XaodO4"
+    },
+    "ManuscriptFaithfulUsage.Caller": {
+      "v": "b83cc6ca7accf09ed8a7ebab48801d828df47bf2257466fe96377111faa9aadb",
+      "vo": "48e4d2de4189e90670565e669cb30ba60f1fb151f591578f3040402737ed9de5",
+      "assumptions": [
+        "paired"
+      ],
+      "build_report": "run.F6A5AB"
+    }
+  },
+  "kernel_exit": 0,
+  "checked_support": [
+    "Stdlib.Arith.PeanoNat",
+    "Corelib.ssr.ssrunder",
+    "Stdlib.Logic.ConstructiveEpsilon"
+  ],
+  "closed_reports": 10,
+  "pristine_footer_identical": true,
+  "measured_contract_vo": "674ef51d5cb31791fd76159ff67abe83659b3a38ffac45856ab2ee4effacbe38",
+  "physical_extension_vo": "91739319bf088cd49f714f7e983cae21e2d13683b4723e2f6e6d9f039b6f43b7",
+  "archive": "checks.zip",
+  "sha256": "cfd2a3f38073bdf26636cef5b694c8302e0493966965aa7b82f99f4367c85aae"
+}

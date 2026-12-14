@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptChangedDomain)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptArithmeticPass ManuscriptObservationCost
+  ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptFormationEdge
+  ManuscriptFormationGraph ManuscriptFormationOperator ManuscriptStandaloneWeak ManuscriptFormationJoin
+  ManuscriptFormationEquality ManuscriptSourceDescendants ManuscriptMeasuredRules ManuscriptMeasuredBinder
+  ManuscriptMeasuredCongruence ManuscriptEqualityFamily ManuscriptFundedFrame ManuscriptFundedBinders
+  ManuscriptFundedEntrance ManuscriptFundedApplication ManuscriptFundedSource ManuscriptFundedReplay
+  ManuscriptOriginalReplay ManuscriptFundedBoard ManuscriptCutOffset))

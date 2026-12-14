@@ -1,0 +1,51 @@
+{
+  "endpoint": "ManuscriptProjectionFeasibility.NestedPass.universal",
+  "type": "derives [] sentence",
+  "source_sha256": "257145dea1e204b2d9d72ce7aa019ac33cd9f84ee59ac54a880aac56d9d8f587",
+  "object_sha256": "caf8aefbf2346aed0225d8b7a5f5a8db07050089cb0aa2810b13cebc25d41d71",
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "compile": {
+    "cwd": "/Users/akuklev/air/pts-rk/_build/projection-feasibility.8duAo6gf",
+    "command": "bash check NestedPass",
+    "driver": "#!/bin/bash\nset -eu\ncd \"$(dirname \"$0\")\"\nexport PATH=\"$HOME/.local/share/pts-rk-ci/opam/pts-rk-ci/bin:$PATH\"\nflags=()\nwhile IFS= read -r a;do flags+=(\"$a\");done < args\nfor u in \"$@\";do rocq compile -q -time \"${flags[@]}\" \"$u.v\" > \"$u.log\" 2>&1 || { tail -16 \"$u.log\";exit 1; }; done\n",
+    "args_file": "/Users/akuklev/air/pts-rk/_build/projection-feasibility.8duAo6gf/args",
+    "args_sha256": "fb07d0d2eed5ec6065e39ca66e89b5e2356f0ee625af297fdf5f3f1bd028b7c7",
+    "exit": 0,
+    "assumptions": "Closed under the global context",
+    "log_sha256": "5ec05ed28294df342120fdbb3cd193870b27d952e5433ff9ab4f623bbd122b27",
+    "earlier_errors": [
+      "Missing ArithmeticLogicalDeductions import for under.",
+      "Corrected erroneous qualified module name in the import."
+    ]
+  },
+  "kernel": {
+    "argv": [
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq",
+      "check",
+      "-Q",
+      "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories",
+      "PTSrk",
+      "-Q",
+      "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency",
+      "PTSrk.SelfConsistency",
+      "-Q",
+      "/Users/akuklev/air/pts-rk/_build/projection-feasibility.8duAo6gf",
+      "ManuscriptProjectionFeasibility",
+      "-norec",
+      "ManuscriptProjectionFeasibility.NestedPass"
+    ],
+    "started_utc": "2026-12-01T02:16:50.824979+00:00",
+    "completed_utc": "2026-12-01T02:16:51.348958+00:00",
+    "exit": 0,
+    "scope": "single module against cached dependencies",
+    "log_sha256": "0283ac9155aee3181e7dc3a9dee69b4b1f049baa2e27f7284ac0abf0309c7015",
+    "last_lines": [
+      "  checking cst:ManuscriptProjectionFeasibility.NestedPass.quadratic",
+      "  checking cst:ManuscriptProjectionFeasibility.NestedPass.children",
+      "  checking cst:ManuscriptProjectionFeasibility.NestedPass.sentence",
+      "  checking cst:ManuscriptProjectionFeasibility.NestedPass.universal",
+      "Modules were successfully checked"
+    ]
+  },
+  "retrieved_utc": "2026-12-01T02:17:26.356611+00:00"
+}

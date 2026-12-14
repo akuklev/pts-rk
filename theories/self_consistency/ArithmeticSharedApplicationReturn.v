@@ -2,9 +2,9 @@
     substitution in the common funded route graph. The history's copy
     observer may be strictly smaller than the route's copy observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticApplicationOccurrenceRoutes ArithmeticApplicationOccurrenceReturn ArithmeticOccurrenceCopyCarrier ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceRouteLive ArithmeticSharedOccurrenceRoutes ArithmeticUniformSweepNodeFrame ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta ArithmeticUniformSweepSite ArithmeticUniformSweepProvenance ArithmeticUniformContractumSupply ArithmeticLiftedPassProgram ArithmeticLiftedPassStorage ArithmeticLiftedPassInvariant ArithmeticLiftedPassEdges ArithmeticLiftedPassRows ArithmeticLiftedPassBeta ArithmeticLiftedCopyBridge.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticApplicationOccurrenceRoutes ArithmeticApplicationOccurrenceReturn ArithmeticOccurrenceCopyCarrier ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceRouteLive ArithmeticSharedOccurrenceRoutes ArithmeticUniformSweepNodeFrame ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta ArithmeticUniformSweepSite ArithmeticUniformSweepProvenance ArithmeticUniformContractumSupply ArithmeticLiftedPassProgram ArithmeticLiftedPassStorage ArithmeticLiftedPassInvariant ArithmeticLiftedPassEdges ArithmeticLiftedPassRows ArithmeticLiftedPassBeta ArithmeticLiftedCopyBridge.
 Module ArithmeticSharedApplicationReturn.
-Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors.
+Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation app:=(binary TApp).
 Local Abbreviation mark:=ArithmeticRankedRedexProgram.app_stamp.
@@ -26,7 +26,6 @@ Local Abbreviation pass:=ArithmeticLiftedPassProgram.fact.
 Local Abbreviation paired:=ArithmeticApplicationOccurrenceRoutes.paired.
 Local Abbreviation source:=ArithmeticApplicationOccurrenceReturn.source.
 Local Abbreviation returned:=ArithmeticApplicationOccurrenceReturn.returned.
-Local Ltac get M:=first [exact M|exact (and_left _ _ _ M)|let v:=constr:(and_right _ _ _ M) in get v].
 Definition observers (p:fs):=box (p 11)(p 12)(pbox p 5)(p 13).
 Definition shared (p q o:fs) z B H:=avail o (observers p) q z B H (pbox p 0)(pbox p 1).
 Definition change_pass G R W T V n t l u a (A:derives G (Eq R T))(B:derives G (Eq W V))(E:derives G (pass R W n t l u a)):derives G (pass T V n t l u a).

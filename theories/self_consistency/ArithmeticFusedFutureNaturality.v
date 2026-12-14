@@ -2,7 +2,7 @@
     shift their selected output. The worker grade is arbitrary. The maps of
     the common substitution are genuine finite offset-environment facts. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticLocalAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryFacts ArithmeticHereditaryProgram ArithmeticHereditaryCarrier ArithmeticHereditaryNaturalitySetup ArithmeticHereditaryNaturality
  ArithmeticEnvironmentMapSetup ArithmeticEnvironmentMapSeed ArithmeticHereditaryFunctionSetup ArithmeticHereditaryFunctionality ArithmeticModelCarrier
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedFutureNaturality.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation hs:=ArithmeticHereditaryNaturalitySetup.syntax_bound.
 Local Abbreviation hw:=ArithmeticHereditaryNaturalitySetup.worker_bound.
 Local Abbreviation hr:=ArithmeticHereditaryNaturalitySetup.syntax_table.
@@ -30,7 +30,6 @@ Definition run K r n E t y:=ArithmeticHereditaryFacts.fact (ht K) (Succ (hw K)) 
 Definition aligned K L P:=And (ArithmeticHereditaryNaturalitySetup.conditions K) (And (ArithmeticOffsetEnvironmentSetup.conditions L)
  (And (ArithmeticOffsetEnvironmentCoherenceSyntax.cover L) (And (ArithmeticTypingOffsetSetup.conditions P)
  (And (Le (es L) (hs K)) (And (Le (ew L) (hw K)) (Le (ArithmeticHereditaryNaturalitySetup.completion_bound K) (ArithmeticOffsetSubstitutionSetup.raw_source_bound (bp P)))))))).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition adjacent G K L P r n d E F H t y z (M:derives G (aligned K L P)) (F0:derives G (emap L d E F)) (F1:derives G (emap L (Succ d) E H))
  (Y:derives G (run K r (Add n d) F t y)) (Z:derives G (run K r (Add n (Succ d)) H t z)):derives G (raw P Zero y z).
 Proof.

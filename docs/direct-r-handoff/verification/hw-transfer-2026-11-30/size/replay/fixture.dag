@@ -1,0 +1,15 @@
+t var 0
+t var 1
+t var 2
+t zero
+t succ 2
+t exp 1
+t add 4 5
+t mul 0 6
+all 0
+ex
+or
+false
+and
+eq 7 3
+le 2 1

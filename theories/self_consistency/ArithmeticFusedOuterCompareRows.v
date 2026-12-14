@@ -1,7 +1,7 @@
 (** Readback functionality is evaluated in a fresh comparison table. Its
     size places no demand on the destination that must accept the typing. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryFacts
  ArithmeticHereditaryProgram ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets ArithmeticTypedSourceLeafPackets
  ArithmeticTypedSourceLambda ArithmeticTypedSourceSingletonReadback ArithmeticTypedSourceSubstituteReadback ArithmeticTypedSourceTransfer
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOuterCompareRows.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation rep:=ArithmeticTypedEnvironmentSyntax.replaced.
@@ -25,7 +25,6 @@ Local Abbreviation cert L n t:=(ArithmeticQuoteOutputSyntax.certificate true (no
 Local Abbreviation rhs P n U t u x h:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound P) (syntax_table P) (normal_bound P) (normal_table P) n U t u x h).
 Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum.
 Local Abbreviation inst0:=ArithmeticTypedModelSyntax.instance.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let r:=constr:(and_right _ _ _ H) in field r].
 Definition charge L:=ArithmeticTypedSourceReadbackBudget.budget (syntax_bound L) (normal_bound L) (worker_bound L) (entry_bound L) Zero Zero.
 Lemma charge_ren L f:rn f (charge L)=charge (rename_parameters f L).
 Proof. unfold charge;rewrite <-ArithmeticSubstitutionComposition.term_variables,ArithmeticTypedSourceReadbackBudget.budget_subst,

@@ -3,7 +3,7 @@
     sequential substitution. All extra carriers are elementary in the source
     observer and the common data envelope. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticCallSyntax ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal
  ArithmeticIdentityReplaceSetup ArithmeticIdentityReplaceSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup ArithmeticWorkerConstructionSyntax ArithmeticHereditaryNaturalitySetup
@@ -15,7 +15,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation aux:=ArithmeticWorkerConstructionSetup.transport.
@@ -30,7 +30,6 @@ Local Abbreviation trace:=ArithmeticFusedSpineTyping.trace.
 Local Abbreviation model:=ArithmeticCheckerFacts.model.
 Local Abbreviation syntax N op xs:=(ArithmeticCheckerFacts.fact (syntax_table N) (Succ (syntax_bound N)) op xs).
 Local Abbreviation work N op xs:=(ArithmeticHereditaryFacts.fact (worker_table N) (Succ (worker_bound N)) op xs).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition shifted_size O:=ArithmeticShiftEnvelopes.limit (syntax_bound O).
 Definition data O m:=ArithmeticFusedZeroSelection.sum [shifted_size O;m;fresh].
 Definition resources I P N O m:=And (ArithmeticFusedSpineDuplicate.comparison P N) (And (ArithmeticIdentityReplaceSetup.conditions I) (And (conditions O)

@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptRetainedGeneralFire)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptPositiveRouting
+  ManuscriptHitCommon ManuscriptReachSetup ManuscriptPassCertificateCost
+  ManuscriptPricedReturn ManuscriptPricedFire ManuscriptPricedFireOne ManuscriptPricedFireBody
+  ManuscriptPricedFireClosed ManuscriptPricedPositive ManuscriptPricedNested
+  ManuscriptRetainedDomain ManuscriptRetainedBudget ManuscriptRetainedGeneral ManuscriptRetainedFire))

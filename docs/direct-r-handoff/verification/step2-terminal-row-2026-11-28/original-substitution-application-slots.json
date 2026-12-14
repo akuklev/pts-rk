@@ -1,0 +1,206 @@
+{
+  "base": "2990dd55",
+  "scope": "Exact original dependent application typing and equality substitution slots 6 and 14. The operator child bounds the hidden product scope in the original checker. Its product image, two actual child derivations and the dependent substitution square construct the original rule in the designated destination checker. Applies to every cut frame projecting its depth data.",
+  "stages": {
+    "OriginalScope": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-application/check.sh",
+        "OriginalScope.v"
+      ],
+      "start": "2026-11-29T08:20:20.321277+00:00",
+      "end": "2026-11-29T08:20:21.098644+00:00",
+      "seconds": 0.78,
+      "exit": 0,
+      "log": "OriginalScope.log",
+      "log_sha256": "6fb78b35bd56861c81298f19bf48e29db1ea564321d3adb1cda2d4621a58b177",
+      "source_sha256": "56cde4465851dde8ca4636d792a1809fcb6620a2a0b8b6586a7a5d1c866bdd14",
+      "vo_sha256": "94153eef672d5c4be2d72e2f44583ed0e484639e7b843ba79c3d0b1849de088f",
+      "closed": 1
+    },
+    "HiddenProduct": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-application/check.sh",
+        "HiddenProduct.v"
+      ],
+      "start": "2026-11-29T08:20:21.099764+00:00",
+      "end": "2026-11-29T08:20:24.128277+00:00",
+      "seconds": 3.03,
+      "exit": 0,
+      "log": "HiddenProduct.log",
+      "log_sha256": "f28097881dd59271134f04dc5ca5ad22695b651c5f65d447457a243869a0c632",
+      "source_sha256": "2214ab67054dfcf01f71fba11e3397635dc93855f8fa02160fba5732132b6727",
+      "vo_sha256": "5575062edeb4c8985619bde7aab5228520fd98af5568b572abca59241722dcaf",
+      "closed": 1
+    },
+    "Square": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-application/check.sh",
+        "Square.v"
+      ],
+      "start": "2026-11-29T08:20:24.129334+00:00",
+      "end": "2026-11-29T08:20:27.512627+00:00",
+      "seconds": 3.38,
+      "exit": 0,
+      "log": "Square.log",
+      "log_sha256": "04800eb57f6aaa2c48eb536eb6c84116d1ebef24230c6bb490479ac6a2d411a2",
+      "source_sha256": "3b08bbbf8704d5e7a0f6bc13d829aead0a611f8ac407ca5c4bff479cb467778f",
+      "vo_sha256": "7173508ce80727ab631e4f1bcb024b2453f46f3e67483ab86290f96894873ded",
+      "closed": 1
+    },
+    "Replay": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-application/check.sh",
+        "Replay.v"
+      ],
+      "start": "2026-11-29T08:20:27.513690+00:00",
+      "end": "2026-11-29T08:20:34.667941+00:00",
+      "seconds": 7.15,
+      "exit": 0,
+      "log": "Replay.log",
+      "log_sha256": "57c211f79f04902c6b3e3c6e7cb814180c6660fbf6d4ce3409c60b9870cd25a2",
+      "source_sha256": "40b10188d16a1bc1e1de52bcac73d4e2b2b714d40a05b7196e3e2cf98d69b705",
+      "vo_sha256": "830d746a7d72687f94386733084644fec03b8137ff3eb69ddb5a10ea0766935b",
+      "closed": 1
+    },
+    "Source": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-application/check.sh",
+        "Source.v"
+      ],
+      "start": "2026-11-29T08:20:34.668890+00:00",
+      "end": "2026-11-29T08:20:37.394566+00:00",
+      "seconds": 2.73,
+      "exit": 0,
+      "log": "Source.log",
+      "log_sha256": "13a85a84260b8db1913d193f96933bffab33515838b7e238661f6a6a55b2f3c3",
+      "source_sha256": "6cbc8159d27d954d4b2d28abe921873f15931090057370f7b62977989065c666",
+      "vo_sha256": "740460d3cc6303fa8ed5a6f0315243d0e5a9a01bb148126c48c5837d4fe963ad",
+      "closed": 0
+    },
+    "Emit": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-application/check.sh",
+        "Emit.v"
+      ],
+      "start": "2026-11-29T08:20:37.395368+00:00",
+      "end": "2026-11-29T08:20:40.038689+00:00",
+      "seconds": 2.64,
+      "exit": 0,
+      "log": "Emit.log",
+      "log_sha256": "0d385830a3605ffb15175a1644c0db9a6dc90ac9d3c028c86936b7c5f1d2a405",
+      "source_sha256": "48660b8f2de724f978e0aa97944977ca5543f1c62668d48ae68f5295ebd0281e",
+      "vo_sha256": "b7d03d990e95bf25b3d38a0885b2b6db652aa54561648e369577da4f7a0e145a",
+      "closed": 0
+    },
+    "Joint": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-application/check.sh",
+        "Joint.v"
+      ],
+      "start": "2026-11-29T08:20:40.039549+00:00",
+      "end": "2026-11-29T08:20:43.207098+00:00",
+      "seconds": 3.17,
+      "exit": 0,
+      "log": "Joint.log",
+      "log_sha256": "7db45bb13a4f1be560f079190505bb347a45e0c29b2d2def94688280d964a0de",
+      "source_sha256": "ec717552cd2f1cf226654219348752c2f8308a0c0ec997fc4b25e941893eadbc",
+      "vo_sha256": "f09dcdc62d003149657858ee181958c725207dd0d4d6b1b51f7b9fcb5153c924",
+      "closed": 1
+    },
+    "Run": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-application/check.sh",
+        "Run.v"
+      ],
+      "start": "2026-11-29T08:20:43.208090+00:00",
+      "end": "2026-11-29T08:20:46.385337+00:00",
+      "seconds": 3.18,
+      "exit": 0,
+      "log": "Run.log",
+      "log_sha256": "3eb1c69c62b4bfa5ddccd0762cc7ae21aa648f8fdabe163c5a29741dce61fecb",
+      "source_sha256": "6eac19a1bfa9b35fbc93306af4e7a95696e7d4b0b6528bc4a5d3d7abf2665d3f",
+      "vo_sha256": "59c3b00015550c25f90ea1af98fd0dadbc246ef334d78e2188d92e695079f520",
+      "closed": 1
+    },
+    "Align": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-application/check.sh",
+        "Align.v"
+      ],
+      "start": "2026-11-29T08:20:46.386261+00:00",
+      "end": "2026-11-29T08:20:49.048663+00:00",
+      "seconds": 2.66,
+      "exit": 0,
+      "log": "Align.log",
+      "log_sha256": "57b344f84b4da376a11eaeea839e665dbdd766e1ad0a39beb99bb2f83c05ae55",
+      "source_sha256": "6c5c86723bde4ef463b5c1035861e659806745be970655467c7d90ea6dd0879a",
+      "vo_sha256": "f2e7cf3dedb7f568909c83e500920e22a9db67467e659bcc1db7fa65485d15c0",
+      "closed": 0
+    },
+    "Slots": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-application/check.sh",
+        "Slots.v"
+      ],
+      "start": "2026-11-29T08:20:49.049544+00:00",
+      "end": "2026-11-29T08:20:53.183148+00:00",
+      "seconds": 4.13,
+      "exit": 0,
+      "log": "Slots.log",
+      "log_sha256": "e78f0e66327a2c6c38e5061523d6bb9a126d7bf7caf88843030bc3a93c4d196e",
+      "source_sha256": "37b9e7e1845c5737d465e3b7b4a139b7d4c207f6c66c13073d848bee902660e8",
+      "vo_sha256": "d5bb7aa71930f35063b4518afd174ab8000f2f7f4e1b1fc60275463d3dc58ff8",
+      "closed": 2
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-application/check.sh",
+        "kernel",
+        "-norec",
+        "CutApp.OriginalScope",
+        "-norec",
+        "CutApp.HiddenProduct",
+        "-norec",
+        "CutApp.Square",
+        "-norec",
+        "CutApp.Replay",
+        "-norec",
+        "CutApp.Source",
+        "-norec",
+        "CutApp.Emit",
+        "-norec",
+        "CutApp.Joint",
+        "-norec",
+        "CutApp.Run",
+        "-norec",
+        "CutApp.Align",
+        "-norec",
+        "CutApp.Slots"
+      ],
+      "start": "2026-11-29T08:20:53.183665+00:00",
+      "end": "2026-11-29T08:20:58.788657+00:00",
+      "seconds": 5.6,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "cdd9703253883910949b24ab7ebd7fbaa7c915e1cf491f148706d6567f7ed764"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "original-substitution-conversion-slots",
+    "original-substitution-beta-price"
+  ],
+  "archive": "original-substitution-application-slots.tar.gz",
+  "archive_sha256": "d0757d37b4aa1201ac0345c936150395cfee76aec8349a45292da9a4ab7ee256"
+}

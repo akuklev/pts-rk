@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptCostedContext)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency PTSrk.FiniteObservations ManuscriptObservationCost
+  ObserverExpansion ManuscriptObserverWindow ManuscriptCostedTerminal ManuscriptArithmeticTerminal
+  ManuscriptArithmeticTransport ManuscriptRawObservation))

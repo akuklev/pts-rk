@@ -1,13 +1,13 @@
 (** Source sort and product keep rigid raw heads. A raw variable with a possible contraction must be the selected variable. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedSourcePackets ArithmeticSubstitutionBinaryConstructors ArithmeticSubstitutionNodeView
  ArithmeticCapturedBinderRead ArithmeticCapturedBetaEndpoint ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticArgumentPruning
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticDomainSyntax ArithmeticCallBounds ArithmeticPairDeductions.
 From PTSrk.SelfConsistency Require Import ArithmeticScopeConstructors ArithmeticTypedEnvironmentSyntax ArithmeticTypedHeadCases ArithmeticRankedSubstitutionVariable ArithmeticCopiedLambdaOrigin ArithmeticOperationLeaves ArithmeticTreeDeductions ArithmeticNeutralTraceSteps.
 From PTSrk.SelfConsistency Require Import ArithmeticNormalizedProgram ArithmeticTreeCodes ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticNeutralSpineInduction ArithmeticNeutralSpineGrade ArithmeticNormalizedInversion ArithmeticRelativeHornCases ArithmeticNormalizedFacts ArithmeticParallelPassBounds.
 Module ArithmeticNeutralSpineLeaves.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation move:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
@@ -24,7 +24,6 @@ Local Abbreviation priced:=ArithmeticNeutralSpineGrade.priced.
 Local Abbreviation act:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation weak P n t w u:=(ArithmeticNormalizedFacts.fact (normal_table P)(Succ(normal_bound P)) ArithmeticNormalizedProgram.WeakTarget [n;t;w;u]).
 Local Abbreviation raw P op xs:=(fact (syntax_table P)(Succ(syntax_bound P)) op xs).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Definition basis G P Q p:=forall J f name T,move G J f->derives J (raw (rename_parameters f P) Natural [name;rn f(p 2)])->
  derives J (ty (rename_parameters f P)(rn f(p 0))(rn f(p 1))(var name) T)->
  derives J (priced (rename_parameters f Q)(rn f(p 4))(rn f(p 0))(rn f(p 1)) T).

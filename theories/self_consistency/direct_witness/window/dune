@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectWindow)
+ (package pts-rk)
+ (theories DirectWitness PTSrk Interpretation_of_R PTSrk.SelfConsistency PTSrk.NormalizationComplexity))

@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-09",
+  "milestone": "Hilbert round trip 3, partial",
+  "status": "passed for the stated scope",
+  "open": "Construct Brackets.application_case without a family or new axiom. Full native totality and binary refinement remain open.",
+  "theorems": {
+    "Representation.remaining_goal": "Necessary and sufficient closed subject representation at any native type.",
+    "Brackets.producer": "All six native rules and bracket variables, universes and schemes, conditional on the body-application case.",
+    "Catalogue.recovers": "All economical labels at all ranks, with direct search-free numbered calls.",
+    "Binder.moving_family": "Actual outer Hilbert typings suffice for Π(x:A).f x (g x) at a result sort.",
+    "Lower.compile": "Structural lowering of any proof-relevant finite reference derivation.",
+    "Search.find": "Constructive witness selection given logical existence. No runtime guarantee."
+  },
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "registered_build": "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/ptsrk-hilbert-forward.3cJlAn/build.log",
+  "suite_exit": 0,
+  "registered_build_exit": 0,
+  "probe_extraction_exit": 0,
+  "recursive_check_exit": 0,
+  "pristine_check_exit": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "library_counts": {
+    "kernel": 279,
+    "pristine": 150
+  },
+  "closed_reports": [
+    "Binder.compose",
+    "Binder.family_application",
+    "Binder.moving_family",
+    "Binder.export_body",
+    "Binder.export_product",
+    "Binder.export_applicative",
+    "Brackets.bracket_from_application",
+    "Brackets.producer",
+    "Catalogue.certificate",
+    "Catalogue.recovers",
+    "Lower.compile",
+    "Lower.accepts",
+    "Representation.from_subjects",
+    "Representation.remaining_goal",
+    "Representation.application",
+    "Representation.by_bracketing",
+    "Representation.producer_from_bracket",
+    "Search.find",
+    "Search.export",
+    "Search.certificate_exact",
+    "Search.forward_obligation",
+    "ForwardChecks.dependent_head",
+    "ForwardChecks.all_catalogue",
+    "ForwardChecks.single_subject",
+    "ForwardChecks.with_application"
+  ],
+  "controls": [
+    "K1 keeps the older x under y. Changing to y fails pinned binary readback and public source verification.",
+    "All four tests independently encode and compare native trees."
+  ],
+  "runs": [
+    "K1 passed with 7 generated calls, 7576 MMB bytes, 48 exact native bytes.",
+    "S1 passed with 15 generated calls, 8049 MMB bytes, 234 exact native bytes.",
+    "K12 passed with 11 generated calls, 7527 MMB bytes, 13 exact native bytes.",
+    "P1 passed with 7 generated calls, 7476 MMB bytes, 46 exact native bytes."
+  ],
+  "sources": {
+    "theories/mm0_compiler/forward/Binder.v": "eb700338560c8cc2be6f1d3b57f47958a046bbf23758856449dd3af2133a3aa5",
+    "theories/mm0_compiler/forward/Brackets.v": "e1ce0c06ef5461a53ccceac02190d52b3ee440bcbffcbd801391b578c6142ae5",
+    "theories/mm0_compiler/forward/Catalogue.v": "6ac3ad3a567bdb7f2cf60881f2c5d2dd0ac6f7dcef3e306e8759ba3e5e5c62e5",
+    "theories/mm0_compiler/forward/Lower.v": "aef55356f5deb264e41e55d92d87b8850796ad25462969f2e00d0e64617f04a4",
+    "theories/mm0_compiler/forward/Representation.v": "35dd4f47f88da6953be5ea911451b0f1d1df075b5273dc3383dd00aaaf058ded",
+    "theories/mm0_compiler/forward/Search.v": "536292df0efee350d307a2003fa88ff564fb7d109aee58a73c95cdd797e2c6e6",
+    "theories/mm0_compiler/forward/dune": "87caa144d61216751d7fea76442c6e0fa3d595176ff88cedcdebe99307600c64",
+    "mm0-compiler/tests/hilbert-roundtrip/ForwardChecks.v": "d60decd718c338431d78c22ba63bf75d9394641130b11b14d60f75cf9cdcf667",
+    "mm0-compiler/tests/hilbert-roundtrip/check-forward.sh": "f309dcd5627e290432f4a9c1e634c0fa991c2914b091de9e1d477580fc107730",
+    "mm0-compiler/tests/hilbert-roundtrip/catalogue-driver.ml": "9baac743d60030a81ad688a88aebcd527f293fd9b564f67b76f230192986fe89",
+    "mm0-compiler/tests/hilbert-roundtrip/forward.mjs": "5b4e8c2cca2588eaa97c85b01c0ac9be0812b780d63dacb68a797e1fb857d388"
+  },
+  "objects": {
+    "Binder": "545130ec3253da4ebf78abd543591a8fe0e2436d4d69a97247fe9e31fb2573c4",
+    "Brackets": "5b52ea9a62656ebf7118cae72d364a48b7dc470c7ff32a3e675a9be3a96e89e5",
+    "Catalogue": "406f27a70ce5c33f5a9534cabefc91d469099b6cba8b7522abdad0b69956149a",
+    "Lower": "7ee7a4d5da5618530221dd27cc09ca97daa97ceb173304c709e501e986da0c73",
+    "Representation": "6087e569210a2b0eb55ecc416286bec8cec779f61093dc86130aa540e5272111",
+    "Search": "2d21fc18d1ea818814958e867138848f1796568cc08be40e3723e8927208a62d"
+  },
+  "reference_mm0_sha256": "07e6954ee3f8f046ed12ee05f64a276e6e5c9e488678e791b05e2943a5a95e0b",
+  "archive_sha256": "85e3afb10f50904c7c195974d39398e43b0d6808b16dcfa8acd621117e702979",
+  "members_read_back": 45,
+  "development_logs": "/private/tmp/ptsrk-forward.X96kRD",
+  "development": "Intermediate proof-script errors in finite prefix bounds, explicit rank arguments and the smoke-test loadpath were corrected. The preliminary smaller run passed. Final run used a fresh Dune root.",
+  "reproduce": "PTSRK_PRISTINE_THEORIES=/absolute/path/to/pristine/default/theories bash mm0-compiler/tests/hilbert-roundtrip/check-forward.sh COMPILER_BUILD"
+}

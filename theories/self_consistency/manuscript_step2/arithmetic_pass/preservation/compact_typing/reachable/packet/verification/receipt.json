@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-01T04:16:42.514022+00:00",
+  "source_dir": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/packet",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "registered_libraries": [
+    "ManuscriptReachPacket"
+  ],
+  "scope": "Fresh compilation and -norec kernel replay of the two new modules over the incremental dependencies",
+  "work_directory": "/Users/akuklev/air/pts-rk/_build/reach-packet-audit.7ae3daxt",
+  "proofs": [
+    "ManuscriptReachPacket.Rows.bank_sub",
+    "ManuscriptReachPacket.Rows.bank_ren",
+    "ManuscriptReachPacket.Rows.output_sub",
+    "ManuscriptReachPacket.Rows.contents_sub",
+    "ManuscriptReachPacket.Rows.bounded_contents",
+    "ManuscriptReachPacket.Packet.matrix_sub",
+    "ManuscriptReachPacket.Packet.bounded_result",
+    "ManuscriptReachPacket.Packet.bill_ren",
+    "ManuscriptReachPacket.Packet.result_ren",
+    "ManuscriptReachPacket.Packet.result_sub",
+    "ManuscriptReachPacket.Packet.introduce_key",
+    "ManuscriptReachPacket.Packet.use",
+    "ManuscriptReachPacket.Packet.put"
+  ],
+  "closed": 13,
+  "coverage": [
+    "ManuscriptReachPacket.Rows",
+    "ManuscriptReachPacket.Packet"
+  ],
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "candidate_pristine_context_equal": true,
+  "context": "===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms:\n    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>",
+  "dune_sha256": "853fd418b1234ecc2ae0d4368b6acd268f1e6a2e1cbff69b1f7e4ca0a32adb22",
+  "hashes": {
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/packet/Rows.v": {
+      "source": "d1f221edc51666bd3d522d47cd54e2d05c40e7b1e24f8afe97294cc8efe60ce5",
+      "object": "687527e2a16d7e925be32d9acdca76193691d3288ca1d8c8f14e71dcfffdf538"
+    },
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/packet/Packet.v": {
+      "source": "c141c154e5d54ddbfe2f3f7cc6913033bb56c5efe1928afe42af258020eafa0b",
+      "object": "73d4dd3b920d3f59fae0e19c58518ae2d56db608a15c5c1aeac6f03b9c5d587c"
+    }
+  },
+  "receiver_witness_order": [
+    "raw table",
+    "six-rule typing table",
+    "label table",
+    "rewrite trace table",
+    "shared output proof key"
+  ],
+  "inputs": "The three given receiver Substitute rows and the given Contract.written output are preserved at the identical raw and typing tables.",
+  "logs_sha256": {
+    "commands.json.gz": "56815b901fdb8199cbc8edd7e5d4dd18c4f2176ff67b36c3c949546b5e447fe9",
+    "candidate.log.gz": "2452b30170412c28af5b1db757ccd4ab4282a01ea0719a8fcd99e027e7f2d490",
+    "pristine.log.gz": "6f60e493d0148afc546e7918f6d04cd5ed8d3e8e5c406aa51cad20ae4f2eca3d",
+    "reports.log.gz": "a104e9f9999dc52e26c7b0d19ffaa098473b1fc5d2b133884384483be10ed1ee"
+  },
+  "isolated_checks": [
+    "Single-job compile of Rows and Packet with read-only incremental dependencies.",
+    "Focused kernel replay checks both new modules and compares the resulting context to the pinned upstream Ranks closure."
+  ]
+}

@@ -2,7 +2,7 @@
     either have an inherited operand certificate or an authenticated entry
     for the next step of bounded induction. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticFactTransport
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticFactTransport
  ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankStampShiftFrame ArithmeticRankedSubstitutionNodeData ArithmeticRankedOccurrenceInduction ArithmeticUniformRankedNodes
  ArithmeticSelectedStampWitness ArithmeticSelectedLambdaComparison ArithmeticFusedOccurrenceCopyTreeView ArithmeticFusedOccurrenceCopyTreeLive ArithmeticFusedOccurrenceCopyMotive ArithmeticFusedOccurrenceCopyPrices ArithmeticFusedOccurrenceCopyRequests
  ArithmeticFusedOccurrenceCopyCanonicalQuery ArithmeticFusedOccurrenceCopyShiftQuery ArithmeticFusedOccurrenceCopyMatch ArithmeticFusedOccurrenceCopyShiftLayer ArithmeticFusedOccurrenceCopyInduction
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSelectedIndexedLayer.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness
- ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases.
+ ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rr:=ArithmeticSuperdevelopmentSubstitutionInduction.ren. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation Q:=(ArithmeticFusedOccurrenceCopyShiftQuery.motive ArithmeticFusedSelectedOperandLookup.motive). Local Abbreviation good:=(ArithmeticFusedOccurrenceCopyTreeLive.good Q).
 Local Abbreviation active:=ArithmeticFusedSelectedIndexedActivation.entry. Local Abbreviation header:=(ArithmeticFusedOccurrenceCopyShiftLayer.header Q). Local Abbreviation shape:=ArithmeticRankedSubstitutionNodeData.shape.
@@ -24,7 +24,6 @@ Proof.
  f_equal;[destruct b;reflexivity|];destruct b,v;unfold header,ArithmeticFusedOccurrenceCopyMotive.answers,ArithmeticFusedOccurrenceCopyRequests.key;
  first[rewrite ArithmeticFusedOccurrenceCopyRequests.responds_ren,ArithmeticRankStampShiftFrame.source_rename,ArithmeticRankStampShiftFrame.stamp_rename;reflexivity|rewrite ArithmeticRankedOccurrenceInduction.test_rename;reflexivity|reflexivity].
 Qed.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem inherited G A V p b v s (M:derives G(model_at(pars p)))(H:derives G(good p(s 1)(source(shape b v)s)(stamp(shape b v)s)))(kids:data G(shape b v)(pars p)s):derives G(goal A V p b v s).
 Proof.
  pose(D:=ArithmeticFusedOccurrenceCopyTreeLive.children G Q p b v(s 1)(s 2)(s 3)(s 4)(s 5)(grade(shape b v)s)(s 10)ltac:(destruct b,v;exact H)).

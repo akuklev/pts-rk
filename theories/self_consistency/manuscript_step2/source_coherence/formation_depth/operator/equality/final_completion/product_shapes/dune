@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptProductShapes)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptAnnotatedEquality
+  ManuscriptArithmeticTyping ManuscriptBinderSources ManuscriptFormationGraph ManuscriptFormedBinder))

@@ -2,7 +2,7 @@
     with the source projection.  The original strict children and the two
     actual component scripts then read their original numeric grades. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticFactTransport
  ArithmeticRankedSubstitutionOffset ArithmeticSubstitutionCrossModel ArithmeticProductResidualHistories ArithmeticGreedyProductGrades ArithmeticFusedSymbolicPlateauSweep
  ArithmeticFusedSymbolicReadPath ArithmeticFusedSymbolicReadProduct ArithmeticNormalizedApplicationOrigin ArithmeticNeutralLiteralEndpoint ArithmeticTypedSourceTransfer
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherComponentScripts.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticBinaryConstructors.ArithmeticBinaryConstructors.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticBinaryConstructors.ArithmeticBinaryConstructors EAProofTactics.ProjectField.
 Local Abbreviation product:=ArithmeticFusedSymbolicReadProduct.product.
 Local Abbreviation branches:=ArithmeticProductResidualHistories.branches.
 Local Abbreviation reading:=ArithmeticGreedyProductGrades.reading.
@@ -22,7 +22,6 @@ Local Abbreviation includes:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation xt:=(binary GExtend).
 Local Abbreviation mod W R:=(model W R (Succ W)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Local Ltac fields:=repeat first [split|apply eq_reflexivity|exact tt|assumption].
 Record readings G Q q n D dom cod aa bb ca av cb bv r L H:=Readings {
  domain:reading G Q q n D dom aa ca av r L;
@@ -65,7 +64,7 @@ Local Abbreviation var:=(unary TVar). Local Abbreviation app:=(binary TApp).
 Local Abbreviation obs:=ArithmeticSelectedStampWitness.obs.
 Local Abbreviation pass:=ArithmeticRetainedRouteSyntax.pass.
 Local Abbreviation fire:=ArithmeticFusedSymbolicSelectedFire.joined.
-Local Ltac moved mv H law:=let a:=fresh in pose proof (mv _ H) as a;rewrite law in a;exact a.
+Local Ltac moved mv H law := ea_transport mv H law.
 (** The inner application supplies the two symbolic edges. Its enclosing
     application supplies the actual projected scripts and the strict sorts. *)
 Theorem at_firing G X K p n E A B c x U V s body weight xl outer t tag z r k m u a x0 b0 y b v lab

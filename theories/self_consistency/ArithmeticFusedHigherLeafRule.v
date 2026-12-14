@@ -1,7 +1,7 @@
 (** Arbitrary captured sort and variable bodies at the original source.
     Its actual argument may be a lambda of any grade. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionOrder ArithmeticSuccessorDeductions ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticNumericConstructors
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedEnvironment ArithmeticTypedShiftLambda ArithmeticSourceLocations ArithmeticSourceBetaLeafCases
  ArithmeticSourceBetaCommonRoom ArithmeticSourceTypedEndpoint ArithmeticCapturedIntermediate ArithmeticCapturedSourceApplication ArithmeticCapturedApplicationOrigin ArithmeticSelectedSourceHistories
@@ -10,13 +10,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherLeafRule.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation obs:=ArithmeticSourceBetaLeafCases.observations. Local Abbreviation lambda:=ArithmeticTypedEnvironmentSyntax.lambda.
 Local Abbreviation app:=(binary TApp). Local Abbreviation lam:=(binary TLam). Local Abbreviation var:=(unary TVar). Local Abbreviation shr:=ArithmeticTypedSourceParallelContractum.shared.
 Local Abbreviation ready:=ArithmeticParallelPassBounds.ready. Local Abbreviation seen:=ArithmeticSelectedSourceHistories.seen. Local Abbreviation endpt:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation history:=ArithmeticCapturedApplicationOrigin.history. Local Abbreviation one:=(Succ Zero).
 Local Ltac lift m h name law:=pose proof (m _ h) as name;rewrite law in name.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let u:=constr:(and_right _ _ _ H) in get u].
 Local Ltac near H:=first [get H|let u:=constr:(and_left _ _ _ H) in get u|let u:=constr:(and_right _ _ _ H) in near u].
 Local Abbreviation leaf:=ArithmeticReadbackParallelLeaves.leaf. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation room:=ArithmeticGuardedCapturedNeutralNormal.room.

@@ -2,7 +2,7 @@
     lookup uses the actual argument classifier; older_for mode lookups retain their
     same replacement value, including every enclosing source shift. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticClauseAssignments
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticLookupViews ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup
@@ -14,7 +14,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation K:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation ext:=(ArithmeticCheckerProgram.binary GExtend).
 Local Abbreviation val:=ArithmeticFusedRankOneReplaySyntax.sibling.
@@ -29,7 +29,6 @@ Lemma inputs_ren_for mode O W N J S Q b m q k C n D E A u V f:rename_formula f (
  (rename_term f E) (rename_term f A) (rename_term f u) (rename_term f V).
 Proof. unfold inputs_for;cbn [rename_formula];rewrite (ArithmeticFusedFutureZeroAppend.ready_ren_for mode),
  ArithmeticFusedClosureClassifiers.all_ren,ArithmeticFusedRankOneReplaySyntax.sibling_ren;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let A:=constr:(and_right _ _ _ H) in field A].
 Definition agree G N m q n E A V X (MN:derives G (conditions N))
  (RV:derives G (ArithmeticTypedEnvironmentSyntax.replaced N Zero n E A V))
  (RX:derives G (ArithmeticTypedEnvironmentSyntax.replaced N Zero n E A X))

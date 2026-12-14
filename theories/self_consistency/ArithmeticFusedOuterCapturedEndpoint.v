@@ -1,7 +1,7 @@
 (** Read both selected names against the actual source substitutions. The
     four resulting judgements use the output names from those readbacks. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedSingleSetup ArithmeticTypedSingleFrame
  ArithmeticSourceTypedEndpoint ArithmeticTypedSourceTransfer ArithmeticNeutralClassifierReadback ArithmeticIdentityReplaceSyntax
  ArithmeticFusedFutureFrameEntries ArithmeticFusedOuterRootOutput ArithmeticFusedOuterEndpointPacket ArithmeticFusedOuterComparison
@@ -11,7 +11,7 @@ Module ArithmeticFusedOuterCapturedEndpoint.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation src:=ArithmeticTypedSingleSetup.source.
@@ -23,7 +23,6 @@ Local Abbreviation output:=ArithmeticFusedOuterRootOutput.output.
 Local Abbreviation selected:=ArithmeticFusedOuterRootOutput.selected.
 Local Abbreviation rhs P n U t u x h:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound P) (syntax_table P) (normal_bound P) (normal_table P) n U t u x h).
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let r:=constr:(and_right _ _ _ H) in field r].
 Definition open_output G s n D E t B c X (r:derives G (output s n D E t B c))
  (use:forall J f,mv G J f->forall v V,derives J (point (K (move_setup f s)) (interpretation (move_setup f s))
  (rn f n) (rn f D) (rn f E) (rn f t) (rn f B) (rn f c) v V)->derives J (rename_formula f X)):derives G X.

@@ -1,6 +1,6 @@
 (** Adding a fixed amount to the rank respects all twenty-one original Horn clauses, including the strictly lower beta call. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticDomainDeductions ArithmeticFormulaActions
  ArithmeticTreeCodes ArithmeticPairDeductions ArithmeticCallSyntax ArithmeticCallBounds ArithmeticCallCongruence ArithmeticAdditionOrder ArithmeticStructuralCallBounds
  ArithmeticClauseFormula ArithmeticBoundedClauseSyntax ArithmeticClauseRenaming ArithmeticInductionSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
@@ -19,10 +19,9 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticFiniteSetActions.ArithmeticFiniteSetActions.
 Import ArithmeticWorkerGradeSyntax.ArithmeticWorkerGradeSyntax ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
 Import StructuralCodes ArithmeticWorkerGradeInputs.ArithmeticWorkerGradeInputs ArithmeticRelativeHornCases.ArithmeticRelativeHornCases
- ArithmeticRelativeHornArguments.ArithmeticRelativeHornArguments.
+ ArithmeticRelativeHornArguments.ArithmeticRelativeHornArguments EAProofTactics.ProjectGet.
 Definition destination G P N d Q x c:=branch c G (worker_bound P) (syntax_table P) (Succ (syntax_bound P)) Q (Succ (worker_bound P)) x
  (at_code (worker_bound P) (worker_bound N) (worker_table N) d x).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition beta G N d r n a t u v (K:derives G (conditions N))
  (H:derives G (fact (worker_table N) (Succ (worker_bound N)) (slot SubstituteForm) [Add d r;Zero;n;t;u;v]))
  (B:derives G (Le (query Apply [Add d (Succ r);n;binary TLam a t;u;v]) (worker_bound N))):

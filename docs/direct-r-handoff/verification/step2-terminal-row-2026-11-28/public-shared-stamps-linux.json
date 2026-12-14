@@ -1,0 +1,126 @@
+{
+  "archive": "public-shared-stamps-linux.tar.gz",
+  "archive_sha256": "9bec2f6a4e7ada5ea60c43c3b56d83629ef4a7c28dd3238940d22be46f2f3d5b",
+  "baseline_evidence_sha256": "c8c67f5f52092c3c3d5f5b95cbe61b3be0f6651b6902969bef4d14caaef16985",
+  "baseline_identical": 3242,
+  "baseline_kernel_manifest_sha256": "001ea66a5e1c7f0f0167549597c1250b8788411453841eca6f5073b56caf381f",
+  "baseline_receipt_sha256": "fcc837b2d1f87659f92433645743bf0cc0a0f601404acdee662f0e764e32ae16",
+  "build_seconds": 48.691,
+  "checked": 91,
+  "closed": 13,
+  "contents_manifest_sha256": "6d20f0da2a4a7a1d1dcf3efb0de368e9578b945c341a4ca845c3743592dd41d3",
+  "development_attempts": 24,
+  "development_failures": 14,
+  "direct_imports": 71385,
+  "kernel_manifest_sha256": "bd7ae715d9306766aee1f27e5aef894a87d858ae2f192c87c67e6acefed24089",
+  "kernel_seconds": 15.727,
+  "loaded": 3248,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "reports": [
+    "StampRead.Windows.beta",
+    "StampRead.Windows.application_type",
+    "StampRead.Windows.application_body",
+    "StampRead.AtDigit.beta",
+    "StampRead.AtDigit.application",
+    "StampRead.Common.allocate",
+    "StampRead.Common.paired",
+    "StampRead.Digits.beta",
+    "StampRead.Digits.application",
+    "StampRead.Shared.at_labels",
+    "StampRead.Shared.choose",
+    "StampRead.GateMarks.beta",
+    "StampRead.GateMarks.application"
+  ],
+  "retained_native_directory": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-dynamic-read.kUtbo51z/stamp/accepted",
+  "roots": {
+    "StampRead.AtDigit": {
+      "object_sha256": "e527023f34fbff99999d762a152052a1a59a7d5744cc7ac16e261fe37134f5f4",
+      "reports": [
+        "beta",
+        "application"
+      ],
+      "seconds": 4.348,
+      "source_sha256": "f96b4d43768388d81580ac27862a6c638854bed6bae436409ae214c18581e6fe"
+    },
+    "StampRead.Common": {
+      "object_sha256": "c87736ceed75be2f9adaf4c856151fe1bbb70e593165cc5dfc9fefe3f6248695",
+      "reports": [
+        "allocate",
+        "paired"
+      ],
+      "seconds": 8.475,
+      "source_sha256": "6e1439b32ec00d9eb9caf6a9b43007ed1deb0f1a017006bd345dfb308efe84b3"
+    },
+    "StampRead.Digits": {
+      "object_sha256": "53f895c53f3c80e328e0d6a3c252354850093437c09d7cb3d3fbc0013a93f5c0",
+      "reports": [
+        "beta",
+        "application"
+      ],
+      "seconds": 9.313,
+      "source_sha256": "047799b86d8aa08887c406a0ef19dfff3ec8974afa3c3bcad0e05f2657be27b9"
+    },
+    "StampRead.GateMarks": {
+      "object_sha256": "d9b4efbc0d79fdd1a2cc24191c7dc004c00b57f9f7324fe74a9ffe7b598fe68a",
+      "reports": [
+        "beta",
+        "application"
+      ],
+      "seconds": 9.2,
+      "source_sha256": "f73e5dce9ccf362875689af08d4640f81701c3a3907c6e41e5cc13372c986f32"
+    },
+    "StampRead.Shared": {
+      "object_sha256": "b4571aa164a5c6137bec1b7689cedbacb689dc7f26b8edf695bb3e4415d4aa7b",
+      "reports": [
+        "at_labels",
+        "choose"
+      ],
+      "seconds": 12.917,
+      "source_sha256": "c2ed47b98a8f6c09d69f263f0a8bcc0f4b61d3b11f88da275084d0961fab1a18"
+    },
+    "StampRead.Windows": {
+      "object_sha256": "e10d4331beceee1ba0a4c466d19835366c2b60e316c220545c4b0e640bb25852",
+      "reports": [
+        "beta",
+        "application_type",
+        "application_body"
+      ],
+      "seconds": 4.432,
+      "source_sha256": "b35070fc07f20454d53e4652a2c332709f079d43ba2157e11be74662d62386bd"
+    }
+  },
+  "source_manifest_sha256": "1c877e3054267a59eb9e42b0f92c1ca72121806dfb9831435a72e56c22a5f89f",
+  "sources_archive": "public-shared-stamps-linux-sources.tar.gz",
+  "sources_archive_sha256": "cf1ef81a651893e8e94eb88899e161575fa8b90acb4e3d516791b5f583b7349c",
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "uncovered": 0
+}

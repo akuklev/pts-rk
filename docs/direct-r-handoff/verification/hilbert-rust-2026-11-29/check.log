@@ -1,0 +1,147 @@
+Verification directory /private/tmp/hilbert-rust.mcTkc7
+rustc 1.67.1 (d5a82bbd2 2023-02-07)
+
+running 1 test
+test theories/CombinatoryLogic-rk/hilbert.rs - (line 7) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.64s
+
+
+running 7 tests
+test checked_application_writes_postfix ... ok
+test dependent_products_and_conversion ... ok
+test malformed_and_ill_typed ... ok
+test rank_carry_and_maximum ... ok
+test s_and_k_compute ... ok
+test strong_beta_and_eta_boundary ... ok
+test s_instantiates_both_indices_of_its_result ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Incremental feedback (not fresh acceptance). Logs: /private/tmp/hilbert-rust.mcTkc7/logs/run.bJEVql
+        rocq theories/CombinatoryLogic-rk/.PTSrk.theory.d
+        rocq theories/.PTSrk.theory.d
+        rocq theories/AbstractRewriting.{glob,vo}
+        rocq theories/Syntax.{glob,vo}
+        rocq theories/Congruence.{glob,vo}
+        rocq theories/Reduction.{glob,vo}
+        rocq theories/Context.{glob,vo}
+        rocq theories/SN.{glob,vo}
+        rocq theories/Confluence.{glob,vo}
+        rocq theories/DefEq.{glob,vo}
+        rocq theories/Typing.{glob,vo}
+        rocq theories/Inversions.{glob,vo}
+        rocq theories/Preservation.{glob,vo}
+Closed under the global context
+        rocq theories/Ranks.{glob,vo}
+Warning:
+/private/tmp/hilbert-rust.mcTkc7/build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Warning:
+/private/tmp/hilbert-rust.mcTkc7/build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+        rocq theories/CombinatoryLogic-rk/Hilbert.{glob,vo}
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+        rocq theories/CombinatoryLogic-rk/Core.{glob,vo}
+Warning:
+/private/tmp/hilbert-rust.mcTkc7/build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+        rocq theories/CombinatoryLogic-rk/Presentation.{glob,vo}
+Warning:
+/private/tmp/hilbert-rust.mcTkc7/build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+        rocq theories/CombinatoryLogic-rk/ProductCatalogue.{glob,vo}
+Warning:
+/private/tmp/hilbert-rust.mcTkc7/build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Warning:
+/private/tmp/hilbert-rust.mcTkc7/build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+        rocq theories/CombinatoryLogic-rk/IdentityCatalogue.{glob,vo}
+Warning:
+/private/tmp/hilbert-rust.mcTkc7/build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+        rocq theories/CombinatoryLogic-rk/ConstantCatalogue.{glob,vo}
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+        rocq theories/CombinatoryLogic-rk/SubstitutionCatalogue.{glob,vo}
+Warning:
+/private/tmp/hilbert-rust.mcTkc7/build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+        rocq theories/CombinatoryLogic-rk/CatalogueHilbert.{glob,vo}
+Incremental check: exit 0, 21s. No fresh-assumption claim.
+The Rocq Prover, version 9.2
+compiled with OCaml 4.14.2
+Warning:
+/private/tmp/hilbert-rust.mcTkc7/build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Rocq checked 396 subject/type pairs.

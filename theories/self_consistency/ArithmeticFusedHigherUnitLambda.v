@@ -2,19 +2,18 @@
     Its application to a typed normal operand has a normal ordinary
     contractum even when that operand is a lambda. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticDiscreteOrder ArithmeticOrderDeductions
  ArithmeticFusedHigherLambdaDescent ArithmeticFusedHigherNeutralRaw ArithmeticGuardedArgumentEndpoint ArithmeticGuardedArgumentSelection ArithmeticTypedModelSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticSourceBinderOffsets ArithmeticFusedOuterSourceSelect ArithmeticSourceModelWitnesses ArithmeticFusedZeroFrameWitnesses
  ArithmeticFusedZeroFrameProvider ArithmeticDomainSyntax.
 Module ArithmeticFusedHigherUnitLambda.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work. Local Abbreviation lam:=(binary TLam).
 Local Abbreviation size:=ArithmeticGuardedArgumentSelection.size. Local Abbreviation guarded:=ArithmeticGuardedArgumentEndpoint.input.
 Local Abbreviation raw N b U x:=(ArithmeticCheckerFacts.fact (syntax_table N)(Succ(syntax_bound N)) Substitute [Zero;U;b;x]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition low_input G P n D A U a av t C c (src:derives G (arg P n D U A a av))(rows:derives G (work true P n D A t C c))
  (low:derives G (Le av Zero)):derives G (guarded P n D A U a av t C c).
 Proof.

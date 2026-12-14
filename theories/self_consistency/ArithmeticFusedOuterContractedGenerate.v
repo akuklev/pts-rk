@@ -1,7 +1,7 @@
 (** The caller's existing replay profile and the original application typing
     supply all compact-application inputs when the computed head is a lambda. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureLiftedReplay ArithmeticFusedRankOneReplaySyntax
  ArithmeticFusedFutureSourceNormality ArithmeticFusedFutureTypingDepth
@@ -11,10 +11,9 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation app:=(binary TApp). Local Abbreviation lam:=(binary TLam). Local Abbreviation one:=(Succ Zero).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let b:=constr:(and_right _ _ _ h) in field b].
 Definition generate G s v w z f u A D h U (r:ArithmeticFusedFutureFamilyContext.ready G s v w z)
  (source:derives G (typing (origin s) (arity v) (domain v) (app f u) A))
  (head:derives G (replaced (K s) one (depth v) (env v) f (lam D h)))

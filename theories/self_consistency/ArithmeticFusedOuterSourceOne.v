@@ -1,7 +1,7 @@
 (** Original application and beta at operand grade at most one. The actual
     lambda origin fixes that grade to one. Both source projections close. *)
 From Stdlib Require Import Arith.PeanoNat.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticFusedOuterSourceCases ArithmeticFusedOuterSourceSimulation ArithmeticFusedOuterSourceSelect ArithmeticFusedOuterSourceRows
  ArithmeticFusedOuterPassSingle ArithmeticFusedOuterApplication ArithmeticFusedContractedPriceDestination ArithmeticFusedContractedPriceOrigins
  ArithmeticSelectedCodomainLeaves ArithmeticFusedOuterSourceRules ArithmeticSourceBinderOffsets ArithmeticSourceBetaLeafCases ArithmeticSourceBetaCommonRoom
@@ -9,9 +9,8 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
  ArithmeticSourceLocations ArithmeticMaximumFunctionality.
 Module ArithmeticFusedOuterSourceOne.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectField.
 Local Abbreviation one:=(Succ Zero).
-Local Ltac field d:=first [exact d|exact (and_left _ _ _ d)|let r:=constr:(and_right _ _ _ d) in field r].
 Local Lemma funding:384+10000<=16384.
 Proof. apply Nat.leb_le;vm_compute;reflexivity. Qed.
 Definition beta G e a b c r d i k w p wa wc wt wx v q j h u z lo hi

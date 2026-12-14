@@ -3,7 +3,7 @@
     prefix output observe the same typing range. The prefix's original
     source need only contain the compact operation outputs. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticCallBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticNormalizedProgram ArithmeticRelativeModelCarrier ArithmeticModelCarrier ArithmeticHereditaryProgram ArithmeticHereditaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax ArithmeticJointEnvironment ArithmeticWorkerConstructionSetup ArithmeticWorkerSourceScope ArithmeticTypingOffsetParameters ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels
@@ -28,7 +28,7 @@ Local Abbreviation input:=ArithmeticFusedMixedTelescope.inputs.
 Local Abbreviation common:=ArithmeticFusedFutureTyping.interpretation.
 Local Abbreviation wf:=ArithmeticTypingOffsetSetup.conditions.
 Local Abbreviation tpair:=ArithmeticFusedFutureTyping.support.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition shared Q J:=And (wf Q) (And (conditions J) (And (Le (syntax_bound J) (os Q)) (Le (normal_bound J) (oa Q)))).
 Lemma shared_ren Q J f:rename_formula f (shared Q J)=shared (ArithmeticTypingOffsetParameters.rename_parameters f Q) (rename_parameters f J).
 Proof. unfold shared;cbn [rename_formula];rewrite ArithmeticTypingOffsetSetup.conditions_rename,conditions_rename;reflexivity. Qed.

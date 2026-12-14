@@ -1,7 +1,7 @@
 (** Compose both checked tower bounds at the literal observed source digit.
     The terminal 10,000 levels belong to the source rule's own reserve. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup ArithmeticTypedSourceTransfer ArithmeticFusedOuterRootSelect ArithmeticFusedOuterRootOutput
  ArithmeticFusedOuterRootPriceAdmission ArithmeticFusedOuterRootPriceStart ArithmeticFusedOuterRootNames ArithmeticFusedFutureFrameEntries
  ArithmeticTypedSingleSetup ArithmeticFusedOuterSourceCases ArithmeticFusedContractedPriceSingle ArithmeticFusedContractedPriceCoordinates ArithmeticFusedContractedPriceOrigins
@@ -9,14 +9,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedContractedPriceDestination.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation tower:=ArithmeticTermTowerBounds.iterate. Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation bounds:=ArithmeticFusedContractedPriceSingle.bounds. Local Abbreviation coords:=ArithmeticFusedContractedPriceCoordinates.coordinates.
 Local Abbreviation cost:=ArithmeticFusedOuterSourceCases.price_only. Local Abbreviation root:=ArithmeticFusedOuterRootNames.physical_root.
 Local Abbreviation priced:=ArithmeticFusedOuterRootSelect.priced. Local Abbreviation selected:=ArithmeticFusedOuterRootOutput.selected.
 Local Abbreviation issue:=ArithmeticFusedOuterSourceCases.issue. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation single:=ArithmeticTypedSingleSetup.rename_parameters.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Lemma bounds_ren P B f:rename_formula f (bounds P B)=bounds (rename_parameters f P)(rn f B).
 Proof. reflexivity. Qed.
 Lemma coords_ren n D A E e B f:rename_formula f (coords n D A E e B)=coords (rn f n)(rn f D)(rn f A)(rn f E)(rn f e)(rn f B).

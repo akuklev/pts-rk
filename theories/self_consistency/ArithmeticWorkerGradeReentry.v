@@ -1,6 +1,6 @@
 (** A smaller-grade computation, including its genuine beta contractions, yields the exact positive-rank observation required at a binder. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticDomainDeductions ArithmeticFormulaActions
  ArithmeticTreeCodes ArithmeticPairDeductions ArithmeticCallSyntax ArithmeticCallBounds ArithmeticCallCongruence ArithmeticAdditionOrder ArithmeticStructuralCallBounds
  ArithmeticClauseFormula ArithmeticBoundedClauseSyntax ArithmeticClauseRenaming ArithmeticInductionSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
@@ -18,7 +18,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticFiniteComprehension.ArithmeticFiniteComprehension
  ArithmeticFiniteSetActions.ArithmeticFiniteSetActions.
 Import ArithmeticWorkerGradeSyntax.ArithmeticWorkerGradeSyntax ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
-Import ArithmeticWorkerGradeInputs.ArithmeticWorkerGradeInputs.
+Import ArithmeticWorkerGradeInputs.ArithmeticWorkerGradeInputs EAProofTactics.ProjectGet.
 Definition ceiling_mono G W d e (A:derives G (Le d e)):derives G (Le (ceiling W d) (ceiling W e)).
 Proof. apply ArithmeticStructuralCallBounds.pair_monotone;[apply reflexive|apply ArithmeticStructuralCallBounds.pair_monotone;[apply ArithmeticAdditionOrder.left_monotone;exact A|apply reflexive]]. Defined.
 Definition smaller G P N d r (S:derives G (setup P N r)) (D:derives G (Le d r)):derives G (setup P N d).
@@ -37,7 +37,6 @@ Proof.
  eapply fact_equal;[apply head_equal;eapply ArithmeticEquality.transitivity;[apply ArithmeticAdditionOrder.commutative|apply symmetry;eapply and_right;apply here]|].
  eapply (ArithmeticWorkerGradeTransport.lift _ (rename_parameters Datatypes.S P) (rename_parameters Datatypes.S N) (Var 0) op);[exact A|eapply smaller;[apply under;exact S1|eapply and_left;apply here]|apply under;exact H1].
 Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Theorem domain G P N S q r n E t u v (K:derives G (setup P N r)) (MS:derives G (conditions S))
  (CS:derives G (Le (syntax_bound N) (syntax_bound S))) (CW:derives G (Le (worker_bound N) (worker_bound S)))
  (R:derives G (Le q r)) (H:derives G (ArithmeticTypedEnvironmentSyntax.replaced P q n E t u))

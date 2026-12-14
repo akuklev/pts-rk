@@ -3,7 +3,7 @@
     stamp and ranked operand. The recursive child must answer that input
     query on its physical output. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticPairDeductions ArithmeticCallSyntax ArithmeticRankedRedexCases ArithmeticRankedRedexProgram
  ArithmeticRankedOccurrenceInduction ArithmeticRankedCompactRows ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepActions ArithmeticUniformSweepSite
  ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta ArithmeticOccurrenceRouteAlternatives ArithmeticFusedOccurrenceCopyHead ArithmeticFusedOccurrenceCopyApplicationView
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyOffers.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation st:=subst_term.
 Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation shape:=ArithmeticFusedOccurrenceCopyHead.shape. Local Abbreviation fields:=ArithmeticFusedOccurrenceCopyApplicationView.fields.
@@ -43,7 +43,6 @@ Lemma offers_ext Q p q n t l (E:forall k,p k=q k):offers Q p n t l=offers Q q n 
 Proof. unfold offers;f_equal;apply ArithmeticOccurrenceRouteAlternatives.branch_ext;intros [|k];[unfold args,rank;repeat rewrite E;reflexivity|apply E]. Qed.
 Lemma offers_bounded Q p n t l:bounded(offers Q p n t l).
 Proof. apply bounded_imp;[apply ArithmeticBoundedQuantifierBlocks.exists_bounded,bounded_eq|apply ArithmeticOccurrenceRouteAlternatives.branch_bounded]. Qed.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition at_input G Q A p q d old s u (S:site G A p q d(op old)s u)
  (tag:derives G(key Q true p (s 1)(s 2)(s 4)(s 7)(s 10))):
  derives G(offers Q p(s 1)(app(s 2)(s 3))(stamp(s 10)(s 4)(s 5))).

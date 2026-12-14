@@ -2,7 +2,7 @@
     codomain is proved well formed from the domain's resulting typing, readback
     normality, and the same source matrix's natural-number grade row. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceLeafPackets ArithmeticTypedSourcePackets ArithmeticTypedSourceTransfer ArithmeticTypingLocalConstructors ArithmeticFusedZeroBinderPrice
  ArithmeticTermTowerBounds ArithmeticCallSyntax ArithmeticCallBounds ArithmeticDiscreteOrder ArithmeticBinaryConstructors ArithmeticDigitBounds ArithmeticAdditionCancellation
@@ -11,14 +11,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicSortedChildren.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectField.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation srt:=(unary TSort).
 Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf. Local Abbreviation state:=ArithmeticFusedSymbolicSortedSite.state. Local Abbreviation result:=ArithmeticFusedSymbolicSortedSite.result.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation low:=ArithmeticTypingRowDescent.carrier.
 Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window. Local Abbreviation radius:=ArithmeticFusedSymbolicTargetWindow.radius. Local Abbreviation src:=ArithmeticFusedSymbolicRecursiveTyping.source.
 Local Abbreviation cell:=ArithmeticFusedSymbolicRecursiveBinder.cell. Local Abbreviation kids:=ArithmeticFusedSymbolicRecursiveBinder.children. Local Abbreviation fields:=ArithmeticFusedSymbolicProductSource.fields.
 Local Abbreviation xt:=(binary GExtend).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Definition slots j n C k U t g x h z r L D i:=nth i [j;n;C;k;U;t;g;x;h;z;r;L;D] Zero.
 Definition left j n C k U A a r D (v:nat->term)L:=slots j n C k U A a (v 1)(v 3)(v 5) r L D.
 Definition right j n C k A B b r D (v:nat->term)L:=slots j (Succ n)(xt C A)(Succ k)(v 0)B b(v 2)(v 4)(v 6)r L(xt D(v 5)).

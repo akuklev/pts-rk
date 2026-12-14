@@ -1,0 +1,83 @@
+{
+  "arithmetic": {
+    "closed": 62,
+    "kernel_end": "2026-12-02T23:30:32.648670+00:00",
+    "kernel_exit": 0,
+    "kernel_sha256": "e65c33b388736acffaed6f8345534255c966ecddb27b118e67a62290e96892e8",
+    "kernel_start": "2026-12-02T23:29:32.426395+00:00",
+    "recursive": 411,
+    "reports": {
+      "ProofLines.AxiomLookup": 0,
+      "ProofLines.FormulaTable": 0,
+      "ProofLines.PinnedReplay": 2,
+      "ProofLines.Replay": 5,
+      "RankCountermodel.Certificate": 1,
+      "RankCountermodel.Cofinal": 3,
+      "RankCountermodel.Cutoff": 6,
+      "RankCountermodel.Endpoint": 4,
+      "RankCountermodel.Eventual": 3,
+      "RankCountermodel.Failure": 3,
+      "RankCountermodel.Geometry": 0,
+      "RankCountermodel.Instance": 1,
+      "RankCountermodel.Levels": 6,
+      "RankCountermodel.Site": 1,
+      "RankCountermodel.Split": 1,
+      "RankWitness.Cone": 2,
+      "RankWitness.Continuing": 3,
+      "RankWitness.StandardA": 2,
+      "RankWitness.StandardBits": 2,
+      "RankWitness.StandardMember": 5,
+      "RankWitness.Stopped": 4,
+      "RepresentativeReplay.Frame": 1,
+      "RepresentativeReplay.Specimen": 2,
+      "RepresentativeReplay.Trace": 2,
+      "WitnessAudit.Literal": 3
+    },
+    "units": 25
+  },
+  "evidence": {
+    "members": 78,
+    "name": "evidence.tar.gz",
+    "readback": true,
+    "sha256": "75cc22940a7ca656f6a7a79fbcefc753d11465f178a006e95556a15a39e954b7"
+  },
+  "hull": {
+    "archive_sha256": "24901e5bbe260091f5aa3ecd5c7effbc0833c1b9d58b7a5d1bd2251d61f1a1ba",
+    "closed": 9,
+    "kernel_exit": 0,
+    "receipt": "theories/self_consistency/hw_transfer/HullTest/verification/receipt.json",
+    "receipt_sha256": "04b7f21df208e629af5bfe48a47ba516494f655ee1de5c10afff52460a340382",
+    "recursive": 219,
+    "units": 5
+  },
+  "kernel_context_equal": true,
+  "last_meter": [
+    "2026-12-02T23:32:42.280Z",
+    52.0,
+    1796790982
+  ],
+  "metatheory": "Double-negation elimination is an explicit argument of the nonderivability theorem.",
+  "previous_hierarchy_receipt_sha256": "21487516e386a79d727241266414f43823b8e8ed778c8d7e39916bf3c618bf34",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pristine_libraries": 150,
+  "results": [
+    "RankCountermodel.Endpoint.hierarchy_test",
+    "RankCountermodel.Endpoint.stopped_obstruction",
+    "RankWitness.StandardA.stopped",
+    "RankWitness.StandardA.continuing",
+    "RepresentativeReplay.Specimen.at_capacity",
+    "HullTest.Endpoint.guarded_w2"
+  ],
+  "sources": {
+    "members": 33,
+    "name": "sources.tar.gz",
+    "readback": true,
+    "sha256": "cf48a2e8680ef65c99c6a4927d7c2404eec7923c9942f358476fdf4c3e3aafb7"
+  },
+  "start_meter": [
+    "2026-12-02T23:15:43.855Z",
+    50.0,
+    1796790982
+  ],
+  "upstream": "723cf2ec61c737ae82ba33d2e7db44f650122b0e"
+}

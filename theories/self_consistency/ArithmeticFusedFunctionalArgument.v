@@ -2,7 +2,7 @@
     at the argument's exact classifier grade. The domain and body grades
     of both lambdas and the actual reset environment are constructed in EA. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticBoundedClauseSyntax ArithmeticBoundedBlockMapping ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticFactTransport
  ArithmeticArgumentPruning ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedEnvironment
@@ -12,7 +12,7 @@ Module ArithmeticFusedFunctionalArgument.
 Import ListNotations StructuralCodes ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticClauseFormula.ArithmeticClauseFormula ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation Q:=ArithmeticTypedSingleSetup.source.
 Local Abbreviation ren:=ArithmeticTypedSingleSetup.rename_parameters.
 Local Abbreviation upH:=ArithmeticTypedSingleSetup.up_parameters.
@@ -26,7 +26,6 @@ Local Abbreviation fields:=ArithmeticWorkerBodyParallelResetGrade.fields.
 Local Abbreviation exposed:=ArithmeticWorkerBodyParallelResetGrade.exposed.
 Local Abbreviation reset:=ArithmeticFusedBetaReset.result.
 Local Abbreviation rn:=rename_term.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|assumption|exact tt].
 
 Definition positive G J n D A t X i (E:derives G (exposed J n D A t X i)):

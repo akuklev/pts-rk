@@ -1,7 +1,7 @@
 (** Recover the two actual grade codes at any typed lambda call. The new
     operand is strictly lower and the codomain grade may stay level. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedEnvironment ArithmeticProjectedBinderWeakening ArithmeticSourceBinderOffsets
  ArithmeticWorkerBodyParallelResetGrade ArithmeticFusedZeroHead ArithmeticFusedZeroFrameWitnesses ArithmeticFusedOuterSourceSelect ArithmeticTypedProductGrades
@@ -9,12 +9,11 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherLambdaDescent.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectField.
 Local Abbreviation one:=(Succ Zero). Local Abbreviation two:=(Succ one). Local Abbreviation rn:=rename_term.
 Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work. Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi).
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition open_call G P n D x T s r A t U Z (mp:derives G (conditions P))(source:derives G (arg P n D x T s r))
  (head:derives G (Eq x (lam A t)))(tu:derives G (typing P n D U A))(nu:derives G (nf P n U))
  (use:forall J f C a av c cv,mv G J f->derives J (Eq (rn f T)(pi (rn f A) C))->

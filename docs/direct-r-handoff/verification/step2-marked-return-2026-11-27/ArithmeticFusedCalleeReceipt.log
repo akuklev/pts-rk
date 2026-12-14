@@ -1,0 +1,61 @@
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Warning:
+Cannot open /Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/CombinatoryLogic-rk
+[cannot-open-path,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/self_consistency
+was previously bound to PTSrk.self_consistency; it is remapped to
+PTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]
+Chars 151 - 193 [From~Stdlib~Require~Import~Lis...] 0.102 secs (0.082u,0.019s)
+Chars 194 - 801 [From~PTSrk.SelfConsistency~Req...] 27.368 secs (22.191u,3.792s)
+Chars 802 - 838 [Module~ArithmeticFusedCalleeRe...] 0. secs (0.u,0.s)
+Chars 839 - 1353 [Import~ListNotations~Elementar...] 0. secs (0.u,0.s)
+Chars 1354 - 1389 [#[local]~Abbreviation~rn~:=~re...] 0. secs (0.u,0.s)
+Chars 1390 - 1448 [#[local]~Abbreviation~sc~:=~Ar...] 0. secs (0.u,0.s)
+Chars 1449 - 1583 [#[local]~Abbreviation~pair~M:=...] 0. secs (0.u,0.s)
+Chars 1584 - 1724 [#[local]~Abbreviation~receipt~...] 0. secs (0.u,0.s)
+Chars 1725 - 1787 [#[local]~Abbreviation~mv~:=~Ar...] 0. secs (0.u,0.s)
+Chars 1788 - 1809 [#[local]~Opaque~iterate.] 0. secs (0.u,0.s)
+Chars 1811 - 2037 [Definition~priced~M~w~n~a~t~u~...] 0.001 secs (0.u,0.s)
+Chars 2038 - 2176 [Lemma~priced_ren~M~w~n~a~t~u~f...] 0. secs (0.u,0.s)
+Chars 2177 - 2183 [Proof.] 0. secs (0.u,0.s)
+Chars 2184 - 2294 [unfold~priced;~~rewrite~Arithm...] 0.001 secs (0.u,0.s)
+Chars 2296 - 2357 [rewrite~!ArithmeticBoundedClau...] 0.003 secs (0.002u,0.s)
+Chars 2358 - 2362 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2363 - 2501 [Lemma~pack~G~M~w~n~a~t~u~z~d~(...] 0. secs (0.u,0.s)
+Chars 2502 - 2508 [Proof.] 0. secs (0.u,0.s)
+Chars 2510 - 2601 [eapply~~(ArithmeticWitnessAssi...] 0. secs (0.u,0.s)
+Chars 2603 - 2604 [-] 0. secs (0.u,0.s)
+Chars 2605 - 2653 [intros~[|~[|~i]]~lt0;~(first~[...] 0. secs (0.u,0.s)
+Chars 2655 - 2656 [-] 0. secs (0.u,0.s)
+Chars 2657 - 2710 [rewrite~ArithmeticNeutralClass...] 0. secs (0.u,0.s)
+Chars 2714 - 2769 [rewrite~!ArithmeticLocalAssign...] 0.001 secs (0.001u,0.s)
+Chars 2770 - 2774 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2775 - 3041 [Lemma~open_pair~G~M~w~n~a~t~u~...] 0. secs (0.u,0.s)
+Chars 3042 - 3048 [Proof.] 0. secs (0.u,0.s)
+Chars 3050 - 3125 [eapply~ArithmeticBoundedQuanti...] 0. secs (0.u,0.s)
+Chars 3127 - 3246 [match~goal~with~|~|-~derives~(...] 0. secs (0.u,0.s)
+Chars 3248 - 3407 [eapply~(go~_~_~(Var~1)~(Var~0)...] 0.003 secs (0.002u,0.001s)
+Chars 3408 - 3412 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 3413 - 3503 [Lemma~forget~G~M~w~n~a~t~u~(r~...] 0. secs (0.u,0.s)
+Chars 3504 - 3510 [Proof.] 0. secs (0.u,0.s)
+Chars 3512 - 3630 [eapply~(open_pair~_~_~_~_~_~_~...] 0. secs (0.u,0.s)
+Chars 3632 - 3734 [eapply~ArithmeticNeutralClassi...] 0. secs (0.u,0.s)
+Chars 3735 - 3739 [Qed.] 0. secs (0.u,0.s)
+Chars 3741 - 4063 [Lemma~physical~G~M~v~n~a~t~u~(...] 0.009 secs (0.008u,0.s)
+Chars 4064 - 4070 [Proof.] 0. secs (0.u,0.s)
+Chars 4072 - 4164 [intros~J~f~z~d~m~price~rd;~rew...] 0.006 secs (0.006u,0.s)
+Chars 4166 - 4224 [pose~proof~(m~_~mm)~as~mm1;~re...] 0.032 secs (0.023u,0.008s)
+Chars 4225 - 4257 [pose~(M1~:=~rename_parameters~...] 0. secs (0.u,0.s)
+Chars 4259 - 4346 [pose~proof~(m~_~ab)~as~small;~...] 0.002 secs (0.001u,0.s)
+Chars 4348 - 4432 [pose~proof~(m~_~sb)~as~room;~c...] 0.003 secs (0.003u,0.s)
+Chars 4434 - 4470 [pose~(top~:=~increasing~650~J~...] 0.001 secs (0.001u,0.s)
+Chars 4472 - 4928 [pose~~(raw~:=~~~ArithmeticFuse...] 0.018 secs (0.017u,0.s)
+Chars 4930 - 5078 [apply~(pack~_~_~_~_~_~_~_~z~d)...] 0.017 secs (0.017u,0.s)
+Chars 5079 - 5083 [Qed.] 0.024 secs (0.024u,0.s)
+Chars 5084 - 5117 [End~ArithmeticFusedCalleeReceipt.] 0.003 secs (0.001u,0.001s)
+Closed under the global context
+Chars 5118 - 5174 [Print~Assumptions~ArithmeticFu...] 0.379 secs (0.315u,0.038s)

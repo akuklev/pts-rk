@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptReachSubstitution)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptPassRounds ManuscriptPassLabels ManuscriptRoundPropagation ManuscriptFixedPass ManuscriptOperandWeakening
+  ManuscriptReachSetup ManuscriptReachRoot ManuscriptReachRaw ManuscriptReachPacket ManuscriptReachComputation))

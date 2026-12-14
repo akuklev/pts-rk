@@ -2,7 +2,7 @@
     in the compact worker determine both witnesses produced by the final
     typing row. The resulting packet is the original dependent beta worker. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticLocalAssignments
  ArithmeticWitnessAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryConstructors
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax ArithmeticHereditaryFunctionality
@@ -15,7 +15,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed.
 Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation view:=ArithmeticFusedSpineTyping.observer.
@@ -27,7 +27,6 @@ Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation sf N n t u v:=(ArithmeticHereditaryFacts.fact (worker_table N) (Succ (worker_bound N)) SubstituteForm [Zero;Zero;n;t;u;v]).
 Local Abbreviation inc:=ArithmeticFusedMixedExport.inclusion.
 Local Abbreviation wf:=ArithmeticFusedWorkerRow.wf.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition agree G O K J k C n D E t A x X y Y (M:derives G (view K J))
  (B:derives G (replaced K Zero n E t y)) (T:derives G (replaced K Zero n E A Y))
  (F:derives G (pair O J (worker_bound J) (worker_table J) Zero k C n D E t A x X)):derives G (typed J n D y Y).

@@ -1,0 +1,49 @@
+{
+  "checked": {
+    "candidate": 941,
+    "pristine": 150
+  },
+  "evidence_sha256": "e368229c13225bf53ab8a074d4a6761c2ec065fa09fbdb94f8f6c3896ff67609",
+  "identical_context": true,
+  "inherited_source_count": 623,
+  "input_sha256": "ed12d088e7b3de9a3d9cd338c267a1efbc254159690f20c6737b5afc3a255d93",
+  "objects": {
+    "RootGrafts": "/Users/akuklev/air/pts-rk/_build/typed-inverse.aPAAB1cU/priced-audit/build/default/ObserverExpansionRoots/RootGrafts.vo",
+    "RootReceive": "/Users/akuklev/air/pts-rk/_build/typed-inverse.aPAAB1cU/priced-audit/build/default/ObserverExpansionRoots/RootReceive.vo",
+    "RootTables": "/Users/akuklev/air/pts-rk/_build/typed-inverse.aPAAB1cU/priced-audit/build/default/ObserverExpansionRoots/RootTables.vo",
+    "Roots": "/Users/akuklev/air/pts-rk/_build/typed-inverse.aPAAB1cU/priced-audit/build/default/ObserverExpansionRoots/Roots.vo"
+  },
+  "parent_receipt_sha256": "8b00644172b3652fdafcc0abaca9c4d812b1b673cec6f25b7b1ca20440bae572",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "registered_build_exit": 0,
+  "registration_sha256": "971b92ac09257bc2ebeaec3a3c86b7f63bcc16829bd8136ab7e69398e496ae37",
+  "reports": [
+    "Roots.both",
+    "RootTables.inverse",
+    "RootTables.forward",
+    "RootTables.receive",
+    "RootReceive.copy",
+    "RootReceive.rebase",
+    "RootReceive.square",
+    "RootReceive.linear",
+    "RootGrafts.inverse",
+    "RootGrafts.forward",
+    "PricedEndpoint.construct",
+    "PricedEndpoint.universal",
+    "ObserverForwardCost.Endpoint.construct",
+    "AcceptedWindow.copy",
+    "Checked.roots",
+    "Checked.transform",
+    "Checked.contextual_action"
+  ],
+  "revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "source_count": 741,
+  "status": "passed",
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

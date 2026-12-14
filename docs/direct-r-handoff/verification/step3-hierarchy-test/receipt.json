@@ -1,0 +1,127 @@
+{
+  "stable_sources": {
+    "Uniform.Validation": "9e7ad472c9d2f98795b25ce9afaefb1c59d11cbe78c7d25c5328b9fd94eef324",
+    "UniformTarget.Partial": "1a9f7bcefada112e9575648c058fa9386a102f50fcaae47313711b8938e9b4d5",
+    "UniformTarget.Successor": "7b047203282fb39a6a183555b24a53d2f8430bc356ade55c0c16904f710510a8",
+    "UniformLogic.CarrierTest": "2090085ad8c1c046b4b17c9f59583409f3332d01e7e8e35d517edc71dfbedb06",
+    "UniformLogic.StandardCapacity": "2f260c2b8d04b233768c4f7b5cb214b90236f0fc53e9f8a94ee15f83ce548b6f",
+    "HierarchyTest.Graphs": "082608f0bcdf788db682d4361bd831ca0fcce1f639d287bef9a35727f2c4d5c5",
+    "HierarchyTest.Language": "dbe18b9edf6821444f8067859c574f2843baf2f4423ade0ca0194e69e1834f21",
+    "HierarchyTest.Replay": "356b36c7deddf3f2b5176b12d3ea691be31c5e2a2269724df4baeb102877c5ae",
+    "HierarchyTest.Names": "7dd873548857cc5cc9a751a8b5500a8b8f669e26ea8d02b030550ceab1461544",
+    "HierarchyTest.Arithmetic": "d770e54a751d1a75fe9761dc6c80077b2a5e998b8134b7c21b4cf96fa6749119",
+    "HierarchyTest.CarrierLaw": "65d0e2525ac931a4cb951f74059bee95670c80c8370e95ee0cb774f3c1958b83",
+    "HierarchyTest.Standard": "509414ed1c619d8617d6feae769392760384f4bbb4ee254001b1bbd000cd67ac",
+    "HierarchyTest.Readback": "844af18ae15287d625198ad04a0b29a6b06bf1d832b0c3468d2b925115e516e8",
+    "HierarchyTest.TermReadback": "7a81dd569ea5361009f5fb921b9f0932a37b2d2d4702d28d1ee1c398ae8d5076",
+    "HierarchyTest.Numerals": "90ce1a77dcb8ef0099156bbe643941711aad88847a76cb71aeeb254b779f19b7",
+    "HierarchyTest.Controls": "0e23030d2ca1647b676b96863efddc9471bea3aee063812460777059c50c3c28",
+    "HierarchyTest.Positive": "7d20d9e712b552d11a36358bdffb8a9fa5262a448ab2acc9f3ce3f6d0e496a4d",
+    "HierarchyTest.Diagram": "e62d1e59d901349a83eb824f71367a6b79a7d3ab394fa15fded2b47e436ab142",
+    "HierarchyTestAudit.Literal": "c1e507b455c89cc7dd4d3852a3d72817b50802b50cf68909e2a481899241b1aa"
+  },
+  "objects": {
+    "Uniform.Validation": "7cdb985c57678d9b9c1620343221752e6fd39d41d371bd4658d21631ff055bed",
+    "UniformTarget.Partial": "eb23ada08ed16e6c9f4e52c3ce03cf1e7e4ecb70dc9d37880b4b733d616e86e2",
+    "UniformTarget.Successor": "3c9bf5d9b9035f4be71948e7bbb43f0f4f079ba12113727fb67f3203175bcdfa",
+    "UniformLogic.CarrierTest": "855975067eb7818fddb7890e22df4fd15e4dc4615fda3491f269841f3ca20318",
+    "UniformLogic.StandardCapacity": "f475d5f2fb3370b043b6babdbab6790afa1d05827311f8424d14348ca7684595",
+    "HierarchyTest.Graphs": "58ddeb90d33f958b1086a42a66bd32966444abf611c0abb51f9f89c2b9ce0b7b",
+    "HierarchyTest.Language": "a6d4f3b03ff0438dff609615bad2e532e38800c259fdd122ad8f8c65aefc6579",
+    "HierarchyTest.Replay": "2f5fc0c6d0f18afde5a0a9f276db61ce39aade549f732f1fab37741dd5201c7b",
+    "HierarchyTest.Names": "565ae5ed2a30ba0e1df6c43988dfc88594f1d39f903c560541b4d93778034b6f",
+    "HierarchyTest.Arithmetic": "ca8180985d03e47fae242a3caec2d7937ec6a6f7e8e789d3282c2550ee9b70e3",
+    "HierarchyTest.CarrierLaw": "1ae7b34743a1042f8e409550b8cf192cad9d4b184f4e63269bac32fbd6d313bf",
+    "HierarchyTest.Standard": "9b8b15646fdd86fea39dc482050ae13b719f69352e81181354e1195705536a93",
+    "HierarchyTest.Readback": "894e14de0f97215cec7f92e797b40354aff59a39be70df0b2ccdf07558b60ee1",
+    "HierarchyTest.TermReadback": "b726c2d628d5c5aa18c041dab5f8574778154592f06960abc2ebaab9fed4335b",
+    "HierarchyTest.Numerals": "655f26a744bc948242abab92a57e82763e919e2d7806fa7f3edef7e7d54615e7",
+    "HierarchyTest.Controls": "e43e8d9a0ed4820a877b19c067a1372bb65d6d0be38a38753e27687f4afa3569",
+    "HierarchyTest.Positive": "a4f10e08ccc56d17ff5dfe43b038fbd99e94057f55b1c5ee7b5230e79e2c9526",
+    "HierarchyTest.Diagram": "c1623461892012a07421b4fda49d25940a3f7216ede7e508b92f89f1f07a28fa",
+    "HierarchyTestAudit.Literal": "071cf195b793f376e966c98a37001b1867611c10f6f889bf1cda52b1b5214c57"
+  },
+  "public": "HierarchyTest.Names.checked",
+  "source_checker": "UniformTest.Hierarchy.lines / UniformTest.Hierarchy.claim",
+  "stopped": "actual Selector.boundary and level capacity; arbitrary admitted object; standard ranks also recovered in R",
+  "continuing": "explicit term names with arithmetic membership diagram and witnessed subset counterexample; general Henkin proof-code construction open",
+  "positive": "independent arguments a={empty}, b=empty, witness z=empty; both sides separately derived on each branch",
+  "standard": "all native Ackermann sets, all finite heights admitting the input; full two-argument hierarchy in ordinary arithmetic",
+  "object_R_open": "full HV(a,b) with independent arbitrary arguments; complete H interpretation; manuscript J transport",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "source_units": 13,
+  "source_closed": 34,
+  "assumptions_per_unit": {
+    "HierarchyTest.Graphs": 2,
+    "HierarchyTest.Language": 1,
+    "HierarchyTest.Replay": 3,
+    "HierarchyTest.Names": 3,
+    "HierarchyTest.Arithmetic": 3,
+    "HierarchyTest.CarrierLaw": 2,
+    "HierarchyTest.Standard": 3,
+    "HierarchyTest.Readback": 3,
+    "HierarchyTest.TermReadback": 4,
+    "HierarchyTest.Numerals": 2,
+    "HierarchyTest.Controls": 3,
+    "HierarchyTest.Positive": 3,
+    "HierarchyTest.Diagram": 2
+  },
+  "independent_probe_reports": 4,
+  "additional_fresh_units": 19,
+  "additional_closed": 52,
+  "dependency_build": {
+    "fresh": 30,
+    "recursive": 317,
+    "reports": 69
+  },
+  "recursive_kernel": {
+    "direct": 335,
+    "uncovered": 0,
+    "exit": 0,
+    "start": "2026-12-02T22:57:46.523745+00:00",
+    "end": "2026-12-02T22:58:43.337218+00:00",
+    "log_sha256": "c95b45b71067bc40f4b2d27a8c456052df150509e6f21bcac00ee3bebe10eb4f",
+    "closure_sha256": "97427e3a23788fec165012dc7f0476a577ab4371559b02da59b7a814906869c2"
+  },
+  "pristine": {
+    "libraries": 150,
+    "rev": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+    "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "byte_identical": true
+  },
+  "earlier_ordinal_control": {
+    "fresh": 17,
+    "libraries": 304,
+    "closed": 28
+  },
+  "earlier_attempts": [
+    "The first smaller acceptance passed before the ground and positive controls were added.",
+    "The first literal audit specified its closed existential without a Rocq arity. The final source specifies arity zero.",
+    "Development logs lacking an exit record are partial interrupted runs."
+  ],
+  "archives": {
+    "sources": {
+      "sha256": "c76b9bdc57f2297ca576711f921efb4d519ad1aac71bfb6f722872d6b591c887",
+      "members": 25
+    },
+    "evidence": {
+      "sha256": "fda260115132ecf2731d083f31a44aaac34da9ec656bd2382e73f4d4d4f6b55a",
+      "members": 211
+    }
+  },
+  "meter": {
+    "start": {
+      "used_percent": 49,
+      "timestamp": "2026-12-02T22:20:21Z"
+    },
+    "last": {
+      "timestamp": "2026-12-02T22:58:56.166592+00:00",
+      "used_percent": 50,
+      "resets_at": 1796790982
+    },
+    "weekly_point_cap": 10,
+    "scope": "account-wide, reported in whole percentage points"
+  },
+  "worktree": "2990dd552, uncommitted",
+  "sealed_utc": "2026-12-02T22:59:04.620166+00:00"
+}

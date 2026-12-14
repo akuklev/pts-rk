@@ -2,7 +2,7 @@
     already mapped compact environment. Both offsets use the same unit map
     and the actual destination rows. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticClauseAssignments ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup
  ArithmeticWorkerConstructionOperations ArithmeticHereditaryNaturality ArithmeticHereditaryProgram ArithmeticHereditaryNormalSyntax
@@ -38,7 +38,7 @@ Definition result p y B:=ArithmeticFusedResidualObservation.validity
 Lemma result_ren p y B f:rename_formula f (result p y B)=result (H.ren f p) (rn f y) (rn f B).
 Proof. unfold result;rewrite ArithmeticFusedResidualObservation.validity_ren,ArithmeticFusedInsertionPaths.node_ren;
  unfold W.ren;cbn [W.core W.root W.reach W.price];rewrite target_ren;reflexivity. Qed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let end0:=constr:(and_right _ _ _ h) in field end0].
+Import EAProofTactics.ProjectField.
 
 Definition chosen G p w Z (r:H.available G p w Z) i A u V y B (bu:derives G (Le u (b p))) (bv:derives G (Le V (b p)))
  (old:derives G (shape p i A u V))

@@ -2,7 +2,7 @@
     ranges over the base and its actual mapped typed prefixes only; it has
     no obligation for an arbitrary unrelated target substitution. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticFormulaSubstitution ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticGroundHornSyntax ArithmeticBoundedClauseSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticInductionSyntax ArithmeticPrefixRules
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticOffsetEnvironmentSyntax ArithmeticWorkerConstructionSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypingOffsetParameters ArithmeticTypedOffsetPrefix ArithmeticTypingOffsetSetup ArithmeticWorkerConstructionSetup ArithmeticFusedFutureEnvironmentStep ArithmeticFusedRankOneReplaySyntax ArithmeticOffsetSubstitutionSetup ArithmeticOffsetEnvironmentSetup ArithmeticOffsetEnvironmentCoherenceSyntax ArithmeticOffsetEnvironmentBridge ArithmeticFixedOriginInterpretation
  ArithmeticFusedEnvironmentWidth ArithmeticFusedWorkerRow ArithmeticFusedFutureTyping ArithmeticFusedFutureSibling ArithmeticFusedFutureWorldEnvironment.
@@ -18,7 +18,7 @@ Local Abbreviation seed P:=(ArithmeticFixedOriginInterpretation.seed (prefixes P
 Local Abbreviation lb P:=(ArithmeticOffsetEnvironmentSetup.map_bound (maps P)).
 Local Abbreviation world P d X:=(ArithmeticFusedFutureSibling.world (prefixes P) (depth P) (context P) d X).
 Local Abbreviation obs P d F:=(ArithmeticOffsetEnvironmentBridge.output (maps P) d (depth P) (arity P) (env P) F).
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition box P I:=Add (normal_bound (source P)) (Add I (Add (h P) (Add (seed P) (lb P)))).
 Definition base P I B t A L:=pt (source P) (target P) I B one (arity P) (domain P) (depth P) (context P) (env P) t A L.
 Definition in_world P I B t A d X F:=Imp (world P d X) (Imp (obs P d F)

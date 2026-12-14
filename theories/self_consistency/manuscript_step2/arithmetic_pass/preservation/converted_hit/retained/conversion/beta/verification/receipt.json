@@ -1,0 +1,99 @@
+{
+  "root": "ManuscriptConversionBeta.Beta.root",
+  "mode": "Single-job local incremental Rocq compilation and selective kernel check over cached dependencies",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "units": {
+    "Price": {
+      "exit": 0,
+      "start": "2026-12-02T00:05:50.792026+00:00",
+      "end": "2026-12-02T00:05:52.571882+00:00",
+      "log_sha256": "f112a80b26c8017e589d45d80abddeb86e3f860477554b3663cade1b75104cea",
+      "source_sha256": "9506e302f5fddeef0a360cc03615341092a43ed0c450c31aca446ab5e0abcc55",
+      "object_sha256": "affa9579d6170a16248d8fd7b181cbe6c7401b9e44b62d1c6025da4afec7ef07",
+      "assumptions_closed": [
+        "accepted"
+      ]
+    },
+    "Projection": {
+      "exit": 0,
+      "start": "2026-12-02T00:07:52.457472+00:00",
+      "end": "2026-12-02T00:07:53.936979+00:00",
+      "log_sha256": "2813502a4151fa18e058d2eb69bf63a4dde2b21c4e5642c1aff464df150e67a9",
+      "source_sha256": "655febd7e5438bd4cbbdcdfa7787b511aba732658cde9bff56d69d134bed813e",
+      "object_sha256": "0954140489eb89c5f73c1b97bcb1ff9a66573be56114198a5bd4f2aa91ff2a05",
+      "assumptions_closed": [
+        "expose"
+      ]
+    },
+    "Fields": {
+      "exit": 0,
+      "start": "2026-12-02T00:07:53.938649+00:00",
+      "end": "2026-12-02T00:07:57.823685+00:00",
+      "log_sha256": "3b202a9deb2b5388f50c46947f463b00d5c03f71086b765947a6caddde487a5c",
+      "source_sha256": "62d10d9287754d56c49ad2f365661cb4cb5d26098706e9e70d9d76771b62fd7b",
+      "object_sha256": "85de0dc54e92ecc83743da4db7ea260ad0b5fb0ae08dfa8697291c7375069802",
+      "assumptions_closed": [
+        "write"
+      ]
+    },
+    "Beta": {
+      "exit": 0,
+      "start": "2026-12-02T00:07:57.825980+00:00",
+      "end": "2026-12-02T00:08:02.272847+00:00",
+      "log_sha256": "bbbbd7552c0c8358881290753c9a82f3538d974e080cb286a02a0002334a4e5a",
+      "source_sha256": "6d597845ed8c96a74d6ee343542364dfa9b782778f19f77ea61790fae30fe635",
+      "object_sha256": "35ecde5513dc85d69b680f37ca1e5954047c7c55be62d4040b179c3a960bdbac",
+      "assumptions_closed": [
+        "choose",
+        "root"
+      ]
+    }
+  },
+  "development_failures": [
+    {
+      "exit": 1,
+      "start": "2026-12-02T00:05:38.081204+00:00",
+      "end": "2026-12-02T00:05:40.157487+00:00",
+      "log_sha256": "4e32805af9348ab3918d91c1902f441b177dfcc9157b5aadcd58c480409daf4f",
+      "stage": "Price-1796169938081153000",
+      "diagnostic": "File \"./Price.v\", line 28, characters 15-24:\nError: The reference pair_term was not found in the current environment."
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-02T00:06:13.721968+00:00",
+      "end": "2026-12-02T00:06:15.427459+00:00",
+      "log_sha256": "7573314f8e55faece07311163fd23ab6993273aee836b2f41ce6eefed0fc978b",
+      "stage": "Projection-1796169973721927000",
+      "diagnostic": "File \"./Projection.v\", line 30, characters 32-62:\nError: Found no subterm matching"
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-02T00:07:06.193767+00:00",
+      "end": "2026-12-02T00:07:07.878696+00:00",
+      "log_sha256": "edd357a140f8447936eae69acd3d0a303567627c6dcc3fab00e8437d2514ecf8",
+      "stage": "Projection-1796170026193730000",
+      "diagnostic": "File \"./Projection.v\", line 37, characters 9-19:\nError:"
+    }
+  ],
+  "kernel": {
+    "exit": 0,
+    "start": "2026-12-02T00:08:32.309285+00:00",
+    "end": "2026-12-02T00:08:38.179758+00:00",
+    "log_sha256": "f57f5b39e5db1ddfe5d756dddda962db7825168bf18758aca49b743ad1c3484a",
+    "checked": [
+      "Corelib.ssr.ssrunder",
+      "Stdlib.Arith.PeanoNat",
+      "ManuscriptConversionBeta.Projection",
+      "ManuscriptConversionBeta.Price",
+      "ManuscriptConversionBeta.Fields",
+      "ManuscriptConversionBeta.Beta"
+    ],
+    "previous_pristine": "_build/nov30-source-pass-scope/pristine-footer.txt",
+    "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "identical": true
+  },
+  "overlay_inputs": {},
+  "replay": "Use the same pinned cache of registered dependencies. Place the archived check.py and kernel.py under _build/dec2-conversion-beta. At repository root run python3 _build/dec2-conversion-beta/check.py Price Projection Fields Beta then python3 _build/dec2-conversion-beta/kernel.py.",
+  "archive_sha256": "f62487361fa507209a462ecfa0776b6fa35c5bab15db5b8593f32c11a099d15e"
+}

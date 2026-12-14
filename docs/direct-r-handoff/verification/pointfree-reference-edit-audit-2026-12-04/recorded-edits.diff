@@ -1,0 +1,352 @@
+--- Baseline (666942fb0, identical to the 02:01:17 working copy backup)
++++ 02:04:18 rename to Greek Pi (reconstructed before the line-wrap edit)
+@@ -77,5 +77,5 @@
+ Bunder and Dekkers’ algorithm for Hilbert-style pure type systems takes the rules of PTSrk
+ and generates a *catalogue of combinators* together with their typing axioms
+-\autocite[Definition~7.3]{bunder-dekkers}. It starts from the product combinator $P$,
++\autocite[Definition~7.3]{bunder-dekkers}. It starts from the Π-type combinator $Π$,
+ identity $I$, constant $K$ and substitution $S$. Each row is a scheme $M:A$ whose universe
+ ranks determine both the closed term $M$ and its declared type $A$.
+@@ -83,8 +83,8 @@
+ ## What the typechecker must know
+ 
+-The catalogue row for $P_{a,b}$ specifies the arguments needed to form a dependent
++The catalogue row for $Π_{a,b}$ specifies the arguments needed to form a dependent
+ function type. The first is a type $A:𝒰_a$. The second must be a family $B$ assigning a
+ type in $𝒰_b$ to each $x:A$. With $I_a$ denoting typed identity, the two rewrites are
+-$$P_{a,b}\,A\,B \rightsquigarrow Π(x:A).B\,x,\qquad I_a\,A\,x \rightsquigarrow x.$$
++$$Π_{a,b}\,A\,B \rightsquigarrow Π(x:A).B\,x,\qquad I_a\,A\,x \rightsquigarrow x.$$
+ 
+ Take $A=𝒰₀$ and $B=I₀\,𝒰₀$. The family maps each type $X:𝒰₀$ to $X$ itself. The product
+@@ -97,6 +97,6 @@
+ and also its exposed form $λ(A:𝒰_a).Π(x:A).A$, which can take a type as an argument.
+ Closure under taking types and exposing products accounts for the additional schemes. The
+-literal catalogue has 11 product, 7 identity, 18 constant and 30 substitution shapes
+-\autocite{catalogue}. Four domain sequences and their exposures suffice to generate the
++literal catalogue has 11 shapes for the Π-type combinator, 7 for identity, 18 for the
++constant and 30 for substitution \autocite{catalogue}. Four domain sequences and their exposures suffice to generate the
+ entire table.
+ 
+@@ -120,5 +120,5 @@
+ `j.term.eval()` and `j.type.eval()` compute the last two columns.
+ 
+-The middle row also supplies exactly the family expected by $P_{0,0}\,𝒰₀$. To display its
++The middle row also supplies exactly the family expected by $Π_{0,0}\,𝒰₀$. To display its
+ product, the normalizer opens the binder with a fresh variable $X$. The family returns
+ $X$, giving $Π(X:𝒰₀).X$. Its domain and body both inhabit $𝒰₀$, so the product itself
+@@ -425,5 +425,5 @@
+ Bunder and Dekkers give an algorithm that converts a supersorted pure type system into an
+ illative combinatory logic \autocite[Definition~7.3]{bunder-dekkers}. Specializing it to
+-PTSrk generates the entire executable table below. Start with the product combinator $P$,
++PTSrk generates the entire executable table below. Start with the Π-type combinator $Π$,
+ identity $I$, constant $K$ and substitution $S$. The first closure rule takes a scheme’s
+ declared type as a new axiom subject when that type is not a sort. A repeated sort
+@@ -638,6 +638,6 @@
+ %compiled[Wasm]
+   Kotlin groups the rows by family. In the data segment, each site occupies four bytes in
+-  that same order. For example the first product row records two rank parameters, three
+-  domains, two lambdas and tail 8 (`Bx`). The 66 entries therefore occupy 264 bytes.
++  that same order. The first row for the Π-type combinator records two rank parameters,
++  three domains, two lambdas and tail 8 (`Bx`). The 66 entries therefore occupy 264 bytes.
+ 
+   %source[wat]{typechecker.wat:57-76}
+@@ -656,5 +656,5 @@
+ 
+ @data Axioms(first : Nat, count : Nat, reference : String)
+-  P(0, 11, "Product"), I(11, 7, "Identity"),
++  Π(0, 11, "Product"), I(11, 7, "Identity"),
+   K(18, 18, "Constant"), S(36, 30, "Substitution");
+   def row(shape : Nat) = catalogue[first + shape - 1]
+@@ -684,5 +684,5 @@
+   %source[wat]{typechecker.wat:332-337}
+ 
+-`Axioms` names the four families $P,I,K,S$ and looks up a one-based shape number within
++`Axioms` names the four families $Π,I,K,S$ and looks up a one-based shape number within
+ each family. For example, `Axioms.I(1, 0)` instantiates the first identity scheme at rank
+ zero. The `List<Nat>` parameter of `instantiate` supplies the element type, so each
+@@ -703,5 +703,5 @@
+ @example module TypecheckerTest
+   example dependentProduct()
+-    val product  = Axioms.P(1, 0, 0)(u(0))
++    val product  = Axioms.Π(1, 0, 0)(u(0))
+     val identity = Axioms.I(1, 0)
+     val result   = product(identity(u(0)))
+@@ -716,25 +716,25 @@
+     val identity = Axioms.I(1, 0)
+     val constant = Axioms.K(1, 1, 0)
+-    val b = Axioms.P(4, 0, 0)
+-    val c = constant(Axioms.P(5, 0, 1))(u(0))(Axioms.I(3, 0))
++    val b = Axioms.Π(4, 0, 0)
++    val c = constant(Axioms.Π(5, 0, 1))(u(0))(Axioms.I(3, 0))
+     val f = constant(Axioms.I(2, 0))(u(0))(identity)
+-    val g = Axioms.P(4, 0, 7)
++    val g = Axioms.Π(4, 0, 7)
+     val result   = Axioms.S(1, 0, 0, 1)(u(0))(b)(c)(f)(g)(u(2))
+     val expected = identity(u(7))
+     assertEquals(expected.term ▸eval, result.term ▸eval)
+     assertEquals(expected.type ▸eval, result.type ▸eval)
+-    assertTrue(result hasType Axioms.P(5, 7, 7))
++    assertTrue(result hasType Axioms.Π(5, 7, 7))
+     assertFailsWith<IllegalArgumentException> { result(u(0)) }
+ 
+   example betaConversionWithoutEta()
+     val id = Axioms.I(1, 0)(u(0))
+-    val expanded = Axioms.P(6, 0, 0)(u(0))
+-    val short    = Axioms.I(1, 1)(Axioms.P(5, 0, 0))
++    val expanded = Axioms.Π(6, 0, 0)(u(0))
++    val short    = Axioms.I(1, 1)(Axioms.Π(5, 0, 0))
+     assertEquals(short.type ▸eval, expanded.type ▸eval)
+     assertNotEquals(short.term ▸eval, expanded.term ▸eval)
+     assertEquals(id.term ▸eval, expanded(id).term ▸eval)
+     assertFalse(id hasType id)
+-    val family = expanded(Axioms.P(4, 0, 0))
+-    val domain = Axioms.P(1, 0, 0)(u(0))(family)
++    val family = expanded(Axioms.Π(4, 0, 0))
++    val domain = Axioms.Π(1, 0, 0)(u(0))(family)
+     assertEquals(id.term ▸eval, Axioms.I(1, 1)(domain)(id).term ▸eval)
+ 
+@@ -749,5 +749,5 @@
+   The assertions run on the host. The module operation exercised by the dependent-product
+   example is checked application: compare the product domain, apply the subject and
+-  advance its type. For the example’s $P_{0,0}\,𝒰_0\,(I_0\,𝒰_0)$ the two resulting normal
++  advance its type. For the example’s $Π_{0,0}\,𝒰_0\,(I_0\,𝒰_0)$ the two resulting normal
+   forms are $Π(X:𝒰_0).X$ and $𝒰_1$. Comparison with Kotlin exercises this same pair.
+ 
+@@ -821,5 +821,5 @@
+     assertTrue(product hasType u(next + 1))
+     assertFailsWith<IllegalArgumentException> { Axioms.I(2, -1) }
+-    assertFailsWith<IllegalArgumentException> { Axioms.P(1, 0) }
++    assertFailsWith<IllegalArgumentException> { Axioms.Π(1, 0) }
+     assertFailsWith<IllegalArgumentException> { Axioms.I(1, 0, 0) }
+ 
+@@ -908,5 +908,6 @@
+ 
+             val module =~ \{family.reference}Catalogue
+-            val head   =~ \{module}.\{family}\{shape}
++            val symbol = if (family = Axioms.Π) "P" else family.name
++            val head   =~ \{module}.\{symbol}\{shape}
+             val params = (if (family = Axioms.S) ranks else args) ▸joinToString(" ")
+             val scheme = buildString
+@@ -932,5 +933,6 @@
+   %source[wat]{typechecker.wat:374-382}
+ 
+-The six rank assignments instantiate each row alongside its reference instance. The scheme
++The six rank assignments instantiate each row alongside its reference instance. The
++printer uses the Rocq library’s constructor prefix `P` for the Π-type combinator. The
+ builder prefixes substitution heads with `SubstitutionCatalogue.make` and supplies all
+ four reference ranks. The final two interpolations evaluate the subject and type and print
+--- 02:04:18 rename to Greek Pi (reconstructed before the line-wrap edit)
++++ 02:05:04 rewrap catalogue-count prose
+@@ -98,6 +98,6 @@
+ Closure under taking types and exposing products accounts for the additional schemes. The
+ literal catalogue has 11 shapes for the Π-type combinator, 7 for identity, 18 for the
+-constant and 30 for substitution \autocite{catalogue}. Four domain sequences and their exposures suffice to generate the
+-entire table.
++constant and 30 for substitution \autocite{catalogue}. Four domain sequences and their
++exposures suffice to generate the entire table.
+ 
+ # Normal forms and checked judgements
+--- 02:05:04 rewrap catalogue-count prose
++++ 02:28:31 restore P notation, move and rewrite paragraphs
+@@ -62,4 +62,11 @@
+ Together the two rules give $S\,K\,K\,x \rightsquigarrow K\,x\,(K\,x) \rightsquigarrow x$.
+ 
++Bunder and Dekkers’ algorithm for Hilbert-style pure type systems takes the rules of PTSrk
++and generates a *catalogue of combinators* together with their typing axioms
++\autocite[Definition~7.3]{bunder-dekkers}. In PTSrk, types are terms too. Alongside
++typed versions of $S$, $K$ and the identity $I$, we therefore need the Π-type combinator
++$P$ to represent dependent function types. Applied to a domain $A$ and a family $B$, it
++represents $Π(x:A).B\,x$.
++
+ ## Typed lambda calculi and illative combinatory logic
+ 
+@@ -75,16 +82,11 @@
+ the same closed judgements \autocite[Theorem~9.4]{bunder-dekkers}.
+ 
+-Bunder and Dekkers’ algorithm for Hilbert-style pure type systems takes the rules of PTSrk
+-and generates a *catalogue of combinators* together with their typing axioms
+-\autocite[Definition~7.3]{bunder-dekkers}. It starts from the Π-type combinator $Π$,
+-identity $I$, constant $K$ and substitution $S$. Each row is a scheme $M:A$ whose universe
+-ranks determine both the closed term $M$ and its declared type $A$.
+-
+ ## What the typechecker must know
+ 
+-The catalogue row for $Π_{a,b}$ specifies the arguments needed to form a dependent
++Each catalogue row is a scheme $M:T$ whose ranks determine the closed term $M$ and
++its type $T$. The row for $P_{a,b}$ specifies the arguments needed to form a dependent
+ function type. The first is a type $A:𝒰_a$. The second must be a family $B$ assigning a
+ type in $𝒰_b$ to each $x:A$. With $I_a$ denoting typed identity, the two rewrites are
+-$$Π_{a,b}\,A\,B \rightsquigarrow Π(x:A).B\,x,\qquad I_a\,A\,x \rightsquigarrow x.$$
++$$P_{a,b}\,A\,B \rightsquigarrow Π(x:A).B\,x,\qquad I_a\,A\,x \rightsquigarrow x.$$
+ 
+ Take $A=𝒰₀$ and $B=I₀\,𝒰₀$. The family maps each type $X:𝒰₀$ to $X$ itself. The product
+@@ -120,5 +122,5 @@
+ `j.term.eval()` and `j.type.eval()` compute the last two columns.
+ 
+-The middle row also supplies exactly the family expected by $Π_{0,0}\,𝒰₀$. To display its
++The middle row also supplies exactly the family expected by $P_{0,0}\,𝒰₀$. To display its
+ product, the normalizer opens the binder with a fresh variable $X$. The family returns
+ $X$, giving $Π(X:𝒰₀).X$. Its domain and body both inhabit $𝒰₀$, so the product itself
+@@ -425,5 +427,5 @@
+ Bunder and Dekkers give an algorithm that converts a supersorted pure type system into an
+ illative combinatory logic \autocite[Definition~7.3]{bunder-dekkers}. Specializing it to
+-PTSrk generates the entire executable table below. Start with the Π-type combinator $Π$,
++PTSrk generates the entire executable table below. Start with the Π-type combinator $P$,
+ identity $I$, constant $K$ and substitution $S$. The first closure rule takes a scheme’s
+ declared type as a new axiom subject when that type is not a sort. A repeated sort
+@@ -656,5 +658,5 @@
+ 
+ @data Axioms(first : Nat, count : Nat, reference : String)
+-  Π(0, 11, "Product"), I(11, 7, "Identity"),
++  P(0, 11, "Product"), I(11, 7, "Identity"),
+   K(18, 18, "Constant"), S(36, 30, "Substitution");
+   def row(shape : Nat) = catalogue[first + shape - 1]
+@@ -684,5 +686,5 @@
+   %source[wat]{typechecker.wat:332-337}
+ 
+-`Axioms` names the four families $Π,I,K,S$ and looks up a one-based shape number within
++`Axioms` names the four families $P,I,K,S$ and looks up a one-based shape number within
+ each family. For example, `Axioms.I(1, 0)` instantiates the first identity scheme at rank
+ zero. The `List<Nat>` parameter of `instantiate` supplies the element type, so each
+@@ -703,5 +705,5 @@
+ @example module TypecheckerTest
+   example dependentProduct()
+-    val product  = Axioms.Π(1, 0, 0)(u(0))
++    val product  = Axioms.P(1, 0, 0)(u(0))
+     val identity = Axioms.I(1, 0)
+     val result   = product(identity(u(0)))
+@@ -716,25 +718,25 @@
+     val identity = Axioms.I(1, 0)
+     val constant = Axioms.K(1, 1, 0)
+-    val b = Axioms.Π(4, 0, 0)
+-    val c = constant(Axioms.Π(5, 0, 1))(u(0))(Axioms.I(3, 0))
++    val b = Axioms.P(4, 0, 0)
++    val c = constant(Axioms.P(5, 0, 1))(u(0))(Axioms.I(3, 0))
+     val f = constant(Axioms.I(2, 0))(u(0))(identity)
+-    val g = Axioms.Π(4, 0, 7)
++    val g = Axioms.P(4, 0, 7)
+     val result   = Axioms.S(1, 0, 0, 1)(u(0))(b)(c)(f)(g)(u(2))
+     val expected = identity(u(7))
+     assertEquals(expected.term ▸eval, result.term ▸eval)
+     assertEquals(expected.type ▸eval, result.type ▸eval)
+-    assertTrue(result hasType Axioms.Π(5, 7, 7))
++    assertTrue(result hasType Axioms.P(5, 7, 7))
+     assertFailsWith<IllegalArgumentException> { result(u(0)) }
+ 
+   example betaConversionWithoutEta()
+     val id = Axioms.I(1, 0)(u(0))
+-    val expanded = Axioms.Π(6, 0, 0)(u(0))
+-    val short    = Axioms.I(1, 1)(Axioms.Π(5, 0, 0))
++    val expanded = Axioms.P(6, 0, 0)(u(0))
++    val short    = Axioms.I(1, 1)(Axioms.P(5, 0, 0))
+     assertEquals(short.type ▸eval, expanded.type ▸eval)
+     assertNotEquals(short.term ▸eval, expanded.term ▸eval)
+     assertEquals(id.term ▸eval, expanded(id).term ▸eval)
+     assertFalse(id hasType id)
+-    val family = expanded(Axioms.Π(4, 0, 0))
+-    val domain = Axioms.Π(1, 0, 0)(u(0))(family)
++    val family = expanded(Axioms.P(4, 0, 0))
++    val domain = Axioms.P(1, 0, 0)(u(0))(family)
+     assertEquals(id.term ▸eval, Axioms.I(1, 1)(domain)(id).term ▸eval)
+ 
+@@ -749,5 +751,5 @@
+   The assertions run on the host. The module operation exercised by the dependent-product
+   example is checked application: compare the product domain, apply the subject and
+-  advance its type. For the example’s $Π_{0,0}\,𝒰_0\,(I_0\,𝒰_0)$ the two resulting normal
++  advance its type. For the example’s $P_{0,0}\,𝒰_0\,(I_0\,𝒰_0)$ the two resulting normal
+   forms are $Π(X:𝒰_0).X$ and $𝒰_1$. Comparison with Kotlin exercises this same pair.
+ 
+@@ -821,5 +823,5 @@
+     assertTrue(product hasType u(next + 1))
+     assertFailsWith<IllegalArgumentException> { Axioms.I(2, -1) }
+-    assertFailsWith<IllegalArgumentException> { Axioms.Π(1, 0) }
++    assertFailsWith<IllegalArgumentException> { Axioms.P(1, 0) }
+     assertFailsWith<IllegalArgumentException> { Axioms.I(1, 0, 0) }
+ 
+@@ -908,6 +910,5 @@
+ 
+             val module =~ \{family.reference}Catalogue
+-            val symbol = if (family = Axioms.Π) "P" else family.name
+-            val head   =~ \{module}.\{symbol}\{shape}
++            val head   =~ \{module}.\{family}\{shape}
+             val params = (if (family = Axioms.S) ranks else args) ▸joinToString(" ")
+             val scheme = buildString
+@@ -933,6 +934,5 @@
+   %source[wat]{typechecker.wat:374-382}
+ 
+-The six rank assignments instantiate each row alongside its reference instance. The
+-printer uses the Rocq library’s constructor prefix `P` for the Π-type combinator. The
++The six rank assignments instantiate each row alongside its reference instance. The scheme
+ builder prefixes substitution heads with `SubstitutionCatalogue.make` and supplies all
+ four reference ranks. The final two interpolations evaluate the subject and type and print
+--- 02:28:31 restore P notation, move and rewrite paragraphs
++++ 04:12:18 add the consistency paragraph and three references
+@@ -43,6 +43,10 @@
+ 
+ PTSrk is logically sound and strongly normalizing, and it can express nontrivial proofs
+-and every $\mathsf{ELEMENTARY}$ computation using rank-indexed terms. See our main article
+-for details \autocite{ranks}.
++and every $\mathsf{ELEMENTARY}$ computation using rank-indexed terms. Most remarkably,
++PTSrk can express a proof of its own logical consistency in the finite-diagram
++interpretation. To our knowledge, it is the second natural theory with this property,
++after Pakhomov’s finitistic set theory $\mathsf{H}_{<ω}$. See our main article
++\autocite{ranks}, our internal consistency proof \autocite[Theorem~1]{finite-diagram}
++and Pakhomov’s paper \autocite[Theorem~5.4]{pakhomov} for details.
+ 
+ ## Combinatory logic and its purpose
+--- 04:12:18 add the consistency paragraph and three references
++++ 04:25:11 remove finite-diagram qualifier and revise comparison (reconstructed)
+@@ -44,6 +44,6 @@
+ PTSrk is logically sound and strongly normalizing, and it can express nontrivial proofs
+ and every $\mathsf{ELEMENTARY}$ computation using rank-indexed terms. Most remarkably,
+-PTSrk can express a proof of its own logical consistency in the finite-diagram
+-interpretation. To our knowledge, it is the second natural theory with this property,
++PTSrk can express a proof of its own logical consistency. To our knowledge, it is only
++the second natural formal system with this property,
+ after Pakhomov’s finitistic set theory $\mathsf{H}_{<ω}$. See our main article
+ \autocite{ranks}, our internal consistency proof \autocite[Theorem~1]{finite-diagram}
+--- 04:25:11 remove finite-diagram qualifier and revise comparison (reconstructed)
++++ 04:26:19 remove Theorem 1 locator
+@@ -47,5 +47,5 @@
+ the second natural formal system with this property,
+ after Pakhomov’s finitistic set theory $\mathsf{H}_{<ω}$. See our main article
+-\autocite{ranks}, our internal consistency proof \autocite[Theorem~1]{finite-diagram}
++\autocite{ranks}, our internal consistency proof \autocite{finite-diagram}
+ and Pakhomov’s paper \autocite[Theorem~5.4]{pakhomov} for details.
+ 
+--- 04:26:19 remove Theorem 1 locator
++++ 04:33:23 remove "our internal" (reconstructed)
+@@ -47,5 +47,5 @@
+ the second natural formal system with this property,
+ after Pakhomov’s finitistic set theory $\mathsf{H}_{<ω}$. See our main article
+-\autocite{ranks}, our internal consistency proof \autocite{finite-diagram}
++\autocite{ranks}, consistency proof \autocite{finite-diagram}
+ and Pakhomov’s paper \autocite[Theorem~5.4]{pakhomov} for details.
+ 
+--- 04:33:23 remove "our internal" (reconstructed)
++++ 04:34:09 remove Theorem 5.4 locator
+@@ -48,5 +48,5 @@
+ after Pakhomov’s finitistic set theory $\mathsf{H}_{<ω}$. See our main article
+ \autocite{ranks}, consistency proof \autocite{finite-diagram}
+-and Pakhomov’s paper \autocite[Theorem~5.4]{pakhomov} for details.
++and Pakhomov’s paper \autocite{pakhomov} for details.
+ 
+ ## Combinatory logic and its purpose
+--- 04:34:09 remove Theorem 5.4 locator
++++ 04:38:35 relocate references (as found at 04:48:42)
+@@ -43,10 +43,9 @@
+ 
+ PTSrk is logically sound and strongly normalizing, and it can express nontrivial proofs
+-and every $\mathsf{ELEMENTARY}$ computation using rank-indexed terms. Most remarkably,
+-PTSrk can express a proof of its own logical consistency. To our knowledge, it is only
+-the second natural formal system with this property,
+-after Pakhomov’s finitistic set theory $\mathsf{H}_{<ω}$. See our main article
+-\autocite{ranks}, consistency proof \autocite{finite-diagram}
+-and Pakhomov’s paper \autocite{pakhomov} for details.
++and every $\mathsf{ELEMENTARY}$ computation using rank-indexed terms \autocite{ranks}.
++Most remarkably, PTSrk can express a proof of its own logical consistency
++\autocite{finite-diagram}, making it, to our knowledge, only the second natural formal
++system with this property, after Pakhomov’s finitistic set theory $\mathsf{H}_{<ω}$
++\autocite{pakhomov}.
+ 
+ ## Combinatory logic and its purpose

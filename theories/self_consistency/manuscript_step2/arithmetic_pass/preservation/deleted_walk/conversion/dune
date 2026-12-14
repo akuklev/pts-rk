@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptDeletionConversion)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptArithmeticDecoration ManuscriptPassRounds ManuscriptPassLabels ManuscriptPassTelescope
+  ManuscriptPassCertificateCost ManuscriptCertificateShells ManuscriptProbeDepth ManuscriptProbeTelescope ManuscriptOperandWeakening
+  ManuscriptDeletionWalk ManuscriptErasureLifting ManuscriptErasureSubstitute ManuscriptFixedSubstitute
+  ManuscriptPaidConversion ManuscriptSignedSubstitution AgreementIntegration))

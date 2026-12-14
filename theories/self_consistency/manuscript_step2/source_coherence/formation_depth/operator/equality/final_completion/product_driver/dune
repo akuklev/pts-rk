@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptProductDriver)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptLambdaTransport
+  ManuscriptSignedBinders ManuscriptAnnotatedEquality ManuscriptSignedAnchor ManuscriptAnnotatedHandlers
+  ManuscriptMeasuredRules ManuscriptFinalMidpoint ManuscriptAnchoredApplication ManuscriptTaggedProduct
+  ManuscriptFormedBinder ManuscriptFullCutApplication ManuscriptArithmeticElaboration
+  ManuscriptArithmeticDecoration ManuscriptFinalConv ManuscriptFormationGraph ManuscriptBinderSources
+  ManuscriptChangedDomain ManuscriptHeightEquality))

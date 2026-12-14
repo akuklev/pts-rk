@@ -1,7 +1,7 @@
 (** Construct the normal result of an actual one-digit suffix directly from
     the typed normal body and a terminal operand of domain grade at most one. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryProgram
  ArithmeticHereditaryFacts ArithmeticFusedOuterSourceSelect ArithmeticFusedHigherRankTwoReturn ArithmeticFusedHigherReturnValue ArithmeticFusedHigherReturnCost
  ArithmeticFusedHigherSweepWorker ArithmeticFusedZeroFrameWitnesses ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax
@@ -11,13 +11,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherSweepTerminal.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticParallelPassObservation.ArithmeticParallelPassObservation.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticParallelPassObservation.ArithmeticParallelPassObservation EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move. Local Abbreviation it:=ArithmeticTermTowerBounds.iterate. Local Abbreviation one:=(Succ Zero).
 Local Abbreviation sub:=ArithmeticParallelPassViewSyntax.contracted. Local Abbreviation cap:=ArithmeticApplicationResidualCases.capture. Local Abbreviation lam:=(binary TLam).
 Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work. Local Abbreviation room:=ArithmeticFusedHigherReturnCost.room.
 Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in field a].
 Local Ltac moved m h name law:=pose proof (m _ h) as name;rewrite law in name.
 Definition result G N p s n D ann t C y c x a z B (mn:derives G (conditions N))(pm:derives G (frame p))(sm:derives G (frame s))(scope:sc G n x)
  (tb:derives G (nf N (Succ n)t))(nu:derives G (nf N n y))(edge:derives G (actual s n x y))(old:derives G (sub p t x a))(tail:derives G (actual p n a z))

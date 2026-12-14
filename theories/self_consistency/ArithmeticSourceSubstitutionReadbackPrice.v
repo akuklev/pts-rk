@@ -1,7 +1,7 @@
 (** The source reserve covers the readback of the literal raw substitution,
     including the prefix that reduces its argument at every occurrence. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticTermTowerBounds ArithmeticSeededReadbackPrice ArithmeticFusedZeroBinderPrice ArithmeticCountedSquareHeight ArithmeticCountedModelBounds
  ArithmeticSourceSubstitutionPrefixModels ArithmeticSourceSubstitutionRawReadback ArithmeticSourceSubstitutionPrefixPoint ArithmeticReadbackCommonChain
  ArithmeticUniformSubstitutionReadback ArithmeticGreedyLocalPrice ArithmeticGreedyBoundedEndpoint ArithmeticParallelPassBounds ArithmeticTypedSourceParallelContractum
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedSourcePackets ArithmeticGreedyReadbackPrice ArithmeticTypedModelSyntax.
 Module ArithmeticSourceSubstitutionReadbackPrice.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation prefix:=ArithmeticSourceSubstitutionPrefixModels.site.
 Local Abbreviation count:=ArithmeticSourceSubstitutionPrefixModels.limit.
 Local Abbreviation base:=ArithmeticSourceSubstitutionPrefixModels.base.
@@ -27,7 +27,6 @@ Local Abbreviation compose:=ArithmeticCountedSquareHeight.compose.
 Local Opaque iterate.
 Local Ltac grow h:=eapply transitive;[exact h|apply height_monotone;lia].
 Local Ltac grow_base h:=eapply transitive;[exact h|apply increasing].
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Lemma base_height:height (ArithmeticReadbackCommonChain.limit (Var 0)(Var 1))=80. Proof. vm_compute;reflexivity. Qed.
 Definition base_bound G P v (S0:derives G (Le (syntax_bound P) v)) (N0:derives G (Le (normal_bound P) v)):derives G (Le (base P) (iterate 80 v)).
 Proof. apply (two _ _ ArithmeticUniformSubstitutionReadback.readback_limit_subst base_height);assumption. Defined.

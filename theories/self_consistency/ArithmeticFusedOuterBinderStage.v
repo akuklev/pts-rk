@@ -1,6 +1,6 @@
 (** Select the exact entered binder and query each earlier source row on it. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureFamilyChild
  ArithmeticFusedFutureFamilyInstance ArithmeticFusedFutureFamilyBinder ArithmeticFusedFutureBinderInputs ArithmeticFusedFutureBinderExecution
@@ -14,7 +14,7 @@ Module ArithmeticFusedOuterBinderStage.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation scene:=ArithmeticFusedOuterBinderInputs.scene. Local Abbreviation pt:=ArithmeticFusedOuterBinderInputs.point.
 Local Abbreviation result:=ArithmeticFusedOuterBinderInputs.result. Local Abbreviation src:=ArithmeticFusedOuterBinderInputs.source.
 Local Abbreviation ready:=ArithmeticFusedOuterBinderInputs.ready. Local Abbreviation yb s:=(ArithmeticFusedEnvironmentWidth.limit (bound s)).
@@ -23,7 +23,6 @@ Local Abbreviation cn:=ArithmeticFusedFutureFamilyBinder.normal. Local Abbreviat
 Local Abbreviation dst:=ArithmeticFusedFutureBinderExecution.after. Local Abbreviation child:=ArithmeticFusedFutureBinderExecution.child.
 Local Abbreviation abs0:=ArithmeticFusedPrepaidBudgetScale.absolute. Local Abbreviation seed:=ArithmeticFusedFramedFunding.seed.
 Local Abbreviation rdy:=ArithmeticFusedFutureFamilyContext.facts. Local Abbreviation adult:=ArithmeticFusedOuterBinderValidity.ordinary.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let j:=constr:(and_right _ _ _ h) in field j].
 Import ArithmeticFusedFutureBinderInputs.ArithmeticFusedFutureBinderInputs.
 Record chosen G O s v w Z g lam p Y V q H0:=Chosen{
  input0:scene G O s v w Z g lam p;

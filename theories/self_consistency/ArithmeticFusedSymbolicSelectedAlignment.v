@@ -2,7 +2,7 @@
     stamped substitution of the inserted lambda at its named variable
     determines the binder and both component grades for the next pass. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticEquality ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedLambdaComparison ArithmeticLambdaCallOrigin
  ArithmeticLambdaGradeDecoration ArithmeticUniformSweepBetaSource ArithmeticUniformLambdaView ArithmeticUniformStampObservers
@@ -14,7 +14,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicSelectedAlignment.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation var:=(unary TVar). Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi).
 Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation origin:=ArithmeticLambdaCallOrigin.origin. Local Abbreviation number:=ArithmeticWorkerBodyLabelledLambda.number.
@@ -22,7 +22,6 @@ Local Abbreviation typed:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbrevi
 Local Abbreviation off:=ArithmeticTypedOffsetPrefix.state. Local Abbreviation ctx:=ArithmeticFreshProductGrades.ctx.
 Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame. Local Abbreviation align:=ArithmeticUniformSweepBetaSource.align.
 Local Abbreviation view:=ArithmeticUniformLambdaView.parts. Local Abbreviation op:=ArithmeticOccurrenceCopyDescent.move.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in get V].
 Local Ltac fields:=repeat first [split|apply eq_reflexivity|exact tt|assumption].
 Definition hit_at G box k name old A t mark B u image
  (models:derives G (ArithmeticOccurrenceCopyDescent.models box))

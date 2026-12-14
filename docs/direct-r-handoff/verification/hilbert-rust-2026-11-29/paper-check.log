@@ -1,0 +1,53 @@
+29 November 2026. Clean upstream checkout 92e3e26ea5e4382ed596ae8bf8ca9538fe0f7f16.
+Branch hilbert-rust-literate, final commit 976624dbcddb95eae741c05c9d82d71f7e0d903f.
+Python 3.13.0, rustc/rustdoc 1.67.1, Rocq 9.2 on OCaml 4.14.2.
+LuaTeX 1.24.0 (TeX Live 2026), latexmk 4.88.
+
+$ env HILBERT_ROCQ_THEORIES=/private/tmp/hilbert-rust.mcTkc7/build/default/theories ROCQ=/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq bash hilbert-rust/check.sh
+Build directory /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/hilbert-check.Ql5MpA
+hilbert.rs  127 lines
+hilbert.table  116 lines
+verify.rs  163 lines
+hilbert.rs  127 lines
+hilbert.table  116 lines
+verify.rs  163 lines
+
+running 1 test
+test hilbert.rs - (line 7) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+
+
+running 7 tests
+test checked_application_writes_postfix ... ok
+test malformed_and_ill_typed ... ok
+test dependent_products_and_conversion ... ok
+test rank_carry_and_maximum ... ok
+test s_and_k_compute ... ok
+test s_instantiates_both_indices_of_its_result ... ok
+test strong_beta_and_eta_boundary ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Warning:
+/private/tmp/hilbert-rust.mcTkc7/build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Rocq checked 396 subject/type pairs.
+exit 0
+
+$ env TEXMFCACHE=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache TEXMFVAR=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache bash hilbert-rust/build-paper.sh
+Paper build directory /var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T//hilbert-paper.kRw3U7
+hilbert.rs  127 lines
+hilbert.table  116 lines
+verify.rs  163 lines
+hilbert.rs  127 lines
+hilbert.table  116 lines
+verify.rs  163 lines
+Output written on Hilbert-PTS-rk.pdf (16 pages, 136578 bytes).
+exit 0, including comparison of all three recovered PDF streams against the tangled inputs.
+All 31 visible listings have their original complete, consecutive line ranges (406 lines).
+PDF SHA-256 902f0789a9f422c5922b7d4d273e1212aedfc00a8217c8ac419dafe3b600ead3.
+Generated Rocq file SHA-256 26eeef3d54444b0ecb88a6a54d9a9d3e7deaa967963365c96aca1ac1c0b3cbb6.
+
+Build probes: the initial TeX cache was outside the writable sandbox. A scratch typesetting run then exited 12 on an undefined listing marker; the project Markdown runtime requires %SourceLines. Both were corrected. The first clean-checkout template download exited 6 in the network sandbox. The permitted retry fetched the pinned runtime and completed.

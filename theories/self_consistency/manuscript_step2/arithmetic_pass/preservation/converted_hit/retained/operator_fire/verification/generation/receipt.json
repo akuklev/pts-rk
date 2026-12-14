@@ -1,0 +1,26 @@
+{
+  "mode": "Local one-job direct Rocq compilation with existing dependency objects",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "project_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "dune_sha256": "42de03837410330f442da0a7ed47e245e145c3b950fa6f6de08a6f62fa45dd74",
+  "objects": {
+    "Witness": {
+      "source": "bec3b314861830d6504b1a44a4c663afdd7c74bccd1c62e5a3e007bec6fc5cec",
+      "object": "573cad432f5e9ac63206ded6886d642f1754130f4484985fa16410bc33025164",
+      "closed_reports": 2,
+      "exit": 0
+    },
+    "Generation": {
+      "source": "cb90538efa74538695980c0182bc8f5fa189378a5deed26f1e2d32b2618363b4",
+      "object": "2865a6deb8d7a68f5ec92f932aa4dbd9b22aab198a537f8a5e198b8faffa3f2d",
+      "closed_reports": 3,
+      "exit": 0
+    }
+  },
+  "archive_sha256": "c2b8c479c85b78533ab40ce77dd7a0587f94aa514f58ae81676a7b7e4a62e278",
+  "input_objects": {
+    "ManuscriptRetainedOperatorFire.Projection": "cebb0cee9746e4c3b3824e51ad0668db09194d7f3f37ec9078629e5a9a71fed1",
+    "ManuscriptRetainedOperatorSpine.Spine": "c0cb2bfcd7c3708dc89c21b35af403d812679d8414417276255a867e785848f4",
+    "ManuscriptRetainedOperator.Ends": "6472f9dccab990706ac150e1dbea6f494d6470d5405736e85eb7d0f13f2f8465"
+  }
+}

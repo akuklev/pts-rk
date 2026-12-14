@@ -3,7 +3,7 @@
     retained body's reading or the replacement's reading at a selected
     variable. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBoundedQuantifierBlocks ArithmeticOccurrenceRouteAlternatives ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticRankedRedexCases ArithmeticUniformRankedNodes ArithmeticUniformStampObservers
  ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRouteSteps
  ArithmeticSelectedStampProgram ArithmeticTypedEnvironmentSyntax ArithmeticFusedOccurrenceCopyFlow ArithmeticFusedOccurrenceCopyChoice
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
  ArithmeticFusedOccurrenceCopyHead ArithmeticFusedOccurrenceCopyApplicationView ArithmeticFusedOccurrenceCopyApplicationTransport.
 Module ArithmeticFusedOccurrenceCopyRoot.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
- ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation app_read:=ArithmeticFusedOccurrenceCopyApplicationView.reading. Local Abbreviation shape:=ArithmeticFusedOccurrenceCopyHead.shape.
 Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation picked:=ArithmeticFusedOccurrenceCopyChoice.picked. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
@@ -52,7 +52,6 @@ Proof.
    [exact W|exact P|eapply and_left;eapply and_right;exact Q|exact M|exact O|eapply and_left;exact arg|exact sel0|exact act|eapply and_left;exact E].
 Qed.
 Local Ltac twice H:=do 2 apply under;exact H.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem propagate_kind G bit w p q cb n x l g h N d t b i j k depth m u a e out hf
  (W:derives G(model w))(P:derives G(models p))(Q:derives G(models q))(M:derives G(cm cb))
  (body:derives G(requested bit w N t b i j))(argument:derives G(Imp (picked cb k t)(requested bit (pars q)m x l i j)))

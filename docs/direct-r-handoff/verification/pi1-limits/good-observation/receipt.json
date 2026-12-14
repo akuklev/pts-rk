@@ -1,0 +1,51 @@
+{
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "roots": {
+    "GoodObservation": {
+      "source": "8fc7cf2e1c353dff77d6276d22e3135ceb842b64fcfb1c42411bf84f35348cdc",
+      "object": "8a6c746f6117fba7e3f9c2e36943b1c526d023685a13e85a7bb15b9e9c660295",
+      "closed": 2
+    },
+    "GoodObservationOrder": {
+      "source": "293ec5a7117d5bbc17785e5cd0910194b24f09627162d29a9e311d3ac53176fa",
+      "object": "8511e5626c5688c477a502dddd431aae21238277cd1d826e06275bd171e9da3a",
+      "closed": 1
+    },
+    "GoodObservationBoolean": {
+      "source": "d74eb00895e83cdff46987199b967dcafa24daeb389496a37e39daa1f9fef7a8",
+      "object": "21b15c0f59a93413182e9ddc2833abd49919d31c96cab8e423e30ae568b6636f",
+      "closed": 1
+    },
+    "GoodObservationClash": {
+      "source": "53866316d3404867f76ac6fd0e054e54c9622b976ebbd50bbafe604a54a15c48",
+      "object": "ebcc50bfefc0998c5a82a1ac74cd790be68adabc7422e801925d7b9cc1362a88",
+      "closed": 2
+    },
+    "GoodObservationOpaque": {
+      "source": "5b9869a87afa84cb4b88ca6b09b3957eee750536e7ee6bdb69dcec96caffd5b9",
+      "object": "aabee6237a0f2d8281daa56301364244a72c30257a9bf74cbe069d21f55f3461",
+      "closed": 2
+    },
+    "GoodObservationDecode": {
+      "source": "b57933cb446098a51dc5f0a11f2a8b947adcad1c5997b8393b874446f7c7fc2a",
+      "object": "83c897034ed73fd2cda60c1b0e0de7885dd4f59be8c2dd4d0629f76d9fd6998d",
+      "closed": 4
+    },
+    "Statements": {
+      "source": "80ba1b6a247149bdc3ecf30739a6e8375f859291501213ea17168258fd1dba35",
+      "object": "391c8ff312ff5c7023f63eaaac8e8e25574508fbff817fc1ce5415829c3f6fbc",
+      "closed": 5
+    }
+  },
+  "focus_closed": 12,
+  "independent_closed": 5,
+  "direct": 684,
+  "loaded": 4632,
+  "inherited": 3948,
+  "uncovered": 0,
+  "pristine_count": 150,
+  "pristine_match": true,
+  "coverage": "06c4bd43539be2225777b63e6f38f80b585d48b0ae064666c37b42e273a17bdd",
+  "prior": "75a0ad5184b719ee405722c010941a01df9ea283761353eb64c8023b5a267eaf",
+  "kernel": "c46c225e297d7294772d4e0a6e282ce7f52e1de15158130a2100239cd96287fc"
+}

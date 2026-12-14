@@ -3,7 +3,7 @@
     the existing bounded allocation, and the same fixed observers and
     future-query range are retained. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticNormalizedProgram
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup
  ArithmeticTypingOffsetSetup ArithmeticTypingOffsetReamount ArithmeticFusedEnvironmentWidth
@@ -18,8 +18,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Section Child.
 Variables (G:list formula) (s:setup) (v:frame) (w Z A Y H0 t U:term) (q:nat->term).
 Let P:=ArithmeticFusedFutureFamilyInstance.family s (source_depth v) (target_depth v) w (remaining v) Z.

@@ -2,7 +2,7 @@
     different target prefix. Quantify over those five frame coordinates
     in the subject induction, keeping the finite observers fixed. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticDomainSyntax ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticStrongInduction ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks
  ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticCheckerFacts ArithmeticHereditaryNormalSyntax ArithmeticOffsetEnvironmentSyntax
  ArithmeticFusedFutureWorldEnvironment ArithmeticFusedFutureSupportedPrior ArithmeticFusedZeroFrameWitnesses.
@@ -36,7 +36,7 @@ Proof. unfold property;rewrite rows_ren,!rename_shift. change (ren (lift_rename 
 Lemma prior_ren P Z I B t f:rename_formula f (prior P Z I B t)=prior (ren f P) (rn f Z) (rn f I) (rn f B) (rn f t).
 Proof. unfold prior;rewrite before_rename,prop_ren;reflexivity. Qed.
 Definition bound Z k C n D E:=And (Le k Z) (And (Le C Z) (And (Le n Z) (And (Le D Z) (Le E Z)))).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+Import EAProofTactics.ProjectField.
 Definition select G P Z I B t k C n D E (H:derives G (rows P Z I B t)) (D0:derives G (bound Z k C n D E)):derives G (R.row (local P k C n D E) I B t).
 Proof. pose (v:=fun j:nat=>match j with 0=>E|1=>D|2=>n|3=>C|_=>k end).
  pose proof (ArithmeticUniversalBlocks.assigned 5 G Z _ v ltac:(intros [|[|[|[|[|j]]]]] LT;cbn [v];try lia;field D0) H) as X.

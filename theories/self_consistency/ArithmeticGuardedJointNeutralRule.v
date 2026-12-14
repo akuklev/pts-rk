@@ -2,7 +2,7 @@
     grade when the terminal argument of the internal application is
     neutral. Its actual subject and classifier receive the original typing. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticNormalizedProgram
  ArithmeticSourceLocations ArithmeticSourceBetaLeafCases ArithmeticSourceBetaCommonRoom ArithmeticSourceTypedEndpoint ArithmeticParallelPassBounds
  ArithmeticParallelPassObservation ArithmeticTypedSourceParallelContractum ArithmeticSelectedSourceHistories ArithmeticCapturedApplicationOrigin
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedJointNeutralRule.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSourceLocations.ArithmeticSourceLocations
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation act:=ArithmeticParallelPassObservation.ren. Local Abbreviation obs:=ArithmeticSourceBetaLeafCases.observations.
 Local Abbreviation seen:=ArithmeticSelectedSourceHistories.seen. Local Abbreviation ready:=ArithmeticParallelPassBounds.ready. Local Abbreviation app:=(binary TApp).
 Local Abbreviation endpt:=ArithmeticSourceTypedEndpoint.typed. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation lambda:=ArithmeticTypedEnvironmentSyntax.lambda.
@@ -39,7 +39,6 @@ Proof.
  exact (ArithmeticTypedSourceTransfer.auxiliary G Q (at_model b) ArithmeticNormalizedProgram.Normal [p 2;u] (ArithmeticCapturedIntermediate.to_original _ _ _ _ _ place)
  (ArithmeticGuardedJointNeutralNormal.normal G Q (shr v q)(shr v q0)(shr v q0)e v(p 2)(p 3)(p 12)u F V k0 z0 f0 a0 aa bb H sf sa)).
 Qed.
-Local Ltac lift m e law:=let H:=fresh in pose proof (m _ e) as H;rewrite law in H;exact H.
 Definition returned (children:ArithmeticCapturedSourceApplication.child_cases) G e a b c r d i k w p wa wc wt wx v q j h u z f arg q0 F V I K k0 z0 f0 a0
  (O:obs G e a b c r d i k w p wa wc wt wx v q j h u z)(E:derives G (Eq (wt 7)(app f arg)))(P0:derives G (ready v q0))
  (HF:derives G (seen v q0 (p 2)(wa 7)f(wx 7)(p 12)F I))(HA:derives G (seen v q0 (p 2)(wa 7)arg(wx 7)(p 12)V K))

@@ -1,0 +1,144 @@
+{
+  "toolchain": "Rocq 9.2, isolated one-job incremental compile",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "cwd": "/Users/akuklev/air/pts-rk/_build/outer-nodes-dec2",
+  "units": {
+    "Atomic": {
+      "start": "2026-12-02T00:35:35.235417+00:00",
+      "end": "2026-12-02T00:35:37.908303+00:00",
+      "exit": 0,
+      "sha256": {
+        "Atomic.v": "2043bc70c74163065ad47986d399c1a125375af44318d6b7d5f8325ff46af7d3",
+        "Atomic.log": "360433f46d1eb70da898a8effa37a38a762a3608a6ac40b9fd4e284c4643255a",
+        "Atomic.vo": "6e601a239d91cea5b9064700a1c01226c7201813c0260900745bd04cc0ab8f84"
+      },
+      "closed": 2
+    },
+    "Board": {
+      "start": "2026-12-02T00:33:21.437247+00:00",
+      "end": "2026-12-02T00:33:22.754217+00:00",
+      "exit": 0,
+      "sha256": {
+        "Board.v": "8a3e50d9f25a5a49c1f604cb8473891ba8e1f0413348aa2e9561b634805c3223",
+        "Board.log": "196b71d5db6697d487ece8140d47f8dd01eb30eecd35879cfb7893490866bb59",
+        "Board.vo": "ca059ceac96ee568363aacb8b957cc95252e6fcfed2733e71bd7b90d867f33af"
+      },
+      "closed": 0
+    },
+    "Code": {
+      "start": "2026-12-02T00:38:41.924146+00:00",
+      "end": "2026-12-02T00:38:45.632692+00:00",
+      "exit": 0,
+      "sha256": {
+        "Code.v": "571ab90f4606b05ffdf9775dcb91e250d8d2f788cf91b410050da31970868e4a",
+        "Code.log": "e4b533ed68e1a0e833400dba5e5001af12455c4271d724b599eef5911427748f",
+        "Code.vo": "4f292d359c9d75b19bff8b7843bad70ba4facc65d27aeb49d21e8bc1d98e945e"
+      },
+      "closed": 1
+    },
+    "Conversion": {
+      "start": "2026-12-02T00:34:31.209951+00:00",
+      "end": "2026-12-02T00:34:33.045873+00:00",
+      "exit": 0,
+      "sha256": {
+        "Conversion.v": "d3d13e9976b85d1cf8a0e7781210963dadd691824bc009ef9fda00d1a7bf6ff4",
+        "Conversion.log": "2600a2a8ed5609d20e39d8cde43605fe6f6325adb0b7bf4a82f6285e623c1c30",
+        "Conversion.vo": "8f04d5a16ed980c927c942edd1f434f6a45d3d06a1825f64a1632a4ae287c69f"
+      },
+      "closed": 1
+    },
+    "ErasedLambda": {
+      "start": "2026-12-02T00:38:40.380192+00:00",
+      "end": "2026-12-02T00:38:41.837944+00:00",
+      "exit": 0,
+      "sha256": {
+        "ErasedLambda.v": "a2a8499b5773cd4cfd5ac5d481c279376c24211d7b2e0056bfa8ca281f81cd92",
+        "ErasedLambda.log": "424ecbac3ba4d34cb3d3afab6deab95a94665a18cd79ca3955276d9b4aa799a1",
+        "ErasedLambda.vo": "359b2f44c8ace2f86ac098d56170da397121bda89c051e9ef989f9f6033d134b"
+      },
+      "closed": 0
+    },
+    "Finish": {
+      "start": "2026-12-02T00:40:04.934064+00:00",
+      "end": "2026-12-02T00:40:06.654857+00:00",
+      "exit": 0,
+      "sha256": {
+        "Finish.v": "d169e5342ea2280213f5f7469945656e52fe2724e5658f5dee994be9b493bd45",
+        "Finish.log": "1d66d220345d86761a799638b6e0a069dded4b8bdaae287d28e3261d8196425b",
+        "Finish.vo": "5a8693f42b74bfe6a15e5f6d406cf285eeac6ccceecbc15a36f833de00602496"
+      },
+      "closed": 0
+    },
+    "Lambda": {
+      "start": "2026-12-02T00:41:12.548134+00:00",
+      "end": "2026-12-02T00:41:16.624432+00:00",
+      "exit": 0,
+      "sha256": {
+        "Lambda.v": "caa4218d88aac786b4271f573db90e3a5c374e3a9ebc3dfd2fc83fccf51f1435",
+        "Lambda.log": "d6257a855e3ce682ddd11c3a6bea0ab3dee9a54d070c5b11e639f44425785500",
+        "Lambda.vo": "4d2ad26b346979f63e0ea3de961f8c5634c9e8a13248370e7c4ec928323fcb37"
+      },
+      "closed": 1
+    },
+    "LambdaJoin": {
+      "start": "2026-12-02T00:40:06.743829+00:00",
+      "end": "2026-12-02T00:40:13.182998+00:00",
+      "exit": 0,
+      "sha256": {
+        "LambdaJoin.v": "dbf22e85f48dd07e1f15c75df117d465097759dd41c372def27b087399c3d08d",
+        "LambdaJoin.log": "38b17564cfb93cd22038283a4e369cee1cecfd3d6e562f0867752d0800cda93f",
+        "LambdaJoin.vo": "24a4773bda02bf7b90eb8d684b3c1fd6471e75b83d5ba6f61f6bf2ed3fd580c4"
+      },
+      "closed": 1
+    },
+    "LambdaTyping": {
+      "start": "2026-12-02T00:38:18.537282+00:00",
+      "end": "2026-12-02T00:38:20.857184+00:00",
+      "exit": 0,
+      "sha256": {
+        "LambdaTyping.v": "28f1a43ba5d28262405993ca9c325d103548a8c19f41ec842bb107e917bc48f0",
+        "LambdaTyping.log": "5acdf7151d0de5a676bcff143733255d78285da7675bf6c605566b8387474a80",
+        "LambdaTyping.vo": "6af0a8a10a92db47cfe43e1fafbea82337abd52c5322a142a763825b85b24420"
+      },
+      "closed": 1
+    },
+    "Lift": {
+      "start": "2026-12-02T00:39:12.504052+00:00",
+      "end": "2026-12-02T00:39:18.100505+00:00",
+      "exit": 0,
+      "sha256": {
+        "Lift.v": "10eb72b5e71e761aac341325aeb82d4f4d58e6ce7c6198830c5602bdfe95fcac",
+        "Lift.log": "66628a4f33359fff41388fb676626b5ccb4321cbcc30cf8ba21cc9d0e6825ee8",
+        "Lift.vo": "86361fe28d9e47261a4be00f7ecb8256e9272fe1ee3d32794512e673569f851d"
+      },
+      "closed": 1
+    },
+    "Price": {
+      "start": "2026-12-02T00:34:43.943438+00:00",
+      "end": "2026-12-02T00:34:45.551005+00:00",
+      "exit": 0,
+      "sha256": {
+        "Price.v": "f6a52c00458c218b2f204e353730815e502541e6b7b46420e735dbd76df4aeca",
+        "Price.log": "15134c62f105ef6d67265ce8b4186b2d86f1a8ea6fb13c0fd9d6f4425562670e",
+        "Price.vo": "efdfdbc1a0d30a9bee83dd52a2f640d30c90e06865bb139bbe3f0d32fe989f2e"
+      },
+      "closed": 2
+    }
+  },
+  "focus": "rocq check -o -norec, 11 project units, type probe and the two standard context-comparison modules",
+  "public_probe_closed": 5,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "comparison_log": "_build/chosen-cost-conversion.IGfLCRwn/pristine-kernel.log",
+  "comparison_kind": "byte-identical to earlier 150-library pristine at this pinned switch; combined recursive acceptance belongs to the parent",
+  "probe_loadpath": "-Q _build/outer-nodes-dec2 ManuscriptOuterNodes -Q _build/dec2-outer-walk/ManuscriptOuterWalk ManuscriptOuterWalk",
+  "dune": "88bd649cee690e12d6e69a5fbe462722a847cab7918c497cbd5cc076b88dcee4",
+  "archive_sha256": "8fcf67ca51f4235da8f35fb6a78efcb583d0a6f79cf60f3dffc02a5054d749aa",
+  "intermediate": [
+    "Board and Price corrected missing arithmetic names and a numeral instantiation",
+    "Atomic and Finish corrected a let-binder and implicit term inference",
+    "LambdaTyping corrected telescope naming and branch selection",
+    "The historical WrittenEndpoints was excluded from the registered library; ErasedLambda uses its two pertinent deductions on the registered premises",
+    "Lambda corrected one unnecessary change pattern",
+    "Initial direct checking of just the project modules succeeded; the context comparison additionally checks Corelib.ssr.ssrunder and Stdlib.Arith.PeanoNat as in the paired audit"
+  ]
+}

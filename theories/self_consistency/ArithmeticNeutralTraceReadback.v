@@ -1,7 +1,7 @@
 (** A projected raw child history, its scope and its normal endpoint determine
     a standard readback in a uniformly bounded pair of checker tables. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticProjectedRawInput ArithmeticSourceModelWitnesses ArithmeticGreedyBoundedEndpoint ArithmeticGreedyReadbackPrice ArithmeticGreedyResidualReadback
  ArithmeticGreedyLocalPrice ArithmeticGreedySweepHistorySyntax ArithmeticGreedyWalkWitness ArithmeticGreedySeparateReadback ArithmeticFusedZeroBinderPrice
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticNeutralTraceReadback.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation sub:=ArithmeticSuperdevelopmentSubstitutionInduction.sub.
 Local Abbreviation ren:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
@@ -39,7 +39,6 @@ Lemma budget_ren q n u r v f:rn f (budget q n u r v)=budget (ren f q)(rn f n)(rn
 Proof. unfold budget;rewrite ArithmeticGreedyResidualReadback.budget_ren,iterate_rename;cbn [inst syntax_bound normal_bound];rewrite ArithmeticTypedModelSyntax.syntax_limit_rename,ArithmeticTypedModelSyntax.normal_limit_rename,ArithmeticGreedyBoundedEndpoint.seed_ren;reflexivity. Qed.
 Definition fields q r v:=And (Le (q 0)(iterate 650 v))(And (Le (q 2)(iterate 650 v))(And (Le (q 4)(iterate 650 v))(Le r (iterate 650 v)))).
 Local Ltac grow h:=eapply transitive;[exact h|apply height_monotone;lia].
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Theorem price G q n u r v (N:derives G (Le n (iterate 301 v)))(U:derives G (Le u (iterate 301 v)))(F:derives G (fields q r v)):derives G (paid (budget q n u r v)(iterate 1100 v)).
 Proof.
  assert (b:derives G (Le (tiny n u)(iterate 386 v))) by (rewrite (iterate_add 85 301);apply (ArithmeticFusedZeroBinderPrice.two _ _ ArithmeticGreedyLocalPrice.seed_sub ArithmeticGreedyLocalPrice.seed_height);assumption).
@@ -50,7 +49,7 @@ Proof.
  - eapply transitive with (t:=iterate (58+958) v);[rewrite iterate_add;apply (ArithmeticFusedZeroBinderPrice.one _ _ ArithmeticConstructedStandardReadbackSyntax.syntax_bound_subst ArithmeticGreedyLocalPrice.syntax_height);exact s|apply height_monotone;lia].
  - eapply transitive with (t:=iterate (132+958) v);[rewrite iterate_add;apply (ArithmeticFusedZeroBinderPrice.one _ _ ArithmeticConstructedStandardReadbackSyntax.normal_bound_subst ArithmeticGreedyLocalPrice.normal_height);exact s|apply height_monotone;lia].
 Qed.
-Local Ltac take m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac take m H law := ea_transport m H law.
 Definition at_scope G q v n t u r Z R (M:derives G (frame q))(N:derives G (conditions Z))(F:derives G (nrm Z n u))
  (O:derives G (model (iterate 409 v) R (Succ(iterate 409 v))))(S:derives G (fact R (Succ(iterate 409 v)) Scope [n;t]))
  (T:derives G (Le t (q 0)))(P:derives G (pre (q 0)(q 5) n t u r)):derives G (package (budget q n u r v) n t u).

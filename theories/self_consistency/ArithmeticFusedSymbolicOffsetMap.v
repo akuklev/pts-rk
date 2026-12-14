@@ -2,7 +2,7 @@
     Substitute and ReadN rows. A literal source sort remains that same
     sort in the target context at this very step. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels
  ArithmeticProjectedBinderBudget ArithmeticProjectedBinderOffsets ArithmeticProjectedSortedLookup ArithmeticTypedOffsetPrefix ArithmeticPolynomialWorkerScope ArithmeticModelCarrier
  ArithmeticScopeSerialization ArithmeticTypingOffsetInsertion ArithmeticOffsetSubstitutionSetup ArithmeticSortedLookupExtension ArithmeticSortedLookupMap ArithmeticTypingOffsetOrigin
@@ -16,7 +16,7 @@ Local Abbreviation xt:=(binary GExtend). Local Abbreviation srt:=(unary TSort). 
 Local Abbreviation width:=ArithmeticProjectedBinderBudget.depth. Local Abbreviation data:=ArithmeticProjectedBinderBudget.data. Local Abbreviation alloc:=ArithmeticProjectedBinderBudget.allocation.
 Local Abbreviation map0:=ArithmeticFusedSymbolicOffsetRoot.map0. Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation dst F:=(ArithmeticFusedSymbolicOffsetRoot.target F Zero Zero). Local Abbreviation val:=ArithmeticProjectedBinderOffsets.value.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
+Import EAProofTactics.ProjectField.
 Definition step G Q F v n0 D0 x A k E u V C a b raw h n V1 (mf:derives G (alloc F v))(mq:derives G (conditions Q))
  (small:derives G (Le (syntax_bound Q)v))(space:derives G (Le (xt E b)(width v)))(nn:derives G (Le n (data v)))(bb:derives G (Le b(data v)))
  (normal:derives G (nf (dst F) n b))(old:derives G (val F n0 D0 x A k E u V))(mapped:derives G (map0 Q F C E k V))

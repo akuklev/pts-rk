@@ -2,7 +2,7 @@
     original offset at d+e. The proof constructs each local predecessor in
     the given finite model and uses the original one-step Shift graph. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDomainDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticAdditionOrder ArithmeticCallBounds ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticInductionSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticOffsetSubstitutionSetup ArithmeticOffsetSubstitutionSyntax ArithmeticOffsetSubstitutionWitnesses
@@ -11,11 +11,10 @@ Module ArithmeticFusedFutureOffsetComposition.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticDomainDeductions.ArithmeticDomainDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.
+ ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup EAProofTactics.ProjectField.
 Local Abbreviation off P d t u:=(ArithmeticOffsetSubstitutionSyntax.offset P Zero d t u).
 Local Abbreviation sc P n t:=(ArithmeticCheckerFacts.fact (source_table P) (Succ (source_bound P)) Scope [n;t]).
 Local Abbreviation rn:=rename_term.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
 Definition start P n s d t u:=And (conditions P) (And (sc P n t) (And (sc P s u) (off P d t u))).
 Definition point P d t u e y:=Imp (off P e u y) (off P (Add d e) t y).
 Definition range P d t u e:=alls 1 (offset_bound P) (point (up_parameters 1 P) (up 1 d) (up 1 t) (up 1 u) (up 1 e) (Var 0)).

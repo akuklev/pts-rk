@@ -1,7 +1,7 @@
 (** Preserve the three actual scopes at the contraction digit while
     identifying the permitted branches of the original application. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticSourceModelWitnesses ArithmeticSourceLocations ArithmeticTypedSourceTransfer ArithmeticProjectedSweepWindow
  ArithmeticProjectedNormalSweeps ArithmeticProjectedRawInput ArithmeticCapturedSourceScopes ArithmeticApplicationResidualCases ArithmeticApplicationHistoryCases ArithmeticParallelPassBounds ArithmeticParallelPassObservation
  ArithmeticNeutralApplicationResiduals ArithmeticNormalHistorySyntax ArithmeticResidualTriple ArithmeticTypedSourceParallelContractum ArithmeticBinaryConstructors ArithmeticTermTowerBounds
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticParallelPassViewSyntax ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticSourceStageSelection.
 Module ArithmeticScopedApplicationCases.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
@@ -29,8 +29,7 @@ Local Abbreviation obs:=ArithmeticSourceBetaLeafCases.observations.
 Local Abbreviation seen:=ArithmeticSelectedSourceHistories.seen.
 Local Abbreviation ready:=ArithmeticParallelPassBounds.ready.
 Local Opaque iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Definition inputs mid v W R p q (s:nat->term):=And (mods (at_model mid))(And (frame p)(And (frame q)(And (model W R (Succ W))(And (Le (it 201 v) W)
  (And (nf (at_model mid)(s 0)(s 1))(And (nf (at_model mid)(Succ(s 0))(s 2))(And (nf (at_model mid)(Succ(s 0))(s 3))
  (And (nf (at_model mid)(Succ(s 0))(s 4))(Eq (s 2)(app(s 3)(s 4))))))))))).

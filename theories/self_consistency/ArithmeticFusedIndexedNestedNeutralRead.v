@@ -1,7 +1,7 @@
 (** The outer physical application uses rank-one replacements for the
     codomain, argument, and result classifier in dependent substitution. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticFactTransport ArithmeticTypedModelSyntax
  ArithmeticSupportedLiftResult ArithmeticLiftedEnvironmentSyntax ArithmeticBinaryConstructors ArithmeticNormalReadIdentity ArithmeticJointStructuralCases
@@ -26,7 +26,7 @@ Local Abbreviation sort:=(unary TSort). Local Abbreviation one:=(Succ Zero). Loc
 Local Abbreviation H0 s rt nt wt it:=(ArithmeticTypedModelSyntax.instance (ArithmeticFusedReentryCarrier.terminal (ArithmeticFusedCapturedNumerics.carrier s)) rt nt wt it).
 Local Abbreviation cap:=ArithmeticFusedZeroApplicationClosure.capacity.
 Local Abbreviation rd:=ArithmeticFusedZeroTypedApplication.read. Local Abbreviation nf:=ArithmeticFusedFutureFamilyBinder.normal.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
+Import EAProofTactics.ProjectField.
 Definition fields size R T n k E Y B u raw cls Z U V cert (i:nat):=match i with
  |12|13|14=>one|_=>I.args size R T n k E Y B u raw cls Z U V cert i end.
 Section Physical.

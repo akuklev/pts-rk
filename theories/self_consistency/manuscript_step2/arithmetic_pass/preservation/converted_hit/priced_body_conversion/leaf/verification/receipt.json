@@ -1,0 +1,33 @@
+{
+  "mode": "Local one-job direct Rocq compilation with existing dependency objects",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "project_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "dune_sha256": "bd169831365efeef1e15175e47897797c61eb5c955bb9ce42654d5deab42468e",
+  "objects": {
+    "Peel": {
+      "source": "7d935fade757a39990736688232f095728a04f10be22e274fac1d84a331bcbc4",
+      "object": "3baad8e3ca4b0505821f183f52821ce806636afabb7da1a40d561d8c16c05197",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Selected": {
+      "source": "87ef3b30982b8751d153a39965523c8bcdf3e20bcf1a81006da358cfe3b30596",
+      "object": "47b7fb722eda573adc9eadf329cb4cb354795572697c85003efc8e9994475134",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Output": {
+      "source": "8337f5e73cd0d1606fe593dede0ef55b5fa2f886d444e6d1e24b3a4e74e069a4",
+      "object": "6d255e1a64e707dfcf4e0507b7d45d896240ec01bcf931ff58db7806e06acd84",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Leaf": {
+      "source": "04d42216d4754884335ce81ccff5d8bfa0a28a2bfebeda10bd8977c613b603f7",
+      "object": "a5e016f2f40b23a1e7b594af0f323797183c33f4f3f06fe109a1c5b6059ebdf1",
+      "closed_reports": 1,
+      "exit": 0
+    }
+  },
+  "archive_sha256": "a987eaadc6a59c4ccbe84f4a3941aaa7379cb90071e3bcb9cf222f8e4592f807"
+}

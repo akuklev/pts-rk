@@ -2,7 +2,7 @@
     intermediate argument of the nested call. Its remaining observed sweeps
     have the recorded prefix length and begin at the named ordinary copy. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticCallSyntax
  ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticOccurrenceCopyDescent
  ArithmeticOccurrenceCopyCarrier ArithmeticOccurrenceRouteObservers ArithmeticOccurrenceRouteAlternatives ArithmeticOccurrenceVariableAction
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedSymbolicInnerOperand.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation live:=ArithmeticOccurrenceRouteLive.live. Local Abbreviation box:=ArithmeticOccurrenceRouteSteps.copy_tables.
 Local Abbreviation cp:=ArithmeticOccurrenceCopyDescent.move. Local Abbreviation obs:=ArithmeticLiftedPassStorage.fields.
@@ -20,7 +20,6 @@ Local Abbreviation seed:=ArithmeticFusedSymbolicSingleRoute.seed. Local Abbrevia
 Local Abbreviation width:=ArithmeticOccurrenceRouteBudget.width.
 Local Abbreviation returned:=ArithmeticFusedSymbolicInnerApplication.returned.
 Local Abbreviation share:=ArithmeticSharedApplicationReturn.shared.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in get q].
 Definition state (p q:fs) z H n x l U e i:=match i with 8=>obs p 2|9=>obs p 3|10=>obs p 4|11=>obs p 5
  |12=>z|13=>H|14=>Succ n|15=>x|16=>l|17=>Zero|18=>U|19=>e|20=>n|_=>q i end.
 Definition init G p q o z B H n x l U e w (shared:derives G (share p q o z B H))

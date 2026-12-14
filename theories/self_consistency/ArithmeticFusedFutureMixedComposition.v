@@ -1,6 +1,6 @@
 (** Construct and recover genuine mixed-cutoff offsets by scoped totality and inclusion of gaps. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDomainDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticAdditionOrder ArithmeticCallBounds ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticInductionSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticOffsetSubstitutionSetup ArithmeticOffsetSubstitutionSyntax ArithmeticOffsetSubstitutionWitnesses
@@ -9,11 +9,10 @@ Module ArithmeticFusedFutureMixedComposition.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticDomainDeductions.ArithmeticDomainDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.
+ ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup EAProofTactics.ProjectField.
 
 Local Abbreviation off:=ArithmeticOffsetSubstitutionSyntax.offset.
 Local Abbreviation scope P n t:=(ArithmeticCheckerFacts.fact (source_table P) (Succ (source_bound P)) Scope [n;t]).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
 Definition data P n i k d e t u:=And (conditions P) (And (scope P n t) (And (Le i n) (And (Le i k)
  (And (Le k (Add i d)) (And (Le (Add d e) (source_bound P)) (off P i d t u)))))).
 Lemma data_ren P n i k d e t u f:rename_formula f (data P n i k d e t u)=data (rename_parameters f P) (rename_term f n) (rename_term f i) (rename_term f k) (rename_term f d) (rename_term f e) (rename_term f t) (rename_term f u).

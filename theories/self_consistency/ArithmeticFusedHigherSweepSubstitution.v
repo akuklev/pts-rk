@@ -2,7 +2,7 @@
     every occurrence in an arbitrary raw substitution. All models used by
     the body induction are constructed after the input observers are known. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticModelCarrier ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticSuperdevelopment
  ArithmeticWorkerBodyParallelProgram ArithmeticSuperdevelopmentSquareEntry ArithmeticSuperdevelopmentSubstitutionSupplyBudget ArithmeticSuperdevelopmentSubstitutionSupplyFrame
  ArithmeticSuperdevelopmentSubstitutionSupply ArithmeticSuperdevelopmentSubstitutionSquare ArithmeticSuperdevelopmentSquareAt ArithmeticSuperdevelopmentSubstitutionActionModels
@@ -18,7 +18,7 @@ Local Abbreviation width:=ArithmeticSuperdevelopmentSquareEntry.width. Local Abb
 Local Abbreviation fields:=ArithmeticSuperdevelopmentSubstitutionSquare.fields. Local Abbreviation slots:=ArithmeticSuperdevelopmentSubstitutionSupplyFrame.slots.
 Local Abbreviation raw:=ArithmeticGuardedSubstitutionSweep.raw. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac send step h rule:=let v:=fresh in pose proof (step _ h) as v;rewrite rule in v;exact v.
+Local Ltac send step h rule := ea_transport step h rule.
 Definition at_tables G W R H T N l r L n t x y a b z w (mr:derives G (model W R (Succ W)))(mh:derives G (graph W R (Succ W)H))(mt:derives G (model W T (Succ W)))
  (paid:derives G (Le (limit L) W))(Box:fields G L [b;a;y;x;t;t;n])(st:derives G (fact T (Succ W) Scope [Succ n;t]))(sx:derives G (fact T (Succ W) Scope [n;x]))
  (edge:derives G (pass W H n x y))(A:derives G (raw W R t x a))(B:derives G (raw W R t y b))

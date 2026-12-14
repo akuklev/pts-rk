@@ -1,0 +1,4 @@
+File "/Users/akuklev/air/pts-rk/_build/finite-selection-supplement.ZLxDNfKP/complete1/SupplementAudit/Checker.v", line 72, characters 1-36:
+Error: Found no subterm matching "T.formula_wf T.THFinite (T.numeral ?M1165)"
+in the current goal.
+

@@ -2,7 +2,7 @@
     The structural child for the source domain is allowed to live in the final
     table. The lambda's earlier rule supplies the matching local domain grade. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax ArithmeticTypedSingleSetup ArithmeticTypedLiftSetup ArithmeticFactTransport
  ArithmeticElementaryNormalTypeNaturality ArithmeticFusedRankOneClassifierAlignment ArithmeticFusedBinderAssembly ArithmeticHereditaryFunctionLeaves ArithmeticJointStructuralCases ArithmeticFusedBetaReset ArithmeticFusedRankOneBeta
@@ -11,13 +11,12 @@ Module ArithmeticFusedCompactApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticTypedSingleSetup.source.
 Local Abbreviation Pi:=(binary TPi).
 Local Abbreviation Lam:=(binary TLam).
 Local Abbreviation Ext:=(binary GExtend).
 Local Abbreviation Sort:=(unary TSort).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition child_grade G P N Q r k C n D E A X V a av (MP:derives G (conditions P)) (MN:derives G (conditions N)) (MQ:derives G (conditions Q))
  (PQ:derives G (Le (syntax_bound P) (syntax_bound Q))) (NA:derives G (ArithmeticCheckerFacts.fact (syntax_table P) (Succ (syntax_bound P)) Natural [a;av]))
  (DA:derives G (ArithmeticTypedReplacementSyntax.point P Q (worker_bound N) (worker_table N) r k C n D E A (Sort a) X V)):

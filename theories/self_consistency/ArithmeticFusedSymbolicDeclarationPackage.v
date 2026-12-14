@@ -2,7 +2,7 @@
     lookup names the target variable classifier. Its origin names the
     physical annotation read, its distance, and every needed weakening. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticSourceModelWitnesses ArithmeticParallelPassObservation ArithmeticClauseFormula
  ArithmeticBoundedQuantifierBlocks ArithmeticClauseRenaming ArithmeticClauseAssignments ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticUniversalBlocks
  ArithmeticQuantifierBlocks ArithmeticWitnessAssignments ArithmeticLocalAssignments ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetSetup
@@ -10,11 +10,10 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicDeclarationPackage.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticClauseFormula.ArithmeticClauseFormula
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation sub:=ArithmeticParallelPassObservation.sub.
 Local Abbreviation place:=ArithmeticFusedSymbolicDeclarationOrigin.place. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation get F E i V:=(fact(out_original F)(Succ(out_bound F)) Lookup [E;i;V]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let hh:=constr:(and_right _ _ _ h) in field hh].
 Definition point F n j u T E i (p:nat->term):=And(place F p (p 7)n j u T(p 8))(get F E i(p 8)).
 Definition package F n j u T E i:=ArithmeticBoundedQuantifierBlocks.exists_block 9 (offset_bound F)
  (point(up_parameters 9 F)(up 9 n)(up 9 j)(up 9 u)(up 9 T)(up 9 E)(up 9 i)Var).

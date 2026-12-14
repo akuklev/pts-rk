@@ -1,0 +1,290 @@
+{
+  "PTSrk.SelfConsistency.ArithmeticBetaProductTyping": {
+    "source_sha256": "f523bfbcc0750cd15ec94a7aae4caad049a7c7bdf9f50e5289b57b274a899efe",
+    "source_md5": "0da9dd7577a0e5f47c54e319775b882b",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBetaProductTyping.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticBinderResidualAgreement": {
+    "source_sha256": "5f34d8dcd8d90892c04d9fbc969870aa0d7ae2118f9a2929ad536903f1c9e3bc",
+    "source_md5": "294899ba60b745c5e725776dfe3e7d5c",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBinderResidualAgreement.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticFusedFutureSourceReserve": {
+    "source_sha256": "77a741722e532d6d75ca05f5baff2e1db3d2ec43a58c1b7dd9419ab7413bd331",
+    "source_md5": "35c80558c1eee8b62d409299f9a4e7ad",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedFutureSourceReserve.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticGreedyProductExposure": {
+    "source_sha256": "45582fdd17488bbc795818559afe79b8a1477b4ef58aa9394219ac0623b7c7a0",
+    "source_md5": "abbf8d821d1024b366f6ad41cad40ee5",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticGreedyProductExposure.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticGreedyProductProjection": {
+    "source_sha256": "4c4e3738af1ca0c64d4e2538c8e3d2b97e7808115f663f9f4ce83ec6931b59cc",
+    "source_md5": "914fbbaa4ca7003ecd26609194670b1a",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticGreedyProductProjection.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticGreedyProductProjectionStep": {
+    "source_sha256": "4f429c89d90969b26ef1ea52dc267e1941af177dde4c56093070b8392dd0b131",
+    "source_md5": "bd76d712ddcc997dd4a1f59b6f92b6cc",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticGreedyProductProjectionStep.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticGreedyProductSliceSyntax": {
+    "source_sha256": "f9afa82eb6ebabc465616f6081819e98d4d17a650bee06c6b13c1267245f3eb3",
+    "source_md5": "ccff69ccf42939c36a9e5b7fc762004c",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticGreedyProductSliceSyntax.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticGreedyProductSlices": {
+    "source_sha256": "6bf8dddc3c5f1d3a6198a03c18955b4d4e8d0b9cbc977cf63baa3080c8e68d24",
+    "source_md5": "6c2f0e448b835915e5a9eaf694a884da",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticGreedyProductSlices.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticGreedyProjectionObserver": {
+    "source_sha256": "4a191327d9254abd65192a4d0dd309447e8f2363caf09a4edbb1a4174e3cdd38",
+    "source_md5": "f02f68a6285601333126bc9fd165bf1b",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticGreedyProjectionObserver.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticLambdaClassifierComponents": {
+    "source_sha256": "c307db3297d823d1a80a2c50cc52e4fadb079d7d532df0311cf1ec34ca2ef2d6",
+    "source_md5": "9d63863a4d2768bf2fc413671f077265",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLambdaClassifierComponents.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticLambdaEndpointTyping": {
+    "source_sha256": "48fdc83258d62bc913c6dd1c2443d0c3928ea2a049c8ff29b3088c99127962d1",
+    "source_md5": "9b94136221a9ac2ba76a2ff279dddc67",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLambdaEndpointTyping.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticOuterCodomainVariable": {
+    "source_sha256": "e708abc4f0d35a69ca3d2031ef7a98c80625c3135e4e8f3c84b608a648db8120",
+    "source_md5": "514963aa59fe3c71c74ed44dc072b6ff",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOuterCodomainVariable.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticPairedBinderHistories": {
+    "source_sha256": "b207879a6dff51eefa6008c648dff47387585f464350a2d42161a48f822bb197",
+    "source_md5": "2fdc27c84a8f315230e6e76d445d453e",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticPairedBinderHistories.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticPairedLambdaEndpoint": {
+    "source_sha256": "c1ea2573515124d51ff6462b46be8a2ab07e40f33f70eb4e6b8299f3e525936d",
+    "source_md5": "350834c4c531867cdff977622b89f10d",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticPairedLambdaEndpoint.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticParallelHistoryLockstep": {
+    "source_sha256": "9eb89bb67b067dfd3c03813c8afa75e4630c9dee5abf57230e8a44a1d0c4f98a",
+    "source_md5": "6318b80c2d7678b1cee3cf3e1e542df7",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticParallelHistoryLockstep.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticProductEndpointTyping": {
+    "source_sha256": "336ae50e7aee42bd6cf21b9fc85755fc4fdadd43bc43b4524be579405ce18105",
+    "source_md5": "58e326dd80ea6e670ddbeddacb8b8739",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticProductEndpointTyping.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticProductResidualHistories": {
+    "source_sha256": "7568974dd50c7a499628350aa8c031fd7e15e0b924380c8693331a9a299614de",
+    "source_md5": "7e7455de5b9a343cb901d554cd7ce9be",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticProductResidualHistories.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticRankedHistoryDescent": {
+    "source_sha256": "b55736e72c87d05b4a161727fa451afe5d7a585f54306072fde8e2c9f176f576",
+    "source_md5": "ab6073d694e5dcad543cbf34bbb688e3",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedHistoryDescent.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticRankedOccurrenceInduction": {
+    "source_sha256": "0878a11b3cfa6c62de65346a6712290823b80af0aba61c1f2a80c318b0043cb7",
+    "source_md5": "0632ffcea46f62fbc33622c487646210",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedOccurrenceInduction.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticReadbackParallelDigits": {
+    "source_sha256": "9b7462f38ee08f615c5d875c5e46532e08d66f362a6fa570674e8bfbe3dc806a",
+    "source_md5": "10bc5797ebcfe96d010f695b3179d56a",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticReadbackParallelDigits.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticReadbackParallelHistories": {
+    "source_sha256": "844dcce5ef6de2c6f2f44298326b7974c7297e7a2d4854fa8b48a60725711bea",
+    "source_md5": "5829cb5b7918e940531a19e9c40fc3b1",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticReadbackParallelHistories.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticReadbackParallelHistorySyntax": {
+    "source_sha256": "6823fb2311132922b4b11b8ed7574c3a621086696543da00c28b59a9561cac1b",
+    "source_md5": "17e56bf046226e2baedf38b8bc05522e",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticReadbackParallelHistorySyntax.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticReadbackParallelNode": {
+    "source_sha256": "194892d7a673e534a75f6679df6a6e8e7b8c0939f380359ba44e9f5828168d46",
+    "source_md5": "c18774a4204d6af6558f941469dd3373",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticReadbackParallelNode.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSelectedCodomainLeaves": {
+    "source_sha256": "bc40ca5f6efae212aac6726108af3decdba73cc78157437b35ff5b1974cc9b6a",
+    "source_md5": "5ad37e3b9f5fe660cff7140477117d9c",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSelectedCodomainLeaves.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSourceApplicationContext": {
+    "source_sha256": "d12525157807bd96fcf8c1cb8a4096efef34dbc11999c4e129d3982aa36332be",
+    "source_md5": "efe3231ff962260a163955546932ba0a",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceApplicationContext.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSourceApplicationDeclarationOrigin": {
+    "source_sha256": "e2a2e81bf6d2285ca6103b657477c5b8e2470ff603c0068f1bed80d7b07791e6",
+    "source_md5": "cd97538c1281109fd3f9436d4da413fb",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceApplicationDeclarationOrigin.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSourceApplicationDestination": {
+    "source_sha256": "ba968fdb5c991756251f4a75be9560fc4a78727867a9175c8b13e5b8b394c04f",
+    "source_md5": "6aa6bbe9bb46bf23c3b60e2ef972b9d3",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceApplicationDestination.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSourceApplicationDirect": {
+    "source_sha256": "42ff08a5c228eac59d0cd71904087964f7cbceb9db64cfe38f0b39e9b9e53c51",
+    "source_md5": "86b2d989a738d311dd19f7c29f5b4655",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceApplicationDirect.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSourceApplicationObservations": {
+    "source_sha256": "14c886b930a016e5fbac1276d56d1071d5440966e3264de5552db2a9cab4aa87",
+    "source_md5": "bac6f006493ce6825414b23a53e88764",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceApplicationObservations.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSourceApplicationPrefix": {
+    "source_sha256": "063b43c1723057081c29ae334808af8263fab2004b3de389889329e65cc97dd6",
+    "source_md5": "cd2a98556f86591e51bae29c85c65c43",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceApplicationPrefix.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSourceApplicationRawReadback": {
+    "source_sha256": "147f01277338d29ad7054fdf6be320d1b86ec9ce8b1538d30beae2fd5c682bef",
+    "source_md5": "4aee7b3e4cc942279205a62b966fd882",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceApplicationRawReadback.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSourceApplicationReadbackPrice": {
+    "source_sha256": "e329156e63b9e24335743e95307a65e7cce7a0df4da1363cdf9795a600450f4d",
+    "source_md5": "d434a7b41df5d683fe7668359e2e2d98",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceApplicationReadbackPrice.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSourceApplicationSelection": {
+    "source_sha256": "c2290f1a20c75d02b2cec770f223601ed72216d79ca8ed6db195e98cd6a35532",
+    "source_md5": "3678c6eb9f94b07c25730b69c7c30d82",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceApplicationSelection.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSourceBetaLambda": {
+    "source_sha256": "e79e8e5ddc5b45e72cbaea02b9e797a39506caaac25ba4147c817de9172ec41d",
+    "source_md5": "fb28c98de357424c4f46b095e2607af6",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceBetaLambda.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSourceBetaProductClassifier": {
+    "source_sha256": "90eb65d043b2b8f905331db7a6e91f35270def278fea7f59c76f654741656fc8",
+    "source_md5": "a7e4d038fb465a9b3b82130db62d882b",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceBetaProductClassifier.glob"
+    ],
+    "shared_official_object": true
+  },
+  "PTSrk.SelfConsistency.ArithmeticSourceNeutralEndpoint": {
+    "source_sha256": "9f0eef39eedc85598ca820408f900004fefb378e747126300cadafd8b15e02ca",
+    "source_md5": "8a6f61f560e672424fec349e2b781ac9",
+    "fingerprint_files": [
+      "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceNeutralEndpoint.glob"
+    ],
+    "shared_official_object": true
+  }
+}

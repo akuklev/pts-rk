@@ -1,0 +1,141 @@
+{
+  "anchor_only": [],
+  "archive": "pass-principal-nodes-linux.tar.gz",
+  "archive_sha256": "a3ddb26439e7602e63fe185bfbbbd572ea5dd578bdfb788ee709c0a3bbb70539",
+  "base_inventory_sha256": "0973f230550c04a5b0fb952f1b86727612fb73ba2e66db8cbbb6a386e269115e",
+  "baseline_manifest_sha256": "60915f621d32055863a3c3bcbc05f5e385cd711a98a6c7bd3fad791c6718e0ba",
+  "baseline_receipt_sha256": "80faf44d0d72b4049397a93be9201907ef7fe950ed18f2ed004d74560be7e322",
+  "contents_sha256": "a719f2aebfaea1f6a38be216b460090864238bd935aeaf23945c373360c18a4f",
+  "contract_checks": 5,
+  "contract_log_sha256": "aa42115b6516d4f01c899ae542994bb2ac39e2af8a893e02fd94f8bb2c8c8e50",
+  "declarations_log_sha256": "eac3d6fc0faf02ec4b0bbb5b5cf3fdea243e68feb292db748fdc27135e35e03b",
+  "different_native_objects": [
+    "Growing.Filter",
+    "Growing.Seed",
+    "LocalLookup.PassCallee",
+    "LocalLookup.PassClause",
+    "LocalLookup.PassNodes",
+    "LocalLookup.PassPrincipal",
+    "PaidRoute.Travel",
+    "ParallelDigit.Spine"
+  ],
+  "direct_imports": 95888,
+  "directory": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/principal-nodes.vwx2srzs",
+  "elapsed_seconds": 542.517,
+  "end": "2026-11-29T20:06:07.532740+00:00",
+  "fresh": [
+    "Growing.Filter",
+    "Growing.Seed",
+    "LocalLookup.PassCallee",
+    "LocalLookup.PassClause",
+    "LocalLookup.PassNodes",
+    "LocalLookup.PassPrincipal",
+    "PaidRoute.Travel",
+    "ParallelDigit.Spine"
+  ],
+  "fresh_reports": 11,
+  "generation": "build.v3p5xq0v",
+  "inherited": 4493,
+  "kernels": {
+    "author": {
+      "checked": 93,
+      "log_sha256": "6c2d2b20a52a28c32d71a3675e47e4f8278886d4d31e38b653655b9b364ba1c7",
+      "manifest_sha256": "f449119279596d2d5c68fd608104a8960d96f6e828195821b4fb2d5e1b7c8707",
+      "seconds": 99.332
+    },
+    "rebuilt": {
+      "checked": 93,
+      "log_sha256": "0f758137f48411fe8c265dd88fa6e3808279108d0aeb65386da29af85c5b31e1",
+      "manifest_sha256": "6ccd00e74c0158314fff9f17e2fe60c2086801002765443307cf97bc5a83b639",
+      "seconds": 98.061
+    }
+  },
+  "launcher_sha256": "2e64f5958bd7b3034420e165a76672651f598d6140236e7d4b23b7c359b3cd84",
+  "lineage_sha256": "1b7f14d0bde27742343ee1d08bb2d4440c66227d5bf37b9e1a1f4641d043b2ee",
+  "loaded": 4501,
+  "paid_origin_object_sha256": "ce04f7601e3113d5d50e601e4ede6784ff12144b24e212d02f71b0c88d6b0909",
+  "paid_origin_source_sha256": "d070b1f260406207bec9a5a9d483c1a2e3806a62e68f4b9aed560602b6e349c5",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "proof_links_sha256": "6d4644d8bcf82a9441c2dafae7ed4a36f66f570261f8d70fa912b81fc82f5abb",
+  "reports": [
+    "Growing.Filter.allocate",
+    "Growing.Seed.start",
+    "Growing.Seed.forget",
+    "LocalLookup.PassCallee.project",
+    "LocalLookup.PassCallee.preserve",
+    "LocalLookup.PassClause.matching",
+    "LocalLookup.PassNodes.dispatch",
+    "LocalLookup.PassNodes.preserve",
+    "LocalLookup.PassPrincipal.walk",
+    "PaidRoute.Travel.walk",
+    "ParallelDigit.Spine.walk"
+  ],
+  "root_intersection": 4498,
+  "root_reports": [
+    "LocalLookup.PassPrincipal.walk",
+    "LocalLookup.PassCallee.project",
+    "LocalLookup.PassCallee.preserve",
+    "LocalLookup.PassNodes.dispatch",
+    "LocalLookup.PassNodes.preserve"
+  ],
+  "roots": [
+    "LocalLookup.PassPrincipal",
+    "LocalLookup.PassCallee",
+    "LocalLookup.PassNodes"
+  ],
+  "source_build_seconds": 311.449,
+  "sources": {
+    "Growing.Filter": "ee0a34e88949e2f1631ef861f445ba6ca7e110dc4482bf1acee26bdd688c684a",
+    "Growing.Seed": "74b196117707d8199c6866b84adc762588fd71e0f9fd2ec3c1ce4a63db8e9899",
+    "LocalLookup.PassCallee": "61b0362708a452606121b6a822209ce61a03df40c12335383df5806475bc2eb6",
+    "LocalLookup.PassClause": "0d715a69a81c9b197a1bf6b789bba2172ae3c84e8b380a288d063608b8ab1197",
+    "LocalLookup.PassNodes": "be06deff726beaded87edd0cf241244cd487122f3a8465f5460fa32419fd50f0",
+    "LocalLookup.PassPrincipal": "6cf4a36d7e94ac0726de52fbaa8c364bb04b85cc8b203a884b8fd9e9b11575c7",
+    "PaidRoute.Travel": "bfc636fb7a05b8a882b3c62397b8e12b707018bc1d2d82b9a3414c97e5c04a2f",
+    "ParallelDigit.Spine": "f26f19aed05e8fff96e9475ceead69ec0a0e1032feb8f331fb0c050509bf155f"
+  },
+  "sources_archive": "pass-principal-nodes-linux-sources.tar.gz",
+  "sources_archive_sha256": "19a90a029decefb80db4c010f5dca27d48e2929c17dd01cd39511a86f1e95ed0",
+  "sources_sha256": "c48479e357f09ee134c515e918fa218a0b87cce3cce76ae8dc73ab9f9e47e450",
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "tracks_manifest_sha256": "0758b9261a1a87322a91cbb814893c5c072d16ded4db776a01416468f5d6a902",
+  "tracks_receipt_sha256": "d656bae3f0103fbf2e2f3f7dc0bcbc2270ba3257ac03f7a5194ddfc94b0c3149",
+  "uncovered": 0,
+  "unions": {
+    "LocalLookup.PassCallee": 4499,
+    "LocalLookup.PassNodes": 4501,
+    "LocalLookup.PassPrincipal": 4498
+  },
+  "unions_sha256": "1496ebf606de925a4ac57cbe2d47de2d845eec90ba16d3ac09929d2b7001aed3",
+  "unique_union": 4501,
+  "upstream_sources_sha256": "a24b9d12cffa9cadc9c8095f135bedd3eac506eea2f1683eff80cd68e622a812"
+}

@@ -1,7 +1,7 @@
 (** Literal constructors of the decorated pass. The beta case receives
     actual independently checked raw substitution and stamp substitution. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticClauseFormula ArithmeticClauseInvariant ArithmeticHornInstanceSyntax ArithmeticPositiveClosureSyntax ArithmeticRelativeHornSyntax ArithmeticRelativeHornConstruction ArithmeticNormalConstructors ArithmeticLocalAssignments ArithmeticStampCopyProgram ArithmeticLiftedPassProgram.
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticClauseFormula ArithmeticClauseInvariant ArithmeticHornInstanceSyntax ArithmeticPositiveClosureSyntax ArithmeticRelativeHornSyntax ArithmeticRelativeHornConstruction ArithmeticNormalConstructors ArithmeticLocalAssignments ArithmeticStampCopyProgram ArithmeticLiftedPassProgram.
 Module ArithmeticLiftedPassConstructors.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticClauseInvariant.ArithmeticClauseInvariant ArithmeticHornInstanceSyntax.ArithmeticHornInstanceSyntax ArithmeticPositiveClosureSyntax.ArithmeticPositiveClosureSyntax ArithmeticRelativeHornSyntax.ArithmeticRelativeHornSyntax ArithmeticLocalAssignments.ArithmeticLocalAssignments ArithmeticLiftedPassProgram.ArithmeticLiftedPassProgram.
 Local Abbreviation fs:=(nat->term).
@@ -27,7 +27,7 @@ Proof.
    all:eapply transitive;[|exact B];first [exact (ArithmeticCallBounds.call_field G Context [s 10;Zero;s 11;s 17;s 13] 0)|exact (ArithmeticCallBounds.call_field G Context [s 10;Zero;s 11;s 17;s 13] 1)|exact (ArithmeticCallBounds.call_field G Context [s 10;Zero;s 11;s 17;s 13] 2)|exact (ArithmeticCallBounds.call_field G Context [s 10;Zero;s 11;s 17;s 13] 3)|exact (ArithmeticCallBounds.call_field G Context [s 10;Zero;s 11;s 17;s 13] 4)].
  - change (derives G (And (inst (copied s) (predicate (p 4) (Succ(p 5)))) (Eq Zero Zero)));rewrite predicate_inst;apply and_intro;[exact H|apply eq_reflexivity].
 Defined.
-Local Ltac gather H:=first [exact H|exact (and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in gather q].
+Local Ltac gather H := ea_project H.
 Definition rec_args G p k s (D:derives G (children p k s)):derives G (values (predicate (p 1) (Succ(p 0))) (map (subst_term (assign (arity k) s)) (recursive (clause k)))).
 Proof.
  destruct k as [v|v|v|];[destruct v;apply eq_reflexivity| | |].

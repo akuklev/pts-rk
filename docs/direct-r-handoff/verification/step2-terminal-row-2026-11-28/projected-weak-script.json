@@ -1,0 +1,226 @@
+{
+  "fresh": "checked-b56wgy52",
+  "stages": [
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-weak.ayE0hz4S/check.sh",
+        "Interface.v"
+      ],
+      "start": "2026-11-29T15:15:56.856244+00:00",
+      "end": "2026-11-29T15:16:00.729064+00:00",
+      "exit": 0,
+      "log": "Interface.log",
+      "sha256": "d5b412dc0261c50372d4cc5a00e5b109c95095cac7b091f686efa6e608293880"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-weak.ayE0hz4S/check.sh",
+        "Clock.v"
+      ],
+      "start": "2026-11-29T15:16:00.729784+00:00",
+      "end": "2026-11-29T15:16:03.660241+00:00",
+      "exit": 0,
+      "log": "Clock.log",
+      "sha256": "a45b05e4dcea6f5604ba2426e281a79b85182c1e750b99a60e1b8938ebac0bc5"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-weak.ayE0hz4S/check.sh",
+        "Cases.v"
+      ],
+      "start": "2026-11-29T15:16:03.660840+00:00",
+      "end": "2026-11-29T15:16:14.760048+00:00",
+      "exit": 0,
+      "log": "Cases.log",
+      "sha256": "93b292e2db2457fb98cc0ad76f049683cbad0fc73598addb4718480e7070d29f"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-weak.ayE0hz4S/check.sh",
+        "Dispatch.v"
+      ],
+      "start": "2026-11-29T15:16:14.761632+00:00",
+      "end": "2026-11-29T15:16:21.380979+00:00",
+      "exit": 0,
+      "log": "Dispatch.log",
+      "sha256": "b01bd9c260f4c805c7767d34a8e098af2febc44fe25bf47ee85e37b7b8a046da"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-weak.ayE0hz4S/check.sh",
+        "Beta.v"
+      ],
+      "start": "2026-11-29T15:16:21.382644+00:00",
+      "end": "2026-11-29T15:16:25.217878+00:00",
+      "exit": 0,
+      "log": "Beta.log",
+      "sha256": "5ee326a6291663365efc7296cb1db5d2c5742e3e78d4a763618563ffe162026f"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-weak.ayE0hz4S/check.sh",
+        "Run.v"
+      ],
+      "start": "2026-11-29T15:16:25.219164+00:00",
+      "end": "2026-11-29T15:16:29.056607+00:00",
+      "exit": 0,
+      "log": "Run.log",
+      "sha256": "c3e997681ffa539ee7699a9d98e5b275371d28e9d66497bf83f190795ec60da6"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-weak.ayE0hz4S/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "ProjectedWeak.Interface",
+        "-norec",
+        "ProjectedWeak.Clock",
+        "-norec",
+        "ProjectedWeak.Cases",
+        "-norec",
+        "ProjectedWeak.Dispatch",
+        "-norec",
+        "ProjectedWeak.Beta",
+        "-norec",
+        "ProjectedWeak.Run"
+      ],
+      "start": "2026-11-29T15:16:29.057374+00:00",
+      "end": "2026-11-29T15:16:41.164907+00:00",
+      "exit": 0,
+      "log": "kernel.log",
+      "sha256": "1afab31bffc0186b623c821ce3215c11b0a1621c14508ef38be94b3746dfe31d"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-projected-weak.ayE0hz4S/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "ProjectedWeak.Interface",
+        "-norec",
+        "ProjectedWeak.Clock",
+        "-norec",
+        "ProjectedWeak.Cases",
+        "-norec",
+        "ProjectedWeak.Dispatch",
+        "-norec",
+        "ProjectedWeak.Beta",
+        "-norec",
+        "ProjectedWeak.Run",
+        "-norec",
+        "EqualityEdge.Budget",
+        "-norec",
+        "EqualityEdge.Edge",
+        "-norec",
+        "EqualityEdge.Guards",
+        "-norec",
+        "LocalLookup.CastFunds",
+        "-norec",
+        "LocalLookup.CastProjection",
+        "-norec",
+        "LocalLookup.FixedFunction",
+        "-norec",
+        "LocalLookup.NormalDescent",
+        "-norec",
+        "LocalLookup.ProjectedFold",
+        "-norec",
+        "LocalLookup.ProjectedSubject",
+        "-norec",
+        "LocalLookup.ProjectionRows",
+        "-norec",
+        "LocalLookup.SubjectPredicate",
+        "-norec",
+        "SameChecker.Application",
+        "-norec",
+        "SameChecker.Conversion",
+        "-norec",
+        "SameChecker.Rule6",
+        "-norec",
+        "TypedSubject.Fire",
+        "-norec",
+        "TypedSubject.Price",
+        "-norec",
+        "WeakCast.WeakApplication"
+      ],
+      "start": "2026-11-29T15:16:41.810207+00:00",
+      "end": "2026-11-29T15:17:08.500446+00:00",
+      "exit": 0,
+      "log": "complete-kernel.log",
+      "sha256": "0b4385120713edd66bac60a53dba242db817ea9ba2bd8a011aad34270e1b136a"
+    }
+  ],
+  "kernel_roots": [
+    "ProjectedWeak.Interface",
+    "ProjectedWeak.Clock",
+    "ProjectedWeak.Cases",
+    "ProjectedWeak.Dispatch",
+    "ProjectedWeak.Beta",
+    "ProjectedWeak.Run"
+  ],
+  "version": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "closed": {
+    "Interface": 1,
+    "Clock": 2,
+    "Cases": 4,
+    "Dispatch": 3,
+    "Beta": 2,
+    "Run": 2
+  },
+  "total_objects": 3152,
+  "fresh_objects": 6,
+  "explicitly_checked_live": {
+    "LocalLookup.CastFunds": "ce914f36e2d67f5a95ff76f6030a8400b5251145d675cc0394eed44493fd2513",
+    "LocalLookup.CastProjection": "f0a570b47e0f4382a915ed0f42a9376c484c6dc21fa7425a7a9ab084362f846b",
+    "LocalLookup.FixedFunction": "6098399cc0ddf9efdcdef945c4a195ccf53bf2871ae40691209e0fd8bf40e7e6",
+    "LocalLookup.NormalDescent": "c6a5a1fb6ce07e9c469dcc804c81ab973ea08aa10b36955ad982de9d26141f62",
+    "LocalLookup.ProjectedFold": "c86d7a6006e3a3682e2e6ac51c8e4d05f3d077f879ba8a37534f688dce3be18e",
+    "LocalLookup.ProjectedSubject": "da6d810341b5e1c39f553cff2538196e9c95546bf69b7025b52f007c9bb93875",
+    "LocalLookup.ProjectionRows": "5f58c9ba4fbb60e455e79556a09a70f695717d6a11d41b96e080483959a9e323",
+    "LocalLookup.SubjectPredicate": "7139d56776045b72ba26f04ec278daeb75605ce6bdb11feec1d803d9a5b11573",
+    "EqualityEdge.Budget": "76acd444ecda554df3ad0a71001b960ceb2dc703002a004536f1c3a2810209c3",
+    "EqualityEdge.Edge": "c017a4eeb934e47d76b57c4fbb9947103809e80aa2fdbc4e0da743dddddcd7c3",
+    "EqualityEdge.Guards": "cbb32410727cbb67006e93f984d2040e700e0edd4f14bfd4a14a17a8232e0430",
+    "SameChecker.Application": "606f8a7651002d33dcd7e3669afbdb2b661ad1f5f7e71ce840142e471e2e379a",
+    "SameChecker.Conversion": "1c6d9f26c6714719ce13abe87c5ef0c3c7f6000cc3e72c34e510956ff7c73404",
+    "SameChecker.Rule6": "29f415a0db84fdf5fcb364ebe841c28c17e3eaf20d0b57ea530014aaca9f7c96",
+    "WeakCast.WeakApplication": "d55b09bd0584c0b5fde3e523a62947305e7b4fa64fa2b5c1e4011025ddebdada",
+    "TypedSubject.Fire": "b5240ab4056fcab3d1af33512821a8c47182e13396866f5367b3aafeffb045d3",
+    "TypedSubject.Price": "72212cda27528fd91cd83c54a3d6e7c12e1d071b00ea2a4d4a594034fcd63f08"
+  },
+  "uncovered": 0,
+  "object_manifest_sha256": "9988fddc67fc0d0db98da655a58b2eaad6cc86ccadb731b670f3cd481c404917",
+  "paired_baseline_sha256": "4e779c8623a1b46508382a656726d57ac063e0069fc53555e8c316481ea89f8b",
+  "baseline_archive": "fixed-projection-transfer.tar.gz",
+  "baseline_archive_sha256": "a4366b58b7b643bfee48a7ff57501422a305caa9f4e81fc115902a383b8a5a27",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "sources": {
+    "Interface.v": "cbcb53e2544c284ecd7c71745e0d37e32558748bccaafc7ae09e6a2675277c64",
+    "Clock.v": "9d24b4b24691186369dc8c58703bc3563a4a044f9ab801a0e61c4b440a35670a",
+    "Cases.v": "ce6c66682b203d9c322838f19b427b8e2fbd511eeb468f8b6b535a46802e0d92",
+    "Dispatch.v": "a3202f49ff86e90cdb59b42c3b0eca94c0708c13f06a3401ea7576831bf45898",
+    "Beta.v": "e019d02ecc167eadbca8970fb9b1ea8f4e3c9d91a068a4ec53d3a6c27cbc4e89",
+    "Run.v": "f61ad13ac5212a087649412c27038182d31075de2121324d92a808135a11b565"
+  },
+  "scripts": {
+    "replay.py": "9eebe820c48cf558de68fb3c9efe0a06e330e935f643a2a2607fbca93d982fac",
+    "check.sh": "da1843db897e1aff1e4fac631691758bec52dce70133c4f96813d1d73c998d67"
+  },
+  "live_driver_sha256": "0679d5d93366b5bd289a1f6e8523e88f1b044b4a438c0fb8ff4a0385a66fe09b",
+  "archive": "projected-weak-script.tar.gz",
+  "archive_sha256": "1cff5abab3028250e20773cfec8d1d5ca60e81fc20edde97dfda4dc4ed3cb6ab",
+  "scope": "For a recorded weak step with successor code at most the source code, a bounded EA induction uses projected original typing directly, conditional on genuine substitution at the actual beta application. The checker stays fixed through every source conversion and operator position."
+}

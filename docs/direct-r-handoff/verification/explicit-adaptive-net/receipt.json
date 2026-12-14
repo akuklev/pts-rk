@@ -1,0 +1,141 @@
+{
+  "scope": "Two research modules and a comparison prototype. The complete compact physical checker uses its existing bound.",
+  "date": "2026-12-13",
+  "checkout_head": "2990dd552",
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "toolchain": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  },
+  "source_sha256": {
+    "theories/ExplicitPTS/research/dune": "9820cc1b433fb2d58b1c7b02471c123e3a3160d5caac9d38b0bb10e610b78b0e",
+    "theories/ExplicitPTS/research/AdaptiveMarker.v": "73ca4b8289b3b00b53ace49015b5c9c26d7380b4e4e9e4618001197084c536c9",
+    "theories/ExplicitPTS/research/SparseSeams.v": "45f1b7c38e2012c77b72945e78158d40048da157b610aaea4cfe9afb7ae14b4e",
+    "theories/ExplicitPTS/ClosedTarget.v": "c540d511a41265a19c1249c8da70b2cc4a4b7e9965a8340e4a6023453e569715",
+    "theories/Syntax.v": "5af0f19dbd1c7917e35b93c6f39d01fcecd1d37e66bbaf7225d3ba1dddb1b0b1",
+    "docs/direct-r-handoff/verification/explicit-adaptive-net/sparse_views.py": "3e3fe65a1665125cf66ea01dc66d321769691a7fb13b9fbca192e4e08dda9391",
+    "docs/direct-r-handoff/verification/explicit-adaptive-net/check_sparse_views.py": "1291c6642c9a28d3a7fc505281139e273ab0a3704718b0c678165d31b314e3ba"
+  },
+  "scratch_directory": "/private/tmp/ptsrk-adaptive-net-audit.iNbrUt0t",
+  "environment": "From the repository root in the pinned opam switch. SCRATCH is a fresh absolute scratch directory, PRISTINE is pristine_revision, and REPO is the absolute checkout root.",
+  "successful_commands": [
+    "DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR=\"$SCRATCH/dev\" PTSRK_DEV_LOG_DIR=\"$SCRATCH/dev-logs\" bash tools/check-rocq-dev.sh theories/ExplicitPTS/research/AdaptiveMarker.vo",
+    "DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR=\"$SCRATCH/dev\" PTSRK_DEV_LOG_DIR=\"$SCRATCH/dev-logs\" bash tools/check-rocq-dev.sh theories/ExplicitPTS/research/SparseSeams.vo",
+    "git archive --format=tar -o \"$SCRATCH/upstream.tar\" \"$PRISTINE\" dune-project theories",
+    "mkdir -p \"$SCRATCH/upstream\"",
+    "tar -xf \"$SCRATCH/upstream.tar\" -C \"$SCRATCH/upstream\"",
+    "opam exec -- dune build -j 1 --cache=disabled --display=short --no-buffer --root \"$SCRATCH/upstream\" --build-dir \"$SCRATCH/baseline\" theories/Ranks.vo",
+    "opam exec -- rocq check -bytecode-compiler yes -o -Q \"$SCRATCH/baseline/default/theories\" PTSrk PTSrk.Ranks > \"$SCRATCH/pristine-kernel.log\" 2>&1",
+    "opam exec -- dune build -j 1 --cache=disabled --display=short --no-buffer --root \"$REPO\" --build-dir \"$SCRATCH/acceptance\" theories/ExplicitPTS/research/AdaptiveMarker.vo theories/ExplicitPTS/research/SparseSeams.vo",
+    "opam exec -- rocq check -bytecode-compiler yes -o -Q \"$SCRATCH/acceptance/default/theories\" PTSrk PTSrk.ExplicitPTS.research.AdaptiveMarker PTSrk.ExplicitPTS.research.SparseSeams > \"$SCRATCH/kernel.log\" 2>&1",
+    "sed -n '/^CONTEXT SUMMARY/,$p' \"$SCRATCH/pristine-kernel.log\" > \"$SCRATCH/pristine.context\"",
+    "sed -n '/^CONTEXT SUMMARY/,$p' \"$SCRATCH/kernel.log\" > \"$SCRATCH/candidate.context\"",
+    "diff -u \"$SCRATCH/pristine.context\" \"$SCRATCH/candidate.context\"",
+    "python3 -B docs/direct-r-handoff/verification/explicit-adaptive-net/check_sparse_views.py"
+  ],
+  "successful_commands_exit_code": 0,
+  "initial_prototype_check": {
+    "exit": 1,
+    "error": "NameError for level in LiteralNames.key after adding an interval bounds check. Fixed the binding and reran the full differential suite."
+  },
+  "closed_results": {
+    "AdaptiveMarker": [
+      "marker_equality",
+      "closed_argument_views",
+      "compare_argument_exact"
+    ],
+    "SparseSeams": [
+      "pure_block_criterion",
+      "crossing_blocks_exact",
+      "dyadic_crossing_count",
+      "seam_count",
+      "mixed_dyadic_block"
+    ]
+  },
+  "recursive_libraries": {
+    "candidate": 198,
+    "pristine": 150
+  },
+  "recursive_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pristine_context_identical": true,
+  "loaded_library_axioms": [
+    "Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep"
+  ],
+  "differential_checks": {
+    "all_views": {
+      "argument_bank_cells": 574,
+      "different_outputs": 147,
+      "materialized_equalities": 728,
+      "max_per_level": 749,
+      "mixed_per_level": [
+        749,
+        627,
+        460,
+        322,
+        240,
+        194,
+        180,
+        178,
+        178,
+        178,
+        178
+      ],
+      "operand_cells": 804,
+      "operand_count": 26,
+      "piece_count": 1577,
+      "queries": 728,
+      "symbolic_width": 2048,
+      "views": 178
+    },
+    "overlapping_arguments": {
+      "conceptual_copy_tokens": 453,
+      "distinct_arguments": 21,
+      "intervals": 79,
+      "queries": 474,
+      "resident_tokens": 79
+    },
+    "repeated_holes": {
+      "accept": 2883,
+      "hole_with_open_arg_rejects": 35240,
+      "no_hole_with_open_arg_accepts": 777,
+      "open_arg": 56440,
+      "queries": 152320
+    },
+    "stress": {
+      "argument_bank_cells": 21,
+      "max_per_level": 12134,
+      "mixed_per_level": [
+        12134,
+        10953,
+        9031,
+        7441,
+        6256,
+        5594,
+        5039,
+        4526,
+        3999,
+        3310,
+        2197,
+        2147,
+        2095,
+        2095
+      ],
+      "operand_cells": 13844,
+      "operand_count": 4,
+      "piece_count": 24295,
+      "queries": 20,
+      "symbolic_width": 16384,
+      "views": 2095
+    },
+    "substitution": {
+      "accept": 2015,
+      "hole_with_open_arg_rejects": 31584,
+      "no_hole_with_open_arg_accepts": 614,
+      "open_arg": 50400,
+      "queries": 127008
+    }
+  }
+}

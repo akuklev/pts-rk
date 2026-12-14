@@ -1,7 +1,7 @@
 (** Original entries and fresh variables remain typed in retained-binder
     worlds. Computed prefix-only entries require a separate stronger proof. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallBounds
  ArithmeticCallSyntax ArithmeticArgumentPruning ArithmeticPairDeductions ArithmeticStructuralCallBounds ArithmeticFactTransport
@@ -15,14 +15,13 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation start:=ArithmeticFusedFutureSupportedValue.start.
 Local Abbreviation ready:=ArithmeticFusedFutureAnchor.ready.
 Local Abbreviation var:=ArithmeticPrefixVariableSyntax.point.
 Local Abbreviation box:=ArithmeticFusedFutureInsertions.box.
 Local Abbreviation out:=ArithmeticFusedFutureEntry.readout.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Definition variable_args G P J n D d X l h c s u V a i R
  (H:derives G (start P J n D d X h c s u V)) (eq:derives G (Eq l (Add n d)))
  (C:derives G (ready P n D d X h c R)) (T:derives G (var (out_bound P) (out_original P) l X u V a i))

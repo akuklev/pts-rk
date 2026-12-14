@@ -2,7 +2,7 @@
     future insertion inside that prefix. The root insertion table is built
     for their sum and the two literal shifts are composed at that table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionAssociativity
   ArithmeticCallBounds ArithmeticDiscreteOrder ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticFiniteSetActions
   ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticFactTransport
@@ -14,7 +14,7 @@ Module ArithmeticFusedComputedPrefixReplay.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
   ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
   ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
-  ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+  ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectField.
 Local Abbreviation wp := ArithmeticFusedFutureGuardedWorld.Parameters.
 Local Abbreviation valid := ArithmeticTypingOffsetSetup.conditions.
 Local Abbreviation world := ArithmeticFusedFutureGuardedWorld.world.
@@ -29,7 +29,6 @@ Local Abbreviation sc := ArithmeticTypingOffsetOrigin.type_scope.
 Local Abbreviation ty P := (ArithmeticTypedEnvironmentSyntax.typing (ArithmeticFusedFutureEntry.readout P)).
 Local Abbreviation band := ArithmeticFusedFutureInsertionEnvelope.band.
 Local Abbreviation seed := ArithmeticFixedOriginInterpretation.seed.
-Local Ltac field H := first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 
 Definition combine G P root reach price n D a X t A d I k Y y B
   (parts : derives G (data P n D a X d I k Y))

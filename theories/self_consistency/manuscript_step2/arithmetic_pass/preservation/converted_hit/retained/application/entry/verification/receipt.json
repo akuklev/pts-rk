@@ -1,0 +1,90 @@
+{
+  "root": "ManuscriptApplicationEntry.Entry.from_rows",
+  "mode": "Single-job local incremental Rocq compilation and selective kernel check over cached dependencies",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "units": {
+    "View": {
+      "exit": 0,
+      "start": "2026-12-01T23:33:52.599630+00:00",
+      "end": "2026-12-01T23:33:56.430932+00:00",
+      "log_sha256": "307fd4c8b329745a7508b73d5f4ba6ec549e26e9fc491b9ed2b8b3b49135dbcd",
+      "source_sha256": "a0d9b45c48eb8334dc86f2acdf12910ba9b6583e1c536c3daa326ca738ef662c",
+      "object_sha256": "52b7fb438b2602f3c60fabc60ebc29982bc68baa29ae632a4f9cab3d31200f8b",
+      "assumptions_closed": [
+        "move"
+      ]
+    },
+    "Details": {
+      "exit": 0,
+      "start": "2026-12-01T23:35:53.015550+00:00",
+      "end": "2026-12-01T23:35:57.431191+00:00",
+      "log_sha256": "c035ea2dcfddaafc3415b5f9b3aca53bca83c5a5f1b3f48f8c095ca4006f839b",
+      "source_sha256": "35a33fb60743f984e98b93dba149257df149541491cac321f252c6c4f257e46e",
+      "object_sha256": "1583e126c9a3d23c7e092b52a6890c2eb092ec04d48aab65c698c660f64a67ca",
+      "assumptions_closed": [
+        "open_details"
+      ]
+    },
+    "Credit": {
+      "exit": 0,
+      "start": "2026-12-01T23:35:02.055477+00:00",
+      "end": "2026-12-01T23:35:05.581347+00:00",
+      "log_sha256": "5f99c6ee6820f8bb38d337385d054500759c1fcab133b82e1dfaff639ab1e61b",
+      "source_sha256": "4bc1556cf60718624e06bda51e0f60f3f65724eed424c7f512d839540d240510",
+      "object_sha256": "abfc6200934b2a9faed959b6a7df7f9adc87927c32d73564c8d4d06bcee78511",
+      "assumptions_closed": [
+        "child"
+      ]
+    },
+    "Entry": {
+      "exit": 0,
+      "start": "2026-12-01T23:36:19.348044+00:00",
+      "end": "2026-12-01T23:36:22.925983+00:00",
+      "log_sha256": "77bcf877368c1c976de0f0c0a5faf6f7209834cc80f24580129959d0b3f1ddce",
+      "source_sha256": "acf1a5ef9daaa2cff39da5c5eac3cceb80ef6dc815ec7a7edec530c31348208f",
+      "object_sha256": "1c3a7d1bc6aefa280f83926a04dfb948502f4b65af60a1b35f056bcd2801b1fe",
+      "assumptions_closed": [
+        "from_rows"
+      ]
+    }
+  },
+  "development_failures": [
+    {
+      "exit": 1,
+      "start": "2026-12-01T23:35:37.693805+00:00",
+      "end": "2026-12-01T23:35:40.551676+00:00",
+      "log_sha256": "7559370b1b44ebb7bd241dc5f267a07cb6588eb2bd3a516c2e3c42a0f704e871",
+      "stage": "Details-1796168137693768000",
+      "diagnostic": "File \"./Details.v\", line 58, characters 10-26:\nError: The variable rename_term_comp was not found in the current"
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-01T23:34:35.934570+00:00",
+      "end": "2026-12-01T23:34:38.888816+00:00",
+      "log_sha256": "643f71d7830d0156931aa679b627677c3d9c6b553627c171a151cdec12ae8c18",
+      "stage": "Credit-1796168075934530000",
+      "diagnostic": "File \"./Credit.v\", line 50, characters 16-26:\nError: The variable child_code was not found in the current environment."
+    }
+  ],
+  "kernel": {
+    "exit": 0,
+    "start": "2026-12-01T23:36:54.463960+00:00",
+    "end": "2026-12-01T23:37:01.403543+00:00",
+    "log_sha256": "8a5688ca8835fa9dab582e1febc05bf225b92c6d16c5c7cf0ff80bce4f2af483",
+    "checked": [
+      "Corelib.ssr.ssrunder",
+      "Stdlib.Arith.PeanoNat",
+      "ManuscriptApplicationEntry.View",
+      "ManuscriptApplicationEntry.Credit",
+      "ManuscriptApplicationEntry.Details",
+      "ManuscriptApplicationEntry.Entry"
+    ],
+    "previous_pristine": "_build/nov30-source-pass-scope/pristine-footer.txt",
+    "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "identical": true
+  },
+  "overlay_inputs": {},
+  "replay": "Use the same pinned cache of registered dependencies. Place the archived check.py and kernel.py under _build/dec2-application-entry. At repository root run python3 _build/dec2-application-entry/check.py View Details Credit Entry then python3 _build/dec2-application-entry/kernel.py.",
+  "archive_sha256": "ae6a4a86d27da1e20c361bb5139c897a7ebdc1a8c784718f815003bc80894fe3"
+}

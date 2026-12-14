@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptFormationDepth)
+ (package pts-rk)
+ (theories Stdlib Equations PTSrk PTSrk.NormalizationComplexity PTSrk.SelfConsistency
+  ManuscriptSourceDecoration ManuscriptWeakHead ManuscriptFormationHeight ManuscriptArithmeticDecoration
+  ManuscriptObservationCost ManuscriptArithmeticPass))

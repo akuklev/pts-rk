@@ -1,6 +1,6 @@
 (** The literal original application reduces to its genuine proper binder children and three inner application cases. Every contracting inner case carries its proved source-rank descent. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypedSourceTransfer ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticNormalizedProgram
  ArithmeticCapturedVariableTyping ArithmeticCapturedLowerEntry ArithmeticCapturedLiteralEntry ArithmeticCapturedIntermediate ArithmeticCapturedBetaEndpoint ArithmeticTermTowerBounds ArithmeticArgumentPruning
  ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticParallelPassObservation ArithmeticParallelPassBounds ArithmeticDomainSyntax ArithmeticSourceTreeInduction ArithmeticVariableIndexObservation ArithmeticSelectedVariableClassifier
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import ArithmeticCapturedDependentApplication
 From PTSrk.SelfConsistency Require Import ArithmeticCapturedGeneratedHeads ArithmeticCapturedBinderCases ArithmeticSourceBetaApplicationParts ArithmeticJointBetaInputs ArithmeticFactTransport.
 From PTSrk.SelfConsistency Require Import ArithmeticCapturedRecursiveCases ArithmeticCapturedSpineGrades ArithmeticCapturedInnerReadCases ArithmeticCapturedInnerApplication.
 Module ArithmeticCapturedRankedCases.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation var:=(unary TVar).
@@ -29,8 +29,7 @@ Local Abbreviation store:=ArithmeticCapturedIntermediate.room.
 Local Abbreviation slots:=ArithmeticCapturedLiteralEntry.slots.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
-Local Ltac carry m H law:=let c:=fresh in pose proof (m _ H) as c;rewrite law in c;exact c.
+Local Ltac carry m H law := ea_transport m H law.
 
 Local Abbreviation head:=ArithmeticBinaryConstructors.tag.
 Local Abbreviation lam:=(binary TLam).

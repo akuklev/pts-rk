@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "f75e21e270d4047d7a06e43ce33d6da4ec201cdb726b139dcd65b51a7f27174a",
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "members": 35,
+  "pristine": 150,
+  "tracks": {
+    "CutReflection": {
+      "direct": 14,
+      "inherited": 782,
+      "loaded": 796,
+      "parent_sha256": "d4fdd8f710e0b8d322e5cfbaeac0e6194aec1e1e7f19f2f0d00e867820e557ea",
+      "reports": 2,
+      "uncovered": 0
+    },
+    "DirectDiagramTests": {
+      "direct": 185,
+      "inherited": 315,
+      "loaded": 500,
+      "parent_sha256": "d4fdd8f710e0b8d322e5cfbaeac0e6194aec1e1e7f19f2f0d00e867820e557ea",
+      "reports": 10,
+      "uncovered": 0
+    }
+  }
+}

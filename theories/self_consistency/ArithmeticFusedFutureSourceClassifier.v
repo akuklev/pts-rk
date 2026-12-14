@@ -2,7 +2,7 @@
     Only its original typing observer is compared. The physical prefix
     can have an arbitrarily large output or worker helper. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticModelCarrier ArithmeticRelativeModelCarrier
  ArithmeticArgumentPruning ArithmeticNormalizedProgram ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels
  ArithmeticTypingOffsetOrigin ArithmeticFixedOriginOperations ArithmeticOffsetSubstitutionSetup ArithmeticPrefixClassifierSyntax ArithmeticPrefixClassifierInterpretation ArithmeticFusedFutureCrossOffset ArithmeticFusedFutureSourcePrefix
@@ -20,7 +20,7 @@ Local Abbreviation wf:=ArithmeticTypingOffsetSetup.conditions.
 Local Abbreviation sub:=P.substitutions.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ob P0:=(ArithmeticOffsetSubstitutionSetup.source_bound (sub P0)).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition ready P0 V d:=And (wf P0) (And (wf V) (And (Le (P.src_bound P0) (P.src_bound V)) (And (Le d (ob P0)) (Le d (ob V))))).
 Lemma ready_ren P0 V d f:rename_formula f (ready P0 V d)=ready (P.rename_parameters f P0) (P.rename_parameters f V) (rn f d).
 Proof. unfold ready;cbn [rename_formula];rewrite !ArithmeticTypingOffsetSetup.conditions_rename;reflexivity. Qed.

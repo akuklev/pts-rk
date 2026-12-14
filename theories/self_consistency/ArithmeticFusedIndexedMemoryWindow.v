@@ -1,6 +1,6 @@
 (** Restore an actual graded source row in its selected physical window. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticEquality ArithmeticFusedIndexedMemoryFamily ArithmeticFusedIndexedMemoryResult ArithmeticFusedPrepaidBudgetScale ArithmeticFusedPrepaidBudget ArithmeticFusedPathBudget ArithmeticFusedMemoryHorizon ArithmeticFusedMemoryPremise ArithmeticFusedPrepaidBudgetWindow StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticEquality ArithmeticFusedIndexedMemoryFamily ArithmeticFusedIndexedMemoryResult ArithmeticFusedPrepaidBudgetScale ArithmeticFusedPrepaidBudget ArithmeticFusedPathBudget ArithmeticFusedMemoryHorizon ArithmeticFusedMemoryPremise ArithmeticFusedPrepaidBudgetWindow StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticRelativeHornActions ArithmeticRelativeHornArguments
  ArithmeticHereditaryNormalSetup ArithmeticNormalViews ArithmeticBinaryConstructors ArithmeticNormalAtomicView
@@ -47,7 +47,7 @@ Local Abbreviation next_family O s v w Z e seed0 g:=(MF.Family
  (ArithmeticFusedGradedFamily.Family (S0.window (App.family s v w Z) e) seed0 g) O).
 Local Abbreviation on_frame O s v seed0 g:=(ArithmeticFusedIndexedMemoryResult.result O (source s) (tick v) (local s v)
  (worlds s v) (ArithmeticFusedEnvironmentWidth.limit (bound s)) seed0 g).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in field K].
+Import EAProofTactics.ProjectField.
 Definition at_window G O s v w Z e seed0 g t A ins (ready:C.ready G s v w Z)
  (win:derives G (Window.point s v e ins)) (bi:derives G (Le ins (App.capacity s)))
  (ih:derives G (ArithmeticFusedIndexedMemoryFamily.spec (next_family O s v w Z e seed0 g) (arity v) (domain v) t A))

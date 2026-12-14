@@ -1,6 +1,6 @@
 (** The physical rank-one beta step and the original rank-zero closure body have the same subject. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticArgumentPruning ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors
  ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticSupportedLiftResult
  ArithmeticRawInterchangeOperations ArithmeticRawInterchangeSetup ArithmeticRawInterchangeSyntax ArithmeticHereditaryNaturalitySetup
@@ -30,7 +30,7 @@ Lemma facts_ren K J n C0 E F t D h U X V x y f:rename_formula f (facts K J n C0 
  (rn f U)(rn f X)(rn f V)(rn f x)(rn f y).
 Proof. unfold facts;cbn [rename_formula];rewrite !conditions_rename,ArithmeticSupportedLiftResult.shifted_rename,!ArithmeticTypedEnvironmentSyntax.replaced_rename,
  !ArithmeticTypedEnvironmentSyntax.typing_rename,ArithmeticHereditaryFacts.fact_rename, !ArithmeticBinaryConstructors.binary_rename,ArithmeticArgumentPruning.unary_rename;reflexivity. Qed.
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Definition at_table G K J Q table n C0 E F t D h U X V x y (m:derives G (P.conditions Q))
  (mark:derives G (A.conditions (A.Parameters (N.base (P.naturality Q)) table U))) (price:derives G (Le (B.reserve K J) (P.bound Q)))
  (f:derives G (facts K J n C0 E F t D h U X V x y)):derives G (Eq y x).

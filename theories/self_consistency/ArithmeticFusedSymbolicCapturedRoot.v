@@ -2,7 +2,7 @@
     Both paired history codes come from the actual subject and classifier
     observations. The target context is the original caller context. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedCompactVariableOrigin ArithmeticCapturedLowerEntry ArithmeticFusedSymbolicRecursiveSeed ArithmeticFusedSymbolicRecursiveTyping ArithmeticFusedSymbolicRecursivePair
  ArithmeticFusedSymbolicSite ArithmeticFusedSymbolicSiteGraph ArithmeticFusedSymbolicSiteReach ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicReachedMotive
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicCapturedRoot.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation row:=ArithmeticCapturedLowerEntry.row. Local Abbreviation low:=ArithmeticTypingRowDescent.carrier. Local Abbreviation state:=ArithmeticFusedSymbolicSite.state.
 Local Abbreviation xt:=(binary GExtend). Local Abbreviation srt:=(unary TSort). Local Abbreviation src:=ArithmeticFusedSymbolicRecursiveTyping.source.
@@ -19,7 +19,6 @@ Local Abbreviation pair:=ArithmeticFusedSymbolicRecursivePair.pair. Local Abbrev
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation stopped:=ArithmeticFusedSymbolicReachedLambda.stopped. Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex.
 Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
 Definition slots Q (s:nat->term)t x h y j r H K i:=nth i [s 0;xt (s 1)(s 3);Zero;s 2;t;s 4;x;h;s 5;y;j;s 6;r;H;K;low Q;s 9] Zero.
 Definition root Q s t x h y j r H K:=vertex (slots Q s t x h y j r H K)(s 1).
 Definition at_root G Q Z p q s t x h y j r H K (mq:derives G (conditions Q))(mz:derives G (conditions Z))(incl:derives G (inc Q Z))

@@ -1,7 +1,7 @@
 (** Repeated atomic append preserves the actual captured environment, its
     original-arity envelope and its supported rows at one fixed allowance. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticDiscreteOrder
  ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticBinaryConstructors
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticJointEnvironment ArithmeticWorkerConstructionSetup
@@ -23,7 +23,7 @@ Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation stored:=ArithmeticFusedClosureBudget.stored.
 Local Abbreviation env:=ArithmeticSupportedEnvironmentSyntax.environment.
 Local Abbreviation images:=ArithmeticFusedSpineImages.images.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition value_bound G m:derives G (Le (val m) (budget m)).
 Proof. eapply transitive;[apply ArithmeticFusedAtomicAppendBudget.variable_carrier|apply ArithmeticFusedClosureBudget.list_bound]. Defined.
 Definition state_index_at O S Q N m q k C n D E:=And (stored (val m) q E)

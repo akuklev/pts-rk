@@ -2,7 +2,7 @@
     environment. Initial bounded rows give this invariant; a target Shift
     advances the same index by one. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
  ArithmeticUniversalBlocks ArithmeticLocalAssignments ArithmeticClauseAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts
@@ -14,7 +14,7 @@ Module ArithmeticFusedClosureClassifiers.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
- ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation val:=ArithmeticFusedRankOneReplaySyntax.sibling.
 Local Abbreviation stored:=ArithmeticFusedClosureBudget.stored.
 Definition point O K m q k C n E i A V:=Imp (Le (Succ i) k) (Imp (ArithmeticTypedEnvironmentSyntax.lookup O C i A)
@@ -58,7 +58,6 @@ Proof.
  rewrite point_sub,!parameters_assign,!ArithmeticLocalAssignments.assign_up in P;cbn [subst_term] in P.
  exact (imp_elim _ _ _ (imp_elim _ _ _ (imp_elim _ _ _ P BI) LK) RE).
 Defined.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let A:=constr:(and_right _ _ _ H) in field A].
 Definition initial_point G O P Q K L m q k C n D E i A V
  (MK:derives G (conditions K))
  (HE:derives G (ArithmeticSupportedEnvironmentSyntax.environment O P Q K L Zero k C n D Zero k C n D E))

@@ -1,0 +1,41 @@
+29 November 2026. Local main 2990dd55. LuaHBTeX 1.24.0, latexmk 4.88,
+Ghostscript 10.07.0. Both builds ran in fresh directories.
+
+$ export TMPDIR=/private/tmp/hilbert-intro.Mafols
+$ export TEXMFCACHE=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache TEXMFVAR=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache
+$ bash hilbert-rust/build-paper.sh rust
+Exit 0. hilbert-paper.MXtcG9, 17 pages, 186695 bytes.
+$ bash hilbert-rust/build-paper.sh wat
+Exit 0. hilbert-paper.koTo0w, 17 pages, 184737 bytes.
+Both builds compared the tangled source files with the distributed files
+and with the five PDF attachments. All comparisons passed.
+
+$ gs -q -dBATCH -dNOPAUSE -sDEVICE=txtwrite -sOutputFile="$TMPDIR/rust-%02d.txt" hilbert-rust/Hilbert-PTS-rk.pdf
+$ gs -q -dBATCH -dNOPAUSE -sDEVICE=txtwrite -sOutputFile="$TMPDIR/wat-%02d.txt" hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+Both exited 0. The extracted Rust pages contain 5, 4 and 4 squiggle arrows
+(U+21DD) on pages 1, 2 and 4. The WAT edition has 5 on page 1. Both
+have a single straight arrow (U+2192), in the function type on page 1.
+Both term-size headings occur on page 3.
+$ gs -q -dBATCH -dNOPAUSE -dFirstPage=1 -dLastPage=1 -dTextAlphaBits=4 -dGraphicsAlphaBits=4 -r118 -sDEVICE=png16m -sOutputFile="$TMPDIR/rust-page1.png" hilbert-rust/Hilbert-PTS-rk.pdf
+$ gs -q -dBATCH -dNOPAUSE -dFirstPage=1 -dLastPage=1 -dTextAlphaBits=4 -dGraphicsAlphaBits=4 -r118 -sDEVICE=png16m -sOutputFile="$TMPDIR/wat-page1.png" hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+Both exited 0. Visual inspection confirmed that the new heading, both
+displayed equations, the closing paragraph and the following §1.2 heading
+are all legible on page 1 in each PDF.
+
+$ python3 docs/direct-r-handoff/verification/hilbert-rust-2026-11-29/listing-audit.py hilbert-rust/Hilbert-PTS-rk.tex hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex
+Exit 0. Rust has 31 excerpts and 406 visible numbered lines. WAT has 29
+excerpts and 369 lines. All listing pages contain 2–5 syntax colors.
+$ texlua /private/tmp/hilbert-authors.JYKs6p/check-info.lua hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+Exit 0. Both PDFs have three multiline author records and two ORCID and
+two email links.
+$ env HILBERT_ROCQ_THEORIES=/private/tmp/hilbert-rust.mcTkc7/build/default/theories ROCQ=/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq bash hilbert-rust/check.sh
+Exit 0. One Rust documentation test, seven unit tests, 396 subject/type
+pairs checked in Rocq. Rocq reported the existing loadpath remapping.
+$ node hilbert-rust/wasm/verify.mjs hilbert-rust/wasm/hilbert.wasm hilbert-rust/wasm/rust-baseline.wasm
+Exit 0. Both modules agreed on 5,323 cases (622 accepted, 4,701 rejected).
+
+$ shasum -a 256 hilbert-rust/Hilbert-PTS-rk.tex hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+ba2d1842613317b482990f50417ac762f409c6ff0448cd1bf852663ba29cf64f  hilbert-rust/Hilbert-PTS-rk.tex
+cd8226fd1afd4e7cb0f40b9f357a8a5284e5aca6fb4d2b7e98ff01c85c7be88e  hilbert-rust/Hilbert-PTS-rk.pdf
+bf5d5739a6f0482a495f2cb6be99a72b8ba956e1679034c2f0a08e94c9e8abf9  hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex
+64faa2fe7e3a2570fb731abfbe690ce2f178af341ff63ed69fe6d473f89a41e8  hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf

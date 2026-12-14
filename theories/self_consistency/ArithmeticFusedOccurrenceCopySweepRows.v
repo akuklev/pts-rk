@@ -2,7 +2,7 @@
     lambda. The checked child passes supply the common body grade even when
     the old body has redexes and the output has different raw syntax. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticRankedCompactRows ArithmeticRankedSubstitutionNodeData ArithmeticRankedRedexProgram
  ArithmeticRankedRedexCases ArithmeticUniformRankedNodes ArithmeticUniformSweepStructural ArithmeticUniformSweepSite ArithmeticUniformSweepNodeFrame
  ArithmeticUniformStampObservers ArithmeticLiftedPassBeta ArithmeticOccurrenceRouteAlternatives ArithmeticFusedOccurrenceCopySweepCode
@@ -11,12 +11,11 @@ Module ArithmeticFusedOccurrenceCopySweepRows.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram
- ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticFusedOccurrenceCopySweepCode.ArithmeticFusedOccurrenceCopySweepCode.
+ ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticFusedOccurrenceCopySweepCode.ArithmeticFusedOccurrenceCopySweepCode EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation rk:=ArithmeticUniformStampObservers.rank_size.
 Local Abbreviation shape:=ArithmeticRankedSubstitutionNodeData.shape. Local Abbreviation dest:=ArithmeticUniformSweepNodeFrame.dest.
 Local Abbreviation out:=ArithmeticUniformSweepNodeFrame.out. Local Abbreviation struct:=ArithmeticUniformSweepStructural.frame.
 Local Abbreviation site:=ArithmeticUniformSweepSite.site. Local Abbreviation lambda:=ArithmeticTypedEnvironmentSyntax.lambda.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let r:=constr:(and_right _ _ _ H) in get r].
 Definition skip G p n t l u a (N:derives G (Not(lambda t))):derives G (keeps p n t l u a).
 Proof. apply imp_intro,false_elim;eapply imp_elim;[apply under;exact N|apply here]. Defined.
 Definition leaf G p n v s u a:derives G (keeps p n (source (Leaf v) s)(stamp(Leaf v)s) u a).

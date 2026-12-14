@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptRoundTerminal)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticTerminal ManuscriptArithmeticTyping
+   ManuscriptArithmeticPass ManuscriptPassSize ManuscriptPassRounds ManuscriptDegreeDescent
+   ManuscriptRoundPropagation ManuscriptProbeTelescope ManuscriptProbeSeed ManuscriptSeedEntry
+   ManuscriptOpenRounds ManuscriptTerminalSeparation))

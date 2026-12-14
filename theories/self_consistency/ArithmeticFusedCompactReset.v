@@ -3,7 +3,7 @@
     The rank-zero computation returns the same subject and codomain required by
     the dependent application, regardless of the witnesses used for the reset. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticDomainDeductions
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
@@ -16,7 +16,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticTypedSingleSetup.source.
 Local Abbreviation Pi:=(binary TPi).
 Local Abbreviation Lam:=(binary TLam).
@@ -30,7 +30,6 @@ Lemma inputs_ren S N n D ann t X C U g:rename_formula g (inputs S N n D ann t X 
  (rename_term g C) (rename_term g U).
 Proof. unfold inputs;cbn [rename_formula];rewrite ArithmeticTypedSingleSetup.conditions_rename,conditions_rename,ArithmeticFusedRankOneBeta.room_ren,
  normal_rename,ArithmeticFusedCompactVariableOrigin.typed_ren;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition fields G S N n D ann t X C U C' a j b k (H:derives G (inputs S N n D ann t X C U))
  (P:derives G (ArithmeticWorkerBodyParallelResetGrade.fields (src S) n D ann t (Pi X C) (Succ Zero) C' a j b k)):
  derives G (ArithmeticFusedWorkerStep.completed N (ArithmeticFusedRankOneBeta.output n t C U) Zero n D ann t C U).

@@ -1,0 +1,73 @@
+[
+  {
+    "log": "_build/manuscript-arithmetic-elaboration/newest-selected/1796073699850686000-Physical.log",
+    "exit": 1,
+    "error": "Compiled library ManuscriptFormationGraph.Application (in file /Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/newest-selected/extras/ManuscriptFormationGraph/Application.vo) makes inconsistent assumptions over library ManuscriptFormationDepth.Recurrence",
+    "start": 1796073699.850689,
+    "end": 1796073700.6725938,
+    "sha256": "19c6ccbe0a51544df61c6ff3f23e94a99bf1128c1ce1a8e9caa8fb816cb36a63"
+  },
+  {
+    "log": "_build/manuscript-arithmetic-elaboration/newest-selected/1796073718304442000-Physical.log",
+    "exit": 1,
+    "error": "Cannot find library ManuscriptArithmeticDecoration.TagInduction in loadpath",
+    "start": 1796073718.3044522,
+    "end": 1796073718.883748,
+    "sha256": "88617eaaede990e404ffe27d09acd7d9190f68246b1b111a6a6d042ff812d214"
+  },
+  {
+    "log": "_build/manuscript-arithmetic-elaboration/newest-selected/1796073868548453000-Physical.log",
+    "exit": 1,
+    "error": "Cannot find library ManuscriptArithmeticDecoration.TagInduction in loadpath",
+    "start": 1796073868.548461,
+    "end": 1796073870.134995,
+    "sha256": "fd2a2726ba55fd7fbbaafd13b81b31080d80067596f2d16f8141d8c7544e243d"
+  },
+  {
+    "log": "_build/manuscript-arithmetic-elaboration/newest-selected/1796073888725253000-Physical.log",
+    "exit": 1,
+    "error": "f is already used.",
+    "start": 1796073888.725259,
+    "end": 1796073893.758812,
+    "sha256": "eeb546aeaa2af367639ff415439a7e55d993bf0b0dadd88717f443afa0033385"
+  },
+  {
+    "log": "_build/manuscript-arithmetic-elaboration/newest-selected/1796073982056231000-RootBudget.log",
+    "exit": 1,
+    "error": "The first term has type",
+    "start": 1796073982.056235,
+    "end": 1796073984.206291,
+    "sha256": "a3e4aa3b4fd64643d7c17922537e5cd22232a42c3b21d1fa63e4abb891fda9ef"
+  },
+  {
+    "log": "_build/manuscript-arithmetic-elaboration/newest-selected/1796074004633265000-RootBudget.log",
+    "exit": 1,
+    "error": "In environment",
+    "start": 1796074004.6332679,
+    "end": 1796074006.771702,
+    "sha256": "51da1544a5ced4fc1fe0b71e8b794e3eea555f0c0b28fa440ccefb22971931b2"
+  },
+  {
+    "log": "_build/manuscript-arithmetic-elaboration/newest-selected/1796074025060799000-RootBudget.log",
+    "exit": 1,
+    "error": "Found no subterm matching \"rn ?M1271 (unary ?M1269 ?M1270)\" in A.",
+    "start": 1796074025.060807,
+    "end": 1796074029.969919,
+    "sha256": "557e99085a182f6cad9c7ab80dedd302648c4d7631725dda8739e7b165cb8fd5"
+  },
+  {
+    "log": "_build/manuscript-arithmetic-elaboration/newest-selected/1796074185185001000-Write.log",
+    "exit": 1,
+    "error": "The reference ArithmeticEquality.symmetry was not found in the current",
+    "start": 1796074185.185003,
+    "end": 1796074188.2346518,
+    "sha256": "a4dd6613abba898ef3dff29fc03a880102a047296f58964806f69b9d6b755165"
+  },
+  {
+    "log": "_build/manuscript-arithmetic-elaboration/newest-selected/interrupted-kernel.log",
+    "exit": 130,
+    "reason": "Interrupted broader recursive check. A separate -norec flag is required for every positional module.",
+    "sha256": "08c3c24df48293b11383e740b74e13371f8c35e15f90181692c0ccaba3147387",
+    "completed": false
+  }
+]

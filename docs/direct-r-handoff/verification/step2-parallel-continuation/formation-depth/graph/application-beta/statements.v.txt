@@ -1,0 +1,150 @@
+(* ManuscriptFormationGraph.CutAppBase.root *)
+Theorem root G e q p
+ (arg:derives G(fact(e 2)(Succ(e 1))Tree[q;tj(e 12)(e 13)(e 16)(e 14)]))
+ (family:derives G(fact(e 2)(Succ(e 1))Tree[p;CutCodomain.old e]))
+ (width:derives G(Le(e 1)(e 7))):derives G(CutSpine.certified e(CutSpine.cut_base e)).
+
+(* ManuscriptFormationGraph.CutAppBase.field *)
+Theorem field G e v i (index:i<5)(record:derives G(CutSpine.certified e(CutSpine.tip v))):
+ derives G(Le(v i)(if Nat.ltb i 2 then e 1 else e 7)).
+
+(* ManuscriptFormationGraph.CutAppTips.certified *)
+Theorem certified G mode e w tape seed
+ (geometry:derives G(CutFrames.geometry e))(setup:derives G(CutBranches.setup e))
+ (spine:derives G(CutFrames.traces mode e w tape seed)):
+ derives G(CutSpine.certified e(CutSpine.tip w)).
+
+(* ManuscriptFormationGraph.CutAppView.read *)
+Theorem read G beta mode e w a y (src:derives G(CutFrames.syntax mode e w(RuleGraph.label(tag beta)a)y)):
+ derives G(actions beta mode e w a y).
+
+(* ManuscriptFormationGraph.CutAppGuards.cut *)
+Theorem cut G (beta:bool)(a:env) C S Q R n k z l d D ds A B t u U r b
+ (old:derives G(RuleGraph.guard C S(tag beta)a))
+ (raw:derives G(model C S(Succ C)))(dst:derives G(model Q R(Succ Q)))
+ (narrow:derives G(Le(ArithmeticScopeCarrier.scope_limit C)Q))
+ (shift_room:derives G(Le(ArithmeticShiftEnvelopes.limit C)Q))
+ (wide:derives G(Le(it 153 b)Q))
+ (depth:derives G(Eq(a 2)(Succ n)))(cutoff:derives G(Le k n))
+ (zscope:derives G(sc C S n z))(raise:derives G(row C S Shift[Zero;z;l]))
+ (domain:derives G(sub C S k z(a 4)A))(family:derives G(sub C S (Succ k)l(a 5)B))
+ (term_image:derives G(if beta then sub C S (Succ k)l(a 6)t else sub C S k z(a 6)t))
+ (arg:derives G(sub C S k z(a 7)u))(classifier:derives G(sub C S k z(output beta a)U))
+ (contractum:derives G(if beta then sub C S k z(a 13)r else Eq Zero Zero))
+ (nat:derives G(row Q R Natural[d;n]))(ctx:derives G(row Q R Context[n;D]))
+ (succ_depth:derives G(if beta then row Q R Natural[ds;Succ n] else Eq Zero Zero))
+ (nb:derives G(Le n b))(ub:derives G(Le u b))(bb:derives G(Le B b))
+ (tb:derives G(if beta then Le t b else Eq Zero Zero)):
+ derives G(RuleGraph.guard Q R(tag beta)(fresh beta a d D n ds A B t u U r)).
+
+(* ManuscriptFormationGraph.CutAppHidden.product *)
+Theorem product G beta (a:env) C S P T n k z Z
+ (incoming:derives G(RuleGraph.guard C S(CutAppGuards.tag beta)a))
+ (raw:derives G(model C S(Succ C)))(dest:derives G(model P T(Succ P)))
+ (pc:derives G(Le(invoke Scope[Succ n;pi(a 4)(a 5)])C))
+ (fee:derives G(Le(ArithmeticRawSubstitutionModelSyntax.target C)P))
+ (depth:derives G(Eq(a 2)(Succ n)))(kn:derives G(Le k n))(arg:derives G(row C S Scope[n;z]))
+ (use:forall J f A B l,mv G J f->
+  derives J(Le(pi A B)(rn f P))->derives J(Le l(rn f P))->
+  derives J(shifted(rn f P)(rn f T)(rn f z)l)->
+  derives J(sub(rn f P)(rn f T)(rn f k)(rn f z)(rn f(a 4))A)->
+  derives J(sub(rn f P)(rn f T)(Succ(rn f k))l(rn f(a 5))B)->
+  derives J(sub(rn f P)(rn f T)(rn f k)(rn f z)(pi(rn f(a 4))(rn f(a 5)))(pi A B))->
+  derives J(rename_formula f Z)):derives G Z.
+
+(* ManuscriptFormationGraph.CutAppOffset.weak *)
+Theorem weak G (beta:bool)(a:env) W O P k amount d D ds A B t u U r
+ (old:derives G(RuleGraph.guard W O(CutAppGuards.tag beta)a))(raw:derives G(model W O(Succ W)))
+ (models:derives G(ArithmeticOffsetSubstitutionSetup.conditions P))
+ (space:derives G(Le(ArithmeticScopeCarrier.scope_limit W)(SB P)))
+ (cutoff:derives G(Le k(a 2)))(limit:derives G(Le amount(SB P)))
+ (domain:derives G(offset P k amount(a 4) A))(family:derives G(offset P(Succ k)amount(a 5) B))
+ (subject:derives G(offset P(if beta then Succ k else k)amount(a 6) t))
+ (arg:derives G(offset P k amount(a 7) u))(classifier:derives G(offset P k amount(CutAppGuards.output beta a) U))
+ (contractum:derives G(if beta then offset P k amount(a 13)r else Eq Zero Zero))
+ (nat:derives G(row(Q P)(R P)Natural[d;Add(a 2)amount]))(ctx:derives G(row(Q P)(R P)Context[Add(a 2)amount;D]))
+ (sn:derives G(if beta then row(Q P)(R P)Natural[ds;Succ(Add(a 2)amount)] else Eq Zero Zero)):
+ derives G(RuleGraph.guard(Q P)(R P)(CutAppGuards.tag beta)(CutAppGuards.fresh beta a d D (Add(a 2)amount)ds A B t u U r)).
+
+(* ManuscriptFormationGraph.CutAppDescent.descend *)
+Theorem descend G mode e w tape seed n m dn dm l A A' p x T
+ (next:=below w dn dm l A A')
+ (geom:derives G(CutFrames.geometry e))(setup:derives G(CutBranches.setup e))
+ (spine:derives G(CutFrames.traces mode e w tape seed))
+ (child:derives G(fact(e 2)(Succ(e 1))Tree[p;tj dn(ext(w 1)A)x T]))
+ (nrow:derives G(row e Natural[w 0;n]))(mrow:derives G(row e Natural[w 2;m]))
+ (sn:derives G(row e Natural[dn;Succ n]))(sm:derives G(row e Natural[dm;Succ m]))
+ (dom:derives G(CutSpine.act_term mode e(w 5)(w 4)A A'))
+ (raised:derives G(if mode then row e Shift[Zero;w 4;l] else Eq(w 4)l))
+ (nb:derives G(Le n(e 7)))(mb:derives G(Le m(e 7)))
+ (dmfit:derives G(Le dm(e 7)))(ctxfit:derives G(Le(ext(w 3)A')(e 7)))(donorfit:derives G(Le l(e 7))):
+ derives G(CutFrames.traces mode e next(next_tape e w tape dn dm l A A')seed).
+
+(* ManuscriptFormationGraph.CutAppChildren.application *)
+Theorem application G mode e v s w tape n m A B f u U A' B' f' u' U' ps
+ (a:=app_regs(w 0)(w 1)n A B f u U)(a':=app_regs(w 2)(w 3)m A' B' f' u' U')
+ (state:derives G(CutState.ready rel mode e v s))(setup:derives G(CutBranches.setup e))
+ (same:derives G(Eq(e 5)(e 0)))(less:derives G(Le(e 1)(e 0)))
+ (prefix:derives G(CutFrames.traces mode e w tape(v 6)))
+ (room:forall i,i<13->derives G(Le(w i)(e 0)))(tape_paid:derives G(Le tape(e 0)))
+ (small:Workspace.small G a'(e 7))(fee:derives G(Le(Workspace.price(e 7))(e 0)))
+ (rows:CutPlan.source_children G e v ps(RuleGraph.kids RuleGraph.application a))
+ (fn:derives G(image mode e w f f'))(product:derives G(image mode e w(pi A B)(pi A' B')))
+ (arg:derives G(image mode e w u u'))(dom:derives G(image mode e w A A')):
+ forall i j,nth_error(RuleGraph.kids RuleGraph.application a')i=Some j->
+ CutBranches.port G rel mode e v(CutPlan.at_slot ps i)(CutPlan.at_slot(RuleGraph.kids RuleGraph.application a)i)j.
+
+(* ManuscriptFormationGraph.CutAppBeta.children *)
+Theorem children G mode e v s w tape n m dn dm l A B t u U r A' B' t' u' U' r' i j I J ps
+ (a:=regs(w 0)(w 1)n dn A B t u i j I J U r)(a':=regs(w 2)(w 3)m dm A' B' t' u' i j I J U' r')
+ (b:=CutAppDescent.below w dn dm l A A')(next:=CutAppDescent.next_tape e w tape dn dm l A A')
+ (state:derives G(CutState.ready rel mode e v s))(setup:derives G(CutBranches.setup e))
+ (geometry:derives G(CutFrames.geometry e))(same:derives G(Eq(e 5)(e 0)))(less:derives G(Le(e 1)(e 0)))
+ (prefix:derives G(CutFrames.traces mode e w tape(v 6)))
+ (room:forall h,h<13->derives G(Le(w h)(e 0)))(new_room:forall h,h<13->derives G(Le(b h)(e 0)))
+ (tape_paid:derives G(Le tape(e 0)))(next_paid:derives G(Le next(e 0)))
+ (small:Workspace.small G a'(e 7))(fee:derives G(Le(Workspace.price(e 7))(e 0)))
+ (rows:CutPlan.source_children G e v ps(RuleGraph.kids RuleGraph.beta a))
+ (nrow:derives G(row e Natural[w 0;n]))(mrow:derives G(row e Natural[w 2;m]))
+ (sn:derives G(row e Natural[dn;Succ n]))(sm:derives G(row e Natural[dm;Succ m]))
+ (raised:derives G(if mode then row e Shift[Zero;w 4;l] else Eq(w 4)l))
+ (nb:derives G(Le n(e 7)))(ctxfit:derives G(Le(b 3)(e 7)))(donorfit:derives G(Le l(e 7)))
+ (dom:derives G(image mode e w A A'))(family:derives G(image mode e b B B'))
+ (body:derives G(image mode e b t t'))(arg:derives G(image mode e w u u'))
+ (di:derives G(image mode e w(sort i)(sort i)))(dj:derives G(image mode e b(sort j)(sort j))):
+ forall h x,nth_error(RuleGraph.kids RuleGraph.beta a')h=Some x->
+ CutBranches.port G rel mode e v(CutPlan.at_slot ps h)(CutPlan.at_slot(RuleGraph.kids RuleGraph.beta a)h)x.
+
+(* ManuscriptFormationGraph.CutAppPorts.typed *)
+Theorem typed G mode e v s c w tape t A u B
+ (state:derives G(CutState.ready rel mode e v s))(setup:derives G(CutBranches.setup e))
+ (same:derives G(Eq(e 5)(e 0)))(less:derives G(Le(e 1)(e 0)))
+ (prefix:derives G(CutFrames.traces mode e w tape(v 6)))
+ (room:forall i,i<19->derives G(Le(terms w t A u B i)(e 0)))
+ (src:derives G(fact(e 2)(Succ(e 1))Tree[c;tj(w 0)(w 1)t A]))
+ (out:derives G(Le(tj(w 2)(w 3)u B)(e 0)))(fits:derives G(Le tape(e 0)))
+ (subject:derives G(CutSpine.act_term mode e(w 5)(w 4)t u))
+ (classifier:derives G(CutSpine.act_term mode e(w 5)(w 4)A B)):
+ CutBranches.port G rel mode e v c(tj(w 0)(w 1)t A)(tj(w 2)(w 3)u B).
+
+(* ManuscriptFormationGraph.CutFrames.cut *)
+Theorem cut G X W R V H Q S b cap q d D A ds u B g U0 K c h y
+ (e:=CutCodomain.window W R V H Q S b cap q d D A ds u B g U0 K)
+ (sites:primitive X)(room:derives G(reserve X e))(source:derives G(model W R(Succ W)))(fund:derives G(CutCollect.available e))(width:derives G(Le W b))
+ (offset:derives G(ArithmeticOffsetShiftProgram.model U0 S(Succ Q)K(Succ U0)))
+ (operand:derives G(fact R(Succ W)Tree[q;tj d D u A]))(family:derives G(fact R(Succ W)Tree[c;CutCodomain.old e]))
+ (measured:derives G(Depth.tree V H c h))(sub:derives G(fact R(Succ W)Substitute[Zero;u;B;y]))
+ (paid:derives G(Le(CutCodomain.root_cost q h)cap)):
+ derives G(MeasuredRow.pack Q S V H(CutCodomain.dest e y)(CutCodomain.root_cost q h)).
+
+(* ManuscriptFormationGraph.CutApplication.original *)
+Theorem original G X W R V H Q S b U0 K d D A B t u y cs g
+ (c:=code d D A B t u y cs)(a:=fixed W R V H Q S b c U0 K)
+ (sites:CutFrames.primitive X)(fund:derives G(CutCollect.available a))(room:derives G(CutFrames.reserve X a))
+ (M:derives G(model W R(Succ W)))(width:derives G(Le W b))
+ (offset:derives G(ArithmeticOffsetShiftProgram.model U0 S(Succ Q)K(Succ U0)))
+ (source:derives G(rr W R Tree[c;subject d D t u y]))
+ (operator:forall J f p,mv G J f->derives J(rr(rn f W)(rn f R)Tree[p;tj(rn f d)(rn f D)(rn f t)(pi(rn f A)(rn f B))])->
+ derives J(MeasuredRow.pack(rn f W)(rn f R)(rn f V)(rn f H)(tj(rn f d)(rn f D)(pi(rn f A)(rn f B))(U(rn f g)))p)):
+ derives G(result W Q S V H d D y c).
+

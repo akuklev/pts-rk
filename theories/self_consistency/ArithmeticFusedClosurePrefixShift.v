@@ -2,7 +2,7 @@
     its support at that prefix with the literal remaining future range.
     One uniform collection of finite guards serves every row. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticCallSyntax ArithmeticStructuralCallBounds
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticBinaryConstructors ArithmeticScopePolynomialRecovery
  ArithmeticOffsetSubstitutionSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedClosurePrefixShift.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation one:=(Succ Zero).
 Local Abbreviation ext:=(ArithmeticCheckerProgram.binary GExtend).
 Local Abbreviation raw:=ArithmeticOffsetSubstitutionSetup.source_bound.
@@ -32,7 +32,6 @@ Lemma frame_ren Q J b n D A h c s I f:rename_formula f (frame Q J b n D A h c s 
 Proof. unfold frame;cbn [rename_formula];rewrite ArithmeticFusedFutureAnchor.start_ren,ArithmeticFusedFutureTyping.interpretation_ren,
  ArithmeticScopePolynomialRecovery.capacity_rename,!ArithmeticCallSyntax.invoke_rename,ArithmeticCheckerFacts.fact_rename,
  ArithmeticTypingOffsetSetup.conditions_rename,ArithmeticTypingOffsetReamount.at_amount_rename,!ArithmeticBinaryConstructors.binary_rename;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let A:=constr:(and_right _ _ _ H) in field A].
 Definition row G Q J b n D A h c s I u V z W
  (OB:normal_bound J=ArithmeticTypingOffsetParameters.out_aux_bound Q)
  (OT:normal_table J=ArithmeticTypingOffsetParameters.out_aux Q)

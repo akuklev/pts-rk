@@ -1,7 +1,7 @@
 (** Preserve the two selected histories. A normality observation at either
     of their actual endpoints supplies a bounded destination receipt there. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticFusedZeroFrameWitnesses
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourceReadbackWindow ArithmeticTypedSourceParallelEntries
  ArithmeticTypedSourceParallelResiduals ArithmeticTypedSourceParallelContractum ArithmeticParallelPassBounds ArithmeticParallelPassObservation
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticTypedSourceReadbackReceipts.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax EAProofTactics.ProjectGet.
 Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation parts:=ArithmeticTypedSourceParallelEntries.parts.
@@ -25,8 +25,7 @@ Local Abbreviation setup:=ArithmeticParallelRoundStep.setup.
 Local Abbreviation history:=ArithmeticParallelRoundSyntax.history.
 Local Abbreviation root:=ArithmeticWorkerBodyParallelRoot.root.
 Local Abbreviation receipt:=ArithmeticGreedyDestinationReceipt.receipt.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
+Local Ltac carry m H law := ea_transport m H law.
 Definition priced P N Z v:=And (conditions P) (And (conditions N) (And (conditions Z) (And (Le (syntax_bound P) v)
  (And (Le (normal_bound P) v) (And (Le (it 1100 v) (syntax_bound Z)) (Le (it 1100 v) (normal_bound Z))))))).
 Lemma priced_ren P N Z v f:rename_formula f (priced P N Z v)=priced (rename_parameters f P) (rename_parameters f N) (rename_parameters f Z) (rename_term f v).

@@ -1,0 +1,23 @@
+{
+  "start": "2026-12-01T03:36:38.084586+00:00",
+  "end": "2026-12-01T03:36:41.977793+00:00",
+  "exit": 0,
+  "sha256": {
+    "Hit.v": "c087709effe78694b23fc73a0fd07c0e54f1e8cbf3116a55be96e66ab7407e51",
+    "Hit.log": "f119fad6ad08550b15bf1a58362f9dae0082f85450cf70523c42f971b74097fa",
+    "Hit.vo": "d3c53fdbb1a2b358d2f20a82262901a1821a8f4dc2f5700e65d9fe60b6898ee7"
+  },
+  "unit": "ManuscriptCompactDonor.Hit.from_site",
+  "compiler": "Rocq 9.2, OCaml 4.14.2",
+  "mode": "Single-job local compile against existing dependency objects",
+  "print_assumptions": "Closed under the global context",
+  "dune_sha256": "91e35a126de1ccff8b3cf0eae99d81f3cb4c90b7d2a431c35feb155da2ad29f9",
+  "dependencies_sha256": {
+    "Processed.vo": "b413a7cc8181065b63018a5839b3acecefed3a903e26cda0fbb09c7f41072fa2",
+    "HitOperand.vo": "fa5f43df1d82bd4fc95b6d04f569dbfa6553e688f0f82dc20f640456630549cb",
+    "HitOperand.v": "21950675eae43a0959ed5a72ff4c4512d07f5c5711aae41afacbf7d62f7f0695"
+  },
+  "archive": "hit-local-check.tar.gz",
+  "archive_sha256": "6191ec440ac3af80ac353522248dfaf1311cc6150a22e914ac3ec015c8aee5f8",
+  "first_attempt": "Exit 1. Mixed caches disagreed on ManuscriptOperandWeakening.Install. The successful check uses the common nov30 dependency objects and the corresponding processed-operand and pass-input objects."
+}

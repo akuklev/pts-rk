@@ -1,0 +1,19 @@
+{
+  "namespace": "ManuscriptStrongRoot",
+  "units": {
+    "Start": {
+      "source_sha256": "4e83d1379d14dec71eafb4512812df5d183513efdace0faf2c376dbae41808ff",
+      "object_sha256": "e33c27dda98d73dc17040d47fa336e1d280a315139264aeef9119b26712bcb69",
+      "closed_reports": 1
+    },
+    "Strong": {
+      "source_sha256": "c67ef66dca0b2b02996b14f3a5b329f66343cf3bde7347d6a589f895dcd7c24f",
+      "object_sha256": "da15775d28f2f46327e803eea7c370514ca6ef6172028ee33b713f67778c78c8",
+      "closed_reports": 2
+    }
+  },
+  "script_and_log_archive_sha256": "ba63400c2295d460fc1a188eeccd75e5f94d6c730b65a916176c914922ad89af",
+  "kernel": "focused rocqchk -o -norec",
+  "reference": "pristine PTSrk.Ranks",
+  "context_summary_identical": true
+}

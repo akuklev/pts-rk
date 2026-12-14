@@ -1,0 +1,29 @@
+{
+  "namespace": "ManuscriptLookupPrice",
+  "rocq": "9.2, OCaml 4.14.2",
+  "check": "private warm single-job direct compilation",
+  "loadpath": "-Q _build/dec2-lookup-price ManuscriptLookupPrice",
+  "dune_sha256": "7de2c8523e64cc6695ebc19809660c8a187703b158123c0b83ad85ad7e44389a",
+  "modules": {
+    "Schedule": {
+      "exit": 0,
+      "source_sha256": "8cc11c7556f54d29bdac03eb8544418faf6b0b0512fedf6695a34c10493e51b8",
+      "object_sha256": "a94a282aada47d54435a9f097e94fa910b62a6388e6dd1747819d594d4bb6198",
+      "log_sha256": "5b9ee29aeed96f6c505f475d115f049df09c9e398e76a2bdd39bd0b6895d4e11",
+      "closed_reports": 4,
+      "start": 1796186942.453683,
+      "end": 1796186951.572989
+    },
+    "AtLookup": {
+      "exit": 0,
+      "source_sha256": "f8d5f48fc7e340eacd17ce83100fc4c852d2fcd476cc3417d430a90fcb534541",
+      "object_sha256": "badfcf53972c387a2c81b73268016c8eeb5370dffc930301b0bcd938fdef6b0f",
+      "log_sha256": "5495fc6cd4da3f6cdd0c1a29a35abb23baafa1819e4bd8c638b71ee9f1394166",
+      "closed_reports": 2,
+      "start": 1796187000.485856,
+      "end": 1796187008.794614
+    }
+  },
+  "commands_and_logs": "direct.zip",
+  "archive_sha256": "a774781e1b0025b98fae29857dd4c80220a86318c67f97ea50c10f90f205132e"
+}

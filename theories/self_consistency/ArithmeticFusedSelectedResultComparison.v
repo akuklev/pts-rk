@@ -1,6 +1,6 @@
 (** Compare two observed codomain products at possibly different typed
     prefixes of the same declaration, including under both product binders. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer ArithmeticFactTransport
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetOrigin ArithmeticTypedOffsetPrefix ArithmeticRankedLookupInterfaces ArithmeticFixedOriginInterpretation
  ArithmeticSelectedDeclarationTransport ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedPathDeclarationSourcePrefix ArithmeticFusedPathDeclarationRootProduct ArithmeticFusedSelectedResultOffset
@@ -16,11 +16,11 @@ Local Abbreviation ranks:=ArithmeticRankedLookupInterfaces.grades. Local Abbrevi
 Local Abbreviation dst F:=(ArithmeticFusedSymbolicOffsetRoot.target F Zero Zero). Local Abbreviation src:=ArithmeticSelectedDeclarationTransport.source.
 Local Abbreviation pre:=ArithmeticTypedOffsetPrefix.state. Local Abbreviation seed:=ArithmeticFixedOriginInterpretation.seed.
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|assumption|exact tt].
-Local Ltac lift m h law:=let z:=fresh in pose proof(m _ h)as z;rewrite law in z;exact z.
+Import EAProofTactics.TransportLift.
 Definition image F n D Z d m E U V W:=And(Eq(Add n d)m)(And(pre F n D d E)(And(Le d(O.amount F))(And(Le E(seed F))(off F Zero d Z(pi U(pi V W)))))).
 Lemma image_ren F n D Z d m E U V W f:rename_formula f(image F n D Z d m E U V W)=image(O.rename_parameters f F)(rn f n)(rn f D)(rn f Z)(rn f d)(rn f m)(rn f E)(rn f U)(rn f V)(rn f W).
 Proof. unfold image;cbn [rename_formula];rewrite ArithmeticTypedOffsetPrefix.state_rename,ArithmeticTypingOffsetOrigin.offset_rename,!ArithmeticBinaryConstructors.binary_rename;reflexivity. Qed.
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h)in field v].
+Import EAProofTactics.ProjectField.
 Definition price G F Q n D Z d m E U V W A B C c a i b j p x q y (mf:derives G(cond F))(mq:derives G(models Q))(region:derives G(image F n D Z d m E U V W))
  (shape:derives G(Eq Z(pi A(pi B C))))(domain:derives G(ty(src F)n D A(srt c)))(source:derives G(ranks(src F)(Succ n)(xt D A)B C a i b j))
  (observed:derives G(ranks Q(Succ m)(xt E U)V W p x q y)):derives G(And(Eq i x)(Eq j y)).

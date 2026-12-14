@@ -1,6 +1,6 @@
 (** Run the fixed-observer rank-one contraction on a genuine computed sibling. The same bounded pair carries the Apply, both substitutions, its typed normal output, and the smaller origin for every functional return. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedFlatHistory ArithmeticFusedSpineReplay ArithmeticFusedMixedTelescope ArithmeticFusedBinderAssembly ArithmeticFusedZeroTotality ArithmeticFusedReturnedOrigin ArithmeticFusedFlatFuture ArithmeticFusedFlatCall ArithmeticFusedFutureBetaWorker ArithmeticFusedFlatPair ArithmeticFusedZeroFrameWitnesses ArithmeticTypedReplacementSyntax ArithmeticBoundedBlockMapping ArithmeticBoundedQuantifierBlocks ArithmeticLogicalDeductions ArithmeticIdentityReplaceSetup StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticClauseFormula
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedFlatHistory ArithmeticFusedSpineReplay ArithmeticFusedMixedTelescope ArithmeticFusedBinderAssembly ArithmeticFusedZeroTotality ArithmeticFusedReturnedOrigin ArithmeticFusedFlatFuture ArithmeticFusedFlatCall ArithmeticFusedFutureBetaWorker ArithmeticFusedFlatPair ArithmeticFusedZeroFrameWitnesses ArithmeticTypedReplacementSyntax ArithmeticBoundedBlockMapping ArithmeticBoundedQuantifierBlocks ArithmeticLogicalDeductions ArithmeticIdentityReplaceSetup StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticClauseFormula
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedModelSyntax ArithmeticNumericEnvelopes ArithmeticWorkerConstructionSetup ArithmeticTypingOffsetParameters ArithmeticSupportedEnvironmentSyntax
  ArithmeticFusedFutureWorldEnvironment ArithmeticFusedFutureComputedEntry ArithmeticFusedFutureZeroImage ArithmeticFusedFutureZeroAppend
  ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameLeaves ArithmeticFusedZeroFrameProvider ArithmeticFusedZeroBinderBudget ArithmeticFusedZeroInitialFrame ArithmeticFusedFutureWorker.
@@ -56,7 +56,7 @@ Proof.
  - exact cost.
  - exact (ArithmeticFusedFlatFuture.pair G Id W0 O F N1 Q f C1 flat).
 Qed.
-Local Ltac get H0:=first [exact H0|exact (and_left _ _ _ H0)|let T0:=constr:(and_right _ _ _ H0) in get T0].
+Import EAProofTactics.ProjectGet.
 Theorem recurrent ann c j (M:ready G F) (H:supplied G O S b)
  (MI:derives G (ArithmeticFusedFutureWorldEnvironment.initial P0)) (U:derives G (ArithmeticFusedFutureComputedEntry.joined P0 t T u V))
  (Y:derives G (ArithmeticFusedFutureZeroImage.prior O W0 N (high P0) m k C (a 6) (a 7) E A u V)) (C0:derives G (ArithmeticFusedFutureZeroImage.crossing P0 W0))

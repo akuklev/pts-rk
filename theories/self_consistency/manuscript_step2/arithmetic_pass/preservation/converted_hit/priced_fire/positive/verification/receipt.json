@@ -1,0 +1,93 @@
+{
+  "namespace": "ManuscriptPricedPositive",
+  "mode": "Single-job direct compilation of each changed source against the local warm dependency closure. Combined recursive and pristine acceptance belongs to the integration run.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed_reports": 8,
+  "units": {
+    "Guards": {
+      "source_sha256": "d5f26a873c8a1a654893020a8d703a3f3c731f68c2a6ec9d2906f74687e2dcdf",
+      "object_sha256": "6ac06cbe999248b3816feaa387c9f6d115c1642207ce88607b08098dcd641344",
+      "closed": [
+        "select",
+        "conclusion_s.."
+      ],
+      "stage": "stages/Guards-1796103741626031000.json",
+      "log": "stages/Guards-1796103741626031000.log",
+      "start": 1796103741.6260328,
+      "end": 1796103744.6022022,
+      "exit": 0
+    },
+    "Endpoint": {
+      "source_sha256": "e704236f581b8c8b418f3af13158d70e62878ebee82891352351feab8ebb4ac7",
+      "object_sha256": "c9dac9d057d34e5d0e71946069b8ee49a5f027b26f9e87e4a2ea2d7bc51f7d0c",
+      "closed": [
+        "construct",
+        "universal",
+        "matrix",
+        "scoped"
+      ],
+      "stage": "stages/Endpoint-1796103753600899000.json",
+      "log": "stages/Endpoint-1796103753600899000.log",
+      "start": 1796103753.6009011,
+      "end": 1796103761.5856771,
+      "exit": 0
+    },
+    "Ascription": {
+      "source_sha256": "ffce0ae5b6ff685e5a55eb71621ce6e76eb53018fb66a731cb1374a6fad6bf67",
+      "object_sha256": "38e33f0db1b480d7c35b1d16d9fc330cc499d54085e4d18b86f62740d29609f1",
+      "closed": [
+        "weak",
+        "strong"
+      ],
+      "stage": "stages/Ascription-1796103798161282000.json",
+      "log": "stages/Ascription-1796103798161282000.log",
+      "start": 1796103798.1612842,
+      "end": 1796103806.117166,
+      "exit": 0
+    }
+  },
+  "earlier_errors": [
+    {
+      "unit": "Guards",
+      "exit": 1,
+      "log": "stages/Guards-1796103680431488000.log"
+    },
+    {
+      "unit": "Guards",
+      "exit": 1,
+      "log": "stages/Guards-1796103701911578000.log"
+    },
+    {
+      "unit": "Endpoint",
+      "exit": 1,
+      "log": "stages/Endpoint-1796103744603081000.log"
+    }
+  ],
+  "physical_dependencies": {
+    "SiteMatrix": {
+      "source_sha256": "651f453b5093efb131277bd3ed22059d8401c7f2a36d9a94e0155a41cb9e54e7",
+      "object_sha256": "72cd8ad5f96d738c028dd581095b96f7079f02d476ce837e5276908749a2ff88",
+      "object": "_build/dec1-fire-closed/SiteMatrix.vo"
+    },
+    "Matrix": {
+      "source_sha256": "4a64a7566cff1418b785aa3a047c8afc13a92a374e5cd49dbc8dd75990d49a50",
+      "object_sha256": "90a222b882b60338725af81e6b3e2cefd78a06842e988f8d4775a0f7e18637f7",
+      "object": "_build/dec1-fire-closed/Matrix.vo"
+    },
+    "Registers": {
+      "source_sha256": "0ece8b2de07c219a6b371e3091b0bf2cde72d41e5dd3dde0ac0c8838e59f32ed",
+      "object_sha256": "699460ac770926d62a87d72f2aab931a435335d6453091f6b8477962a17fa246",
+      "object": "_build/dec1-fire-closed/Registers.vo"
+    },
+    "Leaf": {
+      "source_sha256": "bb581b850e071129f6c8f510c23a562949db74e54a406f0fb9fe9c9425511c48",
+      "object_sha256": "afdd0fe33031ad3934764d0e1e00295472b8719c74f9471de525d5cde00a67a5",
+      "object": "_build/fire-one.DhqOu9Yx/Leaf.vo"
+    },
+    "Strong": {
+      "source_sha256": "89fab377313546db6977802a94b0993310bcff79e6dfe1fd393a2b661bf4260d",
+      "object_sha256": "ef1c4a622d4214e6a35355bc7df5cd4f3332ff504d34349139b2975c575be117",
+      "object": "_build/fire-one.DhqOu9Yx/Strong.vo"
+    }
+  }
+}

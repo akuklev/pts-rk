@@ -1,0 +1,78 @@
+{
+  "public": [
+    "Complete.remaining : Dispatch.remaining",
+    "Complete.adapters",
+    "PrincipalStage.from_slots",
+    "Root.principal",
+    "Root.from_operator"
+  ],
+  "registered_target": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/all_rules/Root.vo",
+  "logical_library": "ManuscriptFundedAll",
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "scope": "Direct incremental compiles and a nonrecursive kernel check of the three named roots. Dependencies were loaded from the pinned warm cache.",
+  "physical_rules": 16,
+  "direct": {
+    "Complete": {
+      "source": "f4e326515c1949242363c3ffe7d2f96ab3069dd9dfe0d7f682cd116cfaad9a37",
+      "object": "90bc463a0b426051356fbec77be814e8688d72622e7303d143fba9f62fe53e26",
+      "command": "_build/dec2-all-rules/Complete-1796181657281522000.json",
+      "log": "_build/dec2-all-rules/Complete-1796181657281522000.log",
+      "reports": 2,
+      "exit": 0,
+      "log_sha256": "b7681acab9060467b2c9272d0da8e9971719eb72222c1c4d59312d0195979cd3"
+    },
+    "PrincipalStage": {
+      "source": "14304ed0b8af59ca62a37506a9b71b89d72fd30f9ea288f7ab45832450574b13",
+      "object": "9d3867b3136fed294f71564601add6b11ba769b7caf1f5f0343574fadcbaeaa6",
+      "command": "_build/dec2-all-rules/PrincipalStage-1796181683794626000.json",
+      "log": "_build/dec2-all-rules/PrincipalStage-1796181683794626000.log",
+      "reports": 1,
+      "exit": 0,
+      "log_sha256": "ac5a198cf32fb286367baf5791236e07c98b0635055bbc1e1690346aa80f15d3"
+    },
+    "Root": {
+      "source": "f0456e082d636f1b9da2284189e741e441cee7459adfc219815ab3d51ff0e19d",
+      "object": "4da88045ade9a47d578c83b72f9e71c806024cc461df29d006504ca51abe38d5",
+      "command": "_build/dec2-all-rules/Root-1796181726391230000.json",
+      "log": "_build/dec2-all-rules/Root-1796181726391230000.log",
+      "reports": 2,
+      "exit": 0,
+      "log_sha256": "cf4e86b9cedeeea1bb94b4c9aac7af56a3868bbf96cf582efe7b5f063de199bc"
+    }
+  },
+  "kernel": {
+    "exit": 0,
+    "command_record": "_build/dec2-all-rules/focused-1796181743643598000.json",
+    "log": "_build/dec2-all-rules/focused-1796181743643598000.log",
+    "log_sha256": "91478164e9771b83cd95aabee1c1e5f18174910b6f049077016f3ac217f1f9c4",
+    "pristine_kernel_log": "_build/dec2-clauses-accept.f0iNSeIB/pristine-kernel.log",
+    "pristine_kernel_log_sha256": "b7f1f9d829e559195d7544c1175b54816dd723515cfa6975cf579cfff450271a",
+    "context_equal": false,
+    "context_sha256": "799a6fc68a94e9a8c4a29ded96e8ee6f0a1bc02bf9e582580990c5188f20f360"
+  },
+  "dependency_overlays": [
+    "_build/dec2-funded-lookup ManuscriptFundedLookup",
+    "_build/dec2-weak-lookup-private ManuscriptFundedWeakLookup",
+    "_build/dec2-variable ManuscriptFundedVariable",
+    "_build/dec2-all-rules/ManuscriptFundedStructural ManuscriptFundedStructural",
+    "_build/dec2-formation-operator ManuscriptFormationOperator",
+    "/Users/akuklev/air/pts-rk/_build/dec2-variable/ManuscriptFundedEntrance ManuscriptFundedEntrance"
+  ],
+  "development_retries": [
+    {
+      "record": "_build/dec2-all-rules/Complete-1796181543009571000.json",
+      "exit": 1,
+      "log": "_build/dec2-all-rules/Complete-1796181543009571000.log"
+    },
+    {
+      "record": "_build/dec2-all-rules/Complete-1796181567823969000.json",
+      "exit": 1,
+      "log": "_build/dec2-all-rules/Complete-1796181567823969000.log"
+    },
+    {
+      "record": "_build/dec2-all-rules/PrincipalStage-1796181665211044000.json",
+      "exit": 1,
+      "log": "_build/dec2-all-rules/PrincipalStage-1796181665211044000.log"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "base": "2990dd55",
+  "archive": "original-sort-origin.tar.gz",
+  "sha256": "2613f9cb084f0a669ed5bf151c7b336147e5ab4dbee9d1ebff83cf0c045d301e",
+  "verified_files": 132,
+  "report": "audit.json",
+  "report_sha256": "72430c7114f5a72474c8b6027464f6628d2d36765fa768237486ea319da56403",
+  "scope": "An original EA sort-typing tree yields its sort origin and an EA exclusion at the rigid terminal. Native common-reduct arms and the original executable prove deterministic recovery of the canonical classifier at bitlength(p) sweeps with an operation-cost bound. Arbitrary proof-dependent histories still need an internal EA construction at the admitted cut."
+}

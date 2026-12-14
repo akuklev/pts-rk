@@ -17,10 +17,11 @@ Local Abbreviation app:=ArithmeticUniformSweepBetaSource.app. Local Abbreviation
 Definition grant Q:=ArithmeticFusedOccurrenceCopySpineDemand.motive(ArithmeticDevelopedNormalDemand.motive Q).
 Lemma included Q:ArithmeticDevelopedQueryInclusion.included Q(grant Q).
 Proof. intros G p n t l i j seed;apply or_left,or_left;exact seed. Qed.
-Definition sites Q P:=forall G p q d v s r L C a h,derives G(ArithmeticUniformSweepSite.allowed P p q)->
+Definition sites_with Q R P:=forall G p q d v s r L C a h,derives G(ArithmeticUniformSweepSite.allowed P p q)->
  ArithmeticUniformSweepSite.site G(full(grant Q))p q d(ArithmeticRankedRedexProgram.Application v)s(r 9)->derives G(ArithmeticUniformSweepProvenance.call_edges q v s r)->
  derives G(ArithmeticUniformSweepProvenance.call(full(grant Q))p d v s r)->frame G p v s d r L->derives G(cert(work p s r d)C a h)->derives G(ArithmeticUniformSweepBeta.post p s r d a h)->
- (ArithmeticFusedOccurrenceCopyRootedDeadline.operators G(grant Q)p L s r d C a * derives G(ans(fixed Q)p(s 1)(app s)(label s)(r 9)a))%type.
+ (ArithmeticFusedOccurrenceCopyRootedDeadline.operators G(grant Q)p L s r d C a * derives G(ans(fixed R)p(s 1)(app s)(label s)(r 9)a))%type.
+Definition sites Q P:=sites_with Q Q P.
 Theorem assemble Q P(E0:sites Q P):rules(clocked(fixed(grant Q))P).
 Proof.
  apply ArithmeticFusedOccurrenceCopyDeadline.assemble;[apply ArithmeticFusedOccurrenceCopySweepClosure.retained|].

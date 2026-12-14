@@ -1,0 +1,23 @@
+{
+  "log": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/lookup-direct/normal-1796060407213607000.log",
+  "sha256": "7e5cd3726154b0cebd4037514d8a9db4dc1a422a6f167e7a089069b0fdac5d11",
+  "exit": 0,
+  "targets": [
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/CaseContext.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/FixedTables.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/BinderReads.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/ApplicationSelected.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/BinderSelected.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/LeafSelected.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/ConversionSelected.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/WindowMove.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/MeasuredPair.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/RangeHistory.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/PairLevel.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/Comparison.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases/FormationAgreement.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/writes/ApplicationWrite.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/writes/FormationWrite.vo"
+  ],
+  "jobs": 1
+}

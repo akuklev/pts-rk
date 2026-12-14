@@ -1,0 +1,141 @@
+{
+  "workspace_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "toolchain": "Rocq 9.2 / OCaml 4.14.2",
+  "fresh_directory": "verify-132213_2",
+  "import": "From ProjectedWF Require Import SameW.",
+  "loadpath": [
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I",
+    "ProjectedWF"
+  ],
+  "exports": [
+    "SameW.typing_wf",
+    "SameW.equality_wf"
+  ],
+  "original_rule_coverage": {
+    "own_context": [
+      0,
+      1
+    ],
+    "inherit_first_child": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "projected_arity_coverage": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "stages": [
+    {
+      "command": "WF_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I/verify-132213_2 bash check.sh Labels.v",
+      "start_utc": "2026-11-29T08:33:09.095787+00:00",
+      "finish_utc": "2026-11-29T08:33:09.676069+00:00",
+      "exit": 0,
+      "log": "verify-132213_2/Labels.log",
+      "log_sha256": "2cf6c83ccfa7cdfc49a30ba4e7e31973511c5cebd1a1c45c766ac1117b80c223",
+      "closed_reports": 0
+    },
+    {
+      "command": "WF_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I/verify-132213_2 bash check.sh Support.v",
+      "start_utc": "2026-11-29T08:33:09.676401+00:00",
+      "finish_utc": "2026-11-29T08:33:10.309149+00:00",
+      "exit": 0,
+      "log": "verify-132213_2/Support.log",
+      "log_sha256": "b0fe442fd960c02bbef55795eb58ea10fe8109dd3ae3d3eea6dc3a6f893125c2",
+      "closed_reports": 1
+    },
+    {
+      "command": "WF_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I/verify-132213_2 bash check.sh RuleContext.v",
+      "start_utc": "2026-11-29T08:33:10.309440+00:00",
+      "finish_utc": "2026-11-29T08:33:11.505579+00:00",
+      "exit": 0,
+      "log": "verify-132213_2/RuleContext.log",
+      "log_sha256": "ed628799b8239cfb3564d3be52c611d650a6a369ffc7eed20ef644b8f36d5084",
+      "closed_reports": 0
+    },
+    {
+      "command": "WF_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I/verify-132213_2 bash check.sh SameW.v",
+      "start_utc": "2026-11-29T08:33:11.505868+00:00",
+      "finish_utc": "2026-11-29T08:33:13.297772+00:00",
+      "exit": 0,
+      "log": "verify-132213_2/SameW.log",
+      "log_sha256": "7fd4e10bfb8c43d75933ef92238d8c468408efadc8b4ce39bc30a59cc743a212",
+      "closed_reports": 2
+    },
+    {
+      "command": "WF_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I/verify-132213_2 bash check.sh Consumer.v",
+      "start_utc": "2026-11-29T08:33:13.298146+00:00",
+      "finish_utc": "2026-11-29T08:33:17.923754+00:00",
+      "exit": 0,
+      "log": "verify-132213_2/Consumer.log",
+      "log_sha256": "77c1da69094b246935340dfcd56a42d6e71930937b089381bced04fa92930954",
+      "closed_reports": 5
+    },
+    {
+      "command": "WF_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/projected-wf.UMcC4t4I/verify-132213_2 bash check.sh kernel -norec ProjectedWF.Labels -norec ProjectedWF.Support -norec ProjectedWF.RuleContext -norec ProjectedWF.SameW -norec ProjectedWF.Consumer",
+      "start_utc": "2026-11-29T08:33:17.924223+00:00",
+      "finish_utc": "2026-11-29T08:33:22.807196+00:00",
+      "exit": 0,
+      "log": "verify-132213_2/kernel.log",
+      "log_sha256": "b747068c536f5b1809d424bb27c5363abcf81052929c74e29b84f3746f2d3103",
+      "closed_reports": 0
+    }
+  ],
+  "assumption_roots_in_consumer_order": [
+    "RuleContext.signed",
+    "SameW.closed_table",
+    "SameW.invariant",
+    "SameW.typing_wf",
+    "SameW.equality_wf"
+  ],
+  "kernel_scope": "Five private roots checked with -norec. Imported objects are trusted by this focused run.",
+  "sources_and_live_objects_sha256": {
+    "Labels.v": "7eaa686cc6eb1a9cbf722b42663de16ab76c3fc48950c99587533ff9e09e1d99",
+    "Labels.vo": "7ea2f0d062720dd66ec4c6c35fe79d94302529ab088e9ced001126148cfe93bb",
+    "Support.v": "1931f455dffb9fe4850b370b29a16d8c458e389f8c9011c738b616a5b137dc9c",
+    "Support.vo": "c770ef9f3ce8ea611ee1f84bc420144311d71cef14a6721dbd9b613b3b568089",
+    "RuleContext.v": "135e4001cbaa159e0abbb3f348867dc2076b339f31feafa5b4eeb04d6d75ca4f",
+    "RuleContext.vo": "01e96da01f0c936b13e3d1ca0901808a8a7508ca140045ab3e24675fe134f6fa",
+    "SameW.v": "9024e7329848d4d2524ee09873b1f120db168312010467cc31d4b5fc2b627282",
+    "SameW.vo": "5ac1408a1bec15bc0b1c3f008b92f642e5c86aac59576d8f3589c5a25f659dc4",
+    "Consumer.v": "65faf6fe3ee5580048d2260fc00f5c6b9bfacf656422b83f9d248ce9c504b35e",
+    "Consumer.vo": "c1a3c06b0a96499028a7721c798795e8c53164adf7c098a3892d7a30fd57e532"
+  },
+  "fresh_objects_sha256": {
+    "Labels.vo": "7ea2f0d062720dd66ec4c6c35fe79d94302529ab088e9ced001126148cfe93bb",
+    "Support.vo": "c770ef9f3ce8ea611ee1f84bc420144311d71cef14a6721dbd9b613b3b568089",
+    "RuleContext.vo": "01e96da01f0c936b13e3d1ca0901808a8a7508ca140045ab3e24675fe134f6fa",
+    "SameW.vo": "5ac1408a1bec15bc0b1c3f008b92f642e5c86aac59576d8f3589c5a25f659dc4",
+    "Consumer.vo": "c1a3c06b0a96499028a7721c798795e8c53164adf7c098a3892d7a30fd57e532"
+  },
+  "selected_dependencies_sha256": {
+    "_build/cut-transform.WTGPY7N8/Projected.v": "461fe1b2812378506530cf28135441f6ba0396a8b657b1b8eb5dc3954b6c570b",
+    "_build/cut-transform.WTGPY7N8/Projected.vo": "227218df2f3526de2281c88be29bd38e564dc40883b34526cba69e9f08ca5ce3",
+    "_build/cut-local.EzM8RUF1/OperandFrame.v": "854e1f46c5399d9a2ff5957e67bd135a72ba6faf892d605459e3455e7e37171a",
+    "_build/cut-local.EzM8RUF1/OperandFrame.vo": "9a578d7571cd63cf43fef16937878dbc72fa727c67cbd222bdf7135caf5eeb40",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/ArithmeticCheckerRules.vo": "73dc57c4536b34fd1ca0136a606120deea309df235bcd9799ba0e579f674a9de",
+    "theories/self_consistency/ArithmeticRelativeHornClosure.v": "1931f455dffb9fe4850b370b29a16d8c458e389f8c9011c738b616a5b137dc9c"
+  },
+  "scripts_sha256": {
+    "check.sh": "68668a97f258a64bfa2507d252f04ca94d89bb4862d5fc7a9f4c95f93b0ebcae",
+    "verify.py": "9846ecf2081c530e7dd2ddad3752beef923375b4964f7da1a206afd60360b67d"
+  },
+  "archive": "original-projected-context.tar.gz",
+  "archive_sha256": "909c8c9bd3e914637e4757354afe8db460df3fbffbc9d509aafb6227d2fca63d"
+}

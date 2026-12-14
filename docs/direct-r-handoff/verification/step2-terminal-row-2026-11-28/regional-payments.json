@@ -1,0 +1,162 @@
+{
+  "scope": "Focused kernel check of each named root against the recorded objects. Transitive dependencies are loaded.",
+  "modules": {
+    "ArithmeticDevelopedPhysicalPrice": {
+      "module": "ArithmeticDevelopedPhysicalPrice",
+      "utc_start": 1795920670.381366,
+      "elapsed": 16.5553879737854,
+      "code": 0,
+      "sha": "d525868c963d351f8c4bd1a672912ef101b36e3b5cf275b2ba4b8f9b5177b646",
+      "closed": 3,
+      "source_sha256": "d525868c963d351f8c4bd1a672912ef101b36e3b5cf275b2ba4b8f9b5177b646",
+      "vo_sha256": "077f41b23255b8923990512e39d09ac21d1e85d8b95f81a4c7856b8c83bc6d7f",
+      "compiler_log_sha256": "b6f334fea5f6e326d7af4744b0243a23860e66e243dae1468c0f034c8547bd81",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedPhysicalPrice.v"
+      ]
+    },
+    "ArithmeticDevelopedNextPassPrice": {
+      "module": "ArithmeticDevelopedNextPassPrice",
+      "utc_start": 1795920686.9390888,
+      "elapsed": 17.08039402961731,
+      "code": 0,
+      "sha": "70cd1bf4818c1a2b5cd52c4b342b1a0f0f925258fca4c0520eb7471ca5f9a3c6",
+      "closed": 7,
+      "source_sha256": "70cd1bf4818c1a2b5cd52c4b342b1a0f0f925258fca4c0520eb7471ca5f9a3c6",
+      "vo_sha256": "24e91ca907b05d18aabe83c9c7378b043811e5855985bff98df101196dad5b12",
+      "compiler_log_sha256": "ebf31386b5a67ba632d480d7a3fcb932db866ec7abfc4c513f9be0b9add8d2d2",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedNextPassPrice.v"
+      ]
+    },
+    "ArithmeticDevelopedPriceRegion": {
+      "module": "ArithmeticDevelopedPriceRegion",
+      "utc_start": 1795921401.030515,
+      "elapsed": 11.252618074417114,
+      "code": 0,
+      "sha": "3fb0dc67e6fe621c5cd9da9e0ec3c8a4156b15fadc8965b9b7646d8cfc3eb122",
+      "closed": 8,
+      "source_sha256": "3fb0dc67e6fe621c5cd9da9e0ec3c8a4156b15fadc8965b9b7646d8cfc3eb122",
+      "vo_sha256": "ecf1a09fd3f36f308efa5abedfff6259bb4166c4f93f826361e0eca431bcb00a",
+      "compiler_log_sha256": "25c098dd29c177181f9bcb5ba23b657f20b9393928d57a30efc4af1e6253b673",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedPriceRegion.v"
+      ]
+    },
+    "ArithmeticDevelopedClassifierBinary": {
+      "module": "ArithmeticDevelopedClassifierBinary",
+      "utc_start": 1795922017.889003,
+      "elapsed": 14.430613040924072,
+      "code": 0,
+      "sha": "f4805fb0974aab8be0f2a0ab6f65f01fea5d84b4878439f004c77adacc3692ad",
+      "closed": 8,
+      "source_sha256": "f4805fb0974aab8be0f2a0ab6f65f01fea5d84b4878439f004c77adacc3692ad",
+      "vo_sha256": "55ce33e4e470f0bba5050e58ba221779a76122fba5a300e3b43229a1e5cba44e",
+      "compiler_log_sha256": "056c278548ca71eb97e7774364828412b35ad1e31c5fa648d830c27d636f4dee",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedClassifierBinary.v"
+      ]
+    },
+    "ArithmeticDevelopedClassifierOperators": {
+      "module": "ArithmeticDevelopedClassifierOperators",
+      "utc_start": 1795921063.1857889,
+      "elapsed": 23.320757150650024,
+      "code": 0,
+      "sha": "eb85fc34769cb75743a872f12577259fe690c3c221e896efde79de645435393b",
+      "closed": 6,
+      "source_sha256": "eb85fc34769cb75743a872f12577259fe690c3c221e896efde79de645435393b",
+      "vo_sha256": "8112ba408dcd300f86a0e958cd2efe675667e5966c9637dd0b72a0fcd4211c45",
+      "compiler_log_sha256": "fc369161e36eccaae16e26f01024b0241efe4d83f6e038050c43927204f72f7f",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedClassifierOperators.v"
+      ]
+    },
+    "ArithmeticDevelopedClassifierRoot": {
+      "module": "ArithmeticDevelopedClassifierRoot",
+      "utc_start": 1795922035.2638988,
+      "elapsed": 15.794495344161987,
+      "code": 0,
+      "sha": "7a3b8b6dce480a435628eada8842b9b3c86e45b68de0c393a6464cbf129e1877",
+      "closed": 5,
+      "source_sha256": "7a3b8b6dce480a435628eada8842b9b3c86e45b68de0c393a6464cbf129e1877",
+      "vo_sha256": "23fc5b486debe9dcf68f9d447c5d7f5fbeebaf9f6ee82b429acc2b2a5b40a730",
+      "compiler_log_sha256": "3e70d60f206b8ad2c07425252aa88cd22ab2a0105d729ee9fd9c2205dcefa73a",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedClassifierRoot.v"
+      ]
+    },
+    "ArithmeticDevelopedClassifierAddressed": {
+      "module": "ArithmeticDevelopedClassifierAddressed",
+      "utc_start": 1795922051.061426,
+      "elapsed": 16.290995121002197,
+      "code": 0,
+      "sha": "e16edcfb6d5289189a4ec05c59b8bc4f3f2db54163e2a2a6e681e4025dff803e",
+      "closed": 12,
+      "source_sha256": "e16edcfb6d5289189a4ec05c59b8bc4f3f2db54163e2a2a6e681e4025dff803e",
+      "vo_sha256": "dbccdcba2291b41873b5899b41b2aee971d130e74c50587fdd3a23f90e9582f8",
+      "compiler_log_sha256": "7e2180357e2472b4d73dec4aba27c36eec9bc1de4cfc0729d75784e3622fca10",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedClassifierAddressed.v"
+      ]
+    },
+    "ArithmeticDevelopedRegionalFiring": {
+      "module": "ArithmeticDevelopedRegionalFiring",
+      "utc_start": 1795922165.287033,
+      "elapsed": 17.37594699859619,
+      "code": 0,
+      "sha": "413dc109c67c76eaacad9c6a033fc6f62a99be4a5b1190ff4a71d9197e2f484b",
+      "closed": 7,
+      "source_sha256": "413dc109c67c76eaacad9c6a033fc6f62a99be4a5b1190ff4a71d9197e2f484b",
+      "vo_sha256": "5c941f742d367f4c50d74a98963c5e2b30f92ca00ab4255388a72c0385bb3c3f",
+      "compiler_log_sha256": "85eee5cb945d1c7985a9de8caf5998e9e27841054b4705fbcbe21bfebddcebab",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedRegionalFiring.v"
+      ]
+    },
+    "ArithmeticDevelopedRegionalReturns": {
+      "module": "ArithmeticDevelopedRegionalReturns",
+      "utc_start": 1795922182.669078,
+      "elapsed": 7.333644866943359,
+      "code": 0,
+      "sha": "6ee3257901e5441d580cdd6f4c19f78e007abf3fc9b49d85c28ab676c6676d25",
+      "closed": 2,
+      "source_sha256": "6ee3257901e5441d580cdd6f4c19f78e007abf3fc9b49d85c28ab676c6676d25",
+      "vo_sha256": "2d03cb441dc76f3565ba37ee63aad0f0139d3d9a42660843b567e8d7045ec8f0",
+      "compiler_log_sha256": "1c278f37505e3455b797b04b20dc9dcf212c1fa4439683619ffad78e64111d20",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedRegionalReturns.v"
+      ]
+    }
+  },
+  "kernel": {
+    "utc_start": "2026-11-29T03:16:47.013081+00:00",
+    "utc_end": "2026-11-29T03:16:58.045312+00:00",
+    "exit": 0,
+    "argv": [
+      "bash",
+      "kernel.sh"
+    ],
+    "sha256": "e315cb3a36320ee7590f4a91ac70ec0ba7bb80d831bbe5ddb2825fb75407e5e4"
+  },
+  "working_tree_base": "2990dd55",
+  "toolchain": "Rocq 9.2.0, OCaml 4.14.2",
+  "archive_sha256": "aeabb0173e914e8db94a9e5b1ef3d7c9e3e4059065d7ed37bcb7514dcb111e49"
+}

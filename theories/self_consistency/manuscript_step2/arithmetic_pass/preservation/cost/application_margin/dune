@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptApplicationMargin)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassCertificateCost))

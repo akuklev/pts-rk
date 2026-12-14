@@ -3,7 +3,7 @@
     of the replacement. The resulting normalized substitution and readback
     are in the designated destination model. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticNormalizedFacts ArithmeticTypedSourcePackets
  ArithmeticSubstitutionInterchangeConstruction ArithmeticSubstitutionInterchangeModelBounds ArithmeticNeutralInterchangeSquare
  ArithmeticNeutralClassifierReadback ArithmeticElementarySubstitutionReadbackSyntax ArithmeticUniformSubstitutionReadback ArithmeticReadbackCommonChain
@@ -11,13 +11,12 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedPathDeclarationSquare.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation res Z:=(ArithmeticNeutralClassifierReadback.receipt(syntax_bound Z)(syntax_table Z)(normal_bound Z)(normal_table Z)).
 Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation orig W R:=(model W R(Succ W)).
 Local Abbreviation row W R op xs:=(fact R(Succ W)op xs). Local Abbreviation out:=ArithmeticSubstitutionInterchangeModelBounds.output.
 Local Abbreviation cost:=ArithmeticElementarySubstitutionReadbackSyntax.limit.
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition diagram W R n k u a B s ar br ur total:=
  And(orig W R)(And(Le k n)(And(row W R Scope[Succ(Succ n);B])(And(row W R Scope[Succ n;a])(And(row W R Scope[n;u])
  (And(row W R Substitute[Zero;a;B;s])(And(row W R Substitute[k;u;s;total])(And(row W R Shift[Zero;u;ur])

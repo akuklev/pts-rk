@@ -3,7 +3,7 @@
     Retain the original annotation and body and both substitutions, with the
     actual shifted argument below the intervening binder. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticWitnessAssignments ArithmeticLocalAssignments ArithmeticClauseAssignments
  ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCheckerInversion ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticTreeCodes
@@ -17,9 +17,8 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax.
+ ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax EAProofTactics.ProjectGet.
 Local Abbreviation Lam:=(binary TLam).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition impossible G P n D A ann t (M:derives G (conditions P))
  (TF:derives G (ArithmeticFusedCompactVariableOrigin.typed P n D (Lam ann t) A)) (GR:derives G (classified P Zero n D A)):derives G Bot.
 Proof.

@@ -17,22 +17,9 @@ do ((register-eqd 'mm0ACApplicationData) 'mm0ACApplicationDataeqd);
    (ptsLifted 0 (mm0ACSubject f) (mm0ACSubject F) /\
    (ptsLifted 0 (mm0ACSubject x) (mm0ACSubject X) /\
     ptsLifted 0 (mm0ACSubject E) E2)))))) $;
-theorem acwZ (G Z z a b d e f x D E F X E1 E2: nat):
- $ mm0ACWeakApplicationFrame G Z z a b d e f x D E F X E1 E2 -> mm0Contextual 1 G Z (ptsU z) $ = 'anl;
-theorem acwData (G Z z a b d e f x D E F X E1 E2: nat):
- $ mm0ACWeakApplicationFrame G Z z a b d e f x D E F X E1 E2 -> mm0ACApplicationData G a b d e f x E1 $ = '(syl anl anr);
-theorem acwChildren (G Z z a b d e f x D E F X E1 E2: nat):
- $ mm0ACWeakApplicationFrame G Z z a b d e f x D E F X E1 E2 -> mm0ACFourFormed (Z : G) D E F X $ = '(syl (syl anl anr) anr);
-theorem acwDomainLift (G Z z a b d e f x D E F X E1 E2: nat):
- $ mm0ACWeakApplicationFrame G Z z a b d e f x D E F X E1 E2 -> ptsLifted 0 (mm0ACSubject d) (mm0ACSubject D) $ = '(syl (syl (syl anl anr) anr) anr);
-theorem acwFamilyLift (G Z z a b d e f x D E F X E1 E2: nat):
- $ mm0ACWeakApplicationFrame G Z z a b d e f x D E F X E1 E2 -> ptsLifted 0 (mm0ACSubject e) (mm0ACSubject E) $ = '(syl (syl (syl (syl anl anr) anr) anr) anr);
-theorem acwFunctionLift (G Z z a b d e f x D E F X E1 E2: nat):
- $ mm0ACWeakApplicationFrame G Z z a b d e f x D E F X E1 E2 -> ptsLifted 0 (mm0ACSubject f) (mm0ACSubject F) $ = '(syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr);
-theorem acwArgumentLift (G Z z a b d e f x D E F X E1 E2: nat):
- $ mm0ACWeakApplicationFrame G Z z a b d e f x D E F X E1 E2 -> ptsLifted 0 (mm0ACSubject x) (mm0ACSubject X) $ = '(syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr);
-theorem acwOpenedLift (G Z z a b d e f x D E F X E1 E2: nat):
- $ mm0ACWeakApplicationFrame G Z z a b d e f x D E F X E1 E2 -> ptsLifted 0 (mm0ACSubject E) E2 $ = '(syl (syl (syl (syl (syl (syl (syl id anr) anr) anr) anr) anr) anr) anr);
+do (frame-projections 'mm0ACWeakApplicationFrame
+  '(acwZ acwData acwChildren
+    acwDomainLift acwFamilyLift acwFunctionLift acwArgumentLift acwOpenedLift));
 theorem acwContext (G Z z a b d e f x D E F X E1 E2: nat):
  $ mm0ACWeakApplicationFrame G Z z a b d e f x D E F X E1 E2 -> mm0ContextFormed 1 G $ = '(syl mm0ContextualFormation acwZ);
 theorem acwTargetContext (G Z z a b d e f x D E F X E1 E2: nat):

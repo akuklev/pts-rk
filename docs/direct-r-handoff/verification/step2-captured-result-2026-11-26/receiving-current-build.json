@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "dune",
+    "build",
+    "--root",
+    "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-sources",
+    "--build-dir",
+    "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-build",
+    "--cache=disabled",
+    "--display=short",
+    "--no-buffer",
+    "-j",
+    "4",
+    "theories/self_consistency/PortableStep2Audit.vo"
+  ],
+  "cwd": "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-sources",
+  "end": "2026-11-26T18:54:08.267658+00:00",
+  "exit": 0,
+  "log_sha256": "2faff1b7d10ebf6445dfcbb46596a2bf9a2d6df987959b89f695fe7cd21d6c07",
+  "seconds": 8995.034440708998,
+  "start": "2026-11-26T12:56:08.678743+00:00"
+}

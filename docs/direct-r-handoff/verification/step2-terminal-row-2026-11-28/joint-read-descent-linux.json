@@ -1,0 +1,388 @@
+{
+  "arch": "x86_64",
+  "archive": "joint-read-descent-linux.tar.gz",
+  "archive_sha256": "c4b5c34f0dbfecb77cf0df5336d463de7862c61ec8e72dc7ddc40ca9b918e3fa",
+  "cached_provider_counts": {
+    "nov29-operator-spine.0DGGGKdO/final": 3201
+  },
+  "compiled": 8,
+  "compiled_units": {
+    "JointApp.Inputs": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src/JointApp/Inputs.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/compile/JointApp.Inputs",
+      "end": "2026-11-29T17:02:37.610427+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "e4b8b623f1c1ddb5378a14974314f0c98bdd572b94f5f8b5e753fddd212e0cb3",
+      "seconds": 4.141,
+      "source_sha256": "f960a9b6e85dd4235af20c1fb822c38d388a46e520ff055ad5b5ce2fdb2e18c1",
+      "start": "2026-11-29T17:02:33.469469+00:00"
+    },
+    "JointApp.Step": {
+      "closed": 4,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src/JointApp/Step.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/compile/JointApp.Step",
+      "end": "2026-11-29T17:02:43.773568+00:00",
+      "exit": 0,
+      "log_sha256": "f0532d0e8a885018e887fe9f2fc1415078fabe8f12825919a931ee3c625a3996",
+      "object_sha256": "aea42b29b55492395ac72f1e4149c7c59a849a06b8c93adeb4207992cee0222b",
+      "seconds": 6.163,
+      "source_sha256": "a889d901cd80b1e18799f7f76e64475314297d5f68702f42e88abd92be3e0318",
+      "start": "2026-11-29T17:02:37.610994+00:00"
+    },
+    "LocalLookup.JointDescent": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src/LocalLookup/JointDescent.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/compile/LocalLookup.JointDescent",
+      "end": "2026-11-29T17:02:20.934979+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "1fa593a4aef424107bae8e1cea728196de83ef31ab32d4628053167a84dedf62",
+      "seconds": 3.862,
+      "source_sha256": "1d7b70981675ba262abec5713e414e52ab8df91527b226eed626e3e57c3b6be3",
+      "start": "2026-11-29T17:02:17.072753+00:00"
+    },
+    "LocalLookup.JointEdges": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src/LocalLookup/JointEdges.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/compile/LocalLookup.JointEdges",
+      "end": "2026-11-29T17:02:25.444420+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "f5bc7966ff24ad322631893111898a00880a90cfb111c6137f6ff4350216ab39",
+      "seconds": 4.509,
+      "source_sha256": "34578c316fce4009ecbb891ecdba9c5ce8eb5f9e3a8ed07f941ff35c4ffaeb2d",
+      "start": "2026-11-29T17:02:20.935495+00:00"
+    },
+    "LocalLookup.JointFragments": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src/LocalLookup/JointFragments.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/compile/LocalLookup.JointFragments",
+      "end": "2026-11-29T17:02:29.576488+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "1b47efb20e62c941d65ede55ac98c22868b38806791106114d3e87942fbe1591",
+      "seconds": 4.131,
+      "source_sha256": "93204d042dfda039df75790c0098b74b721fac9b2ac4d416396424164b856f00",
+      "start": "2026-11-29T17:02:25.445281+00:00"
+    },
+    "LocalLookup.JointInput": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src/LocalLookup/JointInput.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/compile/LocalLookup.JointInput",
+      "end": "2026-11-29T17:02:17.072230+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "dcc0f4a94d069bebb3dbdb2d071cfa4cf91b9a06fe67bfa2299e3c61cf0cb107",
+      "seconds": 3.434,
+      "source_sha256": "dbfb2c4cec276b15d00cbf06396bb251ece038f49133df1a5bfd2e553d98b84c",
+      "start": "2026-11-29T17:02:13.638177+00:00"
+    },
+    "LocalLookup.JointRead": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src/LocalLookup/JointRead.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/compile/LocalLookup.JointRead",
+      "end": "2026-11-29T17:02:48.317994+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "2e1a26419dbef761e474974c0244f08c205aad2c57ec910a9b2a8c9451e5bbea",
+      "seconds": 4.544,
+      "source_sha256": "a9f88cdb4cb703cd2c5ece91679e87dba07c33b0aae17d8d90c45eb59dcef192",
+      "start": "2026-11-29T17:02:43.774211+00:00"
+    },
+    "LocalLookup.JointWeak": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/src/LocalLookup/JointWeak.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-joint-read.KhANzMh5/final/run/compile/LocalLookup.JointWeak",
+      "end": "2026-11-29T17:02:33.468923+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "7914e10ee1fecd4898408672b18d4ee16730b37be45194d377d5d31fb8dddc44",
+      "seconds": 3.892,
+      "source_sha256": "829788cc9bf63c0a9bb02c5a5540f66b70e6e0fd7a1dfcdd543e7e2efecd92b9",
+      "start": "2026-11-29T17:02:29.577075+00:00"
+    }
+  },
+  "compiler_manifest_sha256": "d9be20c07d7f98bf4137b90243adb284bd62fd0819b7dd1b7f9a39d9dfc6aa25",
+  "covered_by_prior_only": 3116,
+  "direct_imports": 69806,
+  "end": "2026-11-29T17:03:05.084780+00:00",
+  "endpoint_types_sha256": "77bce2662357cf0c55b2cf02767881012527a4b8cfa0a3bdc4b8a989b16552ac",
+  "endpoints": [
+    "JointApp.Inputs.operator_input",
+    "JointApp.Inputs.operand_input",
+    "JointApp.Step.at_saved",
+    "JointApp.Step.at_node",
+    "JointApp.Step.application",
+    "JointApp.Step.joint",
+    "LocalLookup.JointDescent.direct",
+    "LocalLookup.JointEdges.back",
+    "LocalLookup.JointEdges.join",
+    "LocalLookup.JointFragments.atom_wrapper",
+    "LocalLookup.JointFragments.atom_leaf",
+    "LocalLookup.JointInput.prices",
+    "LocalLookup.JointRead.advance",
+    "LocalLookup.JointRead.compare",
+    "LocalLookup.JointWeak.dispatch",
+    "LocalLookup.JointWeak.weak"
+  ],
+  "evidence_archive_sha256": "c4b5c34f0dbfecb77cf0df5336d463de7862c61ec8e72dc7ddc40ca9b918e3fa",
+  "exact_declarations": {
+    "JointRead.advance": ": forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)\n         (p : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)\n         (R : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),\n       Stage.ready G (OperatorInput.frame p) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G\n         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model (p 14) R\n            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (p 14))) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (Projected.Projected.model (p 14) R (p 15)) ->\n       JointRead.remaining G p R -> JointDescent.advance G p",
+    "JointRead.compare": ": forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)\n         (p : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)\n         (R : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term) (mode : bool)\n         (z : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),\n       Stage.ready G (OperatorInput.frame p) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G\n         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model (p 14) R\n            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (p 14))) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (Projected.Projected.model (p 14) R (p 15)) ->\n       JointRead.remaining G p R ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (JointInput.input mode p z) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (JointInput.result p z)"
+  },
+  "fresh_receipt_reports": 16,
+  "host": "l2hab",
+  "inherited_receipt_reports": 0,
+  "initial_seven_sources_unchanged": true,
+  "joined_references": {
+    "JointApp.Step": [
+      "JointApp.Inputs.operator_input",
+      "JointApp.Inputs.operand_input"
+    ],
+    "LocalLookup.JointDescent": [
+      "BinderRead.VectorDescent.all",
+      "BinderRead.VectorDescent.smaller"
+    ],
+    "LocalLookup.JointRead": [
+      "LocalLookup.JointDescent.direct",
+      "LocalLookup.JointRead.advance",
+      "LocalLookup.JointFragments.atom_wrapper",
+      "LocalLookup.JointFragments.atom_leaf",
+      "LocalLookup.JointWeak.weak",
+      "JointApp.Step.joint"
+    ],
+    "LocalLookup.JointWeak": [
+      "LocalLookup.JointEdges.join"
+    ]
+  },
+  "joint_read_transitive_libraries": 3209,
+  "kernel_checked": 93,
+  "kernel_manifest_sha256": "1c1ae018b59ee46e9d2fe9d319f26de9b9e173dc62071679be3134d0bc7e99d6",
+  "kernel_seconds": 12.871,
+  "loaded": 3209,
+  "mac_archive_sha256": "bbeda68914669541b1084cbfef7e9fa83956f89125e2ace769f2837719f8d249",
+  "mac_graph_sha256": "06e69c56bc4b05ca3123ad35d2a06df368ffa1bca5b868cb02dc5173bc1e4300",
+  "mac_receipt_sha256": "92dfa37d3ba1e01b7dadff77a12dd8b38000062336dd88267de8175f713d41e7",
+  "native_compile_order": [
+    "LocalLookup.JointInput",
+    "LocalLookup.JointDescent",
+    "LocalLookup.JointEdges",
+    "LocalLookup.JointFragments",
+    "LocalLookup.JointWeak",
+    "JointApp.Inputs",
+    "JointApp.Step",
+    "LocalLookup.JointRead"
+  ],
+  "native_kernel_manifest_member": "run/evidence/kernel-manifest.json",
+  "native_type_log_member": "run/logs/endpoint-types.log",
+  "original_mac_kernel_log_sha256": "40ad477fe661de35d7363dd296627f505259be7aad10ed1b27b61366200a2c1a",
+  "parent_native_receipt_sha256": "cdc890877fa6efbab04a96271c1ee4b31a7fce9ab748a0233f8f579bffcbd6fc",
+  "phase": "final",
+  "preflight_seconds": 2.176,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pristine_log_sha256": "32b615323d3e3a6e9f279b8c9ffd028c2208bec49d6c8015cda4502ea0e49130",
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "project_head_at_intake": "2990dd552",
+  "providers": {
+    "nov29-operator-spine.0DGGGKdO/final": {
+      "archive_sha256": "79ee836a09e425dd25fba2d893ad33ad8d53de192dbcd1fed2275cc711ffbc4c",
+      "kernel_manifest_sha256": "2207bef2d34993ba6a68f7b31332e76b56fec0577c19b65b6533c3b1b449d817",
+      "source_manifest_sha256": "a8f09159c0290b9f46f3b48cfab5dd54224d80f7e683dd1335a20bbac13011aa"
+    }
+  },
+  "public_snapshot_reconciliation": {
+    "byte_identical_nonroots": 3201,
+    "independent_graph_sha256": "5f08fd4cef4cb1032b8ab830ae08864f329833bea44b5efcffceb5e4e839b1e4",
+    "public_archive_sha256": "bbeda68914669541b1084cbfef7e9fa83956f89125e2ace769f2837719f8d249",
+    "public_receipt_sha256": "92dfa37d3ba1e01b7dadff77a12dd8b38000062336dd88267de8175f713d41e7",
+    "roots": {
+      "JointApp.Inputs": {
+        "glob_sha256": "181b6ae316d33bc6095062bf70e108e234837ae8915afe99a62792b2dfa1ebaa",
+        "independent_object_sha256": "c0d5a3add64aac62678ef6e93ec6b0b6377d5313420b58378d75846f21d594c9",
+        "public_object_sha256": "a8bb17331cba4f9bfd34067e1e25082326cba7308dac22e3855a1d5880aaa19b",
+        "source_sha256": "f960a9b6e85dd4235af20c1fb822c38d388a46e520ff055ad5b5ce2fdb2e18c1"
+      },
+      "JointApp.Step": {
+        "glob_sha256": "8f6259dbede1ecb9b2835c04e3d9bf882c21c3829f2cf280b7e4e55a0f35b73c",
+        "independent_object_sha256": "58e31963abf6daaa670c3d1c77e138209c84655c8e7608e3f53ef5ce4b4adacb",
+        "public_object_sha256": "b969db933b353e0810cec024975cf92d00e02d3473a3c420d74171b50c666e0b",
+        "source_sha256": "a889d901cd80b1e18799f7f76e64475314297d5f68702f42e88abd92be3e0318"
+      },
+      "LocalLookup.JointDescent": {
+        "glob_sha256": "7f9138158b1f8687c34f71eea546e44b1a1dfbc1c81321b9551b8c23aaa6d58e",
+        "independent_object_sha256": "63502807b9759b6776bd08381e40a14ae74306b2e4e6b2a4a817e141fbd930e5",
+        "public_object_sha256": "c9ed4d6808a5afc0e70feb8652d2d12c23c4b65e3ff5f21cf1535a8600b9f49e",
+        "source_sha256": "1d7b70981675ba262abec5713e414e52ab8df91527b226eed626e3e57c3b6be3"
+      },
+      "LocalLookup.JointEdges": {
+        "glob_sha256": "8b72be4f9bf8ba868af14905987eaebff1a7f605deb178a8cbdd0a5ec863d7dc",
+        "independent_object_sha256": "ec3f3cd923404b9370a2ee1b1e60980f0ad52dcfb4e3c80db0e8696249439326",
+        "public_object_sha256": "fb492b6e233010254886d11a9199b2b2a92ef6bf3545ad1589a8fd5ee7c6d23d",
+        "source_sha256": "34578c316fce4009ecbb891ecdba9c5ce8eb5f9e3a8ed07f941ff35c4ffaeb2d"
+      },
+      "LocalLookup.JointFragments": {
+        "glob_sha256": "8a337458daa4a660068235f9c45ea73222071ff5903360553aa303378792a6de",
+        "independent_object_sha256": "70bc71255b689caa5255cc7b99203ebbc38547696a6a3bb2938e807735663864",
+        "public_object_sha256": "ff36c714cb21d6e01797b2b56663f94166fe398dc5773f60acf442f24f4b4dc3",
+        "source_sha256": "93204d042dfda039df75790c0098b74b721fac9b2ac4d416396424164b856f00"
+      },
+      "LocalLookup.JointInput": {
+        "glob_sha256": "15c04e272560420f0288edf464aff81982b38f9dbe2b3ff508c633424c6f74ef",
+        "independent_object_sha256": "06c17d2bd742222ad58d631303431a4d7a6ccc29116a98e3b7ab810a3951b606",
+        "public_object_sha256": "de9f17fc8a89a79d6da7b287c48dec21a638cc528b27a1fd3be701cb78cf4e2b",
+        "source_sha256": "dbfb2c4cec276b15d00cbf06396bb251ece038f49133df1a5bfd2e553d98b84c"
+      },
+      "LocalLookup.JointRead": {
+        "glob_sha256": "21ad97bcf9868d4b8abcd2d7e0342e0b580cd7f6bcdbf5197557ea3dfef4d5ce",
+        "independent_object_sha256": "8daa7feea8e9aba51632f2aaaa1913a0137b40277cb0711f97dbb07bbce293bd",
+        "public_object_sha256": "86ff96393dfb7039540b5dd6c2dc86267931f3ca466513359c48a530a76a67a1",
+        "source_sha256": "a9f88cdb4cb703cd2c5ece91679e87dba07c33b0aae17d8d90c45eb59dcef192"
+      },
+      "LocalLookup.JointWeak": {
+        "glob_sha256": "36dbfc2b1e4768878b20178150e7c7d9b71434e5047b5e4429722535b509e11d",
+        "independent_object_sha256": "656bf4f6078270776a20152d36ffab56044ac37c40d9aa867a85969499238830",
+        "public_object_sha256": "5a5393bcb10661803043c26f6806c25de9a54b5be1903a2062e80e332fce16a4",
+        "source_sha256": "829788cc9bf63c0a9bb02c5a5540f66b70e6e0fd7a1dfcdd543e7e2efecd92b9"
+      }
+    }
+  },
+  "reused": 3201,
+  "root_source_sha256": {
+    "JointApp.Inputs": "f960a9b6e85dd4235af20c1fb822c38d388a46e520ff055ad5b5ce2fdb2e18c1",
+    "JointApp.Step": "a889d901cd80b1e18799f7f76e64475314297d5f68702f42e88abd92be3e0318",
+    "LocalLookup.JointDescent": "1d7b70981675ba262abec5713e414e52ab8df91527b226eed626e3e57c3b6be3",
+    "LocalLookup.JointEdges": "34578c316fce4009ecbb891ecdba9c5ce8eb5f9e3a8ed07f941ff35c4ffaeb2d",
+    "LocalLookup.JointFragments": "93204d042dfda039df75790c0098b74b721fac9b2ac4d416396424164b856f00",
+    "LocalLookup.JointInput": "dbfb2c4cec276b15d00cbf06396bb251ece038f49133df1a5bfd2e553d98b84c",
+    "LocalLookup.JointRead": "a9f88cdb4cb703cd2c5ece91679e87dba07c33b0aae17d8d90c45eb59dcef192",
+    "LocalLookup.JointWeak": "829788cc9bf63c0a9bb02c5a5540f66b70e6e0fd7a1dfcdd543e7e2efecd92b9"
+  },
+  "roots": [
+    "JointApp.Inputs",
+    "JointApp.Step",
+    "LocalLookup.JointDescent",
+    "LocalLookup.JointEdges",
+    "LocalLookup.JointFragments",
+    "LocalLookup.JointInput",
+    "LocalLookup.JointRead",
+    "LocalLookup.JointWeak"
+  ],
+  "scope": "JointRead.advance supplies the joint induction step. JointRead.compare compares normal and atomic reads at an arbitrary target classifier, from stage readiness, the ordinary and projected models, JointRead.remaining, and the mode-specific input. The remaining premises supply structural lambda/product cases, the two actual child histories, and the signed changing weak case. A distinct nonfinal weak successor needs a working typing at some classifier.",
+  "seconds": 53.622,
+  "source_archive_member": "sources.tar.gz",
+  "source_manifest_sha256": "fc46835a86db9cd189be777c7589de043be0d61eb4d6b529e48e82820261cff7",
+  "source_order": [
+    "LocalLookup.JointInput",
+    "LocalLookup.JointDescent",
+    "LocalLookup.JointEdges",
+    "LocalLookup.JointFragments",
+    "LocalLookup.JointWeak",
+    "JointApp.Inputs",
+    "JointApp.Step",
+    "LocalLookup.JointRead"
+  ],
+  "source_receipt": "joint-read-descent.json",
+  "sources_archive_sha256": "10ceaa13e5071cc57986e2ff02428b5983a6e52e7fa9633b8fb2880edcd52a95",
+  "start": "2026-11-29T17:02:11.462422+00:00",
+  "support_reports": 0,
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "type_assertions_sha256": "b30144b4b07d04b3a9a830568ee4ce053789ea43ac35dc93bc8ac7aa34c83c8f",
+  "uncovered": 0,
+  "verified_local": "2026-11-29T17:03:29.322454+00:00",
+  "warm_seconds": 34.68
+}

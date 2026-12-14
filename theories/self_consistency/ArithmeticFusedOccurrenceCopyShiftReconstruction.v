@@ -2,7 +2,7 @@
     nonleaf in the new tree is joined to the original rank row by
     inversion of its actual offset and its unchanged literal stamp. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticCallSyntax ArithmeticPairDeductions ArithmeticRankedRedexProgram ArithmeticRankedRedexCases
  ArithmeticRankStampShiftFrame ArithmeticRankedOccurrenceInduction ArithmeticRankedSubstitutionNodeData ArithmeticOffsetShiftProgram ArithmeticUniformRankedNodes ArithmeticUniformStampObservers
  ArithmeticFusedOccurrenceCopyTreeView ArithmeticFusedOccurrenceCopyTreeLive ArithmeticFusedOccurrenceCopyInduction ArithmeticFusedOccurrenceCopyShiftActive
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyShiftReconstruction.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram
- ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation tables:=ArithmeticFusedOccurrenceCopyShiftPrices.tables.
 Local Abbreviation shape:=ArithmeticRankedSubstitutionNodeData.shape. Local Abbreviation kind:=ArithmeticFusedOccurrenceCopyShiftChildren.node.
@@ -32,7 +32,6 @@ Definition lift_data G p b v s K f(mv:ext G K f)(D:data G(shape b v)(pars p)s):d
 Proof.
  destruct b,v;destruct D as [l r];split;match goal with |-left _ _ _ _=>pose proof(mv _ l) as h|_=>pose proof(mv _ r) as h end;unfold left,right in h;rewrite ent_ren in h;exact h.
 Defined.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem matched G Q p a b v s n t d g h k
  (M:derives G(tables p a))(pol:rules G Q p a)(root:derives G(current p b v s))(kids:data G(shape b v)(pars p)s)
  (rank:derives G(entry(pars p)d n t(stamp(shape b v)s)g h))(original:derives G(good Q p n t(stamp(shape b v)s)))

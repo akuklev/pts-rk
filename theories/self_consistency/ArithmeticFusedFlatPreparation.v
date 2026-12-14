@@ -1,7 +1,7 @@
 (** A fixed observer constructs the single-substitution replay from ordinary
     determination. Its identity, shifted scope, and Push are constructed. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCallSyntax ArithmeticCallBounds
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryProgram ArithmeticHereditaryFacts
  ArithmeticHereditaryConstructors ArithmeticTypedEnvironmentSyntax ArithmeticBinaryConstructors ArithmeticVariableListBounds ArithmeticFusedFlatIdentity ArithmeticWorkerBodyZeroOutputs
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedFlatPreparation.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation lim:=ArithmeticVariableListBounds.limit.
 Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum.
@@ -18,7 +18,6 @@ Local Abbreviation rawdata N:=(ArithmeticWorkerBodyZeroOutputs.data (syntax_boun
 Local Abbreviation worker N op xs:=(ArithmeticHereditaryFacts.fact (worker_table N)(Succ(worker_bound N)) op xs).
 Local Abbreviation query:=ArithmeticHereditaryProgram.query.
 Local Abbreviation rn:=rename_term.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Definition extension d:=ext (lim d) d.
 Definition size d:=sum [Succ d;d;extension d].
 Definition room N d:=And (Le (lim d)(syntax_bound N)) (And (Le (lim d)(worker_bound N))

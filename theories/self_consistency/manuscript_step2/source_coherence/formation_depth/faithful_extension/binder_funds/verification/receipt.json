@@ -1,0 +1,14 @@
+{
+  "module": "ManuscriptFaithfulBinderFunds.Binders",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "source_sha256": "4e6228d8874e105d9fe9432058823a6d4c2ebe666e7c579abc754d7a418a8a5a",
+  "object_sha256": "e26490b2e926080af1a50e50a7e3e631d193b51771d9310b89c270b099f0f780",
+  "compile_exit": 0,
+  "focused_kernel_exit": 0,
+  "closed_assumptions": [
+    "guard",
+    "hcap"
+  ],
+  "evidence": "binders.zip",
+  "evidence_sha256": "a1a5a9926cfa27fd116a6d32493049a86fca0d242f38d2d75eb79c1057128acc"
+}

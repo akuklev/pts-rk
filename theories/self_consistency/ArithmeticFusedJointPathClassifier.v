@@ -2,7 +2,7 @@
     same classifier to its unchanged sort, at every original cutoff.
     Normality and the source code price are carried along that path. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder
  ArithmeticAdditionAssociativity ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
@@ -39,7 +39,7 @@ Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation sb:=subst_term.
 Local Abbreviation core p:=(W.core (T.world p)).
-Local Ltac field H0:=first [exact H0|exact (and_left _ _ _ H0)|let J:=constr:(and_right _ _ _ H0) in field J].
+Import EAProofTactics.ProjectField.
 
 Local Abbreviation ctx p n D:=(fact (Q.scope_table (core p)) (Succ (Q.scope_bound (core p))) Context [n;D]).
 Definition value p base a n D B:=And (Eq n (Add base a))

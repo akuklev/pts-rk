@@ -1,0 +1,9 @@
+{
+  "archive": "backward-identity-descent.tar.gz",
+  "archive_sha256": "f51bac20ead74f6e77422e768d66137af51dffd473f1aacc1c7eefb33f7ea86b",
+  "scope": "A hypothetical failed public zero digit for #0 r and an identity operand propagates to a word of the strict subterm r with the same terminal value, including a changing argument. Operational descent and an explicit decreasing measure hold. Typing and a base at the needed classifier remain open.",
+  "proof_modules": 12,
+  "closed_reports": 17,
+  "recursive_base_and_focused_extension": true,
+  "pristine_context_match": true
+}

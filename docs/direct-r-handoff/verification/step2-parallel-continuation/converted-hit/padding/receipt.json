@@ -1,0 +1,69 @@
+{
+  "archived_source_count": 33,
+  "closed": [
+    "ManuscriptPaddedPrice.Canonical.fits",
+    "ManuscriptPaddedPrice.Canonical.allocated",
+    "ManuscriptPaddedPrice.Comparison.checked",
+    "ManuscriptPaddedPrice.Comparison.example",
+    "ManuscriptPaddedPrice.Envelope.spine_width",
+    "ManuscriptPaddedPrice.Envelope.signed_width",
+    "ManuscriptPaddedHit.Allocation.at_board",
+    "ManuscriptPaddedHit.Allocation.checked",
+    "ManuscriptPaddedHit.Alternatives.at_board",
+    "ManuscriptPaddedHit.Board.checked",
+    "ManuscriptPaddedHit.Choice.ordinary_ticket",
+    "ManuscriptPaddedHit.Choice.both",
+    "ManuscriptPaddedHit.Padding.accepted",
+    "ManuscriptPaddedHit.Site.checked"
+  ],
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "coverage_sha256": "24bf5502caf768dfc150a72af664d9738c438706fe3e56c5b97cc7ccc2d29036",
+  "direct": 21,
+  "evidence_archive_sha256": "70bfec198d0160000c00fb7c7b7f98f4906d5b43aa5476dbcf2577b22e8cf32e",
+  "focus": 9,
+  "focus_roots": [
+    "ManuscriptPaddedHit.Allocation",
+    "ManuscriptPaddedHit.Alternatives",
+    "ManuscriptPaddedHit.Board",
+    "ManuscriptPaddedHit.Choice",
+    "ManuscriptPaddedHit.Padding",
+    "ManuscriptPaddedHit.Site",
+    "ManuscriptPaddedPrice.Canonical",
+    "ManuscriptPaddedPrice.Comparison",
+    "ManuscriptPaddedPrice.Envelope"
+  ],
+  "freeze_sha256": "269356d5c41a89410863aa4f5b605771ea7d5d238e238893f595bf1bd812d73c",
+  "independent_closed_reports": [
+    "two_results",
+    "physical_count"
+  ],
+  "independent_interface_checks": 9,
+  "loaded": 3241,
+  "parents": {
+    "docs/direct-r-handoff/verification/step2-parallel-continuation/descendant-formation/macos-evidence.tar.gz": "47fbb61c0788f8bb38896de363d5bd6f7f50eeee417c6cce7f95327b941fb813",
+    "docs/direct-r-handoff/verification/step2-parallel-continuation/descendant-formation/sources.tar.gz": "4ad71e134c585881db66e0e60c2f878730324d9b05f45f343f83bf8075e74b0c",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-pass/erasure-substitution/registered.tar.gz": "80c31b97169c8677e35608505fa91b217207c68d5c289b7b46cdfb75e03bdd14",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-pass/product-fields.tar.gz": "ae4a29923eca00432dabcafb5ae66dadf14ab0468b1a610ff69ddff1525668d3",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-pass/registered-product-fields.tar.gz": "fbd2b7c79b8f18446a9c042bd1bd1604ca4ffffa5f97c2f2d08612f361c80fcc"
+  },
+  "previous_receipt_sha256": "f1709b47b663ef7758d839fb47535ad26ce0ab3e08f297f5dd812e7766cac494",
+  "prior_directory": "..",
+  "prior_only": 3220,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_count": 150,
+  "project_source_count": 3040,
+  "registrations": 2,
+  "reports": 14,
+  "signature_manifest_sha256": "74d0a979b214cbdc607f7823f0cfebf2e7237cb358c47732e60ffac6fccede28",
+  "source_archive_sha256": "86f9ba0a8d4974939af48c112d366c4efc9a7a9e8c5e9a33690685f006e2d96a",
+  "target_sha256": "12c6755468a29eec97ab2498cce7023d28c770838af51c46e486e0a832fdbad9",
+  "uncovered": 0,
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

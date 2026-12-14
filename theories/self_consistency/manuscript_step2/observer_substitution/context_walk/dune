@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ObserverContextWalk)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency PTSrk.FiniteObservations ObserverForwardCost ObserverExpansionRoots
+  ManuscriptCostedContext ManuscriptObservationCost ManuscriptObserverWindow ObserverExpansion
+  ManuscriptArithmeticEquations ManuscriptArithmeticTyping ManuscriptArithmeticTransport ManuscriptRawObservation))

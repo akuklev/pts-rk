@@ -1,7 +1,7 @@
 (** Counted head paths consume a literal readback certificate. The bounded
     induction retains an actual final certificate e with length+e <= d. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions
  ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCallBounds
  ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticInductionSyntax ArithmeticPrefixRules
@@ -85,10 +85,10 @@ Lemma point_subst V H N T j n t u d v f : subst_formula f (point V H N T j n t u
 Proof. unfold point;cbn [subst_formula];rewrite ArithmeticHeadPathProgram.fact_subst,fact_subst,result_subst;reflexivity. Qed.
 Lemma at_rename V H N T j f : rename_formula f (at_code V H N T j)=
  at_code (rename_term f V) (rename_term f H) (rename_term f N) (rename_term f T) (rename_term f j).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst V H N T j f : subst_formula f (at_code V H N T j)=
  at_code (subst_term f V) (subst_term f H) (subst_term f N) (subst_term f T) (subst_term f j).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst V H N T j : inst j (property V H N T)=at_code V H N T j.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename V H N T f : rename_formula (lift_rename f) (property V H N T)=

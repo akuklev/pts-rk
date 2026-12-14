@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptHeightSchedule)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptFormationHeight ManuscriptPassSize ManuscriptObservationCost))

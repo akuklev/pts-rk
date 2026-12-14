@@ -1,0 +1,26 @@
+# Constructive direct consistency and canonical cut transfer
+
+The original 915-byte annotated term and 1,015-byte rank-three classifier now satisfy the direct consistency theorem in constructive Rocq. For *each* pair of standard bounds the proof produces a common range list accepted by the published verifier on the whole rectangle. The proof uses the actual EA derivation, both tower guards and the published bounded checker. On an accepting input it returns a closed refuter and types its application to the same term at original Bottom. A control appends a premise-free false sequent at a new address while preserving all previous addresses. The unchanged ledger reader rejects it for every range list. [Literal ascription and corruption control](DirectStatement.v) · [Direct receipt](direct/receipt.json)
+
+For the canonical classifier, a single inequality universally closed over its variables now has a two-way constructive transfer on both cuts at every margin. The positive branch issues an actual Hilbert proof and a family of terms. The two-valued separating assignment rules out every stage off the diagonal. The more general bounded-quantifier theorem gives an original refuter from a countertuple. For formulas using addition, multiplication or exponentiation it takes an independent arithmetic graph test at the chosen level. Levels 0–2 pass. An exploratory `Timeout 12 vm_compute; reflexivity` on `GraphTable.test 3=true` timed out on this machine. Symbolic proofs validate all three zero cases and the first five columns of addition at arbitrary level. The addition induction opens the two real predecessor objects and recovers their ordinal names from their successor rows. At the fifth successor the definition reaches its interior graph. [Literal arithmetic and PTS checks](ArithmeticStatement.v) · [Arithmetic receipt](arithmetic/receipt.json) · [Timing failure](level-three.log)
+
+For the literal H/R checker, a supplied checked H certificate and a passing test at max(p,w) suffice for the original typing judgments at the certificate's classifier. Instantiation on the manuscript certificate has definitionally the same classifier as Theorem 1. This isolates two remaining constructive tasks, obtaining the H certificate and validating the relevant graphs at general levels. The checked single-tower reduction discharges the halving and checker-alignment steps once both open-variable Hilbert recodings are provided. A separate bounded-instantiation compiler produces certificates from source syntax without these hypotheses for its particular instruction. Full canonical Π₁ reflection is open.
+
+The final direct run had 15 closed assumption reports and covered 4,829 loaded libraries (858 direct kernel checks, 3,971 exact inherited hashes). The optional Hw run had 36 closed reports and covered 5,391 libraries (920 direct checks, 4,471 inherited). Both kernel assumption summaries matched the fresh 150-library pristine context. The archived closures share dependencies.
+
+The revised manuscript build verified 37 verbatim listings, 107 clickable badges and the source attachment. Rendering page one at 144 dpi produced byte-identical grayscale images for the original paper, the previous updated edition and this revision. [Manuscript verification](paper.json)
+
+## Reproduce
+
+Use the pinned Rocq 9.2 environment and the same optional Hw manuscript checkout as the finite-reflection build. The following commands run from the project root. With no `--pristine-from` argument the verifier first builds the 150-library pristine baseline. The acceptance runs reused one fresh baseline for the two loadpaths.
+
+```sh
+PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" bash tools/check-rocq-dev.sh theories/self_consistency/direct_witness/constructive_window/Endpoint.vo
+python3 docs/direct-r-handoff/verification/constructive-window/verify.py _build/finite-reflection-r9ljcjtr _build/nov30-source-pass-scope/build/default _build/cut-transfer-review/CutTransfer --track direct
+python3 docs/direct-r-handoff/verification/constructive-window/verify.py _build/finite-reflection-r9ljcjtr _build/nov30-source-pass-scope/build/default _build/cut-transfer-review/CutTransfer --track arithmetic --equality-objects _build/diagram-goals-accept.zdqy0n0p/EqualityPatterns
+bash internal-consistency/build.sh --updated
+```
+
+The two archives contain each focused source, independent statement file, exact compiler/checker argument vectors and exit statuses, closure hashes and the pristine comparison. Each library in the loaded closure was directly checked or matched previously accepted bytes. The two closure counts overlap. A changed global argument and an explicit classical parameter are separate audit questions, so the probes also ascribe the theorem types. [Direct archive](direct/evidence.tar.gz) · [Arithmetic archive](arithmetic/evidence.tar.gz) · [Registered run](registered.json)
+
+The unmodified normalizing-substitution Wasm module was reassembled and rehashed against the accepted direct-window receipt. It returned 1 for the published pair and 0 for the same subject at the wrong query classifier. The finite specialization proof supplies termination without a practical search-time estimate. [Stock verdicts and command arguments](wasm.json) · [Exported binary](../direct-window/witness.bin)

@@ -2,7 +2,7 @@
     This funds offset weakening without comparing a hidden classifier
     with its enclosing subject. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTermTowerBounds ArithmeticSourceContextBudget ArithmeticTypedEnvironmentSyntax ArithmeticCallBounds
  ArithmeticFusedSpineLength ArithmeticEnvironmentCodeBudget ArithmeticBinaryConstructors
  ArithmeticProjectedBinderBudget ArithmeticProjectedBinderOffsets ArithmeticProjectedBinderWeakening
@@ -11,7 +11,7 @@ Module ArithmeticSourceContextBinder.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTermTowerBounds.ArithmeticTermTowerBounds
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectGet.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ren:=ArithmeticTypingOffsetParameters.rename_parameters.
@@ -31,7 +31,6 @@ Local Abbreviation judgments:=ArithmeticProjectedBinderOffsets.judgments.
 Local Abbreviation shift0:=ArithmeticTypingOffsetOrigin.shifted.
 Local Abbreviation fact0 P op xs:=(fact (syntax_table P)(Succ(syntax_bound P)) op xs).
 Local Opaque iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 
 Lemma state_rename v j C E f:rename_formula f (state v j C E)=state (rn f v)(rn f j)(rn f C)(rn f E).
 Proof.

@@ -1,13 +1,13 @@
 (** Obtain the dependent classifier readback from the literal operand and
     result histories and the observed product codomain. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourcePackets ArithmeticTypedSourceParallelContractum ArithmeticParallelPassBounds ArithmeticSelectedSourceHistories
  ArithmeticSourceModelWitnesses ArithmeticNeutralRawResult ArithmeticNeutralCommonSubstitutions ArithmeticNeutralCompletedSquare ArithmeticNeutralReadbackChildren ArithmeticNeutralSquarePackages
  ArithmeticNeutralSquarePrice ArithmeticNeutralClassifierReadback ArithmeticProjectedRawInput ArithmeticTermTowerBounds ArithmeticConstructedStandardReadbackSyntax ArithmeticTypedSourceTransfer.
 Module ArithmeticNeutralDependentSquare.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticParallelPassBounds.acted.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
@@ -57,7 +57,6 @@ Definition receipt Q p:=res (syntax_bound Q)(syntax_table Q)(normal_bound Q)(nor
 Lemma receipt_ren Q p f:rename_formula f (receipt Q p)=receipt (rename_parameters f Q)(act f p).
 Proof. unfold receipt;rewrite ArithmeticNeutralClassifierReadback.receipt_ren;reflexivity. Qed.
 Definition slots Q (p:nat->term) ar total ka kz i:=nth i [p 16;ka;kz;Zero;Zero;syntax_bound Q;syntax_table Q;normal_bound Q;normal_table Q;p 0;p 13;p 12;ar;p 11;total;p 7] Zero.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Definition finish G P Q v q p ar total ka kz (D:data G P Q v q p)
  (I:row G v Substitute [Zero;p 1;p 9;ar])(J:row G v Substitute [Zero;p 1;p 2;total])
  (A:derives G (pkg ka (p 0) ar (p 11)))(Z:derives G (pkg kz (p 0) total (p 7)))

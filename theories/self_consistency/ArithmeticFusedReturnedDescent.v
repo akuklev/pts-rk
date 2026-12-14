@@ -2,7 +2,7 @@
     grade at most q. The returned classifier has its original sort, so a
     rank-zero computation cannot introduce a functional head. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedEnvironment
  ArithmeticTypedEnvironmentCarrier ArithmeticTypedShiftLambda ArithmeticTypedReplacementSyntax ArithmeticTypingFunctionality ArithmeticNaturalFunctionality
@@ -12,13 +12,12 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation sort:=(unary TSort).
 Local Abbreviation lam:=(binary TLam).
 Local Abbreviation grd:=ArithmeticFusedBinderAssembly.grade.
 Local Abbreviation point:=ArithmeticFusedZeroTypedApplication.point.
 Local Abbreviation res P N Q B:=(ArithmeticTypedReplacementSyntax.result P Q B (worker_bound N) (worker_table N)).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|assumption|exact tt].
 Definition grade_limit G Q k C A c j q (M:derives G (conditions Q)) (T:derives G (typing Q k C A (sort c)))
  (N:derives G (grd Q c j)) (L:derives G (classified Q q k C A)):derives G (Le j q).

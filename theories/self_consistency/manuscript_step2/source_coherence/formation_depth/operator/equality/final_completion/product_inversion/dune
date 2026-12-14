@@ -1,0 +1,13 @@
+(rocq.theory
+ (name ManuscriptProductInversion)
+ (package pts-rk)
+ (theories
+  Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticElaboration ManuscriptRoundPropagation ManuscriptSourceCoherence
+  ManuscriptFormationHeight ManuscriptFormationJoin ManuscriptSourceDescendants
+  ManuscriptFormationDepth ManuscriptFormationGraph ManuscriptFormationOperator
+  ManuscriptFormationEquality ManuscriptArithmeticDecoration ManuscriptArithmeticTyping
+  AgreementIntegration ManuscriptHeightEquality ManuscriptSourceTyping ManuscriptFormedBinder
+  ManuscriptFullCutApplication ManuscriptAnnotatedEquality ManuscriptBinderChangeInput
+  ManuscriptBinderSources ManuscriptChangedDomain ManuscriptEqualityFamily ManuscriptMeasuredBinder
+  ManuscriptMeasuredRules ManuscriptShiftInduction ManuscriptChangedBinders ManuscriptProductShapes))

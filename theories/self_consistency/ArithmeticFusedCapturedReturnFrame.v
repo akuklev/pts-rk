@@ -2,7 +2,7 @@
     context code. The numerical component of a guarded insertion accepts
     its own seed, which is strictly larger even with the same tables. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions
  ArithmeticAdditionCancellation ArithmeticCallBounds ArithmeticPairDeductions ArithmeticCheckerProgram
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFrameAnchor ArithmeticFusedFutureBinderChoice
@@ -13,10 +13,9 @@ Module ArithmeticFusedCapturedReturnFrame.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticSuccessorDeductions.ArithmeticSuccessorDeductions
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation data s:=(ArithmeticFusedFutureBinderChoice.data (worker s) (original_ctx s) (original_target s) (duration s)).
 Local Abbreviation seed s:=(ArithmeticFixedOriginInterpretation.seed (target s)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
 Definition physical G s v (started:derives G (start s v)):derives G (Le (context v) (data s)).
 Proof.
  pose proof (and_left _ _ _ (and_right _ _ _ (and_right _ _ _ (and_right _ _ _ started)))) as joint.

@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptTransportIntake)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptFormationOperator ManuscriptMeasuredBinder
+  ManuscriptFundedBoard ManuscriptChangedDomain ManuscriptMeasuredRebase ManuscriptChangedBinders))

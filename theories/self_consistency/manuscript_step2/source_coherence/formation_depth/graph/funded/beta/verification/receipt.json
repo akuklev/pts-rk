@@ -1,0 +1,158 @@
+{
+  "prior_check": {
+    "source": "7d57222145fad7063fa2afa3e2495fb3531161d2cc4c87574e6e5df4e9bc117f",
+    "exit": 130,
+    "last_reported_constant": "ManuscriptFundedBeta.Select.inside",
+    "detail": "Stopped at parent request after direct checking remained at the expanded budget expression for over three minutes. Replaced only its inequality proof using two component height bounds."
+  },
+  "namespace": "ManuscriptFundedBeta",
+  "created_utc": "2026-12-02T02:10:29.555863+00:00",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "public_api": {
+    "Select.cut": "Cut-mode source guard, seed numeral and scope, live frame syntax and depth/context, paid successor numeral, it409 W\u2264b, it256 b\u2264Q. Produces Site.picked for the chosen redex, classifier and contractum.",
+    "WeakBank.run": "Offset-mode rule 11, same physical offset graph as the trace. Allocates the auxiliary offset bank, reconstructs the family under the binder, and preserves both sorts.",
+    "Four.issue": "Four addressed source children and four destination requests, with shared raised donor, successor numeral, extended raw Context and tape on the two binder slots.",
+    "Plan.run": "Constructs CutPlan.Replay for Frame.rel using exactly those four issued ports. Its public composition with both selectors is ManuscriptFundedBetaEndpoint.Endpoint.at_layout."
+  },
+  "scope": "Private incremental compilation. Direct rocq check -norec of each listed beta library over warm dependencies.",
+  "units": {
+    "Chosen": {
+      "source_sha256": "df10bb7ad9d0904b3df313ac59d741b6dd503e6e88caf21cbf0004a270518646",
+      "object_sha256": "e56443c02b62a2572b0c2bb9fbc688f64e59fc21fd071eec7a7ea02754d2e98c",
+      "log_sha256": "3e56db95d86c29ba603355bd4028db73811e4824b3d0dc5209e077d4f98dcd29",
+      "exit": 0,
+      "command": "commands/Chosen.json",
+      "log": "logs/Chosen.log"
+    },
+    "Cut": {
+      "source_sha256": "4fb6e5694b0c618f1221008419d1054877545c44d7da274e2a5ec25fb23b8df3",
+      "object_sha256": "4bb3d9fd91dc65f016cb2008071a807a62c4efc9cddd288b0cb7ef0249794491",
+      "log_sha256": "b880401d717fd7dbe07c4eb3bb2e1e0d769eb38bacc116c4bd600b36147520d4",
+      "exit": 0,
+      "command": "commands/Cut.json",
+      "log": "logs/Cut.log"
+    },
+    "Four": {
+      "source_sha256": "dbea41552be5d0c22b0948c414633093db4eaa4e1e5c1318488d7cf8f022c7d0",
+      "object_sha256": "5370866428cc185b9a5bdcd1174bf206e9535f11faf4d98d0863337d5f91dab8",
+      "log_sha256": "5304797f22c903c04abd05980d7080161faba44d1a34c16e3bd5d4165cdb0f83",
+      "exit": 0,
+      "command": "commands/Four.json",
+      "log": "logs/Four.log"
+    },
+    "Numeral": {
+      "source_sha256": "24c856c2226b79ccb1a0bba9dbaa492be40164e90ee48f13fa2e323b67204dbb",
+      "object_sha256": "6a4e41b063458cf9c6d11e4082295e0c7494faa03a1fa5980b4d3ed91edbf08d",
+      "log_sha256": "27ec8dd7b13e894b572a21674cec5492ebe322c54e18c9892289c79b9de85d86",
+      "exit": 0,
+      "command": "commands/Numeral.json",
+      "log": "logs/Numeral.log"
+    },
+    "Plan": {
+      "source_sha256": "ad05e4f887a74ef528aa735fcb6ac7ebb92e702eb5b846b3625f9ad865947c84",
+      "object_sha256": "d7afb0a89664d7db0625921bc845426da0f582569da8aa5f8e4a337f478f91bb",
+      "log_sha256": "a921a47c246565081bb869dc05157467fb1c6c669adfd79344b57ceabd104422",
+      "exit": 0,
+      "command": "commands/Plan.json",
+      "log": "logs/Plan.log"
+    },
+    "Redex": {
+      "source_sha256": "cdc53854a8635d354cc83a4c3ce30cdbb0f5d3c1851e6137473257d7c176cdf0",
+      "object_sha256": "8088187bfb7efae479e26c739df1f850da574037be1cf6c4ca7de51ab35c5eb8",
+      "log_sha256": "6adcd720640baea2668880dd9a3ecbff24a4cc5056b82bb82fc8d3d843ed2f10",
+      "exit": 0,
+      "command": "commands/Redex.json",
+      "log": "logs/Redex.log"
+    },
+    "Select": {
+      "source_sha256": "92bece2a49177b7714b791b8c90f9bb149ab1069031e07775b3b11be0c0b4b56",
+      "object_sha256": "d6009694f37418da96a79304de52f173f30b086fdec1957d5e1644a61262e60c",
+      "log_sha256": "7fcfda69c424b0bd6cf4c8c584688219938f7e284e1ccfafecb36099ee939636",
+      "exit": 0,
+      "command": "commands/Select.json",
+      "log": "logs/Select.log"
+    },
+    "Site": {
+      "source_sha256": "fe1fb3a1c749ffd2fbd48fdde51d3c1b22ae72196515babf3559b30ce4142ac7",
+      "object_sha256": "7c8db3e120da3fd5c094c35a8ed44bfca5c9d7e20cc0166a26415a714b33525e",
+      "log_sha256": "9c38ed0363e65beaffb4989ebe8cda068eeb9dbeeaf201731ca8b13c9d02dac8",
+      "exit": 0,
+      "command": "commands/Site.json",
+      "log": "logs/Site.log"
+    },
+    "Sources": {
+      "source_sha256": "5fbdd21043f88b37011bbea697d33064c697bbe9972ea6bb0f3f42d11dd315ee",
+      "object_sha256": "897bae8ab097a256283c6defd3b1ddae9b8d0e6cb80fd00eee08d7a8facfb7f9",
+      "log_sha256": "9023c1ed58bc774e092b38c6492cd853699137a847d6741306aff018d22d3a2b",
+      "exit": 0,
+      "command": "commands/Sources.json",
+      "log": "logs/Sources.log"
+    },
+    "Use": {
+      "source_sha256": "689318122410df1b4aa2ee6b07fd3c4e06500cad07833ae5e4171a79842f681a",
+      "object_sha256": "2925fa7d3ffe97d7663b2a0d6dd9a8aeb3f2c10e8fbca14fe71363c19f8554c2",
+      "log_sha256": "f3958f1f8743f6363d6ecd2453dd4dce6a9d9fba37965000a95e264d78388278",
+      "exit": 0,
+      "command": "commands/Use.json",
+      "log": "logs/Use.log"
+    },
+    "Visible": {
+      "source_sha256": "9dc5886f286a36bfbfee82b7379b42da69a5083d55f78b6ec16f0f48ef620969",
+      "object_sha256": "6be4352446b85f6f4176acc1c3a500a365a81f11eb22143600d50a5628381b06",
+      "log_sha256": "d26f3bcb18959ef093200b49d31ae8b697aa369504e1501326eb27dc134ec012",
+      "exit": 0,
+      "command": "commands/Visible.json",
+      "log": "logs/Visible.log"
+    },
+    "Weak": {
+      "source_sha256": "81f61b8a1635d719889684bc233fae3a0e514fa40c750aa090d3b05955fe4b37",
+      "object_sha256": "51d18ec3340070c59aad53807dbb988171d1b6cc7ffe8cc137fe69e74fa91bc8",
+      "log_sha256": "1e9199faefe6c410f8fbc7bd7790b66237c522037b9f02140a1b835526a606b4",
+      "exit": 0,
+      "command": "commands/Weak.json",
+      "log": "logs/Weak.log"
+    },
+    "WeakBank": {
+      "source_sha256": "e8a0d12c9de5a58cf3c702002b0184875496f3d2063538a7519b29633c5d73ec",
+      "object_sha256": "26038d4308282ff8378d729dd6349c8aef340298e6c3ffee888a4313cde3e7f6",
+      "log_sha256": "1c6469df08181a9f7ba38e734d4a10794c572b066e8e43dd3098326e6930fb90",
+      "exit": 0,
+      "command": "commands/WeakBank.json",
+      "log": "logs/WeakBank.log"
+    }
+  },
+  "assumption_reports": 11,
+  "direct_kernel": {
+    "exit": 0,
+    "baseline_modules": [
+      "Corelib.ssr.ssrunder",
+      "Stdlib.Arith.PeanoNat"
+    ],
+    "roots": [
+      "Chosen",
+      "Cut",
+      "Four",
+      "Numeral",
+      "Plan",
+      "Redex",
+      "Select",
+      "Site",
+      "Sources",
+      "Use",
+      "Visible",
+      "Weak",
+      "WeakBank"
+    ],
+    "log_sha256": "5f505072d3c223129c51f0c8ba3ff63978ade4ce819cd387a67ee04ec872b310"
+  },
+  "pristine": {
+    "source": "_build/dec1-hit-generation/pristine-context.txt",
+    "sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "same_context_ignoring_trailing_whitespace": true
+  },
+  "archive": {
+    "name": "incremental.tar.gz",
+    "sha256": "62e262b319147436bc488dcd4309a4891f12691daf0d1c4a5f56b5b38b4a2c5a"
+  },
+  "committed": false
+}

@@ -2,7 +2,7 @@
     Keep the source packet independent of the five freshly chosen tables;
     only the original rank observer and the actual marks occur in it. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram
  ArithmeticRankedRedexCases ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticRankStampWitness ArithmeticRankStampShiftFrame
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedStampStorage
  ArithmeticFusedSelectedTypedMarkWitness ArithmeticFusedSelectedTypedMarkTable ArithmeticFusedSelectedQuerySource ArithmeticFusedSelectedQueryTable
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
  ArithmeticSelectedStampProgram ArithmeticOffsetSubstitutionSetup ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticFusedSelectedIndexedInitialize.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rr:=ArithmeticSuperdevelopmentSubstitutionInduction.ren. Local Abbreviation rp:=ArithmeticOffsetSubstitutionSetup.rename_parameters.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation cap:=ArithmeticFusedSelectedQuerySource.cap. Local Abbreviation width:=ArithmeticFusedSelectedQuerySource.width.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sel:=ArithmeticSelectedStampStorage.sel.
@@ -31,7 +31,6 @@ Lemma origin_ren X Z w p D U T y m d oh th g h f:rename_formula f(origin X Z w p
 Proof. unfold origin,sel;cbn[rename_formula];rewrite ArithmeticSelectedStampLeaves.ready_ren,ArithmeticFusedSelectedTypedMarkTable.model_ren,ArithmeticUniformStampObservers.models_ren,
  !ArithmeticTypedEnvironmentSyntax.typing_rename,!ArithmeticFusedSelectedTypedMarkWitness.signed_ren,ArithmeticHereditaryNormalSyntax.normal_rename,ArithmeticSelectedStampProgram.selected_rename,
  ArithmeticOccurrenceCopyDescent.models_ren,ArithmeticOccurrenceCopyDescent.move_ren,ArithmeticFusedOccurrenceCopyShiftReconstruction.ent_ren;reflexivity. Qed.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H)in get t].
 Theorem assembled G X Z P w p Q U A B D V T y mark d oh th g h (o:=observer p Q U(cap X w))
  (I:derives G(origin X Z w p D V T y mark d oh th g h))(F:derives G(fund X P w))
  (Y:derives G(ArithmeticFusedSelectedPath.model(ArithmeticFusedSelectedPath.capacity(width X w))(w 14)))

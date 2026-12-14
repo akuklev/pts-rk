@@ -1,7 +1,7 @@
 (** The result product of an application-headed operator carries exactly
     the two component grades requested by its enclosing original call. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticCallCongruence ArithmeticBinaryConstructors
  ArithmeticArgumentPruning ArithmeticHereditaryNormalSetup ArithmeticWorkerBodyLabelledLambda ArithmeticRankedLookupInterfaces
  ArithmeticTypedSourceProductTyping ArithmeticBetaProductTyping ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves
@@ -12,14 +12,13 @@ Module ArithmeticFusedSelectedSpineProduct.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation app:=(binary TApp). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation comp:=ArithmeticTypedSourceProductTyping.components. Local Abbreviation sorted:=ArithmeticWorkerBodyLabelledLambda.sorted.
 Local Abbreviation grades:=ArithmeticRankedLookupInterfaces.grades. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation orig:=ArithmeticOriginalApplicationOccurrences.origin. Local Abbreviation model:=ArithmeticFusedSelectedSpineTable.model.
 Local Abbreviation branch:=ArithmeticFusedSelectedSpineView.branch. Local Abbreviation frame:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in field V].
 Definition component_pair G X n D f x T o u v j (M:derives G (ready X))
  (outer:derives G(orig X n D f x T o))(inner:derives G(orig X n D u v (pi(o 0)(o 1))j)):
  derives G(comp (obs X)n D (o 0)(o 1)(j 5)(o 2)(o 3)(o 4)(o 5)).

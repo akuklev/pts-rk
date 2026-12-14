@@ -4,14 +4,14 @@
     values, the sweep length and histories, the remaining source slots,
     and the sort of the source classifier. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets ArithmeticFusedCompactVariableOrigin ArithmeticFusedSymbolicRecursiveTyping
  ArithmeticGuardedPlateauDescent ArithmeticTypingRowDescent ArithmeticCapturedBinderRows ArithmeticNormalHistorySyntax ArithmeticArgumentPruning
  ArithmeticCallSyntax ArithmeticContextInsertionSyntax ArithmeticTypedVariable ArithmeticFusedSymbolicRecursivePair ArithmeticFusedSymbolicRecursiveBinder ArithmeticParallelPassObservation.
 Module ArithmeticFusedSymbolicSite.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation sub:=ArithmeticParallelPassObservation.sub.
 Local Abbreviation src:=ArithmeticFusedSymbolicRecursiveTyping.source. Local Abbreviation low:=ArithmeticTypingRowDescent.carrier.
 Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history.
@@ -39,7 +39,6 @@ Lemma state_bounded Q p q s:bounded (state Q p q s).
 Proof. unfold state,src,ArithmeticFusedCompactVariableOrigin.typed,receipt,row;repeat first [apply ArithmeticTypingRowDescent.result_bounded|
  apply ArithmeticNormalHistorySyntax.history_bounded|apply ArithmeticTypedEnvironmentSyntax.typing_bounded|apply ArithmeticHereditaryNormalSyntax.normal_bounded|
  apply fact_bounded|apply bounded_and|constructor]. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in field a].
 Definition run G Q p q (s:nat->term)(mp:derives G (frm p))(mq:derives G (frm q))(h:derives G (state Q p q s)):
  derives G (pair Q p q (s 0)(s 2)(s 3)(s 4)(s 5)(s 6)(s 7)(s 8)(s 9)(s 10)(s 11)(s 12)(s 13)(s 14)).
 Proof. apply and_intro;apply and_intro;[exact mp|field h|exact mq|field h]. Defined.

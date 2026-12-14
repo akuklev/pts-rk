@@ -2,7 +2,7 @@
     domain read and lift extend the wide offset evidence by one binder,
     preserving the original lookup table throughout. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer
  ArithmeticCapturedBinderRows ArithmeticFusedPathDeclarationHead ArithmeticFusedPathDeclarationHiddenBinder ArithmeticFusedPathDeclarationSquarePrice
  ArithmeticFusedPathDeclarationSortRanks ArithmeticFusedPathDeclarationVariableRank ArithmeticSourceSubstitutionReadbackPrice ArithmeticSuccessorDeductions
@@ -22,8 +22,8 @@ Local Abbreviation bp:=ArithmeticFusedPathDeclarationSquarePrice.bounds. Local A
 Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbreviation ev:=ArithmeticFusedSymbolicOffsetEvidence.evidence. Local Abbreviation pt:=ArithmeticFusedSymbolicOffsetEvidence.point.
 Local Abbreviation depth:=ArithmeticFusedSymbolicVariableDepth.depth. Local Abbreviation num:=ArithmeticTypedSourcePackets.nat_value. Local Abbreviation typed:=ArithmeticProjectedBinderWeakening.typed.
 Local Abbreviation ext:=(binary GExtend). Local Abbreviation srt:=(unary TSort). Local Abbreviation var:=(unary TVar).
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Import EAProofTactics.ProjectField.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Definition add G Q F T A budget v r n k C D u V U P dr h na ur c cv
  (ready:derives G(cfg Q F T A budget r))(credit:derives G(Le(iterate 1200 v)budget))(mp:derives G(conditions P))(size:derives G(bp P(iterate 1150 v)))

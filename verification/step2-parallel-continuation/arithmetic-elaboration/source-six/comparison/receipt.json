@@ -1,0 +1,39 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/source-six-comparison-ifz2cf9n",
+  "platform": "darwin",
+  "sources": {
+    "ManuscriptSourceSix.SelectedGrades": "a54d13137e43826bbc9261e40f1ec53046c843f0b02e367c81bcf74e2656b100",
+    "ManuscriptSourceSix.ProductComparison": "4f8ffd177f539a368d190fa4725c33a26d3ac0cc1b648514899a9251a1eee5f8",
+    "ManuscriptSourceSix.ApplicationHeadPacket": "8352beb256cf0c19210653dbbd76f251bc3ecb87f3f176a8a79266af914c9442",
+    "ManuscriptSourceSix.ApplicationHead": "f607b7565abfd4488bf5dced23ebe2e3839d0ebb391b6af448e52390b68c71f5",
+    "ManuscriptSourceSix.ApplicationView": "4e679bd6c4085c3a039801d6177dff1a079fa60beb88be38188123bb39731e6b",
+    "ManuscriptSourceSix.ApplicationParts": "3fa73be31aafaaab2601febb7f4d06a5fc9b889c049848a61bf33671b209e299"
+  },
+  "compile_reports": {
+    "ManuscriptSourceSix.SelectedGrades": 5,
+    "ManuscriptSourceSix.ProductComparison": 4,
+    "ManuscriptSourceSix.ApplicationHeadPacket": 3,
+    "ManuscriptSourceSix.ApplicationHead": 3,
+    "ManuscriptSourceSix.ApplicationView": 2,
+    "ManuscriptSourceSix.ApplicationParts": 3
+  },
+  "loadpath_sha256": "e6fdea2f5d0e5c39b03201cbb7e613e19065415cea4fc2ea9ae6a23b73bb7ee7",
+  "probes": [
+    "SelectedGrades.from_answer",
+    "SelectedGrades.funded",
+    "SelectedGrades.formations",
+    "ProductComparison.put",
+    "ProductComparison.read",
+    "ProductComparison.at_nodes",
+    "ApplicationHead.from_tree",
+    "ApplicationView.with_head",
+    "ApplicationParts.from_selected"
+  ],
+  "fully_checked": 2534,
+  "pristine_checked": 150,
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "dcf2ec7db882a654ed78df3f1a508a45fae03c8921d2354c3b2a2a3417426f86",
+  "driver_sha256": "02396a51fc4843065ee5926e77f335d9d223bf44d63f2d06d89b7ea57d3611a7",
+  "evidence_sha256": "d99458b607eb9af677abf5fb5444c561ff1f84027cd537313007233379013557"
+}

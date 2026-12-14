@@ -1,0 +1,89 @@
+{
+  "root": "ManuscriptSingleWeakening.Physical.use",
+  "check": "Single-job private incremental Rocq compilation",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "units": {
+    "SymbolicRules": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/SymbolicRules.v",
+      "source_sha256": "d5abd3af808f53acfd5011b78bf48220e5a953b085e86c311703f125ef79988f",
+      "object_sha256": "3c18bab82d03dfba9dcb7f2a14f7c8d47a168b986f22d659e7716134579d9a09",
+      "closed": 0,
+      "stage": "SymbolicRules-1796181102142798000.json",
+      "attempts": 2
+    },
+    "Symbolic": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/Symbolic.v",
+      "source_sha256": "6856f2514fa7eb0d4158db461f5ddccc08d878f6dddd9e503de3b4d0bdc779bd",
+      "object_sha256": "25fb7feffee3111e035c56a4e2a9c3d49b302aa6a0c1ee52daf1072318c4b209",
+      "closed": 1,
+      "stage": "Symbolic-1796181104575142000.json",
+      "attempts": 2
+    },
+    "SortOccurrence": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/SortOccurrence.v",
+      "source_sha256": "eb814ef5f43c7d3c6db92fe436ab1d50336e9484e124eec5535a0e4ec789991c",
+      "object_sha256": "cc3dc142c219072c555f337e57c81b273409bad0bc66f75ab325984d6f2b98d8",
+      "closed": 2,
+      "stage": "SortOccurrence-1796181106665468000.json",
+      "attempts": 1
+    },
+    "Tags": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/height/formation_join/choice/single/Tags.v",
+      "source_sha256": "b518c2fd87434c4785746663c689782508ff03e180f4b548decc2e26ca411a60",
+      "object_sha256": "85f97b078b2d2dc7263c5614a1e881034ab9e71f03dee3e2a5e5b7a1c11aa5e8",
+      "closed": 2,
+      "stage": "Tags-1796181212109666000.json",
+      "attempts": 3
+    },
+    "Graft": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/height/formation_join/choice/single/Graft.v",
+      "source_sha256": "1c42dff70a4350a3495b2be6bac7783052465d49d7ab5ec2f20ae5b0d80e1c81",
+      "object_sha256": "0499c2543c45e2f1b2de9e0b6e7723404bcc5690825230a0c95ba5da87642c4b",
+      "closed": 1,
+      "stage": "Graft-1796181216893953000.json",
+      "attempts": 1
+    },
+    "AtSort": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/height/formation_join/choice/single/AtSort.v",
+      "source_sha256": "d4be3b96d1eafe13b212cfbf61f3a37829fd7addf24ade372d052f9960bd2073",
+      "object_sha256": "b186872108fdcc75e6cb62205019efeeb7187735db887a683e3f77d6b0866615",
+      "closed": 1,
+      "stage": "AtSort-1796181308323470000.json",
+      "attempts": 2
+    },
+    "Floor": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/height/formation_join/choice/single/Floor.v",
+      "source_sha256": "eab7a744f6e9a97b22db202a09161014701a3d2bd4d075fa73dcbd9d2501e24a",
+      "object_sha256": "2def0a7171492f5058e56193a8f8e750bac9be632dde400ae9389269bb824323",
+      "closed": 1,
+      "stage": "Floor-1796181449729859000.json",
+      "attempts": 2
+    },
+    "OneLevel": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/height/formation_join/choice/single/OneLevel.v",
+      "source_sha256": "76bb601df54fbda2bcc6a182f7d691455f2f4a7c6c5b299409e45cc464c3ffd2",
+      "object_sha256": "e0ec752d8ec383947c9d74adab1719b80b42c9d763294c46fc8db1063ef886f4",
+      "closed": 3,
+      "stage": "OneLevel-1796181566698324000.json",
+      "attempts": 3
+    },
+    "AtBinder": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/height/formation_join/choice/single/AtBinder.v",
+      "source_sha256": "6ba46569117309a1c74efc0fe48926de188ff46fdcc5df1c436c13fbb0e9a6c6",
+      "object_sha256": "321b3aa584b6d3920dc282f4876b2d917c76f594cb377a73a3ba591f78ee98ba",
+      "closed": 1,
+      "stage": "AtBinder-1796181695954801000.json",
+      "attempts": 4
+    },
+    "Physical": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/height/formation_join/choice/single/Physical.v",
+      "source_sha256": "84ac2cc78ef61297fdd4e7e3411566789082eef1426a88753fc36225d257cfcf",
+      "object_sha256": "154aafc0c2b253a49e52c9292bf312f7a14ab8aae0542e567fd16e87be032e41",
+      "closed": 1,
+      "stage": "Physical-1796181764371678000.json",
+      "attempts": 1
+    }
+  },
+  "dune_sha256": "d03229ed830bfeba59b51a22b194399da5dd6742868f971ebeaa6531ee2c8600",
+  "scope": "Original sort formation, both selected witnesses on the same checker and tagger. Physical height-one counterexample to arbitrary unchanged horizon. No fresh recursive or pristine audit and no registered Dune run in this milestone."
+}

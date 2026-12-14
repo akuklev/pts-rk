@@ -1,6 +1,6 @@
 (** Read a counted Standard prefix followed by the physical greedy history in a fresh full checker. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHeadPathProgram ArithmeticBinaryConstructors
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourcePackets ArithmeticTypedModelSyntax
  ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticSourceSubstitutionDestination ArithmeticGreedyBoundedEndpoint
@@ -14,7 +14,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticDevelopedClassifierPrefix.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticBinaryConstructors.ArithmeticBinaryConstructors.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticBinaryConstructors.ArithmeticBinaryConstructors EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation fr:=ArithmeticParallelPassObservation.frame. Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
@@ -22,7 +22,6 @@ Local Abbreviation pre:=ArithmeticLambdaWorkerProfile.prefix. Local Abbreviation
 Local Abbreviation sx:=ArithmeticConstructedStandardReadbackSyntax.syntax_bound. Local Abbreviation nx:=ArithmeticConstructedStandardReadbackSyntax.normal_bound.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate. Local Abbreviation pi:=(binary TPi).
 Local Abbreviation adv:=ArithmeticFusedSymbolicClassifierAdvance.advanced. Local Abbreviation exposed:=ArithmeticFusedSymbolicResidualProduct.exposed.
-Local Ltac lift m a law:=let h:=fresh in pose proof (m _ a) as h;rewrite law in h;exact h.
 Definition finish G n t z Z:=forall J f Y d,mv G J f->derives J(conditions Y)->
  derives J(read Y (rn f n)(rn f t)d(rn f z))->derives J(rename_formula f Z).
 Definition unpack G B n t z Z (pkg:derives G(ArithmeticConstructedStandardReadbackSyntax.package B n t z))(go:finish G n t z Z):derives G Z.

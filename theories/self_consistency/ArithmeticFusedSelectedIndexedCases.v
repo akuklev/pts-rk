@@ -2,7 +2,7 @@
     calibrated mark before any copy. Every other operand keeps its signed
     original mark and its registered typed lookup. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedPathDeclarationVariableLaw StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticDomainSyntax
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedPathDeclarationVariableLaw StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticDomainSyntax
  ArithmeticInductionSyntax ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticBinaryConstructors ArithmeticArgumentPruning
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticSelectedDeclarations
  ArithmeticWorkerBodyLabelledLambda ArithmeticTypingShiftSetup ArithmeticSourceBinderOffsets ArithmeticProjectedRawInput ArithmeticProjectedNestedHistories
@@ -29,19 +29,19 @@ Qed.
 Definition products G X n k C D V b:=forall J f A B,mv G J f->derives J(Eq(rn f V)(pi A B))->derives J(roots(obs(ren f X))(rn f n)(rn f k)(rn f C)(rn f D)A B(rn f b)).
 Definition prices G X n k C D T c u V i:=forall J f,mv G J f->derives J(Not(shape true(rn f u)))->
  rates J(ren f X)(rn f n)(rn f k)(rn f C)(rn f D)(rn f T)(rn f c)(rn f u)(rn f V)(rn f i).
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
-Theorem at_seed G X S n k C D T c u V b i d v q y result (H:seed G X S n k C D T c u V b i d v q)
+Local Ltac take m h law := ea_transport m h law.
+Theorem with_address linked G X S n k C D T c u V b i d v q y result (H:seed G X S n k C D T c u V b i d v q)
  (O:derives G(actual(obs X)n D u V b i))(scope:sc G n u)(raw:val G v n k u T y)
- (product:products G X n k C D V b)(neutral:prices G X n k C D T c u V i)(go:endpoint G X q n y d result):derives G result.
+ (product:products G X n k C D V b)(neutral:prices G X n k C D T c u V i)(go:ArithmeticFusedSelectedIndexedSigned.endpoint_at linked G X q n k C V y d result):derives G result.
 Proof.
  destruct H as [M F N TY track un ut sorted cut credit nb ub tb clock].
  eapply(classify G u result).
  - intros K f A body m literal;pose(value:=ArithmeticProjectedNestedHistories.value_up _ _ _ _ _ _ _ K f m raw).
-   eapply(ArithmeticFusedSelectedIndexedSigned.at_value K(ren f X)(ds f S)(rn f n)(rn f k)(rn f C)(rn f D)(rn f T)(rn f c)(rn f u)(rn f V)(rn f b)(rn f i)(rn f d)(rn f v)(rr f q)(rn f y)A body(rn f b)_
+   eapply(ArithmeticFusedSelectedIndexedSigned.at_value_with linked K(ren f X)(ds f S)(rn f n)(rn f k)(rn f C)(rn f D)(rn f T)(rn f c)(rn f u)(rn f V)(rn f b)(rn f i)(rn f d)(rn f v)(rr f q)(rn f y)A body(rn f b)_
    ltac:(take m M ArithmeticSelectedStampLeaves.ready_ren)ltac:(take m F ArithmeticSelectedDeclarationHead.inputs_ren)ltac:(take m N ArithmeticHereditaryNormalSyntax.normal_rename)
    ltac:(pose proof(m _ TY)as h;rewrite ArithmeticTypedEnvironmentSyntax.typing_rename,ArithmeticArgumentPruning.unary_rename in h;exact h)
    ltac:(take m track ArithmeticSelectedDeclarations.tracks_ren)ltac:(take m O ArithmeticSourceBinderOffsets.input_ren)literal(m _ cut)(m _ credit)(ArithmeticProjectedRawInput.scoped_up _ _ _ _ _ m scope)value
-   ltac:(take m clock ArithmeticParallelPassObservation.frame_rename));[|exact(ArithmeticFusedSelectedIndexedEndpoint.later _ _ _ _ _ _ _ _ _ m go)].
+   ltac:(take m clock ArithmeticParallelPassObservation.frame_rename));[|exact(ArithmeticFusedSelectedIndexedSigned.later linked _ _ _ _ _ _ _ _ _ _ _ _ m go)].
    intros J g B more eq;pose(join:=ArithmeticSourceStageSelection.compose _ _ _ _ _ m more);rewrite ren_comp;repeat rewrite rename_term_comp.
    rewrite rename_term_comp in eq;exact(product J(fun i=>g(f i))(rn g A)B join eq).
  - intros K f m rigid;pose(value:=ArithmeticProjectedNestedHistories.value_up _ _ _ _ _ _ _ K f m raw).
@@ -51,8 +51,9 @@ Proof.
    ltac:(take m M ArithmeticSelectedStampLeaves.ready_ren)ltac:(take m F ArithmeticSelectedDeclarationHead.inputs_ren)nf0 body ltac:(take m track ArithmeticSelectedDeclarations.tracks_ren)
    ltac:(take m un ArithmeticHereditaryNormalSyntax.normal_rename)ltac:(take m ut ArithmeticTypedEnvironmentSyntax.typing_rename)ltac:(take m sorted ArithmeticWorkerBodyLabelledLambda.sorted_rename)
    (m _ cut)(m _ credit)(ArithmeticProjectedRawInput.scoped_up _ _ _ _ _ m scope)value ltac:(take m clock ArithmeticParallelPassObservation.frame_rename)).
-   eapply ArithmeticFusedSelectedIndexedNeutralSigned.at_sources;[take m M ArithmeticSelectedStampLeaves.ready_ren|exact body|exact nf0|take m ut ArithmeticTypedEnvironmentSyntax.typing_rename|
-    exact rigid|exact(neutral K f m rigid)|take m clock ArithmeticParallelPassObservation.frame_rename|exact(ArithmeticFusedSelectedIndexedEndpoint.later _ _ _ _ _ _ _ _ _ m go)].
+   eapply(ArithmeticFusedSelectedIndexedNeutralSigned.at_sources_with linked);[take m M ArithmeticSelectedStampLeaves.ready_ren|exact body|exact nf0|take m ut ArithmeticTypedEnvironmentSyntax.typing_rename|
+    exact rigid|exact(neutral K f m rigid)|take m clock ArithmeticParallelPassObservation.frame_rename|exact(ArithmeticFusedSelectedIndexedSigned.later linked _ _ _ _ _ _ _ _ _ _ _ _ m go)].
 Qed.
+Definition at_seed:=with_address false.
 End ArithmeticFusedSelectedIndexedCases.
 Print Assumptions ArithmeticFusedSelectedIndexedCases.at_seed.

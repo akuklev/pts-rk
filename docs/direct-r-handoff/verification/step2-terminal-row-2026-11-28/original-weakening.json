@@ -1,0 +1,233 @@
+{
+  "base": "2990dd55",
+  "compile": {
+    "modules/ArithmeticSubstitutionCommutation": {
+      "command": [
+        "bash",
+        "check.sh",
+        "modules/ArithmeticSubstitutionCommutation.v"
+      ],
+      "start": "2026-11-29T06:50:00.999972+00:00",
+      "end": "2026-11-29T06:50:02.222100+00:00",
+      "seconds": 1.22,
+      "exit": 0,
+      "log": "ArithmeticSubstitutionCommutation.fresh.log",
+      "log_sha256": "9c1f6cf40b5885a6bead6f8521931186c53f3ad3dff37f4bad0236b1bfcbb05e",
+      "source_sha256": "9ce100b75d8089714d71356399336ce554ea382d225ddaf0ae12549d1557b2ed",
+      "object_sha256": "f8abcf8a71a1656087041895dea839757815652f0c7f21ef7cfa8fba9218b03f",
+      "closed": 1
+    },
+    "rules/SubstRules": {
+      "command": [
+        "bash",
+        "check.sh",
+        "rules/SubstRules.v"
+      ],
+      "start": "2026-11-29T06:50:02.223046+00:00",
+      "end": "2026-11-29T06:50:42.965382+00:00",
+      "seconds": 40.74,
+      "exit": 0,
+      "log": "SubstRules.fresh.log",
+      "log_sha256": "300535b9491ab7ac86233f12207d49488fcbf8ff9c74088b198d42c0668e3c01",
+      "source_sha256": "3b2c19f86b22ee2443f8efa317114c1bfd23ee212eef77473e45269e2db64f31",
+      "object_sha256": "f3a47267fbfb9b0b95868c0272c115e436b9a458af707df1737e83c5b676ef71",
+      "closed": 2
+    },
+    "Basis": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Basis.v"
+      ],
+      "start": "2026-11-29T06:50:42.969843+00:00",
+      "end": "2026-11-29T06:50:44.051020+00:00",
+      "seconds": 1.08,
+      "exit": 0,
+      "log": "Basis.fresh.log",
+      "log_sha256": "799e56dc7c045c6915b5d9d2f91989f26b3726162538b32584ddc50b2020b81b",
+      "source_sha256": "fee378c1d8f38a5b56cb92dc47ab3c98afd6d538018b70ec7cc891a94f4cb552",
+      "object_sha256": "5f9ff49a62d6a0158ac0aeae4f91a734b41cba3d86ab734433927fc6e5015ef6",
+      "closed": 2
+    },
+    "Diagram": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Diagram.v"
+      ],
+      "start": "2026-11-29T06:50:44.051883+00:00",
+      "end": "2026-11-29T06:50:51.311699+00:00",
+      "seconds": 7.26,
+      "exit": 0,
+      "log": "Diagram.fresh.log",
+      "log_sha256": "dfea9ee54302210bdc5707829eed86c5638d22094fc8cdba2f69a00f72b069e6",
+      "source_sha256": "a67db2f90a5cb5a0f9956f089d3d81870bc6a68d6a63a8c260cc67a4b88eb8e6",
+      "object_sha256": "cb25358dfffa654dda47a69cdfd441508e9caabb4e41301f6a51e345c25a659b",
+      "closed": 1
+    },
+    "LookupLeaf": {
+      "command": [
+        "bash",
+        "check.sh",
+        "LookupLeaf.v"
+      ],
+      "start": "2026-11-29T06:50:51.313040+00:00",
+      "end": "2026-11-29T06:51:01.524972+00:00",
+      "seconds": 10.21,
+      "exit": 0,
+      "log": "LookupLeaf.fresh.log",
+      "log_sha256": "03c060e5abd420c5315ef45ea02eda5960f29f8c17008aa9992ac87feb2b8cdd",
+      "source_sha256": "d8d86eb17154ccf4d3f7ba41b74ad682345a3033b13822df3e355f4e0eab3e13",
+      "object_sha256": "97e07e0027ce580ecc66b4d2f229b3fcde7af708bde2c5d8beba8baca8088ccf",
+      "closed": 1
+    },
+    "Shifted": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Shifted.v"
+      ],
+      "start": "2026-11-29T06:51:01.526117+00:00",
+      "end": "2026-11-29T06:51:23.648482+00:00",
+      "seconds": 22.12,
+      "exit": 0,
+      "log": "Shifted.fresh.log",
+      "log_sha256": "b501eac449cf623c511f8977554d42479ce09756638b77f6e96e2a81845f2222",
+      "source_sha256": "26c4ede615a5907a5460e717a0191af8717ecb5ca7c2c632ff1f2898ec21feac",
+      "object_sha256": "e079103368f278f3009370499ad90a82c26941a51af88b523b2bcc54382ece32",
+      "closed": 1
+    },
+    "Origin": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Origin.v"
+      ],
+      "start": "2026-11-29T06:51:23.650584+00:00",
+      "end": "2026-11-29T06:51:25.590985+00:00",
+      "seconds": 1.94,
+      "exit": 0,
+      "log": "Origin.fresh.log",
+      "log_sha256": "100ca5d08549a8dbe3c97beb0df2ae5247007e451d8c61156bc796b85a4844fe",
+      "source_sha256": "d67bd3e6c0d9a2296599ddc3df4a103d278672b1cb6cc149247375cad0e942e5",
+      "object_sha256": "52e0134c4fb40a6728dc8432c847d687959967de5694c7e03bcd9d4573f2350e",
+      "closed": 2
+    },
+    "Carrier": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Carrier.v"
+      ],
+      "start": "2026-11-29T06:51:25.594143+00:00",
+      "end": "2026-11-29T06:51:28.168573+00:00",
+      "seconds": 2.57,
+      "exit": 0,
+      "log": "Carrier.fresh.log",
+      "log_sha256": "c17cd2827fef324e335865223a58aafe0a302576dea157e637cdc4fc181c822d",
+      "source_sha256": "b9d97fca1c5e10309ad4698a027070ee9df261d5091f7423df16d48973b7028c",
+      "object_sha256": "1fbb171bf35a606db389293669dcf257e73b7658a19cb06f4864724ca1ec8c7d",
+      "closed": 1
+    },
+    "Square": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Square.v"
+      ],
+      "start": "2026-11-29T06:51:28.169630+00:00",
+      "end": "2026-11-29T06:51:29.381946+00:00",
+      "seconds": 1.21,
+      "exit": 0,
+      "log": "Square.fresh.log",
+      "log_sha256": "6d1e270a0411405304e08c8d96c01e76a1257b2522f87b217632c78d0627620c",
+      "source_sha256": "b0db33d9dda7e03a67bce52dcb9fff173d4bdff57bc92d02d2b75b72143bdcdc",
+      "object_sha256": "39ca5392e471fc3fe002a6d27d4071bd5b38712f17d1ae2068e20a144e2b8389",
+      "closed": 1
+    },
+    "Funded": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Funded.v"
+      ],
+      "start": "2026-11-29T06:51:29.382510+00:00",
+      "end": "2026-11-29T06:52:00.960712+00:00",
+      "seconds": 31.58,
+      "exit": 0,
+      "log": "Funded.fresh.log",
+      "log_sha256": "b5fc3a29c4ee0253e1ecd720f2f9e820a8133e894bcc52763b05bb38df898741",
+      "source_sha256": "e8e4bed7d5c46d9427e0c7e9f8b4e649ac62ec78897157064c5a1b83348adb31",
+      "object_sha256": "7c4385d36082eb23945c8bb3605778eb26a177842a4452b70719723ccef6f715",
+      "closed": 2
+    }
+  },
+  "kernel": {
+    "command": [
+      "bash",
+      "check.sh",
+      "kernel",
+      "-norec",
+      "PTSrk.SelfConsistency.ArithmeticSubstitutionCommutation",
+      "-norec",
+      "CutTransform.SubstRules",
+      "-norec",
+      "OriginalWeakening.Basis",
+      "-norec",
+      "OriginalWeakening.Diagram",
+      "-norec",
+      "OriginalWeakening.LookupLeaf",
+      "-norec",
+      "OriginalWeakening.Shifted",
+      "-norec",
+      "OriginalWeakening.Origin",
+      "-norec",
+      "OriginalWeakening.Carrier",
+      "-norec",
+      "OriginalWeakening.Square",
+      "-norec",
+      "OriginalWeakening.Funded"
+    ],
+    "start": "2026-11-29T06:52:00.962291+00:00",
+    "end": "2026-11-29T06:52:25.914283+00:00",
+    "seconds": 24.95,
+    "exit": 0,
+    "log": "kernel.fresh.log",
+    "log_sha256": "665325d509800299495b51ca8ce78d0429d6e411718ca33a64b5cc86858ae13d"
+  },
+  "prerequisite": "original-proof-projection.json",
+  "prerequisite_sha256": "790642665d3431f04eb4ba0d8bc1c034c905ceb733649387892f1c5968b07cbe",
+  "input_objects": {
+    "_build/step2-original-tree/input/Projected.vo": "234fad263457b4ef7190b81fe28ee25a61c3b2800b42f676d6f96df2ad0eb886",
+    "_build/direct-cut.PK1oBVUt/CutSquare.vo": "00d76a0c90469191a178432412d9de135012c06fa8e6e58db77b5b7b8f867f53"
+  },
+  "output_carrier_height": 520,
+  "total_with_input_and_regenerated_table": 874,
+  "scope": "Original weakening at the empty and variable leaves, arbitrary insertion cutoff, and reconstruction of both dependent substitution guards using shifts. A singleton fixes the original insertion site. Aggregate carrier and regenerated table fit the 1100-level test. Full weakening and substitution remain open.",
+  "archive": "original-weakening.tar.gz",
+  "archive_sha256": "20aed8b1d0b3a8d658f19f5af93c015f1f4ff951318118c0739dfd86a6c31e12",
+  "recursive": {
+    "command": [
+      "bash",
+      "check.sh",
+      "kernel",
+      "-silent",
+      "OriginalWeakening.Basis",
+      "OriginalWeakening.Diagram",
+      "OriginalWeakening.LookupLeaf",
+      "OriginalWeakening.Shifted",
+      "OriginalWeakening.Origin",
+      "OriginalWeakening.Carrier",
+      "OriginalWeakening.Square",
+      "OriginalWeakening.Funded"
+    ],
+    "start": "2026-11-29T06:52:26.009940+00:00",
+    "end": "2026-11-29T07:07:26.254719+00:00",
+    "seconds": 900.24,
+    "exit": 124,
+    "log": "recursive.fresh.log",
+    "log_sha256": "f95530585c47ae62802c6e71259d45facb1a3f2f07536142bff44069bc9bf5f1",
+    "pristine_sha256": "f8d07a2a39d7c3c4a4377cbad3efadbff50cd7db9877aa8f210562d5c86aa489",
+    "inventory_matches_fresh_pristine": false
+  }
+}

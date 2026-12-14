@@ -1,0 +1,234 @@
+{
+  "head": "2990dd55",
+  "source": "signed-projected-binders.json",
+  "prior_archive_sha256": "02633b2b758a1183749d6a3ce813ea41a77321dd1ee5a08136596795e7a36e69",
+  "total_objects": 2816,
+  "new_kernel_checked": 12,
+  "supplement": [],
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "closed_reports": 15,
+  "stages": {
+    "Filter": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/forward-paid-czv_ps2b/growing/Filter.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:14:31.786491+00:00",
+      "end": "2026-11-29T16:14:35.095540+00:00",
+      "seconds": 3.31,
+      "log_sha256": "5e7dcc67b304b032cccaaa6a445112d01b57bedc46c81ef390d8e4dcfb90c151",
+      "closed": 1,
+      "source_sha256": "ee0a34e88949e2f1631ef861f445ba6ca7e110dc4482bf1acee26bdd688c684a",
+      "object_sha256": "8ef32262ae462f0aeb26fa6ace025f1133df002f3c5bcc500a16032d3beca58e"
+    },
+    "Seed": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/forward-paid-czv_ps2b/growing/Seed.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:14:35.097038+00:00",
+      "end": "2026-11-29T16:14:38.765251+00:00",
+      "seconds": 3.67,
+      "log_sha256": "de79a52c4a2568842d09e01692f0d3cb823e4e56c1df30af4c2921de195de843",
+      "closed": 2,
+      "source_sha256": "74b196117707d8199c6866b84adc762588fd71e0f9fd2ec3c1ce4a63db8e9899",
+      "object_sha256": "fad567bc858516c67399860c27065ee2d867e0b44fbfb9554db91b6e2de2f906"
+    },
+    "Route": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/forward-paid-czv_ps2b/paid/Route.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:14:38.766850+00:00",
+      "end": "2026-11-29T16:14:41.846315+00:00",
+      "seconds": 3.08,
+      "log_sha256": "af2a0e0ef33f9338e2a5c857384faac9ddda5d6426a17e7a89ce3a80a609f19c",
+      "closed": 1,
+      "source_sha256": "16e73c6c4512e7676e89cbff312844a954970aa457d775032558005c2c140d03",
+      "object_sha256": "e75133689e004976e9fb0c2bb8b52835b7f018ce9a58209df88e6239bea8c01d"
+    },
+    "Absent": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/forward-paid-czv_ps2b/paid/Absent.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:14:41.847526+00:00",
+      "end": "2026-11-29T16:14:45.194208+00:00",
+      "seconds": 3.35,
+      "log_sha256": "7404b1225fcf2239e025eb7d26006c42e9b85c6c90541a12c67ce19bb133306f",
+      "closed": 1,
+      "source_sha256": "273ef01dfab0373cb68dd62268ea76c9ed4656d0a1761331d2b4870a99ffbb04",
+      "object_sha256": "1ac7970b7bfc46a03e10b10c85ac40f0b568ec13a9ef3e60b3a0321a9fb4d384"
+    },
+    "Origin": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/forward-paid-czv_ps2b/paid/Origin.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:14:45.195512+00:00",
+      "end": "2026-11-29T16:14:48.472373+00:00",
+      "seconds": 3.28,
+      "log_sha256": "c627c7cc8191beb6217a9d41f248514346e9c5468df1ed411acf03f5bb4eca1c",
+      "closed": 1,
+      "source_sha256": "d070b1f260406207bec9a5a9d483c1a2e3806a62e68f4b9aed560602b6e349c5",
+      "object_sha256": "5975034e984de290e407b174817e6ff063bd72965282b9e220d98cac4f0cde5b"
+    },
+    "Node": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/forward-paid-czv_ps2b/paid/Node.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:14:48.473646+00:00",
+      "end": "2026-11-29T16:14:51.649011+00:00",
+      "seconds": 3.18,
+      "log_sha256": "672cb313923022cf98f5f726c0f3ffdcc926e39f5d60c6afd5c59bee5255b21b",
+      "closed": 1,
+      "source_sha256": "71c5dc437e045d1ee8a33d54637ca5ee0f6cadb2fbf2d5129e05ebdc86512532",
+      "object_sha256": "330f2ba3acb024363c5d6992496ac43d72b7ab68fada8b29550d6382a6ca6ce7"
+    },
+    "Travel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/forward-paid-czv_ps2b/paid/Travel.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:14:51.650473+00:00",
+      "end": "2026-11-29T16:14:55.636967+00:00",
+      "seconds": 3.99,
+      "log_sha256": "ac5c1d1b3ab3baa47373528893c76f566e31681cdba0f58815726dadf7502894",
+      "closed": 1,
+      "source_sha256": "bfc636fb7a05b8a882b3c62397b8e12b707018bc1d2d82b9a3414c97e5c04a2f",
+      "object_sha256": "ff5fc2669cf7c71c9045377674ae0dfb629536123c53d104d56e98a9efc0c61b"
+    },
+    "ApplicationOrigin": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/forward-paid-czv_ps2b/ApplicationOrigin.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:14:55.638251+00:00",
+      "end": "2026-11-29T16:15:01.432524+00:00",
+      "seconds": 5.79,
+      "log_sha256": "d50b85de6b30b9d95924b6d1468c5b0d57603ab95453c4065b7a6d416f12c87a",
+      "closed": 1,
+      "source_sha256": "0e7db2b554db2a1a03fefdc766466e84b74b2848b6f4c07fbbfcefb4999de6e4",
+      "object_sha256": "675cd8fe5eabd1f22d4633d952795f2dd02aa12ad4c2c8935db619cf3cb277c9"
+    },
+    "ForwardApplication": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/forward-paid-czv_ps2b/ForwardApplication.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:15:01.434449+00:00",
+      "end": "2026-11-29T16:15:04.549297+00:00",
+      "seconds": 3.11,
+      "log_sha256": "09cd571458e6e330d1954affffadec5791c0c23188f69c8c3b788ee680c10d1d",
+      "closed": 1,
+      "source_sha256": "5ba4a6eb684bfd160dd396179b87e57298dea295d9695e42be52df51dd8a3ea6",
+      "object_sha256": "1e71f9faad167a8e5085f6dcf30e27dba9eaf18ca8c982da096a76d8e69b69d9"
+    },
+    "ForwardEndpoint": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/forward-paid-czv_ps2b/ForwardEndpoint.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:15:04.550557+00:00",
+      "end": "2026-11-29T16:15:07.943533+00:00",
+      "seconds": 3.39,
+      "log_sha256": "67b4d6b8ff843d41c9d121b8854ef683c84d3ad64ad95937e742474652476d3e",
+      "closed": 2,
+      "source_sha256": "a5447fe3fbeeec3216e8716d6186f90490f59adadeb3370ab1b6b8f7d00569bb",
+      "object_sha256": "c01a30a8e6c4ad4d047acf0df482e9336d48170e057f298f9fcaf7e8ed4ad84c"
+    },
+    "PaidApplication": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/forward-paid-czv_ps2b/PaidApplication.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:15:07.944880+00:00",
+      "end": "2026-11-29T16:15:15.258938+00:00",
+      "seconds": 7.31,
+      "log_sha256": "7ed45b47def6ee304a3d5d3024c918acb5ae35ebe9da1301714732637ed73727",
+      "closed": 1,
+      "source_sha256": "520c21e14537701dad136581a2f659d1004cdb4dc286d88853fa36205363b3eb",
+      "object_sha256": "bd44ffd86441037d1b2b9d0132032622ef5e2d7a57024b2e6f89e80a846c3d87"
+    },
+    "ForwardPaid": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/forward-paid-czv_ps2b/ForwardPaid.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:15:15.260727+00:00",
+      "end": "2026-11-29T16:15:18.761700+00:00",
+      "seconds": 3.5,
+      "log_sha256": "596e0c5fd0f853f1d7bcb73d977af49967d4bffa1b739cf417eab6bd6d47bf23",
+      "closed": 2,
+      "source_sha256": "24e226a9eeb163dff3461637f9201167923d8ac57179db334763c13d91c07e76",
+      "object_sha256": "b9301ca50d2d2dcfcbe40b7ee61eaaae011157d3333148d7bf5c9b9b75c866fe"
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-paid-forward.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "Growing.Filter",
+        "-norec",
+        "Growing.Seed",
+        "-norec",
+        "PaidRoute.Route",
+        "-norec",
+        "PaidRoute.Absent",
+        "-norec",
+        "PaidRoute.Origin",
+        "-norec",
+        "PaidRoute.Node",
+        "-norec",
+        "PaidRoute.Travel",
+        "-norec",
+        "LocalLookup.ApplicationOrigin",
+        "-norec",
+        "LocalLookup.ForwardApplication",
+        "-norec",
+        "LocalLookup.ForwardEndpoint",
+        "-norec",
+        "LocalLookup.PaidApplication",
+        "-norec",
+        "LocalLookup.ForwardPaid"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:15:18.762595+00:00",
+      "end": "2026-11-29T16:15:35.305607+00:00",
+      "seconds": 16.54,
+      "log_sha256": "83d6424b4db751217f2615c1c7766299380289067f18208c715d0ca30b37354d"
+    }
+  },
+  "archive": "forward-paid-application.tar.gz",
+  "archive_sha256": "adb9ba7aa7246967d10a796b1d00ee0257573f70ef27f49c5b7085181c3667f2",
+  "scope": "Forward comparison of a changing structural application at the caller's actual universe in a single destination original checker. Two signed child comparisons at the original application introduction remain premises. The original projected application pays for its entire classifier conversion route. Level 661 suffices for source level 526. The caller's small selected projection and unconditional child comparisons remain open."
+}

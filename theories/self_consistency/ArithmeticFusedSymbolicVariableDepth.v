@@ -1,17 +1,16 @@
 (** The de Bruijn cutoff counts exactly the binders entered since the
     original capture. Domain projection keeps it fixed; codomain projection
     and retained-lambda projection increment it with the target depth. *)
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFusedSymbolicSiteGraph ArithmeticFusedSymbolicSiteStep ArithmeticFusedSymbolicPathInvariant ArithmeticFusedSymbolicPathPrices
  ArithmeticFusedSymbolicSortedSite ArithmeticFusedSymbolicSortedGraph ArithmeticFusedSymbolicSortedEdge ArithmeticFusedSymbolicSortedPathInvariant
  ArithmeticFusedSymbolicCapturedRoot ArithmeticFusedSymbolicVectorClock ArithmeticParallelPassObservation ArithmeticDigitBounds.
 Module ArithmeticFusedSymbolicVariableDepth.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation slots:=ArithmeticFusedSymbolicPathPrices.slots.
 Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path. Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex.
 Local Abbreviation spath:=ArithmeticFusedSymbolicSortedGraph.path. Local Abbreviation sv:=ArithmeticFusedSymbolicSortedGraph.vertex.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Definition depth n0 k n:=Eq (Add n0 k)n.
 Definition same G n0 k n k' n' (h:derives G (depth n0 k n))(ek:derives G (Eq k' k))(en:derives G (Eq n' n)):derives G (depth n0 k' n').
 Proof. eapply transitivity;[apply addition_right;exact ek|eapply transitivity;[exact h|apply symmetry;exact en]]. Defined.

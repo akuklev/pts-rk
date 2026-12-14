@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptMeasuredEqualityCaller)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost ManuscriptSourceCoherence
+  ManuscriptArithmeticPass ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptFormationGraph
+  ManuscriptFormationOperator ManuscriptFormationOffer ManuscriptFormationJoin ManuscriptSourceDescendants
+  ManuscriptFormationEquality ManuscriptFormationPairs ManuscriptTraceRegularity ManuscriptMeasuredRules
+  ManuscriptMeasuredCongruence ManuscriptEqualityFamily ManuscriptMeasuredBeta ManuscriptMeasuredEqConversion))

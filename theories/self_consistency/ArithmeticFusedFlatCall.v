@@ -1,7 +1,7 @@
 (** The computed dependent application and a guarded certificate for its
     next use share the exact output witnesses of the same zero worker. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedZeroFrameActions StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticClauseFormula ArithmeticClauseAssignments ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedZeroFrameActions StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticClauseFormula ArithmeticClauseAssignments ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryConstructors ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax
  ArithmeticFusedBinderAssembly ArithmeticFusedWorkerStep ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameLeaves ArithmeticFusedZeroFrameProvider ArithmeticFusedZeroFrameWitnesses ArithmeticFusedReturnedOrigin ArithmeticFusedFlatOrigin ArithmeticFusedFlatFuture ArithmeticFusedFlatPair
  ArithmeticJointApplicationAssembly ArithmeticCallSyntax ArithmeticArgumentPruning ArithmeticBinaryConstructors.
@@ -10,7 +10,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedZeroFrameSyntax.ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameLeaves.ArithmeticFusedZeroFrameLeaves ArithmeticFusedZeroFrameProvider.ArithmeticFusedZeroFrameProvider.
+ ArithmeticFusedZeroFrameSyntax.ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameLeaves.ArithmeticFusedZeroFrameLeaves ArithmeticFusedZeroFrameProvider.ArithmeticFusedZeroFrameProvider EAProofTactics.ProjectGet.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation sort:=(unary TSort).
 Local Abbreviation ext:=(binary GExtend).
@@ -21,7 +21,6 @@ Local Abbreviation value:=ArithmeticFusedWorkerStep.value.
 Local Abbreviation accepts:=ArithmeticFusedFlatOrigin.accepts.
 Local Abbreviation answer:=ArithmeticFusedFlatFuture.answer.
 Local Abbreviation rn:=rename_term.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Definition source O (f:nat->term) c j:=And (typing O (Succ(f 0))(f 1)(f 10)(f 11)) (And (nf O (Succ(f 0))(f 10))
  (And (typing O (Succ(f 0))(f 1)(f 11)(sort c)) (grd O c j))).
 Definition cover Q N B (f:nat->term) ann:=And (conditions N) (And (Le (syntax_bound Q)(syntax_bound N)) (And (Le (normal_bound Q)(normal_bound N))

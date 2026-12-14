@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptMeasuredEqConversion)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticDecoration ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationDepth
+  ManuscriptFormationGraph ManuscriptFormationOperator ManuscriptFormationOffer ManuscriptFormationPairs
+  ManuscriptFormationEquality ManuscriptTraceRegularity ManuscriptMeasuredRules ManuscriptMeasuredBinder))

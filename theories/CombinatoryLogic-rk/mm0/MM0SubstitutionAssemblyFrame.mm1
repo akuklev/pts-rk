@@ -6,261 +6,129 @@ import "PTSScopeExtension.mm1";
 @_ def mm0SOperationFrame (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat): wff =
  $ ptsScoped n A0 /\ (ptsScoped n B0 /\ (ptsScoped n C0 /\ (ptsScoped n F0 /\ (ptsScoped n G0 /\ (ptsLifted 0 A0 A1 /\ (ptsLifted 0 A1 A2 /\ (ptsLifted 0 A2 A3 /\ (ptsLifted 0 A3 A4 /\ (ptsLifted 0 A4 A5 /\ (ptsLifted 0 A5 A6 /\ (ptsLifted 0 B0 B1 /\ (ptsLifted 0 B1 B2 /\ (ptsLifted 0 B2 B3 /\ (ptsLifted 0 B3 B4 /\ (ptsLifted 0 B4 B5 /\ (ptsLifted 0 B5 B6 /\ (ptsLifted 0 C0 C1 /\ (ptsLifted 0 C1 C2 /\ (ptsLifted 0 C2 C3 /\ (ptsLifted 0 C3 C4 /\ (ptsLifted 0 C4 C5 /\ (ptsLifted 0 C5 C6 /\ (ptsLifted 0 F0 F1 /\ (ptsLifted 0 F1 F2 /\ (ptsLifted 0 F2 F3 /\ (ptsLifted 0 F3 F4 /\ (ptsLifted 0 F4 F5 /\ (ptsLifted 0 F5 F6 /\ (ptsLifted 0 G0 G1 /\ (ptsLifted 0 G1 G2 /\ (ptsLifted 0 G2 G3 /\ (ptsLifted 0 G3 G4 /\ (ptsLifted 0 G4 G5 /\ (ptsLifted 0 G5 G6)))))))))))))))))))))))))))))))))) $;
 
-theorem sScopeA0 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped n A0 $ =
- 'anl;
-
-theorem sScopeB0 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped n B0 $ =
- '(syl anl anr);
-
-theorem sScopeC0 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped n C0 $ =
- '(syl (syl anl anr) anr);
-
-theorem sScopeF0 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped n F0 $ =
- '(syl (syl (syl anl anr) anr) anr);
-
-theorem sScopeG0 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped n G0 $ =
- '(syl (syl (syl (syl anl anr) anr) anr) anr);
-
-theorem sShiftA0 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 A0 A1 $ =
- '(syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr);
+do (frame-projections 'mm0SOperationFrame
+  '(sScopeA0 sScopeB0 sScopeC0 sScopeF0 sScopeG0
+    sShiftA0 sShiftA1 sShiftA2 sShiftA3 sShiftA4 sShiftA5
+    sShiftB0 sShiftB1 sShiftB2 sShiftB3 sShiftB4 sShiftB5
+    sShiftC0 sShiftC1 sShiftC2 sShiftC3 sShiftC4 sShiftC5
+    sShiftF0 sShiftF1 sShiftF2 sShiftF3 sShiftF4 sShiftF5
+    sShiftG0 sShiftG1 sShiftG2 sShiftG3 sShiftG4 sShiftG5));
 
 theorem sScopeA1 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc n) A1 $ =
  '(sylc ptsLiftPreservesScope sScopeA0 sShiftA0);
 
-theorem sShiftA1 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 A1 A2 $ =
- '(syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr);
-
 theorem sScopeA2 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc n)) A2 $ =
  '(sylc ptsLiftPreservesScope sScopeA1 sShiftA1);
-
-theorem sShiftA2 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 A2 A3 $ =
- '(syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeA3 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc n))) A3 $ =
  '(sylc ptsLiftPreservesScope sScopeA2 sShiftA2);
 
-theorem sShiftA3 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 A3 A4 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeA4 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc n)))) A4 $ =
  '(sylc ptsLiftPreservesScope sScopeA3 sShiftA3);
-
-theorem sShiftA4 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 A4 A5 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeA5 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc (suc n))))) A5 $ =
  '(sylc ptsLiftPreservesScope sScopeA4 sShiftA4);
 
-theorem sShiftA5 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 A5 A6 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeA6 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc (suc (suc n)))))) A6 $ =
  '(sylc ptsLiftPreservesScope sScopeA5 sShiftA5);
-
-theorem sShiftB0 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 B0 B1 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeB1 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc n) B1 $ =
  '(sylc ptsLiftPreservesScope sScopeB0 sShiftB0);
 
-theorem sShiftB1 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 B1 B2 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeB2 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc n)) B2 $ =
  '(sylc ptsLiftPreservesScope sScopeB1 sShiftB1);
-
-theorem sShiftB2 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 B2 B3 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeB3 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc n))) B3 $ =
  '(sylc ptsLiftPreservesScope sScopeB2 sShiftB2);
 
-theorem sShiftB3 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 B3 B4 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeB4 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc n)))) B4 $ =
  '(sylc ptsLiftPreservesScope sScopeB3 sShiftB3);
-
-theorem sShiftB4 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 B4 B5 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeB5 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc (suc n))))) B5 $ =
  '(sylc ptsLiftPreservesScope sScopeB4 sShiftB4);
 
-theorem sShiftB5 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 B5 B6 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeB6 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc (suc (suc n)))))) B6 $ =
  '(sylc ptsLiftPreservesScope sScopeB5 sShiftB5);
-
-theorem sShiftC0 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 C0 C1 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeC1 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc n) C1 $ =
  '(sylc ptsLiftPreservesScope sScopeC0 sShiftC0);
 
-theorem sShiftC1 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 C1 C2 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeC2 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc n)) C2 $ =
  '(sylc ptsLiftPreservesScope sScopeC1 sShiftC1);
-
-theorem sShiftC2 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 C2 C3 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeC3 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc n))) C3 $ =
  '(sylc ptsLiftPreservesScope sScopeC2 sShiftC2);
 
-theorem sShiftC3 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 C3 C4 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeC4 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc n)))) C4 $ =
  '(sylc ptsLiftPreservesScope sScopeC3 sShiftC3);
-
-theorem sShiftC4 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 C4 C5 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeC5 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc (suc n))))) C5 $ =
  '(sylc ptsLiftPreservesScope sScopeC4 sShiftC4);
 
-theorem sShiftC5 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 C5 C6 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeC6 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc (suc (suc n)))))) C6 $ =
  '(sylc ptsLiftPreservesScope sScopeC5 sShiftC5);
-
-theorem sShiftF0 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 F0 F1 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeF1 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc n) F1 $ =
  '(sylc ptsLiftPreservesScope sScopeF0 sShiftF0);
 
-theorem sShiftF1 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 F1 F2 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeF2 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc n)) F2 $ =
  '(sylc ptsLiftPreservesScope sScopeF1 sShiftF1);
-
-theorem sShiftF2 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 F2 F3 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeF3 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc n))) F3 $ =
  '(sylc ptsLiftPreservesScope sScopeF2 sShiftF2);
 
-theorem sShiftF3 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 F3 F4 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeF4 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc n)))) F4 $ =
  '(sylc ptsLiftPreservesScope sScopeF3 sShiftF3);
-
-theorem sShiftF4 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 F4 F5 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeF5 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc (suc n))))) F5 $ =
  '(sylc ptsLiftPreservesScope sScopeF4 sShiftF4);
 
-theorem sShiftF5 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 F5 F6 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeF6 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc (suc (suc n)))))) F6 $ =
  '(sylc ptsLiftPreservesScope sScopeF5 sShiftF5);
-
-theorem sShiftG0 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 G0 G1 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeG1 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc n) G1 $ =
  '(sylc ptsLiftPreservesScope sScopeG0 sShiftG0);
 
-theorem sShiftG1 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 G1 G2 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeG2 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc n)) G2 $ =
  '(sylc ptsLiftPreservesScope sScopeG1 sShiftG1);
-
-theorem sShiftG2 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 G2 G3 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeG3 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc n))) G3 $ =
  '(sylc ptsLiftPreservesScope sScopeG2 sShiftG2);
 
-theorem sShiftG3 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 G3 G4 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeG4 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc n)))) G4 $ =
  '(sylc ptsLiftPreservesScope sScopeG3 sShiftG3);
 
-theorem sShiftG4 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 G4 G5 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-
 theorem sScopeG5 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc (suc n))))) G5 $ =
  '(sylc ptsLiftPreservesScope sScopeG4 sShiftG4);
-
-theorem sShiftG5 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsLifted 0 G5 G6 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl id anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
 
 theorem sScopeG6 (n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0SOperationFrame n A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> ptsScoped (suc (suc (suc (suc (suc (suc n)))))) G6 $ =

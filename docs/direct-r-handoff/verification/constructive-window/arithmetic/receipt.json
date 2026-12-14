@@ -1,0 +1,17 @@
+{
+  "archive_sha256": "5f3d7748e4b2252db3803a82ce623574f060776c2ac94a9e64c382349a401338",
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "members": 54,
+  "pristine": 150,
+  "tracks": {
+    "FiniteArithmetic": {
+      "direct": 920,
+      "inherited": 4471,
+      "loaded": 5391,
+      "outer_sha256": "d41bc682a24842258e65eff62b6fcb62be9c6c8f17a3464ab559dbcacc97ce3c",
+      "parent_sha256": "4546dc0d16f21f52c63c09fa946cc9700cf6001c76a9fbcde2086d95adccce39",
+      "reports": 36,
+      "uncovered": 0
+    }
+  }
+}

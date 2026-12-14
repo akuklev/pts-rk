@@ -1,0 +1,57 @@
+{
+  "scope": "standalone proofs and their coded/native test under the stated booking and firing premises",
+  "checks": {
+    "RetainedIssuerLambdaPrices": {
+      "source": "9556ffcae6beebf944c8cfa44c65f5ccafd389dafe6c3232c55c21f071c9f67b",
+      "vo": "2dc8544c0ab44bf6d0aebd2b5947685d20a7888040e51eb4d3c4da822f73c378",
+      "compile_log": "0fa3de89fcac72d3533ab9f8e986dc543847c5137f0aa969b239ea6b585d083e",
+      "closed": 6
+    },
+    "RetainedIssuerPaidStamp": {
+      "source": "7debad6f21452fbf1ecf96c634426e9d0a6fd468725d2188b5e1e43ce9d718f4",
+      "vo": "2caef1f3338790fd6dbdf733adfb4f0b264c1ec052a0a35f9c653e368f9ecdf3",
+      "compile_log": "bbc0895ace24382742ad387383f29d495fcc95e00dfe1291887934d724a1fc31",
+      "closed": 1
+    },
+    "RetainedIssuerNextPass": {
+      "source": "1a98eaa29b2b16057b0dcdf8568234537a5e90c96af23b8b33597a8be62f8327",
+      "vo": "2f67a9837ccff317ecbd0912f3c64fa4a2d0e48f2c55bf36fef2c082b6027643",
+      "compile_log": "183a97af2af4dd1af8ac37d8944c3c41158a7b081a30bf30886ba4128b75a9b6",
+      "closed": 4
+    },
+    "RetainedIssuerSignedOffer": {
+      "source": "8d182ee129d1da9646f7aaae5b51b6686482fb344c7ee346e154d02069861b73",
+      "vo": "2e90296dfc2086556360b6597c70e729fe8733a5bbb80bdf67999343ea9a95d0",
+      "compile_log": "71579b671ce0aaa874247ce567697518a662e3c4e28c23a101f2d8df9bf8cf52",
+      "closed": 5
+    },
+    "RetainedIssuerBooking": {
+      "source": "34bcf592552f3d250f16be510f07e10831676fbb5c0b53a9b3cdb1e90a1ad3d5",
+      "vo": "98f9d947b1630fcbaf08d8f89dd4a09a36cdcc0e89c252285dbf2f3cfd7d0d60",
+      "compile_log": "4a659671094991bc6ba1fb8e90cddf8b4a9a68ac301db3a7025d814c09e61d8f",
+      "closed": 2
+    }
+  },
+  "kernel": [
+    {
+      "folder": "classifier-reachable.LgHteo",
+      "kernel_exit": 0,
+      "start": "2026-11-29T02:48:48.729104+00:00",
+      "end": "2026-11-29T02:49:00.126759+00:00",
+      "driver": "price-example-kernel.sh",
+      "sha256": "08865ea31973d267944ef43d4901f8e350df18d054b0ebdfae678d179c2d9351",
+      "checked": []
+    },
+    {
+      "folder": "retained-next-pass",
+      "kernel_exit": 0,
+      "start": "2026-11-29T02:49:00.134322+00:00",
+      "end": "2026-11-29T02:49:09.820564+00:00",
+      "driver": "price-example-kernel.sh",
+      "sha256": "16e67e342fed349318bb04da88eb32daf7f013c350672a620c553f5c1d57c4b1",
+      "checked": []
+    }
+  ],
+  "archive": "physical-booking.tar.gz",
+  "archive_sha256": "bce7cf8964ee5de9666cf0ff0b3cdd8c0189624585faa7ad28c8e6fb8786a72d"
+}

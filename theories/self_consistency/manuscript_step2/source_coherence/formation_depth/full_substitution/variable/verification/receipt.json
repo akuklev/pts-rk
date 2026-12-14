@@ -1,0 +1,54 @@
+{
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "theory": "ManuscriptFullCutVariable",
+  "declared_imports": [
+    "ManuscriptFormationGraph",
+    "ManuscriptFullCutObserver",
+    "ManuscriptFullCutSelected",
+    "ManuscriptFullCutWalk",
+    "ManuscriptFundedDepth",
+    "ManuscriptFundedFrame",
+    "ManuscriptFundedStructural",
+    "ManuscriptFundedVariable",
+    "ManuscriptObservationCost",
+    "ManuscriptShiftHandler",
+    "ManuscriptShiftInduction",
+    "ManuscriptShiftSchema",
+    "PTSrk.SelfConsistency",
+    "Stdlib"
+  ],
+  "observer_depends_on_dispatch": false,
+  "stanza_sha256": "6b94dc67c4b412ccef5296115a9523e3f1c55e8287dd419dcf6d92fa91535e56",
+  "units": {
+    "Hit": {
+      "exit": 0,
+      "begin_ns": 1796221140997061000,
+      "end_ns": 1796221147971297000,
+      "log": "Hit.log",
+      "log_sha256": "7bfcbcfb6a491d06eb56a05b96c80cf5c7430e349ead2ccc9405d0b11dc784b3",
+      "source_sha256": "6ff1b4e4f81538d5a890ab37c036eed4ff01c81ecc4a769691448844479572f3",
+      "vo_sha256": "a5cafdc3064bc2cdeb403173fa23ffb6b11e53440e7542d06dde962d05a4aa86",
+      "closed": 1
+    },
+    "Dispatch": {
+      "exit": 0,
+      "begin_ns": 1796221147972688000,
+      "end_ns": 1796221155360696000,
+      "log": "Dispatch.log",
+      "log_sha256": "7bfcbcfb6a491d06eb56a05b96c80cf5c7430e349ead2ccc9405d0b11dc784b3",
+      "source_sha256": "3415f91f92901b43b65951856f90b73d6b56c8df042f98913d4eef1afadf6899",
+      "vo_sha256": "971bbb80eb2809ddd9eadd5c3c12329bd2c30011a8a000d435e51905a4685323",
+      "closed": 1
+    }
+  },
+  "kernel": {
+    "exit": 0,
+    "begin_ns": 1796221155362152000,
+    "end_ns": 1796221161325495000,
+    "log": "kernel.log",
+    "log_sha256": "5c212799bb6b11bc997bc3ec7bd1996883b4792478828a583d4151f9e99d3285"
+  },
+  "compiler": "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq",
+  "archive_sha256": "18b9e3d3ac6f70680b43cbe1c4114fda47c4d3ddbe37181aab0889e6f7800e29",
+  "scope": "Two source-variable dispatch modules checked directly on their declared dependency closure with previously built dependency objects."
+}

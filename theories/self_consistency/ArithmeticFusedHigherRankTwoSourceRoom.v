@@ -1,15 +1,14 @@
 (** The worker, syntax and normality horizons of the original target
     suffice for the nested rank-two call at either source selection. *)
 From Stdlib Require Import Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticTermTowerBounds
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticTermTowerBounds
  ArithmeticHereditaryNormalSetup ArithmeticTypedModelSyntax ArithmeticSourceLocations ArithmeticSourceBinderTrip ArithmeticSourceBetaLeafCases ArithmeticSourceBetaCommonRoom
  ArithmeticSourceApplicationSelection ArithmeticSourceApplicationObservations ArithmeticGuardedSourceReserve ArithmeticProjectedSourceReserve ArithmeticTypedSourceGradeCertificate
  ArithmeticTypedSourceBoundedSupport ArithmeticFusedHigherReturnCost.
 Module ArithmeticFusedHigherRankTwoSourceRoom.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectField.
 Local Abbreviation tower:=ArithmeticTermTowerBounds.iterate. Local Abbreviation room:=ArithmeticFusedHigherReturnCost.room.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Local Lemma admissible:384+10000<=16384. Proof. apply Nat.leb_le;vm_compute;reflexivity. Qed.
 Definition at_location G N v (m:derives G (conditions (at_model N)))(cash:derives G (Le (tower 10000 v)(seed N))):derives G (room (at_model N) v).
 Proof. apply and_intro;[exact m|apply and_intro;[eapply transitive;[exact cash|apply ArithmeticTypedModelSyntax.syntax_cover]|apply and_intro;

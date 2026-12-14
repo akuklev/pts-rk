@@ -2,7 +2,7 @@
     history. Digit j has exactly d passes before it when length = j+d.
     The proof works on the stored digits and never allocates a subhistory. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticBoundedClauseSyntax ArithmeticClauseAssignments ArithmeticLocalAssignments ArithmeticDigitSubstitution
  ArithmeticRankedOccurrenceInduction ArithmeticRankedHistoryDescent ArithmeticRankedHistoryAtDigit ArithmeticUniformHistoryStamp ArithmeticUniformSweepSite ArithmeticUniformSweepProvenance
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticDevelopedPrefixClock.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticClauseFormula.ArithmeticClauseFormula
- ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks.
+ ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation st:=subst_term. Local Abbreviation ren:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation sub:=ArithmeticSuperdevelopmentSubstitutionInduction.sub. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation live:=ArithmeticUniformHistoryStamp.live. Local Abbreviation fs:=(nat->term).
@@ -64,7 +64,6 @@ Proof.
 Qed.
 Definition coordinates (q:fs) n H len end0 j cap g (p:fs) i:=match i with
  |0=>q 0|1=>q 5|2=>n|3=>H|4=>len|5=>end0|6=>j|7=>cap|8=>g|S(S(S(S(S(S(S(S(S k))))))))=>p k end.
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
 Theorem at_digit G A p q n t end0 len H g j cap i z r (law:rules A)(supplied:derives G(pay p q cap))(enable:derives G(allowed A p q))
  (h:derives G(hist(q 0)(q 5)n t end0 len H))(start:derives G(live A p cap n t g))(clock:derives G(Eq len(Add j cap)))
  (idx:derives G(Le i len))(fetch:derives G(ArithmeticBoundedDigits.digitF H(Succ(q 0))i z))(position:derives G(Eq i(Add j r)))(left:derives G(Le r cap)):derives G(live A p r n z g).

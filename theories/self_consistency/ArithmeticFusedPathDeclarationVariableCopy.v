@@ -2,7 +2,7 @@
     observer transports the source reading through the actual offset and
     re-registers it using the stored target rank row. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticDigitBounds ArithmeticRankStampNodes
  ArithmeticSelectedStampWitness ArithmeticSelectedLambdaComparison ArithmeticFusedSelectedQuerySource ArithmeticFusedSelectedIndexedPosition ArithmeticFusedSelectedIndexedQuery
  ArithmeticFusedPathDeclarationVariableLaw ArithmeticFusedPathDeclarationSelectedQuery ArithmeticFusedSelectedOffsetReading ArithmeticFusedOccurrenceCopyShiftEndpoint
@@ -27,9 +27,9 @@ Local Abbreviation tab:=ArithmeticOffsetSubstitutionSetup.source_table. Local Ab
 Local Abbreviation mk:=ArithmeticFusedSelectedOffsetReading.table. Local Abbreviation bound:=ArithmeticOffsetSubstitutionSetup.raw_source_bound. Local Abbreviation syntax:=ArithmeticOffsetSubstitutionSetup.raw_source_table.
 Local Abbreviation o0:=ArithmeticOffsetSubstitutionSetup.offset_bound. Local Abbreviation y0:=ArithmeticOffsetSubstitutionSetup.offset_syntax. Local Abbreviation u0:=ArithmeticOffsetSubstitutionSetup.offset_table.
 Local Abbreviation pre:=ArithmeticTypedOffsetPrefix.state. Local Abbreviation grades:=ArithmeticRankedLookupInterfaces.grades.
-Local Ltac parts H:=first[exact H|exact(and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H)in parts z].
+Local Ltac parts H := ea_project H.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law0:=let e:=fresh in pose proof(m _ h)as e;rewrite law0 in e;exact e.
+Local Ltac take m h law0 := ea_transport m h law0.
 Definition replay G P r p n t l i j b x d N u m g h A body
  (C:derives G(cond P))(R:derives G(model r))(M:derives G(model p))(B:derives G(Le b(sn P)))(sc:derives G(raw(tab P)(Succ(sn P))Scope[n;t]))
  (sh:derives G(off(coh P)Zero b t x))(old:derives G(read0 r n t l i j))(at0:derives G(rank p d N u m g h))

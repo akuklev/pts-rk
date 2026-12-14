@@ -1,0 +1,63 @@
+{
+  "assembly": [
+    "/private/tmp/ptsrk-normsubst-walk.TyxdTx/package/bin/wat2wasm",
+    "/Users/akuklev/air/pts-rk/normsubst-typechecker/typechecker.wat",
+    "-o",
+    "/Users/akuklev/air/pts-rk/_build/constructive-window/checker.wasm"
+  ],
+  "wasm_sha256": "0b19b43869c9b05a19ece24aeb709cdc6428989a1f46bcb71dd4c9aee1411b83",
+  "wat_sha256": "2f9f8a531223e96a097a76741c198d7948f0ce389b7ec20fa0bb7e6cd251af1f",
+  "checks": {
+    "witness": {
+      "argv": [
+        "node",
+        "docs/direct-r-handoff/verification/direct-binary/check.mjs",
+        "_build/constructive-window/checker.wasm",
+        "docs/direct-r-handoff/verification/direct-window/witness.bin",
+        "1"
+      ],
+      "sha256": "90f016ab84b0bad725d3a4492552de6777fc97bc670663c70e0e1fc7f14cf6ef",
+      "exit": 0,
+      "verdict": {
+        "result": 1,
+        "bytes": 1930,
+        "memory_bytes": 65536,
+        "check_ms": 0
+      }
+    },
+    "source-wrong-type": {
+      "argv": [
+        "node",
+        "docs/direct-r-handoff/verification/direct-binary/check.mjs",
+        "_build/constructive-window/checker.wasm",
+        "_build/direct-window-accept.bao9ajm9/source-wrong-type.bin",
+        "0"
+      ],
+      "sha256": "740fb5130c61855b8f80afc5259b75a2c4edf4c78c68072bd179d7815f0f5df4",
+      "exit": 0,
+      "verdict": {
+        "result": 0,
+        "bytes": 165,
+        "memory_bytes": 65536,
+        "check_ms": 0
+      }
+    },
+    "wrong-query": {
+      "argv": [
+        "node",
+        "docs/direct-r-handoff/verification/direct-binary/check.mjs",
+        "_build/constructive-window/checker.wasm",
+        "_build/direct-window-accept.bao9ajm9/wrong-query.bin",
+        "0"
+      ],
+      "sha256": "7e5bfa87d1a2f2c3f96e966e6787abe26611f01c0d4d11baa511d50bb524da34",
+      "exit": 0,
+      "verdict": {
+        "result": 0,
+        "bytes": 1930,
+        "memory_bytes": 65536,
+        "check_ms": 0
+      }
+    }
+  }
+}

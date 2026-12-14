@@ -1,7 +1,7 @@
 (** Reprice the five selected child points on the frozen application row.
     The extended lookup state is built from its own domain computation. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticHereditaryNormal ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup ArithmeticFusedFramedNormal
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureBinderExecution ArithmeticFusedFutureWindow
@@ -16,7 +16,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries
- ArithmeticFusedOuterApplicationNamed.ArithmeticFusedOuterApplicationNamed ArithmeticFusedOuterApplicationSelection.ArithmeticFusedOuterApplicationSelection.
+ ArithmeticFusedOuterApplicationNamed.ArithmeticFusedOuterApplicationNamed ArithmeticFusedOuterApplicationSelection.ArithmeticFusedOuterApplicationSelection EAProofTactics.ProjectField.
 Import ArithmeticFusedFutureApplicationInputs.ArithmeticFusedFutureApplicationInputs (child, Domain, Range, Function, Argument, Classifier).
 Local Abbreviation ats:=ArithmeticFusedFutureApplicationOutputs.at_setup. Local Abbreviation atf:=ArithmeticFusedFutureApplicationOutputs.at_frame.
 Local Abbreviation classified:=ArithmeticFusedFutureApplicationOutputs.target_type. Local Abbreviation inp:=ArithmeticFusedOuterApplicationReadback.args0.
@@ -25,7 +25,6 @@ Local Abbreviation world:=ArithmeticFusedOuterBinderPrices.world. Local Abbrevia
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)). Local Abbreviation abs0:=ArithmeticFusedPrepaidBudgetScale.absolute.
 Local Abbreviation norm:=ArithmeticFusedPathAnnotation.normal. Local Abbreviation valid:=ArithmeticFusedIndexedSlots.result.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation facts:=ArithmeticFusedFutureFamilyContext.facts.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Section Application.
 Context (G:list formula) (X:request) (u V q:nat->term) (H B VB:term) (b:named G X u V q H B VB).
 Let s:=physical X. Let v:=current X. Let p:=assignment X. Let O:=observer X. Let g:=grade X.

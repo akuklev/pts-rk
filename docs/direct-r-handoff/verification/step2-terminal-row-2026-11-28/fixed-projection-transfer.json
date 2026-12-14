@@ -1,0 +1,182 @@
+{
+  "head": "2990dd55",
+  "source": "paired-weak-edge-closure.json",
+  "prior_archive_sha256": "4e779c8623a1b46508382a656726d57ac063e0069fc53555e8c316481ea89f8b",
+  "total_objects": 3054,
+  "new_kernel_checked": 9,
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "closed_reports": 17,
+  "stages": {
+    "same-checker/Conversion": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-projection.sh",
+        "same-checker/Conversion.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:05:56.435013+00:00",
+      "end": "2026-11-29T15:06:01.019817+00:00",
+      "seconds": 4.58,
+      "log_sha256": "49226e8d52d4bf1f21c67c3948dc6dd4c24771b39fab00212025b9dada468b4b",
+      "closed": 3,
+      "source_sha256": "72515f9339209c4e266cc2656618bcac9bcbbeea7ddbe9dd2a18ea6c35d65d6b",
+      "object_sha256": "83047917bf0032e601104178e476b3891333f613149592a3e3f212204fd51d1f"
+    },
+    "same-checker/Rule6": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-projection.sh",
+        "same-checker/Rule6.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:06:01.021661+00:00",
+      "end": "2026-11-29T15:06:10.147109+00:00",
+      "seconds": 9.13,
+      "log_sha256": "156d285c4802b426f647886aa10bc5b78392ca965296d2d941c4d680741c2e3d",
+      "closed": 3,
+      "source_sha256": "e23da266c8d66f97cd3a3048f4e09428f09bd146c175273a151596d3dfda2a00",
+      "object_sha256": "c5932415c54b6ec5719d52f43092d4352d07e1dc81ec2ebb4b04cb504265209c"
+    },
+    "same-checker/Application": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-projection.sh",
+        "same-checker/Application.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:06:10.149844+00:00",
+      "end": "2026-11-29T15:06:17.749643+00:00",
+      "seconds": 7.6,
+      "log_sha256": "4f073ce806a244dd5384f9521bdaa7450fe33c3d219589f7be478f152f88a280",
+      "closed": 4,
+      "source_sha256": "5a5f7543cce430bea56281ca9dd32aa3360686385c50474dfac1a8f2b939d029",
+      "object_sha256": "0d86f2604fc081c7fcfed835289fae7c36775ac50a408c80228f197fd9974410"
+    },
+    "ProjectedFold": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-projection.sh",
+        "ProjectedFold.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:06:17.753498+00:00",
+      "end": "2026-11-29T15:06:21.395381+00:00",
+      "seconds": 3.64,
+      "log_sha256": "c1fa34c8f1467244bd1b2f9cdde966525a7f9e3e24a3b2c82231424877d4112c",
+      "closed": 1,
+      "source_sha256": "59c8572854597bd550e89ea99fd58d4b28bf2a3f8c04d13522a3401b22b3b650",
+      "object_sha256": "1b6c87fd5c6d533bcf19b16f21982b3fa2b681ec8eaff58c7aa0f03be0b02c90"
+    },
+    "ProjectionRows": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-projection.sh",
+        "ProjectionRows.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:06:21.397344+00:00",
+      "end": "2026-11-29T15:06:24.636923+00:00",
+      "seconds": 3.24,
+      "log_sha256": "9076cdf1631c72e0993b89e3bd37eb84cac4dfe4d2bdaf0abc3b41d679718291",
+      "closed": 1,
+      "source_sha256": "1dd547641e711a99d53c41a078916427a1566762665a1671fd3720921b963f93",
+      "object_sha256": "f38fcbe95b7991290eeb55a00ed7440f8f095af8c487866dd2dcccadaf810c80"
+    },
+    "SubjectPredicate": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-projection.sh",
+        "SubjectPredicate.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:06:24.638514+00:00",
+      "end": "2026-11-29T15:06:27.438643+00:00",
+      "seconds": 2.8,
+      "log_sha256": "2215c0f088527f8f17fed808198c70d832cf571b1289329a365a3f46c9954c65",
+      "closed": 0,
+      "source_sha256": "d66b1c4d02d4075ac84749a504048b8f8764f36778fa6db5ed8ad4157a4fadc2",
+      "object_sha256": "479bfc5d75aac02e10af594efb4d6770c8076d2567c9260eb6502541c7bc66a3"
+    },
+    "ProjectedSubject": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-projection.sh",
+        "ProjectedSubject.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:06:27.440190+00:00",
+      "end": "2026-11-29T15:06:30.671064+00:00",
+      "seconds": 3.23,
+      "log_sha256": "ccf3eccc31db484a0ced05ea926f4c1e8d267838087e249535cf65369821d06e",
+      "closed": 1,
+      "source_sha256": "a1d0842cfe10e52efc020e2a0af2f667d8fd66299522c27751406bb4dc96c03e",
+      "object_sha256": "e0bb3ce597f1240a5d918223023b6eded1ad80309e8c338d02f6f5a669dacb4a"
+    },
+    "CastProjection": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-projection.sh",
+        "CastProjection.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:06:30.672548+00:00",
+      "end": "2026-11-29T15:06:34.789115+00:00",
+      "seconds": 4.12,
+      "log_sha256": "d923ab0ed33e363db631b01f7f86664a981163f55da0402e3bd613b42dbd3b8a",
+      "closed": 2,
+      "source_sha256": "1f3dd55ce0938529bcd88cefe1f7c854008825f17836cca3fafa974b6f668c5c",
+      "object_sha256": "55d3f817d13457c4e04a3692b4adae844a3f53c4ba30c3b6cc3817a1624bfb0e"
+    },
+    "FixedFunction": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-projection.sh",
+        "FixedFunction.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:06:34.790950+00:00",
+      "end": "2026-11-29T15:06:46.999402+00:00",
+      "seconds": 12.21,
+      "log_sha256": "32d3cbce9994354a416c913f360235cf73fef6f3703270c78b28ce8919218c67",
+      "closed": 2,
+      "source_sha256": "8da4f5ee48fa38b85beba7155f9dd8f44499533bb32ed375a6c51079668c87fc",
+      "object_sha256": "6534577344254b2e911ba01bff4acfcff831afc3eb0fe56d2d7f1469563d54db"
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-projection.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "SameChecker.Conversion",
+        "-norec",
+        "SameChecker.Rule6",
+        "-norec",
+        "SameChecker.Application",
+        "-norec",
+        "LocalLookup.ProjectedFold",
+        "-norec",
+        "LocalLookup.ProjectionRows",
+        "-norec",
+        "LocalLookup.SubjectPredicate",
+        "-norec",
+        "LocalLookup.ProjectedSubject",
+        "-norec",
+        "LocalLookup.CastProjection",
+        "-norec",
+        "LocalLookup.FixedFunction"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:06:47.000773+00:00",
+      "end": "2026-11-29T15:07:03.346015+00:00",
+      "seconds": 16.35,
+      "log_sha256": "1f706006497323b670d3b497fb641d926bba6a9bd6ae22844643e80368df6f51"
+    }
+  },
+  "archive": "fixed-projection-transfer.tar.gz",
+  "archive_sha256": "a4366b58b7b643bfee48a7ff57501422a305caa9f4e81fc115902a383b8a5a27",
+  "scope": "EA induction on the least projected table gives the signed rule and induction hypotheses for every literal child. All outer typing conversions can be replayed at the original grades and in the identical projected checker when the replacement subject code is at most the old subject code, conditional on genuine introductions. A genuine function-position application consumes exactly the original children and a projected operator induction hypothesis. No physical tree is involved. The general principal beta case and growing replacements remain open."
+}

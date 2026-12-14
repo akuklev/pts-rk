@@ -1,14 +1,14 @@
 (** Open a capture at the original application and derive the facts needed by
     a lower-grade beta call on the returned lambda and its normalized argument. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticParallelPassBounds ArithmeticTypedSourceParallelContractum
  ArithmeticLambdaWorkerProfile ArithmeticParallelPassObservation ArithmeticApplicationResidualCases ArithmeticGreedyReturningApplication ArithmeticCapturedLambdaProjection
  ArithmeticCapturedContractumReadback ArithmeticNeutralClassifierReadback ArithmeticProjectedRawInput ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticFormulaActions
  ArithmeticFusedCompactVariableOrigin ArithmeticBinaryConstructors ArithmeticParallelPassViewSyntax ArithmeticScopeViews ArithmeticFactTransport ArithmeticGreedyProductProjection ArithmeticNeutralProjectionBudget.
 Module ArithmeticCapturedBetaEndpoint.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticParallelPassBounds.acted.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
@@ -44,7 +44,6 @@ Definition body_scope G n f A b (H:sc G n f)(E:derives G (Eq f (lam A b))):sc G 
 Proof. destruct H as [W [R [m sc0]]];exists W,R;split;[exact m|].
  assert (sb:derives G (fact R (Succ W) Scope [n;lam A b])) by (eapply ArithmeticFactTransport.transport;[|exact sc0];repeat first [split|apply eq_reflexivity|exact E|exact tt]);eapply and_right;exact (ArithmeticScopeViews.node_children _ ArithmeticBinaryConstructors.LamNode _ _ _ _ _ m sb).
 Defined.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Definition at_lambda G Q v p q s ann b X (I:derives G (inputs Q v p q s))(E:derives G (Eq (s 9)(lam ann b)))(R:derives G (rawrow v p b (s 10)(s 8)))
  (S:sc G (s 0)(s 9))(A:sc G (s 0)(s 10))(Z:sc G (s 0)(s 8))
  (go:forall J f ann' b',ext G J f->derives J (answer (rename_parameters f Q)(act f s) ann' b')->derives J (rename_formula f X)):derives G X.

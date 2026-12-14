@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptSourceExit)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticTyping ManuscriptProbeEntry
+  ManuscriptPassLabels ManuscriptDegreeDescent ManuscriptPassSize ManuscriptProbeSeed
+  ManuscriptProbeTelescope ManuscriptRoundPropagation ManuscriptUntaggedEquality
+  ManuscriptHeightEquality ManuscriptObservationCost ManuscriptRoundTerminal))

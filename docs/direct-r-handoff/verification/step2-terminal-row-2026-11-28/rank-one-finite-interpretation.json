@@ -1,0 +1,7 @@
+{
+  "scope": "The tested compositional all-valid-valuations finite interpretation admits a member of literal Bottom at rank one. Eleven positive original binary certificates, seven closed reports, recursive and pristine comparison. Cut cofinality is a hypothesis of the separate EA deduction.",
+  "source_directory": "_build/step2-bottom-interpretation-7VuFRT6L",
+  "archive": "rank-one-finite-interpretation.tar.gz",
+  "archive_sha256": "b479ebb8484c83d8d01d017bfd1e048440ea46068753be193ebef1a28ffd6efa",
+  "audit": "audit.json"
+}

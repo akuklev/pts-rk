@@ -1,0 +1,20 @@
+{
+  "files": {
+    "theories/self_consistency/direct_witness/cut_reading/Reading.v": "75757f415f91eb7d388fc4951fa215c50d4908c56b2844a9a76d41de7aec1e2c",
+    "theories/self_consistency/direct_witness/cut_reading/SearchCost.v": "698e4e522ab353e2c81e849b405f5ec3d8ac182c6613c56b41628d3f53db6ae0",
+    "theories/self_consistency/direct_witness/diagrams_pilots/BinderBoundary.v": "3a9b92b1367f61117a241fe8fe965e452a23b3b948795e3410855101dfec8014",
+    "theories/self_consistency/direct_witness/diagrams_pilots/GroundFragment.v": "d93cc500e6c4d79c4d9583e1483c19625285817d51d9f7fc133d8a73470738e9",
+    "theories/self_consistency/direct_witness/diagrams_pilots/SharedLedger.v": "e0f12c5d76e263333f0f3598c4a2b3d642a40c41b2042a8cad38bafdb910f7eb",
+    "theories/self_consistency/direct_witness/window/Frontier.v": "34c79afc26862465ea40f9543a2164f0722dbc9f0d5eb13b02b5c97740f18c0c",
+    "theories/self_consistency/direct_witness/window/Query.v": "548de86a83fc973143b68bfde7b9c0958c95fa9455200afb4138cd744610f007",
+    "theories/self_consistency/direct_witness/window/source/Export.v": "594e217af66a7c4d68142f7bb61e6879fad5ab12c5765c7a22ab97f7defef092",
+    "theories/self_consistency/hw_transfer/CutReflection/EqualityReflection.v": "8bab771a6d13d03b2f0579e058052993234489bd571f5f3b559b49e14a5cfa19",
+    "theories/self_consistency/hw_transfer/CutTransfer/Ground.v": "8fa3427a0198383a27d9690d97e2594f5327da6222f4dc6d482a1e87d9bc5988",
+    "theories/self_consistency/hw_transfer/CutTransfer/Transfer.v": "3fb1917d1e8b8752488e467e63a36adda99e41ebb668944ada0f8a0c0bb523b1"
+  },
+  "receipts": {
+    "cut-transfer": "d4fdd8f710e0b8d322e5cfbaeac0e6194aec1e1e7f19f2f0d00e867820e557ea",
+    "diagram-pilots": "fef68da9fc6e202ac60792f391175113e80adb66dc9b64d66715083a0c2cf101",
+    "direct-window": "c717430be9bf78b243262402cde0dfb5b56599f40a8e0a7f7aadf2ba5c44416b"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "base": "2990dd55",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "scratch_path": "/Users/akuklev/air/pts-rk/_build/step2-closure-model.Ij3GpJ",
+  "scope": "A single fixed finite arena fails on an accepted family. A per-input arena and a polynomial-size operation cache work for that family. 32 closed reports, two recursive checks match archived pristine.",
+  "archive_sha256": "c54eca89fbc461f8c2ca37452ddd41afa387ab04191aa221e66015d5f21989e7",
+  "checks": {
+    "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+    "sources": {
+      "Cached.v": {
+        "run": "run-Cached.XvJRIS",
+        "sha256": "bcf9ba0e6d08ae72b4b5235688833fe2c763ffe8ff2682cc459e25095bddaaca",
+        "object_sha256": "d0454359393fbb365c81d491f15888c86677bc7b9425811898ff65ac53103437",
+        "closed": 3
+      },
+      "Crosscheck.v": {
+        "run": "run-Crosscheck.3WcbYN",
+        "sha256": "aa1df164407e6706fe78b86ad67ec20827eb4a24dea88d5f4aebefdfaaf3a952",
+        "object_sha256": "215e404b79c349ef90a5698bc2a0a8fe77a2da85be30dbdfc1a559f6defb017e",
+        "closed": 4
+      },
+      "Escape.v": {
+        "run": "run-Escape.OHf06j",
+        "sha256": "1344f1239893b879172c3b72415a6df700e3fd225b31a939f4eca1b9958372e1",
+        "object_sha256": "a14fc20d85fc11a7dd2c17153f6d247e351cae19c9ada0532f976c9452763c36",
+        "closed": 6
+      },
+      "Finite.v": {
+        "run": "run-Finite.oYy8ar",
+        "sha256": "45882238f9561ac5d7ff314a3bc091f681bad63f462c2301c8f1e707c9cdf623",
+        "object_sha256": "15adf7bcacccc37d3fee014fdf6e6c9ecc3de88eeb262507c35ae960fc1a823a",
+        "closed": 1
+      },
+      "Ground.v": {
+        "run": "run-Ground.HeQvL4",
+        "sha256": "d04e8e4298079035b8740b3a82780365853e3e37ca6e9af26c004511fbd6ef44",
+        "object_sha256": "8079f22ec81711660c414556ddd761a7e7a890586e20cc24c189b0302add9268",
+        "closed": 1
+      },
+      "Laws.v": {
+        "run": "run-Laws.4QBaQA",
+        "sha256": "4903f9d8ee2f30264444ef0899378510594d5e4815cfe21c61773cdf1dab2d57",
+        "object_sha256": "33d633a51dddc7724e375f328cd77f1720cd191c3d0bb0a06802b6a6d7ad9469",
+        "closed": 4
+      },
+      "Machine.v": {
+        "run": "run-Machine.Y4OK9k",
+        "sha256": "d134e269c5f2adf6b7880bc8e315e174ead4307a5f0d52a0bb88a43ff36d587a",
+        "object_sha256": "c22de24ab7b9d16f4b5617ba28b54055142e511167854beecc83b2a6ad80d29b",
+        "closed": 2
+      },
+      "PerInput.v": {
+        "run": "run-PerInput.bMEqkZ",
+        "sha256": "5dff2904250b8043d634a45b07378b96f446ce9f451bca1e21c6ae3d42a9cb27",
+        "object_sha256": "cc533fa3d54afeb0f9bc53159117666efc9a41fa5fecdba790d08226a3ed8291",
+        "closed": 1
+      },
+      "Probes.v": {
+        "run": "run-Probes.EjNUEc",
+        "sha256": "dbeb9b623d86390b57aa7f9a96b5c9db6f182c9b3ae1c2f24876548b27e6b8ba",
+        "object_sha256": "777fa8c47bcb54925df8e3ea51e2313897707fa34333b8c2ea71be1145430d2b",
+        "closed": 2
+      },
+      "Resources.v": {
+        "run": "run-Resources.bHALL0",
+        "sha256": "63b08bcd581e5dd19f066bc15d57ac289211aa7ee43d5ead0e1a27255dea34ec",
+        "object_sha256": "444588242e4a1b8f28ec953c273318886182bc612fe7742c3d77ed12157054f2",
+        "closed": 2
+      },
+      "Samples.v": {
+        "run": "run-Samples.wxEjR6",
+        "sha256": "f2cb79ecba6e400bd44409d7e534f12d602b753ca0caba966d6f1c6745899563",
+        "object_sha256": "6ac28960b592fea8436f98dc048448b983fb1d6bc137f940a6049d29a7a31f15",
+        "closed": 0
+      },
+      "Source.v": {
+        "run": "run-Source.MXYwAQ",
+        "sha256": "84cc95d6e20de56a8b363d4f8f95724a29ad8608c3a18f4fc84855ba7e539e3a",
+        "object_sha256": "23af6e4d3d5f00bcb59a5cbecda51f947de2f34d05cfce8167811430f5b1a9e7",
+        "closed": 6
+      }
+    },
+    "kernels": {
+      "run-recursive.s8OBTx": {
+        "exit": 0,
+        "comparison_exit": 0,
+        "started": "2026-11-29T05:47:05Z",
+        "completed": "2026-11-29T05:47:39Z"
+      },
+      "run-recursive.5WNGiR": {
+        "exit": 0,
+        "comparison_exit": 0,
+        "started": "2026-11-29T05:48:03Z",
+        "completed": "2026-11-29T05:48:30Z"
+      }
+    },
+    "pristine": "docs/direct-r-handoff/verification/combinatory-goal5-reentry-revision-2026-11-07/acceptance/pristine-inventory.txt",
+    "closed": 32
+  }
+}

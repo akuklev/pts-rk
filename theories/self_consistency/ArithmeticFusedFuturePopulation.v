@@ -2,7 +2,7 @@
     histories. Only one inhabited context at each intermediate depth is
     needed, independently of the actual future context eventually queried. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDigitSubstitution ArithmeticDiscreteOrder ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticWitnessAssignments ArithmeticLocalAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryProgram ArithmeticTypedReplacementSyntax ArithmeticHereditaryNormalSetup ArithmeticHereditaryNaturalitySetup ArithmeticOffsetEnvironmentSetup ArithmeticOffsetEnvironmentSyntax
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedFuturePopulation.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
- ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation kr:=ArithmeticHereditaryNaturalitySetup.rename_parameters.
 Local Abbreviation ku:=ArithmeticHereditaryNaturalitySetup.up_parameters.
 Local Abbreviation nr:=ArithmeticHereditaryNormalSetup.rename_parameters.
@@ -31,7 +31,6 @@ Local Abbreviation packet:=ArithmeticFusedFutureSibling.packet.
 Local Abbreviation worlds:=ArithmeticFusedFutureSibling.worlds.
 Local Abbreviation st:=ArithmeticFusedFutureInduction.start.
 Local Abbreviation future:=ArithmeticFusedFutureTyping.all_prefixes.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition context_at P n D d:=BEx (seed P) (prefix (pr Datatypes.S P) (shift_term n) (shift_term D) (shift_term d) (Var 0)).
 Definition populated P n D:=BAll (amount P) (context_at (pr Datatypes.S P) (shift_term n) (shift_term D) (Var 0)).
 Lemma context_at_ren P n D d g:rename_formula g (context_at P n D d)=context_at (pr g P) (rename_term g n) (rename_term g D) (rename_term g d).

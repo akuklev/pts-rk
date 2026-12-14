@@ -2,7 +2,7 @@
     beta. The old binder view is taken at the true inner function body;
     the new view may be the next enclosing site's independent observation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticUniformStampObservers
  ArithmeticUniformLambdaView ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta ArithmeticUniformContractumSupply ArithmeticStampCopySupply
  ArithmeticSelectedStampProgram ArithmeticGuardedContractumAmbient ArithmeticOffsetSubstitutionSetup ArithmeticOccurrenceCopyCarrier ArithmeticOccurrenceCopyDescent ArithmeticFusedSymbolicRetainedGrades
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicNestedReturn.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation lam:=(binary TLam). Local Abbreviation mark:=ArithmeticRankedRedexProgram.binder_stamp.
 Local Abbreviation models:=ArithmeticUniformStampObservers.models. Local Abbreviation row:=ArithmeticUniformStampObservers.row.
@@ -19,7 +19,6 @@ Local Abbreviation frm:=ArithmeticUniformSweepBetaSource.frame. Local Abbreviati
 Local Abbreviation align:=ArithmeticUniformSweepBetaSource.align. Local Abbreviation cert:=ArithmeticUniformContractumSupply.certified.
 Local Abbreviation cp:=ArithmeticOccurrenceCopyDescent.move. Local Abbreviation mod0:=ArithmeticOccurrenceCopyDescent.models.
 Local Abbreviation box:=ArithmeticOccurrenceCopyCarrier.fields.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in get V].
 Definition compare G p s r d old P cb out D t B u q e g al bl ag bg dom ah bh ll rr la lg ld lh lf
  (F:frm G p old s d r P)(A:derives G (align s r))(tb:derives G (mod0 cb))(action:derives G (cp cb Zero (r 6)(r 7)(r 3)(r 11)(r 9) out))
  (pre:derives G (Eq (r 3)(lam D t)))(post:derives G (Eq (r 9)(lam B u)))

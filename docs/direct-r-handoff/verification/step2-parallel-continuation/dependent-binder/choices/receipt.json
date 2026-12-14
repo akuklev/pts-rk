@@ -1,0 +1,61 @@
+{
+  "archive_sha256": "0a877e34652bf38fd8332944ea5284f5e45e261570769b06aefaf5b9ecd413e8",
+  "closed": 3,
+  "completed": "2026-12-02T04:20:21.866842+00:00",
+  "deductions": [
+    "IndependentChoices.Choice.generation",
+    "IndependentChoices.Choice.raw_graded_choice",
+    "IndependentChoices.Paired.independent_pair"
+  ],
+  "files": {
+    "intake/ManuscriptFormedBinder/Agreement.v": "e3d501daa26ede4b8d623a2307d65d1f33b7cbf1fa22e5d2611b13959a47c4b7",
+    "intake/ManuscriptFormedBinder/FormationChoice.v": "ff7be6f66096c6f88f54dc64c1104b35f34754db68415a0b0c67c9bbbe66af2f",
+    "intake/ManuscriptFormedBinder/Scopes.v": "db0c8d2911db923d1e4c57d91463f99f612ca56c58512eaf709dc882d230b177",
+    "intake/ManuscriptFormedBinder/Writer.v": "07c9649b7434cb3db5a08af8fda23f33d2e9b5337b02fd2c41feff3dbb7f6437",
+    "intake/ManuscriptQuotedBinder/Cut.v": "f6e9dd958adf86c26d01a167bc3a81ac9ef3abc14a108ebf74f5d557d06a607e",
+    "intake/ManuscriptQuotedBinder/Endpoint.v": "4ffbe963a3da7fade675a6166cf53cb5608d219ad9d3d6bf7d3d585bd29be533",
+    "intake/ManuscriptQuotedBinder/Reference.v": "38dd9bae89e418c219edb62873efeacc296509de6f26526008088bfd841dfb02",
+    "overlay-Choice-1.json": "90c2a174c7e813d7f3d5d4a6723bdfc9bf68ec1d68e5d92b71067bc2b414f6eb",
+    "overlay-Choice-1.log": "f5f6136c3924292164ca701516f8d44772da3bfaca855fae1c8c8587bf60d0e4",
+    "overlay-Paired-1.json": "1817456870c9bba63ab6c2bc42d0469d7c199ad341a6cef79471d3233dd7f97c",
+    "overlay-Paired-1.log": "a7e0d34e6cca8407a7779ffd1ffa6a4094b02fb0ba226edc4c61120626163b8a",
+    "overlay_check.py": "059359ba7d8bcde584aff1a1fb1f4d3036d08922dfc2c71426c3198ccc3345a1",
+    "public-overlay.json": "7b4773aaeca4c96596ef0ec13172ff40655a415b6f42d70a6a2634a6409d3aec",
+    "public/Choice.v": "e808126d550e52b87bf03b092dd69a312f954890664ee398a8c8ecca78d82f0b",
+    "public/Paired.v": "2b37b1416860c5092c64a98bc7f4fe46cd07aa20b380e9a7ea7e4da1921ec057",
+    "weekly.json": "e1b4b721b670d247d93a14d7bfec22e9bb9e35211dbaf57c2d870f2be28954af"
+  },
+  "inputs": {
+    "ManuscriptFormedBinder.Agreement": {
+      "object": "d4c3d9ff246ea8c385f0beb63f5d209a52da34807d4fc099c32cfd1951ceaaf8",
+      "source": "e3d501daa26ede4b8d623a2307d65d1f33b7cbf1fa22e5d2611b13959a47c4b7"
+    },
+    "ManuscriptFormedBinder.FormationChoice": {
+      "object": "faee42be189b13385aad9f0a4a6f08f14dc17bf0fc2f89a8e6f17abda30faa83",
+      "source": "ff7be6f66096c6f88f54dc64c1104b35f34754db68415a0b0c67c9bbbe66af2f"
+    },
+    "ManuscriptFormedBinder.Scopes": {
+      "object": "3b62375abab8a4d3655501306abd2376e38e4de8c5df834bec3ae32a14a14cfb",
+      "source": "db0c8d2911db923d1e4c57d91463f99f612ca56c58512eaf709dc882d230b177"
+    },
+    "ManuscriptFormedBinder.Writer": {
+      "object": "0f572f2f425152e7da8418bc8e7d2f7610fff144fff02521a4fdbb2e4282b871",
+      "source": "07c9649b7434cb3db5a08af8fda23f33d2e9b5337b02fd2c41feff3dbb7f6437"
+    },
+    "ManuscriptQuotedBinder.Cut": {
+      "object": "fff0a1b68441f317b63174e9a330ab65fa8ca425efe97590efb25418a55ed832",
+      "source": "f6e9dd958adf86c26d01a167bc3a81ac9ef3abc14a108ebf74f5d557d06a607e"
+    },
+    "ManuscriptQuotedBinder.Endpoint": {
+      "object": "e76e0a4bda97b1e03764c973cd1f4b0445947cc6ba8fd88224b42c255ed51ecb",
+      "source": "4ffbe963a3da7fade675a6166cf53cb5608d219ad9d3d6bf7d3d585bd29be533"
+    },
+    "ManuscriptQuotedBinder.Reference": {
+      "object": "eac6ee3b41067dde68fa7d5e0ae6c2e931fa83d450a481e3cf8270f24c04b7e7",
+      "source": "38dd9bae89e418c219edb62873efeacc296509de6f26526008088bfd841dfb02"
+    }
+  },
+  "kind": "Independent direct type checks on worker objects before registered freeze",
+  "readback": true,
+  "started": "2026-12-02T04:20:12.457256+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/source-rounds-tmnb1lld",
+  "platform": "darwin",
+  "sources": {
+    "SourceFixedPass": "a7c9242722e24c92735e1c9742b40cfdd2be0deb3a43c2d3c3ab1d7cd5db13f8",
+    "SourceFixedTrace": "496396a7533fc142c378f99c7f576312fe7b8c538e86ec7b115ace1cbcfb0124",
+    "SourceRoundBudget": "bc01b1aecfd20906c99330219aede6843451427b9d6310b890eeb5284d4ef449",
+    "SourceRoundRoot": "7ae51a078ffa13b86313c22ff8f95fb47e815966229e412721b460bd6b7df380"
+  },
+  "compile_reports": {
+    "SourceFixedPass": 5,
+    "SourceFixedTrace": 4,
+    "SourceRoundBudget": 3,
+    "SourceRoundRoot": 5
+  },
+  "loadpath_sha256": "f043656b871931e82833de8ce5ff1c0b7bdbdf38f023b773d15da18bf33c0eea",
+  "probes": [
+    "SourceFixedPass.from_original",
+    "SourceFixedPass.matrix",
+    "SourceFixedTrace.closed",
+    "SourceFixedTrace.restricted",
+    "SourceRoundBudget.setup_height",
+    "SourceRoundBudget.cover",
+    "SourceRoundBudget.execute",
+    "SourceRoundRoot.on_wires",
+    "SourceRoundRoot.from_packet",
+    "SourceRoundRoot.from_frame",
+    "SourceRoundRoot.from_matrix",
+    "SourceRoundRoot.matrix",
+    "SourceRoundRoot.universal"
+  ],
+  "fully_checked": 2277,
+  "pristine_checked": 150,
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "fa1cb3f1a44d123d5ed64254a13fd8c27d1bec251fc2cfbb09841e4bb4d3539f",
+  "driver_sha256": "f134b828946925c5821971d2e4c53984f6157c1abb47c7ddc1a10932f3d373d0",
+  "evidence_sha256": "d00a4ac828ea9ee28d353905dfef5a46352953eccee89c7fa217a145e35ff1bd"
+}

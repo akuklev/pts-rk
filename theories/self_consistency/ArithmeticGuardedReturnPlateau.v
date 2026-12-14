@@ -2,14 +2,14 @@
     genuine calls, including when an abstracted body returns another
     abstraction. Equality of consecutive codomain grades forces the later
     body already to have been a lambda if it too returns a function. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticEquality ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironment ArithmeticTypedEnvironmentSyntax
  ArithmeticNormalizedProgram ArithmeticTypedSourceTransfer ArithmeticCapturedLowerEntry ArithmeticGuardedCapturedRank ArithmeticGuardedReturnedGrade
  ArithmeticFactTransport ArithmeticSuccessorDeductions ArithmeticGuardedOperandCases ArithmeticSourceModelWitnesses ArithmeticTypedProductGrades ArithmeticBinaryConstructors.
 Module ArithmeticGuardedReturnPlateau.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticEquality.ArithmeticEquality ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
@@ -18,7 +18,6 @@ Local Abbreviation pi:=(binary TPi).
 Local Abbreviation lam:=(binary TLam).
 Local Abbreviation srt:=(unary TSort).
 Local Abbreviation nl:=ArithmeticTypedEnvironmentSyntax.lambda.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac near H:=first [get H|let a:=constr:(and_left _ _ _ H) in get a|let a:=constr:(and_right _ _ _ H) in near a].
 Local Ltac fields:=repeat first [split|apply eq_reflexivity|exact tt|assumption].
 Section Consecutive.

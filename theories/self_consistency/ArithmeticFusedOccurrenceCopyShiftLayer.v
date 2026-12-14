@@ -2,7 +2,7 @@
     transfer at a matched original occurrence. Both descendants, their
     bounds and both numeric grades follow from the physical rows. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOffsetShiftProgram ArithmeticBinaryConstructors ArithmeticScopeViews ArithmeticRankedRedexProgram ArithmeticRankedRedexCases
  ArithmeticRankStampShiftFrame ArithmeticRankedOccurrenceInduction ArithmeticRankedSubstitutionNodeData ArithmeticUniformRankedNodes ArithmeticUniformStampObservers
  ArithmeticFusedOccurrenceCopyTreeView ArithmeticFusedOccurrenceCopyTreeLive ArithmeticFusedOccurrenceCopyMotive ArithmeticFusedOccurrenceCopyRequests ArithmeticFusedOccurrenceCopyInduction
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyShiftLayer.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram
- ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation fs:=(nat->term). Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation tables:=ArithmeticFusedOccurrenceCopyShiftPrices.tables.
 Local Abbreviation active:=ArithmeticFusedOccurrenceCopyShiftActive.active. Local Abbreviation good:=ArithmeticFusedOccurrenceCopyTreeLive.good.
@@ -41,7 +41,6 @@ Proof.
  rewrite !(ArithmeticFusedOccurrenceCopyShiftActive.active_ext Q _ (pack(ren f p)(ren f a)) _ _ _ (ArithmeticFusedOccurrenceCopyInduction.pack_ren 6 p a f)).
  f_equal;[destruct b;reflexivity|];destruct b,v;unfold header,answers,key;first[rewrite ArithmeticFusedOccurrenceCopyRequests.responds_ren,ArithmeticRankStampShiftFrame.source_rename,ArithmeticRankStampShiftFrame.stamp_rename;reflexivity|rewrite ArithmeticRankedOccurrenceInduction.test_rename;reflexivity|reflexivity].
 Qed.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition at_node G Q p a b v s n f x cap fg fh xg xh cut (M:derives G(tables p a))
  (L:location G Q p a b v s n f x cap fg fh xg xh cut)(R:route G Q p b v s n f x xg):derives G(goal Q p a b v s).
 Proof.

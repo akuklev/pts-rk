@@ -1,0 +1,189 @@
+{
+  "scope": "Symbolic EA extracts both domain and fibre proofs at the actual grades from a rule-6 caller, a rule-7 callee and literal rule-12 product equality. It rebooks the operand at the original domain. Twenty EA quantifiers in Entry.universal. The selected case spends 14 tower levels. Arbitrary product equality and transport of the fibre back to the caller remain open.",
+  "archive": "original-converted-domain.tar.gz",
+  "archive_sha256": "3c022936145e24bad3fbee73380779af8bf26cfe68efcdac75e948dece5ec81e",
+  "verification": {
+    "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+    "logical_root": "SymbolicDomain",
+    "fresh": "checked-m10i2rsq",
+    "modules": [
+      "Chart",
+      "AtApp",
+      "AtCast",
+      "AtSquare",
+      "Bundle",
+      "Source",
+      "Cost",
+      "Transport",
+      "Header",
+      "Return",
+      "Entry"
+    ],
+    "predecessor_receipt_sha256": "ab1c48bc3b1b968ba95e285db2fbff97b318ce1ef5e41dcbe1945366cf4b5567",
+    "imported_objects": {
+      "_build/step2-remote/intro-application-return/checked-zm_mapxs/Shape.vo": "1d09edd2b67d86e095b6eb43571c16551cd9cbeb4d3aa177bbbda306d5f56d72",
+      "_build/step2-remote/intro-application-return/checked-zm_mapxs/ReadRule.vo": "ffdc5a869a0ad2dc30c4a95ef96ced8960849e1b836eeb1635a92a594dbcc0b5",
+      "_build/step2-remote/intro-application-return/checked-zm_mapxs/Chart.vo": "8d26d364e34cfe05e2eb78d949b9cf25a419d08dbf09ebaa7a2f930ec28aa35e",
+      "_build/step2-remote/intro-application-return/checked-zm_mapxs/Window.vo": "16360e19eac5c1cb87b08e542723e3491025baa53044cadd5afe04c8e1d6dc8e",
+      "_build/cut-transform.WTGPY7N8/Expansion.vo": "384f1293e707f656b81aa760d4d52d91f0e2723255df651c5c79927502d339a5",
+      "_build/cut-transform.WTGPY7N8/SubstRules.vo": "35016d46f04e50b1994f26c6b6723f97d765eae38abc230170f1d555f4abbdde"
+    },
+    "entry": "Entry.universal",
+    "selected": "Entry.at_selected",
+    "source": "Single original model and its accepted application Tree with literal original rule selectors 6 / 7 / 12. The four earlier subtree codes, operator, argument, grades, contexts, domains and fibers are symbolic. Both product constructors are fixed in the classifier fields.",
+    "establishes": "Original rule-7 callee tree, preconversion typing, original square, registered domain and fiber equality trees, operand typing and caller fiber substitution. Five reconstructed witnesses bounded by V. Domain numerical grade strictly below the product numerical grade. Original reverse and operand conversion trees with fixed codes sharing the two actual earlier trees. The registered domain code cannot be reused at the product grade in any original model.",
+    "budget": "All 9 required original calls cost at most iterate 8 V. The model table capacity at the selected application is at most iterate 14 v and below both original endpoint budgets.",
+    "residual": "To return at the actual caller result, instantiate the original codomain equality in the context extended by the incoming domain and align the original left/right substituted fibers and the return grade. Direct square at the product equality root only. No assertion excluding different equality proof codes at the product grade.",
+    "source_sha256": {
+      "Chart.v": "915f7dcdbe643aab7a128bfc372cf397fdd4007d7f6eeea7eec4caefcb161cbb",
+      "AtApp.v": "b703d2bca92e745cf467b2f70d5c3e439e608ad5d785f2fd248389e4aafdff18",
+      "AtCast.v": "551bedcd2f96d68f6bc08b43bd40891e835d7ae3b4285d03a71435c44e1ecd8d",
+      "AtSquare.v": "b9f1f4ef1b1b6750a30d54c4c55d7f07f977a9ae7059131ef23916d59f06efde",
+      "Bundle.v": "7ab2d129e66b09b1ce44f829a348a8b7889f1872ea11e8ca92090a6d71b6433b",
+      "Source.v": "1d4aa4ddb00b477e545e85b5b496a2533fbae08e8c1bcdfa62579f9b96ef15d1",
+      "Cost.v": "676a720e374436c40c9cebe4a2522fa82bf9445d8aeb67d01bb71cf249202816",
+      "Transport.v": "0693a7e27ca1a69390e3e4c16b28348436a4808c9a944a7f17e2a9a0acb3819f",
+      "Header.v": "148b998ce6002dc11fa2cc5b9bd7afec4ef722e49dcfeee1949429045a6ac611",
+      "Return.v": "2fa820d9f4257d842c21fcac24e967ffdf4a3f4665d836213dff5b492463c823",
+      "Entry.v": "3e5f8855a0dc264c1da48c5b4affde6ff3d22e051cac66628f01be56c5b4e8a3"
+    },
+    "stages": [
+      {
+        "command": "SYMBOLIC_DOMAIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/checked-m10i2rsq bash /Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/check.sh Chart.v",
+        "start": "2026-11-29T10:52:25.374587+00:00",
+        "finish": "2026-11-29T10:52:28.112602+00:00",
+        "exit": 0,
+        "log": "checked-m10i2rsq/Chart.log",
+        "sha256": "62fc87cc7bef4c5b53d248d97a30928c53828e4919b41b4701103e8511f28cd0",
+        "closed": 0
+      },
+      {
+        "command": "SYMBOLIC_DOMAIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/checked-m10i2rsq bash /Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/check.sh AtApp.v",
+        "start": "2026-11-29T10:52:28.112876+00:00",
+        "finish": "2026-11-29T10:52:31.533707+00:00",
+        "exit": 0,
+        "log": "checked-m10i2rsq/AtApp.log",
+        "sha256": "95bc2685b7a59a8bd97cd1916bebd8bb140c6792e43b0f5c0d3603b45f990916",
+        "closed": 1
+      },
+      {
+        "command": "SYMBOLIC_DOMAIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/checked-m10i2rsq bash /Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/check.sh AtCast.v",
+        "start": "2026-11-29T10:52:31.533913+00:00",
+        "finish": "2026-11-29T10:52:35.015416+00:00",
+        "exit": 0,
+        "log": "checked-m10i2rsq/AtCast.log",
+        "sha256": "54c1234a3c7e0c18b8151f9e9e57c10efc0ea0b0086eb9dfcbdf8293c2885b05",
+        "closed": 1
+      },
+      {
+        "command": "SYMBOLIC_DOMAIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/checked-m10i2rsq bash /Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/check.sh AtSquare.v",
+        "start": "2026-11-29T10:52:35.015648+00:00",
+        "finish": "2026-11-29T10:52:38.774128+00:00",
+        "exit": 0,
+        "log": "checked-m10i2rsq/AtSquare.log",
+        "sha256": "b9a3c674703aa30a207de4033c33037d9303def1b33bff31b03b066c9ee5e8a6",
+        "closed": 1
+      },
+      {
+        "command": "SYMBOLIC_DOMAIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/checked-m10i2rsq bash /Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/check.sh Bundle.v",
+        "start": "2026-11-29T10:52:38.774361+00:00",
+        "finish": "2026-11-29T10:52:42.762566+00:00",
+        "exit": 0,
+        "log": "checked-m10i2rsq/Bundle.log",
+        "sha256": "3280ba61f91907f7adc68317d65e6af4eb29f548b21be615848acf054b8ae6f1",
+        "closed": 0
+      },
+      {
+        "command": "SYMBOLIC_DOMAIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/checked-m10i2rsq bash /Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/check.sh Source.v",
+        "start": "2026-11-29T10:52:42.762811+00:00",
+        "finish": "2026-11-29T10:52:48.826690+00:00",
+        "exit": 0,
+        "log": "checked-m10i2rsq/Source.log",
+        "sha256": "53d9e22f8d7cfd84d6483cc6ea85fc02bcc39d0c2a9603b4f5ff19067cd6b5bf",
+        "closed": 1
+      },
+      {
+        "command": "SYMBOLIC_DOMAIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/checked-m10i2rsq bash /Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/check.sh Cost.v",
+        "start": "2026-11-29T10:52:48.827197+00:00",
+        "finish": "2026-11-29T10:53:17.456627+00:00",
+        "exit": 0,
+        "log": "checked-m10i2rsq/Cost.log",
+        "sha256": "580c157ed25c1178ff6d1fa6db8b9167976fc3bd54f8e852e3c192c2a1a828e4",
+        "closed": 1
+      },
+      {
+        "command": "SYMBOLIC_DOMAIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/checked-m10i2rsq bash /Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/check.sh Transport.v",
+        "start": "2026-11-29T10:53:17.457045+00:00",
+        "finish": "2026-11-29T10:53:27.035684+00:00",
+        "exit": 0,
+        "log": "checked-m10i2rsq/Transport.log",
+        "sha256": "1725bf2b67c80e3dbf494ec4a9964678c9f8b4c3c3ed67224ed03890c5acb465",
+        "closed": 1
+      },
+      {
+        "command": "SYMBOLIC_DOMAIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/checked-m10i2rsq bash /Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/check.sh Header.v",
+        "start": "2026-11-29T10:53:27.036244+00:00",
+        "finish": "2026-11-29T10:53:31.026559+00:00",
+        "exit": 0,
+        "log": "checked-m10i2rsq/Header.log",
+        "sha256": "f809bf7d435ad9fd566e8b2715f92cf89d7d84e0c0f46c3fd69dbbd6728fee19",
+        "closed": 1
+      },
+      {
+        "command": "SYMBOLIC_DOMAIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/checked-m10i2rsq bash /Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/check.sh Return.v",
+        "start": "2026-11-29T10:53:31.026894+00:00",
+        "finish": "2026-11-29T10:53:34.867871+00:00",
+        "exit": 0,
+        "log": "checked-m10i2rsq/Return.log",
+        "sha256": "99038c24b823c533e330a2e70becbc4d446c6c152ce7f3b8831e3f2d9bd58a97",
+        "closed": 1
+      },
+      {
+        "command": "SYMBOLIC_DOMAIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/checked-m10i2rsq bash /Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/check.sh Entry.v",
+        "start": "2026-11-29T10:53:34.868103+00:00",
+        "finish": "2026-11-29T10:53:39.171340+00:00",
+        "exit": 0,
+        "log": "checked-m10i2rsq/Entry.log",
+        "sha256": "a1699bc2e1fcde6132759d98a5e86128cbfed9476aeece24baa29da90e983d81",
+        "closed": 2
+      },
+      {
+        "command": "SYMBOLIC_DOMAIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/checked-m10i2rsq bash /Users/akuklev/air/pts-rk/_build/step2-remote/ea-converted-domain/check.sh kernel -norec SymbolicDomain.Chart -norec SymbolicDomain.AtApp -norec SymbolicDomain.AtCast -norec SymbolicDomain.AtSquare -norec SymbolicDomain.Bundle -norec SymbolicDomain.Source -norec SymbolicDomain.Cost -norec SymbolicDomain.Transport -norec SymbolicDomain.Header -norec SymbolicDomain.Return -norec SymbolicDomain.Entry",
+        "start": "2026-11-29T10:53:39.171555+00:00",
+        "finish": "2026-11-29T10:53:54.308619+00:00",
+        "exit": 0,
+        "log": "checked-m10i2rsq/kernel.log",
+        "sha256": "d28045bf3ba22318ad18a9dc0f33c985b2ff8719dac48e1df3565d7e3b0c599d",
+        "closed": 0
+      }
+    ],
+    "compiler": [
+      "The Rocq Prover, version 9.2",
+      "compiled with OCaml 4.14.2"
+    ],
+    "closed_reports": 10,
+    "object_sha256": {
+      "Chart.vo": "001355f5e269aa956935c76fcf5b5d5cf70c7a3beacdfb5f6ec87fb4dfe4f63e",
+      "AtApp.vo": "52d858bac9f81622c297f1897c837573b8336f70e5f09019e1d14cb6ff4bf770",
+      "AtCast.vo": "385c55f9a4ca12190e6e1d892ac3d525e1a476643d4e9f6eac0adee8abead65b",
+      "AtSquare.vo": "d10de67d9a542483fda7a93753ac72bec12cac9db2242981cc0ed24dafab79aa",
+      "Bundle.vo": "f9b51c56ac1e1677d0bbb5752f32f9b247124cbd4d9be7043d9d098663c5ffe8",
+      "Source.vo": "14d388d629422e554ff1821a7dfcd8b76478aa8b7402f90390a77f338567cde5",
+      "Cost.vo": "4b1da26150b8e983b5f09ed0e7da063c9af5b8932bf018cdceb5da130eda17fb",
+      "Transport.vo": "a8427d6fb8947005a1432f0bfb5c79be1758b5219cd2f567793566f248debc9e",
+      "Header.vo": "c4a749fe5f8fb9a027a535e92d77f5691ed264e5b635829cff1cc306fb32a634",
+      "Return.vo": "f3149021b3228da071f9c3fd3f2d2703966ace31b1892f68cb06fde274edf96b",
+      "Entry.vo": "4d2cad2f13d320fbd62416a5054719f12f1f5255a34137fa594fd3d2f31fc921"
+    },
+    "kernel": {
+      "scope": "All eleven new modules checked with -norec; precompiled imports reused.",
+      "inventory_matches_intro": true,
+      "added": [],
+      "removed": []
+    },
+    "scripts_sha256": {
+      "check.sh": "c0ec62da7efa01f5d75532089efa9530090fd4bf7c6a2d8f29511bd5102782df",
+      "verify.py": "ec0c81b684742d99af6ce4c8d1aa5da61b7e8034497094626e8dc3f6af952a68"
+    }
+  }
+}

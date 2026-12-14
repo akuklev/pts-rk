@@ -1,7 +1,7 @@
 (** Charge a shifted captured evaluation to the extra window selected for
     the application operands. Its public continuation may spend every
     advertised tick and still leave the captured observer's reserve. *)
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions
  ArithmeticAdditionCancellation ArithmeticAdditionOrder ArithmeticAdditionAssociativity ArithmeticHereditaryNormalSetup
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureWindow ArithmeticFusedMemoryPremise ArithmeticFusedMemoryActivation
@@ -10,9 +10,8 @@ Module ArithmeticFusedCapturedReturnWindow.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticSuccessorDeductions.ArithmeticSuccessorDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation charge:=ArithmeticFusedMemoryActivation.charge.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
 Definition swap_inside G d a e:derives G (Eq (Add d (Add a e)) (Add a (Add d e))).
 Proof. eapply ArithmeticEquality.transitivity;[apply symmetry,ArithmeticAdditionAssociativity.associative|].
  eapply ArithmeticEquality.transitivity;[apply addition;[apply ArithmeticAdditionOrder.commutative|apply eq_reflexivity]|

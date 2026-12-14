@@ -1,0 +1,151 @@
+Chars 0 - 70 [From~ManuscriptMeasuredRebase~...] 2.498 secs (2.218u,0.244s)
+Chars 71 - 112 [From~ManuscriptRebaseEntry~Req...] 0.001 secs (0.001u,0.s)
+Chars 113 - 158 [From~ManuscriptChangedBinders~...] 0.001 secs (0.001u,0.s)
+Entry.at_intake
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (O0 R V
+          H : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (a : CostProgram.env)
+         (d c h x t z cap
+          F : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       Source.input G O0 R V H a d c h x t ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le O0
+            (Funding.source z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le V
+            (Funding.source z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (a 2))
+            (Workspace.price z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le 
+            (a 9) (Workspace.price z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le 
+            (a 4) (Workspace.price z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le x
+            (Workspace.price z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le t
+            (Workspace.price z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model
+            (Funding.source z) F
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+               (Funding.source z))) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Insertion.ceiling a h) cap) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Converted.height a d) cap) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Endpoint.fee a d h) cap) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le cap z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Side.saved (Funding.middle z) (Endpoint.output a x t)
+            (Endpoint.fee a d h))
+Chars 159 - 181 [Check~Entry.at_intake.] 0. secs (0.u,0.s)
+Entry.at_occurrence
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (O0 R V
+          H : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (a : CostProgram.env)
+         (d c h x t z j
+          r : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (rest : list
+                   ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (i : nat),
+       Source.input G O0 R V H a d c h x t ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le O0 z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le V z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (a 8) d) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le h
+            (ListDef.nth i rest
+               ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ArithmeticTreeCodes.ArithmeticTreeCodes.pair_term j
+               (ArithmeticTreeCodes.ArithmeticTreeCodes.pair_term r
+                  (ArithmeticCheckerProgram.ArithmeticCheckerProgram.codes
+                     (d :: rest))))
+            z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Side.saved (Funding.middle z) (Endpoint.output a x t)
+            (Endpoint.fee a d h))
+Chars 182 - 208 [Check~Entry.at_occurrence.] 0. secs (0.u,0.s)
+Change.from_saved
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (z R : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (v : CostProgram.env)
+         (p q cap x
+          t : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       Change.input G z R v p q cap x t ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Side.saved z (Typed.declaration v false) p) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Side.saved z (Typed.declaration v true) p) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Side.saved z (Typed.inner v false x t) q) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Change.result z v cap x t)
+Chars 209 - 233 [Check~Change.from_saved.] 0. secs (0.u,0.s)
+Change.from_tree
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (z R : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (v : CostProgram.env)
+         (p q cap x t W
+          F : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       Change.input G z R v p q cap x t ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Side.saved z (Typed.declaration v false) p) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Side.saved z (Typed.declaration v true) p) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W F
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le W z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact F
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (q :: Typed.inner v false x t :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Change.result z v cap x t)
+Chars 234 - 257 [Check~Change.from_tree.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 258 - 288 [Print~Assumptions~Cut.at_seed.] 4.978 secs (3.638u,0.925s)
+Closed under the global context
+Chars 289 - 326 [Print~Assumptions~Endpoint.fro...] 1.96 secs (1.891u,0.033s)
+Closed under the global context
+Chars 327 - 364 [Print~Assumptions~Source.from_...] 1.743 secs (1.708u,0.016s)
+Closed under the global context
+Chars 365 - 400 [Print~Assumptions~Clock.occurr...] 0.117 secs (0.114u,0.001s)
+Closed under the global context
+Chars 401 - 432 [Print~Assumptions~Price.funded.] 0.14 secs (0.13u,0.001s)
+Closed under the global context
+Chars 433 - 467 [Print~Assumptions~Entry.at_int...] 1.811 secs (1.71u,0.015s)
+Closed under the global context
+Chars 468 - 506 [Print~Assumptions~Entry.at_occ...] 1.728 secs (1.697u,0.012s)
+Closed under the global context
+Chars 507 - 543 [Print~Assumptions~Change.from_...] 1.742 secs (1.697u,0.015s)
+Closed under the global context
+Chars 544 - 579 [Print~Assumptions~Change.from_...] 1.787 secs (1.703u,0.015s)

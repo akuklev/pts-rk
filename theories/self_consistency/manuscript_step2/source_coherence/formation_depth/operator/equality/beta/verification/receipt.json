@@ -1,0 +1,44 @@
+{
+  "scope": "Single-job direct compilation and nonrecursive kernel check of all four authored modules",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "pin": "/Users/akuklev/air/pts-rk/_build/dec2-measured-beta",
+  "object_hashes": {
+    "ManuscriptMeasuredBeta.Rows": {
+      "v": "924ae9e8f7f8cb3b740ab39b1750b30d315ec5f7b8fe40f53b16b2547e93846a",
+      "vo": "c8293de54d6c1c36c980512f16475bff646bff9a4d890660e8988da3562badb6"
+    },
+    "ManuscriptMeasuredBeta.Redex": {
+      "v": "9d1ccb9f0885d2e722af4cc58dfbf85cf1bbbe3d1a2fc6357b6b09b62b2c7898",
+      "vo": "6b90eb969d924b69d0fb815f44636b6f4703975783f470957db66d826024a2cd"
+    },
+    "ManuscriptMeasuredBeta.Sides": {
+      "v": "da1bb859f9bac7a0b8e3c60b23e2714de67e88739163ef1d5ee4678d342f648c",
+      "vo": "b0b4fe41d32d6d9f8adf8af94941e47297f8154009125f5affebddcbf03d6a42"
+    },
+    "ManuscriptMeasuredBeta.Endpoint": {
+      "v": "f2ccdd3e99f34d812b3738290879bf1bcacf636340fdabde0a99e5190a92c895",
+      "vo": "8618af3f1dc5414160503b3843ea0f8474c0508a314ae52e61a5132f9f659689"
+    }
+  },
+  "import_pins": {
+    "_build/dec2-measured-beta-cut/Physical.vo": "edf8547e722acb6f7bf0e349bdbe2003eeb9788eec289a603439e51cb4846f77",
+    "/tmp/pts-rk-dec2-eq-joint/ManuscriptMeasuredRules/Physical.vo": "527a2c76f7a2895e3b65828a9cad007fbbd25710dbcdc641fa878dbadaa3b036",
+    "/tmp/pts-rk-dec2-eq-joint/ManuscriptMeasuredRules/Ports.vo": "4331ea1935096fd971fed3d971694893c01b3c0365cabd39aefd19d40e28178a"
+  },
+  "closed_reports": {
+    "Rows": 1,
+    "Redex": 1,
+    "Sides": 2,
+    "Endpoint": 2
+  },
+  "checked": [
+    "ManuscriptMeasuredBeta.Rows",
+    "ManuscriptMeasuredBeta.Redex",
+    "ManuscriptMeasuredBeta.Sides",
+    "ManuscriptMeasuredBeta.Endpoint"
+  ],
+  "kernel_exit": 0,
+  "pristine_context_match": true,
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "archive_sha256": "537cab38d02d0f1cb1659688046b5496c7e9c905ac6d9e0182c4885acddcc85b"
+}

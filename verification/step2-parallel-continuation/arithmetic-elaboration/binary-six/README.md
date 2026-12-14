@@ -1,0 +1,7 @@
+# Original binary input and its compressed six-rule certificate
+
+`BinarySix.from_binary` takes an accepted binary proof number, its exact successful decoding and its original typing conclusion in any context. It reconstructs a derivation whose quotation is that decoded code, then uses its standard order-preserving rank compression. One faithful paired telescope and one classifier formation supply both the six-rule judgment and its written head row. The subject in this row is the subject of the same marked derivation used by the pass. The grade and the maximum of head and peak are each at most the original integer's bit length. That length includes the sentinel and equals one plus the length of the binary payload. [Construction](../../../../theories/self_consistency/manuscript_step2/arithmetic_elaboration/BinarySix.v)
+
+The theorem is native Rocq reconstruction. An arbitrary object-EA witness for the original checker still needs an arithmetic elaboration or an internal reconstruction theorem to produce its six-rule table membership.
+
+Rocq 9.2 checked the two source reports and eight independent probes. The recursive kernel run checked all 408 loaded libraries. Its context matched a fresh 150-library pristine run. Execute `python3 verification/step2-parallel-continuation/arithmetic-elaboration/binary-six/verify.py _build/manuscript-arithmetic-elaboration` from the repository to repeat the check with the pinned native build. [Receipt](receipt.json) · [Commands, source, probes and logs](evidence.tar.gz)

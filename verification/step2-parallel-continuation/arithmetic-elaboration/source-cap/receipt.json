@@ -1,0 +1,42 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/source-cap-audit-6z0a_brk",
+  "platform": "darwin",
+  "sources": {
+    "DegreeCaps": "bbcddca72c5f8401e3d7bf6fd6f8a93bcffc3ba23f58a368c10e4cb0f1b442e9",
+    "CapPrices": "eca464bdfaa60170ecdef70e3d4f874d5b8a90bdca6ce8facf38d3eaacd6f3c2",
+    "SourceCapRows": "e7bd256c2cba44c324bfc43a6aa8e79b375970b26977b2c35d67eacaa3d02ac5",
+    "SourceCapPacket": "bf6989630658d494b7ba986b3ce9a5a886943f9756e3d42f5562b24f0d311c2f",
+    "SourceCapStep": "4549898ab2b85b129aff55db1492f848d620cd148ad8d4326f833a1acd2435d3",
+    "SourceCapInduction": "0546cade6da1c47b79bfb81287cca00a012f72da13568ce8b5b7db1c5abd8008",
+    "SourceCapRoot": "fbe51cb89041c53f6ed440308b382250f325595fa5d8ea7ecce02254c57af0d5"
+  },
+  "compile_reports": {
+    "DegreeCaps": 3,
+    "CapPrices": 1,
+    "SourceCapRows": 2,
+    "SourceCapPacket": 3,
+    "SourceCapStep": 1,
+    "SourceCapInduction": 2,
+    "SourceCapRoot": 2
+  },
+  "loadpath_sha256": "93dc0af370cb0b67e5bf415a2b994ed0f9d666881b4d5dc6a5076170ba0520f2",
+  "probes": [
+    "DegreeCaps.install",
+    "CapPrices.funded",
+    "SourceCapRows.from_ready",
+    "SourceCapRows.from_children",
+    "SourceCapPacket.read",
+    "SourceCapStep.build",
+    "SourceCapInduction.cases",
+    "SourceCapInduction.from_tree",
+    "SourceCapRoot.measured",
+    "SourceCapRoot.from_original"
+  ],
+  "fully_checked": 1976,
+  "pristine_checked": 150,
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "f55bdeab54bbdcb5afaa65461553281f56318e63c5bbc5f97c6a04b07f93e2c1",
+  "driver_sha256": "a7c62fd5b87fb310c48d23f850f06910a99dbd589ad34a5b0dd634ea81aaa6cb",
+  "evidence_sha256": "ef9ffc1c3c5fab3abf032fc2cdd8fd8ad41f678f2bc79b233afd62ca37dee2ee"
+}

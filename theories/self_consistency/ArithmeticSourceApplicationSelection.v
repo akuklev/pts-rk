@@ -2,7 +2,7 @@
     source application window. The non-lambda case needs only codomain
     re-entry. The lambda case also needs typing of its subject endpoint. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticTermTowerBounds
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticTermTowerBounds
  ArithmeticClauseFormula ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticFusedZeroFrameWitnesses ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets ArithmeticTypedSourceBinderPackets ArithmeticTypedSourceGradeCertificate
  ArithmeticTypedSourceApplicationWindow ArithmeticTypedSourceApplicationReserve ArithmeticTypedSourceParallelFunding ArithmeticTypedSourceReadbackWindow ArithmeticTypedSourceApplicationCases
@@ -13,7 +13,7 @@ Module ArithmeticSourceApplicationSelection.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticTypedSourceApplicationCases.act.
@@ -34,7 +34,6 @@ Local Abbreviation reserve:=ArithmeticTypedSourceApplicationReserve.reserve.
 Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation result:=ArithmeticSourceApplicationDirect.result.
-Local Ltac get h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in get a].
 Local Ltac carry m H rule:=let x:=fresh in pose proof (m _ H) as x;rewrite rule in x;rewrite ?at_model_rename in x;exact x.
 Record basis G b (e:fs) mid stop r d h C (p:fs) s:=Basis {
  cert:ArithmeticSourceTreeInduction.certificate G e;

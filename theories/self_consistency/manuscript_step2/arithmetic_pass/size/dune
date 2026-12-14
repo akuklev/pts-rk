@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptPassSize)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency))

@@ -1,14 +1,14 @@
 (** Keep the selected contraction and its three usable scopes while choosing
     the original dependent function type and projecting its normalized product. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticSourceLocations ArithmeticSourceBetaLeafCases
  ArithmeticSourcePremiseInduction ArithmeticNeutralSourceOrigin ArithmeticNeutralLiteralProduct ArithmeticNormalizedApplicationOrigin ArithmeticTermTowerBounds ArithmeticParallelPassModels ArithmeticParallelPassObservation ArithmeticParallelPassBounds
  ArithmeticNeutralProjectionBudget ArithmeticNeutralProductHistory ArithmeticProductResidualHistories ArithmeticApplicationResidualCases ArithmeticParallelPassViewSyntax ArithmeticLambdaWorkerProfile
  ArithmeticTypedSourceParallelContractum ArithmeticSelectedSourceHistories ArithmeticProjectedRawInput ArithmeticBinaryConstructors ArithmeticDomainSyntax.
 Module ArithmeticCapturedApplicationOrigin.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
@@ -26,8 +26,7 @@ Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation cap:=ArithmeticApplicationResidualCases.capture.
 Local Abbreviation shr:=ArithmeticTypedSourceParallelContractum.shared.
 Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Lemma shared_at g v p i:rn g (shr v p i)=shr (rn g v)(act g p) i.
 Proof. destruct i as [|[|[|[|[|[|[|[|i]]]]]]]];unfold shr;cbn [nth].

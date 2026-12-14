@@ -1,0 +1,23 @@
+{
+  "head": "2990dd55",
+  "scope": "Original equalities for the first two contractions of a converted selector returning a physically typed lambda in function position. Both use the same checker. The actual descriptor may contain more contractions. Synthesis of an arbitrary returned lambda remains open.",
+  "steps": [
+    "World\t2026-11-29T11:56:05.268985+00:00\t2026-11-29T11:56:23.361384+00:00\t0\tbash check.sh World.v",
+    "TypingSite\t2026-11-29T11:56:23.362838+00:00\t2026-11-29T11:56:42.123286+00:00\t0\tbash check.sh TypingSite.v",
+    "Principal\t2026-11-29T11:56:42.125099+00:00\t2026-11-29T11:56:58.274938+00:00\t0\tbash check.sh Principal.v",
+    "Lift\t2026-11-29T11:56:58.277339+00:00\t2026-11-29T11:57:23.222699+00:00\t0\tbash check.sh Lift.v",
+    "Reuse\t2026-11-29T11:57:23.225677+00:00\t2026-11-29T11:57:42.518612+00:00\t0\tbash check.sh Reuse.v",
+    "Return\t2026-11-29T11:57:42.528469+00:00\t2026-11-29T11:57:58.738818+00:00\t0\tbash check.sh Return.v",
+    "Read\t2026-11-29T11:57:58.740251+00:00\t2026-11-29T11:58:11.848702+00:00\t0\tbash check.sh Read.v",
+    "Witness\t2026-11-29T11:58:11.851158+00:00\t2026-11-29T11:58:13.985797+00:00\t0\tbash check.sh Witness.v",
+    "Quote\t2026-11-29T11:58:13.986720+00:00\t2026-11-29T11:58:25.590323+00:00\t0\tbash check.sh Quote.v",
+    "Ticks\t2026-11-29T11:58:25.593333+00:00\t2026-11-29T11:58:45.383300+00:00\t0\tbash check.sh Ticks.v",
+    "Path\t2026-11-29T11:58:45.386116+00:00\t2026-11-29T11:58:56.765627+00:00\t0\tbash check.sh Path.v",
+    "kernel\t2026-11-29T11:58:56.767865+00:00\t2026-11-29T11:59:15.116193+00:00\t0\tbash check.sh kernel -norec ReturnedWeak.World -norec ReturnedWeak.TypingSite -norec ReturnedWeak.Principal -norec ReturnedWeak.Lift -norec ReturnedWeak.Reuse -norec ReturnedWeak.Return -norec ReturnedWeak.Read -norec ReturnedWeak.Witness -norec ReturnedWeak.Quote -norec ReturnedWeak.Ticks -norec ReturnedWeak.Path"
+  ],
+  "closed": 22,
+  "focused_kernel": 0,
+  "report": "SCOPE.md",
+  "archive": "returned-lambda-weak-steps.tar.gz",
+  "archive_sha256": "2ae0795ea4aaa82d3e929ba3083e13c08992e363abe0f6454d8ae5a15533aef2"
+}

@@ -2,7 +2,7 @@
     the greedy endpoint at every earlier simultaneous substitution.
     The only auxiliary traces used by induction have unrestricted ends. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticInductionSyntax ArithmeticCallBounds ArithmeticSourceModelWitnesses ArithmeticHereditaryNormalSetup ArithmeticParallelPassObservation
  ArithmeticNormalHistorySyntax ArithmeticBoundedDigitSubstitution ArithmeticFusedZeroFrameWitnesses ArithmeticGuardedJointHistorySyntax
  ArithmeticGuardedJointHistoryFrames ArithmeticGuardedJointHistorySupply ArithmeticGuardedJointHistoryReturn.
@@ -10,9 +10,8 @@ Module ArithmeticGuardedJointHistories.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticInductionSyntax.ArithmeticInductionSyntax
  ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticGuardedJointHistorySyntax.ArithmeticGuardedJointHistorySyntax
- ArithmeticGuardedJointHistoryFrames.ArithmeticGuardedJointHistoryFrames ArithmeticGuardedJointHistorySupply.ArithmeticGuardedJointHistorySupply.
+ ArithmeticGuardedJointHistoryFrames.ArithmeticGuardedJointHistoryFrames ArithmeticGuardedJointHistorySupply.ArithmeticGuardedJointHistorySupply EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Local Ltac move_data m h:=let z:=fresh in pose proof (m _ h) as z;rewrite data_ren in z;exact z.
 Local Ltac move_pass m h:=let z:=fresh in pose proof (m _ h) as z;rewrite actual_rename in z;exact z.
 Local Ltac move_level m h:=let z:=fresh in pose proof (m _ h) as z;rewrite level_ren in z;exact z.

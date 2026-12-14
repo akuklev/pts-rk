@@ -2,7 +2,7 @@
     binder. Transport the typed prefix for the original context itself,
     using the source typing at the child to form each extension. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticSelectedDeclarations ArithmeticSelectedDeclarationTransport ArithmeticSelectedDeclarationHead ArithmeticSelectedStampLeaves ArithmeticSelectedStampWitness
  ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer ArithmeticTypingContext
@@ -19,9 +19,9 @@ Local Abbreviation tr:=ArithmeticSelectedDeclarations.tracks. Local Abbreviation
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation xt:=(binary GExtend). Local Abbreviation edge:=ArithmeticFusedSymbolicSiteStep.point.
 Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path. Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex.
 Local Abbreviation val:=ArithmeticFusedSymbolicVectorClock.value. Local Abbreviation slots:=ArithmeticFusedSymbolicPathPrices.slots.
-Local Ltac field H:=first[exact H|exact(and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H)in field v].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
+Import EAProofTactics.TransportLift.
 Definition transport G F n C k i n1 C1 k1 (hn:derives G(Eq n n1))(hc:derives G(Eq C C1))(hk:derives G(Eq k k1))(old:derives G(tr F n C k i)):derives G(tr F n1 C1 k1 i).
 Proof.
  pose proof(eq_subst G n n1(tr(O.rename_parameters S F)(Var 0)(shift_term C)(shift_term k)(shift_term i)))as x.

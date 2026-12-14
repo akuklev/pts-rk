@@ -2,7 +2,7 @@
     the raw result normal. The two original Substitute clauses whose output
     can be a sort determine the hidden codomain exactly. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCheckerInversion ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticCapturedBinderRows ArithmeticTypedSourcePackets ArithmeticTypedSourceLeafPackets ArithmeticNaturalInjectivity ArithmeticTypedSourceTransfer
  ArithmeticClauseArguments ArithmeticHornCases ArithmeticConstructorInversion ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticTreeDeductions
@@ -19,7 +19,7 @@ Local Abbreviation rn:=rename_term. Local Abbreviation srt:=(unary TSort). Local
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation lambda:=ArithmeticTypedEnvironmentSyntax.lambda. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
 Local Abbreviation sub Q u t y:=(fact(syntax_table Q)(Succ(syntax_bound Q))Substitute[Zero;u;t;y]). Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation rd:=ArithmeticTypedSourcePackets.read. Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
+Local Ltac take m h law := ea_transport m h law.
 Definition choice t u g:=Or(Eq t(srt g))(And(Eq t(var(nc 0)))(Eq u(srt g))).
 Lemma choice_ren t u g f:rename_formula f(choice t u g)=choice(rn f t)(rn f u)(rn f g).
 Proof. unfold choice;cbn[rename_formula];rewrite !ArithmeticArgumentPruning.unary_rename;reflexivity. Qed.

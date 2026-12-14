@@ -2,7 +2,7 @@
     Its independently read classifier may be larger than either of the
     physical source observations, and is paid from the wide observer. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceLeafPackets ArithmeticTypedSourceTransfer ArithmeticTypingContext ArithmeticTypingOffsetParameters
  ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetLambdaPath ArithmeticFusedSymbolicSiteGraph
@@ -24,7 +24,7 @@ Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex. Local Abbrev
 Local Abbreviation live:=ArithmeticFusedSymbolicCapturedFrontier.live. Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 Local Abbreviation needed:=ArithmeticFusedSymbolicVariableTarget.needed. Local Abbreviation num:=ArithmeticTypedSourcePackets.nat_value.
 Local Abbreviation radius:=ArithmeticFusedPathDeclarationSquarePrice.radius. Local Abbreviation bp:=ArithmeticFusedPathDeclarationSquarePrice.bounds.
 Local Abbreviation var:=(unary TVar). Local Abbreviation get Q D n T:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[D;n;T]).

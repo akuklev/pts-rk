@@ -1,0 +1,39 @@
+{
+  "checked": 375,
+  "closed_reports": 16,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "loaded": 375,
+  "object_sha256": {
+    "BinaryWidth": "91d11555fb80585c60498bdbf317f64f6fd096d037d3b3d8e4edab639cbd9d18",
+    "Caller": "ef23d3b21b0b7e8ffb7719e3e696cac02560346cdce3f7f0a8cd0a6419976c5e",
+    "Guard": "ec413245b556eee595efacf676c3a4f5ddbab618408e77a0a95655465e82248b",
+    "Overflow": "1af3c4a2f682276eba9f2e192a7f12348a14ddb6e3468f8876c684c3adefb759",
+    "Spine": "3eacc500ac206fc270c0dd8fd53793669e96ebdfae263b3a9cc3a3bb89b61cda",
+    "SyntaxGuards": "e9a19cdb3127ed684b76f27420fdfa809926e2b5acc833d94f1e61d109fd5911",
+    "ground/Ground": "aa6f0252a66bbb38d8a843de028ab725e40bb4a190df24b5d1a338c1b9370171"
+  },
+  "project_sources": 168,
+  "source_sha256": {
+    "BinaryWidth": "14e5c50693c4897fbcda28a2352881e7c17781fc60a70677faa25e6d4986d887",
+    "Caller": "81f4f3691c8dceb911db6f16dca656e3c7513a7b950666c523935543b1854fad",
+    "Guard": "4204e8f687232b8ae0260cfb4b6e07613db31f92b5308b27db781021ac7bf985",
+    "Overflow": "7e159b38274982d1a0a31d06912275d30793d88ec8520e87ca345b4f0554771d",
+    "Spine": "54d6375127e38b633b7959ad4a0c64880d8bdca8279e31c9cbd1ed76b01fa1c4",
+    "SyntaxGuards": "d782c1b81cafe1bfdc00fa0b80ee0190e351fcd9a058a9e79e012d6b084fbaa0",
+    "ground/Ground": "7dbf42cca17754a4310727436c8898e7b3f039216ee88a88ef09712e89296ee3"
+  },
+  "units": [
+    "CutTransform.Ground",
+    "WidthProbe.Spine",
+    "WidthProbe.Overflow",
+    "WidthProbe.Caller",
+    "WidthProbe.Guard",
+    "WidthProbe.BinaryWidth",
+    "WidthProbe.SyntaxGuards"
+  ],
+  "archive": "substitution-width-evidence.tar.gz",
+  "archive_sha256": "a0770ff30f1cfb3c16d944deae42c5dcdc262cc5b62d3e7c3e747dc8d8879ab6",
+  "receipt_source": "_build/step2-substitution-width.mFupbUvD/verified-g3qpbyko/result.json"
+}

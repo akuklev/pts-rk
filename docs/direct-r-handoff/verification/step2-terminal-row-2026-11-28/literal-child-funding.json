@@ -1,0 +1,87 @@
+{
+  "scope": "The actual selected child and its physical copy gain a funded cell. The two dependency snapshots and remaining transfer requirement are detailed in the handoff.",
+  "source_receipts": {
+    "regional": {
+      "source": "regional-receipt/ArithmeticDevelopedLiteralIssuedKey.v",
+      "source_sha256": "57bfac8bb462551d8b5c9530e3a1a141c6734bd6e3c5561d5a0c4978015b03d9",
+      "object_sha256": "4f91a22d8c32cf660a31fdfc9658be6b95c0c242f5e1dac91fdae1da47f5e952",
+      "named": [
+        "ArithmeticDevelopedLiteralIssuedKey.body_selection",
+        "ArithmeticDevelopedLiteralIssuedKey.install",
+        "ArithmeticDevelopedLiteralIssuedKey.fresh",
+        "ArithmeticDevelopedLiteralIssuedKey.paid_scope",
+        "ArithmeticDevelopedLiteralIssuedKey.at_copy",
+        "ArithmeticDevelopedLiteralIssuedKey.seed_cell",
+        "ArithmeticDevelopedLiteralIssuedKey.mixed_key",
+        "ArithmeticDevelopedLiteralIssuedKey.at_mixed",
+        "ArithmeticDevelopedLiteralIssuedKey.at_paid"
+      ],
+      "stages": {
+        "pins": {
+          "exit": 0,
+          "seconds": 0.642
+        },
+        "locate": {
+          "exit": 0,
+          "seconds": 0.339
+        },
+        "ArithmeticDevelopedLiteralIssuedKey": {
+          "exit": 0,
+          "seconds": 44.687
+        },
+        "kernel": {
+          "exit": 0,
+          "seconds": 17.584
+        }
+      },
+      "receipt": "regional-receipt/literal-issued-key.json",
+      "receipt_sha256": "66ddd34573ae2a32683b40fd3fac5d337f39cb4a385d6fcacdf90b614c396a22",
+      "bundle": "regional-receipt/literal-issued-key.tar.gz",
+      "bundle_sha256": "6dc8fef2cc98533b4efff0b0847caccf2d66a83c502c06baffd2f8b28246b26f",
+      "patch": "regional-receipt/literal-issued-key.patch",
+      "patch_sha256": "fd0fbcd331e54dac526d56e6e8b863e7f503866bf044c180a624ff399479c644"
+    },
+    "recorded": {
+      "source": "recorded-receipt/ArithmeticDevelopedLiteralCutoffFunding.v",
+      "source_sha256": "118d28b4924efb09f7f52d5b9c9ee67daf5900014a45804168477744fdd78b2d",
+      "object_sha256": "61a3f53acf3673a52fe900bad3efa5d3d850d2b00e14f229dee8bb5f9c38383f",
+      "named": [
+        "ArithmeticDevelopedLiteralCutoffFunding.paid_scope",
+        "ArithmeticDevelopedLiteralCutoffFunding.body_selection",
+        "ArithmeticDevelopedLiteralCutoffFunding.install",
+        "ArithmeticDevelopedLiteralCutoffFunding.fresh",
+        "ArithmeticDevelopedLiteralCutoffFunding.at_copy",
+        "ArithmeticDevelopedLiteralCutoffFunding.seed_cell",
+        "ArithmeticDevelopedLiteralCutoffFunding.at_exception"
+      ],
+      "stages": {
+        "pins": {
+          "exit": 0,
+          "seconds": 0.735
+        },
+        "locate": {
+          "exit": 0,
+          "seconds": 0.826
+        },
+        "ArithmeticDevelopedLiteralCutoffFunding": {
+          "exit": 0,
+          "seconds": 439.418
+        },
+        "kernel": {
+          "exit": 0,
+          "seconds": 57.997
+        }
+      },
+      "receipt": "recorded-receipt/recorded-funding.json",
+      "receipt_sha256": "d472969141cbc9ff8e05e688364360ebf04332aa6c5a0ef4e2507f16977f8fb6",
+      "bundle": "recorded-receipt/recorded-funding.tar.gz",
+      "bundle_sha256": "cad0b79174993c1877fce2951d59647db1a694fb6a9659f87f112cb8864e9e42",
+      "patch": "recorded-receipt/recorded-funding.patch",
+      "patch_sha256": "85610108f7fc98b94cd10a50b4e9db7de328e97fbb8ee0e3e2bdacaa35e2b666"
+    }
+  },
+  "cache_boundary": "Earlier parent object and later regional suite checked separately. The earlier suite has ArithmeticDevelopedFilteredDeadline.sites and the later PhysicalPrice.rules uses sites_with.",
+  "base": "2990dd55",
+  "archive": "literal-child-funding.tar.gz",
+  "archive_sha256": "6321b89b56aa5a14311b2a46df394016855605acd32aed9cfe653d603ad837a2"
+}

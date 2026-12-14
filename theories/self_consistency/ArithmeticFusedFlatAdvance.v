@@ -1,6 +1,6 @@
 (** Contract a retained lambda and its dependent product in the fixed observers. Only the input argument and the earlier paired flat computation are supplied. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedSpineAdvance ArithmeticFusedFlatTrace ArithmeticFusedFlatPair ArithmeticFusedFlatPreparation ArithmeticModelCarrier StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedSpineAdvance ArithmeticFusedFlatTrace ArithmeticFusedFlatPair ArithmeticFusedFlatPreparation ArithmeticModelCarrier StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCallSyntax ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormalOperations ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedDestinationCarriers ArithmeticWorkerConstructionSetup ArithmeticIdentityReplaceSetup ArithmeticDiscreteOrder ArithmeticScopeCarrier ArithmeticStructuralCallBounds ArithmeticContextConstructors ArithmeticAuxiliaryScope ArithmeticWorkerBodyRankOneOrigin
@@ -12,7 +12,7 @@ Module ArithmeticFusedFlatAdvance.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation Lam:=(binary TLam).
 Local Abbreviation Pi:=(binary TPi).
@@ -24,7 +24,6 @@ Local Abbreviation context:=ArithmeticFusedSpineTelescope.context.
 Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed.
 Local Abbreviation mapenv:=ArithmeticSupportedLiftResult.shifted.
 Local Abbreviation work N op xs:=(ArithmeticHereditaryFacts.fact (worker_table N) (Succ (worker_bound N)) op xs).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Local Abbreviation step:=ArithmeticFusedSpineAdvance.step.
 Local Abbreviation earlier:=ArithmeticFusedSpineAdvance.earlier.
 Local Abbreviation found:=ArithmeticFusedSpineAdvance.found.

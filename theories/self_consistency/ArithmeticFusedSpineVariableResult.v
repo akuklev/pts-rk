@@ -2,7 +2,7 @@
     variable. Invert the actual typing at the later observer, complete
     its lookup in the earlier observer, and install both judgments there. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCallSyntax ArithmeticCallBounds
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOriginalModelExistence
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticFusedWorkerRow ArithmeticFusedCompactVariableOrigin
@@ -15,14 +15,13 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation var:=(unary TVar).
 Local Abbreviation orig K op xs:=(ArithmeticCheckerFacts.fact (syntax_table K) (Succ (syntax_bound K)) op xs).
 Local Abbreviation model:=ArithmeticCheckerFacts.model.
 Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed.
 Local Abbreviation compact:=ArithmeticFusedDataEnvironment.context_limit.
 Local Abbreviation wf:=ArithmeticFusedWorkerRow.wf.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition wide K n D:=ArithmeticFusedZeroSelection.sum [syntax_bound K;ArithmeticScopeCarrier.scope_limit (normal_bound K);invoke Context [n;D]].
 Lemma wide_ren K n D f:rename_term f (wide K n D)=wide (rename_parameters f K) (rename_term f n) (rename_term f D).
 Proof. unfold wide;cbn [ArithmeticFusedZeroSelection.sum fold_right rename_term];rewrite ArithmeticScopeCarrier.scope_limit_rename,ArithmeticCallSyntax.invoke_rename;reflexivity. Qed.

@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptFaithfulBinderWrites)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticTyping ManuscriptArithmeticDecoration ManuscriptSourceCoherence
+  ManuscriptArithmeticElaboration ManuscriptProbeEntry ManuscriptFormationHeight ManuscriptSourceSix
+  ManuscriptPassPreservation ManuscriptFormationDepth ManuscriptProbeTelescope ManuscriptFormationGraph
+  ManuscriptHeightEquality ManuscriptSourceTyping ManuscriptStandaloneWeak ManuscriptFormedBinder
+  ManuscriptFaithfulMeasured ManuscriptCompactContext ManuscriptFaithfulWrites ManuscriptFaithfulExtension
+  ManuscriptFaithfulReceiver ManuscriptShiftChoice ManuscriptShiftOlder))

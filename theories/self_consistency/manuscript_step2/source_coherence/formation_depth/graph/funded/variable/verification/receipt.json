@@ -1,0 +1,129 @@
+{
+  "theorem": "ManuscriptFundedVariable.Endpoint.rule",
+  "type": "Rules.at_rule RuleGraph.variable",
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "scope": "Single-job incremental compilation and focused rocq check -norec. Imported libraries were loaded from the warm load paths.",
+  "kernel": {
+    "command_record": "_build/dec2-variable/focused-1796181233544638000.json",
+    "log": "_build/dec2-variable/focused-1796181233544638000.log",
+    "log_sha256": "f222a08db5b2f44c1ee095c4396fe3396073f7d52bcb10e954e0a6a9308ae8d2",
+    "exit": 0,
+    "roots": [
+      "Hit",
+      "CutLookup",
+      "WeakLookup",
+      "Endpoint"
+    ]
+  },
+  "compiles": {
+    "ContextChild": {
+      "source_sha256": "8a289f8b4a6a2270db5b83d81e2c7f90f932c6304e3e1b91066a41adbfed6844",
+      "vo_sha256": "7df68375f4309c935f61ba817eff0747ee8ef4701aecfbbd1e6cc1ce2a536a13",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/ContextChild-1796179801575583000.json",
+      "log_sha256": "709f738279739833a77ff4bb4dff73c81f5fb1b3719987d63f7fbd7caacf8020",
+      "closed_reports": 1
+    },
+    "CutLookup": {
+      "source_sha256": "28f7cfd2ede81af1cfc116a5e3effc497b110bb226decd02d153de0db2c44f86",
+      "vo_sha256": "5fe29d1a98aff1bea5c3676c15fba0d0b3ed13a6057bc2c6a06ef84af1f887b4",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/CutLookup-1796181136347175000.json",
+      "log_sha256": "51c3c441e221c7f3834e9f1ecd680f00e21de1716fc4ad708443795d96b1a9e2",
+      "closed_reports": 1
+    },
+    "Dispatch": {
+      "source_sha256": "b5dcf340b530cf7a0cc29bb5c504e860c70b073bb29964ac4c2e0a04bca6f3bf",
+      "vo_sha256": "28d132b0b52ea97af85ffdd1e7f50df094b7309f2a6578ff7fd2eb42b1323e3c",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/Dispatch-1796180548480384000.json",
+      "log_sha256": "62be336832ff46c6731dcb0dad095e60c3c6938d8737d28369792a67d812c082",
+      "closed_reports": 1
+    },
+    "Donor": {
+      "source_sha256": "effb345d9c2798ff7308adb228329e5ae62e29a9e41f9f5a9875bbe639876ec0",
+      "vo_sha256": "cfb0429548dbf74bdc8bae55ffcb66cc6835e1aaa239ac4d4206529392e2c82e",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/Donor-1796179900211989000.json",
+      "log_sha256": "b9fb0cb8261618b81d7e278fe34a89b633bcf0c36ead61f669477677661c4662",
+      "closed_reports": 1
+    },
+    "Endpoint": {
+      "source_sha256": "abafd52a930eedcb932f8eb709c13220af5f33deb0448699e53223bda2670f81",
+      "vo_sha256": "ab3976cdd02f9cc8c8b9e32555a732077940b8928991faeedbd8623c52d8861d",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/Endpoint-1796181226680733000.json",
+      "log_sha256": "eb6ba2dbc61f8f25b48cb93c4ec67dd98e3e16ce22c88fd4e3d18036e1bc26fd",
+      "closed_reports": 2
+    },
+    "Hit": {
+      "source_sha256": "6a6e0cf422756897b929d261ca4d09731fad92d9576201f25e1a8a89da51f0b0",
+      "vo_sha256": "fbfc8a45ef71f0acb961c77ad458e4186b01eb6897e3dbf63aeebde70664ea06",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/Hit-1796180614208122000.json",
+      "log_sha256": "87c2b70e9f4b55c2eba9cbcbd31b1cf75a9ac85669677bebde35739e503c5c04",
+      "closed_reports": 2
+    },
+    "Pricing": {
+      "source_sha256": "4135ad0180b85391cb39b8784a1b13b3eee747b10c48741766431f7524ac086f",
+      "vo_sha256": "d795997e004f66c683b1bbcd5fcd991f5a40db0f305c8467d2cd93de2c6407e1",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/Pricing-1796180141504263000.json",
+      "log_sha256": "d503a96e19b22c16883f9d2de88643945984b0fb76cadb1c7b2cc1b03e415d66",
+      "closed_reports": 1
+    },
+    "Replay": {
+      "source_sha256": "15bd327339aabdefcfa27f09c9f10480805c02b71c744037ab9cdb6d529ad5ef",
+      "vo_sha256": "1a8753d83d058e32a916205a399df1b21d0a5047b11115b88e53657013f5f4e7",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/Replay-1796180144756149000.json",
+      "log_sha256": "e65a8a76e92a5275bdefd642c820710e59e569d202fcb9f33002bd28eeec4fbc",
+      "closed_reports": 1
+    },
+    "Selected": {
+      "source_sha256": "d9a8c2f5ea055bb57f3f3e3c1e06143216e607021d6864f100099fda245846fe",
+      "vo_sha256": "4c824a0ce6a16df7372716fc259b549a16b721da99348fec81286e738b031e0d",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/Selected-1796179956085286000.json",
+      "log_sha256": "599ff4496675d9fbf53e3766151de768701df5adb018422d0befc019e213ed5c",
+      "closed_reports": 1
+    },
+    "View": {
+      "source_sha256": "13a54c3063a2b7821897bb1e3cf5c4354aff941fc208a420a9f3306b3baf5d79",
+      "vo_sha256": "55903fac3b532776895f1f9a772f6c8b75b9c17e16095de6017867cbdb5580ab",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/View-1796179798279316000.json",
+      "log_sha256": "b7a248cbb5563e6fd01a0cf254de346bded0a2fedd780d71050d26a240572aa7",
+      "closed_reports": 2
+    },
+    "Visit": {
+      "source_sha256": "0cfa078c7f9b39177d1d7517b99065b7d7a6c70660a3cc15722772521d90ca30",
+      "vo_sha256": "4d0fc5d24255b6f7e51269b1e21350415862445debba5f184ac919d48d5e668a",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/Visit-1796180515859701000.json",
+      "log_sha256": "019b903fc74f3d6294ed492ddc5ebc07a4b15a722943a00e8165395760e97d77",
+      "closed_reports": 0
+    },
+    "WeakIndex": {
+      "source_sha256": "9023364de3e5b843d48af88b1f2963aaf305dd033500b8ca76923162b463819f",
+      "vo_sha256": "f59ccc32bd4ae5c3d083f9637ad6f14b30989b633c466e05a2248f813c58c00d",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/WeakIndex-1796180051470436000.json",
+      "log_sha256": "4e0e8a3262385789d1caacd94f882f2e070ca049e1bf1a52993bc3927692f05c",
+      "closed_reports": 1
+    },
+    "WeakLookup": {
+      "source_sha256": "3c0d371e3466428ada26071d7f5e60c298379a3c1cf1838e5b53016456c1f79d",
+      "vo_sha256": "03b65e570b4ffb95a319b60fa0c3d8dc79a03fff7ea4353f098784844481e4e6",
+      "exit": 0,
+      "command_record": "_build/dec2-variable/WeakLookup-1796181221112870000.json",
+      "log_sha256": "3acdcd4dc010361430256b25e0642a378ee2fad5a3d2593febfa821266319256",
+      "closed_reports": 1
+    }
+  },
+  "lookup_objects": {
+    "_build/dec2-funded-lookup/Selected.vo": "447cc00544f3c8e6188257434162ceba5687455c75ef7b35dfd8665a11d631e6",
+    "_build/dec2-funded-lookup/Survivor.vo": "f2d883543dacb15044682f38e2b7c93b33a9f6b07f1189032afefb5baf3ca793",
+    "_build/dec2-weak-lookup-private/Endpoint.vo": "801cc29d4b06541a6273826c1aec6892cc7fcca85fa9773e19cd8e2849e6a772"
+  }
+}

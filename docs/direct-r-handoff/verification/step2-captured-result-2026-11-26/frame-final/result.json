@@ -1,0 +1,29 @@
+{
+  "closed_reports": 252,
+  "counts": {
+    "current": {
+      "built": 4376,
+      "recursively_checked": 4611
+    },
+    "pristine": {
+      "built": 12,
+      "recursively_checked": 150
+    }
+  },
+  "freshly_compiled": [
+    "ArithmeticFusedReturnedFrameChoice",
+    "ArithmeticFusedObservedReturn",
+    "ArithmeticFusedReturnedReset",
+    "ArithmeticFusedSelectedResultCaptured",
+    "ArithmeticFusedSelectedResultComponents",
+    "ArithmeticFusedSelectedGuardedFormation",
+    "ArithmeticFusedSelectedGuardedProduct",
+    "ArithmeticFusedSelectedProductFrame",
+    "PortableStep2Audit"
+  ],
+  "receiving_revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "recursive_footer_identical": true,
+  "reused_verified_objects": 4367,
+  "revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd+overlay-sha256-85ccbc7ca3108d421f0ee18f62edcc8906998ebae14e5ef16a35fbbdcc0c5c00",
+  "status": "passed"
+}

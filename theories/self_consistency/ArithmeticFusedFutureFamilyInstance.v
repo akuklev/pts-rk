@@ -2,7 +2,7 @@
     Canonical frames use tick = passed literally; root initialization and
     a binder successor preserve this representation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticHereditaryNormalSetup ArithmeticWorkerConstructionSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup
  ArithmeticTypingOffsetReamount ArithmeticFusedFutureBinderChoice ArithmeticFusedFutureFrameEntries
@@ -15,9 +15,8 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation worker_at:=ArithmeticFusedZeroFrameSyntax.worker.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Definition at_setup s a:=Setup (origin s) (worker_at a) (worker s) (maps s) (tables s)
  (src_graph s) (src_normal s) (src_worker s) (src_entries s) (src_maps s)
  (original_ctx s) (original_target s) (width s) (bound s) (price s) (duration s).

@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptOuterComplete)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptArithmeticTyping
+  ManuscriptPassLabels ManuscriptPositiveRouting ManuscriptHitSite ManuscriptPricedFire
+  ManuscriptOuterWalk ManuscriptOuterRetained ManuscriptOuterSubject
+  ManuscriptOuterIdentity ManuscriptOuterNodes))

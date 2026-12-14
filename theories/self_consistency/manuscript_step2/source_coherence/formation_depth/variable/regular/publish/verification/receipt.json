@@ -1,0 +1,63 @@
+{
+  "library": "ManuscriptLookupPublish",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "source_root": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish",
+  "private_build": "_build/dec2-lookup-publish",
+  "units": {
+    "Repack": {
+      "source": "fdff2139a2aa5e4a3d8b245ad2ab661ae852ce9f134a5581664453d44b7efdab",
+      "object": "6082553e96fd581510037abdf8ad652a1a83675926da7bdc01be576b0922c9ae",
+      "command": "Repack-1796186782474651000.json",
+      "log": "Repack-1796186782474651000.log",
+      "reports": 1,
+      "log_sha256": "2cf746e4b89ced4c542223fdf765131402ed948702e2200043730b22b4a13f21",
+      "exit": 0
+    },
+    "Cost": {
+      "source": "1c46b3f259ea43ffb6104d23a24559634fc4a1bb5b34943fae353ae65f20ebe8",
+      "object": "8e86540f70803ca5c9211cb7d32bc4630e9a0b3f1426b085df303410e0e782a8",
+      "command": "Cost-1796186805514427000.json",
+      "log": "Cost-1796186805514427000.log",
+      "reports": 1,
+      "log_sha256": "896e6648e64c431ed07bfdcb8dc9c4bc5ab7f672ec76ca297df6e287ce24b1ea",
+      "exit": 0
+    },
+    "Publish": {
+      "source": "520e75cfe01d8a109f810d413cce2520fdd453b2161e9ac66f3fac1e14745b30",
+      "object": "97098cda717320f0fa5ba311e9716a4a6470a20064bffe53772f82e537ab1db5",
+      "command": "Publish-1796186847401046000.json",
+      "log": "Publish-1796186847401046000.log",
+      "reports": 2,
+      "log_sha256": "62f6460771b5e60c6428c9a098deeacac9353dae41332efd76b0a71727178d46",
+      "exit": 0
+    },
+    "Donor": {
+      "source": "a528b47629da341bf8ccd109fe316dae3790e87a26a547fc94450eafddf7d457",
+      "object": "1f3136d567d4af2f050861198089db5ee0ba450cd99f11c134fc47a8c229f362",
+      "command": "Donor-1796186983026205000.json",
+      "log": "Donor-1796186983026205000.log",
+      "reports": 2,
+      "log_sha256": "0880f9bdbcdf93381a3f3d21c1dc1671755af433768ec052c6abeb9bcbd68dea",
+      "exit": 0
+    },
+    "Separate": {
+      "source": "b33edfed21bb4b1e4816815dbcf0f19a8edf2bfd87d7a6b2c764239dc2f8aa09",
+      "object": "442957520e968fedb6ca133070cea6995fe2c11c15535b8537bebddc501a87d9",
+      "command": "Separate-1796187045796101000.json",
+      "log": "Separate-1796187045796101000.log",
+      "reports": 2,
+      "log_sha256": "650e1813a6e7eeca2185a935e69cf6e7b7bdd57a213e5af1706300bced8b8ebb",
+      "exit": 0
+    }
+  },
+  "closed_reports": 8,
+  "focused": {
+    "exit": 0,
+    "mode": "-norec",
+    "command": "focused-1796187064616820000.json",
+    "log": "focused-1796187064616820000.log",
+    "sha256": "be7e2d2046145de441ce80cd6e30c8700e9bc927f5f962364f4a2c8791f5d42c"
+  },
+  "computed_levels": 3108,
+  "pristine_recursive_check": "Parent-owned joint acceptance"
+}

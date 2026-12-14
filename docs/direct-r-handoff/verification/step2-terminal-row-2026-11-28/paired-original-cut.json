@@ -1,0 +1,31 @@
+{
+  "base": "2990dd55",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "scratch_path": "/Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt",
+  "scope": "Eight scratch compiles and a focused kernel check. Native paired-cut proof, two EA counterexamples to intermediate normalized typing, and EA construction of a pair of raw substitutions.",
+  "closed_reports": 15,
+  "sources": {
+    "Retained.v": "85249781f0b8e29e646b24577a00b8f226a167cb768628f01e4b9ab42dc14f38",
+    "BetaTests.v": "20375db50173c35820f45d8fac59867a07fd28e876c19871496cdbc5f342c346",
+    "PairDeadline.v": "1f5b9173e1d8d37064556d81f75fb5b2a92fde1e6a34da3e65f8f1bd542d5e7b",
+    "CutSquare.v": "fec6cc1f07609f09f3793b640e48eefc1ea712fee2258d181e79ed8840fce08a",
+    "Launch.v": "6eb3321a123aa8e33ff5e1fab25b6d3a4e0b147c0d6d7bb214194778467480c0",
+    "Storage.v": "15655519d3df32adc7a6fb84f557bd982ae4eccd9a2fb87f3afe3cd2d68836b2",
+    "PrefixObstruction.v": "93496c7967203c24322ae416e7d0a2d32509821be08dd51d2df6ae3e0f72199c",
+    "TestRows.v": "202c6b5b9edd3022fd3e3b0a6adce6d8022486357832505d880c785fb753f925"
+  },
+  "archive_sha256": "76d0b951dfbdea2fad85dda3437500483ddd944a2d8c5554245ce8c96ad09d13",
+  "compiler_commands": [
+    "bash check.sh Retained.v",
+    "bash check.sh BetaTests.v",
+    "bash check.sh PairDeadline.v",
+    "bash check.sh CutSquare.v",
+    "bash check.sh Launch.v",
+    "bash check.sh Storage.v",
+    "bash check.sh PrefixObstruction.v",
+    "bash check.sh TestRows.v"
+  ],
+  "kernel_command": "bash check.sh kernel Stdlib.Arith.PeanoNat Corelib.ssr.ssrunder -norec DirectCut.Retained -norec DirectCut.BetaTests -norec DirectCut.PairDeadline -norec DirectCut.CutSquare -norec DirectCut.Launch -norec DirectCut.Storage -norec DirectCut.PrefixObstruction -norec DirectCut.TestRows",
+  "kernel_exit": 0,
+  "pristine_comparison": "Archived inventory, focused kernel check; details and prior compile failures appear in checks.json."
+}

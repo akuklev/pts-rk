@@ -1,0 +1,315 @@
+{
+  "base": "2990dd55",
+  "scope": "Normalized typing entry in the actual telescope by induction on the normalized checker. Given original WF and a normal subject, the sole mathematical premise is Readback.comparison at a dependent application: the original typed readback of its actual substituted classifier at the codomain grade. All original input rows, typed earlier children, their induction hypotheses and the type read are retained for that request. A normal raw classifier discharges it by identity. Product, lambda, sort, variable and original WF extension are internal. Factory.allocate constructs the funded syntax, normalized, and projected tables in EA from the source conditions. The unrestricted formation of the original telescope and the general comparison are the remaining entry obligations; neither public high endpoint is claimed.",
+  "stages": {
+    "Scopes": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Scopes.v"
+      ],
+      "start": "2026-11-29T09:57:13.788835+00:00",
+      "end": "2026-11-29T09:57:17.841474+00:00",
+      "seconds": 4.05,
+      "exit": 0,
+      "log": "Scopes.log",
+      "log_sha256": "1b3398e0816d91f471bcaa3cc15f5ae723252c28a68df5b08362e9b959a98a32",
+      "source_sha256": "c44095380605f445f4a98151179099b24f520b94ba2af0010d08b225acbd1fb4",
+      "vo_sha256": "6f991c95adfdad8f77a6ae5b0e207ff37c59bbbe4ca7ba9ba38d4fdfa9b5f05f",
+      "closed": 2
+    },
+    "Replay": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Replay.v"
+      ],
+      "start": "2026-11-29T09:57:17.843909+00:00",
+      "end": "2026-11-29T09:57:40.657791+00:00",
+      "seconds": 22.81,
+      "exit": 0,
+      "log": "Replay.log",
+      "log_sha256": "abbde1d55046c180a698cace8a3a96e527fba5289d5e417e712a7d86241acee6",
+      "source_sha256": "2ad535e77205f0e1120ed7b75a198e81eb215f4985b9f2ce5112443721e1147a",
+      "vo_sha256": "f0031d182c503960f4b7d98e635b72c2d5b692d4daf8d753510abebbe0ffdfe2",
+      "closed": 2
+    },
+    "Binder": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Binder.v"
+      ],
+      "start": "2026-11-29T09:57:40.659934+00:00",
+      "end": "2026-11-29T09:57:47.715287+00:00",
+      "seconds": 7.06,
+      "exit": 0,
+      "log": "Binder.log",
+      "log_sha256": "018b8cd48897b6287244c9052c0f26d1e1b0b31414cb8a094566ad45a014cb41",
+      "source_sha256": "706c27a184bb49dad1be34bccf1bebd9da63a635a26102596a39f11a372bd62e",
+      "vo_sha256": "cddcb083cbc3713bc6e26a011a3a90efbda73e2760adc3b395412bc0166fcbc5",
+      "closed": 2
+    },
+    "Application": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Application.v"
+      ],
+      "start": "2026-11-29T09:57:47.717928+00:00",
+      "end": "2026-11-29T09:58:01.752881+00:00",
+      "seconds": 14.03,
+      "exit": 0,
+      "log": "Application.log",
+      "log_sha256": "f197225e8fede009e71c178d23c8ba790f35f3c2a5eaab9fc756d7f729e4143d",
+      "source_sha256": "52ed487dfa6d863ab5c8d74219b775813bf6f22c0e87903d6c708a6cfcc80735",
+      "vo_sha256": "3c00921af687630d9418d13bfbe05ea759f81d31f3e1136113c281a84671f156",
+      "closed": 1
+    },
+    "Leaves": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Leaves.v"
+      ],
+      "start": "2026-11-29T09:58:01.758663+00:00",
+      "end": "2026-11-29T09:58:28.461205+00:00",
+      "seconds": 26.7,
+      "exit": 0,
+      "log": "Leaves.log",
+      "log_sha256": "fd6ab037ff3194128fe3042c4a7ba8db7a1fcfca0f8a25e8a7350f4ac94c9166",
+      "source_sha256": "f98ae63120c8b543be428f4b2a82656c16b605e5cf70654797e6285abf52f922",
+      "vo_sha256": "d4281711a10529163c594832f701b03e4f077a19263ce4685dbb0f20994d11a6",
+      "closed": 4
+    },
+    "Schema": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Schema.v"
+      ],
+      "start": "2026-11-29T09:58:28.476114+00:00",
+      "end": "2026-11-29T09:58:40.631075+00:00",
+      "seconds": 12.15,
+      "exit": 0,
+      "log": "Schema.log",
+      "log_sha256": "ac1fea138ed105082ec108b52eb57897735fe286ff526a6d31626318ab7ec505",
+      "source_sha256": "b5469fa0328fb4b376b2353b93573ead429eed4dd41be02502b169efa45d3c54",
+      "vo_sha256": "be64584b5dcec0b1757eb61dbd5119ecc2a03662487b930629a127e205cf3588",
+      "closed": 1
+    },
+    "Stage": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Stage.v"
+      ],
+      "start": "2026-11-29T09:58:40.639838+00:00",
+      "end": "2026-11-29T09:58:46.621619+00:00",
+      "seconds": 5.98,
+      "exit": 0,
+      "log": "Stage.log",
+      "log_sha256": "5e4fbfc4fc3d781edecfdb61053818eb31f999a8c3c9b2df97c2cf05ac777f27",
+      "source_sha256": "9b069c6d8b82d9b55ca02006df14d2a125e59ca8bc2024262d45b23aeb9990c9",
+      "vo_sha256": "e7b7410810ffd46c22560125d8d713753a6260c703f07cf60675007b082f8dfa",
+      "closed": 1
+    },
+    "Call": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Call.v"
+      ],
+      "start": "2026-11-29T09:58:46.623701+00:00",
+      "end": "2026-11-29T09:58:50.958635+00:00",
+      "seconds": 4.33,
+      "exit": 0,
+      "log": "Call.log",
+      "log_sha256": "57364dc8cc54b80d4fe10206f9abec3d8c753a8875455c57b5ff3b37163cdf7a",
+      "source_sha256": "8119c6ae2006e2888493c7c79fc781c1a5e8dba929c2071ac886600c2a8a9e0a",
+      "vo_sha256": "7560b56272a9f48040b4ff21c888e8d365f12364cda843c75577e5ae4142134a",
+      "closed": 2
+    },
+    "Under": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Under.v"
+      ],
+      "start": "2026-11-29T09:58:50.960445+00:00",
+      "end": "2026-11-29T09:58:55.199731+00:00",
+      "seconds": 4.24,
+      "exit": 0,
+      "log": "Under.log",
+      "log_sha256": "bf6170ec12014ec2df6ef517561f85b330711bd542f25077102579f552da1060",
+      "source_sha256": "1d0065b5ff577b64aa6f5f1e29a2fc8fbc1c19de697d7a187ff68933a7b9eacb",
+      "vo_sha256": "956087e2288367be664b705e19f0b25ce77987d2a0ab72f8aac2f52098ca7628",
+      "closed": 1
+    },
+    "Closure": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Closure.v"
+      ],
+      "start": "2026-11-29T09:58:55.205062+00:00",
+      "end": "2026-11-29T09:59:01.730776+00:00",
+      "seconds": 6.53,
+      "exit": 0,
+      "log": "Closure.log",
+      "log_sha256": "e1f52553ff244ed6b70748d109f9d08a2c23715fca3da430c827623d66700570",
+      "source_sha256": "791a8ae7d1fbe848af11d5f7fc92f54824c87166c543c87fdd81f93c7acdaae3",
+      "vo_sha256": "b5394fcfecca7009328ff8f094e5d2ba56e6b28e822a28483bd93fa4b2928ee2",
+      "closed": 1
+    },
+    "Nodes": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Nodes.v"
+      ],
+      "start": "2026-11-29T09:59:01.733315+00:00",
+      "end": "2026-11-29T09:59:08.255563+00:00",
+      "seconds": 6.52,
+      "exit": 0,
+      "log": "Nodes.log",
+      "log_sha256": "a2979b81f1c67df4575be2491536dc91622e86394f1694db8029c1fa50a5ee2d",
+      "source_sha256": "7baa6e294ce1b42dd33a5521bac9b2d3f4ee557c805fe403a959911cc8088326",
+      "vo_sha256": "2cb01299b7fcbc2ba27aa614acc21bf5d21812f9a074a1cdab46b4ef25e1f44f",
+      "closed": 2
+    },
+    "Neutral": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Neutral.v"
+      ],
+      "start": "2026-11-29T09:59:08.257727+00:00",
+      "end": "2026-11-29T09:59:13.568178+00:00",
+      "seconds": 5.31,
+      "exit": 0,
+      "log": "Neutral.log",
+      "log_sha256": "b38c1a37c527df80902f46007b4ebc664e501a1c517a0153852bb421c455eaec",
+      "source_sha256": "b5525155f9e4cbb2b4ad647c4928e09593efa2972f3c5ca30499e8d5a61cadca",
+      "vo_sha256": "de327cc0457c44e8c7aafc26e2015403ec05f8775d81ba020fa2de2598d3d67e",
+      "closed": 0
+    },
+    "Readback": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Readback.v"
+      ],
+      "start": "2026-11-29T09:59:13.571825+00:00",
+      "end": "2026-11-29T09:59:22.611147+00:00",
+      "seconds": 9.04,
+      "exit": 0,
+      "log": "Readback.log",
+      "log_sha256": "c956712ae0da1121bab7ec37a93db16c20f58978ee78b85f2ce9667de9c437bf",
+      "source_sha256": "1269b1662cd30de9ae1f00cfb3cdcbe4d48bad99299f47345d767efb72d39d95",
+      "vo_sha256": "520bb5532b7ab505558576ca1d46aad05c5cf337199d73919150e3810f5e1dc0",
+      "closed": 1
+    },
+    "Critical": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Critical.v"
+      ],
+      "start": "2026-11-29T09:59:22.614741+00:00",
+      "end": "2026-11-29T09:59:36.188404+00:00",
+      "seconds": 13.57,
+      "exit": 0,
+      "log": "Critical.log",
+      "log_sha256": "8be942a9a483426b2e89548cb7899ee2a76afed320cc1e53217ea204d94efb15",
+      "source_sha256": "4b412a71acd9317431cdea1404605681914207b0ce4c09e66d85ff0087120590",
+      "vo_sha256": "3b519c1b33dd1833184f3a40fcf95bd9856909aa8318324c3951dd89a1f01264",
+      "closed": 1
+    },
+    "Total": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Total.v"
+      ],
+      "start": "2026-11-29T09:59:36.190450+00:00",
+      "end": "2026-11-29T09:59:41.159592+00:00",
+      "seconds": 4.97,
+      "exit": 0,
+      "log": "Total.log",
+      "log_sha256": "906f99d1944f2ae45b64fc89e508fffb6f8d600bb2e8df0c2a45deb1d341f829",
+      "source_sha256": "7c4802ad5b648bd3337d34ff894e3bd8805a55b9a442d6caaddd7513009ee49f",
+      "vo_sha256": "5e86097c2e23b5f264b2fc1c3e157e89b2f068c7af79c2602ea102a720f4ce08",
+      "closed": 1
+    },
+    "Factory": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Factory.v"
+      ],
+      "start": "2026-11-29T09:59:41.161708+00:00",
+      "end": "2026-11-29T09:59:45.382734+00:00",
+      "seconds": 4.22,
+      "exit": 0,
+      "log": "Factory.log",
+      "log_sha256": "a94dc3e69e5ec53b523c9b10764c2a865f0be884a62a240a0be7a09dff1dbf3a",
+      "source_sha256": "5a0f928c54ae74e885446a21545b2dc934b49bf8106b4fd1948745837543b7f2",
+      "vo_sha256": "6f04a30e4faa41e52017949808b460079ce4d8fddde09d3abb2905f35980a827",
+      "closed": 1
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "kernel",
+        "-norec",
+        "NormalEntry.Scopes",
+        "-norec",
+        "NormalEntry.Replay",
+        "-norec",
+        "NormalEntry.Binder",
+        "-norec",
+        "NormalEntry.Application",
+        "-norec",
+        "NormalEntry.Leaves",
+        "-norec",
+        "NormalEntry.Schema",
+        "-norec",
+        "NormalEntry.Stage",
+        "-norec",
+        "NormalEntry.Call",
+        "-norec",
+        "NormalEntry.Under",
+        "-norec",
+        "NormalEntry.Closure",
+        "-norec",
+        "NormalEntry.Nodes",
+        "-norec",
+        "NormalEntry.Neutral",
+        "-norec",
+        "NormalEntry.Readback",
+        "-norec",
+        "NormalEntry.Critical",
+        "-norec",
+        "NormalEntry.Total",
+        "-norec",
+        "NormalEntry.Factory"
+      ],
+      "start": "2026-11-29T09:59:45.384341+00:00",
+      "end": "2026-11-29T09:59:58.036339+00:00",
+      "seconds": 12.65,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "1f936a9aa6cc830b2e48819753b9cc4e49d7dba33de1c0d68b24d9c09ea81bb4"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "normalized-original-node-entry",
+    "original-cut-allocation",
+    "original-substitution-leaf-slots"
+  ],
+  "archive": "normalized-original-entry-induction.tar.gz",
+  "archive_sha256": "96f7d61317f8f7d16b906eb261e6cd863a426e536adf482134b3b8e86ee519ed"
+}

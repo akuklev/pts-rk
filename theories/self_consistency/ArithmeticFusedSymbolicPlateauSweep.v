@@ -3,19 +3,18 @@
     body and classifier, and the same final terms. The stored traces keep
     their own codes and the actual remaining sweep length. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticCapturedBinderRows ArithmeticFusedSymbolicPlateauReplay
  ArithmeticFusedSymbolicBinderAgreement ArithmeticNormalHistorySyntax ArithmeticLambdaWorkerProfile ArithmeticPairedBinderHistories
  ArithmeticTypedSourceParallelContractum ArithmeticParallelPassObservation ArithmeticBinaryConstructors ArithmeticSourceModelWitnesses.
 Module ArithmeticFusedSymbolicPlateauSweep.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation frm:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next. Local Abbreviation replay:=ArithmeticFusedSymbolicPlateauReplay.replay.
 Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history. Local Abbreviation witness:=ArithmeticPairedBinderHistories.witness.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation lam:=(binary TLam). Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in field a].
 Local Ltac deep H:=first [exact H|let a:=constr:(and_left _ _ _ H) in deep a|let a:=constr:(and_right _ _ _ H) in deep a].
 Definition rename_history G p n a x b y r L (source:derives G (Eq a x))(target:derives G (Eq b y))
  (h:derives G (hist (p 0)(p 5)n a b r L)):derives G (hist (p 0)(p 5)n x y r L).

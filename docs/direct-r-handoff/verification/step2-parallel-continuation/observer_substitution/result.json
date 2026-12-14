@@ -1,0 +1,45 @@
+{
+  "archive_sha256": "b2ac34fe9f360382087bc4923960d1b9f5bf93a9f4334a83e95aa443838b21f4",
+  "checked": {
+    "candidate": 457,
+    "pristine": 150
+  },
+  "identical_context": true,
+  "input_sha256": "9212fe6fc9e2548314a5aca1a0042679798ff14c948228b754e971bcb6c90ba5",
+  "objects": {
+    "BinderWalk": "/private/tmp/observer-cut.u3T30J/acceptance/build/default/ObserverSubstitution/BinderWalk.vo",
+    "OperandPath": "/private/tmp/observer-cut.u3T30J/acceptance/build/default/ObserverSubstitution/OperandPath.vo",
+    "PathSyntax": "/private/tmp/observer-cut.u3T30J/acceptance/build/default/ObserverSubstitution/PathSyntax.vo",
+    "SelectedPath": "/private/tmp/observer-cut.u3T30J/acceptance/build/default/ObserverSubstitution/SelectedPath.vo",
+    "ShiftTrace": "/private/tmp/observer-cut.u3T30J/acceptance/build/default/ObserverSubstitution/ShiftTrace.vo",
+    "UnderTwo": "/private/tmp/observer-cut.u3T30J/acceptance/build/default/ObserverSubstitution/UnderTwo.vo",
+    "VariableWitness": "/private/tmp/observer-cut.u3T30J/acceptance/build/default/ObserverSubstitution/VariableWitness.vo",
+    "WitnessGraft": "/private/tmp/observer-cut.u3T30J/acceptance/build/default/ObserverSubstitution/WitnessGraft.vo"
+  },
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "reports": [
+    "WitnessGraft.weaken_exact",
+    "WitnessGraft.graft_checked",
+    "WitnessGraft.cut_codes_checked",
+    "WitnessGraft.produced_substitution",
+    "VariableWitness.selected",
+    "VariableWitness.insertion_witness",
+    "BinderWalk.walk",
+    "SelectedPath.return_selected",
+    "SelectedPath.universal",
+    "ShiftTrace.extend",
+    "OperandPath.build",
+    "OperandPath.universal",
+    "UnderTwo.open_operand_under_two"
+  ],
+  "revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "staged_theory": "/private/tmp/observer-cut.u3T30J/acceptance/src/ObserverSubstitution/dune",
+  "status": "passed",
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

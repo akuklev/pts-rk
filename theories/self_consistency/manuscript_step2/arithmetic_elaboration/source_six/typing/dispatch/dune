@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptComparisonNodes)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticDecoration ManuscriptSourceSix ManuscriptSourceTyping ManuscriptObservationCost))

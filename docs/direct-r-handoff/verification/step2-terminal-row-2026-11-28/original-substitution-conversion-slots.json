@@ -1,0 +1,170 @@
+{
+  "base": "2990dd55",
+  "scope": "Exact original source substitution slots for both typing conversion and equality conversion. Both take the same transformed hidden classifier from raw substitution totality and call both smaller original source proof trees. Any extended frame projecting its depth data can use the proof",
+  "stages": {
+    "FrameOps": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-conversions/check.sh",
+        "FrameOps.v"
+      ],
+      "start": "2026-11-29T08:04:50.433551+00:00",
+      "end": "2026-11-29T08:04:53.935457+00:00",
+      "seconds": 3.5,
+      "exit": 0,
+      "log": "FrameOps.log",
+      "log_sha256": "0c1ca97c544016a550c23b2a92bdc9689b545c63491a94d76deef5f0a9c538c6",
+      "source_sha256": "327821b5e3e40066bb53dd471c40378071ec58dd4f7455cbbafea35fbcf49e5a",
+      "vo_sha256": "3ef63705c382f0ac2f7357448adb03b86beb78f655ffe7cb76897f9382fda51c",
+      "closed": 1
+    },
+    "Children": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-conversions/check.sh",
+        "Children.v"
+      ],
+      "start": "2026-11-29T08:04:53.936761+00:00",
+      "end": "2026-11-29T08:04:56.834261+00:00",
+      "seconds": 2.9,
+      "exit": 0,
+      "log": "Children.log",
+      "log_sha256": "8594c7a63766030a8c0d94d7127f51477be7dc971c18bcd755c2ba26923830c1",
+      "source_sha256": "71a88b0bf19e7f89226d1eb80f3d0d3d79682e7c494c2860087af4129cb2c811",
+      "vo_sha256": "11a04580cc3fdf1a99a38bbb1e9766c08fc99bd1c9495c0c13871f981874988b",
+      "closed": 0
+    },
+    "Replay": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-conversions/check.sh",
+        "Replay.v"
+      ],
+      "start": "2026-11-29T08:04:56.835426+00:00",
+      "end": "2026-11-29T08:05:04.288345+00:00",
+      "seconds": 7.45,
+      "exit": 0,
+      "log": "Replay.log",
+      "log_sha256": "e5eb427a602671857923e1ae005dffbb154ef727b91dc9938fa2c5f0866dc25e",
+      "source_sha256": "2188853d5abf2f45152f93b1bc22a23b3a43ac567996636bfe926361b052e1a2",
+      "vo_sha256": "f4e32b065956bd910e9f1026a97d96d0a846d1288e946e6cb9111d8644db8b9c",
+      "closed": 1
+    },
+    "Instance": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-conversions/check.sh",
+        "Instance.v"
+      ],
+      "start": "2026-11-29T08:05:04.290179+00:00",
+      "end": "2026-11-29T08:05:07.278293+00:00",
+      "seconds": 2.99,
+      "exit": 0,
+      "log": "Instance.log",
+      "log_sha256": "8945170df74328b24409d9d64cbf10aff4e68538f530e125722bcf387085e407",
+      "source_sha256": "db677d42a2a004afa732f44b98608e41816069d851bb7296697ffe5de49ee920",
+      "vo_sha256": "1e796fb3e3f88db32b22d6e55e3d03e1611b4dda91e7a59a923aec7b37d86489",
+      "closed": 0
+    },
+    "AtImage": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-conversions/check.sh",
+        "AtImage.v"
+      ],
+      "start": "2026-11-29T08:05:07.279474+00:00",
+      "end": "2026-11-29T08:06:08.363479+00:00",
+      "seconds": 61.08,
+      "exit": 0,
+      "log": "AtImage.log",
+      "log_sha256": "5c62224893dea1b294293c3ecdb4044d692f881c1f7143675e6eaa880f00b647",
+      "source_sha256": "5ea42096b53bc5b877626a98f57d328d63021277c0eee0acfc863bd6979308f7",
+      "vo_sha256": "c5e7201e9ff49615b02e96e75080e685e2c9294b429401f5ccdc55eb961b5aad",
+      "closed": 1
+    },
+    "Admission": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-conversions/check.sh",
+        "Admission.v"
+      ],
+      "start": "2026-11-29T08:06:08.364869+00:00",
+      "end": "2026-11-29T08:06:11.436897+00:00",
+      "seconds": 3.07,
+      "exit": 0,
+      "log": "Admission.log",
+      "log_sha256": "184417439645d4529c6e4d020263cab261693a08cf274ce6941eb71a579b0aee",
+      "source_sha256": "1919d6107d09debcfc7f1da919094b5bbb82e5a51dcf5d0373dc86e48422b7e8",
+      "vo_sha256": "bead1aeee330232dcf9a5bc3442d47cfaae82e05699913ee9c2ebaafffdb068d",
+      "closed": 1
+    },
+    "Align": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-conversions/check.sh",
+        "Align.v"
+      ],
+      "start": "2026-11-29T08:06:11.438033+00:00",
+      "end": "2026-11-29T08:06:14.163163+00:00",
+      "seconds": 2.73,
+      "exit": 0,
+      "log": "Align.log",
+      "log_sha256": "c3a20b24e35db76d8720e3421e7fb44161780c56f4568cf84a3d91a4083bf171",
+      "source_sha256": "9688ad90147f6499796a8ffd323891fb431580d1cb4868fe5d5f3a7fab72b32a",
+      "vo_sha256": "5c2b64f5246432a004c71dcbcbd24371cbcf3f3f0353fb435e1817b4184a356b",
+      "closed": 0
+    },
+    "Slots": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-conversions/check.sh",
+        "Slots.v"
+      ],
+      "start": "2026-11-29T08:06:14.164311+00:00",
+      "end": "2026-11-29T08:06:18.049917+00:00",
+      "seconds": 3.89,
+      "exit": 0,
+      "log": "Slots.log",
+      "log_sha256": "468f820e182018441f54302224362a43339ab5db40f2f1e4ca761b86eabb89ed",
+      "source_sha256": "41a12d42fa52898e0e7ae1e1d9fcde2e35bf62e10b5328b10ebbc47db53b5fc7",
+      "vo_sha256": "7f0e30ea5e3cf1e1bf676b89a573db892a671d46d844ae0420d99c3d5d1cf082",
+      "closed": 2
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-conversions/check.sh",
+        "kernel",
+        "-norec",
+        "CutConversion.FrameOps",
+        "-norec",
+        "CutConversion.Children",
+        "-norec",
+        "CutConversion.Replay",
+        "-norec",
+        "CutConversion.Instance",
+        "-norec",
+        "CutConversion.AtImage",
+        "-norec",
+        "CutConversion.Admission",
+        "-norec",
+        "CutConversion.Align",
+        "-norec",
+        "CutConversion.Slots"
+      ],
+      "start": "2026-11-29T08:06:18.050626+00:00",
+      "end": "2026-11-29T08:06:23.207922+00:00",
+      "seconds": 5.16,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "91838a443c7f8417cd22eea55b813296081a12b7eff3ab5c117fa598c5fd17d4"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "priced-original-substitution",
+    "original-substitution-beta-price"
+  ],
+  "archive": "original-substitution-conversion-slots.tar.gz",
+  "archive_sha256": "aff2bd91b42eba43c21427894688a714f252fb79bd6ba9e7c14aef2b66733d0d"
+}

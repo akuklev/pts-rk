@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptTaggedApplication)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptFormationGraph ManuscriptFormationStages ManuscriptFormationOperator ManuscriptOriginalReplay
+  ManuscriptFormationOffer))

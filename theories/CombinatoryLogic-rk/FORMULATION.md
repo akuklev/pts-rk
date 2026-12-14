@@ -21,6 +21,12 @@ claim that these later product and Hilbert results are still absent.
 
 ## Result and status
 
+The pointfree checker's 66 descriptors are generated from four typed
+telescopes by taking classifiers and exposing products. A 49-shape
+subcatalogue gives the same closed Hilbert judgements. Its derivations yield
+ordinary typed application trees with the original annotated subjects as
+beta reducts. [Construction and counts](../../docs/direct-r-handoff/verification/pointfree-catalogue-structure/README.md) · [Rocq proof](CatalogueProductCompression.v)
+
 A finite basis of fixed, closed, originally typed PTS-rk terms is impossible,
 even if every universe symbol remains available separately. This is proved
 in [FiniteBasis.v](FiniteBasis.v), for representation up to the original beta

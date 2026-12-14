@@ -1,0 +1,14 @@
+{
+  "archive": "public-stamp-progress-linux-source-only.tar.gz",
+  "archive_sha256": "1156da06dddb2d5b6b8b81267142d188c13f7336d4f0bddcf6f21ea6268d1487",
+  "contents_sha256": "b2e0aa5cb7842646178f34c66da60e4bddd8c44073a8c18d0950dcc9815e1938",
+  "coverage": 3351,
+  "development_logs": 54,
+  "files": 123,
+  "kernel_manifest_sha256": "7f6ba77353890164d0c931d0cb5f40c46c893d9ff1df044915bd2e90c601f903",
+  "native_stage_logs": 19,
+  "original_evidence_sha256": "ebb35afbf30551c0ab1657ebe2c39ab8d7bb06f58af346df92da9905d3463577",
+  "original_receipt_sha256": "c50f2008825af692adef4c05926fea56f74d12102fecd0d8f41d914d0af347cf",
+  "sources": 17,
+  "verification": "PASS 123 files, 17 sources and 3351 native input rows"
+}

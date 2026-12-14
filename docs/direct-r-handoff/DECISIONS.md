@@ -1,5 +1,1559 @@
 # Decisions and proof-engineering history
 
+## 14 December — state the parallel MM0 result for the translated certificate
+
+Use \(n\) for proof length and \(m\) for the largest source statement. Stock checking of the translation inherits the sequential \(O(nm)\) bound. Source replay also inspects definition bodies. For parallel checking count the bits supplied to the checker. The radix batches admit a CREW PRAM implementation using a prefix sum and a scatter to distinct addresses per bit. Section 4 gives this paper argument alongside the mechanized interaction-net theorem. [Explicit PTS-rk](../../explicit/Explicit_PTSrk.tex)
+
+## 14 December — ship XPR7 as the default MM0 certificate
+
+Use the general conversion profile when the CLI receives a public theorem and its proof. Keep explicit native profile selection and its existing wire format. Distribute the XPR7 recipient with both stock kernels and the named tutorial’s public inputs. Include the pinned specification-aware MM0 verifier as portable C source so that an extracted bundle can also compile offline. [Standalone guide](../../mm0-compiler/release/BUNDLE.md)
+
+Compile JARs in UTC, fix the manifest timestamp, and archive their uncompressed members in deterministic order. Compare clean builds in two time zones, then regenerate the archive from its extracted sources. Require both packaged backends to reproduce a multi-megabyte theorem with an opaque public interpretation as well as the small tutorial. [Reproduction test](../../mm0-compiler/tests/release-repro.sh)
+
+## 14 December — compare direct and translated checking on the same MM0 input
+
+Record whole-file MM0 authentication once per physical source per trial. Take a separate instruction snapshot at each public theorem so that calls, unfoldings and private proofs can be compared on the exact prefix the compiler exports. Reuse the parsed public model for the producer’s self-check. Measure the independent recipient with only its public inputs, and measure each stock backend in a fresh process. [Cost comparison](../../mm0-compiler/explicit/checking-cost.md)
+
+Time the unchanged checkers. Count actual MM0 unifier instructions and Wasm statement lookups in diagnostic copies. Report the serialized width charged on repeated lookups separately from the stock kernel’s recursive term comparisons. Include both a shallow shared body of variable width and a depth-k body unfolded at k different actuals. [Counters and fixtures](../../mm0-compiler/bench/counters.py)
+
+## 14 December — qualify every public MM0 theorem in both layouts
+
+Freeze the reviewed per-theorem certificate and interpretation digests. Independently enumerate the theorem names in the three pinned public specifications. For each name require the same certificate from stripped and indexed MMB on JVM and Wasm, then invoke a separate public recipient for every output. Count proof and unifier opcodes up to the last public theorem so a private declaration beyond it cannot supply missing coverage. [Release regression](../../mm0-compiler/tests/explicit-corpus.mjs)
+
+Use stock-typable mutations for the public checks. Changing sort flags, recording an unfinished conversion, or inserting `Sorry` in a numeric proof field must be rejected when the recipient reconstructs the claim. Cross two independently valid opaque-definition pins and require both public commands to reject the mismatch. [Commands and scope](../../mm0-compiler/README.md#qualify-the-explicit-compiler)
+
+## 14 December — qualify public syntax against the paired MM0 proof
+
+Use the pinned specification-aware `mm0-c` as the executable reference for public declaration and notation forms. Check the annotation of every binder group, including one that binds no names. For an equivalent spelling, hold the MMB and canonical certificate fixed and check both public commands. For a change of meaning, use left- and right-associative specifications with separately valid proofs and require each recipient to reject the opposite certificate. [Public grammar and fixtures](../../mm0-compiler/explicit/runtime-refinement.md#reading-public-mm0-text)
+
+## 14 December — refine the MM0 release formats and scoped replay
+
+Treat the pinned MMB and XPR7 bytes as the external interfaces. Model backward references by absolute entry number and require exact XPR7 EOF. The public reader pins the classifier of an ordinary port and pins the entire field, tag or reused citation at every other port. Interpret shared calls by lexical binder identity, including implicit formal dependencies. Select the stock backend in both compiler and recipient. Keep invalid input (exit 1) distinct from exhausting a configurable resource budget (exit 2). [Physical proofs and runtime evidence](../../mm0-compiler/explicit/runtime-refinement.md)
+
+Retain the host's delayed ordinary comparisons. Each port carries both actual labels until stock typechecking, including an incorrect pair. Keep the finite opening, congruence and lookup data local to each declaration. Provide one deterministic fresh-name map per theorem call across the finite prefix. The kernel proof can then recover the named theorem for the actual recipient-supplied proofs, and the original PTS judgment is invariant under the public reader’s choice of private names. [Deferred replay](../../theories/mm0_compiler/explicit/GateReplay.v) · [Named-file theorem](../../theories/mm0_compiler/explicit/PortEvidence.v)
+
+## 14 December — distinguish statement width from definition replay width
+
+Use the maximum deduplicated theorem or axiom statement for target classifier bounds. For replay, include the formal descriptors and body of every referenced definition, as agreed on 14 December. The shifted-unfolding family has a 20-byte maximum statement and k(k+1) matcher visits on O(k) source words. The public and private theorem judgments continue to use original PTS typing. [Counterexample and revised cost proof](../../mm0-compiler/explicit/release-proof.md#why-definition-width-matters)
+
+Charge overlapping declaration spans once. Use ordinary XPR7 field markers when they fit the physical declaration budget. Otherwise include a shared directory, one kind per row, and the proof words and stock gates. Independent opaque-definition pins accept either physical layout by semantic comparison. Complete all conversion obligations before computing connected components for shared transports. [Implementation and evidence](../../mm0-compiler/explicit/release-proof.md)
+
+## 14 December — share transport for discharged MM0 conversions
+
+Keep the declaration body as a shared nominal template. Match proposed unfoldings against that template using the original operands and fresh definition dummies. A cut exposes its equality to the saved heap only after its obligation is discharged. Retain the source's exact expression labels for ordinary calls. At a conversion use the equality class of the endpoints, emit the annotated identity once and cite it on reuse. For opaque public definitions, compare a separately chosen canonical interpretation including all transitive private bodies. Charge any separately requested ordinary model telescope to that output. [Conversion contract and cost bounds](../../mm0-compiler/explicit/conversion.md)
+
+## 13 December — close shared MM0 actuals at their use sites
+
+Use an expression index and the callee's ordered atom arguments to close a shared actual at each private or public call. Pack each formal's sort, bound flag and 55-bit dependency mask into one XPR7 natural. Check syntactic atom occurrences and disjointness in the recipient before accepting the stock-typed links. Allocate proof-local dummy identities per declaration and supply their values from one explicit public inhabitant per dummy-capable sort. Charge each retained dummy to its allocation instruction. The public, proof-independent interface also permits models that give distinct fresh names the same value. [Scoped semantics and cost](../../mm0-compiler/explicit/scoped.md)
+
+## 13 December — interpret nonbinding MM0 calls through expression indices
+
+Give each scoped expression an opaque global at rank 1. Compile each required operand and result equality to an ordinary arrow between the corresponding globals. A public recipient instantiates the callee's shared statement by looking up existing constructor applications in the caller, then compares the expected arrow classifiers. Stock typing forces the two expression identities to agree by the inhabited-type/empty-type model argument. Keep one proof per private lemma and one cell per saved proof. Charge each retained expression to its physical formal descriptor, unifier constructor or proof constructor. The optional exporter uses the original public model telescope. [Public interface](../../mm0-compiler/explicit/symbolic.md) · [Typing and interpretation](../../theories/mm0_compiler/explicit/Symbolic.v) · [Wire accounting](../../theories/mm0_compiler/explicit/SymbolicWire.v)
+
+## 13 December — ground MM0 calls with ordered premises
+
+Intern each curried suffix once. Use an endofunction on its opaque carrier as the stock value type, with checked operations for abstraction and application. Retain the identity of public axiom slots and MMB heap nodes. Under a private hypothesis use a scoped let for a shared call. In the selected theorem use an earlier closed global and split long applications every 64 operands. Reconstruct and validate finite Horn reachability from the public specification to obtain the witnesses needed for arbitrary-model interpretation. An unreachable atom requires the empty classifier. At a reachable atom the compact file records the source's particular proof, which the optional literal model specializer can recover. Symbolic instantiation of parameterized rules requires its own public interface in milestone 3. [Ground profile and costs](../../mm0-compiler/explicit/ground-calls.md) · [Release roadmap](../../mm0-compiler/ROADMAP.md#linear-explicit-pts-rk-release)
+
+## 13 December — present a chain theorem through its public cut selectors
+
+For the `chain-cuts` profile, compare the theorem ordinal, ordered path and axiom slots, and compare the classifier of every selector at the end of the XPR7 file. Let the stock checker validate their proofs. A seed selector acts on the model’s atom type. An edge selector acts on the model’s implication type. Each additional axiom supplies a second candidate to a binary selector, preserving independent realizers for equal statements. An empty initial cut requires a closed inhabitant of `Π(X : 𝒰₀). X`. The file-level theorem transports the erased witnesses to the original PTS-rk judgment. Count all declaration and selector entries in the delivered file. Charge the optional literal telescope when a caller requests that additional output. [Public format and bounds](../../mm0-compiler/explicit/chain-cuts.md) · [Exact model telescope](../../theories/mm0_compiler/explicit/ChainCutTelescope.v)
+
+## 13 December — interpret the checked ground proof in arbitrary models
+
+Use the universe rank in the type Π _:𝒰ᵢ. 𝒰₀ to distinguish ground atoms. Preserve a separate public axiom slot even for axioms with identical classifiers. A tagged export is a relative proof. Check the axiom prefix, the grammar of subsequent entries and the selected statement from the public declarations, then use the stock checker to verify every premise label. Rocq transports this derivation to the original typing judgment in every model realizing the axioms. Charge the complete prefix to the export. Report the size of the interpreted literal theorem separately whenever that theorem must also be shipped. [Ground proof and interpretation](../../mm0-compiler/explicit/tagged-unary.md)
+
+For a selected chain with a unique predecessor at each step, the closed binary iterator provides a public theorem verifiable by stock typing and classifier comparison. Charge the full cost of mapping it back to independent atoms. A closed, global-free classifier β-equivalent to the original arbitrary-model theorem must grow across this family, even with arbitrary ranks and redexes. The same obstruction applies to the iterator. A stock-only design meeting the maximum-statement bound needs another public presentation or verifiable references to earlier entries. [Construction and lower bounds](../../mm0-compiler/explicit/abstract-chains.md)
+
+## 13 December — charge the public MM0 interpretation in the explicit certificate
+
+Use the original MMB graph for direct XPR7 output. The public MM0 reader fixes the selected classifier independently of the proof. In a realized ground unary theory, copy the complete checked public interpretation before the reachable theorem entries and pin that prefix on receipt. Each unary inference then uses the stock `Use` instruction. Measure the largest statement across the entire file, including the model. The abstract and realized theorems have different meanings. The long chain of essential axioms remains a regression case for the open abstract bound. [Encoding, costs and examples](../../mm0-compiler/explicit/README.md)
+
+## 13 December — select whole padded views at their root
+
+The public radix output uses the native nullary Boolean. A result continuation converts the existing compact rejection or tree bit encoding in at most two physical interactions. An accepted compact run keeps that continuation until it can hand the public wire to the native verdict program. The request selector introduces one true guard before the file's requests so that an empty file also supplies a nonempty verdict bank. Its two lookup tries share the RAM-trie word alphabet with the verdict encoder. The marker field is read from the retained singleton occurrence row.
+
+Each operand contributes one default view and one view per distinct subtree class. Use separate physical tries for the operand ordinal and for the pair of class and operand ordinal. Each stored entry contains the view ordinal and its unpadded extent. The top block of a selected view crosses the boundary between the nonempty content and the nonempty padding, so its native address is always the window at offset zero. For an open argument with a marker-free body, both operands may use the actual argument class. Filling the body and the embedded target is independent of the argument in that case. [Root geometry](../../theories/ExplicitPTS/research/RadixCatalogChoice.v) · [Application proof](../../theories/ExplicitPTS/research/RadixChoiceApplication.v)
+
+## 13 December — retain the input bank through compact request generation
+
+Pass the original balanced bank once to the compact request generator and carry the saved naming program and its tokens on a separate continuation. The typing queue borrows the three ordinary comparison tables and the three lookup tables for cited applications. It returns one list containing each request with its original multiplicity. Release all 15 private fields before the saved program resumes, using the size witnesses from the trace that built them. The file's final result is invariant under the queue permutation. [Physical handoff](../../theories/ExplicitPTS/research/RadixCompactHandoffRun.v) · [Counted queue](../../theories/ExplicitPTS/research/RadixCompactIssued.v) · [Retirement](../../theories/ExplicitPTS/research/RadixCompactRetire.v) · [End-to-end check](../../theories/ExplicitPTS/research/RadixCompactSerialVerdict.v)
+
+## 13 December — physical subtree identifiers for the serial radix checker
+
+An ordinary prefix tree can be indexed directly in the serial-bit budget. The interaction net enumerates the tokens and visits them in reverse preorder. It interns each constructor and its two child identifiers in a binary trie, using the site of the first visit as the identifier on a miss. A write traverses a fixed number of word fields, independent of subtree depth. `RadixInternBank.source_names` proves exact equality at arbitrary output positions. `RadixOperandClasses.classes` supplies the tokens from marked compact syntax and retains the original syntax. The sparse doubling catalog still compares contracted views. A prepared compact-file verdict does not by itself establish the raw serial bound.
+
+Compute absolute end positions with a stack during the reverse traversal, starting at the final token count. A binary node ends at its right child’s exclusive endpoint. Traverse equal classes through a second trie with movable occurrence lists. Keep the unpadded extent and append the padding run even when empty. These choices preserve the earlier catalog ordinals, zero-length gaps and root queries. [Joint names and intervals](../../theories/ExplicitPTS/research/RadixJointNames.v) and [one complete operand bundle](../../theories/ExplicitPTS/research/RadixBundleCatalog.v).
+
+## 13 December — use one continuation bit at each power-of-two byte position
+
+Use the high bit of bytes 1, 2, 4, 8, 16, … to extend a certificate Nat. All other bits carry the unsigned magnitude in network order. Require the shortest encoding and report overflow above 2⁶³−1. This gives one-byte encodings to 0 through 127. Use the same rule for ranks, indices, explicit counts and reduction marks. XPR7 identifies the changed explicit stream; unframed native pairs need an explicit source-format choice for migration. MM0 source transport follows its upstream specification and the archived consistency proof retains its pinned verifier.
+
+## 13 December — carry the request address and parent site through radix sorting
+
+Use a distinct dense return slot for each child request, including requests with identical addresses. Stable radix sorting yields a pruned binary trie. Consecutive even and odd slots appear as sibling leaves there, so the parent combines the replies locally using its saved site word. Carry a second copy of the pair key on the payload wire. Compare neighboring keys one bit at a time, then propagate binary carries along the same tree to assign each site the number of earlier key changes. Each pass charges the interactions that copy, compare or discard its bits.
+
+## 13 December — stable radix sorting in the main Explicit PTS-rk paper
+
+Use a least-significant-bit radix sort for the main edition. Each leaf holds a private key cursor. A fork joins its two zero branches and its two one branches in order, discarding empty branches. Each pass visits all leaves and increases tree height by at most one. Carry the site through the pair sort and compute each new group number by comparing adjacent fields. The serial multiplier and decoded word count determine one field width across levels. Compare digits directly during execution. Computing a padded pair as a unary Rocq natural can exhaust memory on a small certificate.
+
+Use $n$ for serial bits, $q$ for words and $\ell=\lceil\log_2(q+2)\rceil$. The fixed schedule takes $O(n\log n)$ work. Its matching lower bound uses accepted files with a fixed maximum statement length. The previous bitonic and AVL constructions remain part of the development history. The aggregate physical proof for a whole radix checker is still open. [Radix design](verification/explicit-adaptive-net/radix-work.md)
+
+## 13 December — use the explicit checker’s Nat encoding for native sort ranks
+
+Normsubst writers encode ranks through 32,767 in two big-endian bytes. Larger ranks through 2⁶³−1 occupy eight big-endian bytes with the high bit set. Readers also accept marked long encodings of small ranks. De Bruijn indices retain their four-byte little-endian encoding. The two formats have overlapping byte strings with different meanings, so old certificates have an [explicit migration tool](../../normsubst-typechecker/etc/migrate-base255.py). Published byte-specific proofs and the MM0 0.2 release use the [archived verifier](../../normsubst-typechecker/archive/base255/typechecker.wat).
+
+## 13 December — count active banks for the bitonic work exponent
+
+Section 4 of the [main paper](../../explicit/Explicit_PTSrk.tex) specifies fixed-width Batcher sorts. During doubling only the previous level is active. Arbitrary-level reads use a bounded number of joins over the full archive. In words the work is $O(q\ell^4)$ for $\ell=\lceil\log_2(q+2)\rceil$. One logarithm is already in the serial bit count $n=bq\ell$. The matching lower bound refers to this sorting schedule. The [radix design](verification/explicit-adaptive-net/radix-work.md) uses stable AVL partitions as a separate routing method.
+
+## 13 December — buffer the elaborator input and write each proof field directly
+
+Use one written term datatype throughout the explicit package. The native reader rejects global references and decodes four-byte little-endian variable indices. The XPR6 reader accepts globals and decodes Nat indices. Both construct the same annotated lambda and product nodes. The elaborator can reuse these nodes directly in proofs and paths. Its `NormalTerm` still represents the results of normalizing substitution.
+
+Use the checker's proof and path datatypes for the elaborator's evidence. A judgment carries its proof when output is enabled. The writer traverses a complete tree in postfix order and also accepts already-written premises for incremental output. This preserves prompt output at the cost of retaining the constructed proof in memory. The preloaded Wasm entry exercises full-tree serialization and the stdout entry exercises incremental serialization.
+
+Decode one complete native term before applying its typing rules. This gives `Term.Bind` and `Term.App` direct access to their children, as in the normsubst checker. The JVM constructor takes an optional output stream. `Typechecker()` checks a judgment and `Typechecker(out)` also emits its proof. The native JVM reader uses the checker’s companion-reader and tag-dispatch pattern with the normsubst integer encodings. The command line wraps standard output in `DataOutputStream`, flushes completed instructions and checks the print stream’s error flag. The Wasm CLI sends each field to the synchronous host writer. The classifier can arrive after the subject proof has been emitted. The preloaded Wasm entry retains its contiguous result for in-memory clients.
+
+## 13 December — stating the serial work bound
+
+Use $n$ for serial bits, $q$ for decoded words and $b$ for the encoding's word-width multiplier. In the main paper $O(n\log^c n)$ denotes a work bound with one fixed exponent for the two certificate formats. The all-input formula is $O((n+1)\log^c(n+2))$. Rocq badges identify the proved components of the new construction. The end-to-end compact badge still identifies the earlier checker with a pair table. [Main paper](../../explicit/Explicit_PTSrk.tex)
+
+## 13 December — comparison index for the proposed compact net
+
+The [research construction](verification/explicit-adaptive-net/README.md) indexes each nested theorem use by the actual erased argument supplied in the certificate. For each distinct argument value present in a statement operand, it stores the gaps and markers left by contracting every occurrence. The sum of occurrence counts is bounded by the operand length. Exact names for pieces from different operands share a single ranking at each dyadic width. The paper retains the certified comparison schedule pending a full proof of the replacement.
+
+## 13 December — stream XPR6 proof instructions during inference
+
+The elaborator commits each completed premise to stdout before requesting its next input subtree. Convert the function to its exposed product before deriving its argument, and emit the domain's formation before entering a binder. Verify the claimed classifier and input EOF before emitting the terminator and classifier. A failed producer can leave a prefix that the checker rejects. This supersedes the earlier publication-at-success decision for the CLI. The Wasm preloaded interface still returns bytes in memory. [Literate algorithm](../../explicit/elaborator.lkt) · [Live pipe regression](../../explicit/tests/streaming.py)
+
+## 13 December — normal and written types during elaboration
+
+The [explicit elaborator](../../explicit/elaborator.lkt) follows normsubst's hereditary substitution. Each derivation carries its normal subject and type alongside the explicit proof and its written classifier. Type comparisons use normal forms. XPR6 application annotations and marked casts use written terms so erasure preserves the supplied judgment. The parameterless literate entry reads stdin and publishes the completed certificate on stdout.
+
+## 13 December — XPR6 emission order
+
+Use postfix instructions for decorated proofs, prefix encoding for ordinary terms, and a raw classifier after a single end-of-proof byte. A completed subject stays a valid prefix when conversion is discovered later. A path writes its starting term, each marked result, and a terminator. This lets a producer emit a step before it knows the path length. The reader reconstructs the existing proof datatype for the same demand-directed verifier. The package continues to publish a certificate only after elaboration succeeds. The [wire grammar](../../explicit/FORMAT.md) and [two-ending regression](../../explicit/tests/kernels.mjs) specify the byte order.
+
+## 13 December — main and extended explicit papers
+
+The [main edition](../../explicit/Explicit_PTSrk.tex) presents two machines and keeps both certificate formats for each. Its proof of the serial-bit work bound includes the closed-target comparison and the count of distinct large pairs. The [extended edition](../../explicit/Explicit-PTS-rk-extended.tex) preserves the array algorithm, the two word-input interfaces and the signal-propagation layout. Both editions use one declaration listing. Routine verification builds the main paper and checks the archived PDF in place.
+
+## 13 December — explicit checker JVM entry point
+
+The Literate Kotlin module `pts-rk.explicit.checker` annotates the parameterless companion method `checkStdIn()` with `@Main`. Its JVM projection generates a static launcher that calls the annotated method. The JVM support handles checked integer narrowing for natural indices and short writes. One checker serves the entire entry loop. Validation and I/O exceptions propagate to the caller. [Checker](../../explicit/checker.lkt)
+
+## 13 December — explicit certificate line endings
+
+The v5 title requires LF or CRLF. On the JVM `readln()` consumes the title before `DataInputStream` reads the binary entry count. The Wasm reader consumes the same delimiters, and the elaborator emits LF. [Wire format](../../explicit/FORMAT.md).
+
+## 13 December — explicit certificate title
+
+The elaborator writes the ASCII title `Explicit PTSrk Proof Certificate v5` and LF before the binary entry count. The checkers follow `DataInputStream.readLine()` for the title and read every subsequent field from the same stream. Regenerate files with the old four-byte header from their normsubst inputs. [Wire format](../../explicit/FORMAT.md).
+
+## 13 December — intermediate product ranks
+
+Compute `max(a + 1, b)` on natural ranks. XPR5 reserves one flag bit in each long field, so serialization requires a magnitude of at most 2⁶³−1. Kotlin uses `Nat` for inference. Wasm compares intermediate ranks as unsigned words. Each successor along a chain of product inferences allocates a result node, so the wasm32 arena bounds the number of increments beyond any input rank. [Checker](../../explicit/checker.lkt) · [Elaborator](../../explicit/elaborator.lkt)
+
+## 13 December — XPR5 natural numbers
+
+Encode ranks, counts, indices and marks in big-endian order. Writers use a nonnegative short up to 32,767 and an eight-byte magnitude with the high bit set above that threshold. Readers use the high bit to select the field width and clear it to obtain the value. This covers 0 through 2⁶³−1 without signed negation. Readers also accept the long spelling of a small natural. [Format and byte examples](../../explicit/FORMAT.md).
+
+## 13 December — XPR4 sequential prefix encoding
+
+Use big-endian integers and declaration-order constructor tags. Each ordinary or proof constructor specifies its child grammar, and a reduction path supplies its step count. This determines all sequential subtree boundaries. The indexed Rocq record codec keeps its end offsets for random access. The executable header distinguishes XPR4 from XPR3. The local JVM projection derives associated enums from the pinned Literate Kotlin frontend’s record declarations. [Wire format](../../explicit/FORMAT.md).
+
+## 13 December — binary input for XPR3
+
+Use Java’s `DataInputStream` on stdin. Read tags with `readUnsignedByte()` and reverse the byte order of `readInt()` and `readLong()` fields. Zero-extend four-byte fields before converting them to `Nat`. A partial field rejects the certificate, while a broken pipe reports an I/O failure. This replaces the text-scanner approach below. [Literate checker](../../explicit/checker.lkt).
+
+## 13 December — standard scanner for XPR3
+
+Configure the JVM scanner with ISO-8859-1 so each byte is one character and read fixed-width matches through `findWithinHorizon`. The decoder checks field length and absolute node ends, and propagates `Scanner.ioException()` at short reads and EOF. [Literate checker](../../explicit/checker.lkt).
+
+## 13 December — reading and checking explicit certificates
+
+The binary scanner reads a statement and decorated proof and passes them to the verifier before reading the next entry. The verifier checks scope, typing and reductions on the shared syntax and returns the erasure and requested rank as values. Wasm also releases per-entry proof storage after registration. [Literate checker](../../explicit/checker.lkt).
+
+## 13 December — streaming and field widths in XPR3
+
+Use a one-byte constructor tag, an eight-byte rank and four-byte unsigned little-endian ends, indices, counts and marks. Ends count bytes and binder depth is implicit. Require EOF immediately after the final entry. Both checkers consume stdin sequentially; Wasm also exposes a preloaded entry point for timing. The elaborator holds its output long enough to patch subtree ends. [Format and interfaces](../../explicit/FORMAT.md).
+
+## 13 December — term and proof datatypes
+
+Use Literate Kotlin `data Term` for the six ordinary constructors, shared by checker and elaborator. The elaborator's separate `Proof`, `Path` and `Step` types distinguish checked fields from ordinary annotations. Semantic numbers use `Nat`; JVM buffer positions, bytes and the XPR2 wire retain their physical types. The sequential checker consumes proof instructions as it reads them. [Literate sources](../../explicit/README.md).
+
+## 13 December — fixed-width explicit certificates
+
+The sequential executable format XPR2 uses signed 64-bit words for every integer field. Universe nodes carry the numerical rank and the product rule computes its rank directly. The elaborator decodes the normsubst source's base-255 numerals at intake. Native buffer indices and the Wasm host ABI use the platform address types. [Wire specification](../../explicit/FORMAT.md).
+
+## 13 December — parallel explicit typing and finite graph execution
+
+Use the raw four-word record codec for both parallel checkers. Count lane instructions for the CREW bound and actual active-pair contractions for the bit-level bound. The interaction-net signature is finite for each format and fixed width multiplier. Its controller derives the program from the physical input length. A maximal parallel round contracts the pairs present at its start, and the final one-wire graph encodes the verdict. The serial lower bound uses the head-only reader interface. [CREW checker](../../theories/ExplicitPTS/PRAMTheorem.v) · [Finite graph checker](../../theories/ExplicitPTS/PRAMPortInteraction.v) · [Head-only reader](../../theories/ExplicitPTS/PRAMInteraction.v)
+
+## 12 December — open judgments and physical operands
+
+For an open judgment, place its context domains in order on the right spine of explicit products in scratch storage. Check the sort requirement of each domain and the claimed type of the original body. This placement preserves the record count and exposes the binder edges to the same parent and rank programs used for files. Named PRAM commands read earlier banks explicitly. Rank summaries use four words for opens, closes, the biased maximum and failure. [Tree spine](../../theories/ExplicitPTS/TreeSpine.v) · [Scratch encoding](../../theories/ExplicitPTS/TreeEncoding.v) · [Rank program](../../theories/ExplicitPTS/RankPipeline.v)
+
+## 12 December — costs and record addresses for explicit certificates
+
+The sequential machines count bounded blocks of word reads, writes and arithmetic. Their meters include retained record allocations and peak temporary stacks. The compact machine stores absolute statement positions, so reading a previously cited type reuses its storage. [CompactMachine](../../theories/ExplicitPTS/CompactMachine.v) · [WordBounds](../../theories/ExplicitPTS/WordBounds.v)
+
+The parallel checker separates local typing decisions from the construction of the arrays on which their operands reside. One explicit constructor or file header issues at most four local checks. Product components use opening and closing events to accumulate domain depth, including through arbitrarily deep chains. Stage semantics distinguish the values specified for a bank from writes issued by executing its lane program. [RecordRequests](../../theories/ExplicitPTS/RecordRequests.v) · [RankLayout](../../theories/ExplicitPTS/RankLayout.v) · [PRAMState](../../theories/ExplicitPTS/PRAMState.v)
+
+## 12 December — explicit certificates and manuscript proof links
+
+Keep explicit terms separate from the original kernel and state erasure over well-formed ordinary contexts. Represent earlier theorems by rigid positions in the outer telescope and eliminate them in entry order using original substitution. A manuscript heading links to its full result. Links in the text name the specific checked parts of a larger machine bound. Keep the offline source listing alongside the PDF. For malformed word streams, account for the physical number of bit agents when charging for disposal. [Proof scope](../../theories/ExplicitPTS/README.md) · [Kernel evidence](verification/explicit-pts-manuscript/receipt.json)
+
+## 12 December — explicit certificate storage and pipes
+
+Keep the XPR1 encoding for ordinary files and pipes. The checker reads stdin through EOF, interpreting complete 32-bit words and ignoring a trailing fragment of one to three bytes. The JVM checker represents terms by Kotlin data classes and stores term references in the binder context and statement list. The JVM elaborator uses fastutil for its separately constructed output. Both Wasm modules use packed linear memory with one initial 64 KiB page. Keep universe ranks in bijective base 255 for the linear dictionary scan, then use the cached successor indices in product checks. The [format](../../explicit/FORMAT.md) documents the module interfaces and the [handoff](../../explicit/HANDOFF.md) records the checker allocation and timing measurements.
+
+## 10 December — promote the telescope pointfree checker
+
+Use the [four-telescope checker](../../pointfree-typechecker/README.md) at the canonical module name `pts-rk.pointfree.typechecker`. Keep the [66-scheme edition](../../pointfree-typechecker/archive/66-scheme/README.md) runnable for its certificate format and catalogue comparisons. Both editions print the same Rocq terms. The substitution suite translates the archived fixtures for the promoted Wasm checker.
+
+## 9 December — share universe inference and conversion in the telescope checker
+
+For a type-valued rule body, open the leading lambdas with fresh neutrals and extend the context with their domains. The existing product rule in `inferTy` then determines the body's universe. The computational tails of I, K and S keep their explicit classifiers. Use `convertibleTo` at each conversion site so the Kotlin and Wasm passages identify the same operation at the same binder depth. [Literate checker](../../pointfree-typechecker/typechecker.lkt) · [Code and exposition measurements](../../pointfree-typechecker/README.md#comparison-with-the-66-scheme-checker)
+
+## 9 December — compare the canonical pair recovered from the same MMB
+
+The native wire comparison includes the classifier and every domain annotation. The original source pair is withheld from the unpinned reference and compiler reads. Keep the two existing Literate Kotlin and Wasm intakes, and share the extracted ground checker and canonical encoder after trace expansion. Check the actual MMB a third time with the extracted raw byte reader. Record executable profile refusals separately from the representability hypotheses in the Rocq theorem. [Theorem](../../theories/mm0_compiler/binary/native/RoundTrip.v) · [Three-way comparison](../../mm0-compiler/tests/hilbert-roundtrip/binary.mjs)
+
+## 9 December — prove replay against the existing pointer machine
+
+Associate each raw expression tree with its physical node index and each reached source call with the original spelling of its cached proof. A converted reference may point to a different spelling on the stack. The cached proof and its source row remain available for the next reference. This distinction lets one induction cover repeated premises and authenticate definition expansion with the fixed MMB unifiers. Keep the operand and file-size hypotheses at serialization, after the instruction replay theorem. [Heap invariant](../../theories/mm0_compiler/binary/Arena.v) · [Proof cache](../../theories/mm0_compiler/binary/Ledger.v) · [File theorem](../../theories/mm0_compiler/binary/native/FromTyping.v)
+
+## 9 December — serialize the reachable Hilbert derivation and check its source indices
+
+A valid decoded trace can contain unused rows and select an earlier root. The stripped file ends with one proof on the stack. The writer emits a reached call on first use, saves its proof, and records the source row. Later uses of that call take the saved proof. Validate each actual substitution and every ordered premise index under this mapping. Share expression allocations as well, since the physical URef instruction tests pointer identity. The independent reader checks the original fixed byte tables and the final public declaration. [Writer](../../theories/mm0_compiler/binary/Emit.v) · [Source indices](../../theories/mm0_compiler/binary/Numbering.v) · [Milestone 4](../../mm0-compiler/HILBERT-ROUNDTRIP.md#milestone-4-progress-9-december-2026)
+
+## 9 December — carry the codomain family through repeated abstraction
+
+Use four recursive children at a dependent application. The classifier tree of the operator supplies the literal product fields. Conversion uses the native formation premise for the new classifier. Generated S applications obtain their own family programs by induction on a prefix of the catalogue telescope. This keeps domain annotations convertible and the emitted lambda annotation exact. Preserve the constructive search interface for the final numbered trace and replay syntax-directed proposals before searching. [Prefix induction](../../theories/mm0_compiler/forward/Prefixes.v) · [Complete producer](../../theories/mm0_compiler/forward/Total.v)
+
+## 9 December — abstract one applicative body and recover its classifier afterward
+
+For the mathematical forward direction use a well-typed applicative program
+at any native classifier whose expansion reduces to the requested subject.
+The same representation theorem can be applied to the classifier. Native
+uniqueness and subject reduction then recover the literal requested judgment.
+Use the separate direct catalogue producer for execution. The constructive
+search bound is qualitative. The remaining binder test must construct a
+representation of a dependent application from the two operand abstractions.
+[Exact hypotheses](../../theories/mm0_compiler/forward/Brackets.v) ·
+[Closed equivalence](../../theories/mm0_compiler/forward/Representation.v)
+
+## 9 December — independently replay the selected ground Hilbert proof
+
+Use a decoded certificate containing the physical axiom table, public atom,
+ordered calls and the selected root. Compare all expanded schemas to the pinned
+Rocq rules, replay every call and check the root against the public atom before
+decoding the two native terms. Optional query pinning and proof-independent
+output are part of the mathematical interface. Milestone 4 owns the proof that
+MMB bytes decode to these exact fields. [Reader contract](../../theories/mm0_compiler/reader/Ground.v)
+
+## 9 December — ground Hilbert trace for exact native readback
+
+Use the 55-rule reference theory and a Rocq trace carrying each rule's complete
+ground argument vector and ordered premises. The specialized reader recovers
+the annotated subject and classifier from the authenticated ground conclusion.
+The [pilot](../../mm0-compiler/HILBERT-ROUNDTRIP.md#milestone-1-result-9-december-2026)
+supports syntax-directed production for identity specialization and application.
+Host the forward totality goal over original typing in Rocq. General binders
+still need explicit domain, body and classifier witnesses.
+
+## 9 December — preserve annotated lemma lets during verification
+
+Check each annotated lemma value in its preceding context and check the
+remaining body at the public classifier lifted over the lemma binders.
+Successful component judgments compose by the original abstraction and
+application rules. An inconclusive split goes to the whole-term checker
+within the same per-process deadline and memory cap. The stock Wasm checker
+performs every component check. [Component verifier](../../mm0-compiler/let-check.mjs)
+· [Kernel recomposition](../../theories/mm0_compiler/LetChecking.v)
+
+The concrete profile treats omitted public equations as a choice of
+interpretation supplied by the verified MMB. A compile reads only reachable
+proof rows and every axiom. Source verification authenticates the complete
+MMB against the user's public specification before publication.
+[Concrete reader](../../mm0-compiler/binding-mmb.lkt)
+
+## 9 December — separate local visibility from normalized term order
+
+Use the physical sequence of stripped MMB statements to validate what each
+definition, header and proof can reference. The normalized stream groups
+operator descriptors before judgments for the existing linker. The first
+scan validates and writes operators, and the second reconstructs the live
+term count at each judgment. Admission of interleaved declarations is scoped
+to transparent local definitions in `binding-calls`. Local definitions
+lower to the existing annotated λ representation, and public equations and
+judgment headers exclude private operators. [Reader and WAT overlay](../../mm0-compiler/binding-mmb.lkt)
+· [Exact public classifier and visibility tests](../../mm0-compiler/tests/local-definitions.mjs)
+
+## 9 December — bound verification and fix the release claim
+
+Derive the bounded Wasm checker from the stock checker by importing the
+allocator's memory and exposing a failed allocation to its host. Put both
+verification stages in deadline-controlled processes and give resources their
+own CLI exit status. Preserve the stock checker for independent checks.
+Build the initial bundle around the exact public tutorial `id` and require a
+classifier independently reconstructed from the pinned specification before
+checking the judgment. Keep the public axioms and the sort inhabitant visible
+as parameters. Put tool versions and file digests in a canonical archive whose
+bytes can be reproduced from the extracted source. [Bounded verifier](../../mm0-compiler/verification.mjs)
+· [Bundle guide](../../mm0-compiler/release/BUNDLE.md)
+
+## 7 December — fix the binding-call telescope and preserve proof reuse
+
+Extend the binding reader and linker with a separate `binding-calls` profile. The public telescope has all axiom parameters in declaration order, followed by one inhabitant per sort in which MM0 permits dummies. A proof-level dummy keeps its source identity and uses the fixed inhabitant for an unbound target occurrence. Keep actual arguments and premise references in the proof graph and bind only reachable earlier lemmas. The pinned MM0 verifier authenticates dependency conditions and notation, while the target checker validates the emitted applications and conversions. [Binding-call interface](../../mm0-compiler/DESIGN.md)
+
+Use the upstream tutorial's `id` as the first corpus example and preserve its explicit abstract axiom telescope. Treat the emitted byte bound and the stock checker's execution budget as separate release requirements. The repeated-lemma test grows the proof's normal form under an opaque proof constructor even when serialized lemma bindings stay small. [Tutorial test](../../mm0-compiler/tests/tutorial.mjs) · [Reuse benchmark](../../mm0-compiler/tests/reuse-benchmark.mjs)
+
+## 7 December — lower binding definitions by β and expose proof-level dummy inhabitants
+
+Translate each open metavariable as a function of its declared atoms. The constructor mask determines which actual atoms its argument abstracts, while surrounding dependencies retain their enclosing levels. Compile public definitions with explicit equations as annotated lambdas. The MM0 verifier authenticates the public definitions, dependency masks and proof conversion. The stock PTS-rk checker checks the emitted judgment and the Rocq fixture proves the exact four-step contraction. [Binding design](../../mm0-compiler/DESIGN.md) · [Kernel scope proof](../../theories/mm0_compiler/DependencyScope.v)
+
+For the binding-aware theorem-call profile, choose the inhabited dummy-capable carriers as part of the public interpretation. Fresh source atoms bound inside a definition already have a scope in the target. An actual proof-level dummy can require an element of its carrier. The original typing proof reduces every inhabitant of the arbitrary-carrier classifier to Bottom and checks the repair with one supplied element. [Proof-level fixture](../../mm0-compiler/tests/fixtures/dummy.mm1) · [Inhabitation proof](../../theories/mm0_compiler/inhabitation/Dummy.v)
+
+## 7 December — compile nonbinding proof applications under an explicit theory
+
+Choose the `nonbinding` profile explicitly so its classifier has a carrier for each source sort, a rank-indexed family for each provable sort and parameters for the declared operations and axioms. The two-sort modus ponens fixture makes the rank increase of ordinary arrows explicit. Validate every public row against stripped MMB, use the original source verifier for the exact unification semantics, and check the emitted PTS-rk judgment independently. Bind only the earlier theorems reachable through actual call instructions. Keep replay heap identity in the graph and serialize the chosen proofs to standard annotated syntax. [Design and word formats](../../mm0-compiler/DESIGN.md)
+
+## 7 December — compile named projection proofs from stripped MMB
+
+Resolve the public name to a declaration ordinal in the specification. Decode the proof and unification records from the binary, compare every public declaration including those after the selection, and retain the precise hypothesis proof named by the final reference. Publish the subject and independently requested classifier together after both the original MM0 verifier and the normalizing-substitution checker accept. [Compiler interface](../../mm0-compiler/README.md) · [Paired implementations](../../mm0-compiler/DESIGN.md)
+
+## 6 December — bind MM0 certificates to a public statement and interpretation
+
+Generate the target classifier from the public MM0 declaration and a named interpretation independently of the proof-to-term pass. Represent undischarged source axioms explicitly in the exported telescope. Specialize them only with separately checked realizers. Use the existing five-constructor checker wire format, with Literate Kotlin and aligned WAT implementations of the compiler. [Design and rationale](../../mm0-compiler/DESIGN.md)
+
+## 6 December — reuse successor proofs on both cuts and price the original open split
+
+Use the nineteen fixed Hilbert checks in `TransferStock.accepts` for the native forward theorem. Its input has no margin field. The three closed H successor laws also generate the comparison between scalar ordinal graphs and cardinal arithmetic on the deep cut. The three zero laws have independent constructive Hilbert proofs. Keep the earlier 23-word interface available to its callers. The existence proof for the shorter list uses the EA sum comparison and H shallow comparison suppliers. The original consistency witness uses neither supplier. [Compiler](../../theories/self_consistency/hw_transfer/Pi1Limits/TransferStock.v) · [Checked previous interface](verification/pi1-limits/finite-basis/receipt.json)
+
+For arbitrary-inhabitant reflection, retain an actual type, the original annotated term and bounds on *both* encoded pass inputs. At a bounded quantifier, specialize the same source equality derivation under an open PTS binder for each numeral, then consume the literal R4 alternatives. The fixed syntax stamp includes inactive annotations. A metatheoretic proof for every numeral still requires an internal EA proof producer for a possibly nonstandard index. [Independent nested-matrix probe](verification/pi1-limits/open-range/receipt.json) · [Wire bounds](verification/pi1-limits/open-range/wires/receipt.json)
+
+## 6 December — separate numerical termination, standard readback and internal proof production
+
+State the full constructive forward result with IZF and Collection as its metatheory and identify the remaining native Rocq derivation. Use `FiniteCostReadCriterion` for the arbitrary-inhabitant converse. A recovery test may use ordinary EA and change the diagram stage. When testing the internal refutation route, retain the original paired PTS typing and quote each countertriple’s selected refuter with an elementary bound uniform in that triple. A bound on the formation ranks of first-order formulas alone pays only the source part of that construction. [Kernel evidence](verification/pi1-limits/countermodel-readback/receipt.json)
+
+
+## 6 December — preserve the guard and distinguish constructive metatheories
+
+Use the tower-witness equation for ordinary ERA. The padded closed consistency predicate distinguishes it from the unguarded equation on paper, so further mechanization should target the specific proof-checking and subcut lemmas. For canonical transfer, arbitrary-answer interpretation and constructive compactness suffice to obtain the original H margin from all-margin validity. Check any proposed removal of DNE on the numerical source and target predicates with both cut flags and the prescribed zero margin for the double cut. Keep an external conservation argument in an explicitly named constructive foundational system separate from a constructive Rocq proof. [Margin and padding evidence](verification/pi1-limits/relative-margin/receipt.json)
+
+## 6 December — test arithmetic witnesses in the original diagram
+
+Use the actual shared outputs of addition, multiplication and exponentiation when testing reflection. For an arbitrary inhabitant, investigate the finite diagram that a failed cut assertion would produce inside EA. Its period and payload are universally quantified in the installed classifier, which permits a different internal table code if it gives the same answers on all queried atoms. Keep the arithmetic cost of producing that code separate from typing an internal refuter. The rank-nine tower term makes interpreting the full motive binder by projected bounded arithmetic predicates untenable. [Initial verification](verification/pi1-limits/initial/receipt.json)
+
+## 6 December — keep arithmetic witness removal and diagram reflection distinct
+
+Use ordinary ERA on the bounded matrix with explicit tower witnesses when the source is EA on S or 2S. Compare the unguarded equation separately at closed theoremhood. For the fixed diagram, use direct object-R propositional compilation when the arithmetic tests admit independent standard assignments. The stream countermodel to a fixed-parameter removal rule validates every standard-true arithmetic Π₁ sentence, so it cannot separate closed provabilities. [Checked tests and next obligations](verification/pi1-comparison/README.md)
+
+## 6 December — direct equational transfer by finite inference rules
+
+For the ERA formulation, index the closed type by an equation and a code bound on genuine local rule instances. Deduplicate whole judgments, including local assumptions. This gives a proof-independent type at each stage. The existing finite Horn theorem reflects arbitrary closed inhabitants back to derivations in that table. Ordinary EA enters through its provable universal elementary equations. An instance for cut EA must retain the cut in the source sequent. The numerical-diagram classifier in the separate Π₁ experiments still has its own conservativity problem. [Manuscript formulation](../../internal-consistency/internal-consistency_upd.tex) · [Finite-table equivalence](../../theories/CombinatoryLogic-rk/HornInternalSoundness.v)
+
+## 6 December — separate proof normalization from arithmetic motive selection
+
+Keep the canonical classifier fixed for both transfer questions. A constructive compiler for arbitrary source proofs must handle an active premise whose translation fails in the singleton. The model using every projected bounded motive excludes genuine tower-cut inputs. Prioritize extracting one positive-numeral H deduction from a normalized original term. Use the rank-nine polynomial graph criterion as a test of proposed semantics. Ordinary arithmetic equivalence on nonstandard inputs is an explicit obligation. [Checked tests](verification/pi1-parallel/README.md)
+
+## 6 December — test the numerical guard on genuinely nonstandard parameters
+
+Use the canonical proof-independent classifier for Π₁ conservativity. Ordinary EA now supplies a margin-zero family and a one-stage converse holds for Boolean order matrices. Every possible failure of full reflection on S requires a parameter above all standard numerals in an EA model. Full external predicate quantification at Good excludes that parameter; bounded-definable induction admits it. Restricting to the final diagram's bounded matrix alone misses the checked unbounded rank-ten product motive. Test closure under this actual specialization before investing in larger finite examples. [Theorems and next test](verification/pi1-converse/README.md)
+
+## 6 December — make the direct interpretation the subject of the updated edition
+
+Use the actual EA proof table, fourteen-field query classifier and constructive rectangle search for the internal consistency statement. Present proof-relative EA conversion with its finite-reading hypothesis. The historical H/R paper documents the separate canonical classifier and transfer results.
+
+## 6 December — use the observable verdict as the continuation answer
+
+For direct interpreted consistency use existence of an accepting window for the literal rectangle test as the answer of the relative semantics. This validates every primitive source rule constructively and discharges both tower guards. Preserve the stronger ordinary-truth comparison as a separate classical theorem. For canonical transfer retain the actual H formulas, margins and original PTS judgment. Distinguish the constructive fixed-certificate H/R assembly from the open task of producing the H certificate, and distinguish falsifying a matrix on named tuples from reifying a proof on an EA cut. [Checked interfaces](verification/constructive-window/README.md)
+
+## 5 December — separate finite truth, object derivability and a symbolic checker occurrence
+
+Use the same canonical classifier index for the forward and reverse transfer. Stage promotion for an arbitrary inhabitant removes the one-stage versus eventual-family distinction. Finite H satisfaction is decidable; use it directly to reflect a PTS inhabitant without global DNE. Beyond equality types a general converse must still recover an object EA deduction. For the direct diagram reader, erase locally justified inferences before attempting to compute tower-sized arithmetic values. For the counted checker, keep parsing an occurrence and proving it was validated as separate obligations. [New evidence](verification/diagram-goals/README.md)
+
+Retain the predicate-only Π₁ restriction on transfer for the canonical J. The stronger all-sentences forward claim fails for ¬∀x∀y (x=y) on both EA cuts. Every axiom stage still admits the singleton H diagram. Broader translations need semantics that survives this test. [Separation](../../theories/self_consistency/hw_transfer/EqualityPatterns/LanguageBoundary.v)
+
+## 5 December — distinguish raw-code families from typing evidence in the updated paper
+
+Keep the H/R witness and the exported direct pair under their respective classifiers. State the canonical cut transfer separately from the proof-relative direct transfer. For the counted checker, transport for every rank-four raw-code family is refuted on an actual success in both directions. Further work must justify the particular family of typing evidence being transported. Use the independent one-stage converse for variable equations as the starting point for reflection. [Pilot audit](verification/diagram-pilots/receipt.json)
+
+## 5 December — keep the two parameters of cut transfer visible
+
+Index the H diagram hypotheses by a canonical finite prefix of genuine axiom codes and the permitted binder depth. The bound can increase with the proof. Keep it separate from the NAT margin; the doubled-cut theorem sets only the latter to zero. Test the classifier on standard false tuples independently of a positive deduction. Distinguish such counterexample adequacy from recovering a source proof from arbitrary target inhabitation. Use the proof-relative direct compiler for the H/R-free claim. [Transfer and tests](../../theories/self_consistency/hw_transfer/CutTransfer/README.md)
+
+## 5 December — export the finite interpretation at its selected rule
+
+Keep the original guarded EA certificate and the actual checker opcodes. Compression changes the diagram used by the PTS term. Choose the last false sequent of each finite reading and expose its primitive rule, its three premise positions and its implication to the root. The PTS term applies the rule. The public observer checks the ledger, both tower memberships and the checker matrix on the same pair. A cyclic table with a genuine accepting proof trace exercises the case in which a premise is unavailable. The raw observer accepts labels and wires without a derivation argument, and its own dependency closure is checked separately. Treat authentication of the source and identification of the root as part of the proof when reporting the 1,930-byte artifact. Keep the rank-nine symbolic checker as a separate objective. [Construction and scope](../../theories/self_consistency/direct_witness/window/README.md) · [Roadmap](DIRECT-WITNESS-ROADMAP.md)
+
+## 5 December — test the ground interpretation before compiling more source rules
+
+Move proof-specific EA replay ahead of further U₉ binder implementation. The existing theorem owes its nonvacuity to two separate proofs at the same classifier, a fixed proof replay and a standard family of diagrams satisfying its guards. Reproduce that division directly only if the local arithmetic reading supports both real proof inferences and independent observations for the same `p,w`. The first test uses the successor laws in the actual pass induction and the relativized checker matrix. A failed bound or unrealizable guard returns priority to typing-indexed binder transport. Success on a different classifier leaves the original source-admission theorem open. [Roadmap, budgets and stopping criteria](DIRECT-WITNESS-ROADMAP.md)
+
+## 5 December — distinguish physical field agreement from typed binder transport
+
+Retain the counted-rule integration. Its conditional proof carries the actual recursively computed value through both evaluation ports, with all standard observations and the independent binary witness bound. Move the next milestone-3 effort to typed signed conversion. An accepting dependent product changes the raw context at its binder, and an original closed PTS term refutes fold agreement between the old and new encodings. An unrestricted higher-order beta rule would force a relational fixed point for every endomap. Neither test rules out typing-indexed transport. [Checked comparison](../../theories/self_consistency/direct_witness/counted/Observe.v) · [Binder refuter](../../theories/self_consistency/direct_witness/counted/Transport.v) · [Fixed-point law](../../theories/self_consistency/direct_witness/counted/Diagonal.v)
+
+Use two replayable paths to a common annotated term as the reference for that transport. The binary reader gets them from a physical signed occurrence, including the equality below two applications of a closed inhabited example. Translating this operation into a single PTS eliminator for hypothetical source success is the open experiment. The direct milestone numbers and acceptance conditions stay fixed. [Binary reader](../../theories/self_consistency/direct_witness/counted/Physical.v) · [Roadmap](DIRECT-WITNESS-ROADMAP.md)
+
+## 5 December — expose the two subtraction tails at the comparison site
+
+Use the lockstep presentation for the next compiler integration test. Its four rules preserve the original subtraction output on every finite tree. The observer derives the mismatch from the alleged local evaluation and the same two operand values produced by the caller. A certificate of compatibility between readings of an intermediate is constructible on every tree, including malformed source data, without consulting the checker. The resulting macro observation fits U₇. The old eleven-rule graph at one nonzero step remains a regression case. [Compiler macro](../../theories/self_consistency/direct_witness/subtraction/Macro.v) · [Wrong-root theorem](../../theories/self_consistency/direct_witness/subtraction/Refute.v)
+
+Before adopting a revised whole-query classifier, exercise a variable comparison through the actual counted instruction and reconstruct its evidence from every standard positive trace. Source formation through conversion, Bottom exclusion, and delivery of a closed direct inhabitant keep their existing acceptance tests. [Roadmap](DIRECT-WITNESS-ROADMAP.md)
+
+## 5 December — compute the needed input address from the evaluated data
+
+Keep the existing rank-nine classifier. Its source and its two evaluation proofs can now all be inspected at runtime. A fixed finite set of constructor positions fails even for the actual subtraction loop when the fuel varies. Asking for agreement at every generated address has result rank seven. The next experiment uses a single generated address and its dynamically computed input positions inside an elimination of the original rank-five success motive. Success will require an object-language refuter of a wrong loop output. [Rank and witnesses](../../theories/self_consistency/direct_witness/symbolic/Agreement.v) · [Subtraction proof](../../theories/self_consistency/direct_witness/symbolic/Counted.v)
+
+## 4 December — choose the proof observation after the witness bound is available
+
+A summary of the canonical proof number with a fixed finite range loses information needed by the literal positive proof query. The collision proof allows the decoder to see the entire bound. Move the next milestone-3 experiment to a symbolic bound, or retain unbounded source evidence. Keep the recursive accumulator proof and the rank-nine classifier with its algebra-first success premise. For each standard bound a separate compiled reader is already exact. The remaining experiment must bind that dependence inside PTS and operate on the actual source fields. [Checked boundary](../../theories/self_consistency/direct_witness/loops/) · [Revised roadmap](DIRECT-WITNESS-ROADMAP.md)
+
+## 4 December — change the graph observer after the low-carrier collision test
+
+End the attempt to realize the six-state table by choosing a cleverer closed carrier for the original rank-zero tree. The collision theorem plus three concrete transitions force the rejecting and sink states to agree. The scope of the result is a table computed by β conversion. The old graph's false constant claim could still have a refuter by another argument. [Rigidity](../../theories/self_consistency/direct_witness/algebra/Rigidity.v) · [Table contradiction](../../theories/self_consistency/direct_witness/algebra/Six.v)
+
+Carry forward the algebra-first graph as an experimental reading of the same eleven clauses. The new-to-old translation preserves quotation, an actual accepted trace supplies the new positive evidence, and a sequential program now has an internal refutation using both premises. Adoption in the classifier requires testing recursive accumulator reuse, preserving both ground directions of the arithmetic reading, and binding the new observation on its own symbolic inputs. Keep the existing rank-nine classifier as a comparison. The lower bound on six-state realizations does not settle whether a closed direct consistency witness exists. [Comparison](../../theories/self_consistency/direct_witness/algebra/Comparison.v) · [Current test and estimates](DIRECT-WITNESS-ROADMAP.md)
+
+## 4 December — compare the actual execution with the assumed success
+
+The proof-relevant evaluator supplies both original child proofs and their common midpoint. Keep the published success observation in each standard specialization. A failed computation supplies a history ending in zero even when the proof under examination assumes a positive observation ending in one. Substituting a history ending in one at this point would assume the disputed claim. The experimental rank-nine classifier keeps the two inputs separate. [Implementation](../../theories/self_consistency/direct_witness/premise/Hybrid.v)
+
+The next experiment inside milestone 3 is a closed original PTS term refuting the bare evaluation claim that the constant empty program sends the empty tree to one. The six-state finite test distinguishes the two ground rows. Its current PTS implementation needs a structural generator, and binding that generator inside the motive places the motive at universe seven. The original observation accepts a motive returning universe one. Only after resolving this interface should work resume on the full finite-table compiler or the terminal proof. [Rank theorem](../../theories/self_consistency/direct_witness/premise/Small.v) · [Implication needed at rejected inputs](../../theories/self_consistency/direct_witness/premise/Gate.v) · [Roadmap](DIRECT-WITNESS-ROADMAP.md)
+
+## 4 December — make the proof word and its source share one interpretation
+
+Use `Fixed.classifier Op.BottomQuery` for direct admission. In the previous telescope an arbitrary singleton digit could denote an accepted application number while its parser returned the empty tree. A closed original PTS term refutes even the proposed nonempty-source assertion on the positive query. Normalize both word readers, including the witness-bound reader, before interpreting their inputs. This keeps the same eight premises and independently supplies the original observation at every standard pair. [Counterexample](../../theories/self_consistency/direct_witness/word/Presence.v) · [Repair](../../theories/self_consistency/direct_witness/word/Fixed.v)
+
+Use the existing open graph reader to test a pointwise proof consumer before adding more inputs to the classifier. Its computation retains both subproof traces at composition. Returning a structural generator for the result directly would require a rank-six family in a rank-one graph fold. A separately indexed history is a candidate if it can be supplied independently on both successes and rejections. [Open computation and rank theorem](../../theories/self_consistency/direct_witness/word/Trace.v)
+
+## 4 December — keep the binary classifier and work in its open telescope
+
+Use `Standard.classifier Op.BottomQuery` for direct witness construction. The compiled table predicate agrees at each original witness bound. Its dictionary expansion is validated before use, and the classifier binds the program returned by the decoder. A total parser supplies source data at every input and recovers the original tree on every valid encoding. The dependent application test consumes the formation the reader builds. Keep the earlier rank-five classifiers as comparison cases. The next proof obligation is symbolic admission in this fixed telescope. Unary expansion still affects the standard attacker, whose materialization is separate from checking the requested pair. [Construction](../../theories/self_consistency/direct_witness/binary/README.md) · [Cost boundary](../../theories/self_consistency/direct_witness/binary/Boundary.v)
+
+
+## 4 December — construct missing formations and test representation before export
+
+Stop treating product formation as a source-address lookup in the general conversion case. The new neutral example admits a typed β conversion and an exhaustive absence proof. Its PTS writer demonstrates that data in three different source fields suffice for this family. Continue toward a uniform, rank-correct constructor over variable lookup and signed equality. Move the whole-classifier size test forward to the same experiment. Two compilers for the identical published arithmetic observation already exceed the stock 32-bit input range. A proposed replacement must replay a positive query and support the old every-pair specialization before relying on its compactness. [Theorems and replay](verification/direct-admission/) · [Revised costs](DIRECT-WITNESS-ROADMAP.md)
+
+## 4 December — keep the two ranks explicit in the direct binder experiment
+
+The numerical graph for the proposed direct classifier accepts a motive returning U₁. Uniqueness of original PTS typing rules out its literal instantiation with the retained U₄ application evidence. A separate structural fold indexed by the decoded source supplies the rank needed for this binder experiment. Its input generators require scoped syntax only. The internal reader is partial on proof shapes, including a real accepted converted operator. The next milestone 3 test must produce the semantic evidence in the object language at the original source index and account for how the uniform classifier obtains any additional input. [Obstruction](../../theories/self_consistency/direct_witness/binder/Boundary.v) · [Control](../../theories/self_consistency/direct_witness/binder/Control.v) · [Decision and estimates](DIRECT-WITNESS-ROADMAP.md)
+
+## 4 December — use typed source judgments and hereditary substitution on original syntax
+
+The direct route keeps the published PTSe binary predicate in its statement. Its proof terms use the five original annotated de Bruijn constructors. Replay uses the normalizing-substitution Wasm kernel. For admission of arbitrary source traces, pursue synthesis of the original function product and checking of its argument followed by typed hereditary substitution. Preserve signed transport back to the claimed classifier. The checked repeated application uses first-order body and operand codes with explicit pending substitutions. An arbitrary higher-order function on syntax codes admits a universe-swapping counterexample. Record the binary-size requirement on numerical inputs separately from the fixed universe rank. [Pilot](../../theories/self_consistency/direct_witness/README.md) · [Roadmap](DIRECT-WITNESS-ROADMAP.md)
+
+## 4 December — reopen direct internal consistency at the original checker
+
+Use the published Theorem 1's same-input counterexample test to compare a new direct classifier. Require independent trace specialization, original PTS typing and delivered annotated syntax for both terms. Start with a retained dependent application and use its result a second time before expanding the source induction. The guarded EA construction supplies a checked reference for the classifier conversions. [Roadmap, prior obstructions and decision criteria](DIRECT-WITNESS-ROADMAP.md)
+
+## 4 December — publish the witness and retire the Zermelo model work
+
+Package the PTS-rk witness on its verified Rocq 9.2 load path. Keep the two Pakhomov companion results at their original Rocq 9.0.1 sources. The internal-consistency PR and the [local Zermelo archive](../../archives/zermelo-model/README.md) have separate histories. The reference model keeps its frozen research-tree paths for earlier CI replays.
+
+## 4 December — name the Π-type combinator P and measure each edition
+
+The pointfree constructor is `P`. Its rewrite produces a dependent binder written `Π`. The two executable families `Axioms.P` and `Telescope.P` agree with the Rocq catalogue’s constructor names. Each paper reports its own measurements. The telescope build checks the abstract against the extracted listings and assembled module, and the catalogue example enumerates the 49 primitive shapes. [Reference source](../../pointfree-typechecker/typechecker.lkt) · [Experimental source](../../pointfree-typechecker/typechecker.lkt)
+
+## 4 December — give telescope certificates structural instruction bytes
+
+The [experiment](../../pointfree-typechecker/README.md) assigns two bits to the family, three to the result or prefix length and three to the lambda count. The reader validates these fields against four telescope declarations. The reference wire format supplies a differential test oracle, including application witnesses for every omitted head. The experimental reader is part of the literate production line count.
+
+## 4 December — derive product-rooted pointfree schemes by application
+
+For the 49-shape subcatalogue, construct a product by applying the existing product combinator to the domain universe and the exposed family. Every exposed family required by the 61-shape calculus belongs to the retained set when its original subject starts with a product. This makes one assembly lemma sufficient for all twelve cases and all ranks. Opcode order belongs to the binary format and can be preserved when generating the 66 descriptors for that format. [Construction and checks](verification/pointfree-catalogue-structure/README.md)
+
+## 3 December — specialize one proof-specific classifier at arbitrary finite diagrams
+
+Keep the existing guarded EA deduction, its zero-margin H consequence and the functional interpretation of Robinson R. For the new classifier, replay the checked Hilbert proof while recording genuine axiom leaves and their generalizations. Universally quantify over the diagram carrier bound and residue-table parameters. Independently prove the guard and both directions of concrete diagram evaluation. This lets the same witness specialize at every ordinary finite level, including the level containing the very two numbers of an alleged accepting computation. Metatheoretic DNE remains explicit. The earlier rank-choice classifier and the uniform interpretation are distinct results. [Generic specialization and negative control](../../theories/self_consistency/hw_transfer/FiniteReflection/Specialize.v) · [Same-number comparison](../../theories/self_consistency/hw_transfer/FiniteReflection/Trace.v)
+
+## 3 December — accept any faithful formulation of the original checker
+
+The user accepts any closed annotated witness of internal consistency under the original PTS typing rules. Keep the existing proof-specific interpretation as the first candidate. The question is whether its quantified assertion faithfully represents the original checker's proof codes, independent traces and acceptance relation. A target-specific counterexample transport would suffice. Recovering the manuscript's exact `J` is optional. [Active goal](GOAL5-ROADMAP.md) · [Checked candidate](../../theories/self_consistency/hw_transfer/RankFragmentTarget/Instance.v)
+
+## 3 December — use the actual H proof to choose a finite interpretation
+
+Collect every literal separation axiom from the accepted certificate. Keep one rank choice for the whole replay, including generalization. For a finite group of proofs take the union of their lists. The zero-margin checker consequence uses base H, and this supplies its empty-context R deduction without a census of a normalized conservation proof. The two metatheoretic searches for the H certificate and functional PTS witness may stay symbolic. [Rank choice](../../theories/self_consistency/hw_transfer/RankFragment/Choice.v) · [Real certificate](../../theories/self_consistency/hw_transfer/RankFragmentTarget/Instance.v)
+
+Record the chosen interpretation in the classifier. A fixed HFinite interpretation or a checked transport at the actual target remains necessary for the manuscript finish line. Test how arbitrary quantified witnesses move between the two readings. The shared variable-only atomic language and admission of every standard code leave this issue open. [Quantifier control](verification/step3-rank-fragment/TargetControl.v) · [Roadmap](GOAL5-ROADMAP.md#planning-estimates)
+
+## 3 December — use arithmetic minimization for finite families of separation predicates
+
+Refine the rank interval by bounded least search and scalar division. Every numeral interval discharges the new conditions in R. The cover has the base as an explicit candidate, and subtraction of a single dyadic place preserves the other positive bits. Use this construction for arbitrary intersection and for finite lists of numerical filters. Restriction of an arbitrary original power table on the earlier domain can be investigated independently.
+
+Use the final domain of names when evaluating a separation predicate. Membership-bounded Hw formulas have a truth-agreement theorem at common assignments. A two-witness unbounded predicate forces different outputs in arbitrarily high adjacent finite models. In R, a case split on whether the base rank is maximal realizes this very instance on the same domain as the preceding five laws. Prioritize a separation theorem for the membership-bounded fragment with free assignments and generalization. Its interface can then be compared with the requirements of the actual H deduction. [Six laws, finite models and scope](verification/step3-rank-prefix/README.md)
+
+## 3 December — narrow the countermodel search for arbitrary intersection
+
+Keep the existing name domain and the original Hw intersection sentence. Arithmetic initial segments of models of true arithmetic validate that sentence, including the case of two arbitrary operands. Focus the next R deduction on restricting an actual doubling table to a shorter prefix. On the negative side, require a weak arithmetic structure with the actual domain predicates. A missing least cover there would also have to defeat every CRT representation of the cover-prefix predicate on every certified interval. Failure of prefix restriction alone would only exclude this table reuse. The exhibited original PTS term remains the finish line. [Proofs and scope](verification/step3-rank-minimum/README.md)
+
+## 3 December — test the numerical obstruction on the singleton domain
+
+Keep `RankSep.Domain.name true` for the arbitrary-intersection decision. A genuine output determines every arithmetic digit and a prescribed numerical support bound suffices to write one. Concentrate on the least-cover induction at an arbitrary admitted base. A single-bit removal lemma is the other sufficient input. Any proposed countermodel must satisfy the current interval predicates and distinguish failure of this search from absence of an intersection. [Decision and checked alternatives](verification/step3-rank-intersection/README.md)
+
+## 3 December — distinguish the fixed-domain test from the joint realization
+
+Keep the previous `RankExt.Gate.name` available for direct comparison. The first singleton proof on arbitrary parameters uses interval laws for dyadic division, authentic powers and rank coordinates below a complete level. On the successor branch R discharges all of these conditions on every standard interval. The new name predicate restricts ranks downwards. That property preserves the observers needed by extensionality and by both directions of hierarchy. The witness for a positive separation has code at most the base code and rank at most its rank. The uniform proof must ultimately provide a single domain for all accepted formulas. Test the ability to write a variable membership pattern before investing in additional one-element instances. [Fixed-domain test](verification/step3-rank-separation/README.md) · [Estimate and decision criterion](GOAL5-ROADMAP.md#planning-estimates)
+
+## 3 December — use one rank domain for extensionality, hierarchy and the separation pilot
+
+For these two axioms use `Gate.name`, which retains the earlier rank name and requires an interval certifying all lower bit observations, quotient tables for individual codes and one fixed arithmetic induction instance for comparing table entries. Every standard interval passes under the existing successor-branch hypothesis. The restriction is downward closed in rank, so switching to it preserves all members of any retained set and the literal hierarchy axiom. Full extensionality on the preceding domain remains open. Use the same predicates for the arbitrary-parameter singleton separation pilot, recording any further domain change and rechecking the two accepted axioms if it becomes necessary. [Joint deductions and scope](verification/step3-rank-ext/README.md) · [Roadmap](GOAL5-ROADMAP.md#planning-estimates)
+
+## 3 December — use arithmetic rank witnesses for the successor hierarchy test
+
+Use set codes with a unique auxiliary rank and require a certified numerical interval containing both. The interval checks powers of two, a set bit at the leading position, and the previous complete tower level. Every standard interval passes an object-R deduction, and on the continuing branch all standard codes are admitted. Keep this candidate for the extensionality test. The next evidence needed is a distinguishing member for any two unequal admitted codes with the same leading bit. The mixed result currently covers one checker-accepted sentence. Formula-level compiler agreement and arbitrary-parameter separation still need proofs. [Proof and controls](verification/step3-rank-cut/README.md) · [Estimates](GOAL5-ROADMAP.md#planning-estimates)
+
+## 3 December — finish at original PTS typing and use generalization as a separate test
+
+The requested Goal 5 artifact is the annotated closed term with its original typing derivation at `J(NAT(C))`. The user retired the MM0 export route. Its historical correspondence results remain separately documented. In the successor case, use coded assignments on the arithmetic cut with fixed model parameters. Generalization has an R deduction for every standard formula. Acceptance of a Henkin interpretation still requires specific name and membership predicates and their nonlogical laws. Test its hierarchy operation on the published two-variable axiom. [Decision and estimates](GOAL5-ROADMAP.md#uniform-arithmetic-construction) · [Generalization evidence](verification/step3-generalization/receipt.json)
+
+## 3 December — resume the uniform construction after testing the exact R instance
+
+The finite-certificate shortcut can reopen with an identified arithmetic translation and a checked proof or a producer exposing the dependencies of the actual deduction. The experiment located the first missing predicate at the outer quantifier and tested both the stock enumerator and a direct evaluator of the underlying conservation theorem. Its capped result supports proceeding with cut coding and generalization. Keep the 53–140 point estimate through the term and 58–155 through MM0. The cheaper conditional estimate begins when the exact R proof is available. [Decision evidence](verification/step3-proof-specific/README.md)
+
+## 3 December — use Appendix A for the mathematical result and price the witness separately
+
+The manuscript proves derivability at its specified composite interpretation by applying deduction preservation to the H proof. Pakhomov’s Appendix A supplies the HFinite-to-R leg through Visser. The project still requires an exhibited closed annotated term and verification in original typing. A checked finite R proof at the matching translation of the actual sentence would suffice as input to the downstream construction. Give the attempt to specify and obtain that proof 2–5 weekly points, capped at five. Keep uniform successor-case and Henkin work as a fallback and as part of the stronger uniform-interpreter deliverable. Reuse the completed stopped branch on that route. [Paper](https://arxiv.org/pdf/1907.00877v2#page=24) · [Decision criteria and estimates](GOAL5-ROADMAP.md#next-decision)
+
+## 3 December — select a common set diagram and assignment algebra on the stopped branch
+
+Retire the raw rank interpretation for the stopped law. Maximize a standard-prefix score and minimize the auxiliary table codes with one fixed first-order selector. Use the same membership and hierarchy fields for every formula, proof line and assignment. Test both existence of the switch on the original countermodels and positive and negative membership cells. An ordinal-only candidate passes the ten-field guard and fails a literal separation instance. Extend the guard with physical digit, relation and slice tables that a genuine Appendix A model supplies for each standard score. Their finite lookup conditions are independent of the requested axiom. Prove correctness for each standard formula by external structural induction yielding object-R deductions. Carry all live admitted assignments through Hilbert generalization. [Negative control](../../theories/self_consistency/hw_transfer/SeparationTest/Failure.v) · [Positive separation](../../theories/self_consistency/hw_transfer/Algebraic/Separation.v) · [Coded prefix](../../theories/self_consistency/hw_transfer/Algebraic/Complete.v)
+
+Keep the successor-closed interpretation as a separate milestone. Relational Q⁻ on the revised cut is already available. Finite standard tables and the external compactness theorem supply no internal Henkin interpretation by themselves. [Closed-branch arithmetic](../../theories/self_consistency/hw_transfer/Algebraic/Selection.v) · [External compactness](../../theories/self_consistency/hw_transfer/UniformBoundary/Henkin.v)
+
+## 3 December — replace the stopped rank diagram with internal finite-model selection
+
+The original two-variable Hw certificate refutes the proposed uniform rank route in R under explicit metatheoretic DNE. Its stopped component admits a duplicate arithmetic representative with a certified rank interval and no incoming member. Trying another term-name interpretation on the successor branch leaves the theorem unchanged. Use the effective finite presentations as input to Visser’s internally selected finite-model branch. Require existence of the selected diagram at every prescribed standard prefix and object-R readback of its hierarchy witnesses. Retain the two-coordinate proof replay where its binders agree with the new representation. On the independent PTS leg, generalize guarded W2 from its verified singleton instance to arbitrary closed targets. [Unprovability theorem](../../theories/self_consistency/hw_transfer/RankCountermodel/Endpoint.v) · [Revised milestones and costs](GOAL5-ROADMAP.md#remaining-work)
+
+## 3 December — price the two interpretations separately
+
+Reuse the bundled EA-to-H transfer in full. For HFinite in R, first try to transport the witness-producing part of Hw's bounded Ackermann hierarchy proof. Price the alternative internal Henkin construction separately. Require one representation to carry both axioms and deductions through binders. Start the independent guarded W2 test now. Count the HFinite interpretation, the exhibited original PTS term and its verified MM0 instance as the remaining milestones. A pilot determines which proof to pursue within those milestones. [Revised roadmap](GOAL5-ROADMAP.md#remaining-work) · [Bundle coverage](verification/hw-transfer-2026-11-30/h-realization/HInterpretBoundary.md)
+
+## 2 December — test the rank graph on the unchanged H lines
+
+Keep the original `HV(a,V(a)); Gen` certificate as the regression input. Use the actual image of the proposed witness when instantiating the subset quantifier. Give the stopping branch its selected capacity for the entire formula. On the successor branch encode the depth of a closed term name so that applying the hierarchy constructor is a defined arithmetic operation. Require an independent case with a positive existential and a named witness. The general Henkin construction still needs an internal satisfaction argument on formula and proof codes. The conditional rank fallback needs scrutiny at arbitrary nonstandard inputs to the full hierarchy axiom. [Proof and controls](../../theories/self_consistency/hw_transfer/HierarchyTest/README.md)
+
+## 2 December — use the manuscript's quantified carrier in Step 3
+
+At the literal H checker target the mixed structural compiler quantifies over the functional-R domain. The corresponding guarded universal in WF⁻ quantifies over the multiset domain. Product inversion separates the domains, and uniqueness of original typing excludes retyping the selected functional witness. Continue by constructing deduction transport through WT and WF⁻. The functional interpretation remains a control for checking the R deductions. For the H → R leg retain a single first-order branch condition and require a replay of the hierarchy axiom before using a proposed `V` graph on the full proof. The ordinal control admits all standard numerals and still fails this axiom. [Original typing test](../../theories/self_consistency/hw_transfer/UniformInstance/Trial.v) · [Hierarchy regression](../../theories/self_consistency/hw_transfer/UniformTest/Hierarchy.v)
+
+## 2 December — use the same measured body proof on both replay boards
+
+At the changed declaration in product and lambda congruence, insertion selects a proof key, a height, and the full annotation of that proof. Give the cut board the same intermediate tagger and key. Recover the full annotation of its variable operand from the actual converted typing of index zero. The measured cut can then cancel the adjacent shift and compare its output with the independently tagged body in the new context. The physical child list of the original equality pays for both boards. [Board selection](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/transport_board/Gather.v) · [Body comparison](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/transport_join/FromPublic.v) · [Original-rule interface](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/transport_service/Endpoint.v)
+
+## 2 December — retain the two selected annotations at conversion
+
+The typing induction carries bounds for the transformed context and the receiving tables at each physical child. Compare the selected classifier annotations on the comparison phase indexed by the original equality certificate, before the typing phase. The equality key may exceed the key of the subject-typing child. Preserve both rank fields when constructing product codes and the signed equality. A transitivity midpoint needs the position of its proof in the source tree to use measured regularity. [Typing induction](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_walk/Main.v) · [Phase ordering](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/Clock.v) · [Consumer](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/Client.v)
+
+## 2 December — charge changed-domain transport to the actual binder and start the paired writer
+
+Use the authentic argument typing height and original equality context in measured substitution. For the two changed-binder clauses, read ten pair splits down to the physical child list, giving 8,140 tower levels on the existing schedule. Transport the right family and body from the left extension and convert the resulting right lambda back to its original product classifier. Publish the resulting regularity theorem for any original occurrence. The paired writer can now use that theorem at each child. [All source rules](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/whole_start/Formation.v) · [Original Bottom instance](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/whole_start/Root.v) · [Two-context construction](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Endpoint.v) · [Physical lambda](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/lambda_finish/Endpoint.v)
+
+## 2 December — keep the classifier with the two equality endpoints
+
+The operator child of application congruence carries a measured original formation of its product classifier at the same occurrence. The strengthened ticket projects to the earlier joint ticket while preserving each physical child key. This lets the family comparison use the actual argument equality, orient the result from `B[u′]` to `B[u]`, and write the right conversion at the original allowance. Reflexivity supplies this formation from its literal typing child. Use the same invariant for nested operators. [Ticket projection and reflexivity](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Stronger.v) · [Genuine reflexive operator](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/caller/Nested.v) · [Family comparison](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Walk.v)
+
+## 2 December — observe the operand selected by the physical cut
+
+Split the variable case on the actual source index and cutoff before applying the replay rule. On a hit, the weakening replay returns the full wire of the very proof used as the substituted operand. On a surviving index, keep the bound or reindexed variable. Retain the measured height and the full and label rows together through reconstruction. At the application, use the common child-list digit to open the operator's regularity packet and compare the operand, family and output annotations in the scheduled trace. [Physical split](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/full_substitution/physical_walk/Walk.v) · [Caller](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/full_substitution/application/Offered.v) · [Height and table costs](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/full_substitution/funding/Price.v)
+
+## 2 December — keep the two lookup banks explicit
+
+Use the original checker for the physical lookup and the trace checker for an independently chosen formation. Carry its measured height in the source induction. At the guarded matrix opening also retain both halving equations, so the variable's original seven-field relation accepts every formation offered by the physical source bank. Charge weakening to the actual product or lambda and choose its domain annotation once for both extended contexts. [Measured relation](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/measured/Contract.v) · [Original-bank comparison](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Physical.v) · [Binder](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/literal_binder/Endpoint.v)
+
+## 2 December — observe the full annotation on the selected weakening proof
+
+Use one bounded observer in the original weakening induction. Each replay branch must relate the full wires computed by the old and new taggers on its actual proof keys. At a product recover the domain and family ranks from the two issued typing premises. After weakening, compare each independently chosen formation to that recorded proof in the common trace. Charge both taggers and the offset graph to the extension digit. [Observer](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/schema/Schema.v) · [Six cases](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/handler/Handler.v) · [Independent readback](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/comparison/Independent.v)
+
+## 2 December — charge lookup to the original variable's inference-height allowance
+
+Keep the original lookup checker fixed during induction. Use the declaration's actual typing child at each extension to recurse on its prefix and to measure the new declaration. Rehouse the generated proof and its depth row in a larger checker as needed. Its key can exceed the variable key even when every possible original typing of that classifier is considered. Charge the measured height to the original key, and pay the new tables from the serialized parent digit. The public variable rule reads its own lookup and publishes the selected tag. [Induction](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Walk.v) · [Lower bound](verification/step2-parallel-continuation/dependent-binder/lookup/specimen/README.md)
+
+## 2 December — charge actual weakening to the serialized parent
+
+Use the height of the declaration selected by the domain equality and the height of the old typing. Their sum plus one pays the new typing. Obtain table capacity separately from the binary length of the physical parent. Five 814-level blocks suffice for the 3,364-level scoped receiver. Independently selected result formations agree by comparing the full wires and decoded grades on the trace. Keep the two native reference typings and their quotation costs explicit until the source induction can produce a uniformly affordable replacement. [Equality binder](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/horizon/Equality.v) · [Storage](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/price/Focus.v) · [Physical application](../../theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/tagged_product/Caller.v)
+
+## 2 December — measure a generated formation at the physical source occurrence
+
+Read the original proof and its generated classifier formation from their own raw checkers. Promote the formation together with its depth row and identify it by that same proof number in the caller's tagger. Use the actual three serialization splits above the child list to fund the new table at each application. For a selected variable the recursive context answer supplies the bound on the height used to borrow the operand. A bare stored depth row admits larger heights than the current workspace. [Variable call](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/variable/Selected.v) · [Source funding](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/stages/StagePrice.v) · [Publication](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/offer/Publish.v)
+
+Track the chosen declaration height when raising an operand under a binder. Even a sort needs additional height after extending the empty context. Use the enclosing proof or a separately derived reserve to pay for that change, and test the full tag of the shifted operand. [Counterexample and positive case](../../theories/self_consistency/manuscript_step2/source_coherence/height/formation_join/choice/single/README.md)
+
+Use the *left endpoint* of the domain equality at a product or lambda congruence to obtain the declaration. Its equality-proof number occupies the first child slot. The joint induction yields a possibly different typing-proof number with measured height bounded by that slot. Publishing the typing proof in the caller's tagger preserves this height. Two enclosing pairs then pay for height plus two. This avoids imposing an equality between the two proof numbers. [Independent physical-parent check](verification/step2-parallel-continuation/original-rule-replay/declaration/README.md)
+
+## 2 December — carry the raw target context through original formation
+
+Record a bounded destination depth together with its raw numeral and context rows in each live cut or weakening request. Recover the cutoff and number of binder crossings from the actual tape numerals. Use an offset width fixed by the original width and a separate receiver for the raw substitution squares. This lets two β children share their validated context and makes the context available when evaluation returns to the original operand. The root obtains its initial facts from physical source guards. [Frame](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/frame/Frame.v) · [Depth recovery](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/depth/Depth.v) · [Mixed-table agreement](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/offset/Mixed.v)
+
+## 2 December — one typed pass supplies preservation and firing-site descent
+
+Carry the selected typing key and forward subject-equation key together in a bounded induction on the incoming typing certificate, where both keys can be charged to that certificate. At a retained application, substitute the changed operand into the actual family and convert the result back to the caller's classifier. The forward equation for the subject has the opposite traversal direction. A firing parent uses both witnesses on the same tables. At count zero the original typing key and an affordable reflexivity proof on the actual erasure supply the same induction conclusion. The funded firing service instantiates the joint theorem on the two physical child passes. This leaves original source elaboration as the sole construction on the primary route to the Step 2 sentence. [Induction and consumers](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/README.md) · [Remaining work](GOAL5-ROADMAP.md)
+
+## 3 December — check annotated PTSrk terms by hereditary substitution
+
+Represent normal terms as universes, annotated binders and variable-headed applications. Check an operand before substituting it into the function body and dependent result type. Lift free indices at the substitution site and contract any newly exposed head redex. For differential tests, expand catalogue schemes into raw annotated binders before evaluation and preserve the application tree. Each checker can then decide the input using its own algorithm. Compare both annotated β-normal outputs as bytes, and exercise checking with independently constructed candidate types. [Literate checker](../../normsubst-typechecker/typechecker.lkt) · [Differential test](../../normsubst-typechecker/etc/Compare.kt)
+
+Use one traversal for weakening and substitution. Its cutoff rises in the body of a lambda or product, and its variable operation supplies the head for each index at or above the cutoff. Reapply the transformed operands in order to contract any exposed redex. In Wasm the displacement and optional replacement pointer specify the same operation. [Sources on α-conversion](verification/normsubst-alpha-conversion.md)
+
+## 2 December — publish the listing beside its manuscript
+
+Keep `typechecker.listing.pdf` beside `typechecker.lkt` and `typechecker.pdf` in `pointfree-typechecker/`. The standalone printer and full paper build use the same location. [Directory correction](https://github.com/akuklev/pts-rk/commit/ee954612f44aff581e9aaf36c62049b70909aad0)
+
+## 2 December — place the WebAssembly translation on one scrolling page
+
+Appendix I follows the references. Set its page width to the article width and measure the stacked comparisons to obtain its height. Each magnifier links to its comparison heading, and each return button links to the source declaration. Both destinations preserve the reading zoom. Preview and Firefox followed these links at a readable scale. [Manuscript](../../pointfree-typechecker/typechecker.lkt) · [Appendix layout](../../pointfree-typechecker/etc/collapsedOverlay.sty)
+
+## 2 December — substitute through the actual signed conversion proof
+
+Follow the old typing child and signed classifier equality separately. At a β step, use the three substituted fields to bound the new contraction at `Q(r+8h)`, where `r,h` price the erased replacement and old key. Through all signed constructors, `Q(r+16h+24)` pays for the actual key written. EA compares this limit with the available table bound. When the table bound is smaller, the existing substitution theorem already supplies an affordable key. In the other case the bounded induction fits in the allocated tables. This handles transitivity even when its intermediate endpoint is large. [β selection](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/conversion/beta/Beta.v) · [Bound comparison](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/conversion/signed/Funding.v)
+
+For typing, reserve `256(d+h+1)` height units for erasing the active operand through future binders. A binder increases the active operand height and decreases the remaining old-key height. The root reserve covers every such visit and pays for the typed child and its signed equality in the four-field conversion. Use the resulting unrestricted firing theorem directly in the outer pass and concentrate the next pricing test on a retained dependent application. [Reserve and reconstruction](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/conversion/price/Prices.v) · [Public packet](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/conversion/caller/Caller.v) · [Remaining work](GOAL5-ROADMAP.md)
+
+## 2 December — fund the hidden product once across the application induction
+
+At an interior application the operator needs a changed dependent product whose full code is absent from the old application key. Its six explicit syntax fields and both recursive child keys must fit the parent write. Track the active operand height `r` with the inequality `r+8(h+17) ≤ d`. Raw substitution then pays for the whole changed product. Under application both recursive calls keep `r,d` and use the same predecessor of `h`. Under a binder the actual shift pays the increments of `r,d`. At the root the identity `8·17 = 136` supplies the extra reserve. This keeps the price independent of the number of application nodes. [Price invariant](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/application/price/Clocks.v) · [Both physical children](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/application/branch/Branch.v)
+
+Use the three arguments of `TraceEndpoint.from_elaboration` as the Step 2 completion criteria. Interior conversion, the outer pass, and measured original elaboration have separate exit tests. Keep the higher-grade alternative available if a uniform construction misses its public receiving budget. The downstream interpretation needs an early literal-classifier check of its own. [Proof strategy and estimates](GOAL5-ROADMAP.md)
+
+## 1 December — follow the two physical certificate fields through a binder
+
+Use the typing child in slot two of an outer conversion to recover the principal operator abstraction, then use its body key in slot five. The two bounded source predicates track these walks on the physical keys. The prescribed-key inversion carries that same body key through the signed product comparison, which lets the caller select the body at the original classifier. Both source predicates can use the processed operator key as their carrier. [Operator body](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/operator_spine/Spine.v) · [Canonical operator witness](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/operator_domain/Exact.v) · [Body clauses](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/domain/Program.v)
+
+At a retained binder, open the real weakened operand typing before invoking the child induction hypothesis. Its key is bounded by the square of the old key. The tight price induction consumes a predecessor of the source-key height independently of the deletion bank's credit counter. The arithmetic identity `d + 64(h+1) = ((d+1) + 64h) + 63` pays for shifting the operand and writing the enclosing abstraction. [Physical operand](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/entry/Entry.v) · [Inductive step](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/recursive/Step.v) · [Price calculation](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/induction/Budget.v)
+
+## 1 December — budget the proof selected at the physical contraction
+
+Carry separate old-key allowances for the typed child and its forward signed observation. Follow the processed operator's physical conversion fields before selecting the body proof. Price the literal substitution, the two projected product fields and the final dependent conversion on their selected keys. Auxiliary model widths pay for intermediate checker rows. The caller receives a proof on its own typing and label tables and a forward equation on its own typing table. For a body conversion, charge the rebuilt proof to the larger of the selected child height and the signed classifier conversion height, plus the 38 levels used to encode the enclosing conversion. [Application allowance](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_return/Payment.v) · [Conversion step](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_body_conversion/Cost.v) · [Physical witness](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/body/Nested.v)
+
+## 1 December — Keep the caller classifier through a converted hit
+
+The application rule fixes its result classifier by substituting the original operand into the caller's family. Carry the forward signed operand equation into the firing branch, reverse it for dependent family transport, and retain the actual subject and label cuts from the flag-one row. The `true` instance also carries the forward operator equation and writes a signed path for the parent in the destination typing table. Keep the witness-specific cost of these operations as a separate induction requirement. Carry the price bound with the chosen certificate. In the checked two-contraction example, the same scheduled typing, label and rewrite tables admit two witnesses with opposite outcomes under the original price test. [Case interface](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/outer/Case.v) · [Composition](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/endpoint/Preservation.v) · [Pricing test](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/padded_price/Comparison.v)
+
+## 1 December — carry the operand through reachable substitution requests
+
+The induction on the old six-rule proof quantifies over requests satisfying two bounded conditions. One records the active operand and its erasure in persistent tables. The other pays for its code, its classifier and the shortened contexts at the current binder depth. On a retained lambda, specialize the body hypothesis after weakening has selected its actual certificate. Its square bound pays the next request. The application and conversion branches carry the same operand into their physical proof children. [Induction](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/induction/Endpoint.v) · [Binder branch](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/induction/Lambda.v)
+
+## 1 December — price recovery by the visible judgment fields
+
+Use the seven visible fields of the typed judgment to recover its certificate and labels in a smaller checker. This allows successive operations to share a receiver even when their temporary proofs used larger tables. For a retained binder, weaken the open operand in private models and copy its resulting paired proof back. Rocq proves that the previous order of these operations can exceed the prescribed raw width. [Recovery theorem](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/entry/Endpoint.v) · [Width obstruction](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/binder/Direct.v) · [Return from weakening](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/binder/Return.v)
+
+For firing applications the original checker tower can pay 4,096 positions per degree while retaining the source blocks. The middle digit pays for the compact child. The end digit covers all ten tables for deletion. Use this result when extending the recorded degree schedule. [Reserve and allocation](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/hit/Reserve.v) · [Tower consumer](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/hit/Prepared.v)
+
+## 1 December — general dependent contraction and the whole degree pass
+
+Charge the complete pass against its incoming six-rule proof. Return the signed old-to-new subject equality alongside the processed typing proof at every recursive call. At application the operand equality also accounts for the change in the dependent caller classifier. A quadratic local construction then yields a double-exponential bound on the combined structural weight for the entire pass. Use the 27-level numeric result as the reference specification when implementing the bounded induction inside EA. [Derivations and bounds](verification/step2-parallel-continuation/priced-substitution/README.md)
+
+## 1 December — retain classifier equality through converted operators
+
+Follow the physical typing certificate to its lambda introduction and keep the signed conversion from the principal product to the caller's classifier. At each conversion, the typing child pays for the accumulated equality and the signed child pays for the new edge. Their composition fits inside the enclosing certificate code even when intermediate classifiers have arbitrary shape. This allows product projection at the two endpoints and recovers the operand at the lambda's own domain. [Proof and evidence](verification/step2-parallel-continuation/higher-grade-cases/README.md)
+
+## 30 November — store a measured formation with each chosen classifier
+
+Carry one genuine original formation and its branch height in the telescope. Use measured comparison to retarget the identical paired typing proof when another formation of that same classifier is requested. A double-exponential code bound can also produce the height row by induction on the original checker. The general binder step must construct the weakened formation and identify its full tag with the actual shift of the previous representative. [Choice](../../theories/self_consistency/manuscript_step2/source_coherence/height/formation_join/choice/Choice.v) · [Representatives](../../theories/self_consistency/manuscript_step2/source_coherence/height/formation_join/choice/Representatives.v) · [Size bound](../../theories/self_consistency/manuscript_step2/source_coherence/height/formation_join/choice/ProofSize.v)
+
+## 30 November — charge generated formations by their chosen branch height
+
+Separate the code used to fetch the actual original proof from the quantity used to choose a tower digit. For a physical original node its code supplies a height bound. For a reconstructed formation use the height of the chosen output. At a child on either side of comparison the sum of the two height budgets decreases strictly. A single transition can pay for the complete projection and instantiation. The native regularity and endpoint functions have bounded choices; their uniform realization on arbitrary EA checker rows is still required. [Depth of physical children](../../theories/self_consistency/manuscript_step2/source_coherence/height/DepthView.v) · [Tower payment](../../theories/self_consistency/manuscript_step2/source_coherence/height/schedule/ChildSlot.v) · [Chosen formations](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/Chosen.v)
+
+## 30 November — reserve separate source inductions on the same cut
+
+Interpret equality by the physical subtree code. Compare independent typings by the sum of the two codes, so removing a conversion on either side decreases the induction parameter. Construct the output typing in a third block before building the open probe. The original tree supplies the lower bound on its code that lets all three blocks coexist with the complete descending tape. A product projection stages its selector and binder-opening checks inside one comparison position. [Source schedule](../../theories/self_consistency/manuscript_step2/arithmetic_pass/size/SourcePhases.v) · [Comparison query](../../theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/stage/ComparisonQuery.v) · [Model allocation](../../theories/self_consistency/manuscript_step2/source_coherence/equations/OpeningModels.v)
+
+## 30 November — fix the site models before interpreting source equality
+
+Allocate the syntax translation and the two endpoint checkers once at the first source digit. Independently interpreted siblings then quantify over the same endpoint sites. At each physical rule, earlier child digits fund the signed equality in a fresh receiving checker. For β, compute the actual tagged substitution in the fixed raw model and use equality to identify the erased result in the receiving model. Only exported evidence needs to fit the next stored digit. [Source allocation](../../theories/self_consistency/manuscript_step2/source_coherence/equations/SourceSeed.v) · [Reading a physical premise](../../theories/self_consistency/manuscript_step2/source_coherence/equations/PhysicalPremise.v)
+
+## 30 November — compare independent source formations through the manuscript translation
+
+Use the same zero ranks on every product in the auxiliary interpretation of original equality. The associated graph depends only on the original term, so independent original typing occurrences can use the same translated classifier. The six-rule elaboration still records the two grades selected by the actual formation. For a signed equality of Church-encoded products use the uniform domain, rank and bare codomain projections. The source part of the tower reserves 16,384 positions for each visited source stage. [Auxiliary program](../../theories/self_consistency/manuscript_step2/source_coherence/Untagged.v) · [Product fields](../../theories/self_consistency/manuscript_step2/arithmetic_equations/integration/AgreementProductFields.v) · [Source reserve](../../theories/self_consistency/manuscript_step2/arithmetic_pass/size/SourceSlots.v)
+
+## 30 November — perform the descending passes after forming the probe application
+
+Start the typed run on the application to the new oldest variable. Carry the literal six-rule certificate and its labels in the open context and use the generic linked pass tape at that depth. A stopped closed lambda supplies no information about its body. Reuse the old erasure, signed evidence and de Bruijn lookup indices when weakening at the oldest end of a telescope. [Depth replay](verification/step2-parallel-continuation/probe-entry/depth/README.md) · [Open application](../../theories/self_consistency/manuscript_step2/probe_entry/ProbeApplication.v)
+
+## 30 November — retain the actual tower digit and pair of output scopes
+
+Use the digit reached by the source scheduler as the initial bound for subsequent work. Charge 2,048 tower positions per literal degree and retain the original checker returned by each complete pass for the two output scopes. Use the original proof occurrence to bound the initial marked degrees. The physical pass table identifies the transformation to which typing preservation and strict grade descent must apply. [Tower reserve](verification/step2-parallel-continuation/pass-reserve/README.md)
+
+## 30 November 2026 — close terminal transport and charge one fixed service per degree
+
+Use `StoppedContradiction.exclude` at the end of the manuscript normalization. The observation and its written cost now move together through arbitrary contextual conversion in either direction. For the normalization schedule, reuse the original node-count, raw sort-support, physical code and scope-recovery deductions. `ArithmeticParallelSortSubstitution.preserve` already treats the real original substitution at arbitrary cutoff. Size the fixed pass receiver from a node bound for its input. The predicate `ArithmeticTraceCutWorkspace.funded` supplies a real tower with an initial digit covering the original checker width and a cubic reserve in the written binary length. Each reconstructed pass must be shown to fit that reserve, including the next pass's input. [Terminal evidence](verification/step2-parallel-continuation/terminal-separation/README.md)
+
+## 30 November 2026 — reuse observer space at a structural cost bound
+
+Use the literal marker receipt as the stage-zero budget. A signed conversion spends the physical equality code, and a single step may square the previous observation cost with coefficient eight. The measured endpoint therefore uses one elementary stage budget over the whole conversion. Recycle an observer by descending the stored witness, charging each environment extension and temporary arrow token to that descent. This permits a destination width that depends only on the displayed fields and raw width even under arbitrarily many binders. For inverse β, collect the demands witnessed by the incoming derivation. Eager collection admits a counterexample even at cost one. [Measured terminal proof](verification/step2-parallel-continuation/arithmetic-elaboration/README.md) · [Cost counterexample](verification/step2-parallel-continuation/observer-expansion/demand-cost/README.md)
+
+## 30 November 2026 — account for witness growth separately from table construction
+
+The terminal deduction may use a finite table indexed by stage and raw term. EA constructs it for any elementary width expression, so the remaining witness bound can be proved independently of terminal typing. Reallocating an entire Horn table at every conversion can introduce an exponential for each physical edge. Track the written observation cost through the edges and allocate its arithmetic supports inside an elementary bound when reading or writing the finite table. [Table construction and endpoint](verification/step2-parallel-continuation/arithmetic-elaboration/README.md)
+
+
+## 30 November 2026 — induction on the written conversion
+
+Propagate the terminal observation along the child of the actual last conversion. The arithmetic code of a conversion strictly exceeds the sum of its child typing code and equality code. The analogous inequality for signed transitivity works in either order. These two bounds admit direct bounded inductions in EA and remove the need to extract a path from the finite classifier graph. Both erasures and the signed equality remain premises of the original written conversion. [Typing induction](../../theories/self_consistency/manuscript_step2/arithmetic_transport/FundedTerminal.v)
+
+
+## 30 November 2026 — use the stored child list and a rank-independent terminal probe
+
+The EA subject tagger follows the physical children of the six original typing rules. Conditional on a source typing row, positivity and bounded induction give one common table and both evaluator outputs at their source bounds. At the terminal judgment choose a single finite graph token that reads only the first marker of the erased universe. This permits a fresh-variable refutation in any later observer table, including after a change of width. [Theorems](verification/step2-parallel-continuation/arithmetic-elaboration/README.md)
+
+## 30 November 2026 — tie manuscript grades to the original lambda premises
+
+Use the original explicit typing derivation to locate each active lambda’s grades, including lambdas still latent in an operand. Compare independent derivations through the untagged erasure, and compare typed substitutions through all future renamings. The latter gives literal tag equality at beta and handles arbitrary binder depth. After original source compression the degree is at most the original binary length plus one. This removes the need to predict higher grades from re-created source typing packets during evaluation. Keep the public proof route in parallel. [Proofs and replay](verification/step2-parallel-continuation/source-elaboration/README.md)
+
+## 30 November 2026 — finite observation interfaces for manuscript constant separation
+
+Use membership in a finite allowance at a lambda. An application pays for every entry of its chosen allowance. Inverse substitution collects the used observations, retaining multiplicity when it reconstructs argument witnesses. This permits the order of bound-variable reads to change beneath an enclosing lambda and preserves the exact result interface. The weighted derivation charges the written token sizes. Use a single quadratic edge bound and a fixed-height exponential envelope along supplied equalities. The original rank calculus, explicit checker and its target stay as specified in the takeover. [Proof and scope](verification/step2-parallel-continuation/constant-separation/README.md)
+
+## 2 December — sparse line numbers at paragraph, page and file ends
+
+Number the first and last physical lines, each nonblank multiple of five and each line immediately after a blank. Also number a nonblank line immediately before a blank if the next strictly greater multiple of five exists and is blank. In the typechecker manuscript, lines 63 and 65 are blank, so line 62 receives a number. [Listing printer and regression tests](https://github.com/akuklev/Literate_Kotlin/commit/46c396e04ba8ffb79ba0a2264c5e00806d8ebe39)
+
+Also number the first and last nonblank source lines on each rendered page. LuaLaTeX records their numbers as it outputs the page. The next typesetting pass prints them in the gutter. [Printer and rendered-page tests](https://github.com/akuklev/Literate_Kotlin/commit/7823876efc6e986ab902c9922050683130bc0c63)
+
+## 2 December — page breaks in numbered source listings
+
+Break on blank source lines. Keep section headings with the first paragraph or code block, including consecutive headings before the first paragraph. Keep the first two and last two nonblank body lines of each section together. Keep a block opener with its first indented lines and a one-line Kotlin declaration with the start of its Wasm overlay. [Shared printer and pagination tests](https://github.com/akuklev/Literate_Kotlin/commit/13f4fa7ad6f9c85a3591399d258b0767cadbcf3a)
+
+## 2 December — type in source-listing headers and footers
+
+Set the running header and footer in monospace. Bold only “Listing of”. The filepath, line range, source date and hash, origin URL and page counter use regular weight. [Listing printer and PDF font test](https://github.com/akuklev/Literate_Kotlin/commit/0a948d43b2d7479f7fcfe375858194be2278a1ff)
+
+## 1 December — module spelling in the checker editions
+
+Print `pts-rk.pointfree.typechecker` in the manuscript and its imports. Erase the dash in the generated Kotlin package and JVM names. This revision published the numbered listing in a sibling directory and linked to it from the paper’s directory. The standalone printer updates the published PDF when invoked with its default or the former `etc` destination. [Module and package translation](https://github.com/akuklev/Literate_Kotlin/commit/cf4f2302c916275ea301dbf02055c24c3e61b8e0)
+
+## 1 December — print the typechecker manuscript in 90 columns
+
+Use proportional type for “Listing of” and the entire “Page n/m” label. Use monospace for the path and range, date and revision, and repository URL. [Source printer](https://github.com/akuklev/Literate_Kotlin/commit/75e34f43ea262df73ed9743ccc12990dc71866ca)
+
+The top-left listing header gives the worktree-relative path and inclusive physical line range as `filename:first-last`, counting a blank line at a page break. The top right gives the article’s source date and hash. The bottom left links the manuscript’s `@origin`, and the bottom right gives the page number and total. [Shared extractor](https://github.com/akuklev/Literate_Kotlin/commit/083e7a5f4a4d10393da47e4272a19ef322e584b9)
+
+Hard-wrap the literate manuscript, including prose and overlays. Check the 90-column limit during extraction. The shared source printer measures the four-digit gutter in the actual number font, then sets the code between the gutter and the 14 mm right margin. It fits an unusually wide row of at most 90 columns to that space. The checker manuscript fits throughout at its ordinary 9 pt listing size. [Source printer and regression test](https://github.com/akuklev/Literate_Kotlin/commit/4ed08589973a31c8eb8755f0df45d3593e087c88)
+
+## 1 December — keep the date and magnifier positions stable
+
+Reserve one monospace space and seven digits after the date. Print the repository URL with a symbol-zero footnote so the first author receives the first footnote symbol. The magnifier toggles one PDF layer for the whole panel. A multi-frame panel has its own radio group for navigation, and the same magnifier selects its first frame on reopening. [Extractor](https://github.com/akuklev/Literate_Kotlin/commit/fb3135e2e82a08af163441ea0e660c896b2639b6) · [Unmarked footnotes with hyperref](https://tex.stackexchange.com/questions/30720/footnote-without-a-marker) · [Panel style](../../pointfree-typechecker/etc/collapsedOverlay.sty)
+
+## 1 December — fit code in expanded Kotlin/Wasm comparisons
+
+Write `%compiled[Wasm]` before the indented notes and source references for a WebAssembly translation. The panel names the compilation target, and `%source[wat]` selects WebAssembly Text Format for the imported code. The extractor also reads the earlier spellings in archived manuscripts. [Extractor](https://github.com/akuklev/Literate_Kotlin/commit/219aac82c4caf4ff643414b2086ed1a9c02e870b)
+
+Give the two listings equal column widths. Measure the longest line in each highlighted excerpt and apply one character width throughout so nested expressions and aligned declarations keep their indentation. A lower bound on character width lets exceptionally long WAT lines wrap at their original indentation. [Overlay style](../../pointfree-typechecker/etc/collapsedOverlay.sty)
+
+## 1 December — keep the two checker sources beside the paper
+
+The root of the development contains its README, literate manuscript, PDF and canonical `typechecker.wat`. The paper imports the WAT by line range. Kotlin–Wasm comparisons use the standalone JVM fixtures in `etc/`. The Wasm regression checks a digest of every input and result from the archived reference port. The shared extractor gives the repository a title footnote and typesets the revision in the package row. [Development](../../pointfree-typechecker/README.md) · [Shared extractor](https://github.com/akuklev/Literate_Kotlin/commit/7d68a8fafbc40998e6e85828cf660d7690c00bde)
+
+## 1 December — date the manuscript from its published contents
+
+Label a tracked source with its last file-changing upstream commit when the working file agrees with the live upstream tree. The commit date and abbreviated hash share the title baseline, with a link when public access can be verified. Other manuscripts use their modification date. The Wasm comparisons cover the complete module alongside Kotlin declarations. Section 6 states the future equivalence proof. [Published extractor](https://github.com/akuklev/Literate_Kotlin/commit/b34602495457faea11a21575ff4a3c9552f3973b) · [Manuscript](../../pointfree-typechecker/typechecker.lkt)
+
+## 1 December — anchor comparison controls to the first Kotlin line
+
+Prepare each comparison panel before printing its listing so the control works on the opening page of a multi-page listing. Reserve the label width on the first logical source line. Subsequent lines use the full text width. [TeX environment](../../pointfree-typechecker/collapsedOverlay.sty)
+
+## 1 December — use a single package declaration for the paper and Kotlin
+
+The opening `@package` enters Kotlin once and supplies the highlighted title-page listing. A following YAML mapping supplies the title, repository URL, author records, date and LuaLaTeX preamble. Paper geometry and font choices belong in the selected `.tex` or `.fmt`. Metadata strings are read literally so underscores and percent escapes in links and paths survive. The local wrapper and the shared CLI use the same weave. [Manuscript](../../pointfree-typechecker/typechecker.lkt) · [Preamble](../../pointfree-typechecker/preamble.tex)
+
+## 1 December — import the optional WebAssembly translation by line range
+
+The Kotlin manuscript selects inclusive lines of the companion’s distributed WAT with `%source[wat]{file:first-last}`. It can show a helper at each call site. Extraction takes each selected line once in its original position and requires complete coverage. Initially hidden PDF layers put the Kotlin listing beside the translation on the same page. The caller and its binary interface belong in the Section 6 overlay. The PDF embeds the external module so the ranges can be resolved after attachment recovery. [Manuscript](../../pointfree-typechecker/typechecker.lkt) · [Source module](../../pointfree-typechecker/wasm-from-kotlin/pointfree.wat)
+
+## 1 December — keep Rocq printing inside the catalogue test
+
+Keep the `Binder` names and the parameterized sort notation as aliases. Put `catalogueGoals` and the `Bind` and `Head` printing overrides inside `CatalogueTest`. The JVM projection implements the two printers as private members of the test class and selects them by the interpolated value’s runtime type. Both papers use the sort alias `𝒰 rank`. In the generated Rocq file the local prefix notation resolves to `Syntax.𝓤` and binds more tightly than application. [Literate manuscript](../../pointfree-typechecker/typechecker.lkt) · [Extractor changes](verification/pointfree-kotlin-2026-11-30/literate-kotlin-before-publication.patch)
+
+## 30 November — define the spine with the other Kotlin term constructors
+
+Declare `Spine` inside the closed `Term` sum in §3.1. Section 4.1 defines `Part`, then `Rule` and its telescope, then `Spine.part`. The sixteen descriptors follow the interpreter’s branches. The extractor reads file-level record signatures before translating their users, allowing `Spine` to refer to `Rule` in the paper’s order. The companion assigns its Wasm bytes through the explicit `partCodes` table. [Kotlin manuscript](../../pointfree-typechecker/typechecker.lkt) · [Hand-compilation manuscript](../../pointfree-typechecker/wasm-from-kotlin/HandCompile.lkt)
+
+## 30 November — derive printed Rocq terms from constructor aliases
+
+Backticked Academic Kotlin aliases provide the printed names of the two binders and the patterns for universe and binder nodes. Only `NormalTerm.Head` implements `toString()` by hand, since its application list has variable length. Alternatives inside an algebraic data type inherit the enclosing type. The separately declared `Spine` retains its explicit `Term` parent. The JVM extractor materializes these declarations as ordinary Kotlin and the shipped patch reproduces them from the pinned revision. [Manuscript](../../pointfree-typechecker/typechecker.lkt) · [Verification](verification/pointfree-kotlin-2026-11-30/CHECKS.md#display-aliases-for-binders-and-normal-terms)
+
+## 1 December — give the literate checker a directive opening
+
+The paper title is optional. Derive a missing title from the source filename, splitting CamelCase words and preserving acronyms, so `HTTPServerGuide.lkt` produces *HTTP Server Guide*. An explicit title takes precedence. [Title rules](https://github.com/akuklev/Literate_Kotlin/blob/9762ba02110c540ec7e01910ec3f0d08163c9c42/TOOLS.md#file-modules-and-paper-headers)
+
+The first line declares the Kotlin module and gives the paper title in backticks. Read `@origin`, `@author` and `@texstyle` as publication metadata. Preserve each author’s order and affiliations across Markdown, LaTeX and PDF metadata. An inline `Name <email>` and the corresponding structured record describe the same author. Highlight the original opening in the numbered source edition. [Opening syntax](https://github.com/akuklev/Literate_Kotlin/blob/b7c69f418592c48d9cd9d7a7790e7b96562aeeb3/TOOLS.md#file-modules-and-paper-headers)
+
+## 1 December — print the literal checker manuscript
+
+The source edition prints the manuscript’s own markup, Kotlin and source references. Count physical source lines before wrapping. Show line 1, each nonblank multiple of five and each line immediately following a blank. A whitespace-only line is blank. Keep each nonblank run together on a page. The shared Pygments lexer also supplies the HTML and LaTeX source highlighting. [Source PDF](../../pointfree-typechecker/typechecker.listing.pdf) · [Literate Kotlin tools](https://github.com/akuklev/Literate_Kotlin/blob/ed66e27ff04c57912e183bf9348b85cf4491c21d/TOOLS.md)
+
+## 1 December — specify pointfree behaviour with executable examples
+
+Use `ptsrk.pointfree.typechecker` as the first-line module name and the Kotlin package for the checker, its helpers and the comparison drivers. Print the literate module declaration on the title page. Each `example module` groups specifications in an internal Kotlin class. A parameterless `example` supplies a concrete check. A parameterized example keeps its nondeterministic `some_*` inputs and guard. Its assertion is a proof obligation for every choice satisfying the guard. [Literate Kotlin guide](https://github.com/akuklev/Literate_Kotlin/blob/117797aedab2021423e4f713ba8c7e76c6260079/TOOLS.md#examples-and-proof-obligations) · [QuickProof](https://www.genproof.com/quickproof)
+
+## 1 December — use Literate Kotlin declaration syntax in the checker
+
+Use a single `=` in the manuscript for initialization and equality. A comparison used as the right-hand side takes parentheses. Thus `val isEqual = (a = b)` extracts to `val isEqual = (a == b)`. Explain the notation in the footnote at the first comparison in `Spine.reduce()`, alongside `set`, `var`, `val` and `def`. In a function type, the arrow touches the closing parenthesis, as in `Rows.()→ Unit`. [Language guide](https://github.com/akuklev/Literate_Kotlin/blob/20a8b0d1a7fa7e96f9cb16c6e7fe2ad004e7db0f/TOOLS.md#write-and-extract-a-document)
+
+`def name = expression` computes a read-only property each time it is accessed. A parameter list declares a function. Write the modifiers in `def operator`, `def infix` and `def override` order in manuscripts. The shared extractor translates these declarations for both Kotlin projections. [Language guide](https://github.com/akuklev/Literate_Kotlin/blob/dcb1faa5de155dfbe8dfad3f6106e24e9a98a130/TOOLS.md#write-and-extract-a-document)
+
+## 30 November — present both directions of the pointfree Kotlin checker
+
+The Kotlin note opens with the specialized PTSrk grammar and three typing rules from the main article. The identity example follows one catalogue row through two checked applications and is reused to explain inference, checking against a product, readback and the type of the row. The paper and its sources use the lowercase basename `typechecker`. The catalogue test hashes UTF-8 output with Okio in memory. A separate command prints the same 396 goals for the Rocq build. [Manuscript](../../pointfree-typechecker/typechecker.lkt) · [Verification](verification/pointfree-kotlin-2026-11-30/CHECKS.md#the-ptsrk-introduction-and-bidirectional-kotlin-checker)
+
+## 30 November — hand-compile the Kotlin rule cursor to WebAssembly
+
+Use the closed universe/axiom/application presentation as the serialization boundary. Store the Kotlin rule cursor, rank vector and matched operands directly in the Wasm spine. Pack the original builder’s rows into four bytes each and compute their types with its right fold. Preserve both checks in the Kotlin judgement constructor. The paired manuscript owns every WAT instruction and static byte, and the differential oracle computes original Kotlin judgements before serialization. [Fork](../../pointfree-typechecker/wasm-from-kotlin/README.md) · [Verification](verification/pointfree-kotlin-2026-11-30/CHECKS.md#hand-compiling-literate-kotlin-to-webassembly)
+
+Present the serialization through the original `universe`, `Row.instantiate` and checked application operations. Use `verify` for the Kotlin byte path and explain buffer offsets at the Wasm exports. The comparison fixtures build the wire bytes and expected kernel judgements alongside one another. [Identity example and checks](verification/pointfree-kotlin-2026-11-30/CHECKS.md#direct-kotlin-calls-in-the-opening-example)
+
+## 30 November — publish the three pointfree typechecker editions together
+
+The literate Kotlin source lives at the root of `pointfree-typechecker/`. The Rust and WebAssembly ports are siblings. The three editions share one bibliography, citation checker and PDF attachment extractor. The Wasm build produces the measured binaries and flat WAT from relative source filenames so the checkout path cannot affect their sizes. The Kotlin edition includes the runtime changes needed to reproduce its extractor from a pinned public checkout. [Development](../../pointfree-typechecker/README.md) · [Verification](verification/pointfree-kotlin-2026-11-30/CHECKS.md#three-editions-on-upstream-pr-5)
+
+## 30 November 2026 — share the Step 2 target and reuse Hw’s zero-margin transfer
+
+Continue the public full-endpoint and manuscript weak-head proofs in parallel. The former must meet its existing term/classifier deadline. The latter can pay a fixed extra height at each original node and needs only weak-head separation after source completion. Both must prove the same empty-context EA sentence. Use Hw's accepted DoubleS forward theorem for the H leg. The original EA and H checkers, proof-number order, partial arithmetic and zero margin are fixed. The bundle's particular consistency theorem concerns a different checker. Its Appendix A coverage leaves the HFinite-to-R construction to this project. Build optional Hw adapters against pinned source in isolation from the normal PTS libraries. [Refined roadmap](../../theories/self_consistency/README.md#step-2-bounded-soundness-in-elementary-arithmetic) · [Bundle audit](verification/hw-transfer-2026-11-30/README.md)
+
+Validate the H certificate interface on small, scoped inputs while developing shared syntax for the actual checker. The actual accepted predicate sentence has 340,759,120 unshared term and formula nodes. Validate any shared representation against the literal v1 syntax before relying on it for a certificate. [Kernel-checked count](verification/hw-transfer-2026-11-30/formula/CHECKS.md)
+
+The full PTS-to-H checker composition is now kernel-checked with the exact Step 2 deduction as its project proof input. Use a shared checker for the eventual concrete certificate. The ordinary H packet requires at least 60,975,790,014 bytes and the shipped reader caps the binary container at 65,536 bytes. Preserve the proof that expansion satisfies the original checker. The Appendix A finite-model and effective-enumeration hypotheses are now proven externally. The next mathematical target on that leg is the internal finite-model/Henkin interpretation in R. [Native composition](verification/hw-transfer-2026-11-30/native-transfer/PTSTransfer.v) · [Footprint](verification/hw-transfer-2026-11-30/size/CHECKS.md) · [Finite models](verification/hw-transfer-2026-11-30/finite-presentation/README.md)
+
+## 30 November — print Rocq terms with string-valued Kotlin lambdas
+
+The extractor translates `fun(i, _)~ …` to a Kotlin lambda whose result is the interpolated string. The test printer groups each `fsucc` application so repeated folds produce `(fsucc (fsucc fzero))`. The scheme builder appends `SubstitutionCatalogue.make` for the substitution family and shares the head and rank formatting across all four families. [Manuscript](../../pointfree-typechecker/typechecker.lkt) · [Verification](verification/pointfree-kotlin-2026-11-30/CHECKS.md#trailing-strings-in-the-kotlin-unit-tests)
+
+## 30 November — use mathematical counts and ranks in the Kotlin catalogue
+
+The catalogue uses `Nat` for field counts, prefix lengths, lambda counts and shape numbers. The JVM converts a natural to a list index with `intValueExact()`. The test fixture takes variadic ranks as mathematical `Int` and builds the required `List<Nat>` in one pass. This retains the JVM inline `Nat` class and accepts ranks above $2^{64}$. [Manuscript](../../pointfree-typechecker/typechecker.lkt) · [Verification](verification/pointfree-kotlin-2026-11-30/CHECKS.md#catalogue-counts-and-variadic-ranks)
+
+## 30 November — accept immutable list views and distinguish tilde strings in print
+
+The Kotlin checker exposes `List` for all its immutable list parameters. The JVM implementation of `+` uses the native persistent update for a vector. For another immutable list, it keeps that list as the prefix and appends to a persistent tail. The paper prints Pygments’ trailing-tilde string tokens in the quoted-string color with an italic face. Interpolated expressions use their ordinary code styles. [Manuscript](../../pointfree-typechecker/typechecker.lkt) · [Verification](verification/pointfree-kotlin-2026-11-30/CHECKS.md#immutable-list-arguments-and-tilde-strings)
+
+## 30 November — use collection sizes as naturals in Literate Kotlin
+
+The checker writes `Neutral(context.size)`, `at == rule.domains.size` and `ranks.size == fields`. The JVM projection widens a collection size at a natural-number use. The checker also passes natural indices directly to list access and slicing. The JVM helpers convert them exactly at the collection boundary. For optional lookup, `getOrNull` compares the natural index with the host size before conversion. [Checker](../../pointfree-typechecker/typechecker.lkt) · [Verification](verification/pointfree-kotlin-2026-11-30/CHECKS.md#collection-sizes-as-naturals)
+
+## 30 November — use singleton data types and shared collection defaults
+
+The published Kotlin source uses `data` for closed sums of singletons, including the catalogue families with their offsets, sizes and Rocq names. The JVM projection uses native enums so that `Axioms.entries` follows declaration order. Literate Kotlin supplies the immutable collection aliases and the persistent implementation of `Iterable.map`. The checker uses `List` for immutable inputs and `PersistentList` for spines and contexts that grow by sharing storage. [Manuscript](../../pointfree-typechecker/typechecker.lkt) · [Verification](verification/pointfree-kotlin-2026-11-30/CHECKS.md#singleton-data-types-and-collection-defaults)
+
+## 30 November — publish the value records and translate their declarations for JVM tests
+
+`Term.Sort` represents a universe and evaluates to `NormalTerm.Sort` at the same rank. The checker imports `Term.*` and qualifies normal-form constructors. The final `...` in `Term` permits the later definition of `Spine`. Immutable lists hold rule domains and normal arguments. Persistent lists let a rewrite append an operand while retaining the preceding spine. The PDF embeds the value-type source. A JVM test build translates the declarations into sealed interfaces and data classes, preserving all rule and checker bodies. [Manuscript](../../pointfree-typechecker/typechecker.lkt) · [Verification](verification/pointfree-kotlin-2026-11-30/CHECKS.md#value-records-and-immutable-lists)
+
+## 30 November — identify the source and scope of the pointfree catalogue proofs
+
+Section 4 of the Kotlin paper follows Bunder and Dekkers, Definition 7.3. The shape calculation starts with just $P$, $I$, $K$ and $S$ and iterates declared type and product exposure. The Rocq catalogue also proves typing at arbitrary ranks and soundness. The two directions for arbitrary closed judgements with the same original subject and classifier are the Agda theorems `literal-existence` and `literal-original`. [Shape calculation](verification/pointfree-kotlin-2026-11-30/CatalogueShapes.v) · [Equivalence](../../theories/CombinatoryLogic-rk/agda/NativeLiteralCompleteness.agda)
+
+## 30 November — evaluate the term and type of a pointfree judgement directly
+
+`Judgement(term, type)` checks that `type.inferTy()` is a sort before checking the term. Callers evaluate either field through `Value.eval`. The literate source uses plain natural literals and addition. The JVM extractor materializes zero as `Nat.ZERO` when the expected type is a natural, while machine indices use ordinary Kotlin integers. The binary reader keeps a single error path for malformed certificates. [Manuscript](../../pointfree-typechecker/typechecker.lkt) · [Verification](verification/pointfree-kotlin-2026-11-30/CHECKS.md)
+
+## 29 November — test preservation where the recovered proof pays for it
+
+The manuscript’s source completion permits a fixed elementary cost per original proof node. During evaluation it uses a scoped graded auxiliary calculus and only a polynomial overhead per active step. Prioritize the returned-product cut and dependent application-equality packet at the source bound. The existing public digit induction remains available for full normalized endpoints. Its strict recursive-child premise has a bounded EA implementation. The paper’s stronger rejection theorem can feed the exact current public sentence directly. [Manuscript review](STEP2-REASSESSMENT.md) · [Cut comparison](verification/step2-terminal-row-2026-11-28/manuscript-review/CutObstruction.v) · [Strict induction](verification/step2-terminal-row-2026-11-28/pass-induction.json)
+
+## 29 November — compare dependent instances through a type-valued abstraction
+
+For a formed family `Γ,x:A ⊢ B : U_b`, use the original annotated abstraction `λ x:A. B`. Apply it to both arguments, use their signed equality at A, then compose the two beta equalities at `U_b`. The same adjacent slot covers the synthesized abstraction and the possibly larger substituted classifier. This avoids a separate induction on the shape of B. Keep the original operator typing when seeking formation of the family. A concrete instance by itself cannot supply it. [Returned-callee proof and counterexample](verification/step2-terminal-row-2026-11-28/returned-callee-formation.json)
+
+## 29 November — use the application's original clause and conversion path
+
+Recover the original projected children at the first genuine typing rule and retain the path from its classifier to the requested one. Replay that path once at the next public checker. Rule 14 already expresses application congruence at the old substituted family. With a fixed operand the original application clause also supplies the exact substitution for rebuilding the typing. With a changed operand the latter step requires a derivation comparing the two family instances. [Original-rule reduction](verification/step2-terminal-row-2026-11-28/pass-principal-nodes-linux.json)
+
+## 29 November — open the original projection for the current child
+
+Use a bounded witness of `elapsed + script ≤ normal_bound` together with the source's stored original typing. A strict child can increment elapsed and enter the next projection before making its recursive request. The parent has enough room even when its script is zero. The selected normalized endpoint remains in its original marked table. For raw substitution guards use the reconstruction induction on the source fact, which pays the next slot from the three inputs and recovers the original fields in an independent destination. [Read induction](verification/step2-terminal-row-2026-11-28/dynamic-read-linux.json) · [Raw induction](verification/step2-terminal-row-2026-11-28/original-substitution-lowering.json)
+
+## 29 November — allocate a slot for polynomial growth of bitlength
+
+Use the doubled clock to price annotated substitution on existing original rows. At the actual read entry, retain the raw typing at the original label carrier before expanding to trees. This leaves room inside the fixed working checker for a slot at every remaining script index. A child with a strictly smaller read script can use one new slot. The proofs still have to construct the original guarded rows and the signed dependent comparisons. [Clock and final storage](verification/step2-terminal-row-2026-11-28/public-two-prices.json) · [Original substitution bound](verification/step2-terminal-row-2026-11-28/original-substitution-upper.json)
+
+## 29 November — carry the projected typing through a physical digit history
+
+Retain a bounded witness of original projection membership for each of the two public judgments. Move a stored bit into the next projection by original-rule induction. Expand to proof trees at index zero. Charge the complete original rule call against its polynomial encoding. The resulting fixed-rate slot clock is adequate for emission and for replaying enclosing frames of one weak step. Arbitrary repeated annotated substitutions can exceed this clock, including the output and the serialized beta certificate. Any extension to hidden substitutions must exploit a public trajectory invariant or prove a larger elementary bound. [Public digit walk](verification/step2-terminal-row-2026-11-28/public-digit-width.json) · [Growing frames](verification/step2-terminal-row-2026-11-28/growing-weak.json) · [Checked lower bound](verification/step2-terminal-row-2026-11-28/substitution-width-evidence.json)
+
+## 29 November — store one bit of the actual earlier typing row
+
+Fix the auxiliary certified table before normalized typing induction. At an application, retain the original rule valuation, its saved classifier comparison and the bits for its actual recursive typing premises. Open this valuation once when comparing the two structural children. Quantifying separately over all possible saved introduction packets would demand histories for valuations the induction never selected. EA bounds the single auxiliary table by the existing selected carrier. The mutual read induction uses the true child scripts as its decreasing measure and lets raw and normalized classifiers differ. [Construction and kernel checks](verification/step2-terminal-row-2026-11-28/certified-joint-read.json)
+
+## 29 November — save the comparison at its original normalized typing premise
+
+Use the same selected judgment projection throughout the normalized typing induction. When proving a normal application's original typing, record the nine existing bounded normalized fields, its selected classifier comparison and original child typings. The parent retrieves the certificate from its earlier result-formation premise when the endpoint is an application. This avoids a separate induction on a hidden read whose length is independent of the two child scripts. [Constructor, induction and consumer](verification/step2-terminal-row-2026-11-28/saved-endpoint-history.json)
+
+## 29 November — keep the original rule as well as its equality sibling
+
+Index the classifier path by the original subject and carry the actual typing-conversion row on every edge. Bounded induction can then transport a comparison with a changing right subject through an arbitrary path in a single destination checker. At applications, the 135 levels allocated for the original congruence also pay for all conversions. The selected caller still requires its own price or an independently constructed comparison. [Proof](verification/step2-terminal-row-2026-11-28/forward-paid-application.json)
+
+## 29 November — keep the signed route to the caller's classifier
+
+Use bounded finite reachability on classifier codes at the existing working projection. At a conversion the earlier typing supplies the preceding classifier and the sibling supplies an original equality at its actual grade. Compose that edge into the route. This lets product and lambda generation retain the principal introduction, all children and its connection to the requested classifier after arbitrarily many conversions. [Verified implementation](verification/step2-terminal-row-2026-11-28/signed-projected-binders.json)
+
+## 29 November — pointfree terminology and the Kotlin package
+
+Publish *Typechecker for pointfree PTSrk* from `Typechecker.lkt`. The checker and its helpers share `ptsrk.pointfree`. Use the spelling *pointfree* throughout. Section 1.2 introduces illative combinatory logic through fixed points and unrestricted implication, then gives the correspondence for closed PTSrk judgements. The catalogue test now names the subject and declared type directly in each of the four reference families at context size zero. [Manuscript](../../pointfree-typechecker/typechecker.lkt) · [Reference comparison](verification/pointfree-kotlin-2026-11-29/CHECKS.md)
+
+## 29 November — use the published off-side notation for the Kotlin checker
+
+The checker lives in `ptsrk.hilbert.evaluate` and imports the supporting package `ptsrk.hilbert.Helpers`. Readback defaults to depth zero. Type inference and checking default to the empty context, with universe checks at the judgement and product formation sites. Indentation specifies multiline branches, tidy literals supply error messages and pipelines denote method calls. The TeX edition keeps genuine Kotlin annotations and prints the authors on one line with contact details in title footnotes. [Literate manuscript](../../pointfree-typechecker/typechecker.lkt)
+
+## 29 November — use Literate Kotlin and the original Hilbert certificate format
+
+Maintain the checker, catalogue, tests and exposition together in `Hilbert.lkt`. Use the supplied Literate Kotlin tools to extract stock Kotlin and highlighted LaTeX. Keep the implementation of the mathematical natural numbers and the one-pass binary reader in `Helpers.kt`. The reader consumes postfix instructions with zero-terminated big-endian bijective base-255 ranks. The JVM implementation uses arbitrary-precision arithmetic for ranks and computes successor through the `succ` property. [Source and paper](../../pointfree-typechecker/README.md)
+
+## 29 November — publish the mathematical Kotlin checker as one source
+
+Put the axiom table, checked judgement operations and their annotated unit tests in `Hilbert.kt`. Keep the certificate reader and its separate JUnit suite in `Decoder.kt`. The paper prints and attaches the standalone mathematical file. Its abstract counts non-empty lines before the test class and omits the test import. The build checks that count against the manuscript. [Manuscript, source and test commands](../../pointfree-typechecker/README.md)
+
+## 29 November — one Kotlin checker with checked judgement formation
+
+The streaming implementation is the sole Kotlin development. Use a nonnegative, inline `Int` value for mathematical naturals and reject an unrepresentable successor. The public constructor for $t:A$ checks that $A$ belongs to a universe and that $t$ has type $A$. Type membership on checked judgements therefore needs one normal-form comparison. Rules and spines own immutable lists so later edits to constructor arguments preserve the checked judgement. [Current source and paper](../../pointfree-typechecker/README.md)
+
+## 29 November — return the checked Kotlin judgement directly
+
+Store a checked subject and its type as values. Read the type in normal form with `j.type.normal()` and apply checked judgements directly. The streaming reader owns no proof bytes. Clients that need byte-exact replay keep their input. Both first-order readers now share the same `Judgement` and axiom table, with each wire format in its own `Decoding.kt`. The two-column reader retains its existing certificate export API. [Verification of that revision](verification/hilbert-kotlin-2026-11-29/STREAMING.md#direct-judgements-and-separate-readers)
+
+## 29 November — stream CBOR integers and choose which proof representation to retain
+
+Put each opcode and its ranks next to each other in an RFC 8742 sequence. Delegate item boundaries and arbitrary-precision numeric conversion to PeterO CBOR. A one-pass verification returns the live value and classifier. Exact replay uses a separate handle that owns source chunks and recomputes its judgement on demand. Keep the two-column reader available for earlier files and share the first-order catalogue across both source sets. [Wire format, lifetime and measured heap](verification/hilbert-kotlin-2026-11-29/STREAMING.md#original-streaming-edition-native-and-rocq-checks)
+
+## 29 November — first-order combinator rules and CBOR for the Kotlin checker
+
+Keep each literal catalogue head and its operands as data. A fixed rewrite selects or applies those operands in the subject and its dependent classifier. Fresh neutral levels enter only during readback. Keep the original postfix tags and arities, with separate CBOR fields for opcode bytes and unsigned rank magnitudes. The generated serializer reads the record and the checked `Term` constructor enforces the typing invariant. The earlier wire format retains its own reader. [Rules, binary format and size comparison](verification/hilbert-kotlin-2026-11-29/CHECKS.md#first-order-rewrites-and-cbor)
+
+## 29 November — infer Hilbert catalogue classifiers in Kotlin
+
+The Kotlin edition builds the literal P11, I7, K18 and S30 subjects from four telescopes. A typed binder builder computes each classifier using the original λ and product rules. Kotlin function closures implement instantiation. Conversion opens corresponding binders with one fresh object, and readback assigns de Bruijn indices to retain annotated β-normal forms. A public closed term owns its checked postfix certificate. [Kotlin catalogue and checker](../../pointfree-typechecker/README.md)
+
+## 29 November — sources and notation for the literate Hilbert papers
+
+Use the parent manuscript’s Markdown citation syntax and alphabetic BibLaTeX style in both editions. A shared bibliography supplies the publication data and links to pinned sources. Typeset rewrite rules with the AMS `\rightsquigarrow` and map the printed glyph to U+21DD for text extraction. The Rust abstract counts the checker and axiom table separately and distinguishes the theoretical 16 EiB byte address space from the memory available to the checker. [Verification](verification/hilbert-rust-2026-11-29/abstract-references.log)
+
+## 29 November — keep intermediate typing outside the selected equality table
+
+Use the caller's exact `Or (Eq X Y) (project F (ej d D X Y T))` as the running comparison. Initial reflexivity has no projected typing prerequisite. The caller's existing normalized reads bound every field of an original transitivity invocation in the selected table. Place the original typing of each intermediate subject in a separately allocated fixed projection. The decreasing read certificate supports bounded EA induction with these two tables at every step. [Selected comparison](verification/step2-terminal-row-2026-11-28/fixed-selected-read.json)
+
+## 29 November — retain physical typing and measure the cost of using it again
+
+Every weak edge returns the successor's typing alongside its equality at the same original classifier. Use the two physical trees to test composition at two and three changing steps. Reconstructing the whole physical table repeatedly cannot solve the unbounded case inside the chosen 1,100 levels. The next proof must bound the reached original rule invocations in a fixed checker or avoid regenerating the intermediate trees. [Paired edge](verification/step2-terminal-row-2026-11-28/paired-weak-edge.json) · [Upper and lower bounds](verification/step2-terminal-row-2026-11-28/successive-weak-steps.json)
+
+## 29 November — separate script and original proof descents
+
+The original typing proof decreases through outer conversions. The supplied weak script decreases when the change occurs in an operator. A single destination supports both inductions. At the latter branch open the original application, project its operand from the child forest, and feed its actual product-typed operator to the smaller script. This avoids reconstructing a new proof tree at each enclosing application. It requires a checkable argument at the one beta that fires. [Weak-step induction](verification/step2-terminal-row-2026-11-28/weak-edge-beta-reduction.json)
+
+## 29 November — retain the equality sibling at each original conversion
+
+Use bounded induction on the original typing proof code. A conversion has a strictly smaller typing child and a physical sibling witnessing the classifier change. Apply original equality conversion to the child result at the sibling’s actual grade. For a source checker of size V and a new subject Y, the same bound 2^(2^(V+Y)) pays for all these rule instances. Use the read-table bound in place of Y to cover all suffixes. The genuine introduction and the relation of this larger projection to the caller’s selected projection remain separate obligations. [Proof and costs](verification/step2-terminal-row-2026-11-28/original-typing-conversion-replay.json)
+
+## 29 November — use the literal query bound to recover normality
+
+Compare the argument tuples for two queries with the same opcode by reflecting the order of their polynomial pairs. This permits reuse of the existing joint normal/atomic induction with one literal atomic-normal head price. Guarded sort and variable clauses similarly recover each original numeral inside the scope query. The variable-operator branch then gets both prices from its real earlier premises. Keep the source induction and the original checker fixed. Use the resulting original typing of the raw classifier as input to the outstanding typed equality. [Deduction](verification/step2-terminal-row-2026-11-28/same-carrier-classifier.json)
+
+## 29 November — Induct on the normalized product code
+
+The result code strictly exceeds both children even when their raw terms, universe grades, telescope and read scripts change. Quantify over all eight bounded fields at each index. Keep the syntactic marker separate from the original judgments returned by induction. A word of raw/normal pairs supplies the marker by bounded comprehension for sort leaves. [Definitions and checks](verification/step2-terminal-row-2026-11-28/structural-product-reads.json)
+
+## 29 November — Choose the normalized telescope for dependent product equality
+
+When the domain also changes, use original symmetry on the child edges and issue product congruence from the normalized domain to the raw domain. A final original symmetry restores the caller’s orientation. Lookup and original child formation can then use the normalized declaration in both child proofs. The stages share the caller’s checker. See the current product milestone in [STATE.md](STATE.md).
+
+## 29 November 2026 — use the terminal booking to replay a changed classifier
+
+Accumulate an implication from a booked original typing at the current read digit to an equality at the caller’s grade. At a literal identity contraction the child's eventual typing suffices to reconstruct the parent typing and beta equality in the same table. At the end, the normalized caller supplies the required booking. Allow the read to stop at a normal result of any shape. The input classifier is recognized by bounded syntax alone. Test extension under a product binder and at substituted returning callees before extending the catalogue of erasing cases. [Caller deduction and accepted examples](verification/step2-terminal-row-2026-11-28/normalized-read-chains.json)
+
+## 29 November 2026 — recover the erasing classifier from the original source
+
+Use the selected head's actual typing and the original variable lookup into the extended context to determine the result classifier. The next physical pass may change both the discarded argument and the annotation. Only the universe body has to stay fixed. Keep the complete deduction and its link to the two residual obligations in a single production module. Test whether the greedy pass fuses an object-arithmetic length spine before adding any further literal branches. [Deduction](../../theories/self_consistency/ArithmeticFusedErasingSource.v) · [Original checker family](verification/step2-terminal-row-2026-11-28/erasing-source-classifier.json)
+
+## 29 November 2026 — allow checker sizes to vary between literal pass edges
+
+Use a bounded existential for each local original checker and bound its whole bit table by the paid destination. Quantify the preservation law only over changing required digits of the two public words. The symbolic history index may occur in a stronger invariant. Charge each source regeneration against the common window and look for sharing across consecutive changes. A proof that allocates 315 new tower levels at every step would exhaust this budget. [Actual induction and one changing pair](verification/step2-terminal-row-2026-11-28/normalized-paired-schedule.json)
+
+## 29 November 2026 — compare at lambda operands and follow the actual digits
+
+Use the actual subject and classifier digits to name the original cut outputs. The public source supplies both physical histories independently. Neutral application needs only family formation, which follows from substituting into a family classified by a literal sort. Keep the general lambda comparison and terminal reification explicit. Test a second changed application along a real suffix before extending the coverage count. [Public cuts](verification/step2-terminal-row-2026-11-28/normalized-selected-original-cuts.json) · [Changed classifier](verification/step2-terminal-row-2026-11-28/normalized-changed-classifier.json)
+
+Retire the finite compositional restart that validates the same tested open judgments at all valid valuations and identifies products of pointwise equal families. In a finite rank-one arena these conditions force the identity into literal Bottom. The separate demand-local restart has to pay for each new valuation from the given trace. [Counterexample and checked hypotheses](verification/step2-terminal-row-2026-11-28/rank-one-finite-interpretation.json)
+
+## 29 November 2026 — reconstruct contexts from the actual normalized checker
+
+Use the normalized least-table induction for typing and bounded induction on the context code for telescope formation. At extension, the normalized declaration supplies its parent telescope, normality and grade. Apply typing at the strictly smaller parent and fire the original context-extension rule. Computing each numeral in one enlarged syntax checker allows the original depth to remain a witness. At a dependent application keep the full normalized source clause, its earlier children and induction hypotheses available to the typed readback problem. [Entry deduction](verification/step2-terminal-row-2026-11-28/normalized-original-source-trees.json)
+
+## 29 November 2026 — retain the original operand at its beta site
+
+Carry the actual earlier operand proof and classifier from the original return site through the substitution induction. A second induction visits that proof using one symbolic offset for the whole suffix. Under an inner binder it increments the cutoff and keeps the offset fixed. The original body child pays for the extended-context query in all four binder rules, including both equalities. This construction closes the immediate beta theorem in one checker and fixes its formation grade. For a complete public endpoint, work next on entry, the full reduction schedule and terminal judgments. [Substitution and block weakening together](verification/step2-terminal-row-2026-11-28/original-anchored-beta.json) · [Exact context premises](verification/step2-terminal-row-2026-11-28/original-completed-offset.json)
+
+## 29 November 2026 — reuse the formation grade and literal annotations
+
+Construct both original beta witnesses together from the source instance, preserving its codomain sort through substitution. Keep one destination checker for both. At normalized entry use readback identity on normal annotations. Only the application’s substituted classifier can require an original conversion in these three cases. Carry its recorded codomain grade throughout. [Original beta](verification/step2-terminal-row-2026-11-28/original-beta-contractum-trees.json) · [Node entry](verification/step2-terminal-row-2026-11-28/normalized-original-node-entry.json)
+
+## 29 November 2026 — use the actual earlier declaration at binder equalities
+
+Follow the body’s first original premise to its context proof and invert the extension. The recovered declaration typing is a strict subtree and can use the parent substitution induction at its actual sort. This supplies destination context formation for a binder equality even when the displayed domain child itself concludes an equality. Across all original source cases, the remaining change of context is the same fixed-checker operation on the replacement and its selected classifier. [Earlier-subtree proof](verification/step2-terminal-row-2026-11-28/original-context-subtree.json) · [Combined deduction](verification/step2-terminal-row-2026-11-28/original-substitution-induction.json)
+
+## 29 November 2026 — use one weakening theorem for original proof codes
+
+Use structural induction with one bounded formula covering all three original judgment forms. Fix the insertion site and model carriers across recursive calls. Obtain fresh terms, including the transitivity midpoint and the hidden codomain under beta, from the original scope and shift relations. The conclusion can be expanded into an original tree in a common destination checker. This gives the substitution proof a reusable weakening operation for surviving variables under binders. [Joint induction](verification/step2-terminal-row-2026-11-28/original-weakening-induction.json)
+
+## 29 November 2026 — carry the conclusions of original rule instances
+
+Use the least table of original rule conclusions as the carrier for intermediate typing and equality. EA now expands its labels into literal original checker trees at an elementary bound independent of derivation height. The reverse projection now preserves the original carrier and admits the original binary query directly. The forward construction also prices its entire table at 53 levels. Source typing and equality under substitution must still be proved inside that table. The normal endpoint then needs its auxiliary typing and formation rows. One accepted dependent neutral already requires regenerating a formation subclaim absent from its source tree. Keep the two-head and trace-local semantics experiments outside the production rule audit while their universal premises remain open. [Binary checker bridge](verification/step2-terminal-row-2026-11-28/original-proof-projection.json) · [Proof-code bound](verification/step2-terminal-row-2026-11-28/original-proof-regeneration.json) · [Dependent endpoint](verification/step2-terminal-row-2026-11-28/terminal-reification.json) · [Two head observations](verification/step2-terminal-row-2026-11-28/two-weak-heads.json)
+
+Use a singleton to identify the specific context extension at which weakening starts. This recovers the supplied extended context at cutoff zero from every accepted insertion row. Under a binder the induction must derive the transformed declaration. Use the original checker’s shift/substitution interchange and raw totality for the dependent guard. [Checked insertion and substitution](verification/step2-terminal-row-2026-11-28/original-weakening.json)
+
+Quantify all weakening requests at the fixed lookup carrier to obtain one bounded joint induction for context formation, typing and typed equality. Price rule replay uniformly by the largest literal original clause head. The cost is 135 levels. In transitivity, both children use the same shifted intermediate term produced inside EA at the original source scope. [Checked source case](verification/step2-terminal-row-2026-11-28/original-weakening-transitivity.json)
+
+## 29 November 2026 — carry original typing across the intermediate digits
+
+Use the four actual beta endpoint judgments to test a new strategy. The accepted dependent examples disprove normalized typing at an intermediate classifier and validate original typing at the final digit. Develop bounded original cut and terminal reification separately. Keep the paid-classifier work available for any consumer that needs classifier normality. Count a source rule only when the exact EA consumer accepts its unconditional proof. [Examples and resource bridge](verification/step2-terminal-row-2026-11-28/paired-original-cut.json) · [Independent reconstruction](verification/step2-terminal-row-2026-11-28/accepted-beta-fields.json)
+
+## 29 November 2026 — retain the actual callee binder
+
+An earlier literal application exposes a signed right child for the current substitution. Its signed path enters one binder, and its current beta copies at cutoff zero. Use the precise child and copy from that proof when constructing its new price. For a surviving argument use the incoming query's stored formation directly whenever source typing identifies the classifiers. [Earlier literal](verification/step2-terminal-row-2026-11-28/literal-exception-source.json) · [Selected payment](verification/step2-terminal-row-2026-11-28/issued-child.json)
+
+## 29 November 2026 — use the callee body for a captured source
+
+An active captured operator can already fall outside its original source chart at the first firing. Use the literal typed callee body and its current substitution to locate it. The example checks the address and the failure of every candidate old entry together. A child price coming from a correctly located operand still needs identification with the requested pair. [Counterexample](verification/step2-terminal-row-2026-11-28/captured-first-root.json) · [Selected operand](verification/step2-terminal-row-2026-11-28/regional-child-query.json)
+
+## 29 November 2026 — track the identity of the right child
+
+Use the bounded index opened by the original physical query for the grade decrease and the substituted head. To transport a child along a mixed parent history, distinguish a surviving child from a concrete replacing beta. At a replacement, compare the literal callee body or selected operand at that beta before continuing the physical suffix. In dependent applications the new argument can have a different classifier from the original right child. [Query witness](verification/step2-terminal-row-2026-11-28/issued-head.json) · [Crossing alternatives](verification/step2-terminal-row-2026-11-28/selected-crossing-induction.json)
+
+## 29 November 2026 — use the signed replacement when tracing a returning application
+
+At a registered application whose copied operator ultimately fires, track the shifted substitution operand on the copied operator’s left spine. The original signed declaration and the actual mixed path prove this location. At a positive-grade lambda return, charge the selected argument or literal body for its predecessor key. A signed registration is still required to establish that key.
+
+## 29 November 2026 — highlight complete sources before selecting paper excerpts
+
+Lex each tangled file in its own language, then typeset the original numbered ranges from the highlighted copy. The WAT lexer recognizes the two bulk-memory instructions used by the module. The PDF attachments contain the original source bytes. [Renderer](../../pointfree-typechecker/Rust-port/highlight.py) · [Rendered-page audit](verification/hilbert-rust-2026-11-29/listing-audit.py)
+
+## 29 November 2026 — Hilbert paper author records
+
+Use each manuscript’s structured author list for the printed byline and the newline-separated PDF author properties. Both editions use the human author records from the parent article and credit GPT6 with the affiliation OpenAI. [Parent article](../../latex/PTS-rk.tex) · [Shared preamble](../../pointfree-typechecker/Rust-port/preamble.tex)
+
+## 29 November 2026 — one byte interface for both Hilbert WebAssembly modules
+
+Export linear memory and the calls `prepare`, `run` and `size`. Input is the existing postfix encoding. Success returns a prefix-encoded annotated normal subject followed by its inferred type. Both outputs and rejection are directly comparable. The hand-written module shares the domain telescopes and stores the trusted subjects and classifiers in six-byte catalogue rows. Count both modules with the same flat WABT printer and record the hand-authored source length independently. [WAT edition](../../pointfree-typechecker/wasm-port/README.md) · [Measurements](verification/hilbert-rust-2026-11-29/wasm-check.log)
+
+## 29 November 2026 — compare the first changing beta
+
+Construct the unresolved region by bounded separation of the reachable non-lambda vertices. At a lambda output use inversion of the actual physical beta. Before the first offset, an unchanged signed marked term can be observed at a different depth. The old checker fixes every sweep of this term, and the first physical offset transfers it to the new observer. This discharges every neutral continuation of an unchanged signed copy and lets the next comparison concentrate on changed substitutions. [Checked reduction](verification/step2-terminal-row-2026-11-28/changed-copy-prices.json)
+
+## 29 November 2026 — compare the grades at observed lambda outputs
+
+Use the original marked occurrence as the start of the finite set of reachable vertices. Each offset and neutral pass extends its path. Only an actual lambda output calls for a grade comparison. Use the already-paid argument tree at a selected substitution and the zero-cap tree constructor for ranked normal results. Keep source comparison obligations at the two original physical addresses. [Implementation](../../theories/self_consistency/ArithmeticDevelopedRegionalReturns.v) · [Signed two-pass diagnostic](verification/step2-terminal-row-2026-11-28/delayed-positive.json)
+
+
+## 29 November 2026 — recover the Hilbert Rust program from either edition
+
+Use the numbered Markdown fences in the paper as the source of the checker, table and test harness. Each file's consecutive ranges are checked before compilation. The PDF builder typesets those extracted files, embeds them and verifies the attachment bytes after typesetting. The dedicated upstream directory carries the pinned-template build and the optional comparison with the independently compiled Rocq catalogue. [Manuscript](../../pointfree-typechecker/Rust-port/Typechecker-for-pointfree-PTSrk-in-Rust.tex) · [Upstream PR](https://github.com/TurtlePU/pts-rk/pull/5)
+
+## 29 November 2026 — carry the pair until the first paid output
+
+A fully typed and marked two-pass example reaches a fresh application whose old price would force an impossible indexed issuer. Use one bounded set of marked occurrences for a pair of grades. Shifts preserve membership. A pass may leave the set with an earned key, or continue at a neutral output. Bounded separation collects each locally justified policy into the same carrier. This permits repeated deferrals while keeping the proof of the actual output's grades at its physical stamp. [Two-pass evidence](verification/step2-terminal-row-2026-11-28/two-pass-delay.json) · [Construction](../../theories/self_consistency/ArithmeticDevelopedPriceRegion.v)
+
+## 29 November 2026 — binary terms for the Rust Hilbert checker
+
+Use the literal 66-scheme vocabulary for closed applicative input. A leaf tag fixes its rank-field count, and postfix application checks its domain before executing a rewrite. The public term owns the accepted bytes. A partially applied scheme retains its arguments in an environment. Strong beta comparison opens each actual binder at a fresh level and preserves neutral spines. This retains annotations and distinguishes the two sides of function eta. [Rust source](../../theories/CombinatoryLogic-rk/hilbert.rs) · [Axiom table](../../theories/CombinatoryLogic-rk/hilbert.table)
+
+## 29 November 2026 — permit prices earned by the first observed pass
+
+The requested indexed charge on a retained application contradicts original typing uniqueness at a signed firing in the checked example. Extend the admissible operator queries with a bounded check on the first pass after binder offsets. Require its output to carry the pair at its actual term and mark. The finite closure tracks whether that first pass has occurred. This reuses earlier price proofs and recovers their original response obligation at each subsequent firing. [Obstruction](verification/step2-terminal-row-2026-11-28/retained-issuer.json) · [Extension and rule consumer](../../theories/self_consistency/ArithmeticDevelopedNextPassPrice.v)
+
+## 29 November 2026 — follow the right child through intervening passes
+
+A sequence of binder offsets aligns the physical term, mark and depth between two firings. A typed intervening application pass can change the operator while preserving its right child and that child’s mark. A proof that transports an equality of whole applications across every pass would reject this trace. Continue the comparison at the right child’s actual pass and label. Issue the zero-cutoff selected-callee query before using the child’s response. [Placement and counterexample](verification/step2-terminal-row-2026-11-28/firing-placement.json) · [Registered query](../../theories/self_consistency/ArithmeticDevelopedRootPrice.v)
+
+## 29 November 2026 — use formation under weakening for root prices
+
+At a selected root-depth function, project the shift of its domain from the signed product shift. Invert product formation in the small source checker, then compare the numerical grades by weakening in a common observer. This discharges the physical neutral right-child price from the actual response without a recursive substitution-typing row. The same-depth context follows from the seven rules of the selected path relation. [Checked root case](../../theories/self_consistency/ArithmeticDevelopedRootPrice.v) · [Path invariant](../../theories/self_consistency/ArithmeticDevelopedSelectedPathContext.v)
+
+## 29 November 2026 — retain both sources across a physical firing
+
+The marked right argument of one beta can become the operator of the next beta. In that case the later right argument can come from the earlier function body. Follow the selected substitution origin for the requested position. Preserve the signed source context, operand, body and result type when passing a physical booking to the history proof. The original caller already paid for their typing observer. [Two-firing example](verification/step2-terminal-row-2026-11-28/ArithmeticDevelopedPassProjectionExample.v)
+
+## 29 November 2026 — use the original predecessor at the right child
+
+Take the callee domain's formation from its signed binder. At the registered function hit, the operand code is a strict subterm, so its typing query may use the original observation's full derivation clock without recursing on the parent. For price comparison use the other original induction exposed by `ArithmeticFusedStampedApplications.applications`. The hidden domain formation and the input operand are both recorded at the predecessor of the application derivation. Instantiate the ordinary right-child response using its original registered lookup. The physical syntax clock, original term code, and original typing clock must each be linked to their own predecessor. [Implementation](../../theories/self_consistency/ArithmeticDevelopedArgumentClock.v)
+
+## 29 November 2026 — reuse the strict prefix for the actual booked child
+
+At a source-query monitor, the ordinary sweep origin can enter the monitor, and the monitor’s completed child projects to its ordinary payload. Use these two facts under the existing structural induction to recover the ordinary prefix. Recover the registered argument’s normalized read at its literal mark from this prefix. The converse implication would require constructing the recorded price response for every firing. The original launch has to supply that construction. [Prefix projection](../../theories/self_consistency/ArithmeticDevelopedMonitoredSweep.v) · [Earlier right child](../../theories/self_consistency/ArithmeticDevelopedRegisteredArgumentSite.v)
+
+## 29 November 2026 — recover the two grades in the source checker
+
+The registered argument’s substitution row types its endpoint in the destination checker. For a lambda value, invert that typing there to identify the original domain as a product. Invert the product’s formation in the smaller checker. Its annotation read can be compared with the normal annotation in the destination by transferring the smaller read upward. Both numerical grades and both formation judgments then belong to the original checker. [Formation proof](../../theories/self_consistency/ArithmeticProductFormationRead.v)
+
+## 29 November 2026 — pay for a registered operator at the original source
+
+At a hit of the earlier function, use the original registration to recover the input substitution. The new observer, raw output and depth sum cost 11, 153 and 2 tower rows above the source carrier. Their combined 166 rows fit the 176 between the carrier and the first physical sweep. This leaves the next 26 rows available for the actual child sweep. Read both child bookings at their own marks and use functional agreement to identify the returned value. [Registered callee proof](../../theories/self_consistency/ArithmeticDevelopedEarlierCalleeRead.v)
+
+## 29 November 2026 — replay earlier children before constructing their parent
+
+Use the structural prefix at the actual application. Lifted-pass functionality fixes the earlier right grandchild's output mark. The current operator's completed result supplies the earlier contractum booking. Both are available during the enclosing copy. The source induction keeps the original checker and final tape digit. [Earlier operand](../../theories/self_consistency/ArithmeticDevelopedEarlierOperand.v) · [Bounded stage induction](../../theories/self_consistency/ArithmeticDevelopedClassifierStageInduction.v)
+
+## 28 November 2026 — use the original tape for changed classifier tables
+
+Induct on remaining sweep length. Quantify the seven source-location fields, one bounded raw checker and the requested grade. Rebuild the raw substitution with the new source budget and use the original checker for the terminal result. The preceding stage keeps the final digit fixed while advancing the starting digit by 26. Its four actual table witnesses are bounded by the observer's storage term. The source pays 12 rows for that term. [Stage formula](../../theories/self_consistency/ArithmeticDevelopedClassifierStages.v) · [Actual allocation](../../theories/self_consistency/ArithmeticDevelopedClassifierTables.v) · [Price proof](../../theories/self_consistency/ArithmeticDevelopedClassifierCost.v)
+
+## 28 November 2026 — read the physical operand from its own sweep
+
+Build the temporary checker with the existing 850-row allocation. The right-child payload and the post-beta payload supply both bookings on the original chart. The previously established history line then supplies both receipts. Recover body normality in the temporary checker from the actual term bound. This removes the upper bound on the new typing observer from the physical contractum proof. For a classifier read at an original application, invert the original rule's typed read endpoint, raw substitution and final read. They can be compared in an independently allocated observer.
+
+Reusing the fresh typing observer in the reverse whole-table transfer would simultaneously require its syntax carrier to contain the destination, to be at most tower height 1,150, and for the destination to contain height 3,413 on the same base. EA derives a contradiction from those particular premises. [Capacity calculation](verification/step2-terminal-row-2026-11-28/FreshCapacity.v)
+
+## 28 November 2026 — use the classifier history at its original endpoint
+
+Store the length, endpoint normality and size bound of the actual greedy history in the EA result. The classifier inputs are the typed replacement, normal sorted codomain and checked substitution. The eight quantified fields are depth, context, replacement, domain, codomain, the two syntactic sort codes and raw output. The domain grade is the induction index. The original beta and application rules supply this input in their existing checkers. Greedy lockstep equates the recovered endpoint with the one named by each source rule. Pass the strict occurrence prefix through the constructor handler so an earlier application's operand is available inside its enclosing sweep. [Classifier row](../../theories/self_consistency/ArithmeticDevelopedClassifierRow.v) · [Source rules](../../theories/self_consistency/ArithmeticDevelopedOriginalClassifier.v) · [Structural sweep](../../theories/self_consistency/ArithmeticDevelopedSweepPredecessor.v)
+
+## 28 November 2026 — share proof operations at their existing interfaces
+
+Use one implementation for right-nested EA conjunction projection and one for context transport followed by a named renaming law. Existing proof modules can import their former tactic spelling locally. The bounded-formula helpers use one-way rules and accept the caller’s laws for its atomic predicates. Keep the paid-window syntax-capacity bound with the definition of funding. In MM1, derive private frame projections from the defining conjunction and an explicit ordered list of theorem names. Check the resulting certificate against the independently maintained MM0 specification. [EA tactics](../../theories/self_consistency/EAProofTactics.v) · [Formula tactics](../../theories/self_consistency/EAFormulaTactics.v) · [MM1 implementation](../../theories/CombinatoryLogic-rk/mm0/FrameProjections.mm1)
+
+## 28 November 2026 — test one bounded induction at both original source obligations
+
+Use the existing EA course-of-values rule for the physical predecessor and the dependent classifier grade. Start with the chart change required by the original classifier caller. The booking prefix omits the source query table, and a checked example shows that this field can change permission. Use the actual registration and typed copy to reconstruct the required evidence inside the paid bound. Require new shape lemmas to identify their consumer in one of the two source obligations. Reserve fresh acceptance for an integrated milestone. [Reassessment and acceptance criteria](STEP2-REASSESSMENT.md) · [Checked descent and prefix example](verification/step2-reassessment-2026-11-28/ReviewDescent.v)
+
+## 28 November 2026 — use the fresh classifier booking at its own grade
+
+At the physical beta use the signed transition at the smaller sweep clock for the contractum. Use the original callee alignment to derive the numerical decrease before requesting the dependent classifier. A neutral endpoint has a diagonal substitution read even when its prior operand reduced. Only a lambda endpoint launches the new classifier clock. [Paired reads](../../theories/self_consistency/ArithmeticDevelopedPaidCopyClock.v) · [Neutral endpoint](../../theories/self_consistency/ArithmeticDevelopedNeutralClassifierRead.v)
+
+Instantiate the history clock only after the signed classifier launch exposes its chart, its actual mark and its original declaration. Extract the term's terminal history at the domain grade on that chart. This keeps the lower-grade obligation explicit in the internal induction. For retained lambdas, carry the equality of both grades along the actual signed offset history. A prior beta which changes the callee requires its own provenance. [Clock construction](../../theories/self_consistency/ArithmeticDevelopedLocatedGradeClock.v) · [Grade transport](../../theories/self_consistency/ArithmeticDevelopedEnclosingRetainedPrices.v)
+
+## 28 November 2026 — a selected lambda with a normal non-lambda argument
+
+Retain the actual raw argument and the second substitution into the original lambda body. When this raw argument is already normal and is not a lambda, atomic substitution supplies normality of the literal result. Use its singleton history in the same funded window. This discharges the history premise for this entire class of selected calls. [Checked construction](../../theories/self_consistency/ArithmeticDevelopedReadTreeNeutralContractum.v)
+
+## 28 November 2026 — the application predecessor supplies both product grades
+
+For a nested application, keep the original operator and argument typings and both classifier formation premises at their shared predecessor. Use those premises to read the dependent product in the existing destination checker and to recover its two grades. The variable-headed application branch uses the operator’s actual atomic read. The other branch retains the strictly smaller domain grade for hereditary substitution. [Original premises](../../theories/self_consistency/ArithmeticDevelopedReadTreeApplicationSource.v) · [Product read](../../theories/self_consistency/ArithmeticDevelopedReadTreeOperatorProduct.v)
+
+## 28 November 2026 — a registered firing reaches its own typed normal endpoint
+
+Use the physical transition’s own output mark as the first step in its source history. The induction on the preceding sweep count then pays for the remaining steps for either copy origin. Carry the original registered application and its classifier read to type the same endpoint in the fixed destination. For a second raw substitution, bound the value by the height of the actual witness expression (74). This gives consecutive bounds of 351 and 425 within the existing 432-row input reserve. [Physical step](../../theories/self_consistency/ArithmeticDevelopedReadTreePhysicalFirst.v) · [Substitution bounds](../../theories/self_consistency/ArithmeticDevelopedReadTreeContractumStart.v)
+
+## 28 November 2026 — variable-headed applications at an arbitrary substitution cutoff
+
+Use the original arithmetic numeral relation to decide whether a variable selects the replacement. A miss supplies the atomic read required on the left of an application. A literal identity contraction can use the argument’s full read in the existing compact checker after reconstructing the scope and serialized code of the actual raw argument. [Atomic head](../../theories/self_consistency/ArithmeticDevelopedReadTreeRigidLeaf.v) · [Literal contraction](../../theories/self_consistency/ArithmeticDevelopedReadTreeIdentity.v)
+
+## 28 November 2026 — both binder children come from the original typing predecessor
+
+Carry the three field bounds in the result formula of the original typing induction. Use the original typing index for both binder children. The root judgment bounds the shifted replacement uniformly by 21 tower rows over the original checker bound. For a diagonal read, construct a smaller checker and transfer its actual substitution and readback facts into the destination. Its actual fields fit the existing 794-row allowance. [Shift bound](../../theories/self_consistency/ArithmeticDevelopedTypingClockOffset.v) · [Field transfer](../../theories/self_consistency/ArithmeticDevelopedReadTreeFixed.v)
+
+## 28 November 2026 — compact readback closes under binder assembly
+
+Preserve the actual readback script when transferring the independently constructed history certificate into the designated checker. Above a double exponential, one further exponential bounds addition and multiplication. Applying that estimate to the original normal-table expression gives 794 rows. Reuse the existing readback envelope indexed by the original syntax code to assemble both terms and the parent script, without buying a larger checker for each binder. [Arithmetic estimate](../../theories/self_consistency/ArithmeticDevelopedReadFieldBounds.v) · [Constructor budget](../../theories/self_consistency/ArithmeticDevelopedReadTreeBudget.v)
+
+## 28 November 2026 — selected return through the copying beta rule
+
+Open the real firing under the constructor’s depth equality after extracting both child responses. Use the original typing predecessor and actual sweep window for the selected result. The retained-body continuation receives the same firing, with both child responses in scope. [Constructor](../../theories/self_consistency/ArithmeticDevelopedPhysicalCopyDispatch.v)
+
+## 28 November 2026 — both classifiers at the preceding original typing step
+
+Track the original typing height independently of remaining physical sweeps. Invert the application's actual last rule and use its one predecessor for both hidden classifier formations. Quantify over the source and destination contexts, cutoff and replacement, with a bound on the replacement. This permits binder descent while keeping read witnesses inside the compact checker. The induction successor remains an explicit proof obligation. [Bounded statement](../../theories/self_consistency/ArithmeticDevelopedTypingReadClock.v) · [Use in the application rule](../../theories/self_consistency/ArithmeticDevelopedTypingClockPayment.v)
+
+## 28 November 2026 — the source formation request pays only for products
+
+Use the tested fields of the two formation queries to determine the cost. The target query provides a checked result-classifier row. The source query tests that the original classifier is a product before requesting its two grades. Use the original compact read receipt under that implication and reuse the two subject reads at their common physical endpoint. [Source query](../../theories/self_consistency/ArithmeticDevelopedDemandedSourceQuery.v) · [Selected return](../../theories/self_consistency/ArithmeticDevelopedSelectedClassifierPayment.v)
+
+## 28 November 2026 — the selected operand meets the physical sweep deadline
+
+Induct internally on the remaining number of ordinary sweeps with all histories and stamps quantified together at each number. The construction identifies the independent first operand edge with the physical child edge. Its shorter history instantiates the induction hypothesis using the stamp from the recursive child transition. The source tower supplies the duration and the compact checker pays for the read. [Operand deadline](../../theories/self_consistency/ArithmeticDevelopedOperandDeadline.v) · [Window construction](../../theories/self_consistency/ArithmeticDevelopedClockedWindow.v)
+
+## 28 November 2026 — shared endpoint after a selected first sweep
+
+Construct the whole application's compact read by walking its registered raw term for the operand's actual number of sweeps. Compare the two suffixes after the common first reduct. This preserves the source's existing paid bound even when the first reduct takes further beta steps. [Construction](../../theories/self_consistency/ArithmeticDevelopedJoinedWindowRead.v)
+
+## 28 November 2026 — price the actual single sweep by its input fields
+
+Use a common observer for a single locally replayed sweep and identify its output by cross-table pass functionality. Bound each field of the readback expression separately. Above two exponentials, addition and multiplication of two inputs under the current tower bound each cost at most one extra exponential. This pays the original readback package within the existing compact allowance of 850 rows. The physical checker and cutoff are unchanged. [Elementary price](../../theories/self_consistency/ArithmeticDevelopedSweepReadPrice.v) · [Single-sweep kernel proof](../../theories/self_consistency/ArithmeticDevelopedSingleSweepRead.v)
+
+## 28 November 2026 — use the original graded copy at the physical application
+
+Read the original result grade from the first field of the application stamp. The registered copy preserves that field, and the offset induction preserves the whole resulting mark. Use the lexical spine budget with the actual operator-to-lambda transition to exclude inert copies and bound the surviving grade by the original substitution grade. [Proof](../../theories/self_consistency/ArithmeticDevelopedPhysicalOperatorGrade.v)
+
+## 28 November 2026 — recursive source queries on the actual ranked sweep
+
+Put the registered source requests on actual ranked transitions, where both recursive outputs, scopes and marks already occur together. Quantify the original terms, types and grades inside the bounded EA request. Recover child registrations and physical destinations from the original parent and its offset prefix. This makes the actual rank observations available at the recursive application without assuming that every arbitrary raw sweep has a ranked output. [Physical sweep motive](../../theories/self_consistency/ArithmeticDevelopedPhysicalQueryMotive.v) · [Source reconstruction](../../theories/self_consistency/ArithmeticDevelopedPhysicalApplicationOrigin.v)
+
+## 28 November 2026 — both grade queries at the registered variable firing
+
+Use equality of the selected source and its actual swept lambda to transport the enclosing substitution scene and the two recursive grade queries. Retain the original replacement in the public registered conclusion, so the recursive caller can supply its own source scene directly. Obtain the original weakening from the declaration ledger and the operator child’s rank observer from the actual firing. [EA deduction](../../theories/self_consistency/ArithmeticDevelopedFrameBetaQueries.v)
+
+## 28 November 2026 — recovering the retained beta grade from the operator child
+
+Use the genuine normalized typing of the original operator and the weakening link to restore its whole classifier at the enclosing substitution. Its codomain then has an independently priced product observation within the already allocated 850 tower rows. Use the recorded operator child at the firing to identify the strict decrease needed for this comparison. [Classifier clock](../../theories/self_consistency/ArithmeticDevelopedRestoredClassifierClock.v) · [Codomain grades](../../theories/self_consistency/ArithmeticDevelopedRestoredCodomainGrades.v)
+
+## 28 November 2026 — both recursive queries at a beta that selects its argument
+
+Use the actual variable typing of the selected callee body to recover its codomain as a weakening of the domain. Commute this weakening through the registered operator’s original classifier weakening. The caller’s actual substitution cancels the result, and the original read of its already normal operand classifier determines the output. This makes the original and substituted-classifier queries reusable directly from the right child. [Commuting weakenings](../../theories/self_consistency/ArithmeticDevelopedSelectedClassifierSquare.v) · [Original identity](../../theories/self_consistency/ArithmeticDevelopedSelectedCallerIdentity.v)
+
+## 28 November 2026 — compare grades at the classifier substitution
+
+For a retained lambda, compare the domain and dependent codomain grades using the actual read of the enclosing classifier. Allow the sorts of the two product endpoints to be observed independently. The strict domain-grade hypothesis enters the lower sort comparison. Recover endpoint normality in the allocated checker from the depth and endpoint bounds of the actual read. [Classifier comparison](../../theories/self_consistency/ArithmeticDevelopedReturnedProductGrades.v) · [Return at a registered call](../../theories/self_consistency/ArithmeticDevelopedRawJointReturn.v)
+
+## 28 November 2026 — read the strict grade from the signed physical binder
+
+At the first original variable call use the caller's atomic-operator rule to identify the replacement and transport its entire signed chart row through the physical sweep. Compare the body typing and domain grade of the captured lower row with that chart. This gives the actual body mark and strict price even when the chart names its classifier by an arbitrary term. [Signed comparison](../../theories/self_consistency/ArithmeticDevelopedSignedLowerCallee.v) · [Physical operator](../../theories/self_consistency/ArithmeticDevelopedRegisteredLeafCallee.v)
+
+## 28 November 2026 — retain the actual classifier read in each child result
+
+A source application can have a neutral classifier which becomes a product after substitution. Carry both the original product request and an endpoint request in the same bounded induction. The latter quantifies over the original sort code, raw substitution output, read script and endpoint. The original typing and the read bound these witnesses in the original and read checkers. The inner price request then applies at the concrete endpoint. [Endpoint formula](../../theories/self_consistency/ArithmeticDevelopedEndpointPriceQuery.v) · [Paired motive](../../theories/self_consistency/ArithmeticDevelopedRegisteredEndpointInduction.v)
+
+## 28 November 2026 — price each child at its own observed product
+
+The original application rule supplies earlier typings for both components of its operator's classifier. Use those typings to compare the observed component grades. For the induction on applications, quantify over the product components, both sort/grade pairs and the output lambda in one bounded EA formula. The operator and argument can then instantiate their respective hypotheses at different classifiers and grades. The output and both lambda fields are bounded by the physical result code. [Price query](../../theories/self_consistency/ArithmeticDevelopedSweepPriceQuery.v)
+
+## 28 November 2026 — the registered source clock and the enclosing suffix
+
+A price recovered from an operand's classifier must use the same occurrence clock as its original application typing. Split the product price calculation from the choice of a literal or a selected-variable source. The original signed chart authenticates either child of a registered call. At the selected variable an application-shaped replacement is normal by its application entry, and the marked pass agrees with the ordinary pass on the same scoped term. [Product prices](../../theories/self_consistency/ArithmeticDevelopedCopiedOperandPrices.v) · [Selected variable](../../theories/self_consistency/ArithmeticDevelopedSelectedLeafPrices.v)
+
+## 28 November 2026 — bounded induction on both children of a physical application
+
+Use the existing EA course-of-values proof on the code of the original application for both of its immediate children. Supply the dependent product classifier to the operator and its actual domain to the argument. At a physical beta the operator may become a lambda during its own sweep, so retain both results through that same parent. [Original induction](../../theories/self_consistency/ArithmeticFusedOccurrenceCopySpineFold.v) · [Physical application](../../theories/self_consistency/ArithmeticDevelopedOperandInduction.v)
+
+## 28 November 2026 — strict descent into a registered application operand
+
+Retain the source term at entry to each nested operand call as an explicit upper bound in the existing bounded motive. Descending an operator decreases the current term inside that bound. The next registered right operand is strictly smaller than the term at entry, even across several intervening operators. [Source path and bound](../../theories/self_consistency/ArithmeticDevelopedOperandAncestry.v) · [Nested call](../../theories/self_consistency/ArithmeticDevelopedOperandSpine.v)
+
+## 28 November 2026 — preserve lexical selection during operator descent
+
+Qualify the existing source-spine induction with the original selection query at the visited term and mark. The enclosing application’s selection table supplies the operator and argument queries at the same de Bruijn cutoff. This preserves the grade of a copied literal lambda through its body under the binder and through the operand sweep. Recover the domain at the actual predecessor of the parent typing occurrence by type functionality. [Spine fold](../../theories/self_consistency/ArithmeticDevelopedPrefixedSelection.v) · [Operand copy](../../theories/self_consistency/ArithmeticDevelopedRegisteredOperandCopy.v)
+
+## 28 November 2026 — extend original occurrence pools inside EA
+
+Extend the original table by copying its occupied prefix and filling the additional slots with bounded values. Every old label occurs in the new table. Positivity and least closure preserve membership. Consequently the single original stamp answers all earlier source queries within the same checker allocation. Use it when reading both product components at arbitrary cutoff. When a variable body selects zero, identify the subject read first, then use typing functionality at that exact operand to identify the returned classifier. [Clock extension](../../theories/self_consistency/ArithmeticDevelopedTypingPoolExtension.v) · [Selected operand](../../theories/self_consistency/ArithmeticDevelopedSelectedOperandIdentity.v)
+
+## 28 November 2026 — read the retained lambda at its actual return
+
+Use the completed lower row’s classifier substitution and read to compare its source product to the product at its endpoint. Calibrate the retained body’s signed reading against that pair before projecting the child stamp. This uses the actual physical grade and includes a reducing sibling. [Returned binder](../../theories/self_consistency/ArithmeticDevelopedReturnedBinderProduct.v)
+
+## 28 November 2026 — use the live return induction at the two sort tests
+
+When a constituent test has a literal sort classifier, EA constructs its lower substitution row at that sort and at the actual normal output. The strict return hypothesis gives the output typing. Typing and natural-value functionality identify its sort and number. Both the domain test and the repeated dependent-product codomain test have these normal outputs. Reuse their existing price bounds and retain the original sort-induction entry points. The registered source obtains both component grades and their maximum from the actual caller read. [Lower row](../../theories/self_consistency/ArithmeticDevelopedLowerSortReturn.v) · [Dependent formation](../../theories/self_consistency/ArithmeticFusedSpineDependentFormation.v)
+
+## 28 November 2026 — use the application reading and restore the dependent context
+
+Project the two receipts from the actual original application. The earlier source occurrence types the domain at its recorded sort. Extend the substitution environment with its actual normal read, then query the codomain occurrence at the lifted replacement in that extension. Sort functionality compares the two obtained judgments to both recorded pairs. [Component substitution](../../theories/self_consistency/ArithmeticDevelopedCallerComponentGrades.v) · [Actual application](../../theories/self_consistency/ArithmeticDevelopedDeclaredComponentGrades.v)
+
+## 28 November 2026 — descend the original typing clock at the caller
+
+Read the application’s classifier premise from the previous typing row. Invert its product there and take both component typings from the preceding row. This also identifies the price of the classifier in the original application. The codomain occurrence retains its dependency on the domain. [Caller clock](../../theories/self_consistency/ArithmeticDevelopedCallerProductClock.v)
+
+## 28 November 2026 — obtain formation grades at the operand endpoint
+
+Use the signed caller’s read to construct its counted classifier path at the actual copied operand and actual restored codomain. Advance it with the operand sweep recorded in the beta. The endpoint lower row supplies the classifier’s typing and normality. The costed physical read of the intermediate substitution identifies its normal value and pays for the two component reads. This accommodates an intermediate operand that continues to reduce. [Physical firing](../../theories/self_consistency/ArithmeticDevelopedRootProductHistory.v) · [Endpoint comparison](../../theories/self_consistency/ArithmeticDevelopedSweptClassifier.v)
+
+## 28 November 2026 — keep the body stamp at its physical firing
+
+Use both projections of the actual binder stamp and the equality of the source and registered operator stamps to transfer the original signed judgment to the body consumed by the physical beta. Preserve that judgment when funding the checker and restoring its classifier. This identifies the source of the next callee’s pair of grades. [Binder projection](../../theories/self_consistency/ArithmeticDevelopedRootCallee.v) · [Registered root](../../theories/self_consistency/ArithmeticDevelopedRootReadReturn.v)
+
+## 28 November 2026 — compare signed source and physical reads at their own depths
+
+A retained body’s signed row lies under its original binder. A swept argument carries its own stamp at the caller’s depth. Grade comparison opens the physical read and uses functionality of the ranked entries across the two observers. The forward construction first observes the returned lambda, then uses its actual copy origin to recover both requested numbers. [Source comparison](../../theories/self_consistency/ArithmeticDevelopedSelectedBody.v) · [Returned reading](../../theories/self_consistency/ArithmeticDevelopedReturnedBinderGrades.v)
+
+## 28 November 2026 — induct on the normal operator to propagate its variable head
+
+Quantify over both components of the operator’s product type in bounded course-of-values induction. Typing excludes sort and product heads. A normal application has a non-lambda operator with a strictly smaller code and a product type supplied by its own typing rule. Once this gives a variable-headed result, propagate it through enclosing frames using their actual swept operator and sibling. The registered suffix excludes that alternative even if the sibling continues reducing. [Induction](../../theories/self_consistency/ArithmeticDevelopedTypedInert.v) · [Propagation](../../theories/self_consistency/ArithmeticDevelopedPhysicalInertReturn.v)
+
+## 28 November 2026 — retain the actual enclosing application and both children
+
+Index the spine induction by the original subject, classifier and mark, the physical input term and mark, and the physical output pair. Each enclosing application contributes the two offset paths and the two actual child sweeps. The sweep of its operator determines whether that same application survives or contracts. A proof for the terminal selected call can be used at the full result only after accounting for every enclosing frame. [Physical fold](../../theories/self_consistency/ArithmeticDevelopedPhysicalSpineReturn.v)
+
+## 28 November 2026 — distinguish an inner return from the whole first sweep
+
+Use a lower typing row for a sort operand with the actual raw subject as its normal result. Carry the changed operand's read to its normal endpoint in the general branch. Preserve the observation at the start of an earlier suffix when selecting the first sweep. A normal whole result rules out a subsequent change to a lambda. In an operator spine, the selected variable's own call can sit beneath further applications. Carry the physical operator, sibling and parent outputs through those frames before applying the suffix exclusion. [Lifted pass rules](../../theories/self_consistency/ArithmeticLiftedPassProgram.v) · [First sweep](../../theories/self_consistency/ArithmeticDevelopedFirstFiring.v)
+
+## 28 November 2026 — retain declaration coordinates through observer acquisition
+
+The endpoint can carry the original cutoff, context and classifier through renaming. Both signed worker branches derive these coordinates from their own captured slots. This lets the actual retained source buy the stronger declaration gate on its already scheduled pass. Existing clients keep their original endpoint types. [Endpoint](../../theories/self_consistency/ArithmeticFusedSelectedIndexedEndpoint.v) · [Scheduled read](../../theories/self_consistency/ArithmeticDevelopedRegisteredRead.v)
+
+## 28 November 2026 — purchase the original declaration before the copied caller is chosen
+
+Retain the original variable lookup and its actual weakening in a bounded two-witness certificate. Install the universal lookup law in the booked observer at acquisition. A root-depth return recovers the zero initial offset from the actual prefix, so lookup functionality compares the whole product even before the physical lambda annotation is split off. [Installation](../../theories/self_consistency/ArithmeticDevelopedDeclarationGate.v) · [Registered comparison](../../theories/self_consistency/ArithmeticDevelopedRegisteredDomain.v)
+
+## 28 November 2026 — fund the physical body from its parent occurrence
+
+The physical lambda bounds its body by binary-code projection. The original occurrence bound therefore pays the body's scope query in the same 552-step budget as the component read. The registered caller can supply that budget or construct a checker internally from the source footprint and the occurrence bound. The proof keeps the signed caller and the actual copied argument in scope together with the body declaration. [Body budget](../../theories/self_consistency/ArithmeticDevelopedBodyBudget.v) · [Registered construction](../../theories/self_consistency/ArithmeticDevelopedRootChecker.v)
+
+## 28 November 2026 — pay for the observed component at its physical destination
+
+Use the original ReadN to obtain a standard path and its count. Carry that count and a normal endpoint through the shared offset history. At the destination, construct a read script from the fixed standard-readback theorem. Its 552-height estimate uses only the physical depth, component and original script bound. This keeps the temporary observer widths out of the designated checker budget. [Construction](../../theories/self_consistency/ArithmeticDevelopedComponentChecker.v)
+
+## 28 November 2026 — preserve both component histories in the firing witness
+
+Store depth, argument, open codomain, applied classifier, domain and binder body in one vertex. Every edge shares the actual cutoff and amount of the argument and records five offsets, two at successor cutoff. This lets an observer choose its bounded induction property after the registered prefix has been reconstructed. Obtain the pass syntax model from the observed frame and its actual readiness equalities. [Offset graph](../../theories/self_consistency/ArithmeticDevelopedClassifierOffsets.v) · [Checker recovery](../../theories/self_consistency/ArithmeticDevelopedRegisteredBeta.v)
+
+## 28 November 2026 — fix shape and checker tables across the whole prefix
+
+Use the node count and sort support of the original codomain and product to bound their codes after every insertion. The EA induction carries the codomain, applied classifier and both dependent product components in one four-witness bounded formula. Allocate the syntax and standard tables before induction and retain the exact reduction count across all edges. [Predicate](../../theories/self_consistency/ArithmeticDevelopedPrefixWitness.v) · [Budget](../../theories/self_consistency/ArithmeticDevelopedPrefixBudget.v) · [Induction](../../theories/self_consistency/ArithmeticDevelopedPrefixTravel.v)
+
+## 28 November 2026 — share the insertion for the argument and its classifier
+
+Use the recorded offset of the physical argument in the same finite offset table that constructs the images of the hidden codomain, raw substitution and product. Allocate the table from the actual scope and reduction widths and retain both product-component offsets, with successor cutoff in the binder body. The resulting path spends the original count. [Shared checker](../../theories/self_consistency/ArithmeticDevelopedInsertionModels.v) · [Product images](../../theories/self_consistency/ArithmeticDevelopedCallerInsertion.v)
+
+## 27 November 2026 — split registered offsets by actual binder depth
+
+At equal endpoint depth every registered offset has zero amount. Use the raw offset identity and the original path induction to retain both term and mark. Otherwise expose a final strict insertion with an actual smaller predecessor. At the callee, compare the two component terms before comparing their sort grades, so the codomain comparison uses the same extended context. [Last offset](../../theories/self_consistency/ArithmeticDevelopedLastOffset.v) · [Component equality](../../theories/self_consistency/ArithmeticDevelopedCallerGrades.v)
+
+## 27 November 2026 — retain scope and the residual product after the actual sweep
+
+Recover both output scopes in a single syntax model large enough for the shift and substitutions. The actual argument sweep develops the applied codomain once. Invert the counted standardization from that codomain to the copied product, then transport its head path and both components across that development. Comparisons on arbitrary components can use the same script bound. [Scope derivation](../../theories/self_consistency/ArithmeticDevelopedCallerScopes.v) · [Residual product](../../theories/self_consistency/ArithmeticDevelopedCallerSweep.v)
+
+## 27 November 2026 — use the actual selected application classifier
+
+Track the product-valued result while descending the original operator spine. At the selected application, extract the real dependent read and component ranks from the checker. Construct its substituted square using the physical right copy and the scope obtained from the funded replacement. The two binder depths differ by one at the actual indexed root. Keep that equality explicit until the indexed acquisition supplies it. [Caller copies](../../theories/self_consistency/ArithmeticDevelopedCallerCopies.v)
+
+## 27 November 2026 — preserve the original right argument through the selected beta
+
+Keep the signed right-argument row, its raw copy and both physical endpoint bounds from the terminal spine frame. For a variable argument, equality with the operator would type one term at the product and at its strict subterm, the domain. Type uniqueness and the strict constructor-code bound exclude that branch in EA. This permits the exact physical variable and its original mark to be used in the selected body substitution after any registered offset prefix. [Variable exclusion](../../theories/self_consistency/ArithmeticDevelopedVariableOperand.v) · [Paired firing](../../theories/self_consistency/ArithmeticDevelopedFiringBodyTrace.v)
+
+## 27 November 2026 — project the actual body at successor cutoff
+
+Use the observed destination lambda’s body row to pay the successor depth and cutoff at every nonempty offset. At zero length the original and final body keys agree directly. This covers an initial lambda at the carrier boundary without adding a bound on its body depth. Match the resulting body and annotation to the literal lambda in the selected beta witness. [Binder offset](../../theories/self_consistency/ArithmeticDevelopedOffsetBinderFrame.v) · [Substitution inputs](../../theories/self_consistency/ArithmeticDevelopedContractumBody.v)
+
+## 27 November 2026 — retain the selected body at both caller grades
+
+Use the actual first pass in the registered history, including the known firing when its whole preceding path consists of offsets. Preserve the paths for both operands at its selected application. In the source chart, invert the signed lambda and compare its body rank at the same mark with the caller’s read. This produces the typed body and dependent codomain at the two caller grades. [First sweep](../../theories/self_consistency/ArithmeticDevelopedFirstFiring.v) · [Typed body](../../theories/self_consistency/ArithmeticDevelopedSelectedBody.v)
+
+## 27 November 2026 — a fixed observer for the two grades after offsets
+
+Keep the initial lambda certificate in its original rank table. At the first registered offset, transfer the zero-cap rank and both exact grades together into one fixed observer using the observed destination scope. Every later offset reuses this observer. The identity case accepts the original certificate directly. [One offset](../../theories/self_consistency/ArithmeticDevelopedOffsetLambda.v) · [Arbitrary prefix](../../theories/self_consistency/ArithmeticDevelopedOffsetLambdaPath.v)
+
+## 27 November 2026 — project the registered offsets before the first sweep
+
+Restrict the existing bounded path closure to its original offset clause. Invert an offset on the actual marked application to obtain both child offsets and both destination observations. Composition yields the corresponding child histories at arbitrary prefix length. [Original edge](../../theories/self_consistency/ArithmeticDevelopedOffsetFrame.v) · [Prefix induction](../../theories/self_consistency/ArithmeticDevelopedOffsetSpine.v)
+
+## 27 November 2026 — bind the selected firing to the actual sweep
+
+Quantify the signed-spine induction over both bounded output fields of an observed pass. At a parent application its inversion selects the real operator transition, including when the parent contracts. At the selected variable the zero-cap row fixes the entire callee and stamp. This makes the swept argument the argument of the resulting raw substitution and stamp copy, with the domain price supplied by the original caller. [Physical induction](../../theories/self_consistency/ArithmeticDevelopedSpineSweepChildren.v) · [Terminal contraction](../../theories/self_consistency/ArithmeticDevelopedTerminalContractum.v)
+
+## 27 November 2026 — pay a registered return from the lexical selection
+
+Use the original variable’s lexical selection to recover its exact operand grade. Each signed application bounds its result grade by its own function grade. A retained variable head is excluded along the registered offset and pass path. Eliminate the bounded source witnesses at the actual beta and use its original product maximum to obtain strict decrease on the domain. [Original maximum](../../theories/self_consistency/ArithmeticDevelopedOriginMaximum.v) · [Physical firing](../../theories/self_consistency/ArithmeticDevelopedFiringDecrease.v)
+
+## 27 November 2026 — follow a selected mark across independent checkers
+
+Transport the signed operand’s original zero-cap entry through its actual binder offset. The first offset on the subsequent registered path installs the entry in the physical observer. Before that offset, every pass fixes both the term and its label. This permits exclusion of a selected variable without a common rank-table hypothesis. [Selected entry](../../theories/self_consistency/ArithmeticDevelopedSelectedZero.v) · [Path exclusion](../../theories/self_consistency/ArithmeticDevelopedZeroOriginPath.v)
+
+## 27 November 2026 — recover an individual source before comparing prices
+
+Use bounded separation on the original physical triples. The separated class contains lambdas and triples reachable from an individual indexed seed at the requested grade pair. Offsets and decorated passes preserve the class. At a firing with an application as input, open the remaining seed against the actual chart to recover its original dependent product and grades. The connecting path has no extra seed rule. [Reachability](../../theories/self_consistency/ArithmeticDevelopedQueryPath.v) · [Decoded origin](../../theories/self_consistency/ArithmeticDevelopedFiringOrigin.v)
+
+## 27 November 2026 — use the type occurrence of the original operator
+
+The hidden classifier is a field of the operator’s original typing. Recover its scope from that typing and use the funded offset to read its substituted value. The source history may use different tables and a different starting digit. Synchronize it at the origin before charging the compact read. [Classifier read](../../theories/self_consistency/ArithmeticFusedWindowTypeRead.v)
+
+## 27 November 2026 — invert the original compact application read
+
+Induct on the actual application read script. Removing a left weak step leaves the operator reading in the same compact checker. At a firing, retain six bounded fields for the normalized abstraction and both sides of the physical substitution. Its raw body may reduce. The original signed operator has either the required strict grade or a retained variable head. Eliminate the latter using the actual read of that operator to a lambda. The resulting graded return uses the same checker for its induction hypothesis across all intervening left steps. [Application induction](../../theories/self_consistency/ArithmeticFusedApplicationFiring.v) · [Signed return](../../theories/self_consistency/ArithmeticFusedProperFiringReturn.v)
+
+## 27 November 2026 — keep both finite checkers fixed in grade induction
+
+Quantify the original lower-row coordinates in a fixed source checker and type the result in a fixed destination checker. A strict grade decrease then permits immediate reuse of the prior row. Variable leaves recover the declaration from their actual classifier reading. [Induction](../../theories/self_consistency/ArithmeticFusedReturnGradeInduction.v) · [Leaves](../../theories/self_consistency/ArithmeticFusedReturnLeaves.v)
+
+## 27 November 2026 — reuse the selected declaration for both compact reads
+
+Transfer the literal compact beta row to the funded offset checker before recovering the original selected lookup. The offset point identifies the operator with the replacement and supplies its normality and size. It also identifies the raw product with its normal result. The read itself bounds both the product value and its script. Opening the product reading supplies its fields for the existing stamped callee proof. The operand can use a different pass table from the caller. [Compact reads](../../theories/self_consistency/ArithmeticFusedStampedDirectReads.v) · [Projection and return](../../theories/self_consistency/ArithmeticFusedSelectedFiringEndpoint.v)
+
+## 27 November 2026 — normalize both factors before constructing a lower row
+
+Build the counted Standard path from the argument and body reads in the compact checker. Its count is independent of the chart used for the literal substitution square. Combine it with the paid source path to the normal endpoint, instantiate the existing two-branch comparison at a base raised by 702 rows, and recover the read in the designated checker. Scope and a raw witness for the normalized factors follow from their own reads. The predecessor supplies the five child judgments and the original numerals. The actual beta tail supplies its own script bound. [Factor construction](../../theories/self_consistency/ArithmeticFusedCopiedFactorRead.v) · [Original classifier](../../theories/self_consistency/ArithmeticFusedCopiedSourceSquare.v)
+
+## 27 November 2026 — preserve the classifier price along codomain sweeps
+
+Use bounded induction over the recorded codomain history with a fixed operand. The read at each step retains its normal endpoint. Each newly constructed raw substitution fits the same checker, irrespective of the number of steps already taken. At the beta firing, bound the four lower-entry witnesses individually so that a larger observing table can still supply a small row. [History induction](../../theories/self_consistency/ArithmeticFusedCodomainHistory.v) · [Lower row](../../theories/self_consistency/ArithmeticFusedCopiedCalleeEntry.v)
+
+## 27 November 2026 — price the original classifier before moving its arguments
+
+Carry the original application classifier read through the outer substitution by counting the Standard prefix with the replacement held fixed. Append the actual read of its copied endpoint. The length bound depends on both source scripts, independently of the common observation table. Evaluate the literal interchange at the specified argument digit and recover that script in the designated checker. For a codomain move, the fixed operand has a reflexive superdevelopment even when it still contains a redex. [Counted prefix and read](../../theories/self_consistency/ArithmeticFusedCopiedClassifierRead.v) · [Codomain move](../../theories/self_consistency/ArithmeticFusedCodomainPass.v)
+
+## 27 November 2026 — bound proper operators by their original application stamps
+
+Track the codomain grade in the first coordinate of each original application stamp. The next application's two grades are bounded by that predecessor through the computed product classifier. The terminal selected variable obtains both prices from the original declaration at the actual prefix. Use the copied term bound plus the independent pass radius as the neutral-spine bound. This permits a lambda test at any physical digit. [Grade bound](../../theories/self_consistency/ArithmeticFusedCopiedSpineBounds.v) · [Binder prefix](../../theories/self_consistency/ArithmeticFusedCopiedSpinePrefixGrades.v)
+
+## 27 November 2026 — construct both receipts in the same lower checker
+
+For an application-free source, charge the diagonal read to a 1,135-row checker and recover its actual normal endpoint in the designated checker. The original greedy history and uniqueness of substitution identify that endpoint at every observed length. Use a shared checker for the body and the classifier when applying the captured return. [Receipts](../../theories/self_consistency/ArithmeticFusedSourceTreeReceipts.v) · [Common entry](../../theories/self_consistency/ArithmeticFusedSourceTreeEntry.v)
+
+## 27 November 2026 — preserve the source grammar table through captured binders
+
+Use the normal-bound grammar table of the original source throughout the retained paths and product projections. Its membership and term bound descend together. This allows a captured return to use the same source evidence even when substitution and readback run in a larger checker. The source endpoint for sort-typed application-free syntax uses the original operand and a shared offset family. [Path induction](../../theories/self_consistency/ArithmeticFusedSourceTreePaths.v) · [Original source formation](../../theories/self_consistency/ArithmeticFusedSourceTreeFormation.v)
+
+## 27 November 2026 — the product variable selecting the callee operand
+
+Use the literal numeric Shift relation to compare the original and lifted endpoint codes. Apply the operand’s stamped typing to the bounded parent, then weaken at the actual normalized domain. Track the weakening destination explicitly because the typing stamp names a particular checker. [Code order](../../theories/self_consistency/ArithmeticFusedResidentCodeOrder.v) · [Parent weakening](../../theories/self_consistency/ArithmeticFusedResidentParentWeakening.v)
+
+## 27 November 2026 — bounded deletion in the original readback calculus
+
+Use one bounded strong induction on the actual certificate for both atomic and normal reads. Substitute the closed sort zero at both endpoints. At expansion, compute its substitution on the intermediate term, preserve the weak script and use the induction hypothesis on the smaller read tail. A selected variable changes to a sort, which decreases its leaf certificate. [Induction](../../theories/self_consistency/ArithmeticFusedResidentDeletionInduction.v) · [Model and weak step](../../theories/self_consistency/ArithmeticFusedResidentDeletionTables.v)
+
+## 27 November 2026 — parent read with its actual shifted endpoint
+
+Recover the original operand’s scope by running Standard scope preservation backwards from the normal endpoint. Reconstruct its ReadN in a named checker and shift this read forward. Readback functionality identifies that image with the physical output regardless of the two scripts. For a physical certificate already at the full price, use the fact that deleting a binder with sort zero changes a selected variable’s leaf tag from 5 to 4. All binary read constructors preserve this numerical comparison. [Checked parent](../../theories/self_consistency/ArithmeticFusedResidentParentRead.v) · [Certificate bounds](../../theories/self_consistency/ArithmeticFusedResidentScriptBounds.v)
+
+## 27 November 2026 — dependent product leaves and deletion of the binder
+
+An inserted binder leaves a gap in a read of a weakened operand. The shifts at the gap and at its successor agree on the input by shift commutation. Transporting the physical read twice therefore identifies the two shifts of its output. Deleting the binder with a closed sort preserves normality and gives a counted reduction by substitution and cancellation. Retain the actual output substitution and the numerical distinction between a Standard count and a ReadN certificate. [Shift agreement](../../theories/self_consistency/ArithmeticFusedResidentLiftedRead.v) · [Deletion](../../theories/self_consistency/ArithmeticFusedResidentLoweredPath.v)
+
+## 27 November 2026 — use the product body’s original classifier and maximum
+
+Invert the original product typing before typing either physical child. A substitute/read of its literal classifier identifies the same sort as the original application. The source Maximum row then prices both components independently and reconstructs the product at that sort after the child typings. Recover the youngest variable lookup from the shift carried by its source declaration. [Formation](../../theories/self_consistency/ArithmeticFusedResidentProductBody.v) · [Local binder](../../theories/self_consistency/ArithmeticFusedResidentBoundVariable.v)
+
+## 27 November 2026 — keep the reducing operand in the classifier square
+
+Supply the original argument substitution and its pass-table scope directly to the substitution-interchange square. The selected product’s raw image supplies both the binder shift and the exact bounded codomain. Preserve the read of that codomain at the raw operand alongside the body read from the actual firing, before asking for a normalized argument. [Sort return](../../theories/self_consistency/ArithmeticFusedResidentSortReturn.v)
+
+## 27 November 2026 — follow the declaration at the actual direct beta row
+
+Use the original variable lookup and the two offset prefixes to recover the actual body classifier. Cancel the original classifier’s substitution against its selected declaration, then use normal-read identity before invoking the argument’s own predecessor stamp. The normalized argument and the operand used in the contraction can differ. [Selected declaration](../../theories/self_consistency/ArithmeticFusedResidentBetaCallee.v) · [Physical application](../../theories/self_consistency/ArithmeticFusedResidentBetaOperand.v)
+
+## 27 November 2026 — use the sweep window selected by the original rule
+
+Build hidden histories in the pass tables of the original application or beta observation. Its selected tower digit pays for the initial raw substitution and 26 more rows per sweep. Use the single offset from the original replacement to bound its value at every binder depth. For product formation use a bounded predecessor that requests only sort-classified components with the actual 2,352-row script and 652-row endpoint prices. [Original window](../../theories/self_consistency/ArithmeticFusedHiddenSweepWindow.v) · [Bounded predecessor](../../theories/self_consistency/ArithmeticFusedResidentStamp.v)
+
+## 27 November 2026 — use the offset source at the codomain binder
+
+Store the domain read in the binder allocation's own syntax and normal tables. The 2,352-row script and 164-row recovery allowance fit this allocation. The codomain scene uses the original declaration maps and the actual raw shift of the replacement. The resulting formation theorem keeps the predecessor stamp explicit. [Stored read](../../theories/self_consistency/ArithmeticFusedResidentRow.v) · [Graded product](../../theories/self_consistency/ArithmeticFusedResidentProduct.v)
+
+## 27 November 2026 — retain the count when observing the interchange
+
+Construct the contextual suffix in a second original-step table using the two digit bounds at each adjacent pair. Bound the seeded Standard count in this smaller carrier. Keep the actual common checker, count and normality together so a later independent reduction can recover a new read from their numerical fields. For a fork, initialize an identity prefix at its other endpoint. This gives the 2,352-row price needed by a retained binder declaration. [History](../../theories/self_consistency/ArithmeticFusedSuffixCompression.v) · [Counted result](../../theories/self_consistency/ArithmeticFusedCompressedRead.v) · [Fork](../../theories/self_consistency/ArithmeticFusedNormalFork.v)
+
+## 27 November 2026 — price the standard fork by its numerical inputs
+
+Use the actual standard path supplied by substitution of the original dependent read. Its length is bounded by the original script. The other side of the fork uses the already paid read of the raw substitution. Recover their common result in the designated checker by bounding the depth, both source and target terms, result and the two counts. Intermediate tables can then be built at the size needed to replay the deductions. [Forward cut](../../theories/self_consistency/ArithmeticFusedFixedStandardRead.v) · [Dependent read](../../theories/self_consistency/ArithmeticFusedCopiedClassifierCut.v)
+
+## 27 November 2026 — recover the signed application in its compact checker
+
+At each original application, invert its compact typing. Compare the two operator classifiers in the enclosing checker, compare the sort typings of both components, and use cross-model uniqueness of the raw substitution. This identifies the signed occurrence while retaining both compact scripts. In the operand history, scope at each digit follows from the initial scope and accepted passes. Transport the read independently of the typing of the terminal operand. [Compact rule](../../theories/self_consistency/ArithmeticFusedCompactSpineOrigin.v) · [Physical scope](../../theories/self_consistency/ArithmeticFusedPhysicalDigitScope.v)
+
+## 27 November 2026 — read a counted product head in its original checker
+
+Invert weak expansion in the original read checker. A common larger model rules out the atomic and lambda clauses and identifies the actual successor by weak-target functionality. Induction on the external path count reuses the original bounded path-readback predicate. The component scripts therefore stay in the original allocation at every depth. A separate numerical estimate bounds the literal head terms when an independently small scalar bound is needed. [One weak step](../../theories/self_consistency/ArithmeticFusedExternalWeakRead.v) · [Count induction](../../theories/self_consistency/ArithmeticFusedExternalHeadRead.v) · [Scalar estimate](../../theories/self_consistency/ArithmeticFusedCalleeHeadBounds.v)
+
+## 27 November 2026 — price the actual two callee reads before packing
+
+Retain both witness bounds when constructing each substitution and read at the physical operand digit. Use the signed source’s domain inequality and reconstruct classifier normality from the enclosing product read. The local packing price is independent of the destination checker’s width and keeps the original lower-row predicate. [Witness price](../../theories/self_consistency/ArithmeticFusedCalleeReceipt.v) · [Product at the stamp](../../theories/self_consistency/ArithmeticFusedPaidCalleeFormation.v)
+
+## 27 November 2026 — recover the sort of an exposed classifier as a whole
+
+For a callee whose normalized classifier is a product, construct a numerical maximum from the independently formed output components. Type the product at that sort and query the smaller-grade induction on the original classifier and its actual read. This recovers the original sort code at a cost of 640 rows above the local field bound. The original 3,413-row allocation covers that cost after the 1,200-row field bound. The normality proof recovers a reading in the selected destination from the depth and returned term. [Callee row](../../theories/self_consistency/ArithmeticFusedExposedCalleeRow.v) · [Read normality](../../theories/self_consistency/ArithmeticFusedCalleeReadNormal.v)
+
+## 27 November 2026 — retain compact typing at every signed operator
+
+The induction on copied occurrences takes the small typing of the enclosing application as an implication premise. Inverting the original application rule supplies that premise for its operator. This keeps all grade comparisons in the checker already allocated by the original path. [Funded fold](../../theories/self_consistency/ArithmeticFusedFundedSpinePrice.v)
+
+## 27 November 2026 — keep the compact application typing across a copied call
+
+A signed frame may already use the destination checker. Invert the enclosing application's typing in the original source checker. Typing functionality in the destination identifies the child's type with the product recorded in the signed frame. Invert the child's compact result-type formation to recover its two local sort witnesses. This pays for the codomain comparison using the original path's source bound and existing 3,413-row allowance. [Compact child](../../theories/self_consistency/ArithmeticFusedCompactSpineChild.v) · [Dependent formation](../../theories/self_consistency/ArithmeticFusedCompactDependentFormation.v)
+
+## 27 November 2026 — distinguish a codomain masked by the product maximum
+
+The test sends a normal type `T` to `Π T. sort 0`, which has grade one greater. In the actual codomain context, iterate the test by the original returned product’s numeric grade. This grade bounds both successor domain grades. The paired source and observed tests now have product grades equal to their respective augmented codomain grades, so the lower row compares them directly. The bounded induction carries the genuine substitution, recursive read script and two normal typing derivations. A single affine-exponential envelope bounds all syntax and scripts for the symbolic count. Substitution in a closed product of sorts provides the required second lift. [Constructor and envelope](../../theories/self_consistency/ArithmeticFusedCodomainProbe.v) · [Second lift](../../theories/self_consistency/ArithmeticFusedCodomainProbeLift.v) · [Comparison](../../theories/self_consistency/ArithmeticFusedCodomainComparison.v)
+
+## 27 November 2026 — use the lower row to test a formation grade
+
+Given a normal body of type `sort c` in the extended context, form the product with the literal classifier `sort c` as codomain. The substitution and read of that classifier are diagonal. The smaller domain-grade row, applied to the actual body receipt, therefore identifies its source sort code with the observed one. The source application supplies this receipt for the first component by projecting its actual returned product. The finite checker pays for the extra sort and product constructors from its existing allocation. [Deduction](../../theories/self_consistency/ArithmeticFusedLowerSortSubstitution.v)
+
+## 27 November 2026 — use both offsets of the selected declaration
+
+Use the caller's original variable typing to select the source lookup. Transport the signed formation through that extra shift into the source call context. Typing functionality there identifies both sort codes and both numerical grades. In the destination the shift cancels against the actual substitution, independently of the checker in which that substitution was recorded. This yields a compact read of the entire selected type and both of its dependent components. [Source and destination](../../theories/self_consistency/ArithmeticFusedBinderSelectedGrades.v) · [Compact component reads](../../theories/self_consistency/ArithmeticFusedBinderSelectedArgument.v)
+
+## 27 November 2026 — use the copied head before its readback completes
+
+Classify the actual substituted operator by induction on its original typing stamp. Outside the selected declaration the alternative is the existing variable-spine predicate, whose application constructor admits arbitrary arguments. Use the bound of the observed copy in each query. For an ordinary physical pass, a bound covering its observation table suffices for preservation. The same proof applies at any digit in its history and permits a grade comparison before terminal normality. [Operator classification](../../theories/self_consistency/ArithmeticFusedBinderOperatorOrigin.v) · [History](../../theories/self_consistency/ArithmeticFusedBinderInertHistory.v)
+
+## 27 November 2026 — retain the physical window under typing binders
+
+Use the actual source context path to recover the selected declaration in the observation table allocated for each later occurrence. Bound the lifted operand using the original offset judgment. For a hidden product, project the original substitution and the same paid sweep into its domain and codomain. This preserves the last digit and the ambient price across binder depth. [Offset price](../../theories/self_consistency/ArithmeticFusedBinderOffsetPrice.v) · [Product projection](../../theories/self_consistency/ArithmeticFusedBinderProductPasses.v)
+
+## 27 November 2026 — choose the declaration observer at the typing occurrence
+
+Store the binder depth, cutoff and context in an EA-bounded path. When the classifier observer becomes available, instantiate path induction with its declaration predicate. Each child's actual typing supplies the well-formedness and sorted annotation required to extend the predecessor's declaration. This allows the stamp construction to choose its own observer after the original context was reached. [Path induction](../../theories/self_consistency/ArithmeticFusedBinderContextPath.v) · [Declaration transport](../../theories/self_consistency/ArithmeticFusedBinderContextTrack.v)
+
+## 27 November 2026 — price a delayed firing in its original typing
+
+Induct on the typing stamp of the original operator while retaining the parent typing and source-normality tables. At each delayed application the weak substitution and weak head step project to the actual left child. The selected-variable case reads its declaration in the original typing table. [Grade induction](../../theories/self_consistency/ArithmeticFusedStampedSpinePrice.v)
+
+## 27 November 2026 — advance the original classifier at the physical contraction
+
+Take the raw classifier from the original application’s dependent substitution and its selected declaration. Use the actual decorated sweep to replace the raw argument by the one passed to the callee. This gives a shared classifier for the two read histories at any retained depth and keeps its scope and substitution inside the EA derivation. [Classifier square](../../theories/self_consistency/ArithmeticFusedStampedClassifierSquare.v) · [Physical comparison](../../theories/self_consistency/ArithmeticFusedStampedPhysicalReturn.v)
+
+
+## 27 November 2026 — index hidden formation by the original typing stamp
+
+Quantify the subject code within the induction row for an original typing stamp. The parent application rule assigns its operator, operand, domain, codomain and result classifier to the same strict predecessor. This allows the domain and codomain proofs to query their actual original codes even when those exceed the parent subject code. Keep the argument’s original code and its physical value at a copied firing distinct. [Original application](../../theories/self_consistency/ArithmeticFusedPathDeclarationApplicationSource.v) · [Formation at the predecessor](../../theories/self_consistency/ArithmeticFusedOperandApplicationFormation.v)
+
+## 27 November 2026 — dependent operands at a retained application
+
+Keep the proper-typing and fixed-sort queries together so a product can use its original component sorts and a lambda can use the dependent classifier of its actual body. On the application branch the source checker supplies a strict predecessor, both original typing occurrences and the dependent read. The operand checker supplies both raw substitutions and the physical parent read. Keep these two checker parameters explicit. [Application case](../../theories/self_consistency/ArithmeticFusedOperandBranches.v)
+
+## 27 November 2026 — use the lambda’s original typing row
+
+Invert the lambda occurrence inside the strict predecessor pool supplied by the enclosing application. The original rule identifies the annotation and the body classifier. Project the subject and classifier reads in the same compact checker and extend the target context at the normalized annotation. The signed callee mark supplies strict grade descent. [Original row](../../theories/self_consistency/ArithmeticFusedOperandClock.v) · [Retained typing and grade comparison](../../theories/self_consistency/ArithmeticFusedRetainedLambdaOperand.v)
+
+## 27 November 2026 — reuse the predecessor checker for a physical operand
+
+Charge the seven inputs of the actual trace-readback expression separately. The scope depth and the raw substitution stay within the original seed while a physical digit can require 652 rows. Choosing the model once above the resulting 1,077-row package keeps the original predecessor induction available when the operand read is opened. [Budget proof](../../theories/self_consistency/ArithmeticFusedOperandDigitBudget.v) · [Fixed-checker read](../../theories/self_consistency/ArithmeticFusedOperandDigitCompact.v)
+
+## 27 November 2026 — use the original argument index at the firing
+
+Use the source application’s two typing lookups to rule out a variable argument naming the selected operator. Its raw residual is a variable and admits the established non-lambda classifier comparison at every grade. Reconstruct the codomain receipt from the original dependent read and the substitution interchange law. [Exposed argument](../../theories/self_consistency/ArithmeticFusedExposedVariableGrade.v) · [Original square](../../theories/self_consistency/ArithmeticFusedOriginalSortSquare.v)
+
+## 27 November 2026 — retain the original clock on both product components
+
+Project the domain and codomain substitutions from the same application that supplied the result read. Invert its product formation at the original checker’s predecessor clock. The designated comparison checker supplies the product normality. The codomain comparison uses the actual lifted operand, cutoff one and both extended contexts. This preserves access to the original application’s classifier read inside either component. [Component rows](../../theories/self_consistency/ArithmeticFusedSpineComponentRows.v)
+
+## 27 November 2026 — compare the caller's observed type after recovering its read
+
+A comparison of sorts can use the two paid substitution/read receipts and an independently typed subject endpoint. At a guarded callee a fresh common checker recovers the subject type from the receipts and typing functionality identifies it with the observed type. This avoids requiring the target classifier's typing as an input to that comparison. [Agreement](../../theories/self_consistency/ArithmeticFusedPaidClassifierAgreement.v)
+
+## 27 November 2026 — preserve the cutoff of each physical substitution
+
+Read the original caller’s substitution at the cutoff recorded by the retained path. The beta return of the lambda exposed there still substitutes at zero in its own body. Use the original lookup and simultaneous offsets of the declaration and its classifier to recover both formation grades in the retained context. [Retained lookup](../../theories/self_consistency/ArithmeticFusedPrefixFormationVariable.v)
+
+## 27 November 2026 — price the actual histories and compare both maxima
+
+Use the named digit and the callee suffix to bound the terms in the return. A working base at height 652 and the 1,264-row read reserve fit in the available 3,413 rows. Pack the four witnesses against the original 3,671-row bound. Extract endpoint scope from its normality using those same digit bounds. [History bounds](../../theories/self_consistency/ArithmeticFusedPaidCopyBounds.v) · [Observed return](../../theories/self_consistency/ArithmeticFusedPaidObservedReturn.v)
+
+On the original operator spine, use each product’s formation at the specified whole sort. A source sort tail has grade zero before and after the read, so both maxima determine the successor of the domain grade. A source sort domain fixes both domain grades to zero and determines the tail when the product grade is at least two. [Formation proof](../../theories/self_consistency/ArithmeticFusedSpineRigidFormation.v)
+
+## 27 November 2026 — price physical reads before rejoining the typing proof
+
+The original physical callee suffix pays for the subject script. The signed source ReadN and its two actual substituted endpoints give a bounded Standard prefix for the classifier. Moving either read to a later digit only decreases its cost. Recover the exact raw substitution from scoped inputs in 153 rows, then recover the same ReadN script using 164 rows over the larger field bound. Pack both receipts in the designated intermediate checker using its existing witness bound. [Script recovery](../../theories/self_consistency/ArithmeticFusedPaidReadReturn.v) · [Bounded return](../../theories/self_consistency/ArithmeticFusedPaidCopiedReturn.v)
+
+## 27 November 2026 — identify the literal callee codes from the existing mark
+
+Use both grades of the marked lambda and the typing of its original application to construct the bounded shift comparison at index zero. This determines both numeral codes of the variable’s product in its extension. The physical return uses this actual mark and joins the shortened body history to the corresponding digit of the operand history. [Zero lookup](../../theories/self_consistency/ArithmeticFusedMarkedZeroGrades.v) · [Joined histories](../../theories/self_consistency/ArithmeticFusedCopiedFiringHistories.v)
+
+## 27 November 2026 — reconstruct the callee product from its caller
+
+Use the inner original application to recover the sort of its product classifier, and the outer application to recover both graded components. Type the normalized product at that sort in the checker containing the normalized children. Extract the physical callee body history from the proper operator’s first sweep so the reducing operand is the one actually substituted at the firing. [Product typing](../../theories/self_consistency/ArithmeticFusedCallerProductTyping.v) · [Physical history](../../theories/self_consistency/ArithmeticFusedCopiedBodyHistory.v)
+
+## 27 November 2026 — construct the witness at the normal operand
+
+Construct a self-pass from the operand’s actual normality, then allocate the two physical substitutions independently. Invert the normalized lambda at the product classifier from the five child judgments to type the body in the callee context. The earlier caller supplies the identity of the returned product. [Callee construction](../../theories/self_consistency/ArithmeticFusedMarkedNormalCallee.v) · [Use of the child judgments](../../theories/self_consistency/ArithmeticFusedMarkedChildReturn.v)
+
+## 27 November 2026 — read both components with an annotated witness
+
+Given the original read of a product, substitute through both the subject `λ U. V` and its classifier `Π U (𝓤 b)`. Invert the returned lambda to type the body at its actual sort code. The classifier's right child has grade zero, so its total grade determines the domain grade independently of the body. At an interior application, use a single prescribed comparison checker throughout the spine and identify sort codes by numeral injectivity. A reducing argument uses one source script bound per component across all its history digits. [Witness](../../theories/self_consistency/ArithmeticFusedSelectedProductWitness.v) · [Fixed-checker formation](../../theories/self_consistency/ArithmeticFusedSpineProductFormation.v) · [Operand history](../../theories/self_consistency/ArithmeticFusedMarkedOperandHistory.v)
+
+## 27 November 2026 — compare the caller along the operand history
+
+A physical firing can substitute an earlier argument than the one typed by the lower worker. Keep both argument values and independent body and classifier pass tables. At a one-step return the rank-one worker and the greedy substitution comparison construct the two final reads. For a caller with an arbitrary recorded operand history, use the actual digit, invert the returned product in the callee checker, and identify each component with its original sort code. Comparing only the two maxima loses the smaller grade. [Signed return](../../theories/self_consistency/ArithmeticFusedMarkedCallerReturn.v) · [Read construction](../../theories/self_consistency/ArithmeticFusedMarkedOperandSweep.v)
+
+## 26 November 2026 — construct the callee row from its inputs
+
+Use the signed lambda’s domain grade to choose the lower worker. Keep the subject and classifier substitution/read pairs separate since their tables, raw results and scripts may differ. Compare the normalized domains before transporting codomain typing to the common extension. Use numeral injectivity to retain both literal sort codes in the callee checker. At the outer rules, a product of two sorts can be retyped directly in the parent and its actual extension with the original product formation grades. Its substitution is fixed at both binder cutoffs, so this case uses the original physical history at any length. [Row](../../theories/self_consistency/ArithmeticFusedMarkedCalleeHistory.v) · [Grade transport](../../theories/self_consistency/ArithmeticFusedMarkedCalleeGrades.v) · [Source case](../../theories/self_consistency/ArithmeticFusedSourceLiteralProduct.v)
+
+## 26 November 2026 — compare the captured product before applying its argument
+
+Compare the two offsets of the same declaration before applying the inner argument. At a spine frame use the signed left child to locate the original application and both of its ReadN subderivations. Its domain uses the argument at cutoff zero. Its codomain uses the actual shifted argument at cutoff one. A source sort tail forces both codomain grades to zero, so successor injectivity recovers the two domain grades. For a source sort domain, both domain grades are zero and a whole grade above one forces the other component to attain the maximum. For a guarded argument, apply the complete rank-zero single-substitution worker to the actual normal formation. The worker types the raw result at the unchanged literal sort, and ReadN identifies the caller’s output by normal identity. This removes all shape restrictions on the domain. For the dependent codomain, install the actual rank-zero environment in the returned-product theorem. Its lifted environment types the result under the new domain. This identifies both component grades for every guarded original call. At a copied lambda operand retain the signed body row, its grade and the strict bound on its domain grade for the next call. [Captured product](../../theories/self_consistency/ArithmeticFusedSelectedResultCaptured.v) · [Component reads](../../theories/self_consistency/ArithmeticFusedSelectedResultComponents.v)
+
 ## 26 November 2026 — preserve the application path when a copied call returns a function
 
 Use the authenticated term address and its matching mark address to locate the selected application. Retain the signed typing, copied argument and product information of every intervening application during the left-spine induction. The final existential location alone omits these intermediate judgments. For a signed original operand whose root is a non-lambda, the original checker and signed table already imply a variable head at any carrier containing the term. For a copied term already shaped as a lambda, use the stored selected-variable law or the original nested-lambda reading. Focus further induction on copied application terms that acquire lambda shape during subsequent reductions. [Spine fold](../../theories/self_consistency/ArithmeticFusedOccurrenceCopySpineFold.v) · [Signed neutral](../../theories/self_consistency/ArithmeticDevelopedSignedNeutral.v) · [Immediate reading](../../theories/self_consistency/ArithmeticFusedPathDeclarationNestedSite.v)

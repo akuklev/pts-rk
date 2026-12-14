@@ -2,7 +2,7 @@
     body grades of its actual product formation. Both child labels retain
     their lexical and free-variable certificates. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
  ArithmeticOrderDeductions ArithmeticInductionSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticMaximumFunctionality
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda ArithmeticLambdaClassifierComponents
  ArithmeticRankedRedexProgram ArithmeticRankStampChildren ArithmeticSelectedDeclarationHead ArithmeticTypingShiftSetup ArithmeticSelectedStampWitness
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticLambdaGradeDecoration.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation lam:=(binary TLam).
@@ -30,7 +30,6 @@ Lemma typed_ren X n D A t C c v a i b j f:rename_formula f (typed X n D A t C c 
 Proof. unfold typed;cbn [rename_formula];rewrite number_rename,typing_rename,!ArithmeticBinaryConstructors.binary_rename,ArithmeticLambdaClassifierComponents.source_ren;reflexivity. Qed.
 Definition marked X n D A body cv av bv l h r j:=And (payload X n D (lam A body) cv (bind cv av l r)(Succ Zero))
  (And (payload X n D A Zero l h)(payload X (Succ n)(exd D A) body bv r j)).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition label G X S1 n D A t C c cv a av b bv l h r j (M:derives G (ready X)) (I:derives G (frame S1 X))
  (T:derives G (typed X n D A t C c cv a av b bv)) (L:derives G (payload X n D A Zero l h)) (R:derives G (payload X (Succ n)(exd D A) t bv r j)):
  derives G (marked X n D A t cv av bv l h r j).

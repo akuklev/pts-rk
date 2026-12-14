@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "dune",
+    "build",
+    "--root",
+    "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/pristine-sources",
+    "--build-dir",
+    "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/pristine-build",
+    "--cache=disabled",
+    "--display=short",
+    "--no-buffer",
+    "-j",
+    "2",
+    "theories/Ranks.vo"
+  ],
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/pristine-sources",
+  "end": "2026-11-27T10:54:02.911189+00:00",
+  "exit": 0,
+  "log_sha256": "13dca49f11c61eb6d658de5f3e176db1a71132bed0d609e266631721749c4980",
+  "seconds": 3.1963138330029324,
+  "start": "2026-11-27T10:53:59.714878+00:00"
+}

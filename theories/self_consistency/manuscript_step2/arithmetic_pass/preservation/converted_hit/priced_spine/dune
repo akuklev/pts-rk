@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptPricedSpine)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptArithmeticPass
+  ManuscriptArithmeticTyping ManuscriptPassLabels ManuscriptPositiveDescent ManuscriptPrincipalLambda
+  ManuscriptConvertedOperator ManuscriptHitCaller ManuscriptHitCommon ManuscriptHitFamilies
+  ManuscriptDeletionSeed ManuscriptErasureLifting ManuscriptSourceSix ManuscriptPassCertificateCost
+  ManuscriptArithmeticDecoration AgreementIntegration))

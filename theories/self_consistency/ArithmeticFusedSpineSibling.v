@@ -3,7 +3,7 @@
     typing entry is reconstructed; for general values the excluded lambda
     follows in the later source observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDomainDeductions ArithmeticClauseFormula ArithmeticCallSyntax ArithmeticCallBounds ArithmeticPairDeductions
  ArithmeticCheckerProgram ArithmeticNormalizedProgram ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup ArithmeticSupportedLiftResult ArithmeticJointEnvironment ArithmeticFusedWorkerRow
@@ -15,14 +15,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSpineSibling.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation var:=(unary TVar).
 Local Abbreviation wf:=ArithmeticFusedWorkerRow.wf.
 Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed.
 Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum.
 Local Abbreviation run N op xs:=(ArithmeticHereditaryFacts.fact (worker_table N) (Succ (worker_bound N)) op xs).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition spine O P N m (f:nat->term):=let K:=src P in
  And (ArithmeticSupportedLiftResult.shifted K (f 4) (f 5)) (And (ArithmeticFusedSpineTelescope.context O (f 0) (f 1))
  (And (ArithmeticJointEnvironment.environment O K K m Zero (f 0) (f 1) (f 2) (f 3) (f 4)) (And (wf K (f 2) (f 3))

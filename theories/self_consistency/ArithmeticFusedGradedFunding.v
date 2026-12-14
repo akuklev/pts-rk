@@ -3,7 +3,7 @@
     Only the original physical data, arity, and horizon enter the price. *)
 From Stdlib Require Import Lists.List Lia.
 From Ltac2 Require Import Ltac2.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticAdditionCancellation
  ArithmeticDigitBounds ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticTermTowerBounds ArithmeticProjectedBinderHeight ArithmeticNeutralSquareHeights
@@ -20,7 +20,7 @@ Set Default Proof Mode "Classic".
 Module ArithmeticFusedGradedFunding.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation tower := ArithmeticTermTowerBounds.iterate.
 Local Abbreviation height := ArithmeticTermTowerBounds.height.
 Local Abbreviation floor := ArithmeticFusedFutureAnchor.floor.
@@ -30,8 +30,6 @@ Local Abbreviation resource := ArithmeticFusedReentryCarrier.target.
 Local Abbreviation inside := ArithmeticFusedFutureObserverChoice.input.
 Local Abbreviation high := ArithmeticFusedFutureObserverChoice.reentry.
 Local Abbreviation small s := (ArithmeticFusedEnvironmentWidth.limit (bound s)).
-Local Ltac field H := first [exact H | exact (and_left _ _ _ H) |
- let X := constr:(and_right _ _ _ H) in field X].
 Definition seed s := Add (ArithmeticFusedPhysicalPrices.prefix_bound s)
  (Exp (ArithmeticOffsetShiftEnvelopes.exponent (duration s) (small s) (small s))).
 Definition cost width horizon data arity price :=

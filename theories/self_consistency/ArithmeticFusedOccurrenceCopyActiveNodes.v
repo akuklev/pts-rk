@@ -2,13 +2,13 @@
     child keeps the original occurrence, its own decoration and the
     substitution actually used at that depth. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticRankedOccurrenceInduction ArithmeticRankedRedexProgram ArithmeticSelectedStampProgram ArithmeticSelectedStampViews
  ArithmeticUniformStampObservers ArithmeticOffsetShiftEnvelopes ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceBinderAction
  ArithmeticFusedOccurrenceCopyTreeLive ArithmeticFusedOccurrenceCopyActive ArithmeticFusedOccurrenceCopyActiveSite.
 Module ArithmeticFusedOccurrenceCopyActiveNodes.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation test:=ArithmeticRankedOccurrenceInduction.test. Local Abbreviation rank:=ArithmeticUniformStampObservers.row.
 Local Abbreviation guard:=ArithmeticUniformStampObservers.guard_size. Local Abbreviation models:=ArithmeticUniformStampObservers.models.
 Local Definition sel(p:fs)n k t l g:=ArithmeticSelectedStampProgram.selected(p 9)(guard p)n k t l g.
@@ -17,7 +17,6 @@ Local Abbreviation app:=(binary TApp). Local Abbreviation stamp:=ArithmeticRanke
 Local Abbreviation settings:=ArithmeticFusedOccurrenceCopyActiveSite.settings. Local Abbreviation active:=ArithmeticFusedOccurrenceCopyActive.active.
 Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models. Local Abbreviation moves:=ArithmeticOccurrenceCopyDescent.move.
 Local Abbreviation btag:=ArithmeticSelectedStampViews.btag. Local Abbreviation images:=ArithmeticOccurrenceBinderAction.images.
-Local Ltac get H:=first[exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem application G Q R w p cb aux d n k arg mark price f x j fl xl gf hf gx hx y z v bl cl
  (M:derives G(models p))(C:derives G(cm cb))
  (old:derives G(good Q p(Succ n)(app f x)(stamp j fl xl)))

@@ -1,7 +1,7 @@
 (** Normality at the first paid digit and at the actual end of any
     longer stored history. The initial term needs only its live stamp. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticOrderDifference ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticDigitTotality
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourcePackets ArithmeticTypedModelSyntax ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection
  ArithmeticDevelopedPrefixClock ArithmeticDevelopedNormalDigit ArithmeticUniformHistoryNormal ArithmeticUniformHistoryStamp ArithmeticUniformSweepSite ArithmeticUniformSweepProvenance
@@ -9,13 +9,12 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
  ArithmeticLambdaWorkerProfile ArithmeticDomainSyntax ArithmeticDevelopedDeadline ArithmeticPositiveBinderSplit.
 Module ArithmeticDevelopedEndpoint.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation fr:=ArithmeticParallelPassObservation.frame. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history.
 Local Abbreviation digit:=ArithmeticBoundedDigits.digitF. Local Abbreviation live:=ArithmeticUniformHistoryStamp.live. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation models:=ArithmeticUniformStampObservers.models. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size.
 Local Abbreviation pay:=ArithmeticUniformSweepSite.supplied. Local Abbreviation allowed:=ArithmeticUniformSweepSite.allowed. Local Abbreviation rules:=ArithmeticUniformSweepProvenance.rules.
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
 Definition at_digit G A p q n t end0 len H g j cap z X (law:rules A)(supplied:derives G(pay p q cap))(enable:derives G(allowed A p q))
  (h:derives G(hist(q 0)(q 5)n t end0 len H))(start:derives G(live A p cap n t g))(clock:derives G(Eq len(Add j cap)))
  (named:derives G(digit H(Succ(q 0))j z))

@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptObservationCost)
+ (package pts-rk)
+ (theories Stdlib PTSrk PTSrk.SelfConsistency PTSrk.FiniteObservations))

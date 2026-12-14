@@ -3,7 +3,7 @@
     push the resulting reading through the original application result prefix.
     This direction does not consume a reading of the hidden result classifier. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourcePackets ArithmeticTypedSourceTransfer
  ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticStandardProgram ArithmeticStandardChainSyntax ArithmeticParallelPassObservation ArithmeticTypedSourceParallelContractum
  ArithmeticDevelopedReadbackAgreement ArithmeticDevelopedClassifierPrefix ArithmeticDevelopedStandardForward ArithmeticSourceSubstitutionRawReadback ArithmeticFusedPathDeclarationSquare
@@ -12,15 +12,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticDevelopedApplicationResult.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation fr:=ArithmeticParallelPassObservation.frame. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next. Local Abbreviation result:=ArithmeticDevelopedStandardForward.result.
 Local Abbreviation raw W R k u X V:=(fact R(Succ W)Substitute[k;u;X;V]). Local Abbreviation model0 W R:=(model W R(Succ W)).
 Local Abbreviation diagram:=ArithmeticFusedPathDeclarationSquare.diagram.
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let b:=constr:(and_right _ _ _ h)in field b].
-Local Ltac lift m h law:=let v:=fresh in pose proof(m _ h)as v;rewrite law in v;exact v.
 Definition total G PA PB Z q W R n ar br na nb ha hb total0 value rounds L X
  (ma:derives G(conditions PA))(mb:derives G(conditions PB))(mz:derives G(conditions Z))(frame:derives G(fr q))
  (a:derives G(read PA n ar ha na))(b:derives G(read PB(Succ n)br hb nb))(mr:derives G(model0 W R))(sub:derives G(raw W R Zero ar br total0))

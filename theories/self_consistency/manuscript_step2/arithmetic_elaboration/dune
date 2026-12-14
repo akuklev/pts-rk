@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptArithmeticElaboration)
+ (package pts-rk)
+ (modules Allocation Classifier ConversionInput FieldSelection LeafOccurrence SortOccurrence NumericFormation
+  OriginalRowRanks PassDepth PassScopeInduction PassScopePacket PassScopeStep PassScopes
+  PhysicalOccurrence SourceCapInduction SourceCapPacket SourceCapRoot SourceCapRows
+  SourceCapStep SourceGrade SourcePacket)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptArithmeticDecoration
+  ManuscriptArithmeticEquations ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptDegreeDescent ManuscriptObservationCost))

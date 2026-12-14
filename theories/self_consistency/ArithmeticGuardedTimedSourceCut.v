@@ -2,7 +2,7 @@
     source rules. Both child histories and the extra rows at an actual
     firing come from those rules' own reservation. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticSourceLocations ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedSourceImages ArithmeticSourceApplicationSelection ArithmeticSourceApplicationObservations ArithmeticTypedSourceParallelEntries
  ArithmeticTypedSourceParallelFunding ArithmeticTypedSourceParallelResiduals ArithmeticTypedSourceParallelContractum ArithmeticTypedSourceLocalSweeps
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedTimedSourceCut.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation obs:=ArithmeticSourceApplicationObservations.observations. Local Abbreviation sel:=ArithmeticTypedSourceParallelEntries.selected.
 Local Abbreviation ann:=ArithmeticTypedSourceParallelEntries.annotation. Local Abbreviation sub:=ArithmeticTypedSourceParallelEntries.subject.
 Local Abbreviation seen:=ArithmeticSelectedSourceHistories.seen. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
@@ -19,7 +19,6 @@ Local Abbreviation ready:=ArithmeticParallelPassBounds.ready. Local Abbreviation
 Local Abbreviation shr:=ArithmeticTypedSourceParallelContractum.shared. Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation pair:=ArithmeticTypedSourceParallelResiduals.certificate. Local Abbreviation hit:=ArithmeticGuardedTimedApplication.exposed.
 Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda. Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Definition children G b e mid stop r d h C p w s mode v q j k u z f a
  (O:obs G b e mid stop r d h C p w s mode v q j k u z)(E:derives G (Eq (sub mode w)(app f a))):
  derives G (pair v (p 0)(ann mode w) f a (w 2)(w 15)).

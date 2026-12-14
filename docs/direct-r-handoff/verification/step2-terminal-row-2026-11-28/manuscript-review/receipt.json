@@ -1,0 +1,56 @@
+{
+  "original_archive": "/Volumes/Untitled/akuklev/Documents and Learning.tar",
+  "retrieval": "Opened the tar read-only, copied regular members individually to _build/step2-manuscript-review on the system drive.",
+  "comparison_sources": {
+    "Documents and Learning/Reading and Office Files/Logical_and_computational_strength_of_PTS_rk_bounded_soundness.pdf": {
+      "size": 525897,
+      "sha256": "459f1f833e3239fdf2b97c2be0e1a23749cce7e6bea1ea298ed7092991b798c3"
+    },
+    "Documents and Learning/TeX and Source/Logical_and_computational_strength_of_PTS_rk_bounded_soundness.tex": {
+      "size": 94456,
+      "sha256": "ee41cd7cd3d5f39c292056e1a0f3393d58d3115ba5031bf07c0eaa6083dafb30"
+    },
+    "Documents and Learning/Reading and Office Files/Logical_and_computational_strength_of_PTS_rk_proposed_consistency_proof.pdf": {
+      "size": 572058,
+      "sha256": "6db061e8b4d930a604a96d4e288064b6dff2d12fcfadb8243512ea3f88c3e43f"
+    },
+    "Documents and Learning/TeX and Source/Logical_and_computational_strength_of_PTS_rk_proposed_consistency_proof.tex": {
+      "size": 126834,
+      "sha256": "68a42cb6c054a13bd38d3dd28f1ec14682ff232ae09fc28d55afb7df5bc32ac0"
+    },
+    "Documents and Learning/Reading and Office Files/Logical_and_computational_strength_of_PTS_rk_Zermelo_revision.pdf": {
+      "size": 621028,
+      "sha256": "26be6d4004fc5c55bfa8a8c0d7a5480c6b53ebf3503ac492b75e58c8b8ca9805"
+    },
+    "Documents and Learning/TeX and Source/Logical_and_computational_strength_of_PTS_rk_Zermelo_revision.tex": {
+      "size": 162315,
+      "sha256": "0c3a1cd7671abf61e980426e9174344946691d2c260c9c74bdcb1bacb68435c8"
+    }
+  },
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "rocq": "9.2",
+  "replay": "Set PTSRK_ROOT to the checkout and run bash check.sh in a writable copy of this evidence directory.",
+  "compiler_exit": 0,
+  "recursive_kernel_exit": 0,
+  "loaded_libraries": 282,
+  "assumptions": "Closed under the global context",
+  "source_sha256": "aef230a3bd307c985f7e85e78ac3db671ee8be81270c96a831831f4caa403ff8",
+  "object_sha256": "fa336d0c29d1019407e5d740dceff1fe274cf277ff980179916434743a249ab9",
+  "kernel_log_sha256": "6bb3fbcfadf61a3b94ff01ed817242cea0ce8bbd90c1bad6c7e21a6210a13710",
+  "declarations": [
+    "remove_cut",
+    "from_witnessed_soundness"
+  ],
+  "closed_reports": 2,
+  "independent_linux": {
+    "host": "l2hab",
+    "start_utc": "2026-11-29T21:07:53Z",
+    "end_utc": "2026-11-29T21:08:13Z",
+    "recursive_kernel_exit": 0,
+    "compiler_exit": 0,
+    "loaded_libraries": 282,
+    "closed_reports": 2,
+    "object_sha256": "a621cfd64733b5f4d15e8c89129c63b8be3a05c92bfbeadc54f7b7aaf422a03d",
+    "kernel_log_sha256": "8049100e2b3757c5f47e24d6a75bd53d4c908b5a616d7d0f9da87a9bbec9655e"
+  }
+}

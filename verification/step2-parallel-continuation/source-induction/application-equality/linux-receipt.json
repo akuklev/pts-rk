@@ -1,0 +1,30 @@
+{
+  "checked": 130,
+  "checked_by_prior_hash": 4443,
+  "coverage_sha256": "4ccc96f5d4c015b8d3f4f51dfadbc09c44ed08c7bc32fbb42c526ea43727c334",
+  "direct_imports": 96473,
+  "directory": "/home/akuklev/pts-rk-step2.QkHy3sCq/app-equality.vorio2gd",
+  "end": "2026-11-30T07:30:13.614874+00:00",
+  "host": "l2hab",
+  "loaded": 4573,
+  "reports": [
+    "ApplicationEqualityRows.left_rule14",
+    "ApplicationEqualityTransport.projected14",
+    "ApplicationEqualityTransport.with_formation14",
+    "ApplicationEquality.physical14",
+    "ApplicationEquality.application_equality_builder"
+  ],
+  "same_pristine_footer": true,
+  "source_plan_sha256": "0d136f99982059ccd273efb14f97da35631002a717046f2fe02678624ff82e27",
+  "sources": 39,
+  "start": "2026-11-30T07:28:34.199528+00:00",
+  "supplemental": [
+    "LocalLookup.AbsentSubject",
+    "LocalLookup.BinderOrigin",
+    "LocalLookup.LiteralIntroduction",
+    "LocalLookup.OriginalIntroduction",
+    "LocalLookup.PassProductApp",
+    "LocalLookup.SignedRoute"
+  ],
+  "uncovered": 0
+}

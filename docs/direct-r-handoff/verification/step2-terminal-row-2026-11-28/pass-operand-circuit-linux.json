@@ -1,0 +1,117 @@
+{
+  "anchor_only": [],
+  "archive": "pass-operand-circuit-linux.tar.gz",
+  "archive_sha256": "f6c1c86372b57ecf86bf5d9b3d15aaddaf949922ed6303bfff9335cb88215ba4",
+  "base_inventory_sha256": "0973f230550c04a5b0fb952f1b86727612fb73ba2e66db8cbbb6a386e269115e",
+  "baseline_manifest_sha256": "60915f621d32055863a3c3bcbc05f5e385cd711a98a6c7bd3fad791c6718e0ba",
+  "baseline_receipt_sha256": "80faf44d0d72b4049397a93be9201907ef7fe950ed18f2ed004d74560be7e322",
+  "contents_sha256": "b752828023a50cc314d63b848795376acc708f712561082fbb15af5d670d33ee",
+  "declarations_log_sha256": "9553be9ec8905d2d8758bea80a89517410a6dc090f59fafc3e698b5ede2df4e0",
+  "different_native_objects": [
+    "CancelDetour.Circuit",
+    "CancelDetour.Instructions",
+    "LocalLookup.PassCircuit",
+    "LocalLookup.PassOperand",
+    "SignedDescent.Operand"
+  ],
+  "direct_imports": 69308,
+  "directory": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/operand-circuit.fream_of",
+  "elapsed_seconds": 192.1,
+  "end": "2026-11-29T19:38:18.225293+00:00",
+  "fresh": [
+    "CancelDetour.Circuit",
+    "CancelDetour.Instructions",
+    "LocalLookup.PassCircuit",
+    "LocalLookup.PassOperand",
+    "SignedDescent.Operand"
+  ],
+  "fresh_reports": 9,
+  "generation": "build.8f1mmm98",
+  "inherited": 3175,
+  "kernels": {
+    "author": {
+      "checked": 90,
+      "log_sha256": "8838f8d74fccf3d0827143f8ebe3f6836ac552c8ded4383062b3dc206a3ec38d",
+      "manifest_sha256": "aaa2d0e40e2f907619bde3a9f30a0118d9335ea9d4109f93662812207729363e",
+      "seconds": 48.652
+    },
+    "rebuilt": {
+      "checked": 90,
+      "log_sha256": "8048d9d4eb11c8c4c51f8a84ab8d2796d86b4210ea4300dfd5182bae5b614a46",
+      "manifest_sha256": "731c236358a38fa0b762dd64851a9700da3ede95d76adeaf1896eba978c99798",
+      "seconds": 47.787
+    }
+  },
+  "launcher_sha256": "c01da1720b36b2ea01d28080b31e8d9a3c0cc4a568f1dd890aafaadb033d0dbd",
+  "loaded": 3180,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "reports": [
+    "CancelDetour.Circuit.emit",
+    "LocalLookup.PassCircuit.instruction",
+    "LocalLookup.PassOperand.chart",
+    "LocalLookup.PassOperand.principal",
+    "SignedDescent.Operand.mixed",
+    "SignedDescent.Operand.distinct",
+    "SignedDescent.Operand.paid_fiber",
+    "SignedDescent.Operand.return_eq",
+    "SignedDescent.Operand.principal"
+  ],
+  "root_intersection": 3177,
+  "root_reports": [
+    "LocalLookup.PassCircuit.instruction",
+    "LocalLookup.PassOperand.chart",
+    "LocalLookup.PassOperand.principal"
+  ],
+  "roots": [
+    "LocalLookup.PassCircuit",
+    "LocalLookup.PassOperand"
+  ],
+  "source_build_seconds": 88.84,
+  "sources": {
+    "CancelDetour.Circuit": "593a72baaad3cad325af97dab58223f01201dbb94feaabe6cb4d65ecfb0e74d1",
+    "CancelDetour.Instructions": "49722128ff41cc408c8d5dd3fe9c479b5a1c4412a12eae6e420b69ff07a6d1a4",
+    "LocalLookup.PassCircuit": "1c7e509bb3b0563d504ae1a941fe93d6bc67d79a52725f7e527ed5f2fbd4baba",
+    "LocalLookup.PassOperand": "383d3901fcd92a81d6a909a2a44ed703847103dd9aba5f5c9933603123e946b8",
+    "SignedDescent.Operand": "0de3b933c9d3c97e427bc0947ec246988f27fd967aeceea9bee98858f2e6c1bf"
+  },
+  "sources_archive": "pass-operand-circuit-linux-sources.tar.gz",
+  "sources_archive_sha256": "79ae65c0379684bab966b36a885197e835ec5d4ec14b22a90ae7ca74103cd6e9",
+  "sources_sha256": "f6831c8f52f45b141bf9713d8be3728efd1c82a2fcefb1b9e04030e227b5cadc",
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "uncovered": 0,
+  "unions": {
+    "LocalLookup.PassCircuit": 3177,
+    "LocalLookup.PassOperand": 3180
+  },
+  "unions_sha256": "0cd8901c225696aa119318e6382ea76a5f31134d4f3c38c8e5899fcf1cfeebd6",
+  "unique_union": 3180
+}

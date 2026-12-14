@@ -2,7 +2,7 @@
     operand classifier weakened once for the declaration and once for
     every retained binder. Each successor lookup exposes its own shift. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticCallBounds ArithmeticDiscreteOrder
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticClauseFormula ArithmeticBoundedQuantifierBlocks
  ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
@@ -29,7 +29,7 @@ Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path. Local Abbreviati
 Local Abbreviation slots:=ArithmeticFusedSymbolicPathPrices.slots. Local Abbreviation val:=ArithmeticFusedSymbolicVectorClock.value.
 Local Abbreviation assign:=ArithmeticFusedSymbolicVectorClock.assignment. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation ext:=(binary GExtend). Local Abbreviation get Q C i T:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[C;i;T]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let rest:=constr:(and_right _ _ _ h) in field rest].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 
 Definition point Q F a j C T:=Imp(get Q C j T)(off F Zero(Succ j)a T).

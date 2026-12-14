@@ -3,7 +3,7 @@
     protected root may be deeper; every requested cutoff still respects
     the old root. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
  ArithmeticAdditionAssociativity ArithmeticDigitBounds ArithmeticDiscreteOrder ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
@@ -30,7 +30,7 @@ Local Abbreviation limit:=ArithmeticFusedInsertionPaths.limit.
 Local Abbreviation wp:=W.Parameters.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation sb:=subst_term.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let p:=constr:(and_right _ _ _ h) in field p].
+Import EAProofTactics.ProjectField.
 
 Definition widen G Q r r' e h m n D t A d it k X u V
  (base:derives G (Le r r')) (span:derives G (Le e h))

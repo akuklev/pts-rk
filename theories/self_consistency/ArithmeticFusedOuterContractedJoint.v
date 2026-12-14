@@ -2,7 +2,7 @@
     residual validity. Observation of the empty path supplies every ordinary
     prefix in the caller's selected window. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedReplacementSyntax ArithmeticTypedDestinationCarriers ArithmeticWorkerConstructionSetup ArithmeticTypingOffsetOrigin
@@ -24,7 +24,7 @@ Local Abbreviation low s v t x:=(replaced (K s) one (depth v) (env v) t x).
 Local Abbreviation scope:=ArithmeticTypingOffsetOrigin.type_scope.
 Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation valid:=ArithmeticFusedIndexedSlots.result.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let b:=constr:(and_right _ _ _ h) in field b].
+Import EAProofTactics.ProjectField.
 
 Definition high G s v r n E t x (start0:derives G (start s v)) (raw:derives G (replaced (K s) r n E t x)):
  derives G (replaced (interpretation s) r n E t x).

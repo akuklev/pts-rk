@@ -1,7 +1,7 @@
 (** The normal classifier of a generated operand comes from the caller. The
     two independent substitutions can name any physical digit of its history. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticSubstitutionCrossModel ArithmeticSourceModelWitnesses
  ArithmeticDevelopedReadback ArithmeticDevelopedReadbackFixed ArithmeticDevelopedReadbackSupply ArithmeticDevelopedReadbackAgreement ArithmeticDevelopedOperandRow ArithmeticDevelopedOperandHistory
  ArithmeticDevelopedClassifierCaller ArithmeticDevelopedClassifierGrades ArithmeticGuardedSubstitutionSweep ArithmeticProjectedRawInput ArithmeticParallelPassObservation
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticDevelopedOperandComparison.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation read:=ArithmeticDevelopedReadbackSupply.reading. Local Abbreviation nfread:=ArithmeticTypedSourcePackets.read.
 Local Abbreviation raw:=ArithmeticGuardedSubstitutionSweep.raw. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
@@ -18,7 +18,6 @@ Local Abbreviation model0 W R:=(model W R(Succ W)). Local Abbreviation hist:=Ari
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame. Local Abbreviation digit:=ArithmeticBoundedDigits.digitF.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation adv:=ArithmeticFusedSymbolicClassifierAdvance.advanced.
 Local Abbreviation prod:=ArithmeticFusedSymbolicReadProduct.product. Local Abbreviation interface:=ArithmeticGreedyBetaInterfaces.interface.
-Local Ltac lift m a law:=let h:=fresh in pose proof(m _ a) as h;rewrite law in h;exact h.
 Definition align G Q P b W R n B z d u X target e value
  (mq:derives G(conditions Q))(mp:derives G(conditions P))
  (row:derives G(ArithmeticDevelopedOperandRow.row (syntax_bound Q)(syntax_table Q)(normal_bound Q)(normal_table Q)b n B z d u X))

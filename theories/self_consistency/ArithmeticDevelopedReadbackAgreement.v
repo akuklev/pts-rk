@@ -1,17 +1,16 @@
 (** Compare independently allocated readbacks at the same term and form
     products of normal components in an explicitly large enough checker. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticSourceModelWitnesses ArithmeticTypedModelSyntax ArithmeticTypedSourceTransfer
  ArithmeticCheckerProgram ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticFusedZeroSelection ArithmeticNormalizedProgram ArithmeticNormalConstructors ArithmeticBinaryConstructors ArithmeticReadbackFunctionality
  ArithmeticDevelopedReadbackSupply ArithmeticCallSyntax.
 Module ArithmeticDevelopedReadbackAgreement.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation read:=ArithmeticDevelopedReadbackSupply.reading. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation pi:=(ArithmeticCheckerProgram.binary TPi). Local Abbreviation call:=ArithmeticNormalizedProgram.query.
-Local Ltac lift m H law:=let h:=fresh in pose proof (m _ H) as h;rewrite law in h;exact h.
 Definition together G P Q x Z (mp:derives G(conditions P))(mq:derives G(conditions Q))
  (go:forall J f K,mv G J f->derives J(conditions K)->derives J(inc(rename_parameters f P)K)->derives J(inc(rename_parameters f Q)K)->
  derives J(Le(rn f x)(normal_bound K))->derives J(rename_formula f Z)):derives G Z.

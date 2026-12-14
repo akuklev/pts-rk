@@ -2,7 +2,7 @@
     predecessors. The retained head is in the returned lambda body.
     At the selected variable the query follows the caller's argument.
     Neither premise specifies a reading or an output grade. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOccurrenceCopyCarrier ArithmeticStampCopySupply ArithmeticFactTransport ArithmeticOccurrenceRouteAlternatives ArithmeticFusedSymbolicSelectedCopy ArithmeticFusedOccurrenceCopyTreeLive ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticUniformRankedNodes ArithmeticUniformStampObservers
  ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta ArithmeticUniformSweepSite ArithmeticUniformSweepProvenance ArithmeticUniformContractumSupply ArithmeticLiftedPassEdges
  ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRouteSteps ArithmeticFusedOccurrenceCopyFlow ArithmeticFusedOccurrenceCopyHead ArithmeticFusedOccurrenceCopyChoice ArithmeticFusedOccurrenceCopyRoot
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticFusedOccurrenceCopyBetaEdge.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation shape:=ArithmeticFusedOccurrenceCopyHead.shape. Local Abbreviation picked:=ArithmeticFusedOccurrenceCopyChoice.picked. Local Abbreviation key:=ArithmeticFusedOccurrenceCopyRequests.key.
 Local Abbreviation answers:=ArithmeticFusedOccurrenceCopyMotive.answers. Local Abbreviation responds:=ArithmeticFusedOccurrenceCopyRequests.responds.
@@ -27,7 +27,6 @@ Definition routes G Q p cb (s r:fs) n t l:=forall K f i j,ext G K f->
  derives K(Le i(rank(ren f p)))->derives K(Le j(rank(ren f p)))->
  derives K(key Q true(ren f p)(rn f n)(rn f t)(rn f l)i j)->
  derives K(origins Q(ren f p)(ren f cb)(ren f s)(ren f r)i j).
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition apply_sources G Q p cb (s r:fs)i j
  (I:derives G(Le i(rank p)))(J:derives G(Le j(rank p)))(H:derives G(origins Q p cb s r i j))
  (L:derives G(local Q p(Succ(s 1))(r 3)(r 11)))(R:derives G(answers Q p(s 1)(s 3)(s 5)(r 6)(r 7))):

@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptShiftNodes)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticDecoration ManuscriptFormationGraph ManuscriptFundedBoard ManuscriptCutOffset ManuscriptFundedBinders ManuscriptFundedStructural ManuscriptSourceSix))

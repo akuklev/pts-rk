@@ -1,7 +1,7 @@
 (** Bounded certificate-code induction for insertion of original weak
     targets and readbacks. The original certificate is unchanged. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
   ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules
   ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
   ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
@@ -33,13 +33,13 @@ Proof. apply bounded_and;[apply one_bounded|apply bounded_and;apply one_bounded]
 Lemma point_rename q P d n k t v a b f : rename_formula f (point q P d n k t v a b)=point q (rename_parameters f P) (rename_term f d) (rename_term f n) (rename_term f k) (rename_term f t) (rename_term f v) (rename_term f a) (rename_term f b).
 Proof. destruct P;unfold point,rename_parameters,map_parameters;cbn [src_bound src_original src_aux scope_bound scope_table repl_bound repl_table shift_bound shift_table out_bound out_original out_aux_bound out_aux rename_formula];rewrite !fact_rename;reflexivity. Qed.
 Lemma one_rename q P d f : rename_formula f (one_at q P d)=one_at q (rename_parameters f P) (rename_term f d).
-Proof. unfold one_at;rewrite all_block_rename,point_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold one_at; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma joint_rename P d f : rename_formula f (joint P d)=joint (rename_parameters f P) (rename_term f d).
 Proof. unfold joint;cbn [rename_formula];rewrite !one_rename;reflexivity. Qed.
 Lemma point_subst q P d n k t v a b f : subst_formula f (point q P d n k t v a b)=point q (subst_parameters f P) (subst_term f d) (subst_term f n) (subst_term f k) (subst_term f t) (subst_term f v) (subst_term f a) (subst_term f b).
 Proof. destruct P;unfold point,subst_parameters,map_parameters;cbn [src_bound src_original src_aux scope_bound scope_table repl_bound repl_table shift_bound shift_table out_bound out_original out_aux_bound out_aux subst_formula];rewrite !fact_subst;reflexivity. Qed.
 Lemma one_subst q P d f : subst_formula f (one_at q P d)=one_at q (subst_parameters f P) (subst_term f d).
-Proof. unfold one_at;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold one_at; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma joint_subst P d f : subst_formula f (joint P d)=joint (subst_parameters f P) (subst_term f d).
 Proof. unfold joint;cbn [subst_formula];rewrite !one_subst;reflexivity. Qed.
 Lemma property_inst P d : inst d (property P)=joint P d.

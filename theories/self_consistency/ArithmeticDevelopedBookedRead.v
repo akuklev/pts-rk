@@ -1,13 +1,13 @@
 (** Read a classifier on the very trace paid for by the source window.
     The number of steps is fixed before choosing the endpoint. *)
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax
  ArithmeticSourceLocations ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticProjectedSweepWindow ArithmeticProjectedNormalSweeps ArithmeticProjectedRawInput ArithmeticProjectedNestedHistories
  ArithmeticParallelPassBounds ArithmeticTypedSourceParallelContractum ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup ArithmeticCapturedBetaEndpoint ArithmeticCapturedBinderRows ArithmeticCapturedApplicationOrigin
  ArithmeticFusedOccurrenceCopyTreeLive ArithmeticFusedOccurrenceCopyPolicy ArithmeticRankedOccurrenceInduction ArithmeticUniformSweepSite ArithmeticUniformSweepProvenance ArithmeticLiftedPassInvariant ArithmeticFusedSelectedQueryCall
  ArithmeticDevelopedBookedChart ArithmeticDevelopedCompactPackage ArithmeticDevelopedProjectedHistory ArithmeticDevelopedProjectedRead ArithmeticProjectedSweepTerms ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticDevelopedBookedRead.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation rr:=ArithmeticSuperdevelopmentSubstitutionInduction.ren. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation dst:=ArithmeticProjectedSweepWindow.end_value. Local Abbreviation src:=ArithmeticProjectedSweepWindow.source. Local Abbreviation paid:=ArithmeticProjectedSweepWindow.paid.
 Local Abbreviation tbl:=ArithmeticParallelPassBounds.ready. Local Abbreviation act:=ArithmeticParallelPassBounds.acted. Local Abbreviation sh:=ArithmeticTypedSourceParallelContractum.shared.
@@ -21,7 +21,6 @@ Lemma booked_control p q q' d n t l g h (E:forall i,q i=q' i):booked p q d n t l
 Proof. unfold booked;rewrite(ArithmeticLiftedPassInvariant.ready_ext p p q q' (fun _=>eq_refl) E),(ArithmeticFusedSelectedQueryCall.active_control p q q' d n t g E);reflexivity. Qed.
 Lemma gate_control P p q q' (E:forall i,q i=q' i):gate P p q=gate P p q'.
 Proof. unfold gate;apply ArithmeticRankedOccurrenceInduction.test_ext;intros [|[|[|[|[|[|[|[|j]]]]]]]];first[apply E|reflexivity]. Qed.
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
 Theorem run G K Q P e mid len v pass p n k u t y d l h X (q:=sh(dst v)pass)
  (w:paid G e mid len v)(tables:derives G(tbl(dst v)pass))(nn:derives G(Le n(src mid)))(raw:val G(src mid)n k u t y)(deadline:derives G(Le d len))
  (live:derives G(booked p q d n y l Zero h))(perm:derives G(gate P p q))(tree:derives G(good Q p n y l))(alg:rules(clocked Q P))

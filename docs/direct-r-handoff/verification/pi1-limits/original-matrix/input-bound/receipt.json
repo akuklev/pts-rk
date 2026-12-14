@@ -1,0 +1,53 @@
+{
+  "archive_sha256": "659cc7f3015b607640cb71da85684863fc1df4a8877fe10631f83adbb36a00ba",
+  "predecessor": "c337dfb81fd3195eb17287871e6f2e96093c3db278f54c61aac7b23da66f17c0",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "units": {
+    "GroundBinderFoldCost": {
+      "source": "a85ba863fd645034a16f2e5f1a08f5eb651a8ce1ac3248fda77ffa271fe7caf6",
+      "object": "d6e7865bab923e3cc614c386a574f3c33a62f98cfbcbfecf29f76db182c859b7",
+      "closed": 1
+    },
+    "GroundBinderStatic": {
+      "source": "52f41efc968e40e60bdbdc80c54d1c1a84595e2c6c5c72554c4e99e4bd398012",
+      "object": "41c6431a5135802d32e6ddab42658ca8dabe064d4b019cc1b66762a32aef7351",
+      "closed": 1
+    },
+    "GroundBinderInputBound": {
+      "source": "256d402c3ea6d76f7a0f6372be224bd7378414411d9d3fda3527a305f50e9bd5",
+      "object": "e3bf997f5c2f671e43df9659826c3d6de05e60b83ea3661a6017b5033b0b8afb",
+      "closed": 2
+    }
+  },
+  "dependency_rechecks": [],
+  "ascription_object": "ced215e32d8d1f1b8e8b4b26f35bbda9b155a8cf021ea6c922b7b783a13226da",
+  "reports": 5,
+  "loaded": 855,
+  "direct": [
+    "Pi1Limits.GroundBinderFoldCost",
+    "Pi1Limits.GroundBinderStatic",
+    "Pi1Limits.GroundBinderInputBound",
+    "OpenRangeAudit.GroundInputBoundAscription",
+    "Stdlib.Arith.PeanoNat",
+    "Corelib.ssr.ssrunder"
+  ],
+  "inherited": 849,
+  "uncovered": 0,
+  "files": {
+    "GroundInputBoundAscription.v": "c81f79f71c8edbca50acfa46f6f2e80a8a2157573c98fdd698efcb3211005a39",
+    "verify-input-bound.py": "21c992549bb3a92920c4107883ad0e8550b3a0421012be0a60a1fb00cb62b439",
+    "input-bound-coverage.json": "93b9f4a2c08660d5ea39317fa89167193969c02171b429cf6e2f5d1c6c2c5e84",
+    "input-bound-kernel.log": "6902643797648896e37a721006aca29b4b6997e49840204c7951c9e5c6964751",
+    "input-bound-kernel.json": "f8f9ea54704d4063978f7cba9178d138a1a1cf8a881084c62f4d725ef0ee32ea",
+    "input-bound-ascription.log": "0aac50689cdbd9f8f98a6d16d4550e878d4a97177377618a2b17b20b42abec7f",
+    "input-bound-ascription.json": "29d1bc64cea82e4d30caec62c4b438a76ea73c82a8337e09c345c8898b130757",
+    "input-bound-version.log": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76",
+    "GroundBinderFoldCost.v": "a85ba863fd645034a16f2e5f1a08f5eb651a8ce1ac3248fda77ffa271fe7caf6",
+    "GroundBinderFoldCost-producer.log": "7cb8f28fd33ce9c0e0577c51c88f01bc1d747fa3932909d9654724591ef945d5",
+    "GroundBinderStatic.v": "52f41efc968e40e60bdbdc80c54d1c1a84595e2c6c5c72554c4e99e4bd398012",
+    "GroundBinderStatic-producer.log": "267254b71e51a45d62f7cee1e97134c5ea53807e759cb99c35574b3af8291a47",
+    "GroundBinderInputBound.v": "256d402c3ea6d76f7a0f6372be224bd7378414411d9d3fda3527a305f50e9bd5",
+    "GroundBinderInputBound-producer.log": "28fdac7c9971919c3a8f42ef1d406e4fbad9f19bff3ec56a164e96db99577cfa"
+  },
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+}

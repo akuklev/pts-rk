@@ -1,0 +1,129 @@
+{
+  "archive": "relay-hidden-read.tar.gz",
+  "archive_sha256": "05ddc5d028607ec51157a4a67034d45d2c93e37935143a01105a7a85e5de77e8",
+  "closed": {
+    "AtSite": 4,
+    "Launch": 2,
+    "Redex": 2,
+    "Rows": 2,
+    "Short": 4,
+    "Signed": 7
+  },
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "inputs_sha256": "3d826dcd60d42a29f34bc617d6255d90f532780cc2219a651223613f315a0f7b",
+  "loaded_objects": 465,
+  "namespace": "HiddenRead",
+  "objects": {
+    "AtSite": "0016ce68ba63c7724e069007faadd81e0bfb682f5cfcfe3ca107cbf2f9342e59",
+    "Launch": "e673a648051ec89bdb685b37fd4ae4b6444f48df7963b8da2f6e21bba6b356c1",
+    "Redex": "bb2581b3a0c686317d1f1d71edb84471868cd7227aaf1dfc2c3078df3cda1f44",
+    "Rows": "2adb8887e830d4197752c08c80c885a34341c21a6169adc9944d4023eb79d712",
+    "Short": "5827fa1aca31bf3b72c2040c869f135de6afbf3b77dcb42de669cf90c31f773e",
+    "Signed": "e1c793af73097c1d2802a65de1055c8bde869274f50e1e3c482ebc3cb31ca639"
+  },
+  "previous_package": "a811f9b094ebacb50c65764bc8179fbe0eade4b91aee032e9e3791e835727c22",
+  "relay_interface": {
+    "CertifiedInduction": "3f47da0aff8d7cec69c1d2d245c338b807033e3dc0d8758a80558e580df08654",
+    "JointInput": "dbfb2c4cec276b15d00cbf06396bb251ece038f49133df1a5bfd2e553d98b84c",
+    "ReadRelay": "c51b131f1887189cc95520959b145291394688259322d9bd017a083e3aefc9b5",
+    "RetainedInduction": "6aa4d32faf71452aaee32bc24d52e834ca56f10b37b3c8dee8a89a3c19416076"
+  },
+  "runs": {
+    "AtSite": {
+      "args": [
+        "bash",
+        "check.sh",
+        "AtSite.v"
+      ],
+      "end": "2026-11-29T18:43:55.327696+00:00",
+      "exit": 0,
+      "log_sha256": "f5ea9f2bac68a74956f32d2146e29460a818f999bcbc27b99ced9b1894ad7304",
+      "start": "2026-11-29T18:43:54.364678+00:00"
+    },
+    "Launch": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Launch.v"
+      ],
+      "end": "2026-11-29T18:43:49.179389+00:00",
+      "exit": 0,
+      "log_sha256": "5c3efffe61e9d4e8dbdb903f7cfdfc1bbf89a6751d2af2d39e3e2564f7dc2ec5",
+      "start": "2026-11-29T18:43:48.470466+00:00"
+    },
+    "Redex": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Redex.v"
+      ],
+      "end": "2026-11-29T18:43:54.364226+00:00",
+      "exit": 0,
+      "log_sha256": "b5976553fa6294a25916a474f5c8cf94bf70722fc9af2943aeeb3f67bfd2f23d",
+      "start": "2026-11-29T18:43:53.231976+00:00"
+    },
+    "Rows": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Rows.v"
+      ],
+      "end": "2026-11-29T18:43:53.231509+00:00",
+      "exit": 0,
+      "log_sha256": "7ee4983a10b89773ce5963abd842b000e4cc599934d25e4c98840a57adb0c96e",
+      "start": "2026-11-29T18:43:52.063334+00:00"
+    },
+    "Short": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Short.v"
+      ],
+      "end": "2026-11-29T18:43:50.382204+00:00",
+      "exit": 0,
+      "log_sha256": "0a5a756ed1ab05bd86487573510696d2387ddd63e4ac42f9c7b1929194e34d69",
+      "start": "2026-11-29T18:43:49.179935+00:00"
+    },
+    "Signed": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Signed.v"
+      ],
+      "end": "2026-11-29T18:43:52.062758+00:00",
+      "exit": 0,
+      "log_sha256": "e909342160665e41047da2638ad33e916995d9b395728cdc6ab48ff530ccc782",
+      "start": "2026-11-29T18:43:50.382719+00:00"
+    },
+    "kernel": {
+      "args": [
+        "bash",
+        "check.sh",
+        "kernel",
+        "HiddenRead.Launch",
+        "HiddenRead.Short",
+        "HiddenRead.Signed",
+        "HiddenRead.Rows",
+        "HiddenRead.Redex",
+        "HiddenRead.AtSite"
+      ],
+      "end": "2026-11-29T18:44:12.765731+00:00",
+      "exit": 0,
+      "log_sha256": "c3c9a69917c1cbaf100fb0d55158fd8cecdeb67bb5adfadfb6d1974c31e5d002",
+      "start": "2026-11-29T18:43:55.328230+00:00"
+    }
+  },
+  "sources": {
+    "AtSite": "df06a921bc6cdb19478d3a29b99f11da11cbff7930c46a49556b47512d133095",
+    "Launch": "1e951c5e4893f223b965cc1f029ef128c9f60b2cbfe13d6c51d9ab329fb45b97",
+    "Redex": "f9ad486a6f425cbb6d67b00ec8c5c63d03befb29caf95465c091adda104ccc3a",
+    "Rows": "2e42f766e2383f19b38a6a213f9645d58ff4cd39ededaab5c836ebcde3c2e6ac",
+    "Short": "14b4dd00eefd93f0ad21d839dd2cb2c8e9e8d6bb042e6f87b5ce21a1ce63d24a",
+    "Signed": "3f37649653efa7e91063aa864a482dcbc78de2e6b0d0e89ec8120f499634ac28"
+  },
+  "version": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ]
+}

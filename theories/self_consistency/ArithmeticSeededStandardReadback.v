@@ -1,7 +1,7 @@
 (** Read back the source of a counted Standard prefix whose endpoint
     starts an original contextual history ending in a normal form. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticStandardChainSyntax ArithmeticStandardProgram ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticModelCarrier
  ArithmeticRelativeModelCarrier ArithmeticSuccessorDeductions ArithmeticGreedyStandardReadback ArithmeticGreedySeparateReadback ArithmeticGreedyStandardAdvance
  ArithmeticGreedyStandardCount ArithmeticGreedyStandardHistorySyntax ArithmeticSeededStandardHistory ArithmeticTermTowerBounds ArithmeticReplacementCodeBudget
@@ -21,7 +21,7 @@ Local Abbreviation orig:=ArithmeticOriginalStepProgram.model.
 Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history.
 Local Abbreviation norm:=ArithmeticNormalizedFacts.fact.
 Local Abbreviation normal_model:=ArithmeticNormalizedFacts.model.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Local Ltac part:=first [apply reflexive|apply ArithmeticAdditionCancellation.extend_right|eapply transitive;[|apply ArithmeticDigitBounds.extend_left];part].
 Definition clock G V j:derives G (Le j (cap V j)).
 Proof. eapply transitive;[apply ArithmeticDigitBounds.product_lower,ArithmeticRawExponentBudget.successor_positive|apply ArithmeticReplacementCodeBudget.exponent_lower]. Defined.

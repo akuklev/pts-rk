@@ -1,21 +1,20 @@
 (** The first residual of each actual source history has a checked stamp.
     Application and its congruence select the same grade data. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup
  ArithmeticTypedSourceApplicationCases ArithmeticTypedSourceBetaDispatch ArithmeticWorkerBodyLabelledLambda ArithmeticTypedSourceParallelContractum ArithmeticParallelPassObservation
  ArithmeticGradedSourceRemainder ArithmeticSourceContractumGrades ArithmeticSourceLocations ArithmeticSourceStageUse ArithmeticSourceStageConstruction
  ArithmeticSourceBinderTrip ArithmeticSourceBinderDomain ArithmeticSourceBetaChildren ArithmeticSourceEqualityPackets ArithmeticTypedSourceImages ArithmeticArgumentPruning ArithmeticCheckerProgram ArithmeticFusedZeroFrameWitnesses.
 Module ArithmeticGradedSourceCases.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda.
+ ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next.
 Local Abbreviation graded:=ArithmeticGradedSourceRemainder.graded.
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation data:=ArithmeticTypedSourceApplicationCases.data.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in get q].
 Theorem application_type G P q mode (p w:fs) L u (M:derives G (conditions P)) (D:derives G (data P p mode w)) (Q:derives G (frm q))
  (H:derives G (next q (p 0) (w 11) (w 2) L (w 15) u)):derives G (graded P q (p 0) (w 11) (w 2) L (w 15) u Zero).
 Proof. eapply ArithmeticGradedSourceRemainder.enrich;[exact H|];intros J f y m h.

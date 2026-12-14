@@ -3,7 +3,7 @@
     the construction worker is transferred back to the compact carrier at
     the same value by rank-zero replacement recovery. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDomainSyntax ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
@@ -35,7 +35,7 @@ Local Abbreviation sc J n t:=(ArithmeticCheckerFacts.fact (N.syntax_table J) (Su
 Local Abbreviation fixed:=ArithmeticFusedFutureEnvironmentStep.fixed.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in field v].
+Import EAProofTactics.ProjectField.
 
 Definition inputs W L J m n k F a:=And (fixed W L J m) (And (scoped (K W) (Succ n) k F)
  (And (normal (K W) (Succ n) F) (And (sc J k a)

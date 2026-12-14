@@ -4,7 +4,7 @@
     new flat observations. A single numerical room premise selects a fixed
     destination before the original domain has been inspected. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCallSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticWorkerConstructionSetup ArithmeticIdentityReplaceSetup ArithmeticFusedSpineReplay ArithmeticFusedSpineTelescope ArithmeticFusedSpineExtension ArithmeticFusedSpineImages
@@ -16,7 +16,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation upI:=ArithmeticIdentityReplaceSetup.rename_parameters.
 Local Abbreviation upP:=ArithmeticWorkerConstructionSetup.rename_parameters.
@@ -29,7 +29,6 @@ Local Abbreviation operation:=ArithmeticFusedSpineAdvance.operation.
 Local Abbreviation found:=ArithmeticFusedSpineAdvance.found.
 Local Abbreviation step:=ArithmeticFusedSpineAdvance.step.
 Local Abbreviation room:=ArithmeticFusedSpineAdvance.room.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Lemma replay_ren O K T w g:rename_formula g (ArithmeticFusedSpineReplay.resources O K T w)=ArithmeticFusedSpineReplay.resources (rename_parameters g O) (rename_parameters g K) (rename_parameters g T) (rename_term g w).
 Proof. unfold ArithmeticFusedSpineReplay.resources;cbn [rename_formula];rewrite ArithmeticFusedSpineTyping.observer_ren,conditions_rename,ArithmeticScopeCarrier.scope_limit_rename,
  ArithmeticFusedZeroApplicationClosure.both_rename,ArithmeticFusedZeroReentry.reserve_rename,ArithmeticFusedSpineHead.room_ren;reflexivity. Qed.

@@ -2,7 +2,7 @@
     declaration below the deleted variable still has its observed
     classifier in the actual target context. The root map is empty. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup
  ArithmeticClauseRenaming ArithmeticTypingOffsetParameters ArithmeticFusedSymbolicOffsetTemplate ArithmeticFusedSymbolicOffsetSite
  ArithmeticFusedSymbolicOffsetLambdaPath ArithmeticFusedSymbolicVectorEquality ArithmeticFusedSymbolicVectorClock
@@ -23,7 +23,7 @@ Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbrevia
 Local Abbreviation mapped:=ArithmeticFusedSymbolicDeclarationMap.mapped.
 Local Abbreviation slots:=ArithmeticFusedSymbolicPathPrices.slots. Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex.
 Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path. Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let rest:=constr:(and_right _ _ _ h) in field rest].
+Import EAProofTactics.ProjectField.
 
 Definition template m Q F n j C D u:=guarded (up_parameters m Q)(O.up_parameters m F)(Var n)(Var j)(Var C)(Var D)(Var u).
 Lemma eval m Q F n j C D u f v (a:n<m)(b:j<m)(c:C<m)(d:D<m)(e:u<m):

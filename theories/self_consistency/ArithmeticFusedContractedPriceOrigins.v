@@ -1,7 +1,7 @@
 (** Source term fields and the original rule's own destination reserve, at
     the actual greedy digit selected by the application or beta rule. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticTermTowerBounds ArithmeticNormalizedProgram ArithmeticAuxiliaryTypingConstructors ArithmeticHereditaryNormalSetup
  ArithmeticFusedContractedPriceCoordinates ArithmeticGuardedSourceReserve ArithmeticSourceBinderOffsets ArithmeticSourceBetaLeafCases
  ArithmeticSourceBetaCommonRoom ArithmeticProjectedSourceReserve ArithmeticSourceLocations ArithmeticSourceApplicationObservations
@@ -9,9 +9,8 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedContractedPriceOrigins.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectField.
 Local Abbreviation source:=ArithmeticFusedContractedPriceCoordinates.source. Local Abbreviation tower:=ArithmeticTermTowerBounds.iterate.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition result k P Q n D A U v:=And (source P n D A U v)(And (Le (tower k v)(syntax_bound Q))(Le (tower k v)(normal_bound Q))).
 Lemma result_ren k P Q n D A U v f:rename_formula f (result k P Q n D A U v)=
  result k (rename_parameters f P)(rename_parameters f Q)(rename_term f n)(rename_term f D)(rename_term f A)(rename_term f U)(rename_term f v).

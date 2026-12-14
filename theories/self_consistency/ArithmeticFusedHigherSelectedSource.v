@@ -2,7 +2,7 @@
     digit whenever the source callee is the selected variable and the
     replacing operand is a normal lambda. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticSourceModelWitnesses ArithmeticSourceLocations
  ArithmeticTypedSourceTransfer ArithmeticProjectedSweepWindow ArithmeticProjectedNormalSweeps ArithmeticProjectedRawInput ArithmeticCapturedSourceScopes
  ArithmeticApplicationResidualCases ArithmeticApplicationHistoryCases ArithmeticParallelPassBounds ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax
@@ -15,7 +15,7 @@ Module ArithmeticFusedHigherSelectedSource.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticParallelPassObservation.ArithmeticParallelPassObservation.
+ ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticParallelPassObservation.ArithmeticParallelPassObservation EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history.
@@ -33,8 +33,7 @@ Local Abbreviation ready:=ArithmeticParallelPassBounds.ready.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation app:=(binary TApp).
 Local Abbreviation lambda:=ArithmeticTypedEnvironmentSyntax.lambda.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 
 Definition up G p q n r u F V U k X J g (m:ext G J g)(go:exposed G p q n r u F V U k X):
  exposed J (ren g p)(ren g q)(rn g n)(rn g r)(rn g u)(rn g F)(rn g V)(rn g U)(rn g k)(rename_formula g X).

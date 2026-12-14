@@ -1,0 +1,46 @@
+{
+  "toolchain": "Rocq 9.2, isolated one-job incremental compile",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "cwd": "/Users/akuklev/air/pts-rk/_build/app-root-dec2",
+  "units": {
+    "Start": {
+      "start": "2026-12-01T23:36:22.528307+00:00",
+      "end": "2026-12-01T23:36:25.434583+00:00",
+      "exit": 0,
+      "sha256": {
+        "Start.v": "c108903463d291d28809e0ca1d132a86e38e7e42c5f3b9e08b6a2a62d26ba493",
+        "Start.log": "f625293cccbeec95a0f6aacaa322df0b157cb90a81a0f16c94b95e374e3669a1",
+        "Start.vo": "6c999f0f602c668e8b48512e8fd93db69e70476784ab095ad645530718724a3f"
+      },
+      "closed": 1
+    },
+    "Dispatch": {
+      "start": "2026-12-01T23:36:56.051764+00:00",
+      "end": "2026-12-01T23:37:00.375275+00:00",
+      "exit": 0,
+      "sha256": {
+        "Dispatch.v": "937d7078c6f525fe83c482990963c5c017fced7e051ede0fbc6409efd0b7056c",
+        "Dispatch.log": "25e11b8add49089267528cc50fb8616238837c9f0dabd0d281d840207bedddb0",
+        "Dispatch.vo": "13d03774fb6e910427b9c38e2b1707d9831bfc49eae45fb2a3d8df89d3a4e84d"
+      },
+      "closed": 1
+    },
+    "Root": {
+      "start": "2026-12-01T23:38:24.090840+00:00",
+      "end": "2026-12-01T23:38:29.028126+00:00",
+      "exit": 0,
+      "sha256": {
+        "Root.v": "fad06dcf89990a2e30c7b49991a47bfbba52d3c4118599b8cca10881d79ae2df",
+        "Root.log": "33c0d6664dc30de767d4514bdc355aef1701567d7dddcfc9e89f764233f7301f",
+        "Root.vo": "6485a301d394b4fe1fa99365b433fbcd6c809d12b95697bb094f7d54a8fb8542"
+      },
+      "closed": 1
+    }
+  },
+  "focus": "rocq check -o -norec on all three new objects; dependencies loaded from cache. Combined recursive/pristine acceptance separate.",
+  "dune": "c9e75e6c170cf48cb9b7112a35e6b95be2bc70da55f73d1e49196813aac8e58b",
+  "archive_sha256": "9c8e1d56390d40224f346ea183d555d3513b2aebd73d415be07b0c88aa791877",
+  "intermediate_failures": [
+    "Start.outputs initially generated six subgoals across three branches; sequencing the transitivity rule per branch corrected the proof. Exit 1."
+  ]
+}

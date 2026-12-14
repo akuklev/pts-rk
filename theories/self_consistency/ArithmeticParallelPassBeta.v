@@ -1,6 +1,6 @@
 (** A newly exposed lambda contracts in the original substitution checker. Sort support and the product of the operand counts fit the same input-only bound as a rigid application. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticOffsetContextData ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticOffsetContextData ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticTreeCodes ArithmeticTreeDeductions ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticTermNodesProgram ArithmeticShiftNodesSyntax
  ArithmeticCallSyntax ArithmeticCallBounds ArithmeticBinaryConstructors ArithmeticStructuralCallBounds ArithmeticAdditionOrder ArithmeticAdditionCancellation
@@ -18,8 +18,7 @@ Local Notation mass:=ArithmeticWorkerBodyRankOneResult.mass.
 Local Notation literals:=ArithmeticWorkerBodyRankOneResult.ceiling.
 Local Notation output:=ArithmeticWorkerBodyRankOneResult.code.
 Import ArithmeticParallelPassData.ArithmeticParallelPassData.
-Import ArithmeticParallelPassNodes.ArithmeticParallelPassNodes.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
+Import ArithmeticParallelPassNodes.ArithmeticParallelPassNodes EAProofTactics.ProjectGet.
 Definition compact G w p n t (M:derives G (ready w p)) (N:derives G (Le n (input w))) (T:derives G (Le t (output w))) (S:derives G (scope w p n t)):
  derives G (fact (p 0) (Succ (small w)) Scope [n;t]).
 Proof. eapply (ArithmeticScopePolynomialRecovery.from_fields G (scopes w) (p 2) (small w) (p 0) (input w));[get M|get M|apply reflexive|exact S|exact N|eapply transitive;[exact T|apply code_input]]. Defined.

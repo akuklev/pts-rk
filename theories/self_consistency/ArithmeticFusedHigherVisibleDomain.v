@@ -1,18 +1,17 @@
 (** A product of two literal universes has exactly numerical grade one
     in the original typing and numeral graphs, for all universe labels. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticSuccessorDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticFactTransport ArithmeticTreeDeductions ArithmeticTypingLeafValues ArithmeticMaximumFunctionality ArithmeticFusedHigherSelectedBody ArithmeticTypedSourceProductTyping
  ArithmeticTypedSourcePackets ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticFusedZeroFrameWitnesses ArithmeticArgumentPruning ArithmeticBinaryConstructors.
 Module ArithmeticFusedHigherVisibleDomain.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation sort:=(unary TSort). Local Abbreviation pi:=(binary TPi). Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation one:=(Succ Zero). Local Abbreviation number:=ArithmeticTypedSourcePackets.nat_value. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Definition sort_grade G P n D a c i (mp:derives G (conditions P))(typed:derives G (ty P n D (sort a)(sort c)))(num:derives G (number P c i)):derives G (Eq i Zero).
 Proof.
  pose (code:=ArithmeticTreeDeductions.unary_injective _ _ _ _ (ArithmeticTypingLeafValues.sort_value _ _ _ _ _ _ _ _ _ _ (normal_model _ _ mp)typed)).

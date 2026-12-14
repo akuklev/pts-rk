@@ -1,0 +1,242 @@
+{
+  "root": "ManuscriptOuterComplete.Walk.run",
+  "verified_utc": "2026-12-02T00:43:27.224759+00:00",
+  "mode": "Single-job incremental compilation and focused kernel replay. Dependencies loaded from the warm project build and pinned peer objects.",
+  "checkout": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "units": {
+    "ManuscriptOuterWalk.Answer": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/walk/Answer.v",
+      "source_sha256": "8a629b69ab4107ae51d156a68bd22d7eb9d1b37dc1aa42d23e1e7389924bab47",
+      "object_sha256": "7f1ea30a760cb1c5a34430b4af0a9fb21f19e9bc5c851dff960e0462c13ecdc6",
+      "command": "stages/ManuscriptOuterWalk.Answer-1796171580402932000.json",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/dec2-outer-walk/ManuscriptOuterWalk",
+      "closed": [
+        "put",
+        "read"
+      ],
+      "exit": 0
+    },
+    "ManuscriptOuterWalk.Rules": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/walk/Rules.v",
+      "source_sha256": "be750eeb483d3826d49db2b841bed268eeccb9b23e5f72ffc9c9dc6d0383acfe",
+      "object_sha256": "3fa2a33567271447dfb0bacd2b50d1bbfebea33e86ee41acd620f94645854ff5",
+      "command": "stages/ManuscriptOuterWalk.Rules-1796171659799351000.json",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/dec2-outer-walk/ManuscriptOuterWalk",
+      "closed": [],
+      "exit": 0
+    },
+    "ManuscriptOuterWalk.Schema": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/walk/Schema.v",
+      "source_sha256": "2cf3cfd19098db548d78a90b7a78a30f88e8b1f1929576b0017a7191aa37c856",
+      "object_sha256": "c276410ed1894bf3ba917f8a4bf4495b3f61872dc05a98ec847aee885fbc8a30",
+      "command": "stages/ManuscriptOuterWalk.Schema-1796171599620516000.json",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/dec2-outer-walk/ManuscriptOuterWalk",
+      "closed": [
+        "child"
+      ],
+      "exit": 0
+    },
+    "ManuscriptOuterWalk.Children": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/walk/Children.v",
+      "source_sha256": "65a5949f1fbc83e45f7d9df21fd5ea7c6b17fe59814f8fa0da1918e77869ce4e",
+      "object_sha256": "99e0e0b377d81b30448ff59c92a50209607872808eb282e79a0461117c05efd8",
+      "command": "stages/ManuscriptOuterWalk.Children-1796171807974090000.json",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/dec2-outer-walk/ManuscriptOuterWalk",
+      "closed": [
+        "read"
+      ],
+      "exit": 0
+    },
+    "ManuscriptOuterWalk.Publish": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/walk/Publish.v",
+      "source_sha256": "604041adbad449eef43ce7b52e4fd07aabc467300884d51797b0a59273e3f450",
+      "object_sha256": "ea3cdd608bc152acb4f1ef2dcd35160768e8344525416020bafa5546ada3bfd4",
+      "command": "stages/ManuscriptOuterWalk.Publish-1796171799574298000.json",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/dec2-outer-walk/ManuscriptOuterWalk",
+      "closed": [
+        "join"
+      ],
+      "exit": 0
+    },
+    "ManuscriptOuterWalk.Hit": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/walk/Hit.v",
+      "source_sha256": "d91cd8df82e710f3fc16143823cda6a3b7246c78573a30f9724a68718dabc706",
+      "object_sha256": "e9cc2023e49d77b43625e765d2287d8a97b38129c299d4ed8df6ddcce6c85fdc",
+      "command": "stages/ManuscriptOuterWalk.Hit-1796171847350047000.json",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/dec2-outer-walk/ManuscriptOuterWalk",
+      "closed": [
+        "from_children"
+      ],
+      "exit": 0
+    },
+    "ManuscriptOuterWalk.Driver": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/walk/Driver.v",
+      "source_sha256": "590b9226913ea4077e3472d690d187c87180ea05528f91affe41203484ce0bd5",
+      "object_sha256": "cd6d1c0f88df14a88f0c5eb0524487005c05ddfd219c734d10f2b1423c1f7036",
+      "command": "stages/ManuscriptOuterWalk.Driver-1796171854890143000.json",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/dec2-outer-walk/ManuscriptOuterWalk",
+      "closed": [
+        "run"
+      ],
+      "exit": 0
+    },
+    "ManuscriptOuterComplete.Kept": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/walk/complete/Kept.v",
+      "source_sha256": "3bb22ec4f64950fd5258fe014cbc90d613b996556d5f7e0ec7e1c429b776013e",
+      "object_sha256": "95124e31c9421acbca2974714a0ff44c91213fb7e2394f3517c8f6791bee3133",
+      "command": "stages/ManuscriptOuterComplete.Kept-1796172006888536000.json",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/dec2-outer-walk/ManuscriptOuterComplete",
+      "closed": [
+        "from_children"
+      ],
+      "exit": 0
+    },
+    "ManuscriptOuterComplete.Application": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/walk/complete/Application.v",
+      "source_sha256": "3f6c99de9f3e12c2999f715455662b1ec1d934932f5f26f6c6a71cbbef495659",
+      "object_sha256": "a2f66796bb4661810f89f8d838453d62214cde22bb509c2af4fe1ca6311022c4",
+      "command": "stages/ManuscriptOuterComplete.Application-1796172097194851000.json",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/dec2-outer-walk/ManuscriptOuterComplete",
+      "closed": [
+        "positive"
+      ],
+      "exit": 0
+    },
+    "ManuscriptOuterComplete.Walk": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/walk/complete/Walk.v",
+      "source_sha256": "4213afb6518477f1722208055bb89484ef332d76f3a47862cee5c00fdf4c52d4",
+      "object_sha256": "9092101679f5fdb685b52939fdc4e6cd764246abf6573bcfbcf6007e755c3218",
+      "command": "stages/ManuscriptOuterComplete.Walk-1796172139367714000.json",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/dec2-outer-walk/ManuscriptOuterComplete",
+      "closed": [
+        "run"
+      ],
+      "exit": 0
+    }
+  },
+  "failed_attempts": [
+    {
+      "stage": "ManuscriptOuterWalk.Answer-1796171532431931000.json",
+      "exit": 1,
+      "diagnostic": "(in proof small): Attempt to save an incomplete proof\n(there are remaining open goals)."
+    },
+    {
+      "stage": "ManuscriptOuterWalk.Answer-1796171559506350000.json",
+      "exit": 1,
+      "diagnostic": "(in proof small): Attempt to save an incomplete proof\n(there are remaining open goals)."
+    },
+    {
+      "stage": "ManuscriptOuterWalk.Children-1796171773317015000.json",
+      "exit": 1,
+      "diagnostic": "f i)) (a 13)) (rn j cf) \n       (rn j l) (rn j g) (rn j ef))\nThe term \"old\" has type\n \"derives I\n    (Answer.rows (act j (act f e)) (rn (fun i : nat => j (f i)) (a 0))\n       (rn (fun i : nat => j (f i)) (a 1))\n       (rn (fun i : nat => j (f i)) (a 2))\n       (rn (fun i : nat => j (f i)) (a 9))\n       (rn (fun i : nat => j (f i)) (a 7))\n       (rn (fun i : nat => j (f i)) (t 2))\n       (rn (fun i : nat => j (f i)) (t 3))\n       (HitTyping.product (CostProgram.act (fun i : nat => j (f i)) a))\n       (rn (fun i : nat => j (f i)) (a 13)) (rn j cf) \n       (rn j l) (rn j g) (rn j ef))\"\nwhile it is expected to have type\n \"derives I\n    (left (act (fun z : nat => j (f z)) e) (act (fun z : nat => j (f z)) a)\n       (act (fun z : nat => j (f z)) t) (rn j cf) \n       (rn j l) (rn j g) (rn j ef))\"."
+    },
+    {
+      "stage": "ManuscriptOuterWalk.Driver-1796171719146604000.json",
+      "exit": 1,
+      "diagnostic": "The reference Physical.funds_ren was not found in the current\nenvironment. Did you mean Physical.mass_le or Physical.field_le?"
+    },
+    {
+      "stage": "ManuscriptOuterWalk.Driver-1796171761127388000.json",
+      "exit": 1,
+      "diagnostic": "rm\nmv : moves G J f\nF :\n  forall j : nat,\n  derives J\n    (Eq (nth j (snd (head_row k a)) Zero)\n       (rn f (nth j [n; D; E; q; s; T; g] Zero)))\nkids : premises J (rn f (e 13)) (Succ (rn f (e 12))) (recursive_rows k a)\nraw :\n  premises J (rn f (e 11)) (rn f (Succ (e 10))) (TypingProgram.original k a)\nee := act f e : RoundLogic.env\nb := Rules.head k a : nat -> term\nmm : derives J (models (CostProgram.act f e))\nff : derives J (funding (act f e))\npast : derives J (Schema.past (CostProgram.act f e) (rn f q))\nThe term \"F 3\" has type\n \"derives J\n    (Eq (nth 3 (snd (head_row k a)) Zero)\n       (rn f (nth 3 [n; D; E; q; s; T; g] Zero)))\"\nwhile it is expected to have type\n \"derives J (Eq (nth 3 (snd (head_row k a)) Zero) (b 3))\"\n(cannot unify \"rn f (nth 3 [n; D; E; q; s; T; g] Zero)\" and \n\"b 3\")."
+    },
+    {
+      "stage": "ManuscriptOuterWalk.Driver-1796171809526490000.json",
+      "exit": 1,
+      "diagnostic": "erives G (funding e)\nih : derives G (Schema.past e q)\npair : derives G (incoming e n D E q s h T g)\npass0 : derives G (pass e s h x y c)\npos : derives G (Le (Succ Zero) c)\nk : instruction\nhk : In k types\nJ : list formula\nf : nat -> nat\na : nat -> term\nmv : moves G J f\nF :\n  forall j : nat,\n  derives J\n    (Eq (nth j (snd (head_row k a)) Zero)\n       (rn f (nth j [n; D; E; q; s; T; g] Zero)))\nkids : premises J (rn f (e 13)) (Succ (rn f (e 12))) (recursive_rows k a)\nraw :\n  premises J (rn f (e 11)) (rn f (Succ (e 10))) (TypingProgram.original k a)\nee := act f e : RoundLogic.env\nb := Rules.head k a : nat -> term\nmm : derives J (models (CostProgram.act f e))\nff : derives J (funding (act f e))\npast : derives J (Schema.past (CostProgram.act f e) (rn f q))\nprior : derives J (Schema.past ee (b 3))"
+    },
+    {
+      "stage": "ManuscriptOuterComplete.Application-1796172061147741000.json",
+      "exit": 1,
+      "diagnostic": "The reference act was not found in the current environment.\nDid you mean fact?"
+    },
+    {
+      "stage": "ManuscriptOuterComplete.Application-1796172073078513000.json",
+      "exit": 1,
+      "diagnostic": "The variable label was not found in the current environment."
+    },
+    {
+      "stage": "ManuscriptOuterComplete.Walk-1796172103540963000.json",
+      "exit": 1,
+      "diagnostic": "Incorrect elimination in the inductive type \"or\":\nthe return type has sort \"Set\" while it should be SProp or Prop.\nElimination of an inductive object of sort Prop\nis not allowed on a predicate in sort \"Set\"\nbecause proofs can be eliminated only to build proofs."
+    },
+    {
+      "stage": "ManuscriptOuterComplete.Walk-1796172112627550000.json",
+      "exit": 1,
+      "diagnostic": "In environment\nmember : In TypingProgram.intro_lam TypingViews.types\nThe term \"Lambda.abstraction\" has type\n \"WalkInduction.branch TypingProgram.intro_lam\"\nwhile it is expected to have type \"Rules.positive TypingProgram.intro_lam\"\n(cannot unify \"term\" and \"RoundLogic.env\")."
+    },
+    {
+      "stage": "ManuscriptOuterComplete.Walk-1796172127442853000.json",
+      "exit": 1,
+      "diagnostic": "In environment\nG : list formula\ne : CostProgram.env\nn : term\nD : term\nE : term\nold : term\ns : term\nh : term\nT : term\ng : term\nx : term\ny : term\ncount : term\nfund : derives G (RoundBudget.funding e)\nmodels : derives G (HitTyping.models e)\npair : derives G (HitTyping.incoming e n D E old s h T g)\npass : derives G (HitTyping.pass e s h x y count)\nThe term \"e\" has type \"CostProgram.env\" while it is expected to have type\n \"term\"."
+    }
+  ],
+  "overlay_objects": {
+    "ManuscriptOuterRetained": {
+      "Application.vo": "a17bebed04887b30fb790ad12f408f3e8af399e8eeaeb2be22807dad1050ded7",
+      "Endpoint.vo": "ab43ae529daf9cc82c86a73771eae311dbff790b5696c82ee8af783304f8b139",
+      "Prices.vo": "48e60779084d9d3b9e2042e05ecf4ce63a0f933597ccbca0b20aa932ee25f784",
+      "Return.vo": "fea4b4e6cbb362baa7d690c2b6995cfa43266c43d4c7c33336ddb5f4c2067154",
+      "Site.vo": "18f4a8de7a22322c4910d2a4100876c3533ce48477074818b78e5f445da2ef37"
+    },
+    "ManuscriptOuterSubject": {
+      "Endpoint.vo": "b2d6e5347ec658819425a209acce99e689a63882533a5ec93677f32d629a5b01",
+      "Geometry.vo": "d635cb2d43083f94cfce012a58ced9d599c908d57ffbf1e29aadd241cd907c2b",
+      "Join.vo": "af9dd96d10a4030a4cd4ab1198d914027723421c00d85c94090e3cc57768dab7"
+    },
+    "ManuscriptOuterFamily": {
+      "Comparison.vo": "3e9fac70f4cfef01a909fa562d4ba0e7c32d43438673b88e6caa6b35c60c604f",
+      "Destination.vo": "c409a23016a50e516bbd731de9217b5eea3b156d86e3f9c6e9043ebabc2f1fb4",
+      "Family.vo": "2cf9a4920476673179cf97cd8ae9a9ca614d177ac9025cf4ceb16647c10881b4",
+      "Output.vo": "6536c12464d2523820ef8f0abe0138490ad4a80cdb1aabfcde5eeaa5f2d1a6a4",
+      "Prepare.vo": "1b1ff7a2f3b68a074aa94eb778ccff167a53624082bf53eda8bf92131eaa26da",
+      "Price.vo": "ca91fb1705da529e51f7a8cc6e61acd5f2334f6e6d75c23a32f24b6fa7dd8ab0",
+      "Stage.vo": "5ca9e545c8d9b088a9c2a26f9876ae3f67b12bebb2f47134b355453c6b729257"
+    },
+    "ManuscriptOuterNodes": {
+      "Atomic.vo": "6e601a239d91cea5b9064700a1c01226c7201813c0260900745bd04cc0ab8f84",
+      "Board.vo": "ca059ceac96ee568363aacb8b957cc95252e6fcfed2733e71bd7b90d867f33af",
+      "Code.vo": "4f292d359c9d75b19bff8b7843bad70ba4facc65d27aeb49d21e8bc1d98e945e",
+      "Conversion.vo": "8f04d5a16ed980c927c942edd1f434f6a45d3d06a1825f64a1632a4ae287c69f",
+      "ErasedLambda.vo": "359b2f44c8ace2f86ac098d56170da397121bda89c051e9ef989f9f6033d134b",
+      "Finish.vo": "5a8693f42b74bfe6a15e5f6d406cf285eeac6ccceecbc15a36f833de00602496",
+      "Lambda.vo": "4d2ad26b346979f63e0ea3de961f8c5634c9e8a13248370e7c4ec928323fcb37",
+      "LambdaJoin.vo": "24a4773bda02bf7b90eb8d684b3c1fd6471e75b83d5ba6f61f6bf2ed3fd580c4",
+      "LambdaTyping.vo": "6af0a8a10a92db47cfe43e1fafbea82337abd52c5322a142a763825b85b24420",
+      "Lift.vo": "86361fe28d9e47261a4be00f7ecb8256e9272fe1ee3d32794512e673569f851d",
+      "Price.vo": "efdfdbc1a0d30a9bee83dd52a2f640d30c90e06865bb139bbe3f0d32fe989f2e",
+      "Probe.vo": "205a4b0e0f1d22f4768eba6a6ec3c0fea5914a1555d05c2cd81bb50cdd683491"
+    },
+    "ManuscriptOuterIdentity": {
+      "Price.vo": "1bceffcb0dcbf22fd2510cc522ce9d6314cf4d7ccdf9c42c93d10775b9169610",
+      "Storage.vo": "b989b158743844ef175bd9ab3958dce1a1a411b0cf2049aa751ed2f66eb61aab",
+      "Zero.vo": "ec7f1e84f04c9ec3fa480e691106e73954641e3f47afad04cf27a76f67524c28"
+    }
+  },
+  "kernel": {
+    "direct": [
+      "Corelib.ssr.ssrunder",
+      "Stdlib.Arith.PeanoNat",
+      "ManuscriptOuterWalk.Answer",
+      "ManuscriptOuterWalk.Publish",
+      "ManuscriptOuterWalk.Children",
+      "ManuscriptOuterWalk.Hit",
+      "ManuscriptOuterComplete.Kept",
+      "ManuscriptOuterWalk.Schema",
+      "ManuscriptOuterWalk.Rules",
+      "ManuscriptOuterComplete.Application",
+      "ManuscriptOuterWalk.Driver",
+      "ManuscriptOuterComplete.Walk"
+    ],
+    "command": "kernel.json",
+    "log_sha256": "49bb48fa28840416741eae243124a7ebf40fd461312a4d713a52d86adee0c109",
+    "exit": 0,
+    "pristine": "_build/nov30-source-pass-scope/pristine-footer.txt",
+    "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "identical": true
+  },
+  "assumptions_reports": 10,
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "archive_sha256": "d693191dd36def4e3d0c1b86f274be38c5a5109f078eea6584612f275e3d4afa",
+  "replay": "Use the same pinned checkout, registered cache and peer objects. At repository root run python3 _build/dec2-outer-walk/build.py Walk/Answer Walk/Schema Walk/Rules Walk/Children Walk/Publish Walk/Hit Walk/Driver Complete/Kept Complete/Application Complete/Walk, followed by python3 _build/dec2-outer-walk/kernel.py."
+}

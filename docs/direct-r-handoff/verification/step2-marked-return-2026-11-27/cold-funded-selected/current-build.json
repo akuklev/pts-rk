@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "dune",
+    "build",
+    "--root",
+    "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/current-sources",
+    "--build-dir",
+    "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/current-build",
+    "--cache=disabled",
+    "--display=short",
+    "--no-buffer",
+    "-j",
+    "2",
+    "theories/self_consistency/PortableStep2Audit.vo"
+  ],
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/current-sources",
+  "end": "2026-11-27T14:30:06.030642+00:00",
+  "exit": 0,
+  "log_sha256": "29b859194267c5176d44eda2d988d56f2c88cd3a799ce0d774a43c7764d45c78",
+  "seconds": 12956.238917291004,
+  "start": "2026-11-27T10:54:09.699116+00:00"
+}

@@ -3,7 +3,7 @@
     literal term/stamp copy start a new occurrence history in the funded
     tables, even when the generated argument has redexes. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticCheckerProgram ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticPairDeductions ArithmeticRankedRedexProgram ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves
  ArithmeticRankStampWitness ArithmeticLambdaGradeDecoration ArithmeticTypedEnvironmentSyntax ArithmeticFirstCalleeIdentity
@@ -15,7 +15,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopySelected.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation lam:=(binary TLam). Local Abbreviation var:=(unary TVar).
 Local Abbreviation env:=(binary GExtend). Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp.
 Local Abbreviation live:=ArithmeticOccurrenceRouteLive.live. Local Abbreviation funds:=ArithmeticOccurrenceRouteLive.funds.
@@ -28,7 +28,6 @@ Local Abbreviation marked:=ArithmeticLambdaGradeDecoration.marked. Local Abbrevi
 Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame. Local Abbreviation width:=ArithmeticOccurrenceRouteBudget.width.
 Local Abbreviation append:=ArithmeticOccurrenceRoutes.append. Local Abbreviation move:=ArithmeticOccurrenceCopyDescent.move.
 Local Abbreviation box:=ArithmeticOccurrenceRouteSteps.copy_tables. Local Abbreviation typing:=ArithmeticTypedEnvironmentSyntax.typing.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in field v].
 
 Definition body X q z n D A t C j tag flag (s r:fs) label:=
  And (Eq (s 1)n) (And (typing (obs X)(Succ n)(env D A)t C)

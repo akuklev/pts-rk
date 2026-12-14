@@ -2,7 +2,7 @@
     cost measured solely in the original source bound. The auxiliary
     normality witness may have been computed in an arbitrarily large table. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticNormalizedModelExistence ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticCapturedBinderRows ArithmeticProjectedRawInput ArithmeticDevelopedDeclarationGap
  ArithmeticFusedZeroBinderPrice ArithmeticFusedDomainQuotation ArithmeticSourceTypedEndpoint ArithmeticScopeCarrier ArithmeticTermTowerBounds ArithmeticModelCarrier
@@ -10,11 +10,10 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticDevelopedGapPrice.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation it:=iterate. Local Abbreviation small:=ArithmeticFusedDomainQuotation.small.
 Local Abbreviation capacity:=ArithmeticFusedDomainQuotation.capacity. Local Abbreviation amt v:=(it 153 v).
-Local Ltac lift m h law:=let v:=fresh in pose proof(m _ h)as v;rewrite law in v;exact v.
 Definition priced G K v (sy:derives G(Le(it 306 v)(syntax_bound K)))(nr:derives G(Le(it 306 v)(normal_bound K))):
  derives G(And(Le(ArithmeticSubstitutionModelRecovery.syntax_limit(amt v))(syntax_bound K))(Le(capacity(amt v))(normal_bound K))).
 Proof.

@@ -1,0 +1,72 @@
+{
+  "archive_sha256": "c9db6d5fe167e9993f856c3b68c3a384c1e2da81f934770ddbb40ddccb9e1ca4",
+  "ascription_object": "f45e59625ae48bc78f1e6303a77de191b2be83956ace417a7fdce621ed33c521",
+  "dependency_rechecks": [],
+  "direct": [
+    "Corelib.ssr.ssrunder",
+    "OpenRangeAudit.GroundPolynomialAscription",
+    "Pi1Limits.GroundBinderPoly",
+    "Pi1Limits.GroundBinderPolynomialBound",
+    "Pi1Limits.GroundBinderWindowPolynomial",
+    "Stdlib.Arith.PeanoNat"
+  ],
+  "files": {
+    "GroundBinderPoly-producer.log": "e3dfb5f71e56bde831173df5d52d1f0b32ddd7cf30bdbafa21bb5cd7e7e57a76",
+    "GroundBinderPoly.v": "0f4c1983f016d45a424ad3ae29524729629242e6c0e16096b183ac7c6b2774cc",
+    "GroundBinderPolynomialBound-producer.log": "def8fde9d33206292ef067caf2c5e6a8fc4df8c2dc3670cda6ea312a668530df",
+    "GroundBinderPolynomialBound.v": "b2b9502ae3654b4ef2d3d1d43376e0d5a8ca871d61049f8c6d36b1917ec9d5cb",
+    "GroundBinderWindowPolynomial-producer.log": "33d8fcd23135e65c5baed70b7c534ae00e5024a389400e9a8fa438026d4ae97e",
+    "GroundBinderWindowPolynomial.v": "7e1baf968a3cf9fce4520fbdf27e56163debef2afd19e078ae44cf735d40c11e",
+    "GroundPolynomialAscription.v": "3d4b293cad9dccda51be937ebfa352f04836fa93d330eccf3999f1756fe8bf86",
+    "development/GroundPolynomialAscription.v": "66fb2825d0ede730e26443cc2926de03148c504487eb2bdd2b017fd53aeff628",
+    "development/polynomial-ascription.json": "fc5aae6283549b622e361f14cdba78bf0521ea32520aedaf5f4ab952b9780243",
+    "development/polynomial-ascription.log": "4f21973d367ddcc558dff49de56906153dff933bfa67a808af3458ec7512e862",
+    "freeze.json": "923271725fa768afd77594f329e1340beed2c8022103406e3107dcee652360a0",
+    "kernel-summary.json": "a9f6406223913598937d1d7e43ce5fd81fc2aa0f526456443e16761661ef58dd",
+    "objects/GroundBinderPoly.vo": "c8aa6bea8fdd3655e0a5ed02130dfae3a7828d32e961a2a3a4089981c5229050",
+    "objects/GroundBinderPolynomialBound.vo": "046ec8b8eab6aaf9f28f01efbcf213cf130a0a4cdd59079475a2c5aea8e76f2e",
+    "objects/GroundBinderWindowPolynomial.vo": "865812b038f0eef2ec6993cf988caedef8c9fe0ad42b15c9252392cb832d0f52",
+    "objects/GroundPolynomialAscription.vo": "f45e59625ae48bc78f1e6303a77de191b2be83956ace417a7fdce621ed33c521",
+    "polynomial-ascription.json": "3a9652bb9aa51644e35216d31ef5ae67584b8320b99c8b1b5f2f9e86e13b1235",
+    "polynomial-ascription.log": "e66065cea92ca726277ca2c04977824622c138e82382c361ee3c20d070c14739",
+    "polynomial-coverage.json": "ccf660edec4f83c64172c572291cfa04a7acf44b465e9067922e1dca8dbbf3ac",
+    "polynomial-kernel0.json": "a179bfdbd8cf2793ec0e06c091e92eb4345517dac0f511823419e9295129f288",
+    "polynomial-kernel0.log": "30ec9aa595a2c60c7ab2ed2b2bd0af37a885f10cc40f6c6931157dabd06beb85",
+    "polynomial-version.json": "e843f1c30395b212511940c6848059de494d1e64b9f7d06af67cbd3ac9675d47",
+    "polynomial-version.log": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76",
+    "predecessor/receipt.json": "c20fc897faafebb77a2284b75a3fcf78fb2837d05a07171c635e83462c32b737",
+    "pristine-context.txt": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "sources.json": "ce75d020b23d8889c771afc2d133113637b9ced3a31d65ea5be239075d97f5e4",
+    "tools/audit.py": "ddd64cffa1b3612255533fe5e5107b49ce9ce3619ba999d36cf5ff21e308f4f6",
+    "verify-polynomial.py": "35c50c7cec4ee954c2fcf0ef41041a2732756b6a7b143ca81648d7416ce5ccdf"
+  },
+  "inherited": 852,
+  "kernel": "polynomial-kernel0.log",
+  "loaded": 858,
+  "predecessor": "c20fc897faafebb77a2284b75a3fcf78fb2837d05a07171c635e83462c32b737",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "reports": 6,
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "sources_sha256": "ce75d020b23d8889c771afc2d133113637b9ced3a31d65ea5be239075d97f5e4",
+  "uncovered": 0,
+  "units": {
+    "GroundBinderPoly": {
+      "closed": 1,
+      "object": "c8aa6bea8fdd3655e0a5ed02130dfae3a7828d32e961a2a3a4089981c5229050",
+      "producer": "GroundBinderPoly-1796555084183499000.log",
+      "source": "0f4c1983f016d45a424ad3ae29524729629242e6c0e16096b183ac7c6b2774cc"
+    },
+    "GroundBinderPolynomialBound": {
+      "closed": 2,
+      "object": "046ec8b8eab6aaf9f28f01efbcf213cf130a0a4cdd59079475a2c5aea8e76f2e",
+      "producer": "GroundBinderPolynomialBound-1796555132349789000.log",
+      "source": "b2b9502ae3654b4ef2d3d1d43376e0d5a8ca871d61049f8c6d36b1917ec9d5cb"
+    },
+    "GroundBinderWindowPolynomial": {
+      "closed": 1,
+      "object": "865812b038f0eef2ec6993cf988caedef8c9fe0ad42b15c9252392cb832d0f52",
+      "producer": "GroundBinderWindowPolynomial-1796555114923507000.log",
+      "source": "7e1baf968a3cf9fce4520fbdf27e56163debef2afd19e078ae44cf735d40c11e"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "namespace": "ManuscriptWeakPrice",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "check": "Single-job direct compile against pinned warm dependencies",
+  "loadpath": "-Q _build/dec2-weak-price ManuscriptWeakPrice",
+  "dune_sha256": "5d52e601766ab46e5803fdadb1d0d2a1fff4f3e21a20b641700e9b7533a83857",
+  "modules": {
+    "Splits": {
+      "source_sha256": "c8f6e994f1089ed1cb7b1109e8a1d0967b099542edce4d6797ef1045462f00c9",
+      "object_sha256": "86f5ce520e7e51e5eff0a5d529fa12256df164741670ab27067f087aa78d857e",
+      "log_sha256": "7423d0dec57d9721e13ce431d5c7c1fa1c587112d1b18211959b7f5135c50077",
+      "closed_reports": 2,
+      "exit": 0,
+      "start": 1796185326.0205572,
+      "end": 1796185327.789121
+    },
+    "Price": {
+      "source_sha256": "27622aa9f95ade1ab1e884cd11ea79d9eef3c68ad141f0b15161902ee2dd54d7",
+      "object_sha256": "770b4d82b7b13f0b6f675f82c6283b181337992c90114ffc9f1475206957a056",
+      "log_sha256": "9cf6bf0bd3b304caa2b679818f32f75680e0cd8eb31be9aa1cf3a50cff3b03c9",
+      "closed_reports": 5,
+      "exit": 0,
+      "start": 1796185423.780567,
+      "end": 1796185429.929468
+    },
+    "Physical": {
+      "source_sha256": "164b32b452fb4ae1914ca0b6e295134560cea56016baa1d41155a430222d02ac",
+      "object_sha256": "244f774ab2e2a935c6c8a9ac38105bbd1d7e84e9deab134d5e38cd6aed89fbfd",
+      "log_sha256": "1745884c6c1b225927c63f0c1c392ba415af7ed2daf13bd79f8509895103a306",
+      "closed_reports": 2,
+      "exit": 0,
+      "start": 1796185418.897068,
+      "end": 1796185423.779427
+    },
+    "Focus": {
+      "source_sha256": "cb2a1fe6a7e7b0063b40fda1b77ba9fdfdacf1f7841125ccf027d72c9020c73d",
+      "object_sha256": "159386b1840bcc1717b2c50822efbd4b640501f00085ada3874ec67c129836a8",
+      "log_sha256": "269213f84bd5c45d037b65e4e1e43c3c063b5d9b546177061581b1ae1d4bd41e",
+      "closed_reports": 4,
+      "exit": 0,
+      "start": 1796185502.50887,
+      "end": 1796185512.01155
+    }
+  },
+  "tested_endpoint": "ManuscriptStandaloneWeak.Endpoint.from_typing",
+  "endpoint_source_sha256": "6101807c81e81d48d258f21eca6d6a39a98242020d93133af292a2550928cc9b",
+  "endpoint_object_sha256": "abc910387781be24ad288a3503a9b0416e6febba8291ad5c9551187c19203971",
+  "stage_counts": {
+    "prepared_receipt": 3337,
+    "receipt_with_scope": 3364,
+    "shift_output_packet": 519,
+    "guarantee_from_existing_driver": 2442,
+    "physical_gap_bits_at_least": 21,
+    "positions_per_bit": 814,
+    "positions_exposed_by_dispatch": 4070
+  },
+  "handoff": "Focus.from_widths takes the actual Input.source, raw and depth models, both widths bounded by the entering digit, and its 3364-position allowance. Focus.from_ticket specializes to the source checker width in the ticket. Focus.dispatch supplies the 3364-position builder on the original 814 schedule. Focus.exact_three proves strict overspend at an exact 2442-position endpoint when the starting width equals the entering digit.",
+  "command_log_archive": "direct.zip",
+  "archive_sha256": "2ac7c3f17d2af299593753e58c7e14bc47b479d6ea4fc12102bba56e85941f53"
+}

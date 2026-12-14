@@ -2,7 +2,7 @@
     target prefix. Original typing supplies its small source Wf; actual
     physical numerics pay the prefix, terminal model and binder provider. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticDiscreteOrder
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticStructuralCallBounds
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedModelSyntax
@@ -52,7 +52,7 @@ Proof. unfold target;rewrite ArithmeticTypingOffsetReamount.at_amount_rename,E.t
 Lemma answer_ren O s v k C Env t A f:rename_formula f (answer O s v k C Env t A)=answer (rename_parameters f O)
  (E.move_setup f s) (E.move_frame f v) (rename_term f k) (rename_term f C) (rename_term f Env) (rename_term f t) (rename_term f A).
 Proof. unfold answer;rewrite ArithmeticTypedReplacementSyntax.result_rename,E.interp_ren,Z.width_ren;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Section Captured.
 Context (G:list formula) (O:parameters) (s:E.setup) (v:E.frame) (k C t A:term)
  (WM:derives G (Le (E.width s) (E.bound s)))

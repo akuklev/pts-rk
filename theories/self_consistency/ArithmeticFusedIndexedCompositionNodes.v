@@ -1,7 +1,7 @@
 (** Binary constructors for the composition induction. The two mapped lists
     and the shifted substitution argument come from the three actual rows. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticFactTransport
  ArithmeticSubstitutionNodeView ArithmeticSubstitutionBinaryConstructors ArithmeticRawReplacementNodeView ArithmeticRawInterchangeOperations
@@ -22,7 +22,7 @@ Local Abbreviation leftpoint q P n E a b x xa xb D :=(Rv.point q (S0.raw_table P
 Local Abbreviation rightpoint q P d w a b y ya yb v :=(Sv.point q (S0.completion_table P) (Succ (S0.completion_bound P)) d w a b y ya yb v).
 Local Abbreviation rp P n E t x:=(T.raw P R.Replace [n;E;t;x]).
 Local Abbreviation sub P d w h y:=(T.target P Substitute [d;w;h;y]).
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
+Import EAProofTactics.ProjectField.
 Definition combine G q P tab n d w E F a b x h y xa xb D ha hb Z ya yb v
  (m:derives G (C.models P tab)) (ia:derives G (C.at_code P tab a)) (ib:derives G (C.at_code P tab b))
  (dn:derives G (Le d n)) (rel:derives G (C.rel P tab d w E F)) (lp:derives G (leftpoint q P n E a b x xa xb D))

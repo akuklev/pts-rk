@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-01T04:05:47.230995+00:00",
+  "source_dir": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "registered_libraries": [
+    "ManuscriptReachPrice",
+    "ManuscriptReachFunds"
+  ],
+  "scope": "Fresh compilation and -norec kernel replay of the six changed modules over the incremental dependencies",
+  "work_directory": "/Users/akuklev/air/pts-rk/_build/reach-price-audit.rugkr3sb",
+  "proofs": [
+    "ManuscriptReachPrice.Guard.bounded_state",
+    "ManuscriptReachPrice.Guard.state_sub",
+    "ManuscriptReachPrice.Guard.state_ren",
+    "ManuscriptReachPrice.Guard.pack",
+    "ManuscriptReachPrice.Guard.funds",
+    "ManuscriptReachPrice.Guard.count",
+    "ManuscriptReachPrice.Guard.active",
+    "ManuscriptReachPrice.Guard.visit",
+    "ManuscriptReachPrice.Guard.small",
+    "ManuscriptReachPrice.Guard.spend",
+    "ManuscriptReachPrice.Guard.shifted",
+    "ManuscriptReachPrice.Guard.same_child",
+    "ManuscriptReachPrice.Guard.root",
+    "ManuscriptReachPrice.Entry.small",
+    "ManuscriptReachPrice.Entry.literal",
+    "ManuscriptReachPrice.Entry.stable",
+    "ManuscriptReachPrice.Entry.from_rows",
+    "ManuscriptReachPrice.Geometry.bounded_frame",
+    "ManuscriptReachPrice.Geometry.frame_sub",
+    "ManuscriptReachPrice.Geometry.frame_ren",
+    "ManuscriptReachPrice.Geometry.prefix",
+    "ManuscriptReachPrice.Geometry.installed",
+    "ManuscriptReachPrice.Geometry.serialization",
+    "ManuscriptReachPrice.Geometry.scheduled",
+    "ManuscriptReachPrice.Geometry.widened",
+    "ManuscriptReachPrice.LambdaStep.body_count",
+    "ManuscriptReachPrice.LambdaStep.raw_fields",
+    "ManuscriptReachPrice.LambdaStep.declaration",
+    "ManuscriptReachPrice.LambdaStep.fields",
+    "ManuscriptReachPrice.LambdaStep.after_shift",
+    "ManuscriptReachPrice.LambdaStep.child",
+    "ManuscriptReachPrice.LambdaStep.at_body",
+    "ManuscriptReachPrice.Slot.from_frame",
+    "ManuscriptReachPrice.Slot.from_prepared",
+    "ManuscriptReachPrice.Slot.receivers",
+    "ManuscriptReachFunds.Funding.price",
+    "ManuscriptReachFunds.Funding.from_state"
+  ],
+  "closed": 37,
+  "coverage": [
+    "ManuscriptReachPrice.Guard",
+    "ManuscriptReachPrice.Entry",
+    "ManuscriptReachPrice.Geometry",
+    "ManuscriptReachPrice.LambdaStep",
+    "ManuscriptReachPrice.Slot",
+    "ManuscriptReachFunds.Funding"
+  ],
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "candidate_pristine_context_equal": true,
+  "context": "===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms:\n    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>",
+  "hashes": {
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/price/Guard.v": {
+      "source": "6102c5a8d68ea10ec3ca71cd55ca1dd1e4753c059caa59fbd579a1f1b376a222",
+      "object": "572aa9abcfc07355fe2cb6b08d046acd9118eb368c9c48c37bf802429c6ca3bd"
+    },
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/price/Entry.v": {
+      "source": "077a1a5bbf62b5a3b0b8b2ad206d9325e1484582ae4692f43193faa25f11f576",
+      "object": "af46b58080e521435e8f2a64e69a2a7db724867d1ff7cf852c8ff1818abf027e"
+    },
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/price/Geometry.v": {
+      "source": "3c24e95288f009d2312d62103caeed7f671f3bf2b61280974a41e9d76f95dfab",
+      "object": "072e317cfbd9a3196cef4a13930807185f5f9c36484ce8606272241856d79f61"
+    },
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/price/LambdaStep.v": {
+      "source": "c73a576af93c77dd112ca2d4e0df659f97b026dcd7cd280d78b89bcda89fc28d",
+      "object": "c8385c6ba77891139b1a2c044a353a8d47482228a7476faffce3288485e723b0"
+    },
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/price/Slot.v": {
+      "source": "c40e54307a7b6e35c9bdbba7c990be635974cd1f548c19b466b2a6c7eeca42fd",
+      "object": "29f69d4ab515d1e56396a0a6ae0fafe87cd8d7a6ba2905faaed0baf9d1f083aa"
+    },
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/funds/Funding.v": {
+      "source": "f7c29d39a43d0d790e27730f7cf40a0685b9a466ba17860e68384cafffa48d7a",
+      "object": "019de5c9934c921d12a8cc9b554ddec3e9ed63d1849e2fb9230692394c268a5e"
+    }
+  },
+  "registered_check": {
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 1 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/funds/Funding.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/price/Slot.vo",
+    "start": "2026-12-01T04:05:55Z",
+    "end": "2026-12-01T04:05:57Z",
+    "exit": "0",
+    "elapsed-seconds": "2"
+  },
+  "registrations": {
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/price/dune": "bec023ca6220136a887229a3926a8d5dbc9ba2e3a2785b84434a1f2a0aa1b2b9",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/funds/dune": "962403c3420386bc7fd2d0b99432a724df2222b7a450744e30c48343b718f448"
+  },
+  "baseline_comparison": "The initial Stdlib-only probe omitted the transitive FunctionalExtensionality module. The recorded comparison uses the full pinned upstream PTSrk.Ranks closure, with all twelve compiled project sources verified against the pristine revision.",
+  "incremental_history": {
+    "shared_cache": "A stale AtSlot/Lambda digest was refreshed by the registered incremental build. Dune reported one concurrent lock before the successful final check.",
+    "cache_refresh": "_build/reach-price.pBJC2H5i/dune-logs/run.paYmu8",
+    "lock": "_build/reach-price.pBJC2H5i/dune-logs/run.jUbX5w"
+  },
+  "evidence_sha256": {
+    "candidate.log.gz": "eae0d60b203f2e94983611a06b1eb5ad91f3baa4c5fa5f74c89700d20e8fd0a5",
+    "commands.json.gz": "db8480b49f7fd5387ad6c33f98a041d16923a8656ab54cba3684c430481fb55c",
+    "pristine-ranks.log.gz": "c66ecc3e8c260117b6e2c750e760185c308b7e49c0f4f69edff6c79d124dffe1",
+    "pristine.log.gz": "d45bce96d0795f37e31170fae16993b1928a01766d97f37d5a107865e550d254",
+    "reports.log.gz": "e6f4dddc47e2f3617e6ab63bae63c812c2b781200f62fb2df1e173574fa6bb91"
+  }
+}

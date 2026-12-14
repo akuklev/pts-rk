@@ -1,6 +1,6 @@
 (** Each generated output carries its original scope, sort support, and node-count bound in explicit finite tables. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticOffsetContextData ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticOffsetContextData ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticTreeCodes ArithmeticTreeDeductions ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticTermNodesProgram ArithmeticShiftNodesSyntax
  ArithmeticCallSyntax ArithmeticCallBounds ArithmeticBinaryConstructors ArithmeticStructuralCallBounds ArithmeticAdditionOrder ArithmeticAdditionCancellation
@@ -11,7 +11,7 @@ Module ArithmeticParallelPassData.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticBinaryConstructors.ArithmeticBinaryConstructors.
-Import ArithmeticParallelPassBounds.ArithmeticParallelPassBounds.
+Import ArithmeticParallelPassBounds.ArithmeticParallelPassBounds EAProofTactics.ProjectGet.
 Local Notation mass:=ArithmeticWorkerBodyRankOneResult.mass.
 Local Notation literals:=ArithmeticWorkerBodyRankOneResult.ceiling.
 Local Notation output:=ArithmeticWorkerBodyRankOneResult.code.
@@ -54,7 +54,6 @@ Lemma all_data_rename w p n t v f:rename_formula f (all_data w p n t v)=all_data
 Proof. unfold all_data;cbn [rename_formula];rewrite point_rename,ArithmeticWorkerBodyRankOneResult.code_rename;reflexivity. Qed.
 Lemma next_bounded w p n t:bounded (next w p n t).
 Proof. unfold next,point,run,ArithmeticWorkerBodyParallelProgram.pass,scope,support,count;apply bounded_ex;repeat first [apply fact_bounded|apply ArithmeticWorkerBodySortSupport.fact_bounded|apply ArithmeticBoundedTermNodes.entry_bounded|apply bounded_and|constructor]. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition limit G w p n t v (M:derives G (ready w p)) (N:derives G (Le n w)) (B:derives G (Le t w))
  (S:derives G (scope w p n v)) (L:derives G (support w p v)) (C:derives G (count w p (weight w t) v)):derives G (Le v (output w)).
 Proof.

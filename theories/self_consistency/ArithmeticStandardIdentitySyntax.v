@@ -1,7 +1,7 @@
 (** Bounded original-term-code induction for counted standard identity. The
     premise is the ORIGINAL Scope fact, without a normalization certificate. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticDigitSubstitution
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
@@ -32,10 +32,10 @@ Lemma point_subst W T V S t n f : subst_formula f (point W T V S t n)=
 Proof. unfold point;cbn [subst_formula];rewrite fact_subst,ArithmeticStandardProgram.fact_subst;reflexivity. Qed.
 Lemma at_rename W T V S t f : rename_formula f (at_code W T V S t)=
  at_code (rename_term f W) (rename_term f T) (rename_term f V) (rename_term f S) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst W T V S t f : subst_formula f (at_code W T V S t)=
  at_code (subst_term f W) (subst_term f T) (subst_term f V) (subst_term f S) (subst_term f t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst W T V S t : inst t (property W T V S)=at_code W T V S t.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename W T V S f : rename_formula (lift_rename f) (property W T V S)=

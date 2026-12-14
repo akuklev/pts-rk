@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptOuterIdentity)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptRoundPropagation
+  ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptPassLabels ManuscriptPositiveRouting
+  ManuscriptSourceSix ManuscriptDeletionWalk ManuscriptDeletionConversion ManuscriptDeletionSeed
+  ManuscriptHitCaller ManuscriptHitCommon
+  ManuscriptHitFamilies ManuscriptPricedErasure ManuscriptPricedSpine ManuscriptPricedReturn
+  ManuscriptApplicationMargin ManuscriptPassCertificateCost AgreementIntegration ManuscriptOuterWalk))

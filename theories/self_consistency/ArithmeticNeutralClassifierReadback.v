@@ -2,7 +2,7 @@
     and the observed result readback. Recover both premises of the normalized
     application rule in the designated destination tables. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticDiscreteOrder ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticFormulaActions
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticBoundedBlockMapping ArithmeticClauseRenaming ArithmeticLocalAssignments ArithmeticWitnessAssignments
  ArithmeticModelCarrier ArithmeticElementarySubstitutionReadbackSyntax ArithmeticElementarySubstitutionReadback ArithmeticElementarySubstitutionSquareSyntax
@@ -11,7 +11,7 @@ Module ArithmeticNeutralClassifierReadback.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticClauseFormula.ArithmeticClauseFormula
- ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks.
+ ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Definition act f (p:nat->term) i:=rn f (p i).
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
@@ -26,7 +26,6 @@ Local Abbreviation ans:=ArithmeticElementarySubstitutionSquareSyntax.answer.
 Local Abbreviation inp:=ArithmeticElementarySubstitutionReadbackSyntax.inputs.
 Local Abbreviation dest:=ArithmeticElementarySubstitutionReadbackSyntax.destination.
 Local Opaque model fact ArithmeticNormalizedFacts.model ArithmeticTermTowerBounds.iterate ArithmeticElementarySubstitutionReadbackSyntax.target ArithmeticElementarySubstitutionReadbackSyntax.source.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition pair W R N T n a b z x h:=And (sub W R a b x)(read N T n x h z).
 Definition receipt W R N T n a b z:=exists_block 2 (Add W N)
  (pair (up 2 W)(up 2 R)(up 2 N)(up 2 T)(up 2 n)(up 2 a)(up 2 b)(up 2 z)(Var 1)(Var 0)).

@@ -2,7 +2,7 @@
     observer. The helper model is constructed and eliminated internally;
     recovery and the resulting insertion map work at every cutoff. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
@@ -27,7 +27,7 @@ Local Abbreviation rn:=rename_term.
 Local Abbreviation sb:=subst_term.
 Local Abbreviation ctx B R n X:=(fact R (Succ B) Context [n;X]).
 Local Abbreviation get B R X i A:=(fact R (Succ B) Lookup [X;i;A]).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition input P data n X:=And (ctx (Q.out_bound P) (Q.out_original P) n X)
  (And (Le (invoke Context [n;X]) data) (Le (floor data) (Q.scope_bound P))).
 Definition point P X i A:=Imp (get (Q.out_bound P) (Q.out_original P) X i A)

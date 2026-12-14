@@ -1,7 +1,7 @@
 (** All four computational branches and the open codomain follow the
     original application through an arbitrary bounded paid insertion path. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionAssociativity ArithmeticClauseFormula
  ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticTypingOffsetParameters ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticBinaryConstructors ArithmeticFusedJointPathTransport ArithmeticFusedJointPathLambda ArithmeticFusedGradedPaths
@@ -11,7 +11,7 @@ Module ArithmeticFusedIndexedApplicationPath.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks.
+ ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation app:=(binary TApp).
 Local Abbreviation ren:=ArithmeticFusedIndexedApplicationVertex.ren.
 Local Abbreviation joint:=ArithmeticFusedIndexedApplicationVertex.joint.
@@ -21,7 +21,6 @@ Local Abbreviation room:=ArithmeticFusedIndexedApplicationVertex.resources.
 Local Abbreviation val:=ArithmeticFusedIndexedApplicationPathSyntax.value.
 Local Abbreviation motive:=ArithmeticFusedIndexedApplicationPathSyntax.motive.
 Local Abbreviation ask:=ArithmeticFusedJointPathTransport.query. Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 Definition name G p n D t V f u d I k Y y V' (same:derives G (Eq t (app f u))) (req:derives G (ask p n D t V d I k Y y V')):
  derives G (ask p n D (app f u) V d I k Y y V').
 Proof. pose proof (eq_subst G t (app f u) (ask (ArithmeticFusedJointPathLambda.ren S p) (shift_term n) (shift_term D)

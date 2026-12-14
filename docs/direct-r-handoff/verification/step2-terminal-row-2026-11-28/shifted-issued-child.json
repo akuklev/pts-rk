@@ -1,0 +1,59 @@
+{
+  "base": "2990dd55",
+  "toolchain": "Rocq 9.2 / OCaml 4.14.2",
+  "compile": {
+    "ArithmeticDevelopedRegionalChildQuery": {
+      "from_archive": "issued-child.json",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedRegionalChildQuery.v"
+      ],
+      "utc_start": "2026-11-29T05:01:17.588119+00:00",
+      "utc_end": "2026-11-29T05:02:09.178282+00:00",
+      "seconds": 51.59,
+      "exit": 0,
+      "log_sha256": "eaf75476d2cca35b678d1a2bcd9973c9a2a424f5421b3d5933a60015e270d3dd",
+      "source_sha256": "0662948c2e9d6a7dd564d160c3eb9f97d84fb5b95a111440a1d2726410512a5f",
+      "object_sha256": "018740c2fbb1d2561768f1a0d70508bd73a6fea15023a013449621aac7e3d1eb",
+      "closed": 9
+    },
+    "ArithmeticDevelopedSelectedVariable": {
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedSelectedVariable.v"
+      ],
+      "source_sha256": "ae80202a7e746f0bcce4b6bedc78bc6a66255ba55fc0bae18c27723c8f66742c",
+      "object_sha256": "4f8a6e1926b037167a32f43976c84d74ac445d966eb6b78f666521ee9885e38d",
+      "log": "variable.log",
+      "closed": 3,
+      "exit": 0
+    },
+    "ArithmeticDevelopedIssuedChild": {
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedIssuedChild.v"
+      ],
+      "source_sha256": "881447af08526033b90a2766dcc56524c9b7b878e0df773e3564506b95ffae30",
+      "object_sha256": "271f0b6c9fd93e01ed7b71e6f5eceaed98e328c01939d6609e974561fb86cb6b",
+      "log": "issued.2.log",
+      "closed": 6,
+      "exit": 0
+    }
+  },
+  "kernel": {
+    "command": [
+      "bash",
+      "kernel-final.sh"
+    ],
+    "start_utc": "2026-11-29T06:15:49.416505+00:00",
+    "end_utc": "2026-11-29T06:17:06.637517+00:00",
+    "seconds": 77.22,
+    "exit": 0,
+    "log_sha256": "b8760fd3f9549265b3e6df53d166f7af04af834ba7cbec768ecb4f9de28c47eb"
+  },
+  "archive_sha256": "a012c9fc29797a5d5a8b65d7259e11b3bee22dfd38bbb6ae4791d33fff701fb9",
+  "scope": "Source-matched three-root focused kernel check, including the unchanged previously compiled regional query. First IssuedChild attempt failed at a shadowed proof variable."
+}

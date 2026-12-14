@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "rocq",
+    "check",
+    "-o",
+    "-bytecode-compiler",
+    "yes",
+    "-Q",
+    "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-build/default/theories",
+    "PTSrk",
+    "-Q",
+    "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-build/default/theories/Interpretation_of_R",
+    "Interpretation_of_R",
+    "-Q",
+    "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-build/default/theories/NormalizationComplexity",
+    "PTSrk.NormalizationComplexity",
+    "-Q",
+    "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-build/default/theories/self_consistency",
+    "PTSrk.SelfConsistency",
+    "PTSrk.SelfConsistency.PortableStep2Audit"
+  ],
+  "cwd": "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-sources",
+  "end": "2026-11-26T19:19:27.195548+00:00",
+  "exit": 0,
+  "log_sha256": "24a02bd14b6e23241d482880feda9e9b1db394929e255a20612811e760985f81",
+  "seconds": 1515.7626910840008,
+  "start": "2026-11-26T18:54:11.420836+00:00"
+}

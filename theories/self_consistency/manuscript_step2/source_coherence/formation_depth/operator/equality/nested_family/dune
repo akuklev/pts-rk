@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptNestedFamily)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass ManuscriptSourceCoherence
+  ManuscriptFormationDepth ManuscriptFormationHeight ManuscriptFormationGraph ManuscriptFormationOperator
+  ManuscriptStandaloneWeak ManuscriptFormationJoin ManuscriptFormationEquality ManuscriptFullCutFunding
+  ManuscriptSourceDescendants ManuscriptMeasuredRules ManuscriptMeasuredBinder ManuscriptMeasuredCongruence
+  ManuscriptMeasuredEqualityCaller ManuscriptEqualityFamily ManuscriptFundedBoard ManuscriptFormationStages
+  ManuscriptFundedEntrance ManuscriptFundedReplay ManuscriptOriginalReplay ManuscriptShiftInduction
+  ManuscriptMeasuredRoot ManuscriptMeasuredCut ManuscriptMeasuredBetaCut ManuscriptCutOffset))

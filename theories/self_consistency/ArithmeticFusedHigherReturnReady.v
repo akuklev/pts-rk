@@ -1,16 +1,15 @@
 (** Transport a checked compact endpoint into a specified finite worker,
     keeping the successor call and its dependent codomain together. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticTypedSourceTransfer
  ArithmeticFusedWorkerStep ArithmeticFusedHigherReturnValue ArithmeticFusedOuterEndpointPacket ArithmeticFusedZeroFrameWitnesses
  ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks.
 Module ArithmeticFusedHigherReturnReady.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation one:=(Succ Zero).
 Local Abbreviation push N n u E:=(ArithmeticHereditaryFacts.fact (worker_table N)(Succ (worker_bound N)) ArithmeticHereditaryProgram.Push [Zero;n;u;E]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition ready K J N B n ann t C U E:=And (conditions K)(And (conditions N)(And (inc J N)
  (And (Le (syntax_bound K)(syntax_bound N))(And (Le (worker_bound K)(worker_bound N))(And (Le (worker_bound K) B)
  (And (ArithmeticFusedWorkerStep.guards N B one n ann t C U)(push N n U E))))))).

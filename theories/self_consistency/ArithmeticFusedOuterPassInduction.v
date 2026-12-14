@@ -1,7 +1,7 @@
 (** One complete greedy sweep agrees with every accepting rank-one worker
     on an actual raw image of the same source term and normal environment. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticFormulaActions ArithmeticStrongInduction ArithmeticPrefixRules ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticRawReplacementProgram ArithmeticFactTransport ArithmeticWorkerBodyZeroSyntax
@@ -11,10 +11,9 @@ Module ArithmeticFusedOuterPassInduction.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedOuterPassSyntax.ArithmeticFusedOuterPassSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedOuterPassSyntax.ArithmeticFusedOuterPassSyntax EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ready:=ArithmeticFusedOuterPassViews.ready.
 Local Abbreviation code:=ArithmeticFusedOuterPassShapes.subject.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Local Ltac eqs e:=repeat first [split|apply eq_reflexivity|exact e|exact tt].
 Definition literal G S n E sh a b x v z (m:derives G (ready S)) (ih:derives G (earlier S (code sh a b)))
  (en:derives G (env S n E)) (r:derives G (raw S n E (code sh a b) x)) (w:derives G (worker S n E (code sh a b) v))

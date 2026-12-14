@@ -1,0 +1,191 @@
+{
+  "started": "2026-11-29T07:26:03.264970+00:00",
+  "host": "Darwin arm64",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "input_manifest_sha256": "2251b6c2e6b7bd17171ff17819aac1afe5c1395b6fb36ec09d110db4661af54a",
+  "suite": "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci",
+  "versions": {
+    "rocq --version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+    "ocamlc -version": "4.14.2",
+    "dune --version": "3.23.1",
+    "switch_packages": [
+      "rocq-core.9.2.0",
+      "rocq-equations.1.3.2+9.2",
+      "rocq-prover.meta.1",
+      "rocq-stdlib.9.1.0"
+    ]
+  },
+  "directory": "/Users/akuklev/air/pts-rk/_build/step2-remote/original-binder-weakening/verified-vxn_95ap",
+  "stages": {
+    "BinderFrame": {
+      "command": "+ [[ BinderFrame.v == kernel ]]",
+      "start": "2026-11-29T07:26:03.639904+00:00",
+      "end": "2026-11-29T07:26:14.260494+00:00",
+      "elapsed_s": 10.621,
+      "exit": 0,
+      "log": "BinderFrame.log",
+      "sha256": "591cb9cabc998e281100f32ecdc16d6d5373faa159cdc76876f78ce2059a6d76"
+    },
+    "BinderCall": {
+      "command": "+ [[ BinderCall.v == kernel ]]",
+      "start": "2026-11-29T07:26:14.265228+00:00",
+      "end": "2026-11-29T07:26:25.497967+00:00",
+      "elapsed_s": 11.233,
+      "exit": 0,
+      "log": "BinderCall.log",
+      "sha256": "6002d5a402cc2e26b061b4b878e85e7c6b3027c5206dabb4576ad229372b4b41"
+    },
+    "BinderReplay": {
+      "command": "+ [[ BinderReplay.v == kernel ]]",
+      "start": "2026-11-29T07:26:25.501888+00:00",
+      "end": "2026-11-29T07:27:06.275277+00:00",
+      "elapsed_s": 40.775,
+      "exit": 0,
+      "log": "BinderReplay.log",
+      "sha256": "3beb040dadb0bea4d28c4738810ddf5bb90b586f0da5560d7b6d22ba853d0a66"
+    },
+    "Product": {
+      "command": "+ [[ Product.v == kernel ]]",
+      "start": "2026-11-29T07:27:06.289094+00:00",
+      "end": "2026-11-29T07:27:16.095385+00:00",
+      "elapsed_s": 9.807,
+      "exit": 0,
+      "log": "Product.log",
+      "sha256": "2a2d0c34450217a77cf0ec5e72f97fd293ff925fc609499f1f6484f1f547603a"
+    },
+    "Lambda": {
+      "command": "+ [[ Lambda.v == kernel ]]",
+      "start": "2026-11-29T07:27:16.101123+00:00",
+      "end": "2026-11-29T07:27:28.364578+00:00",
+      "elapsed_s": 12.263,
+      "exit": 0,
+      "log": "Lambda.log",
+      "sha256": "61885dd85a217843af12753278d7e88da1464ca163287097396649f767172d0c"
+    },
+    "Entry": {
+      "command": "+ [[ Entry.v == kernel ]]",
+      "start": "2026-11-29T07:27:28.371731+00:00",
+      "end": "2026-11-29T07:27:37.897186+00:00",
+      "elapsed_s": 9.525,
+      "exit": 0,
+      "log": "Entry.log",
+      "sha256": "7d2715854b4c6fef9036eb5b2a2bc6381c0a4ec7deb6e202b184e81568ab4386"
+    },
+    "kernel": {
+      "command": "+ [[ kernel == kernel ]]",
+      "start": "2026-11-29T07:27:37.908986+00:00",
+      "end": "2026-11-29T07:28:21.084336+00:00",
+      "elapsed_s": 43.175,
+      "exit": 0,
+      "log": "kernel.log",
+      "sha256": "7a431b45f26365322acb2217f79c8233f2c9a70d884860b571c0d99054feeab9"
+    },
+    "additional-libraries": {
+      "command": "+ [[ kernel == kernel ]]",
+      "start": "2026-11-29T07:28:21.103922+00:00",
+      "end": "2026-11-29T07:28:39.838325+00:00",
+      "elapsed_s": 18.735,
+      "exit": 0,
+      "log": "additional-libraries.log",
+      "sha256": "2573b113b9449d73f4045053321e04c3efd16dc2790e4e5f574309c511cf0c04"
+    }
+  },
+  "modules": {
+    "BinderFrame": {
+      "source_sha256": "131be809722f3e62562f8436cd8628edcbcc15c930ee94696b79ffa74ef4ec54",
+      "vo_sha256": "224686a5609ee575946935c30aec78b72a6ed1cf25215ec06c3ca61a60f9efc3",
+      "closed": [
+        "under_binder",
+        "open_node",
+        "open_length"
+      ]
+    },
+    "BinderCall": {
+      "source_sha256": "a0dfbc9a9ff168f6e357f89ab4bde3e070d1f5dc943743535cc2dd03706a32d7",
+      "vo_sha256": "c26144f26beb739f0f9fc572d5214bdc28284116b1ebeb3939954c2b8a137a62",
+      "closed": [
+        "ask",
+        "align"
+      ]
+    },
+    "BinderReplay": {
+      "source_sha256": "f08e3296e5a9784148dfc0529c6aa39d8826b3bd5903e6ae17c12b7631793fef",
+      "vo_sha256": "0f033013a1f3c8181a4037e1bf9f5ea2a25551c0e10e1a5cbd3598feb5cdc64f",
+      "closed": [
+        "replay_product",
+        "replay_lambda"
+      ]
+    },
+    "Product": {
+      "source_sha256": "20923b00517e9eb413c15f8fb770f876c48759a75407f0e9f3ac3bfdb731b852",
+      "vo_sha256": "f4c84fdd31cce6e85e22a878a368bc13cc5518bbef9f81702d290363a88d6fe1",
+      "closed": [
+        "at_launch",
+        "original_local"
+      ]
+    },
+    "Lambda": {
+      "source_sha256": "ebffc2757ff4e5ef7387f7a3cec524e018a1d8e085ffe750332c4c91968bd156",
+      "vo_sha256": "f3a1a672cf9c2722b792d105cb57874e45c0d28bd999cb53a9840ae494b12e60",
+      "closed": [
+        "at_launch",
+        "original_local"
+      ]
+    },
+    "Entry": {
+      "source_sha256": "ce7423581db21900086ad64c88871b722deee7fd3178fba157d1071ea2a3fa92",
+      "vo_sha256": "57b1dc6ef87f843b73f5581b22157c0965dd0e78364adbd512bad914fbe75868",
+      "closed": [
+        "product",
+        "lambda"
+      ]
+    }
+  },
+  "scope": "Original product and lambda rules at exact slots 4 and 5 of all_layouts.",
+  "additional_libraries": {
+    "baseline_inventory": "_build/step2-remote/original-weakening-extension/verified-6f3crmvq/kernel.log",
+    "baseline_log_sha256": "07e7c951d7e2772474170fca47c0e5966e95baee16b7874481127eedc20420a9",
+    "current_count": 2746,
+    "shared_count": 2712,
+    "roots_checked": [
+      "CutTransform.Expansion",
+      "OriginalBinders.BinderCall",
+      "OriginalBinders.BinderFrame",
+      "OriginalBinders.BinderReplay",
+      "OriginalBinders.Entry",
+      "OriginalBinders.Lambda",
+      "OriginalBinders.Product",
+      "OriginalTraversal.Environment",
+      "OriginalTraversal.EqualityStep",
+      "OriginalTraversal.Layout",
+      "OriginalTraversal.Midpoint",
+      "OriginalTraversal.OpenRequest",
+      "OriginalTraversal.Request",
+      "OriginalTraversal.RuleReplay",
+      "OriginalTraversal.SourceStart",
+      "OriginalWeakening.Square",
+      "PTSrk.SelfConsistency.ArithmeticInterchangeHighVariables",
+      "PTSrk.SelfConsistency.ArithmeticInterchangeLeafSteps",
+      "PTSrk.SelfConsistency.ArithmeticInterchangeLowVariables",
+      "PTSrk.SelfConsistency.ArithmeticInterchangeNodeSteps",
+      "PTSrk.SelfConsistency.ArithmeticInterchangeNodeValues",
+      "PTSrk.SelfConsistency.ArithmeticInterchangeNodes",
+      "PTSrk.SelfConsistency.ArithmeticInterchangeSort",
+      "PTSrk.SelfConsistency.ArithmeticInterchangeSyntax",
+      "PTSrk.SelfConsistency.ArithmeticRelativeHornClosure",
+      "PTSrk.SelfConsistency.ArithmeticShiftSubstitution",
+      "PTSrk.SelfConsistency.ArithmeticSubstitutionCommutation",
+      "TreePilot.Assemble",
+      "TreePilot.Budget",
+      "TreePilot.Closure",
+      "TreePilot.Complete",
+      "TreePilot.Plateau",
+      "TreePilot.Projection",
+      "TreePilot.Steps"
+    ],
+    "baseline_recursive_log": "_build/step2-remote/original-weakening-extension/verified-6f3crmvq/recursive.log"
+  },
+  "finished": "2026-11-29T07:28:39.869886+00:00",
+  "archive": "original-weakening-binders.tar.gz",
+  "archive_sha256": "e75ec56104a27180099e787bd87638d62ec8937c01f64237f8a2c15eef8d9e9b"
+}

@@ -3,7 +3,7 @@
     Both the target carrier and the output budget depend only on the operands
     and their scope. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticEquality ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticDigitBounds
  ArithmeticFormulaActions ArithmeticAdditionCancellation ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
@@ -16,7 +16,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticRelativeHornCases.ArithmeticRelativeHornCases.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticRelativeHornCases.ArithmeticRelativeHornCases EAProofTactics.ProjectGet.
 Definition head w:=query Apply [Succ Zero;w;w;w;ArithmeticJointApplicationBounds.node w].
 Definition output w:=Add (ArithmeticJointApplicationBounds.node w) (ArithmeticFusedRankOneResetReplay.value w).
 Definition app P n f u v:=ArithmeticHereditaryFacts.fact (worker_table P) (Succ (worker_bound P)) Apply [Succ Zero;n;f;u;v].
@@ -37,7 +37,6 @@ Proof. unfold data,ArithmeticFusedRankOneResetReplay.room;cbn [rename_formula];r
 Lemma result_ren N w n f u v g:rename_formula g (result N w n f u v)=result (rename_parameters g N)
  (rename_term g w) (rename_term g n) (rename_term g f) (rename_term g u) (rename_term g v).
 Proof. unfold result,output;cbn [rename_formula rename_term];rewrite ArithmeticJointApplicationBounds.node_rename,ArithmeticFusedRankOneResetReplay.value_ren,app_ren;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition neutral G S N w n f u v x (H:derives G (data S N w n f u v)) (XF:derives G (Eq x f)) (XV:derives G (Eq (binary TApp x u) v))
  (build:derives G (conditions N)->derives G (Le (query Apply [Succ Zero;n;x;u;binary TApp x u]) (worker_bound N))->derives G (app N n x u (binary TApp x u))):
  derives G (result N w n f u v).

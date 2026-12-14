@@ -1,7 +1,7 @@
 (** Terminal typing for an application whose neutral head and argument are
     captured entries. Both use the insertion of the actual application query. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticEquality ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetOrigin
@@ -14,7 +14,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectField.
 Local Abbreviation W:=ArithmeticFusedFutureGuardedWorld.parameters.
 Local Abbreviation core:=ArithmeticFusedFutureGuardedWorld.core.
 Local Abbreviation modal:=ArithmeticFusedFutureModalWorld.Retained.
@@ -30,7 +30,6 @@ Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation valid P seed g n D x A:=(ArithmeticFusedResidualObservation.validity P seed g (node Zero n D x A)).
 Local Abbreviation slots:=ArithmeticFusedCapturedSlots.slots.
 Local Abbreviation rn:=rename_term.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 
 Definition observe G P seed g n D t A d I k X y B (old:derives G (valid P seed g n D t A))
  (requested:derives G (ask P n D t A d I k X y B)):derives G (typing (hi (core P)) (Add n d) X y B).

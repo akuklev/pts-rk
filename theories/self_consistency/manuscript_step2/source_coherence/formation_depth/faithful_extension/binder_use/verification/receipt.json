@@ -1,0 +1,45 @@
+{
+  "public": [
+    "ManuscriptFaithfulBinderUse.Endpoint.from_prefix",
+    "ManuscriptFaithfulBinderUse.Endpoint.from_typed"
+  ],
+  "tree": "k=true for product, false for abstraction",
+  "check": "Focused Rocq 9.2 kernel check on the three private binder-use objects and both registered domain-choice objects. Remaining project imports use the warm registered cache.",
+  "units": {
+    "ManuscriptDomainChoice.Domain": {
+      "v": "db261de1a7f75e780bea8c8b731c1246128cdc95b723e79e6016ea3cf7b43b63",
+      "vo": "e87140077259f6a8dbc86affecb8b400e1f8f8e8a59adbf7acc49643b4e529cb",
+      "assumptions": 2
+    },
+    "ManuscriptDomainChoice.Extended": {
+      "v": "648aed01a8eeada0478bfc7ea011d740279372ce30c33513ca03f04e8961f71b",
+      "vo": "7b1dc250541b9895da33d6e45ac0f65475826c5a7ef01e7984f80589d326682d",
+      "assumptions": 1
+    },
+    "ManuscriptFaithfulBinderUse.Source": {
+      "v": "a78b872f5be8c864fb8646de60fee470943895910660467c03b4e56594875225",
+      "vo": "b95da79b1ec48efcde4f7a4a03ae2ef5b5e7230bebcca940910242a68c3e2b48",
+      "assumptions": 1
+    },
+    "ManuscriptFaithfulBinderUse.Board": {
+      "v": "a059f6a27acf20dd892637689de1a948afa8490e4bc08e27a66a3d35c12d442b",
+      "vo": "a0d7e4926544db789dc911a0593cf344bc6bd2e4cde2f304bd5ae4684256a972",
+      "assumptions": 0
+    },
+    "ManuscriptFaithfulBinderUse.Endpoint": {
+      "v": "ae414068c71b68617639d31ea2d40186101592e563448c7159581ace6470f8f2",
+      "vo": "59543cb473d7884e1b2b9491081af72db40f60da9c91b0f36fdb344f046d1e1c",
+      "assumptions": 2
+    }
+  },
+  "deps": {
+    "binders/Endpoint.vo": "73f4e2b4b13efc8ef1edea3c6acb3a5605e4608c5a2e91590a0745b07d4741f8",
+    "binder_funds/Binders.vo": "84cfc7db7d6e1ef221d79fc8b78105e6875040792562ff8dabfe44b4adfccb36",
+    "binder_writes/AtBinder.vo": "4c3b466ca643a689d037c338c1ae5d500a77818e33b75ba56678f9e7e9d5167e"
+  },
+  "closed_reports": 6,
+  "kernel_exit": 0,
+  "context_equal_pristine": true,
+  "archive": "checks.zip",
+  "sha256": "8798b274f7e727111710e85c8f520c7b60cf29b05ce72ab597ea4805a0289fb3"
+}

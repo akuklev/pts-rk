@@ -3,7 +3,7 @@
     shifted under its binder. The missing binder substitution is constructed
     and its result recovered by shift cancellation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticEquality ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticModelCarrier ArithmeticShiftEnvelopes
  ArithmeticShiftTotality ArithmeticShiftOutputScope ArithmeticExistingRawSubstitution ArithmeticRawSubstitutionModelSyntax
@@ -13,7 +13,7 @@ Module ArithmeticFusedSymbolicClassifierSquare.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs := (nat -> term).
 Local Abbreviation rn := rename_term.
 Local Abbreviation raw W R op xs := (fact R (Succ W) op xs).
@@ -37,7 +37,6 @@ Proof. unfold corner;cbn [rename_formula];rewrite !fact_rename;reflexivity. Qed.
 Lemma models_ren p f : rename_formula f (models p)=models (ren f p).
 Proof. unfold models;cbn [rename_formula];rewrite !model_rename,ArithmeticShiftEnvelopes.limit_rename,
  ArithmeticRawSubstitutionModelSyntax.target_rename;reflexivity. Qed.
-Local Ltac get H := first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in get V].
 Local Ltac lift M V := eapply ArithmeticModelCarrier.original_fact;[exact V|get M|get M|].
 Definition raised G p v (M:derives G (models p))(old:derives G (corner p))
  (up:derives G (raw(p 2)(p 3) Shift [Zero;p 10;v])) : derives G (result (p 4) Zero (p 13)(p 7)(p 14)).

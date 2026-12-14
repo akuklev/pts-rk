@@ -3,20 +3,19 @@
     that exact result. No query about a previously neutral operand is
     needed to answer this return. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticUniformLambdaView ArithmeticUniformStampObservers ArithmeticRankedCompactRows ArithmeticUniformRankedNodes
  ArithmeticFusedOccurrenceCopyHead ArithmeticFusedOccurrenceCopyRoot ArithmeticFusedOccurrenceCopyCanonicalQuery ArithmeticFusedOccurrenceCopyInterface
  ArithmeticFusedOccurrenceCopyRequests ArithmeticFusedOccurrenceCopyMotive ArithmeticUniformSweepBeta ArithmeticUniformSweepBetaSource
  ArithmeticParallelPassObservation ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax.
 Module ArithmeticDevelopedReturnPrices.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation join:=ArithmeticSourceStageSelection.compose. Local Abbreviation parts:=ArithmeticUniformLambdaView.parts. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation models:=ArithmeticUniformStampObservers.models. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation row:=ArithmeticUniformStampObservers.row.
 Local Abbreviation key:=ArithmeticFusedOccurrenceCopyRequests.key. Local Abbreviation asked:=ArithmeticFusedOccurrenceCopyRoot.requested. Local Abbreviation shape:=ArithmeticFusedOccurrenceCopyHead.shape.
 Local Abbreviation answers:=ArithmeticFusedOccurrenceCopyMotive.answers. Local Abbreviation lam:=(binary TLam). Local Abbreviation read:=ArithmeticFusedOccurrenceCopyInterface.reading.
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
 Definition from_view G p d n u a g hf A B al bl ag bg dom ah bh i j (root:derives G(row p d n u a g hf))(eq:derives G(Eq u(lam A B)))
  (v:derives G(parts p d n A B a g al bl ag bg dom ah bh))(left:derives G(Eq dom i))(right:derives G(Eq bg j)):derives G(read(pars p)n u a i j).
 Proof.

@@ -1,0 +1,374 @@
+{
+  "head": "2990dd55",
+  "source": "joint-read-descent.json",
+  "prior_archive_sha256": "bbeda68914669541b1084cbfef7e9fa83956f89125e2ace769f2837719f8d249",
+  "total_objects": 3230,
+  "new_kernel_checked": 21,
+  "supplement": [
+    "LocalLookup.SavedClosure",
+    "LocalLookup.SavedCritical"
+  ],
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "closed_reports": 35,
+  "stages": {
+    "Memo": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/nested/Memo.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:04:38.698285+00:00",
+      "end": "2026-11-29T17:04:43.450369+00:00",
+      "seconds": 4.75,
+      "log_sha256": "7895a2281ea62967c96f9c27a6634027e3a53b74625577e14d855b608c7edd4c",
+      "closed": 2,
+      "source_sha256": "1fcfe94b0d586329e7e256ad00703849bc6fa2d5091a1a576918181e3cc0d1af",
+      "object_sha256": "bf7f1238da7a6d8f14b1f774c3f310e5a7544a3a825282a30899a566d179b826"
+    },
+    "Table": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/nested/Table.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:04:43.452780+00:00",
+      "end": "2026-11-29T17:04:51.165094+00:00",
+      "seconds": 7.71,
+      "log_sha256": "75230d07ce453e2efc91dbd6335853f5eab29b1adbccfbb980850adeb25c64e3",
+      "closed": 3,
+      "source_sha256": "b730e0f157b143538be87f495f70dca3fd81c86d301dbf068f4e685e4deaa582",
+      "object_sha256": "3f9d4b1499b04c873a2548aa54b71fd93eafe7bfb0d8bfac3fed889bbbf8ba31"
+    },
+    "Rows": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/nested/Rows.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:04:51.166996+00:00",
+      "end": "2026-11-29T17:05:00.338968+00:00",
+      "seconds": 9.17,
+      "log_sha256": "9738a161684a95040cc61f1490eef1e4d7b0cc78be498483f2733e0997d4807e",
+      "closed": 4,
+      "source_sha256": "ef9febc0610849bb542b2cfd8a9d4bed98b3d386ab70bf9497a1f254d4654e41",
+      "object_sha256": "3e42e956509e7e05936aa27c46a2103d907e9dfcb25fe9b087ec9e15e567fe3a"
+    },
+    "Seed": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/nested/Seed.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:05:00.341245+00:00",
+      "end": "2026-11-29T17:05:05.101085+00:00",
+      "seconds": 4.76,
+      "log_sha256": "fa8f0f4dd209c464c3e98bc01a53b004da83343d1a765e1b23f8404a80cb0157",
+      "closed": 1,
+      "source_sha256": "5fb1a2831e82ef539cb5ee068f94c61d3807d8ababd02eeeca208c060ac6095a",
+      "object_sha256": "3d907a9f54da393bf73298a624b0af7b810c93a44fee44aad864508ab7b3a3a0"
+    },
+    "Point": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/nested/Point.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:05:05.103156+00:00",
+      "end": "2026-11-29T17:05:10.431239+00:00",
+      "seconds": 5.33,
+      "log_sha256": "3386f604061b0dcf2feef920c86ccb190124051eb4cdd7ab522e4c303b305288",
+      "closed": 2,
+      "source_sha256": "9345d83a9b869577e7bcae647366da7b911bf8465bd6165567754372dc62e003",
+      "object_sha256": "8598c739b408b9f3fb487803925e0a3db9da4a93dc650b08afb519ea31d156c6"
+    },
+    "Bundle": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/nested/Bundle.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:05:10.433521+00:00",
+      "end": "2026-11-29T17:05:15.351739+00:00",
+      "seconds": 4.92,
+      "log_sha256": "ae684655e93f2862b40e387e472d32e33d6fbacffe6d821c30c5691ffbacd8f0",
+      "closed": 1,
+      "source_sha256": "044f018745fcdf41c61eacfee49da200fc20779e3e83e49a4a7a6b03e986eeeb",
+      "object_sha256": "1fd6aaa5cb9fd8ac8b463c5fdefd50730795dcb101cc335cb0a38cffae362366"
+    },
+    "Leaves": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/nested/Leaves.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:05:15.353997+00:00",
+      "end": "2026-11-29T17:05:21.977992+00:00",
+      "seconds": 6.62,
+      "log_sha256": "03273a5abaa8779da8579bc460bd806ec62976ba6f722e8f00201525ee9de04c",
+      "closed": 1,
+      "source_sha256": "bdb280d850ca84f229e7342d518ae7bf57252ba3cdc7446f919543ddc9d47495",
+      "object_sha256": "d8b4ef69a3d4364b44bbc11c0bfa7b8913612f81a4679a25837d0cf0d82781cb"
+    },
+    "Cases": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/nested/Cases.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:05:21.980561+00:00",
+      "end": "2026-11-29T17:05:34.885327+00:00",
+      "seconds": 12.9,
+      "log_sha256": "806a10b8895f89fa844516a68929a43675d18af437d26307497555509522a2cf",
+      "closed": 3,
+      "source_sha256": "91dd026d22c0e983bcd77053f9a618a24c95d6a81ef596121f081bededcf7ae3",
+      "object_sha256": "0c46b82a8d76972123e9254ab01f9b9f3262be1d82bbfb4a5d36f06f556d0bde"
+    },
+    "Simultaneous": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/nested/Simultaneous.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:05:34.887646+00:00",
+      "end": "2026-11-29T17:05:40.600430+00:00",
+      "seconds": 5.71,
+      "log_sha256": "25b5dd8d856141824826c4ed3c78f90ab5c184505712f948afbabf30800b8dc4",
+      "closed": 2,
+      "source_sha256": "b478d633fa0ff28915e8b6b57badb7674a348fc06826579e33ebcd1053ee2d25",
+      "object_sha256": "bb30a4e3c61cbf664a80bf909034f683381d0345306c16045ac5a120d45e367b"
+    },
+    "Access": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/nested/Access.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:05:40.603533+00:00",
+      "end": "2026-11-29T17:05:50.389490+00:00",
+      "seconds": 9.79,
+      "log_sha256": "2227bd2d572af901196906dea41871c02dea10b089ea581ce3ab46c241c31619",
+      "closed": 2,
+      "source_sha256": "14e73b6b1a3abcb4fff1e09b56ba84a89ff04d8beb0cbfd02dc3814b56c77071",
+      "object_sha256": "fbba09cf16a57022a64c96d0d0015348708c498524832423f46553951eadb8ee"
+    },
+    "Descent": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/nested/Descent.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:05:50.392466+00:00",
+      "end": "2026-11-29T17:05:58.943463+00:00",
+      "seconds": 8.55,
+      "log_sha256": "9d57f4dd0e3c88af44f4008f898c433c990499bbec5cc098ba7c47fd96244a3b",
+      "closed": 2,
+      "source_sha256": "1a90d4631451b17cfbfdbf67e0ade75333a3e73768253f96efa44e3f43e7ee02",
+      "object_sha256": "f650470d57211aa469f60b131bfe447cb4e6846b39c2d2d27380fe7e7050b2bf"
+    },
+    "Price": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/nested/Price.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:05:58.945357+00:00",
+      "end": "2026-11-29T17:06:09.931887+00:00",
+      "seconds": 10.99,
+      "log_sha256": "0c763a0094a318734ec5e0a2de616146576281c4a185dcf76cd9bec4286ddbe0",
+      "closed": 2,
+      "source_sha256": "fa5901ff29dc9212c1fbb50c361f3e1644f06e9465243e063a8f94cee7542f86",
+      "object_sha256": "97ae7b89f3d8145f61888b7b58102da9b4574518c0efb171e05f244ffa5758d6"
+    },
+    "RetainedInduction": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/RetainedInduction.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:06:09.936215+00:00",
+      "end": "2026-11-29T17:06:18.038524+00:00",
+      "seconds": 8.1,
+      "log_sha256": "477fc508462a6c5e6620f4548877626439f9a987dc714bab41e174a034ed3b8a",
+      "closed": 1,
+      "source_sha256": "6aa4d32faf71452aaee32bc24d52e834ca56f10b37b3c8dee8a89a3c19416076",
+      "object_sha256": "79c69c1848f53ffeb690060230734b9533b050ef33338b89cea338dba828e3a9"
+    },
+    "CertifiedInput": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/CertifiedInput.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:06:18.040421+00:00",
+      "end": "2026-11-29T17:06:21.008398+00:00",
+      "seconds": 2.97,
+      "log_sha256": "5d7fb55087cbfb915b2a1625d88e3e0f656cb5d1b2d3f041230a2058e82a8b64",
+      "closed": 0,
+      "source_sha256": "9c858a75dbe12133b832f17636cbd0a6f642abf4658e5c726a7270511ed84d6a",
+      "object_sha256": "3e136f88e85a4c873960c7df2b22def4e1faaafea8236e92059cfd438f332a80"
+    },
+    "CertifiedInduction": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/CertifiedInduction.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:06:21.009743+00:00",
+      "end": "2026-11-29T17:06:24.787513+00:00",
+      "seconds": 3.78,
+      "log_sha256": "bb4de79ca0339518c22a430c2b1aa1f77c1e036c4e35a9414759f231c258db50",
+      "closed": 1,
+      "source_sha256": "3f47da0aff8d7cec69c1d2d245c338b807033e3dc0d8758a80558e580df08654",
+      "object_sha256": "c5f7cc4e8d27b58a5ac023a04a0cc725287c06c14b51f96fbf0c1d4dcf5893e3"
+    },
+    "ReadContinuation": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/ReadContinuation.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:06:24.789749+00:00",
+      "end": "2026-11-29T17:06:28.762383+00:00",
+      "seconds": 3.97,
+      "log_sha256": "ed6171b8f1ef0d4ba4e9b4ffd1cbf53e4275ffc5668c384c44475ca9d3d0bc30",
+      "closed": 2,
+      "source_sha256": "7c4e0f998193eb7ddcfcaf08e3c4c51d51d44ae4474a7d4271967f6adcdd2741",
+      "object_sha256": "d5a56db9ac11aae9d298c8468db8b77ea317736145bcea802934c5be158678d6"
+    },
+    "Interface": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/certified/Interface.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:06:28.763740+00:00",
+      "end": "2026-11-29T17:06:31.958929+00:00",
+      "seconds": 3.2,
+      "log_sha256": "0b75e621f86fea2fc2fc0d2c5b25a15d687e7c41b68f80d2cb55f1cc071d6a58",
+      "closed": 1,
+      "source_sha256": "077770f515c0efc97729a5a11f1d9f23cbddff116b5aab54f08fffccb1470f88",
+      "object_sha256": "3e0d980b4d9576cc7e2d79aaca05ec7290bbd7849c586986dd7dafd4ef53f83a"
+    },
+    "Application": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/certified/Application.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:06:31.960225+00:00",
+      "end": "2026-11-29T17:06:36.400994+00:00",
+      "seconds": 4.44,
+      "log_sha256": "4fc18374d9c3d8d088e53feb2f00188f509f1a218942d0178a84c8651fcf8f62",
+      "closed": 3,
+      "source_sha256": "33905303d57c5425bb08c8980acede001670cbcfd32e98221956a8312210737e",
+      "object_sha256": "81696a880140eb7b361908d303db1e96e4da3a2ce722ac3df0cd76451697ea5e"
+    },
+    "CertifiedRead": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/cert-read-n2mi3ke0/CertifiedRead.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:06:36.402121+00:00",
+      "end": "2026-11-29T17:06:40.320630+00:00",
+      "seconds": 3.92,
+      "log_sha256": "fc62a80263bc0a12a1e405b0566b60cf73d2975a6003ea7ca3210f6bc6f6cbd0",
+      "closed": 2,
+      "source_sha256": "d1cd96c16f0053658ac840b051254cd258430b32fa6119b3bdbfb4b89466cb0f",
+      "object_sha256": "1fa177d1442e093851cc85dbe56d348b138fd0875897c9b5f4628450b78b8e0f"
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "NestedCert.Memo",
+        "-norec",
+        "NestedCert.Table",
+        "-norec",
+        "NestedCert.Rows",
+        "-norec",
+        "NestedCert.Seed",
+        "-norec",
+        "NestedCert.Point",
+        "-norec",
+        "NestedCert.Bundle",
+        "-norec",
+        "NestedCert.Leaves",
+        "-norec",
+        "NestedCert.Cases",
+        "-norec",
+        "NestedCert.Simultaneous",
+        "-norec",
+        "NestedCert.Access",
+        "-norec",
+        "NestedCert.Descent",
+        "-norec",
+        "NestedCert.Price",
+        "-norec",
+        "LocalLookup.RetainedInduction",
+        "-norec",
+        "LocalLookup.CertifiedInput",
+        "-norec",
+        "LocalLookup.CertifiedInduction",
+        "-norec",
+        "LocalLookup.ReadContinuation",
+        "-norec",
+        "CertifiedJoint.Interface",
+        "-norec",
+        "CertifiedJoint.Application",
+        "-norec",
+        "LocalLookup.CertifiedRead"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:06:40.321486+00:00",
+      "end": "2026-11-29T17:06:56.066501+00:00",
+      "seconds": 15.74,
+      "log_sha256": "72d45e71da217c429a4ba611f17ce71a8277bc9c80d86e78ee58e00b0e1c0bbf"
+    },
+    "additional-kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-certified.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "LocalLookup.SavedClosure",
+        "-norec",
+        "LocalLookup.SavedCritical"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T17:06:56.532858+00:00",
+      "end": "2026-11-29T17:07:11.041432+00:00",
+      "seconds": 14.51,
+      "log_sha256": "5ed58037af148dd02460f8876cc4f93e002cd97b42307703434271658a9e23b5"
+    }
+  },
+  "archive": "certified-joint-read.tar.gz",
+  "archive_sha256": "0adb21dbaaeb3519f359d8d648043979c012be82ecaa37e4849920961b1cc1d7",
+  "scope": "The bounded mutual read induction carries one endpoint bit in the same certified table throughout. Every genuine neutral application obtains the saved comparison and both child bits from one actual earlier normalized valuation, including arbitrary nesting on either side. There is no child-history or neutral-application hypothesis in CertifiedRead.remaining. The actual structural binder clauses, changing weak-step comparison and any working typing of a distinct nonfinal successor still must be proved. The normalized-typing entry uses the earlier result-formation bit under Point.cut. The public high gates remain open."
+}

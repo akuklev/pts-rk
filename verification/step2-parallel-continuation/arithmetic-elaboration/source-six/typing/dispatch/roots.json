@@ -1,0 +1,29 @@
+{
+  "groups": {
+    "": [
+      "SignedChildren",
+      "TaggerView"
+    ],
+    "typing/dispatch": [
+      "ClauseView",
+      "NodeView",
+      "TaggedNode",
+      "SelectedNode",
+      "PairDispatch"
+    ],
+    "typing/root": [
+      "CanonicalInput"
+    ]
+  },
+  "reports": [
+    "SignedChildren.physical",
+    "TaggerView.at_node",
+    "TaggerView.conversion_child",
+    "ClauseView.from_rule",
+    "NodeView.from_tree",
+    "TaggedNode.at_clause",
+    "SelectedNode.inspect",
+    "PairDispatch.inspect",
+    "CanonicalInput.from_entry"
+  ]
+}

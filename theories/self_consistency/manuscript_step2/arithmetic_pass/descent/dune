@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptDegreeDescent)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticDecoration
+  ManuscriptArithmeticEquations ManuscriptArithmeticTyping ManuscriptArithmeticPass
+  ManuscriptObservationCost))

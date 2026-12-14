@@ -1,0 +1,119 @@
+{
+  "mode": "Single-job local incremental Rocq compile on pinned warm dependencies. Combined registered and recursive acceptance owned by the integration run.",
+  "version": "Rocq 9.2, OCaml 4.14.2",
+  "namespaces": [
+    "ManuscriptReachJoins",
+    "ManuscriptDeletionWalk",
+    "ManuscriptDeletionConversion",
+    "ManuscriptDeletionJoint"
+  ],
+  "new_closed_reports": {
+    "Same": 1,
+    "AppJoin": 2,
+    "ConvJoin": 2
+  },
+  "reports": {
+    "Application": 1,
+    "ApplicationRule": 2,
+    "Case": 1,
+    "Hidden": 1,
+    "Bank": 2,
+    "ApplicationWindow": 2,
+    "ApplicationOperand": 4,
+    "Six": 1,
+    "Same": 1,
+    "AppJoin": 2,
+    "ConvJoin": 2
+  },
+  "source_sha256": {
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/Application.v": "08b2dd24bebc6cfb6b02b7947e5493182de7a56f787e2c0e9c50e579bdc5c5cf",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/ApplicationRule.v": "d3a8ee77909056d398b02f84f7865ca76b2201baacf041eb4bc0e9c552edc9b3",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/Case.v": "459b3e003a6fb601f6f1a69001416e307a31716a9e21f9f5191283ee618692ef",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/Hidden.v": "acbfc26e4bb421d20a22566e8aa558fccb99f73fa75737c58b247b73eddbd839",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/Bank.v": "9bd2bfd8eeececf85449c4451a4fabe0942b70bdaca2c673ab523b7d103c331f",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/ApplicationWindow.v": "2fead17cce043b31d6356c1b0c202740bbd3a8d24358eb979de60e1ee93f8a1b",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/ApplicationOperand.v": "ca8a93f296cbfff17db4e502547b01ba120378b87960d82c91ff7bd52f475add",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/joint/Six.v": "839d02109ff7fca11c2c486dc7b205eae5bc6a7f824427796fdefec4f1b03e24",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/joins/Same.v": "ae5eae563d3de8418c23e5ec27863f2e647b9cb86a55be9f4db50634a1d923fe",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/joins/AppJoin.v": "6517d5ecf48bd32299a95c319704fe406cd178fcc5be22222335c2b56883c49f",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/joins/ConvJoin.v": "828cab9bbce9e021925b49139f0b784a9bc8cabc96b0a6888c12194e70ed1cc1"
+  },
+  "object_sha256": {
+    "ManuscriptDeletionWalk.Application": "19e07b1521e113c00ad4e41389e993b684037ff3d0fa25cf4f43f26a8a5a512c",
+    "ManuscriptDeletionWalk.ApplicationRule": "5ca24c0bc008941b0b7c729fd23eef6a2d657a42a04fc6a29f4fb4af0f9290bd",
+    "ManuscriptDeletionConversion.Case": "c034d107fbf8520c2048c9140da515d94cf64b866ae96ee1e9d70462fee350db",
+    "ManuscriptDeletionConversion.Hidden": "32ccc262fa74ac60e06dffa2e4e3a8602190ec67c1f0b6cab1ebf9eb1745ae51",
+    "ManuscriptDeletionConversion.Bank": "19531ce17689de22697d44db1c23998864e47662ade327b90d8c737acab4fc71",
+    "ManuscriptDeletionWalk.ApplicationWindow": "2b6a79ef096319c97a8c729af43d19ed04e695fc02948479a882530a81874716",
+    "ManuscriptDeletionWalk.ApplicationOperand": "0801cc9d3c26f18ae49fd4cb38a344a3f0fbca1e6eaa7f057303809abb69312a",
+    "ManuscriptDeletionJoint.Six": "61a69911e175b26ba4261dfb20b90fde7d63242fb85fb8f72227fea84ee1c174",
+    "ManuscriptReachJoins.Same": "134d3a637dca7bc90d813d17e57e2f8a6fcff43a7555ed2226a62317fd4b49ef",
+    "ManuscriptReachJoins.AppJoin": "7bbbbf463d9ee54b877981921083dce90c4fb8f90170ec52a2bc3f3e87ad9cef",
+    "ManuscriptReachJoins.ConvJoin": "76d8b84f7ea9851dd81fbfee7506d0ca96145a7af24029a6d612a82309931af6"
+  },
+  "stages": {
+    "Application": {
+      "start": 1796097405.809921,
+      "end": 1796097409.645507,
+      "exit": 0
+    },
+    "ApplicationRule": {
+      "start": 1796097424.449099,
+      "end": 1796097429.729701,
+      "exit": 0
+    },
+    "Case": {
+      "start": 1796097429.731246,
+      "end": 1796097434.609654,
+      "exit": 0
+    },
+    "Hidden": {
+      "start": 1796097434.610812,
+      "end": 1796097440.051956,
+      "exit": 0
+    },
+    "Bank": {
+      "start": 1796097440.053084,
+      "end": 1796097446.906719,
+      "exit": 0
+    },
+    "ApplicationWindow": {
+      "start": 1796097446.9083068,
+      "end": 1796097455.809131,
+      "exit": 0
+    },
+    "ApplicationOperand": {
+      "start": 1796097455.810695,
+      "end": 1796097462.377488,
+      "exit": 0
+    },
+    "Six": {
+      "start": 1796097462.3784692,
+      "end": 1796097467.138171,
+      "exit": 0
+    },
+    "Same": {
+      "start": 1796097546.040185,
+      "end": 1796097549.050457,
+      "exit": 0
+    },
+    "AppJoin": {
+      "start": 1796097617.311006,
+      "end": 1796097621.5716941,
+      "exit": 0
+    },
+    "ConvJoin": {
+      "start": 1796097612.495728,
+      "end": 1796097617.307125,
+      "exit": 0
+    }
+  },
+  "development_failures_followed_by_exit_zero": {
+    "ApplicationRule-1796097409646540000": 1,
+    "Same-1796097482568318000": 1,
+    "Same-1796097499025400000": 1,
+    "AppJoin-1796097549051275000": 1,
+    "ConvJoin-1796097582485495000": 1
+  },
+  "archive_sha256": "3cc8d461f14087211add98a9cd259dae7468741c3993d64393a1d199ef51e486"
+}

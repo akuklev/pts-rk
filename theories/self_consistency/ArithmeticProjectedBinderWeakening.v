@@ -1,7 +1,7 @@
 (** Transport the replacement and its own sorted classifier through one
     actual projected binder shift. Both normality judgments are retained. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceWeakening ArithmeticTypedSourceTransfer
  ArithmeticTypingShiftSetup ArithmeticTypingShiftCarrier ArithmeticTypingShiftWitnesses ArithmeticTypingShiftHeads ArithmeticTypingShift ArithmeticTypedInsertion
@@ -13,7 +13,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticTypedSourceWeakening.source.
 Local Abbreviation dst:=ArithmeticTypedSourceWeakening.target.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
@@ -25,7 +25,6 @@ Local Abbreviation nf:=ArithmeticNormalizedProgram.Normal.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition typed P n D x A:=And (typing P n D x A) (normal P n x).
 Definition source P n D x A U g gv c cv:=And (typed P n D x A) (And (typed P n D A (srt g)) (And (raw P Natural [g;gv])
  (And (typed P n D U (srt c)) (raw P Natural [c;cv])))).

@@ -2,7 +2,7 @@
     The new EnvScope head bound is explicit. Entry Scope capacity is a numeric
     inequality between the raw carrier and the syntax checker carrier. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticDigitSubstitution
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticCallSyntax ArithmeticCallBounds
@@ -96,9 +96,9 @@ Proof. unfold point;cbn [rename_formula];rewrite scoped_rename,mapped_rename,hea
 Lemma point_subst P E n l F f : subst_formula f (point P E n l F)=point (subst_parameters f P) (subst_term f E) (subst_term f n) (subst_term f l) (subst_term f F).
 Proof. unfold point;cbn [subst_formula];rewrite scoped_subst,mapped_subst,head_subst,output_subst;reflexivity. Qed.
 Lemma at_rename P E f : rename_formula f (at_code P E)=at_code (rename_parameters f P) (rename_term f E).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma at_subst P E f : subst_formula f (at_code P E)=at_code (subst_parameters f P) (subst_term f E).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma property_inst P E : inst E (property P)=at_code P E.
 Proof. unfold property,inst;rewrite at_subst,parameters_inst;reflexivity. Qed.
 Lemma property_rename P f : rename_formula (lift_rename f) (property P)=property (rename_parameters f P).

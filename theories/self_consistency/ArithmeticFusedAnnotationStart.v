@@ -1,7 +1,7 @@
 (** Initialize a matched annotation trail from the original sorted declaration
     and its rank-one computation in the concrete physical frame. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticStructuralCallBounds ArithmeticScopeCarrier
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticArgumentPruning ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
@@ -37,7 +37,7 @@ Local Abbreviation allowance s:=(ArithmeticFusedEnvironmentWidth.limit (bound s)
 Local Abbreviation N s:=(ArithmeticFusedRetainedCodeBound.nodes (target s) (syntax_bound (K s)) (worker_bound (K s)) (bound s)).
 Local Abbreviation V0 s:=(ArithmeticFusedRetainedCodeBound.supports (target s) (worker_bound (K s)) (bound s)).
 Local Abbreviation size s:=(ArithmeticFusedPhysicalPrices.scope_bound s).
-Local Ltac field H0:=first [exact H0|exact (and_left _ _ _ H0)|let p:=constr:(and_right _ _ _ H0) in field p].
+Import EAProofTactics.ProjectField.
 
 Definition trail s v root reach u g N0 T0 := T.Parameters (W.Parameters (target s) root reach (allowance s))
  (bound s) (N s) N0 (V0 s) T0 (depth v) (placed Zero (depth v) (context v) u (sort g)) g.

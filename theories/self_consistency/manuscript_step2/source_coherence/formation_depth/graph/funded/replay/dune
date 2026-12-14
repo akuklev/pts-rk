@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptFundedReplay)
+ (package pts-rk)
+ (theories Stdlib ManuscriptFundedSource ManuscriptFundedBoard))

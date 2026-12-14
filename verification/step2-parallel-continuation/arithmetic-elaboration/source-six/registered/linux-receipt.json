@@ -1,0 +1,36 @@
+{
+  "checked": {
+    "candidate": 2213,
+    "upstream": 150
+  },
+  "context_matches": true,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "reports": [
+    "ManuscriptSourceSix.SignedRows.diagonal",
+    "ManuscriptSourceSix.SignedRows.beta",
+    "ManuscriptSourceSix.SignedApplication.binary_application",
+    "ManuscriptSourceSix.BinderSigned.lambda_body",
+    "ManuscriptSourceSix.Receiver.application_answers",
+    "ManuscriptSourceSix.ChurchCongruence.product_fields"
+  ],
+  "source_inventory": "37037a57906ba43656306d1300dc06eff5a9cd495a1fe8e7036ddb0f28e04042",
+  "version": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  },
+  "archive_sha256": "6ff922776c6d377933b11dc7d51602a2262fe7b4da4297da0b3d5b08248bdc4f",
+  "source_package_sha256": "97ffe40edac09e85358d4808a1db94adabbb6044438f7bbf678be831b2f5e793",
+  "project_modules": 2012,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "exits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

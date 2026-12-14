@@ -1,19 +1,18 @@
 (** Substitute at both ends of the original application's result read.
     The two raw terms and the scope of the second are constructed in EA. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedSourcePackets ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection
  ArithmeticDomainSyntax ArithmeticProjectedRawInput ArithmeticFusedPathDeclarationSquareRows ArithmeticFusedPathDeclarationNeutralSquare ArithmeticReadbackScopeBounds
  ArithmeticReadbackScopeSyntax ArithmeticReadbackScopes ArithmeticFusedZeroSelection.
 Module ArithmeticDevelopedApplicationInputs.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
 Local Abbreviation wit:=ArithmeticFusedPathDeclarationSquareRows.witness. Local Abbreviation wmove:=ArithmeticFusedPathDeclarationNeutralSquare.wmove.
 Local Abbreviation smove:=ArithmeticProjectedRawInput.scoped_up. Local Abbreviation val:=ArithmeticProjectedRawInput.value.
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
 Definition raw G B n k u t y (V:val G B n k u t y):wit G Substitute [k;u;t;y].
 Proof. destruct V as [R M P _ _];eexists;exists R;split;eassumption. Defined.
 Definition output G n k u x T F:=forall J f s t,mv G J f->

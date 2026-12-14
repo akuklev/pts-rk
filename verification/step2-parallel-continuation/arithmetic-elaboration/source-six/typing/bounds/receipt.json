@@ -1,0 +1,20 @@
+{
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/formation-credit-who07lun",
+  "reports": {
+    "FormationBound": 5,
+    "HeightCredit": 2,
+    "Unavoidable": 1
+  },
+  "sources": {
+    "FormationBound": "9ad9b0a77235427e7cc291f363b61c4e13ec30fb64c895a95d2ef30700c77707",
+    "HeightCredit": "98df201809be4c717a9fbede9c6038d11e9c4e8abaf1c082d145da3127d425a8",
+    "Unavoidable": "65df76d0c13e801b1951111861d25d9c05ec0c3f8fb64aeb80256f03700b6911"
+  },
+  "kernel_checked": 274,
+  "pristine_checked": 150,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "94345e9b710cae32c395706953248f14e4f88bd03daac59fe03510a10017479d",
+  "evidence_sha256": "07b412d657734a267e58a3f36b0021a6dcf888adc42664230724fe8f2b38889b",
+  "driver_sha256": "4371b86e278da1cc399176a8ebd96ddef72b738568159d55cef2cb3fbc0eb236"
+}

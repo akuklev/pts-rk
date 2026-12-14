@@ -1,0 +1,568 @@
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/Interpretation_of_R
+was previously bound to ErasureLiftingReceipt.objects.Interpretation_of_R; it
+is remapped to Interpretation_of_R
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptArithmeticDecoration
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptArithmeticDecoration; it is remapped
+to ManuscriptArithmeticDecoration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptArithmeticEquations
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptArithmeticEquations; it is remapped
+to ManuscriptArithmeticEquations
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptArithmeticPass
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptArithmeticPass; it is remapped to
+ManuscriptArithmeticPass [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptArithmeticTyping
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptArithmeticTyping; it is remapped to
+ManuscriptArithmeticTyping [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptErasureLifting
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptErasureLifting; it is remapped to
+ManuscriptErasureLifting [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptErasureLiftingClient
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptErasureLiftingClient; it is remapped
+to ManuscriptErasureLiftingClient
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptErasureScope
+was previously bound to ErasureLiftingReceipt.objects.ManuscriptErasureScope;
+it is remapped to ManuscriptErasureScope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptErasureShift
+was previously bound to ErasureLiftingReceipt.objects.ManuscriptErasureShift;
+it is remapped to ManuscriptErasureShift
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptErasureSubstitute
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptErasureSubstitute; it is remapped to
+ManuscriptErasureSubstitute [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptObservationCost
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptObservationCost; it is remapped to
+ManuscriptObservationCost [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptPassPreservation
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptPassPreservation; it is remapped to
+ManuscriptPassPreservation [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptPassRounds
+was previously bound to ErasureLiftingReceipt.objects.ManuscriptPassRounds;
+it is remapped to ManuscriptPassRounds
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptProbeDepth
+was previously bound to ErasureLiftingReceipt.objects.ManuscriptProbeDepth;
+it is remapped to ManuscriptProbeDepth
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptSignedShift
+was previously bound to ErasureLiftingReceipt.objects.ManuscriptSignedShift;
+it is remapped to ManuscriptSignedShift
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptUntaggedErasure
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptUntaggedErasure; it is remapped to
+ManuscriptUntaggedErasure [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/PTSrk
+was previously bound to ErasureLiftingReceipt.objects.PTSrk; it is remapped
+to PTSrk [overriding-logical-loadpath,filesystem,default]
+Numbers.envelope
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (W R c
+          i : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (c :: i :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticPairEnvelope.ArithmeticPairEnvelope.envelope
+            (ArithmeticNumericEnvelopes.ArithmeticNumericEnvelopes.ambient i)
+            c)
+BEGIN ManuscriptErasureLifting.Numbers.envelope
+Closed under the global context
+END ManuscriptErasureLifting.Numbers.envelope
+Charges.product
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (a b x y h g u v xs
+          ys : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Storage.paid x u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Storage.paid y v) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Storage.paid (TypingProgram.plus3 a) h) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Storage.paid (TypingProgram.plus3 b) g) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le xs
+            (ArithmeticPairSquaring.ArithmeticPairSquaring.square u)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le ys
+            (ArithmeticPairSquaring.ArithmeticPairSquaring.square
+               (TypingProgram.lam TypingProgram.dummy v))) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Storage.paid (TypingProgram.prod a b x y)
+            (TypingProgram.pi_code h g xs ys))
+BEGIN ManuscriptErasureLifting.Charges.product
+Closed under the global context
+END ManuscriptErasureLifting.Charges.product
+Compact.same
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : RoundLogic.env)
+         (n t y : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ManuscriptErasureLifting.Frame.frame e) ->
+       Frame.inside G e n t ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases (e 0) (e 1) n t y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Frame.answer e n t y)
+BEGIN ManuscriptErasureLifting.Compact.same
+Closed under the global context
+END ManuscriptErasureLifting.Compact.same
+Donor.start
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (V H W R b U P L n t
+          y : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model V R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W) H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model U P
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ U)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model U P
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ U) L) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Donor.width b) U) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Add n t) b) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases V H n t y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Donor.active U L n t y)
+BEGIN ManuscriptErasureLifting.Donor.start
+Closed under the global context
+END ManuscriptErasureLifting.Donor.start
+Donor.enter
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (b U P L W R n k t y
+          u : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model U P
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ U)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model U P
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ U) L) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Donor.width b) U) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Add n t) b) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Add
+               (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ n)
+               u)
+            b) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Donor.active U L n t y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Donor.graph W R k t u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Donor.step U P L n k u y)
+BEGIN ManuscriptErasureLifting.Donor.enter
+Closed under the global context
+END ManuscriptErasureLifting.Donor.enter
+Donor.width_height
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (b : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Donor.width b)
+            (ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.iterate 288
+               b))
+BEGIN ManuscriptErasureLifting.Donor.width_height
+Closed under the global context
+END ManuscriptErasureLifting.Donor.width_height
+OffsetBank.adjacent
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : RoundLogic.env) (side : bool)
+         (d u v : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.basis e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.off side e d u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.off side e
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ d) v) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Donor.graph (e 3) (e 4) (e 11) u v)
+BEGIN ManuscriptErasureLifting.OffsetBank.adjacent
+Closed under the global context
+END ManuscriptErasureLifting.OffsetBank.adjacent
+OffsetJoin.next
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : RoundLogic.env)
+         (d t y u
+          v : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.basis e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ d)
+            (e 5)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.off true e d t) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.off true e
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ d) u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.off false e d y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.off false e
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ d) v) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetJoin.out e d t y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetJoin.out e
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ d) u
+            v)
+BEGIN ManuscriptErasureLifting.OffsetJoin.next
+Closed under the global context
+END ManuscriptErasureLifting.OffsetJoin.next
+Repeated.commute
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : RoundLogic.env)
+         (d u v : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.basis e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le d (e 5)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.off true e d u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.off false e d v) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetJoin.out e d u v)
+BEGIN ManuscriptErasureLifting.Repeated.commute
+Closed under the global context
+END ManuscriptErasureLifting.Repeated.commute
+Occurrence.at_full
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : RoundLogic.env)
+         (d u : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.basis e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le d (e 5)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.off true e d u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Occurrence.written e d u)
+BEGIN ManuscriptErasureLifting.Occurrence.at_full
+Closed under the global context
+END ManuscriptErasureLifting.Occurrence.at_full
+Occurrence.direct
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : RoundLogic.env)
+         (d : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.basis e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le d (e 5)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Occurrence.pair e d)
+BEGIN ManuscriptErasureLifting.Occurrence.direct
+Closed under the global context
+END ManuscriptErasureLifting.Occurrence.direct
+Schedule.basis_from_code
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (V H W A z S R M C Q L n k t
+          y : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le V z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le W z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W A
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model V A
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W) H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model
+            (Schedule.scopes z) S
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+               (Schedule.scopes z))) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model
+            (Schedule.offsets z) R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+               (Schedule.offsets z))) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticOffsetShiftProgram.ArithmeticOffsetShiftProgram.model
+            (Schedule.offsets z) R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+               (Schedule.offsets z))
+            M
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+               (Schedule.offsets z))) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model
+            (Schedule.completion z) C
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+               (Schedule.completion z))) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model
+            (Schedule.target z) Q
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+               (Schedule.target z))) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model (Schedule.target z) Q
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+               (Schedule.target z))
+            L) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases V H n t y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (OffsetBank.basis (Schedule.slots z S R M C Q L n k t y))
+BEGIN ManuscriptErasureLifting.Schedule.basis_from_code
+Closed under the global context
+END ManuscriptErasureLifting.Schedule.basis_from_code
+Schedule.heights
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.And
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+               (Carrier.receiver (Schedule.target z))
+               (ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.iterate
+                  1472 z))
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+               (ArithmeticFiniteSetActions.ArithmeticFiniteSetActions.capacity
+                  (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                     (Carrier.receiver (Schedule.target z))))
+               (ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.iterate
+                  1480 z)))
+BEGIN ManuscriptErasureLifting.Schedule.heights
+Closed under the global context
+END ManuscriptErasureLifting.Schedule.heights
+ModelBank.with_basis
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (V H W R z n k t
+          y : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (F : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le V z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le W z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model V R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W) H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases V H n t y) ->
+       (forall
+          (J : list
+                 ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+          (f : nat -> nat),
+        TypingViews.moves G J f ->
+        forall a : RoundLogic.env,
+        ModelBank.chosen 6 J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+             f z)
+          a ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (OffsetBank.basis
+             (ModelBank.frame
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f z)
+                a
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f n)
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f k)
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f t)
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f y))) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_formula
+             f F)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G F
+BEGIN ManuscriptErasureLifting.ModelBank.with_basis
+Closed under the global context
+END ManuscriptErasureLifting.ModelBank.with_basis
+ModelBank.table_codes
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (a : RoundLogic.env),
+       ModelBank.chosen 6 G z a ->
+       forall i : nat,
+       i < 6 ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le 
+            (a i)
+            (ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.iterate 648
+               z))
+BEGIN ManuscriptErasureLifting.ModelBank.table_codes
+Closed under the global context
+END ManuscriptErasureLifting.ModelBank.table_codes
+Endpoint.at_budget
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (V H W R z n k t y
+          d : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le V z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le W z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model V R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W) H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases V H n t y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le d
+            (Schedule.scopes z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Endpoint.result z n k t y d)
+BEGIN ManuscriptErasureLifting.Endpoint.at_budget
+Closed under the global context
+END ManuscriptErasureLifting.Endpoint.at_budget
+Endpoint.construct
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (V H W R n k t y
+          d : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (TypingProgram.model V R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W) H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases V H n t y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Endpoint.result (Endpoint.initial V W d) n k t y d)
+BEGIN ManuscriptErasureLifting.Endpoint.construct
+Closed under the global context
+END ManuscriptErasureLifting.Endpoint.construct
+BoundedPacket.result_bounded
+     : forall
+         z n k t y
+          d : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term,
+       ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.bounded
+         (Endpoint.result z n k t y d)
+BEGIN ManuscriptErasureLifting.BoundedPacket.result_bounded
+Closed under the global context
+END ManuscriptErasureLifting.BoundedPacket.result_bounded
+Provider.concrete
+     : Donor.provider Provider.provenance
+         (Provider.resources
+            ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Var)
+BEGIN ManuscriptErasureLiftingClient.Provider.concrete
+Closed under the global context
+END ManuscriptErasureLiftingClient.Provider.concrete
+Funding.funded
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : nat ->
+              ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Frame.frame e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (e 1) z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (e 3) z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.iterate 32 z)
+            (e 6)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.subst_formula
+            e
+            (Provider.resources
+               ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Var))
+BEGIN ManuscriptErasureLiftingClient.Funding.funded
+Closed under the global context
+END ManuscriptErasureLiftingClient.Funding.funded

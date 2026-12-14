@@ -1,0 +1,101 @@
+{
+  "archive_sha256": "92b2832c6c1f76ab1af792ea822556feb52249bfaaaa6791adf306f83105f0fb",
+  "predecessor": "f0dd9f4cddb356c7b7a040e78d1dd443d2413edb76557fc2c514a13987292d22",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "units": {
+    "GroundBinderCost": {
+      "source": "c37453014d2eaa10348c5e5974ee538d6c7f244188e170bbfb01cd2b21aefd4b",
+      "object": "d937f53587bd256210b6c68cdf3bd19d003cf82b1eac900f70d65ca467333eac"
+    },
+    "GroundBinderWindow": {
+      "source": "8b105c3a9f27891ee05764f7bdf28a8b8dcb723935fd3f5f5358366cb45a054b",
+      "object": "70bc2fb3a19b06993aacc6bea76a8ca48b72853c49be74a0a81eb5bbcd692b04"
+    },
+    "GroundBinderAtomSize": {
+      "source": "351f43697166b4ef40a0838a72c611f6533bb516056edb14ac61524bc9820db2",
+      "object": "87fc1614725056639867ce81e6904380991c1a0a068d7c2db023b45adfde987d"
+    },
+    "GroundProofCostPolynomial": {
+      "source": "0fe28ae9acddc8e44e7df301b10e1f834f3992c8f45e95ff2a687b283d77e8d0",
+      "object": "91e955c72fdcd2c83dc4c669a12d650eab348c41f59d3d491a1430f609154f80"
+    },
+    "GroundProofCostTerms": {
+      "source": "4f9ffd3317735016c2f32f70589f2240f3665d16a3f41383017ad08704cb0578",
+      "object": "88f7bf4562648cabc2ad33cb74ba26c369b1594c4ce619054ace1ef7c1c6bd23"
+    },
+    "GroundProofCostBinders": {
+      "source": "32bf691864757bad18bad9b2ce998157bc828fc7aac38cd0300ce6fc5331dd87",
+      "object": "e2ef166636c0ebbae1a761d5f08e987fb4027c4531eb199f126d6a7d38ffe05f"
+    },
+    "GroundProofCostArithmetic": {
+      "source": "e2de818366c29610afed3b9a1eedffd115e9c8f0c95a32d0e3ab0c21a1f6367e",
+      "object": "91a193e6e57e4dcd845c1bec844dc1a08d3ba9b556077730731e83c6322d21e1"
+    },
+    "GroundProofCostCases": {
+      "source": "d2417c06495c712228112858067c6dfa15971fea182d4ffb6334a508d138d27a",
+      "object": "4d11c30c8c3b51cb051870c5459ab88a23a3e489fa170479f20521c3ca0605dc"
+    },
+    "GroundProofCostTree": {
+      "source": "822c5da0ec0a4268122daf1a34475f390df0f4dd2519dd1fe95839e74e0dc3fe",
+      "object": "6528a4389a99a8d30cc053d442be699e558514fcf1346b00d250d9033dd17be1"
+    }
+  },
+  "focus": [
+    "GroundBinderCost",
+    "GroundBinderWindow",
+    "GroundBinderAtomSize"
+  ],
+  "reports": {
+    "GroundBinderCost": [
+      "compound"
+    ],
+    "GroundBinderWindow": [
+      "all_rows",
+      "pick",
+      "monotone",
+      "all_largest",
+      "pick_largest"
+    ],
+    "GroundBinderAtomSize": [
+      "priced",
+      "increasing",
+      "power_bound"
+    ]
+  },
+  "loaded": 847,
+  "direct": [
+    "Pi1Limits.GroundBinderCost",
+    "Pi1Limits.GroundBinderWindow",
+    "Pi1Limits.GroundBinderAtomSize",
+    "Pi1Limits.GroundProofCostPolynomial",
+    "Pi1Limits.GroundProofCostTerms",
+    "Pi1Limits.GroundProofCostBinders",
+    "Pi1Limits.GroundProofCostArithmetic",
+    "Pi1Limits.GroundProofCostCases",
+    "Pi1Limits.GroundProofCostTree",
+    "Stdlib.Arith.PeanoNat",
+    "Corelib.ssr.ssrunder"
+  ],
+  "inherited": 836,
+  "uncovered": 0,
+  "files": {
+    "GroundMatrixCostReports.v": "066042686a59b1598c9f36fccda768bd9cc20a6b84d9b65b957c285ac6d42b44",
+    "verify-matrix-cost.py": "4e91caa46eef4c86ae2dc54ae1b7904070798a20779f988dbaa76ebb1cb48d95",
+    "matrix-cost-coverage.json": "b5b49ea8637e7b72155a4cdf576efdbd62526ad39a2b8f5ac769de53e48b8bbc",
+    "matrix-cost-kernel.log": "0a4a6506c8bc7028b29d6a46cf5f9cf33a0ca590b55f67c0984925c31d40e1e8",
+    "matrix-cost-kernel.json": "03402710de5389db40e86716d53187d4e78dadce3bb89e6621348aea1bae1fbe",
+    "matrix-cost-reports.log": "b28da52aaf4b664302666bd3a03ddd414fae49525a7e197fa43ac836bc1e9c36",
+    "matrix-cost-reports.json": "ffdb7c81c06c4b39fb61bfb9019567e9ddaba810cc9487f052f535dc3d4147e3",
+    "matrix-cost-version.log": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76",
+    "GroundBinderCost.v": "c37453014d2eaa10348c5e5974ee538d6c7f244188e170bbfb01cd2b21aefd4b",
+    "GroundBinderWindow.v": "8b105c3a9f27891ee05764f7bdf28a8b8dcb723935fd3f5f5358366cb45a054b",
+    "GroundBinderAtomSize.v": "351f43697166b4ef40a0838a72c611f6533bb516056edb14ac61524bc9820db2",
+    "GroundProofCostPolynomial.v": "0fe28ae9acddc8e44e7df301b10e1f834f3992c8f45e95ff2a687b283d77e8d0",
+    "GroundProofCostTerms.v": "4f9ffd3317735016c2f32f70589f2240f3665d16a3f41383017ad08704cb0578",
+    "GroundProofCostBinders.v": "32bf691864757bad18bad9b2ce998157bc828fc7aac38cd0300ce6fc5331dd87",
+    "GroundProofCostArithmetic.v": "e2de818366c29610afed3b9a1eedffd115e9c8f0c95a32d0e3ab0c21a1f6367e",
+    "GroundProofCostCases.v": "d2417c06495c712228112858067c6dfa15971fea182d4ffb6334a508d138d27a",
+    "GroundProofCostTree.v": "822c5da0ec0a4268122daf1a34475f390df0f4dd2519dd1fe95839e74e0dc3fe"
+  },
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+}

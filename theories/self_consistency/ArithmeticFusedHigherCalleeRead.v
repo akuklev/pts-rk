@@ -1,7 +1,7 @@
 (** The actual callee's ReadN certificate survives its entire residual
     weak-head path. The count is paid by the readback script itself. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHeadPathProgram ArithmeticHereditaryNormalSetup
  ArithmeticCountedModelCarrier ArithmeticRelativeModelCarrier ArithmeticModelCarrier ArithmeticSuccessorDeductions ArithmeticTypedSourcePackets ArithmeticTypedSourceTransfer
  ArithmeticHeadPathReadbackSyntax ArithmeticHeadPathReadback ArithmeticTypedModelSyntax ArithmeticSourceModelWitnesses ArithmeticFusedZeroSelection ArithmeticSourceStageSelection
@@ -9,13 +9,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherCalleeRead.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticBinaryConstructors.ArithmeticBinaryConstructors.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticBinaryConstructors.ArithmeticBinaryConstructors EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation mod W R:=(model W R (Succ W)). Local Abbreviation norm W R N T:=(ArithmeticNormalizedFacts.model N R (Succ W)T(Succ N)).
 Local Abbreviation head N T P H:=(ArithmeticHeadPathProgram.model P T (Succ N)H). Local Abbreviation hp:=ArithmeticHeadPathProgram.fact.
 Local Abbreviation result:=ArithmeticHeadPathReadbackSyntax.result. Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation pi:=(binary TPi).
-Local Ltac lift m a law:=let h:=fresh in pose proof (m _ a) as h;rewrite law in h;exact h.
 Local Ltac member xs:=unfold xs;repeat first [apply ArithmeticFusedZeroSelection.first|apply ArithmeticFusedZeroSelection.further].
 Definition into G Q W R N T P H n t j u d z (mq:derives G (conditions Q))
  (mr:derives G (mod W R))(mn:derives G (norm W R N T))(mh:derives G (head N T P H))

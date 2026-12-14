@@ -1,0 +1,375 @@
+{
+  "arch": "x86_64",
+  "archive": "certified-public-root-linux.tar.gz",
+  "archive_sha256": "c8c67f5f52092c3c3d5f5b95cbe61b3be0f6651b6902969bef4d14caaef16985",
+  "arguments": [
+    "CertifiedRoot.FromRead.remaining",
+    "SavedBridge.Restricted.application_after_first",
+    "SavedBridge.Restricted.beta_after_first"
+  ],
+  "cached_provider_counts": {
+    "nov29-certified-read.DIsVlJ0I/final": 3143,
+    "nov29-paid-forward.xxp5rRU6": 21
+  },
+  "checked_delegates": [
+    "LocalLookup.CertifiedRead",
+    "LocalLookup.CertifiedInput",
+    "LocalLookup.CertifiedInduction",
+    "LocalLookup.ReadContinuation",
+    "LocalLookup.RetainedInduction",
+    "CertifiedJoint.Application",
+    "NestedCert.Simultaneous",
+    "NestedCert.Point",
+    "NestedCert.Table",
+    "SavedBridge.Restricted"
+  ],
+  "compiled": 1614,
+  "compiler_manifest_sha256": "2b8bd89e5bf9bf51d0dcb88e0c945d9ce6d050f14938c4beaf649433ea6f7122",
+  "conclusion": "derives [] ArithmeticCutCheckerTrace.consistency",
+  "covered_by_prior_only": 3079,
+  "direct_imports": 101426,
+  "end": "2026-11-29T18:11:30.780015+00:00",
+  "endpoint_types_sha256": "40afd77900cf36cfdc0d71f4ea2474541d7dd82e285c77dc433454ecd8a11480",
+  "endpoints": [
+    "CertifiedRoot.FromRead.inputs_agree",
+    "CertifiedRoot.FromRead.from_advance",
+    "CertifiedRoot.FromRead.response",
+    "CertifiedRoot.FromRead.cut",
+    "CertifiedRoot.Launch.initial",
+    "CertifiedRoot.Launch.cut",
+    "CertifiedRoot.Public.at_typing",
+    "CertifiedRoot.Public.comparison",
+    "CertifiedRoot.Public.derive",
+    "CertifiedRoot.Source.at_typing",
+    "CertifiedRoot.Source.compare",
+    "CertifiedRoot.Source.saved",
+    "JointRoot.Changed.installed",
+    "JointRoot.Changed.compare",
+    "JointRoot.Changed.at_typing",
+    "JointRoot.Driver.advance",
+    "JointRoot.Driver.compare",
+    "JointRoot.Driver.at_typing",
+    "JointRoot.Root.input",
+    "JointRoot.Root.reverse",
+    "JointRoot.Root.orient",
+    "JointRoot.Site.initial",
+    "JointRoot.Site.named",
+    "JointRoot.Site.compare",
+    "JointRoot.Site.at_typing",
+    "JointRoot.Window.selected",
+    "JointRoot.Window.working_exceeds_selected"
+  ],
+  "evidence_archive_sha256": "c8c67f5f52092c3c3d5f5b95cbe61b3be0f6651b6902969bef4d14caaef16985",
+  "fresh_receipt_reports": 27,
+  "host": "l2hab",
+  "inherited_receipt_reports": 0,
+  "kernel_checked": 1709,
+  "kernel_manifest_sha256": "001ea66a5e1c7f0f0167549597c1250b8788411453841eca6f5073b56caf381f",
+  "kernel_seconds": 1283.046,
+  "loaded": 4788,
+  "mac_archive_sha256": "5b9a722bf3a084441e1b4e168bfa022534de694e231b401b058280efc0708ca9",
+  "mac_graph_sha256": "2f7554544efb693b02cd29efef2169abd4ed60ecbe2e64cd06509fd2e82fdc7f",
+  "mac_receipt_sha256": "a480fd312f2e935337052fc165825af19316b5c27fa1958b979ae24818ea26b5",
+  "official_kernel_checked": 10,
+  "original_mac_kernel_log_sha256": "162cd888d1ab65ea29e88e48b7c4bccc08d3ef492c56af68d067fc51ca863160",
+  "phase": "final",
+  "preflight_seconds": 2.494,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pristine_log_sha256": "32b615323d3e3a6e9f279b8c9ffd028c2208bec49d6c8015cda4502ea0e49130",
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "providers": {
+    "nov29-certified-read.DIsVlJ0I/final": {
+      "archive_sha256": "553c164a75ba29622d6e541c4f0b13885b4ecc61c0f5be04312e6493c8e78991",
+      "kernel_manifest_sha256": "fa5e39083f5de63190c89b96afd3347a84d9f7be4d352299ec42b5c6793840ac",
+      "source_manifest_sha256": "d57dae8bc97c1ca7d7459057d1c17c448219bb15863f6f664826020cbd16cb0f"
+    },
+    "nov29-paid-forward.xxp5rRU6": {
+      "archive_sha256": "814ae9cd18b86f0ec76490e7dcbf7f58dab55df88ac0f82a14a2d85d49672d61",
+      "kernel_manifest_sha256": "700a1fd4632337ae27bd056c6c8e098047a85f489729a0bd56eee6e2d2f24445",
+      "source_manifest_sha256": "08fc2ad8bccfeb9931cdc34c305bd7780a8ce8ae8e0b786fcca9a795a5df5146"
+    }
+  },
+  "public_theorem": "CertifiedRoot.Public.derive",
+  "recovered_type_query": {
+    "command": [
+      "rocq",
+      "repl",
+      "-q",
+      "-batch",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src",
+      "",
+      "-l",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/completion/endpoint-types-qualified.v"
+    ],
+    "end": "2026-11-29T18:11:30.330151+00:00",
+    "exit": 0,
+    "log_sha256": "40afd77900cf36cfdc0d71f4ea2474541d7dd82e285c77dc433454ecd8a11480",
+    "query_sha256": "4dfb6eb13f61dcc2941e836c03ca8beb0b13d302190735336f3aaa35dcd54843",
+    "seconds": 27.94,
+    "start": "2026-11-29T18:11:02.390162+00:00"
+  },
+  "retained_type_query_failure": {
+    "command": [
+      "rocq",
+      "repl",
+      "-q",
+      "-batch",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src",
+      "",
+      "-l",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/endpoint-types.v"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run",
+    "end": "2026-11-29T18:09:54.415672+00:00",
+    "exit": 1,
+    "log_sha256": "ab13361fb76fa921228b8eb6b163e4b320c04c5a142d764df394bcb262426eb1",
+    "seconds": 29.679,
+    "start": "2026-11-29T18:09:24.736593+00:00"
+  },
+  "reused": 3164,
+  "root_compiles": {
+    "CertifiedRoot.FromRead": {
+      "closed": 4,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src/CertifiedRoot/FromRead.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/compile/CertifiedRoot.FromRead",
+      "end": "2026-11-29T17:21:33.189086+00:00",
+      "exit": 0,
+      "log_sha256": "f0532d0e8a885018e887fe9f2fc1415078fabe8f12825919a931ee3c625a3996",
+      "object_sha256": "8d9622dc4a8e1b4876f6a6ff8c69dc14c8f356b5d24db48092aa5ad2fdee2d7d",
+      "seconds": 9.603,
+      "source_sha256": "7e32a8a60077cd75f970ed48785939c25d797b306b9b484501a8e8733c44821c",
+      "start": "2026-11-29T17:21:23.585884+00:00"
+    },
+    "CertifiedRoot.Launch": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src/CertifiedRoot/Launch.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/compile/CertifiedRoot.Launch",
+      "end": "2026-11-29T17:21:02.869851+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "398a74336f092c8799bb745fdedb85bd9e4ff0aff72fcc0b703c2271874fea7e",
+      "seconds": 5.878,
+      "source_sha256": "d753aa2895680406e2cfce8cdaed2073317826964dd84c60d9258b864a4538b5",
+      "start": "2026-11-29T17:20:56.991972+00:00"
+    },
+    "CertifiedRoot.Public": {
+      "closed": 3,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src/CertifiedRoot/Public.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/compile/CertifiedRoot.Public",
+      "end": "2026-11-29T17:47:57.995460+00:00",
+      "exit": 0,
+      "log_sha256": "e70ed2b02bbb05140ba7ad843b0286e87e58d01206b3dd29392066a9b0b9e012",
+      "object_sha256": "7fd1a513e4bb6529278962797bf4b801c1648c413d46a4c2b88e8f3a62287c83",
+      "seconds": 42.701,
+      "source_sha256": "dcd7c6ffef2412918bb840cc4376562103f74008985c037db017275dbd26a2f5",
+      "start": "2026-11-29T17:47:15.294932+00:00"
+    },
+    "CertifiedRoot.Source": {
+      "closed": 3,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src/CertifiedRoot/Source.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/compile/CertifiedRoot.Source",
+      "end": "2026-11-29T17:21:26.176371+00:00",
+      "exit": 0,
+      "log_sha256": "e70ed2b02bbb05140ba7ad843b0286e87e58d01206b3dd29392066a9b0b9e012",
+      "object_sha256": "7677f46279360e0c5bdf69bff618557255c25af462e03d9040c23baf83010cf2",
+      "seconds": 6.137,
+      "source_sha256": "2c053639f01cbdd98813efd57d37d6ce559e1b01234d30ee2575ed2b2e16126b",
+      "start": "2026-11-29T17:21:20.039803+00:00"
+    },
+    "JointRoot.Changed": {
+      "closed": 3,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src/JointRoot/Changed.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/compile/JointRoot.Changed",
+      "end": "2026-11-29T17:21:04.688442+00:00",
+      "exit": 0,
+      "log_sha256": "e70ed2b02bbb05140ba7ad843b0286e87e58d01206b3dd29392066a9b0b9e012",
+      "object_sha256": "fdd43ba9897d94383d3a4e30870fe5382898afa9a7befaf1bfe4d761b712f604",
+      "seconds": 8.594,
+      "source_sha256": "f421479c1bebfb26a2c172a60cc44dcd7c390959232a43e4f016bf14e30b3a3c",
+      "start": "2026-11-29T17:20:56.094204+00:00"
+    },
+    "JointRoot.Driver": {
+      "closed": 3,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src/JointRoot/Driver.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/compile/JointRoot.Driver",
+      "end": "2026-11-29T17:21:20.892982+00:00",
+      "exit": 0,
+      "log_sha256": "e70ed2b02bbb05140ba7ad843b0286e87e58d01206b3dd29392066a9b0b9e012",
+      "object_sha256": "dc86e16f9d7c4a408d8494197f9a2788955199ac77754b7e9f4789f46f853f1a",
+      "seconds": 9.657,
+      "source_sha256": "8795612a55b96338fb25aa9780c4a1bacc614509a8c5201375c2e39b87dbf12d",
+      "start": "2026-11-29T17:21:11.235855+00:00"
+    },
+    "JointRoot.Root": {
+      "closed": 3,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src/JointRoot/Root.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/compile/JointRoot.Root",
+      "end": "2026-11-29T17:20:33.350771+00:00",
+      "exit": 0,
+      "log_sha256": "e70ed2b02bbb05140ba7ad843b0286e87e58d01206b3dd29392066a9b0b9e012",
+      "object_sha256": "948a08fb45a4fdaa05fafa3f427ed160da46fe11b6d5dbbf7329a7319ce9627c",
+      "seconds": 5.593,
+      "source_sha256": "556f7c783aa0dd71cb8c094517d13cd281aae5bf5490396fd2a9c65fe9e3589d",
+      "start": "2026-11-29T17:20:27.757347+00:00"
+    },
+    "JointRoot.Site": {
+      "closed": 4,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src/JointRoot/Site.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/compile/JointRoot.Site",
+      "end": "2026-11-29T17:20:53.967277+00:00",
+      "exit": 0,
+      "log_sha256": "f0532d0e8a885018e887fe9f2fc1415078fabe8f12825919a931ee3c625a3996",
+      "object_sha256": "cdc83d59b7db099df9ac45f841886b933725b4c664b03787c1b1f8088ad90682",
+      "seconds": 9.708,
+      "source_sha256": "9f770164fbf492d98e87295fd7a9c52de99d09009d609b702d561e578ddcf0ec",
+      "start": "2026-11-29T17:20:44.258882+00:00"
+    },
+    "JointRoot.Window": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/src/JointRoot/Window.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-root.dvRD7ffY/final/run/compile/JointRoot.Window",
+      "end": "2026-11-29T17:21:01.947752+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "840bc060124c710b4e300dc84607876c3503651e04c29d499e82f6998fd9cb02",
+      "seconds": 5.229,
+      "source_sha256": "2c36e2c3205b1736b44ed4d94c0bef3283a96b89f4cb712cde986f5d4078a6db",
+      "start": "2026-11-29T17:20:56.719037+00:00"
+    }
+  },
+  "root_source_sha256": {
+    "CertifiedRoot.FromRead": "7e32a8a60077cd75f970ed48785939c25d797b306b9b484501a8e8733c44821c",
+    "CertifiedRoot.Launch": "d753aa2895680406e2cfce8cdaed2073317826964dd84c60d9258b864a4538b5",
+    "CertifiedRoot.Public": "dcd7c6ffef2412918bb840cc4376562103f74008985c037db017275dbd26a2f5",
+    "CertifiedRoot.Source": "2c053639f01cbdd98813efd57d37d6ce559e1b01234d30ee2575ed2b2e16126b",
+    "JointRoot.Changed": "f421479c1bebfb26a2c172a60cc44dcd7c390959232a43e4f016bf14e30b3a3c",
+    "JointRoot.Driver": "8795612a55b96338fb25aa9780c4a1bacc614509a8c5201375c2e39b87dbf12d",
+    "JointRoot.Root": "556f7c783aa0dd71cb8c094517d13cd281aae5bf5490396fd2a9c65fe9e3589d",
+    "JointRoot.Site": "9f770164fbf492d98e87295fd7a9c52de99d09009d609b702d561e578ddcf0ec",
+    "JointRoot.Window": "2c36e2c3205b1736b44ed4d94c0bef3283a96b89f4cb712cde986f5d4078a6db"
+  },
+  "roots": [
+    "CertifiedRoot.FromRead",
+    "CertifiedRoot.Launch",
+    "CertifiedRoot.Public",
+    "CertifiedRoot.Source",
+    "JointRoot.Changed",
+    "JointRoot.Driver",
+    "JointRoot.Root",
+    "JointRoot.Site",
+    "JointRoot.Window"
+  ],
+  "seconds": 3210.099,
+  "source_build_seconds": 1793.953,
+  "source_manifest_sha256": "872af73408d250b97a3cb36da74db76bc4647efcad1542c3d5e1b901894ab99c",
+  "sources_archive_sha256": "1884b34c86c0d35a2488ee634c8ff151e1688c931091d2f273de1656aac73774",
+  "start": "2026-11-29T17:18:00.681369+00:00",
+  "support_reports": 2484,
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "uncovered": 0,
+  "verified_local": "2026-11-29T18:12:10.523227+00:00",
+  "warm_seconds": 1794.822
+}

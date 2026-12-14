@@ -1,0 +1,540 @@
+{
+  "start": "2026-11-29T05:55:56.804963+00:00",
+  "library": "PTSrk.SelfConsistency",
+  "architecture": "arm64",
+  "compiler": "Rocq 9.2 / OCaml 4.14.2",
+  "baseline": "_build/step2-remote/captured-body-positive.F4HnP5mp/final",
+  "core": "_build/rocq-dev-step2-receiving/default/theories",
+  "sources": {
+    "TwoRootHeadPath": {
+      "sha256": "7dc09c539d9a8fa81c4c828526beb8ba57da4ee276a8cdb18f166db98fb8e78c",
+      "lines": 63
+    },
+    "TwoHeadDiscrimination": {
+      "sha256": "2b2f5e228472258d893248024e77bb291f00977645282a6af5716bf87810ac91",
+      "lines": 113
+    },
+    "TwoHeadInstructions": {
+      "sha256": "7f85d6c974dbbf136cf64ee8cdfa69921cf22e5e66618abdd114e09b8248e0e5",
+      "lines": 75
+    },
+    "BinaryTwoHeads": {
+      "sha256": "fd07b0436af2a1286d1dd1b2f80987be90afc60ffc7c2df66c076b21306dfd16",
+      "lines": 93
+    },
+    "TwoHeadExecution": {
+      "sha256": "f536121bcb4908eeecb83f6b54df7d747d370d2f747171cb7be31d18cf476518",
+      "lines": 71
+    },
+    "TwoHeadTypedReplay": {
+      "sha256": "f81cb44d164260b361c4cdc98b2b216180ea462c6acf2ece14862c884a60cbf9",
+      "lines": 69
+    },
+    "TwoOriginalWalkEA": {
+      "sha256": "edc130410afae05896e90951aaad9792cb1cba94f7a301f3bd9064a42c9e7f7e",
+      "lines": 105
+    },
+    "TwoHeadJoinEA": {
+      "sha256": "a207a24d12cf55db5ea00ab5edd6e1a6781eeb9ec46036d8223b879a55a5a47d",
+      "lines": 65
+    }
+  },
+  "stages": [
+    {
+      "name": "TwoRootHeadPath",
+      "argv": [
+        "bash",
+        "compile.sh",
+        "TwoRootHeadPath.v"
+      ],
+      "started": "2026-11-29T05:55:56.957487+00:00",
+      "ended": "2026-11-29T05:55:58.219963+00:00",
+      "exit": 0,
+      "log": "final-TwoRootHeadPath.log",
+      "log_sha256": "f00723b7fb0f6e5eca62df44cb13d7d3678b6daf1ee32d8858770a7b4555d207",
+      "closed": [
+        "TwoRootHeadPath.combined",
+        "TwoRootHeadPath.finish",
+        "TwoRootHeadPath.remaining",
+        "TwoRootHeadPath.relabel_heads"
+      ],
+      "vo_sha256": "e594d1229555e8b4a6340bc82ae20d752f0578db5598667f2190d113fab47856"
+    },
+    {
+      "name": "TwoHeadDiscrimination",
+      "argv": [
+        "bash",
+        "compile.sh",
+        "TwoHeadDiscrimination.v"
+      ],
+      "started": "2026-11-29T05:55:58.220443+00:00",
+      "ended": "2026-11-29T05:55:59.460861+00:00",
+      "exit": 0,
+      "log": "final-TwoHeadDiscrimination.log",
+      "log_sha256": "cddea463bec6f52375813fa16ae5721dba00236179f8c7303dbfa06e41d47342",
+      "closed": [
+        "TwoHeadDiscrimination.bottom_components",
+        "TwoHeadDiscrimination.first_head",
+        "TwoHeadDiscrimination.second_head"
+      ],
+      "vo_sha256": "e833c44915fca164ff6466a85dcdfa0a2b30ed3302d09ea6c2e7aa9ba896e2a7"
+    },
+    {
+      "name": "TwoHeadInstructions",
+      "argv": [
+        "bash",
+        "compile.sh",
+        "TwoHeadInstructions.v"
+      ],
+      "started": "2026-11-29T05:55:59.463431+00:00",
+      "ended": "2026-11-29T05:56:00.174781+00:00",
+      "exit": 0,
+      "log": "final-TwoHeadInstructions.log",
+      "log_sha256": "d8533bb113df64b8985a618a2f019cf67910fb0e3e3c74845f40c35130484f19",
+      "closed": [
+        "TwoHeadInstructions.two_runs"
+      ],
+      "vo_sha256": "6f863bde60ab016bdec11cefa3c05a684d9c28a39b777caf6ca15b5d29e824c9"
+    },
+    {
+      "name": "BinaryTwoHeads",
+      "argv": [
+        "bash",
+        "compile.sh",
+        "BinaryTwoHeads.v"
+      ],
+      "started": "2026-11-29T05:56:00.175839+00:00",
+      "ended": "2026-11-29T05:56:08.762440+00:00",
+      "exit": 0,
+      "log": "final-BinaryTwoHeads.log",
+      "log_sha256": "b4844bfbb83dd57c5cf7b5b50b7e7e0f95e11fb840d068b046d837fb5826bb7a",
+      "closed": [
+        "BinaryTwoHeads.prefix",
+        "BinaryTwoHeads.literal_body_prefix",
+        "BinaryTwoHeads.bottom_fixed",
+        "BinaryTwoHeads.at_binary"
+      ],
+      "vo_sha256": "ae4ebc7cf35933771dfd4677dedfb78ce5cc4bc74884fbeb018aea548660df89"
+    },
+    {
+      "name": "TwoHeadExecution",
+      "argv": [
+        "bash",
+        "compile.sh",
+        "TwoHeadExecution.v"
+      ],
+      "started": "2026-11-29T05:56:08.765593+00:00",
+      "ended": "2026-11-29T05:56:11.900736+00:00",
+      "exit": 0,
+      "log": "final-TwoHeadExecution.log",
+      "log_sha256": "78c7af475c41f72254aa6c03521673aaf9669256e74628b760e79315ea13ac1f",
+      "closed": [
+        "TwoHeadExecution.constructed"
+      ],
+      "vo_sha256": "7fb07b3023cd11c423261693ff8aff804d4bc72eb43387c7fdcecbb45b722232"
+    },
+    {
+      "name": "TwoHeadTypedReplay",
+      "argv": [
+        "bash",
+        "compile.sh",
+        "TwoHeadTypedReplay.v"
+      ],
+      "started": "2026-11-29T05:56:11.901680+00:00",
+      "ended": "2026-11-29T05:56:19.186647+00:00",
+      "exit": 0,
+      "log": "final-TwoHeadTypedReplay.log",
+      "log_sha256": "25cc314afc982b7ecce7921c5cae6f2c7f36b50aa29c2d2fae2a971f14ec2990",
+      "closed": [
+        "TwoHeadTypedReplay.typed",
+        "TwoHeadTypedReplay.paid",
+        "TwoHeadTypedReplay.executable"
+      ],
+      "vo_sha256": "ed09a92af8fbf8223c493fcbd8475921bfb25a17ce648c294df3ac9153c32cd6"
+    },
+    {
+      "name": "TwoOriginalWalkEA",
+      "argv": [
+        "bash",
+        "compile.sh",
+        "TwoOriginalWalkEA.v"
+      ],
+      "started": "2026-11-29T05:56:19.189324+00:00",
+      "ended": "2026-11-29T05:56:22.497619+00:00",
+      "exit": 0,
+      "log": "final-TwoOriginalWalkEA.log",
+      "log_sha256": "ac22b2a5b6a0decd84b634d765b18ff8b51503cc002c8421e9241aeeec7a07d2",
+      "closed": [
+        "TwoOriginalWalkEA.two_paths",
+        "TwoOriginalWalkEA.at_observations"
+      ],
+      "vo_sha256": "f3b1c4ad4c579e11f4158118191948b68907b2ba3843a0e27ebeaa3ba199c943"
+    },
+    {
+      "name": "TwoHeadJoinEA",
+      "argv": [
+        "bash",
+        "compile.sh",
+        "TwoHeadJoinEA.v"
+      ],
+      "started": "2026-11-29T05:56:22.498098+00:00",
+      "ended": "2026-11-29T05:56:24.315040+00:00",
+      "exit": 0,
+      "log": "final-TwoHeadJoinEA.log",
+      "log_sha256": "26c6b3160e1d63cfdb4c204b113c4ec90aeafd68e36dd075d5a1e9468725a1d4",
+      "closed": [
+        "TwoHeadJoinEA.sort_variable",
+        "TwoHeadJoinEA.booked_bottom_leg"
+      ],
+      "vo_sha256": "9e54d79836165a9f720a68e54bdbebf36c1808ec85d32b3b86482ac4b67b8773"
+    },
+    {
+      "name": "kernel",
+      "argv": [
+        "bash",
+        "kernel.sh"
+      ],
+      "started": "2026-11-29T05:56:24.315507+00:00",
+      "ended": "2026-11-29T05:56:30.835985+00:00",
+      "exit": 0,
+      "log": "final-kernel.log",
+      "log_sha256": "eb8f285950c82ef72a2088ae3be113438c61874e8c05f8f72da94ac44c2a03e8",
+      "roots": [
+        "TwoRootHeadPath",
+        "TwoHeadDiscrimination",
+        "TwoHeadInstructions",
+        "BinaryTwoHeads",
+        "TwoHeadExecution",
+        "TwoHeadTypedReplay",
+        "TwoOriginalWalkEA",
+        "TwoHeadJoinEA"
+      ],
+      "scope": "-norec on all eight roots"
+    }
+  ],
+  "rebuilt_dependencies": {
+    "CertificatePayloadCache": {
+      "source_sha256": "12c323794573c9b8ef58c33692e1220d2c3fa36d21db099bb28b1c0320e5c3fb",
+      "vo_sha256": "f3be785118fae4c2944b781cf6f98172ac74ccf9892881c8023610f803b399ec"
+    },
+    "CertificateStructureRanks": {
+      "source_sha256": "cca79a88df5f7d05d2d8757fd5b7a8c4d08397c2d9767c8bcf5ccc389f5b2563",
+      "vo_sha256": "6fe9d9bd2e767f68a4be366e9f4c2bea0e5e3a983e88cc1ac44dbba8bb041ffb"
+    },
+    "CertificateCacheGrades": {
+      "source_sha256": "eb54b2a57d5a42bfe777bdfbd80a67ad78305fee0b94fb9e7e165167a47cb00e",
+      "vo_sha256": "8b4f191d07b53d1d817be9c783ecc500a3246deba1453ff5fcd4691b5c3cace3"
+    },
+    "CertificateStructureMass": {
+      "source_sha256": "09294edec8c90d6b6956d2578023e614f081197ce690eb6a5d940f292f28c0cc",
+      "vo_sha256": "572b98c8278386773b15d54714258124c323c98bfdc34d5d4c1cfeca5ffce7bd"
+    },
+    "CertificateParallelResource": {
+      "source_sha256": "4900b79cd57e5357c30299a09538d554dd9ebd7edb07ab201026f55c97d3457d",
+      "vo_sha256": "0e0ce7ee3aec7f5a58173a2864d40ac3ecfc44160f98e59202b3b62c8c6efbc5"
+    },
+    "CertificateStructurePackets": {
+      "source_sha256": "814b2d3591ccf242c852ccfc4f267a0a06817c3b17e7098217001c8b7e41fdc4",
+      "vo_sha256": "53ea41ae3e1ce8ad357af1489d6dd0d2a7430bad80caca706a65de7b362f5325"
+    },
+    "CertificateStructureViews": {
+      "source_sha256": "e2bd0c5caa9b43309544d3fc7195db369cdd5ad9cd53f73c31ca0a104f1e7e77",
+      "vo_sha256": "df1c2198dd44283df60bce6f8819719ab015b4fb2d79c4b0ef29ecd6d7b728fd"
+    },
+    "CertificateStructureResource": {
+      "source_sha256": "b1ed5e17de8a691757f181c7f99f0877b658ea826f16b1a0d9920c02ae40233d",
+      "vo_sha256": "184d8c1a8d9667d82995df5e284053c32d293d24ef94670a5526d4cb1257ee3e"
+    },
+    "CertificateCacheViews": {
+      "source_sha256": "a0f808e3129efc98296a477013a6f844f95849a3b52a658e73e21547369ff341",
+      "vo_sha256": "0029e004502e7c819d431ea57b30d05114e5f548405317fd038e79a244aa5bee"
+    },
+    "CertificateCachedBeta": {
+      "source_sha256": "369a1fa89449cfad64b7f92019a0cf62fb53ead0c06bc69e793e9c2da475471f",
+      "vo_sha256": "3046ddc4add0d6f61c926c3eb3fd839b851d28a1002e82e2b2878413b2b83971"
+    },
+    "CertificateParallelPackets": {
+      "source_sha256": "82912c2da34a398c593723c473b765eb6bab8bedea545cee46dd20b2d682947c",
+      "vo_sha256": "cb77d1aa6e305db4c9f680c7e6da947d7e63fa6328b48a3ec46bed9c7c26b628"
+    },
+    "CertificateSpanRanks": {
+      "source_sha256": "acbf0653f7749bfba0342e3951a023dd77fbbab499636fc7ee9ba43e39aa9096",
+      "vo_sha256": "37471be79cd5a2187a052d31ef031f610e448400a8289271a738ba9aedfa32c3"
+    },
+    "CertificateRewitnessing": {
+      "source_sha256": "ce4faaee718f87d320ce61d5c6b18b93a13f95ef6a980c0c8b959af1c7dd228f",
+      "vo_sha256": "7224b1e3029febe03afa1939d6de6354204c361226436522a3bdb2a82d0ab8fa"
+    },
+    "CertificateProfileEquality": {
+      "source_sha256": "714721004fc131b30d85a07b216e14f52396ba1e62a34f2af164f306f6f94ab7",
+      "vo_sha256": "0b21590311596e777d944fcb9c89bb977ad6b9188c2873182469e89d808649ab"
+    },
+    "StructuralEqualityCosts": {
+      "source_sha256": "d2c7c6ae99f8ef296c1e940357fcc7222518dafc041384ea7e6fce06e61b96a4",
+      "vo_sha256": "813827276a979c9962d1458dd9b0f07b2ccec85983999d9eddde772d9100ac01"
+    },
+    "CertificateTraversalCost": {
+      "source_sha256": "1d674b8f37a49b8ca4d4498dac904f3d2fc1327de45792680877ba36abaac0ad",
+      "vo_sha256": "7f44f2322dfe0516bec749677bf48cd4c82dbbe99e4984f2864b43bfddcd5111"
+    },
+    "CertificateEndpointCost": {
+      "source_sha256": "25dc298893a2a7370140d5399f241fb1d1d379584437a12b2a5a6b236b1c0896",
+      "vo_sha256": "ef8b6b5d3e22d845285e8d1b4c817e13f7fb190e9f70ad03cf8bb21db8cbedd9"
+    },
+    "NormalOrderEqualityStep": {
+      "source_sha256": "74bc7874b6b7b16bdbdfdddb76cc0b567535202050ecb7640ef1f3115fdec0ec",
+      "vo_sha256": "cccde2900797a9a8ad9230ebe4c76c9a982db2d553269c5ef7722a2f23698939"
+    },
+    "NormalOrderEqualityTrace": {
+      "source_sha256": "218e4b3f8cd34c5b94d40b498ed0ee910736e077f80453a2b2641e950435018f",
+      "vo_sha256": "f1530b98dfc56bee7dc4908c67eca9181c1af66cfedc5185b4869badc40f817b"
+    },
+    "NormalFormCoherence": {
+      "source_sha256": "1dc8be89dd837213c819907a5d8fcb1467e33a1e83705e098fa39c90a25a9e0b",
+      "vo_sha256": "1f6f3ab60f1c8aab36d2be9f7a29bccfef60d22407ee9163a95306c5675c72ee"
+    },
+    "NormalOrderEqualityComparison": {
+      "source_sha256": "b4f7e182ad6c6ffa2a1cff6af605474b841a872dcd7400112d3fc5b490890684",
+      "vo_sha256": "409feefcb6267c98e774fcccc8fd205a25be41b0a334a9194f5dfab8c43dc9df"
+    },
+    "CertificateEqualityExecution": {
+      "source_sha256": "2a4834db9332e04c01f447122362e2dee1c19f9932695c4b64f1a5b136f21413",
+      "vo_sha256": "effcd4fa6db594c9fb62ee43103838b666c9f5702cc5b69dfbefa888228f2c31"
+    },
+    "CertificateTypingSkeleton": {
+      "source_sha256": "54815aa23e6ae20e880cc67f472ac97855941b88037e1b8e6a174b85d8e97245",
+      "vo_sha256": "c6112576c70797afbd0211fbd3e6f16581945132c70a34c597d1300e39bef72f"
+    },
+    "CertificateSkeletonSubstitution": {
+      "source_sha256": "7c7f1bef1b7618da824429fb02292da53a98f4395e38183a8a1fbf280ccbe361",
+      "vo_sha256": "b50fcb6f8542541711b019341fceb99499f5b54055458bbc187bd64ecd3d2cf4"
+    },
+    "CertificateSkeletonPackets": {
+      "source_sha256": "e72fd6cdb349f285d2255f49dd90eb3ae2d410fe96b96c40c5401f29d90061b9",
+      "vo_sha256": "56cbd95eca11ee64ebea98db882be3d4296db0215c33784d3b2170b812bc3fc5"
+    },
+    "CertificateSkeletonViews": {
+      "source_sha256": "ed38634799ea777361759330cc249fcd4a17829d44b37e93e8d887b864b7ceba",
+      "vo_sha256": "98a876cc469edb52d2f94452278e30339f70c7deaa5ca9cacbce7485919bc5b5"
+    },
+    "CertificateTypingViews": {
+      "source_sha256": "1f35b619ecad6e6190a56e1b15280e925e3e8d4311a596448083fef530b912f3",
+      "vo_sha256": "84478be58dc973ccf2f4f88b08063c0bd6de2a24a9f0b64cd6646fd0b2cbe730"
+    },
+    "CertificateSubjectReduction": {
+      "source_sha256": "8c26722c735d88ddc38272454d09715edc994893cb807031657466ac91c51c46",
+      "vo_sha256": "508fdeee34435e212443f60e30e832e5f514421c94e4a09a3fb770394c446262"
+    },
+    "CertificateSkeletonTransport": {
+      "source_sha256": "2f012835f1c6a9a2d27c07f53fb982e7540f4c62a226d7555da7a25d414f6049",
+      "vo_sha256": "db18a30ce8e9e962ed17c53b7acb4b6d1e48779f2c0a68dbc862dc2cc37d94b8"
+    },
+    "CertificateRankedParallel": {
+      "source_sha256": "d9cc761ff564bf545c8ad1548266fc90a2f583360aa933e8ad7d1fe7e06f0250",
+      "vo_sha256": "569f00ebb9fe8c3324b78a0ed4b50a243eb8d5cb1925aed8a8a8c6d4a88681ca"
+    },
+    "CertificateStructureParallel": {
+      "source_sha256": "a787dba10d86aa0c60ffa51fa74911f32ac9d0f3fad164366543b429c52424ee",
+      "vo_sha256": "1b1afb9995d9229bdc60c1cdab5805c82d9f9adea21d2ba9a6c7e35414e32717"
+    },
+    "CertificateStructurePaths": {
+      "source_sha256": "6c4141eeb258d18c4d26ebe23b66b032bb7f8aa9dd353b9c9e0c01e78b9e2ddd",
+      "vo_sha256": "73c4dfc51f48759a938b7384dd1deb404b58674e1b9d9035e46ef58d0a155a9f"
+    },
+    "CertificateEndpointProfiles": {
+      "source_sha256": "1f1629e55c01833f07f547fc0aac39904960e18c19f45c4ccea5481bc8a1242b",
+      "vo_sha256": "26d37274347c8dc9eb95c373809adc71045b0c12b835459ab4369472f78973d8"
+    },
+    "CertificateBoundedRewitnessing": {
+      "source_sha256": "bc1f7ad739128229f0d1a3d8d94e8a4c8cf832ee9a6774c8fca3fe31c96715f2",
+      "vo_sha256": "c056377624ead6da11d523ff03ac83d2b92f2c1a7abc99f94f7f3c6cfb554771"
+    },
+    "CertificateCacheBounds": {
+      "source_sha256": "9c528e340a549601fce17df7d969d40cc8769361c4ae2f4ca862e4c0907888c5",
+      "vo_sha256": "ee4901ce3a3bbd7b84f01a75c8adabbd3cd09a5c746825fd0d85ee41a8ee5937"
+    },
+    "CertificateCacheMass": {
+      "source_sha256": "86c7ce2d29ad801138d7ecaa7137eaf818ee50efc68975e41b5ceaa86c8da753",
+      "vo_sha256": "7f114067f8421b3e02252a676d3c6862f7320956260403c4447ad304534d7d19"
+    },
+    "ExplicitCompilerSpans": {
+      "source_sha256": "251b14f7f8b6bdd2bf54331448e96eaa3af04885059d34274be335433ff24767",
+      "vo_sha256": "f76a8e8ba8c3f446031b4b80aa4bf5eb1f3fda365bac054171ae9afc9465a9c3"
+    },
+    "ExplicitCompilerDepth": {
+      "source_sha256": "d4663ab73eecf2aef58beea14b8f43c17b10a627a0127fbcd30fa547a6f658b9",
+      "vo_sha256": "0d80d56b84ab5d314013a7cee9f4a4a95e0dcf0e5bd3e0738c0deb07ce6f8a54"
+    },
+    "ExplicitCompilerInitialization": {
+      "source_sha256": "3de12d14ba8d851a5682879b23f5a48e0e681e4120b2fdaeac16162c565e18dd",
+      "vo_sha256": "0ace218cf4c149b877c369348dbea41fb1a991413855327c76cd97382da0cb59"
+    },
+    "ExplicitCompilerCache": {
+      "source_sha256": "355bff6bcb6afb996e8ed8a9f9ff954f5da90663aaba407ec1926dd2643a3c87",
+      "vo_sha256": "d3b5853d1638c1f4f0e0576d929ad5dbf4201f2e4a9ca2ab53e861f8379eb976"
+    },
+    "CertificatePayloadCacheBounds": {
+      "source_sha256": "ca91387a4772c1d7b8d3c5724388a06d50b5118dcdf9dbbcf609583ebd4a9253",
+      "vo_sha256": "ab394a3fb63e31fbc05b8f8eac996b92c2eafdfe2a0f22cf284318c5a71b376b"
+    },
+    "ExplicitCompilerPayloadCache": {
+      "source_sha256": "682130ed694b7500cbf8be88068547cf37a96e266b764df2d22896a92be9d260",
+      "vo_sha256": "5f2a875f5587c5eff553879e8982f89b1192d546136505e15d868ba8ec47a9ad"
+    },
+    "ExplicitCompilerRanks": {
+      "source_sha256": "01c8d3e7f2c1d1fa256426f77f4aaee69a46f811c561b5ee68fada6278891cea",
+      "vo_sha256": "8bfd98f2f6dda0fc0c29dd903868e1a55c8af255e51b645a27bb45c54554c734"
+    },
+    "PositiveNormalizationSuppliedTower": {
+      "source_sha256": "ddf8379441ca6c3d997077d459358cafc214a33984f525956c0214e93d9078fd",
+      "vo_sha256": "5d6f9b690cd5b6d3e04641f5fcc4ee04b448e6132c2682fb4928ab07fbc51448"
+    },
+    "SourceReadbackWitnesses": {
+      "source_sha256": "0c654ef80ec7441794097d027a20a4c2d65adca127f36d08bda02a93105e8fd6",
+      "vo_sha256": "15dbedd3e8cbe01f74c2f20d05909683257e351c70ce596391249ad53921eda4"
+    },
+    "NormalizedCertificateCoverage": {
+      "source_sha256": "7f04982ff274556457a8d36a115ef59f893275dad3102120ae5b90ba9d5fade9",
+      "vo_sha256": "6f8a2cc4150a15333b2e05623ed472854e769e20dc1a2af634dccfc534a0bf51"
+    },
+    "NormalizedPacketAllowance": {
+      "source_sha256": "fc8c3811a01e9776969fd272c570251769c01c838a0b263c7bd3a77bd5bd6596",
+      "vo_sha256": "b436896e2e8e306eb50afd1e35d3367c1e18886c6f6e29469e4ce04595a4ee86"
+    },
+    "NormalizedCertificateAllowance": {
+      "source_sha256": "98810354fc7f166737f542d1ec7cad0ca672eed462a723165e4498aec149d6b6",
+      "vo_sha256": "55b6e172075f76f5c85229d9c59d14ac7efbcff13a7379aafe27a7c45abe3e68"
+    },
+    "CertificateEqualityProfiles": {
+      "source_sha256": "3c800568c884da78d7aa792fbe4f3477f97db8b892596cad5461ae847682648a",
+      "vo_sha256": "209025c9e77b188f5a15422ce6f945573f132ad3b939e2b40da51b8a939aa232"
+    },
+    "NormalizedCertificateResources": {
+      "source_sha256": "6388035230224f3f4e0591183636141c46aa2a71337c6dcea894d062e68884a7",
+      "vo_sha256": "5ca62c7ec981c8903f61fde4fe99481bce539c0b2b2f2989b9e1cda0ed5a8dc3"
+    },
+    "BinaryTransportBounds": {
+      "source_sha256": "8e68d60a169fd97848149e3a5d8309998e3dcc24fea7a68aba2f670d66e07024",
+      "vo_sha256": "25689a7ec9c2d889b14895018ce3cbacf80c1958039c04829afd91b8c7f13267"
+    },
+    "BinaryEqualityExecution": {
+      "source_sha256": "bf513a18277db0cc55ce81fef5ee31630132e4331856f3bcd071bbefc9eefc39",
+      "vo_sha256": "3e515c182dc3a28c80168ffa5c461196256498d6f61e14b1280c48d4279d9d11"
+    },
+    "CertificateSkeletonEquivalence": {
+      "source_sha256": "70e79f01fe3de7137af17ba5f26468f17ebe75e5160ddea1721a7849dab5fa6b",
+      "vo_sha256": "44b6c6bff32c541effbb00996b9f2bc834efc25cbe0a17d562219c9e60ded3e6"
+    },
+    "CertificateSkeletonPaths": {
+      "source_sha256": "0ae3068b0b988aaddcd186a51f6eafeca982b5fc4b8c1883ecae358a732323fb",
+      "vo_sha256": "1cac85a4a09041b09220399183891fbf2d35afc11d29f4b3cf000d7978252af0"
+    },
+    "CertificateSubstitutionCost": {
+      "source_sha256": "2fb3099c4fafb4897b8f354252b85a79bb3ba243bc34d72a8e4b886d1da6b345",
+      "vo_sha256": "68064ded85f4703ac460126542af0139f0685b418c91b47e356f22dec9b1eb34"
+    },
+    "CertificateSubstitutionWork": {
+      "source_sha256": "cc3f178ee17aff55fe65a51b5b88ee0236e8c74f752cd993f3f9437bf5fe2d9f",
+      "vo_sha256": "4dc6f912b4799965d2fbb8351de657ddc99066c86da2d6a5d41bf598deed96a3"
+    },
+    "CertificateLookupCost": {
+      "source_sha256": "e0db240aaa77002faed51ea96faeb1f261040d3bee10d8f92f41883e04198c75",
+      "vo_sha256": "c88399a3a7a03ed68c79060e98d168faa24c7dbaf190dd3e8dec1ba8f74cef17"
+    },
+    "CertificatePacketCost": {
+      "source_sha256": "882bd451a5847d87ead3938e06c4d75961ffc87b5e48ec9f8ad6d057e72caa41",
+      "vo_sha256": "807e2568cb99751713e33a0b3aebfeb0d5fc5e6ba762244738ed72d26bae7722"
+    },
+    "CertificateCongruenceCost": {
+      "source_sha256": "bc08ccb210a71cfe0a2659d5d4786c8d82e4e65779963af0085ba88d745e026a",
+      "vo_sha256": "978fd4b8489e132163b28914169534ed5aaccb0191986963543d4c53006af084"
+    },
+    "CertificateEqualityCost": {
+      "source_sha256": "7f8891d4595e3661f9d063390aedaa599cda98b334cb29ec2553f2b4f1c850b0",
+      "vo_sha256": "3f0defae9dd1c040877d1f4a83a9c9263d678d1ddca979c258ebc2688266ddcb"
+    },
+    "CertificateProductCost": {
+      "source_sha256": "86a564cc19cfd7c665dd385974e0ff00ddf6f3163f211c440dbd796dae1ed0bc",
+      "vo_sha256": "ecc2de86ad12fdd7156235dbfde14fbb77fcfa95d9c3c45eddac76d83152adf5"
+    },
+    "CertificateWorkEnvelope": {
+      "source_sha256": "d77ea8aa0ad0b3b91669c1f225605af23ea4385797ad846fc208771a3dfb6a32",
+      "vo_sha256": "a95b8d13c3dfbe08c239149cdef4cd3fa8ba514caee8f988731eb70778d6cbc2"
+    },
+    "CertificateSkeletonPacketCost": {
+      "source_sha256": "25a2868cf932c633dbd784a6d4208cae242b1cece29228c0cd2c5d449838bca3",
+      "vo_sha256": "3c82c1a02fd92ca56910e9286b045c04e47d202a70845f3acd27692ce10b570d"
+    },
+    "CertificateSkeletonEndpointCost": {
+      "source_sha256": "83ba3f44957d012a5771bba99f6b9aa0d48c4ec9c3c6d37f0915c45bc2451b3a",
+      "vo_sha256": "8282e181ed44da28c1c5a3bf462809c1f1c8995e49cd78455de43f73cb3ed534"
+    },
+    "CertificateSkeletonRawBounds": {
+      "source_sha256": "19fc6aa09c0e700bdb955dd3fc6e297a52c6cccdbf74f532066664a59d874635",
+      "vo_sha256": "e54a73e91bea95303ad054d01d39d252310e0c45f6bc7ab3cf19ec90435bf41c"
+    },
+    "CertificateSkeletonExecution": {
+      "source_sha256": "f83e2dc50017718563f1dce23cc367fbe370c4df601326e0ca3e6e79a121fd6f",
+      "vo_sha256": "3b26c81927b351391b2b2aec12a8979e72662ea98e629276433ef20f076f2794"
+    },
+    "CertificateSkeletonWorkEnvelope": {
+      "source_sha256": "83bac32efb91f226f9f50731be50b03e9b13c77570c17d1ac0d31362c8487e49",
+      "vo_sha256": "fd255bdbd9115382e2d5209de986ed399f40120158d77fb31d20904c7984f9bf"
+    },
+    "CertificateSkeletonOutputBound": {
+      "source_sha256": "4c657495c21ae59c2f2bd6b47fd5bbdf744b27bb112b439e67b39b24200a8eec",
+      "vo_sha256": "f00b639a3e1baf4754e797da67f14e0bf59817bb73efca32b170ae9683c88892"
+    },
+    "CertificateSkeletonWorkBound": {
+      "source_sha256": "c58913ee3f6597bda42c3996a033d781ac9ed29f7cdaa269e34b6c2b772d4440",
+      "vo_sha256": "f805563f2a5bf4cee1c435bddcf0f8ef7f3587615042b278056f32ae98f5da85"
+    },
+    "CertificateSkeletonTraceWork": {
+      "source_sha256": "48645391f47c15be61c7649fca10728292421b266727eeddd1ac3db99a7bdc41",
+      "vo_sha256": "d25ad45b66d92588c77f46fc7fdab58b7977684e687f2c2d316b3bedb92e59fa"
+    },
+    "BinarySkeletonExecution": {
+      "source_sha256": "d49d227d706ada5ebf110f09072e0518db958014ee516fcf030b003e83eaa4be",
+      "vo_sha256": "befb5e6c77aefb53c79ff715ff6fe79aa370979e23a17d300eb18eb6648f1cf7"
+    },
+    "CertificateSkeletonWorkPower": {
+      "source_sha256": "4550f131a09d77c8104ab0fd784929a23f208781410083804cba7d9d7f7f560a",
+      "vo_sha256": "3b87b84f6538a6f76fa48af50b636c56d28dbd35b8a0fe2382f7c459ed6049e6"
+    },
+    "BinarySkeletonWork": {
+      "source_sha256": "5654c7db5889ba1c6a5488781c84080e4acdc5d0207c66fa307a7fbe2638f4dd",
+      "vo_sha256": "42b24eb08401d270b590a6fc3ff614937b14b7ec4324fe9e28451c80533e6997"
+    },
+    "BinaryTransportExecution": {
+      "source_sha256": "1bfde82bc08cf2e99a4d07a3fe1dafedf249fbfe55356c8fa8e0e69f9973ef78",
+      "vo_sha256": "1e459f8a949c723ac2cf622319f68e60bc47d99e6c91b6642b7a91e77f884054"
+    },
+    "ArithmeticTypedSourceBinaryBudget": {
+      "source_sha256": "5ab0df836244fbaf2ea3eca18ab60ceef4330ec28c646d727905adb48fb9c932",
+      "vo_sha256": "f26713262f1ee82b61002d4cee1f28dde23798d70517732f856a14abb0f168a0"
+    },
+    "ArithmeticTypedSourceApplicationOrigin": {
+      "source_sha256": "f58090f8cd3f9744d979dbef142c813526a210f4569f9213ce7341661e851d89",
+      "vo_sha256": "d458f8be586c5edc3e08fd61eade638595e072402954829183b9060b4ec76a3a"
+    },
+    "ArithmeticTypedSourceBinaryProfiles": {
+      "source_sha256": "f265e51854470e54cbd8f8ae5dd6733149abc0d4892cf5112e1da3786b3a2800",
+      "vo_sha256": "eb009467b09754f5fcdaca5ae8d4949455f8f81e901091671c4431cda2c274e4"
+    }
+  },
+  "finished": "2026-11-29T05:56:30.837053+00:00",
+  "driver_hashes": {
+    "compile.sh": "7a8ecf29bc9f91ff599c96252f0372c6ac484eefb515ee1c08eeb51654555a6e",
+    "kernel.sh": "8aba064f0acc3028f1abf75fcf21cbf1d386725a3837fb666cf66b95858f0ee1",
+    "verify.py": "0d5ec617463b017b32621f1763dbda3daf90af2d8be743b137b3438c4328b05e",
+    "deps.txt": "4cc6dc6ec81d284cda06ce7de86390c7def70526066d9a32d18570ee58df38c5",
+    "execute-deps.txt": "ee701f14f198c9a54f00af4fe6bbffd9dedda8a4e9d2c7b7faca891f48da0112",
+    "rigid-deps.txt": "83cee50f733086b9dbd2d907c6653fd66bee95a0856c30dba9858325aa933c88"
+  },
+  "coverage": {
+    "native": "One rank compression. Counted original closed reducts, exact structural certificate code_bound and fixed type; two checked head traces and explicit executable certificate for their concatenation. Native source profile supplies termination.",
+    "arithmetic": "Two supplied head observations in a genuine head/weak graph yield one original walk up to k+j. In independently supplied original histories a sort and a variable have no common endpoint; on a booked Bottom leg the endpoint equals literal Bottom.",
+    "residual": "A source-funded EA proof allocating and completing the two head runs, constructing/checking six-rule certificates at their endpoints, and turning written conversions into usable bounded original join diagrams and their projections."
+  },
+  "archive_sha256": "56a2f3412373913e8f7a5456b60a9f7bf3a17fb09ecfab1232ccc00bafc53beb"
+}

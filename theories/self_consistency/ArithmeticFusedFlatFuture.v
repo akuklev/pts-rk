@@ -1,6 +1,6 @@
 (** Flat beta on an actually computed sibling, preserving support under future context extensions. The sequential body and codomain calls are both constructed in the comparison observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedFutureBetaWorker ArithmeticFusedFlatPair ArithmeticFusedZeroFrameWitnesses ArithmeticTypedReplacementSyntax ArithmeticBoundedBlockMapping ArithmeticBoundedQuantifierBlocks ArithmeticLogicalDeductions ArithmeticIdentityReplaceSetup StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticClauseFormula
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedFutureBetaWorker ArithmeticFusedFlatPair ArithmeticFusedZeroFrameWitnesses ArithmeticTypedReplacementSyntax ArithmeticBoundedBlockMapping ArithmeticBoundedQuantifierBlocks ArithmeticLogicalDeductions ArithmeticIdentityReplaceSetup StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticClauseFormula
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedModelSyntax ArithmeticNumericEnvelopes ArithmeticWorkerConstructionSetup ArithmeticTypingOffsetParameters ArithmeticSupportedEnvironmentSyntax
  ArithmeticFusedFutureWorldEnvironment ArithmeticFusedFutureComputedEntry ArithmeticFusedFutureZeroImage ArithmeticFusedFutureZeroAppend
  ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameLeaves ArithmeticFusedZeroFrameProvider ArithmeticFusedZeroBinderBudget ArithmeticFusedZeroInitialFrame ArithmeticFusedFutureWorker.
@@ -14,11 +14,10 @@ Local Abbreviation eta P:=(ArithmeticFusedFutureWorldEnvironment.construction P)
 Local Abbreviation high P:=(ArithmeticFusedFutureWorldEnvironment.target P).
 Local Abbreviation old O S Q K m k C n D E:=(ArithmeticSupportedEnvironmentSyntax.entries O S Q K m Zero k C n D Zero k C n D E).
 Local Abbreviation ext:=(binary GExtend).
-Import ArithmeticFusedFutureBetaWorker.ArithmeticFusedFutureBetaWorker ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks.
+Import ArithmeticFusedFutureBetaWorker.ArithmeticFusedFutureBetaWorker ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks EAProofTactics.ProjectGet.
 Local Abbreviation move:=ArithmeticFusedFlatPair.move.
 Local Abbreviation sequential:=ArithmeticFusedFlatPair.sequential.
 Local Abbreviation comparison:=ArithmeticFusedFlatPair.comparison.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Definition answer F N (f:nat->term) x V:=And (ArithmeticTypedReplacementSyntax.point (classes F)(destination F)(worker_bound (terminal F))(worker_table (terminal F)) Zero (Succ(f 0))(f 1)(f 2)(f 3)(ext (f 4)(f 6))(f 10)(f 11) x V) (sequential N f x V).
 Definition out F N f:=exists_block 2 (width F) (answer (up_family 2 F)(up_parameters 2 N)(move (fun i=>2+i) f)(Var 1)(Var 0)).
 Definition pair G Id P O F N Q f (C:derives G (comparison Id P O (terminal F) N Q f))

@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptSortSeparation)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency PTSrk.FiniteObservations ManuscriptArithmeticTyping
+  ManuscriptArithmeticTransport ManuscriptObservationCost ManuscriptCostedTerminal ManuscriptObserverWindow
+  ManuscriptCostedContext ObserverContextWalk))

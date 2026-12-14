@@ -1,0 +1,56 @@
+{
+  "archive_readback": true,
+  "closed": 3,
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "coverage_sha256": "0e00ed1de6c29ca55d0e05783908f7ff703572852ca8e5386eaf7c75ed4270be",
+  "direct": [
+    "Corelib.ssr.ssrunder",
+    "FullShiftStress.Cutoffs",
+    "Stdlib.Arith.PeanoNat"
+  ],
+  "evidence_archive_sha256": "82bc163f725cbfe8143c98cda067099a638f0cb19edab31a993579fd60afe4cd",
+  "inputs": {
+    "Cutoffs": {
+      "command": "Cutoffs1",
+      "object": "eb98f82923f39e259f90dc88097f564a5021e870ba14e6925698a07e47b81a90",
+      "reports": 3,
+      "source": "1d61d0a8d8c6b607c6d9852dfa610b468394be66c66600895ff94c554e7ccb3d"
+    }
+  },
+  "kernel_end": "2026-12-02T07:49:25.059662+00:00",
+  "loaded": 2889,
+  "parents": {
+    "dependent-binder": {
+      "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "evidence": "7e48428ab847ae08e51f8a5d918a090db1d6282fbff051968728c89aecbb9d95",
+      "objects": 3733,
+      "receipt": "e504b6d47eba208889cc3cab6316b1099cc0d544354f707678dcbef87e0bb289"
+    },
+    "lookup": {
+      "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "evidence": "9331dc27caa8f83428fa0972cbb707df8a5c3a20ab83f5ffda42c850c20a031f",
+      "objects": 3298,
+      "receipt": "ad9095b3eacab9406bd86521ea794b24fd3300832acfaff57cc81b692f7e82f5"
+    },
+    "shift": {
+      "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "evidence": "660d5bf11b2df0c5509af1e94011fa18c2487148acc259f580a4e1b3fa1874c6",
+      "objects": 2888,
+      "receipt": "7543be90897379f5cf94c3c0adaff7422a704bc82135ac4332150c12ac29344d"
+    }
+  },
+  "prior_only": 2886,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_count": 150,
+  "uncovered": 0,
+  "weekly": {
+    "cap": 13,
+    "latest": [
+      "2026-12-02T07:27:20.161Z",
+      8.0
+    ],
+    "peak": 8.0,
+    "start": 3
+  }
+}

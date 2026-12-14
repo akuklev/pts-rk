@@ -1,0 +1,28 @@
+{
+  "objects_sha256": "6a657229288d927aa501e7979bb9505c9e2a30d3a8936b94cb8d9b443d373eda",
+  "roots_sha256": "c3c1188193d6acbe25ad2ab33dc02d2c57472dbf091284d182eb2507630fd21a",
+  "host": "l2hab",
+  "platform": "Linux-7.3.6-200.fc44.x86_64-x86_64-with-glibc2.43",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "checked": {
+    "pristine": 150,
+    "candidate": 1982
+  },
+  "identical_context": true,
+  "closed": [
+    "FixedLayer.return_outputs",
+    "Measures.node",
+    "Measures.fire",
+    "MeasureLink.run",
+    "PassMeasures.measured",
+    "Reclaim.code",
+    "FixedRun.run",
+    "Allocation.in_service",
+    "Endpoint.construct",
+    "fixed_pass",
+    "Height.budget"
+  ],
+  "staged_sha256": "2e4541c7079c1175a9db6628829b355d2845b8bd5446a98b9e0e5a3bdd35a6c5",
+  "source_inputs": 1783,
+  "worker": "/home/akuklev/pts-rk-step2.QkHy3sCq/fixed-degree.nRhYRD4i"
+}

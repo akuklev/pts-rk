@@ -2,7 +2,7 @@
     chooses every auxiliary observer and constructs a rank certificate at
     the domain cap. The four stored numerical witnesses have one bound. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHornModelSubstitution ArithmeticEquality ArithmeticOriginalModelExistence ArithmeticFiniteSetActions ArithmeticHereditaryNormalSetup
  ArithmeticSelectedStampWitness ArithmeticSelectedStampSupply ArithmeticTypedContractumScope ArithmeticTypedContractumStamps ArithmeticContractumStampStore
  ArithmeticLocalAssignments ArithmeticWitnessAssignments ArithmeticClauseFormula ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
@@ -11,7 +11,7 @@ Module ArithmeticTypedContractumInitialization.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticTypedContractumStamps.ArithmeticTypedContractumStamps ArithmeticContractumStampStore.ArithmeticContractumStampStore
- ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticBoundedClauseSyntax.ArithmeticBoundedClauseSyntax.
+ ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticBoundedClauseSyntax.ArithmeticBoundedClauseSyntax EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation raw:=ArithmeticCheckerFacts.model.
@@ -19,7 +19,6 @@ Local Abbreviation cap:=ArithmeticFiniteSetActions.capacity.
 Local Abbreviation reg:=ArithmeticTypedContractumScope.target.
 Local Abbreviation ren:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation carrier:=ArithmeticRankStampWitness.carrier.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in get q].
 Theorem in_scope G P s W R (M:derives G (conditions P)) (D:derives G (window P s)) (SC:derives G (scope W R s)):derives G (available P W R s).
 Proof.
  eapply (ArithmeticSelectedStampSupply.supply G P);[exact M|];intros J f S1 F Z V H m;cbv zeta;intros rd sf sp tbl;rewrite available_ren.

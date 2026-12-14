@@ -1,7 +1,7 @@
 (** Install the smaller provenance from the actual original environment,
     before its worker observations are promoted to the compact worker. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticClauseAssignments ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedDestinationCarriers ArithmeticJointEnvironment
@@ -11,8 +11,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Definition ready O P N:=And (conditions O) (And (ArithmeticTypingOffsetSetup.conditions P) (And (conditions N)
  (And (Le (syntax_bound O) (ArithmeticTypingOffsetParameters.src_bound P))
  (And (Le (normal_bound O) (ArithmeticTypingOffsetParameters.src_bound P))

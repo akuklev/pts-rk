@@ -2,7 +2,7 @@
     literal insertion table is constructed internally; stored original
     image provenance and the physical worker are preserved. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticBoundedClauseSyntax ArithmeticFiniteSetActions
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetReamount
@@ -11,7 +11,7 @@ Module ArithmeticFusedFutureWindow.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
- ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Definition narrow v e I:=Frame (tick v) (cost v) (clock v) (source_depth v) (target_depth v) (passed v)
  (arity v) (domain v) (depth v) (context v) (env v) e I (storage v).
 Lemma narrow_ren v e I f:move_frame f (narrow v e I)=narrow (move_frame f v) (rename_term f e) (rename_term f I).
@@ -20,7 +20,6 @@ Lemma retained ret s v e I:stored_for ret s (narrow v e I)=stored_for ret s v.
 Proof. reflexivity. Qed.
 Lemma source_memory O s v e I:ArithmeticFusedFutureSourceMemory.memory O s (narrow v e I)=ArithmeticFusedFutureSourceMemory.memory O s v.
 Proof. reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let A:=constr:(and_right _ _ _ H) in field A].
 Definition started G s v e I (OLD:derives G (start s v)) (SPAN:derives G (Le (Add (passed v) e) (duration s))):
  derives G (start s (narrow v e I)).
 Proof. unfold start;cbn [narrow];repeat first [exact SPAN|field OLD|apply and_intro]. Defined.

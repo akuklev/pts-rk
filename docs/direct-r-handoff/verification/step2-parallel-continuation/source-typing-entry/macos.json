@@ -1,0 +1,30 @@
+{
+  "checked": {
+    "candidate": 3245,
+    "upstream": 150
+  },
+  "context_matches": true,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "reports": [
+    "ManuscriptFormationJoin.TraceEndpoint.from_elaboration",
+    "ManuscriptFormationJoin.TraceEndpoint.from_matrix",
+    "ManuscriptFormationJoin.TraceEndpoint.at_models",
+    "ManuscriptFormationJoin.SelectedRoot.exclude",
+    "ManuscriptFormationJoin.SelectedRoot.funding",
+    "ManuscriptFormationJoin.TypedRoot.from_lift",
+    "ManuscriptHeightEquality.TraceEntry.from_matrix_funded",
+    "ManuscriptMeasuredBottom.Tagged.from_entry",
+    "ManuscriptPositiveRouting.Accepted.lower",
+    "ManuscriptRoundTerminal.Phased.from_source",
+    "ManuscriptSourceSix.FormationJoin.from_packet",
+    "ManuscriptArithmeticElaboration.SourceCapInduction.from_tree"
+  ],
+  "source_inventory": "b8008aa0e1cf23ff430eb99b5e228639bfa63b68f251167d4c0a9c71bb50940a",
+  "version": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

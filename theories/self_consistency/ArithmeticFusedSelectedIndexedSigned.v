@@ -1,7 +1,7 @@
 (** Complete the signed-start callback for a retained lambda. Its original
     product receipt and both selected marks come from the same reached
     substitution. The client receives the paid actual history and tree. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticSelectedDeclarationHead ArithmeticSelectedDeclarations
  ArithmeticProjectedRawInput ArithmeticProjectedNestedHistories ArithmeticSourceBinderOffsets ArithmeticRankedLookupInterfaces ArithmeticFusedPathDeclarationProductReceipt
  ArithmeticFusedPathDeclarationSignedStart ArithmeticFusedSelectedIndexedWorker ArithmeticFusedSelectedIndexedLambdaWorker ArithmeticFusedSelectedIndexedBooked
@@ -17,10 +17,16 @@ Local Abbreviation raw:=ArithmeticProjectedRawInput.value. Local Abbreviation sc
 Local Abbreviation receipt:=ArithmeticFusedPathDeclarationProductReceipt.receipt. Local Abbreviation sources:=ArithmeticFusedPathDeclarationSignedStart.sources. Local Abbreviation endpoint:=ArithmeticFusedSelectedIndexedEndpoint.use.
 Local Abbreviation pair:=ArithmeticFusedSelectedIndexedWorker.pair. Local Abbreviation paid:=ArithmeticFusedSelectedIndexedLambdaWorker.payment. Local Abbreviation actual:=ArithmeticFusedSelectedIndexedWorker.actual.
 Definition root G X n k C D V A g:=forall J f B,mv G J f->derives J(Eq(rn f V)(pi(rn f A)B))->derives J(receipt(obs(ren f X))(rn f n)(rn f k)(rn f C)(rn f D)(rn f A)B(rn f g)).
-Local Ltac take m h law:=let H:=fresh in pose proof(m _ h)as H;rewrite law in H;exact H.
-Theorem lambda G X v n k C D T c u V i d q y A t g result (value:raw G v n k u T y)
+Local Ltac take m h law := ea_transport m h law.
+Definition address (linked:bool) k C V:=if linked then ArithmeticFusedSelectedIndexedEndpoint.located k C V else ArithmeticFusedSelectedIndexedEndpoint.anonymous.
+Definition endpoint_at linked G X q n k C V y d result:=ArithmeticFusedSelectedIndexedEndpoint.use_at linked(address linked k C V)G X q n y d result.
+Definition later linked G X q n k C V y d result J f (ext:mv G J f)(use:endpoint_at linked G X q n k C V y d result):
+ endpoint_at linked J(ren f X)(rr f q)(rn f n)(rn f k)(rn f C)(rn f V)(rn f y)(rn f d)(rename_formula f result).
+Proof. destruct linked;exact(ArithmeticFusedSelectedIndexedEndpoint.later_at _ _ _ _ _ _ _ _ _ _ _ ext use). Defined.
+Theorem lambda_mode full kind G X v n k C D T c u V i d q y A t g result (value:raw G v n k u T y)
  (M:derives G(ready X))(bodyT:derives G(ty(obs X)(Succ n)C T(srt c)))(bodyN:derives G(nf(obs X)(Succ n)T))
- (argT:derives G(ty(obs X)n D u V))(literal:derives G(Eq u(lam A t)))(rooted:root G X n k C D V A g)(pass:derives G(clock q))(use:endpoint G X q n y d result):
+ (argT:derives G(ty(obs X)n D u V))(literal:derives G(Eq u(lam A t)))(rooted:root G X n k C D V A g)(pass:derives G(clock q))(use:ArithmeticFusedSelectedIndexedEndpoint.use_at full
+ (ArithmeticFusedSelectedIndexedEndpoint.address_for kind k C V D u T (srt c)) G X q n y d result):
  sources G X v n k C D T c u V i d q y A value result.
 Proof.
  intros J f chart l h B ca av cb bv mark m;cbn zeta;intros table body select eq grades max0 operand read.
@@ -35,18 +41,37 @@ Proof.
       solve[take m argT ArithmeticTypedEnvironmentSyntax.typing_rename]|solve[take m bodyN ArithmeticHereditaryNormalSyntax.normal_rename]|apply and_intro]. }
  pose proof(m _ literal)as shape;cbn[rename_formula]in shape;rewrite ArithmeticBinaryConstructors.binary_rename in shape.
  pose(coins:=ArithmeticFusedSelectedIndexedLambdaWorker.quote J Y r(rn f A)(rn f t)B(rn f g)ca av cb bv(rooted J f B m eq)shape grades read).
- pose(credit:=ArithmeticFusedSelectedIndexedEndpoint.later _ _ _ _ _ _ _ _ _ m use).
- eapply(ArithmeticFusedSelectedIndexedBooked.lambda J Y chart r(rn f d)(rn f y)_ _(rr f q)(paid(rn f A)(rn f t)B(rn f g)ca av cb bv)_(inputs)coins);
- [take m pass ArithmeticParallelPassObservation.frame_rename|exact credit].
+ pose(credit:=ArithmeticFusedSelectedIndexedEndpoint.later_at full (ArithmeticFusedSelectedIndexedEndpoint.address_for kind k C V D u T (srt c)) _ _ _ _ _ _ _ _ _ m use).
+ eapply(ArithmeticFusedSelectedIndexedBooked.lambda_mode full kind J Y chart r(rn f d)(rn f y)_ _(rr f q)(paid(rn f A)(rn f t)B(rn f g)ca av cb bv)_(inputs)coins);
+ [take m pass ArithmeticParallelPassObservation.frame_rename|destruct kind;exact credit].
 Qed.
-Theorem at_value G X S n k C D T c u V a i d v q y A t g result (M:derives G(ready X))
+Theorem lambda_at linked G X v n k C D T c u V i d q y A t g result (value:raw G v n k u T y)
+ (M:derives G(ready X))(bodyT:derives G(ty(obs X)(Succ n)C T(srt c)))(bodyN:derives G(nf(obs X)(Succ n)T))
+ (argT:derives G(ty(obs X)n D u V))(literal:derives G(Eq u(lam A t)))(rooted:root G X n k C D V A g)(pass:derives G(clock q))(use:endpoint_at linked G X q n k C V y d result):
+ sources G X v n k C D T c u V i d q y A value result.
+Proof. destruct linked;[exact (lambda_mode true ArithmeticFusedSelectedIndexedEndpoint.declaration G X v n k C D T c u V i d q y A t g result value M bodyT bodyN argT literal rooted pass use)|
+ exact (lambda_mode false ArithmeticFusedSelectedIndexedEndpoint.unspecified G X v n k C D T c u V i d q y A t g result value M bodyT bodyN argT literal rooted pass use)]. Qed.
+Definition lambda:=lambda_at false.
+Definition lambda_located:=lambda_at true.
+Theorem at_value_mode full kind G X S n k C D T c u V a i d v q y A t g result (M:derives G(ready X))
  (F:derives G(ArithmeticSelectedDeclarationHead.inputs S(prefixes X)(obs X)))(normal:derives G(nf(obs X)(Succ n)T))(typed:derives G(ty(obs X)(Succ n)C T(srt c)))
  (tr:derives G(ArithmeticSelectedDeclarations.tracks(prefixes X)(Succ n)C k i))(arg:derives G(ArithmeticSourceBinderOffsets.input(obs X)n D u V a i))
  (literal:derives G(Eq u(lam A t)))(cut:derives G(Le k n))(credit:derives G(Le i d))(scope:scoped G n u)(value:raw G v n k u T y)
- (pass:derives G(clock q))(rooted:root G X n k C D V A g)(use:endpoint G X q n y d result):derives G result.
+ (pass:derives G(clock q))(rooted:root G X n k C D V A g)(use:ArithmeticFusedSelectedIndexedEndpoint.use_at full
+ (ArithmeticFusedSelectedIndexedEndpoint.address_for kind k C V D u T (srt c)) G X q n y d result):derives G result.
 Proof.
  eapply(ArithmeticFusedPathDeclarationSignedStart.at_value G X S n k C D T c u V a i d v q y A t result M F normal typed tr arg literal cut credit scope value pass).
- eapply lambda;[exact M|exact typed|exact normal|do 2 eapply and_left;exact arg|exact literal|exact rooted|exact pass|exact use].
+ eapply(lambda_mode full kind);[exact M|exact typed|exact normal|do 2 eapply and_left;exact arg|exact literal|exact rooted|exact pass|exact use].
 Qed.
+Theorem at_value_with linked G X S n k C D T c u V a i d v q y A t g result (M:derives G(ready X))
+ (F:derives G(ArithmeticSelectedDeclarationHead.inputs S(prefixes X)(obs X)))(normal:derives G(nf(obs X)(Succ n)T))(typed:derives G(ty(obs X)(Succ n)C T(srt c)))
+ (tr:derives G(ArithmeticSelectedDeclarations.tracks(prefixes X)(Succ n)C k i))(arg:derives G(ArithmeticSourceBinderOffsets.input(obs X)n D u V a i))
+ (literal:derives G(Eq u(lam A t)))(cut:derives G(Le k n))(credit:derives G(Le i d))(scope:scoped G n u)(value:raw G v n k u T y)
+ (pass:derives G(clock q))(rooted:root G X n k C D V A g)(use:endpoint_at linked G X q n k C V y d result):derives G result.
+Proof. destruct linked;[exact (at_value_mode true ArithmeticFusedSelectedIndexedEndpoint.declaration G X S n k C D T c u V a i d v q y A t g result M F normal typed tr arg literal cut credit scope value pass rooted use)|
+ exact (at_value_mode false ArithmeticFusedSelectedIndexedEndpoint.unspecified G X S n k C D T c u V a i d v q y A t g result M F normal typed tr arg literal cut credit scope value pass rooted use)]. Qed.
+Definition at_source_value:=at_value_mode true ArithmeticFusedSelectedIndexedEndpoint.source_terms.
+Definition at_value:=at_value_with false.
 End ArithmeticFusedSelectedIndexedSigned.
 Print Assumptions ArithmeticFusedSelectedIndexedSigned.at_value.
+Print Assumptions ArithmeticFusedSelectedIndexedSigned.lambda_located.

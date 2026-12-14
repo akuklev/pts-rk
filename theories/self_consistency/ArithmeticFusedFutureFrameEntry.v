@@ -2,7 +2,7 @@
     recursion. Its lookup, replacement, classifier, width and future
     typing refer to the same pair of original environment witnesses. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCallSyntax ArithmeticCallBounds ArithmeticFactTransport ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticScopeCarrier ArithmeticStructuralCallBounds ArithmeticLookupScope
  ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryFacts ArithmeticEnvironmentLookupReconstruction ArithmeticWorkerBodyRankOneOrigin ArithmeticFusedRankOneReplaceBound
  ArithmeticWorkerConstructionSetup ArithmeticOffsetEnvironmentSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetReamount ArithmeticSupportedLiftNumerics
@@ -25,7 +25,7 @@ Local Abbreviation wf ctx C n D:=(fact ctx (Succ C) (ArithmeticNormalizedProgram
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation scoped:=ArithmeticTypingOffsetOrigin.type_scope.
 Local Abbreviation shr:=ArithmeticTypingOffsetReamount.at_amount.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Local Ltac pair:=apply ArithmeticStructuralCallBounds.pair_monotone.
 Definition paid G O N K m k C n Z i A u V (H0:derives G (H.input O N K m k C n Z)) (lk:derives G (lookup O C i A))
  (hu:derives G (get N Z i u)) (hv:derives G (replaced N one n Z A V)):

@@ -1,7 +1,7 @@
 (** The worker's allocated lift tables cover every compact environment scope,
     including a captured environment produced after the root was chosen. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDigitBounds ArithmeticSuccessorDeductions ArithmeticCallBounds
  ArithmeticShiftEnvelopes ArithmeticSingleEnvironmentBounds ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryCarrier ArithmeticHereditaryNormalSetup
@@ -24,7 +24,7 @@ Local Abbreviation lift W:=(L.offset_parameters (C.lifts W)).
 Local Abbreviation src W:=(C.source W).
 Local Abbreviation op:=ArithmeticHereditaryProgram.EnvScope.
 Local Abbreviation hfact:=ArithmeticHereditaryFacts.fact.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in field z].
+Import EAProofTactics.ProjectField.
 
 Definition compact_scope G W n k E (h:derives G (C.conditions W))
  (sc:derives G (hfact (N.worker_table (src W)) (Succ (N.worker_bound (src W))) op [n;k;E])):

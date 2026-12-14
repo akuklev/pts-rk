@@ -1,0 +1,244 @@
+{
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "logical_root": "IntroReturn",
+  "module_order": [
+    "Shape",
+    "Chart",
+    "Budget",
+    "ReadRule",
+    "AppRule",
+    "LambdaRule",
+    "Earlier",
+    "Result",
+    "Compute",
+    "Route",
+    "Application",
+    "Window",
+    "Selected",
+    "Contractum"
+  ],
+  "fresh": "checked-zm_mapxs",
+  "exports": [
+    "Application.at_application",
+    "Selected.at_selected",
+    "Compute.at_sub",
+    "Earlier.gather",
+    "Window.both_tables",
+    "Window.from_floor",
+    "Budget.within",
+    "Contractum.at_named"
+  ],
+  "source": "One original model and one Tree at rule 6 with its rule 5 callee at the head of its physical child list. Lambda and argument child lists arbitrary. Grades are encoded in the lambda rule payload.",
+  "return": "A bounded original checker T and y, Substitute[0,u,t,y] in T, and a common output checker containing original trees for y:Y and Y:sort(g).",
+  "price": {
+    "joint_initial_profile": [
+      4,
+      60
+    ],
+    "initial_rows": 12,
+    "input_301_final": 616,
+    "selected_input_zero_final": 315,
+    "window": 1100
+  },
+  "kernel_scope": "All local modules checked individually, with pinned cut dependencies imported.",
+  "stages": [
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh Shape.v",
+      "start": "2026-11-29T09:54:30.158610+00:00",
+      "finish": "2026-11-29T09:54:41.980881+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/Shape.log",
+      "sha256": "a1d33116cafe44b462d4fcea5036bd6c474a5b86ae4c40b64307f1a03d75ee11",
+      "closed": 0
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh Chart.v",
+      "start": "2026-11-29T09:54:41.983219+00:00",
+      "finish": "2026-11-29T09:54:56.996561+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/Chart.log",
+      "sha256": "f49f2bd57353eb3b31411da01e4df918ab86a31ae208b24b2441c2d621206f83",
+      "closed": 0
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh Budget.v",
+      "start": "2026-11-29T09:54:57.002524+00:00",
+      "finish": "2026-11-29T09:56:01.198114+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/Budget.log",
+      "sha256": "7a99750fe066c4645d38b83a632562f7834f97589cbd5934178d4105576a4fd7",
+      "closed": 2
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh ReadRule.v",
+      "start": "2026-11-29T09:56:01.204584+00:00",
+      "finish": "2026-11-29T09:56:10.666504+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/ReadRule.log",
+      "sha256": "da1a35aaf54473382d0188d5d1056339ea06a624b3b762cb6511193c621a8c25",
+      "closed": 0
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh AppRule.v",
+      "start": "2026-11-29T09:56:10.670317+00:00",
+      "finish": "2026-11-29T09:56:18.361390+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/AppRule.log",
+      "sha256": "6e49cf610ced759d95a848a1f2b37bba51a615dfdd0625ab50996500c3a878df",
+      "closed": 1
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh LambdaRule.v",
+      "start": "2026-11-29T09:56:18.364638+00:00",
+      "finish": "2026-11-29T09:56:25.274800+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/LambdaRule.log",
+      "sha256": "38f9cb56d79c772c0a4474acd328f4e3083a9248f2e8a98324daefae823a5677",
+      "closed": 1
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh Earlier.v",
+      "start": "2026-11-29T09:56:25.277413+00:00",
+      "finish": "2026-11-29T09:56:31.939328+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/Earlier.log",
+      "sha256": "5aa9f7f737c48ae3dcc671bc8f863d4c651c97d84f5448d7fc723c29f42e0d6d",
+      "closed": 1
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh Result.v",
+      "start": "2026-11-29T09:56:31.940686+00:00",
+      "finish": "2026-11-29T09:56:37.495480+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/Result.log",
+      "sha256": "f31e0565da21cbb62cf16a42b90730655c1318c7d8ad2ff8057cf96747a5630b",
+      "closed": 0
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh Compute.v",
+      "start": "2026-11-29T09:56:37.496755+00:00",
+      "finish": "2026-11-29T09:56:48.510852+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/Compute.log",
+      "sha256": "5c9d64ce0936aba6b69c72747335aa40b48620795d3d9ff24d9f9e5f8ed2013c",
+      "closed": 1
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh Route.v",
+      "start": "2026-11-29T09:56:48.512280+00:00",
+      "finish": "2026-11-29T09:56:53.642904+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/Route.log",
+      "sha256": "3a5ec94b68792d393a6f9ab912181fc2d2fef1fc5feb4988d2c819ad44ae091c",
+      "closed": 0
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh Application.v",
+      "start": "2026-11-29T09:56:53.644131+00:00",
+      "finish": "2026-11-29T09:57:01.872064+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/Application.log",
+      "sha256": "627dbe32def2f0cc01ec476cfc839816cfb57c9d2547c0ad0cf883cfec9ea1ad",
+      "closed": 1
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh Window.v",
+      "start": "2026-11-29T09:57:01.873202+00:00",
+      "finish": "2026-11-29T09:57:19.506758+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/Window.log",
+      "sha256": "1490987503084f92d22fbf3be345ac37884c2cf4b1057537d0c3b794a673cac9",
+      "closed": 1
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh Selected.v",
+      "start": "2026-11-29T09:57:19.512029+00:00",
+      "finish": "2026-11-29T09:57:34.121674+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/Selected.log",
+      "sha256": "a3f274f73269cec52efd5dd3f6dbb81e448bbb9c7b5c565b14681faf188b4c2f",
+      "closed": 1
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh kernel -norec IntroReturn.Shape -norec IntroReturn.Chart -norec IntroReturn.Budget -norec IntroReturn.ReadRule -norec IntroReturn.AppRule -norec IntroReturn.LambdaRule -norec IntroReturn.Earlier -norec IntroReturn.Result -norec IntroReturn.Compute -norec IntroReturn.Route -norec IntroReturn.Application -norec IntroReturn.Window -norec IntroReturn.Selected",
+      "start": "2026-11-29T09:57:34.124259+00:00",
+      "finish": "2026-11-29T09:58:08.974536+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/kernel.log",
+      "sha256": "0c6fc9f31b1a02ce0b22109585b482c29a49e0483e31287956c2575f31f67b03",
+      "closed": 0
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh Contractum.v",
+      "start": "2026-11-29T09:58:18.017330+00:00",
+      "finish": "2026-11-29T09:58:39.832872+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/Contractum.log",
+      "sha256": "5f22a4315dcb11197e6260861d506177566a8ea93cd3c3374acddaafa6780d10",
+      "closed": 1
+    },
+    {
+      "command": "INTRO_RETURN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/intro-application-return/checked-zm_mapxs bash check.sh kernel -norec IntroReturn.Contractum",
+      "start": "2026-11-29T09:58:39.833443+00:00",
+      "finish": "2026-11-29T09:58:49.575216+00:00",
+      "exit": 0,
+      "log": "checked-zm_mapxs/kernel-contractum.log",
+      "sha256": "df8d0a81253b9d3676d0904dac6308923a5003af3d3e4a334ed0c90093af5b5a",
+      "closed": 0
+    }
+  ],
+  "imports_sha256": {
+    "_build/step2-anchored-cut/Returning.vo": "08a0806ef2b2dbf3b6cc7f26c363024ecee92339324e1017b6c47d0c200f6405",
+    "_build/step2-anchored-cut/PhysicalInstance.vo": "620373ecf38cd7e1045af15f2c1fef6e38496e30fa59cd1b9ef9dc3866cef606",
+    "_build/step2-remote/completed-offset/checked/src/Table.vo": "351209a6390ea65e09d5305abd93d8ca2e1cbfa5523586ca01e0b91c11582cc7",
+    "_build/step2-remote/original-physical-beta/verified-1Z0Apr1n/src/Instance.vo": "26647cd525179bd1e574def019114a2b010f986031e6585d5d6e068db783aa8f",
+    "_build/step2-remote/original-cut-allocation/verified-EuwyVlyR/src/Price.vo": "dbdf3b08b745c6810090ff75cac02902291888524191bb17b5c27d3c6cced905",
+    "_build/cut-replay-135.Wam3O9Q1/tree/Assemble.vo": "f46170c5959fae84201ae1864ed0fea3d4712b7be99fcbcb165cdc6eb4523613",
+    "_build/cut-replay-135.Wam3O9Q1/tree/Storage.vo": "90853cccf3640acdce15d7f6f62724d3e4df8d4c1e730fe8f9bf45928d30e797"
+  },
+  "compiler": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "closed_assumptions_reports": 10,
+  "source_sha256": {
+    "Shape.v": "1a8149ba8dccf5207f89d118fa7477dcddcff4c56311952f1616ba771a8a76c9",
+    "Chart.v": "eeec798ec8e4dc55089ca9099dda0f49f3c91bdb64b4c1cbebc4537577d2075c",
+    "Budget.v": "339afe2f6a32150d63432bf54f9b98f56e2592718bba03365660b17d27cd9806",
+    "ReadRule.v": "01295f6959418d526f83bc95b75d4fef57449409c42e95a223ab368dd4f0742c",
+    "AppRule.v": "67ee66e3397c80cbf6c7794a73ba5b58c204d3430ce74f80bfb788ee875e5859",
+    "LambdaRule.v": "8bf965db6862e27e81f048c84f9efce13a7993ac221a54e90926f41de5a54209",
+    "Earlier.v": "199a265908f7669f59d95e8c4b1e68d5b89acef3715e83a3e501849aa3309c41",
+    "Result.v": "f312360ddc9d02ad6d96a846b9a6978275d78159ce874cef5f9a8ee6669299a4",
+    "Compute.v": "ce1acd48592e3ed84aa6c25662a04544e46825e3eef8180eace9dedeb975d575",
+    "Route.v": "e7e70dffa8d3a31482130de4be43f56f266bf3c2ff6282279cf73714a9aefad7",
+    "Application.v": "8c7610a53bbe6f6af2eb940d9a56b8bd1071d76c4c330a8b453470a765f16080",
+    "Window.v": "3b91c82792fefc4ebc4acb372ced31eff97f4f90da178ecd69c83892fe33ede6",
+    "Selected.v": "9dd75736a55a692ac6097f7af224f419493facaff40f9485124dbc74559751b3",
+    "Contractum.v": "488720680076c757f18292bc9d5bddccf678917dda9544c7460cc755f0440b64"
+  },
+  "vo_sha256": {
+    "Shape.vo": "1d09edd2b67d86e095b6eb43571c16551cd9cbeb4d3aa177bbbda306d5f56d72",
+    "Chart.vo": "8d26d364e34cfe05e2eb78d949b9cf25a419d08dbf09ebaa7a2f930ec28aa35e",
+    "Budget.vo": "6ec9d63488eba33fe59f2dad33024b123da8fb4111fe6f85a6a56c6bccc5efd8",
+    "ReadRule.vo": "ffdc5a869a0ad2dc30c4a95ef96ced8960849e1b836eeb1635a92a594dbcc0b5",
+    "AppRule.vo": "15c0d47f389bf3a94cbf7af9a9d6a057baff1386a82b2fe61fafd0361060a182",
+    "LambdaRule.vo": "e0c3463425dd58fb84dc47b9a9a6afc49d82a79f85d906d5d86a5c331b6ccfa2",
+    "Earlier.vo": "3ade280967794487902193d6ccb3caa70088ee97ae893e77e368e3bea3fa0b24",
+    "Result.vo": "ea13d1b9ed572543880fecfd45f7411e6afd5279002fe768e7910cca4063ee34",
+    "Compute.vo": "be3b917cc828d29b0a781ff3962dc68d0972a99d5d3f82e27d142334765277ee",
+    "Route.vo": "cf5f5b226f68180da1f96fdcc08146f527fa662f25a796b75ddae871834d76ea",
+    "Application.vo": "4c3fede887947f68676fdcf164c9ac1507c0214eaeed2065722a6b07c3e20f9e",
+    "Window.vo": "16360e19eac5c1cb87b08e542723e3491025baa53044cadd5afe04c8e1d6dc8e",
+    "Selected.vo": "6b938dfeeb71f3e40520d117a8783fdc26c2479b18516e68ec4f6ef4bf897e93",
+    "Contractum.vo": "02d688d17414dbe4cfac994af09afcbf738a03b57a27ef622e680c52dfe65fbf"
+  },
+  "scripts_sha256": {
+    "check.sh": "315d741833687478b1a6f293cf3c04fe4b27b291e677f9b21833cca5dd55bfc9",
+    "verify.py": "04f7cee4eb7598d7dfdd35719f6c7c7dc62268cea0d83a0f9a20d7d5430f213b",
+    "verify_contractum.py": "0ae2782a75b50646f54338b4dade68324174cf5ed40a9d10b214ce4047a4491f"
+  },
+  "replay": "python3 verify.py && python3 verify_contractum.py",
+  "archive": "original-introduced-application.tar.gz",
+  "archive_sha256": "38ca45af0b5a59e63148ec5b121a0871261575aa8aefb679c63e274def886238"
+}

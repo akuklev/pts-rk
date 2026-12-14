@@ -3,7 +3,7 @@
     by their bounded constructors; every other coordinate follows from the
     existing numerical frame and compact environment profile. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup
  ArithmeticJointFrameSyntax ArithmeticJointWorkerState ArithmeticJointWorkerReserve ArithmeticSupportedLiftReserve
  ArithmeticFusedZeroBinderBudget ArithmeticFusedZeroFrameSyntax ArithmeticFusedFutureLiftedBudget
@@ -12,9 +12,8 @@ Module ArithmeticFusedFutureFamilyBounds.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticFusedFutureFrameFamily.ArithmeticFusedFutureFrameFamily.
+ ArithmeticFusedFutureFrameFamily.ArithmeticFusedFutureFrameFamily EAProofTactics.ProjectField.
 Local Abbreviation worker:=ArithmeticFusedZeroFrameSyntax.worker.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Definition data P:=ArithmeticJointWorkerReserve.data_limit (logarithm P) (horizon P).
 Definition helpers P:=ArithmeticJointWorkerReserve.helper_limit (base P) (logarithm P) (horizon P) (horizon P).
 Definition width P:=ArithmeticFusedFutureLiftedBudget.width (entry_size P) (horizon P).

@@ -1,7 +1,7 @@
 (** Open the counted substitutions for the two original ReadN witnesses.
     Their actual clocks are bounded by the clocks in the input packet. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticSourceSubstitutionPrefixPoint ArithmeticSuperdevelopmentSubstitutionInduction
  ArithmeticFusedZeroFrameWitnesses ArithmeticReadbackSubstitutionTransport ArithmeticConstructedSubstitutionSyntax ArithmeticReadbackCommonChain ArithmeticStandardChainSyntax.
 Module ArithmeticSourceSubstitutionPrefix.
@@ -15,7 +15,7 @@ Local Abbreviation inner:=ArithmeticReadbackSubstitutionTransport.inner.
 Local Abbreviation run:=ArithmeticReadbackSubstitutionTransport.result.
 Local Abbreviation common:=ArithmeticStandardChainSyntax.common.
 Local Abbreviation obs:=ArithmeticReadbackCommonChain.result.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Definition from_package G p i l (F:derives G (setup p)) (I:derives G (Le i (p 18))) (L:derives G (Le l (p 19)))
  (H:derives G (pack (p 0) (p 11) Zero (p 12) (p 13) l (p 14) i (p 15))):derives G (result p).
 Proof.

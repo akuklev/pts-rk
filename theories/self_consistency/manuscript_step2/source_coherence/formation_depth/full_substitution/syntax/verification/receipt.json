@@ -1,0 +1,175 @@
+{
+  "library": "ManuscriptFullCutSyntax",
+  "scope": "Warm single-job direct compilation and nonrecursive kernel checking of the ten syntax modules and the actual observer client.",
+  "rocq": "9.2",
+  "ocaml": "4.14.2",
+  "registered_source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/full_substitution/syntax",
+  "private_objects": "_build/dec2-full-cut-syntax",
+  "pristine_reference": "_build/nov30-source-pass-scope/pristine/default/theories/Ranks.vo",
+  "checks": {
+    "Bank": {
+      "exit": 0,
+      "source_sha256": "3dea7c0d3ca86e3798baea6e2d28b92b35f957e0939388707b6e67ca55c7d4df",
+      "object_sha256": "ccfcfe4b9a79f8d1d0e7e1a155665fc23c84b57451c4b8ad51890be7c64137d1",
+      "log_sha256": "ab353cc7ec15dbd298d1abd3c380caafd1e80d4c8dadc5819bd969215f9b25a9",
+      "closed_assumptions": [
+        "from_scope",
+        "join"
+      ]
+    },
+    "Leaves": {
+      "exit": 0,
+      "source_sha256": "63817af41e5875c93f824863427941a9db6f889bb2fc529736385820c3ed8bba",
+      "object_sha256": "f55f171a893eeb03de5ebe34bda9ec406739308a30b8adf7434b0cc8eb412934",
+      "log_sha256": "3a9b9f58b34152399ce92d49ad8f40a0b5c29e5ecfe6d360d9d1f8284638e649",
+      "closed_assumptions": [
+        "survivor",
+        "selected",
+        "sort"
+      ]
+    },
+    "Nodes": {
+      "exit": 0,
+      "source_sha256": "68fd8621cd56cf2e35fdb32f3ca9ac68dfb0e34c5879ba8a8745c144b084fcdf",
+      "object_sha256": "01978b7e4cefe0d6acf89597ddf9d7f337b98b40c5caf57a8e536b212a059b58",
+      "log_sha256": "1f90087126df77e04086fe21ef47b05b463ec586f752e05008c28d31aa84816e",
+      "closed_assumptions": [
+        "decoration",
+        "full"
+      ]
+    },
+    "Endpoint": {
+      "exit": 0,
+      "source_sha256": "f96f2dad0957796551b5a791944bb2e8daa8090ec68612a1a49c35807e217032",
+      "object_sha256": "012ce2c546f976d84af5803c0af71a3c6a7ae05518d280ab44f0741c00348f9a",
+      "log_sha256": "089900c216c19251cb118002ef01e0bac6bdf790e6e7e34345ab9e63373fb5e7",
+      "closed_assumptions": [
+        "sort_rank",
+        "at_rows"
+      ]
+    },
+    "Observed": {
+      "exit": 0,
+      "source_sha256": "c95a227bab3c11c73026aa8044e0eadbda688f96e493f7725043dd6381b5fd25",
+      "object_sha256": "641162f2a0884c1ba7e3828f8a8131c20c9fddea01525b6638602a6c10672d78",
+      "log_sha256": "1a21ed4514e2bc6bf52aaa52c4833fbdcf099d528c95aa47d358ff4536461ece",
+      "closed_assumptions": [
+        "run"
+      ]
+    },
+    "Active": {
+      "exit": 0,
+      "source_sha256": "13a3bca6bd74caf2cda131f9d517f330ac1a90ba68d44b5d923d86cb556c2669",
+      "object_sha256": "29d46dfa9647c4e4d7364dd9d0966ea4255ce9dc9251650434d7ad4d17dc7401",
+      "log_sha256": "bc44c07621ec8c34005bb007f18a7f2ead148ba97a2f5c11bd18191bc49b9e6a",
+      "closed_assumptions": [
+        "serialize",
+        "code"
+      ]
+    },
+    "Donor": {
+      "exit": 0,
+      "source_sha256": "f93b687f7eb556e9d0a12804023bc29b2caed50835d4ae103bc826c4c0b8a168",
+      "object_sha256": "db4ec5e2fa525efa9fc49cc439bd913c81e7e95756506ed21565813b2f193541",
+      "log_sha256": "e8ae037b454e8b05d73df2e42794a8a11cce5d27e4106762cf96a9cc53494184",
+      "closed_assumptions": [
+        "scope",
+        "frame"
+      ]
+    },
+    "Next": {
+      "exit": 0,
+      "source_sha256": "8f5e870adaa988fe3e28509d8403e2c676735cca28d190324ebef870e1126543",
+      "object_sha256": "cb9a1abd17566545cb258c46ac8d680eb6999d31975bb675401f5e6ea16bfca8",
+      "log_sha256": "968335349d55ab4502e950ae2121007ae5ee66a09d1f9169b25c7f6876c28f18",
+      "closed_assumptions": [
+        "at_tables"
+      ]
+    },
+    "Advance": {
+      "exit": 0,
+      "source_sha256": "1e5e69d37626a604bbf01dbc27c1235d31f3344f70a3e7fff6d56eaa85d66401",
+      "object_sha256": "d46ab336353d520f941ad76839ffb11ba8fab53b6acf69d652dd6bbb18e6b084",
+      "log_sha256": "f6d75a66b7f70b36ccaf0ce072100f8b03a02333a3dfc0590445c67690ee520a",
+      "closed_assumptions": [
+        "price",
+        "from_donor",
+        "read"
+      ]
+    },
+    "Tip": {
+      "exit": 0,
+      "source_sha256": "a3b8572f1d32d3fc53e8dcd2c3ac2752459b1de5b31b5ac883ad15f0a064e20f",
+      "object_sha256": "abe5fc572092cfdad2576f7508b2a9d125d8a566f0d2e73f47553fac0d5e259c",
+      "log_sha256": "2d889b46a96052e2089b54e03c9dc1b757a6dcbbf898c265fe91ff50aa2a6cf2",
+      "closed_assumptions": [
+        "binder"
+      ]
+    },
+    "PhysicalClient": {
+      "exit": 0,
+      "source_sha256": "111dcfebc43a6fdfcbd36b7ac9a050778f075c568dab5d8f6d93ac29a6c1dc20",
+      "object_sha256": "b102ce56b078539c4036f4dac0622d8122705e257734375222bca7fe1dd5e3da",
+      "log_sha256": "0b3899058542ffcaee4137508cbb1fc6d968bd5e11cd00aaf6ad50e007084874",
+      "closed_assumptions": [
+        "binders",
+        "survivor",
+        "sort",
+        "application_conversion"
+      ]
+    }
+  },
+  "closed_total": 23,
+  "checked_libraries": [
+    "ManuscriptFullCutSyntax.Bank",
+    "ManuscriptFullCutSyntax.Leaves",
+    "ManuscriptFullCutSyntax.Nodes",
+    "ManuscriptFullCutSyntax.Active",
+    "ManuscriptFullCutSyntax.Donor",
+    "ManuscriptFullCutSyntax.Endpoint",
+    "ManuscriptFullCutSyntax.Observed",
+    "ManuscriptFullCutSyntax.Next",
+    "ManuscriptFullCutSyntax.Advance",
+    "ManuscriptFullCutSyntax.Tip",
+    "FullCutSyntaxCheck.PhysicalClient"
+  ],
+  "kernel_exit": 0,
+  "pristine_norec_exit": 0,
+  "pristine_norec_context": "Identical after sorting nonblank context lines. Both use -norec. Imported libraries were loaded from their existing objects.",
+  "external_observer": {
+    "Schema": {
+      "source_sha256": "c385add06a0a3b33c38e540f8267f0a016ca1c83cf82e5810c9b3c055a41dede",
+      "object_sha256": "458f1f8efed4b806bd15556d12e5a951d06bb5c41750549f0cf56514363ff1bb"
+    },
+    "Rows": {
+      "source_sha256": "977982e1f034ae99ea2ef2dd77b903e291288536fd2c33229ac06a66695143a6",
+      "object_sha256": "eb946ddcc62d313583e8777e65a1067c6b27d4a61c85d156513d57e0f6c003ec"
+    },
+    "Tables": {
+      "source_sha256": "93f7f22656575a54728d7da2fdbf175252aa2960bfb74f2e6549837bd72cc541",
+      "object_sha256": "5a3818cd634dafdf50cb5792379d8ce391162978d6534d32ea9d384683cc3266"
+    },
+    "Children": {
+      "source_sha256": "cb7765456158b37e759cdbab2a61a772ba3c4c03d18ab104ad396d682f3fc084",
+      "object_sha256": "f7d13753d374a7bda091a646c1da24d0027ed2e082b95f30df666cfdb75ec58b"
+    },
+    "Case": {
+      "source_sha256": "98a9d37f4917814df8fe5414974a5a2f8663d2eea8aa36ed28ccc7b6d5890071",
+      "object_sha256": "b3eebfa501e4b38345a4a46dfea3843661521135b6f49bdbf5135d1552f7e5a9"
+    },
+    "Binder": {
+      "source_sha256": "29bcbad50ce354a5f0e20a01ce977f7e1a3014f1c05f5a25b8a115975bc42931",
+      "object_sha256": "2a57aaaccee1a85d9a1f49ab56c146c7f7498a80cb68c6cccb60e150ec639af8"
+    },
+    "Ports": {
+      "source_sha256": "92a4521dcb202ce54347ffeb10700a62f208089ff61d9ef624c109c0351f9054",
+      "object_sha256": "daf0e810c9d3b86ec9f6cabda0bb65648201e26b13f27391b3d6bff48596048d"
+    }
+  },
+  "registration_sha256": "e0ea8d4c3cb1b400f98c4b9ef707abe98560170bab9e5332857c14434188ef62",
+  "archive": {
+    "file": "direct-checks.tar.gz",
+    "sha256": "97e887a31497277ca36e9460ca42a594988ddbb3b8c9a9386ad7e40929981b78",
+    "bytes": 369469
+  }
+}

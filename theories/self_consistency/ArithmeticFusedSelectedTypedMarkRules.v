@@ -2,7 +2,7 @@
     Original typing and the already constructed ranked mark supply every
     table bound. Both source child judgments refer to their assigned marks. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticTreeCodes ArithmeticPairDeductions ArithmeticSuccessorDeductions ArithmeticStructuralCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticCallBounds ArithmeticDiscreteOrder
  ArithmeticRankStampNodes ArithmeticRankStampChildren ArithmeticRankStampWitness ArithmeticWorkerBodyLabelledLambda ArithmeticSelectedStampWitness ArithmeticTypedEnvironmentSyntax
  ArithmeticSelectedStampLeaves ArithmeticSelectedStampBranches ArithmeticRankedRedexProgram ArithmeticOriginalApplicationOccurrences ArithmeticApplicationGradeDecoration
@@ -15,7 +15,7 @@ Local Abbreviation fs:=(nat->term). Local Abbreviation ty:=ArithmeticTypedEnviro
 Local Abbreviation model:=ArithmeticFusedSelectedTypedMarkTable.model. Local Abbreviation app:=(binary TApp). Local Abbreviation xt:=(binary GExtend). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp. Local Abbreviation original:=ArithmeticOriginalApplicationOccurrences.origin. Local Abbreviation label:=ArithmeticFusedSelectedApplication.label.
 Local Abbreviation btag:=ArithmeticSelectedStampBranches.btag. Local Abbreviation top:=ArithmeticSelectedStampBranches.root.
-Local Ltac pick H:=first[exact H|exact(and_left _ _ _ H)|let r:=constr:(and_right _ _ _ H) in pick r].
+Local Ltac pick H := ea_project H.
 Definition typed G X n D t T i (H:derives G(ty(obs X)n D t T)):derives G(Le(nth i[n;D;t;T]Zero)(width X)).
 Proof. apply ArithmeticRankStampNodes.capacity,ArithmeticRankStampNodes.width_le;exact(ArithmeticRankStampNodes.visible _ _ _ _ _ _ i H). Defined.
 Definition marked G X n D t g l h (H:derives G(payload X n D t g l h)):derives G(Le l(width X)).

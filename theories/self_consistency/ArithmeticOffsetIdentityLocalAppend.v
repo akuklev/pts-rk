@@ -1,7 +1,7 @@
 (** Allocate the identity at its original prefix range, then restrict its
     support to the computed child's local range before appending the argument. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticCallBounds ArithmeticDiscreteOrder
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticBinaryConstructors ArithmeticStandardBetaBounds ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
@@ -26,7 +26,7 @@ Local Abbreviation pr:=ArithmeticTypingOffsetParameters.rename_parameters.
 Local Abbreviation wr:=ArithmeticWorkerConstructionSetup.rename_parameters.
 Local Abbreviation lr:=ArithmeticOffsetEnvironmentSetup.rename_parameters.
 Local Abbreviation current:=ArithmeticOffsetIdentityEnvironment.current.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Local Abbreviation reamount:=ArithmeticTypingOffsetReamount.at_amount.
 Local Abbreviation controls:=ArithmeticOffsetIdentityAppend.controls.
 Local Abbreviation result:=ArithmeticOffsetIdentityAppend.result.

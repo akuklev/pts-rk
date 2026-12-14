@@ -1,0 +1,99 @@
+{
+  "base": "2990dd55",
+  "scope": "EA reconstructs the original typing rule at normal products and annotated abstractions from genuine normalized rule fields and the earlier original projected child typings. The annotation read is the literal annotation. At a normal application EA replays the original rule at its raw dependent classifier. A literal classifier identity or a typed classifier equality at the recorded grade finishes conversion. Normal raw classifiers give the identity internally. Uniform entry induction and readback transport of a non-normal substituted classifier remain open.",
+  "stages": {
+    "Scopes": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Scopes.v"
+      ],
+      "start": "2026-11-29T09:03:24.660337+00:00",
+      "end": "2026-11-29T09:03:27.573909+00:00",
+      "seconds": 2.91,
+      "exit": 0,
+      "log": "Scopes.log",
+      "log_sha256": "1efee658eb179b62040e0a9c3dc5f709d13aff3b7b5af654bfdd0b51b8b71444",
+      "source_sha256": "c44095380605f445f4a98151179099b24f520b94ba2af0010d08b225acbd1fb4",
+      "vo_sha256": "6f991c95adfdad8f77a6ae5b0e207ff37c59bbbe4ca7ba9ba38d4fdfa9b5f05f",
+      "closed": 2
+    },
+    "Replay": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Replay.v"
+      ],
+      "start": "2026-11-29T09:03:27.575757+00:00",
+      "end": "2026-11-29T09:03:51.275686+00:00",
+      "seconds": 23.7,
+      "exit": 0,
+      "log": "Replay.log",
+      "log_sha256": "fa368d93c37a3368739e0091afff0c236eba0f3d9218e1178dd934c6e6bb818a",
+      "source_sha256": "2ad535e77205f0e1120ed7b75a198e81eb215f4985b9f2ce5112443721e1147a",
+      "vo_sha256": "f0031d182c503960f4b7d98e635b72c2d5b692d4daf8d753510abebbe0ffdfe2",
+      "closed": 2
+    },
+    "Binder": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Binder.v"
+      ],
+      "start": "2026-11-29T09:03:51.279036+00:00",
+      "end": "2026-11-29T09:04:03.283823+00:00",
+      "seconds": 12.0,
+      "exit": 0,
+      "log": "Binder.log",
+      "log_sha256": "e7e1a2ad510ee50a3b9543a2bf9b800c7df72d079ab75d200ec693accbf95fe4",
+      "source_sha256": "706c27a184bb49dad1be34bccf1bebd9da63a635a26102596a39f11a372bd62e",
+      "vo_sha256": "cddcb083cbc3713bc6e26a011a3a90efbda73e2760adc3b395412bc0166fcbc5",
+      "closed": 2
+    },
+    "Application": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "Application.v"
+      ],
+      "start": "2026-11-29T09:04:03.291637+00:00",
+      "end": "2026-11-29T09:04:14.030686+00:00",
+      "seconds": 10.74,
+      "exit": 0,
+      "log": "Application.log",
+      "log_sha256": "5e50c65407dca3f0b785bc01dec1b3defeca4d0574ef3302e25f145c83f8add0",
+      "source_sha256": "52ed487dfa6d863ab5c8d74219b775813bf6f22c0e87903d6c708a6cfcc80735",
+      "vo_sha256": "3c00921af687630d9418d13bfbe05ea759f81d31f3e1136113c281a84671f156",
+      "closed": 1
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-normal-entry/check.sh",
+        "kernel",
+        "-norec",
+        "NormalEntry.Scopes",
+        "-norec",
+        "NormalEntry.Replay",
+        "-norec",
+        "NormalEntry.Binder",
+        "-norec",
+        "NormalEntry.Application"
+      ],
+      "start": "2026-11-29T09:04:14.031765+00:00",
+      "end": "2026-11-29T09:04:25.899286+00:00",
+      "seconds": 11.87,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "e064c8736f2d9451a563b55b5a7edd51c31b5a60e221f2219c32830c04d032f1"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "original-substitution-application-slots",
+    "original-substitution-binder-slots",
+    "original-substitution-induction"
+  ],
+  "archive": "normalized-original-node-entry.tar.gz",
+  "archive_sha256": "acaa5039268ab5352fa5afaa908efa4ec0aaacd5694bec4a7c84e73477a13100"
+}

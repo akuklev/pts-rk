@@ -2,7 +2,7 @@
     Scope is reconstructed in the fixed target checker; no source-to-target
     inclusion assumption or output scope premise is used. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
   ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules
   ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
   ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
@@ -42,13 +42,13 @@ Proof. unfold scoped,ArithmeticHereditaryFacts.fact;rewrite fact_rename;reflexiv
 Lemma point_rename V U D Q E n l f : rename_formula f (point V U D Q E n l)=point (rename_term f V) (rename_term f U) (rename_term f D) (rename_term f Q) (rename_term f E) (rename_term f n) (rename_term f l).
 Proof. unfold point;cbn [rename_formula];rewrite !scoped_rename;unfold query;rewrite invoke_rename;reflexivity. Qed.
 Lemma at_rename V U D Q E f : rename_formula f (at_code V U D Q E)=at_code (rename_term f V) (rename_term f U) (rename_term f D) (rename_term f Q) (rename_term f E).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma scoped_subst U V n l E f : subst_formula f (scoped U V n l E)=scoped (subst_term f U) (subst_term f V) (subst_term f n) (subst_term f l) (subst_term f E).
 Proof. unfold scoped,ArithmeticHereditaryFacts.fact;rewrite fact_subst;reflexivity. Qed.
 Lemma point_subst V U D Q E n l f : subst_formula f (point V U D Q E n l)=point (subst_term f V) (subst_term f U) (subst_term f D) (subst_term f Q) (subst_term f E) (subst_term f n) (subst_term f l).
 Proof. unfold point;cbn [subst_formula];rewrite !scoped_subst;unfold query;rewrite invoke_subst;reflexivity. Qed.
 Lemma at_subst V U D Q E f : subst_formula f (at_code V U D Q E)=at_code (subst_term f V) (subst_term f U) (subst_term f D) (subst_term f Q) (subst_term f E).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst V U D Q E : inst E (property V U D Q)=at_code V U D Q E.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename V U D Q f : rename_formula (lift_rename f) (property V U D Q)=property (rename_term f V) (rename_term f U) (rename_term f D) (rename_term f Q).

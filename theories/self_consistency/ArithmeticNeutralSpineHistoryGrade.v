@@ -1,6 +1,6 @@
 (** A genuine physical function-child sweep returning a normal lambda inherits its original product domain budget, including when the first lambda occurred before the terminal digit. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticNormalizedProgram ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax
  ArithmeticParallelPassBounds ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticArgumentPruning ArithmeticCapturedLowerEntry ArithmeticCapturedGeneratedHeads ArithmeticCapturedBinderRead ArithmeticCapturedBinderRows
  ArithmeticCapturedPairedBinders ArithmeticCapturedBinderSources ArithmeticCapturedLambdaTyping ArithmeticCapturedProductTyping ArithmeticCapturedBetaEndpoint ArithmeticTypedSourceTransfer.
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import ArithmeticNeutralSpineOrigin Arithmeti
 From PTSrk.SelfConsistency Require Import ArithmeticProjectedBinderWeakening ArithmeticSelectedSourceHistories ArithmeticTermTowerBounds ArithmeticNeutralSpineHistoryRead ArithmeticNeutralClassifierReadback ArithmeticNeutralReadbackChildren ArithmeticSourceBinderOffsets ArithmeticCapturedIntermediate ArithmeticSourceBetaCommonRoom.
 Module ArithmeticNeutralSpineHistoryGrade.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
-Import ArithmeticDomainDeductions.ArithmeticDomainDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticInductionSyntax.ArithmeticInductionSyntax ArithmeticStrongInduction.ArithmeticStrongInduction ArithmeticClauseFormula.ArithmeticClauseFormula.
+Import ArithmeticDomainDeductions.ArithmeticDomainDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticInductionSyntax.ArithmeticInductionSyntax ArithmeticStrongInduction.ArithmeticStrongInduction ArithmeticClauseFormula.ArithmeticClauseFormula EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation action:=ArithmeticSuperdevelopmentSubstitutionInduction.sub.
@@ -35,7 +35,6 @@ Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation app:=(binary TApp).
 Local Abbreviation pi:=(binary TPi).
 Local Abbreviation orig:=ArithmeticNormalizedApplicationOrigin.parts.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Local Abbreviation basis:=ArithmeticNeutralSpineLeaves.basis.
 Local Abbreviation raw P op xs:=(fact (syntax_table P)(Succ(syntax_bound P)) op xs).

@@ -1,0 +1,72 @@
+{
+  "units": {
+    "Point": {
+      "path": "src/Point.v",
+      "sha256": "5f0fd12d109a0b9e29db98c3ecc81f89b6d0489dbf0ec9d5c49ad5643b201fd5",
+      "log": "linux-dwpisbfd/logs/Point.log",
+      "elapsed_s": 29.33,
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "Course": {
+      "path": "src/Course.v",
+      "sha256": "a5218fc7619d4be3de59247aa5b80bbaaefc585eb79edb45883ee55fb3e29c28",
+      "log": "linux-dwpisbfd/logs/Course.log",
+      "elapsed_s": 29.69,
+      "exit": 0,
+      "closed_reports": 2
+    },
+    "Site": {
+      "path": "src/Site.v",
+      "sha256": "db98a36b34c73322a162dfb7c938be3cd038a057cc0a32102e13779fd7b3ad83",
+      "log": "linux-dwpisbfd/logs/Site.log",
+      "elapsed_s": 30.14,
+      "exit": 0,
+      "closed_reports": 2
+    },
+    "Interface": {
+      "path": "src/Interface.v",
+      "sha256": "21469011a40f70378341bf93aab512fdfbaba4814f818d4c46cb59b35a9bec48",
+      "log": "linux-r72pl30l/logs/Interface.log",
+      "elapsed_s": 30.59,
+      "exit": 0,
+      "closed_reports": 3
+    },
+    "Binary": {
+      "path": "src/Binary.v",
+      "sha256": "b586f1eea1bdd45838777ab00173031ba38ff140b81d53f1a09a55f69bef2b6d",
+      "log": "linux-r72pl30l/logs/Binary.log",
+      "elapsed_s": 30.99,
+      "exit": 0,
+      "closed_reports": 2
+    },
+    "Accepted": {
+      "path": "port/Accepted.v",
+      "sha256": "411b5e51abda77bc811c34625d9eb6c3e4ed20eddeebd27b3a2c1fc6de3e04e5",
+      "log": "linux-r72pl30l/logs/Accepted.log",
+      "elapsed_s": 30.36,
+      "exit": 0,
+      "closed_reports": 3
+    }
+  },
+  "linux_rocq": "9.2, OCaml 4.14.2",
+  "linux": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass-induction.4f9gxvMA",
+  "metadata": "linux-meta-8soml1ir/logs/metadata.log",
+  "kernel_log": "linux-r72pl30l/logs/kernel.log",
+  "unchanged_parent_kernel_log": "linux-6ey4u3we/logs/upstream.log",
+  "same_parent_abstract_axioms": 27,
+  "kernel_scope": [
+    "PassInduction.Point",
+    "PassInduction.Course",
+    "PassInduction.Site",
+    "PassInduction.Interface",
+    "PassInduction.Binary",
+    "PassInductionPort.Accepted"
+  ],
+  "kernel_s": 13.71,
+  "kernel_exit": 0,
+  "compilation_elapsed_s": 181.1,
+  "transitive_print_assumptions_closed": 13,
+  "original_application_sha256": "065c2834194c0547c8d4ef5b13717bdf418b5cf83e0e6bf1b2dd8205edd47e9f",
+  "parent_receipt": "context/PC/run.DBgmujO9"
+}

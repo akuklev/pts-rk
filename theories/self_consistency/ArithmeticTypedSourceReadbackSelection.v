@@ -2,7 +2,7 @@
     destination readback continuations. The witnesses, including the
     local workspace digit, remain bounded existential quantifiers of EA. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticSourceLocations ArithmeticSourceStageConstruction ArithmeticTypedSourceParallelFunding ArithmeticTypedSourceReadbackWindow ArithmeticTypedSourceReadbackReceipts
  ArithmeticTypedSourceLocalSweeps ArithmeticTypedSourceLocalWindows ArithmeticTypedSourceParallelEntries ArithmeticBoundedBlockMapping ArithmeticBoundedQuantifierBlocks
  ArithmeticTowerRowSyntax ArithmeticBoundedDigits ArithmeticTypedModelSyntax ArithmeticFusedZeroFrameWitnesses ArithmeticHereditaryNormalSetup
@@ -20,7 +20,7 @@ Local Abbreviation parts:=ArithmeticTypedSourceParallelEntries.parts.
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation digitF:=ArithmeticBoundedDigits.digitF.
 Local Abbreviation act:=ArithmeticSourcePremiseInduction.acted.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Definition selection (e:nat->term) mid stop N n a t C x r:=BEx (e 4)
  (And (digitF (shift_term(e 6)) (shift_term(e 5)) (shift_term(final mid r)) (Var 0))
  (pair (Var 0) (rename_parameters S N) (at_model (moved S stop)) (shift_term n) (shift_term a) (shift_term t) (shift_term C) (shift_term x) (shift_term r))).

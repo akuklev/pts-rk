@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectBinary)
+ (package pts-rk)
+ (theories DirectAdmission DirectBinder DirectWitness PTSrk Interpretation_of_R PTSrk.NormalizationComplexity PTSrk.SelfConsistency))

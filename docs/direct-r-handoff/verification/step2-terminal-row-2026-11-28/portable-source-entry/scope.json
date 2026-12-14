@@ -1,0 +1,26 @@
+{
+  "targets": {
+    "AnchoredCut.Returning": {
+      "closed": 4,
+      "libraries": 3021,
+      "edges": 67546,
+      "libraries_sha256": "600fa0c3e468e2eecef35e08ea303867c8c90c5a5e1e2e92896c6794ea070581",
+      "original_vo_sha256": "08a0806ef2b2dbf3b6cc7f26c363024ecee92339324e1017b6c47d0c200f6405",
+      "scratch": 230
+    },
+    "NormalEntry.Entry": {
+      "closed": 3,
+      "libraries": 2858,
+      "edges": 64543,
+      "libraries_sha256": "09aad63eab5315f8846d3c7846abc2399f2a5566cab721afaf6902c23138dac5",
+      "original_vo_sha256": "a308afb865bef7272cffe84871a72b3e4e898d26599f8b1ab1de81bba2f00ecb",
+      "scratch": 156
+    }
+  },
+  "shared_libraries": 2838,
+  "union_libraries": 3041,
+  "union_edges": 67680,
+  "scratch": 250,
+  "repository": 2556,
+  "toolchain": 235
+}

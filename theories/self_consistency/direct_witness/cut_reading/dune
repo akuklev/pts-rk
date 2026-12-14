@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectCutReading)
+ (package pts-rk)
+ (theories DirectWindow PTSrk Interpretation_of_R PTSrk.SelfConsistency))

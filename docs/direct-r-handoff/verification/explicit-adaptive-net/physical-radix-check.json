@@ -1,0 +1,136 @@
+{
+  "head": "2990dd552",
+  "worktree": "Uncommitted with concurrent edits",
+  "candidate": "/private/tmp/ptsrk-radix-e2e.CVoMPxzA/end-to-end-o0lduhgc/candidate",
+  "logs": "/private/tmp/ptsrk-radix-e2e.CVoMPxzA/end-to-end-o0lduhgc/evidence",
+  "jobs": 1,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "scope": "Fixed finite interaction nets for both certificate formats. Arbitrary raw serial input to the sole nullary Boolean, with exact agreement with the represented judgment or checked theorem file, linear parallel rounds, linear tree work and O(n log n) compact work.",
+  "source_manifest_sha256": "f9fdae9d6854e34c83d6c19d3357e29bf8300d49b865c5f0fbbe7e9ebb1f952b",
+  "research_modules": 563,
+  "named_closed_reports": 1172,
+  "recursively_checked_libraries": 1310,
+  "pristine_context_match": true,
+  "stages": {
+    "versions": {
+      "start": "2026-12-13T21:25:32Z",
+      "end": "2026-12-13T21:25:33Z",
+      "exit": 0,
+      "command_file": "versions.command",
+      "log_sha256": "3abd04975ee47c28750d2ac6533e5afb2be545321bdc5b95d6bad205a7b939ce"
+    },
+    "archive": {
+      "start": "2026-12-13T21:25:33Z",
+      "end": "2026-12-13T21:25:33Z",
+      "exit": 0,
+      "command_file": "archive.command",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unpack": {
+      "start": "2026-12-13T21:25:33Z",
+      "end": "2026-12-13T21:25:33Z",
+      "exit": 0,
+      "command_file": "unpack.command",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "upstream-build": {
+      "start": "2026-12-13T21:25:33Z",
+      "end": "2026-12-13T21:25:38Z",
+      "exit": 0,
+      "command_file": "upstream-build.command",
+      "log_sha256": "8a2b782251d4fff529cdb0ac99ad30f065363bea66f8221857f9f347361e04b0"
+    },
+    "upstream-kernel": {
+      "start": "2026-12-13T21:25:38Z",
+      "end": "2026-12-13T21:25:48Z",
+      "exit": 0,
+      "command_file": "upstream-kernel.command",
+      "log_sha256": "006a8bc3a1a86b9feb05de06e2f7241e1953de8560d55b52d0806eb3af8acba0"
+    },
+    "build-base": {
+      "start": "2026-12-13T21:25:48Z",
+      "end": "2026-12-13T22:56:34Z",
+      "exit": 0,
+      "command_file": "build-base.command",
+      "log_sha256": "b9c3943b8659f982201ad05b9670e64471ff4970eea77a903cbc1ddcef18547c"
+    },
+    "build-finals": {
+      "start": "2026-12-13T22:56:36Z",
+      "end": "2026-12-13T22:58:49Z",
+      "exit": 0,
+      "command_file": "build-finals.command",
+      "log_sha256": "4a4d3228ffe5d1739d7c05ab58baf363c6fd974d419bc33e37200b3f79cf9170"
+    },
+    "kernel": {
+      "start": "2026-12-13T22:58:49Z",
+      "end": "2026-12-13T23:10:19Z",
+      "exit": 0,
+      "command_file": "kernel.command",
+      "log_sha256": "f57ee3c8e2a5db0beefa8eb5915a47ac2d27a40f65babcc103203a9ee5432a84"
+    },
+    "assumptions": {
+      "start": "2026-12-13T23:10:20Z",
+      "end": "2026-12-13T23:10:20Z",
+      "exit": 0,
+      "command_file": "assumptions.command",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "coverage": {
+      "start": "2026-12-13T23:10:20Z",
+      "end": "2026-12-13T23:10:39Z",
+      "exit": 0,
+      "command_file": "coverage.command",
+      "log_sha256": "373db49c801b9c4f9ee934d948613f6be6d9f0d28d7ff30bdcf535e8bb22c53f"
+    }
+  },
+  "theorems": {
+    "RadixPhysicalVerification.finite_signature": "9b07fe31815c34702f503ea00ed5fa885041970aae1f5301b26c01488f4cd0dd",
+    "RadixPhysicalVerification.single_output": "9b07fe31815c34702f503ea00ed5fa885041970aae1f5301b26c01488f4cd0dd",
+    "RadixPhysicalVerification.serial_verification": "9b07fe31815c34702f503ea00ed5fa885041970aae1f5301b26c01488f4cd0dd",
+    "RadixCompactSerialVerdict.raw": "e37806162561980925d63bc52854e7eec8e55482a78d65d698cbf23c577d1791",
+    "RadixRAMTreeVerdict.raw": "3cde1dc44d85199080d2cd756ac81ae1e1c98e67442af1b24e2dd6b63bffcabe",
+    "RadixCompactChecked.file_ok": "5deb24f40c5b34cd0228a2dc92087b0ffec817a4466bf0669a901c1ffeed4fcb",
+    "RadixCompactIssued.execute": "8c615b238979b98e4c9747bd6940fe8764ecbd7fbb6617ddff3a83ddc1d44064",
+    "RadixCompactRetire.prepared_retire": "7ee665b84a02ecedc52a93f8282c670f69ab272d04949aaabed5e9d7e2cfb1d1",
+    "RadixCompactEvents.serial": "e9522c06cf072aa2864bd10d9d1a49664cc43108d71597522e7f100524b8894c",
+    "RadixCompactVerdict.run": "32449711a3789ed96f219f5e3ce041844a589455ebe10270ee2c925113831f53",
+    "RadixSharp.accepted_family_work": "2ca6fabb7c744bb7c34966c9b793b9f1d61addab7f4cd739cda47386aa3f8faf",
+    "RadixSerial.serial_decision": "cac98439e6f875671a6eb12044c3909f43f1c92a97108599e2da13779295430f"
+  },
+  "paper": {
+    "command": "make -j1 -C explicit verify",
+    "exit": 0,
+    "log": "/private/tmp/ptsrk-radix-e2e.CVoMPxzA/paper-final-verification.log",
+    "main_badges": 68,
+    "extended_badges": 60,
+    "source_sha256": "dbce3e8e0f397d79557645230113ddc6dafdd54fd2ff049214b250f1a92bafc6",
+    "pdf_sha256": "1e923d0088b74423d1b5a41ea9ff1b83b4c90edbca9b5ef10607ae23174e6d25",
+    "extended_pdf_sha256": "24257d1a0078634d1ab9d2787c6ef56c4da98e3f4a77e41bc3d0f32423dd6d5b",
+    "labeled_statements_with_declaration": 11,
+    "extended_footnote": "Page 2 \u00b7 GoToR \u00b7 Explicit-PTS-rk-extended.pdf \u00b7 rectangle 157.0 102.8 264.3 114.1"
+  },
+  "toolchain": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  },
+  "replay": "DIRECT_R_JOBS=1 bash explicit/tools/check-rocq.sh",
+  "snapshot_worktree_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "core_and_endpoints": {
+    "initial_manifest_sha256": "a44400b2d6865e989130aa26bdc0ceb3695a6da9b71e47111f0b452ccefa38ab",
+    "final_modules": [
+      "theories/ExplicitPTS/research/RadixCompactChecked.v",
+      "theories/ExplicitPTS/research/RadixCompactSerialVerdict.v",
+      "theories/ExplicitPTS/research/RadixPhysicalVerification.v"
+    ],
+    "combined_endpoint_build": "/private/tmp/ptsrk-radix-e2e.CVoMPxzA/checked-endpoints-bosv9zyc/joint.log"
+  },
+  "tree_recursive_check": {
+    "libraries": 760,
+    "kernel_exit": 0,
+    "context_compare_exit": 0,
+    "log": "/private/tmp/ptsrk-radix-prune.mzwnVOLS/tree-kernel/kernel.log"
+  }
+}

@@ -1,0 +1,7 @@
+# Applying the closed Bottom inhabitant to the probe
+
+Given an original checker model and a six-rule typing at grade one of a closed term with classifier Bottom, `ClosedProbe.universal` derives in EA the typing of its application to the fresh variable. The resulting term has grade zero and the fresh variable as classifier in the one-declaration probe context. The deduction allocates the receiving models and reconstructs lookup, signed conversions and the dependent application at the increased depth. The initial six-rule typing is a premise. [Public deduction](../../../../../../theories/self_consistency/manuscript_step2/probe_entry/telescope/ClosedProbe.v)
+
+The Linux Dune build compiled 2,595 frozen project modules without a cache. Rocq 9.2.0 recursively checked 2,794 libraries. All 13 marked assumption reports closed and the context matched a fresh 150-library pristine build. On macOS the registered Dune build passed after ordering the parent and child load paths in the telescope library. [Linux receipt](linux.json) · [Commands and logs, including the registered build](linux-evidence.tar.gz) · [Frozen source and verifier](sources.tar.gz)
+
+To replay, extract the source archive into an unused directory and run `opam exec -- python3 -u linux.py` there. For the current checkout, use `python3 docs/direct-r-handoff/verification/step2-parallel-continuation/terminal-separation/package.py --probe-entry /private/tmp/pts-open-probe-current`.

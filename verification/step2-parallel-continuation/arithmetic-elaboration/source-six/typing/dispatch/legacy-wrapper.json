@@ -1,0 +1,11 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/tag-view-compat-klb28plj",
+  "sources": {
+    "TaggerView": "62fcf19ab461b6e85b28ce1d194924c11e5ff1a351a0e478de6b840af8b8ee7d",
+    "TaggerSplit": "198ad572f7e43413c31a3fa99ca9fe4b5b48f66c016c812f9257d96d2a52e887",
+    "TaggerFunction": "975cebc09521661183a4d2df0096a0cbcffb3e48292411009934267bdacb2c28"
+  },
+  "prior": "f4e41adff53d38a1e36830c674edfc9558cd26442cb3a171e6d43bdbef0b8324",
+  "archive": "5a3d478899a975f1217836ce32520304722bb7589d8bd50c2d711edd3c66d2e5",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+}

@@ -1,0 +1,118 @@
+{
+  "namespace": "ManuscriptRetainedDispatch",
+  "root": "Terminal.universal",
+  "mode": "single-job incremental rocq compile -time; cached dependencies",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "workspace": "_build/retained-dispatch-dec1",
+  "dune_sha256": "37c96cfe70ef055197c232f6f7cc7055f7bf31ede9c3dd5f6c22fd3cb19fd5b1",
+  "compile_records": {
+    "Residual": {
+      "start": "2026-12-01T19:22:52.826520+00:00",
+      "end": "2026-12-01T19:22:54.807691+00:00",
+      "exit": 0,
+      "sha256": {
+        "Residual.v": "6662e2ddd88dbb6b13ac7fd508e6b1201744cec6c0da53d509660c38ba59be6c",
+        "Residual.log": "07c2edf6c38575cb35413ee38d1dade35edfdace65ac77bdcac4a1cc3320cae0",
+        "Residual.vo": "9c1a153b15f76d11820f6f4e95fd7b232ba9db1271915de1b00a08d657616d2e"
+      },
+      "closed_reports": 2
+    },
+    "Split": {
+      "start": "2026-12-01T19:24:47.086728+00:00",
+      "end": "2026-12-01T19:24:52.884089+00:00",
+      "exit": 0,
+      "sha256": {
+        "Split.v": "884dd820bc13a8b48833eb415ba1e80430f0af65c7cd490873028621b816442d",
+        "Split.log": "df6811afc01a1a73fd61910ce7d94888c32c10769abbd03ab2b23a2b57bc0f91",
+        "Split.vo": "99ea7f2db826ce08660c61ddeda656ae770a1cdf9577ae5b78a1ba61f343edf5"
+      },
+      "closed_reports": 1
+    },
+    "Site": {
+      "start": "2026-12-01T19:25:47.953781+00:00",
+      "end": "2026-12-01T19:25:51.240636+00:00",
+      "exit": 0,
+      "sha256": {
+        "Site.v": "2c9d4912449ea107c81bd64f462e6dd480e3ef8e5e4776a6793a3cf8da6d43d2",
+        "Site.log": "f6ec2a6a6aae1f7e5fa12bb5ffb5f761ae4a25aac91f0869d026f80c58702d75",
+        "Site.vo": "7d3b43cc317c6385d62043b46fdea6c2f8d2590d50b588e996dd3a024b4e493f"
+      },
+      "closed_reports": 2
+    },
+    "Dispatch": {
+      "start": "2026-12-01T19:28:22.099492+00:00",
+      "end": "2026-12-01T19:28:29.842861+00:00",
+      "exit": 0,
+      "sha256": {
+        "Dispatch.v": "425b26932d287c6e03a0d9ffeb5b890ebfd5d5166d0676b42573a7e854e4eb55",
+        "Dispatch.log": "9990b2f2d1c939cfc60466e2458215e853636650d1c55ca7480025a6a02467bd",
+        "Dispatch.vo": "1bd1daa9c2ab32b896353df11b0bf6e499f3b0a9429c8379af758f23569b8682"
+      },
+      "closed_reports": 2
+    },
+    "Closed": {
+      "start": "2026-12-01T19:28:48.761556+00:00",
+      "end": "2026-12-01T19:28:55.059540+00:00",
+      "exit": 0,
+      "sha256": {
+        "Closed.v": "44f17f3e881851385f2e35df4cc21754b250104a7d9a68fac9000916a472db35",
+        "Closed.log": "4e8870322b36361d1fd62e8cf761c4fe55ad0446fc5eab25c7b7287188f39b2d",
+        "Closed.vo": "d57feba70435c5d382acc13023698603d0449a7bc9bc71a74761bf11cd81d4da"
+      },
+      "closed_reports": 3
+    },
+    "Located": {
+      "start": "2026-12-01T19:28:09.971981+00:00",
+      "end": "2026-12-01T19:28:13.841782+00:00",
+      "exit": 0,
+      "sha256": {
+        "Located.v": "63c7349d57cd13f733dbb091cb75ec0417b9423469c0585b82cb94bafb6fdaf7",
+        "Located.log": "5ba7a8ce8a59ac8e9bf07bdc3a5692df91cbb342997782ecbdbbb733f4a2c8e0",
+        "Located.vo": "e70f0f5bc2179000f94faf01886c72fca2b22c32cfcbfab966d172068cd39cc1"
+      },
+      "closed_reports": 1
+    },
+    "Terminal": {
+      "start": "2026-12-01T19:29:37.357273+00:00",
+      "end": "2026-12-01T19:29:46.113077+00:00",
+      "exit": 0,
+      "sha256": {
+        "Terminal.v": "7987ee51fc8f188cb4fb49e45496b1b13950d50ec780934e55f075eec351bbc0",
+        "Terminal.log": "7f6112d844f628b47883d2e9089e5cfb4440acc017601e0b5e943309b4e7523d",
+        "Terminal.vo": "4a32682bf5217155d990775e3c99539be134db06c34b5d3223e73f3a1d81d57e"
+      },
+      "closed_reports": 5
+    },
+    "terminal-dependency/Nodes": {
+      "start": "2026-12-01T19:29:27.718926+00:00",
+      "end": "2026-12-01T19:29:29.383961+00:00",
+      "exit": 0,
+      "sha256": {
+        "Nodes.v": "5a01f53854adf221727b4d7eeb0e841c5a4a223b016547a0534597b9dacaac34",
+        "Nodes.log": "580112ae06c1bf190567ad7ab4e68550d77457eacf958f55bec449dc7a9eddf4",
+        "Nodes.vo": "e55928d2520394fc8c7c36cec7c0e6401a64524c53000b136d482f2e4483aed1"
+      },
+      "closed_reports": 2
+    },
+    "terminal-dependency/Endpoint": {
+      "start": "2026-12-01T19:29:29.448212+00:00",
+      "end": "2026-12-01T19:29:31.219309+00:00",
+      "exit": 0,
+      "sha256": {
+        "Endpoint.v": "d1108b2d48234c9ee1ae8d7e975444d253614a20c9e9195c41aaba1819a79f63",
+        "Endpoint.log": "cf27de860ebf894c4f413575db5684ac6acd3985f1cd5d29ed368065a279bae8",
+        "Endpoint.vo": "9c176be76d8f52e677307a7cce7690c82998fe796b8f1c0bc9e69bf7ee06f040"
+      },
+      "closed_reports": 2
+    }
+  },
+  "project_closed_reports": 16,
+  "terminal_dependency_closed_reports": 4,
+  "dependency_note": "The initial terminal Endpoint.vo was built with a different Domain.vo identity. The same Nodes.v and Endpoint.v were compiled against the registered Domain dependency for the final joint check. Path.vo and Packet.vo were reused.",
+  "terminal_reused_object_sha256": {
+    "Path": "dc385f94bd001c23dd2c8d0ec34e742ff6a6a80c313c86a95ef6e38b03b3a9fa",
+    "Packet": "bee4d0bdf372fe7f8a4f4f368baf839ff21013f4065a2512d9498ccf2e4758f5"
+  },
+  "commands_and_logs": "incremental.tar.gz",
+  "archive_sha256": "b3bc58e74316af06dedf1942c271b587466773d752f7599b5991628f56aff419"
+}

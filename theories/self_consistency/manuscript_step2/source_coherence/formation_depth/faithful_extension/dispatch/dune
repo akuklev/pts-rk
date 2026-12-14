@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptFaithfulDispatch)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticDecoration
+  ManuscriptArithmeticTyping ManuscriptArithmeticElaboration ManuscriptSourceCoherence ManuscriptSourceSix
+  ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptSourceTyping ManuscriptFormationGraph
+  ManuscriptVariableFormation ManuscriptLookupPhysical ManuscriptLookupPrice ManuscriptLookupFull))

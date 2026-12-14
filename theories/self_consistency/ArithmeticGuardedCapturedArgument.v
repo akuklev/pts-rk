@@ -1,13 +1,13 @@
 (** Pay for the two real generated substitutions inside the target of the
     original beta rule, including when its projected body is an application. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup
  ArithmeticGuardedSourceArgument ArithmeticGuardedPriceTemplate ArithmeticGuardedArgumentSelection ArithmeticGuardedArgumentEndpoint ArithmeticGuardedArgumentWorker ArithmeticGuardedReadbackEndpoint
  ArithmeticGuardedSourceReserve ArithmeticTypedSourceTransfer ArithmeticCapturedLowerEntry ArithmeticCapturedIntermediate ArithmeticSourceBetaCommonRoom ArithmeticSourceBetaLeafCases
  ArithmeticTypedEnvironmentSyntax ArithmeticSourceTypedEndpoint ArithmeticSourceLocations ArithmeticTypedModelSyntax ArithmeticTermTowerBounds.
 Module ArithmeticGuardedCapturedArgument.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation row:=ArithmeticCapturedLowerEntry.row.
 Local Abbreviation obs:=ArithmeticSourceBetaLeafCases.observations.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
@@ -15,7 +15,6 @@ Local Abbreviation dst:=ArithmeticGuardedArgumentSelection.funded.
 Local Abbreviation size:=ArithmeticGuardedArgumentSelection.size.
 Local Abbreviation grd U av:=(Imp (ArithmeticTypedEnvironmentSyntax.lambda U)(Le av Zero)).
 Local Abbreviation goal:=ArithmeticSourceTypedEndpoint.typed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition at_funded G P N s body x dx y dy v
  (M:derives G (conditions P))(MN:derives G (conditions N))(incl:derives G (ArithmeticTypedSourceTransfer.includes P N))
  (syn:derives G (Le (syntax_bound P)(it 3669 v)))(nor:derives G (Le (normal_bound P)(it 3669 v)))

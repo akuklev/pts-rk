@@ -1,0 +1,203 @@
+{
+  "mode": "Single-job local Rocq compilation against the warm dependency closure. The integration run owns independent recursive/pristine acceptance.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "public": [
+    "Classifier.at_receiver",
+    "Classifier.codomain",
+    "FamilyPath.from_comparison",
+    "AtApplication.family",
+    "Caller.at_application"
+  ],
+  "closed_reports": 10,
+  "units": {
+    "AtApplication": {
+      "source_sha256": "039e5f226096e474c8b8c4001ffe3181e4e76cf3ebe5a99bd320b710951978ad",
+      "object_sha256": "d22fd7d557f557d7c2aa8df65d8c2549c00dd36c029215fe113357638db35db3",
+      "closed": [
+        "family"
+      ],
+      "log": "stages/AtApplication-1796099836549684000.log",
+      "start": 1796099836.549686,
+      "end": 1796099841.0660381,
+      "exit": 0
+    },
+    "Caller": {
+      "source_sha256": "71f621ba3bad5b60c3348a5c75ce2d1be3988abf814959835f79f6fc491945cd",
+      "object_sha256": "d66deadb4dc1d7d4aca59ba176887d75bd2668355981df24edb67da361c4e11f",
+      "closed": [
+        "at_application"
+      ],
+      "log": "stages/Caller-1796099798342962000.log",
+      "start": 1796099798.342965,
+      "end": 1796099801.71791,
+      "exit": 0
+    },
+    "CallerCodomain": {
+      "source_sha256": "7ffd97e44aa5a659058ee761247bf8f73304092645fa7c5a0271186c4f246984",
+      "object_sha256": "96eef124768bdde65f40dfcb0759a15ac3f7c70dbcee02c874b649ba11b2b272",
+      "closed": [
+        "from_operator"
+      ],
+      "log": "stages/CallerCodomain-1796099572456900000.log",
+      "start": 1796099572.4569018,
+      "end": 1796099576.2243478,
+      "exit": 0
+    },
+    "Classifier": {
+      "source_sha256": "a9f27abe275869155cb17507245dd68c148a40a4fc7fc885d0937ec995ec506e",
+      "object_sha256": "d0689271d94111d0b0c8280a17ee618ce6afded76406bcdeb3e7f786012c5340",
+      "closed": [
+        "at_receiver",
+        "codomain"
+      ],
+      "log": "stages/Classifier-1796099672162649000.log",
+      "start": 1796099672.1626508,
+      "end": 1796099678.4450119,
+      "exit": 0
+    },
+    "ClassifierApplication": {
+      "source_sha256": "bc3b751cb20d03cef5f0d6ccf9a2962cb0080e616cfda2d6706f08a50cf64c90",
+      "object_sha256": "1e8bc83a4ba3ebcfee6ff3ad309dbdb33ebd64abb7b017ada49823a64cd9c7f0",
+      "closed": [
+        "application"
+      ],
+      "log": "stages/ClassifierApplication-1796099375063697000.log",
+      "start": 1796099375.063699,
+      "end": 1796099378.9459012,
+      "exit": 0
+    },
+    "ClassifierProduct": {
+      "source_sha256": "294b37f41f515d01ab37918475880d7f221c78238c4b93426d6552d57f104d17",
+      "object_sha256": "17ed48d2bbb09bc11864fb8573c78005a60f6db43374b84b2d42a128b7096667",
+      "closed": [
+        "abstraction"
+      ],
+      "log": "stages/ClassifierProduct-1796099415038957000.log",
+      "start": 1796099415.0389602,
+      "end": 1796099418.333834,
+      "exit": 0
+    },
+    "ClassifierRows": {
+      "source_sha256": "43ecf3093256172eed03dc5e290d7e7137da26052d041d44be12c452256aced9",
+      "object_sha256": "e0f106512e0c197a4d9109b013b1619633dbc1f5ab98bc15d6b5bdc5e437589a",
+      "closed": [],
+      "log": "stages/ClassifierRows-1796099293582292000.log",
+      "start": 1796099293.582294,
+      "end": 1796099296.125782,
+      "exit": 0
+    },
+    "ClassifierWalk": {
+      "source_sha256": "90973ec3123ac63475db6bf1ffeb064d0f732c6c81eb8a99345e197c034a3ddc",
+      "object_sha256": "b6e6fbf5619910b25e9f65f58fa1cc779964b0771b7adeab43cda14a377fc1d1",
+      "closed": [
+        "at_receiver"
+      ],
+      "log": "stages/ClassifierWalk-1796099418334834000.log",
+      "start": 1796099418.334836,
+      "end": 1796099422.333363,
+      "exit": 0
+    },
+    "FamilyPath": {
+      "source_sha256": "9d794d86118f7bfba47c89c7b9c9d4cd5add475e11e02721d137756982c41ef7",
+      "object_sha256": "cb963234b290d35772066311f61710fe2cc668fb459565d5884a31df7bdad41c",
+      "closed": [
+        "from_comparison"
+      ],
+      "log": "stages/FamilyPath-1796099814495611000.log",
+      "start": 1796099814.4956129,
+      "end": 1796099818.524626,
+      "exit": 0
+    },
+    "SubjectStep": {
+      "source_sha256": "d5874e594c717e263428ab09c8a96817ecbc4f9ec7e334c3b11225adf0ae5964",
+      "object_sha256": "79267f52e119ea34631fc4f93abcc79fb31f3c2807d2966f72a8099104bd9b46",
+      "closed": [
+        "put"
+      ],
+      "log": "stages/SubjectStep-1796099605555896000.log",
+      "start": 1796099605.5558999,
+      "end": 1796099610.330643,
+      "exit": 0
+    }
+  },
+  "integration_dependencies": {
+    "ManuscriptHitLookup.State": {
+      "object": "/Users/akuklev/air/pts-rk/_build/converted-hit-accept.tVy0PfuX/lookup-dev/State.vo",
+      "object_sha256": "e51dc69bd191548eb9e272e14cc236999ada0ae4cc406c74a32ab77317131cd7"
+    },
+    "ManuscriptHitLookup.Nodes": {
+      "object": "/Users/akuklev/air/pts-rk/_build/converted-hit-accept.tVy0PfuX/lookup-dev/Nodes.vo",
+      "object_sha256": "a9b6f14103256c6aed0fa953175fd15f04f0b4bfeb4152159b99d3a389c72b43"
+    },
+    "ManuscriptHitLookup.Walk": {
+      "object": "/Users/akuklev/air/pts-rk/_build/converted-hit-accept.tVy0PfuX/lookup-dev/Walk.vo",
+      "object_sha256": "c4d033cfb846e72aa77712b16fc5b4ed8508ca96dff80b2dbfc88aabe737f7ea"
+    },
+    "ManuscriptHitLookup.Endpoint": {
+      "object": "/Users/akuklev/air/pts-rk/_build/converted-hit-accept.tVy0PfuX/lookup-dev/Endpoint.vo",
+      "object_sha256": "f6729c0824dee0e64070f1531bed78c66dee6a218fb99630acf5a01af63e32e5"
+    },
+    "ManuscriptHitGeneration.Family": {
+      "object": "/Users/akuklev/air/pts-rk/_build/dec1-hit-generation/Family.vo",
+      "object_sha256": "a347752ff57f85f0bb1e1845b261ac1ff6771de4b1de48748483247677b10daf"
+    },
+    "ManuscriptHitCommon.Edge": {
+      "object": "/tmp/pts-rk-receiving-projections/ManuscriptHitCommon/Edge.vo",
+      "object_sha256": "e7d3d4a5d2dcc3df0d8e34ebda6597ed0fde4b2936ed50e6336c1264346923ba"
+    },
+    "ManuscriptHitCommon.Receiver": {
+      "object": "/tmp/pts-rk-receiving-projections/ManuscriptHitCommon/Receiver.vo",
+      "object_sha256": "cdc9f902eeb946f0cb6344b513ea40b1b0e642c8b00453c6171de48eeea73b8a"
+    },
+    "ManuscriptHitFamilies.Rows": {
+      "object": "/Users/akuklev/air/pts-rk/_build/hit-families/Rows.vo",
+      "object_sha256": "9d5a747475ab80f84f9133f713adacba1cf43902a05b6927a26bfe426e01cd9c"
+    },
+    "ManuscriptHitFamilies.Edges": {
+      "object": "/Users/akuklev/air/pts-rk/_build/hit-families/Edges.vo",
+      "object_sha256": "a6ae12644e86e7349557a90dfbc9228b9ab35e61cc2eae9ebf3a9f45fbf6bdf8"
+    },
+    "ManuscriptHitFamilies.Receive": {
+      "object": "/Users/akuklev/air/pts-rk/_build/hit-families/Receive.vo",
+      "object_sha256": "87f5688932b0b2b2cda099a424eb25e0deb67f6fcd204be7f6180c31b29409b9"
+    }
+  },
+  "unsuccessful_attempts": [
+    {
+      "module": "CallerCodomain",
+      "log": "stages/CallerCodomain-1796099533807472000.log",
+      "exit": 1
+    },
+    {
+      "module": "CallerCodomain",
+      "log": "stages/CallerCodomain-1796099548884590000.log",
+      "exit": 1
+    },
+    {
+      "module": "ClassifierApplication",
+      "log": "stages/ClassifierApplication-1796099338161280000.log",
+      "exit": 1
+    },
+    {
+      "module": "ClassifierProduct",
+      "log": "stages/ClassifierProduct-1796099378946698000.log",
+      "exit": 1
+    },
+    {
+      "module": "FamilyPath",
+      "log": "stages/FamilyPath-1796099756366065000.log",
+      "exit": 1
+    },
+    {
+      "module": "FamilyPath",
+      "log": "stages/FamilyPath-1796099770647241000.log",
+      "exit": 1
+    },
+    {
+      "module": "FamilyPath",
+      "log": "stages/FamilyPath-1796099801719420000.log",
+      "exit": 1
+    }
+  ],
+  "archive_sha256": "676930f64238ae538a83017ce18372b44a52758ba5b2214b0fe2c6d595944124"
+}

@@ -1,7 +1,7 @@
 (** Assemble the retained-world declaration from a computed domain, the
     actual extended-context scope, and the already funded low readback. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDiscreteOrder
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticBoundedBlockMapping ArithmeticNormalizedProgram ArithmeticHereditaryFunctionSetup ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup
@@ -19,7 +19,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation strong s v:=(ArithmeticFusedFutureGuardedResult.point (local s v) (worlds s v)).
@@ -31,7 +31,6 @@ Local Abbreviation ctx s n D:=(fact (ArithmeticTypingOffsetParameters.scope_tabl
  (Succ (ArithmeticTypingOffsetParameters.scope_bound (target s))) Context [n;D]).
 Local Abbreviation read s n u q:=(fact (srct (target s)) (Succ (srcb (target s)))
  (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.ReadN) [n;u;q;u]).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Definition parameters s v:=ArithmeticFusedFutureModalWorld.Retained (worlds s v).
 Definition declaration s v u g gi q:=ArithmeticFusedFutureModalProducts.domain (parameters s v) (depth v) (context v) u g gi q.
 Lemma parameters_ren s v f:ArithmeticFusedFutureModalWorld.ren f (parameters s v)=parameters (move_setup f s) (move_frame f v).

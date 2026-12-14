@@ -26,27 +26,9 @@ do ((register-eqd 'ptsLifted) 'ptsLiftedeqd);
  $ mm0ACBracketLift5 G A h q a b d e f x E1 B C F X B1 C1 C2 F1 X1 /\ ptsLifted 0 (mm0ACSubject q) A1 $;
 @_ def mm0ACBracketLift7 (G A h q a b d e f x E1 B C F X B1 C1 C2 F1 X1 A1 B2: nat): wff =
  $ mm0ACBracketLift6 G A h q a b d e f x E1 B C F X B1 C1 C2 F1 X1 A1 /\ ptsLifted 0 B1 B2 $;
-theorem bracketBaseContext (G A h q a b d e f x E1 B C F X: nat):
- $ mm0ACBracketLift0 G A h q a b d e f x E1 B C F X -> mm0ACContext G $ =
- 'anl;
-theorem bracketBaseDomain (G A h q a b d e f x E1 B C F X: nat):
- $ mm0ACBracketLift0 G A h q a b d e f x E1 B C F X -> mm0ACTypeRepresentation G A h q $ =
- '(syl anl anr);
-theorem bracketBaseData (G A h q a b d e f x E1 B C F X: nat):
- $ mm0ACBracketLift0 G A h q a b d e f x E1 B C F X -> mm0ACApplicationData (A : G) a b d e f x E1 $ =
- '(syl (syl anl anr) anr);
-theorem bracketBaseBResult (G A h q a b d e f x E1 B C F X: nat):
- $ mm0ACBracketLift0 G A h q a b d e f x E1 B C F X -> mm0ACBracketResult G A d B $ =
- '(syl (syl (syl anl anr) anr) anr);
-theorem bracketBaseCResult (G A h q a b d e f x E1 B C F X: nat):
- $ mm0ACBracketLift0 G A h q a b d e f x E1 B C F X -> mm0ACBracketResult G A e C $ =
- '(syl (syl (syl (syl anl anr) anr) anr) anr);
-theorem bracketBaseFResult (G A h q a b d e f x E1 B C F X: nat):
- $ mm0ACBracketLift0 G A h q a b d e f x E1 B C F X -> mm0ACBracketResult G A f F $ =
- '(syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr);
-theorem bracketBaseXResult (G A h q a b d e f x E1 B C F X: nat):
- $ mm0ACBracketLift0 G A h q a b d e f x E1 B C F X -> mm0ACBracketResult G A x X $ =
- '(syl (syl (syl (syl (syl anr anr) anr) anr) anr) anr);
+do (frame-projections 'mm0ACBracketLift0
+  '(bracketBaseContext bracketBaseDomain bracketBaseData
+    bracketBaseBResult bracketBaseCResult bracketBaseFResult bracketBaseXResult));
 theorem bracketFullContext (G A h q a b d e f x E1 B C F X B1 C1 C2 F1 X1 A1 B2: nat):
  $ mm0ACBracketLift7 G A h q a b d e f x E1 B C F X B1 C1 C2 F1 X1 A1 B2 -> mm0ACContext G $ =
  '(syl bracketBaseContext (syl (syl (syl (syl (syl (syl anl anl) anl) anl) anl) anl) anl));

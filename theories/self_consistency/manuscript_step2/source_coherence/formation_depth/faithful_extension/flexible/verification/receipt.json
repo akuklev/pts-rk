@@ -1,0 +1,38 @@
+{
+  "namespace": "ManuscriptFaithfulFlexible",
+  "rocq": "9.2, OCaml 4.14.2",
+  "check": "private warm single-job direct compilation",
+  "loadpath": "-Q _build/dec2-faithful-flexible ManuscriptFaithfulFlexible",
+  "dune_sha256": "33fdc76a3ed04694a93ee539579e956ca7e6b033b584482e6028cd06024d4b7e",
+  "modules": {
+    "Stage": {
+      "exit": 0,
+      "source_sha256": "c6e02f354c9cd4b7977811816299542416afafd1396eb0e7f9343e3df556e526",
+      "object_sha256": "928baebc2a9dbf807cd771e1263ec373c8161c0634f0ae13a2ca6b3058ea6922",
+      "log_sha256": "1395b96a561f1897e3c0fd74c069186b2aa2d9b301e7f49530b206fd7cdd5c3d",
+      "closed_reports": 1,
+      "start": 1796201960.558402,
+      "end": 1796201964.830774
+    },
+    "Install": {
+      "exit": 0,
+      "source_sha256": "a49acc1b7965f1917c54e8d60a04a79593894c4ed057efb92f06b59cd167d579",
+      "object_sha256": "4b30df9ce3a2124573544214a8c400f9d4d036480f07a7a8b474c0fd9dd2288e",
+      "log_sha256": "90550a69805624d46cfef5aae223b6c5007ec9478e3bbc690544cb0de559416b",
+      "closed_reports": 1,
+      "start": 1796202016.930002,
+      "end": 1796202026.64028
+    },
+    "Frame": {
+      "exit": 0,
+      "source_sha256": "2c096977a4ce949d5b10cbcbeb00ffb66d8711b87c426674f9ce1b4e42053069",
+      "object_sha256": "4661ba19384be99181dbc1d482c4240d8225499111961bb4ebf6cfae9914d42f",
+      "log_sha256": "5e128f92864d3ed39992030052e82962df929dfc90cabf4762422177c7fbf37c",
+      "closed_reports": 2,
+      "start": 1796202026.6416168,
+      "end": 1796202036.592157
+    }
+  },
+  "commands_and_logs": "direct.zip",
+  "archive_sha256": "805a4f28254836f94534e528a7a449f152ff5cda1cdcc08df5912ab83e4d126f"
+}

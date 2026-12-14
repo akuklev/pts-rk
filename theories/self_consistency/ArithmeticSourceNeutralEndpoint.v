@@ -3,7 +3,7 @@
     The literal normalized-operand substitution and its ReadN clock come
     from the stored codomain history. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticTypedEnvironmentSyntax ArithmeticArgumentPruning ArithmeticFormulaActions ArithmeticTermTowerBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts
  ArithmeticCallSyntax ArithmeticFusedZeroSelection ArithmeticBinaryConstructors ArithmeticTypedSourceApplicationCases ArithmeticTypedSourceParallelEntries
  ArithmeticSourceSubstitutionReadbackPrice ArithmeticTypedSourceImages ArithmeticTypedSourcePackets ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
@@ -15,7 +15,7 @@ Module ArithmeticSourceNeutralEndpoint.
 Import ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula.
+ ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation app:=(binary TApp).
 Local Abbreviation sort:=ArithmeticTypedSourcePackets.sort.
@@ -37,7 +37,6 @@ Local Abbreviation N:=ArithmeticNormalizedProgram.Normal.
 Local Abbreviation A:=ArithmeticNormalizedProgram.AtomicNormal.
 Local Abbreviation R:=ArithmeticNormalizedProgram.ReadN.
 Local Opaque iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Definition queries n D F X z:=sum [query T [n;D;app F X;z];query A [n;app F X]].
 Lemma queries_sub n D F X z s:subst_term s (queries n D F X z)=queries (subst_term s n)(subst_term s D)(subst_term s F)(subst_term s X)(subst_term s z).
 Proof. unfold queries,sum,query;cbn [fold_right subst_term];rewrite !ArithmeticCallSyntax.invoke_subst;reflexivity. Qed.
@@ -80,7 +79,7 @@ Proof.
 Defined.
 Lemma queries_ren n D F X z f:rename_term f (queries n D F X z)=queries (rename_term f n)(rename_term f D)(rename_term f F)(rename_term f X)(rename_term f z).
 Proof. unfold queries,sum,query;cbn [fold_right rename_term];rewrite !ArithmeticCallSyntax.invoke_rename;reflexivity. Qed.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Definition from_receipt G P Z (p w:fs) k z (MP:derives G (conditions P)) (MZ:derives G (conditions Z)) (IN:derives G (incl P Z))
  (D:derives G (data P p (Some k) w)) (U:derives G (typing Z (p 0)(p 1) z (sort (w 16)))) (NZ:derives G (normal Z (p 0) z))
  (B:derives G (Le (queries (p 0)(p 1)(node (Some k)(w 0)(w 1))(w 2) z) (normal_bound Z))) (H:derives G (receipt Z (p 0)(w 11)(w 2) z)):

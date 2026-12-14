@@ -2,7 +2,7 @@
     body and body stamp. The actual lexical guard and the shifted argument
     preserve its original classifier, also when the copied body is redexful. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport
  ArithmeticBinaryConstructors ArithmeticCallSyntax ArithmeticPairDeductions ArithmeticRankedRedexProgram ArithmeticRankedRedexCases
  ArithmeticRankedOccurrenceInduction ArithmeticRankedGradeFunctionality ArithmeticUniformRankedNodes ArithmeticUniformStampObservers
@@ -14,7 +14,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyRetained.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation lam:=(binary TLam).
 Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp. Local Abbreviation rk:=ArithmeticUniformStampObservers.rank_size.
 Local Abbreviation models:=ArithmeticUniformStampObservers.models. Local Abbreviation row:=ArithmeticUniformStampObservers.row.
@@ -25,7 +25,6 @@ Local Abbreviation guard:=ArithmeticUniformStampObservers.guard_size. Local Abbr
 Local Abbreviation scope p n x:=(ArithmeticCheckerFacts.fact (p 3)(Succ(p 1)) Scope [n;x]).
 Local Abbreviation src:=ArithmeticSelectedLambdaComparison.source. Local Abbreviation label:=ArithmeticLambdaGradeDecoration.marked.
 Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready. Local Abbreviation side:=ArithmeticFusedOccurrenceCopySweepCode.side.
-Local Ltac get H:=first[exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition body G p orig q box d n x l g h shifted cap m t b i flag e N u a j hf k depth
  (P:derives G(models p))(O:derives G(model orig))(Q:derives G(model q))(M:derives G(cm box))
  (arg:derives G(row p d n x l g h))(sc:derives G(scope p n x))(lift:derives G(sh box x shifted))

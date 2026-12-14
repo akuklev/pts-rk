@@ -1,0 +1,75 @@
+{
+  "milestone": "Hilbert round trip 1",
+  "date": "2026-12-09",
+  "status": "passed",
+  "cases": {
+    "identity0": {
+      "mmb_bytes": 7406,
+      "proof_nodes": 5,
+      "pair_bytes": 28,
+      "jvm_wasm_words_sha256": "f8a5101b00e1fe95bd3f8a3f058464e08b356da2b8fb4c4011a1093126840cd8"
+    },
+    "identity1": {
+      "mmb_bytes": 7406,
+      "proof_nodes": 5,
+      "pair_bytes": 30,
+      "jvm_wasm_words_sha256": "c1fa3709a48d086b71c14af027d3e8a2ed3069dcca41d943ce20cca7d90aed16"
+    },
+    "apply": {
+      "mmb_bytes": 7509,
+      "proof_nodes": 11,
+      "pair_bytes": 22,
+      "jvm_wasm_words_sha256": "424644ba48a711212ad38c324616fd0ba9c76b7ce03b38497c0db9b876102a5a"
+    },
+    "redexDomain": {
+      "mmb_bytes": 7798,
+      "proof_nodes": 25,
+      "pair_bytes": 76,
+      "jvm_wasm_words_sha256": "cd4bd63d9f4bb2d0c69e6463fc035a05352dbaf4a22b35bd9395cb89f1064057"
+    },
+    "specialize": {
+      "mmb_bytes": 7881,
+      "proof_nodes": 29,
+      "pair_bytes": 67,
+      "jvm_wasm_words_sha256": "2d948272dec9c53861f6d2994a6c50ee37ef02fd5ec1599ce9705c79b3ca4f5c"
+    },
+    "crossing": {
+      "mmb_bytes": 7342
+    }
+  },
+  "negatives": [
+    "mismatched well-typed public statement",
+    "beta-equivalent replacement classifier",
+    "captured substitution result",
+    "free variable in native input"
+  ],
+  "proof": {
+    "module": "PTSrk.MM0Compiler.Pilot.Forward",
+    "closed": [
+      "from_quotes",
+      "export_identity"
+    ],
+    "object_sha256": "df9f5ea88401ee5496c53a2f891d740ce24c5a3a031e9ab18592bdae8c2a8b7c",
+    "kernel_libraries": 206,
+    "pristine_libraries": 150,
+    "identical_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "fresh_registered_build_exit": 0,
+    "stock_target_and_MM0_test_exit": 0
+  },
+  "scope": "Extracted Rocq pilot for the tested native fragment; Kotlin and Wasm normalized MMB records agree. Native readback uses one test serializer. Full byte-level soundness and total native export are future work.",
+  "source_sha256": {
+    "theories/CombinatoryLogic-rk/CombinatoryPTS-rk.mm0": "07e6954ee3f8f046ed12ee05f64a276e6e5c9e488678e791b05e2943a5a95e0b",
+    "theories/mm0_compiler/pilot/Forward.v": "a5d8427c8985263eac7a9e0b733158a5848421dbf1978fec5fe3edb76e6c85a6",
+    "theories/mm0_compiler/pilot/dune": "372a475b43941cecb5433ed607c8eea968730a9439d5bd4c5c0a46b75fcdbe5b",
+    "mm0-compiler/tests/hilbert-roundtrip/Readback.kt": "7bc60050954667c13a7b1f9ebd42223deb574d37384d1a0a5b127480590feb61",
+    "mm0-compiler/tests/hilbert-roundtrip/check.sh": "497a26def1897dbdcbef264d20db344cfff70ba8f5f015058687c1ec19fcf8bb",
+    "mm0-compiler/tests/hilbert-roundtrip/driver.ml": "83c02c35bd52a0fc1410e8f9d8e99812b8998b1bb47aad12925939a047b28ed4",
+    "mm0-compiler/tests/hilbert-roundtrip/test.mjs": "8141a874df3e57e7af62e36df9bede7ad14f033cdd23723bb55012a2f1c70eeb"
+  },
+  "archive_sha256": "8170df210a01ad70c6137b59f612acbaaed52fe78fed1e9f8a40351d396b9086",
+  "archive_members_verified": 40,
+  "logs": [
+    "/private/tmp/ptsrk-hilbert-pilot.iolBoR",
+    "/private/tmp/ptsrk-hilbert-pilot.ahgrnF"
+  ]
+}

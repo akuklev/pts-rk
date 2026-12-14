@@ -1,7 +1,7 @@
 (** A returned classifier is normal in the high observer. Compare it with
     the actual dependent readback by opening the low substitution receipt. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticSupportedLiftResult ArithmeticFactTransport ArithmeticFormulaActions ArithmeticBinaryConstructors ArithmeticArgumentPruning
  ArithmeticNormalReadIdentity ArithmeticReadbackWitness ArithmeticElementaryNaturalityResult ArithmeticRelativeModelCarrier ArithmeticFusedIndexedNestedRawClassifier.
@@ -14,7 +14,7 @@ Module N:=ArithmeticElementaryNaturalityResult.ArithmeticElementaryNaturalityRes
 Local Abbreviation rn:=rename_term. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation ext:=(binary GExtend). Local Abbreviation fresh:=(unary TVar Zero). Local Abbreviation sh:=ArithmeticSupportedLiftResult.shifted.
 Local Abbreviation wit:=ArithmeticReadbackWitness.witness.
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Definition models J L R T:=And (conditions J) (And (model L R (Succ L)) (And (ArithmeticNormalizedFacts.model L R (Succ L) T (Succ L))
  (And (Le L (syntax_bound J)) (Le L (normal_bound J))))).
 Lemma models_ren J L R T f:rename_formula f (models J L R T)=models (rename_parameters f J)(rn f L)(rn f R)(rn f T).

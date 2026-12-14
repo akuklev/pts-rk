@@ -1,7 +1,7 @@
 (** Each computed functional endpoint reinstates the previous compact
     history and its next comparison data in the original observer. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticClauseAssignments ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticBoundedClauseSyntax
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticNormalizedProgram ArithmeticDiscreteOrder ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticSupportedLiftResult ArithmeticFusedSpineReplay ArithmeticFusedSpineContinue ArithmeticFusedSpineExtension ArithmeticFusedSpineImages ArithmeticFusedZeroVisibleBudget
@@ -10,7 +10,7 @@ Module ArithmeticFusedFlatHistory.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedZeroFrameSyntax.ArithmeticFusedZeroFrameSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedZeroFrameSyntax.ArithmeticFusedZeroFrameSyntax EAProofTactics.ProjectGet.
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation lam:=(binary TLam).
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
@@ -21,7 +21,6 @@ Local Abbreviation room:=ArithmeticFusedSpineReplay.resources.
 Local Abbreviation tails:=ArithmeticFusedFlatOrigin.tails.
 Local Abbreviation accepts:=ArithmeticFusedFlatOrigin.accepts.
 Local Abbreviation next:=ArithmeticFusedFlatNext.next.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Lemma tails_ren O Q k C n D t T j V a g:rename_formula g (tails O Q k C n D t T j V a)=tails (rename_parameters g O)(rename_parameters g Q)(rn g k)(rn g C)(rn g n)(rn g D)(rn g t)(rn g T)(rn g j)(rn g V)(rn g a).
 Proof. unfold tails,BEx;cbn [rename_formula rename_term lift_rename];rewrite ArithmeticBinaryConstructors.binary_rename,ArithmeticFusedObservedReturn.origin_ren,!parameters_shift,!ArithmeticFormulaActions.rename_shift;reflexivity. Qed.
 Lemma accepts_ren O Q k C n D t T j x V g:rename_formula g (accepts O Q k C n D t T j x V)=accepts (rename_parameters g O)(rename_parameters g Q)(rn g k)(rn g C)(rn g n)(rn g D)(rn g t)(rn g T)(rn g j)(rn g x)(rn g V).

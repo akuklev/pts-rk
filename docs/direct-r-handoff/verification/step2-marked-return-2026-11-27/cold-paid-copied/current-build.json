@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "dune",
+    "build",
+    "--root",
+    "/Users/akuklev/air/pts-rk/_build/step2-paid-copied-return-cold/current-sources",
+    "--build-dir",
+    "/Users/akuklev/air/pts-rk/_build/step2-paid-copied-return-cold/current-build",
+    "--cache=disabled",
+    "--display=short",
+    "--no-buffer",
+    "-j",
+    "4",
+    "theories/self_consistency/PortableStep2Audit.vo"
+  ],
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-paid-copied-return-cold/current-sources",
+  "end": "2026-11-27T04:57:44.092018+00:00",
+  "exit": 0,
+  "log_sha256": "8d61cc55b3a8a51ffb0f7aada886e0ee45cb0243d963e81a39a81d973b06256d",
+  "seconds": 12476.301094542003,
+  "start": "2026-11-27T01:29:47.697883+00:00"
+}

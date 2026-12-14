@@ -1,0 +1,39 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "verified_source_sha256": {
+    "ErasureFunctionViews": "a601f176a8469f49bebae2ab989d5fa0ce5b21163f83368400b5cac85f609efa",
+    "ErasureFunctionRows": "7a33cd917b4cc2e0786abd68dc064c664dfa235b7fdc83cf7c7bb71100fcfebd",
+    "ErasureFunctionCompare": "cdc06f32391a65e84925bf8d451aa199215d3362a46150eb20340c594dfc72dc",
+    "ErasureFunction": "3a4af7ca1c2743b6b21fb7602852802a560c1bba09678e774b221725ff60a0e8"
+  },
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "directory": "/Users/akuklev/air/pts-rk/_build/erasure-function.uZ68sPqR/accept-yv9bgbeg",
+  "loaded": 394,
+  "directly_checked": 394,
+  "uncovered": 0,
+  "pristine_equal": true,
+  "dune_exit": 0,
+  "assumption_reports": [
+    "all_terms",
+    "unique",
+    "variable",
+    "var0",
+    "raw_variable",
+    "sort_marker",
+    "marker_witness"
+  ],
+  "consumer_reports": [
+    "arbitrary_depth",
+    "fresh",
+    "marker"
+  ],
+  "complete_kernel_exit": 0,
+  "kernel_start": "2026-11-30T08:08:22.868366+00:00",
+  "kernel_end": "2026-11-30T08:08:40.013682+00:00",
+  "coverage_sha256": "9c985891fb0512441665dd6a18adef79015e9054c686122651f6947514d1865a",
+  "evidence_sha256": "0643d1c29874486723e28ad282322be20c3f05e9ea64a3d941c46f9914224bad",
+  "dune_log": "dune/run.4i3JBq",
+  "superseded_dune_log": "dune/run.xoVYx1"
+}

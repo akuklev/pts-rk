@@ -1,0 +1,92 @@
+{
+  "archive_sha256": "3f0e64aa11fbbe19137f548274a90cf11c8e13dc09e383c7c852c2e927798ec3",
+  "closed_reports": {
+    "Pi1Limits.HZeroWords": 4,
+    "Pi1Limits.TransferRecurrence": 2,
+    "Pi1Limits.TransferStock": 3,
+    "Pi1LimitsProbe.Stock": 9
+  },
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "direct": 11,
+  "fresh_kernel": {
+    "checked": [
+      "Corelib.ssr.ssrunder",
+      "Pi1Limits.GraphComparison",
+      "Pi1Limits.GraphLaws",
+      "Pi1Limits.HZeroWords",
+      "Pi1Limits.RelativeAddBounds",
+      "Pi1Limits.RelativeAddComparison",
+      "Pi1Limits.RelativeAddRows",
+      "Pi1Limits.TransferRecurrence",
+      "Pi1Limits.TransferStock",
+      "Stdlib.Arith.PeanoNat"
+    ],
+    "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "direct": 10,
+    "inherited": 1052,
+    "kernel": "fresh.kernel1.log",
+    "loaded": 1062,
+    "uncovered": 0
+  },
+  "inherited": 1053,
+  "issued_kernel": {
+    "checked": [
+      "Corelib.ssr.ssrunder",
+      "Pi1Limits.GraphComparison",
+      "Pi1Limits.GraphLaws",
+      "Pi1Limits.HZeroWords",
+      "Pi1Limits.RelativeAddBounds",
+      "Pi1Limits.RelativeAddComparison",
+      "Pi1Limits.RelativeAddRows",
+      "Pi1Limits.TransferRecurrence",
+      "Pi1Limits.TransferStock",
+      "Pi1LimitsProbe.Stock",
+      "Stdlib.Arith.PeanoNat"
+    ],
+    "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "direct": 11,
+    "inherited": 1053,
+    "kernel": "issued.kernel1.log",
+    "loaded": 1064,
+    "uncovered": 0
+  },
+  "loaded": 1064,
+  "marked": 18,
+  "members": 48,
+  "object_sha256": {
+    "Pi1Limits.HZeroWords": {
+      "fresh": "dba05ca98810e85d4ce52854a69760d1b65f97e1fc4143f3b443cb2f5e1c42ff",
+      "issued": "3282b82f130cd9348d2e9bc5a786cb3861d59fa3d7bc0d29731ccc47b4962009"
+    },
+    "Pi1Limits.TransferRecurrence": {
+      "fresh": "dcfc13b3be25e4b5706b156dbdb116ae769240db22cbcca502c0c2998eff9621",
+      "issued": "c19f73d18b3eba67aedbb356fc1d2a338ee5c80f6d48bbaf9406b115bd4c38a2"
+    },
+    "Pi1Limits.TransferStock": {
+      "fresh": "58503d36af2129131e9d07a8f3024e766cc9e533e3fd13289863920b6a8c998d",
+      "issued": "36be59cecbf82cc832c6f5e4bb8921ea58f8460b54ddc43cf39c8a5eb0697cd0"
+    }
+  },
+  "parent": "cec13453e5b09543df5de78ee33427901fa21878dc512f4a619a40330bcaf5e6",
+  "parents": {
+    "both-cut-suppliers": {
+      "archive": "83c90c71ceb8fcd4177107396c6e2db17f89f98c35da9a11a288f6c2e36047b3",
+      "receipt": "cec13453e5b09543df5de78ee33427901fa21878dc512f4a619a40330bcaf5e6"
+    },
+    "finite-basis": {
+      "archive": "604a1ffe36853ebea6ba6724390a230b687c48c7f15d8677614370470ab306b4",
+      "receipt": "f14c645ad8c3ea0522a025d5bf26aa5aacabb5690f68fc36f99226054df7e616"
+    },
+    "zero-words": {
+      "coverage": "54392c81bd0b13a78fb74966fcebd28cccc039466033ad33bf1a480ccf5a0d94",
+      "receipt": "36f847aab968b26891cad87aa99f431cec4da9d1e8fb2e2917dd8685d291c013"
+    }
+  },
+  "pristine": 150,
+  "sources_sha256": "e8c4e7163fef0f100bb8d3c06669f4e83888dcf50bf642558f1d084a0aea5716",
+  "uncovered": 0,
+  "units": {
+    "Pi1Limits": 3,
+    "Pi1LimitsProbe": 1
+  }
+}

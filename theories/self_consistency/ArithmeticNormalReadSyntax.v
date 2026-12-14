@@ -2,7 +2,7 @@
     readback identity of normal/atomic inputs. Both properties retain the
     literal auxiliary facts and their carrier guards. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules
   ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
   ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticCheckerFacts ArithmeticNormalizedProgram
@@ -40,10 +40,10 @@ Lemma point_subst q normal T n k t d u s : subst_formula s (point q normal T n k
 Proof. unfold point;cbn [subst_formula];rewrite !fact_subst;destruct q;reflexivity. Qed.
 Lemma at_rename q normal V T n t f : rename_formula f (at_code q normal V T n t)=
   at_code q normal (rename_term f V) (rename_term f T) (rename_term f n) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst q normal V T n t s : subst_formula s (at_code q normal V T n t)=
   at_code q normal (subst_term s V) (subst_term s T) (subst_term s n) (subst_term s t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma joint_rename q V T n t f : rename_formula f (joint q V T n t)=
   joint q (rename_term f V) (rename_term f T) (rename_term f n) (rename_term f t).
 Proof. unfold joint;cbn [rename_formula];rewrite !at_rename;reflexivity. Qed.

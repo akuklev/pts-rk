@@ -2,7 +2,7 @@
     above its protected declaration context combine on this particular pair.
     Recover the combined lookup map in the small observer for the next edge. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
  ArithmeticAdditionAssociativity ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport
@@ -22,7 +22,7 @@ Module H:=ArithmeticFusedScopedPaths.ArithmeticFusedScopedPaths.
 Module F:=ArithmeticFusedFutureGuardedEntries.ArithmeticFusedFutureGuardedEntries.
 Module M:=ArithmeticFusedFutureMixedPrefix.ArithmeticFusedFutureMixedPrefix.
 Local Abbreviation entry:=ArithmeticFixedOriginSyntax.entry.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
+Import EAProofTactics.ProjectField.
 
 Definition compact_map G P D X d
  (recover:derives G (ArithmeticFusedLookupRecovery.lookups P X))

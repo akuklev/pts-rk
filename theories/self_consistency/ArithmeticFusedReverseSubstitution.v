@@ -2,7 +2,7 @@
     substitution graph and normality of its determined value. Its finite
     worker allowance depends only on the data and the identity extension. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticDomainDeductions ArithmeticAdditionOrder ArithmeticCallSyntax ArithmeticCallBounds ArithmeticClauseFormula
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryProgram ArithmeticHereditaryFacts
  ArithmeticHereditaryConstructors ArithmeticTypedEnvironmentSyntax ArithmeticSubstitutionFunctionality ArithmeticRawSingleSubstitution ArithmeticBinaryConstructors
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedReverseSubstitution.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation rawdata N:=(ArithmeticWorkerBodyZeroOutputs.data (syntax_bound N)(syntax_table N)).
@@ -21,7 +21,6 @@ Local Abbreviation output N n t u y:=(worker N SubstituteForm [Zero;Zero;n;t;u;y
 Local Abbreviation query:=ArithmeticHereditaryProgram.query.
 Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation rn:=rename_term.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|assumption|exact tt].
 Definition determined N t u y:=BAll (syntax_bound N) (Imp (ArithmeticCheckerFacts.fact (shift_term (syntax_table N))(Succ (shift_term (syntax_bound N))) Substitute [Zero;shift_term u;shift_term t;Var 0]) (Eq (Var 0)(shift_term y))).
 Lemma determined_ren N t u y f:rename_formula f (determined N t u y)=determined (rename_parameters f N)(rn f t)(rn f u)(rn f y).

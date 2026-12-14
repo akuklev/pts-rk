@@ -2,7 +2,7 @@
     selected application. The body request retains the original caller and
     its actual insertion table. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticCheckerProgram ArithmeticFactTransport
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedEnvironment ArithmeticWorkerConstructionSetup
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureApplicationInputs ArithmeticFusedFutureComputedEntry
@@ -15,13 +15,12 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries
- ArithmeticFusedOuterApplicationNamed.ArithmeticFusedOuterApplicationNamed ArithmeticFusedOuterApplicationSelection.ArithmeticFusedOuterApplicationSelection.
+ ArithmeticFusedOuterApplicationNamed.ArithmeticFusedOuterApplicationNamed ArithmeticFusedOuterApplicationSelection.ArithmeticFusedOuterApplicationSelection EAProofTactics.ProjectField.
 Import ArithmeticFusedFutureApplicationInputs.ArithmeticFusedFutureApplicationInputs (Domain, Range, Function, Argument, Classifier).
 Local Abbreviation pi:=(binary TPi). Local Abbreviation lam:=(binary TLam).
 Local Abbreviation tm:=ArithmeticFusedOuterApplicationChildren.tm. Local Abbreviation ty:=ArithmeticFusedOuterApplicationChildren.ty.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation seed:=ArithmeticFusedFramedFunding.seed. Local Abbreviation abs0:=ArithmeticFusedPrepaidBudgetScale.absolute.
-Local Ltac field z:=first [exact z|exact (and_left _ _ _ z)|let b:=constr:(and_right _ _ _ z) in field b].
 Definition call X (u:nat->term) B ann h y:=let p:=assignment X in
  ArithmeticFusedIndexedNestedRequest.Call (remaining (caller X)) (insertion (caller X)) (grade X)
  (p 2)(p 3)(p 4)(p 5) ann h (u 2)(u 0) B (Succ Zero) (p 6) y (u 3).

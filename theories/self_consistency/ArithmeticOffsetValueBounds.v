@@ -1,7 +1,7 @@
 (** Bound an accepted offset by its original scoped input. A larger observer
     need not expose its entire table bound as the value bound. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticCallBounds
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticModelCarrier ArithmeticPairEnvelope ArithmeticNaturalTotality
  ArithmeticOffsetShiftProgram ArithmeticOffsetShiftEnvelopes ArithmeticOffsetShiftCoherenceSetup ArithmeticOffsetShiftTotality
@@ -18,7 +18,7 @@ Local Abbreviation lim:=ArithmeticOffsetShiftEnvelopes.limit.
 Local Abbreviation env:=ArithmeticPairEnvelope.envelope.
 Local Abbreviation expn:=ArithmeticOffsetShiftEnvelopes.exponent.
 Local Abbreviation pr:=ArithmeticOffsetSubstitutionSetup.rename_parameters.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in getH T].
+Local Ltac getH H := ea_project H.
 Definition monotone G B C (H:derives G (Le B C)):derives G (Le (lim B) (lim C)).
 Proof. pose proof (ArithmeticParallelPassBudget.expression_monotone (lim (Var 0)) G (fun _=>B) (fun _=>C) (fun _=>H)) as M;
  rewrite !ArithmeticOffsetShiftEnvelopes.limit_subst in M;exact M. Defined.

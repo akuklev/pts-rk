@@ -3,7 +3,7 @@
     chosen checker's original and normalized tables are literally the
     offset destination's tables for every descendant. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedModelSyntax ArithmeticTermTowerBounds
  ArithmeticCapturedLowerEntry ArithmeticSourceBinderOffsets ArithmeticProjectedBinderBudget ArithmeticProjectedBinderOffsets ArithmeticProjectedSortedLookup ArithmeticSortedLookupMap
  ArithmeticTypingOffsetParameters ArithmeticOffsetOutputObserver ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticSourceTypedEndpoint ArithmeticTypedSourceTransfer
@@ -19,7 +19,7 @@ Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbre
 Definition target F T A:=HereditaryNormalParameters (O.out_bound F)(O.out_aux_bound F) Zero (ArithmeticTypedModelSyntax.entry_limit Zero)(O.out_original F)(O.out_aux F)T A.
 Definition map0 Q F:=ArithmeticSortedLookupMap.mapped (syntax_bound Q)(syntax_table Q)(O.out_bound F)(O.out_original F).
 Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed. Local Abbreviation row:=ArithmeticCapturedLowerEntry.row.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
+Import EAProofTactics.ProjectField.
 Definition caps G Q Z F T A v (room:derives G (limit Q Z v))(allocation:derives G (alloc F v))(model:derives G (conditions(target F T A))):
  derives G (And (inc Q (target F T A))(price Q (target F T A))).
 Proof.

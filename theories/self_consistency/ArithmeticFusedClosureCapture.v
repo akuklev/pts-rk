@@ -2,7 +2,7 @@
     computed variable. The identity models, environment and both zero-rank
     replacements are constructed, rather than assumed by the capture rule. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticBoundedClauseSyntax ArithmeticBoundedBlockMapping ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup
@@ -46,7 +46,7 @@ Proof. unfold head,ArithmeticRetainedSourceClassifier.point;apply bounded_and;
  [apply ArithmeticTypedEnvironmentSyntax.lambda_bounded|apply ArithmeticCheckerFacts.fact_bounded]]. Qed.
 Lemma result_bounded O S P W m n C d D u V:bounded (result O S P W m n C d D u V).
 Proof. apply exists_bounded,bounded_and;[apply head_bounded|apply ArithmeticFusedClosureStart.result_bounded]. Qed.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition funded G O U W L P J S w credit h n C d D u V
  (MO:derives G (conditions O)) (F:derives G (ArithmeticFusedFutureCompactChoice.funded L W w h))
  (CH:derives G (ArithmeticFusedFutureObserverChoice.chosen U W P J w (ArithmeticFusedFutureMapChoice.visible w h) credit h))

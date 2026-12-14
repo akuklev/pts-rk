@@ -1,0 +1,42 @@
+{
+  "scope": "A subtractive debit for disjoint original child checks fits the real guarded root and pays bounded truth. Typed formation of a returned operator at the product exposed by conversion remains necessary. An original duplicator family refutes bounding faithful output using the operator and equality alone.",
+  "archive": "subtractive-reflection.tar.gz",
+  "archive_sha256": "cd8d45a4069822f31d1cc47fbca4e03e0ce4f3d0e22c349e99cc3cc897d4a528",
+  "verification": {
+    "completed": "2026-11-29T12:54:05.283925+00:00",
+    "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+    "closed_assumption_reports": {
+      "DebitTree": 1,
+      "Window": 1,
+      "Root": 1,
+      "Schedule": 3,
+      "Children": 2,
+      "HardFamily": 1,
+      "Expansion": 4,
+      "ClosedReturn": 2,
+      "Counterexample": 3,
+      "Exposure": 1
+    },
+    "recursive_roots": [
+      "Debit.Schedule",
+      "Debit.Counterexample",
+      "Debit.Exposure"
+    ],
+    "prior_cache": "_build/step2-cut-interpretability/audit-8_6l5whq",
+    "pristine_summary_matches": true,
+    "source_sha256": {
+      "DebitTree.v": "dfc099d6b05cedb84e0479ce077c64320d222db9c1ecd3b4da735ea096ff6ca0",
+      "Window.v": "bc27563b0d26d65911627b5c3cd60037b300a84098cc4af7842c6286939171f9",
+      "Root.v": "4a0e8931d033f919c173119279873bf1d663158769b9f83aa626552058ab10aa",
+      "Schedule.v": "2ee32738361d2483465e6c309721228acc4bc972c3f302e3a4613e4ef433bae0",
+      "Children.v": "88d34c30ccf9768b87fdb8a093d43adca214aca60bc67de1111a214c0c12437c",
+      "HardFamily.v": "e120e8b44600f36e06dd4a3bc9b4928c613a5a54bea2f559a8a786158202659d",
+      "Expansion.v": "736b469b74b61569fa4a4361c16ffedd9f672973439da5cabaee60de89cd9b4f",
+      "ClosedReturn.v": "0208469693eca997a651bd85a54617eb43f5e5c51c80ef6892e31bff3523195f",
+      "Counterexample.v": "1231b14a274cb29bdd312cc6bbb6c313aa55ae120bf343e92c3473019f6a5fea",
+      "Exposure.v": "b778c29a81e6c98358f79908eb124f9d5930c54ce276e99850b7f30c939770d7",
+      "check.sh": "6c9c0d785f29c40613c902a262635ca6b93f9d609c4ec3a93fea7b10cd1dbeaf",
+      "verify.py": "75705daa52edd10935af33bd8112d5c2e415bba943d4de7aec326ad183e64c98"
+    }
+  }
+}

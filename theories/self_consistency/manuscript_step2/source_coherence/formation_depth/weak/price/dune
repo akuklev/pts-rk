@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptWeakPrice)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptStandaloneWeak
+  ManuscriptFormationHeight ManuscriptArithmeticPass ManuscriptFundedBoard ManuscriptFormationStages ManuscriptFormationOperator))

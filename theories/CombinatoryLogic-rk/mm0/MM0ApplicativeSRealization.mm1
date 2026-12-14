@@ -9,24 +9,8 @@ do ((register-eqd 'mm0ACContext) 'mm0ACContexteqd);
 do ((register-eqd 'mm0ACRealized) 'mm0ACRealizedeqd);
 @_ def mm0ACSRealizationFrame (H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat): wff =
  $ mm0SNativeFrame H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 /\ (mm0ACRealized H A0 /\ (mm0ACRealized H B0 /\ (mm0ACRealized H C0 /\ (mm0ACRealized H F0 /\ (mm0ACRealized H G0))))) $;
-theorem acSRFamilies (H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0ACSRealizationFrame H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> mm0SNativeFrame H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 $ =
- 'anl;
-theorem acSRA (H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0ACSRealizationFrame H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> mm0ACRealized H A0 $ =
- '(syl anl anr);
-theorem acSRB (H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0ACSRealizationFrame H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> mm0ACRealized H B0 $ =
- '(syl (syl anl anr) anr);
-theorem acSRC (H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0ACSRealizationFrame H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> mm0ACRealized H C0 $ =
- '(syl (syl (syl anl anr) anr) anr);
-theorem acSRF (H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0ACSRealizationFrame H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> mm0ACRealized H F0 $ =
- '(syl (syl (syl (syl anl anr) anr) anr) anr);
-theorem acSRG (H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
- $ mm0ACSRealizationFrame H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> mm0ACRealized H G0 $ =
- '(syl (syl (syl (syl (syl id anr) anr) anr) anr) anr);
+do (frame-projections 'mm0ACSRealizationFrame
+  '(acSRFamilies acSRA acSRB acSRC acSRF acSRG));
 theorem acSRContext (H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6: nat):
  $ mm0ACSRealizationFrame H a b c A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 C0 C1 C2 C3 C4 C5 C6 F0 F1 F2 F3 F4 F5 F6 G0 G1 G2 G3 G4 G5 G6 -> mm0ACContext H $ =
  '(syl anl acSRFamilies);

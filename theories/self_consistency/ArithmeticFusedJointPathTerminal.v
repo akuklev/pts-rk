@@ -2,7 +2,7 @@
     selected source table and apply the original abstraction rule within
     the common residual allowance of its three premises. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts
@@ -39,7 +39,7 @@ Local Abbreviation nat0 q r i:=(fact (Q.src_original q) (Succ (Q.src_bound q)) N
 Local Abbreviation read q n b c:=(fact (Q.src_aux q) (Succ (Q.src_bound q)) (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.ReadN) [n;b;c;b]).
 Local Abbreviation quoted q n b:=(ArithmeticQuoteOutputSyntax.certificate true (Q.src_bound q) (Q.src_aux q) n b).
 Local Abbreviation small:=ArithmeticFusedDomainQuotation.small.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let h':=constr:(and_right _ _ _ h) in field h'].
+Import EAProofTactics.ProjectField.
 
 Definition quote_model G q limit J n b (m:derives G (ArithmeticTypingOffsetSetup.conditions q))
  (sq:derives G (Le (ArithmeticScopePolynomialRecovery.capacity (invoke Scope [limit;limit])) (Q.src_bound q)))

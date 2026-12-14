@@ -3,7 +3,7 @@
     its substituted classifier. The original classifier image is a separate
     structural child and is identified by proved normal-type naturality. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticClauseAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryProgram
  ArithmeticHereditaryFacts ArithmeticHereditaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
@@ -16,7 +16,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Definition budget (f:nat->term) t body:=ArithmeticFusedZeroSelection.sum
  [Succ Zero;f 0;f 2;t;f 5;f 8;f 9;f 10;ArithmeticFusedRankOneBeta.output (f 0) body (f 8) (f 9)].
 Definition room N Q f t body:=let B:=budget f t body in And (ArithmeticFusedRankOneClassifierAlignment.limits N Q B)
@@ -41,7 +41,6 @@ Proof. unfold data;cbn [rename_formula];rewrite conditions_rename,ArithmeticFuse
 Lemma result_ren P N Q k C t body f g:rename_formula g (result P N Q k C t body f)=result (rename_parameters g P) (rename_parameters g N) (rename_parameters g Q)
  (rename_term g k) (rename_term g C) (rename_term g t) (rename_term g body) (acted g f).
 Proof. unfold result;rewrite ArithmeticTypedReplacementSyntax.result_rename,budget_ren,ArithmeticBinaryConstructors.binary_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Local Ltac visible:=unfold budget;ArithmeticFusedZeroSelection.pick.
 Definition from_value G P N Q k C t ann body b f bv x V (H:derives G (data P N Q k C t ann body b f bv))
  (BR:derives G (Le bv (Succ Zero))) (BX:derives G (Le x (budget f t body))) (BV:derives G (Le V (budget f t body)))

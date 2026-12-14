@@ -1,0 +1,23 @@
+[
+  {
+    "name": "ApplicationChildren",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ApplicationChildren.v",
+    "namespace": "ManuscriptSourceSix",
+    "folder": "ours",
+    "sha256": "4123a25edbd31023609e92da998b2d32822ac4800a91200e7a8d738a52b7e91b"
+  },
+  {
+    "name": "VariableSelection",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/VariableSelection.v",
+    "namespace": "ManuscriptSourceSix",
+    "folder": "ours",
+    "sha256": "b96b9cac83ff94df565a7dc24e17c62bec899298ebf297b845a97155b9c4ed39"
+  },
+  {
+    "name": "SelectionBounds",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SelectionBounds.v",
+    "namespace": "ManuscriptSourceSix",
+    "folder": "ours",
+    "sha256": "918da2b24bba04cb2eabd82650db68e330f660c7b05eba73d3a5b9c0c7dfc1d4"
+  }
+]

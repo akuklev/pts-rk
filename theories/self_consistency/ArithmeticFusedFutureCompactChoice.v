@@ -2,7 +2,7 @@
     inside a single compact source worker. Its construction and transport
     models are allocated before the final prefix observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDomainSyntax ArithmeticCallSyntax ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryProgram ArithmeticTypedModelSyntax
  ArithmeticWorkerConstructionSetup ArithmeticWorkerConstructionModels ArithmeticWorkerConstructionModelSyntax ArithmeticWorkerConstructionOperations ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNaturalitySetup ArithmeticOffsetEnvironmentSetup ArithmeticOffsetEnvironmentCoherenceSyntax ArithmeticFusedZeroFrameWitnesses
@@ -35,7 +35,7 @@ Lemma cap_ren L0 K w h f:rename_formula f (capacities L0 K w h)=capacities (L.re
 Proof. unfold capacities;cbn [rename_formula];rewrite R.cost_ren,get_ren,!M.visible_ren;reflexivity. Qed.
 Lemma funded_ren L0 W w h f:rename_formula f (funded L0 W w h)=funded (L.rename_parameters f L0) (C.rename_parameters f W) (rn f w) (rn f h).
 Proof. unfold funded;cbn [rename_formula];rewrite M.ready_ren,C.conditions_rename,cap_ren;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+Import EAProofTactics.ProjectField.
 Definition read G L0 w h R0 A U I (H:derives G (M.ready L0 w h)):derives G (capacities L0 (T.instance (budget w h) R0 A U I) w h).
 Proof.
  pose (b:=budget w h). assert (bounds:forall t,S.position t [w;R.cost (M.visible w h);get (M.visible w h);M.carriers w h]->derives G (Le t b)) by (intros t H0;exact (S.component G _ _ H0)).

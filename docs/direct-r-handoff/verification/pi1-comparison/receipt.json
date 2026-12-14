@@ -1,0 +1,32 @@
+{
+  "archive_sha256": "391f226c0e92d006b0629d9643badc20e9b81d81916f737474787fa156f8f496",
+  "closed_reports": {
+    "Pi1Comparison.Diagram": 1,
+    "Pi1Comparison.Equation": 1,
+    "Pi1Comparison.Graphs": 3,
+    "Pi1Comparison.Padding": 2,
+    "Pi1Comparison.Probe": 5,
+    "Pi1Comparison.Reflection": 3,
+    "Pi1Comparison.Removal": 2,
+    "Pi1Comparison.StreamTest": 2
+  },
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "direct": 10,
+  "inherited": 896,
+  "loaded": 906,
+  "marked": 19,
+  "members": 41,
+  "parent": "face83c77fa5f1cc4d07af85d0d4a89e84c79093ad5c2eaf322f8154eac033d0",
+  "pristine": 150,
+  "uncovered": 0,
+  "units": [
+    "Padding",
+    "Removal",
+    "Equation",
+    "Diagram",
+    "Reflection",
+    "Graphs",
+    "StreamTest",
+    "Probe"
+  ]
+}

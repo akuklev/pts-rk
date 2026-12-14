@@ -2,7 +2,7 @@
     product depth. The grammar's actual least table and the original source
     clock form one bounded EFA induction. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypingOffsetParameters
  ArithmeticFusedPathDeclarationProductSite ArithmeticFusedPathDeclarationProductClock ArithmeticFusedPathDeclarationProductRanks ArithmeticFusedPathDeclarationProductInduction
  ArithmeticFusedPathDeclarationProductWindow ArithmeticFusedPathDeclarationSquarePrice ArithmeticFusedSymbolicOffsetEvidence ArithmeticTypedHeadCases ArithmeticSortedHeadExclusion
@@ -18,7 +18,7 @@ Module O:=ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters. Mod
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation mem:=ArithmeticFiniteComprehension.member. Local Abbreviation pi:=(binary TPi). Local Abbreviation srt:=(unary TSort).
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let x:=fresh in pose proof(m _ h)as x;rewrite law in x;exact x.
+Local Ltac take m h law := ea_transport m h law.
 Definition classify G Q n C t g X kind a b (grammar:derives G(A.model(normal_bound Q)X))(old:derives G(ArithmeticTypedEnvironmentSyntax.typing Q n C t(srt g)))
  (seen:derives G(mem X t))(shape:derives G(Eq t(binary(B.tag kind)a b))):derives G(A.outcome kind X a b).
 Proof.

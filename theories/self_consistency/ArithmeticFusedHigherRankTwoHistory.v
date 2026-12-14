@@ -1,7 +1,7 @@
 (** The original two positive-length residual histories select precisely the
     typed body and classifier of a computed rank-two lambda application. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticNormalizedProgram ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedSourceTransfer ArithmeticSourceBinderOffsets ArithmeticFusedOuterSourceSelect ArithmeticParallelPassObservation ArithmeticTypedSourceParallelContractum
  ArithmeticFusedHigherReturnValue ArithmeticFusedHigherReturnCost ArithmeticFusedHigherRankTwoReturn ArithmeticGuardedRankTwoSweep
@@ -9,13 +9,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherRankTwoHistory.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation one:=(Succ Zero). Local Abbreviation rn:=rename_term. Local Abbreviation room:=ArithmeticFusedHigherReturnCost.room.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work.
 Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame. Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next.
 Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 Local Ltac moved mv d k rule:=pose proof (mv _ d) as k;rewrite rule in k.
 Definition covers G P N v (mp:derives G (conditions P))(r:derives G (room N v))(bs:derives G (Le (syntax_bound P) v))(bn:derives G (Le (normal_bound P) v)):
  derives G (inc P N).

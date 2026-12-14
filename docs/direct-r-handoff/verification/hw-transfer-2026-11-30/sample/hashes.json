@@ -1,0 +1,34 @@
+{
+  "phi": {
+    "bytes": 70,
+    "sha256": "6080deeef48c1e6bd0ae3acee1b6b38225de9e187126f3c3c0881e8dfe332eb1"
+  },
+  "DoubleS": {
+    "bytes": 8032,
+    "sha256": "fd6d10225b73cfbc68039c3d58a9b63208b7e472f50340dff190097abc1d6a30"
+  },
+  "Nat0": {
+    "bytes": 2881,
+    "sha256": "d7fad7842023ae6fd241f81c52de4874eaf72145e5e5d438c9b3925934752ea3"
+  },
+  "EA.proof": {
+    "bytes": 80933,
+    "sha256": "0db1ca0640590042fca49d5d5e615b648a427949a560821d5d5ad7c5cfa0b993"
+  },
+  "H.proof": {
+    "bytes": 29719,
+    "sha256": "c7c02d128535cc253a788dc1924349eadfc7e52c65c3a2e2c496f03d813b1af7"
+  },
+  "returned.proof": {
+    "bytes": 29719,
+    "sha256": "c7c02d128535cc253a788dc1924349eadfc7e52c65c3a2e2c496f03d813b1af7"
+  },
+  "hw-checker": {
+    "bytes": 368793,
+    "sha256": "5fe786aeab3407c352899db550a2a70101222fb4a70e42e6c88addf562f64a8f"
+  },
+  "hw-translate": {
+    "bytes": 393315,
+    "sha256": "d9767efcc088b9deb4c8353c31c8cf8ec6b3e93ecb23da82458c5373e9b993e9"
+  }
+}

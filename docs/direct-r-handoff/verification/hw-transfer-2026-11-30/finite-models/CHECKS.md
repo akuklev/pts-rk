@@ -1,0 +1,22 @@
+# External finite models for finite fragments of native THFinite
+
+`AppendixA.FiniteModel.locally_finitely_satisfiable` proves that every finite list of actual accepted `THFinite` axiom formulas has a common finite model. It returns an `Hw.HSetoidSemantics.h_setoid_structure`, a proof of `hs_model` for the full base theory H, a duplicate-free Rocq list covering every element of the carrier, and satisfaction of every listed formula under every valuation. Acceptance means exactly `exists tag, axiom_formula THFinite tag = Some p`. The model uses ordinary equality on its carrier. [Formula-list theorem](FiniteModel.v)
+
+For a list of tags, `finite_tag_model` takes the maximum of their numeral indices, with default zero. Writing this maximum as $m$, the model is $V_{m+1}$. Its listing has exactly $T_{m+1}$ elements, where $T_0=0$ and $T_{r+1}=2^{T_r}$. The underlying codes are the naturals strictly below this bound. A client needing the actual list can use `elements (fragment_height tags)` and `model (fragment_height tags)` directly. The enumeration handles the empty list and tags with arbitrary term and formula parameters. [Carrier, enumeration and tag theorem](FiniteModel.v)
+
+The bundled `EAAckermannModelCarrier.eah_carrier` cuts off codes inside a supplied relational EA model, and `EAAckermannModel.eah_tower_model` proves H laws there from a tower trace. The present development takes the standard Ackermann coding and constructs the external listing directly. The bundled regression script `tests/finite_models.py` exercises the same interpretation for heights one through four. The Rocq proofs here quantify over all heights. [Ackermann code operations](FiniteCodes.v)
+
+Membership reads one bit. The total unary hierarchy operation returns the code of $V_{\mathrm{rank}(a)}$. For an element first appearing at a new nonempty level, its highest set bit supplies a member from the preceding level. This gives both directions of the literal `hierarchy_formula`, including for inputs at the top of the model. Separation decides the native formula over the finite carrier and forms the submask of the parameter selected by that decision. The proof checks the actual renaming of the predicate under the two separation binders. The code of the next ordinal sets the bit of its predecessor. The resulting witnesses validate each requested `HNumeral` instance. [Hierarchy law](FiniteCodes.v) · [Native axiom proofs](FiniteModel.v)
+
+`theorem_height` extends the result to native Hilbert derivations. Each derivation is valid in every sufficiently high finite model. Modus ponens takes the maximum of its two proof bounds, and generalization uses all valuations of the same carrier. Thus `finite_theorem_model` also supplies a common externally listed model for every finite list of `Provable THFinite` formulas. These are external model theorems. The remaining Step 3 work on transfer, realization, and the internal consistency proof has its own obligations. [Finite lists of theorems](FiniteModel.v)
+
+## Independent check
+
+The fresh local Rocq 9.2 build used the original `Hw.Syntax`, `Hw.Hilbert`, `Hw.Theories` and `Hw.HSetoidSemantics`. Their four source hashes matched the joined bundle's file index. The build compiled those four modules, the two Appendix A sources and the generated assumption audit with the Dune cache disabled. All 14 marked assumption reports closed. The native recursive check covered 159 libraries. The Appendix A recursive check covered 162. The complete context footers match byte for byte, with no axioms or unsafe entries. Compilation and both kernel stages exited zero. The acceptance archive contains the complete staged source closure, exact commands, logs, versions, hashes and timings. [Receipt](result.json) · [Acceptance archive](acceptance.tar.gz)
+
+The logical import is `From AppendixA Require Import FiniteModel.` The checked local object is `/private/tmp/hw-finite.wkElfn/acceptance/build/default/AppendixA/FiniteModel.vo`. Use the sibling `Hw` and `AppendixA` directories as qualified load paths. The archived source closure and replay command regenerate the object in a new directory. The replay roots are fixed explicitly so that additional clients in this evidence directory are independent of this check. [Replay driver](replay.py)
+
+```sh
+python3 docs/direct-r-handoff/verification/hw-transfer-2026-11-30/finite-models/replay.py \
+  /private/tmp/hw-finite-fresh
+```

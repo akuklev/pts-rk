@@ -1,0 +1,34 @@
+{
+  "mode": "Pinned incremental Dune build",
+  "target": "theories/self_consistency/manuscript_step2/arithmetic_pass/descent/positive/principal/conversion/paid/Processed.vo",
+  "exit": 0,
+  "closed_direct_reports": [
+    "Fields.from_pair",
+    "Processed.fields"
+  ],
+  "modules": {
+    "Fields": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/descent/positive/principal/conversion/paid/Fields.v",
+      "sha256": "9d3de52b7a2a71c792aa96edfb67e3085f87652a85cd53877a918278ee7a7d43",
+      "object_sha256": "6d72e8e72bad8018dda89face4acaeb68f38d182bd528fdd4f93130ea5403031"
+    },
+    "Processed": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/descent/positive/principal/conversion/paid/Processed.v",
+      "sha256": "f84b2df9b5c2d7ff7f3418c05f2b4e4b7aa6a537c3432d6ba5ecae3909b27a02",
+      "object_sha256": "078d580b401ffa7ab4795cbc88a5871d78568250480d2fc9c4688aa093d37749"
+    }
+  },
+  "registered_log": "processed-build.log",
+  "registered_sha256": "b0f7d9b22eb4273d1a809e09939573f46331aaf034496a2d7eb4d677e2a3dbff",
+  "earlier_failures": [
+    "Concurrent Dune instance was already running.",
+    "Undefined renaming abbreviation in Fields.",
+    "Invalid typed abbreviation syntax.",
+    "Direct scratch proof of Processed.fields had an unused bullet."
+  ],
+  "unchecked_draft": {
+    "file": "scoped-tip-draft.v.txt",
+    "first_error": "The scratch compiler did not have CertificatePrice under ManuscriptOperandWeakening on its loadpath. No checked result for this draft.",
+    "sha256": "b8cf712e32d512db61d7b0dd8618901f33620dbfda1479c5d7c0eb8720918c9a"
+  }
+}

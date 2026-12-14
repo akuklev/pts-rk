@@ -1,0 +1,80 @@
+{
+  "status": "failed",
+  "verified_utc": "2026-11-28T05:38:57.879754+00:00",
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/both-child-induction-candidate-4320c083",
+  "snapshot_sha256": "4320c083b7f2788a3822e8548bfa1c9ea59562accdf6a2d7506c6b43eb9d6a1d",
+  "archive_sha256": "9def29740bf1b7cd9ee1e8c24adf8aa767125149ead5c01411e558dd8ea3a39d",
+  "tree": {
+    "files": 5971,
+    "sha256": "ae732049ded1348d8c4aa7217257be225e12c6146e2121515e07f03aaee274cb"
+  },
+  "receipt_bundle_sha256": "f3661fdce2bd6684e4afe4692fcc04a075426d0d5451883efe4330b1cbf0217e",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "first_failed_target": "ArithmeticDevelopedRegisteredInduction",
+  "stages": {
+    "ArithmeticDevelopedRegisteredInduction": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedRegisteredInduction.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T05:37:48.923130+00:00",
+      "exit": 1,
+      "end": "2026-11-28T05:38:55.576722+00:00",
+      "seconds": 66.653,
+      "log_sha256": "f0b5441a3e0ac2dedf951fa8b3f62946d02addc077d38ffed6b28676b1f3581c"
+    },
+    "versions": {
+      "argv": [
+        "opam",
+        "list",
+        "--installed",
+        "--columns=name,version",
+        "--short",
+        "dune",
+        "ocaml-base-compiler",
+        "rocq-prover",
+        "rocq-core",
+        "rocq-stdlib",
+        "rocq-equations"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq",
+      "start": "2026-11-28T05:37:47.918858+00:00",
+      "exit": 0,
+      "end": "2026-11-28T05:37:48.410269+00:00",
+      "seconds": 0.491,
+      "log_sha256": "28fe8ce308b4f9c318b4cf67a2612bf875b4ceb001d3dd74d77a51c15f9064ba"
+    }
+  },
+  "diagnostic": {
+    "file": "theories/self_consistency/ArithmeticDevelopedRegisteredInduction.v",
+    "line": 31,
+    "characters": [
+      "115",
+      "124"
+    ],
+    "source_sha256": "3550b475c697418bb0620bb08ce6fc1c07ddf19baf784dbc3aed0082322ba617",
+    "source_context": "27: Local Abbreviation visit:=ArithmeticDevelopedOperandAncestry.visit. Local Abbreviation source_route:=ArithmeticDevelopedOperandAncestry.for_source.\n28: Local Abbreviation below:=ArithmeticDevelopedOperandAncestry.below. Local Abbreviation app_head:=ArithmeticFusedSelectedSpineSyntax.app_head.\n29: Local Abbreviation anchor:=ArithmeticFusedSelectedIndexedPosition.anchor. Local Abbreviation original:=ArithmeticOriginalApplicationOccurrences.origin.\n30: Local Abbreviation wire:=ArithmeticFusedSelectedQueryPolicy.wire. Local Abbreviation box:=ArithmeticFusedSelectedQuerySource.box.\n31: Local Abbreviation config X Z w p s m:=ArithmeticDevelopedPrefixParameters.settings(ArithmeticDevelopedFiringBudget.settings X Z w p s)p(ArithmeticLiftedPassStorage.fields p)(s 4)m.\n32: Local Abbreviation inputs:=ArithmeticDevelopedPrefixedSelection.inputs true false. Local Abbreviation qualified:=ArithmeticDevelopedPrefixedSelection.qualified true false.\n33: Local Abbreviation term_at:=ArithmeticDevelopedOperandAncestry.at_node. Local Abbreviation guard_at:=ArithmeticDevelopedPrefixedSelection.guarded_node.\n34: Local Abbreviation selected:=ArithmeticSelectedStampStorage.sel. Local Abbreviation node:=ArithmeticFusedOccurrenceCopySpineFold.node.\n35: Local Abbreviation frame:=ArithmeticFusedOccurrenceCopySpineFrame.frame. Local Abbreviation test:=ArithmeticRankedOccurrenceInduction.test.",
+    "compiler_output": "File \"./theories/self_consistency/ArithmeticDevelopedRegisteredInduction.v\", line 31, characters 115-124:\nError:\nSyntax error: ',' or 'at' or 'in' 'scope' identifier or [binder_interp] or [explicit_subentry] expected after identifier (in [syntax_modifier]).\n\n"
+  }
+}

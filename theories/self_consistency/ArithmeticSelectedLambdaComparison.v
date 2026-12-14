@@ -2,7 +2,7 @@
     returned rank row. At a selected variable the stamp is copied verbatim
     and the body of the replacement is lifted at the successor cutoff. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors
  ArithmeticFactTransport ArithmeticPairDeductions ArithmeticCallSyntax ArithmeticScopeViews ArithmeticOffsetShiftProgram ArithmeticOffsetShiftNodeView
  ArithmeticOffsetGradeRecovery ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankStampWitness ArithmeticHereditaryNormalSetup
@@ -12,7 +12,7 @@ Module ArithmeticSelectedLambdaComparison.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation lam:=(binary TLam).
 Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp.
@@ -25,7 +25,6 @@ Local Abbreviation models:=ArithmeticUniformStampObservers.models.
 Local Abbreviation view:=ArithmeticUniformLambdaView.parts.
 Local Abbreviation label:=ArithmeticLambdaGradeDecoration.marked.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition body_offset G O Y S0 k delta A t B u (M:derives G (om O Y (Succ O) S0 (Succ O)))
  (H:derives G (off S0 (Succ O) k delta (lam A t)(lam B u))):derives G (off S0 (Succ O)(Succ k) delta t u).
 Proof.

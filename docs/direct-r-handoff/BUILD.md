@@ -1,5 +1,1917 @@
 # Build, logs, and recovery
 
+## 6 December — constructive window, finite arithmetic and revised manuscript
+
+Registered direct run `run.JOquz8` exited 0 in 62 seconds. Independently compiled and kernel-checked the direct schedule and optional Hw loadpath with pinned Rocq 9.2, a common new pristine baseline of 150 libraries and exact dependency-hash coverage. Direct 15 closed reports, Hw 36. A 12-second VM reduction of the level-three graph table timed out. The symbolic graph checks terminated at arbitrary levels. An early generalized setoid rewrite in the addition pilot hit Rocq's rewriting assertion; the final proof explicitly instantiates the four binders of the physical recursion and the kernel check succeeds. Exact final arguments, exits, coverage and source snapshots are in the [two receipts and archives](verification/constructive-window/README.md). The independently reassembled stock Wasm returned the expected three verdicts. Rebuild the updated PDF with `bash internal-consistency/build.sh --updated`.
+
+## 5 December — independent constructive equality and diagram checks
+
+Pinned Rocq 9.2. Registered runs: run.NG0C79 checked the first direct sources, run.bnCWZs the final changes (exit 0, 31 s). The first fresh direct run found duplicate focus mappings; omitting the registered copy of the scratch namespace fixed that. A preliminary fixed-checker compile was interrupted after timing isolated conversion on a concrete binary proof number. Proving the parser lemma on a symbolic code before specialization fixed it. Final verifier workdir `_build/diagram-goals-accept.zdqy0n0p`, new pristine 150 at `_build/diagram-goals/upstream`. Direct 20 kernel checks + 2,522 matched objects. Hw 22 + 793. All 56 marked reports closed, including the independent literal statements. No new stock Wasm run. [Exact reproduction commands and evidence](verification/diagram-goals/README.md)
+
+## 5 December — cut-transfer and ground-range checks
+
+The direct development built in the standard receiving cache, final run.pIOM1p exit 0. Incremental runs xX7rom and 9utFPF recorded an underspecified list type/import and a tactic parse error. The manuscript track used the pinned staged objects of finite-reflection-r9ljcjtr. Both tracks compiled afresh in _build/cut-transfer-accept.ry6o5e8m. Fourteen and eight reports closed, respectively. All 787 and 318 loaded objects were covered, with identical assumption contexts to a fresh pristine 150. The verifier compared the two inventories separately. [Exact commands, receipt and archive](verification/cut-transfer/README.md)
+
+## 5 December — direct finite-diagram witness and stock export
+
+Registered baseline `_build/nov30-source-pass-scope/build/default`; final run `_build/rocq-dev-logs/run.D070u5`, exit 0 in 83 seconds. The earlier successful 32-unit acceptance in `_build/direct-window-accept.i0x9hmvw` covered the initial specialization. The final 34-unit check in `_build/direct-window-accept.bao9ajm9` includes the raw public observer and one shared range schedule per finite rectangle. Private feedback retained the qualified Fold import fix for the extraction probe, the dependent-proof fix in the wrong-trace control, and the registered import and classical-parameter corrections in `_build/direct-window/`. The initial direct evaluation of the fully relativized syntax timed out after 240 seconds. The factored count evaluates the same target by a proved identity.
+
+Pristine Rocq 9.2.0 baseline from this run, 150 upstream libraries. Final coverage was 38 direct kernel checks and 4,791 inherited or pristine byte matches, zero uncovered. The public-reader closure has 323 libraries. All 81 marked and 19 additional statements printed closed. Excluded middle appears as an explicit premise in the ground-range statements. All 18 stock Wasm verdicts matched. Both standalone artifacts were decoded and re-read. The evidence archive has 171 checked entries, SHA-256 `c98270811898eee867c9c053f70b4dcd7c11ee810e8f8a61e1bbdee1b13ff837`. The [receipt](verification/direct-window/receipt.json) records commands through the [archive](verification/direct-window/evidence.tar.gz) and [replay instructions](verification/direct-window/README.md). The last available weekly meter entry was 41% before the pause, against 40% at the start; no post-resume usage reading was available at acceptance.
+
+## 5 December — marked whole checker and signed binder replay
+
+The final registered build in `_build/rocq-dev-logs/run.55PS73` exited 0 in 25 seconds. The earlier `run.uf4Zlc` and its retry in `_build/direct-counted/registered-4.log` caught implicit scope and redex arguments in the double-application reduction proof. The final proof specifies the actual scope and both contracted redexes. Private feedback logs are in `_build/direct-counted`.
+
+The final verifier in `_build/direct-counted-accept.p_kr33sm` used the fresh 150-library upstream baseline in `_build/direct-counted/upstream` and the stock WAT assembled by `/private/tmp/ptsrk-normsubst-walk.TyxdTx/package/bin/wat2wasm`. Coverage was 82 direct kernel checks plus 373 exact prior or pristine hashes, zero uncovered, and the same assumption context as pristine. All 40 marked declarations in 13 units and 17 additional probes printed closed. The separate program closure covered 452 libraries. The initial acceptance in `_build/direct-counted-accept.iyh1mse0` exercised 17 wire cases. The final run repeated them and checked the same 232,495-byte refuter against the changed and unchanged binder. All 19 verdicts matched. The archive has 150 verified entries, SHA-256 `2845316bfb380f7a8649cf772491c1840364218a6232cf0593dbe03f6944734a`. [Commands](verification/direct-counted/README.md) · [Receipt](verification/direct-counted/receipt.json)
+
+## 5 December — subtraction certificate and fused macro replay
+
+The final registered build `_build/rocq-dev-logs/run.IIhthe` exited 0 in 28 seconds after the intermediate-value compatibility certificate was added to the macro. Earlier successful builds and private incremental logs are in `_build/direct-subtraction/`. Private iterations fixed scope substitution under the arbitrary-register binder, an explicit sort argument in the ground refuter, and open beta-equation instantiation. The final producer and refuter use original PTS typing.
+
+Fresh acceptance `_build/direct-subtraction-accept.vx721vrs` exited 0 with `--pristine-from _build/direct-subtraction/upstream` and `--wat2wasm /private/tmp/ptsrk-normsubst-walk.TyxdTx/package/bin/wat2wasm`. Rocq 9.2.0 checked all 16 new modules. The verifier ran a second kernel pass to include transitive objects absent from the predecessor's coverage. Final coverage was 22 direct and 364 hash-matched, with the same assumption context as a fresh 150-library pristine build. All 40 marked declarations and ten independent statements printed closed. The separate program closure covered 383 libraries. All 22 stock Wasm verdicts matched. The verifier read back 168 archive members, SHA-256 `82176b8b6e6f9c4a9ea2e8759d8404bc57af7d5359bc3722332239eb0e175b15`. [Commands](verification/direct-subtraction/README.md) · [Receipt](verification/direct-subtraction/receipt.json)
+
+## 5 December — symbolic bounds, source inspection and the subtraction loop
+
+The registered build `_build/rocq-dev-logs/run.Ti9P5c` exited 0 in 42 seconds. The private checks in `_build/direct-symbolic` include a failed conversion of a conditional selector, corrected by splitting on its direction, and an interrupted broad simplification in the tree-refutation proof, replaced with separate Boolean cases. The preliminary audit `_build/direct-symbolic-accept.xl4hi9wk` completed its kernel pass and stopped on syntax in the independent probe. The probes now spell out the dependent sums and qualify the tree constructor.
+
+The final audit `_build/direct-symbolic-accept.jluvk28w` used `--pristine-from _build/direct-symbolic/upstream` and `--wat2wasm /private/tmp/ptsrk-normsubst-walk.TyxdTx/package/bin/wat2wasm`. Its 40 marked reports and ten additional probes closed. Rocq covered 444 libraries, including 20 direct checks. The context matched the fresh 150-library pristine baseline. All 17 stock Wasm cases returned their expected results. The verifier read back all 143 archived files. [Commands](verification/direct-symbolic/README.md) · [Receipt](verification/direct-symbolic/receipt.json)
+
+## 4 December — recursive accumulator and published proof-query collision
+
+Registered pass `run.XojCnW` exited 0 on all five requested roots. The original loop, bound and collision roots had already compiled in `run.n7Wyyo`. Intermediate `run.IKHt2t` identified a missing Context import in the test module, corrected before final registration. Private probes under `_build/direct-loops` retain the preliminary flat-selector attempt and the interrupted redundant reader conversion proof. The registered reader uses the existing finite-table β lemma with explicit arguments.
+
+Acceptance in `_build/direct-loops-accept.4agwinpu` exited 0. Rocq 9.2 checked nine modules and all 21 marked declarations, plus ten independently stated results. All 432 loaded objects were covered, 11 directly and 421 by prior hashes. The context matched the fresh 150-library pristine baseline. The constructive programs have a separate 430-library dependency check. Eight original normalizing-substitution Wasm cases gave the expected verdicts. The 15,793,890-byte classifier checked at universe nine in 7.117 seconds and failed at universe seven. The two refuters occupied 331,172 and 331,916 bytes. The archive's 89 entries were read back, SHA-256 `db4dba1f84fa7b12f1cddf1fb7d4368eea7480b7e9935044b3eefceaf946592d`. The shared weekly meter moved from 32% to 34% during this run. [Reproduction commands](verification/direct-loops/README.md) · [Receipt](verification/direct-loops/receipt.json)
+
+## 4 December — low-carrier obstruction and algebra-first graph refuters
+
+The registered build `run.L6bsXV` exited 0 on the Published, Raise and Six roots. Final acceptance in `_build/direct-algebra-accept.kpi2wtmj` exited 0. Eight modules produced 21 closed assumption reports. All ten independent ascriptions were closed. The kernel checked 18 libraries directly and 416 loaded objects matched accepted SHA-256 digests. The resulting context matched the fresh 150-library pristine baseline. The separate constructive roots loaded 418 libraries and excluded the metatheoretic rigidity and combinatory canonicity modules. All 100 archive members passed readback. Receipt SHA-256 is `d09b948db18f3944b868348ae600f8c3dfc8c614bdbf994a354144bc04c615eb`. The earlier successful run in `_build/direct-algebra-accept.xcim_kfh` preceded the separate constructive dependency check. [Commands](verification/direct-algebra/README.md) · [Receipt](verification/direct-algebra/receipt.json)
+
+Ten stock normalizing-substitution Wasm cases gave the expected verdicts. The 4,228,902-byte sequential refuter checked in 4.115 seconds on the final run. The same 27,251-byte specialized constant-program term passed at its new false claim and was rejected at both the true output and the original graph premise. The shared weekly meter moved from 30% to 32% during the run, against a 40-point cap. The stopping condition was the checked obstruction and resulting change of strategy. [Test cases](verification/direct-algebra/Replay.v) · [Roadmap](DIRECT-WITNESS-ROADMAP.md)
+
+## 4 December — certified premise reuse and finite output separation
+
+The pinned Rocq 9.2 registered runs `run.gWkUyK`, `run.aoJfjR` and `run.eX5RkH` finished with exit 0. Fresh acceptance in `_build/direct-premise-accept.2c969jty` finished with exit 0. All 40 marked reports across eleven source modules and all nine independent ascriptions were closed. Of 421 loaded libraries, 16 received direct kernel checks, including all eleven new units, and 405 matched previously checked or pristine objects by digest. The assumption context matched the separate 150-library pristine run. All 105 evidence archive members passed readback. Receipt SHA-256 is `55f842ffbcc9472e0a684d59634f47afb38b1a4613661b50d2d52e9717edccb9`. The initial independent probe in `_build/direct-premise-accept.lls2mub4` used the wrong namespace for the index-zero variable. The final probe uses `CommonCodes.V0`. [Exact commands](verification/direct-premise/README.md) · [Receipt](verification/direct-premise/receipt.json)
+
+The stock normalizing-substitution Wasm checker gave all eleven expected verdicts. The complete 15,801,123-byte Bottom-query classifier passed at universe nine in 6.649 seconds and failed at universe seven. The 1,267,735-byte installed application reader passed at its own dependent type. The six-state predicate passed its rank-seven check, failed its rank-one check and gave opposite outcomes on the actual and conflicting empty-program rows. These runs check classifier and subprogram types. A closed direct inhabitant has yet to be constructed. The shared weekly meter moved from 29% to 30% under the 40-point cap. [Proof guide](../../theories/self_consistency/direct_witness/premise/README.md) · [Revised decision](DIRECT-WITNESS-ROADMAP.md)
+
+## 4 December — arbitrary-word counterexample, repair and open trace
+
+The pinned registered builds `run.j34ijC`, `run.LMI9Sc` and `run.tW7GUT` exited 0. Final acceptance in `_build/direct-word-accept.h7sq80bv` exited 0. All 30 marked assumption reports and nine independent ascriptions were closed. The kernel checked ten libraries directly, including all eight new modules. The other 404 loaded libraries matched accepted object hashes. The context matched the independently rebuilt 150-library pristine baseline. The receipt and archive were read back byte-for-byte, including all 95 archive members. Receipt SHA-256 is `9dfa758b779cb4bf78a73eb9d6e9a0867e1c67f4fe3665dbdd552ad36ada7ed9`. [Commands and scope](verification/direct-word/README.md) · [Wire results and hashes](verification/direct-word/receipt.json)
+
+The 14,522,263-byte Bottom classifier passed its rank-seven check in 5.939 seconds. The other eight Wasm verdicts also matched, including rejections for the wrong classifier universe, the empty source as present, and the rank-one claim on the trace generator. The independent evaluator checked 65 arbitrary finite trees, 65 singleton aliases and the 66,961-bit application source. The first quota reading available at intake was 24% from an earlier sample. Fresh samples during the run went from 28% to 29%, within the 40-point cap.
+
+The first registered probe, `run.TD1hK3`, caught a misnamed codec lemma. An early private `Fixed.ranked` proof spent 91 seconds unfolding the program before interruption. The final proof applies the parameterized rank theorem to explicit arguments. The full normalizer used for a first proof of the open composition equation exhausted 2,048 steps. The registered theorem uses sound head conversion. A preliminary executable probe lacked a Boolean notation import. Its successor completed with seven modules before the open trace test was added. The final eight-module candidate includes all these corrections. The current [state](STATE.md) and [roadmap](DIRECT-WITNESS-ROADMAP.md) distinguish the Rocq admission theorem on finite inputs from the remaining open PTS obligation.
+
+## 4 December — complete direct binary classifier
+
+Pinned Rocq 9.2 registered `DirectBinary.Boundary` and `DirectBinary.Control` with their dependencies in `_build/rocq-dev-logs/run.80zxDN` (exit 0). The final independent run in `_build/direct-binary-accept.804xm4mq` exited 0. Its 32 marked assumption reports and five independent ascriptions were closed. Of 409 loaded libraries, 73 received direct kernel checks and 336 matched accepted object hashes. The context matched the separate 150-library pristine baseline. The ten Wasm inputs produced eight accepts and both expected rejections. All 109 archive members passed readback. The delivered receipt and archive matched the final working copies byte for byte. Receipt SHA-256 is `42722839627d8d532983bab1f5b1e4f92e8f11da14c0a3f96a405ebc4b6de1f9`. The shared weekly meter moved from 21 to 24 within the 20-point cap. [Exact commands](verification/direct-binary/README.md) · [Receipt](verification/direct-binary/receipt.json)
+
+An exploratory proof and an independent type ascription attempted to expand the quoted ground computation during unification. The proofs use the general lemmas with those constants locally opaque during checking. The constructor definitions remain available for extraction. Qualified references also allowed monolithic extraction without exporting a whole-module alias. The final candidate includes the parser's bounded cursor lookahead. `_build/direct-binary/seal-final.log` records its separate acceptance run.
+
+## 4 December — converted neutral formation and classifier wire bound
+
+Pinned Rocq 9.2 registered the new sources in `_build/rocq-dev-logs/run.ke2mBc` and `run.4S1Q0r`, both exit 0. The independent run in `_build/direct-admission-accept.jkz5kgkk` used the fresh pristine comparison in `_build/direct-admission/upstream`. All 342 libraries were covered, 24 marked reports and four independent ascriptions were closed, and all nine Wasm cases matched their expected outcomes. The 98-member archive was read back. Receipt SHA-256 is `059ffde067b0e01b6af79ec62fcdcf1d0c883a29933ee45159843f402c7fc59e`. [Commands and scope](verification/direct-admission/) · [Receipt](verification/direct-admission/receipt.json)
+
+An exploratory whole-formula size calculation in `_build/direct-admission/Measure.log` exceeded a 120-second CPU limit. The final proof prices seven literal clauses and proves monotonicity under addition of the remaining clauses. Its bounds are sufficient to decide the wire question. The complete flat consistency classifier was never allocated. [Checked prefix theorem](../../theories/self_consistency/direct_witness/admission/Prefix.v)
+
+## 4 December — changed-binder and second-use replay
+
+Use `bash tools/check-rocq-dev.sh theories/self_consistency/direct_witness/binder/{Second,Control,Boundary,Worker}.vo`. The frozen registered run was `_build/rocq-dev-logs/run.F7xlbZ` on the existing source-pass cache. The separate verifier reads that cache, checks the current source digests and performs fresh assumption, kernel and wire checks. The command, source extracts, Wasm inputs and replay procedure are in the [experiment directory](verification/direct-binder-test/).
+
+Final acceptance in `_build/direct-binder-accept.qvn1c1zl` exited 0. The archive was read back at its handoff destination, including all 17 matching source files. Receipt SHA-256 is `1fa3b01aefd7e81e61747f095cbfaf9ea07d36008ab9639506d2bb979a786f5f`.
+
+During development, full normalization of an open traversal equation exhausted its test fuel. The final proof uses the existing sound head-conversion comparison. An initial independent ascription lacked the import registering transitivity of β-equivalence. Its kernel stage completed, and the corrected ascription compiled before the fresh final audit. Executable replay specializes physical source addresses before evaluating the two hereditary traversals. The unspecialized specimen has a separate flat size measurement. [Evidence and scope](verification/direct-binder-test/README.md)
+
+## 4 December — direct hereditary-substitution and application pilot
+
+Pinned Rocq 9.2 recompiled 17 pilot units with 52 closed assumption reports. All 322 loaded libraries were covered by 34 direct kernel checks and 288 prior exact hashes. The resulting kernel context matched the fresh 150-library pristine build. Fifteen independently encoded original subject/classifier pairs passed wire readback and their expected Wasm checks, including two rejections. Fresh verifier and both focused registered builds exited zero. An obsolete proof attempting to expand the unary identity number was interrupted. The corrected bound specializes the general binary theorem. [Reproduction and development notes](verification/direct-witness-pilot/README.md) · [Receipt](verification/direct-witness-pilot/receipt.json) · [Commands, logs and original terms](verification/direct-witness-pilot/evidence.tar.gz)
+
+## 3 December — closed finite-diagram typing and independent counterexample test
+
+From the repository root run `python3 -B docs/direct-r-handoff/verification/finite-reflection/verify.py _build/rank-fragment-dec3/target-8sxvfz3z` after restoring the optional Hw integration. The fresh build at `_build/finite-reflection-r9ljcjtr` returned zero. Rocq compiled all seven companion modules and printed 13 closed assumption reports. Its kernel checked all seven plus two baseline anchors directly. Each of the other 5,351 loaded objects matched an archived accepted digest. The complete context matched the separate 150-library pristine run. All 37 archive entries and all seven working source digests passed readback from the handoff destination. [Receipt](verification/finite-reflection/receipt.json) · [Verifier](verification/finite-reflection/verify.py) · [Commands, logs and sources](verification/finite-reflection/evidence.tar.gz)
+
+During development, reducing the encoded checker matrix during conversion exhausted two 100-second trials and a superseded unbounded scratch run was interrupted. The accepted proof uses the existing bounded correspondence theorem with the literal matrix opaque during conversion. An early consumer build ran before its prerequisite object had finished. The accepted run compiled the final sources sequentially. The article build uses a writable temporary TeX cache and appends the first-page footnote to the template preamble before the class parses it. Reproduce the PDF and check its Rocq extracts with `bash internal-consistency/build.sh`. [Reviewer instructions](../../internal-consistency/README.md)
+
+## 3 December — finite H replay and actual zero-margin PTS instance
+
+Run `python3 -B docs/direct-r-handoff/verification/step3-rank-fragment/verify.py` and `python3 -B docs/direct-r-handoff/verification/step3-rank-fragment/verify_target.py` from the repository root with the restored optional Hw bundle. Rocq 9.2 exited 0 in both fresh directories. The arithmetic run, `_build/rank-fragment-dec3/audit-b06kwv1v`, compiled 126 units and produced 238 closed reports. Its kernel checked all 570 loaded libraries. The integration run, `_build/rank-fragment-dec3/target-8sxvfz3z`, compiled 130 units and produced 223 closed reports. Of 5,384 loaded libraries, 250 were checked directly and 5,134 matched previously verified object hashes. Each kernel footer exactly matched its separate pristine 150-library run. Readback from the published archives verified all 394 and 408 members and every corresponding working source.
+
+An early arithmetic run lacked the new Observer module in its build list. The intermediate run through rank choice passed. The two optional caches used different PTSrk fingerprints. The integrated build recompiled the client and three supplemental hierarchy units on Step 2's load path, then checked the actual source, R deduction and original typing in one environment. These are scoped audits of the optional clients and their dependencies. [Arithmetic receipt](verification/step3-rank-fragment/receipt.json) · [Integrated receipt](verification/step3-rank-fragment/target/receipt.json) · [Development logs](verification/step3-rank-fragment/development.tar.gz)
+
+## 3 December — quantified separation on one rank domain
+
+From the repository root run `python3 -B docs/direct-r-handoff/verification/step3-rank-prefix/verify.py` with the restored optional Hw load path. The final fresh run in `_build/rank-prefix-dec3/audit-sb7er_yf` exited 0 on pinned Rocq 9.2. It compiled 99 units, including 20 new production modules and the independent suite of 15 ascriptions and controls. All 194 marked reports were closed. The kernel directly checked all 543 libraries in the closure and reproduced the fresh 150-library pristine assumption context. At the handoff destination, readback matched all 313 archive members and all 99 working source hashes. The earlier acceptance run covered 96 units before the addition of the maximal-rank proof for the unbounded instance. Draft failures and both development and probe commands are in the 107-member development archive. Verification covered the optional client and its dependencies. [Verifier](verification/step3-rank-prefix/verify.py) · [Receipt](verification/step3-rank-prefix/receipt.json) · [Sources and exact logs](verification/step3-rank-prefix/evidence.tar.gz) · [Development logs](verification/step3-rank-prefix/development.tar.gz)
+
+## 3 December — least search on the existing rank domain
+
+From the repository root run `python3 -B docs/direct-r-handoff/verification/step3-rank-minimum/verify.py` with the restored optional Hw load path. The fresh Rocq 9.2 run in `_build/rank-min-dec3/audit-4g2rwwrz` exited 0. It compiled 78 units, including nine new production modules and seven new independent ascriptions and controls. All 139 marked reports were closed. The direct kernel pass checked every one of 522 loaded libraries. The assumption context matched a fresh 150-library pristine run. Readback at the handoff location verified 250 evidence members and all 78 working source digests. The development archive includes draft proof errors relating to binder environments and the bounded predecessor control. The optional-client audit was the verification scope. [Verifier](verification/step3-rank-minimum/verify.py) · [Receipt](verification/step3-rank-minimum/receipt.json) · [Logs and sources](verification/step3-rank-minimum/evidence.tar.gz) · [Development logs](verification/step3-rank-minimum/development.tar.gz)
+
+## 3 December — binary intersection and numerical support
+
+From the repository root run `python3 -B docs/direct-r-handoff/verification/step3-rank-intersection/verify.py` with the restored optional Hw load path. The final Rocq 9.2 run in `_build/rank-meet-dec3/audit-sxrhrq3h` exited 0 after compiling 68 units and directly kernel-checking all 512 loaded libraries. Its 112 marked reports were closed and its assumption context matched the fresh 150-library pristine context. Published archive readback checked all 220 entries and all 68 working source digests. The first acceptance run covered 67 units. The final run adds the converse from actual set witnesses to all numerical bit indices and an independent type ascription. Incremental proof errors, including binder-renaming mismatches and a missing explicit context, are in the development archive. [Verifier](verification/step3-rank-intersection/verify.py) · [Receipt](verification/step3-rank-intersection/receipt.json) · [Full logs](verification/step3-rank-intersection/evidence.tar.gz) · [Development logs](verification/step3-rank-intersection/development.tar.gz)
+
+## 3 December — singleton separation and the previous-domain test
+
+Run `python3 -B docs/direct-r-handoff/verification/step3-rank-separation/verify.py` from the repository root with the restored optional Hw load path. The final fresh run exited 0 in `_build/rank-sep-dec3/audit-weuidpc9`. It compiled 56 units, recorded all 90 marked reports closed and directly kernel-checked 500 libraries. The result matched the fresh 150-library pristine context. All 184 evidence entries and all 56 working source digests passed a second readback at the handoff destination. The earlier acceptance run covered 55 units; the final run also checks the previous-domain power witness and expanded control. A development wrapper exceeded its 90-second limit with unrestricted proof search; its corrected list-construction proof completed in the fresh run. [Verifier](verification/step3-rank-separation/verify.py) · [Receipt](verification/step3-rank-separation/receipt.json) · [Commands, logs and sources](verification/step3-rank-separation/evidence.tar.gz) · [Development logs](verification/step3-rank-separation/development.tar.gz)
+
+## 3 December — literal rank-domain extensionality and hierarchy
+
+From the repository root run `PYTHONDONTWRITEBYTECODE=1 python3 docs/direct-r-handoff/verification/step3-rank-ext/verify.py` with the restored optional Hw load path. Exit 0. The independent build compiled 42 units including the literal positive and negative controls. All 68 marked declarations reported closed. The direct kernel pass checked every one of 435 libraries and reproduced the fresh 150-library pristine assumption context. All 142 evidence members were checked again at the handoff destination, and the working source hashes matched. The development archive preserves the timed incremental logs, including two 90-second draft timeouts in Bank. Explicit agreement on the free arithmetic registers removed the expensive conversion. The independent acceptance build used the corrected source. [Replay and controls](verification/step3-rank-ext/README.md) · [Exact commands, exits, timestamps and sources](verification/step3-rank-ext/evidence.tar.gz) · [Incremental logs](verification/step3-rank-ext/development.tar.gz)
+
+## 3 December — two-variable hierarchy on the successor branch
+
+The optional Hw client rebuilt 27 modules, recorded 45 closed reports and directly kernel-checked all 425 libraries. The context matched the one from a fresh 150-library pristine build. The independent regression compared the old and new sentences on the same cofinal split family. All 97 archived entries and current source hashes passed readback. Incremental failures involved context weakening and explicitly instantiating substitutions under two binders. The final focused run exited zero. Reproduce with `PYTHONDONTWRITEBYTECODE=1 python3 docs/direct-r-handoff/verification/step3-rank-cut/verify.py`. [Verification, commands and scope](verification/step3-rank-cut/README.md)
+
+## 3 December — generalization on the arithmetic cut
+
+The optional Hw client rebuilt 22 proof units and three control units in a fresh directory, including the earlier assignment and numerical checker libraries. The kernel checked all 416 loaded libraries directly and reproduced the assumption context of a fresh 150-library pristine run. All 45 marked reports closed. The archive preserves 91 verified members, including source copies, command arguments, exits, timestamps, hashes and logs. The development loop corrected context renaming across two binders and explicit context arguments in the reflexivity control. The whole-repository CI suite was outside this focused check. Reproduce with `PYTHONDONTWRITEBYTECODE=1 python3 docs/direct-r-handoff/verification/step3-generalization/verify.py`. [Evidence](verification/step3-generalization/README.md)
+
+## 3 December — direct Hw proof and the proof-specific R feasibility test
+
+The four verification units compile against the pinned zero-margin load path. Fourteen libraries received a direct kernel check and 5,125 matched previous or pristine hashes. The final assumption context matched the fresh 150-library upstream build. The separate diagnostic plugin port changes only its Rocq 9.2 registration. Its step-limit exits were expected on the actual root, with positive controls for continuations and Hilbert constructors. The native checker independently ran the three candidate controls on the original target. The replay, exact commands, bounded exits, shared templates and read-back archive are recorded with the experiment. [Reproduction and logs](verification/step3-proof-specific/README.md)
+
+## 3 December — stopped HFinite selection and proof replay
+
+The optional Hw client uses pinned Rocq 9.2, both Hw load paths in their recorded order, and the original downloaded bundle. The core receipt covers 39 production units and five independent probes, with 81 production and ten probe closure reports. The first supplement checks the ordinal counterexample and the eighteen-field choice. The second directly kernel-checks 421 libraries, including literal parameterized Hw separation and its three-line positive control, with 42 production and ten probe reports. Each receipt records source hashes, commands and exits, a fresh upstream assumption comparison, and archive readback. [Core and replay commands](verification/step3-finite-selection/README.md) · [Negative-control supplement](verification/step3-finite-selection/supplement/README.md) · [Selected separation](verification/step3-finite-selection/selected-separation/README.md)
+
+The complete finite-branch acceptance added 26 units and two independent probes. All 63 marked reports were closed. The kernel directly checked 446 libraries, with zero uncovered and a byte-identical pristine assumption context. The combined object-R endpoints cover every actual axiom, arbitrary checker-accepted HFinite proof lines and the split-model retest for every standard prefix. The pre-existing project-wide CI was outside this optional Hw replay. [Complete receipt](verification/step3-finite-selection/complete/receipt.json) · [Literal checker probe](verification/step3-finite-selection/complete/Checker.v)
+
+The equation linking Step 2’s actual zero-margin target uses a different compiled copy of `PTSrk.Syntax` from the optional finite-branch baseline. Directly mixing the earlier objects failed first at `PTSHw.HWFormulaC` and then at the elementary arithmetic syntax. The compatible build retains the accepted joint Step 2 closure and recompiles the affected optional clients from source. Its root `Algebraic.Actual.stopped` compiled and printed closed under the global context with explicit metatheoretic DNE as an argument. [Target source](../../theories/self_consistency/hw_transfer/Algebraic/Actual.v) · [Rebuild driver](verification/step3-finite-selection/zero-margin/rebuild.py)
+
+The joint target probe spells out the original classifier translation at margin zero and the metalogical DNE parameter. The audit covered 5,262 libraries: 128 direct kernel checks and 5,134 exact inherited object hashes. The assumption context matched pristine. All 131 source and 259 evidence archive members passed readback. A second fresh source run using the published rebuild driver compiled 123 units, including the original base-H proof inclusion. [Target receipt](verification/step3-finite-selection/zero-margin/receipt.json) · [Second run and command](verification/step3-finite-selection/zero-margin/rebuild-result.json)
+
+## 3 December — two-variable hierarchy obstruction and guarded W2
+
+The final arithmetic replay compiled 25 units, including four existing proof-line dependencies and an independent literal statement. It produced 62 closed assumption reports. Its recursive kernel check covered all 411 loaded libraries from 23:29:32 to 23:30:32 UTC on 2 December, exit 0. The independent W2 run built the relevant sources, checked 219 libraries and obtained nine closed reports, including direct original typechecking at the expanded classifier. Both kernel contexts match the fresh pristine closure of 150 libraries. The source and evidence archives passed member-by-member readback. The W2 archive has its own receipt. [Combined receipt](verification/step3-witness-and-hull/receipt.json) · [W2 receipt](../../theories/self_consistency/hw_transfer/HullTest/verification/receipt.json)
+
+The arithmetic integrator's first attempt collapsed two Hw load-path entries into one and failed to locate Hw.Syntax. The final compiler invocation preserves both directories in order. The first independent W2 pristine replay failed on an unqualified upstream import, corrected by using the upstream recursive load path. The final receipts record the successful invocations and the package retains both diagnostics. Run `python3 theories/self_consistency/hw_transfer/RankCountermodel/replay.py _build/witness-next --hierarchy _build/step3-hierarchy-run/verified` and `python3 theories/self_consistency/hw_transfer/HullTest/replay.py _build/hull-next` in fresh destinations. [Ascription, evidence and commands](verification/step3-witness-and-hull/README.md)
+
+## 2 December — R hierarchy replay and controls
+
+The optional source replay ran on Rocq 9.2 with OCaml 4.14.2. It compiled the 30 prior units from the pinned input set, checked their 317-library closure, then compiled 19 further units including the independent literal probe. The last recursive kernel run directly checked all 335 loaded libraries, from 22:57:46 to 22:58:43 UTC, exit 0. The additional stage printed 52 closed reports, including 34 in the new proof modules and four in the probe. Its assumption context is byte-identical to the independent fresh 150-library build at upstream `723cf2ec61c737ae82ba33d2e7db44f650122b0e`. The standalone ordinal counterexample replay also passed. [Commands, logs and readback](verification/step3-hierarchy-test/README.md)
+
+Development caught an under-specified arity in the independent closed-sentence ascription. The checked probe specifies arity zero. A smaller source replay succeeded before the standard-input ranks and positive controls were added. The final replay uses one coherent fresh snapshot and retains prior stage diagnostics separately. Receipt SHA-256 `21487516e386a79d727241266414f43823b8e8ed778c8d7e39916bf3c618bf34`. The 25-member source archive and 211-member evidence archive passed member-by-member readback. The next exact check is `python3 theories/self_consistency/hw_transfer/HierarchyTest/replay.py _build/hierarchy-test-next` with a fresh destination. [Literal ascription](verification/step3-hierarchy-test/Literal.v) · [Receipt](verification/step3-hierarchy-test/receipt.json)
+
+## 2 December — Step 3 uniform interpretation pilot
+
+The optional Hw client uses Rocq 9.2 and the registered Step 2 endpoint with the restored Hw 9.2 sources. The November fixed-level objects and the registered PTS library disagree on the `PTSrk.Syntax` object fingerprint. The intake rebuilt the shared dependencies in a coherent load path and directly checked the combined H and PTS clients. Its closure contains 5,113 libraries, with 331 direct kernel checks, 4,782 prior exact matches and the same assumption context as a fresh pristine check of 150 libraries. [Intake receipt](verification/step3-uniform-test/intake/receipt.json)
+
+The development logs in `_build/step3-target-run` retain the initial missing `Hilbert.certificate` import, the ABI mismatch, the timed-out unfolding of the large selector and the successful rechecks. `Cut.fm_free` uses the actual free registers of a template, and `Successor.interpreted` selects the hypotheses at their known binder positions. `cut-final`, `partial-final` and `successor-final` check those sources against the repaired capacity formula. The fresh `final-mixed` run compiles the full-target `Trial` client against the current PTS ABI. The zero-capacity and folded-table regressions pin the earlier versions separately. [Capacity regression](verification/step3-uniform-test/capacity-regression/receipt.json) · [Full target](../../theories/self_consistency/hw_transfer/UniformInstance/Trial.v)
+
+The final joint audit checked 41 project modules plus three independent test modules. It recorded 119 closed assumption reports and covered all 5,153 loaded libraries through 48 direct kernel checks and 5,105 exact digest matches. The assumption context matched the independent pristine check. The replay script accepts a fresh work directory and either `--rebuild` for the archived project sources or `--frozen DIR` for the accepted object tree. [Joint receipt](verification/step3-uniform-test/receipt.json) · [Replay script](verification/step3-uniform-test/replay.py)
+
+The supplemental check covered the fixed-carrier deductions, standard-height uniqueness and external compactness. Its kernel checked 11 libraries directly and matched the other 5,127 to accepted digests. All 28 named reports closed. Both archives passed readback. [Supplemental receipt](verification/step3-uniform-test/supplement/receipt.json)
+
+## 2 December — unconditional Step 2 endpoint
+
+Registered run `q2nW6B` compiled the 53 requested units in 17 registrations under `source_coherence/formation_depth/operator/equality/final_completion` and exited 0. Start 20:48:59 UTC, finish 20:50:30 UTC, elapsed 91 seconds. The command, start/end timestamps and full compiler transcript are in `_build/rocq-dev-logs/run.q2nW6B/`. The final two assumption reports are for `ManuscriptStepTwo.Endpoint.elaborate` and `.consistency`. A separate private load path checked the same declarations, with commands, versions and hashes in `_build/dec2-step-two-literal/receipt.json`.
+
+Registered runs `SGvth7`, `S71xEE`, `pUKXR2`, `9d5VE0`, `rBVKhw`, `ZwG8uv` and `0P8KDJ` exposed Rocq library-path collisions in the nested theories. The repairs preserve the logical library names, declare the containing theories before their descendants and put the product-shape interface beside its consumer. An attempted mixed private/registered read in `_build/dec2-step-two-root/Endpoint.log` also detected incompatible `Transport` object fingerprints. The successful run used one registered load path throughout. [Public theorem](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/complete/Endpoint.v)
+
+The independent frozen audit covered 4,788 objects with 68 direct kernel checks, 4,720 earlier digest matches, zero uncovered objects and an identical 150-library pristine context. It records 60 closed marked declarations and nine closed deductions across six probe files. The literal guard probe expands both quantified variables and the relativized original matrix. The source and evidence archive SHA-256 digests and all 83 and 76 file members were read back. Receipt SHA-256 `b1a8775baff8d618069f10d4e0827155dedcffd658da93f171a07a2525ef748c`. [Verification receipt](verification/step2-parallel-continuation/paired-writer/binder-final/receipt.json)
+
+## 2 December — whole-source writers and full-tag equality
+
+Pinned Rocq 9.2 registered runs `T57v1f`, `ppSluq` and `IrbeGF` exited 0. The initial composite takes three source-case arguments and concludes the original guarded EA sentence. The first independent audit matched the fresh 150-library context. It covered all 4,083 loaded objects and checked 82 marked declarations. The build history includes the failed attempts, including the missing transitive lookup loadpath in reflexivity, and the successful reruns. [First receipt](verification/step2-parallel-continuation/paired-writer/receipt.json) · [Registered commands, exits and log paths](verification/step2-parallel-continuation/paired-writer/registered-runs.json)
+
+Reproduce the registered target with `PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" DIRECT_R_JOBS=6 bash tools/check-rocq-dev.sh theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/changed/Endpoint.vo`.
+
+The independent signed audit covered all 4,715 loaded objects, with 122 direct kernel checks and 4,593 matched by digest. It includes the three-case composite. Registered run `NsGwcA` compiled the two-binder reduction in 211 seconds. Its transitivity proof uses the physical source position and recovers the same annotated midpoint for both child calls. [Signed audit](verification/step2-parallel-continuation/paired-writer/signed/receipt.json) · [Two-binder endpoint](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/changed/Endpoint.v)
+
+The observed measured cut and shift for the changed context have separate direct compiler receipts. Registered runs `u6Phhr` and `wwSMte` also checked the new binder components. The cancellation readback accepts the measured cut result and the actual adjacent shift, even when their raw tables differ. The first open proof connects the two constructions on the selected shifted-body tag and identifies the converted variable donor at index zero. [Binder components](verification/step2-parallel-continuation/paired-writer/binder-components/receipt.json)
+
+The independent readback of `consistency_from_binders` rechecked 17 objects and matched 4,706 by digest. Its literal statement probe requires exactly the two binder cases. The context matched the 150-library pristine baseline. [Final endpoint audit](verification/step2-parallel-continuation/paired-writer/changed/receipt.json) · [Adjacent cancellation readback](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/cancellation/Observed.v)
+
+## 2 December — whole-source formation and paired-writer entry
+
+Pinned Rocq 9.2.0, Equations 1.3.2+9.2 and Dune 3.23.1. Registered run `1rZFki` passed the 16-rule walk, physical child selection and original Bottom formation. Final run `yhlnqq` explicitly requested all 77 source modules in 18 libraries, including `Root.at_entry`. It ran from 17:10:49 to 17:11:25 UTC and exited 0. Earlier registered trials exposed nested library mappings for `ManuscriptSourceDescendants.Binary`; the final stanzas include its enclosing libraries in load-path order. Scratch invocation `lBReuy` referenced an invalid target and exited 1. [Registered commands and exits](../../_build/rocq-dev-logs/run.yhlnqq) · [Proof and audit archive](verification/step2-parallel-continuation/source-assembly/receipt.json)
+
+The frozen audit recorded 147 closed marked declarations, 17 independent specimen modules and 3,924 covered objects. It directly checked 216 and matched 3,708 prior or pristine hashes, with zero uncovered and a byte-identical fresh 150-library assumptions context. The tests exercise different but equal binder domains, an open body using the changed variable, and a generated operand typing whose serialized code exceeds both enclosing application keys. Both archives passed member readback. Receipt SHA-256 `95940983583558a4075cb25affdc3ab34439b620fd3c498ad7586774f4f1226d`. [Acceptance report](verification/step2-parallel-continuation/source-assembly/README.md)
+
+Recheck the public targets with `DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" bash tools/check-rocq-dev.sh theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/whole_start/Root.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/whole_start/Child.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/whole_pair/IndexLeaf.vo`.
+
+## 2 December — measured original application congruence and β
+
+Pinned Rocq 9.2.0, Equations 1.3.2+9.2 and Dune 3.23.1. Run `AA4hBq` explicitly built all 51 frozen modules across eight libraries. It started at 15:41:22 UTC, completed at 15:41:59 and returned exit 0. Earlier runs exposed a missing registered target in the old resume command, namespace ordering, a cycle between the family and application libraries, a Dune lock collision and a syntax error. The common-table consumer now lives in the caller library. The history preserves the commands, timestamps, exits, first diagnostics and log hashes for the ten incremental runs. [Registration history](verification/step2-parallel-continuation/measured-equality/registration-history.json)
+
+The independent kernel ran at 15:44:17–15:44:28 UTC. Coverage was 3,717 objects, with 79 direct checks and 3,638 matching prior hashes. All 76 production and 36 specimen reports closed, and the final context matched pristine. Five additional probes checked 19 declarations including donor height transport, the physical binders and the conditional assembly. The source and evidence archives passed a second local hash check and member readback. Receipt SHA-256 `30783d04ba562d6d94151800c16ea10d756390da94012a38bb22ecde7b0672c0`. [Receipt](verification/step2-parallel-continuation/measured-equality/receipt.json) · [Evidence archive](verification/step2-parallel-continuation/measured-equality/macos-evidence.tar.gz)
+
+Recheck the public targets with `DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" bash tools/check-rocq-dev.sh theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/caller/Assembly.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/caller/Projecting.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Ticket.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta/Classified.vo`.
+
+## 2 December — dependent full substitution and paired rule 6
+
+Pinned Rocq 9.2.0, Equations 1.3.2+9.2, Dune 3.23.1. Registered run `x4A1qL` requested all 81 modules, started at 14:42:47 UTC and exited 0 at 14:43:22 UTC. The early run `9vRaMM` failed on nested load-path resolution. `NfN3AB` passed the 77-module intermediate tree. The first 81-module run `wcp9kf` exposed a missing transitive load path at the new caller. Declaring `ManuscriptSourceDescendants` in its Dune stanza fixed the final registration. The exact final command, source and registration hashes, exit and timings are recorded in the receipt and archives. [Receipt](verification/step2-parallel-continuation/dependent-binder/full-substitution/receipt.json) · [Evidence](verification/step2-parallel-continuation/dependent-binder/full-substitution/macos-evidence.tar.gz) · [Sources](verification/step2-parallel-continuation/dependent-binder/full-substitution/sources.tar.gz)
+
+Rocq checked all 81 registered modules in 11 libraries. The independent audit covered 3,818 objects, with 142 checked directly and 3,676 matched by digest. All 144 marked assumption reports closed. The assumption context matched the fresh 150-library pristine run. Coverage includes 14 separately compiled specimen modules. The checks exercise a lifted open compound operand, a surviving binder variable, and rejections for stale indices, capture and an incorrect annotation grade. Receipt SHA-256 `382b642e3685e611c461d11f169dd9ee13c94cc52f7fced79ec998f44e727567`. Logs for the registered jobs are in `_build/rocq-dev-logs/run.{9vRaMM,NfN3AB,wcp9kf,x4A1qL}`. Independent working logs are in `_build/dependent-subst-audit.vQN5cveG/production`.
+
+## 2 December — faithful extension and the original-bank family lookup
+
+Pinned Rocq 9.2.0 registered 69 modules in 18 libraries. The all-module command in `run.w2HL8f` started at 09:22:29 UTC and exited 0 at 09:22:31 UTC on the warm cache. Earlier registered trials exposed nested Dune load-path ordering, a missing arithmetic import and proof-argument or binder issues. The development record retains each registered command, run time, exit, log path and log hash. [Development log index](verification/step2-parallel-continuation/dependent-binder/faithful-extension/development.json)
+
+The fresh candidate kernel ran at 09:25:35–09:26:13 UTC. It checked 170 of 3,839 loaded objects directly and matched 3,669 previously accepted hashes, covering the entire closure. The assumption context matched a fresh 150-library pristine check. All 104 marked reports closed. Independent deductions unpack the actual binder and variable outputs and the two lookup contracts. The nested free-index specimen checks both a stale body and a swapped grade. Source and evidence archives passed member readback. [Audit and commands](verification/step2-parallel-continuation/dependent-binder/faithful-extension/receipt.json) · [Source archive](verification/step2-parallel-continuation/dependent-binder/faithful-extension/sources.tar.gz) · [Kernel evidence](verification/step2-parallel-continuation/dependent-binder/faithful-extension/macos-evidence.tar.gz) · [Binder specimen](verification/step2-parallel-continuation/dependent-binder/faithful-extension/binders/README.md)
+
+The next incremental command is `DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" bash tools/check-rocq-dev.sh theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/literal_binder/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/complete/Clauses.vo theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/tagged_product/Caller.vo`.
+
+## 2 December — full-tag shift at older lookup
+
+Pinned Rocq 9.2.0 registered all 64 source modules in 13 libraries. Run `twgjdH` started at 07:53:08 UTC, completed at 07:53:39 UTC and exited 0. Its complete target list and command are recorded in `_build/rocq-dev-logs/run.twgjdH/command.txt`. Runs `sVjRu6`, `yHjlZL`, `gMRGFE`, `jaVeaU`, `NM1FhF` and `XL85aZ` exited 1 during integration. The fixes cover import and Dune loadpath ordering, a shadowed name and explicit proof arguments. Run `Kj9exZ` passed at the physical frame before the final trace-digit wrapper. The numerical price proof decomposes substitution before applying the expression bound. [Price proof](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/funding/Price.v)
+
+The independent kernel ran at 07:55:16–07:55:28 UTC. The 84 marked assumption reports closed. Of 3,685 loaded objects, it checked 67 directly and matched 3,618 prior hashes, with zero uncovered. Its global assumption context matched the fresh 150-library pristine run. Seven independent probe files produced nine further closed reports. The source and evidence archives passed a second member-by-member comparison. Receipt SHA-256 is `8ccb65f05ef41975da8836392a34baf37c522a737aec7a894d863e8601d5fdf6`. The separate examples test dependence on the actual source context, padded independent formations and cutoff under two binders. [Production check](verification/step2-parallel-continuation/dependent-binder/lookup/full-shift/receipt.json) · [Changed context](verification/step2-parallel-continuation/dependent-binder/lookup/full-shift/regression/README.md) · [Nested cutoff](verification/step2-parallel-continuation/dependent-binder/lookup/full-shift/cutoff/README.md)
+
+## 2 December — arbitrary original variable lookup
+
+Registered run `GoGKnO` built all 32 modules in the seven libraries under `source_coherence/formation_depth/variable/regular`. It ran from 05:03:41 to 05:04:29 UTC and exited 0. The source targets and complete command are in `_build/rocq-dev-logs/run.GoGKnO/command.txt`. Run `cAUNW0` first exposed a Dune load-path collision for `ManuscriptFormationHeight.Depth`. The repaired physical module passed in `i4A0bk`. Runs `LwOlFH` and `m05NN7` exposed a second collision for `ManuscriptSourceDescendants.Binary`. Declaring the enclosing formation library before its descendants fixed the registered caller. The private checks, including the incompatible intermediate object diagnostics, are in `_build/dec2-lookup-main/`.
+
+The fresh Rocq 9.2 kernel check finished at 05:05:43 UTC. The 64 named assumption reports closed. Coverage was 3,298 loaded objects, with 37 checked directly and 3,261 matching previously accepted objects. The global assumption context matched the fresh 150-library pristine context. The separate product-context regression checked all six specimen units and nine reports. [Main verification](verification/step2-parallel-continuation/dependent-binder/lookup/receipt.json) · [Specimen](verification/step2-parallel-continuation/dependent-binder/lookup/specimen/receipt.json)
+
+
+## 2 December — dependent binder and application
+
+With pinned Rocq 9.2, `run.NqQdma` built all 58 frozen modules in 13 Dune libraries in 34 seconds, exit 0. Earlier runs `mZaKuv`, `4dNlHF` and `VpYhwd` exposed an unfinished price signature and overlapping logical loadpaths. The final registrations resolve those loadpaths. All 105 named assumption reports closed. The separate kernel ran against all 58 focus objects, checked 80 objects directly, and matched 3,653 further objects by digest. Its assumption context matched a fresh 150-library pristine build. Exact commands, tool versions, frozen sources, probe statements, per-stage exits and archive hashes are in the [receipt](verification/step2-parallel-continuation/dependent-binder/receipt.json) and [evidence archive](verification/step2-parallel-continuation/dependent-binder/macos-evidence.tar.gz).
+
+The full-shift supplement built in registered run `LtS9ka` in 26 seconds, exit 0. Rocq checked its public module and two standard roots directly, with 2,885 exact predecessor matches, four closed reports, and the same pristine context. The separate theorem takes arbitrary independent measured EA formations on both sides and proves their full shift and grade agreement using funded native references. [Supplement and exact type probes](verification/step2-parallel-continuation/dependent-binder/shift/README.md)
+
+For incremental feedback at the two new public boundaries, run
+
+```bash
+t=theories/self_consistency/manuscript_step2
+DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" \
+  bash tools/check-rocq-dev.sh "$t/source_coherence/formation_depth/weak/horizon/Equality.vo" \
+  "$t/arithmetic_elaboration/source_six/typing/tagged_product/Caller.vo"
+```
+
+## 2 December — complete measured replay and the source induction
+
+Run from the repository root in the pinned Rocq 9.2 environment. These are the public replay and trace targets. The receipts below contain the complete frozen source lists and commands.
+
+```bash
+formation=theories/self_consistency/manuscript_step2/source_coherence/formation_depth
+DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" \
+  bash tools/check-rocq-dev.sh "$formation/graph/funded/complete/Formation.vo" \
+    "$formation/offer/trace/Trace.vo" "$formation/offer/trace/ApplicationCase.vo" \
+    "$formation/variable/staged/Selected.vo"
+```
+
+Registered runs `MoGNkg` and `PG3DqU` passed the complete source-clause replay and application integration. Runs `VMQDtt`, `tLy19H` and `ZfRgLp` passed the supplemental trace targets after correcting the staged variable library's load path. Earlier attempts, including the initial publication and variable failures, are in `_build/dec2-finish-step2/registered-*.log`. The tool records argv, times and final exits in each `_build/rocq-dev-logs/run.*/` directory. The working tree includes earlier uncommitted changes.
+
+| Independent check | Focus modules | Marked reports closed | Loaded objects | Direct kernel checks |
+| --- | ---: | ---: | ---: | ---: |
+| [Lookup and source-stage funding](verification/step2-parallel-continuation/original-rule-replay/receipt.json) | 21 | 25 | 2,872 | 96 |
+| [Dispatch over all sixteen replay rules](verification/step2-parallel-continuation/original-rule-replay/clauses/receipt.json) | 84 | 96 | 3,115 | 103 |
+| [Application, trace occurrence, variable origin and weakening](verification/step2-parallel-continuation/original-rule-replay/supplement/receipt.json) | 22 | 28 | 3,768 | 280 |
+
+Every loaded object outside the direct check had an exact accepted digest. The kernel contexts matched the fresh 150-library pristine context. The source and evidence archives were read back. The supplement includes independent deductions at the actual trace and application interfaces and a refutation of an unrestricted same-height weakening rule.
+
+Registered run `SO6Fsd` compiled the application typing component and the joint equality predicate, exit 0 in 34 s. Run `YySBNe` compiled the literal source-induction application builder, exit 0 in 28 s. The independent audit checked all three modules, all four named assumptions, and an exact ascription to `Assembler.builder 2442 Joint.joint` for rule 6. The kernel covered 3,207 objects and matched pristine upstream. [Joint builder receipt](verification/step2-parallel-continuation/original-rule-replay/joint/receipt.json)
+
+For the left declaration at a congruence binder, run the command below. Attempt `fAZFzX` exposed a conflicting short module name at `Measured.read`. With the publication module qualified, `t79r0g` exited 0 in 25 s and printed closed assumptions for `Declaration.from_child`.
+
+```bash
+DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" \
+  bash tools/check-rocq-dev.sh \
+  theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder/Declaration.vo
+```
+
+The final independent check of the binder declaration loaded 3,520 objects. It checked the new module and two baseline libraries directly. The other 3,517 had accepted digests. Both the public theorem and a probe at the literal parent code printed closed assumptions. The final context matched the 150-library pristine context reused from the joint-builder check. [Declaration receipt](verification/step2-parallel-continuation/original-rule-replay/declaration/receipt.json) · [Literal parent deduction](verification/step2-parallel-continuation/original-rule-replay/declaration/README.md)
+
+## 2 December — original source application and β funding
+
+The final registered build used pinned Rocq 9.2 and the existing dependency cache. Run the following in Bash from the repository root.
+
+```bash
+base=theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded
+targets=()
+while IFS= read -r proof; do targets+=("${proof%.v}.vo"); done < <(
+  rg --files "$base" -g '*.v' -g '!verification' | sort
+)
+DIRECT_R_JOBS=3 PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" \
+  bash tools/check-rocq-dev.sh "${targets[@]}"
+```
+
+Run `I0x2u3` built all 78 targets across 13 registered libraries from 02:09:41 to 02:10:45 UTC, exit 0. Earlier registered runs `2vxlAx`, `JhHt1I`, `gaW520` and `7DqAuT` passed subsets. Run `6ixP6X` exposed application load-path order and an unfinished weakening proof. Run `U0sizO` exposed an untyped section binder in the replay wrapper. Both returned exit 1. The proof of the schedule comparison was also changed to bound component expression heights before substitution. The final successful command, timestamps and exit status are in `_build/rocq-dev-logs/run.I0x2u3/`. Private compile iterations, including stale overlay failures, are in `_build/dec2-source-tape/`. The standalone acceptance reruns assumptions and checks the dependency closure. [Proof entry points](../../theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/README.md)
+
+The independent Rocq kernel replay ran from 02:12:01.888 to 02:12:13.348 UTC. It checked all 78 new modules among 125 direct checks and covered the remaining 2,755 loaded objects by exact digest. All 81 marked declarations printed closed assumptions, and the final context matched the fresh 150-library pristine run. Eight independent type ascriptions and 22 deductions passed. These include the distinct β classifier and contractum, recovery of the binder tape in both modes and the application height bound at its original two child slots. Both archives passed digest readback. The receipt SHA-256 is `c12f35800a4ed638ae93c0ebc889e7954405cd111820b4324d2df34719ee08ea`. [Receipt](verification/step2-parallel-continuation/funded-source-formation/receipt.json) · [Probe descriptions](verification/step2-parallel-continuation/funded-source-formation/README.md)
+
+## 2 December — complete degree pass and the source-only Step 2 endpoint
+
+Build the 44 proof modules in the ten registered libraries with the pinned Rocq 9.2 environment. The command includes the concrete rule dispatcher in `walk/complete`, the marked-parent use in `nested`, and the four public deductions in `completion`.
+
+```bash
+base=theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer
+targets=()
+while IFS= read -r proof; do targets+=("${proof%.v}.vo"); done < <(
+  rg --files "$base" -g '*.v' -g '!verification' | sort
+)
+DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" \
+  bash tools/check-rocq-dev.sh "${targets[@]}"
+```
+
+The first partial build, `run.vtIAVV`, exited 1 in 144 s. The first full build, `run.LUxFB8`, exited 1 in 256 s. Its diagnostics identify the retained consumer trying to load the pending family object, and the outer identity and lambda rules losing the `ManuscriptDeletionSeed` load path to its enclosing conversion theory. The family target subsequently completed, and the two Dune registrations now declare the enclosing theory before its child. The private top-level check of `Endpoint.v` exited 0 with all five reports closed. Local incremental transcripts, including the zero-case iterations, are in `_build/dec2-outer-pass`. [Public statements](../../theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/completion/Endpoint.v)
+
+The corrected 44-module build, `run.GtD9sO`, exited 0 in 125 s (00:46:51–00:48:56 UTC). All registered source copies matched the frozen proof sources byte for byte. The three incremental transcripts are `_build/dec2-outer-pass/registered-{base,all,final}.log`.
+
+Fresh Rocq 9.2 reports closed for all 52 marked declarations. The independent VM kernel check ran from 00:49:47 to 00:50:07 UTC, checked all 44 focus libraries directly, covered all 3,952 loaded objects, and matched the fresh 150-library pristine context. The accepted probes include eight literal ascriptions and 19 closed deductions. The public and concrete-instance probes passed on their second run after qualifying the outer answer name. The receipt pins the complete source and evidence archives. [Receipt](verification/step2-parallel-continuation/outer-positive-pass/receipt.json) · [Verification logs and literal probes](verification/step2-parallel-continuation/outer-positive-pass/macos-evidence.tar.gz)
+
+## 2 December — signed substitution and all six firing cases
+
+Pinned Rocq 9.2, single-job Dune, local HEAD `2990dd552`. The two partial registered builds completed in `_build/rocq-dev-logs/run.UMMngD` (0, 100 s) and `run.5PSOgL` (0, 81 s). The first all-module build, `run.pDSsz7` (1, 110 s), started while the signed modules were still being compiled. It reported the missing signed endpoint and an unmatched renaming rewrite in the allocation proof. After the signed endpoint was present and the allocation proof used the concrete twice-renamed terms, the build of all 45 frozen sources in eight registrations, `run.yKRbIp`, exited 0 in 66 s. Build transcripts are in `_build/dec2-interior-conversion/registered-{base,joins,all,final}.log`. The private conversion-branch logs in that directory also retain the initial missing `Tree` import and ambiguous `Budget` name, followed by both successful checks.
+
+```bash
+base=theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/conversion
+targets=()
+for proof in "$base"/*/*.v
+do
+  targets+=("${proof%.v}.vo")
+done
+DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" \
+  bash tools/check-rocq-dev.sh "${targets[@]}"
+```
+
+The independent audit used `_build/chosen-cost-conversion.IGfLCRwn`. It compared the kernel context with a freshly rebuilt 150-library pristine upstream and directly checked 47 objects, including every new proof module. The other 3,737 objects matched earlier accepted digests. All 58 marked reports closed. The source and evidence archives include the registered commands and seven independent probe files. The conversion-wire probe passed after a syntax correction in the probe. [Audit and archive digests](verification/step2-parallel-continuation/chosen-witness-costs/retained-binder/interior-conversion/receipt.json)
+
+## 2 December — dependent application at arbitrary deletion cutoff
+
+At local HEAD `2990dd552`, the pinned single-job Dune builds completed in `_build/rocq-dev-logs/run.bxGIe4` (base, exit 0, 101 s) and `run.vJEE2e` (all nine registrations, exit 0, 149 s). The shell transcripts are `_build/dec2-application/registered-base.log` and `registered-all.log`. To replay the all-module incremental build from the repository root in Bash, run
+
+```bash
+app=theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/application
+targets=()
+for proof in "$app"/*/*.v
+do
+  targets+=("${proof%.v}.vo")
+done
+DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" \
+  bash tools/check-rocq-dev.sh "${targets[@]}"
+```
+
+In the direct edit loop, `children.log`, `children2.log` and `children3.log` record the failed two-binder renamings before `children4.log` passed. `branch1.log` ended with “No such goal”; the corrected proof passed in `branch2.log`. These logs and the successful direct `Select.at_rows` check are in `_build/dec2-application/`. The scoped acceptance uses the separately frozen registered objects, fresh assumption reports and fresh 150-library pristine comparison. [Acceptance and archived commands](verification/step2-parallel-continuation/chosen-witness-costs/retained-binder/interior-application/receipt.json)
+
+## 1 December — retained body binders and outer operator conversions
+
+Rocq 9.2 checked the one-binder targets in `_build/rocq-dev-logs/run.BKmWYu` and the arbitrary-depth targets in `run.hHHk6k`, both with exit 0. The independent checks directly covered all 33 and 23 focus modules respectively. They closed 47 and 42 marked assumption reports. Both kernel contexts matched the fresh 150-library upstream comparison. [One-binder receipt](verification/step2-parallel-continuation/chosen-witness-costs/retained-binder/receipt.json) · [Arbitrary-depth receipt](verification/step2-parallel-continuation/chosen-witness-costs/retained-binder/spine/receipt.json)
+
+The final registered operator and terminal roots passed in `run.e0VLR3` (31 seconds), followed by `terminal/Shape.vo` in `run.egqjlL` (3 seconds). Both exited 0. For incremental feedback on the current checkout, run
+
+```sh
+retained=theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained
+DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" \
+  bash tools/check-rocq-dev.sh "$retained/closed/Endpoint.vo" \
+    "$retained/general_fire/Endpoint.vo" "$retained/operator_closed/Endpoint.vo" \
+    "$retained/dispatch/Terminal.vo" "$retained/terminal/Shape.vo"
+```
+
+In the final integration, `run.lKy8jB` exposed a load-path collision for the diagnostic package. The dispatch stanza now places that package after its containing theory. `run.tvuTKV` used the earlier unqualified `Pinned.read` in the operator rule. The successful build uses the ten-field reader in `ManuscriptPricedOneConversion.Pinned`. The per-attempt logs are under `_build/retained-fire-run/`.
+
+The final independent verification directly checked 32 of 3,777 loaded libraries, including all 26 operator and terminal focus modules. The other 3,745 matched prior accepted object digests. All 60 marked assumption reports closed. Twelve independent type ascriptions and five deductions checked the positive and unrestricted endpoints. The verifier read back both archives and matched the original pristine kernel context. [Verification receipt](verification/step2-parallel-continuation/chosen-witness-costs/retained-binder/terminal/receipt.json)
+
+## 1 December — priced subject and typed witnesses on the pass tables
+
+The registered Rocq 9.2 targets for the 53-register split and the 62/65-register positive cases passed in `_build/rocq-dev-logs/run.K9at9I` and `run.7ZATdP`. The two-conversion consumer compiled in `run.h872TB` and the registered 64/67-register closed sentences passed in `run.cALX5F`. The final independent intake verifies the expanded physical premises, both witness prices, the original classifier and grade, and the receiving typing and label tables. [Audit index](verification/step2-parallel-continuation/chosen-witness-costs/README.md) · [Chosen-cost receipt](verification/step2-parallel-continuation/chosen-witness-costs/receipt.json) · [Converted-operator receipt](verification/step2-parallel-continuation/chosen-witness-costs/converted/receipt.json) · [Nested conversion receipt](verification/step2-parallel-continuation/chosen-witness-costs/nested/receipt.json)
+
+```sh
+hit=theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit
+DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" \
+  bash tools/check-rocq-dev.sh "$hit/priced_subject/site/Read.vo" \
+    "$hit/priced_fire/closed/Endpoint.vo" "$hit/priced_fire/positive/Endpoint.vo" \
+    "$hit/priced_fire/body/closed/Endpoint.vo"
+```
+
+The first integrated split build lost the diagnostic library under its parent’s load path. Its consumer now lives in the separate `ManuscriptPricedOutcome` library. The first nested build lost `SeedTyping` under `ManuscriptDeletionConversion`; the common-donor stanza registers `ManuscriptDeletionSeed` after that library. The retried targets use the pinned shared cache. Independent evidence and the fresh pristine comparison are recorded separately in the audit receipts.
+
+## 1 December — Converted firing and the original application allowance
+
+The registered Rocq 9.2 build checked all 63 converted-hit modules at `_build/rocq-dev-logs/run.MkIiv6` (exit 0, 30 seconds). The independent frozen check inspected 93 libraries directly, including every focus module, and matched 3,491 others by SHA-256. All 78 assumption reports were closed. Candidate and fresh 150-library upstream contexts were byte-identical. Ten independent type ascriptions and five definitional checks pinned the child directions, original classifier, grade, output wires and receiving table. [Receipt and archives](verification/step2-parallel-continuation/converted-hit/README.md)
+
+The scheduled two-certificate comparison compiled at `_build/rocq-dev-logs/run.frT6KX` (exit 0, 43 seconds). Its nine registered Rocq sources matched the working tree. All 14 marked assumption reports closed. The supplemental kernel check covered 3,241 libraries, with 21 direct checks and 3,220 exact digest matches. The assumption context matched pristine upstream. [Supplemental receipt](verification/step2-parallel-continuation/converted-hit/padding/receipt.json) An earlier build of the example needed the higher-application Dune library to follow the two round libraries in load-path order.
+
+The earlier incremental run at `run.E388Ty` includes the corrected Dune ordering for the source-erasure induction. The top-level intake initially encountered incompatible scratch object digests. The registered checks used a single dependency build. The prior `run.x5ieyR` stopped at an ambiguous width projection in `Gap.v`; the final run checked the qualified declaration.
+
+```sh
+hit=theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit
+PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" bash tools/check-rocq-dev.sh \
+  "$hit/endpoint/Endpoint.vo" "$hit/site/endpoint/AtSite.vo" \
+  "$hit/budget/Gap.vo" "$hit/price/TraceAllowance.vo" \
+  "${hit%/*}/cost/padded_price/Comparison.vo"
+```
+
+## 1 December — general open substitution and principal firing
+
+The registered Rocq 9.2 build checked `Dependent.universal` and `Fired.from_joint`. The two-object recheck exited 0 in 18 seconds at `_build/rocq-dev-logs/run.fusJjn`, after the new input and output modules compiled at `run.gX64Ky`. An earlier build of the pre-freeze packet was interrupted with exit 130 at `run.VoCkV5`. The direct `-time` logs in `_build/dec1-reach` record the revisions that supplied explicit arguments to bounded quantifier constructors. The induction audit closed 54 marked reports. The end-to-end audit closed 40 more, checked 42 libraries directly and matched the other 3,249 by digest. Both contexts matched the fresh 150-library pristine check. [End-to-end receipt](verification/step2-parallel-continuation/reachable-deletion/beta/receipt.json) [Verification index](verification/step2-parallel-continuation/reachable-deletion/README.md)
+
+```sh
+reach=theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable
+PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" bash tools/check-rocq-dev.sh \
+  "$reach/substitution/Dependent.vo" "$reach/physical/Fired.vo"
+```
+
+## 1 December — compact recovery and deletion at a paid tower digit
+
+The compact-recovery audit closed 43 marked declarations. Of the 3,164 loaded libraries, 227 were checked directly and 2,937 matched previously accepted object digests. The hit and binder supplement closed 30 more reports with complete coverage of 3,216 libraries. The final deletion supplement closed nine reports. It directly checked nine objects and matched the other 3,190 by digest. All three kernel contexts matched the fresh 150-library pristine check on macOS. The audit index links the frozen inputs, per-object coverage, command logs and readback results. [Audit index](verification/step2-parallel-continuation/compact-typing/README.md)
+
+To recheck the deletion setup against the receiving cache, run this from the repository root. The final receiving build log is `_build/rocq-dev-logs/run.DF9ONj`.
+
+```sh
+PTSRK_DEV_BUILD_DIR="$PWD/_build/nov30-source-pass-scope/build" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/hit/Prepared.vo
+```
+
+## 1 December — general dependent contraction and the whole degree pass
+
+The registered pinned builds accepted `ManuscriptPricedSubstitution.Endpoint` and `Degree` in 18 and 19 seconds respectively. The independent single-job macOS general-hit acceptance rebuilt 238 frozen project sources and checked 437 libraries recursively. All 15 marked declarations were closed and the assumption context matched the 150-library pristine runs on macOS and Linux. The whole-pass extension added four modules, closed ten new reports and recursively checked 441 libraries against the same pristine context. The separate EA deletion, compact operand initialization, recurrence and cut-tip targets also passed the registered build after correcting the ordering of nested Rocq load paths. [Receipts and recheck command](verification/step2-parallel-continuation/priced-substitution/README.md)
+
+## 1 December — higher-grade cases
+
+The separate Linux spine replay checked 1,764 frozen project modules, 1,963 recursive libraries and four closed reports. Its assumption context matched the 150-library pristine run. The registered macOS build of the actual firing inversion and the grade-three example passed. The larger original dependent application has a separate receipt covering 3,340 libraries. The previous Linux chosen-formation check also returned successfully. [Spine and firing checks](verification/step2-parallel-continuation/higher-grade-cases/README.md) · [Original dependent application](../../verification/step2-parallel-continuation/arithmetic-elaboration/source-six/typing/dependent-application/receipt.json) · [Chosen formations](verification/step2-parallel-continuation/chosen-formations/README.md)
+
+## 30 November — conditional public consistency deduction and source lookup
+
+The macOS cold run rebuilt all 3,044 candidate modules and Rocq checked all 3,245 recursive libraries. Twelve marked reports closed. The pristine check covered 150 libraries and produced the identical assumption context. Both source and evidence archives passed readback. [Commands and receipt](verification/step2-parallel-continuation/source-typing-entry/README.md)
+
+The normal incremental builds passed for `SizeHeight` and `BinderStep`. The newest-variable and shifted-codomain applications have separate pinned kernel receipts. The 3,272-module Linux check uses the frozen output of `terminal-separation/package.py --chosen-formations`. Its first launcher lacked Dune on PATH. The retry uses the installed pinned environment and 28 jobs in `/home/akuklev/pts-rk-chosen-formation.OQxS6LUS/retry`. [Newest-variable application](../../verification/step2-parallel-continuation/arithmetic-elaboration/source-six/typing/newest/receipt.json) · [Shifted application](../../verification/step2-parallel-continuation/arithmetic-elaboration/source-six/typing/shifted-application/receipt.json)
+
+## 30 November — source typing and the public cut formula
+
+Using `_build/nov30-source-pass-scope/build`, the registered scope/cap recovery compiled in 25 seconds (`_build/rocq-dev-logs/run.xfja8O`). An earlier run exposed a nested probe library hidden by its parent. Listing the parent before the child dependencies restored the load path. After the measured entry was strengthened, the registered `TraceEndpoint.vo` compiled in 18 seconds with four closed marked reports. The theorem lists all three outstanding services in its type. The independent source-only replay is prepared by `python3 docs/direct-r-handoff/verification/step2-parallel-continuation/terminal-separation/package.py --source-typing-entry _build/nov30-source-typing-entry` and run with the pinned switch via `python3 _build/nov30-source-typing-entry/linux.py`. [Public theorem](../../theories/self_consistency/manuscript_step2/source_coherence/height/formation_join/TraceEndpoint.v)
+
+## 30 November — original equality with a certified height
+
+The registered incremental build for `Endpoint.vo`, `Setup.vo`, `ChildSlot.vo` and `Original.vo` exited zero in 54 seconds in `_build/rocq-dev-logs/run.WBT3xD`. The preceding run failed when the recursive load path for the parent source-coherence library overrode the height library. Declaring the parent first in the consuming Dune stanza fixed the load order. The cache-disabled replay uses `terminal-separation/package.py --height-equality` and builds the libraries in independent flat directories. All 2,323 frozen sources passed the cache-disabled build and all 2,524 candidate libraries passed the recursive kernel check, with thirteen closed reports. [Receipt and source snapshot](verification/step2-parallel-continuation/height-equality/README.md)
+
+## 30 November — source equality constructors and application specialization
+
+On macOS the cache-disabled build compiled 2,191 pinned project modules for the instantiation, midpoint, product and source-stage roots. All nine marked reports closed. The recursive kernel covered all project modules in 2,392 libraries and the final context matched the separate 150-library pristine run. Both archives were read back against their inputs. [Receipt and reproduction](verification/step2-parallel-continuation/source-equality/README.md)
+
+## 30 November — cache-disabled source-setup audit and operational builds
+
+The macOS source-setup check rebuilt 1,990 candidate modules and checked 2,189 recursive libraries with eight closed reports. The original 150-library context matched. The registered shift and substitution targets compiled at the pinned switch. The separate macOS operations replay passed ten reports and 1,961 recursive checks with a matching pristine context. [Frozen operations, commands and receipt](verification/step2-parallel-continuation/source-operations/README.md)
+
+A current operations snapshot is generated by `python3 docs/direct-r-handoff/verification/step2-parallel-continuation/terminal-separation/package.py --source-operations /private/tmp/pts-source-operations-current`. [Source-setup sources, commands and receipt](verification/step2-parallel-continuation/source-setup/README.md)
+
+## 30 November — fresh Linux checks of probe entry and signed rank separation
+
+The probe entry compiled from 2,595 frozen modules and the sort separation from 745. Their recursive kernel checks covered 2,794 and 944 libraries respectively and both matched the pristine kernel context. A separate 4,637-library check used the mounted Linux dependency objects for the original formation packet. Each receipt records its own build scope and replay commands. [Probe entry](verification/step2-parallel-continuation/probe-entry/closed/README.md) · [Sort separation](verification/step2-parallel-continuation/sort-separation/README.md) · [Original formation](verification/step2-parallel-continuation/pass-reserve/formation/README.md)
+
+## 30 November — raw descending run and two-host stopped-typing replay
+
+Both hosts reproduced the frozen stopped-typing proof on 942 recursively checked libraries. The raw source-to-round audit checked 2,277 libraries against pristine and retains the exact mounted object identities, commands and source snapshots. The normal build accepts individual probe targets through `bash tools/check-rocq-dev.sh theories/self_consistency/manuscript_step2/probe_entry/ProbeBounds.vo`. [Terminal receipts](verification/step2-parallel-continuation/terminal-separation/README.md) · [Original-to-round evidence](../../verification/step2-parallel-continuation/arithmetic-elaboration/source-rounds/README.md)
+
+## 30 November — composed terminal kernel check
+
+Replay the source-only stopped-typing endpoint with the pinned environment and `opam exec -- python3 -u linux.py` from an unused directory containing the extracted source archive. The Linux kernel checked 942 libraries and six closed reports. The independent measured context audit can be run with `python3 docs/direct-r-handoff/verification/step2-parallel-continuation/constant-separation/replay.py --paid-context /private/tmp/pts-paid-context-current`. [Terminal source archive and logs](verification/step2-parallel-continuation/terminal-separation/README.md) · [Measured context receipts](verification/step2-parallel-continuation/arithmetic-elaboration/README.md)
+
+## 30 November — original Hw verification, two Step 2 constructions and source-certificate replay
+
+Linux l2hab rebuilt the MM0-C verifier and accepted the original 569,204,640-byte certificate with 61/61 intended negative controls. Rocq on both hosts checked the full EA deduction adapter. Linux independently rebuilt and recursively checked `Bridge.Step2Certificate` and all 445 libraries in its closure. The kernel context matches fresh upstream. A separate five-root audit checked the tower guard proof and recorded 13 closed reports. These were focused runs. [MM0](verification/hw-transfer-2026-11-30/linux-mm0/README.md) · [Rocq receipts](verification/hw-transfer-2026-11-30/deductions/README.md) · [Guard replay](verification/hw-transfer-2026-11-30/cut-bridge/README.md)
+
+The public changed-binder audit covered 4,537 loaded objects on Linux. The manuscript rule-15 audit accounted for 3,192, including baseline hash coverage. Each receipt records which objects the kernel checked afresh. [Public audit](verification/hw-transfer-2026-11-30/public-slot/README.md) · [Source packets](verification/hw-transfer-2026-11-30/source-packet/CHECKS.md)
+
+The combined native Hw and project theorem closed eight named assumption reports, including `transfer_step2`. Mac and Linux independently rebuilt all 350 staged modules. Each kernel recursively checked 561 libraries and matched upstream. [Linux commands and diagnostics](verification/hw-transfer-2026-11-30/native-transfer/linux.json) Local finite-model acceptance checked 162 libraries. The further numerical axiom enumeration and concrete model-height bound for chronological proofs checked 171 libraries and matched the unmodified Hw context. [Native receipt](verification/hw-transfer-2026-11-30/native-transfer/receipt.json) · [Finite models](verification/hw-transfer-2026-11-30/finite-models/CHECKS.md) · [Numerical enumeration](verification/hw-transfer-2026-11-30/finite-presentation/README.md)
+
+The arbitrary-binder Linux audit returns original accepted certificates under any common dependent suffix. A separate 307-library recursive Linux check proves the 36-row serialization estimate uniformly in object EA. The fixed-level diagram compiler received 11 closed reports and a 228-library kernel check. Four closed EA/HFinite interface declarations including the exact numeral boundary match the unmodified Hw context. [Binder audit](verification/hw-transfer-2026-11-30/public-slot/binder-transport/README.md) · [Uniform price](verification/hw-transfer-2026-11-30/public-slot/binder-transport/price/README.md) · [R diagram](verification/hw-transfer-2026-11-30/robinson-fragments/CHECKS.md) · [Level boundary](verification/hw-transfer-2026-11-30/finite-presentation/boundary.json)
+
+The paired source projection for the concrete H transfer and R-to-PTS diagram theorem rebuilt from verified sources in a fresh directory. Its closed assertion about the actual PTS checker sentence recursively checked across 623 libraries and matched pristine. The shared H target’s five-line identity test passed, and challenging those lines at the target itself failed as intended. [Combined fixed-level PTS theorem](verification/hw-transfer-2026-11-30/fixed-level-pts/README.md) · [Full-target shared replay](verification/hw-transfer-2026-11-30/proof-lines/actual-target/README.md)
+
+## 29 November — formed dependent families, strict recursive children, and the manuscript review
+
+The formed-family Linux audit covered 4,534 libraries and the recursive-child audit covered 4,554. Both reported zero uncovered objects. The former checks the original signed comparison and all 23 raw guards. The latter checks the two strictly smaller calls through original product inversion. Both cut comparisons were independently compiled and recursively checked on the Mac and on Linux host l2hab, with 282 libraries in each kernel run. The matched beta audit covered 4,526 libraries, with two new sources compiled on Linux. A grade-two annotation example was also recursively checked there against 208 libraries. These are focused checks on uncommitted main at 2990dd55. [Matched contraction](verification/step2-terminal-row-2026-11-28/pass-matched-body-linux.json) · [Grade-two replay](verification/step2-terminal-row-2026-11-28/manuscript-review/grade-two/receipt.json) [Family](verification/step2-terminal-row-2026-11-28/pass-formed-family-linux.json) · [Strict children](verification/step2-terminal-row-2026-11-28/pass-recursive-children-linux.json) · [Comparison source and replay](verification/step2-terminal-row-2026-11-28/manuscript-review/receipt.json)
+
+## 29 November — application and binder branches at the public width
+
+For the five application targets, the Linux checker covered all 4,534 loaded objects and printed 44 fresh closed assumption reports. It checked bounded existence of the new dependent instance, typing there, recovery at a weakened family, the destination scope, and conditional conversion/transitivity. Separate product and lambda audits covered all 4,506 and 4,508 loaded objects respectively. These are focused branch audits. [Application](verification/step2-terminal-row-2026-11-28/pass-public-application-linux.json) · [Product](verification/step2-terminal-row-2026-11-28/pass-product-linux.json) · [Lambda](verification/step2-terminal-row-2026-11-28/pass-lambda-lean.json)
+
+## 29 November — original-rule and conversion-path verification
+
+The Linux principal-rule run checked the new source modules and coverage of all 4,501 loaded libraries against the earlier immutable inventories. The coverage gap was zero. The replay archive includes the sources, manifests, commands and results. [Receipt](verification/step2-terminal-row-2026-11-28/pass-principal-nodes-linux.json) · [Replay archive](verification/step2-terminal-row-2026-11-28/pass-principal-nodes-linux.tar.gz)
+
+## 29 November — Native public endpoint and first active head
+
+The endpoint audit covered all 4,516 loaded objects and explicitly checked 114. The independent first-active-head audit covered all 3,260 objects and reproduced 10 closed reports. Both receipts give the exact inputs and archive hashes. The scoped audits leave the three open public rule cases outside their conclusions. [Endpoint replay](verification/step2-terminal-row-2026-11-28/pass-single-terminal-linux.json) · [Active-head replay](verification/step2-terminal-row-2026-11-28/public-active-head-linux.json)
+
+## 29 November — native recursive read and rechecked original guards
+
+The Linux audits for `LeanRoot` and `ReadPublic` covered 4,810 and 4,802 objects and produced 46 and 13 closed reports. Both include independent native builds and author/rebuilt kernel inventories. Each archive contains its verification and replay scripts, pinned source files and exact original dependency hashes. The independent original Substitute reconstruction checked 2,819 loaded objects with 11 closed reports. Its separate recursive check covered 465 libraries. All match the pristine kernel footer. [Root audit](verification/step2-terminal-row-2026-11-28/lean-public-linux.json) · [Recursive read](verification/step2-terminal-row-2026-11-28/dynamic-read-linux.json) · [Reconstruction audit](verification/step2-terminal-row-2026-11-28/original-substitution-lowering.json) · [Independent Linux digit walk](verification/step2-terminal-row-2026-11-28/public-digit-width-linux.json)
+
+## 29 November — doubled price and unrestricted substitution
+
+The six fresh digit-clock modules yielded 13 closed reports with 3,180 object hashes covered. Replay with `python3 _build/step2-local-lookup-normal/verify-two-prices.py`. The independent positive substitution proof compiled 14 modules and recursively checked all 423 loaded libraries. Replay with `python3 -u replay.py` in its extracted source archive and the pinned toolchain. Linux checked 1,709 objects in the 4,788-object public-root graph in 1,283 seconds, with 3,079 covered exclusively by prior native kernel hashes. Its 27 endpoint assumption reports closed. All three receipts match the pristine context. [Public digit walk](verification/step2-terminal-row-2026-11-28/public-two-prices.json) · [Substitution](verification/step2-terminal-row-2026-11-28/original-substitution-upper.json) · [Linux evidence and timings](verification/step2-terminal-row-2026-11-28/certified-public-root-linux.json)
+
+## 29 November — public digit prices, binder dispatch and counterexamples
+
+The ten new public digit modules gave 22 closed reports and covered all 3,173 loaded objects. The 21-source binder construction gave 38 closed reports on 3,234 objects. Its six-module read dispatch gave 14 reports on 3,246 objects. The growing weak-step proof gave 17 reports on 3,172 objects. Each focused audit matched the pristine assumption footer. The separate annotated substitution counterexample recursively checked all 375 libraries and all 16 reports. [Digit walk](verification/step2-terminal-row-2026-11-28/public-digit-width.json) · [Binder construction](verification/step2-terminal-row-2026-11-28/joint-binders.json) · [Read dispatch](verification/step2-terminal-row-2026-11-28/binder-application-dispatch.json) · [Weak step](verification/step2-terminal-row-2026-11-28/growing-weak.json) · [Original substitution chain](verification/step2-terminal-row-2026-11-28/substitution-width-evidence.json)
+
+## 29 November — public entry for certified reads
+
+The local kernel audit checked the public entry, both source adapters and their support. It covered all 4,788 loaded objects and produced 27 closed assumption reports with the pristine context footer. Separately, Linux freshly compiled the 19 certified-read modules in a 108.569-second run. The run covered all 3,230 objects, checked 69,957 direct imports and reproduced all 35 closed reports. [Local public entry](verification/step2-terminal-row-2026-11-28/certified-public-root.json) · [Linux read audit](verification/step2-terminal-row-2026-11-28/certified-joint-read-linux.json)
+
+## 29 November — joint read with one earlier certificate per endpoint
+
+Before retaining the endpoint bit, eight joint-read modules passed on both machines. Linux verified 3,209 inputs and 69,806 direct imports in 53.622 seconds. For the version that removes all neutral child-history premises, 19 fresh Mac modules closed 35 reports. The local kernel covered all 3,230 loaded objects, with two supplemental library checks and a pristine assumption footer. [Joint read on Mac](verification/step2-terminal-row-2026-11-28/joint-read-descent.json) · [Joint read on Linux](verification/step2-terminal-row-2026-11-28/joint-read-descent-linux.json) · [Certified joint read on Mac](verification/step2-terminal-row-2026-11-28/certified-joint-read.json)
+
+## 29 November — neutral operator spine and public bridge
+
+The prior saved endpoint passed an independent 63.734-second Linux audit of 3,202 objects and 69,527 imports. Sixteen fresh sources for the neutral operator spine gave 22 closed reports on both machines. The Linux run took 61.925 seconds, checked 70,002 direct imports, and covered all 3,236 inputs by direct kernel checks on 101 libraries and prior matching native digests on 3,135. The context footer matched pristine. The separate six-module public bridge pins the original public gate objects and the saved-history entry points. These are scoped acceptance runs. [Saved endpoint on Linux](verification/step2-terminal-row-2026-11-28/saved-endpoint-history-linux.json) · [Spine on Mac](verification/step2-terminal-row-2026-11-28/neutral-operator-spine.json) · [Spine on Linux](verification/step2-terminal-row-2026-11-28/neutral-operator-spine-linux.json) · [Public bridge](verification/step2-terminal-row-2026-11-28/saved-source-bridge.json)
+
+## 29 November — normalized typing with saved application evidence
+
+The local audit freshly built 13 sources, closed 24 assumption reports and covered 3,202 loaded objects. It explicitly checked all 47 inputs outside the prior exact-hash manifest. The aggregate context matched pristine. The prior forward comparison also passed an independent native Linux audit in 210.971 seconds, with all 2,816 inputs and 64,093 direct imports verified. [Selected endpoint and source snapshots](verification/step2-terminal-row-2026-11-28/saved-endpoint-history.json) · [Forward comparison on Linux](verification/step2-terminal-row-2026-11-28/paid-forward-endpoint-linux.json)
+
+## 29 November — change of application through original conversions
+
+Twelve fresh modules gave 15 closed reports. The local kernel covered all 2,816 inputs, with the pristine context footer. A first build picked up a cached Growing.Seed whose LocalLookup.ProjectionRows dependency had a different hash. The passing replay freshly compiled Growing.Filter and Growing.Seed against the common seed. [Source, commands, timings and manifest](verification/step2-terminal-row-2026-11-28/forward-paid-application.json)
+
+## 29 November — signed binder paths and identity return
+
+A fresh Mac build of nine sources closed all 12 requested assumption reports. The kernel covered all 3,177 object hashes, including 13 supplemental libraries. The independent Linux audit took 148.335 seconds and matched all 69,521 direct imports. It explicitly checked 107 libraries and matched 3,070 by exact native hash. It also checked the exported endpoint types and the pristine assumption footer. [Mac logs and sources](verification/step2-terminal-row-2026-11-28/signed-projected-binders.json) · [Linux logs and declarations](verification/step2-terminal-row-2026-11-28/signed-projected-binders-linux.json)
+
+## 29 November — original binder introductions
+
+The Mac build checked 14 fresh modules and 24 reports on 3,059 loaded objects. The Linux run freshly compiled the same 14 in 105.885 seconds. The native kernel took 52.827 seconds, all 67,897 import edges matched, and the native driver finished in 161.726 seconds. All six toolchain pins and the pristine assumption footer matched. [Local acceptance](verification/step2-terminal-row-2026-11-28/original-projected-introductions.json) · [Native evidence](verification/step2-terminal-row-2026-11-28/original-projected-introductions-linux.json)
+
+## 29 November — the application read at a universe
+
+The Mac audit freshly compiled 25 modules, closed 49 requested assumption reports, and covered all 3,188 loaded objects. Linux compiled eleven new or changed proof modules and one supplemental repository dependency in 44.487 seconds. The full warm run took 60.274 seconds. All 69,403 direct imports matched, 97 objects passed the kernel on this run, and 3,091 matched prior native kernel coverage. The final assumption inventory matched pristine. [Mac sources, commands and checks](verification/step2-terminal-row-2026-11-28/application-read-residual.json) · [Linux sources, commands and checks](verification/step2-terminal-row-2026-11-28/application-read-residual-linux.json)
+
+## 29 November — fixed selected-read induction and native chain replay
+
+The nine-module transfer proof covered all 3,054 loaded objects with 17 closed reports. The separate six-source projected weak-script result covered 3,152 loaded objects and closed 14 reports. The 15-source selected-read build covered 3,177 objects, including all 15 new root hashes, and its 28 reports closed. Each final context matches pristine. The archives retain the stages and source snapshots. [Transfer](verification/step2-terminal-row-2026-11-28/fixed-projection-transfer.json) · [Weak script](verification/step2-terminal-row-2026-11-28/projected-weak-script.json) · [Selected read](verification/step2-terminal-row-2026-11-28/fixed-selected-read.json)
+
+Linux rejected Mac objects carrying a different Prelude fingerprint. The replacement source build ran 20 workers, rebuilt 2,146 modules and reused 789 validated native objects. The full driver took 28m 10.27s, including 11m 16.33s in the recursive kernel. Its 2,157 stage records were verified locally. A warm three-source open-neutral probe independently measured roughly 1.6–2.4 s per compilation. [Native chain, source and logs](verification/step2-terminal-row-2026-11-28/successive-weak-linux.json) · [Open-neutral probe](verification/step2-terminal-row-2026-11-28/open-neutral-linux.json)
+
+The warm Linux selected-read audit compiled all 15 sources and closed 28 assumption reports. The 2,927 reused project object hashes matched the previous native kernel inventory. The checker examined all 15 new objects and all 235 toolchain libraries. The 69,315 direct imports agreed, and the final inventory matched pristine. Total wall time was 59.521 seconds. [Linux logs and verified inventory](verification/step2-terminal-row-2026-11-28/fixed-selected-read-linux.json)
+
+## 29 November — paired weak steps and iteration
+
+The paired acceptance has 52 freshly compiled sources, 108 closed assumption reports, and 3,163 covered kernel objects. Its first kernel shell exited 2 after the compiler completed because the wrapper was edited during the run. The second run verified every recorded compiler exit and log digest and replayed the kernel with a stable wrapper. It exited 0. The independent coverage pass checked all 55 new object digests and matched the pristine assumption inventory. Eight further fresh modules closed ten reports. Their kernel run checked all eight previously unseen hashes among 3,170 inputs. [Paired source verification](verification/step2-terminal-row-2026-11-28/paired-weak-edge.json) · [Paired coverage](verification/step2-terminal-row-2026-11-28/paired-weak-edge-closure.json) · [Successive steps](verification/step2-terminal-row-2026-11-28/successive-weak-steps.json)
+
+The six-module alternative based on monomorphic erasure and independent closed fibres was replayed from its source closure on the Linux host, with a fresh recursive kernel and pristine comparison. The eight-job cold run took 228.89 seconds. [Linux command, timings and source archive digest](verification/step2-terminal-row-2026-11-28/root-simple-linux.json)
+
+## 29 November — complete weak-script reduction
+
+The 36-module fresh build includes the original source rules, script induction, function and conversion rule costs, and the actual caller with both destination tables allocated. All 80 assumption reports closed. The VM kernel audit checked the fresh roots, then checked all 39 object hashes outside the two earlier sealed inventories. All 3,147 loaded objects are accounted for and the context matches pristine. [Build, commands and source](verification/step2-terminal-row-2026-11-28/weak-edge-beta-reduction.json) · [Kernel](verification/step2-terminal-row-2026-11-28/weak-edge-beta-reduction-closure.json)
+
+## 29 November — original conversion replay
+
+A fresh 20-module build produced 38 closed assumption reports. It included both unmodified local source-generation modules and all three modules for the per-edge cost. The focused VM run loaded 3,129 objects. The supplementary run checked all 23 object hashes outside the two sealed inventories and matched the pristine footer. Rebuild using the two commands in the matching state entry. [Source and commands](verification/step2-terminal-row-2026-11-28/original-typing-conversion-replay.json) · [Complete coverage](verification/step2-terminal-row-2026-11-28/original-typing-conversion-replay-closure.json)
+
+## 29 November — sharp original codomain recovery
+
+Nine sources in an isolated absolute rebuild produced 17 closed reports. The final focused kernel run loaded 3,116 objects. The supplemental run explicitly checked all 11 objects outside the two pinned earlier inventories and matched the pristine context footer. Replay the two commands in the newest state entry. The receipt includes the deterministic specializations of the existing induction proofs, the checked source snapshots and the earlier failed drafts. [Build](verification/step2-terminal-row-2026-11-28/same-carrier-classifier.json) · [Exact input coverage](verification/step2-terminal-row-2026-11-28/same-carrier-classifier-closure.json)
+
+## 29 November — Structural comparison
+
+The ten-source integrated package compiled in a fresh absolute directory, with 40 closed reports and an explicit VM check of every new root. Kernel coverage includes 3,019 inputs, with 2,990 exact matches to the prior recursion and 29 supplemental checks. Both summaries match pristine upstream. Replay with `python3 _build/step2-binder-read/verify-tree.py`. [Sources and commands](verification/step2-terminal-row-2026-11-28/structural-product-reads.json) · [Recursive coverage](verification/step2-terminal-row-2026-11-28/structural-product-reads-closure.json)
+
+## 29 November — erasing public endpoints and two changing product branches
+
+The production root passed a fresh Dune build with five closed reports and a focused kernel check. A 3,600-second recursive timeout was followed by complete kernel coverage by hash. Of 4,354 objects, 2,827 matched the prior recursive manifest and 1,527 passed the supplemental check. All 4,119 local proof-source hashes agree. The kernel summary matches a fresh build of upstream Ranks. Replay the stages with the drivers in the [production evidence archive](verification/step2-terminal-row-2026-11-28/erasing-public-endpoints.json).
+
+For the independent two-sided product reduction seven fresh source modules printed 30 closed reports. The separate coverage replay matched 2,990 inherited objects and checked the remaining 26, with the pristine assumption summary. These tests cover a genuine application family with independently variable left and right reduction lengths. [Proofs and focused run](verification/step2-terminal-row-2026-11-28/two-sided-product-read.json) · [Kernel coverage](verification/step2-terminal-row-2026-11-28/two-sided-product-read-closure.json)
+
+## 29 November — Dependent-binder comparison
+
+Seven fresh source roots give 27 closed reports, a focused VM check and exact-hash kernel coverage of all 3,016 inputs. Replay with `python3 _build/step2-binder-read/verify.py`. [Proof and commands](verification/step2-terminal-row-2026-11-28/dependent-product-read.json) · [Full object coverage](verification/step2-terminal-row-2026-11-28/dependent-product-read-closure.json)
+
+## 29 November — Guarded truth and identity-chain closure
+
+The three guarded-truth proofs passed a fresh 521-source build, recursive VM checking and a fresh pristine context comparison. The identity-chain footprint received complete kernel coverage by exact object hash, with 2,990 of 3,014 already checked and the remaining 24 checked explicitly. [Guarded truth](verification/step2-terminal-row-2026-11-28/guarded-tower-truth.json) · [Kernel object inventory](verification/step2-terminal-row-2026-11-28/normalized-read-chain-closure.json)
+
+## 29 November 2026 — reconstructed classifier chains
+
+`python3 _build/step2-sort-read-path/verify.py` exited 0. Five compact sources compiled from a fresh absolute scratch directory using pinned Rocq 9.2. Sixteen assumption reports were closed. The focused VM checker loaded 3,014 objects and checked all five new libraries. Its receipt includes the complete input-object hashes. The source package uses the two original selected-entry Gate and Atomic builds with their current NormalEntry.Total and the pinned source versions for the other ActualRead modules. Earlier imports of the old Gate encountered a stale Total fingerprint. [Commands, timestamps, sources and exits](verification/step2-terminal-row-2026-11-28/normalized-read-chains.json)
+
+The shared one-sweep experiment checked 3,135 libraries recursively and two supplementary roots, covering all 3,137 distinct objects and yielding 27 closed reports. The public variable-arity erasing endpoints and their classifier proofs used focused checks with prebuilt inputs. The classifier-fiber experiment's two recursive diagnostics timed out at 120 seconds. [One-sweep audit](verification/step2-terminal-row-2026-11-28/paid-parallel-copies.json) · [Erasing endpoints](verification/step2-terminal-row-2026-11-28/erasing-spine-public-endpoints.json) · [Fiber audit](verification/step2-terminal-row-2026-11-28/returned-product-fiber-read.json)
+
+## 29 November 2026 — public erasing endpoints
+
+Run `PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedErasingSource.vo`. Both production builds passed at `_build/rocq-dev-logs/run.iTtTeN` and `run.OraLHC`. An early scratch attempt to load the outer gate encountered inconsistent versions of ArithmeticSourceLocations across legacy object directories. The production Dune target resolves the full graph from one source tree. The targeted fresh check is `python3 _build/step2-erasing-high/verify-production.py`. The classifier control, full signed-walk extraction, principal classifier read and saved-valuation experiments have separate receipts. The recursive physical-walk diagnostic reached its 120-second timeout. [Classifier](verification/step2-terminal-row-2026-11-28/erasing-source-classifier.json) · [Signed walk](verification/step2-terminal-row-2026-11-28/physical-signed-walk.json) · [Caller read](verification/step2-terminal-row-2026-11-28/principal-read-classifier.json) · [Saved valuations](verification/step2-terminal-row-2026-11-28/negative-two-selected-valuations.json)
+
+## 29 November 2026 — paired schedule and independent first-cut replay
+
+Run `python3 _build/step2-selected-original-cut/verify-schedule.py`; its prerequisite is the checked output of `verify-both.py`. All twelve new modules and the focused kernel stage exited 0. The archive also contains the exact development errors and compiler logs. The positive changing-edge test is `PrincipalEdge.at_edges`. The theorem takes a physical original application with a lambda-introduction child in the input checker and the actual two pass edges. [Paired-schedule receipt](verification/step2-terminal-row-2026-11-28/normalized-paired-schedule.json)
+
+The independent first-cut replay rebuilt 281 experimental modules from source, produced 386 closed reports and recursively checked 3,108 libraries with zero admitted. All 68,553 import edges resolved and the kernel assumption inventory matched pristine. The negative application-mode control failed at the deliberately wrong result type. The run used existing official objects, four workers and 17 minutes 21 seconds wall time. The portable archive reuses the same official sources as the earlier replay. [Replay commands](verification/step2-terminal-row-2026-11-28/portable-selected-cuts/README.md) · [Counts and measured resources](verification/step2-terminal-row-2026-11-28/portable-selected-cuts/verified.json)
+
+## 29 November 2026 — both normalized sources at the first physical cut
+
+Run `python3 _build/step2-selected-original-cut/verify-both.py`. Sixteen fresh source modules and their focused kernel check exited 0 in the pinned environment. The run recompiles the atomic/lambda comparison split against the same source-entry objects as the public cuts. The beta-only and combined receipts retain each command, attempt logs and hashes. [Combined receipt](verification/step2-terminal-row-2026-11-28/normalized-selected-original-cuts.json) · [Beta receipt](verification/step2-terminal-row-2026-11-28/normalized-selected-beta-cut.json)
+
+A separate source replay of the earlier beta and entry rebuilt 250 experimental modules and recursively checked the 3,041-library dependency closure, with a pristine-matching assumption inventory. It used local official Dune objects. SSH to the additional machine timed out, so the new-host and fully cold official builds remain unverified. The archive includes the pinned source snapshot for a cold Dune build. [Exact replay commands](verification/step2-terminal-row-2026-11-28/portable-source-entry/README.md) · [Counts and assumptions](verification/step2-terminal-row-2026-11-28/portable-source-entry/verified.json)
+
+## 29 November 2026 — normalized source entry and introduction-source application
+
+`python3 _build/step2-normal-entry/verify-source.py` rebuilt 20 modules with Rocq 9.2.0 and checked all 20 in the focused kernel run. Every stage exited 0. The earlier 16-module check covers the typing induction before automatic context reconstruction. In `_build/step2-remote/intro-application-return`, `python3 verify.py` followed by `python3 verify_contractum.py` produced 14 fresh modules, ten closed assumption reports and two passing focused kernel checks. Each receipt identifies its sources, commands and logs. [Source entry](verification/step2-terminal-row-2026-11-28/normalized-original-source-trees.json) · [Earlier induction](verification/step2-terminal-row-2026-11-28/normalized-original-entry-induction.json) · [Application](verification/step2-terminal-row-2026-11-28/original-introduced-application.json)
+
+## 29 November 2026 — original beta preservation without operand premises
+
+`python3 _build/step2-anchored-cut/verify.py` compiled 23 modules in a fresh absolute directory, printed 32 closed assumption reports and checked all 23 roots with the Rocq 9.2 kernel. All 24 stages exited 0. The result includes the physical tree entry and the selected storage bound. The independent symbolic weakening table checked 69 changed objects in its 2,849-library closure. The lookup and external-frame tests printed 22 closed reports, and the fixed frame printed 16. Full Step 2 acceptance remains pending. [Aggregate commands and hashes](verification/step2-terminal-row-2026-11-28/original-anchored-beta.json) · [Six completed-offset compiles and two kernel checks](verification/step2-terminal-row-2026-11-28/original-completed-offset.json) · [Fixed frame](verification/step2-terminal-row-2026-11-28/original-fixed-block-frame.json) · [Lookup and root](verification/step2-terminal-row-2026-11-28/original-block-variable.json)
+
+## 29 November 2026 — both original beta trees and normalized binder entry
+
+Four fresh source compiles and focused kernel checking exited 0 in each of `python3 _build/step2-original-substitution/verify-beta.py` and `python3 _build/step2-normal-entry/verify.py`. The receipts contain commands, timestamps, exits, source snapshots and intermediate diagnostics. The separate root allocation registered 12 closed assumption prints across four fresh modules and checked the changed dependencies in the 2,838-library closure. [Immediate beta](verification/step2-terminal-row-2026-11-28/original-beta-contractum-trees.json) · [Normalized entry](verification/step2-terminal-row-2026-11-28/normalized-original-node-entry.json) · [Root allocation](verification/step2-terminal-row-2026-11-28/original-cut-allocation.json)
+
+## 29 November 2026 — substitution on complete original proof trees
+
+The aggregate substitution induction and its returning-beta application each compiled from a fresh directory. Focused kernel checking both modules exited 0. Seven prerequisite modules covered the six context, sort and elementary equality clauses. Three further modules checked the earlier declaration extracted from a body. Replay with `python3 _build/step2-original-substitution/verify.py`; the type of the induction includes the explicit operand-transport premise. [Aggregate](verification/step2-terminal-row-2026-11-28/original-substitution-induction.json) · [Earlier declaration](verification/step2-terminal-row-2026-11-28/original-context-subtree.json) · [Six local clauses](verification/step2-terminal-row-2026-11-28/original-substitution-leaf-slots.json) · [Independently checked binder integration](verification/step2-terminal-row-2026-11-28/original-substitution-binder-formation.json)
+
+## 29 November 2026 — original structural weakening
+
+Rocq 9.2 compiled `OriginalRules.AllRules` with three closed assumption reports. A separate focused kernel check of the aggregate exited 0. The attached source includes the sixteen case applications in the order of the original checker. The context-extension dependency also completed recursive checking against the pristine inventory. The separate transitivity run reached its 1,800-second recursive limit after a successful focused run. Replay the aggregate with `bash _build/step2-original-rules/check.sh AllRules.v`. [Aggregate commands, exits and hashes](verification/step2-terminal-row-2026-11-28/original-weakening-induction.json) · [Recursive extension check](verification/step2-terminal-row-2026-11-28/original-weakening-extension.json) · [Transitivity checks](verification/step2-terminal-row-2026-11-28/original-weakening-transitivity.json)
+
+The ten-module original application substitution replay and focused kernel check exited 0. Rebuild in a fresh absolute directory with `python3 _build/step2-cut-application/verify.py`. The independent weakening closure contains 2,786 libraries, and the guard extractor adds one. [Application compilation and kernel](verification/step2-terminal-row-2026-11-28/original-substitution-application-slots.json) · [Guard extraction](verification/step2-terminal-row-2026-11-28/original-extension-guards.json)
+
+The ten-module all-rule replay and focused kernel check exited 0. A separate audit covered 2,779 transitive libraries, reusing previously checked identical inputs and checking the remaining dependencies. The populated root environment and standalone typing theorem passed additional fresh checks. Eight original substitution modules compiled and their focused kernel check passed. The normal five-target regional booking and retained-payment build exited 0 in 72 seconds after two earlier failed runs. [All-rule replay](verification/step2-terminal-row-2026-11-28/original-weakening-all-rules.json) · [Closure audit](verification/step2-terminal-row-2026-11-28/original-weakening-closure.json) · [Standalone replay](verification/step2-terminal-row-2026-11-28/original-weakening-standalone.json) · [Substitution replay](verification/step2-terminal-row-2026-11-28/original-substitution-conversion-slots.json) · [Five production targets](verification/step2-terminal-row-2026-11-28/regional-booking-integration.json)
+
+## 29 November 2026 — independent Step 2 strategy tests
+
+Pinned Rocq 9.2 checked eight direct-cut scratch modules with 15 closed reports, six certificate-replay proof modules with 18, and five finite-separation modules with 15. Each focused kernel check exited 0. The certificate-replay native root also passed recursive checking against a freshly rebuilt pristine inventory. The other comparisons use the archived pristine inventory with the scope recorded in their receipts. Each archive contains sources, the actual drivers, failures and final logs. [Direct cut](verification/step2-terminal-row-2026-11-28/paired-original-cut.tar.gz) · [Certificate replay](verification/step2-terminal-row-2026-11-28/accepted-beta-fields.tar.gz) · [Finite separation](verification/step2-terminal-row-2026-11-28/direct-cut-separator.tar.gz)
+
+Fresh local Rocq compiles checked seven EA proof-regeneration modules, their original projected-rule and tree constructors, and the relative Horn closure lemma. A focused kernel run checked all ten roots. The exact numeric carrier price is 48 tower levels. The terminal reification example has 26 closed reports and two successful focused checks. Its native recursive inventory matched a fresh pristine run. Its recursive table check timed out after 360 seconds. The separate closure-model pilot has 32 closed reports and two recursive inventories matching archived pristine. [Regeneration](verification/step2-terminal-row-2026-11-28/original-proof-regeneration.json) · [Reification](verification/step2-terminal-row-2026-11-28/terminal-reification.json) · [Closure semantics](verification/step2-terminal-row-2026-11-28/trace-local-closures.json)
+
+Three further modules projected every original tree, preserved the binary checker entry, and bounded storage. Each printed one closed report. Focused and recursive checks exited 0. The recursive run took 202.79 seconds and matched the fresh pristine inventory. The dependent neutral composition has a separate pair of fresh checks. [Projection and storage](verification/step2-terminal-row-2026-11-28/original-proof-projection.json) · [Dependent neutral composition](verification/step2-terminal-row-2026-11-28/dependent-neutral-entry.json)
+
+Ten focused compilations and a kernel check passed for the new original weakening components and their two local dependencies. The combined recursive check for these modules timed out at 900.24 seconds. Ten fresh compiles and focused kernel checking also passed for the supplementary transitivity branch. The original context extension has a separate focused kernel receipt. [Transitivity](verification/step2-terminal-row-2026-11-28/original-weakening-transitivity.json) · [Context extension](verification/step2-terminal-row-2026-11-28/original-weakening-extension.json)
+
+The first integration run for the older booking sources exited 1 after 10,629 seconds on earlier snapshots of RegionalBooking and RetainedPayment. A second RegionalBooking error required zeta-reducing the local definitions before introducing the price hypotheses. The corrected source compiled with all three reports closed in `_build/step2-terminal/booking-feedback/booking.1.log`. The integration retry in `run.SH5snk` started before that last edit. The initial log and its exact invocation are in `_build/rocq-dev-logs/run.mELFq9`. [Original weakening](verification/step2-terminal-row-2026-11-28/original-weakening.json) · [Original one-step joins](verification/step2-terminal-row-2026-11-28/original-equality-join.json) · [Uniform formation inversion](verification/step2-terminal-row-2026-11-28/original-formation-inversion.json)
+
+Three fresh EA weak-head modules printed five closed reports and passed focused kernel checking. The independent regional query diagnostic printed 26 closed reports including one dependency and passed a focused kernel check. Neither test changes source coverage. [Weak-head run](verification/step2-terminal-row-2026-11-28/weak-head-endpoint.json) · [Regional run](verification/step2-terminal-row-2026-11-28/regional-selected-issue.json)
+
+## 29 November 2026 — selected child at the incoming grades
+
+The fresh two-module Rocq 9.2 compile reported nine closed assumptions in `ArithmeticDevelopedRegionalChildQuery` and three in `ArithmeticDevelopedIssuedChild`. The focused kernel check exited 0 after 11.47 seconds. The independent literal-exception module compiled in 142.886 seconds with eleven closed reports and passed focused kernel checking in 58.355 seconds. [Child price](verification/step2-terminal-row-2026-11-28/issued-child.json) · [Earlier literal application](verification/step2-terminal-row-2026-11-28/literal-exception-source.json)
+
+The main receiving Dune build of the booked sources continues. Two auxiliary rebuilds of the same callers were interrupted with exit 130 after completing cached dependencies. The per-module runs above supply the focused evidence.
+
+## 29 November 2026 — literal-body obstruction and selected child
+
+Pinned Rocq 9.2 checked the six captured-first-root diagnostic modules, with 15 closed reports. In a separate private pinned build the production regional-child-query module compiled with eight closed reports, passed focused kernel checking and matched the live regional `issues` signature in a separate compile. [First-root diagnostic](verification/step2-terminal-row-2026-11-28/captured-first-root.json) · [Regional child](verification/step2-terminal-row-2026-11-28/regional-child-query.json)
+
+## 29 November 2026 — issued query and right-child induction
+
+The five current head/return modules compiled with 25 closed assumption reports. Their focused Rocq kernel verification exited 0. Independent compilation and a focused kernel check of `ArithmeticDevelopedSelectedCrossingInduction` also exited 0 with 16 closed reports. Both runs used pinned Rocq 9.2.0. Each archive contains the sources and commands for its run. [Issued query](verification/step2-terminal-row-2026-11-28/issued-head.json) · [Right-child history](verification/step2-terminal-row-2026-11-28/selected-crossing-induction.json)
+
+## 29 November 2026 — regional child queries and registered spines
+
+Five production modules compiled with 23 closed reports and passed a focused Rocq 9.2 kernel check. A separate two-module check certified both registered child grades with five closed reports. The three-root capture check recorded six closed reports. Each receipt pins its sources, logs and commands. The last completed recursive comparison against pristine covers 4,909 libraries. A fresh complete comparison for these changes is pending. [Regional queries and registered head](verification/step2-terminal-row-2026-11-28/registered-head.json) · [Copied grades](verification/step2-terminal-row-2026-11-28/registered-copied-grade.json) · [Capture](verification/step2-terminal-row-2026-11-28/regional-capture-production.json)
+
+## 29 November 2026 — first beta and changed indexed copy
+
+On Darwin, Rocq 9.2.0 compiled four current modules and checked the four roots with `rocq check` and the bytecode compiler. Both stages exited 0, with 18 closed assumption reports. The earlier four-root version had 13 closed reports and a successful incremental Dune check of three targets in 129 seconds. The earlier wide Dune run reached its 3,600-second limit during dependency rebuilds. The current high source callers are in `_build/step2-terminal/booking-final-dune.log`. The latest Linux SSH probe timed out at 03:44 UTC. [Current kernel and source hashes](verification/step2-terminal-row-2026-11-28/changed-copy-prices.json) · [Earlier compiler and Dune run](verification/step2-terminal-row-2026-11-28/first-return-prices.json)
+
+## 29 November 2026 — signed two-pass booking and regional grade comparisons
+
+Pinned Darwin Rocq 9.2 compiled the signed booking and its two intervening regional offers with closed assumption reports. The negative diagnostic passed an object-level proof check and a separate local kernel check. The regional fixed-point laws, finite construction from reachable lambda readings and guarded firing constructor were also freshly compiled in `_build/step2-remote/regional-fold`. The original source callers and their booked-history adapter are being rebuilt with `_build/step2-terminal/booking-current.log` and `_build/step2-terminal/region-dune-callers.log`. The earlier direct attempt stopped on a proof-object write error after checking the predecessor's declarations. The later run uses a private directory of hard-linked inputs, with a fresh output file per module. The Linux worker timed out on the 03:07 UTC SSH status check. [Two-pass proof](verification/step2-terminal-row-2026-11-28/delayed-positive.json) · [Negative test and kernel exit](verification/step2-terminal-row-2026-11-28/two-pass-delay.json)
+
+
+## 29 November 2026 — signed booking and neutral-pass diagnostics
+
+Pinned Darwin Rocq 9.2 checked the earlier one-pass request family and reported seven closed public declarations. Its kernel run accepted 3,064 libraries. The signed physical-booking diagnostic has 18 fresh closed reports in five roots. The retained-right-child proof and its typed examples have 16 and a separate focused kernel check. The two-pass diagnostic records separate original typings, marked steps, EA provenance, and literal code comparisons. [One-pass kernel](verification/step2-terminal-row-2026-11-28/next-pass-price.json) · [Signed booking](verification/step2-terminal-row-2026-11-28/physical-booking.json) · [Keep and offset paths](verification/step2-terminal-row-2026-11-28/keep-right.json) · [Two-pass evidence](verification/step2-terminal-row-2026-11-28/two-pass-delay.json)
+
+## 29 November 2026 — original signed booking, root query and placement
+
+Pinned Linux Rocq 9.2 built the original source-preserving call sites in snapshot `6da0b20dcdd9` (268 newly printed closed reports), the joined physical-price and body-budget proofs in `85ba038aa0bf` (74), and the final root and placement proofs in `e9d21a7a984b` (10). Each Dune run exited 0. These incremental counts overlap. The kernel run for the last snapshot uses a separate copy of every project library and records its hashes. The earlier completed recursive check passed 4,909 libraries against pristine. [Integrated receipts](verification/step2-terminal-row-2026-11-28/integration.json) · [Placement diagnostic](verification/step2-terminal-row-2026-11-28/firing-placement.json)
+
+## 29 November 2026 — original budgets and origin paths
+
+Dune snapshot `integrated-35d786f47104` integrated the original-rule budgets, earlier typing clock, selected-origin suffix, two-firing proof and booked grade-zero root. It exited 0 with 30 newly printed closed reports. Two standalone checked examples and their receipts are linked from the verification record. [Snapshot manifest](verification/step2-terminal-row-2026-11-28/integration.json) · [Proof and diagnostic sources](verification/step2-terminal-row-2026-11-28/RESULTS.md)
+
+## 29 November 2026 — original argument descent
+
+Linux Rocq 9.2 checked `ArithmeticDevelopedArgumentPredecessor` at `9be9f60ef90c` (four closed reports), `ArithmeticDevelopedRegisteredArgumentSite` at `2062f16ad4bf` (two), and `ArithmeticDevelopedRegisteredInputTyping` at `80932f1a84d8` (six). Dune integrated these changes in `integrated-f51958631159`, exit 0 (44 newly printed reports). The neutral price proof `ArithmeticDevelopedArgumentClock` at `bfa8ce32942f` compiled separately against that snapshot with one closed report. The preceding `kernel.809jbbas` passed with 4,906 libraries and the pristine footer. [Build manifests](verification/step2-terminal-row-2026-11-28/integration.json)
+
+## 29 November 2026 — registered prices and monitored child replay
+
+Linux Rocq 9.2 checked the five argument-typing declarations, both registered price declarations and the monitored prefix and right-child replay. Integrated snapshot `8c48af8eca2a` rebuilt 107 assumption reports and exited 0. Its predecessor `9227216154dc` passed recursive verification of 4,879 libraries and matched the pristine assumption footer. The two monitored replay sources have separate targeted receipts. [Compiler records](verification/step2-terminal-row-2026-11-28/checks.json) · [Snapshot and kernel records](verification/step2-terminal-row-2026-11-28/integration.json)
+
+## 29 November 2026 — integrated source and receiver checks
+
+Incremental Linux Dune completed snapshot `integrated-9227216154dc` with 138 freshly printed assumption reports. The joined-library probe printed all 32 exact public selectors for the cutoff and branch modules as closed. The six copied-operator modules printed 36 closed reports on each of Darwin and Linux, and the selected-return module printed nine on Linux. These counts refer to different snapshots and overlap. The newer input-read and input-typing proofs have direct compiler receipts. [Dune and kernel snapshots](verification/step2-terminal-row-2026-11-28/integration.json) · [Linux receipts](verification/step2-terminal-row-2026-11-28/checks.json) · [Independent copied-operator verification](verification/step2-terminal-row-2026-11-28/classifier-addressed.json)
+
+## 29 November 2026 — registered callee and cutoff-one prices
+
+The pinned receiver compiler printed six closed reports for the registered callee and four for the cutoff-one price module. A separate single-library kernel check accepted the cutoff-one price module. The preceding Dune snapshot `integrated-417b16e8a86a` produced 46 fresh reports and passed the recursive kernel check of 4,825 libraries with the pristine assumption footer. [Compiler results](verification/step2-terminal-row-2026-11-28/checks.json) · [Cutoff checks](verification/step2-terminal-row-2026-11-28/cutoff-prices.json) · [Kernel results](verification/step2-terminal-row-2026-11-28/integration.json)
+
+## 28 November 2026 — classifier and changing-callee checks
+
+The receiver used the pinned Linux Rocq 9.2 switch and the accepted build identified by source snapshot `0324488d473a`. Independent compiler runs check the classifier row, its zero and one cases, the physical beta, the two original source callers and the strict structural sweep. The receiver's isolated worker directory is `/home/akuklev/pts-rk-step2.QkHy3sCq/terminal-clock.0ebuLgUZ`. Each run records its compiler arguments, source hash, log hash, exit, time and successful object hash. The cleanup audit below applies to the earlier snapshot. [Current verification](verification/step2-terminal-row-2026-11-28/RESULTS.md)
+
+## 28 November 2026 — full proof cleanup acceptance
+
+Pinned Linux verification of working-tree snapshot `0324488d473a` passed the complete self-consistency Dune audit and 1,420 marked assumption checks. Recursive kernel verification covered 5,470 libraries including all 1,855 explicitly imported project modules. The context summary matched pristine revision `723cf2ec`. A clean compiler run also checked 19 final declarations at their original public types. Independent `mm0-c` accepted both final certificates against the original specifications. The Mac incremental run reached its two-hour limit. Its cache-backed retry was interrupted after Linux completed the full audit and the same six focused targets. The Mac cache retains the modules it finished. [Evidence and exact commands](verification/step2-proof-cleanup-2026-11-28/checks.json) · [Results](verification/step2-proof-cleanup-2026-11-28/RESULTS.md)
+
+The Linux worker retains the frozen sources, both Dune build trees and the raw evidence under `/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9`. Use a separate source copy for subsequent proof edits. The local receipt records the archived logs and source hashes for this version.
+
+## 28 November 2026 — the actual physical beta and its dependent classifier
+
+Fresh Linux acceptance for `d46311ac` launched at 13:56 UTC. At 13:57 the earlier `16bf9f7e` and `405b6aaf` runs had both passed pristine build and kernel checks and were still building their current snapshots. The latest archived complete cold audit was `d8971299`. [Completed cold audit](verification/step2-marked-return-2026-11-27/remote-selected-firing-acceptance.json)
+
+Pinned Linux Rocq checked the physical copy, both reads at a firing, the dependent classifier, and the refactored joint conclusion on snapshot `ab4add61`. The union of their project import closures contains 4,343 modules. The preceding group had stopped on a joined identifier in the joint proof. The independent check of the original neutral-call branch on `4d78871b` passed. The previous local incremental run `run.Yff6pK` finished with exit 1 after 2,140 seconds, on its older neutral-call source. Direct pinned local checks also passed for the neutral classifier, the two argument shapes in `domain-cases3.log`, and the combined physical firing in `paid-copy2.log` with three closed reports. The independent replay of all three new declarations passed on `d46311ac` with 4,345 project modules in the combined import closure. The worker also checked the five retained-binder history declarations. [Any argument](verification/step2-marked-return-2026-11-27/remote-any-endpoint-copy.json) · [Binder history](verification/step2-marked-return-2026-11-27/remote-enclosing-retained-chain.json) [Linux joint checks](verification/step2-marked-return-2026-11-27/remote-paired-clock-fields.json) · [Earlier diagnostic](verification/step2-marked-return-2026-11-27/remote-paired-lower-clock.json) · [Original call](verification/step2-marked-return-2026-11-27/remote-original-neutral-row-composition.json) · [Local direct evidence](verification/step2-marked-return-2026-11-27/typing-predecessor-checks.json) · [Incremental runs](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedReadTreeNeutralCall.vo theories/self_consistency/ArithmeticDevelopedPaidCopyClock.vo theories/self_consistency/ArithmeticDevelopedDomainGradeCases.vo
+```
+
+## 28 November 2026 — retained prices and the actual classifier booking
+
+Linux checked five retained-price declarations and their 4,461 project dependencies. On snapshot `ebbc5f15` the signed classifier clock printed a closed assumption report and its 4,213 project dependencies passed. The same group exposed a renaming-composition error in the original-call integration. Linux then checked the corrected original-call theorem on `4d78871b` and printed a closed assumption report. [Original call](verification/step2-marked-return-2026-11-27/remote-original-neutral-row-composition.json) The previous complete cold audit applies to `d8971299`. [Prices](verification/step2-marked-return-2026-11-27/remote-enclosing-retained-prices.json) · [Clock](verification/step2-marked-return-2026-11-27/remote-located-grade-clock-repair-passing.json) · [Group diagnostic](verification/step2-marked-return-2026-11-27/remote-located-grade-clock-repair.json) · [Cold audit](verification/step2-marked-return-2026-11-27/remote-selected-firing-acceptance.json)
+
+The direct compiler also checked the argument-row disjunction, the booked history and the budget for both fields of its read. The domain-classifier integration initially missed an explicit import for the binary syntax constructor. Its corrected pinned direct run printed two closed reports in `domain-clock3.log`. The generalized original physical module also compiled in `physical-domain3.log`. The paired subject/classifier is under verification. [Direct runs](verification/step2-marked-return-2026-11-27/typing-predecessor-checks.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedReadTreeNeutralCall.vo theories/self_consistency/ArithmeticDevelopedDomainGradeClock.vo
+```
+
+## 28 November 2026 — a selected lambda with a normal non-lambda argument
+
+The pinned direct compiler checked `ArithmeticDevelopedReadTreeNeutralContractum.at_argument` and its neutral-substitution dependency. Both printed closed assumption reports. The first incremental Dune run `run.opImDo` stopped at an extra proof bullet. The corrected direct run is `neutral-contractum3.log`. The rerun includes the original typing-row integration and the enclosing-lambda modules registered from the Linux work. [Local direct receipts](verification/step2-marked-return-2026-11-27/typing-predecessor-checks.json) · [Dune receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+The focused Linux build of `405b6aaf` checked six named results with a union of 4,543 project dependencies. Separate Linux receipts cover physical annotation/body reads and domain endpoint agreement. [Application proofs](verification/step2-marked-return-2026-11-27/remote-graded-application-callee.json) · [Retained fields](verification/step2-marked-return-2026-11-27/remote-enclosing-retained-fields.json) · [Retained domain](verification/step2-marked-return-2026-11-27/remote-enclosing-retained-domain.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=3 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedReadTreeNeutralCall.vo theories/self_consistency/ArithmeticDevelopedEnclosingRetainedDomain.vo theories/self_consistency/ArithmeticDevelopedEnclosingInnerVariable.vo
+```
+
+## 28 November 2026 — the application predecessor supplies both product grades
+
+Pinned local Dune compiled the endpoint, the returned-lambda theorem, the variable-spine theorem, the graded application disjunction and the operator-product theorem. The combined run `run.drTXP4` then stopped at an untyped section index in the new operator-typing module. After the annotation fix, `run.6Tc2ky` passed in 37 seconds and `run.XH1cAZ` passed the lambda integration in 39 seconds. The operator, operand and lambda theorems each printed a closed assumption report. The newer integrated sources were frozen as `405b6aaf` for independent Linux replay. Linux checked the earlier registered-firing snapshot `16bf9f7e` independently. Its subsequent focused check of `ae236fc5` found a missing import in the graded application module, subsequently corrected in the local build. The latest full cold audit here applies to `d8971299`. [Local commands, exit codes and hashes](verification/step2-marked-return-2026-11-27/focused.json) · [Linux firing check](verification/step2-marked-return-2026-11-27/remote-registered-firing-read.json) · [Linux graded application diagnostic](verification/step2-marked-return-2026-11-27/remote-registered-lambda-graded-spine.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=3 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedReadTreeOperatorTyping.vo theories/self_consistency/ArithmeticDevelopedReadTreeGradedApplication.vo theories/self_consistency/ArithmeticDevelopedReadTreeOperatorProduct.vo
+```
+
+## 28 November 2026 — a registered firing reaches its own typed normal endpoint
+
+Pinned incremental run `run.IF32xV` checked the registered firing, contractum read, second substitution, identity application and preceding sweep. It exited 0 in 70 seconds. A separate pinned run of the endpoint typing proof printed a closed assumption report and exited 0. Linux snapshot `243ef649` independently checked the two substitution bounds. The last completed cold audit reported here is `d8971299`. [Local runs](verification/step2-marked-return-2026-11-27/focused.json) · [Individual compiler results](verification/step2-marked-return-2026-11-27/typing-predecessor-checks.json) · [Linux substitution checks](verification/step2-marked-return-2026-11-27/remote-double-substitution-window-passing.json) · [Cold audit](verification/step2-marked-return-2026-11-27/remote-selected-firing-acceptance.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=3 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedReadTreeFiringTyping.vo theories/self_consistency/ArithmeticDevelopedReadTreeContractumRead.vo
+```
+
+## 28 November 2026 — variable-headed applications at an arbitrary substitution cutoff
+
+The Linux check of snapshot `7a61a597` verified the original constructor dispatch and the physical-clock read from an initial stamp. Snapshot `4a5fccb9` checked the missed-variable application, neutral application, rigid variable and scope/serialization. The physical-source wrapper exposed a missing direct import. The corrected local pinned Dune run `run.A1sgNg` exited 0 in 219 seconds, including the wrapper and the identity beta construction. The latest cold audit remains `d8971299`. [Linux dispatch and stamp](verification/step2-marked-return-2026-11-27/remote-binder-clock-preceding-passing.json) · [Linux variable and scope proofs](verification/step2-marked-return-2026-11-27/remote-missed-operator-spend-passing.json) · [Local commands and exits](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=3 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedReadTreeIdentityCall.vo theories/self_consistency/ArithmeticDevelopedReadTreePrecedingSweep.vo
+```
+
+## 28 November 2026 — both binder children come from the original typing predecessor
+
+Pinned runs `run.Rz5fKL` and `run.uMlri2` checked the bounded witness, its typing induction and the uniform offset bound. Run `run.LN87F4` checked the shift and binder assembly and exposed an undetermined height in domain scope. The corrected domain proof passed in the following Dune build. Direct Rocq checks then passed for the predecessor, the transfer from a smaller checker and the full leaf and non-lambda cases. The first binder-successor checks exposed renaming errors. Corrected direct checks for both binder inversions and the full constructor dispatch exited 0 and each printed a closed report. [Incremental runs](verification/step2-marked-return-2026-11-27/focused.json) · [Direct checks](verification/step2-marked-return-2026-11-27/typing-predecessor-checks.json)
+
+The cold Linux audit of the earlier snapshot `9e2aa963` exited 0. It built 4,916 objects, recursively kernel-checked 5,151, and checked 739 roots with 1,152 closed reports. Its 369-byte assumption footer matched pristine upstream. The later cold audit of `d8971299` passed with 743 roots, 4,920 compiled objects, 5,155 recursively checked objects, and 1,160 closed assumption reports. The pristine footer again matched. [Audit of the selected firing](verification/step2-marked-return-2026-11-27/remote-selected-firing-acceptance.json)
+
+On the later diagnostic snapshot `93698ee4`, Linux independently checked the trace result and exposed three proof-script errors. [Cold audit](verification/step2-marked-return-2026-11-27/remote-physical-comparison-acceptance.json) · [Working snapshot diagnostics](verification/step2-marked-return-2026-11-27/remote-tree-clock-diagnostic.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedReadTreeCases.vo theories/self_consistency/ArithmeticDevelopedReadTreeTypingHistory.vo theories/self_consistency/ArithmeticDevelopedReadTreeSourceClock.vo
+```
+
+## 28 November 2026 — compact readback closes under binder assembly
+
+The initial local history-field build passed. A subsequent Dune attempt failed in the tree bound at a misqualified checker operation. The repaired two-target run exited 0 in 21 seconds. The compiled formula depths were 77 for the readback model bound and 29 for the four-field query limit. [Commands, exits and log hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=4 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedReadTreeNodes.vo theories/self_consistency/ArithmeticDevelopedClockedReadFields.vo
+```
+
+## 28 November 2026 — selected return through the copying beta rule
+
+The pinned local builds of the copying rule and the registered selected return passed in 43 and 331 seconds. The first dispatch build failed at a missing direct import. The corrected two declarations passed in `run.Q2Tgjg` in 72 seconds with two closed reports. The Linux worker separately verified the four typing-clock declarations at frozen source `5ed1aea7`. [Incremental commands and exits](verification/step2-marked-return-2026-11-27/focused.json) · [Linux typing clock](verification/step2-marked-return-2026-11-27/remote-typing-clock.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPhysicalCopyDispatch.vo
+```
+
+## 28 November 2026 — both classifiers at the preceding original typing step
+
+The incremental build exited zero in 98 seconds for the bounded typing induction, its unconditional leaf cases, the two classifier payments, and the selected firing at an explicit predecessor or the source root. The previous frozen Linux replay checked four declarations on snapshot `ca9ced02` with 4,517 project libraries in their combined import closure. [Incremental commands](verification/step2-marked-return-2026-11-27/focused.json) · [Independent Linux results](verification/step2-marked-return-2026-11-27/remote-demanded-classifier.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedSelectedTypingClock.vo theories/self_consistency/ArithmeticDevelopedTypingClockTrees.vo
+```
+
+## 28 November 2026 — the source formation request pays only for products
+
+The incremental pinned Rocq check for the two registered subject reads, registered input transport and conditional source formation passed. The next check compiled the selected classifier payment. Its concrete case failed while transporting application-freeness along identity renaming. Rewriting the actual hypothesis fixed it. The final incremental run exited zero in 40 seconds. Independent Linux verification of the preceding source-clock, equal-classifier and registered-return results passed on snapshot `d626f2f9` with 4,486 project import dependencies. [Incremental commands and exits](verification/step2-marked-return-2026-11-27/focused.json) · [Linux results](verification/step2-marked-return-2026-11-27/remote-registered-clock.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedDemandedClassifierCases.vo
+```
+
+## 28 November 2026 — selected return at its registered parent
+
+The incremental build first stopped at an unresolved target-model parameter in the registered-parent application. Supplying the known renamed model explicitly fixed it. The retry `run.rXksGg` checked the target and exited zero in 44 seconds. The earlier scratch compile used inconsistent cached objects and supplies no proof evidence. Four declarations including the registered parent were submitted to the Linux worker on `d626f2f9`. [Commands and exit records](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRegisteredClockReturn.vo
+```
+
+## 28 November 2026 — the source clock reaches physical constructor cases
+
+Incremental Dune runs `run.aFhe54` and `run.MuAwnp` exited zero in 54 and 28 seconds. Linux independently verified all four preceding declarations on the frozen `6a5c6aa2` source, including the arbitrary operand deadline and both grade queries at a selected beta. [Focused commands](verification/step2-marked-return-2026-11-27/focused.json) · [Linux root checks](verification/step2-marked-return-2026-11-27/remote-selected-clock.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedSourceClock.vo
+```
+
+## 28 November 2026 — the selected operand meets the physical sweep deadline
+
+Pinned local Dune checked the clock induction, operand deadline, paid window walk and selected beta. Runs `run.9JAWel` and `run.NMfnG4` exited zero in 23 and 63 seconds. The four roots were sent for independent Linux verification on snapshot `6a5c6aa2`. [Focused evidence](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedSelectedClockReturn.vo theories/self_consistency/ArithmeticDevelopedClockedWindow.vo
+```
+
+## 28 November 2026 — shared endpoint after a selected first sweep
+
+Incremental Dune runs `run.qqpHye` and `run.fdQyST` exited zero. The first checked the joined-window read and the second checked the registered history and both selected queries. Their exact commands, times, exits and log digests are in the [focused ledger](verification/step2-marked-return-2026-11-27/focused.json). Independent Linux checks of all four preceding single-sweep declarations passed on `85d996ad`. [Linux evidence](verification/step2-marked-return-2026-11-27/remote-selected-tree.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedSelectedHistoryReturn.vo theories/self_consistency/ArithmeticDevelopedRegisteredHistoryRead.vo
+```
+
+## 28 November 2026 — local readback after one physical sweep
+
+Pinned incremental runs `run.0Hu7Jl` and `run.utcFOs` passed in 125 and 63 seconds. The former checked the elementary price and the registered readback purchase. The latter checked the two selected-return theorems and the previously registered normality dependency. On `d8971299` the independent focused check passed for all four declarations with 4,466 project objects in their combined import closure. Snapshot `85d996ad` contains the new selected-tree result and was submitted for focused Linux verification. [Local receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Independent focused record](verification/step2-marked-return-2026-11-27/remote-selected-firing.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedSelectedTreeReturn.vo theories/self_consistency/ArithmeticDevelopedSelectedNormalReturn.vo theories/self_consistency/ArithmeticDevelopedRegisteredSweepRead.vo
+```
+
+## 28 November 2026 — selected result and both classifier rows
+
+Pinned incremental checks `run.PCN43O` and `run.Z7b3ef` exited 0 in 40 seconds each. The latter checked the application-free classifier payments at the nested physical event. The sixth cold Linux audit passed on the earlier snapshot `4878b6cb`, with 717 audit roots, 4,894 compiled objects, 5,129 recursively checked objects, and 1,124 closed reports. Its 369-byte assumption footer exactly matched pristine upstream. The newer snapshot `d8971299` was submitted for focused Linux verification. [Sixth audit](verification/step2-marked-return-2026-11-27/remote-selected-beta-queries-acceptance.json) [Incremental receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPhysicalTreeRows.vo theories/self_consistency/ArithmeticDevelopedSelectedFiringRows.vo theories/self_consistency/ArithmeticDevelopedDestinationQueries.vo
+```
+
+## 28 November 2026 — classifiers after a nested selection
+
+Pinned incremental Dune runs `run.waziTa` and `run.Mcc12v` both exited 0 in 39 seconds. Replay with `bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedDestinationQueries.vo theories/self_consistency/ArithmeticDevelopedSelectedParentRows.vo`. Linux independently verified all four selected physical comparison and copy roots on `9e2aa963`, whose combined import closure contained 4,463 project objects. The separate enclosing variable payment check verified seven declarations. [Local commands and hashes](verification/step2-marked-return-2026-11-27/focused.json) · [Linux comparison](verification/step2-marked-return-2026-11-27/remote-physical-comparison.json) · [Linux variable payment](verification/step2-marked-return-2026-11-27/remote-enclosing-variable-payment.json)
+
+## 28 November 2026 — grade comparison at a registered beta firing
+
+Incremental Dune run `run.6xyONi` checked the physical comparison, copy rule and grade bound and exited 0 after 150 seconds. Replay with `bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPhysicalComparison.vo theories/self_consistency/ArithmeticDevelopedPhysicalCopyRules.vo theories/self_consistency/ArithmeticDevelopedPhysicalOperatorGrade.vo`. The 554-file snapshot `9e2aa963` was submitted for independent focused checking. Linux separately verified the five enclosing application payment declarations on source `dcc5d344`, with 4,384 project objects in their dependency closure. [Local run](verification/step2-marked-return-2026-11-27/focused.json) · [Enclosing application proof](verification/step2-marked-return-2026-11-27/remote-enclosing-application-payment.json)
+
+## 28 November 2026 — copied beta and the nested operator grade
+
+Incremental Dune run `run.jYVodh` checked the bounded source split in 42 seconds. A second run `run.t0k4Io` checked the complete conditional copy method and the grade bound at an actual nested firing in 56 seconds. Both exited 0. Replay with `bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPhysicalCopyRules.vo theories/self_consistency/ArithmeticDevelopedPhysicalOperatorGrade.vo`. Linux separately checked all four selected declarations on frozen snapshot `151f505a` and inspected their combined import closure of 4,481 project objects. [Dune commands and hashes](verification/step2-marked-return-2026-11-27/focused.json) · [Linux audit](verification/step2-marked-return-2026-11-27/remote-physical-query-application.json)
+
+## 28 November 2026 — structural sweep queries and enclosing binder trees
+
+Local incremental Dune run `run.ecm6ID` checked PhysicalStructuralRules, PhysicalQueryApplication and EnclosingTreeReturn and exited 0 in 70 seconds. Linux checked the three named enclosing-tree declarations and their 4,383 project dependencies. The tree source hash begins `196ce16a`. The fresh full audit for `9e1072cd` remains the latest retrieved full result. Replay with `bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPhysicalStructuralRules.vo theories/self_consistency/ArithmeticDevelopedPhysicalQueryApplication.vo theories/self_consistency/ArithmeticDevelopedEnclosingTreeReturn.vo`. [Incremental evidence](verification/step2-marked-return-2026-11-27/focused.json) · [Linux evidence](verification/step2-marked-return-2026-11-27/remote-enclosing-tree-return.json)
+
+## 28 November 2026 — the parent registration and original substitution grade
+
+The three-target incremental run.HYcPIb checked the parent method, registered leaf and enclosing continuation and exited 0 in 70 seconds. All three targets have maintained Dune entries and public audit roots. The registered variable now also exports at_original_grade. The frozen 548-file overlay 151f505a was sent for independent focused verification. The latest retrieved fresh full audit is still for 9e1072cd. Replay with `bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPhysicalQueryApplication.vo theories/self_consistency/ArithmeticDevelopedPhysicalQueryLeaves.vo theories/self_consistency/ArithmeticDevelopedEnclosingContinuation.vo`. [Command and log hash](verification/step2-marked-return-2026-11-27/focused.json)
+
+## 28 November 2026 — recursive source queries on the actual ranked sweep
+
+The pinned incremental Dune runs for the physical request and the actual child method passed in 38 seconds and 63 seconds. The following three-target run checked the nonapplication method and enclosing continuation; it exited 1 at a local definition in the parent application proof. Clearing that local definition before changing its type fixed the pinned direct check. The retry also checks the extension to the original declared induction grade. Replay with `bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPhysicalQueryApplication.vo theories/self_consistency/ArithmeticDevelopedPhysicalQueryLeaves.vo theories/self_consistency/ArithmeticDevelopedEnclosingContinuation.vo`. [Local run index](verification/step2-marked-return-2026-11-27/focused.json)
+
+Linux independently checked four declarations on snapshot a2afc379 and inspected their union of 4,463 project dependencies. The independent sibling and enclosing-continuation checks include their source and object hashes and assumption reports. [Remote variable method](verification/step2-marked-return-2026-11-27/remote-full-variable-beta.json) · [Sibling funding](verification/step2-marked-return-2026-11-27/remote-enclosing-sibling.json) · [Enclosing continuation](verification/step2-marked-return-2026-11-27/remote-enclosing-continuation.json)
+
+## 28 November 2026 — both grade queries at the registered variable firing
+
+The pinned incremental driver checked the signed method in run.Osg59d (195 seconds) and the registered method in run.vymA05 (167 seconds). Both exited 0. The Dune source copy of ArithmeticDevelopedFrameBetaQueries.v matched the working file at SHA-256 a88e194e64adaa98b781444f3cba11a1e8391c0e7f3e6f62f8bb7095a3e07a7d. The 540-file frozen update a2afc379 was sent to the independent Linux verifier. Replay with `bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedFrameBetaQueries.vo`. [Commands, exits and log hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+## 28 November 2026 — recovering the retained beta grade from the operator child
+
+Incremental pinned Dune checked the restored classifier clock, both product grade comparisons, the retained source firing through at_view, and the enclosing replay in run.6mZJnr (81 seconds, exit 0). The preceding attempts and fixes for an absent import and a rank-table projection are recorded in the focused run index. The independent Linux worker also checked four selected-branch declarations on snapshot 4878b6cb. Replay the latest targets with `bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRetainedQueryFiring.vo theories/self_consistency/ArithmeticDevelopedEnclosingReplay.vo`. [Focused record](verification/step2-marked-return-2026-11-27/focused.json) · [Remote selected branch](verification/step2-marked-return-2026-11-27/remote-selected-beta-queries.json) · [Remote replay](verification/step2-marked-return-2026-11-27/remote-enclosing-replay.json)
+
+## 28 November 2026 — both recursive queries at a beta that selects its argument
+
+Rocq checked the original classifier equality, the commuting weakenings, the selected-branch query transfer and the registered firing theorem. Dune run `run.HXaCCs` encountered an Ltac syntax error in the classifier square. The corrected square passed in `run.DmFwdr`. The final registered branch passed in `run.meib4m` in 39 seconds. The incremental checks share the receiving cache. Their commands, start/end times, status and log hashes are recorded in the [focused ledger](verification/step2-marked-return-2026-11-27/focused.json).
+
+The fifth isolated clean acceptance ran from 06:01:05 to 07:46:03 UTC on snapshot `9e1072cd762d1b324209126e2bc9d94c4bcfbaa6c667898736e3289fde353ce7`. The complete driver exited 0. Pristine built 12 objects and recursively checked 150. Current built 4,861 and recursively checked 5,096. All 685 manifest roots were present, with 1,062 closed reports. Both 369-byte assumption footers have SHA-256 `59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4`. The sixth frozen overlay, `4878b6cbb8818e745177b5ff042d398b372c85780e8d7d2f181215385ff8fd94`, additionally includes the selected branch. [Fifth acceptance](verification/step2-marked-return-2026-11-27/remote-registered-leaf-clock-acceptance.json) · [Raw joint return](verification/step2-marked-return-2026-11-27/remote-raw-joint-endpoint.json) · [Enclosing subject](verification/step2-marked-return-2026-11-27/remote-enclosing-subject.json) · [Enclosing operator](verification/step2-marked-return-2026-11-27/remote-enclosing-operator.json)
+
+## 28 November 2026 — single-read registered return and separate enclosing product
+
+Local Dune checked the joint two-read return in `run.Zp8D2V` (61 s), the enclosing product read in `run.MzkB19` (48 s), the independent-sort comparison in `run.uYeRkE` (63 s), and the one-read registered return in `run.8dvIKi` (216 s). The Linux worker independently checked five named declarations on frozen snapshot `c828a8ed`, including the two-read joint return and `ArithmeticDevelopedEnclosingProductRead.at_first`. The one-read change postdates that snapshot. [Commands and hashes](verification/step2-marked-return-2026-11-27/focused.json) · [Linux joint return](verification/step2-marked-return-2026-11-27/remote-raw-joint-endpoint.json) · [Enclosing product](verification/step2-marked-return-2026-11-27/remote-enclosing-product-read.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRawCalleeFormation.vo theories/self_consistency/ArithmeticDevelopedRawJointReturn.vo
+```
+
+## 28 November 2026 — ordinary marked beta retains the paid grades
+
+Incremental Dune runs `run.apuN66`, `run.oUx4QW` and `run.WCC17W` passed in 43, 66 and 39 seconds. The last run checks the public retained-body theorem from the ordinary beta and operator rank rows. The independent Linux snapshot `0bd9e049` checked five earlier signed and funded return declarations. [Local commands, exits and hashes](verification/step2-marked-return-2026-11-27/focused.json) · [Linux report](verification/step2-marked-return-2026-11-27/remote-signed-lower-callee.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRawJointReturn.vo theories/self_consistency/ArithmeticDevelopedEnclosingProductRead.vo
+```
+
+## 28 November 2026 — selected codomain in independent checkers
+
+Pinned local Dune runs `run.sQyZ82` and `run.4lJ1oq` completed in 60 and 63 seconds, respectively, both exit 0. The first included the two-read registered return and the selected-variable codomain identity. The second included the registered two-child application using the raw beta constructor. Rocq printed closed assumption reports. The Linux focused replay was requested for the earlier combined snapshot `0bd9e049`. [Commands, timings and output hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedSelectedCodomain.vo
+```
+
+## 28 November 2026 — full mark preservation and signed lower comparison
+
+Pinned local Dune runs `run.JjtdBc` and `run.wCkBHV` exited 0 in 16 and 74 seconds. They checked the normal and signed sweep inductions, the strict grade from the lower row, and the new joint return. Run `run.PrfDL1` checked the enclosing codomain module and then failed at a misspelled renaming lemma in the registered leaf. The corrected leaf compiled in direct Rocq. Run `run.3MFaCw` checked the combined two-read version and the enclosing codomain in 350 seconds with exit 0. [Focused attempts](verification/step2-marked-return-2026-11-27/focused.json) · [Independent four-theorem check](verification/step2-marked-return-2026-11-27/remote-joint-endpoint-return.json) · [Enclosing codomain](verification/step2-marked-return-2026-11-27/remote-enclosing-codomain.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedFundedLeafReturn.vo theories/self_consistency/ArithmeticDevelopedEnclosingCodomain.vo
+```
+
+## 28 November 2026 — joint beta return and fourth independent cold audit
+
+Local Dune runs `run.wA35z4` and the joint return retry passed. The intervening attempt failed while composing renamings in the retained-body calibration and is recorded with the successful retry. Linux cold audit `405dc94c` completed with 1,024 closed reports across 670 roots. It built 4,846 current objects and recursively checked 5,081 libraries. Pristine built 12 and checked 150. Both complete 369-byte assumption footers had SHA-256 `59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4`. The cold snapshot predates the joint return proof. [Audit receipt](verification/step2-marked-return-2026-11-27/remote-enclosing-and-operand-price-acceptance.json) · [Focused attempts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedJointEndpointReturn.vo theories/self_consistency/ArithmeticDevelopedRegisteredEndpointInduction.vo
+```
+
+## 28 November 2026 — both classifier queries in the source induction
+
+Pinned local Dune run `run.XfJSfs` passed in 86 seconds. It included the endpoint leaf proof, the paired induction and the beta using the actual classifier endpoint. The Linux worker separately verified the previous snapshot's original-product induction, operator, argument and selected-beta theorems. [Focused check](verification/step2-marked-return-2026-11-27/focused.json) · [Linux receipt](verification/step2-marked-return-2026-11-27/remote-registered-price-beta.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRegisteredEndpointInduction.vo theories/self_consistency/ArithmeticDevelopedEndpointPriceBeta.vo
+```
+
+## 28 November 2026 — recursive child reads in the registered induction
+
+The local pinned Dune checks `run.oFiHRO` and `run.AFPa0H` passed. The latter included the enclosing payment proof verified separately on the Linux worker. Its source digest is `3d5463d39c3b53d25c4f73c7ad4df7d680535fe061b0691c338ad20da2f4f051`. The subsequent Linux snapshot `91472b4d` includes the recursive reads and the nine registered enclosing payment reports. [Timed commands](verification/step2-marked-return-2026-11-27/focused.json) · [Independent enclosing payment check](verification/step2-marked-return-2026-11-27/remote-enclosing-payment.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRegisteredPriceInduction.vo theories/self_consistency/ArithmeticDevelopedRegisteredPriceBeta.vo theories/self_consistency/ArithmeticDevelopedEnclosingPayment.vo
+```
+
+## 28 November 2026 — the operator price and the actual returned mark
+
+Focused Dune runs `run.4u5aMg`, `run.y5EPHI` and `run.OwAQ5a` exited zero. Rocq printed closed assumption reports for the parent grade comparison, both returned-argument theorems and the bounded query elimination. On the independent Linux worker, the fresh build of snapshot `405dc94c` completed with 670 audit roots and 1,024 end markers. The build took 4,401.99 seconds. Its kernel check was running at this checkpoint. [Exact commands and timings](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRegisteredCallerLeaf.vo theories/self_consistency/ArithmeticDevelopedSweepPriceQuery.vo
+```
+
+## 28 November 2026 — both physical leaf grades from the original classifier clock
+
+Run 365 passed for the corrected registered induction, registered operand site, enclosing suffix and both registered-leaf declarations. Run 366 passed for the integrated leaf clock and registered induction. Rocq reports that the leaf clock is closed under the global context. The fourth Linux acceptance run is on the earlier frozen snapshot `405dc94c`. [Commands, elapsed times, exits and hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRegisteredLeafClock.vo theories/self_consistency/ArithmeticDevelopedRegisteredInduction.vo
+```
+
+## 28 November 2026 — the registered source clock and the enclosing suffix
+
+Run 363 caught a model-parameter mismatch in the generalized operand clock. Run 364 compiled the corrected clock, all three registered-operand-site reports and all seven enclosing-suffix reports. Its aggregate exit was 1 because its input contained an earlier version of the registered induction. The corrected induction at SHA-256 `82a41c87f67ba10f87b16c5fe21a8a09c802f08fc276fcabafc4bdbf98fc9f49` passed independently on Linux. Run 365 replays that corrected source with the leaf work. The fourth independent acceptance covers snapshot `405dc94c`. its pristine build and pristine kernel stages passed. [Focused commands and exits](verification/step2-marked-return-2026-11-27/focused.json) · [Independent induction](verification/step2-marked-return-2026-11-27/remote-registered-induction.json) · [Independent suffix](verification/step2-marked-return-2026-11-27/remote-enclosing-suffix.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRegisteredInduction.vo theories/self_consistency/ArithmeticDevelopedRegisteredOperandSite.vo theories/self_consistency/ArithmeticDevelopedEnclosingSuffix.vo theories/self_consistency/ArithmeticDevelopedRegisteredLeaf.vo
+```
+
+## 28 November 2026 — bounded induction on both children of a physical application
+
+Runs 357–359 and 362 passed. Runs 360 and 361 caught a duplicate module opening and then a missing import. Run 362 checked the corrected two-child physical induction. The Linux worker separately checked the earlier rooted descent on snapshot `35ebee66` with five closed reports. The next registered induction snapshot `4320c083` is an unverified candidate. [Local runs](verification/step2-marked-return-2026-11-27/focused.json) · [Independent rooted descent](verification/step2-marked-return-2026-11-27/remote-rooted-smaller-operand.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRegisteredInduction.vo theories/self_consistency/ArithmeticDevelopedRegisteredOperandSite.vo
+```
+
+## 28 November 2026 — strict descent into a registered application operand
+
+The focused checks through run 356 include both original operand head cases, the successive signed paths, and strict descent. Run 356 took 23 seconds and printed closed reports for both declarations of ArithmeticDevelopedOperandSpine. The worker independently checked the registered lambda case, recovery of its typing clock and the earlier enclosing application proof. The fourth full acceptance run uses snapshot `405dc94c`. Its pristine stages passed and its current build was still running at 05:20 UTC. Later local edits have their own focused receipts. [Focused runs](verification/step2-marked-return-2026-11-27/focused.json) · [Registered operand](verification/step2-marked-return-2026-11-27/remote-registered-operand-site.json) · [Enclosing application](verification/step2-marked-return-2026-11-27/remote-enclosing-atomic.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedOperandSpine.vo theories/self_consistency/ArithmeticDevelopedEnclosingAtomic.vo theories/self_consistency/ArithmeticDevelopedFirstSelectedBeta.vo
+```
+
+## 28 November 2026 — original operand through lexical copy and sweep
+
+Local runs 344 and 345 passed the enclosing-return declarations and the lexical copy proof. Run 346 failed on a local proof conversion. Run 347 passed the corrected firing and address lemmas. Run 348 checked the registered operand at the physical site. Run 349 checked its predecessor clock. The worker independently rebuilt the operand copy and printed all three public declarations closed. At 04:52:27 UTC the next cold audit started on snapshot `405dc94c` with 670 roots and 1,024 declarations. Its result is pending. [Focused commands and exits](verification/step2-marked-return-2026-11-27/focused.json) · [Independent operand copy](verification/step2-marked-return-2026-11-27/remote-registered-operand-copy.json) · [Independent source prices](verification/step2-marked-return-2026-11-27/remote-enclosing-and-operand-price.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRegisteredOperandSite.vo theories/self_consistency/ArithmeticDevelopedRegisteredOperandClock.vo
+```
+
+## 28 November 2026 — selected-operand identity and original signed prices
+
+The cold Linux run on snapshot `263c695d` exited 0. The kernel recursively checked 5,056 current libraries. The audit registered 645 roots and printed 981 closed reports. The current assumption footer matched pristine. The later returned-binder snapshot `6c37692b` passed a separate warm check. Pinned local runs 337–342 checked the source-clock extension, the full earlier stamp, both prices at the physical classifier read, selected operand identity, and the signed operand at arbitrary insertion cutoff. Run 343 encountered a concurrent Dune build and exited immediately. The later local changes await fresh acceptance. [Cold receipt](verification/step2-marked-return-2026-11-27/remote-signed-caller-acceptance.json) · [Returned-binder receipt](verification/step2-marked-return-2026-11-27/remote-signed-returned-binder.json) · [Focused evidence](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedCopiedOperandPrices.vo theories/self_consistency/ArithmeticDevelopedSelectedOperandIdentity.vo theories/self_consistency/ArithmeticDevelopedSignedEnclosingReturn.vo
+```
+
+## 28 November 2026 — registered operand and returned binder
+
+Incremental runs 331–334 checked the registered site, the grade bound at the physical frame, the sorted classifier and the comparison of both returned product grades. Run 335 failed on a proof reference in the returned binder. Run 336 checked the corrected proof and the signed operand in 55 seconds. The worker independently checked the registered-site declarations on snapshot `c07937d0`. The 479-file overlay sent for the returned binder has snapshot SHA-256 `6c37692bf2e0e6655c68f06ba8ab46155d191a334e1c3ab8f5ea181a85c24a21`. [Focused commands, exits and timings](verification/step2-marked-return-2026-11-27/focused.json) · [Worker receipt](verification/step2-marked-return-2026-11-27/remote-registered-source-return-prices.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedReturnedBinderProduct.vo theories/self_consistency/ArithmeticDevelopedSignedOperandReturn.vo
+```
+
+## 28 November 2026 — strict return induction at registered product reads
+
+Focused pinned Dune runs checked the lower sort row and the two component-price tests, then the funded selected frame and the funded operator-spine firing. The registered reader and its site passed after correcting two local proof errors in the child weakening and binder names. The 475-file overlay has source snapshot SHA-256 `c07937d0e443cf160d0927ddbcc4e0c7dfcf78a0297a574fce8a81096d7f9b9a`. It was submitted to the tailnet worker. [Commands, exits, timings and hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticDevelopedRootProductSite.vo \
+  theories/self_consistency/ArithmeticDevelopedCallerReturnFormation.vo
+```
+
+## 28 November 2026 — original caller prices and signed operator
+
+Pinned incremental run 306 passed the joint physical result. Run 309 passed the mixed product clock and both stamped component judgments. Run 311 found a duplicate local abbreviation. Run 315 checked the corrected original application price comparison in 38 seconds with three closed reports. Run 316 checked the signed operator and reported a missing explicit import in the separate operand-context proof. The corrected operand-context proof then passed direct feedback run 319. The fresh audit on `263c695d` had finished building 4,820 objects and was producing assumption reports at 03:53 UTC. [Focused Dune evidence](verification/step2-marked-return-2026-11-27/focused.json) · [Worker operator report](verification/step2-marked-return-2026-11-27/remote-registered-operator.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedCallerOperandScene.vo theories/self_consistency/ArithmeticDevelopedRegisteredOperator.vo
+```
+
+## 28 November 2026 — registered caller and two earlier source typings
+
+Pinned Dune runs 282 and 295 re-established the incremental cache after interrupted run 277. Thirty-one transient or missing objects and one interrupted dependency were regenerated from their original source and compiler arguments. Run 302 checked the registered product, its two physical reads and the booked predecessor together in 72 seconds. Run 304 exposed a dependent hypothesis in the clock proof. Run 305 checked the corrected source application theorem in 37 seconds. The Linux worker independently verified the joint physical proof and its frozen dependencies. The separate cold audit is still running on snapshot `263c695d`. [Commands, exits and hashes](verification/step2-marked-return-2026-11-27/focused.json) · [Worker joint proof](verification/step2-marked-return-2026-11-27/remote-physical-operand-joint.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedCallerProductClock.vo theories/self_consistency/ArithmeticDevelopedPhysicalOperandJoint.vo
+```
+
+## 28 November 2026 — checked caller product at the reducing operand
+
+Pinned Rocq checked the arbitrary-offset binder comparison, the exact caller product square, the path after the operand sweep, and the extraction of two typed components from a physical read. The successful direct runs are 284 (offset), 285 (square), 290 (history), and 292 (physical read). The record includes compiler arguments, errors from earlier attempts, end-of-log times, output hashes and reports. The worker independently checked the strict predecessor. Frozen overlay `66f58226` includes these modules. The cold run on `263c695d` was still building the current graph at 03:22 UTC. [Direct feedback](verification/step2-marked-return-2026-11-27/caller-square-feedback.json) · [Worker predecessor](verification/step2-marked-return-2026-11-27/remote-physical-operand-predecessor.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRootProductHistory.vo theories/self_consistency/ArithmeticDevelopedSweptClassifier.vo theories/self_consistency/ArithmeticDevelopedOffsetBinderGrades.vo theories/self_consistency/ArithmeticDevelopedPhysicalOperandPredecessor.vo
+```
+
+## 28 November 2026 — signed root call and cold worker audit
+
+On snapshot `263c695d` the worker checked the signed root and both returned-lambda cases, including three named assumption reports. Local runs 269–276 include the corrected proof and a cached no-op. Runs 277–281 record an interrupted rebuild during relocation of the observer comparison lemma and subsequent failed local lookups of generated objects. The cold worker audit of `b10d23cf` separately passed the 911-declaration manifest, both recursive kernel checks and the pristine assumption comparison. The implementation build took 4,142.579 seconds and its recursive check took 1,874.686 seconds. [Focused runs](verification/step2-marked-return-2026-11-27/focused.json) · [Signed root](verification/step2-marked-return-2026-11-27/remote-signed-caller.json) · [Cold report](verification/step2-marked-return-2026-11-27/remote-registered-root-domain-acceptance.json) · [Full audit evidence](verification/step2-marked-return-2026-11-27/remote-registered-root-domain-acceptance.tar.gz)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedOffsetBinderGrades.vo theories/self_consistency/ArithmeticDevelopedRootProductSquare.vo
+```
+
+## 28 November 2026 — actual returned grades and two booked reads
+
+Local incremental builds checked the origin formula, source-child formation in an independent observer and the forward reading at the requested prices. The physical operand worker took 91 seconds and its two-read return took 44 seconds. The tailnet checks bind the first three returned-binder statements to source snapshot `f55471b2`. [Local runs and failures](verification/step2-marked-return-2026-11-27/focused.json) · [Returned binder](verification/step2-marked-return-2026-11-27/remote-returned-binder.json) · [Operand worker](verification/step2-marked-return-2026-11-27/remote-physical-operand-worker.json) · [Operand return](verification/step2-marked-return-2026-11-27/remote-physical-operand-return.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedReturnedBinderGrades.vo theories/self_consistency/ArithmeticDevelopedPhysicalOperandReturn.vo
+```
+
+## 28 November 2026 — selected sort and unselected variable
+
+Both modules compiled in the pinned incremental build and independently on the tailnet worker. The final sort-return check took 45 seconds. The worker checked both named assumptions on the 5,931-file frozen source at `73f83905`. [Local checks](verification/step2-marked-return-2026-11-27/focused.json) · [Worker checks](verification/step2-marked-return-2026-11-27/remote-root-sort-return.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedSelectedInertReturn.vo theories/self_consistency/ArithmeticDevelopedRootSortReturn.vo
+```
+
+## 28 November 2026 — physical parent beta
+
+The pinned incremental check passed in 45 seconds after correcting the local proof of the beta substitution. Reproduce with the command below. The tailnet worker independently compiled both new roots and checked named assumption reports on the 5,929-file frozen source at `5ab852fe`. [Local attempts](verification/step2-marked-return-2026-11-27/focused.json) · [Worker receipt](verification/step2-marked-return-2026-11-27/remote-parent-callee.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedParentCallee.vo
+```
+
+## 28 November 2026 — variable-headed physical returns and the booked endpoint
+
+The local pinned build reproduced the source operand (182 seconds), operand transport and the two kept-frame exclusions (140 seconds), and the typed variable-spine induction and booked domain (44 seconds). `PhysicalInertReturn.at_recorded` also compiles after supplying the output stamp in the packed-inert elimination. The earlier attempts retained their placeholder errors. On the worker, the domain integration compiled against snapshot `daaadc28`; the receipt lists the four checked declarations and reference inputs. [Local receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Worker domain integration](verification/step2-marked-return-2026-11-27/remote-physical-operand-domain.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPhysicalInertReturn.vo theories/self_consistency/ArithmeticDevelopedPhysicalOperandDomain.vo
+```
+
+## 28 November 2026 — enclosing application and source operand
+
+Pinned Dune checked the generalized prefix demand (18 seconds), the two-child pass (18 seconds after adding the checker namespace), and the fold at the whole sweep output (18 seconds). A second build checks the two equalities identifying the input term and mark of each enclosing application. The worker separately checked the earlier fold and normal-suffix theorem at snapshot `daaadc28`. Its source-operand and transport receipts identify the exact dependencies for each check. A competing local Dune invocation exited immediately on its build-directory lock. [Local receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Independent spine and suffix checks](verification/step2-marked-return-2026-11-27/remote-physical-spine-return.json) · [Source operand](verification/step2-marked-return-2026-11-27/remote-physical-operand-source.json) · [Transport](verification/step2-marked-return-2026-11-27/remote-physical-operand-transport.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPhysicalSpineReturn.vo theories/self_consistency/ArithmeticDevelopedPhysicalOperandSource.vo theories/self_consistency/ArithmeticDevelopedPhysicalOperandTransport.vo
+```
+
+## 28 November 2026 — physical neutral lower typing and first-sweep comparison
+
+Pinned Dune checked both lower-typing declarations in 70 seconds. The worker replayed both on snapshot `b0320e57`, matching all 5,918 frozen files. The first recorded-suffix build checked its witness constructor, then exposed the missing normal alternative in the redex-rank lemma. The corrected comparison passed in 19 seconds. [Focused checks](verification/step2-marked-return-2026-11-27/focused.json) · [Independent lower-row replay](verification/step2-marked-return-2026-11-27/remote-physical-sort-lower.json) · [Raw replay logs](verification/step2-marked-return-2026-11-27/remote-physical-sort-lower.tar.gz)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPhysicalSortLower.vo theories/self_consistency/ArithmeticDevelopedNormalFiring.vo
+```
+
+## 28 November 2026 — physical operand checks on both machines
+
+Pinned two-job Dune checked the sort operand and its mark (39 seconds), then all three modules transporting an operand read through the physical sweep and its children (38 seconds). Six declarations in the latter modules printed closed assumption reports. The independent tailnet check of the restored caller-product receipts matched all 5,912 frozen files and checked both named declarations. The first general neutral lower-row build exposed a partially rewritten renaming of its output slots. [Focused logs](verification/step2-marked-return-2026-11-27/focused.json) · [Physical operand replay](verification/step2-marked-return-2026-11-27/remote-physical-operand.json) · [Restored product replay](verification/step2-marked-return-2026-11-27/remote-restored-root-reads.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPhysicalSortLower.vo theories/self_consistency/ArithmeticDevelopedPhysicalNeutralLower.vo
+```
+
+## 28 November 2026 — real domain and codomain receipts at the registered firing
+
+Pinned Dune compiled the registered return with its two real component reads in 67 seconds. The codomain read uses an actual shift of the replacement. The preceding direct and Dune attempts exposed a missing rewrite for the checker under composed renamings. The original product computation also passed a focused 384-second build. A subsequent variable-operand edit collided with an existing module. Its source, Dune registrations and audit manifest were restored byte for byte from verified snapshot `70797f9b`, and the two-target replay exited zero in two seconds. The independent source-to-read replay at `9f7f35f1` verified all 5,908 frozen files and both named targets. [Local receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Independent replay](verification/step2-marked-return-2026-11-27/remote-registered-source-read.json) · [Raw logs](verification/step2-marked-return-2026-11-27/remote-registered-source-read.tar.gz)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRootReadReturn.vo theories/self_consistency/ArithmeticDevelopedRestoredRead.vo
+```
+
+## 28 November 2026 — scheduled read for both source shapes
+
+The pinned two-job Dune run checked the generalized source history and reader in 73 seconds, followed by the end-to-end registered source read in 24 seconds and original signed-node typing in 19 seconds. The previous 67-second attempt found an opaque depth predicate in a rewrite. The corrected proof unfolds its definition. The earlier independent remote checks of normality and the stable physical body include the full command, exit and object hashes. The registered source-read replay input has SHA-256 `9f7f35f1c82fc925c331c3db20201d66db6720f40c3eb701284357aacd945a2c`. [Local receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Physical normality](verification/step2-marked-return-2026-11-27/remote-physical-normal.json) · [Physical body](verification/step2-marked-return-2026-11-27/remote-physical-body.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRegisteredRead.vo theories/self_consistency/ArithmeticDevelopedRegisteredTyping.vo
+```
+
+## 28 November 2026 — registered classifier weakening and cold caller-prefix audit
+
+The two-job pinned Dune run checked the complete registered classifier comparison, retained declaration and physical body in 38 seconds. The preceding run failed on a missing import of the function encoding the product constructor. The direct compiler and Dune both accepted the corrected import. Earlier local proof and lock failures are in the focused receipts. The cold audit of the preceding caller-prefix snapshot `30e8adf3` exited zero with 867 closed reports, 580 requested roots and 4,987 recursively checked current modules. The pristine and current assumption footers match byte for byte. The later root-checker snapshot has a separate named replay. [Focused checks](verification/step2-marked-return-2026-11-27/focused.json) · [Cold audit](verification/step2-marked-return-2026-11-27/remote-caller-prefix-acceptance.json) · [Cold logs](verification/step2-marked-return-2026-11-27/remote-caller-prefix-acceptance.tar.gz) · [Named root-checker replay](verification/step2-marked-return-2026-11-27/remote-root-checker.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPhysicalBody.vo theories/self_consistency/ArithmeticDevelopedRootDomainReturn.vo theories/self_consistency/ArithmeticDevelopedRetainedDeclaration.vo
+```
+
+## 28 November 2026 — constructed root checker and exact operand substitution
+
+Pinned Rocq built the root-checker target in 161 seconds. It checked the strengthened registered consumer, including the exact copied argument and label, in another 88 seconds. The isolated compiler also checked the arithmetic comparison between the two actual body-query costs and the existing 552-step readback budget. The earlier tailnet receipt covers root typing before these additions. The source snapshot through the fresh checker has SHA-256 `767c751720bbf075391f4c960a043a2b29551a5c1e21c6ecee168e78e911e7f1`. [Commands, exits and log hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRootChecker.vo
+```
+
+## 28 November 2026 — signed body normality at the physical beta
+
+The pinned local checker built the signed normality theorem in 17 seconds and its registered-return consumer in 96 seconds. The next attempt using the pass-table width was interrupted after 229 seconds. A concurrent retry exited 1 because Dune held the build lock. The revised proof uses the bound on the physical operator itself. The independent worker verified all 5,892 files of the preceding frozen typing snapshot, compiled both named targets and obtained fresh closed reports. [Local receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Tailnet receipt](verification/step2-marked-return-2026-11-27/remote-typed-root-return.json) · [Raw logs](verification/step2-marked-return-2026-11-27/remote-typed-root-return.tar.gz)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRootChecker.vo
+```
+
+## 28 November 2026 — registered root-depth typing
+
+Pinned local Rocq built the root-callee target and dependencies in 393 seconds. The subsequent registered-return and designated-checker targets passed together in 67 seconds. The complete registered history now supplies the order between the first firing and the observed return, including when a suffix contains multiple sweeps. The independent worker verified all 5,888 files on the preceding paid-read snapshot and obtained fresh closed reports for the actual caller read and designated checker. [Incremental receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Remote named checks](verification/step2-marked-return-2026-11-27/remote-paid-component.json) · [Raw logs](verification/step2-marked-return-2026-11-27/remote-paid-component.tar.gz)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedRootReturn.vo theories/self_consistency/ArithmeticDevelopedComponentChecker.vo
+```
+
+## 28 November 2026 — actual caller read to a designated checker
+
+The pinned incremental Dune check of the component checker and the registered beta target exited zero in 50 seconds. On frozen overlay `cfe6887f`, the tailnet worker verified 5,886 source hashes, compiled the component induction and supply theorem, and obtained two fresh closed assumption reports. [Local command, timings and hashes](verification/step2-marked-return-2026-11-27/focused.json) · [Tailnet receipt](verification/step2-marked-return-2026-11-27/remote-component-read.json) · [Raw logs](verification/step2-marked-return-2026-11-27/remote-component-read.tar.gz)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedComponentChecker.vo theories/self_consistency/ArithmeticDevelopedRegisteredBeta.vo
+```
+
+## 28 November 2026 — measured component transport and actual readback
+
+The pinned two-job incremental runs checked the bounded component induction in 33 seconds and the readback construction from source data in 30 seconds. Both exited zero. The remote worker independently rebuilt the preceding normal-component and fixed-argument results in 19.603 and 12.726 seconds on frozen overlay `a5dd0e25`. Its fresh report printed two closed assumptions in 14.181 seconds, with all 5,881 source hashes verified. The independent cold audit runs on the earlier caller-prefix snapshot. [Local receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Remote receipt](verification/step2-marked-return-2026-11-27/remote-normal-argument.json) · [Raw logs](verification/step2-marked-return-2026-11-27/remote-normal-argument.tar.gz)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedComponentReadSupply.vo theories/self_consistency/ArithmeticDevelopedNormalArgument.vo
+```
+
+## 28 November 2026 — recovered normality and the fixed argument at beta
+
+The local incremental checks passed for the fixed checker induction, endpoint recovery and the beta with a normal copied argument. On the preceding 396-file snapshot `0a76fae8`, the worker independently compiled the bounded component induction, tracked beta and registered firing. They took 11.113, 64.411 and 37.521 seconds. All 5,878 input hashes matched and all three named declarations were closed. [Local receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Independent results](verification/step2-marked-return-2026-11-27/remote-registered-classifier.json) · [Raw logs](verification/step2-marked-return-2026-11-27/remote-registered-classifier.tar.gz)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedNormalArgument.vo theories/self_consistency/ArithmeticDevelopedComponentNormal.vo theories/self_consistency/ArithmeticDevelopedRegisteredBeta.vo
+```
+
+## 28 November 2026 — synchronized prefix and registered firing site
+
+Local pinned Dune checked the component history and its induction, the actual caller and the registered site. The final two-target run passed in 26 seconds. An earlier induction tactic repeatedly expanded a composition of renamings. Two obsolete workers were terminated after their timed proof trace identified that command. The corrected proof composes its two explicit renamings in the forward direction. [All incremental receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+The independent worker rebuilt the previous 389-file overlay `30e8adf3` and reported closed assumptions for both the caller prefix and the physical beta. The targets required three and one Rocq actions in 29.834 and 14.201 seconds. All 5,871 source hashes matched. The independent full handoff audit covers that same frozen overlay. [Named checks and hashes](verification/step2-marked-return-2026-11-27/remote-caller-prefix.json) · [Raw logs](verification/step2-marked-return-2026-11-27/remote-caller-prefix.tar.gz)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedClassifierInduction.vo theories/self_consistency/ArithmeticDevelopedRegisteredBeta.vo
+```
+
+## 28 November 2026 — complete offset prefix and physical argument sweep
+
+The five-target local incremental Dune run `run.lVuO6z` passed in 23 seconds. The earlier attempts exposed an unnamed introduction in the budget proof and a local definition in the sweep proof that needed an explicit proposition. The 379-file and 386-file overlays passed independent remote checks for the insertion, source firing and full offset induction. A fresh warm replay and full acceptance of the 389-file overlay `30e8adf3` were requested on the worker. [Local attempts](verification/step2-marked-return-2026-11-27/focused.json) · [Remote insertion](verification/step2-marked-return-2026-11-27/remote-inserted-argument.json) · [Remote prefix](verification/step2-marked-return-2026-11-27/remote-prefix-travel.json)
+
+The earlier local cold snapshot `a23ca6f4` passed 755 closed reports, built 4,669 current objects and recursively checked 4,904 current libraries. Its pristine run built 12 objects and recursively checked 150 libraries. The recursive assumption reports matched byte for byte. [Acceptance result](verification/step2-marked-return-2026-11-27/cold-proper-firing/result.json) · [Input hashes](verification/step2-marked-return-2026-11-27/cold-proper-firing/inputs.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedCallerPrefix.vo theories/self_consistency/ArithmeticDevelopedPrefixBudget.vo theories/self_consistency/ArithmeticDevelopedPrefixBeta.vo theories/self_consistency/ArithmeticDevelopedFiringBodyTrace.vo theories/self_consistency/ArithmeticDevelopedCopiedCall.vo
+```
+
+## 28 November 2026 — source scopes, single insertion and completed remote audit
+
+Local pinned Dune checked the common insertion checker in 20 seconds and its constructive allocation in 21 seconds. The subsequent two-target run checked the prepared firing and registered insertion in 26 seconds. The preceding attempts exposed a nested renaming and a declaration ordered after its first use. Each successful target printed closed assumptions. [Local commands, times and exits](verification/step2-marked-return-2026-11-27/focused.json)
+
+On the remote host the cold handoff audit of the 328-file snapshot `75711796` passed all 791 named reports from 527 roots. It built 4,700 project objects and recursively checked 4,935 libraries. Its 369-byte assumptions footer matched pristine. The newer 376-file snapshot `af5ae8dd` also passed four independently requested incremental targets. The 379-file snapshot `e8759115` was submitted for three further targets. [Cold audit results](verification/step2-marked-return-2026-11-27/remote-spine-acceptance.json) · [Cold audit logs](verification/step2-marked-return-2026-11-27/remote-spine-acceptance.tar.gz) · [Caller and grades results](verification/step2-marked-return-2026-11-27/remote-caller-grades.json) · [Caller and grades logs](verification/step2-marked-return-2026-11-27/remote-caller-grades.tar.gz)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedFiringBodyTrace.vo theories/self_consistency/ArithmeticDevelopedInsertedArgument.vo
+```
+
+## 27 November 2026 — confirmed component matches and same-depth offset prefixes
+
+Local pinned Dune reached the two matching-grades declarations and the depth-preservation theorem in 50 seconds. A final four-target run for the actual beta, last strict offset, grades and classified firing exited 0 in 81 seconds. The preceding failed attempt exposed an uncombined pair of term renamings in the scope supply. The remote host independently checked the first-selected-beta and signed-body snapshot `b79b4c03` with 36 and 1 real Rocq actions in 105.804 and 5.386 seconds, respectively. Both named declarations reported closed assumptions. All 5,839 frozen input hashes matched. A new remote incremental run on the subsequent 376-file overlay `af5ae8dd` was requested. The cold kernel audit on the 328-file overlay `75711796` is separate. [Local receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Remote command lines, hashes and reports](verification/step2-marked-return-2026-11-27/remote-first-beta.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedCopiedCall.vo theories/self_consistency/ArithmeticDevelopedCallerGrades.vo theories/self_consistency/ArithmeticDevelopedLastOffset.vo theories/self_consistency/ArithmeticDevelopedFiringBodyTrace.vo
+```
+
+## 27 November 2026 — indexed depths, copied scopes and residual product
+
+The pinned Dune check for the classified firing, copied argument sweep, indexed reader and decoded depth exited 0 in 88 seconds. The booked lambda acquisition also passed. The receipts include earlier failures from an unqualified renaming lemma and a renaming that had not been applied to the transported development. A direct staging run also detected inconsistent intermediate object files during a dependency rebuild. The successful Dune run rebuilt the affected dependencies. The independent tailnet build finished all 791 declaration reports in 4,027 seconds on the earlier frozen 328-file overlay. At 22:44 UTC its recursive kernel check was still running. [Incremental commands and exits](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedCallerSweep.vo theories/self_consistency/ArithmeticDevelopedFiringBodyTrace.vo theories/self_consistency/ArithmeticDevelopedIndexedRead.vo theories/self_consistency/ArithmeticDevelopedSourceDecode.vo
+```
+
+## 27 November 2026 — product classifier and dependent copies
+
+The pinned local incremental checks for the product guard, first selected beta, original graded formation, both firing callbacks and the copied classifier exited 0. The final caller-copy check took 43 seconds and printed a closed assumption report. Two attempts stopped at an untyped product constructor parameter and an unqualified read predicate. Both corrections are included in the subsequent passing runs. The remote fresh audit covers the earlier 328-file overlay. [Commands, exits and hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedCallerCopies.vo theories/self_consistency/ArithmeticFusedSelectedIndexedBooked.vo
+```
+
+## 27 November 2026 — variable argument and signed operand at the firing
+
+Pinned Rocq compiled the argument exclusion, its projection along the registered offsets, the actual beta substitution, and `ArithmeticDevelopedFiringBodyTrace.paired_firing`. The final two-module build exited 0 in 26 seconds and reported closed assumptions. Two intermediate runs failed on a module qualification and context inference. The receipts include their corrections. The independent tailnet run covers the earlier 328-file snapshot. At 22:22 UTC it had compiled all 4,699 prerequisites and was emitting the 791 declaration reports. [Incremental receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedFiringBodyTrace.vo
+```
+
+## 27 November 2026 — traced signed body at a first beta
+
+Pinned Rocq checked `ArithmeticDevelopedFiringBodyTrace.at_firing` in 36 seconds with exit 0 and a closed assumption report. It uses the actual offset of the signed body, both projected child paths, and the selected beta substitution. The independent remote acceptance covers the earlier 328-file overlay. The two follow-up Linux targets use the frozen 348-file overlay with snapshot hash `b79b4c03abb0734dd9eff1a9bba5dfaf35e72f0754abbb11978bcb76b92e6c65`. [All incremental attempts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedFiringBodyTrace.vo
+```
+
+## 27 November 2026 — first selected beta and original dependent codomain
+
+The pinned incremental runs for `ArithmeticDevelopedFirstSelectedBeta.at_firing` and `ArithmeticDevelopedSelectedBody.from_read` exited 0 in 40 and 41 seconds. Both printed closed assumption reports. The first theorem uses the actual first sweep and both shifted argument paths. The second extracts the selected lambda body’s typing, exact grade and mark from the original signed chart. [Commands, failures, elapsed times and log hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedFirstSelectedBeta.vo theories/self_consistency/ArithmeticDevelopedSelectedBody.vo
+```
+
+## 27 November 2026 — offset lambda and selected application spine
+
+The pinned incremental check of `ArithmeticDevelopedPrefixedSelection.at_copy` and its frame induction exited 0 in 44 seconds. Both printed closed assumption reports. The offset-path induction, the concrete selected substitution after offsets, and the parent-to-child projection passed separately. The independent tailnet audit is checking the earlier 328-file snapshot. [Commands, failures, exits and hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedPrefixedSelection.vo theories/self_consistency/ArithmeticDevelopedTerminalContractum.vo
+```
+
+## 27 November 2026 — first sweep and child offset paths
+
+The pinned incremental check of `ArithmeticDevelopedOffsetSpine.project` exited 0 in 32 seconds and printed a closed assumption report. The first-sweep decomposition, mark preservation, and one-edge application projection also passed. The independent tailnet audit applies to the earlier 328-file snapshot. [Exact commands, attempts and log hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedOffsetSpine.vo
+```
+
+## 27 November 2026 — exact selected beta through enclosing sweeps
+
+The pinned incremental check of `ArithmeticDevelopedFiringSpineContractum.at_sweep` and `.at_initial` exited 0 in 23 seconds and printed two closed assumption reports. It depends on inversion of the actual sweep and the registered original typing. The sweep induction and exact selected contractum were also checked individually. The 328-file overlay and named root manifest were frozen for an independent fresh run after this check. The new recursive build, kernel recheck and pristine comparison are pending. [Per-attempt records](verification/step2-marked-return-2026-11-27/focused.json) · [Independent host benchmark](verification/step2-marked-return-2026-11-27/remote-benchmark.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedFiringSpineContractum.vo
+```
+
+## 27 November 2026 — independent Linux proof builds
+
+An isolated user-space opam switch on the tailnet worker matched all six project pins. A cold, 24-job Dune build of `ArithmeticFusedProperFiringReturn` compiled 4,166 objects in 42m 1.885s. Five follow-up targets passed, including `ArithmeticDevelopedFiringDecrease` in 43.733s and `ArithmeticDevelopedFiringOperand` in 10.244s. Local SHA-256 verification matched all 5,810 final input files to their frozen manifests. Exact compiler replays for the proper firing and firing origin reproduced both cached objects byte for byte. The working trees and command overhead differ across machines. [Inputs, timings, exits and object hashes](verification/step2-marked-return-2026-11-27/remote-benchmark.json)
+
+The retained remote workspace is `/home/akuklev/pts-rk-step2.QkHy3sCq`. From the receiving checkout, `bash _build/step2-remote/submit.sh ArithmeticDevelopedFiringOperand` checks a module already present in that snapshot. The full benchmark receipts and reusable scripts are in `_build/step2-remote/`. An unchanged cache hit, a rebuild attempt that produced no object, and an initial replay against changed dependencies are identified in the report.
+
+## 27 November 2026 — selected operand and both offset grades
+
+The pinned incremental checks of `ArithmeticDevelopedFiringOperand`, `ArithmeticDevelopedTerminalOffset`, and `ArithmeticDevelopedFiringTerminal` exited 0 in 34, 30, and 22 seconds. Each printed a closed assumption report. The independent fresh audit on the earlier proper-firing snapshot is still running. [Commands, exit codes, and hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedFiringTerminal.vo
+```
+
+## 27 November 2026 — original product maximum and registered strict decrease
+
+Pinned Rocq checked the exact original maximum, the terminal reading of the selected variable, the signed spine induction, and the strict domain decrease at an actual registered beta. Both declarations in `ArithmeticDevelopedFiringDecrease` printed closed assumption reports in the two-target build. That command exited 1 because the independent positive-operand proof needed an explicit source argument. Its corrected check exited 0 in 19 seconds. The immutable earlier proper-firing audit is still running. [Per-run commands, timestamps, exits and log hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedFiringDecrease.vo theories/self_consistency/ArithmeticDevelopedPositiveOperand.vo
+```
+
+## 27 November 2026 — application reflection and zero-cap exclusion
+
+The pinned Dune checks accepted path induction, the independent zero-cap observer, backward reflection of the application constructor, the rank entry for a selected variable, and `ArithmeticDevelopedFiringApplication.source`. Rocq printed a closed assumption report for each. The arbitrary-bound neutral-spine exclusion passed in 21 seconds. The signed spine fold with the weaker checker premise passed in 22 seconds. The earlier immutable proper-firing snapshot is undergoing its separate fresh audit. [Commands, exits and log hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedFiringApplication.vo theories/self_consistency/ArithmeticDevelopedInertPath.vo theories/self_consistency/ArithmeticFusedOccurrenceCopySpineFold.vo
+```
+
+## 27 November 2026 — indexed firing origin and the path from its physical copy
+
+Pinned Rocq checked the restriction to indexed prices, the single-rooted physical transition relation, reconstruction of an original indexed source, and recovery of the eighteen bounded fields from the original typing chart. The final replay checked the additional initial field bounds in 22 seconds. Each declaration printed a closed assumption report. The receipts include all focused attempts and one Dune lock conflict. The independent proper-firing audit covers the earlier snapshot. [Focused commands, exits, and hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticDevelopedFiringOrigin.vo
+```
+
+## 27 November 2026 — hidden classifier and three reads at the source window
+
+Pinned Dune accepted both modules in 71 seconds. Each exported theorem printed a closed assumption report. The first run found an accidental self-import and exited 1 after 16 seconds. Removing the self-import resolved the cycle. The ongoing fresh audit covers the preceding proper-firing snapshot. [Exact invocations, exits and log hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+## 27 November 2026 — compact application firing and strict return
+
+Pinned Rocq accepted the application-read induction in 36 seconds, the reconstruction of the lower typing row in 42 seconds, and the proper-operator return in 42 seconds. Each endpoint printed a closed assumption report. A fresh multi-root build and pristine comparison has started on the immutable proper-firing snapshot. [Incremental attempts and log hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedProperFiringReturn.vo
+PYTHONDONTWRITEBYTECODE=1 python3 docs/direct-r-handoff/verification/combinatory-goal5-fused-soundness-2026-11-19/milestone84/fresh/working-audit.py --revision 2990dd55 --jobs 3 --output "$PWD/_build/step2-proper-firing-20261127"
+```
+
+## 27 November 2026 — arbitrary-grade direct recursion and kernel replay
+
+Two pinned Dune builds passed in 164 and 178 seconds. The second includes the reduction to binary bodies. The preceding build failed at an equality of renamed checker parameters. [Focused commands, exits and hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+The independent kernel replay for the preceding immutable callee-entry, source, and beta-factor snapshot checked 4,393 libraries and exited 0. The context summary matched pristine upstream byte for byte. It ran from 19:12:21 to 19:39:59 UTC and its result was retrieved at 19:43:56 UTC. [Exact invocation, roots, digests and context](verification/step2-marked-return-2026-11-27/factor-kernel.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedSelectedFiringSource.vo
+```
+
+## 27 November 2026 — funded direct return at both source rules
+
+Incremental Rocq accepted the two original source specializations and their declaration, product and endpoint dependencies. The final dependency build exited 0 in 102 seconds. Two earlier Dune attempts located a missing product renaming, a function-vector elaboration error and a budget renaming. Their exit codes and log hashes are recorded with the successful run. The immutable recursive factor check is separate. [Pinned commands, exits and hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedSelectedFiringSource.vo
+```
+
+## 27 November 2026 — compact factor reads, stamped entry and grade comparison
+
+The pinned incremental builds of the normalized factors, original substitution square, stamped entry and comparison passed. The last two-target dependency build exited 0 in 72 seconds. The new roots printed closed assumptions. A recursive check started against the live incremental directory failed when Dune replaced a compiled root. A retry from an APFS clone of the compiled libraries checks the earlier factor, callee-entry and child-typing roots. Its result and the complete current-overlay acceptance remain pending. [Exact focused commands and results](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedStampedBetaGrades.vo
+```
+
+## 27 November 2026 — independent codomain digits and beta entry
+
+The incremental Dune checks for the codomain history and lower entry passed in 39 and 40 seconds. The generalized codomain bound also compiled. The first joint retry exited 1 because the child-typing module omitted the checker-program namespace. The corrected module compiled in isolation and printed closed assumptions. These are incremental checks. [Commands, exits, durations and hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedCopiedCalleeSource.vo theories/self_consistency/ArithmeticFusedCopiedCalleeEntry.vo
+```
+
+## 27 November 2026 — projected application classifier in the designated checker
+
+The corrected strict-spine and product targets passed together. The two-read classifier derivation passed in 62 seconds. The argument-digit theorem passed in 39 seconds, and the fixed-argument codomain pass in 16 seconds. These are pinned incremental runs. Each changed target printed closed assumptions. The full new overlay and Step 2 have no final acceptance report. [Commands, times, exits and hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedCopiedClassifierDigit.vo theories/self_consistency/ArithmeticFusedCodomainHistory.vo
+```
+
+## 27 November 2026 — grades along arbitrary copied operator spines
+
+The pinned incremental compiler checked the read typing of application-free subjects, both component reads at a proper original application, and the bounded fold along its entire operator spine. The prefix and operator variants compiled in 24 seconds. Run `run.6aPFSP` found a shelved premise in the grade-two specialization. The corrected five firing declarations compiled in the next run, which subsequently failed on a missing import in the separate product-rank module. [Commands, exits and log hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedCopiedSpineFiringGrades.vo theories/self_consistency/ArithmeticFusedSortGradeProduct.vo
+```
+
+## 27 November 2026 — both original source rules with a shared lower entry
+
+Pinned incremental run `run.cTEDcE` found a failed proof of the closed numerical reserve inequality. The corrected comparison compiled in `run.oyZkAB` together with the two original rule conclusions. This run exited 0 in 78 seconds. Run `run.Dkio2V` compiled the final conditional cut reduction and printed four closed assumption reports in 77 seconds. The focused independent direct beta kernel check is recorded below. [Commands, exits and hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — independent kernel check of the resident direct beta proof
+
+Pinned Rocq recursively checked `PTSrk.Ranks` and `ArithmeticFusedResidentDirectBeta` with bytecode checking enabled. The process exited 0 at 18:03:09 UTC and the full context footer matched the freshly checked pristine footer. Its raw output is in `_build/marked-callee/direct-beta-kernel/kernel.log`. This run covers the direct beta module and its dependencies. [Command, source and log hashes](verification/step2-marked-return-2026-11-27/direct-beta-kernel.json) · [Kernel footer](verification/step2-marked-return-2026-11-27/direct-beta-kernel-footer.txt)
+
+## 27 November 2026 — original source endpoints and captured tree return
+
+Pinned Rocq run `run.GL3DMm` exited 0 in 205 seconds. Run `run.fMNimj` exited 0 in 185 seconds, including the two original source conclusions, the captured-return theorem and the conditional consistency reduction. The preceding physical-product attempts exited 130 and 1. The separate cold build of source overlay `a6a737d3` was interrupted after the source changed. Its pristine stages passed, and its current-tree acceptance stages did not finish. [Commands, exits and log hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo theories/self_consistency/ArithmeticFusedCapturedTreeReturn.vo
+```
+
+## 27 November 2026 — the product variable selecting the callee operand
+
+Incremental Rocq run `run.KeOwDO` compiled the code-order proof in 34 seconds. Run `run.0Bwflq` compiled the bounded parent and its typing in 38 seconds. Both exited 0 and printed closed assumption reports. The selected-codomain proof also passed its isolated compiler check. Run `run.N2UBCc` printed the closed reports for the two source budgets. The product assembly is checked separately. [Commands and exits](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedResidentFiringDestination.vo
+```
+
+## 27 November 2026 — physical certificate deletion
+
+The pinned incremental build of the full clause induction exited 0 in 39 seconds. Run `run.3a2zYj` then compiled the full parent-read theorem and printed a closed assumption report, exiting 0 in 36 seconds. The preceding attempts and the two successful table checks are in the focused record. Independent recursive audits of earlier snapshots are separate. [Commands and exits](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedResidentPhysicalDeletion.vo
+```
+
+## 27 November 2026 — parent read with its actual shifted endpoint
+
+The named parent read and the real shift to the physical output compiled in pinned Rocq. Incremental runs `run.q9S4n0` and `run.HhEhKe` exited 0 after 42 and 35 seconds. The obsolete run `run.LKEtM6` was interrupted after the replacement of a reverse renaming rewrite had independently compiled. The corrected source was included in `run.HhEhKe`. [Commands, exits and log hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedResidentParentRead.vo
+```
+
+## 27 November 2026 — dependent product leaves and deletion of the binder
+
+The pinned incremental Dune run `run.NJaqvz` exited 0 in 315 seconds. It built the counted reduction, the inherited variable and both product-return modules. The preceding run checked all three shift-agreement reports before failing in the separate variable proof. The standalone timed compile of the normal-endpoint theorem exited 0 with a closed assumption report. Fresh recursive checks of earlier snapshots are separate. [Focused commands and hashes](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedResidentLoweredRead.vo
+```
+
+## 27 November 2026 — product formation at a physical beta firing
+
+Pinned incremental Dune run `run.gScZJ4` exited 0 after 462 seconds and reported closed assumptions for direct product typing and for the product’s own bound variable. The preceding run checked product formation from its two actual reads, then found an implicit conjunction where renaming required an explicit read-row formula. The successful run used that row extracted from the firing. [Run records](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedResidentDirectProduct.vo theories/self_consistency/ArithmeticFusedResidentBoundVariable.vo
+```
+
+## 27 November 2026 — component reads of a product body
+
+The pinned two-target incremental run `run.xzvpfF` exited 0 in 285 seconds. Both operand-read declarations and both product declarations printed closed assumption reports. The earlier operand run exposed a missing unfolding of the well-formedness formula during renaming. A separate build attempt on the same Dune directory encountered the existing build lock. [Run records](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedResidentOperandReads.vo theories/self_consistency/ArithmeticFusedResidentProductBody.vo
+```
+
+## 27 November 2026 — typing the physical return of a selected variable
+
+The pinned two-target run `run.SgqqyI` checked the selected-variable proof and the three other body-rule declarations in 123 seconds. Run `run.O9ilYR` checked their direct application at arbitrary grade with a locally constructed compact checker in 74 seconds. Both exited 0. Each reported declaration was closed under the global context. [Commands and logs](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedResidentDirectBeta.vo
+```
+
+## 27 November 2026 — direct beta and exact sort-classifier readback
+
+The pinned incremental run `run.s7evjR` checked the bounded body classifier and three argument-read declarations in 101 seconds. Run `run.UKZu9I` checked the two-readback theorem in 78 seconds. Run `run.soUTDV` checked the version that also returns the original domain substitution in 88 seconds. All three exited 0. The manifest records the earlier failed attempts and the stage commands. [Incremental receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedResidentSortReturn.vo theories/self_consistency/ArithmeticFusedResidentProjection.vo
+```
+
+## 27 November 2026 — direct retained firing and argument typing
+
+Pinned Rocq checked the selected callee and the beta firing. The direct check of `ArithmeticFusedResidentBetaOperand.at_firing` against the incremental Dune dependencies printed a closed assumption report. Earlier Dune runs caught an extra argument, a misplaced colon on the origin callback and a proof terminator. One early retry exited immediately on the Dune lock. The previous independent audit remains in progress for its earlier snapshot. [Focused records](verification/step2-marked-return-2026-11-27/focused.json) · [Argument proof log](verification/step2-marked-return-2026-11-27/ArithmeticFusedResidentBetaOperand.log)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedResidentBetaOperand.vo theories/self_consistency/ArithmeticFusedHiddenBinderFactors.vo
+```
+
+## 27 November 2026 — hidden factor replay and marked application
+
+Pinned Rocq checked the factor inputs, cross-table replay, two compact reads, and their application to the graded product return. The three-target incremental Dune run including `ArithmeticFusedMarkedFundedGrades` and `ArithmeticFusedOuterSourceHigh` exited zero in 113 seconds. The independent current-tree audit of the preceding factor-input snapshot was interrupted during the current build in `_build/step2-receiving-hidden-factors-cold`. [Focused records](verification/step2-marked-return-2026-11-27/focused.json) · [Module checks](verification/step2-marked-return-2026-11-27/direct.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedResidentSelectedGrades.vo theories/self_consistency/ArithmeticFusedHiddenBinderFactors.vo theories/self_consistency/ArithmeticFusedMarkedFundedGrades.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — independent audit of the funded selected return
+
+The cold audit of overlay `df709444825e` on `2990dd55` passed. Its current build compiled 4,522 libraries and recursive checking covered 4,757; it found 528 closed reports and the same recursive assumption footer as pristine Ranks. The later resident induction and hidden factor histories are outside this snapshot. [Audit result](verification/step2-marked-return-2026-11-27/cold-funded-selected/result.json) · [Snapshot](verification/step2-marked-return-2026-11-27/cold-funded-selected/working-snapshot.json) · [Kernel command and timings](verification/step2-marked-return-2026-11-27/cold-funded-selected/current-kernel.json)
+
+## 27 November 2026 — restricted predecessor and funded sweeps
+
+The incremental Dune run `run.KFkyUs` checked the resident constructor induction. The exact marked product grades passed `run.jsasfB`. Pinned Rocq checked the arbitrary-depth raw substitution and paid history in `ArithmeticFusedHiddenRawHistory.at_point` and reported it closed under the global context. The first direct attempt at that lemma needed an explicit zero-iteration conversion. [Focused runs](verification/step2-marked-return-2026-11-27/focused.json) · [Direct checks](verification/step2-marked-return-2026-11-27/direct.json) · [Failed attempts](verification/step2-marked-return-2026-11-27/direct-failures.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedHiddenRawHistory.vo theories/self_consistency/ArithmeticFusedResidentInduction.vo theories/self_consistency/ArithmeticFusedMarkedProductGrades.vo
+```
+
+## 27 November 2026 — marked product and binder extension
+
+The focused Dune builds for the counted interchange and marked product exited 0 in 281 and 197 seconds. Pinned Rocq directly checked the offset-source domain row, the binder shift, declaration maps, extended scene and two graded typings. Their public declarations printed closed assumption reports. The cold audit at `_build/step2-funded-selected-receiving-cold` covers an earlier source snapshot. [Direct reports](verification/step2-marked-return-2026-11-27/direct.json) · [Dune receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedResidentProduct.vo
+```
+
+## 27 November 2026 — digit compression, Standard counts and fixed reads
+
+Pinned direct Rocq checked the located history induction, suffix compression, bounded counted observer, seeded counted suffix, compressed forward construction, counted paid read, price calculation, marked interchange and independent fork. Their reported assumptions were closed. The incremental Dune checks for resident formation and suffix digit bounds, and for the compressed history, exited 0 in 96 and 25 seconds. [Compiler logs and hashes](verification/step2-marked-return-2026-11-27/direct.json) · [Dune receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedPricedInterchange.vo theories/self_consistency/ArithmeticFusedNormalFork.vo
+```
+
+## 27 November 2026 — backward read and forward digit bounds
+
+The incremental Dune builds for physical classifier pricing and the signed product cut (185 seconds), and for the interchanged read and firing grades (156 seconds), exited 0. Pinned direct Rocq checks also built resident domain formation and the elapsed-time suffix digit bound, with closed assumption reports. [Incremental receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Direct receipts](verification/step2-marked-return-2026-11-27/direct.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedSuffixDigitBound.vo theories/self_consistency/ArithmeticFusedResidentFormation.vo theories/self_consistency/ArithmeticFusedInterchangedRead.vo
+```
+
+## 27 November 2026 — marked product and actual conversion
+
+The focused four-target Dune check exited 0 in 1,075 seconds. It checked conversion grades, the compact marked occurrence, the physical product step and the all-digits classifier theorem. The direct pinned Rocq runs also checked the 1,451-row physical price and the component projection at a marked product. The independent audit in `_build/step2-funded-selected-receiving-cold` covers its earlier frozen snapshot. [Focused receipt](verification/step2-marked-return-2026-11-27/focused.json) · [Direct runs](verification/step2-marked-return-2026-11-27/direct.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedPhysicalClassifierPrice.vo theories/self_consistency/ArithmeticFusedSignedProductCut.vo
+```
+
+## 27 November 2026 — paid source to copied target in the fixed checker
+
+Pinned Rocq compiled `ArithmeticFusedVariableSpineWeak.no_weak`, `ArithmeticFusedFixedStandardRead.along` and `ArithmeticFusedCopiedClassifierCut.copied` with closed assumption reports. The four-target focused check `run.AzkfV4` exited 0 after 1,259 seconds, including the current physical-callee source. `run.Plk7Ri` is checking the new firing comparison and three physical or compact projection targets. Two earlier direct attempts to compile the firing comparison encountered inconsistent cached dependency digests. The incremental Dune run rebuilds those dependencies from their sources. The current cold process still covers the earlier funded-selection snapshot. [Compiler receipts](verification/step2-marked-return-2026-11-27/direct.json) · [Diagnostics](verification/step2-marked-return-2026-11-27/direct-failures.json) · [Focused receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedCopiedClassifierCut.vo \
+  theories/self_consistency/ArithmeticFusedReadFiringGrades.vo \
+  theories/self_consistency/ArithmeticFusedPhysicalPaidCallee.vo
+```
+
+## 27 November 2026 — compact application and all-digit classifier checks
+
+The pinned direct compiler checked the full compact application fields, the counted product head, the one-development comparison, the two physical read prices and the bounded all-digit statement. Each declared audit root printed a closed assumption report. The earlier focused run `run.Stp8JB` passed. Run `run.CRFePT` was interrupted after 373 seconds during concurrent compilation. Its single-job retry is `run.AzkfV4`. The cold audit in `_build/step2-funded-selected-receiving-cold` covers the earlier funded-selection snapshot. [Direct receipts](verification/step2-marked-return-2026-11-27/direct.json) · [Diagnostics](verification/step2-marked-return-2026-11-27/direct-failures.json) · [Focused receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedCompactSpineOrigin.vo \
+  theories/self_consistency/ArithmeticFusedPhysicalClassifierHistory.vo \
+  theories/self_consistency/ArithmeticFusedPhysicalPaidCallee.vo \
+  theories/self_consistency/ArithmeticFusedMovingProductRead.vo \
+  theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — read a counted product head in its original checker
+
+The pinned direct checks of the external one-step inversion, counted induction, fixed-checker product decomposition and earlier scalar component bounds all printed closed assumption reports. The four-target Dune check of the physical exposure and numerical component return exited 0 in 119 seconds. The signed formation and weak-step targets exited 0 in 54 seconds. [Direct compiler logs](verification/step2-marked-return-2026-11-27/direct.json) · [Dune receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedFixedHeadRead.vo theories/self_consistency/ArithmeticFusedPhysicalPaidCallee.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — pack the actual signed return
+
+The focused run `run.81DQY8` exited 0 in 46 seconds. After retaining witness prices, the existing physical return and outer source target rebuilt in 557 seconds. The new callee formation and signed nested firing exited 0 in 79 and 52 seconds. The latter printed two closed reports. The independent funded-selected audit was started from an earlier snapshot. [Focused commands and exits](verification/step2-marked-return-2026-11-27/focused.json) · [Timed compiler reports](verification/step2-marked-return-2026-11-27/direct.json) · [Compiler diagnostics](verification/step2-marked-return-2026-11-27/direct-failures.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedPhysicalPaidCallee.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — reconstruct the nested callee row
+
+The pinned direct compiler printed closed reports for the physical callee pair, exposed classifier, literal product formation, component price and recovery of normality. The three-target Dune run `run.U396D8` exited 0 in 137 seconds. The funded-selected cold audit uses an earlier immutable snapshot. [Individual commands and hashes](verification/step2-marked-return-2026-11-27/direct.json) · [Focused Dune runs](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedPhysicalCalleePair.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — selected frame and delayed firing with a compact source
+
+The pinned direct checks of the funded spine price and return each printed a closed assumption report. Focused Dune runs `run.ecOgmG` and `run.R1b3wM` exited 0 in 93 and 77 seconds. The latter command checked the delayed firing and the outer source gate. The independent audit in `_build/step2-funded-selected-receiving-cold` covers the earlier funded-selected snapshot. [Direct checks](verification/step2-marked-return-2026-11-27/direct.json) · [Focused commands and exits](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedFundedSpineReturn.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — compact source and physical spine
+
+The standalone compiler checked the copied-spine induction, its firing-digit specialization, compact hidden-product identification and the in-place selected-frame comparison. The focused runs for the selected frame and for the copied firing each exited 0 in 61 seconds. A fresh working-tree audit of the funded selected frame started in `_build/step2-funded-selected-receiving-cold` at the snapshot hash recorded by its driver. [Direct logs](verification/step2-marked-return-2026-11-27/direct.json) · [Dune runs](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedFundedSelectedReturn.vo theories/self_consistency/ArithmeticFusedSpineFiringFormation.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — selected lambda frame
+
+Pinned Rocq checked both `ArithmeticFusedSelectedDependentReturn.selected` and `.at_frame` with closed assumption reports. The preceding focused Dune check of `ArithmeticFusedSpineDependentFormation.vo` and `ArithmeticFusedOuterSourceHigh.vo` exited 0 in 144 seconds. An invocation in the default incremental directory failed during dependency scanning with `Audit.v: No such file or directory`. The receiving build directory contains the full dependency cache. [Standalone receipts](verification/step2-marked-return-2026-11-27/direct.json) · [Dune runs](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedSelectedDependentReturn.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — both formation judgments for a dependent return
+
+The pinned standalone compiler checked the affine envelope, bounded iteration, product reconstruction, second-lift construction, grade cancellation and composition with the actual original application. The assumption print for `ArithmeticFusedSpineDependentFormation.both` closed under the global context. Its type still requires the smaller-grade induction row and the strict domain bound. The previous focused Dune run for callee formation, selected argument, physical grades, domain comparison and the outer assembly completed with exit 0 in 285 seconds. [Standalone commands, hashes and reports](verification/step2-marked-return-2026-11-27/direct.json) · [Focused receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+The focused command for the new formation theorem is
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedSpineDependentFormation.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — compare the domain of an original dependent return
+
+Standalone compilation checked the lower-grade formation test, its application to an arbitrary domain and the two-formation theorem for a strictly dominating codomain. Each printed assumption report closed under the global context. Standalone replay also completed for the callee formation, selected operand and physical-grade dependency chain. The focused Dune run for operator origin, product components and outer assembly exited 0 in 5,472 seconds. [Compiler records](verification/step2-marked-return-2026-11-27/direct.json) · [Focused commands and results](verification/step2-marked-return-2026-11-27/focused.json)
+
+The independent audit of the older operand-scene snapshot completed its pristine build and recursive kernel check. Its receiving build was interrupted after the sources had advanced and exited 130. Fresh acceptance of the current sources remains outstanding. [Stage commands and exit codes](verification/step2-marked-return-2026-11-27/operand-scene-cold.json)
+
+The focused check for the latest formation and history sources is
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedBinderCalleeFormation.vo theories/self_consistency/ArithmeticFusedBinderSelectedArgument.vo theories/self_consistency/ArithmeticFusedBinderPhysicalGrades.vo theories/self_consistency/ArithmeticFusedSpineLowerDomain.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — selected classifier and argument
+
+The pinned standalone compiler checked the offset room, signed initialization, selected grade equalities, whole-classifier read and typed physical operand. All prints in these runs closed under the global context. The original interactive session used an earlier compiled operand-scene definition when checking the last composition. The standalone run checked the complete source against its current dependencies. The marked callee formation is also checked interactively. The physical history, fresh assumption and recursive-kernel runs are tracked separately. [Standalone commands, source hashes and logs](verification/step2-marked-return-2026-11-27/direct.json)
+
+The focused command for these sources is
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedBinderCalleeFormation.vo \
+  theories/self_consistency/ArithmeticFusedBinderSelectedArgument.vo \
+  theories/self_consistency/ArithmeticFusedBinderPhysicalGrades.vo \
+  theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — physical operator grades
+
+The pinned interactive compiler checked the operator dichotomy, preservation through single ordinary greedy passes and through their actual digit histories, and the grade theorem at any lambda digit. The standalone compiler checked the bounded stamp induction and the ordinary one-pass preservation lemma. An early direct check of the operator induction encountered a stale compiled dependency on the stamped left-spine lemma. The dependency replay and Dune check were in progress at this checkpoint. [Standalone receipts](verification/step2-marked-return-2026-11-27/direct.json) · [Diagnostic](verification/step2-marked-return-2026-11-27/direct-failures.json)
+
+The focused Dune build for the signed history and two product projections finished with exit 0 in 223 seconds, including the existing outer source assembly. The standalone compiler also checked the combined physical product projection. [Focused receipt](verification/step2-marked-return-2026-11-27/focused.json) · [Product projection](../../theories/self_consistency/ArithmeticFusedBinderProductComponents.v)
+
+The next focused command is
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedBinderPhysicalGrades.vo theories/self_consistency/ArithmeticFusedBinderProductComponents.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — signed history and product projection
+
+The pinned Rocq interactive session checked the lexical scene, lifted-operand price, physical root bound, signed seed, projected history, original-application start and the two product projections. The projected histories and raw substitutions use the same parent window. Standalone compiler replay and the independent audit of the earlier operand-scene snapshot were in progress at this checkpoint. Each standalone receipt records the source hash, compiler exit and number of closed assumption reports. [Compiler receipts](verification/step2-marked-return-2026-11-27/direct.json)
+
+The focused check after registering the standalone modules is
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedBinderProductHistory.vo theories/self_consistency/ArithmeticFusedBinderProductInputs.vo theories/self_consistency/ArithmeticFusedBinderProductPasses.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — retained source prefix and binder context
+
+The standalone pinned compiler replayed the changed source-prefix, declaration-map, variable and scene proofs. The Rocq interactive checker also accepted the delayed-operator bound and the three lexical context modules. Standalone replay of dependents and the earlier operand-scene snapshot audit were in progress at this checkpoint. [Per-module receipts](verification/step2-marked-return-2026-11-27/direct.json)
+
+The focused command for the binder modules is
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedBinderContextTrack.vo theories/self_consistency/ArithmeticFusedBinderSpinePrice.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — compact application-free classifier
+
+The pinned compiler checked the substitution induction, the 306-row construction, its use at the original typing occurrence, and the retained application. Each printed a closed assumption report. The first standalone compile needed an explicit import of the normalized checker program. The corrected sequence exited zero. [Completed checks](verification/step2-marked-return-2026-11-27/direct.json) · [First compiler diagnostic](verification/step2-marked-return-2026-11-27/direct-failures.json)
+
+The next focused check is
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedBinderNeutral.vo theories/self_consistency/ArithmeticFusedStampedSpinePrice.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+
+## 27 November 2026 — delayed firing grades
+
+The pinned compiler checked `ArithmeticFusedStampedSpinePrice.all_rows` and `.at_read`, returned zero and printed two closed assumption reports. [Source digest, command, timestamps and log hash](verification/step2-marked-return-2026-11-27/direct.json)
+
+The next focused command is
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedStampedSpinePrice.vo theories/self_consistency/ArithmeticFusedStampedPhysicalReturn.vo theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+
+## 27 November 2026 — retained contraction and original typing-stamp cases
+
+The pinned standalone compiler checked the application stamp induction, weak operator inversion, classifier square and physical comparison. The square printed three closed reports and the comparison printed two. Focused run `run.Hjcst6` was interrupted after 991 seconds while the independent build was running and returned 130. [Standalone receipts](verification/step2-marked-return-2026-11-27/direct.json) · [Focused receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+The next incremental command uses the receiving cache and one job.
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedStampedPhysicalReturn.vo \
+  theories/self_consistency/ArithmeticFusedStampedApplications.vo \
+  theories/self_consistency/ArithmeticFusedStampedLeftSpine.vo \
+  theories/self_consistency/ArithmeticFusedOperandFundedNeutral.vo \
+  theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+
+## 27 November 2026 — predecessor typing and actual operand digits
+
+The pinned standalone compiler checked the new stamp induction, application formation, product-grade computation, five normalized child judgments, funded neutral application and grade comparison at a selected firing. Each declaration listed in the direct receipts printed a closed assumption report. The previous focused joint operand build exited zero. Incremental run `run.Hjcst6` checks the following roots. The independent cold run in `_build/step2-operand-scene-cold` covers the earlier operand-scene snapshot. [Standalone source hashes and compiler results](verification/step2-marked-return-2026-11-27/direct.json) · [Focused receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedOperandFundedNeutral.vo \
+  theories/self_consistency/ArithmeticFusedDependentLambdaReturn.vo \
+  theories/self_consistency/ArithmeticFusedOperandBranches.vo \
+  theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — dependent operands at a retained application
+
+The independent copied-return snapshot passed with 337 closed reports and 4,646 recursively checked libraries. The recursive assumptions matched pristine upstream. The later joint operand query, product, lambda, dependent return and constructor induction each passed a standalone Rocq compile. A focused Dune build for the two latest roots uses the following command. [Cold result](verification/step2-marked-return-2026-11-27/cold-paid-copied/result.json) · [Standalone checks](verification/step2-marked-return-2026-11-27/direct.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedOperandBranches.vo \
+  theories/self_consistency/ArithmeticFusedDependentLambdaReturn.vo
+```
+
+## 27 November 2026 — functional operand from the original two reads
+
+The pinned standalone compiler exited 0 for the fixed-checker digit, original clock, selected classifier, lambda typing and retained firing. Both declarations in `ArithmeticFusedRetainedLambdaOperand` printed closed assumption reports. The four-target Dune check through `ArithmeticFusedRetainedSortedPrice` exited 0 in 479 seconds. The next focused target is the retained lambda proof. [Standalone receipts](verification/step2-marked-return-2026-11-27/direct.json) · [Dune receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=2 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedRetainedLambdaOperand.vo
+```
+
+## 27 November 2026 — physical operand reads and the predecessor clock
+
+The pinned interactive compiler checked the arbitrary-cutoff variable-operand typing, normal-digit endpoint, exact 945-row budget, 1,135-row checker choice, fixed-checker read and sorted operand query. Standalone compilation of the original component clock exited 0. The first standalone check of `ArithmeticFusedObservedVariableGrade` found a missing explicit import of `ArithmeticTypedSourceTransfer`. Its retry uses the corrected import. Raw logs are in `_build/marked-callee/retained-argument-retry.log` and the linked indexes. The earlier paid-copy audit is in `_build/step2-paid-copied-return-cold`. [Standalone checks](verification/step2-marked-return-2026-11-27/direct.json) · [Failed attempts](verification/step2-marked-return-2026-11-27/direct-failures.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedComponentApplicationClock.vo
+```
+
+## 27 November 2026 — selected variable and original substitution square
+
+The pinned compiler checked the selected product and subject receipt, the raw variable operand typing, the original substitution square and the unrestricted directly exposed sort comparison. The four modules printed five closed assumption reports. The verification index records source hashes, run times, exit codes and the raw logs. The paid-copy cold audit uses the earlier source snapshot. [Direct receipts](verification/step2-marked-return-2026-11-27/direct.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedExposedVariableGrade.vo
+```
+
+## 27 November 2026 — component rows, rank induction and retained comparisons
+
+Direct pinned Rocq compilation passed for the grade induction (three closed reports), original component rows (one), variable domain (two), unused callee body (two), paid sort return (three), direct sort reads (two), and retained sort descent (two). Each log and its source hash appear in the verification index. The five-target incremental Dune run is `_build/rocq-dev-logs/run.hnk8BT`. The independent cold run for the earlier paid-return snapshot is `_build/step2-paid-copied-return-cold`. [Direct checks](verification/step2-marked-return-2026-11-27/direct.json) · [Compiler failures](verification/step2-marked-return-2026-11-27/direct-failures.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedSpineComponentRows.vo theories/self_consistency/ArithmeticFusedDirectSortRead.vo theories/self_consistency/ArithmeticFusedRetainedSortDescent.vo theories/self_consistency/ArithmeticFusedSpineVariableDomain.vo theories/self_consistency/ArithmeticFusedUnusedCalleeFormation.vo
+```
+
+## 27 November 2026 — variable declaration shift and leaf returns
+
+The pinned compiler checked the variable declaration shift and the variable, sort and lambda return lemmas in `ArithmeticFusedSortCalleeLeaves`. All four assumption reports were closed. The three-target Dune run for the graded spine arrival, retained callee formation and signed firing exited 0 in 2,394 seconds. The current cold run started before the leaf changes. [Direct receipts](verification/step2-marked-return-2026-11-27/direct.json) · [Dune receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh theories/self_consistency/ArithmeticFusedSortCalleeLeaves.vo
+```
+
+## 27 November 2026 — retained physical reads and product weakening
+
+Rocq compiled the retained paid return, independent classifier comparison and product weakening. Each module printed two closed assumption reports. The direct calculator for history bounds was also rebuilt. Raw timed compiler runs, exits and source hashes are recorded separately from the cold snapshots. [Direct receipts](verification/step2-marked-return-2026-11-27/direct.json) · [Compiler diagnostics](verification/step2-marked-return-2026-11-27/direct-failures.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedRetainedPaidReturn.vo \
+  theories/self_consistency/ArithmeticFusedSpineFormationFold.vo
+```
+
+## 27 November 2026 — graded spine arrival and arbitrary cutoff
+
+Direct Rocq checks completed for the bounded spine induction (three closed reports), retained lambda formation and input bounds (four), and fixed-checker return with arbitrary outer cutoff (three). The following incremental replay covers those dependencies. The cold audit identified in the preceding entries predates these changes. [Commands, hashes and exits](verification/step2-marked-return-2026-11-27/direct.json) · [Focused builds](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedGradedSpineArrival.vo \
+  theories/self_consistency/ArithmeticFusedRetainedCalleeFormation.vo \
+  theories/self_consistency/ArithmeticFusedPaidSignedFiring.vo
+```
+
+## 27 November 2026 — signed copy events and retained lookup
+
+Pinned Rocq checked the signed physical firing and the recovered original product grades under retained binders. The signed-firing incremental run exited 0 in 97 seconds. The cold paid-return snapshot and subsequent working edits have separate receipts. [Exact direct checks](verification/step2-marked-return-2026-11-27/direct.json) · [Dune commands and exits](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedPaidSignedFiring.vo \
+  theories/self_consistency/ArithmeticFusedPrefixFormationVariable.vo
+```
+
+## 27 November 2026 — first cold marked audit and paid signed returns
+
+The cold marked-product snapshot passed. Its 273 assumption reports were closed, Rocq recursively checked 4,615 libraries, and the complete recursive assumption footer matched a fresh pristine check. The current and pristine builds and kernel checks each exited 0. The snapshot manifest identifies the exact sources. The later signed-return and spine modules have separate direct checks. The two-target incremental build for the first signed variable site and its rigid-operand companion exited 0 in 166 seconds. [Cold audit](verification/step2-marked-return-2026-11-27/cold-marked/result.json) · [Snapshot](verification/step2-marked-return-2026-11-27/cold-marked/working-snapshot.json) · [Incremental receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Direct receipts](verification/step2-marked-return-2026-11-27/direct.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedPaidVariableSite.vo \
+  theories/self_consistency/ArithmeticFusedCopiedSortOperand.vo \
+  theories/self_consistency/ArithmeticFusedSpineRigidFormation.vo \
+  theories/self_consistency/ArithmeticFusedSpineFormationFold.vo
+```
+
+## 27 November 2026 — fixed-checker bounded lower row
+
+The incremental variable-operand and paid-caller build exited 0 in 126 seconds. Pinned Rocq subsequently checked the complete bounded lower row and both of its paid reads. The independent cold run for this snapshot is in `_build/step2-paid-copied-return-cold`. It uses the working-audit command from the takeover guide with four jobs. [Direct receipts](verification/step2-marked-return-2026-11-27/direct.json) · [Dune receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedPaidCopiedReturn.vo
+```
+
+## 27 November 2026 — fixed-checker subject and classifier reads
+
+The two-target Dune check of the higher-grade physical return and caller head grades exited 0 in 250 seconds. Pinned Rocq subsequently checked the variable operand, the exact-script recovery, the paid callee suffix and the paid caller read. Their direct checks produced ten closed assumption reports. The separate cold audit launched at 22:56 UTC on 26 November finished its current build in 7,898 seconds and began recursive VM checking at 01:08 UTC. Its working snapshot covers the first nine marked-return changes. [Direct receipts](verification/step2-marked-return-2026-11-27/direct.json) · [Focused receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedCopiedVariableOperand.vo \
+  theories/self_consistency/ArithmeticFusedPaidCallerRead.vo
+```
+
+## 27 November 2026 — arbitrary-grade copied return
+
+The six-target incremental Dune check in `run.MveCOD` exited 0 after 1,789 seconds. Pinned Rocq independently compiled the joined physical histories, the signed zero-lookup comparison, the reconstructed product return and both original/developed component readings. Each audited declaration printed a closed assumption report. The direct receipts identify the source, command, toolchain wrapper and raw log. [Dune receipts](verification/step2-marked-return-2026-11-27/focused.json) · [Direct receipts](verification/step2-marked-return-2026-11-27/direct.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedCopiedPhysicalReturn.vo \
+  theories/self_consistency/ArithmeticFusedCallerHeadGrades.vo
+```
+
+## 27 November 2026 — copied firing and original product formation
+
+Pinned Rocq checked the classifier read, the caller’s product typing, the operand position and its typing, and the copied body history. Each module printed two closed assumption reports. The timed three-target incremental Dune run exited 124 after 1,202 seconds. The retry uses its dependency cache, one job and a 7,200-second limit. [Direct checks](verification/step2-marked-return-2026-11-27/direct.json) · [Dune attempts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+DIRECT_R_STAGE_SECONDS=7200 DIRECT_R_JOBS=1 PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedCopiedOperandPosition.vo \
+  theories/self_consistency/ArithmeticFusedCallerProductTyping.vo \
+  theories/self_consistency/ArithmeticFusedCallerDigitRead.vo \
+  theories/self_consistency/ArithmeticFusedMarkedChildReturn.vo \
+  theories/self_consistency/ArithmeticFusedSpineFormationFold.vo \
+  theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — callee row from normalized children
+
+The direct builds of `ArithmeticFusedMarkedNormalCallee`, `ArithmeticFusedMarkedNormalReturn`, and `ArithmeticFusedMarkedChildReturn` exited 0 and printed 2, 1, and 2 closed assumption reports. The fold and outer source target passed incremental Dune together in 622 seconds. The receipts give the exact sources, compiler commands and times. [Compiler runs](verification/step2-marked-return-2026-11-27/direct.json) · [Dune runs](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedMarkedChildReturn.vo \
+  theories/self_consistency/ArithmeticFusedSpineFormationFold.vo \
+  theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — signed formation and arbitrary operand histories
+
+Pinned Rocq checked the annotated product witness, its selected application, the prescribed comparison checker, and the fold over actual signed operators. It also checked the two reconstructed receipts at an arbitrary operand digit. The direct logs report 6, 3, 1, 2, 2 and 3 closed declarations respectively. Incremental Dune checked the first two together in 318 seconds, exit 0. [Exact compiler runs](verification/step2-marked-return-2026-11-27/direct.json) · [Dune commands](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedSpineFormationFold.vo \
+  theories/self_consistency/ArithmeticFusedMarkedOperandHistory.vo \
+  theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+## 27 November 2026 — marked returns in the original checker
+
+The pinned Rocq 9.2.0 compiler checked the callee row, its two read histories, component comparison, literal products in the original source rules, and the reducing operand. The direct check of the signed return printed five closed reports. The direct runs reused the checked receiving dependencies. The source hashes, commands, start and completion times, exits and full output are recorded. [Direct checks](verification/step2-marked-return-2026-11-27/direct.json) · [Compiler diagnostics](verification/step2-marked-return-2026-11-27/direct-failures.json) · [Pinned versions](verification/step2-marked-return-2026-11-27/versions.log)
+
+Incremental Dune checked both source gates and their product-of-sorts specialization. The default incremental directory failed during dependency discovery with a missing staged `Audit.v`. The receiving dependency cache completed the operand sweep in 176 seconds. The three-target replay including the signed caller return and original high gates exited 0 in 137 seconds. Its command is below. [Dune receipts](verification/step2-marked-return-2026-11-27/focused.json)
+
+```sh
+PTSRK_DEV_BUILD_DIR="$PWD/_build/rocq-dev-step2-receiving" bash tools/check-rocq-dev.sh \
+  theories/self_consistency/ArithmeticFusedMarkedOperandSweep.vo \
+  theories/self_consistency/ArithmeticFusedMarkedCallerReturn.vo \
+  theories/self_consistency/ArithmeticFusedOuterSourceHigh.vo
+```
+
+The independent cold audit in `_build/step2-marked-high-products-cold` uses the snapshot through the high product-of-sorts cases. Its pristine build and recursive VM-enabled kernel check completed. The two later operand modules have their own source hashes in the direct checks above. [Pristine kernel receipt](verification/step2-marked-return-2026-11-27/pristine-kernel.json)
+
+## 26 November 2026 — guarded dependent product and signed operand
+
+The final eleven-target Dune replay exited 0, including the five new sources and `ArithmeticFusedOuterSourceHigh`. The preceding seven- and nine-target replays also passed. The five direct Rocq checks produced 7, 3, 4, 5 and 2 closed reports. The last two modules recover the lifted codomain grade and the actual signed lambda body respectively. The opaque-proof and VM sections of each new Dune object match its independent compile byte for byte. The direct compile records an absolute source path. [Object hashes by section](verification/step2-captured-result-2026-11-26/object-sections.json) [Exact Dune commands and exits](verification/step2-captured-result-2026-11-26/focused.json) · [Guarded product reports](verification/step2-captured-result-2026-11-26/guarded-product.log) · [Frame reports](verification/step2-captured-result-2026-11-26/product-frame.log)
+
+The final overlay adds five modules to the audited receiving tree. Its fresh aggregate passed all 252 named reports. The VM-enabled recursive kernel checked 4,611 libraries and matched the fresh pristine Ranks footer byte for byte. The checked source map contains 4,376 objects, including 4,367 reused from the hash-verified receiving build. [Acceptance](verification/step2-captured-result-2026-11-26/frame-final/result.json) · [Raw kernel log](verification/step2-captured-result-2026-11-26/frame-final/current-kernel.log.gz) · [Stage receipts](verification/step2-captured-result-2026-11-26/frame-final/receipts.json) The recursive recheck validates the receiving source and object hashes before reusing each unchanged object, recompiles the previously uncovered dependencies, new modules and aggregate, then runs the unchanged VM-enabled recursive checker and compares its complete footer with freshly built pristine Ranks. The fourteen-declaration cold Dune overlay below is an earlier snapshot. [Exact final inputs](verification/step2-captured-result-2026-11-26/frame-snapshot.json) · [Recheck command implementation](verification/step2-captured-result-2026-11-26/recheck.py)
+
+An independent cold Dune build of the earlier three-module overlay reproduced all 4,367 reused source files. It reproduced 4,360 of their objects byte for byte. For the other seven, the library, opaque-proof and summary segments agree and only the VM segment differs. The cold audit passed its 245 reports, built 4,371 objects and recursively checked 4,606 libraries. Its complete footer equals the final snapshot and pristine Ranks. [Cold acceptance](verification/step2-captured-result-2026-11-26/cold-guarded/result.json) [Object comparison](verification/step2-captured-result-2026-11-26/cold-object-agreement.json)
+
+The following commands produced the final prepared sources and independent report. The receiving argument names the earlier passed audit directory.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 \
+  docs/direct-r-handoff/verification/combinatory-goal5-fused-soundness-2026-11-19/milestone84/fresh/working-audit.py \
+  --revision 2990dd55 --output "$PWD/_build/step2-receiving-frame-final" --prepare-only
+PYTHONDONTWRITEBYTECODE=1 python3 \
+  docs/direct-r-handoff/verification/step2-captured-result-2026-11-26/recheck.py \
+  /private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg \
+  "$PWD/_build/step2-receiving-frame-final"
+```
+
+## 26 November 2026 — receiving revision and captured-result checks
+
+The independent audit of `2990dd5527a4f6fad99f72a3fceb97a96f1209bd` passed 231 closed reports, built 4,368 objects, checked 4,603 libraries recursively and matched the pristine footer. The six-target receiving replay `run.fdMuHq` exited 124. A seven-target replay at six jobs in `run.egnI4o` was interrupted with exit 130. The retry at two jobs passed in `run.RYABUk`. Direct Rocq compiles of the first three modules against the independently audited receiving objects exited 0 and printed seven, three and four closed reports respectively. The exact wrapper and timestamps are archived. [Receiving result](verification/step2-captured-result-2026-11-26/receiving-result.json) · [Direct command](verification/step2-captured-result-2026-11-26/overlay-compile.sh) · [Captured check](verification/step2-captured-result-2026-11-26/captured.log) · [Components check](verification/step2-captured-result-2026-11-26/components.log) · [Guarded check](verification/step2-captured-result-2026-11-26/guarded.log)
+
+The preliminary five-, seven- and ten-declaration overlays passed their pristine stages before they were superseded during the current build. Their driver exit codes were 130, 1 and 1. The frozen fourteen-declaration overlay uses `PYTHONDONTWRITEBYTECODE=1 python3 docs/direct-r-handoff/verification/combinatory-goal5-fused-soundness-2026-11-19/milestone84/fresh/working-audit.py --revision 2990dd55 --jobs 4 --output "$PWD/_build/step2-receiving-guarded-audit"`. [Superseded runs](verification/step2-captured-result-2026-11-26/superseded.json) · [Final input hashes](verification/step2-captured-result-2026-11-26/working-snapshot.json)
+
 ## 26 November 2026 — portable shutdown verification
 
 Gate 35 passed all 552 stable targets, including the immediate indexed prices, selected-variable law, signed-neutral proof, physical spine arrival and paid read. The fresh audit of earlier snapshot `ff9001f4` built 4,272 objects, recursively checked 4,507 libraries and reported 201 closed declarations. Its complete assumption footer matched pristine upstream. A subsequent snapshot completed its pristine checks and was stopped during the current build for the requested shutdown (exit 143). Run the portable driver on the pulled commit for fresh recursive acceptance of the final tree. The note build passed and its extracted PDF text includes the new dependent-result paragraph. [Incremental gates](verification/combinatory-goal5-fused-soundness-2026-11-19/milestone84/incremental.json) · [Completed fresh audit](verification/combinatory-goal5-fused-soundness-2026-11-19/milestone84/fresh-normal-class/result.json) · [Interrupted run](verification/combinatory-goal5-fused-soundness-2026-11-19/milestone84/shutdown-audit/status.json)

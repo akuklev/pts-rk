@@ -5,7 +5,7 @@
 From Stdlib Require Import Lists.List.
 From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticBinaryConstructors ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticRankedRedexProgram ArithmeticRankedOccurrenceInduction ArithmeticUniformSweepInduction
- ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticFusedSelectedApplication ArithmeticFusedSelectedTypedMark ArithmeticFusedSelectedTypedMarkTable ArithmeticFusedSelectedSpineSyntax
+ ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticFusedSelectedApplication ArithmeticFusedSelectedTypedMark ArithmeticFusedSelectedTypedMarkTable ArithmeticFusedSelectedSpineSyntax
  ArithmeticFusedSelectedSpineTotal ArithmeticFusedSelectedSpineStart ArithmeticFusedSelectedSpineLeaf ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceApplicationImages
  ArithmeticFusedOccurrenceCopySpineDeclaration ArithmeticFusedOccurrenceCopySpineFrame ArithmeticFusedOccurrenceCopySpineTerminal ArithmeticFusedOccurrenceCopySpineFoldSyntax
  ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
@@ -32,27 +32,35 @@ Record methods G A X(e:fs):=Methods{
 }.
 Definition weaken G H X e f x T o uf ux bl br(F:node G X e f x T o uf ux bl br):node(H::G)X e f x T o uf ux bl br.
 Proof. destruct F;constructor;apply under;assumption. Defined.
-Definition priced G A X e(ops:methods G A X e)J g z Y(mv:ext G J g)(Z:forall i,z i=rn g(e i))(Y0:Y=ren g X)t f x T o uf ux bl br
- (F:node J Y z f x T o uf ux bl br)(M:derives J(ready Y))(C:derives J(cm(box z)))(P:derives J(prior A Y z t))(Lt:derives J(Le(Succ f)t)):
+Definition priced_checked G A X e(ops:methods G A X e)J g z Y(mv:ext G J g)(Z:forall i,z i=rn g(e i))(Y0:Y=ren g X)t f x T o uf ux bl br
+ (F:node J Y z f x T o uf ux bl br)(M:derives J(ArithmeticHereditaryNormalSetup.conditions(obs Y)))(C:derives J(cm(box z)))(P:derives J(prior A Y z t))(Lt:derives J(Le(Succ f)t)):
  derives J(result A z f x T o uf ux bl br).
 Proof.
  destruct F as [src fn arg left right parent copied];pose(F:=ArithmeticFusedOccurrenceCopySpineFrame.Frame _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ src fn arg left right parent copied).
- eapply or_elim;[exact(ArithmeticFusedSelectedSpineLeaf.leaf_or_app J Y(z 1)(z 2)f x T o M src)| |].
+ eapply or_elim;[exact(ArithmeticFusedSelectedSpineLeaf.leaf_or_app_checked J Y(z 1)(z 2)f x T o M src)| |].
  - match goal with |-derives (?H::_) _=>pose(more:=fun B(v:derives G B)=>under J H _ (mv _ v));pose(frame:=weaken J H Y z f x T o uf ux bl br F)end.
    eapply(terminal G A X e ops _ g z Y more Z Y0 _ _ _ _ _ _ _ _ frame);[apply here|].
-   eapply ArithmeticFusedOccurrenceCopySpineTerminal.at_leaf;[apply under;exact M|apply under;exact C|apply under;exact left|apply here].
+   eapply ArithmeticFusedOccurrenceCopySpineTerminal.at_leaf_checked;[apply under;exact M|apply under;exact C|apply under;exact left|apply here].
  - match goal with |-derives (?H::_) _=>pose(more:=fun B(v:derives G B)=>under J H _ (mv _ v));pose(frame:=weaken J H Y z f x T o uf ux bl br F)end.
    eapply(extend G A X e ops _ g z Y more Z Y0 _ _ _ _ _ _ _ _ frame);[apply here|].
    eapply ArithmeticFusedOccurrenceCopySpineFoldSyntax.old;[apply under;exact P|apply under;exact Lt|apply and_intro;[apply here|apply and_intro;apply under;assumption]].
 Defined.
+Definition priced G A X e(ops:methods G A X e)J g z Y(mv:ext G J g)(Z:forall i,z i=rn g(e i))(Y0:Y=ren g X)t f x T o uf ux bl br
+ (F:node J Y z f x T o uf ux bl br)(M:derives J(ready Y))(C:derives J(cm(box z)))(P:derives J(prior A Y z t))(Lt:derives J(Le(Succ f)t)):
+ derives J(result A z f x T o uf ux bl br).
+Proof. eapply(priced_checked G A X e ops J g z Y mv Z Y0 t f x T o uf ux bl br F (and_left _ _ _ M) C P Lt). Qed.
 Lemma cm_ext e z(E:forall i,e i=z i):cm(box e)=cm(box z).
 Proof. unfold cm,box;repeat rewrite E;reflexivity. Qed.
-Theorem through G A X e t T l u a(R:derives G(ready X))(S:derives G(table X(e 0)))(C:derives G(cm(box e)))(ops:methods G A X e)
+Definition recursive_frames G A X e:=forall J g z Y,ext G J g->(forall i,z i=rn g(e i))->Y=ren g X->
+ forall t f x T o uf ux bl br,node J Y z f x T o uf ux bl br->
+ derives J(ArithmeticHereditaryNormalSetup.conditions(obs Y))->derives J(cm(box z))->derives J(prior A Y z t)->
+ derives J(Le(Succ f)t)->derives J(Le(Succ x)t)->derives J(result A z f x T o uf ux bl br).
+Lemma fold_frames G A X e t T l u a(R:derives G(ArithmeticHereditaryNormalSetup.conditions(obs X)))(S:derives G(table X(e 0)))(C:derives G(cm(box e)))(step:recursive_frames G A X e)
  (H:derives G(app_head t))(D:derives G(signed X(e 0)(e 1)(e 2)t T l))(Copy:derives G(cp(box e)(e 3)(e 4)(e 5)t l u a)):derives G(goal A e t T l u a).
 Proof.
  eapply(ArithmeticFusedOccurrenceCopySpineFoldSyntax.run G A X e t T l u a);[|apply and_intro;[exact H|apply and_intro;[exact D|exact Copy]]].
  intros K g mv z ez t0 T0 l0 u0 a0 ih I.
- pose proof(mv _ R)as ok;rewrite ArithmeticSelectedStampLeaves.ready_ren in ok.
+ pose proof(mv _ R)as ok;rewrite ArithmeticHereditaryNormalSetup.conditions_rename in ok.
  pose proof(mv _ S)as chart;rewrite ArithmeticFusedSelectedTypedMarkTable.model_ren,<-(ez 0) in chart.
  pose proof(mv _ C)as machine;rewrite ArithmeticOccurrenceCopyDescent.models_ren in machine;
  change(derives K(cm(box(rr g e))))in machine;assert(mc:derives K(cm(box z)))by(rewrite(cm_ext z(rr g e)ez);exact machine).
@@ -73,11 +81,41 @@ Proof.
  assert(xe:X2=ren comp X)by(unfold X2,X1,comp;rewrite !ren_comp;reflexivity).
  pose proof(last _ eq0)as eqf;cbn [rename_formula]in eqf;rewrite ArithmeticBinaryConstructors.binary_rename in eqf.
  pose(sm:=right_equality L _ _ _ (symmetry _ _ _ eqf)(ArithmeticBinaryConstructors.first_bound L TApp(rn j f)(rn j x))).
- pose proof(more _ ok)as ok1;rewrite ArithmeticSelectedStampLeaves.ready_ren in ok1;pose proof(last _ ok1)as ok2;rewrite ArithmeticSelectedStampLeaves.ready_ren in ok2.
+ pose proof(more _ ok)as ok1;rewrite ArithmeticHereditaryNormalSetup.conditions_rename in ok1;pose proof(last _ ok1)as ok2;rewrite ArithmeticHereditaryNormalSetup.conditions_rename in ok2.
  pose proof(last _ c1)as cm2;rewrite ArithmeticOccurrenceCopyDescent.models_ren in cm2.
  pose proof(more _ ih)as ih1;rewrite ArithmeticFusedOccurrenceCopySpineFoldSyntax.prior_ren in ih1;pose proof(last _ ih1)as ih2;rewrite ArithmeticFusedOccurrenceCopySpineFoldSyntax.prior_ren in ih2.
- pose(ans:=priced G A X e ops L comp e2 X2 all0 ze xe _ _ _ _ _ _ _ _ _ frame ok2 cm2 ih2 sm).
+ pose(sx:=right_equality L _ _ _ (symmetry _ _ _ eqf)(ArithmeticBinaryConstructors.second_bound L TApp(rn j f)(rn j x))).
+ pose(ans:=step L comp e2 X2 all0 ze xe _ _ _ _ _ _ _ _ _ frame ok2 cm2 ih2 sm sx).
  eapply ArithmeticUniformSweepInduction.move;[apply eq_reflexivity|apply symmetry;exact eqf|apply eq_reflexivity|apply symmetry;exact eq_l|apply symmetry;exact eq_u|apply symmetry;exact eq_a|exact ans].
 Qed.
+Theorem through_checked G A X e t T l u a(R:derives G(ArithmeticHereditaryNormalSetup.conditions(obs X)))(S:derives G(table X(e 0)))(C:derives G(cm(box e)))(ops:methods G A X e)
+ (H:derives G(app_head t))(D:derives G(signed X(e 0)(e 1)(e 2)t T l))(Copy:derives G(cp(box e)(e 3)(e 4)(e 5)t l u a)):derives G(goal A e t T l u a).
+Proof.
+ eapply(fold_frames G A X e t T l u a R S C);[|exact H|exact D|exact Copy].
+ intros J g z Y mv E Y0 t0 f x T0 o uf ux bl br F M B P Lt _.
+ exact(priced_checked G A X e ops J g z Y mv E Y0 t0 f x T0 o uf ux bl br F M B P Lt).
+Qed.
+(** The source rules for a reducing operand need the course-of-values row
+    at the argument as well as the function. Their types and labels come
+    from the same original application. *)
+Definition child_rows G A X e:=forall J g z Y,ext G J g->(forall i,z i=rn g(e i))->Y=ren g X->
+ forall f x T o uf ux bl br,node J Y z f x T o uf ux bl br->
+ derives J(Imp(app_head f)(goal A z f(pi(o 0)(o 1))(o 10)uf bl))->
+ derives J(Imp(app_head x)(goal A z x(o 0)(o 12)ux br))->derives J(result A z f x T o uf ux bl br).
+Theorem through_children G A X e t T l u a(R:derives G(ArithmeticHereditaryNormalSetup.conditions(obs X)))(S:derives G(table X(e 0)))(C:derives G(cm(box e)))(children:child_rows G A X e)
+ (H:derives G(app_head t))(D:derives G(signed X(e 0)(e 1)(e 2)t T l))(Copy:derives G(cp(box e)(e 3)(e 4)(e 5)t l u a)):derives G(goal A e t T l u a).
+Proof.
+ eapply(fold_frames G A X e t T l u a R S C);[|exact H|exact D|exact Copy].
+ intros J g z Y more eq ey root f x V o uf ux bl br F model copies ih lf lx.
+ eapply(children J g z Y more eq ey f x V o uf ux bl br F);destruct F as [orig fn arg left0 right0 parent copied];apply imp_intro.
+ - eapply(ArithmeticFusedOccurrenceCopySpineFoldSyntax.old _ A Y z root f(pi(o 0)(o 1))(o 10)uf bl);
+   [apply under;exact ih|apply under;exact lf|apply and_intro;[apply here|apply and_intro;apply under;assumption]].
+ - eapply(ArithmeticFusedOccurrenceCopySpineFoldSyntax.old _ A Y z root x(o 0)(o 12)ux br);
+   [apply under;exact ih|apply under;exact lx|apply and_intro;[apply here|apply and_intro;apply under;assumption]].
+Qed.
+Theorem through G A X e t T l u a(R:derives G(ready X))(S:derives G(table X(e 0)))(C:derives G(cm(box e)))(ops:methods G A X e)
+ (H:derives G(app_head t))(D:derives G(signed X(e 0)(e 1)(e 2)t T l))(Copy:derives G(cp(box e)(e 3)(e 4)(e 5)t l u a)):derives G(goal A e t T l u a).
+Proof. eapply(through_checked G A X e t T l u a (and_left _ _ _ R) S C ops H D Copy). Qed.
 End ArithmeticFusedOccurrenceCopySpineFold.
 Print Assumptions ArithmeticFusedOccurrenceCopySpineFold.through.
+Print Assumptions ArithmeticFusedOccurrenceCopySpineFold.through_children.

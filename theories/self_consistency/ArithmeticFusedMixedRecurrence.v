@@ -2,7 +2,7 @@
     Its environment shift is constructed in the same compact worker. The
     displayed budget depends on the entering width and original root. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionCancellation ArithmeticSuccessorDeductions ArithmeticAdditionOrder ArithmeticDigitBounds ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedMixedCompletion ArithmeticFusedMixedWorker ArithmeticFusedMixedAdvance ArithmeticFusedMixedTelescope ArithmeticFusedSpineAdvance ArithmeticFusedSpineOrigin
@@ -14,7 +14,7 @@ Module ArithmeticFusedMixedRecurrence.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation view:=ArithmeticFusedSpineTyping.observer.
 Local Abbreviation stage:=ArithmeticFusedSpineLength.state.
@@ -30,7 +30,6 @@ Local Abbreviation images:=ArithmeticFusedSpineImages.images.
 Local Abbreviation env:=ArithmeticJointEnvironment.environment.
 Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation shift_proof K n k E:=(ArithmeticPolynomialEnvironmentSyntax.certificate (worker_bound K) (worker_table K) n k E).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition span (f:nat->term) z:=Le (Add (f 0) (f 7)) z.
 Definition room K w root z:=And (Le (total w root) z) (And (Le (ArithmeticWorkerRootBounds.source_original z) (syntax_bound K))
  (Le (ArithmeticWorkerRootBounds.source_worker z) (worker_bound K))).

@@ -1,19 +1,18 @@
 (** Start the paired descent with the two original residual sweep
     observations. Their first raw digits are identified with the actual
     substitution receipts stored at the captured return. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticCapturedBinderRows ArithmeticGuardedArgumentEndpoint ArithmeticCapturedArgumentEndpoint
  ArithmeticTypedSourceParallelContractum ArithmeticParallelPassObservation ArithmeticFusedSymbolicRecursivePair ArithmeticFusedSymbolicRecursiveBinder ArithmeticFusedSymbolicRecursiveTyping
  ArithmeticLiftedPassAgreementEffects ArithmeticFusedSymbolicPlateauSweep ArithmeticCapturedLowerEntry ArithmeticTypingRowDescent ArithmeticDomainSyntax ArithmeticSourceModelWitnesses
  ArithmeticSourceStageSelection ArithmeticCapturedBetaEndpoint ArithmeticNormalHistorySyntax.
 Module ArithmeticFusedSymbolicRecursiveSeed.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation frm:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation cell:=ArithmeticFusedSymbolicRecursiveBinder.cell. Local Abbreviation pair:=ArithmeticFusedSymbolicRecursivePair.pair.
 Local Abbreviation src:=ArithmeticFusedSymbolicRecursiveTyping.source. Local Abbreviation low:=ArithmeticTypingRowDescent.carrier. Local Abbreviation xt:=(binary GExtend).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in field a].
 Lemma pass_comp G p f g (h:derives G (frm (ren g (ren f p)))):derives G (frm (ren (fun i=>g (f i)) p)).
 Proof. unfold frm,ren in *;repeat rewrite ArithmeticEquality.rename_term_comp in h;exact h. Qed.
 Definition one G Q pass n U t x h u r L X (m:derives G (conditions Q))(mp:derives G (frm pass))

@@ -2,7 +2,7 @@
     A lookup value lies in the given environment code, and its classifier
     is an actual rank-one replacement of a source-bounded declaration. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticHereditaryNormal ArithmeticTypedEnvironmentSyntax ArithmeticJointEnvironment ArithmeticJointApplicationBounds ArithmeticEnvironmentLookupReconstruction ArithmeticScopeCarrier ArithmeticLookupScope
  ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCallBounds ArithmeticFusedRankOneReplaceBound ArithmeticWorkerBodyRankOneResult ArithmeticWorkerBodyRankOneOrigin.
@@ -14,7 +14,7 @@ Module J:=ArithmeticJointEnvironment.ArithmeticJointEnvironment.
 Local Abbreviation one:=(Succ Zero).
 Local Abbreviation ctx O k C:=(ArithmeticCheckerFacts.fact (syntax_table O) (Succ (syntax_bound O)) Context [k;C]).
 Local Abbreviation sc O k t:=(ArithmeticCheckerFacts.fact (syntax_table O) (Succ (syntax_bound O)) Scope [k;t]).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let Q:=constr:(and_right _ _ _ H) in field Q].
+Import EAProofTactics.ProjectField.
 Definition limit m:=Add m (ArithmeticWorkerBodyRankOneResult.code m).
 Lemma limit_ren m f:rename_term f (limit m)=limit (rename_term f m).
 Proof. unfold limit;cbn [rename_term];rewrite ArithmeticWorkerBodyRankOneResult.code_rename;reflexivity. Qed.

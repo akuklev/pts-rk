@@ -1,6 +1,6 @@
 (** The fixed observer for normal query sources is allocated entirely
     within EA, once at the carrier of the physical history. *)
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax
  ArithmeticFiniteSetActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOriginalModelExistence ArithmeticRankedRedexProgram ArithmeticRankedCompactRows
  ArithmeticRankStampShiftSupply ArithmeticUniformStampObservers ArithmeticScopeCarrier ArithmeticOffsetShiftProgram ArithmeticFusedOccurrenceCopyOffsetEdge
  ArithmeticDevelopedNormalObserver ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticCallSyntax.
@@ -26,7 +26,7 @@ Proof. unfold W;cbn [rename_term];rewrite ArithmeticScopeCarrier.scope_limit_ren
 Lemma carrier_ren p f:rn f(carrier p)=carrier(ren f p).
 Proof. unfold carrier,ArithmeticRankedCompactRows.cap,ArithmeticRankedRedexProgram.query;rewrite ArithmeticCallSyntax.invoke_rename;cbn [List.map];unfold room;cbn [rename_term];rewrite width_ren,ArithmeticUniformStampObservers.rank_ren;reflexivity. Qed.
 Local Ltac simplify:=repeat first[rewrite ArithmeticDomainSyntax.rename_formula_comp|rewrite rename_term_comp|rewrite ArithmeticRankStampShiftSupply.size_rename|rewrite width_ren|rewrite carrier_ren|rewrite ArithmeticFusedOccurrenceCopyOffsetEdge.size_ren].
-Local Ltac move_input m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
+Local Ltac move_input m H law := ea_transport m H law.
 Definition finish G p R Z T X (raw0:derives G(raw(W p)R(Succ(W p))))(rank0:derives G(ranks(carrier p)R(Succ(W p))Z))
  (tmp:derives G(ranks(size(carrier p)(W p))R(Succ(W p))T))
  (go:forall J f R Z Y U T,ext G J f->ArithmeticDevelopedNormalObserver.observer J(ren f p)R Z Y U T->derives J(rename_formula f X)):derives G X.

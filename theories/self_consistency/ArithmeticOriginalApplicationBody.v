@@ -2,9 +2,9 @@
     two marked children also initialize the body passed to raw substitution.
     This includes the window's literal-sort classifier alternative. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticRankedRedexProgram ArithmeticRankStampRequest ArithmeticRankStampGrade ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticOriginalApplicationOccurrences ArithmeticTypedContractumStamps ArithmeticWorkerBodyLabelledLambda ArithmeticRankedLookupInterfaces ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticRankedRedexProgram ArithmeticRankStampRequest ArithmeticRankStampGrade ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticOriginalApplicationOccurrences ArithmeticTypedContractumStamps ArithmeticWorkerBodyLabelledLambda ArithmeticRankedLookupInterfaces ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticOriginalApplicationBody.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
@@ -18,7 +18,6 @@ Local Abbreviation classifier:=ArithmeticTypedContractumStamps.classifier.
 Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation inputs S1 X:=(ArithmeticSelectedDeclarationHead.inputs S1 (prefixes X)(obs X)).
 Local Abbreviation sorted:=ArithmeticWorkerBodyLabelledLambda.sorted.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in get v].
 Definition grade G X n D f x T s a v (M:derives G (ready X))(O:derives G (orig X n D f x T s))(C:derives G (classifier (obs X) n D T a v)):derives G (Eq (s 5) v).
 Proof.
  pose proof (and_left _ _ _ (and_right _ _ _ O)) as part;assert (S:derives G (sorted (obs X) n D T (s 4)(s 5))) by (apply and_intro;get part).

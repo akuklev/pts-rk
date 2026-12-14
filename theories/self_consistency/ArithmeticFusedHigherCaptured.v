@@ -1,20 +1,19 @@
 (** At an actual captured beta edge, join the returning body history to the
     independently recorded original codomain substitution and readback. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticNormalizedProgram
  ArithmeticFusedHigherObserved ArithmeticFusedHigherRankTwoHistory ArithmeticFusedHigherRankTwoReturn ArithmeticFusedHigherReturnCost ArithmeticSourceBinderOffsets
  ArithmeticFusedOuterSourceSelect ArithmeticTypedSourceTransfer ArithmeticSourceTypedEndpoint ArithmeticGreedyReturningApplication ArithmeticApplicationResidualCases
  ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax ArithmeticNeutralClassifierReadback.
 Module ArithmeticFusedHigherCaptured.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation one:=(Succ Zero). Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation lam:=(binary TLam).
 Local Abbreviation sub:=ArithmeticParallelPassViewSyntax.contracted. Local Abbreviation beta:=ArithmeticParallelPassViewSyntax.beta. Local Abbreviation cap:=ArithmeticApplicationResidualCases.capture.
 Local Abbreviation room:=ArithmeticFusedHigherReturnCost.room. Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work.
 Local Abbreviation rhs P n U t u x h:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound P)(syntax_table P)(normal_bound P)(normal_table P)n U t u x h).
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame. Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition literal G q f U raw A t (head:derives G (Eq f (lam A t)))(edge:derives G (beta q f U raw)):derives G (sub q t U raw).
 Proof.
  eapply ArithmeticGreedyReturningApplication.open_beta;[exact edge|];intros J g A0 b move shape row;rewrite ArithmeticParallelPassViewSyntax.contracted_rename.

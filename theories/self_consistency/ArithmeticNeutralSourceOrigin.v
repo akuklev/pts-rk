@@ -2,13 +2,13 @@
     Typing functionality identifies the resulting sort with the original
     codomain grade, before any destination computation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticFactTransport
  ArithmeticNormalizedApplicationOrigin ArithmeticSourceBetaLeafCases ArithmeticSourceBetaApplicationParts ArithmeticSourceBetaCommonRoom ArithmeticTypedSourceImages ArithmeticTypedSourceImageBinders
  ArithmeticSourceBinderTrip ArithmeticTypedSourceBetaFrame ArithmeticSourceLocations ArithmeticSourceModelWitnesses ArithmeticTypingFunctionality ArithmeticBinaryConstructors ArithmeticArgumentPruning.
 Module ArithmeticNeutralSourceOrigin.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation obs:=ArithmeticSourceBetaLeafCases.observations.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ren:=rename_parameters.
@@ -19,7 +19,6 @@ Local Abbreviation typ:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation nrm:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation parts:=ArithmeticNormalizedApplicationOrigin.parts.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Theorem original G e a b c r d i k w p wa wc wt wx v q j h u z f x X (O:obs G e a b c r d i k w p wa wc wt wx v q j h u z) (E:derives G (Eq (wt 7)(app f x)))
  (go:forall J g A B ca av cb bv s dc du,ext G J g->
  derives J (parts (at_model (moved g w))(Succ(rn g(p 2)))(xt (rn g (p 3))(rn g (wa 7)))(rn g f)(rn g x)(rn g(wc 7)) A B ca av cb bv s dc du)->

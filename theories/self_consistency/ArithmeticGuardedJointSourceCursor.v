@@ -2,19 +2,18 @@
     of an original source application. The time coordinate stays tied to
     the original reverse index selected by the firing. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticSourceLocations ArithmeticNormalHistorySyntax ArithmeticBoundedDigits ArithmeticProjectedSweepWindow ArithmeticProjectedNormalSweeps
  ArithmeticParallelRoundResources ArithmeticTowerFixedIteration ArithmeticProjectedRawInput ArithmeticCheckerFacts ArithmeticCheckerProgram
  ArithmeticScopedApplicationCases ArithmeticCapturedSourceScopes ArithmeticNeutralApplicationResiduals ArithmeticGuardedJointRawStart
  ArithmeticGuardedJointCursor ArithmeticGuardedJointCursorDigits.
 Module ArithmeticGuardedJointSourceCursor.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectField.
 Local Abbreviation paid:=ArithmeticProjectedSweepWindow.paid. Local Abbreviation start:=ArithmeticProjectedSweepWindow.start_at. Local Abbreviation val:=ArithmeticProjectedSweepWindow.start_value.
 Local Abbreviation last:=ArithmeticParallelRoundResources.last. Local Abbreviation adv:=ArithmeticTowerFixedIteration.advance. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation digit:=ArithmeticBoundedDigits.digitF. Local Abbreviation row:=ArithmeticNeutralApplicationResiduals.row. Local Abbreviation cursor:=ArithmeticGuardedJointCursor.cursor.
 Local Abbreviation inputs:=ArithmeticScopedApplicationCases.inputs.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Theorem at_digit G e mid v W R p q s b0 L a0 K k b a
  (P:paid G e mid (s 5) v)(room:derives G (Le (last (adv 155 (start mid))(s 5))(e 3)))(T:derives G (inputs mid v W R p q s))
  (B:derives G (row q (s 0)(s 3)(s 1)(s 5)(s 7)b0 L))(A:derives G (row q (s 0)(s 4)(s 1)(s 5)(s 8)a0 K))

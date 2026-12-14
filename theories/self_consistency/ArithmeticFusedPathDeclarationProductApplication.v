@@ -1,7 +1,7 @@
 (** Neutral variable operator and operand with unrestricted hidden classifiers.
     The remaining boundary is an application occurring in a sorted premise. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticCapturedBinderRows ArithmeticTypingOffsetParameters
  ArithmeticFusedPathDeclarationHead ArithmeticFusedPathDeclarationProductInduction ArithmeticFusedPathDeclarationProductFormation ArithmeticFusedPathDeclarationProductWindow ArithmeticTypingRowDescent ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticCapturedBetaEndpoint ArithmeticDevelopedDeclarationLift ArithmeticFusedPathDeclarationNeutralVariables ArithmeticFusedPathDeclarationVariableRank ArithmeticFusedPathDeclarationSortRanks
  ArithmeticFusedPathDeclarationHiddenRank ArithmeticFusedPathDeclarationResultRank ArithmeticFusedPathDeclarationApplicationSource ArithmeticFusedPathDeclarationSquarePrice
@@ -22,7 +22,7 @@ Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbrevia
 Local Abbreviation raw Q k u a x:=(fact(syntax_table Q)(Succ(syntax_bound Q))Substitute[k;u;a;x]).
 Local Abbreviation ret:=(ArithmeticCapturedInnerReadCases.result ArithmeticCapturedInnerReadCases.Neutral).
 Local Abbreviation ext:=(binary GExtend). Local Abbreviation srt:=(unary TSort). Local Abbreviation var:=(unary TVar).
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
+Import EAProofTactics.ProjectField.
 Local Opaque iterate.
 Module P:=ArithmeticFusedPathDeclarationProductFormation.ArithmeticFusedPathDeclarationProductFormation.
 Module I:=ArithmeticFusedPathDeclarationProductInduction.ArithmeticFusedPathDeclarationProductInduction.

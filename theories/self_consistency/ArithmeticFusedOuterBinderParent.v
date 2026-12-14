@@ -1,7 +1,7 @@
 (** Reassemble the actual physical return and its residual typing from
     the same domain, codomain and body computations at the allocation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticEquality StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticEquality StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureBinderInputs ArithmeticFusedFutureBinderExecution
  ArithmeticFusedFutureGuardedParent ArithmeticFusedFutureSourceMemory ArithmeticFusedFutureBinderReturn ArithmeticFusedFutureTypedBinder
@@ -11,13 +11,12 @@ Module ArithmeticFusedOuterBinderParent.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureBinderInputs.ArithmeticFusedFutureBinderInputs.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureBinderInputs.ArithmeticFusedFutureBinderInputs EAProofTactics.ProjectField.
 Local Abbreviation mx:=ArithmeticFusedOuterBinderStage.chosen. Local Abbreviation body0:=ArithmeticFusedOuterBinderInputs.point.
 Local Abbreviation cx0:=ArithmeticFusedOuterBinderStage.input0. Local Abbreviation fc:=ArithmeticFusedOuterBinderInputs.ready.
 Local Abbreviation loc:=ArithmeticFusedOuterBinderInputs.source. Local Abbreviation sz s:=(ArithmeticFusedEnvironmentWidth.limit (bound s)).
 Local Abbreviation enter:=ArithmeticFusedFutureBinderExecution.child. Local Abbreviation at0:=ArithmeticFusedFutureBinderExecution.after.
 Local Abbreviation sort:=(unary TSort).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 Local Ltac bounds h:=exact (ArithmeticFusedOuterBinderInputs.index h)||exact (ArithmeticFusedOuterBinderInputs.observer h).
 Local Ltac supplied m:=first [exact (ArithmeticFusedOuterBinderInputs.lookup (cx0 m))|exact (ArithmeticFusedOuterBinderStage.small m)|
  exact (ArithmeticFusedOuterBinderStage.dom m)|exact (ArithmeticFusedOuterBinderStage.child_grade _ _ _ _ _ _ _ _ _ _ _ _ _ m)|bounds (cx0 m)].

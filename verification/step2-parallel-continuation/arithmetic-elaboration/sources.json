@@ -1,0 +1,23 @@
+{
+  "ManuscriptArithmeticDecoration.SubjectTags": "6cdf171bb1e00ac113a4be56e681cb092cda7c33165aaa0eb19945cf1b020d75",
+  "ManuscriptArithmeticDecoration.Storage": "a1982612b4557ebe2d9746964c73d040f5a610d15abb3ab8a9a3323a87e7e2bc",
+  "ManuscriptArithmeticDecoration.RuleStorage": "1a453ae01c225df4092391d5b993635b6758fe60bce5286ada132392829df91d",
+  "ManuscriptArithmeticDecoration.TagPackets": "0e1ed9b5ea6f90e145f99806aa6f17cd88ca8a4daacaca4782656dda241716a3",
+  "ManuscriptArithmeticDecoration.TagInductionChildren": "5c7ae6d9978b9b7c91800a8bfa925e2b015df8e5a65493b8aec83b98552688b3",
+  "ManuscriptArithmeticDecoration.TagInductionRules": "72c9ab2148c88f0b6c53d14666cf42f72171f81336ba5a210893f61d3227026b",
+  "ManuscriptArithmeticDecoration.TagInduction": "c28ee2161062a7e790646a3dfd702c273c9574f1b0327b1bb33fa01e3a281550",
+  "ManuscriptArithmeticEquations.EquationProgram": "688315d3f0f0573b75fba2eea6ad73e1d12570b818c243db167789be9247d4c6",
+  "ManuscriptArithmeticEquations.EquationRows": "a4a991f873d19b51315c97f415be8e063d5e2ea3ae2efdf9ba06e429aa8ba6f9",
+  "ManuscriptArithmeticTyping.TypingProgram": "402079777e4d93b16448c88f5b0edc1b44f3c7486823f0a8b1b66e34bd608609",
+  "ManuscriptArithmeticTyping.TypingViews": "4ba0faa0b30bd0a4a25718c1ba2497f1d4bf58cbb40605cf174bf41002b3f883",
+  "ManuscriptArithmeticTyping.TypingRows": "663a5529db4be58777010c85558070a0f9848d964d99b62756dbc4beee3851dc",
+  "ManuscriptArithmeticElaboration.SourceGrade": "b0e24d4d629e89a6ffbcb20dc221cbf0af9adc53262f0a6745dd57f2996452bf",
+  "ManuscriptArithmeticElaboration.NumericFormation": "d6c1b34653040cf6d0b6c1d9de8c6c4b3ab3da6db0098f325ba41c3db6dc1605",
+  "ManuscriptArithmeticElaboration.SourcePacket": "f508b2765ddab7e57e4f4829ceac7a825ae7b970ed30c4220c957ad50c54b420",
+  "ManuscriptArithmeticElaboration.Classifier": "ea857f8ded58d2180e1d2e7e6041eaff80caa82423012087a287cd17405c4f72",
+  "ManuscriptArithmeticElaboration.Scheduled": "784855e83d885298a50f210f44cc84e7bf0f7ee6de0d8ab471bfcb75e23f4779",
+  "ManuscriptArithmeticElaboration.ScheduledClassifier": "42555b34128520cd22f607556f483f6c8f6d63332895871499c3f9892de6a0e3",
+  "ManuscriptArithmeticElaboration.Allocation": "161d3003109cdde0ae36bc9c5b9c64d87945ea90c97ddb26f5bbe2506b13443d",
+  "ManuscriptArithmeticElaboration.Funded": "8fc5a99f8e545ccfcb5bd8e65cb54d02b03e29f36dff2d8fb7b49aaa8b611088",
+  "ManuscriptArithmeticElaboration.FundedRoot": "2128641829340061fbaffce8f9dfbc3476c3674e8d22cb3b5bd289e897e93f2a"
+}

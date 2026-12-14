@@ -1,0 +1,115 @@
+{
+  "closed_names": [
+    "ArithmeticDevelopedCopiedOperandPrices.at_operand"
+  ],
+  "local_verification_utc": "2026-11-28T05:00:32.236372+00:00",
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/enclosing-and-operand-price-405dc94c",
+  "snapshot_sha256": "405dc94cd883b841429726abaca4a07ea3e564f4c9ad3485aa48f0f4ad88dd93",
+  "archive_sha256": "7784f0dfdc7eb1fe883145511e950923feeb1fdab96d617ed5cb37fd4185c2b7",
+  "tree": {
+    "files": 5961,
+    "sha256": "b9521e101beef92b1ea87c6ce0cef2f92f096ca44e46c68bf42575bf3bf2df22"
+  },
+  "targets": {
+    "ArithmeticDevelopedCopiedOperandPrices": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedCopiedOperandPrices.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T04:58:34.525857+00:00",
+      "exit": 0,
+      "end": "2026-11-28T04:59:50.352523+00:00",
+      "seconds": 75.827,
+      "log_sha256": "56f9b560e5277f2ec2a3a2f689a075908a3b32eb9c2dfb987d81cd283773293e",
+      "target_action": "compiled",
+      "prior_object_sha256": null,
+      "input_sha256": "ada0d6d5a9a92980bbe3e3e8c31f528decc6e53ad0701a2a89890e82aa2423a6",
+      "object_sha256": "f8a3aeeffa3d3a7585043c705f47f5d1995c67721561e44382988981a32cb2b9",
+      "object_bytes": 25364,
+      "rocq_actions": 2,
+      "closed": "ArithmeticDevelopedCopiedOperandPrices.at_operand"
+    }
+  },
+  "closed_report_stage": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+      "compile",
+      "-q",
+      "-w",
+      "-deprecated-native-compiler-option",
+      "-w",
+      "-native-compiler-disabled",
+      "-native-compiler",
+      "ondemand",
+      "-boot",
+      "-R",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/theories",
+      "Corelib",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/user-contrib/Stdlib",
+      "Stdlib",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/user-contrib/Equations",
+      "Equations",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/user-contrib/Ltac2",
+      "Ltac2",
+      "-Q",
+      "theories",
+      "PTSrk",
+      "-Q",
+      "theories/NormalizationComplexity",
+      "PTSrk.NormalizationComplexity",
+      "-Q",
+      "theories/Interpretation_of_R",
+      "Interpretation_of_R",
+      "-Q",
+      "theories/CombinatoryLogic-rk",
+      "PTSrk.Combinatory",
+      "-R",
+      "theories/self_consistency",
+      "PTSrk.SelfConsistency",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/enclosing-and-operand-price-405dc94c/FrozenTargetReports.v"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/build/default",
+    "start": "2026-11-28T04:59:51.334397+00:00",
+    "exit": 0,
+    "end": "2026-11-28T05:00:25.465986+00:00",
+    "seconds": 34.131,
+    "log_sha256": "3b53f5b1a014ac99e4fca28d8caa3ae00f92d9221960eccdac29847d2f9de458"
+  },
+  "receipt_bundle_sha256": "f597d3edff078f3fad253277b564816ff45e8ec8e335b9df5e418952ac6f06b0",
+  "project_import_closure": {
+    "roots": {
+      "PTSrk.SelfConsistency.ArithmeticDevelopedCopiedOperandPrices": 4062
+    },
+    "union": 4062,
+    "external_libraries": 14,
+    "closure_sha256": "13cffec38366f42aada6ca3434ee8721d103925a4bee92af9173b78f0c10eb1c"
+  }
+}

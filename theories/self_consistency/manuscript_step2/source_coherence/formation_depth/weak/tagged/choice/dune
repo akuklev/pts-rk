@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptShiftChoice)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptPassRounds
+  ManuscriptArithmeticDecoration ManuscriptHeightEquality ManuscriptFormationHeight
+  ManuscriptFormationGraph ManuscriptFormationOperator ManuscriptChosenClassifier
+  ManuscriptFormedBinder ManuscriptLookupFull ManuscriptFundedFrame ManuscriptCutOffset ManuscriptFundedStructural ManuscriptShiftNodes))

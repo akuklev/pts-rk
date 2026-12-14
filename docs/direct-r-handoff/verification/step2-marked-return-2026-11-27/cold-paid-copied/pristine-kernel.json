@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "rocq",
+    "check",
+    "-o",
+    "-bytecode-compiler",
+    "yes",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-paid-copied-return-cold/pristine-build/default/theories",
+    "PTSrk",
+    "PTSrk.Ranks"
+  ],
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-paid-copied-return-cold/pristine-sources",
+  "end": "2026-11-27T01:29:47.692453+00:00",
+  "exit": 0,
+  "log_sha256": "117749ffb38b25575cfc10846d7916a6984a074faa8ada3b15a6926f113714d5",
+  "seconds": 7.216110667002795,
+  "start": "2026-11-27T01:29:40.476332+00:00"
+}

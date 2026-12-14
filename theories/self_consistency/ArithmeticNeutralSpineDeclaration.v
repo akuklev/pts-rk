@@ -1,6 +1,6 @@
 (** Choose one larger model for the entire original neutral spine. Every selected variable has its actual shifted declaration at its original grade there. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticNormalizedProgram ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax
  ArithmeticParallelPassBounds ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticArgumentPruning ArithmeticCapturedLowerEntry ArithmeticCapturedGeneratedHeads ArithmeticCapturedBinderRead ArithmeticCapturedBinderRows
  ArithmeticCapturedPairedBinders ArithmeticCapturedBinderSources ArithmeticCapturedLambdaTyping ArithmeticCapturedProductTyping ArithmeticCapturedBetaEndpoint ArithmeticTypedSourceTransfer.
@@ -29,7 +29,7 @@ Local Abbreviation move:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation var:=(unary TVar).
 Local Abbreviation tr:=ArithmeticOrderDeductions.transitive.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
+Import EAProofTactics.ProjectGet.
 Definition basis G P Q n D A c r U (F:SH.parameters)(M:derives G (SH.conditions F))
  (L:derives G (inc P (src F)))(B:derives G (inc (dst F) Q))(I:derives G (inc P Q))
  (T:derives G (ty P n D A(srt c)))(N:derives G (nf P n A))(C:derives G (raw P Natural [c;r]))(S:derives G (raw P Shift [Zero;A;U])):

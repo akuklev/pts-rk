@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectLoops)
+ (package pts-rk)
+ (theories DirectAlgebra DirectPremise DirectWitness DirectBinder DirectBinary DirectWord PTSrk Interpretation_of_R PTSrk.SelfConsistency PTSrk.NormalizationComplexity))

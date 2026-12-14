@@ -4,7 +4,7 @@
     in the fixed checker may be supplied with either its actual or a
     separately computed output; functionality identifies the two. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedSourceTransfer ArithmeticTypedSourcePackets ArithmeticCapturedInnerReadCases ArithmeticFusedPathDeclarationApplicationSource ArithmeticFusedSymbolicSite
  ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicLambdaReturn ArithmeticFusedSymbolicProductReturn ArithmeticSourceBetaApplicationParts ArithmeticJointBetaInputs
@@ -14,7 +14,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedPathDeclarationNeutralEndpoint.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation num:=ArithmeticTypedSourcePackets.nat_value.
 Local Abbreviation ret:=ArithmeticCapturedInnerReadCases.result. Local Abbreviation fields:=ArithmeticFusedPathDeclarationApplicationSource.fields. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
@@ -22,7 +22,6 @@ Local Abbreviation st:=ArithmeticFusedSymbolicSite.state. Local Abbreviation win
 Local Abbreviation budget:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation res Z:=(ArithmeticNeutralClassifierReadback.receipt(syntax_bound Z)(syntax_table Z)(normal_bound Z)(normal_table Z)).
 Local Abbreviation app:=(binary TApp). Local Abbreviation pi:=(binary TPi). Local Abbreviation ext:=(binary GExtend). Local Abbreviation srt:=(unary TSort).
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
 Definition children Z n D f a A B z c d:=And(ty Z n D f(pi A B))(And(ty Z n D a A)(And(ty Z n D A(srt c))
  (And(ty Z(Succ n)(ext D A)B(srt d))(ty Z n D z(srt d))))).
 Lemma children_ren Z n D f a A B z c d g:rename_formula g(children Z n D f a A B z c d)=

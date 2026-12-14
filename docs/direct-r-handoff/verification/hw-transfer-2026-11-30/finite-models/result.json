@@ -1,0 +1,104 @@
+{
+  "context_matches_native": true,
+  "local_sources": {
+    "AppendixA.FiniteCodes": "e518eb41393a52a1cf59230cebad51159a19ded13bd162fa35d33933b915620b",
+    "AppendixA.FiniteModel": "f183162c85c38d1678feef95ad769546c0f282881749a568063179b2beb842da",
+    "Hw.HSetoidSemantics": "b7e06e06ca0cb31c4ca33af55b19fff0f6a94150b52d2ce99b2a65742c1cb69e",
+    "Hw.Hilbert": "f02ae497055309fcad522fa0213f41aeba06c3c75b6d1d1433f17288cc300168",
+    "Hw.Syntax": "19c96eeb7c2e53f7c5a068214deba8fdd665abd98175f92f5608011b2be81b66",
+    "Hw.Theories": "8b6097f9a01c55edd9ff604c27418bf8f27b476ce0bc78a17fb05c82ba4a4617"
+  },
+  "recursively_checked": {
+    "appendix": 162,
+    "native": 159
+  },
+  "reports": [
+    "FiniteCodes.hull_law",
+    "FiniteCodes.mask_spec",
+    "FiniteCodes.ordinal_bound",
+    "FiniteModel.elements_cover",
+    "FiniteModel.elements_nodup",
+    "FiniteModel.valid_hierarchy",
+    "FiniteModel.valid_separation",
+    "FiniteModel.numeral_witness",
+    "FiniteModel.base_model",
+    "FiniteModel.axiom_valid",
+    "FiniteModel.finite_tag_model",
+    "FiniteModel.locally_finitely_satisfiable",
+    "FiniteModel.theorem_height",
+    "FiniteModel.finite_theorem_model"
+  ],
+  "status": "passed",
+  "archive_sha256": "88292b84985fd3e87ea6184e7b50f804cc4b91dcd854479100e6424cc938ae14",
+  "object_path": "/private/tmp/hw-finite.wkElfn/acceptance/build/default/AppendixA/FiniteModel.vo",
+  "object_sha256": "86dce76c949a0f7e4761b9587ed8fafc9ed77584d3fbdee1f4ad1380595f4d46",
+  "retrieved_utc": "2026-11-30T04:13:12.934801+00:00",
+  "stages": {
+    "compile": {
+      "argv": [
+        "dune",
+        "build",
+        "--root",
+        "/private/tmp/hw-finite.wkElfn/acceptance/src",
+        "--build-dir",
+        "/private/tmp/hw-finite.wkElfn/acceptance/build",
+        "--cache=disabled",
+        "--display=short",
+        "--no-buffer",
+        "-j",
+        "4",
+        "AppendixA/FiniteAudit.vo"
+      ],
+      "cwd": "/private/tmp/hw-finite.wkElfn/acceptance/src",
+      "end": "2026-11-30T04:11:52.084291+00:00",
+      "exit": 0,
+      "log_sha256": "d4f978e5d88cd1437b32ec1055a0c5ff8d117415648aadcc218620f9b7fb97e1",
+      "seconds": 8.098589375033043,
+      "start": "2026-11-30T04:11:43.985712+00:00"
+    },
+    "native-kernel": {
+      "argv": [
+        "rocq",
+        "check",
+        "-o",
+        "-bytecode-compiler",
+        "yes",
+        "-Q",
+        "/private/tmp/hw-finite.wkElfn/acceptance/build/default/Hw",
+        "Hw",
+        "-Q",
+        "/private/tmp/hw-finite.wkElfn/acceptance/build/default/AppendixA",
+        "AppendixA",
+        "Hw.HSetoidSemantics"
+      ],
+      "cwd": "/private/tmp/hw-finite.wkElfn/acceptance/src",
+      "end": "2026-11-30T04:12:04.691437+00:00",
+      "exit": 0,
+      "log_sha256": "ee64251ba6dd924377e924856ebcbd41f27b0102216935487afe4d0a94a8b50f",
+      "seconds": 12.604305832996033,
+      "start": "2026-11-30T04:11:52.087134+00:00"
+    },
+    "appendix-kernel": {
+      "argv": [
+        "rocq",
+        "check",
+        "-o",
+        "-bytecode-compiler",
+        "yes",
+        "-Q",
+        "/private/tmp/hw-finite.wkElfn/acceptance/build/default/Hw",
+        "Hw",
+        "-Q",
+        "/private/tmp/hw-finite.wkElfn/acceptance/build/default/AppendixA",
+        "AppendixA",
+        "AppendixA.FiniteAudit"
+      ],
+      "cwd": "/private/tmp/hw-finite.wkElfn/acceptance/src",
+      "end": "2026-11-30T04:12:16.957526+00:00",
+      "exit": 0,
+      "log_sha256": "b2a664b63e9652f3b1ee493f49f6a5dd19a07ea2e7bac2d5d26cf9cae3ca0a5e",
+      "seconds": 12.244733042025473,
+      "start": "2026-11-30T04:12:04.712813+00:00"
+    }
+  }
+}

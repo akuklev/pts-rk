@@ -1,7 +1,7 @@
 (** At a reachable sorted product, the domain and codomain are strict
     branches of the very same path. Typing the domain pays formation of
     the extended target context before the codomain branch is opened. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedSourceTransfer ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedSymbolicProductSource ArithmeticFusedSymbolicRecursiveBinder ArithmeticFusedSymbolicProductReturn ArithmeticFusedSymbolicSortedSite ArithmeticFusedSymbolicSortedChildren
  ArithmeticFusedSymbolicSortedReach ArithmeticFusedSymbolicSortedGraph ArithmeticFusedSymbolicSortedEdge ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicLambdaReturn
@@ -10,7 +10,7 @@ From Stdlib Require Import Lists.List.
 Module ArithmeticFusedSymbolicSortedFork.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation srt:=(unary TSort). Local Abbreviation pi:=(binary TPi). Local Abbreviation low:=ArithmeticTypingRowDescent.carrier.
 Local Abbreviation state:=ArithmeticFusedSymbolicSortedSite.state. Local Abbreviation result:=ArithmeticFusedSymbolicSortedSite.result.
 Local Abbreviation left:=ArithmeticFusedSymbolicSortedChildren.left. Local Abbreviation right:=ArithmeticFusedSymbolicSortedChildren.right.
@@ -18,7 +18,6 @@ Local Abbreviation link:=ArithmeticFusedSymbolicSortedEdge.link. Local Abbreviat
 Local Abbreviation fields:=ArithmeticFusedSymbolicProductSource.fields. Local Abbreviation kids:=ArithmeticFusedSymbolicRecursiveBinder.children.
 Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window. Local Abbreviation radius:=ArithmeticFusedSymbolicTargetWindow.radius.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition domain (s:nat->term) j A a v L:=left j (s 1)(s 2)(s 3)(s 4)A a (s 10)(s 12)v L.
 Definition codomain (s:nat->term) j A B b v K:=right j (s 1)(s 2)(s 3) A B b(s 10)(s 12)v K.

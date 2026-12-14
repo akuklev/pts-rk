@@ -1,7 +1,7 @@
 (** At a retained application whose new operator is marked as a
     lambda, the new redex has its literal application prices. A fresh
     lambda at a formerly rigid head must be the captured operand. *)
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticRankedRedexCases ArithmeticRankedRedexProgram ArithmeticRankedCompactRows ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepNormal
  ArithmeticUniformSweepBetaSource ArithmeticUniformSweepSite ArithmeticUniformSweepEffects ArithmeticUniformSweepProvenance
  ArithmeticOccurrenceCopyDescent ArithmeticFusedOccurrenceCopyChoice ArithmeticFusedOccurrenceCopyHead ArithmeticFusedOccurrenceCopyShiftQuery ArithmeticFusedOccurrenceCopyActiveLayer
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
  ArithmeticFusedOccurrenceCopyTreeLive ArithmeticFusedSelectedOrigins ArithmeticFusedOccurrenceCopyRequests ArithmeticFusedOccurrenceCopyOffers ArithmeticFusedOccurrenceCopyInterface ArithmeticFusedOccurrenceCopyCanonicalQuery.
 Module ArithmeticFusedOccurrenceCopyExposedRedex.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models.
 Local Abbreviation loc:=ArithmeticFusedOccurrenceCopyActiveLayer.location. Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame. Local Abbreviation hit:=ArithmeticFusedOccurrenceCopyChoice.picked.
 Local Abbreviation key:=ArithmeticFusedOccurrenceCopyRequests.key. Local Abbreviation motive:=ArithmeticFusedOccurrenceCopyShiftQuery.motive. Local Abbreviation shape0:=ArithmeticFusedOccurrenceCopyHead.shape.
@@ -20,7 +20,6 @@ Proof.
  eapply or_elim;[exact(classical G(shape0 true t))|apply here|apply false_elim].
  eapply imp_elim;[apply arithmetic,successor_nonzero|eapply ArithmeticUniformSweepNormal.rigid_flag;[apply under;exact M|apply under;exact D|apply here]].
 Defined.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let r:=constr:(and_right _ _ _ H) in get r].
 Theorem at_copy G Q p cb P q s r old d z f x j i fl xl cap fg fh xg xh k y l g
  (F:frame G p old s d r P)(M:derives G(cm cb))(L:loc G(motive Q)p cb P s r false true z f x j i fl xl cap fg fh xg xh k y l g)
  (S:site G(full(motive Q))p q d(Application old)s(r 9))(V:derives G(call(full(motive Q))p d old s r))

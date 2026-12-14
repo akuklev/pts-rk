@@ -1,0 +1,51 @@
+fun (cmp : Gate.lambda_comparison) (G : list formula) 
+  (b : bool) (e : nat -> term) (mid stop : location) 
+  (r d h C : term) (p w : nat -> term) (s : term) =>
+Recovery.application cmp G b e mid stop r d h C p w s None
+     : Gate.lambda_comparison ->
+       forall (G : list formula) (b : bool) (e : nat -> term)
+         (mid stop : location) (r d h C : term) (p w : nat -> term)
+         (s v : term) (q : nat -> term) (j k u z y Y : term),
+       ArithmeticSourceApplicationObservations.ArithmeticSourceApplicationObservations.observations
+         G b e mid stop r d h C p w s None v q j k u z ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticBoundedDigits.ArithmeticBoundedDigits.digitF j
+            (ArithmeticNormalHistorySyntax.ArithmeticNormalHistorySyntax.width
+               (ArithmeticParallelPassBounds.ArithmeticParallelPassBounds.runs
+                  v))
+            (w 15) y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticBoundedDigits.ArithmeticBoundedDigits.digitF k
+            (ArithmeticNormalHistorySyntax.ArithmeticNormalHistorySyntax.width
+               (ArithmeticParallelPassBounds.ArithmeticParallelPassBounds.runs
+                  v))
+            (w 15) Y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (AppDigits.target (at_model mid) (p 0) (p 1) y Y (w 16) None)
+fun (cmp : Gate.lambda_comparison) (G : list formula) 
+  (b : bool) (e : nat -> term) (mid stop : location) 
+  (r d h C : term) (p w : nat -> term) (s : term)
+  (kind : ArithmeticTypedSourceApplicationCases.ArithmeticTypedSourceApplicationCases.W.kind) =>
+Recovery.application cmp G b e mid stop r d h C p w s (Some kind)
+     : Gate.lambda_comparison ->
+       forall (G : list formula) (b : bool) (e : nat -> term)
+         (mid stop : location) (r d h C : term) (p w : nat -> term)
+         (s : term)
+         (kind : ArithmeticTypedSourceApplicationCases.ArithmeticTypedSourceApplicationCases.W.kind)
+         (v : term) (q : nat -> term) (j k u z y Y : term),
+       ArithmeticSourceApplicationObservations.ArithmeticSourceApplicationObservations.observations
+         G b e mid stop r d h C p w s (Some kind) v q j k u z ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticBoundedDigits.ArithmeticBoundedDigits.digitF j
+            (ArithmeticNormalHistorySyntax.ArithmeticNormalHistorySyntax.width
+               (ArithmeticParallelPassBounds.ArithmeticParallelPassBounds.runs
+                  v))
+            (w 15) y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticBoundedDigits.ArithmeticBoundedDigits.digitF k
+            (ArithmeticNormalHistorySyntax.ArithmeticNormalHistorySyntax.width
+               (ArithmeticParallelPassBounds.ArithmeticParallelPassBounds.runs
+                  v))
+            (w 15) Y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (AppDigits.target (at_model mid) (p 0) (p 1) y Y (w 16) (Some kind))

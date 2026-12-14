@@ -2,7 +2,7 @@
     raw step determines its output. A fresh or older variable re-enters by
     the destination lookup, and a selected variable by the lifted typing. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedModelSyntax ArithmeticTypingOffsetParameters ArithmeticProjectedBinderWeakening ArithmeticProjectedBinderBudget ArithmeticProjectedBinderOffsets
  ArithmeticOffsetOutputObserver ArithmeticProductEndpointTyping ArithmeticSelectedCodomainLeaves ArithmeticSortEndpointTyping ArithmeticFactTransport
@@ -36,7 +36,7 @@ Local Ltac fields:=repeat first [split|exact tt|apply eq_reflexivity|assumption]
 Local Abbreviation var:=(unary TVar).
 Local Abbreviation wb:=ArithmeticParallelPassBounds.raw.
 Local Abbreviation rad v:=(iterate 475 v).
-Local Ltac mv m H rw:=let k:=fresh in pose proof (m _ H) as k;rewrite rw in k;exact k.
+Local Ltac mv m H rw := ea_transport m H rw.
 Definition lift_raw G F v R op xs (M:derives G (alloc F v)) (O:derives G (model (wb v) R (Succ(wb v))))
  (Y:derives G (fact R (Succ(wb v)) op xs)):derives G (raw (dst F) op xs).
 Proof.

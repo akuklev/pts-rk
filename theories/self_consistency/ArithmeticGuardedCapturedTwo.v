@@ -3,7 +3,7 @@
     Hence a preceding classifier at grade two already pays the complete
     next typing endpoint from the two physical readbacks. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds ArithmeticGuardedMixedChain
  ArithmeticGuardedReturnPlateau ArithmeticGuardedCapturedOne ArithmeticGuardedCapturedStream ArithmeticGuardedCapturedAlignment
  ArithmeticCapturedLowerEntry ArithmeticCapturedIntermediate ArithmeticGuardedSourceReserve ArithmeticFusedContractedPriceOrigins
@@ -13,13 +13,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedCapturedTwo.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectField.
 Local Abbreviation link:=ArithmeticGuardedMixedChain.link. Local Abbreviation row:=ArithmeticCapturedLowerEntry.row.
 Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed. Local Abbreviation reserve:=ArithmeticGuardedCapturedOne.reserve.
 Local Abbreviation cap:=ArithmeticGuardedCapturedStream.cap. Local Abbreviation one:=(Succ Zero). Local Abbreviation two:=(Succ one).
 Local Abbreviation lam:=(binary TLam). Local Abbreviation beta:=ArithmeticSourceBetaLeafCases.observations.
 Local Abbreviation app:=ArithmeticSourceApplicationObservations.observations.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in field t].
 Local Lemma priced:384+13669<=16384. Proof. apply Nat.leb_le;vm_compute;reflexivity. Qed.
 Definition beta_reserve G e a b c r d i k w p wa wc wt wx v q j h u z
  (o:beta G e a b c r d i k w p wa wc wt wx v q j h u z):derives G (reserve (at_model b) v).

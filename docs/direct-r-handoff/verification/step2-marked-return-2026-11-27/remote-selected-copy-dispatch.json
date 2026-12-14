@@ -1,0 +1,192 @@
+{
+  "closed_names": [
+    "ArithmeticDevelopedPhysicalCopyRules.copy_using",
+    "ArithmeticDevelopedSelectedPhysicalResponse.all_entries",
+    "ArithmeticDevelopedPhysicalCopyDispatch.at_firing",
+    "ArithmeticDevelopedPhysicalCopyDispatch.copy"
+  ],
+  "local_verification_utc": "2026-11-28T11:24:39.184022+00:00",
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/selected-copy-dispatch-392b252d",
+  "snapshot_sha256": "392b252d74a2b41d2e8528d8fc807feec9aa249f7d7e62b163ec89e0b9c87e0b",
+  "archive_sha256": "a6622ab5c63bfe5788edc9a1003a5b2284acc7d4a85fe8ff4d885fe4581c65f9",
+  "tree": {
+    "files": 6069,
+    "sha256": "719da2a6ad48e3912a297adfd5b825ff31aa987ebc16e9865a3f0c5d4038139f"
+  },
+  "targets": {
+    "ArithmeticDevelopedPhysicalCopyRules": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedPhysicalCopyRules.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T11:17:37.441865+00:00",
+      "exit": 0,
+      "end": "2026-11-28T11:18:13.842746+00:00",
+      "seconds": 36.401,
+      "log_sha256": "d874a846ee57935c4aefa835b2b3e6da5c8e7191157bb26947efebe4b5cbce23",
+      "target_action": "compiled",
+      "prior_object_sha256": "04838d1f6deaa1faaec2169c68f266ea0e3420467b05614b08abe6ef77297e32",
+      "input_sha256": "243069f9f549f6187658c5abcb0563ea0af9067502ba082458c128488ca135c1",
+      "object_sha256": "50bfb19e649681d91cfec3c1106e0f84c0dc0da31b6fe43198a4ee1785d08faf",
+      "object_bytes": 87049,
+      "rocq_actions": 1,
+      "closed": "ArithmeticDevelopedPhysicalCopyRules.copy_using",
+      "closed_names": [
+        "ArithmeticDevelopedPhysicalCopyRules.copy_using"
+      ]
+    },
+    "ArithmeticDevelopedSelectedPhysicalResponse": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedSelectedPhysicalResponse.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T11:18:13.843684+00:00",
+      "exit": 0,
+      "end": "2026-11-28T11:22:21.846146+00:00",
+      "seconds": 248.002,
+      "log_sha256": "fba0534352a95aa20c078fc8fd773f857a14aa48c1f7defa99acdc9f4ff02efd",
+      "target_action": "compiled",
+      "prior_object_sha256": null,
+      "input_sha256": "5045d35eff9a62f922495ff788808586ddb800e7b1928f1093a41b0b286fb1ad",
+      "object_sha256": "4f7915cb67e722f830f4316027d7293b371ae2eb88cd20103bdc36261f62ddbd",
+      "object_bytes": 29043,
+      "rocq_actions": 14,
+      "closed": "ArithmeticDevelopedSelectedPhysicalResponse.all_entries",
+      "closed_names": [
+        "ArithmeticDevelopedSelectedPhysicalResponse.all_entries"
+      ]
+    },
+    "ArithmeticDevelopedPhysicalCopyDispatch": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedPhysicalCopyDispatch.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T11:22:21.846912+00:00",
+      "exit": 0,
+      "end": "2026-11-28T11:23:52.032209+00:00",
+      "seconds": 90.185,
+      "log_sha256": "20d11000a9753c2e2837e70e89b7e54942e802b33054429ef200aee63d9844c5",
+      "target_action": "compiled",
+      "prior_object_sha256": null,
+      "input_sha256": "af0982eadb4e6a6619f85164d1c89c15610c11a804384c44bb3aac145c6d2336",
+      "object_sha256": "8291650f3a0463dd052a9a606419e8c1cc140025b499f2fbabec94555b4fde81",
+      "object_bytes": 21740,
+      "rocq_actions": 1,
+      "closed": "ArithmeticDevelopedPhysicalCopyDispatch.at_firing",
+      "closed_names": [
+        "ArithmeticDevelopedPhysicalCopyDispatch.at_firing",
+        "ArithmeticDevelopedPhysicalCopyDispatch.copy"
+      ]
+    }
+  },
+  "closed_report_stage": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+      "compile",
+      "-q",
+      "-w",
+      "-deprecated-native-compiler-option",
+      "-w",
+      "-native-compiler-disabled",
+      "-native-compiler",
+      "ondemand",
+      "-boot",
+      "-R",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/theories",
+      "Corelib",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/user-contrib/Stdlib",
+      "Stdlib",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/user-contrib/Equations",
+      "Equations",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/user-contrib/Ltac2",
+      "Ltac2",
+      "-Q",
+      "theories",
+      "PTSrk",
+      "-Q",
+      "theories/NormalizationComplexity",
+      "PTSrk.NormalizationComplexity",
+      "-Q",
+      "theories/Interpretation_of_R",
+      "Interpretation_of_R",
+      "-Q",
+      "theories/CombinatoryLogic-rk",
+      "PTSrk.Combinatory",
+      "-R",
+      "theories/self_consistency",
+      "PTSrk.SelfConsistency",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/selected-copy-dispatch-392b252d/FrozenTargetReports.v"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/build/default",
+    "start": "2026-11-28T11:23:52.843225+00:00",
+    "exit": 0,
+    "end": "2026-11-28T11:24:32.102226+00:00",
+    "seconds": 39.259,
+    "log_sha256": "16cc62ab7373d039ad79623cfb7bd5419bc9d635329d332f241e6efca4a3e2b3"
+  },
+  "receipt_bundle_sha256": "b8075967e4d7a545af7751320efa84e59fdd1a570b0c8a14e6adf61d334c6e4f",
+  "project_import_closure": {
+    "roots": {
+      "PTSrk.SelfConsistency.ArithmeticDevelopedPhysicalCopyRules": 4460,
+      "PTSrk.SelfConsistency.ArithmeticDevelopedSelectedPhysicalResponse": 4522,
+      "PTSrk.SelfConsistency.ArithmeticDevelopedPhysicalCopyDispatch": 4523
+    },
+    "union": 4523,
+    "external_libraries": 14,
+    "closure_sha256": "c357e116bee887d97a9662dd93e84e0ec11a896860913fd345f4736618dcc069"
+  }
+}

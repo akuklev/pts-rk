@@ -1,6 +1,6 @@
 (** Actual raw replacement has a multiplicative structural-node budget. The fixed target graph capacity and its guard are retained in the bounded induction. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticDigitSubstitution
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticCallSyntax ArithmeticCallBounds
@@ -80,9 +80,9 @@ Lemma point_subst P K t n E u a f : subst_formula f (point P K t n E u a)=
  point (subst_parameters f P) (subst_term f K) (subst_term f t) (subst_term f n) (subst_term f E) (subst_term f u) (subst_term f a).
 Proof. unfold point;cbn [subst_formula subst_term];rewrite listed_subst,count_subst,replacement_subst,result_subst;reflexivity. Qed.
 Lemma at_rename P K t f : rename_formula f (at_code P K t)=at_code (rename_parameters f P) (rename_term f K) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma at_subst P K t f : subst_formula f (at_code P K t)=at_code (subst_parameters f P) (subst_term f K) (subst_term f t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma property_inst P K t : inst t (property P K)=at_code P K t.
 Proof. unfold property,inst;rewrite at_subst,parameters_inst,instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename P K f : rename_formula (lift_rename f) (property P K)=property (rename_parameters f P) (rename_term f K).

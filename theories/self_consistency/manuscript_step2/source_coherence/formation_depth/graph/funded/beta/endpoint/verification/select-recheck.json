@@ -1,0 +1,67 @@
+{
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "public_type": "ManuscriptFundedSource.Site.at_layout true",
+  "isolated_object_path": "/Users/akuklev/air/pts-rk/_build/dec2-funded-beta-endpoint-select2",
+  "select_source_sha256": "92bece2a49177b7714b791b8c90f9bb149ab1069031e07775b3b11be0c0b4b56",
+  "select_object_sha256": "d6009694f37418da96a79304de52f173f30b086fdec1957d5e1644a61262e60c",
+  "compiled": {
+    "Finish": {
+      "start": "2026-12-02T02:09:20.919230+00:00",
+      "end": "2026-12-02T02:09:26.146764+00:00",
+      "exit": 0,
+      "sha256": {
+        "Finish.v": "a550b2d208b565ad859635a409d9412d96140ade40c3b989cc8b190fc52308a6",
+        "Finish.log": "243f27a46405349174079a04d1dc859e2df40c6e723c0d35dbcd69be4d269310",
+        "Finish.vo": "f659113d1fa8ef5d9cd1152db9b3ce5c2b31df5763d31ccf70cdc5ddfa8c0f8f"
+      }
+    },
+    "Endpoint": {
+      "start": "2026-12-02T02:09:26.228470+00:00",
+      "end": "2026-12-02T02:09:31.491236+00:00",
+      "exit": 0,
+      "sha256": {
+        "Endpoint.v": "afcc16caecc4f102ec6525b0c73c9b88c391a041809c13330c4784d208304036",
+        "Endpoint.log": "0b007debdc8df8002f224242bf3aa97a711cf15fb0fd9a771a020b04e4a1d474",
+        "Endpoint.vo": "c1b42e0ebe08004b57f00ea413820e6507128736d2b2bf25d4458c5b0c451eeb"
+      }
+    },
+    "Receipt": {
+      "start": "2026-12-02T02:09:31.567614+00:00",
+      "end": "2026-12-02T02:09:36.686719+00:00",
+      "exit": 0,
+      "sha256": {
+        "Receipt.v": "f2deecbcfe4023399f33207ff582abef78bcde9507cfae2a8bb6bb1f5b1b3456",
+        "Receipt.log": "b385d49c3a72730ad6b8bd9a4da4f2eb1e29e3cae13a0a4005de746daba37812",
+        "Receipt.vo": "bda5a3d131c274d8d170de4150d05f088df536342e48455dfb81821a76b5ec47"
+      }
+    }
+  },
+  "assumptions": "Three closed prints: Finish.select, Endpoint.at_layout and the independent literal type ascription.",
+  "reused": [
+    "Incoming",
+    "Depths"
+  ],
+  "previous_receipt_sha256": "6bdd92d4a5713f38c8a278e5f4fac97e62b12d64e75ea045dede38e6142a1fc5",
+  "pinned_beta_objects": {
+    "Chosen.vo": "e56443c02b62a2572b0c2bb9fbc688f64e59fc21fd071eec7a7ea02754d2e98c",
+    "Cut.vo": "4bb3d9fd91dc65f016cb2008071a807a62c4efc9cddd288b0cb7ef0249794491",
+    "Four.vo": "5370866428cc185b9a5bdcd1174bf206e9535f11faf4d98d0863337d5f91dab8",
+    "Numeral.vo": "6a4e41b063458cf9c6d11e4082295e0c7494faa03a1fa5980b4d3ed91edbf08d",
+    "Plan.vo": "d7afb0a89664d7db0625921bc845426da0f582569da8aa5f8e4a337f478f91bb",
+    "Redex.vo": "8088187bfb7efae479e26c739df1f850da574037be1cf6c4ca7de51ab35c5eb8",
+    "Select.vo": "d6009694f37418da96a79304de52f173f30b086fdec1957d5e1644a61262e60c",
+    "Site.vo": "7c8db3e120da3fd5c094c35a8ed44bfca5c9d7e20cc0166a26415a714b33525e",
+    "Sources.vo": "897bae8ab097a256283c6defd3b1ddae9b8d0e6cb80fd00eee08d7a8facfb7f9",
+    "Use.vo": "2925fa7d3ffe97d7663b2a0d6dd9a8aeb3f2c10e8fbca14fe71363c19f8554c2",
+    "Visible.vo": "6be4352446b85f6f4176acc1c3a500a365a81f11eb22143600d50a5628381b06",
+    "Weak.vo": "51d18ec3340070c59aad53807dbb988171d1b6cc7ffe8cc137fe69e74fa91bc8",
+    "WeakBank.vo": "26038d4308282ff8378d729dd6349c8aef340298e6c3ffee888a4313cde3e7f6"
+  },
+  "kernel": "rocq check -o -norec on all four source modules, the public ascription, Corelib.ssr.ssrunder and Stdlib.Arith.PeanoNat",
+  "kernel_exit": 0,
+  "kernel_start": "2026-12-02T02:09:36.722622+00:00",
+  "kernel_end": "2026-12-02T02:09:42.899405+00:00",
+  "pristine_context_match": true,
+  "archive_sha256": "4b664019b25d14c2e853a946d192f5f078accacaf73abe4b99df07b0de734eda"
+}

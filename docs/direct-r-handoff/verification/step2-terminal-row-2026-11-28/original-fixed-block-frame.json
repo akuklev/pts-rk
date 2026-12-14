@@ -1,0 +1,197 @@
+{
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "compiler": "Rocq 9.2.0, OCaml 4.14.2 (full pinned version in stage logs)",
+  "logical_root": "OperandFrameWork",
+  "directory": "/Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame",
+  "fresh_directory": "checked-qjyazoi5",
+  "file_order": [
+    "Tables",
+    "Booking",
+    "Fixed",
+    "SuffixPrice",
+    "Resources",
+    "Funding",
+    "External",
+    "Internal",
+    "DepthChoice",
+    "UnderDomain"
+  ],
+  "exports": [
+    "Booking.physical",
+    "Booking.bank",
+    "Funding.unpack",
+    "Funding.place",
+    "Fixed.small",
+    "Fixed.lookup",
+    "Fixed.classification",
+    "Fixed.destination",
+    "External.at_beta",
+    "External.snoc",
+    "SuffixPrice.rebase",
+    "Resources.shifted_domain",
+    "Resources.raw_domain",
+    "Internal.at_code",
+    "UnderDomain.lift",
+    "UnderDomain.beta"
+  ],
+  "frame": {
+    "physical_beta_coordinates": "e18 root numeric depth, e19 operand, e20-22 root depth code/context/classifier",
+    "new_tables": "e24 through e33 inclusive",
+    "exterior": "[root_d, root_D, current_d, current_D, 0, suffix_length]",
+    "interior": "[d, D, nd, E, internal_cutoff, fixed_suffix_length]",
+    "weakening_witnesses": "original relative offset shift at e11/e13; output projector e4 at e2",
+    "internal_required_guard": "old Context[Succ n; extend C D], obtained from actual beta child 1 (codomain)",
+    "lookup_and_serialization_cost": {
+      "exponential_depth": 3,
+      "polynomial_depth": 59,
+      "rows": 11,
+      "window": 135
+    }
+  },
+  "stages": [
+    {
+      "cmd": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame/checked-qjyazoi5 bash check.sh Tables.v",
+      "start_utc": "2026-11-29T09:27:56.034022+00:00",
+      "finish_utc": "2026-11-29T09:28:12.659287+00:00",
+      "exit": 0,
+      "log": "checked-qjyazoi5/Tables.log",
+      "sha256": "05e7e5f1c89a7ab3a166e57fce1debd4730110429112f72c0728a1735950e92e",
+      "closed": 0
+    },
+    {
+      "cmd": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame/checked-qjyazoi5 bash check.sh Booking.v",
+      "start_utc": "2026-11-29T09:28:12.661671+00:00",
+      "finish_utc": "2026-11-29T09:28:24.161693+00:00",
+      "exit": 0,
+      "log": "checked-qjyazoi5/Booking.log",
+      "sha256": "e72f0c2ef0af5a0c5067cfe440fdcd05ae07630fcc075643a92e9b16bef3a412",
+      "closed": 2
+    },
+    {
+      "cmd": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame/checked-qjyazoi5 bash check.sh Fixed.v",
+      "start_utc": "2026-11-29T09:28:24.164035+00:00",
+      "finish_utc": "2026-11-29T09:28:34.387229+00:00",
+      "exit": 0,
+      "log": "checked-qjyazoi5/Fixed.log",
+      "sha256": "c8827558b5670f8905ce94a9e28ef9a2c3b0aa5f1eaeaba08e0a3508c8a80112",
+      "closed": 3
+    },
+    {
+      "cmd": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame/checked-qjyazoi5 bash check.sh SuffixPrice.v",
+      "start_utc": "2026-11-29T09:28:34.388995+00:00",
+      "finish_utc": "2026-11-29T09:28:42.228020+00:00",
+      "exit": 0,
+      "log": "checked-qjyazoi5/SuffixPrice.log",
+      "sha256": "b950c8203c9e5ccf1cb909b0d4b21be0ffff842530535fb4599d0dee10afb99e",
+      "closed": 2
+    },
+    {
+      "cmd": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame/checked-qjyazoi5 bash check.sh Resources.v",
+      "start_utc": "2026-11-29T09:28:42.230272+00:00",
+      "finish_utc": "2026-11-29T09:28:54.757236+00:00",
+      "exit": 0,
+      "log": "checked-qjyazoi5/Resources.log",
+      "sha256": "6eedd58626944118e865a9b04d8cb3b6c74ffc1989f578c923a922eb632c4375",
+      "closed": 2
+    },
+    {
+      "cmd": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame/checked-qjyazoi5 bash check.sh Funding.v",
+      "start_utc": "2026-11-29T09:28:54.761958+00:00",
+      "finish_utc": "2026-11-29T09:29:07.479728+00:00",
+      "exit": 0,
+      "log": "checked-qjyazoi5/Funding.log",
+      "sha256": "8342a518232f5d95242ff77b259d5398e63e8f44fd7978920955802fc21902da",
+      "closed": 1
+    },
+    {
+      "cmd": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame/checked-qjyazoi5 bash check.sh External.v",
+      "start_utc": "2026-11-29T09:29:07.481628+00:00",
+      "finish_utc": "2026-11-29T09:29:14.064687+00:00",
+      "exit": 0,
+      "log": "checked-qjyazoi5/External.log",
+      "sha256": "6c306dc348f0944d1a7c8a58a4523922340e5d268bb46fd2a49bfc3c8c1f49d3",
+      "closed": 2
+    },
+    {
+      "cmd": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame/checked-qjyazoi5 bash check.sh Internal.v",
+      "start_utc": "2026-11-29T09:29:14.066376+00:00",
+      "finish_utc": "2026-11-29T09:29:18.343821+00:00",
+      "exit": 0,
+      "log": "checked-qjyazoi5/Internal.log",
+      "sha256": "1a7f8079e194febbd00cee6b119060119b302ee679df319437f8e493a5043727",
+      "closed": 1
+    },
+    {
+      "cmd": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame/checked-qjyazoi5 bash check.sh DepthChoice.v",
+      "start_utc": "2026-11-29T09:29:18.345237+00:00",
+      "finish_utc": "2026-11-29T09:29:22.346351+00:00",
+      "exit": 0,
+      "log": "checked-qjyazoi5/DepthChoice.log",
+      "sha256": "62e2a1a672a85df3150712b4842400d6c4d4675ef80bec6ce13ea4e327b375ed",
+      "closed": 1
+    },
+    {
+      "cmd": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame/checked-qjyazoi5 bash check.sh UnderDomain.v",
+      "start_utc": "2026-11-29T09:29:22.348769+00:00",
+      "finish_utc": "2026-11-29T09:29:27.996663+00:00",
+      "exit": 0,
+      "log": "checked-qjyazoi5/UnderDomain.log",
+      "sha256": "8f6e158ac5fe12c2d6a2622f10f9437fa9ac506f2127ce5808e980c10bac1734",
+      "closed": 2
+    },
+    {
+      "cmd": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-fixed-frame/checked-qjyazoi5 bash check.sh kernel -norec OperandFrameWork.Tables -norec OperandFrameWork.Booking -norec OperandFrameWork.Fixed -norec OperandFrameWork.SuffixPrice -norec OperandFrameWork.Resources -norec OperandFrameWork.Funding -norec OperandFrameWork.External -norec OperandFrameWork.Internal -norec OperandFrameWork.DepthChoice -norec OperandFrameWork.UnderDomain",
+      "start_utc": "2026-11-29T09:29:27.999157+00:00",
+      "finish_utc": "2026-11-29T09:29:34.589602+00:00",
+      "exit": 0,
+      "log": "checked-qjyazoi5/kernel.log",
+      "sha256": "961105aada01d7a76bcedeaf4cb9a39f34c8c6210280b35446e71af65d93d5ed",
+      "closed": 0
+    }
+  ],
+  "closed_reports": 16,
+  "kernel_scope": "All private roots checked; prior cut and arithmetic dependencies imported.",
+  "source_sha256": {
+    "Tables.v": "212bfd2342e0f9f3a5cef2b6f05d961c6edfa8e3e7dd84d3af3a72a9b13af118",
+    "Booking.v": "0db2c347fda0c1d75dfe5fc7738279c3c90e8064a51c8dc01de7e406023048f9",
+    "Fixed.v": "cef9c4dd75110ec7ab1a0999257263f458d8c4d9543a692aaf24ef615cae59b9",
+    "SuffixPrice.v": "04a75d9e1015dd7efd04d2f77256394b545e46b1455210a5f57147bc3579726f",
+    "Resources.v": "b18bdd988682a96ff7c744149cb30d4e6eca576e2bb067f07c556600ad5f3cdd",
+    "Funding.v": "7f5872c1598e657417d09e3930a5fe95ea4ba373b5a08db7d6766653695df394",
+    "External.v": "086adc1d755c3d37180e850cfce21b2cb0c671d287bdb5161a7547d531989928",
+    "Internal.v": "2fd7a07c3d6bcc3cc8b4b1ec2ea4c615d2fb6630a0469296d317f35fe4eead41",
+    "DepthChoice.v": "7e8648ddf6a8e1bd23bc2d6cdf6da53c44e1746be65687947b23c56f24d0dcc0",
+    "UnderDomain.v": "6e01ad9ab0d8a35e0a21ecd0a9f7603af1646a22d971f3527b661e070b4b1aa1"
+  },
+  "live_vo_sha256": {
+    "Tables.vo": "c415fc8d3dd2d6002bfee567237ebb4dad177d4709262f956970a6f1d157ea1d",
+    "Booking.vo": "7256725f6ad768b3f4d160b0e5fe94d8ddbc55f4f90041eb7e88766f1c7914d6",
+    "Fixed.vo": "a55e13f129168f41a6f6e5c0f44bc28ed7515426663fb287798a04e645576c54",
+    "SuffixPrice.vo": "80e0554a6dbac9175478234c27a63c5c1849c464e18d920b2d85996010df621a",
+    "Resources.vo": "c89c38b2558040ba02f335fa93730cb81daa1a0d76652f7056053a8407761bcf",
+    "Funding.vo": "ee94b7130db433b85fdc8d2e3075eab4b0ba016e8e693bf93acef981b8910d17",
+    "External.vo": "f251c59e6141a86804f2a9a0ace096ab89e14191f4bad989907efb8490cbdafe",
+    "Internal.vo": "e781f30caeb02df64ec0b41bb6f60aa5371df7177a6f171a9c21ddf4c0f4e6a5",
+    "DepthChoice.vo": "9134b9826756954aad68454eb4102fe56ae80749c09c61756e68ba8a16c530a0",
+    "UnderDomain.vo": "c01d08727e273030794d55c32812b8f010a1f3fb6a04f9bcaecabf9b0d0444b0"
+  },
+  "fresh_vo_sha256": {
+    "Tables.vo": "c415fc8d3dd2d6002bfee567237ebb4dad177d4709262f956970a6f1d157ea1d",
+    "Booking.vo": "7256725f6ad768b3f4d160b0e5fe94d8ddbc55f4f90041eb7e88766f1c7914d6",
+    "Fixed.vo": "a55e13f129168f41a6f6e5c0f44bc28ed7515426663fb287798a04e645576c54",
+    "SuffixPrice.vo": "80e0554a6dbac9175478234c27a63c5c1849c464e18d920b2d85996010df621a",
+    "Resources.vo": "c89c38b2558040ba02f335fa93730cb81daa1a0d76652f7056053a8407761bcf",
+    "Funding.vo": "ee94b7130db433b85fdc8d2e3075eab4b0ba016e8e693bf93acef981b8910d17",
+    "External.vo": "f251c59e6141a86804f2a9a0ace096ab89e14191f4bad989907efb8490cbdafe",
+    "Internal.vo": "e781f30caeb02df64ec0b41bb6f60aa5371df7177a6f171a9c21ddf4c0f4e6a5",
+    "DepthChoice.vo": "9134b9826756954aad68454eb4102fe56ae80749c09c61756e68ba8a16c530a0",
+    "UnderDomain.vo": "c01d08727e273030794d55c32812b8f010a1f3fb6a04f9bcaecabf9b0d0444b0"
+  },
+  "scripts_sha256": {
+    "check.sh": "fa9de2abeea4ce7770c54e2ef37d0b81fb36ecc15045c3c4558a9403c428dccb",
+    "verify.py": "bb25e98338233108441779f32ec4b7fe9e4f894d2902e10f9e5721ef6b7abf50"
+  },
+  "base_offset_receipt_sha256": "5c0f6ac2337706605675343adc6d460421b0a7f73c7b49ec7adae3104b7137d6",
+  "archive": "original-fixed-block-frame.tar.gz",
+  "archive_sha256": "7f54af46ff66e47cc91398260a65e2a2bdf7db3b4b3744a6b803891f5075e816"
+}

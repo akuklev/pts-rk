@@ -2,7 +2,7 @@
     lookup supply declaration normality; numerals and both offsets are
     constructed. Empty contexts use the same scope/normality proof. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
  ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryCarrier ArithmeticModelCarrier
@@ -25,7 +25,7 @@ Local Abbreviation K:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation Q:=ArithmeticTypingOffsetParameters.substitutions.
 Local Abbreviation cap:=ArithmeticTypingOffsetParameters.offset_bound.
 Local Abbreviation frame:=ArithmeticOffsetIdentityEntry.frame.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in getH V].
+Local Ltac getH H := ea_project H.
 Definition fields O I W L P J m h n C t T:=
  [conditions O;ArithmeticFusedSpineDuplicate.identity_origin I (K W);ArithmeticTypingOffsetSetup.conditions P;
  ArithmeticFusedFutureOffsetEntries.ready (frame W L P J m h n Zero Zero Zero Zero);ArithmeticFusedZeroReentry.reserve (K W) m;

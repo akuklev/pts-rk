@@ -1,7 +1,7 @@
 (** The joint binder invariant pays the rebase and scope-recovery costs
     for every actual target frame from the one original model selection. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticStructuralCallBounds
  ArithmeticScopePolynomialRecovery ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetSetup ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetCarrier
  ArithmeticHereditaryNormalSetup ArithmeticWorkerConstructionSetup ArithmeticJointFrameSyntax ArithmeticJointWorkerState ArithmeticJointWorkerReserve ArithmeticFusedFutureBinderChoice ArithmeticFusedFutureObserverChoice ArithmeticFusedFutureAnchor
@@ -15,7 +15,7 @@ Module V:=ArithmeticFusedFutureObserverChoice.ArithmeticFusedFutureObserverChoic
 Module P:=ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
 Module S:=ArithmeticJointWorkerState.ArithmeticJointWorkerState.
 Local Abbreviation ctx Q n X:=(fact (P.scope_table Q) (Succ (P.scope_bound Q)) Context [n;X]).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in field K].
+Import EAProofTactics.ProjectField.
 Local Ltac pair:=apply ArithmeticStructuralCallBounds.pair_monotone.
 Section Frame.
 Context (G:list formula) (O:ArithmeticHereditaryNormalSetup.parameters) (W:ArithmeticWorkerConstructionSetup.parameters)

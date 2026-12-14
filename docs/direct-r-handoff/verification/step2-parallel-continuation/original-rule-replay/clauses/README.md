@@ -1,0 +1,11 @@
+# Original rule replay, tranche B
+
+The checked public interface is `Clauses.dispatch : forall k : RuleGraph.instruction, Rules.at_rule k`. An independent deduction used it to construct `CutWalk.adapters Frame.rel (Inputs.ambient Var)` and checked that the sixteen named instructions have ranks `seq 0 16` in source order. The receipt includes `Formation.measured`, `Formation.allocated`, `Formation.at_operator`, `Principal.application`, `Reserve.application` and `Publish.from_stage`. [Receipt](receipt.json)
+
+The allocation probe starts with the original raw model, the actual operand tree `q`, the actual family tree `c`, and their application and product guards. In the allocated receiver it obtains `Depth.tree V H c c` and a measured original tree with conclusion `tj d D y (unary TSort g)` and height at most `CutCredit.cut q q c`. The principal-operator probe uses a literal tag-5 operator and the ordered children `[op;arg]`. The publication probe retains the same proof number in `Faithful.formed` and `Depth.tree`, with height bounded by the physical application code. It takes an incoming measured operator packet, the physical application and operand rows, and funded receiving models. [Probe sources and logs](macos-evidence.tar.gz)
+
+The variable probes inspect the cut survivor, the selected index, and the receiving lookup under a detached cut prefix followed by an active weakening path. The binder probes check rules 4, 5, 12 and 13, including the preserved grade registers and shared inner frame in rule 13. [Frozen sources and registrations](sources.tar.gz)
+
+All 84 focus modules across nine registrations were kernel-checked directly. Of 3,115 loaded objects, 103 were checked directly and 3,012 matched accepted SHA-256 values. All 96 public assumption reports closed. Seven independent probes supplied 15 type ascriptions and 11 additional closed deductions. The candidate assumption context matched the fresh 150-library pristine context byte for byte. The evidence includes the earlier failed probe attempts, their corrected sources, and the successful logs. [Tranche A](../receipt.json) · [Tranche B](receipt.json)
+
+The `offer/application` occurrence pilot is separate. Source regularity and compilation from the source to six-rule and paired certificates remain upstream of `TraceEndpoint`.

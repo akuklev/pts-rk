@@ -2,7 +2,7 @@
     captured worker needs it. All launch data come from the two source
     premises, the actual retained path, and its original declaration. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticTypedSourceTransfer ArithmeticAuxiliaryTypingConstructors ArithmeticCallBounds ArithmeticWorkerBodyLabelledLambda
  ArithmeticTypingOffsetParameters ArithmeticSelectedStampLeaves ArithmeticSelectedStampWitness ArithmeticSelectedDeclarationHead ArithmeticSelectedDeclarations ArithmeticSelectedStampSupply
@@ -21,8 +21,8 @@ Local Abbreviation dst:=ArithmeticFusedSymbolicOffsetRoot.target. Local Abbrevia
 Local Abbreviation frm:=ArithmeticSelectedDeclarationHead.inputs. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation offer:=ArithmeticDevelopedPaidClassifier.offer. Local Abbreviation ren:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
-Local Ltac field H:=first[exact H|exact(and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H)in field v].
+Import EAProofTactics.TransportLift.
+Import EAProofTactics.ProjectField.
 Theorem observe G Q F T A budget v r p q root s D C t T0 c d w control Z (b:H.basis G Q F T A budget v r p q root s D C)(root_n:derives G(Eq(r 0)(root 0)))
  (size:derives G(ArithmeticFusedPathDeclarationSquarePrice.bounds Q w))(classified:derives G(ty Q(Succ(s 0))(s 1)t T0))(formation:derives G(ty(dst F T A)(Succ(s 0))(s 1)T0(srt c)))(credit:derives G(Le(r 8)d))(pass:derives G(frame control))
  (go:forall J f X S V,mv G J f->

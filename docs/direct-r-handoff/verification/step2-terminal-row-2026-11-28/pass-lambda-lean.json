@@ -1,0 +1,67 @@
+{
+  "archive": "pass-lambda-lean.tar.gz",
+  "archive_sha256": "94c7100009e7ed26cd197fda5c30ffdf1ad1fe55027f6dbdfd2947c6076abd2f",
+  "baseline_identical": 4502,
+  "baseline_manifest_sha256": [
+    "963bff0a1101f7d1c35a1fa0cae4f63c12ca21500c3e75bedad4f998976636dd",
+    "f449119279596d2d5c68fd608104a8960d96f6e828195821b4fb2d5e1b7c8707"
+  ],
+  "bytes": 442594,
+  "closed_reports": 10,
+  "directly_checked": {
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/pass-lambda.FMpy1kMd/Emit.vo": "b8d3855ecf0cb3998dec4aebd4ab70600dc64c29da062c42f6b9c80fbda06b35",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/pass-lambda.FMpy1kMd/Entry.vo": "af804e926c6faed6dff71f54b00ae6f6dcbd7e372571b1657c00f4e778796423",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/pass-lambda.FMpy1kMd/Fields.vo": "e28c85d1e3ec8f0c5b4b415a11c2ce38aa363e7074282f5ce4fda82d78e0877a",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/pass-lambda.FMpy1kMd/Local.vo": "fd22898f47017be04d5fa5500cab6f01d28ff1a2280f4abd4e7cc039ad65e103",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/pass-lambda.FMpy1kMd/Moving.vo": "d3124b1bbaa3997201262cf0ffbfda987c234b07efe57c0a06b80f7fe03230af",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/pass-lambda.FMpy1kMd/Parent.vo": "b88c03f33fff91a13e771a8e846a4d6cb6b3be8bf4934b65f11c00dea51ccf5c"
+  },
+  "explicit_kernel_checks": [
+    "Growing.Filter",
+    "Growing.Seed",
+    "LocalLookup.PassCallee",
+    "LocalLookup.PassClause",
+    "LocalLookup.PassNodes",
+    "LocalLookup.PassPrincipal",
+    "PaidRoute.Travel",
+    "ParallelDigit.Spine",
+    "PassLambda.Emit",
+    "PassLambda.Entry",
+    "PassLambda.Fields",
+    "PassLambda.Local",
+    "PassLambda.Moving",
+    "PassLambda.Parent"
+  ],
+  "final_compile_exits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "final_kernel_exit": 0,
+  "library": "PassLambda",
+  "loaded": 4508,
+  "principal_author_matches": {
+    "Growing.Filter": true,
+    "Growing.Seed": true,
+    "LocalLookup.PassCallee": true,
+    "LocalLookup.PassClause": true,
+    "LocalLookup.PassNodes": true,
+    "LocalLookup.PassPrincipal": true,
+    "PaidRoute.Travel": true,
+    "ParallelDigit.Spine": true
+  },
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "source_modules": 6,
+  "source_sha256": {
+    "Emit.v": "01dae016471d3d543c94b5d580905f0e6496053b303d97935e9d5671d16b97e1",
+    "Entry.v": "c7713c9eea67a7018097a0c91262c35228a876f99d90ec4509e216e6bce7375e",
+    "Fields.v": "79fa844ae9455a03515b87532d0957710456a9203f2e05c238ade14198a96956",
+    "Local.v": "41268d92a605c931c4cc0d92666f40c63adc8698c5656b0f26267c7054f1c984",
+    "Moving.v": "e19f535a04b5af441db6cc89637407b656bb75754b2b6532af810209cee696f5",
+    "Parent.v": "94e6c82f0da8579b92fbfd1facfa41c33b37574b3f2181bea23e73e77fc3b115"
+  },
+  "uncovered": 0
+}

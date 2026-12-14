@@ -1,0 +1,49 @@
+{
+  "additional_bundle_units": 72,
+  "archive_sha256": "5bf8f50be4bf017214519e26822bbbe12bbc3d11d275390ca40d154272afd1e2",
+  "closed_reports": {
+    "DirectCutReading.Counterlabel": 3,
+    "DirectCutReading.Reading": 4,
+    "DirectProbe.DirectProbe": 1,
+    "OrderReflection.Converse": 2,
+    "OrderReflection.Derivation": 1,
+    "OrderReflection.Diagrams": 2,
+    "OrderReflection.FiniteRanks": 1,
+    "OrderReflection.Matrix": 1,
+    "OrderReflection.OrderRules": 2,
+    "Pi1Probe.OrderProbe": 2,
+    "Pi1Probe.TransferProbe": 4,
+    "Pi1Reflection.DiagramMatrix": 2,
+    "Pi1Reflection.Equations": 2,
+    "Pi1Reflection.Guard": 3,
+    "Pi1Reflection.GuardedDiagram": 3,
+    "Pi1Reflection.Motive": 2,
+    "Pi1Reflection.Obstruction": 2,
+    "Pi1Reflection.Ordinary": 3,
+    "Pi1Reflection.Predicate": 2,
+    "Pi1Reflection.StandardPart": 2,
+    "Pi1Reflection.Towers": 3
+  },
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "marked": 47,
+  "members": 299,
+  "parents": {
+    "arithmetic": "fbc5cec2545b22650b1c4795600f518f2bbed95e253b5993eee50eda9b4faf57",
+    "direct": "aba4a265975b86328b62abc3efbefb50da264926014d86c45416395c0cd38136"
+  },
+  "pristine": 150,
+  "tracks": {
+    "arithmetic": {
+      "direct": 92,
+      "inherited": 900,
+      "loaded": 992,
+      "uncovered": 0
+    },
+    "direct": {
+      "direct": 5,
+      "inherited": 314,
+      "loaded": 319,
+      "uncovered": 0
+    }
+  }
+}

@@ -2,9 +2,9 @@
     readbacks. The input of a sweep includes its actual body rank entry. A
     copy uses the ranked substitution worker's certified child result. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallSyntax ArithmeticPairDeductions ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedGradeFunctionality ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformLambdaView ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedLambdaComparison ArithmeticLambdaGradeDecoration ArithmeticUniformSweepNodeFrame ArithmeticUniformSweepStructural ArithmeticRankedSubstitutionSupply ArithmeticStampCopySupply ArithmeticGuardedContractumAmbient ArithmeticWorkerLambdaInterface ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallSyntax ArithmeticPairDeductions ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedGradeFunctionality ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformLambdaView ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedLambdaComparison ArithmeticLambdaGradeDecoration ArithmeticUniformSweepNodeFrame ArithmeticUniformSweepStructural ArithmeticRankedSubstitutionSupply ArithmeticStampCopySupply ArithmeticGuardedContractumAmbient ArithmeticWorkerLambdaInterface ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticRetainedBodyInterface.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
@@ -19,7 +19,6 @@ Local Abbreviation model:=ArithmeticRankedRedexCases.model_at.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation stepframe:=ArithmeticUniformSweepStructural.frame.
 Local Abbreviation view X n D A t g i j l h r v:=(ArithmeticLambdaGradeDecoration.marked X n D A t g i j l h r v).
-Local Ltac get A:=first [exact A|exact (and_left _ _ _ A)|let q:=constr:(and_right _ _ _ A) in get q].
 Definition marked (p:fs) d n A t l g i j (c:fs):=And (part p d n A t l g (c 0)(c 1)(c 2)(c 3)(c 4)(c 5)(c 6))(And (Eq i (c 4))(Eq j (c 3))).
 Definition coords (a b x y c h j:term)(i:nat):=match i with 0=>a|1=>b|2=>x|3=>y|4=>c|5=>h|_=>j end.
 Lemma marked_ren p d n A t l g i j c f:rename_formula f (marked p d n A t l g i j c)=marked (rs f p)(rn f d)(rn f n)(rn f A)(rn f t)(rn f l)(rn f g)(rn f i)(rn f j)(rs f c).

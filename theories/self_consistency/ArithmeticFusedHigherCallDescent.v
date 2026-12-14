@@ -2,14 +2,14 @@
     child is an actual lambda with grade at least two, strictly below the
     enclosing grade. The two calls share the original resource horizon. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticCheckerProgram
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedProductGrades ArithmeticFactTransport
  ArithmeticBinaryConstructors ArithmeticFusedHigherCallCases ArithmeticFusedHigherLambdaDescent ArithmeticFusedHigherReturnCost ArithmeticFusedOuterSourceSelect ArithmeticSourceBinderOffsets
  ArithmeticSourceTypedEndpoint ArithmeticParallelPassObservation ArithmeticTypedSourceParallelContractum ArithmeticSelectedCodomainLeaves ArithmeticOuterCodomainVariable
  ArithmeticFusedZeroFrameWitnesses ArithmeticFusedZeroFrameProvider ArithmeticSingleModelSelection.
 Module ArithmeticFusedHigherCallDescent.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticEquality.ArithmeticEquality ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticEquality.ArithmeticEquality ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation two:=(Succ (Succ Zero)). Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation room:=ArithmeticFusedHigherReturnCost.room. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input.
@@ -17,7 +17,6 @@ Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi). Loca
 Local Abbreviation sorted:=ArithmeticSelectedCodomainLeaves.sorted. Local Abbreviation run:=ArithmeticTypedSourceParallelContractum.next.
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame. Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation data:=ArithmeticFusedHigherCallCases.data. Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Local Ltac moved mv d k rule:=pose proof (mv _ d) as k;rewrite rule in k.
 Definition smaller G P N v rank:=forall J f,mv G J f->forall q n D A U a av t C c u z L M l i B b,
  derives J (data (rename_parameters f P)(rename_parameters f N)q n D A U a av t C c (rn f v)u z L M l i)->

@@ -3,7 +3,7 @@
     grades by functionality of the original rank observer. The joined
     reading fits the original bound independently of chain length. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallSyntax ArithmeticCallCongruence
  ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticPairDeductions ArithmeticRankedRedexCases ArithmeticRankedGradeFunctionality
  ArithmeticRankedRedexProgram ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticOccurrenceRouteAlternatives
@@ -12,11 +12,10 @@ Module ArithmeticFusedOccurrenceCopySweepChain.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction
- ArithmeticFusedOccurrenceCopySweepCode.ArithmeticFusedOccurrenceCopySweepCode.
+ ArithmeticFusedOccurrenceCopySweepCode.ArithmeticFusedOccurrenceCopySweepCode EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rk:=ArithmeticUniformStampObservers.rank_size.
 Local Abbreviation models:=ArithmeticUniformStampObservers.models. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation rank:=ArithmeticRankedRedexProgram.fact. Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition same_entry G p q n m t l i j v w s k r h (P:derives G(ArithmeticRankedRedexCases.model_at p))(Q:derives G(ArithmeticRankedRedexCases.model_at q))
  (L:derives G(side (p 0)(p 1)n t l i j s k))(R:derives G(side (q 0)(q 1)m t l v w r h)):
  derives G(And (Eq i v)(Eq j w)).

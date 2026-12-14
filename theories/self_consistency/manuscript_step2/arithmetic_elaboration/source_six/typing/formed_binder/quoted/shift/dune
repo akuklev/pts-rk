@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptQuotedShift)
+ (package pts-rk)
+ (theories Stdlib PTSrk PTSrk.SelfConsistency SourceInduction ManuscriptSourceCoherence
+  ManuscriptArithmeticPass ManuscriptArithmeticDecoration ManuscriptArithmeticEquations ManuscriptFormationDepth
+  ManuscriptHeightEquality ManuscriptSourceDecoration ManuscriptWeakHead
+  ManuscriptWeakProduct ManuscriptFormedBinder ManuscriptQuotedBinder ManuscriptObservationCost))

@@ -1,6 +1,6 @@
 (** Materialize the actual neutral-source operator substitution and ordinary read from its physical sweep history, once the endpoint is normal. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticConstructedStandardReadbackSyntax ArithmeticTermTowerBounds
  ArithmeticNeutralSquarePrice ArithmeticNeutralTraceReadback ArithmeticNeutralProjectionBudget ArithmeticNeutralCommonSubstitutions ArithmeticGreedyBoundedEndpoint ArithmeticGreedyResidualEndpoint ArithmeticGreedyLocalPrice
  ArithmeticTypedSourceParallelContractum ArithmeticParallelPassBounds ArithmeticParallelPassObservation ArithmeticNormalizedFacts ArithmeticSelectedSourceHistories ArithmeticSourceModelWitnesses
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 From PTSrk.SelfConsistency Require Import ArithmeticCheckerProgram ArithmeticNormalizedProgram ArithmeticModelCarrier ArithmeticNeutralReadbackChildren ArithmeticNeutralClassifierReadback ArithmeticRelativeModelCarrier ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticCapturedBetaEndpoint.
 Module ArithmeticNeutralSpineHistoryRead.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation it:=iterate.
@@ -27,7 +27,6 @@ Local Abbreviation br:=ArithmeticProductResidualHistories.branches.
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation tcost:=ArithmeticNeutralTraceReadback.budget.
 Local Opaque iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Lemma pay_ren b v f:rename_formula f (pay b v)=pay (rn f b)(rn f v).
 Proof. unfold pay;cbn [rename_formula];rewrite ArithmeticConstructedStandardReadbackSyntax.syntax_bound_rename,ArithmeticConstructedStandardReadbackSyntax.normal_bound_rename;reflexivity. Qed.
 Local Abbreviation sx:=ArithmeticConstructedStandardReadbackSyntax.syntax_bound.

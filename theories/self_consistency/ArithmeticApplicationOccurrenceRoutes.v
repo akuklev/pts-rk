@@ -2,9 +2,9 @@
     action word. A split recovers each specific source classifier, while a
     copy or a sweep produces two genuine successor routes in the same table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticRankedRedexProgram ArithmeticRankStampWitness ArithmeticRankStampNodes ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticOriginalApplicationOccurrences ArithmeticFusedZeroHead ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticLiftedPassProgram ArithmeticSuperdevelopmentSubstitutionInduction.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticRankedRedexProgram ArithmeticRankStampWitness ArithmeticRankStampNodes ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticOriginalApplicationOccurrences ArithmeticFusedZeroHead ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticLiftedPassProgram ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticApplicationOccurrenceRoutes.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
@@ -23,7 +23,6 @@ Definition swept (p:fs):=(ArithmeticLiftedPassProgram.fact (p 6)(p 7)).
 Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation typ:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation carrier:=ArithmeticRankStampWitness.carrier.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in get v].
 Definition occurrence X p z d w n D t T v l h m u a:=And (norm (obs X) n t)(And (typ (obs X) n D t T)(And (payload X n D t v l h)(live p z d w n t l m u a))).
 Definition paired X p z d w n D f x T (s:fs) m y b v c:=And (origin X n D f x T s)
  (And (live p z d w n f (s 10) m y b)(live p z d w n x (s 12) m v c)).

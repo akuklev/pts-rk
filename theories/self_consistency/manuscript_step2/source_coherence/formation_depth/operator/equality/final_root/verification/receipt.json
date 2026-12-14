@@ -1,0 +1,142 @@
+{
+  "library": "ManuscriptFinalRoot",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "source_state": "isolated uncommitted sources in shared working tree",
+  "declarations": [
+    "Endpoint.at_occurrence : (forall k, Walk.writer k) -> Writer.at_occurrence",
+    "Root.elaborate : (forall k, Walk.writer k) -> TraceEndpoint.elaborates",
+    "ContextRoom.write_fee : entry, c <= trace 8, stage(trace,c,u), b <= it256(trace 0) |- PhysicalWrites.width b <= u"
+  ],
+  "units": {
+    "Digit": {
+      "start": "2026-12-02T19:02:15.708771+00:00",
+      "end": "2026-12-02T19:02:19.685901+00:00",
+      "exit": 0,
+      "hashes": {
+        "Digit.v": "a742a7f0e10a0c98c055bd9019a4ec4c837320885e144069fcde11471275b11f",
+        "Digit.log": "c2422f683078145594c00242634dc84c5219b68dc38a6677fcf87d857510d160",
+        "Digit.vo": "8efe39dbf6a299e949cef779ec791196f7e7df1ddd9abd933af533940392a626"
+      },
+      "closed_reports": 1
+    },
+    "Prefix": {
+      "start": "2026-12-02T19:02:38.633291+00:00",
+      "end": "2026-12-02T19:02:43.078424+00:00",
+      "exit": 0,
+      "hashes": {
+        "Prefix.v": "b6483ffbd884b3437416069b3c8acccec132a11cda044908f5c5142547cd4583",
+        "Prefix.log": "594c4290b26f13532f7d59d4a853573ab68ef2eeb530dca30381362a768f3b74",
+        "Prefix.vo": "805ada5de0dd1645aa23fd681d8175587f0398d7ddb645413395c6e83758a051"
+      },
+      "closed_reports": 0
+    },
+    "Ceiling": {
+      "start": "2026-12-02T19:03:43.590553+00:00",
+      "end": "2026-12-02T19:03:47.041406+00:00",
+      "exit": 0,
+      "hashes": {
+        "Ceiling.v": "7a3929371c06fa798e5989ef7cf785a11168d6cce077d24e28268085a1ee3dd8",
+        "Ceiling.log": "f6098fbf747d134f510418e91c37a8c98eafbac1e5be248ca0840cfea8ebc001",
+        "Ceiling.vo": "eb1fba05c18690dbd7f8d7f87de5fa9b5ae34aaee54ed9c1b10c3036bf4b0681"
+      },
+      "closed_reports": 1
+    },
+    "Endpoint": {
+      "start": "2026-12-02T19:05:03.440520+00:00",
+      "end": "2026-12-02T19:05:08.703613+00:00",
+      "exit": 0,
+      "hashes": {
+        "Endpoint.v": "538db461d66b4355f6feb133ff65b2a1511e64db62bc66f60fb2db974aef4558",
+        "Endpoint.log": "e8daf4b1590b34e1933031396b1f60edaf3d706e4f3ed8093dda7ef29eca522e",
+        "Endpoint.vo": "2f819d486e8f42ad35aed56702215174d71d2abf1621b2f7ea6213039811e2dc"
+      },
+      "closed_reports": 2
+    },
+    "Rooms": {
+      "start": "2026-12-02T19:06:25.944687+00:00",
+      "end": "2026-12-02T19:06:30.159304+00:00",
+      "exit": 0,
+      "hashes": {
+        "Rooms.v": "7e8c52adc83f21f9414e0b158156c675abf75aa86a541e64f526b82af7fb60c6",
+        "Rooms.log": "775f98c2fbc828c51ee130327bb1b5a81f54a4cc26cffd54ac69eb09ab9e5a90",
+        "Rooms.vo": "408a0283ac6def3eb1c959c3dccd9a79626cfb0a333343e102429db8ad9c2afb"
+      },
+      "closed_reports": 1
+    },
+    "Root": {
+      "start": "2026-12-02T19:06:30.259071+00:00",
+      "end": "2026-12-02T19:06:38.755725+00:00",
+      "exit": 0,
+      "hashes": {
+        "Root.v": "ba4e32fe70aa8416685bf6306e97ee8dbf9974cbc29301380b3ad075aee109c3",
+        "Root.log": "b7c89283e46a4d505e093cb89d617f5073628d2919533b215bb41659a1ca141b",
+        "Root.vo": "278bca60afaf9f5f9caee0ef76e645e1bf962893914b7f6a92b1ea9a57b6feab"
+      },
+      "closed_reports": 1
+    },
+    "ContextRoom": {
+      "start": "2026-12-02T19:09:16.311922+00:00",
+      "end": "2026-12-02T19:09:20.093783+00:00",
+      "exit": 0,
+      "hashes": {
+        "ContextRoom.v": "ba3e4b8d7d2886b1a377e9db7a2e694fbd1f4bab388f4b093e24e50e4f8fe6b7",
+        "ContextRoom.log": "f5f45103f4b790157ff17c8bce7e80aa8081eb0f421d47de423eb1551877acb0",
+        "ContextRoom.vo": "824c079b38de20817f06263f50fac2c64e12403d089702d9308a7e103a742acd"
+      },
+      "closed_reports": 2
+    }
+  },
+  "focused_checks": {
+    "kernel": {
+      "start": "2026-12-02T19:08:02.488563+00:00",
+      "end": "2026-12-02T19:08:10.172726+00:00",
+      "exit": 0,
+      "checked": [
+        "ManuscriptFinalRoot.Ceiling",
+        "ManuscriptFinalRoot.Prefix",
+        "ManuscriptFinalRoot.Digit",
+        "ManuscriptFinalRoot.Endpoint",
+        "ManuscriptFinalRoot.Root",
+        "ManuscriptFinalRoot.Rooms"
+      ],
+      "log_sha256": "dbb83deb750129745d3ede6d2dc61dfba27193aa0460d9fd64d8383e853b1261"
+    },
+    "context_kernel": {
+      "start": "2026-12-02T19:09:32.029615+00:00",
+      "end": "2026-12-02T19:09:39.040195+00:00",
+      "exit": 0,
+      "checked": [
+        "ManuscriptFinalRoot.ContextRoom"
+      ],
+      "log_sha256": "75f7d8407cb0a0ce1b2350c1c1a074601662f9f4edc6f7e3a95b9f228adcf089"
+    },
+    "pristine": {
+      "start": "2026-12-02T19:08:10.175637+00:00",
+      "end": "2026-12-02T19:08:10.384039+00:00",
+      "exit": 0,
+      "checked": [
+        "PTSrk.Ranks"
+      ],
+      "log_sha256": "587890a87d8e60d56f5ea1e7cfc73c7c1ee3fae487fea7545ab7ee8db1d88087"
+    }
+  },
+  "comparison": "Equal sorted context-summary entries for each focused candidate check against pristine PTSrk.Ranks",
+  "incoming_pins": {
+    "ManuscriptWholePair.Walk": {
+      "object_path": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/whole_pair/Walk.vo",
+      "sha256": "493543a33e07c5f0a912561b79980544db5860a9f50a1fd2a133e78a15b5997a"
+    },
+    "ManuscriptWholeRoot.Writer": {
+      "object_path": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/whole_root/Writer.vo",
+      "sha256": "683458c45eeb918b5adc078818339f386935f9adc4a0e163de4c965f00e1c6aa"
+    },
+    "ManuscriptWholeStart.Formation": {
+      "object_path": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/whole_start/Formation.vo",
+      "sha256": "0fc0118180bb5b86858ea473164095ccb0924db661d800895a03eb7f0e41a372"
+    }
+  },
+  "dune_sha256": "c375e9e675c962e1645edb9b9a59faec549133583ffbfd6c4b11823d177d810c",
+  "archive": "checks.tar.gz",
+  "archive_sha256": "06a925adef216c9b425a773ee091aa4636466fef8a7c11ce0b93c0868b231073"
+}

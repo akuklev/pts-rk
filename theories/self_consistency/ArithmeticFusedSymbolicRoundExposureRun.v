@@ -2,7 +2,7 @@
     each round reduces the remaining head count. At exposure it retains
     the index, both product fields, and the unused part of the time bound. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticHeadPathProgram ArithmeticParallelPassObservation ArithmeticProjectedRawInput ArithmeticTermTowerBounds
  ArithmeticRankedHistoryDescent ArithmeticGuardedHistoryScope ArithmeticNormalHistorySyntax ArithmeticNormalHistoryNodeSyntax ArithmeticBoundedDigitSubstitution ArithmeticObservedPassScope ArithmeticCallBounds
  ArithmeticFusedSymbolicRoundHeadStore ArithmeticFusedSymbolicRoundExposureStep ArithmeticFusedSymbolicRoundExposureSyntax ArithmeticGuardedHeadStorePath ArithmeticSourceModelWitnesses
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicRoundExposureRun.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticFusedSymbolicRoundExposureSyntax.ArithmeticFusedSymbolicRoundExposureSyntax.
+ ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticFusedSymbolicRoundExposureSyntax.ArithmeticFusedSymbolicRoundExposureSyntax EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation pi:=(binary TPi). Local Abbreviation hp:=ArithmeticHeadPathProgram.fact.
 Local Abbreviation digit:=ArithmeticRankedHistoryDescent.digit. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation obs:=ArithmeticParallelPassObservation.obs. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation single:=ArithmeticGuardedHeadStorePath.single.
@@ -19,7 +19,6 @@ Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history. Local Abbreviati
 Definition pay (p q:nat->term):=And (Le(cap(p 11))(p 6))(And (Le (p 2)(p 11))(And (Le (Exp(Succ(p 0)))(p 11))(And (Le(p 4)(p 11))(And (Le(p 4)(p 6))(Le (cost q)(p 6)))))).
 Lemma pay_ren p q f:rename_formula f (pay p q)=pay (ren f p)(ren f q).
 Proof. unfold pay,cap;cbn [rename_formula];rewrite ArithmeticTermTowerBounds.iterate_rename,ArithmeticObservedPassScope.cost_ren;reflexivity. Qed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition once (one:single) G p q i t y (M:derives G (mod(p 6)(p 9)(p 10)(p 7)))(mp:derives G (frame q))(price:derives G (pay p q))
  (hi:derives G (Le(Succ i)(p 4)))(sy:sc G (p 2)y)(o:derives G (obs q (p 2)t y))(d:derives G (digit p (Succ i)t))(d1:derives G (digit p i y))
  (old:derives G (choice p (Succ i)(p 2)t)):derives G (choice p i (p 2)y).

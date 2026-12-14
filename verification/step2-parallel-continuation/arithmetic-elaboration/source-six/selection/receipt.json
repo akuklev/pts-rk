@@ -1,0 +1,41 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/source-six-selection-6e3gh94l",
+  "platform": "darwin",
+  "sources": {
+    "TypingGoal": "8ed03097c69ba623d4c75825eb2189fefeaa8a71e75c5d6abab2425bb62b836f",
+    "TaggerSplit": "a3eece0746e7a7b023ee4d3f8a59b5c7a0a8e8cd6a1d6fb681d5e251b0c957d9",
+    "TaggerFunction": "975cebc09521661183a4d2df0096a0cbcffb3e48292411009934267bdacb2c28",
+    "SelectedTags": "4625295bdd5407538ad4a7def8b637bfd04afd7467b90fb67d0be655b701b6f8"
+  },
+  "reports": {
+    "TypingGoal": 4,
+    "TaggerSplit": 3,
+    "TaggerFunction": 2,
+    "SelectedTags": 3
+  },
+  "probes": [
+    "TypingGoal.from_stored",
+    "TypingGoal.lift_small",
+    "TypingGoal.specialize",
+    "TaggerSplit.at_node",
+    "TaggerSplit.conversion_child",
+    "TaggerFunction.functional",
+    "TaggerFunction.unique",
+    "SelectedTags.physical",
+    "SelectedTags.through_conversion",
+    "SelectedTags.sort_reflexivity"
+  ],
+  "loaded": 2004,
+  "directly_checked": 2004,
+  "recursive_fallback": true,
+  "prior_recursively_checked": 1999,
+  "prior_receipts": {
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six": "48f43bafb7aad032fd4eac8666a9f9cc1e2129fce86946bcb661f181441e4896",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/occurrences": "4f1e30d621299ecdbf1dfc29a58c2b88f93b4749bb0ff6704291c8f6662ed546"
+  },
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pristine_checked": 150,
+  "inputs_sha256": "271c02d7f78bca5a8ee4cc753420fb8ebc5948dd176bf139278d0d9bb8db1c4e",
+  "driver_sha256": "536ed77ef1c03cdd8846ccfa274e96c8db99d9291288c7bc12305c4495595463",
+  "evidence_sha256": "0bbf0e2d40870de7d1209338276b13cfe6e7ca9e04abfbf318f427c4dfeacb47"
+}

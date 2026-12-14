@@ -1,0 +1,215 @@
+{
+  "archive": "principal-weak.tar.gz",
+  "archive_sha256": "a811f9b094ebacb50c65764bc8179fbe0eade4b91aee032e9e3791e835727c22",
+  "assumptions": {
+    "Adjacent": 1,
+    "Lean": 2,
+    "Price": 5,
+    "Public": 2,
+    "Rule": 1,
+    "Split": 3
+  },
+  "checks": {
+    "kernel": {
+      "args": [
+        "bash",
+        "check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "PrincipalWeak.Lean",
+        "-norec",
+        "PrincipalWeak.Price",
+        "-norec",
+        "PrincipalWeak.Rule",
+        "-norec",
+        "PrincipalWeak.Split",
+        "-norec",
+        "PrincipalWeak.Adjacent",
+        "-norec",
+        "PrincipalWeak.Public"
+      ],
+      "end": "2026-11-29T18:09:57.891278+00:00",
+      "exit": 0,
+      "sha256": "3c31cd7da67eca71acd06eaa164576709d03862c9f7dcb0f8233a5e04502a0bd",
+      "start": "2026-11-29T18:09:35.405204+00:00"
+    },
+    "supplement": {
+      "args": [
+        "bash",
+        "check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "ForwardClassifier.Shared",
+        "-norec",
+        "LocalLookup.AtCaller",
+        "-norec",
+        "LocalLookup.CallerEdge",
+        "-norec",
+        "LocalLookup.Edges",
+        "-norec",
+        "LocalLookup.FunctionCase",
+        "-norec",
+        "LocalLookup.Heads",
+        "-norec",
+        "LocalLookup.LeanReturn",
+        "-norec",
+        "LocalLookup.LeftChild",
+        "-norec",
+        "LocalLookup.LeftRule",
+        "-norec",
+        "LocalLookup.LeftWindow",
+        "-norec",
+        "LocalLookup.Origin",
+        "-norec",
+        "LocalLookup.ProjectedPair",
+        "-norec",
+        "LocalLookup.PublicWidth",
+        "-norec",
+        "LocalLookup.SiteCast",
+        "-norec",
+        "LocalLookup.StoredRows",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticTypedSourceApplicationOrigin",
+        "-norec",
+        "PaidRoute.Binders",
+        "-norec",
+        "SelectedOriginal.OriginalRow",
+        "-norec",
+        "UniformRead.Recorded",
+        "-norec",
+        "WeakCast.WeakApplication",
+        "-norec",
+        "WeakScript.Children",
+        "-norec",
+        "WeakScript.Clock",
+        "-norec",
+        "WeakScript.Dispatch",
+        "-norec",
+        "WeakScript.Run"
+      ],
+      "end": "2026-11-29T18:10:12.263073+00:00",
+      "exit": 0,
+      "sha256": "5702c6b5312ee8fec708d8ccd5670c47f4b2082f0d2786c561c57d54b234b5fd",
+      "start": "2026-11-29T18:09:58.383089+00:00"
+    }
+  },
+  "compile_logs": {
+    "Adjacent": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Adjacent.v"
+      ],
+      "exit": 0,
+      "sha256": "a7be97512b994d7eb8f0bb4f1d4c8d2275bb74d383d12fba963c3e155f9c7524"
+    },
+    "Lean": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Lean.v"
+      ],
+      "exit": 0,
+      "sha256": "be9bb69dfb357a47bd9d9bce9bef3785c09d20f7c88f78717e7ff418c06f6eb4"
+    },
+    "Price": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Price.v"
+      ],
+      "exit": 0,
+      "sha256": "7cbce931380842dae4cee4ef1a139ad5c4bcee5c370032d036a9f03485651dfc"
+    },
+    "Public": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Public.v"
+      ],
+      "exit": 0,
+      "sha256": "0929485d67e45fe84fe270deb7fe3aaf3841914cb603adc5feeb896f81295525"
+    },
+    "Rule": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Rule.v"
+      ],
+      "exit": 0,
+      "sha256": "fba86314aab8681929f0611632216fd4bb6bbd439285fb00f974cb79409fa6a8"
+    },
+    "Split": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Split.v"
+      ],
+      "exit": 0,
+      "sha256": "22ae2e5a3eaf03627151a57b2902d93b6db2ae9aacd1f10603d3cbc5022f449e"
+    }
+  },
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "growing_weak_receipt": "5cb02b2e2b7c9ca40d43f29c83eeb8104edc073ac3251c5d2669add48e668b10",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "loaded": 3202,
+  "objects": {
+    "Adjacent": "beb24bae3ee4dfa44518112471e878a67a325999ad62d9bbc21bd33dbe5ac928",
+    "Lean": "1d0de11fbd814a509fc58336db8a9d778c6473f47dfef292c3b01beeb1ed5091",
+    "Price": "ee54f7edd01eb0f0212a74aa83314cef253f7d1c44fc7c28e504bb7191d81fa6",
+    "Public": "fe259ebf00c3789852b736b1b9cee1711020186cb8d1940d21d9e161053080be",
+    "Rule": "1bbbfa91da5a93a9e935252cb3c31e83aed670bacb3565dc409a04d766bea667",
+    "Split": "f79a0f2891e06512c8ba7eed5de6b137f41d32b3af36e189832b4c4caafd1cc3"
+  },
+  "roots": [
+    "PrincipalWeak.Lean",
+    "PrincipalWeak.Price",
+    "PrincipalWeak.Rule",
+    "PrincipalWeak.Split",
+    "PrincipalWeak.Adjacent",
+    "PrincipalWeak.Public"
+  ],
+  "sources": {
+    "Adjacent": "6df960426c3f5db281f952e3af07a0ad6084936eeb73b3de2dde7db8f191c888",
+    "Lean": "6a2f60d05de19709c036e4cdc9ddeefa6e437e08460e6b0c0507116f4ece323c",
+    "Price": "39b13348ba827f670a9b76065b30267d258bacd53002695a3988f9cf2c8f2ff9",
+    "Public": "8882318da426dbf241316a34e1fd0fc5c9adf40609968e9fa5ecd25705b7e20c",
+    "Rule": "5ae087b91e346bf1f58fce19dfa1072cd99a56259f68df36ba9f41f4cf839cf9",
+    "Split": "765879fce791ff5169f5f5bfaec548f1443f97a726215ddefba209fb2ab34c6f"
+  },
+  "supplemental": [
+    "ForwardClassifier.Shared",
+    "LocalLookup.AtCaller",
+    "LocalLookup.CallerEdge",
+    "LocalLookup.Edges",
+    "LocalLookup.FunctionCase",
+    "LocalLookup.Heads",
+    "LocalLookup.LeanReturn",
+    "LocalLookup.LeftChild",
+    "LocalLookup.LeftRule",
+    "LocalLookup.LeftWindow",
+    "LocalLookup.Origin",
+    "LocalLookup.ProjectedPair",
+    "LocalLookup.PublicWidth",
+    "LocalLookup.SiteCast",
+    "LocalLookup.StoredRows",
+    "PTSrk.SelfConsistency.ArithmeticTypedSourceApplicationOrigin",
+    "PaidRoute.Binders",
+    "SelectedOriginal.OriginalRow",
+    "UniformRead.Recorded",
+    "WeakCast.WeakApplication",
+    "WeakScript.Children",
+    "WeakScript.Clock",
+    "WeakScript.Dispatch",
+    "WeakScript.Run"
+  ],
+  "toolchain": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "uncovered": 0
+}

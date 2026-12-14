@@ -1,7 +1,7 @@
 (** Enter and lift the graded lookup state in the selected physical frame.
     All recovery bounds come from the frame and actual annotation offset. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder
  ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticTypingOffsetParameters ArithmeticTypingOffsetOrigin
@@ -24,7 +24,7 @@ Module B := ArithmeticFusedGradedBinder.ArithmeticFusedGradedBinder.
 Local Abbreviation ext := (binary StructuralCodes.GExtend).
 Local Abbreviation price_of s := (ArithmeticFusedEnvironmentWidth.limit (bound s)).
 Local Abbreviation grade_limit s := (Add (bound s) (duration s)).
-Local Ltac field H := first [exact H|exact (and_left _ _ _ H)|let J:=constr:(and_right _ _ _ H) in field J].
+Import EAProofTactics.ProjectField.
 
 Definition enter G s v w Z (ready:R.ready G s v w Z) p X e
  (prefix:derives G (ArithmeticFusedFutureAnchor.start (target s) (depth v) (context v) p X e

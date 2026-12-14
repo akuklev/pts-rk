@@ -2,7 +2,7 @@
     At rank one a returned lambda with a functional next argument therefore
     comes from a literal source lambda, even when the environment contains functions. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSingleSetup
  ArithmeticTypedLiftSetup ArithmeticTypedProductGrades ArithmeticTypedReplacementSyntax ArithmeticWorkerBodyParallelResetGrade ArithmeticFusedFunctionalArgument
@@ -11,7 +11,7 @@ Module ArithmeticFusedFunctionalReturn.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation one:=(Succ Zero).
 Local Abbreviation two:=(Succ one).
 Local Abbreviation next:=ArithmeticFusedFunctionalArgument.next.
@@ -23,7 +23,6 @@ Local Abbreviation sort:=(unary TSort).
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation grd:=ArithmeticFusedBinderAssembly.grade.
 Local Abbreviation res P N J B:=(ArithmeticTypedReplacementSyntax.result P J B (worker_bound N) (worker_table N)).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Definition min_grade G H n D A t X Z U v j (F:derives G (next H n D A t X Z U v j)):derives G (Le two j).
 Proof.
  eapply (eliminate 5 (normal_bound (Q H)));[|exact F].

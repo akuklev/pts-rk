@@ -1,12 +1,12 @@
 (** The normalized dependent product at the actual classifier endpoint supplies
     both formations for the returned lambda. Only its body needs retyping. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticNormalizedProgram ArithmeticTypedSourcePackets ArithmeticFactTransport ArithmeticArgumentPruning ArithmeticBinaryConstructors
  ArithmeticTermTowerBounds ArithmeticFusedZeroBinderTyping ArithmeticFusedZeroBinderPrice ArithmeticFusedZeroSelection ArithmeticFusedDomainQuotation ArithmeticPolynomialWorkerScope ArithmeticCallBounds ArithmeticSourceTypedEndpoint ArithmeticLambdaEndpointTyping ArithmeticBetaProductTyping ArithmeticTypedSourceProductTyping
  ArithmeticCapturedLowerEntry ArithmeticCapturedGeneratedHeads ArithmeticCapturedPairedBinders ArithmeticCapturedBinderRead ArithmeticTypedSourceTransfer ArithmeticSourceModelWitnesses.
 Module ArithmeticCapturedLambdaTyping.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation lam:=(binary TLam).
@@ -25,10 +25,9 @@ Local Abbreviation pair:=ArithmeticCapturedPairedBinders.pair.
 Local Abbreviation scope:=ArithmeticPolynomialWorkerScope.capacity.
 Local Abbreviation quote:=ArithmeticFusedDomainQuotation.capacity.
 Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac near H:=first [get H|let a:=constr:(and_left _ _ _ H) in get a|let a:=constr:(and_right _ _ _ H) in near a].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac carry m H law:=let c:=fresh in pose proof (m _ H) as c;rewrite law in c;exact c.
+Local Ltac carry m H law := ea_transport m H law.
 Definition term G Q L n D X t Y c a av b bv (M:derives G (conditions Q))(BS:derives G (Le (it 256 L)(syntax_bound Q)))(BN:derives G (Le (it 256 L)(normal_bound Q)))
  (N:derives G (Le n L))(D0:derives G (Le D L))(U:derives G (Le (lam X t) L))(Z:derives G (Le (pi X Y) L))
  (C:derives G (comp Q n D X Y c a av b bv))(T:derives G (ty Q (Succ n)(xt D X) t Y)):derives G (ty Q n D (lam X t)(pi X Y)).

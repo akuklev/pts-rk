@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptDependentApplication)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptSourceSix ManuscriptSourceTyping
+  ManuscriptComparisonNodes ManuscriptComparisonCases ManuscriptSourceStageTyping ManuscriptSourceWrites
+  ManuscriptGeneratedComparison ManuscriptFormationHeight ManuscriptFormationGraph ManuscriptArithmeticDecoration
+  ManuscriptArithmeticTyping ManuscriptPassLabels ManuscriptObservationCost ManuscriptUntaggedEquality
+  ManuscriptArithmeticPass ManuscriptAssignmentWeakening))

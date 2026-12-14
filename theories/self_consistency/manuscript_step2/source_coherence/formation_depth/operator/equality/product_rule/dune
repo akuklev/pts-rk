@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptMeasuredProductRule)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticDecoration ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationDepth
+  ManuscriptPassRounds ManuscriptFormationGraph ManuscriptFormationOperator ManuscriptStandaloneWeak
+  ManuscriptRoundPropagation ManuscriptFormationJoin ManuscriptFormationEquality ManuscriptSourceDescendants
+  ManuscriptMeasuredRules ManuscriptMeasuredBinder ManuscriptSourceTypingCases ManuscriptBinderBudget
+  ManuscriptShiftInduction ManuscriptEqualityFamily ManuscriptChangedDomain ManuscriptBinderSources
+  ManuscriptChangedBinders))

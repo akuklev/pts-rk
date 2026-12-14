@@ -1,0 +1,118 @@
+{
+  "freeze": {
+    "local": {
+      "units": {
+        "QVerifierRules": {
+          "source": "216f7191579605eb4e7a3f2dc0c0ea51fd70127cace291a613c0e1d1e3926b81",
+          "object": "69d15cd8b27589d893407673ad9727ee2e3050f29281f64f92ca7141d2f3070e",
+          "closed_reports": 2
+        },
+        "QVerifierPrefix": {
+          "source": "1c3e4c527967e0a49288126ecd37e06c598178f02af07042a9f4e27f8e0421bf",
+          "object": "0941b48cc50af2d9c1c23f8e7ef9549ae5290487a8d24c3981c7df6b2eaea1cf",
+          "closed_reports": 2
+        },
+        "QVerifierSplice": {
+          "source": "c1850d6b1dace0e5ef1a27d0db4cb4b38fcdaeb5d2550ad49e50bcbf8282e092",
+          "object": "cdeb6ec57b9e6058d7787cd7e9b7b844eef54780c0ecd37180d9792571799377",
+          "closed_reports": 1
+        },
+        "QVerifierMatrix": {
+          "source": "d8dd01092d488496cfccffebcde262fb7f833cb9d27a2e2bf0b48cf8c767227f",
+          "object": "5834d368e3273d3e7776166023402dd514048b313e84e00697ffda7fe823305f",
+          "closed_reports": 1
+        },
+        "QVerifierSegment": {
+          "source": "b2f186c11e2e2967dfa9b628d190a9e3bf2e3e8f8882920bdfdfee25c210f079",
+          "object": "0182b857199ab3832f787f85c8145cc5bc323cd6599a1b1fa566daac65f1ef3e",
+          "closed_reports": 1
+        },
+        "QVerifierTransfer": {
+          "source": "ba4f9e962d39b48dcb01032ad0f2c40335b8bd296fbcef92e06fb5817811699f",
+          "object": "2f747a1f83936f7086137948684ce5792b4cf40a8c7bdddc1f4006ea1b1896ab",
+          "closed_reports": 5
+        },
+        "QVerifierReadback": {
+          "source": "53c376d69b86532c56a8937ef2c6490cb1fbe71a2945a4a334aac718603a44af",
+          "object": "3694024cf37a5ac8e33cba00c100e069d42a52354b20d522ed045d0c59e25dc3",
+          "closed_reports": 2
+        },
+        "QVerifierReplay": {
+          "source": "6415aeb3f8fea7a24634a5fd61ed38f751d4baedd83e34410af2432f5e4c3c65",
+          "object": "2fd429e3a090294c8958f92679f2996c9fdaca3d73e7ba4d71c4236d8c887c21",
+          "closed_reports": 2
+        },
+        "QVerifierLocal": {
+          "source": "e09aae12a19642096e26533ed46b5ff2156fdc14236402a145ab567fb6fcbc03",
+          "object": "9d39ab52732e6e830e2f290539867eb5157cc352a44d02f778dc1e6834764e78",
+          "closed_reports": 4
+        },
+        "QVerifierCode": {
+          "source": "595f92a108b345e86e8bcf5df081058913ef804d22190199a3aef90b9f790c98",
+          "object": "34881b3a4e99bcb7ebff38745513c3cdef0544b015759f3da1998752e744fe47",
+          "closed_reports": 2
+        }
+      },
+      "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "kernel_exit": 0
+    },
+    "packed": {
+      "units": {
+        "QVerifierDigits": {
+          "source": "73f24ccdf912dc4b83a1b561536d47413e05f0bd05edeb562cd009737ea3dd36",
+          "object": "f4d47c40952465990d34d459ad90d64a5f69ff125c156da2c564161b86f0cf74",
+          "closed_reports": 2
+        },
+        "QVerifierPointers": {
+          "source": "80419380c0ff3918495b1ee3de88dd1b711e61891d6bac4e2f7541310165eb1c",
+          "object": "7f5203e000a7bf6cfa7dde896c7fc1bf686a70ca737a5b09dc3aed889b953757",
+          "closed_reports": 2
+        },
+        "QVerifierTape": {
+          "source": "df95931502372b37182a350743b959ff4717ccc3df71461f67ea268f9cf85df6",
+          "object": "bdd260cd82754f2e13da4bb44b535855070e315d23874d44aad0f63a95e8446b",
+          "closed_reports": 4
+        },
+        "QVerifierPackedCut": {
+          "source": "c906227d4642cb2d3e9036f220b366aa5338f3b4ba0772e014c949e126e97972",
+          "object": "cf7e5b85632b7547533109a573a5e080d08bfbab32dc990c89ebc810a361ce70",
+          "closed_reports": 5
+        },
+        "QVerifierExecution": {
+          "source": "82deb799dff7e34e4c80eddd791500764bd9a110cad891e97c4815ca3e1a8cb6",
+          "object": "488cbac55c601bbf3b6c89ea7e46a1dbf66361e7907c1cbd94de476252bfd590",
+          "closed_reports": 4
+        },
+        "QVerifierTapeRead": {
+          "source": "bf6decdd6079044bfa1391392bd884f409bed16f6f9649434da2398e89f13496",
+          "object": "45c3fdbda6447089377be7ac87dc24fdf3b648e52086949940c6f3adc5ac8e78",
+          "closed_reports": 2
+        },
+        "QVerifierResidues": {
+          "source": "4cd120afa3f77e1d881107bac8597987bba0729558dfbe9ab802d6ce000b073a",
+          "object": "4c7ea2d8deec425b30eb71bedf5f3ed1bb5a73ab39df0f4af5a4433d211f7806",
+          "closed_reports": 1
+        },
+        "QVerifierWordCost": {
+          "source": "fd30b42bfc3517b9994ce5a3e00d4c44fdd69aee2db76a925d5337f736c307b3",
+          "object": "0232098a8e6fce0072bc643c2476ed2459353c6476faddad3c08bbf2c3e87b62",
+          "closed_reports": 3
+        },
+        "QVerifierPackedRun": {
+          "source": "d3cab43c3767a5aea7bb8d4469231aa90087912072a68a291ed85d052d682bb4",
+          "object": "2793ec420ccb6288a2e9cb085f99dd3fae7582151458c029446c609265b97870",
+          "closed_reports": 4
+        },
+        "QVerifierHilbert": {
+          "source": "54222ec23be27af73678f6993e5ff19c9d316fc21b403c688adb695a611ac212",
+          "object": "ec2ff6688ac5a7229791e2cb8063a81d4af22305a7019bdb9a9d8725f2dc361b",
+          "closed_reports": 3
+        }
+      },
+      "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "kernel_exit": 0
+    }
+  },
+  "evidence_sha256": "202b2555b5cfca49a2d6e83c4c234661febf566dc22ba75629f833f1583470bc",
+  "members": 70
+}

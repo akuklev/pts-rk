@@ -1,0 +1,1125 @@
+{
+  "status": "PASS",
+  "universal_transfer_accepted": true,
+  "independent_complete_final_C_verification": true,
+  "parent_certificates_used": false,
+  "Rust_producer_used": false,
+  "network_used": false,
+  "C_address_space_limit_set": false,
+  "bundle_manifest_sha256": "7b76445ab7c354b7957109e257a7994d6bb6fc3fddad4d6f19e3726fd630b451",
+  "steps": [
+    {
+      "name": "build-original-C",
+      "command": [
+        "gcc",
+        "-O2",
+        "-DHIGHWATER",
+        "main.c",
+        "-o",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072"
+      ],
+      "returncode": 0,
+      "log": "build-original-C.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.8653305699990597,
+      "children_max_rss_kib": 56900
+    },
+    {
+      "name": "complete-result-original-C",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 0,
+      "log": "complete-result-original-C.log",
+      "log_sha256": "f1a9653dbcfb29c32b09e60def5e98d2e80f1bb5ceaf198fa6d5c2d248143743",
+      "seconds": 3.271287786003086,
+      "children_max_rss_kib": 510156,
+      "specification_sha256": "7d55e0bdd3522cad93aa4b67b396791da563ea43a6cb25037fc35d31c9bd0a8e"
+    },
+    {
+      "name": "negative-00",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-00.log",
+      "log_sha256": "057b2e33e846586bd486d1864e6db153a5370d66847cea929da6f21ad69097bc",
+      "seconds": 3.32176003800123,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "d443a0ddca649860bef16997aa262781c76ac3556e79599f9921834b6015bbd4",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-01",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-01.log",
+      "log_sha256": "11c099c738bc2528ddfaf5e493ef26f4eba3258b64feb5c09b047bf109144d88",
+      "seconds": 3.2716105159997824,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "d77635ca516b51622c7db139dc5052abb35527d9878ae2eec0ead284e7f1631e",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-02",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-02.log",
+      "log_sha256": "638af19a4f5dce681cd52e2fe2d5988ed5e35b60e5758ffc3ed3ea11ae514d38",
+      "seconds": 3.321638488996541,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "e0fbdc10aaeaa5f1335b792864424dd395614c9249b2b0e1981c5d9b555d78f8",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-03",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-03.log",
+      "log_sha256": "85421129544f80646b8ff867635b73f0192dac2180527703b731155d35396d2c",
+      "seconds": 3.2715253950009355,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "2cf2607f320bee089014428c6d79d3dc9d131450b097580c4c7733c4fa403840",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-04",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-04.log",
+      "log_sha256": "1118cabeb09ed103cfcedba8f783ec25dbcb3ea3a6eb14a85d16a2878d8825b0",
+      "seconds": 3.2715496710006846,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "dbb4baee3ec57666486ebdc8f266d5827cf52d3adf67b80e67df0f64d9a37c59",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-05",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-05.log",
+      "log_sha256": "a1909fb11eaaac5742a2c670258d18ede18c23dd88fd919466b3e38fa865906d",
+      "seconds": 3.3215927830024157,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "0a0df0c1d5dc5d7f656162d057976763297aecaf3f3f8ad43e007dc05ec74bf0",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-06",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-06.log",
+      "log_sha256": "2d0237f40f140bf559ec8655425cc9cd9a7d28649c0e2f81f20f1a1d7712c27b",
+      "seconds": 3.271500979004486,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "47f0381d742500d236d894dc940a5277599acced4dc07a743407adde641fe61d",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-07",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-07.log",
+      "log_sha256": "679d02ce82614ffa3e35b146a70d2a2879670c72f362300834d05f7abc699a74",
+      "seconds": 3.3219028289968264,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "a31ef326d53852c330d78c063d33e1556a6917a0df935ff81b8abe07c4e58130",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-08",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-08.log",
+      "log_sha256": "48ecb6419f5612146cebb1841e6521baa2e5bdc3fd642491efd9104bb8ce1f10",
+      "seconds": 3.2716954159986926,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "04c93b41d2e18e492f3df4b91ea778c4f6ec530a93a62af09a5432b4fdc8139f",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-09",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-09.log",
+      "log_sha256": "74dbab4c224375f72b34c3495c37883bdf872647374c5b610b39bdb0b57df0b2",
+      "seconds": 3.2222184560014284,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "3dd820c6247b6c3d790aa2dd4a29b9f76dad82db2829d685abbbf9c397888037",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-10",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-10.log",
+      "log_sha256": "596df4e92c3ded878d929d28e1eea5cac7a10efdf08da8c0e82498695d5160bb",
+      "seconds": 3.2714842979985406,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "d7d268ac929c859cfd94fcf742df4832c7f0781547e76cdac7550147272ffd41",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-11",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-11.log",
+      "log_sha256": "182b3b7ea027a44c2eab66a4080a03e4c2b9511994fa20d7283ffa026c88c38d",
+      "seconds": 3.322099140001228,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "2010d7b3fe176d2d23eed28324f7b58a34569a45cad8e68ded509296495759fb",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-12",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-12.log",
+      "log_sha256": "8d091517bf0f2de06604c193bf99a33084134699b389c18bfefc7bbe20b16497",
+      "seconds": 3.3218796649962314,
+      "children_max_rss_kib": 512588,
+      "specification_sha256": "f2b9f3a8ba8e7ef574a02d60816426a395e2f5b3a51f87acf2c97d971a4eaaee",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-13",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-13.log",
+      "log_sha256": "416f200f21a70b124c657c7c913386ddff2ff637d25a061864aacac3e55f6350",
+      "seconds": 3.3217225069965934,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "ad9aa6101eb4a0c72b69cd5f188808283d467bbb1239faa8efd868e31e42e264",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-14",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-14.log",
+      "log_sha256": "47bde5bef0fe4da8ecc44342a4392ac26ceb8fbb0c25174f9f171e1abfdab9cc",
+      "seconds": 3.321629291996942,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "0e82a9c31ffc733a7083419904e68bc26dfc6b2e3e712bfcff107fa09414bd94",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-15",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-15.log",
+      "log_sha256": "91c8815ba0b5648877b72f0c50fc95652859ad357544bd44cb59f9a25b270d31",
+      "seconds": 3.371696237998549,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "a137f52af0842b32e77bb220d0f6caa9560474b7ca6fbb0f786101c9c5b7d9db",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-16",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-16.log",
+      "log_sha256": "bba740c897ce9934a13c87ea2a9f531b98c165015ce6729e515e313e87700757",
+      "seconds": 3.2720937600024627,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "d90713b4514f5cd3e8b75c7c2588a90bd41176ce3255fd03abfdde5895d9e7eb",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-17",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-17.log",
+      "log_sha256": "261cc83ba07229af0134ea6af486240faac61f0becb11adbb08c8e5d20489f7e",
+      "seconds": 3.321992098004557,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "f121f487a4b23783297cb4d83c111f8c28800e1de981bc5760ed77c134d7f0c0",
+      "expected_rejection_at": "hds_large_sum_margin_truth",
+      "precise_rejections": [
+        "at hds_large_sum_margin_truth: expression mismatch"
+      ]
+    },
+    {
+      "name": "negative-18",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-18.log",
+      "log_sha256": "d2619a11706aea4e3a3099789426c49c02898e09eb46ef3173e4ba1340b9564c",
+      "seconds": 3.2704029029991943,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "52944a6926de7f8f048512ede7e33eabbc5fa2d55035853979cbebff5ae013c9",
+      "expected_rejection_at": "hds_remove_finite_sum_margin",
+      "precise_rejections": [
+        "at hds_remove_finite_sum_margin: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-19",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-19.log",
+      "log_sha256": "8cdca82231bbe3b40dc1028c3c5355697701a0dda5914c64f6942092a72327c7",
+      "seconds": 3.2718105950043537,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "5d3bd8170281825497939a8a9c5a2227762f6fb783d99ea4eaf0a01920bef930",
+      "expected_rejection_at": "hds_remove_finite_sum_margin",
+      "precise_rejections": [
+        "at hds_remove_finite_sum_margin: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-20",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-20.log",
+      "log_sha256": "ebc1ada863de1316f8fa63eff1a643f1018e87bd1c229f685070b842c05e4b9a",
+      "seconds": 3.2710744719952345,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "c9351d470525baf0579cfbc7f343dbae237ae9ff98896f8ade4f1cbf675753ae",
+      "expected_rejection_at": "hds_remove_finite_sum_margin",
+      "precise_rejections": [
+        "at hds_remove_finite_sum_margin: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-21",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-21.log",
+      "log_sha256": "6628812cc7a118207b78acaa4ef1813e898538abc75b9e2cf0510c972b96c179",
+      "seconds": 3.220824719996017,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "487e3eedebe043e9a6be530157fc4380ce9799880bc045b2ac94328947c3fb9b",
+      "expected_rejection_at": "hds_remove_finite_sum_margin",
+      "precise_rejections": [
+        "at hds_remove_finite_sum_margin: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-22",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-22.log",
+      "log_sha256": "4d1abaf9953913ed56db4401c423cab4f7fcf85014071403980005708e22e033",
+      "seconds": 3.22154473199771,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "55c25648df9b5436040fd8f1cfe31a61a6c7e56a6517e031dab19e7f5680ab59",
+      "expected_rejection_at": "hds_remove_finite_sum_margin",
+      "precise_rejections": [
+        "at hds_remove_finite_sum_margin: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-23",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-23.log",
+      "log_sha256": "15f6a63368d02685af260e589bc11110705c5a929770579aa83e4462d5f101b2",
+      "seconds": 3.2713318390015047,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "9c7c20d7dcbbcbe46da77567a80f868ba740ce999dfec99637c11758eba1c0a8",
+      "expected_rejection_at": "hds_remove_finite_sum_margin",
+      "precise_rejections": [
+        "at hds_remove_finite_sum_margin: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-24",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-24.log",
+      "log_sha256": "86a22cc11b88f557c4b5c5e568d04c71980c801ca235821a36d8cd5e0a454597",
+      "seconds": 3.271847133997653,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "bd4739c12f84a41a08ca063bea8355c838cb49e204adef338f51e7847fa14099",
+      "expected_rejection_at": "hcd_ea_proof_full_nat",
+      "precise_rejections": [
+        "at hcd_ea_proof_full_nat: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-25",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-25.log",
+      "log_sha256": "313f5fa05d0bea396b9628616f508a53bcabf7d0533b883d9a11b3485280088c",
+      "seconds": 3.2714839870022843,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "bfe1fd4c0ecfc0dd22ee45385ac12a86f0f089e556bb953a3909caac4711104f",
+      "expected_rejection_at": "hcd_ea_proof_full_nat",
+      "precise_rejections": [
+        "at hcd_ea_proof_full_nat: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-26",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-26.log",
+      "log_sha256": "9655d5582ecf9478ef7a8a6974f1faca6925a01cf8925dd94903c9f4f3d978a5",
+      "seconds": 3.271223875002761,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "889343d56719189a297398e6a5bed4a93c1fe833751fd59c47072fc0725b05b5",
+      "expected_rejection_at": "hcd_ea_proof_full_nat",
+      "precise_rejections": [
+        "at hcd_ea_proof_full_nat: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-27",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-27.log",
+      "log_sha256": "69c6ab091970298de5878170a23f77bb6cb66b4eb06ba1953cd4ca4f069c44fd",
+      "seconds": 3.2715145249967463,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "eb43410cd9fa6e21adb90ce31ae7468b19ebd96438e96830b2a7c2c561586e00",
+      "expected_rejection_at": "hcd_ea_proof_full_nat",
+      "precise_rejections": [
+        "at hcd_ea_proof_full_nat: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-28",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-28.log",
+      "log_sha256": "fd296792bbb0d061494f717e5108c21ad47ffcffd2194c6a187083f02f9e7aa6",
+      "seconds": 3.271956320000754,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "40d6e951568f968067a4aadd2d63d78cdcc5edefe1c35aaf71af500fbc7de7a9",
+      "expected_rejection_at": "hct_double_s_forward_certificates",
+      "precise_rejections": [
+        "at hct_double_s_forward_certificates: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-29",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-29.log",
+      "log_sha256": "6f275e7a2b6ca585b68c2cd09c8938ba0835b55fb02686ae3e04a52b63e19fb9",
+      "seconds": 3.271240897003736,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "81c6a05bae5d6421a5403c556858be498f06e598d9ffda7227d1760ebfe3761e",
+      "expected_rejection_at": "hct_double_s_forward_certificates",
+      "precise_rejections": [
+        "at hct_double_s_forward_certificates: expression mismatch"
+      ]
+    },
+    {
+      "name": "negative-30",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-30.log",
+      "log_sha256": "f12ef3a1cca9d093604cd79df0cdb8e7208005b32fe6fb8afe9b7a6fcb553939",
+      "seconds": 3.2713035060005495,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "3bb06fe2bd4c2e5265acfd9cb637c5f47d5309b40af1ee805f013fe2258a8b0e",
+      "expected_rejection_at": "hct_double_s_forward_certificates",
+      "precise_rejections": [
+        "at hct_double_s_forward_certificates: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-31",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-31.log",
+      "log_sha256": "48a730ace4776f2131c7df0f2e676e36321dc6bbe6af689010d8109a43b750db",
+      "seconds": 3.2211678290041164,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "e58846910a404f63ed9b32addc08a01f9d4235cca23e205a95015e3f148d43e8",
+      "expected_rejection_at": "hct_double_s_forward_certificates",
+      "precise_rejections": [
+        "at hct_double_s_forward_certificates: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-32",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-32.log",
+      "log_sha256": "0d58a5ada7ff9ad49ef2d6c087906cf7e432ca7426f4386629bd0c5771e5f20e",
+      "seconds": 3.2717093030005344,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "c28472816dbd395684e090e473f89b37192fdf1347235359d449efe25db89ff1",
+      "expected_rejection_at": "hct_double_s_forward_certificates",
+      "precise_rejections": [
+        "at hct_double_s_forward_certificates: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-33",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-33.log",
+      "log_sha256": "eabc4d0b1c3cb29bdb5af1d513015ebf16d662cc47552bbe2466ebea186a2f34",
+      "seconds": 3.171242099997471,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "0bb7fb0dbd69408ba219ccb23431d577ad14cd046f9e2b55e446d7284c21953a",
+      "expected_rejection_at": "hct_has_margin_certificate_type",
+      "precise_rejections": [
+        "at hct_has_margin_certificate_type: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-34",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-34.log",
+      "log_sha256": "a55d3919f46c523e0cdefa8846b9647e9afdadb9f6a7563d8c3c455234891c6e",
+      "seconds": 3.1712161700052093,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "742c70feeaba7c23afb57d4bb256b9b964613c105f3bab3a060a2b6e92a3f818",
+      "expected_rejection_at": "hct_s_forward_certificates",
+      "precise_rejections": [
+        "at hct_s_forward_certificates: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-35",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-35.log",
+      "log_sha256": "3409d0a7d1eaf7a8709b8e32244f9782e79a32422ccfb9b847a97edb99ec01f0",
+      "seconds": 3.1713209100053064,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "37d87a669e08de9ef148c69711a81e9b55ade721d16318f68af7011f165407da",
+      "expected_rejection_at": "hct_s_reverse_certificates",
+      "precise_rejections": [
+        "at hct_s_reverse_certificates: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-36",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-36.log",
+      "log_sha256": "0df353feffb6ce525e5ec3b96debf341c29e30a72ca3970e44f8d8cb720d1167",
+      "seconds": 3.1214838980013155,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "e995af7d36ada108806ee350bd076d1223c5f382950a0c77c393d095a2754c4b",
+      "expected_rejection_at": "hct_s_equivalence",
+      "precise_rejections": [
+        "at hct_s_equivalence: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-37",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-37.log",
+      "log_sha256": "8c02f08136b9d33428405b8778b435923b4a3d8f718b6909338373ce208187fd",
+      "seconds": 3.1718017880048137,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "24c112e0badc5d83252e05733d0914de875a7d1a322899103f6ef1068152703c",
+      "expected_rejection_at": "hct_s_forward_certificates",
+      "precise_rejections": [
+        "at hct_s_forward_certificates: expression mismatch"
+      ]
+    },
+    {
+      "name": "negative-38",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-38.log",
+      "log_sha256": "e7a58ef99a8bb775ed501e48042a9a34c09a895b55a7be93afc1c37648a5dddd",
+      "seconds": 3.1212057509983424,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "b0fe5e21922daf3f215505c84a6d7f8fd890b728c3a8562546fa1d5ba1a21c68",
+      "expected_rejection_at": "hct_s_forward_certificates",
+      "precise_rejections": [
+        "at hct_s_forward_certificates: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-39",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-39.log",
+      "log_sha256": "6c4796661c649ea080c9f76391c38995eba087de460bf7d37568b05a0296ddcf",
+      "seconds": 3.17089770900202,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "37e07ee2349e7bceb797765a7fa7c68d2d441d3499fe5c4fe47d10f140f5324e",
+      "expected_rejection_at": "hct_s_forward_certificates",
+      "precise_rejections": [
+        "at hct_s_forward_certificates: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-40",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-40.log",
+      "log_sha256": "d2cb157af8e050f7275e382b178aa24f4af4aba583b0958d491c886a33aacf8c",
+      "seconds": 3.1713067019954906,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "217acf54e24f0448fa673662165049bbaf9903a7d6f4b6a40619a32747d9d096",
+      "expected_rejection_at": "hct_s_forward_certificates",
+      "precise_rejections": [
+        "at hct_s_forward_certificates: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-41",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-41.log",
+      "log_sha256": "192f475652eabbf9fcf9e19761f0cefd271f9be98a270eb3f3eff6017a6af10f",
+      "seconds": 3.1712211900012335,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "b758158c003e4ea71ad2d5a7718803d88d8a6075974deed0a51523c311783579",
+      "expected_rejection_at": "hct_s_reverse_certificates",
+      "precise_rejections": [
+        "at hct_s_reverse_certificates: expression mismatch"
+      ]
+    },
+    {
+      "name": "negative-42",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-42.log",
+      "log_sha256": "d9cc82c5db5c9de4cb699aca5bef43f5064555bb62f264e2d6095b11149de32f",
+      "seconds": 3.1209873190018698,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "e474129f0b99072e9a60df9bb9f86c13afad42efb5846969767ae8d590f50c63",
+      "expected_rejection_at": "hct_s_reverse_certificates",
+      "precise_rejections": [
+        "at hct_s_reverse_certificates: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-43",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-43.log",
+      "log_sha256": "93784e0092e2856ab89b03698989dfab7fcaaecc08b52d34d4259e4debe7aef3",
+      "seconds": 3.171408984999289,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "084e4c8a1d3fffe429e98f16dbf1744c94786861f773b30c0ca664eb60bc9367",
+      "expected_rejection_at": "hct_s_reverse_certificates",
+      "precise_rejections": [
+        "at hct_s_reverse_certificates: expression mismatch"
+      ]
+    },
+    {
+      "name": "negative-44",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-44.log",
+      "log_sha256": "1ae7d8f76da2c13481f6028277150d418dca8d1c9fd6a0af7fcaa95bc6f687f4",
+      "seconds": 3.171421648999967,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "0d28b6fe66c99e575feb92736e43b2c7b37900f31c4eb2f42b9e9f104cca2228",
+      "expected_rejection_at": "hct_s_reverse_certificates",
+      "precise_rejections": [
+        "at hct_s_reverse_certificates: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-45",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-45.log",
+      "log_sha256": "dafc2b380c04833a311154c9361ee929daf439101a03a74a8c8960ed69854c38",
+      "seconds": 3.221676100001787,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "8bc5d92ef9d11cdd644d2b34519802e4568eb34fc792cde965b2a17820fa3fd4",
+      "expected_rejection_at": "hct_s_equivalence",
+      "precise_rejections": [
+        "at hct_s_equivalence: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-46",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-46.log",
+      "log_sha256": "1cc8d7951b9f6e24295f962235b9a34505f3648c9ab0dfebad045811c2632e1e",
+      "seconds": 3.221094921005715,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "6234b22a99438fffa45015501f8c0d98ae07d23b1be1cea8df741ce6d3374674",
+      "expected_rejection_at": "hct_s_equivalence",
+      "precise_rejections": [
+        "at hct_s_equivalence: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-47",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-47.log",
+      "log_sha256": "41dfc4e1a42ffc8bb9dfd1cf454ca96276a012b4b8006c751b4f93b2b02eab75",
+      "seconds": 3.1710261710031773,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "0d09f432653a798e1d638fe8e8161ad12d8fd67e93bc179e2cd64f1397efacdf",
+      "expected_rejection_at": "hct_s_equivalence",
+      "precise_rejections": [
+        "at hct_s_equivalence: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-48",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-48.log",
+      "log_sha256": "91d710d04662215ca5d6f8e447fd93f617f9cd497495044c26ab4f3f41756efb",
+      "seconds": 3.271499746995687,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "6610bd7d804a07f4437d54368a868505c1a88b6013010a2d477e852148cdd210",
+      "expected_rejection_at": "hseaf_original_nonlogical_truth",
+      "precise_rejections": [
+        "at hseaf_original_nonlogical_truth: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-49",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-49.log",
+      "log_sha256": "f3aec4b780fd52d9ed7fa1f0a30a3ed5944809791486c2de53adeb530757a3dc",
+      "seconds": 3.321383666996553,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "56f8ee73545b4f989254b78bc6d1050101ae049beab54a1e35340a5248447dbb",
+      "expected_rejection_at": "hseaf_double_to_sum_valid",
+      "precise_rejections": [
+        "at hseaf_double_to_sum_valid: expression mismatch"
+      ]
+    },
+    {
+      "name": "negative-50",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-50.log",
+      "log_sha256": "39b137796d608331681b9ec3cb2d3b12eef2197cc690f1f309a28f6a51aa0eba",
+      "seconds": 3.271592201999738,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "b6d7cecc046fa307e5e9e5565688318ed078b94a34a9d8a49333602b0249ae0f",
+      "expected_rejection_at": "hseaf_double_to_sum_valid",
+      "precise_rejections": [
+        "at hseaf_double_to_sum_valid: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-51",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-51.log",
+      "log_sha256": "ce2a3b9773ac92d4c37fe0370b4eccc1d268b355fa44d0cc580c69d947005ff0",
+      "seconds": 3.3221329340012744,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "14dbe82195749639152c368c46194474920195fc310df9d3a1499d2a1c60441d",
+      "expected_rejection_at": "hseaf_double_to_sum_valid",
+      "precise_rejections": [
+        "at hseaf_double_to_sum_valid: expression mismatch"
+      ]
+    },
+    {
+      "name": "negative-52",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-52.log",
+      "log_sha256": "bfcb20cb4baef89acd56fff794f6bbe4a7d6e06943a5d7998ebaa79e82bc1140",
+      "seconds": 3.271281604000251,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "f9039b0b7489648952a1acc0ef7ec8ced0ec7acfed10c528cd6430c92e2ad56f",
+      "expected_rejection_at": "hseaf_double_to_sum_valid",
+      "precise_rejections": [
+        "at hseaf_double_to_sum_valid: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-53",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-53.log",
+      "log_sha256": "8aea441bab8da96d6450bd43f5029fe569f40b98a565363851ca1180d2b611a9",
+      "seconds": 3.2214419480005745,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "38e33a69e64ddd0f3b9139cb8eabd26e788de1ea04fce83677abed3a8a68dcfa",
+      "expected_rejection_at": "hseaf_double_to_sum_valid",
+      "precise_rejections": [
+        "at hseaf_double_to_sum_valid: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-54",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-54.log",
+      "log_sha256": "fe50593ebe70c3ee6e8bedc6ddde1226dab5259f4454891e5f9e1f8d9a4c0beb",
+      "seconds": 3.2716200439972454,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "3cd4aab5714270b4765fb39485f21cfe068f8d4d2e42527c1798f808f20f18d1",
+      "expected_rejection_at": "hsd_ea_double_to_sum",
+      "precise_rejections": [
+        "at hsd_ea_double_to_sum: expression mismatch"
+      ]
+    },
+    {
+      "name": "negative-55",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-55.log",
+      "log_sha256": "d0cf29374af0af312423a4284b13323ff51c293f1f2d3d94331eee942a117aff",
+      "seconds": 3.321740662002412,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "4845c84ab808389bed98c8b146667900178eb5cb2431cd55f4caa7424e689d6d",
+      "expected_rejection_at": "hsd_ea_double_to_sum",
+      "precise_rejections": [
+        "at hsd_ea_double_to_sum: expression mismatch"
+      ]
+    },
+    {
+      "name": "negative-56",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-56.log",
+      "log_sha256": "318fa7c2ca134c027f9975af4c2838d54e9f935ade5738ed11c7f521fadaed7d",
+      "seconds": 3.2711041689981357,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "e0b6d9021950edc154ce3ba21329eb61e1cb76a0a7c43e9d3fc692a0b1f16169",
+      "expected_rejection_at": "hsd_ea_double_to_sum",
+      "precise_rejections": [
+        "at hsd_ea_double_to_sum: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-57",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-57.log",
+      "log_sha256": "495f2f7952aa6be414e11abddb7e710e88364cd126a8d543628c0eb81065c355",
+      "seconds": 3.2707740740006557,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "1e3bb7c36f1306486e9fc264cfa830c9efa79a7c711f6f6eb7bc38a1a5623982",
+      "expected_rejection_at": "hsd_ea_double_to_sum",
+      "precise_rejections": [
+        "at hsd_ea_double_to_sum: expression mismatch"
+      ]
+    },
+    {
+      "name": "negative-58",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-58.log",
+      "log_sha256": "b49d219f03b8b3e615257eb6fa22fbfbf5b9f78a3b839aadf08ea50cc7b7f726",
+      "seconds": 3.2711025059979875,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "c480fb047999c5a9c113cb17a2bbfac3752bc88a60b334aefa0e7c864af44db4",
+      "expected_rejection_at": "hsd_ea_double_to_sum",
+      "precise_rejections": [
+        "at hsd_ea_double_to_sum: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-59",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-59.log",
+      "log_sha256": "cd37b89e70d59015576ca85049a62570557a0a05b41dd19da5d9ce5b5e390fea",
+      "seconds": 3.2714283509994857,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "7ee828a88099105aa977f1c9b576c8d866e772fa7a973a736247ef7b360fea9a",
+      "expected_rejection_at": "hsd_ea_double_to_sum",
+      "precise_rejections": [
+        "at hsd_ea_double_to_sum: unify failure at term"
+      ]
+    },
+    {
+      "name": "negative-60",
+      "command": [
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/verification-run/mm0-c-stack1024-heap131072",
+        "/tmp/hw-linux-mm0.ZIs6VEdzlk/bundle/certificate/final.mmb"
+      ],
+      "returncode": 255,
+      "log": "negative-60.log",
+      "log_sha256": "c832de3eb6608889304110fb1c38c0b98aed458fd83eaf4417e0da9571c843ae",
+      "seconds": 3.2711934780018055,
+      "children_max_rss_kib": 512656,
+      "specification_sha256": "1d7663082a01c3b7dcd0f1792d0c31fe914ae8024c4a2af6dfb3f606ea7c6744",
+      "expected_rejection_at": "hsd_ea_double_to_sum",
+      "precise_rejections": [
+        "at hsd_ea_double_to_sum: unify failure at term"
+      ]
+    }
+  ],
+  "fixed_audit": {
+    "clause_count": 13604,
+    "axiom_count": 28,
+    "required_clauses_checked": [
+      "hct_has_margin_certificate",
+      "hct_has_margin_certificate_type",
+      "hct_s_forward_certificates",
+      "hct_s_reverse_certificates",
+      "hct_s_equivalence",
+      "hct_double_s_forward_certificates",
+      "hcf_ea_proof_finite_margin",
+      "hcr_h_proof_ea",
+      "hcd_ea_proof_full_nat",
+      "hds_large_sum_margin_truth",
+      "hds_remove_finite_sum_margin",
+      "hseaf_original_nonlogical_truth",
+      "hseaf_double_to_sum_valid",
+      "hsd_ea_double_to_sum"
+    ]
+  },
+  "configured_C_capacity_changes": [
+    {
+      "file": "verifier_types.c",
+      "macro": "UNIFY_STACK_SIZE",
+      "before": 256,
+      "after": 1024,
+      "additional_static_bytes": 3072
+    },
+    {
+      "file": "verifier_types.c",
+      "macro": "HEAP_SIZE",
+      "before": 65536,
+      "after": 131072,
+      "additional_static_bytes": 262144
+    }
+  ],
+  "integrity_passed": true,
+  "final_certificate_sha256": "88beb11b90d0a22530b07dab18bedbd430e5e9ae5dd8955e9e2d26aaa800e611",
+  "final_fixed_sha256": "7d55e0bdd3522cad93aa4b67b396791da563ea43a6cb25037fc35d31c9bd0a8e",
+  "physical_controls": 61,
+  "suite_memberships": 66,
+  "rebuilt_C_sha256": "429122cae03d2c8e9920eaf9314c3b3e09879a7b9ce57b4a9eb105e64a01f1c9",
+  "recorded_original_build_C_sha256": "89795747760b890a0856f8db76915bbb40ee70502d35e876cc16433431f664bd",
+  "binary_hash_may_differ_with_local_compiler": true,
+  "all_exact_negative_controls_passed": true,
+  "C_invoked": true,
+  "C_source_rebuilt": true
+}

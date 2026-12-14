@@ -1,7 +1,7 @@
 (** Bounded shift construction for consecutive variables, remembering the
     elementary bounds of both the actual source and the constructed target. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
   ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticInductionSyntax ArithmeticPrefixRules
   ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticClauseAssignments ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
   ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
@@ -60,10 +60,10 @@ Lemma at_bounded N W T A k : bounded (at_code N W T A k).
 Proof. apply alls_bounded,point_bounded. Qed.
 Lemma at_rename N W T A k f : rename_formula f (at_code N W T A k)=
   at_code (rename_term f N) (rename_term f W) (rename_term f T) (rename_term f A) (rename_term f k).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst N W T A k s : subst_formula s (at_code N W T A k)=
   at_code (subst_term s N) (subst_term s W) (subst_term s T) (subst_term s A) (subst_term s k).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst N W T A k : inst k (property N W T A)=at_code N W T A k.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename N W T A f : rename_formula (lift_rename f) (property N W T A)=

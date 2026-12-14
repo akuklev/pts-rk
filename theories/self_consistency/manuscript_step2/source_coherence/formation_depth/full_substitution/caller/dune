@@ -1,0 +1,11 @@
+(rocq.theory
+ (name ManuscriptFullCutCaller)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticDecoration
+  ManuscriptArithmeticTyping ManuscriptArithmeticElaboration ManuscriptArithmeticPass ManuscriptSourceCoherence
+  SourceInduction ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptPassPreservation
+  ManuscriptSourceSix ManuscriptFormationGraph ManuscriptHeightEquality ManuscriptFormationOperator
+  ManuscriptPassLabels ManuscriptSourceTyping ManuscriptFormationOffer ManuscriptFormationJoin
+  ManuscriptTraceRegularity ManuscriptComparisonNodes ManuscriptComparisonCases ManuscriptSourceWrites
+  ManuscriptFormedBinder ManuscriptTaggedProduct ManuscriptFullCutFunding ManuscriptFullCutApplication
+  ManuscriptSourceDescendants ManuscriptFundedBoard))

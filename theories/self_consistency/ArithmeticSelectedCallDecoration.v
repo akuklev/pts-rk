@@ -2,7 +2,7 @@
     its two child decorations using the exact domain and codomain grades of
     the replacement lambda, at any retained binder depth. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticFactTransport ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticMaximumFunctionality
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticSelectedProductRoot ArithmeticSelectedProductPrefix
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticSelectedCallDecoration.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation var:=(unary TVar).
@@ -25,7 +25,6 @@ Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation grades:=ArithmeticRankedLookupInterfaces.grades.
 Local Abbreviation view:=ArithmeticMaximumFunctionality.view.
 Local Abbreviation marked:=ArithmeticApplicationGradeDecoration.marked.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition at_parts G X F n D U V c cv a i b j d E x y T A B e1 v1 e2 v2 t h z Q
  (M:derives G (ready X))(F0:derives G (frame F X))(R:derives G (root (prefixes X) n D U V c cv a i b j))
  (P:derives G (pre (prefixes X) n D d E))(N:derives G (number (obs X) x d))(V0:derives G (view (Succ i) j cv))

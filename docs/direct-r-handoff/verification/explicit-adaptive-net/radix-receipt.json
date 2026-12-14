@@ -1,0 +1,300 @@
+{
+  "recorded_utc": "2026-12-13T12:19:41+00:00",
+  "research_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "git_state": "Local uncommitted changes in a shared working tree.",
+  "upstream": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "toolchain": [
+    "dune                3.23.1",
+    "ocaml-base-compiler 4.14.2",
+    "rocq-core           9.2.0",
+    "rocq-equations      1.3.2+9.2",
+    "rocq-stdlib         9.1.0"
+  ],
+  "reproduce": [
+    "DIRECT_R_JOBS=1 make -C explicit rocq",
+    "make -j1 -C explicit verify",
+    "python3 -B docs/direct-r-handoff/verification/explicit-adaptive-net/check_radix.py",
+    "python3 -B docs/direct-r-handoff/verification/explicit-adaptive-net/check_sparse_views.py"
+  ],
+  "verification_directory": "/private/tmp/ptsrk-radix-paper.57Ez3YDB",
+  "audit": "Fresh single-job Dune builds with cache disabled. Compiled production and research in two invocations in the same new absolute directory. Compared the complete recursive kernel context against the independent pristine upstream. The coverage stage checked source hashes against the build, every library, every named declaration and the number of printed reports.",
+  "stages": {
+    "versions": {
+      "command": "opam list --installed --short --columns=name\\,version rocq-core ocaml-base-compiler dune rocq-equations rocq-stdlib",
+      "started_utc": "2026-12-13T12:04:46Z",
+      "finished_utc": "2026-12-13T12:04:46Z",
+      "exit_code": 0,
+      "log_sha256": "3abd04975ee47c28750d2ac6533e5afb2be545321bdc5b95d6bad205a7b939ce"
+    },
+    "archive": {
+      "command": "git archive --format=tar -o /private/tmp/ptsrk-radix-paper.57Ez3YDB/release-audit/upstream.tar 723cf2ec61c737ae82ba33d2e7db44f650122b0e dune-project theories",
+      "started_utc": "2026-12-13T12:04:46Z",
+      "finished_utc": "2026-12-13T12:04:47Z",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unpack": {
+      "command": "tar -xf /private/tmp/ptsrk-radix-paper.57Ez3YDB/release-audit/upstream.tar -C /private/tmp/ptsrk-radix-paper.57Ez3YDB/release-audit/upstream",
+      "started_utc": "2026-12-13T12:04:47Z",
+      "finished_utc": "2026-12-13T12:04:47Z",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "upstream-build": {
+      "command": "opam exec -- dune build -j 1 --cache=disabled --display=short --no-buffer --root /private/tmp/ptsrk-radix-paper.57Ez3YDB/release-audit/upstream --build-dir /private/tmp/ptsrk-radix-paper.57Ez3YDB/release-audit/baseline theories/Ranks.vo",
+      "started_utc": "2026-12-13T12:04:47Z",
+      "finished_utc": "2026-12-13T12:04:50Z",
+      "exit_code": 0,
+      "log_sha256": "f655900100e99545fc22b75fa45d3a4c5da389381b972b63c98e727d86307896"
+    },
+    "upstream-kernel": {
+      "command": "opam exec -- rocq check -bytecode-compiler yes -o -Q /private/tmp/ptsrk-radix-paper.57Ez3YDB/release-audit/baseline/default/theories PTSrk PTSrk.Ranks",
+      "started_utc": "2026-12-13T12:04:50Z",
+      "finished_utc": "2026-12-13T12:04:57Z",
+      "exit_code": 0,
+      "log_sha256": "db54279bb8dc971f93a6f590ab567bb54d2ae92bf1cbc8f17146b7c49cbb7646"
+    },
+    "production": {
+      "command": "opam exec -- dune build -j 1 --cache=disabled --display=short --no-buffer --root /Users/akuklev/air/pts-rk --build-dir /private/tmp/ptsrk-radix-paper.57Ez3YDB/release-audit/build @theories/ExplicitPTS/audit",
+      "started_utc": "2026-12-13T12:04:57Z",
+      "finished_utc": "2026-12-13T12:15:05Z",
+      "exit_code": 0,
+      "log_sha256": "44a2def65e02dce1128376ec4e7a6108c1660e8b5926dff855843706a0125fc9"
+    },
+    "research": {
+      "command": "opam exec -- dune build -j 1 --cache=disabled --display=short --no-buffer --root /Users/akuklev/air/pts-rk --build-dir /private/tmp/ptsrk-radix-paper.57Ez3YDB/release-audit/build @theories/ExplicitPTS/audit theories/ExplicitPTS/research/AdaptiveMarker.vo theories/ExplicitPTS/research/BitonicKeys.vo theories/ExplicitPTS/research/BitonicWork.vo theories/ExplicitPTS/research/OccurrenceViews.vo theories/ExplicitPTS/research/RadixAddressed.vo theories/ExplicitPTS/research/RadixCachedRow.vo theories/ExplicitPTS/research/RadixCatalog.vo theories/ExplicitPTS/research/RadixCatalogCost.vo theories/ExplicitPTS/research/RadixComparison.vo theories/ExplicitPTS/research/RadixConnectedLookup.vo theories/ExplicitPTS/research/RadixExamples.vo theories/ExplicitPTS/research/RadixFile.vo theories/ExplicitPTS/research/RadixFixedLevel.vo theories/ExplicitPTS/research/RadixFront.vo theories/ExplicitPTS/research/RadixGroups.vo theories/ExplicitPTS/research/RadixInteraction.vo theories/ExplicitPTS/research/RadixLevel.vo theories/ExplicitPTS/research/RadixLevelGather.vo theories/ExplicitPTS/research/RadixLookup.vo theories/ExplicitPTS/research/RadixOccurrenceGroups.vo theories/ExplicitPTS/research/RadixOperands.vo theories/ExplicitPTS/research/RadixOrder.vo theories/ExplicitPTS/research/RadixPaddedGather.vo theories/ExplicitPTS/research/RadixPartition.vo theories/ExplicitPTS/research/RadixPortSort.vo theories/ExplicitPTS/research/RadixPorts.vo theories/ExplicitPTS/research/RadixPrepare.vo theories/ExplicitPTS/research/RadixPreparePorts.vo theories/ExplicitPTS/research/RadixReadPorts.vo theories/ExplicitPTS/research/RadixScan.vo theories/ExplicitPTS/research/RadixScanPorts.vo theories/ExplicitPTS/research/RadixSerial.vo theories/ExplicitPTS/research/RadixSharp.vo theories/ExplicitPTS/research/RadixSortedRead.vo theories/ExplicitPTS/research/RadixWordScan.vo theories/ExplicitPTS/research/RadixWork.vo theories/ExplicitPTS/research/SparseSeams.vo theories/ExplicitPTS/research/SparseViewNames.vo",
+      "started_utc": "2026-12-13T12:16:56Z",
+      "finished_utc": "2026-12-13T12:17:37Z",
+      "exit_code": 0,
+      "log_sha256": "1b9c257dc805e45cab6ed858ad59af466a3f36f1f8a3521877f62cbea10ebdd2"
+    },
+    "kernel": {
+      "command": "opam exec -- rocq check -bytecode-compiler yes -o -Q /private/tmp/ptsrk-radix-paper.57Ez3YDB/release-audit/build/default/theories PTSrk PTSrk.ExplicitPTS.Audit PTSrk.ExplicitPTS.research.AdaptiveMarker PTSrk.ExplicitPTS.research.BitonicKeys PTSrk.ExplicitPTS.research.BitonicWork PTSrk.ExplicitPTS.research.OccurrenceViews PTSrk.ExplicitPTS.research.RadixAddressed PTSrk.ExplicitPTS.research.RadixCachedRow PTSrk.ExplicitPTS.research.RadixCatalog PTSrk.ExplicitPTS.research.RadixCatalogCost PTSrk.ExplicitPTS.research.RadixComparison PTSrk.ExplicitPTS.research.RadixConnectedLookup PTSrk.ExplicitPTS.research.RadixExamples PTSrk.ExplicitPTS.research.RadixFile PTSrk.ExplicitPTS.research.RadixFixedLevel PTSrk.ExplicitPTS.research.RadixFront PTSrk.ExplicitPTS.research.RadixGroups PTSrk.ExplicitPTS.research.RadixInteraction PTSrk.ExplicitPTS.research.RadixLevel PTSrk.ExplicitPTS.research.RadixLevelGather PTSrk.ExplicitPTS.research.RadixLookup PTSrk.ExplicitPTS.research.RadixOccurrenceGroups PTSrk.ExplicitPTS.research.RadixOperands PTSrk.ExplicitPTS.research.RadixOrder PTSrk.ExplicitPTS.research.RadixPaddedGather PTSrk.ExplicitPTS.research.RadixPartition PTSrk.ExplicitPTS.research.RadixPortSort PTSrk.ExplicitPTS.research.RadixPorts PTSrk.ExplicitPTS.research.RadixPrepare PTSrk.ExplicitPTS.research.RadixPreparePorts PTSrk.ExplicitPTS.research.RadixReadPorts PTSrk.ExplicitPTS.research.RadixScan PTSrk.ExplicitPTS.research.RadixScanPorts PTSrk.ExplicitPTS.research.RadixSerial PTSrk.ExplicitPTS.research.RadixSharp PTSrk.ExplicitPTS.research.RadixSortedRead PTSrk.ExplicitPTS.research.RadixWordScan PTSrk.ExplicitPTS.research.RadixWork PTSrk.ExplicitPTS.research.SparseSeams PTSrk.ExplicitPTS.research.SparseViewNames",
+      "started_utc": "2026-12-13T12:17:37Z",
+      "finished_utc": "2026-12-13T12:18:37Z",
+      "exit_code": 0,
+      "log_sha256": "b0837c54ab023da30e225988d15eb6fa5b8ca0ea9c0f51b1b09a0b4d6dc9a036"
+    },
+    "assumptions": {
+      "command": "diff -u /private/tmp/ptsrk-radix-paper.57Ez3YDB/release-audit/upstream-kernel.context /private/tmp/ptsrk-radix-paper.57Ez3YDB/release-audit/kernel.context",
+      "started_utc": "2026-12-13T12:18:37Z",
+      "finished_utc": "2026-12-13T12:18:37Z",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "coverage": {
+      "command": "python3 - /Users/akuklev/air/pts-rk /private/tmp/ptsrk-radix-paper.57Ez3YDB/release-audit",
+      "started_utc": "2026-12-13T12:18:37Z",
+      "finished_utc": "2026-12-13T12:18:38Z",
+      "exit_code": 0,
+      "log_sha256": "9ca9b59606cbb0d27048e4edeb60490631c30b8336b148a42db385017af93afb"
+    }
+  },
+  "checks": {
+    "radix": {
+      "command": "python3 -B docs/direct-r-handoff/verification/explicit-adaptive-net/check_radix.py",
+      "started_utc": "2026-12-13T12:13:13Z",
+      "finished_utc": "2026-12-13T12:13:14Z",
+      "exit_code": 0,
+      "log_sha256": "f7c64e0f5d7326d67f09c89e4c7971ea2d61a529d528cf7cd5320fabb942033d"
+    },
+    "views": {
+      "command": "python3 -B docs/direct-r-handoff/verification/explicit-adaptive-net/check_sparse_views.py",
+      "started_utc": "2026-12-13T12:13:14Z",
+      "finished_utc": "2026-12-13T12:13:48Z",
+      "exit_code": 0,
+      "log_sha256": "1a013d940c354e91de66c85e47da7c207edf1400d492b2e3a8db0c9475616caf"
+    },
+    "fixtures": {
+      "command": "python3 /private/tmp/ptsrk-radix-paper.57Ez3YDB/check-fixtures.py",
+      "started_utc": "2026-12-13T12:19:24Z",
+      "finished_utc": "2026-12-13T12:19:25Z",
+      "exit_code": 0,
+      "log_sha256": "08728d3d799a063f813cfe49702bd8c493931b14fee4f7cca665ceaa99c6882a"
+    },
+    "paper": {
+      "command": "make -j1 -C explicit verify",
+      "started_utc": "2026-12-13T12:19:25Z",
+      "finished_utc": "2026-12-13T12:19:33Z",
+      "exit_code": 0,
+      "log_sha256": "9e83ec4b23c2b70ff3421824c6c53382b78386bc4647c2b02accf13e88c0bed7"
+    },
+    "pdf-footnote": {
+      "command": "texlua /private/tmp/ptsrk-paper-quasilinear.PylxHLu4/footnote.lua",
+      "started_utc": "2026-12-13T12:19:33Z",
+      "finished_utc": "2026-12-13T12:19:33Z",
+      "exit_code": 0,
+      "log_sha256": "1557567717590dbf91a306e43cad03f87e9f04c80e5cf323b7c45e0f98914e2e"
+    },
+    "pdf-text": {
+      "command": "gs -q -dNOPAUSE -dBATCH -sDEVICE=txtwrite -sOutputFile=/private/tmp/ptsrk-radix-paper.57Ez3YDB/proofsheet-%02d.txt explicit/Explicit-PTS-rk.pdf",
+      "started_utc": "2026-12-13T12:19:33Z",
+      "finished_utc": "2026-12-13T12:19:33Z",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "abstract-time-work": {
+      "command": "python3 /private/tmp/ptsrk-radix-paper.57Ez3YDB/paper-words.py",
+      "started_utc": "2026-12-13T12:19:33Z",
+      "finished_utc": "2026-12-13T12:19:33Z",
+      "exit_code": 0,
+      "log_sha256": "d09b270143cfc26a8802c19cb9ec1927705831b4c5ca56e8dc58827280dbd560"
+    }
+  },
+  "verified": {
+    "named_declarations_closed": 268,
+    "libraries_kernel_checked": 779,
+    "coverage_lines": 567,
+    "kernel_context": "CONTEXT SUMMARY\n===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms:\n    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>",
+    "kernel_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "main_and_extended_badges": [
+      "57",
+      "60"
+    ],
+    "rendered_abstract_table": "plied as a serial binary stream of n bits in O(n) parallel time with O(n·logn) total work. This linear bound is optimal for a stream read from one end.\nInteraction net, serial bits                 Θ(n) O(nlogn)                   Θ(n)          O(nlogn)\nAbstract prefix, exact work exponent, both table columns, and both extended-edition hashes checked.",
+    "extended_footnote": "Page 2 · GoToR · Explicit-PTS-rk-extended.pdf · rectangle 157.0 102.8 264.3 114.1",
+    "pass_differential": "21885 input arrays and 44005 stable radix passes passed.",
+    "view_differential": {
+      "all_views": {
+        "argument_bank_cells": 574,
+        "different_outputs": 147,
+        "materialized_equalities": 728,
+        "max_per_level": 749,
+        "mixed_per_level": [
+          749,
+          627,
+          460,
+          322,
+          240,
+          194,
+          180,
+          178,
+          178,
+          178,
+          178
+        ],
+        "operand_cells": 804,
+        "operand_count": 26,
+        "piece_count": 1577,
+        "queries": 728,
+        "symbolic_width": 2048,
+        "views": 178
+      },
+      "overlapping_arguments": {
+        "conceptual_copy_tokens": 453,
+        "distinct_arguments": 21,
+        "intervals": 79,
+        "queries": 474,
+        "resident_tokens": 79
+      },
+      "repeated_holes": {
+        "accept": 2883,
+        "hole_with_open_arg_rejects": 35240,
+        "no_hole_with_open_arg_accepts": 777,
+        "open_arg": 56440,
+        "queries": 152320
+      },
+      "stress": {
+        "argument_bank_cells": 21,
+        "max_per_level": 12134,
+        "mixed_per_level": [
+          12134,
+          10953,
+          9031,
+          7441,
+          6256,
+          5594,
+          5039,
+          4526,
+          3999,
+          3310,
+          2197,
+          2147,
+          2095,
+          2095
+        ],
+        "operand_cells": 13844,
+        "operand_count": 4,
+        "piece_count": 24295,
+        "queries": 20,
+        "symbolic_width": 16384,
+        "views": 2095
+      },
+      "substitution": {
+        "accept": 2015,
+        "hole_with_open_arg_rejects": 31584,
+        "no_hole_with_open_arg_accepts": 614,
+        "open_arg": 50400,
+        "queries": 127008
+      }
+    },
+    "rocq_examples": "The repository tests execute valid and rank-modified nested compact files, an empty file, and the same stream with a trailing bit. The auxiliary run additionally checked the two word-level interfaces.",
+    "rocq_fixture_log": "opam exec -- rocq c -q -Q /private/tmp/ptsrk-radix-paper.57Ez3YDB/dev/default/theories PTSrk /private/tmp/ptsrk-radix-paper.57Ez3YDB/integrated_fixtures.v\nClosed under the global context\nClosed under the global context\nClosed under the global context\nClosed under the global context\nClosed under the global context\nClosed under the global context\nClosed under the global context\nClosed under the global context\nMaximum resident set reported by getrusage (bytes on Darwin) 527810560",
+    "prior_fresh_audit": {
+      "counts": [
+        249,
+        775
+      ],
+      "coverage_sha256": "c463c43bd9be1456bc65c4a0834265f0d3ce0275b4f64c78d13f74bf9b72b322"
+    }
+  },
+  "research_sources_sha256": {
+    "AdaptiveMarker.v": "73ca4b8289b3b00b53ace49015b5c9c26d7380b4e4e9e4618001197084c536c9",
+    "BitonicKeys.v": "18bb60c8d6e3a6376e15e22874f6d1110d7b01395d59f92a884d8db0155e4fef",
+    "BitonicWork.v": "e632ec76666617e0ce9d9986faa562d82a9def8f0c8db69896deec5c328c15a7",
+    "OccurrenceViews.v": "fd0a99662dacde8219c8cf51e957530affaca2907be46f783192e248299f6a3d",
+    "RadixAddressed.v": "a757fd6d959913e715b5344799bf8b960ea906bf04b1254db7271b4fe49346b1",
+    "RadixCachedRow.v": "4d16106b9e18ef847e8bf2ea70dc84d55b898c01d3e89e546233204c031efb38",
+    "RadixCatalog.v": "17ad65cdacaf945ca67d19bb5d53ea56959fcbf0a03745ab425522fd3bec810f",
+    "RadixCatalogCost.v": "998b29ba4eb05a76b7f2884d7c02608eff79988664404199c7c2cca4a4f8a23f",
+    "RadixComparison.v": "b1bf4cca5074826c539924cccf7df24a1cfe6f72f0bb502618440e651cf428a9",
+    "RadixConnectedLookup.v": "080a30f76a194f7d4fe20859898c07c538be3e95bd8fecaa4ece9bef550c3057",
+    "RadixExamples.v": "de90c6f5cbd92e2af218db86325e6cb9445784b34e91099c0da8a37497475a0c",
+    "RadixFile.v": "af1bce6ee510930a60aefd37ef2ecf833e1ab56cd801d43d1d3dfac0ecd15006",
+    "RadixFixedLevel.v": "e5d11f45365afca680160493eb1922294cbbd9985d45a3fc5a08977ebb520459",
+    "RadixFront.v": "8ec97fff7eb4004a71d9b35c35d8e57d8f159b2f56f20d2be5c8722a4b97ee0a",
+    "RadixGroups.v": "c0b91cfc4c55693fc4dbf441feac8065fdd13c306b702cce0e75307469e36cc9",
+    "RadixInteraction.v": "eca54abe41ce396ee515c3717103c958c144c132cf7caadb2254c5efbccdd874",
+    "RadixLevel.v": "1fa17f6e9af5840a363480b6c07bd503cc7b6c5c890c9911b6c22a87fbdd2925",
+    "RadixLevelGather.v": "a89d6e1f7fed7f557a0f7279034f881b76c8e493842c590f3846f15f6de3e9c2",
+    "RadixLookup.v": "57ca40dc25d98bb9cb9f7b9d381fa76ea71387bff62f337e7f315899c9c7d2c9",
+    "RadixOccurrenceGroups.v": "efd34e9bd29a60c28c06bfe3ae54bb8fcaf9b5ed8a39e61035708fcfe23d51ba",
+    "RadixOperands.v": "4c6ec17ddc570e49215347d0061302269c424c96ff7aac9137c90bff499b2d38",
+    "RadixOrder.v": "8039d2c02db5588b2d65bbe2ae36d0c970b6ff51aded339578e94d5b41c1729c",
+    "RadixPaddedGather.v": "2b6c237fc8b2d774051020a63e9fd9743489e90b41df7e33ffe0e2a62d97fd39",
+    "RadixPartition.v": "6f9b2384f9a28470d16ebbe2c2e37e48b9c33a5675e5f956d78eb0444a8c7654",
+    "RadixPortSort.v": "133b9d92575543840189f0b2031fd516183d428c2e848a615bd6fa4e7fb772f4",
+    "RadixPorts.v": "971e27a1b75ad50f63905c651a99ee47686f5f836b28e1645263e2461a7425a6",
+    "RadixPrepare.v": "8954440a3e9ea04850da0f7654dd3faeedb257bb11fbab07c622b39484530467",
+    "RadixPreparePorts.v": "c7dee947ef9d52b99097711a2a8e561306909e5c933d799f32e1913480ba0bf4",
+    "RadixReadPorts.v": "cd2810fc0f6ee2dde0c98ee19547337aa21765a854c80ca3a5f0d1b717cf3d38",
+    "RadixScan.v": "801163a580de7fc0fe055d56a934055394c41fa5dd5d050b260e7a2e5746c36c",
+    "RadixScanPorts.v": "1fd15623de061b4a02adcaaa511c015c769df89dec85f219b553849bd668a5dd",
+    "RadixSerial.v": "cac98439e6f875671a6eb12044c3909f43f1c92a97108599e2da13779295430f",
+    "RadixSharp.v": "2ca6fabb7c744bb7c34966c9b793b9f1d61addab7f4cd739cda47386aa3f8faf",
+    "RadixSortedRead.v": "347a5735386e393ba0a9e97e2086679a370db76a323e7f668699f927cc3f2210",
+    "RadixWordScan.v": "c81421649216b029e7631de8d3485cfedca07f9a64938184d88de2db03d3c96f",
+    "RadixWork.v": "54b453fce7a6aa88729176538b4703e64530904cea2abce425e7f360d1f82a52",
+    "SparseSeams.v": "45f1b7c38e2012c77b72945e78158d40048da157b610aaea4cfe9afb7ae14b4e",
+    "SparseViewNames.v": "b4fb2d3a4b2d032a44ae6ef0f8feaafd1cc44de1b621578ba2757bc95c7eddd1"
+  },
+  "artifacts_sha256": {
+    "explicit/Explicit-PTS-rk.tex": "9b7e291eb1da22e9b3f7ab57493c9f33d82064907e521d1adc27de6c67b43e32",
+    "explicit/Explicit-PTS-rk.pdf": "09fb1cbc03e5295685394dcc4b0c8a52b0a11ebc0fd6c9d9858595a9a6a91266",
+    "explicit/Explicit-PTS-rk-extended.tex": "c4023a3db0d7fb2ac4caf52538c06eb80c94554aabad4e132f32a7676e1e65ee",
+    "explicit/Explicit-PTS-rk-extended.pdf": "24257d1a0078634d1ab9d2787c6ef56c4da98e3f4a77e41bc3d0f32423dd6d5b",
+    "explicit/rocq.html": "43d208394663c728f8e2226a8c9d13601a906aced01b6c25192b7164cab4508a",
+    "docs/direct-r-handoff/verification/explicit-adaptive-net/radix.py": "decf0ba6da76e645c9212a4a5c2778b8174e077838632a41918d1197fa84c9e7",
+    "docs/direct-r-handoff/verification/explicit-adaptive-net/sparse_views.py": "7abb52608ec24dfdffeab1ec8f0a3549d2e6464b1305910399dd908485966e74",
+    "docs/direct-r-handoff/verification/explicit-adaptive-net/check_radix.py": "533627981a14ff8f4a0d799886e2396bace4726722e43ee9758fa548cea35352",
+    "docs/direct-r-handoff/verification/explicit-adaptive-net/check_sparse_views.py": "1291c6642c9a28d3a7fc505281139e273ab0a3704718b0c678165d31b314e3ba"
+  },
+  "scope": {
+    "serial_language": "RadixSerial.serial_decision; RadixAddressed.beta_addresses; RadixFixedLevel.serial_fixed_level",
+    "physical_sort_and_gather": "RadixPortSort.verified_sort; RadixPaddedGather.serialized_connected_lookup; RadixLevelGather.physical_level",
+    "work_and_sharpness": "RadixPaddedGather.serial_catalog_kernel_work; RadixSharp.accepted_family_work",
+    "conditional_serial_composition": "RadixFront.finite_extension_serial",
+    "remaining": "Provide the balanced-bank implementation that wires the radix catalog, raw framing, scope, typing and remaining requests to one verdict wire with O((q+1) ell^2) total interactions and polylogarithmic rounds. Presently the complete costed interaction-net trace uses the extended pair-table checker."
+  }
+}

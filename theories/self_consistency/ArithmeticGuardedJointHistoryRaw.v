@@ -2,7 +2,7 @@
     local model, lift its exact row into the fixed table, and run precisely
     the remaining passes. The output is never supplied by the caller. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticModelCarrier ArithmeticParallelPassBounds ArithmeticParallelPassData ArithmeticParallelPassObservation
  ArithmeticParallelRoundResources ArithmeticTowerFixedIteration ArithmeticTermTowerBounds ArithmeticTowerRowSyntax ArithmeticTowerSyntax ArithmeticDigitBounds
  ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticAdditionCancellation ArithmeticProjectedRawInput ArithmeticFusedZeroFrameWitnesses
@@ -12,7 +12,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticParallelPassObservation.ArithmeticParallelPassObservation
  ArithmeticGuardedJointHistorySyntax.ArithmeticGuardedJointHistorySyntax ArithmeticGuardedJointHistorySupply.ArithmeticGuardedJointHistorySupply
- ArithmeticGuardedJointHistoryTrace.ArithmeticGuardedJointHistoryTrace.
+ ArithmeticGuardedJointHistoryTrace.ArithmeticGuardedJointHistoryTrace EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation seg:=ArithmeticTowerSyntax.segment.
 Local Abbreviation digit:=ArithmeticBoundedDigits.digitF. Local Abbreviation last:=ArithmeticParallelRoundResources.last. Local Abbreviation adv:=ArithmeticTowerFixedIteration.advance.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate. Local Abbreviation ready:=ArithmeticParallelPassBounds.ready. Local Abbreviation scopes:=ArithmeticParallelPassBounds.scopes.
@@ -21,7 +21,6 @@ Definition pair p M q w i b a:=And (Le i (p 1))(And(body_digit p i b)(And(arg_di
  (And(Le (Add (Succ(p 0))b) w)(And(scope M q (Succ(p 0))b)(And(Le (Add(p 0)a) w)(scope M q (p 0)a)))))).
 Lemma pair_ren p M q w i b a f:rename_formula f (pair p M q w i b a)=pair (ren f p)(rn f M)(ren f q)(rn f w)(rn f i)(rn f b)(rn f a).
 Proof. unfold pair,body_digit,arg_digit;cbn [rename_formula];rewrite !ArithmeticBoundedDigitSubstitution.bounded_digit_rename,!ArithmeticParallelPassData.scope_rename;reflexivity. Qed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Theorem construct G p h M B T q j w i b a (I:layout p M q)(mr:derives G (ready M q))(sg:derives G (seg h M B T))
  (rm:derives G (model (p 6)(p 7)(Succ(p 6))))(cap:derives G (Le M (p 6)))
  (room:derives G (Le (last (adv 155 j)i)h))(dw:derives G (digit T B j w))(d:derives G (pair p M q w i b a)):derives G (request p i b a).

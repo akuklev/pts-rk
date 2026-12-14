@@ -1,0 +1,10 @@
+{
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "overlay": {
+    "docs/direct-r-handoff/STEP2-AUDIT-ROOTS.txt": "0fd7ebd156102ced5ab85e107d10eea8a7c227f0cf3d34abcef299d7a4d5d481",
+    "theories/self_consistency/ArithmeticFusedSelectedGuardedFormation.v": "bbc1e46586bcf8a5a945850b08bbeead4ae0df4a4388feedf44fde85dde690d0",
+    "theories/self_consistency/ArithmeticFusedSelectedResultCaptured.v": "3bb0c34b7f4db939f8533ea36683be9482f05a0d9965b3b1ccf11095df7d22de",
+    "theories/self_consistency/ArithmeticFusedSelectedResultComponents.v": "37a94e061ef74a18fa54740fd2b017b673f670fdf93436345571a9eb57a43606",
+    "theories/self_consistency/dune": "1e4b8d1df93eb7ba26ac69b6a45c0ed5d49eeb706c5d8eba402dd7d67b1ba7be"
+  }
+}

@@ -2,7 +2,7 @@
     The two actual tables already bound their digits. Scoping in the fixed
     syntax table gives a uniform comparison independent of the sweep count. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticAdditionOrder ArithmeticParallelPassObservation ArithmeticObservedPassScope
  ArithmeticNormalHistorySyntax ArithmeticNormalHistoryNodeSyntax ArithmeticWorkerBodyParallelProgram ArithmeticSuperdevelopment ArithmeticTermTowerBounds
  ArithmeticSuperdevelopmentSquareAt ArithmeticSuperdevelopmentSubstitutionScope ArithmeticParallelPassBounds ArithmeticTypedSourceGreedyReplay
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticGuardedHistoryComparison.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation rf:=rename_formula. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame. Local Abbreviation cost:=ArithmeticObservedPassScope.cost.
 Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history. Local Abbreviation super:=ArithmeticSuperdevelopment.model. Local Abbreviation pass:=ArithmeticWorkerBodyParallelProgram.pass.
@@ -26,7 +26,6 @@ Lemma supplied_ren p n x w box A S H B F f:rf f (supplied p n x w box A S H B F)
 Proof. unfold supplied;cbn [rf rename_formula];rewrite !model_rename,ArithmeticSuperdevelopment.model_rename,ArithmeticObservedPassScope.cost_ren,fact_rename,
  !ArithmeticTermTowerBounds.iterate_rename,ArithmeticParallelPassBounds.raw_rename,ArithmeticSuperdevelopmentSubstitutionScope.limit_rename,
  ArithmeticSuperdevelopmentSquareAt.law_rename;unfold data;cbn [rename_term];rewrite !ArithmeticParallelPassBounds.runs_rename,ArithmeticParallelPassBounds.forms_rename;reflexivity. Qed.
-Local Ltac get h:=first [exact h|exact (and_left _ _ _ h)|let b:=constr:(and_right _ _ _ h) in get b].
 Theorem compare G p q n x y u v len L K w box A S H B F (mp:derives G (frame p))(mq:derives G (frame q))
  (start:derives G (pass A H n x y))(left:derives G (hist (p 0)(p 5)n x u len L))(right:derives G (hist (q 0)(q 5)n y v len K))
  (s:derives G (supplied p n x w box A S H B F)):derives G (pass A H n u v).

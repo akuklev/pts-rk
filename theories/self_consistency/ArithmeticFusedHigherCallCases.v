@@ -1,20 +1,19 @@
 (** Split the newly consumed operand. Arbitrary-grade non-lambdas use the
     guarded worker. Low-grade lambdas use the rank-two worker. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDiscreteOrder ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticCheckerProgram ArithmeticFusedHigherReturnCost ArithmeticFusedHigherRankTwoHistory ArithmeticSourceBinderOffsets ArithmeticFusedOuterSourceSelect
  ArithmeticSourceTypedEndpoint ArithmeticParallelPassObservation ArithmeticTypedSourceParallelContractum ArithmeticFusedZeroFrameWitnesses ArithmeticGuardedOperandCases
  ArithmeticGuardedArgumentEndpoint ArithmeticGuardedArgumentSelection ArithmeticGuardedSourceArgument ArithmeticFusedHigherNeutralRaw.
 Module ArithmeticFusedHigherCallCases.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation one:=(Succ Zero). Local Abbreviation two:=(Succ one). Local Abbreviation rn:=rename_term. Local Abbreviation tower:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation inc:=ArithmeticFusedHigherReturnCost.room.
 Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work. Local Abbreviation frm:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation run:=ArithmeticTypedSourceParallelContractum.next. Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed. Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda. Local Abbreviation guarded:=ArithmeticGuardedArgumentEndpoint.input.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition data P N q n D A U a av t C c v u z L M r i:=And (conditions P)(And (inc N v)(And (Le (syntax_bound P) v)(And (Le (normal_bound P) v)
  (And (arg P n D U A a av)(And (work true P n D A t C c)(And (frm q)(And (run q n t U L r u)(And (run q n C U M r z)(Eq r (Succ i)))))))))).
 Lemma data_ren P N q n D A U a av t C c v u z L M r i f:rename_formula f (data P N q n D A U a av t C c v u z L M r i)=data

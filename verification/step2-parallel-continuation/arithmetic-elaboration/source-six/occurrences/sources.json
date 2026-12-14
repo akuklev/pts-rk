@@ -1,0 +1,37 @@
+[
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "name": "Receiver",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/Receiver.v",
+    "sha256": "52e3c5f4f63f3200822f62d9fb03732000bdade2ee0281e3fec016ab946df305"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "name": "WrittenEndpoints",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/WrittenEndpoints.v",
+    "sha256": "6d5e080411e7a17e84545d779ccee71fee6ba062a13fb27b36cf174b4489a9af"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "name": "PhysicalCongruence",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/PhysicalCongruence.v",
+    "sha256": "e25061700368ab88d183bc372f2630fcdbe3af75414392a4b0860f690b3b8e93"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "name": "ChurchCongruence",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ChurchCongruence.v",
+    "sha256": "82951f95934b198260ae6d04914f1a6ca0f8f6f054dd8bdeb7b61de9604c6083"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "name": "SignedBeta",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedBeta.v",
+    "sha256": "417ac6d31131ee07dbe34c1541c1802f4a633796070304d0458810584fa866e0"
+  }
+]

@@ -2,7 +2,7 @@
     the scope and size bounds for original variable typing. Only the
     corresponding lookup or the selected operand judgment remains. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer
  ArithmeticFusedSymbolicCapturedFrontier ArithmeticFusedSymbolicCapturedRoot ArithmeticFusedSymbolicVariableSource ArithmeticFusedSymbolicVariableDepth
  ArithmeticFusedSymbolicVariableTarget ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicLambdaReturn ArithmeticFusedSymbolicSortedSite ArithmeticFusedSymbolicSortedLeaves
@@ -10,13 +10,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicVariablePoints.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation var:=(unary TVar). Local Abbreviation srt:=(unary TSort). Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window.
 Local Abbreviation live:=ArithmeticFusedSymbolicCapturedFrontier.live. Local Abbreviation st:=ArithmeticFusedSymbolicSortedSite.state.
 Local Abbreviation needs:=ArithmeticFusedSymbolicVariableTarget.obligations. Local Abbreviation depth:=ArithmeticFusedSymbolicVariableDepth.depth.
 Local Abbreviation path:=ArithmeticFusedSymbolicSortedGraph.path. Local Abbreviation vertex:=ArithmeticFusedSymbolicSortedGraph.vertex.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
 Definition full G Q Z p q r t x h y j rounds H K s D C a
  (mq:derives G (conditions Q))(mz:derives G (conditions Z))(incl:derives G (inc Q Z))(pay:derives G (price Q Z))
  (site:derives G (live Q Z p q (ArithmeticFusedSymbolicCapturedRoot.root Q r t x h y j rounds H K)s D C))(shape:derives G (Eq(s 4)(var a)))

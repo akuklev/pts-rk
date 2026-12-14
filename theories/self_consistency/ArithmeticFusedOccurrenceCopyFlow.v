@@ -4,7 +4,7 @@
     graphs and the original lambda's lexical guard are read from the
     respective certified firings. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticRankedRedexProgram
  ArithmeticRankedOccurrenceInduction ArithmeticLiftedPassInvariant ArithmeticUniformSweepSite ArithmeticUniformSweepProvenance
  ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta ArithmeticUniformContractumSupply ArithmeticUniformStampObservers
@@ -15,7 +15,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticSourceModelWitnesses.
 Module ArithmeticFusedOccurrenceCopyFlow.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
- ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation lam:=(binary TLam). Local Abbreviation app:=(binary TApp). Local Abbreviation var:=(unary TVar).
 Local Abbreviation stamp:=ArithmeticRankedRedexProgram.app_stamp. Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp.
@@ -28,7 +28,6 @@ Local Abbreviation shared:=ArithmeticSharedApplicationReturn.shared. Local Abbre
 Local Abbreviation move:=ArithmeticOccurrenceCopyDescent.move. Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models.
 Local Abbreviation dec:=ArithmeticFusedOccurrenceCopySweep.decorated. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation origin:=ArithmeticLambdaCallOrigin.origin. Local Abbreviation orig:=ArithmeticOriginalApplicationOccurrences.origin.
-Local Ltac get H:=first[exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 
 Record firing G fp:=Firing {
  observer:fs; family:fs; before:fs; after:fs; price:term; old:bool;

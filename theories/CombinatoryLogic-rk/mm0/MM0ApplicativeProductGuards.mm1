@@ -34,14 +34,8 @@ pub theorem mm0ACPFirstClassifierScoped (n a b d: nat):
  $ ptsScoped (len G) (mm0ACSubject d) /\
    (ptsLifted 0 (mm0ACSubject d) D1 /\
    (ptsLifted 0 D1 D2 /\ ptsEquivalentAt (len G) (mm0ACClassifier e) (ptsPi (mm0ACSubject d) (ptsU b)))) $;
-theorem acPGScope (G b d e D1 D2: nat):
- $ mm0ACPGuardFrame G b d e D1 D2 -> ptsScoped (len G) (mm0ACSubject d) $ = 'anl;
-theorem acPGLift (G b d e D1 D2: nat):
- $ mm0ACPGuardFrame G b d e D1 D2 -> ptsLifted 0 (mm0ACSubject d) D1 $ = 'anrl;
-theorem acPGLift2 (G b d e D1 D2: nat):
- $ mm0ACPGuardFrame G b d e D1 D2 -> ptsLifted 0 D1 D2 $ = '(syl anl anrr);
-theorem acPGArgument (G b d e D1 D2: nat):
- $ mm0ACPGuardFrame G b d e D1 D2 -> ptsEquivalentAt (len G) (mm0ACClassifier e) (ptsPi (mm0ACSubject d) (ptsU b)) $ = '(syl anr anrr);
+do (frame-projections 'mm0ACPGuardFrame
+  '(acPGScope acPGLift acPGLift2 acPGArgument));
 theorem acPGDomain (G a b d e D1 D2: nat):
  $ mm0ACPGuardFrame G b d e D1 D2 -> ptsEquivalentAt (len G) (mm0ACClassifier (mm0ACArrow a b d)) (ptsU (suc a)) $ =
  '(mpd (a1i mm0ACArrowClassifierBeta) @ syl acPRedEquality @ syl mm0ACArrowClassifierScoped acPGScope);

@@ -2,7 +2,7 @@
     models, captured environment and fixed numerical reservation. Codomain
     normality is derived from original body typing in the terminal model. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticArgumentPruning ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedModelSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticFusedFutureFrameEntries
  ArithmeticFusedZeroSelection ArithmeticFusedZeroSelectionActions ArithmeticFusedZeroModelChoice ArithmeticFusedReentryCarrier
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedCapturedBody.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation sort:=(ArithmeticCheckerProgram.unary TSort).
 Definition inputs O S0 s v k C Env t B b:=And (ArithmeticFusedCapturedCall.inputs O S0 s v k C Env t B)
  (ArithmeticTypedEnvironmentSyntax.typing O k C B (sort b)).
@@ -26,7 +26,6 @@ Lemma answers_ren O s v k C Env t B b f:rename_formula f (answers O s v k C Env 
  (rename_term f Env) (rename_term f t) (rename_term f B) (rename_term f b).
 Proof. unfold answers;cbn [rename_formula];rewrite !ArithmeticFusedCapturedPrefix.answer_ren,
  ArithmeticArgumentPruning.unary_rename;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
 Definition codomain_inputs G O S0 s v k C Env t B b (H:derives G (inputs O S0 s v k C Env t B b)):
  derives G (ArithmeticFusedCapturedCall.inputs_for true t O S0 s v k C Env B (sort b)).
 Proof. pose proof (and_left _ _ _ H) as BODY;pose proof (and_right _ _ _ H) as CODE.

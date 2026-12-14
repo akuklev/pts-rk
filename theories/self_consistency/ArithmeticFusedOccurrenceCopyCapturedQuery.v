@@ -2,7 +2,7 @@
     operand, including its reducing, nonlambda, and nonzero-depth cases.
     Both transitions refer to the same preceding firing and label. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticRankedRedexCases ArithmeticRankedRedexProgram ArithmeticRankedCompactRows
  ArithmeticUniformStampObservers ArithmeticUniformRankedNodes ArithmeticUniformSweepSite ArithmeticUniformSweepProvenance ArithmeticUniformSweepBetaSource ArithmeticUniformSweepFamily
  ArithmeticLiftedPassEdges ArithmeticOffsetSubstitutionSetup ArithmeticOffsetSubstitutionCarrier ArithmeticOffsetShiftCoherenceSetup ArithmeticOccurrenceCopyDescent
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedOccurrenceCopyCapturedQuery.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases.
+ ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size.
 Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame. Local Abbreviation call:=ArithmeticUniformSweepProvenance.call. Local Abbreviation site:=ArithmeticUniformSweepSite.site.
 Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models. Local Abbreviation move:=ArithmeticOccurrenceCopyDescent.move. Local Abbreviation hit:=ArithmeticFusedOccurrenceCopyChoice.picked.
@@ -22,7 +22,6 @@ Local Abbreviation lex:=ArithmeticFusedSelectedOrigins.motive. Local Abbreviatio
 Local Abbreviation core Q:=(ArithmeticFusedOccurrenceCopySweep.enrich(ArithmeticFusedOccurrenceCopyMotive.linked(ArithmeticFusedOccurrenceCopyDeep.nested lex Q)Q)).
 Local Abbreviation raw:=ArithmeticCheckerFacts.fact. Local Abbreviation src:=ArithmeticOffsetSubstitutionSetup.source_bound. Local Abbreviation src_table:=ArithmeticOffsetSubstitutionSetup.source_table.
 Local Abbreviation dst:=ArithmeticOffsetSubstitutionSetup.raw_source_bound. Local Abbreviation dst_table:=ArithmeticOffsetSubstitutionSetup.raw_source_table.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let r:=constr:(and_right _ _ _ H)in get r].
 Theorem returned G Q p q old s r P d i j
  (S:site G(full(motive Q))p q d(Application old)s(r 9))(V:derives G(call(full(motive Q))p d old s r))(F:frame G p old s d r P)
  (I:derives G(Le i(rank p)))(J:derives G(Le j(rank p)))(A:derives G(key(motive Q)true p(s 1)(s 3)(s 5)i j)):

@@ -1,0 +1,126 @@
+{
+  "dune_sha256": "c4653f9b30fbc7581b2e737f6f753033525026a7341157ec1407061b4805647d",
+  "modules": {
+    "Allocated": {
+      "assumptions": [
+        "original",
+        "at_receiver"
+      ],
+      "log_sha256": "9cdcd03fb39d3c0e27a27eeec4d7159ccd8fdc78741ef620c5ee470b8906da44",
+      "object_sha256": "f48d6ed9229213fb619cb6a82b2a656219b17c60319f2f19a49034dffd1c3d4a",
+      "sha256": "8186fc0be81453aef056eab22e10abf145ac46c7cfe7f296a8a075a2b1ecea37",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/Allocated.v"
+    },
+    "Carrier": {
+      "assumptions": [
+        "ready",
+        "heights"
+      ],
+      "log_sha256": "9affa593d26af2910a80bc20b19c67aba85cbea7c276f8956eb31413a946187f",
+      "object_sha256": "89dffda68d501779f3fc27a81d15bf17fdc6c42f21bc15608d128c13f16b0789",
+      "sha256": "9813d3bd5553904544a662d8872ce20b79575c50eb131bf9db8a552808f27843",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/Carrier.v"
+    },
+    "Clause": {
+      "assumptions": [],
+      "log_sha256": "b8da175f38a8b6138c57f1c4337ff533a68de9d8b794fa5cfc495ac293a02d92",
+      "object_sha256": "94008374367fbdf463e2b843a3cfcf02801da90dc9f8d0d6594362449457307c",
+      "sha256": "e198865760f692b15c07267e941c5428cbb986ff683b35c8980ee104dd2c6ef2",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/Clause.v"
+    },
+    "DigitRoom": {
+      "assumptions": [
+        "room"
+      ],
+      "log_sha256": "6f1c31f12ff3eac3d9f935ef2f4afb32f67bd8f87674d84e07216f1c5642d6cf",
+      "object_sha256": "e205cd922d08a1c2b5cdebdfd8660a7d8ff58b58b77828b2214d0695ede381fe",
+      "sha256": "3e7cf648e5cc9d6fa5a38af9e3f186f1336b3f7bba1e677d59458dd96e77ed27",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/DigitRoom.v"
+    },
+    "Existence": {
+      "assumptions": [
+        "construct"
+      ],
+      "log_sha256": "7df4918674be1b0c3092ec115142a5390af979bcee48ac345e856f78a42699b8",
+      "object_sha256": "c5058c8a77b24fffe92c6f93c71bd36e200d338b236657285a7306c80af6bd9b",
+      "sha256": "b6434d9ae46ecebdb9b9aa3274b0176299d430d0b45b9267d3a0997178fdf363",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/Existence.v"
+    },
+    "History": {
+      "assumptions": [],
+      "log_sha256": "5b7af0d64c9a4b9331e4a5532df6eca2250d3e6f8ac7d48d4d2090453186b75e",
+      "object_sha256": "3d414a605438fb54f92a843552d123000a2934b331a02071f32412a96b6b3170",
+      "sha256": "2470c7641aa81cb8a8697f8b61ed29bfdeb83bb188d5b750242a70af5f4969ce",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/History.v"
+    },
+    "Induction": {
+      "assumptions": [
+        "walk"
+      ],
+      "log_sha256": "07911c66fc0f228310b5b50bf9d08ab6f742bf27029811621f42f9b3b1732932",
+      "object_sha256": "644cc3c36407e9bdce6f5e3b9becb0169895e0004c72646d0451fab920dc6f15",
+      "sha256": "ff7f45f8f9f90dd8f45352375e0b0a6b9c229f52755fb45f6e626f8038239b89",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/Induction.v"
+    },
+    "Install": {
+      "assumptions": [
+        "write"
+      ],
+      "log_sha256": "62e1ef62efbc1db934217f57d7333a36d77ff7612825e14900a420954ca609ce",
+      "object_sha256": "d71c5a151eccc0e477c3aaca90d11dc2d7c45d6b8c5e9fde7058a4268224b4dd",
+      "sha256": "b11e5ea2171b06cb6ee668ab28d6589243d28472f38556f2ffc79414b83f8371",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/Install.v"
+    },
+    "Plan": {
+      "assumptions": [],
+      "log_sha256": "89b9d9ddcdcf96d681bfde99d8bf64423c42d816aef872f9ad9930c7c91f1af4",
+      "object_sha256": "0e45519e5b123814cbeecba2f125f37660d3c29a21260f2a0e7ff8e34593005d",
+      "sha256": "95486a967be6b778dbb7114ed500f5ba4a820f099000b8a7e3c4f7e206243419",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/Plan.v"
+    },
+    "Rebuild": {
+      "assumptions": [
+        "graphs"
+      ],
+      "log_sha256": "76cce2ef95cf34df012f9a244fcce2253b9dbc33aa79edaeb6a7b44667582d7c",
+      "object_sha256": "7c999a6b7df3075e92ef86dafe2f10fa5ee226925894c7d266836bcbb7cd06ad",
+      "sha256": "b35cd6c95ad436a2c16ccbb2f388d387a0ed7a4c4ce2b27154fa8d17f5ca2513",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/Rebuild.v"
+    },
+    "Resources": {
+      "assumptions": [],
+      "log_sha256": "8970c746ef2ba98ac430aca84aa514162a41200e78dc917e646ce4dfee13abaf",
+      "object_sha256": "8ccad766c1c39ef63804be5eb3c92b202f8bb3a8f3bd2ef8b118528779a9b05d",
+      "sha256": "4c67a2ac84fe27682d179dbbd1b60d10af021c9f8977857e032419086549d4f5",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/Resources.v"
+    },
+    "Square": {
+      "assumptions": [
+        "complete"
+      ],
+      "log_sha256": "16c1eb8b73e7368b560ba434bee82c086617b71fd0182cc429b9fe09b16bcd03",
+      "object_sha256": "192ff51bd3a461924420e042fc6289499724bf012a09d3bf55b77457a26de690",
+      "sha256": "b53c98d4202c65e857548dcc2905020513ba3f17cb389528ee396fd8d85c9918",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/Square.v"
+    },
+    "VarTransport": {
+      "assumptions": [
+        "transport"
+      ],
+      "log_sha256": "36dbafa488980e7ecef9ef3f00d263f304aa9463fce0d9487ed35366d831d7f5",
+      "object_sha256": "1948eb7ca1c087db4f539904c31293fec71c2cbfab71bf3e9c6c7f3e6a075825",
+      "sha256": "97e73e6741bdd238f207fd7fb479b842eef473b33eb726da5e253c5be76dd19f",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/VarTransport.v"
+    },
+    "Written": {
+      "assumptions": [],
+      "log_sha256": "e6bf4f0b7f52af79c74c504a0443a452384c88442534b21a0ba1b32d4722089c",
+      "object_sha256": "a73676ee0a4b1f455438984c44024e7239be17c9a46c339fe47044186bee480c",
+      "sha256": "9ea9321eda6a2e15b36554d6ac74fc1001b52eb20bc6f6a76545eec4114678a9",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/Written.v"
+    }
+  },
+  "namespace": "ManuscriptErasureShift",
+  "scratch": "_build/erasure-shift.X2M0saod",
+  "status": "compiled"
+}

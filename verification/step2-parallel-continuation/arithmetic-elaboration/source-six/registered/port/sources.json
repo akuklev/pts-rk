@@ -1,0 +1,219 @@
+[
+  {
+    "name": "SignedRows",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedRows.v",
+    "sha256": "530bb549523d3432b8c75a8225398b46dcf457b1067041137fbb59c9f242c7bd"
+  },
+  {
+    "name": "PhysicalConversion",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/PhysicalConversion.v",
+    "sha256": "e56479ad1f9ea4002aec7d1fdf7b3d75de5620d2958be77d9028007ef60bff51"
+  },
+  {
+    "name": "SignedFamily",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedFamily.v",
+    "sha256": "02f1ecda1ecbd49248a7fe3a3d17a58d1ae938e8ceba5cd53c523739554c69a3"
+  },
+  {
+    "name": "SignedSteps",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedSteps.v",
+    "sha256": "cd56c6f3cb159a27f8a2fb930e73469cc9dea298de2eb555c07e0ce8f3e3936e"
+  },
+  {
+    "name": "SignedChildren",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedChildren.v",
+    "sha256": "9959b17b766940f899f04d7a6029e9e8aec0a7a14073d939a05667d3e34d9434"
+  },
+  {
+    "name": "SignedGraft",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedGraft.v",
+    "sha256": "b60b836c25e5e22a19c1d33c7129f8a3e3c14d49f2d459cef4b63ff97bb7e341"
+  },
+  {
+    "name": "TypingGoal",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/TypingGoal.v",
+    "sha256": "8ed03097c69ba623d4c75825eb2189fefeaa8a71e75c5d6abab2425bb62b836f"
+  },
+  {
+    "name": "TaggerSplit",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/TaggerSplit.v",
+    "sha256": "a3eece0746e7a7b023ee4d3f8a59b5c7a0a8e8cd6a1d6fb681d5e251b0c957d9"
+  },
+  {
+    "name": "TaggerFunction",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/TaggerFunction.v",
+    "sha256": "975cebc09521661183a4d2df0096a0cbcffb3e48292411009934267bdacb2c28"
+  },
+  {
+    "name": "SignedOriginal",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedOriginal.v",
+    "sha256": "090748e350104950ece3dedbb7989242847e553eefbb3edc4ea4d31b5449f47f"
+  },
+  {
+    "name": "SignedReflexivity",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedReflexivity.v",
+    "sha256": "6b5112d6b9f176636750239b04d8a4023c4fb65049a36b40a789b77cb56ca1c9"
+  },
+  {
+    "name": "SelectedTags",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SelectedTags.v",
+    "sha256": "4625295bdd5407538ad4a7def8b637bfd04afd7467b90fb67d0be655b701b6f8"
+  },
+  {
+    "name": "SignedApplication",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedApplication.v",
+    "sha256": "96a39472ba41fd2e25b1107efcb601d5a09fdae02ef682a0113e45f5b4db07a9"
+  },
+  {
+    "name": "BinderRows",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/BinderRows.v",
+    "sha256": "8a9d6ff3d19299d57a49dd9743196b98a6cc94665649270039301c305223dbbe"
+  },
+  {
+    "name": "BinderSigned",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/BinderSigned.v",
+    "sha256": "0f87796e671d1195bd5544727e19f7bee00bd5d2fe258756aa6166782c9aff86"
+  },
+  {
+    "name": "Receiver",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/Receiver.v",
+    "sha256": "e7e89bb74e70f8ba31ff0ed93ed38287ed2ed3fe3bcc6fc7d0ecadf591ada91f"
+  },
+  {
+    "name": "WrittenEndpoints",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/WrittenEndpoints.v",
+    "sha256": "6d5e080411e7a17e84545d779ccee71fee6ba062a13fb27b36cf174b4489a9af"
+  },
+  {
+    "name": "PhysicalCongruence",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/PhysicalCongruence.v",
+    "sha256": "e25061700368ab88d183bc372f2630fcdbe3af75414392a4b0860f690b3b8e93"
+  },
+  {
+    "name": "ApplicationChildren",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ApplicationChildren.v",
+    "sha256": "4123a25edbd31023609e92da998b2d32822ac4800a91200e7a8d738a52b7e91b"
+  },
+  {
+    "name": "SelectionBounds",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SelectionBounds.v",
+    "sha256": "971d844a99c4e38954cd9419c0bc811dad8d79d0263b8cfcd32ff4f2ad161b4a"
+  },
+  {
+    "name": "ApplicationHeadPacket",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ApplicationHeadPacket.v",
+    "sha256": "8352beb256cf0c19210653dbbd76f251bc3ecb87f3f176a8a79266af914c9442"
+  },
+  {
+    "name": "ApplicationHead",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ApplicationHead.v",
+    "sha256": "f607b7565abfd4488bf5dced23ebe2e3839d0ebb391b6af448e52390b68c71f5"
+  },
+  {
+    "name": "ApplicationView",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ApplicationView.v",
+    "sha256": "4e679bd6c4085c3a039801d6177dff1a079fa60beb88be38188123bb39731e6b"
+  },
+  {
+    "name": "ApplicationParts",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ApplicationParts.v",
+    "sha256": "3fa73be31aafaaab2601febb7f4d06a5fc9b889c049848a61bf33671b209e299"
+  },
+  {
+    "name": "ApplicationRule",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ApplicationRule.v",
+    "sha256": "21f6742f11442ed8064fd264b642abfad419c0bee80c2d4f3f894a3c0b9e1865"
+  },
+  {
+    "name": "ChurchCongruence",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ChurchCongruence.v",
+    "sha256": "c53a34c007fadd0886cb3021265a201d1f56c8d659f45d1d8f90e7cbd4945463"
+  },
+  {
+    "name": "SelectedGrades",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SelectedGrades.v",
+    "sha256": "a54d13137e43826bbc9261e40f1ec53046c843f0b02e367c81bcf74e2656b100"
+  },
+  {
+    "name": "ProductComparison",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ProductComparison.v",
+    "sha256": "4f8ffd177f539a368d190fa4725c33a26d3ac0cc1b648514899a9251a1eee5f8"
+  },
+  {
+    "name": "SignedBeta",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedBeta.v",
+    "sha256": "417ac6d31131ee07dbe34c1541c1802f4a633796070304d0458810584fa866e0"
+  },
+  {
+    "name": "SignedMidpoint",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedMidpoint.v",
+    "sha256": "26e56714dc231eba4e7af7dd766eb6f7eabb0e50088745c64697c466fb858e26"
+  },
+  {
+    "name": "VariableSelection",
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/VariableSelection.v",
+    "sha256": "b96b9cac83ff94df565a7dc24e17c62bec899298ebf297b845a97155b9c4ed39"
+  }
+]

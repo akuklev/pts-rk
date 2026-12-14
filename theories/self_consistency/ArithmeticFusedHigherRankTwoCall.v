@@ -1,19 +1,18 @@
 (** Contract a selected grade-two lambda with a new normalized argument.
     The original operand typing determines the domain grade at this call. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticSourceBinderOffsets ArithmeticFusedHigherReturnCost ArithmeticFusedHigherRankTwoLambda ArithmeticFusedHigherRankTwoHistory
  ArithmeticParallelPassObservation ArithmeticTypedSourceParallelContractum ArithmeticSourceTypedEndpoint ArithmeticSelectedCodomainLeaves ArithmeticOuterCodomainVariable.
 Module ArithmeticFusedHigherRankTwoCall.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticEquality.ArithmeticEquality ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticEquality.ArithmeticEquality ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation one:=(Succ Zero). Local Abbreviation two:=(Succ one). Local Abbreviation rn:=rename_term.
 Local Abbreviation room:=ArithmeticFusedHigherReturnCost.room. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input.
 Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi). Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation sorted:=ArithmeticSelectedCodomainLeaves.sorted. Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next.
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame. Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Local Ltac moved mv d k rule:=pose proof (mv _ d) as k;rewrite rule in k.
 Definition run G P N q n D x T s r A t U C c v u z L M l k i j (mp:derives G (conditions P))(fund:derives G (room N v))
  (bs:derives G (Le (syntax_bound P) v))(bn:derives G (Le (normal_bound P) v))(source:derives G (arg P n D x T s r))

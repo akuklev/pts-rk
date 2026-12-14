@@ -1,6 +1,6 @@
 (** Compare a returned open classifier against any actual ordinary substitution row. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticArgumentPruning ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors
  ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticSupportedLiftResult
  ArithmeticRawInterchangeOperations ArithmeticRawInterchangeSetup ArithmeticRawInterchangeSyntax ArithmeticHereditaryNaturalitySetup
@@ -30,7 +30,7 @@ Lemma data_ren K L R n E F t h U x y f:rename_formula f (data K L R n E F t h U 
 Proof. unfold data;cbn [rename_formula];rewrite conditions_rename,ArithmeticCheckerFacts.model_rename,ArithmeticSupportedLiftResult.shifted_rename,
  !ArithmeticTypedEnvironmentSyntax.replaced_rename,ArithmeticCheckerFacts.fact_rename;cbn [map rename_term];
  rewrite !ArithmeticBinaryConstructors.binary_rename,ArithmeticArgumentPruning.unary_rename;reflexivity. Qed.
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Definition at_table G K L R Q table n E F t h U x y (m:derives G (P.conditions Q))
  (mark:derives G (A.conditions (A.Parameters (N.base (P.naturality Q)) table U))) (price:derives G (Le (B.reserve K K) (P.bound Q)))
  (budget:derives G (Le L (P.bound Q))) (d:derives G (data K L R n E F t h U x y)):derives G (Eq y x).

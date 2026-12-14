@@ -1,6 +1,6 @@
 (** Construct the paired list at the actual zero-rank redex. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedIndexedNestedSetup ArithmeticFusedIndexedNestedRelation ArithmeticNumericConstructors ArithmeticHereditaryNaturalitySetup ArithmeticRawInterchangeSetup ArithmeticRawInterchangeOperations StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ArithmeticFusedIndexedNestedSetup ArithmeticFusedIndexedNestedRelation ArithmeticNumericConstructors ArithmeticHereditaryNaturalitySetup ArithmeticRawInterchangeSetup ArithmeticRawInterchangeOperations StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticStrongInduction ArithmeticPrefixRules
  ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticClauseAssignments ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors
@@ -45,9 +45,9 @@ Proof. unfold point;cbn [rename_formula];rewrite envshift_rename,related_ren;ref
 Lemma point_subst P E F s : subst_formula s (point P E F)=point (A.subst_parameters s P) (subst_term s E) (subst_term s F).
 Proof. unfold point;cbn [subst_formula];rewrite envshift_subst,related_sub;reflexivity. Qed.
 Lemma at_rename P E f : rename_formula f (at_code P E)=at_code (A.rename_parameters f P) (rename_term f E).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,A.up_parameters_rename,up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_rename, A.up_parameters_rename). Qed.
 Lemma at_subst P E s : subst_formula s (at_code P E)=at_code (A.subst_parameters s P) (subst_term s E).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,A.up_parameters_subst,lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_subst, A.up_parameters_subst). Qed.
 Lemma property_inst P E : inst E (property P)=at_code P E.
 Proof. unfold property,inst;rewrite at_subst,A.parameters_inst;reflexivity. Qed.
 Lemma property_rename P f : rename_formula (lift_rename f) (property P)=property (A.rename_parameters f P).

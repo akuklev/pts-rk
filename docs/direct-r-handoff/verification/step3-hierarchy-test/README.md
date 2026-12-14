@@ -1,0 +1,5 @@
+# Verification of the H hierarchy test
+
+The candidate uses the optional Hw toolchain and the original PTS functional-R deduction relation. The literal ascription spells out both checker lines and both arithmetic branches. It also recovers the rank of an arbitrary actual finite-branch witness at a standard input, checks the positive independent-argument test, and reruns the previous ordinal counterexample. [Independent probe](Literal.v) · [Test sources and replay command](../../../../theories/self_consistency/hw_transfer/HierarchyTest/README.md)
+
+The receipt distinguishes the previous control, the fresh dependency build, the final recursive kernel check, and the fresh 150-library pristine check. The evidence archive retains command arguments, compiler versions, exits, timestamps, context summaries, raw transcripts, and the ascription source. The source archive contains the additional compiled units and the replay script. [Receipt](receipt.json) · [Source snapshot](sources.tar.gz) · [Verification transcripts](evidence.tar.gz)

@@ -1,0 +1,64 @@
+{
+  "scope": "Focused direct check of authored modules against pinned imported objects",
+  "tool": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "object_pin": "_build/dec2-full-cut-walk",
+  "kernel_exit": 0,
+  "checked": [
+    "ManuscriptFullCutWalk.History",
+    "ManuscriptFullCutWalk.Site",
+    "ManuscriptFullCutWalk.Donor",
+    "ManuscriptFullCutWalk.Replay",
+    "ManuscriptFullCutWalk.Walk",
+    "ManuscriptFullCutWalk.Variable",
+    "ManuscriptFullCutWalk.Endpoint"
+  ],
+  "pristine_context_match": true,
+  "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "modules": {
+    "ManuscriptFullCutWalk.History": {
+      "v": "70fbb5f9a067ce39f39b4b2e038960776b548304b0836d5b15351bd28895fe2f",
+      "vo": "54e5a8aa52b44bf61486b429ba70e8bd2cc9f52eff60fc1e37d3bbdf22f6ca7b",
+      "compile_exit": 0,
+      "closed_reports": 1
+    },
+    "ManuscriptFullCutWalk.Site": {
+      "v": "e93a0bb0c5ca7f4ec901b053b6008c304ffa84b427c2c199408bca27b81d5c63",
+      "vo": "382c19bd846faba65aced62744636d32edc2b7a939df168dcc94f5b05ee220a8",
+      "compile_exit": 0,
+      "closed_reports": 1
+    },
+    "ManuscriptFullCutWalk.Donor": {
+      "v": "ff42fe24ef4a4b54f61e4db03e85df983e80a376b1c7e8d2d77f9c90f23e19f2",
+      "vo": "0717f02596667ead91e4cb145d1dc723ef6c1cf77fd9c05acc0fb3921d3fd21a",
+      "compile_exit": 0,
+      "closed_reports": 1
+    },
+    "ManuscriptFullCutWalk.Replay": {
+      "v": "c8e0fa2c4de0bd28b9326a787d87f3fdcddde153f47ebccc2064e484271f9951",
+      "vo": "aa1cb37493154685a7081c65fc106b93f67e2afb4e3cf9151a1269857c53fc52",
+      "compile_exit": 0,
+      "closed_reports": 1
+    },
+    "ManuscriptFullCutWalk.Walk": {
+      "v": "ccf3546ec780b3e08b0444b38ed4f0fdb4e69a0827d9a17df172006d7ca55b52",
+      "vo": "6e9ad74f41f1ae2ed0249b9ddcfec09e2bb50c84785292d7383f538802b05f64",
+      "compile_exit": 0,
+      "closed_reports": 1
+    },
+    "ManuscriptFullCutWalk.Variable": {
+      "v": "8994a335101499f5c738809c6216f98d7a81ca5953fbf12011a56c69a5543dee",
+      "vo": "8ede00ac6a1bff5e22ef0c1caa9926518e44c54ac1e724da1d934a74313c8e12",
+      "compile_exit": 0,
+      "closed_reports": 2
+    },
+    "ManuscriptFullCutWalk.Endpoint": {
+      "v": "9b7065c9db310366316f3ba32f9261b745d1dca1dd5bd2cf9a4cfe277f6d1d2f",
+      "vo": "80a021d91d112b7d93823a8661a3b659b090d0f1abc7e86b4e335b96c7964f26",
+      "compile_exit": 0,
+      "closed_reports": 2
+    }
+  },
+  "closed_reports": 9,
+  "commands_logs_and_sources": "direct-check.tar.gz",
+  "archive_sha256": "3406a8cff8e15a1c76d563a70a144d4a6469b5e7671b0c6460ab532bd1110e0f"
+}

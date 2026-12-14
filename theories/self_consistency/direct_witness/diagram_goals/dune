@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectDiagramGoals)
+ (package pts-rk)
+ (theories DirectWindow DirectWitness DirectDiagramTests DirectCounted DirectBinder DirectAlgebra DirectBinary DirectPremise DirectWord PTSrk Interpretation_of_R PTSrk.SelfConsistency PTSrk.NormalizationComplexity ManuscriptOuterWalk ManuscriptObservationCost))

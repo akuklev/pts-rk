@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectWindowSource)
+ (package pts-rk)
+ (theories DirectWindow ManuscriptStepTwo DirectWitness PTSrk Interpretation_of_R PTSrk.SelfConsistency))

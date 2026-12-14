@@ -2,7 +2,7 @@
     alone. The current target context and weakened replacement stay scoped
     in its small offset checker, independently of transformed typings. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer
  ArithmeticFusedSymbolicFreshLookup ArithmeticFusedSymbolicDeclarationExtension ArithmeticFusedSymbolicDeclarationMap ArithmeticFusedSymbolicOffsetSite
  ArithmeticFusedSymbolicTargetWindow ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetSetup ArithmeticTypingOffsetCarrier
@@ -19,7 +19,7 @@ Local Abbreviation rn:=rename_term. Local Abbreviation cfg:=ArithmeticFusedSymbo
 Local Abbreviation mapped:=ArithmeticFusedSymbolicDeclarationMap.mapped. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation ext:=(binary GExtend). Local Abbreviation raw F op xs:=(fact(O.scope_table F)(Succ(O.scope_bound F))op xs).
 Local Abbreviation ask n D:=(invoke Context[n;D]).
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
+Import EAProofTactics.ProjectField.
 Local Opaque iterate.
 Definition point Q F n k C D u:=And(Le k n)(And(raw F Context[n;D])(And(raw F Scope[n;u])(mapped Q F n k u C D))).
 Lemma point_ren Q F n k C D u f:rename_formula f(point Q F n k C D u)=point(rename_parameters f Q)(O.rename_parameters f F)(rn f n)(rn f k)(rn f C)(rn f D)(rn f u).

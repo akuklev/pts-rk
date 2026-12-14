@@ -1,7 +1,7 @@
 (** A positive computation exposes a neutral terminal operator or a real
     beta firing carrying the original operand scopes and a paid cursor. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticSourceModelWitnesses ArithmeticSourceLocations ArithmeticTypedSourceTransfer ArithmeticProjectedSweepWindow
  ArithmeticProjectedNormalSweeps ArithmeticProjectedRawInput ArithmeticCapturedSourceScopes ArithmeticApplicationResidualCases ArithmeticApplicationHistoryCases ArithmeticParallelPassBounds ArithmeticParallelPassObservation
  ArithmeticNeutralApplicationResiduals ArithmeticNormalHistorySyntax ArithmeticResidualTriple ArithmeticTypedSourceParallelContractum ArithmeticBinaryConstructors ArithmeticTermTowerBounds
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 From PTSrk.SelfConsistency Require Import ArithmeticTypedEnvironmentSyntax ArithmeticScopedApplicationCases ArithmeticGuardedJointSourceRoom ArithmeticGuardedJointCursor ArithmeticGuardedJointSourceCursor ArithmeticGuardedPositiveApplication ArithmeticParallelRoundResources ArithmeticTowerFixedIteration ArithmeticOrderDeductions.
 Module ArithmeticGuardedTimedApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
@@ -30,8 +30,7 @@ Local Abbreviation obs:=ArithmeticSourceBetaLeafCases.observations.
 Local Abbreviation seen:=ArithmeticSelectedSourceHistories.seen.
 Local Abbreviation ready:=ArithmeticParallelPassBounds.ready.
 Local Opaque iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Local Abbreviation inputs:=ArithmeticScopedApplicationCases.inputs.
 Local Abbreviation inputs_ren:=ArithmeticScopedApplicationCases.inputs_ren.
 Local Abbreviation cursor:=ArithmeticGuardedJointCursor.cursor.

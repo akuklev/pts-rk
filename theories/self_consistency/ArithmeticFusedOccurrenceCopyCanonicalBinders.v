@@ -1,7 +1,7 @@
 (** The backward lambda query holds on every retained sweep, active
     guarded copy and operand offset. All three proofs recover the old
     query from the new lambda's two actual prices. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticScopeViews ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedCompactRows
  ArithmeticOccurrenceCopyDescent ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepSite ArithmeticUniformSweepStructural ArithmeticUniformSweepBetaSource
  ArithmeticFusedOccurrenceCopyNodes ArithmeticFusedOccurrenceCopyRetain ArithmeticFusedOccurrenceCopyBinderParts ArithmeticFusedOccurrenceCopyActiveBinder
@@ -9,12 +9,11 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyCanonicalBinders.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases.
+ ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation completed:=ArithmeticFusedOccurrenceCopyCanonicalQuery.motive. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation scope:=ArithmeticScopeViews.node_children. Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame.
 Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models. Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp.
 Local Abbreviation struct:=ArithmeticUniformSweepStructural.frame. Local Abbreviation back:=ArithmeticFusedOccurrenceCopyCanonicalQuery.backward.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem sweep G Q A p q d s u x y l r h j (S:ArithmeticUniformSweepSite.site G A p q d(Binder true)s u)
  (F:struct G p true true s d x y l r h j):ArithmeticFusedOccurrenceCopyRetain.routing G(completed Q)p true true s d x y l r h j.
 Proof.

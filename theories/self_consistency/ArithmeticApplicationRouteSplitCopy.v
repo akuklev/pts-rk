@@ -2,9 +2,9 @@
     operands with the same action. For a previously contracted caller, only
     its certified action suffix needs to be extended. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticCallSyntax ArithmeticFactTransport ArithmeticRankedRedexProgram ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceRouteLive ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceApplicationImages ArithmeticOccurrenceRouteAlternatives ArithmeticApplicationRouteSplitSyntax ArithmeticApplicationRouteSplitSetup ArithmeticApplicationRouteSuffix ArithmeticRetainedRouteOperations ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticCallSyntax ArithmeticFactTransport ArithmeticRankedRedexProgram ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceRouteLive ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceApplicationImages ArithmeticOccurrenceRouteAlternatives ArithmeticApplicationRouteSplitSyntax ArithmeticApplicationRouteSplitSetup ArithmeticApplicationRouteSuffix ArithmeticRetainedRouteOperations ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticApplicationRouteSplitCopy.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticApplicationRouteSplitSyntax.ArithmeticApplicationRouteSplitSyntax.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticApplicationRouteSplitSyntax.ArithmeticApplicationRouteSplitSyntax EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation app:=(binary TApp).
@@ -14,7 +14,6 @@ Local Abbreviation box:=ArithmeticOccurrenceRouteSteps.copy_tables.
 Local Abbreviation moves:=ArithmeticOccurrenceCopyDescent.move.
 Local Abbreviation width:=ArithmeticOccurrenceRouteBudget.width.
 Local Abbreviation append:=ArithmeticOccurrenceRoutes.append.
-Local Ltac get A:=first [exact A|exact (and_left _ _ _ A)|let x:=constr:(and_right _ _ _ A) in get x].
 Lemma output_ren p d w n u a f:rename_formula f (output p d w n u a)=output (ren f p)(rn f d)(rn f w)(rn f n)(rn f u)(rn f a).
 Proof. unfold output,ArithmeticOccurrenceRouteAlternatives.output;cbn [rename_formula];rewrite !branch_ren;reflexivity. Qed.
 Definition retain G p d w n u a s k x e u' a' (M:derives G (seed p))(H:derives G (Le(Succ d)(p 13)))(O:derives G (kept p d w (Succ n) u a s))(F:derives G (moves(box p) k x e u a u' a')):derives G (output p (Succ d)(append(width(p 12))d w k x e)n u' a').

@@ -1,6 +1,6 @@
 (** Read strictly earlier weighted rows in the same fixed physical box. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedOuterWindow ArithmeticEquality ArithmeticFusedIndexedMemoryFamily ArithmeticFusedIndexedMemoryResult ArithmeticFusedPrepaidBudgetScale ArithmeticFusedPrepaidBudget ArithmeticFusedPathBudget ArithmeticFusedMemoryHorizon ArithmeticFusedMemoryPremise ArithmeticFusedPrepaidBudgetWindow StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedOuterWindow ArithmeticEquality ArithmeticFusedIndexedMemoryFamily ArithmeticFusedIndexedMemoryResult ArithmeticFusedPrepaidBudgetScale ArithmeticFusedPrepaidBudget ArithmeticFusedPathBudget ArithmeticFusedMemoryHorizon ArithmeticFusedMemoryPremise ArithmeticFusedPrepaidBudgetWindow StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticRelativeHornActions ArithmeticRelativeHornArguments
  ArithmeticHereditaryNormalSetup ArithmeticNormalViews ArithmeticBinaryConstructors ArithmeticNormalAtomicView
@@ -19,7 +19,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation mem:=ArithmeticFusedFutureSourceMemory.memory.
 Local Abbreviation normal:=ArithmeticFusedFutureFamilyBinder.normal.
 Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
@@ -31,7 +31,6 @@ Local Abbreviation rn:=rename_term.
 Local Abbreviation coords:=ArithmeticFusedFutureFamilyInstance.coordinates.
 Local Abbreviation on_frame O s v seed0 g:=(ArithmeticFusedIndexedMemoryResult.result O (source s) (tick v) (local s v)
  (worlds s v) (ArithmeticFusedEnvironmentWidth.limit (bound s)) seed0 g).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in field K].
 Local Abbreviation PF s v w cash Z:=(ArithmeticFusedFutureFamilyInstance.family s (source_depth v) (target_depth v) w cash Z).
 Local Abbreviation family s v w Z O seed0 g:=(ArithmeticFusedMemoryFamily.Family (ArithmeticFusedGradedFamily.Family
   (PF s v w (remaining v) Z) seed0 g) O).

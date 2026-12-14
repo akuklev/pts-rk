@@ -1,17 +1,16 @@
 (** A product, a sort, or an unselected variable in the original
     substituted position has a neutral terminal digit at every grade. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedBinders ArithmeticReadbackParallelAtomic ArithmeticReadbackParallelLeaves
  ArithmeticTypedSourceParallelContractum ArithmeticProductResidualHistories ArithmeticNeutralApplicationResiduals ArithmeticNormalHistorySyntax ArithmeticLambdaWorkerProfile
  ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticOperationLeaves ArithmeticRankedSubstitutionVariable ArithmeticFusedHigherSelectedLeaf ArithmeticSourceModelWitnesses.
 Module ArithmeticGuardedRigidHistory.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticParallelPassObservation.ArithmeticParallelPassObservation.
+ ArithmeticParallelPassObservation.ArithmeticParallelPassObservation EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation ni:=ArithmeticTypedEnvironmentSyntax.lambda. Local Abbreviation next0:=ArithmeticTypedSourceParallelContractum.next.
 Local Abbreviation rigid:=ArithmeticFusedHigherSelectedLeaf.rigid. Local Abbreviation leaf:=ArithmeticReadbackParallelLeaves.leaf. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let b:=constr:(and_right _ _ _ H) in get b].
 Local Ltac ren_not:=unfold Not;cbn [rename_formula];rewrite ArithmeticTypedEnvironmentSyntax.lambda_rename.
 Theorem product G p n t A B x u r L (F:derives G (frame p))(E:derives G (Eq t(binary TPi A B)))(H:derives G (next0 p n t x L r u)):derives G (Not(ni u)).
 Proof.

@@ -1,0 +1,14 @@
+{
+  "checked": 4780,
+  "pristine": 150,
+  "reports": [
+    "at_subtree",
+    "at_occurrence",
+    "formations",
+    "bottom"
+  ],
+  "context_matches": true,
+  "project_objects": 4543,
+  "source_archive_sha256": "4ad71e134c585881db66e0e60c2f878730324d9b05f45f343f83bf8075e74b0c",
+  "evidence_archive_sha256": "47fbb61c0788f8bb38896de363d5bd6f7f50eeee417c6cce7f95327b941fb813"
+}

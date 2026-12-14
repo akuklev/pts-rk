@@ -1,7 +1,7 @@
 (** A genuinely computed future sibling pays for the length and comparison
     bounds of the entire shrinking rank-one spine at the original ceiling. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionCancellation ArithmeticAdditionOrder ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax
  ArithmeticFusedFutureComputedEntry ArithmeticFusedFutureWorldEnvironment ArithmeticFusedFutureRankOne ArithmeticFusedFutureRankOneResult ArithmeticJointApplicationBounds
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedFlatLength.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureWorldEnvironment.ArithmeticFusedFutureWorldEnvironment.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureWorldEnvironment.ArithmeticFusedFutureWorldEnvironment EAProofTactics.ProjectGet.
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation one:=(Succ Zero).
 Local Abbreviation size:=ArithmeticWorkerBodyRankOneResult.code.
@@ -19,7 +19,6 @@ Local Abbreviation len:=ArithmeticFusedSpineLength.state.
 Local Abbreviation max:=ArithmeticFusedFlatRequest.maximum.
 Local Abbreviation upper:=ArithmeticFusedSpineLength.limit.
 Local Abbreviation sc N n t:=(ArithmeticCheckerFacts.fact (syntax_table N)(Succ (syntax_bound N)) Scope [n;t]).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Definition price G P N B t T u V L
  (R:derives G (ArithmeticFusedFutureComputedEntry.resources P N B t T)) (U:derives G (ArithmeticFusedFutureComputedEntry.joined P t T u V))
  (E:derives G (ArithmeticJointEnvironment.environment (source P)(target P)(target P) L one (arity P)(domain P)(depth P)(context P)(env P))):

@@ -1,0 +1,133 @@
+{
+  "verification": "Local incremental, original object-EA proof constructors and registered Dune clients",
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "cache": "_build/rocq-dev-step2-receiving/default",
+  "dune_runs": [
+    {
+      "directory": "run.jJKHpc",
+      "exit": 124,
+      "seconds": 91
+    },
+    {
+      "directory": "run.QrNhTD",
+      "exit": 0,
+      "seconds": 44
+    }
+  ],
+  "units": {
+    "CutSpine": {
+      "source_sha256": "83c37b6f8a17b9fbffd1d06d8a42ef439266bd9ffbd95352772721e748862a7f",
+      "scratch_object_sha256": "fa090b863e54d092a2aad78857b842d741bda4fd8f4c3839839b6108747e7094",
+      "registered_object_sha256": "2922789d0091b9d14ba78c3309d4c1e0d3ece872803561dcb250e310412236ad",
+      "compile_exit": 0,
+      "closed_prints": 1
+    },
+    "CutAppBase": {
+      "source_sha256": "381d5df0fef685a75ea042378bc8f50f1a825b47454ee226ba98204f111b84f3",
+      "scratch_object_sha256": "3305c74176f2d9964661d8bcc0a8ddaa772c87117bca5e7a654f8440df1abc7d",
+      "registered_object_sha256": "1547b557038ee0409bd2bf6a0868f135b2ba18e84c8a8d57430bddc9537b8e77",
+      "compile_exit": 0,
+      "closed_prints": 2
+    },
+    "CutFrames": {
+      "source_sha256": "5e711f63a47365f0c2ccf3b6923c3382d1148a6c58d9a0fd3d3ca61b5afdd473",
+      "scratch_object_sha256": "c3f864c28e87e3d276d3074b09aec05c210b2a2a983a1ee93fc912ae0ce5eb69",
+      "registered_object_sha256": "647510dcc8b96e77d851a02a6141f51b5cc388edc83739377853d7f53048dbd8",
+      "compile_exit": 0,
+      "closed_prints": 2
+    },
+    "CutBinder": {
+      "source_sha256": "fcb74c6d0d35dc85eb8c651c96f845773ffc1e37bd385ae4a6729fc878dada4a",
+      "scratch_object_sha256": "f95377241e68b79eac5fa7058c411d3004f1e1ead8fd4b77e800043ae35bd8cd",
+      "registered_object_sha256": "14c78a60014fe665a23ef1519fca86d1990c8af02e85ecb180288d7a8cca83a2",
+      "compile_exit": 0,
+      "closed_prints": 2
+    },
+    "CutApplication": {
+      "source_sha256": "514f0c1f1cb306e7c7227dde20b455d99f76082b7b7052d7de41869e3e16fa07",
+      "scratch_object_sha256": "e5c5c49eacf5c87317fd45bd0e830695b684f99bef922fdee07f8d802d04d9dc",
+      "registered_object_sha256": "080dc4385f3cd6510ecae7bf8cf53be6dbed7f0333bb0eeade6af470e18c739e",
+      "compile_exit": 0,
+      "closed_prints": 1
+    },
+    "CutInitial": {
+      "source_sha256": "328ec4a4d931e653a3d290b3825f0193c63f862a0039d4c49c92b267340f4f90",
+      "scratch_object_sha256": "4e4b5d5aae7af1dec5153f8e352f22b1167e9f0a8ccd4c241021f119938d79ea",
+      "registered_object_sha256": "41773d6fd5081edd22a8fdeccadbf966e8380d512a22f7e03037de3013128864",
+      "compile_exit": 0,
+      "closed_prints": 3
+    },
+    "CutAppTips": {
+      "source_sha256": "0ea64c53f8ab18179d2c3629595034b57662cd8f56d848a762efb4fbf1484c16",
+      "scratch_object_sha256": "bfc0940d838a4bca3f941eb97dcd3f2464f22e1ab6b01bfac98b3662fc0aa40c",
+      "registered_object_sha256": "1dcce5e39e016ea652091cc8dffe87bc6d09662ebef033d2e8de10287eeb58cc",
+      "compile_exit": 0,
+      "closed_prints": 1
+    },
+    "CutAppView": {
+      "source_sha256": "af955473a805ff468ca5ed02e40b989e69219a75e0caeb815660d3e1c36310c6",
+      "scratch_object_sha256": "91ffcafb5fb9e651e42a520e6b6b5979cd90ddd8fb0f662618c083bae73cf72f",
+      "registered_object_sha256": "8d69993dd3af47189716e01cac662f3567e4b8b36a364eb85e23460fc0c32839",
+      "compile_exit": 0,
+      "closed_prints": 1
+    },
+    "CutAppGuards": {
+      "source_sha256": "d9be6cd6291f131891951bb0ad87b5941654aabdc88ce999093e1fa715c0e180",
+      "scratch_object_sha256": "0fb8006708543f29aec528982dde44dcbb3817df7e8537cff088a2299062fab9",
+      "registered_object_sha256": "6c7a8b3f6131d2758bfef20e2cb813d1fb0bfe9f5af2ae8d62764dba366e395f",
+      "compile_exit": 0,
+      "closed_prints": 1
+    },
+    "CutAppHidden": {
+      "source_sha256": "4a394c89d1788b8ea0e63353aa767831cd1f2d4066da334e65e95e09b04b354f",
+      "scratch_object_sha256": "286e1613667bab38595f04fde1f189559cf1a0419a77d358be24d654fd991058",
+      "registered_object_sha256": "9d9f5e1d6161bd88ad160dd71ce326fb0a798412371e60e70490eb5d98f4eb2a",
+      "compile_exit": 0,
+      "closed_prints": 1
+    },
+    "CutAppOffset": {
+      "source_sha256": "a689387c24fba4fe8db9bad623c46a3ac5f8ff7f1c6783a6eaf887b4f626062e",
+      "scratch_object_sha256": "22e11a78d30c759b46a6890219826224db8639cc2bd25708b0b048632de113fe",
+      "registered_object_sha256": "7f9ce0b00a0e1206fdf98de8ea4390e99e906f0b3650d234473017d276c17dc6",
+      "compile_exit": 0,
+      "closed_prints": 1
+    },
+    "CutAppDescent": {
+      "source_sha256": "1cbf9e6c229f807b678c6b3ade2589528b50b27ffc2878730bef8eace9f38b1f",
+      "scratch_object_sha256": "affe355ad58244cca2153f38c7096bd9e3a568b88848bced82359294f23c66ca",
+      "registered_object_sha256": "8af5f85aa617784630d4881af12d594189c6437a85fe7de548e5addd2c431638",
+      "compile_exit": 0,
+      "closed_prints": 1
+    },
+    "CutAppPorts": {
+      "source_sha256": "115c99a0ae2687efc5b2279b493dbb8a1e063cc28379f46b740a1981b10f38e2",
+      "scratch_object_sha256": "8f5c71fe16bb333a6148bc36654b8d9d382bdbbbc1599946815ac35996b6f5e8",
+      "registered_object_sha256": "7911dd580bbd8dde712cfa797895521d056e7003222f030ec162c98110596c3b",
+      "compile_exit": 0,
+      "closed_prints": 1
+    },
+    "CutAppChildren": {
+      "source_sha256": "044152d8e0abb19ab41af3c7fb648dec2f10897e394c3c21698bc5ff949a9ce7",
+      "scratch_object_sha256": "ff9783e24e0137c1c2c870409de0107b0b3cd8c7f398ade13477822b4a4f1ee5",
+      "registered_object_sha256": "f6d444458e4a722abecca77efd2c5d8fefc935d0684ff6c35cfa0ecf18735f80",
+      "compile_exit": 0,
+      "closed_prints": 1
+    },
+    "CutAppBeta": {
+      "source_sha256": "ff0a61c0b22d01912962d603029acdd4ac5939ae67d4a32244a74e0e0626a92e",
+      "scratch_object_sha256": "1373d87515c843fe98d33f93e41f2d5247679a47d7085e66b0d39740596d2664",
+      "registered_object_sha256": "fea888edd43a4adccb6688497936cc0a1bfe45b13597f19caef8680c493cd2b0",
+      "compile_exit": 0,
+      "closed_prints": 1
+    }
+  },
+  "public_probe": {
+    "registered_object_loadpath": "_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph",
+    "exit": 0,
+    "closed": 11,
+    "start_utc": "2026-11-30T23:16:57.957176+00:00",
+    "end_utc": "2026-11-30T23:17:05.025423+00:00"
+  },
+  "fresh_recursive_audit": false,
+  "remaining": "Fund a small scope receiver for the lifted operand throughout the original replay tape, bound transformed context extensions and align the offset-substitution setup with the actual frame before closing the primitive."
+}

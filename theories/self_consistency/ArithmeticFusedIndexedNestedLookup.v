@@ -1,6 +1,6 @@
 (** Reading any two corresponding slots commutes with the target single substitution. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticFactTransport ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors
  ArithmeticEnvironmentMapSetup ArithmeticEnvironmentLookupViews ArithmeticEnvironmentScopeCases ArithmeticShiftCancellation
@@ -15,7 +15,7 @@ Module S:=ArithmeticFusedIndexedNestedLookupSyntax.ArithmeticFusedIndexedNestedL
 Module V:=ArithmeticFusedIndexedNestedView.ArithmeticFusedIndexedNestedView.
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation var:=(unary TVar).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
+Import EAProofTactics.ProjectField.
 Definition replace_env G Q E E' i x (eq:derives G (Eq E' E)) (h:derives G (S.get Q E i x)):
  derives G (S.get Q E' i x).
 Proof. eapply ArithmeticFactTransport.transport;[|exact h];split;[apply symmetry;exact eq|split;[apply eq_reflexivity|split;[apply eq_reflexivity|exact tt]]]. Defined.

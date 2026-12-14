@@ -2,7 +2,7 @@
     classifier read is the actual weakened operand classifier. This
     covers arbitrary classifiers and symbolic retained depth. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceLeafPackets ArithmeticTypedSourceTransfer
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetSetup ArithmeticTypingOffsetOrigin ArithmeticOffsetSubstitutionSetup
@@ -25,7 +25,7 @@ Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex. Local Abbrev
 Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset. Local Abbreviation depth:=ArithmeticFusedSymbolicVariableDepth.depth.
 Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation typed:=ArithmeticProjectedBinderWeakening.typed.
 Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf. Local Abbreviation get Q C i T:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[C;i;T]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let rest:=constr:(and_right _ _ _ h) in field rest].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 
 Definition normal G F n j a V (m:derives G(ArithmeticTypingOffsetSetup.conditions F))

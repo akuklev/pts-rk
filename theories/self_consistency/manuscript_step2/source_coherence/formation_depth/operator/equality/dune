@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptFormationEquality)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptFormationOperator
+  ManuscriptFormationPairs ManuscriptTraceRegularity ManuscriptArithmeticPass))

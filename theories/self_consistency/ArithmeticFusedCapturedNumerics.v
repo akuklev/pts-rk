@@ -2,7 +2,7 @@
     original source reserve, compact worker and stored envelope are reused;
     elapsed/local horizon arithmetic pays the inherited affine clock. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticDiscreteOrder
  ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticTreeCodes
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticScopeCarrier
@@ -51,7 +51,7 @@ Lemma width_ren O s f:rename_term f (width O s)=width (rename_parameters f O) (E
 Proof. unfold width;rewrite ArithmeticUniformRawReplacement.size_rename,raw_ren;reflexivity. Qed.
 Lemma carrier_ren s f:rename_term f (carrier s)=carrier (E.move_setup f s).
 Proof. unfold carrier;rewrite V.reentry_ren,B.data_ren;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition normal_old G O:derives G (Le (normal_bound O) (ArithmeticFusedZeroSelection.old O)).
 Proof. eapply transitive;[exact (ArithmeticCallBounds.call_field G ArithmeticCheckerProgram.Scope [normal_bound O;normal_bound O] 0)|].
  unfold ArithmeticFusedZeroSelection.old;ArithmeticFusedZeroSelection.pick. Defined.

@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptFormedBinder)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticTyping ManuscriptPassLabels ManuscriptPassPreservation ManuscriptDeletionWalk
+  ManuscriptChosenClassifier ManuscriptErasureSubstitute
+  ManuscriptSourceWrites ManuscriptFormedTagCut ManuscriptSourceTyping ManuscriptPassSize ManuscriptHeightEquality
+  ManuscriptGeneratedComparison ManuscriptComparisonNodes ManuscriptComparisonCases
+  ManuscriptFormationHeight ManuscriptArithmeticDecoration AgreementIntegration))

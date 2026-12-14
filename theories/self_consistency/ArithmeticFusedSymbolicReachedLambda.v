@@ -2,7 +2,7 @@
     extended target context to its child. Only the stopping case remains
     as an input to the subsequent bounded induction. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedSourceProductTyping ArithmeticCapturedBinderSources ArithmeticCapturedLambdaTyping ArithmeticTermTowerBounds ArithmeticFusedSymbolicTargetWindow
  ArithmeticFusedSymbolicLambdaMotive ArithmeticFusedSymbolicLambdaReturn ArithmeticFusedSymbolicReachedMotive ArithmeticFusedSymbolicSiteGraph ArithmeticFusedSymbolicSiteReach ArithmeticFusedSymbolicSite ArithmeticFusedSymbolicSiteStep ArithmeticFusedSymbolicPlateauInduction ArithmeticFusedSymbolicPlateauPredicate
@@ -10,13 +10,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicReachedLambda.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation state:=ArithmeticFusedSymbolicSite.state. Local Abbreviation point:=ArithmeticFusedSymbolicSiteStep.point. Local Abbreviation edge:=ArithmeticFusedSymbolicSiteStep.link.
 Local Abbreviation result:=ArithmeticFusedSymbolicReachedMotive.result. Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window. Local Abbreviation radius:=ArithmeticFusedSymbolicTargetWindow.radius.
 Local Abbreviation comp:=ArithmeticTypedSourceProductTyping.components. Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi). Local Abbreviation xt:=(binary GExtend).
 Local Abbreviation sort:=(unary TSort). Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let k:=constr:(and_right _ _ _ h) in field k].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|exact tt|assumption].
 Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation price_ren:=ArithmeticFusedSymbolicLambdaReturn.price_ren.
 Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path.

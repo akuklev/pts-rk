@@ -1,6 +1,6 @@
 (** Internal containment of a second cutoff inside the gap left by a direct offset. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticStrongInduction ArithmeticPrefixRules
  ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticClauseAssignments ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors
@@ -18,9 +18,8 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticOffsetShiftCoherenceSetup.ArithmeticOffsetShiftCoherenceSetup ArithmeticArgumentPruning.ArithmeticArgumentPruning ArithmeticOffsetShiftCoherenceSyntax.ArithmeticOffsetShiftCoherenceSyntax ArithmeticOffsetShiftCoherenceOperations.ArithmeticOffsetShiftCoherenceOperations ArithmeticOffsetShiftCoherenceSteps.ArithmeticOffsetShiftCoherenceSteps ArithmeticFusedFutureMixedSyntax.ArithmeticFusedFutureMixedSyntax ArithmeticTreeCodes.ArithmeticTreeCodes ArithmeticCallCongruence.ArithmeticCallCongruence.
 
 
-Import ArithmeticHornProofs.ArithmeticHornProofs ArithmeticHornCases.ArithmeticHornCases ArithmeticScopeConstructors.ArithmeticScopeConstructors ArithmeticScopeClauseViews.ArithmeticScopeClauseViews.
+Import ArithmeticHornProofs.ArithmeticHornProofs ArithmeticHornCases.ArithmeticHornCases ArithmeticScopeConstructors.ArithmeticScopeConstructors ArithmeticScopeClauseViews.ArithmeticScopeClauseViews EAProofTactics.ProjectField.
 Local Abbreviation sc P n t:=(fact (syntax_table P) (Succ (offset_bound P)) Scope [n;t]).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
 Definition ground G P t t' i k d e u v z (eq:derives G (Eq t t')) (h:derives G (edges P t i k d e u v z)):derives G (edges P t' i k d e u v z).
 Proof. unfold edges;repeat first [field h|solve [eapply ArithmeticFusedFutureMixedCases.subject;[exact eq|field h]]|apply and_intro]. Defined.
 Definition leaf G var P t n i k d e u v z (hp:derives G (conditions P)) (h:derives G (edges P t i k d e u v z)):

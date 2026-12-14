@@ -1,9 +1,9 @@
 (** Install the selection at the literal action word and initialize the
     suffix at the exact argument and stamp copied by that substitution. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticCallBounds ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceRouteInduction ArithmeticOccurrenceRouteObservers ArithmeticOccurrenceWordSuffix ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceVariableAction ArithmeticFirstApplicationReturn ArithmeticVariableRouteSyntax ArithmeticVariableRouteBounds.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticCallBounds ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceRouteInduction ArithmeticOccurrenceRouteObservers ArithmeticOccurrenceWordSuffix ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceVariableAction ArithmeticFirstApplicationReturn ArithmeticVariableRouteSyntax ArithmeticVariableRouteBounds.
 Module ArithmeticVariableRootEvent.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticVariableRouteSyntax.ArithmeticVariableRouteSyntax.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticVariableRouteSyntax.ArithmeticVariableRouteSyntax EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation var:=(unary TVar).
 Local Abbreviation seed:=ArithmeticVariableRouteBounds.seed.
@@ -13,7 +13,6 @@ Local Abbreviation move:=ArithmeticOccurrenceCopyDescent.move.
 Local Abbreviation num:=ArithmeticOccurrenceVariableAction.num.
 Local Abbreviation width:=ArithmeticOccurrenceRouteBudget.width.
 Local Abbreviation append:=ArithmeticOccurrenceRoutes.append.
-Local Ltac get A:=first [exact A|exact (and_left _ _ _ A)|let x:=constr:(and_right _ _ _ A) in get x].
 Theorem record G p d w n c k x e u a (M:derives G (seed p))(N:derives G (Le n(p 12)))(P:derives G (head p d w (Succ n)(var c)(p 16)))(I:derives G (num(box p)c k))(S:derives G (move(box p)k x e (var c)(p 16)u a))(T:derives G (Eq u x))(A:derives G (Eq a e)):derives G (output p (Succ d)(append(width(p 12))d w k x e) n u a).
 Proof.
  pose (s:=fun i=>nth i [d;w;n;c;k;x;e] Zero).

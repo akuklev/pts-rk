@@ -1,6 +1,6 @@
 (** Restart the independent original typing induction on the returned body using the fully paid physical argument. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedModelSyntax ArithmeticTypingOffsetSetup ArithmeticWorkerConstructionSetup
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureGuardedFrame ArithmeticFusedFutureGuardedWorld
  ArithmeticFusedCapturedPrefix ArithmeticFusedCapturedNumerics ArithmeticFusedReentryCarrier ArithmeticFusedMemoryCall ArithmeticFusedResidualResult
@@ -30,7 +30,7 @@ Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation prev s v e:=(W.Parameters (target s) (target_depth v) e (W.price (worlds s v))).
 Local Abbreviation N:=ArithmeticTypingRowDescent.carrier.
 Local Abbreviation ext:=(binary GExtend). Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi).
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Definition at_models G O s v w z P0 fn q k CT E ann tm B0 r Cod a av b bv X0 Y u arg T
  rs ns sel rt nt wt it g PF e x V
  (F0:=P.phase O s v (Succ k) (ext CT ann) rs ns sel rt nt wt it) (pp:=A.parameters O s v (F.terminal F0) g)

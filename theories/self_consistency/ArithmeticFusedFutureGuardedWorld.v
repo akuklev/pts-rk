@@ -1,6 +1,6 @@
 (** Bounded worlds whose insertion fits the physically retained prefix and whose target preserves the original enclosure. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFiniteSetActions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFiniteSetActions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetReamount ArithmeticTypingOffsetOrigin ArithmeticTypedOffsetPrefix ArithmeticTypingOffsetTransport ArithmeticTypingOffsetHeads ArithmeticOffsetContextData
  ArithmeticTypingOffsetModels ArithmeticOffsetContextSyntax ArithmeticOffsetContextParameters ArithmeticLeastModelSubstitution ArithmeticPositiveSyntax ArithmeticHornModelSubstitution ArithmeticDigitSubstitution ArithmeticContextInsertionBounds ArithmeticFusedFutureTyping ArithmeticFusedFutureEntry ArithmeticFusedZeroSelection ArithmeticFusedFutureInsertions ArithmeticFusedFutureInsertionBinder ArithmeticFusedFutureInsertionEnvelope ArithmeticFixedOriginInterpretation ArithmeticNumericEnvelopes ArithmeticOffsetShiftEnvelopes ArithmeticOffsetContextBounds ArithmeticSuccessorDeductions ArithmeticFactTransport ArithmeticAdditionOrder ArithmeticOffsetContextInvariant ArithmeticCallSyntax ArithmeticPairEnvelope ArithmeticCallEnvelope ArithmeticRawExponentBudget StructuralCodes.
 Module ArithmeticFusedFutureGuardedWorld.
@@ -32,7 +32,7 @@ Local Abbreviation sh:=ArithmeticTypingOffsetOrigin.offset.
 Local Abbreviation cap:=ArithmeticFiniteSetActions.capacity.
 Local Abbreviation box P:=(I.box (core P)).
 Local Abbreviation tr:=rename_term.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition room P:=And (Le (amb (amount P)) (seed P)) (Le (exponent (amount P) (price P) (price P)) (R.budget (seed P))).
 (** Counting the inserted declarations as well as the retained cutoff lets
     the same destination fit when those two parts are combined at cutoff zero. *)

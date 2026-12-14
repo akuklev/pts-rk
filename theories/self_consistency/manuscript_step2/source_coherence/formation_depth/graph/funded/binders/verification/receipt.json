@@ -1,0 +1,114 @@
+{
+  "check": "Direct incremental private compilation",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "module": "ManuscriptFundedBinders.Endpoint",
+  "rules": {
+    "4": "product",
+    "5": "abstraction",
+    "12": "product_equality",
+    "13": "lambda_equality"
+  },
+  "units": {
+    "Agreement": {
+      "source_sha256": "5d08000236456b48b21eb5ef651e4c3c93b766a43f43470501f1b221d3c8d973",
+      "object_sha256": "0de28e8bdf7f47c166ea4f146c8dad5be5fb6721795425c28ef6c3e32be3a0ea",
+      "last_stage": "Agreement-1796180160840358000.json",
+      "attempts": 6,
+      "closed_reports": 0
+    },
+    "Children": {
+      "source_sha256": "c74e5c3f51224d73e8bc77406020a42b664998382e7c4a71b92a50d18d6c36f9",
+      "object_sha256": "bae5d8de3d335505c9ee338f246a28f396f53ecab2edc6ca4ae6bbc7f976592c",
+      "last_stage": "Children-1796179826867044000.json",
+      "attempts": 1,
+      "closed_reports": 1
+    },
+    "Choose": {
+      "source_sha256": "151bd0535321492cf4426abcdb8398c5de0b52a31e3390e181ec0558453d8b58",
+      "object_sha256": "17243788f54c8ed5f7e0170172c66866c41749b5c35e99f4dae924cdb5c4926d",
+      "last_stage": "Choose-1796180762594333000.json",
+      "attempts": 1,
+      "closed_reports": 1
+    },
+    "Collect": {
+      "source_sha256": "a588fe20ec57e13246addd734835cd30e13e317fdab3b9c14a906f4591ed1647",
+      "object_sha256": "4023307ca0b1846b7d9162a43abd67ee43c03a3b2a0f3a72cb091ce56ae99924",
+      "last_stage": "Collect-1796180733181746000.json",
+      "attempts": 6,
+      "closed_reports": 1
+    },
+    "Descent": {
+      "source_sha256": "94af292158af606fa0606c1c2be7b80fbe20e80f3d4c520968a901bdb90561cc",
+      "object_sha256": "0f9bdaddb185c89915f1c805f6c7fcb9ba5772d71af0e9bd9dcd665fa92e562a",
+      "last_stage": "Descent-1796179660061290000.json",
+      "attempts": 3,
+      "closed_reports": 1
+    },
+    "Endpoint": {
+      "source_sha256": "8ddddafe8b23d085a0b0bc2e3d7c375571c1c255c3812ca175fe80024bf9c25e",
+      "object_sha256": "f846e1a5b66a4c0734a6e2f2e1a52f9f18aa2541175761fdb9067645f31eb8d2",
+      "last_stage": "Endpoint-1796180793452212000.json",
+      "attempts": 1,
+      "closed_reports": 4
+    },
+    "Frame": {
+      "source_sha256": "64f95bbad47295758028dc5c9079f21840e57df9a38136cf5662af07a22031e3",
+      "object_sha256": "44b47109d7a73cadee1b1819b41eb5c43ef6d11bdfee8fddd6780ebe89a21106",
+      "last_stage": "Frame-1796179764487091000.json",
+      "attempts": 1,
+      "closed_reports": 1
+    },
+    "Guards": {
+      "source_sha256": "2e96076e62d31f28fa47b514e429713060891f61f771ba5177549bd6bc5e87e1",
+      "object_sha256": "59b80203175eea4ed95478a13a98e878ee9e1681b9be537044e57d7c1f3e143f",
+      "last_stage": "Guards-1796179758735007000.json",
+      "attempts": 4,
+      "closed_reports": 2
+    },
+    "Plan": {
+      "source_sha256": "08ea4959055dec865f5eb7e5d532dd94fa368854a84e01cae08cee9108d933b8",
+      "object_sha256": "e36ba79ce562eb8cea8f7dd104654fc16dcfd7edbd3f46f419ee03a0427be428",
+      "last_stage": "Plan-1796180757507748000.json",
+      "attempts": 2,
+      "closed_reports": 1
+    },
+    "Shape": {
+      "source_sha256": "8dd422ffa019af60116607faaf63aec56b16057995d1de743f72276ed98029cf",
+      "object_sha256": "451be4a8f0b072f317582e07610c25b82c932594ec6b2d299bda8a79e191d2a7",
+      "last_stage": "Shape-1796179657314532000.json",
+      "attempts": 4,
+      "closed_reports": 1
+    },
+    "Source": {
+      "source_sha256": "252c9862735629081fc7416a54a2464b756da0f95093e7c45e73a4bad18f0a67",
+      "object_sha256": "635b68435a8f0c48432d6f84ca4e431a6e496317a4b5ee8155de3aee69381d05",
+      "last_stage": "Source-1796180646743813000.json",
+      "attempts": 2,
+      "closed_reports": 0
+    },
+    "Target": {
+      "source_sha256": "07629ba2e0eb63e95665953dedfb0bc087f946e98352580bc0aad2d9dd08911e",
+      "object_sha256": "e8f5608200c4d722ba10b72233c3133978dfb03e0f56fbcee636990131af2311",
+      "last_stage": "Target-1796180187067330000.json",
+      "attempts": 2,
+      "closed_reports": 1
+    },
+    "Views": {
+      "source_sha256": "f795d8a0b6f6c9b3eaa39de01eeb75e7eccd0c164921f95a49a08170c276e2b9",
+      "object_sha256": "8666bc77b6fe6c36db3a295d9dea54a88a3818451b9d66fc51f6e719c0a2e8ec",
+      "last_stage": "Views-1796179899745778000.json",
+      "attempts": 1,
+      "closed_reports": 1
+    }
+  },
+  "dune_sha256": "af7772633e53e2dc1b786d7f27f6a0de85e4ea428a1eefcdb7fd2cfc67331c7c",
+  "root_assumptions": "4/4 closed under the global context",
+  "dependency_pins": {
+    "_build/dec2-funded-binders/images/Lift.vo": "302de7e11827bfa39e1276de6f5d0c91e7516503acc1bc819144e7a0953778e8",
+    "_build/dec2-funded-binders/images/Image.vo": "118c0dde2108742065af6823d56ac93fff6efd978eb9b157d27c7c58b0296971",
+    "_build/dec2-funded-structural/Stage.vo": "87c447020d526adf58f312650b02b3dc03324f12a734665e2265b2576d759689",
+    "_build/dec2-funded-structural/Rank.vo": "2ddf2ca380521c6494a690c64be090300164ed4b819b03ae5479ff7d09af3d02",
+    "_build/funded-source-accept.MHYZCMIw/frozen/ManuscriptFormationGraph/CutBranches.vo": "d785fe9ec400ba2163c71e4f7fe628f75747ef27fb7bb04f2bce91aaa3f662b5"
+  },
+  "scope": "Single-job direct compilation using the recorded frozen source-graph closure. Registered integration and a fresh candidate/pristine audit were outside this run."
+}

@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptApplicationComparison)
+ (package pts-rk)
+ (theories ManuscriptProbeEntry ManuscriptSourceStageTyping ManuscriptErasedCutAgreement ManuscriptUntaggedEquality))

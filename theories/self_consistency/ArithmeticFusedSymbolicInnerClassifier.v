@@ -2,7 +2,7 @@
     declaration. Recover its two literal shifts and the original
     substitution/readback to the outer product, in the original observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport
  ArithmeticBinaryConstructors ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets ArithmeticSelectedStampWitness
@@ -14,7 +14,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticBinaryConstructors.ArithmeticBinaryConstructors
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs := (nat -> term).
 Local Abbreviation pi := (binary TPi).
 Local Abbreviation var := (unary TVar).
@@ -24,7 +24,6 @@ Local Abbreviation read := ArithmeticTypedSourcePackets.read.
 Local Abbreviation orig := ArithmeticOriginalApplicationOccurrences.origin.
 Local Abbreviation returned := ArithmeticFusedSymbolicInnerApplication.returned.
 Local Abbreviation box := ArithmeticOccurrenceRouteSteps.copy_tables.
-Local Ltac get H := first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in get V].
 Definition children G W R k A B U V (M:derives G (model W R (Succ W)))
  (whole:derives G (fact R (Succ W) Shift [k;pi A B;pi U V])):
  derives G (And (fact R (Succ W) Shift [k;A;U])(fact R (Succ W) Shift [Succ k;B;V])).

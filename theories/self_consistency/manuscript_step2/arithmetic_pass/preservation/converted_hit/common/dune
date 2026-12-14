@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptHitCommon)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptPassRounds ManuscriptRoundPropagation ManuscriptPassJoins ManuscriptPassPreservation ManuscriptArithmeticEquations ManuscriptReachSetup
+  ManuscriptPassLabels ManuscriptCompactEntry AgreementIntegration))

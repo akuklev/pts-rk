@@ -1,7 +1,7 @@
 (** Identify the returned classifier directly from the remembered product
     and the source application's dependent substitution/readback. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticSupportedLiftResult ArithmeticElementaryNaturalityResult
  ArithmeticFusedSpineBinder ArithmeticFusedFlatLift ArithmeticFusedIndexedNestedClassifierRead ArithmeticFusedCapturedMemory
@@ -14,7 +14,7 @@ Module R:=ArithmeticFusedIndexedNestedClassifierRead.ArithmeticFusedIndexedNeste
 Module N:=ArithmeticElementaryNaturalityResult.ArithmeticElementaryNaturalityResult.
 Local Abbreviation rn:=rename_term. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation lam:=(binary TLam). Local Abbreviation ext:=(binary GExtend).
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Definition inputs K J L Rt Nt n E ann B X Y U Z V:=And (R.models J L Rt Nt) (And (conditions K)
  (And (replaced K Zero n E (pi ann B) (pi X Y)) (And (replaced K Zero n (ext E U) B Z)
  (And (nf J n Z) (N.result L Rt L Nt n U Y V))))).

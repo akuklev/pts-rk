@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "0f6d7ed933b6876aa6e88c1df8f710f8fa778192c111f8eb49e02f95e87b0275",
+  "audit_retrieved_utc": "2026-11-30T11:28:03.884604+00:00",
+  "checked": {
+    "candidate": 941,
+    "pristine": 150
+  },
+  "identical_context": true,
+  "incremental_recovery": "First normal build captured an earlier RootTables.v; retried after the owner supplied its explicit binder context. Successful normal and fresh copies match.",
+  "input_sha256": "ed12d088e7b3de9a3d9cd338c267a1efbc254159690f20c6737b5afc3a255d93",
+  "normal_object": "_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution/context_walk/Checked.vo",
+  "normal_object_sha256": "d7c6a23c38f9f00b9ad7ec4baba74e28c712e1816c665c8d1d508d9f6cfef9f7",
+  "normal_seconds": 113,
+  "objects_sha256": "6b6ed1d88e42c5236b71e3bf2600583ac3fdc3106e0549b949273f19f4c4b8d8",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "reports": [
+    "ObserverContextWalk.Actions.descendant",
+    "ObserverContextWalk.Banks.transform",
+    "ObserverContextWalk.Checked.roots",
+    "ObserverContextWalk.Checked.transform",
+    "ObserverContextWalk.Checked.contextual_action",
+    "ObserverContextWalk.Driver.all_witnesses",
+    "ObserverContextWalk.Driver.run",
+    "ObserverContextWalk.Endpoint.at_scratch",
+    "ObserverContextWalk.Endpoint.terminal",
+    "ObserverContextWalk.Frames.lambda",
+    "ObserverContextWalk.Frames.application",
+    "ObserverContextWalk.Root.beta",
+    "ObserverContextWalk.Sites.tree",
+    "ObserverContextWalk.Survey.recurse"
+  ],
+  "revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "scoped_dependencies": 741,
+  "source_objects": 742,
+  "status": "passed",
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

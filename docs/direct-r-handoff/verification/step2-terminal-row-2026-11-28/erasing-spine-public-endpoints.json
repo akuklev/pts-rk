@@ -1,0 +1,137 @@
+{
+  "head": "2990dd55",
+  "verification": {
+    "modules": [
+      "Literal",
+      "Leaf",
+      "Endpoint",
+      "Public"
+    ],
+    "logical": "SpineGates",
+    "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+    "fresh": "fresh-ykd9t_oy",
+    "stages": [
+      {
+        "command": "SPINE_GATE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-gates/fresh-ykd9t_oy bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-gates/check.sh Literal.v",
+        "start": "2026-11-29T12:02:06.386517+00:00",
+        "end": "2026-11-29T12:02:17.352298+00:00",
+        "exit": 0,
+        "log": "fresh-ykd9t_oy/Literal.log",
+        "sha256": "ce9bd4db2b8ba36a7019b195dccc1c447dd12115863c245a3aba8a82be5ebb4e",
+        "closed": 1
+      },
+      {
+        "command": "SPINE_GATE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-gates/fresh-ykd9t_oy bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-gates/check.sh Leaf.v",
+        "start": "2026-11-29T12:02:17.353658+00:00",
+        "end": "2026-11-29T12:02:25.167285+00:00",
+        "exit": 0,
+        "log": "fresh-ykd9t_oy/Leaf.log",
+        "sha256": "70562dc702c0aff46d435399e5a23236a75cea33340e1ff78bcf74fdd54bf3d3",
+        "closed": 1
+      },
+      {
+        "command": "SPINE_GATE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-gates/fresh-ykd9t_oy bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-gates/check.sh Endpoint.v",
+        "start": "2026-11-29T12:02:25.168176+00:00",
+        "end": "2026-11-29T12:02:32.818085+00:00",
+        "exit": 0,
+        "log": "fresh-ykd9t_oy/Endpoint.log",
+        "sha256": "74105b18d7a2e1884c654645f2d25547a9268915b05cd0c6fd843e8e963db5ae",
+        "closed": 2
+      },
+      {
+        "command": "SPINE_GATE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-gates/fresh-ykd9t_oy bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-gates/check.sh Public.v",
+        "start": "2026-11-29T12:02:32.821878+00:00",
+        "end": "2026-11-29T12:02:41.581229+00:00",
+        "exit": 0,
+        "log": "fresh-ykd9t_oy/Public.log",
+        "sha256": "3d883a1b022f6921f8d47b176ca0aabf326bbd9e43cf633de294aa3b533f50fe",
+        "closed": 3
+      },
+      {
+        "command": "SPINE_GATE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-gates/fresh-ykd9t_oy bash /Users/akuklev/air/pts-rk/_build/step2-remote/erasing-spine-gates/check.sh kernel -norec SpineGates.Literal -norec SpineGates.Leaf -norec SpineGates.Endpoint -norec SpineGates.Public",
+        "start": "2026-11-29T12:02:41.582588+00:00",
+        "end": "2026-11-29T12:02:53.969897+00:00",
+        "exit": 0,
+        "log": "fresh-ykd9t_oy/kernel.log",
+        "sha256": "7fe9edb71135ac8e52b49a0c9dab5cd4a2047a94bcbf65d3571ea6a74ab6fbd6",
+        "closed": 0
+      }
+    ],
+    "sources": {
+      "Literal.v": "9cedcfb74741e8d9699761094046a7a512e21207b8a2d16ba8d843bf64a12b7a",
+      "Leaf.v": "f9746a7ab00c6761144bf108bfb9c1275881b07bd2f8067eec78c7b4e983de50",
+      "Endpoint.v": "99ff987b94a735d1755c04d87bd2116187ea5d825c1d834c0ed3207f3ba329ad",
+      "Public.v": "3e13236bdc44124ef6cca7ef2c932448622ba0d9ec1b6c9811f3f90b3b607fde"
+    },
+    "objects": {
+      "Literal.vo": "66fb8ec60d8d3a2db5814d4eb25ebc645705f1a07dbc0e9c40563fe841d149cb",
+      "Leaf.vo": "4cc904282515c505d25db32724152fa4ae652fa895347ad8343e5e21fca729a8",
+      "Endpoint.vo": "e3539eeee5f3fe7fd407be089991f06d12475f4cd1349373a345d458d377a56d",
+      "Public.vo": "c2113504fc95cbc7ab8e077405b787c7d24a7f1c2550843c0808c3bde05aa4ee"
+    },
+    "imports": {
+      "_build/step2-remote/erasing-spine-ea/verified.json": "2736d9ab79f631bd91baaf45fbbc0a30c8393bd02251f7d726ffe29f2df0e870",
+      "_build/step2-remote/erasing-spine-ea/raw-spines.tar.gz": "50b06d7dc3299de93bf3ccfca1bf3cf38d7b58feb7327d5bfe54f3b06163bf6d",
+      "_build/step2-normal-entry/Opening.v": "3dc7acf6a3e0eceb8770afb0e5fca5da4f942ac5645b7082e73ad75ed876056e",
+      "_build/step2-normal-entry/Opening.vo": "1f67f8e2d0d35d5f94f71bcea2151a838641ddba164a381a4cc0d2132183b9d3",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Native.vo": "38525095981e127276c6e30f1f45cbf6315960adb905d6d7df933ea3365b0adc",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Family.vo": "fe60cc905d6f3ab415c24e810a3dd052db4aae08727487c28b8c98eb62853a8a",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Shape.vo": "e142b9ae488ee4e074c659cf0acea8da50bed7350e04a2277881aae28458b590",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Fold.vo": "3bcda61d67562146db68a55bafa3e6900670d68677a2df16e1b45fd14e15199d",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Views.vo": "87267c548673b6a2fb5b9a78e8ad5f23e7a1cdc73e4e52884595f2cd1a5a5a88",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Action.vo": "a2afee18c0d31c0af9c121641a356ffea176e0275915db0af71e7dec7647b5e4",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Map.vo": "c50ee960768acfb92ddff020867540a8790c978f6e9d3e78e6a327c950178485",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Bounds.vo": "34917019604a6e3d9e18b85dd7e90991bb98a7b90bb364f5267e63a9a9e294ca",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Fusion.vo": "7d89001e8343c7acdc1433d7c4fac0871e9f1904fbd98543263682c740767119",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Selected.vo": "1dc4c2118366f0791df57df40d0e17019159f1c26e2f12f65fef57f2494e5c06",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Neutral.vo": "9795d04e02ddc15e4663590014e2f8eca2fbb23cc2539fa56526fd9a3146260d",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/TwoPass.vo": "47fc16b692bf394ec3f95b55b8b7a91af91c6534b7c6415634e7f88961462f56",
+      "_build/step2-remote/erasing-spine-ea/fresh-eia5nv3g/Cost.vo": "da884ff47e98f4788364fb287afbf63ebdea2e38b785439be03a6a0f876c1571",
+      "_build/step2-remote/erasing-spine-classifier/verified.json": "f581cbb8d23e70623dab1deb72f9f9be5379d36c941c539b41cf0d4ffec0aa3c",
+      "_build/step2-remote/erasing-spine-classifier/normalized-spines.tar.gz": "b73b7fc9fe00b2e2d5d748d82558e07cd34a3775b558ab979ff73dd543b39826",
+      "_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855/Product.vo": "d0ddc5000b526dc6cb6aa5305b79786948d44152df3b3a9a38050c76d98d84d9",
+      "_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855/Operations.vo": "1a08778b7d5efbb7f768977b154007f00bebafc3bbc62f4f114eeced3a964e06",
+      "_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855/Children.vo": "c51dedc5d17ec5f2d47a0fe03fc16c89b1a95a999ca444c60270f249a513b9f8",
+      "_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855/Transfer.vo": "2729aeb1deccc0c95933d4159a6fb671080289b9818616e4beb258892d05b5d7",
+      "_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855/Caller.vo": "f72c4d153d439e26acc8bc62e9d30edf265ab94473ec4da69f82b6b9db8a1984",
+      "_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855/Rehost.vo": "25f7d0a9e49949ea0662a649e84c571fd8004178a2f9788442a79efda085169a",
+      "_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855/Classifier.vo": "0bbd8b931ec1338e4e13aaaa16c6fda85c9d6fabad392588956913305ad6aa99",
+      "_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855/Source.vo": "b06618d3fa7e8ee8a3e98440c0ad42461359a70a7fb26d95c7cd4225d9b04e97",
+      "_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855/Joined.vo": "e14f5f56475466e1c875920eacbfdc276e6d05a50e6087b1f3e04e8be6e1779d",
+      "_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855/Dependent.vo": "03f2c853da72c9319e81c5ab77841ed72586c721be8cbf21593972a1e6eec8e0",
+      "_build/step2-remote/erasing-spine-classifier/fresh-ffmfm855/Sentence.vo": "801d99e9d25e7ab7ab7c33c101a9186ece6975aa10430453cebdcc994f28319e",
+      "_build/step2-erasing-high/History.v": "4e0ec93c60000c76b29519cac5d3c4f879982ea391e26d9ce322ef4df9faa873",
+      "_build/step2-erasing-high/History.vo": "8d8ea6110c673e2deb762b6618d3ee88ff41d6305d81a08739e9c8c81cc3b333",
+      "_build/step2-erasing-high/SortReceipt.v": "359c306fdb347da73f3f8491917e7dc40c98b6c7a0be1ff839cb1a1d9b303478",
+      "_build/step2-erasing-high/SortReceipt.vo": "4f537d91cfa5a472cc01aed6e89fd8d4296bc5e38369b5dc36b082922c375c31"
+    },
+    "kernel_roots": [
+      "SpineGates.Literal",
+      "SpineGates.Leaf",
+      "SpineGates.Endpoint",
+      "SpineGates.Public"
+    ],
+    "kernel_prerequisites": "precompiled",
+    "comparison": "_build/step2-remote/erasing-source-classifier/checked-7n1g5mkk/kernel.log",
+    "comparison_sha256": "6e31375bb309cd8c422767f2293fa0f8d2f6e1b5b026971da6306a6655293fa0",
+    "extra_assumptions": [],
+    "closed": 7,
+    "exports": [
+      "Public.beta",
+      "Public.application",
+      "Public.neutral",
+      "Endpoint.typed",
+      "Literal.end_value",
+      "Leaf.terminal"
+    ],
+    "inputs": "Original beta/application/neutral source observations, the same strictly positive numerical window as the original one-application arm, and two actual least shape rows at equal object-EA arity, arbitrary chart widths. Neither classifier, numeral, new pass, destination tree nor equality assumed.",
+    "conclusions": "Public.beta derives ArithmeticSourceTypedEndpoint.typed in at_model b. Public.application and Public.neutral derive ArithmeticSourceApplicationSelection.target at_model stop at None and Some kind. Source supplies the classifier. The recorded prefix's first physical successor is pinned to the literal sort for all remaining indices. The source lambda spine supplies the same sort's physical normal row at an existentially recovered depth.",
+    "boundary": "A complete conditional arm in the original three public modes. Requires the two specified literal shapes and a positive booked suffix. Other families, the zero window, and unrestricted consistency are outside this result.",
+    "compiler": [
+      "The Rocq Prover, version 9.2",
+      "compiled with OCaml 4.14.2"
+    ]
+  },
+  "archive": "erasing-spine-public-endpoints.tar.gz",
+  "archive_sha256": "39537a5a2ab4c2c942112bfb7120e8e5dc5d2c8fdd5e9d8674801b272352c73b"
+}

@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptRebaseEntry)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptChangedBinders
+  ManuscriptArithmeticPass ManuscriptObservationCost ManuscriptFormationOperator ManuscriptFormationHeight ManuscriptFormationGraph
+  ManuscriptStandaloneWeak ManuscriptMeasuredRebase ManuscriptChangedDomain ManuscriptMeasuredCut ManuscriptSourceDescendants))

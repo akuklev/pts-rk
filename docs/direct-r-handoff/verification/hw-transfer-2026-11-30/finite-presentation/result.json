@@ -1,0 +1,24 @@
+{
+  "context": "===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms: <none>\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>",
+  "declarations": [
+    "enumerates",
+    "effective_finite_fragment",
+    "packet_model"
+  ],
+  "libraries": {
+    "baseline": 168,
+    "fragment": 171
+  },
+  "matches_unmodified_hw": true,
+  "sources": {
+    "AppendixA.FiniteCodes": "e518eb41393a52a1cf59230cebad51159a19ded13bd162fa35d33933b915620b",
+    "AppendixA.FiniteModel": "f183162c85c38d1678feef95ad769546c0f282881749a568063179b2beb842da",
+    "Fragments.CodedFragments": "ba47c2e9bb2abf68e842bd572c859209cb2e52a295db4b82f724955b4a895a38",
+    "Hw.BinaryCodec": "3c5a5f433537fd984fd6e3d33e5cba304b646c34019548fedc9c66e0febafa70",
+    "Hw.HSetoidSemantics": "b7e06e06ca0cb31c4ca33af55b19fff0f6a94150b52d2ce99b2a65742c1cb69e",
+    "Hw.Hilbert": "f02ae497055309fcad522fa0213f41aeba06c3c75b6d1d1433f17288cc300168",
+    "Hw.Syntax": "19c96eeb7c2e53f7c5a068214deba8fdd665abd98175f92f5608011b2be81b66",
+    "Hw.SyntaxCodec": "d60d647e395f6403d62b11b9fb8f84192b0aa7977f03e7e4ac0f57dc8b2deb38",
+    "Hw.Theories": "8b6097f9a01c55edd9ff604c27418bf8f27b476ce0bc78a17fb05c82ba4a4617"
+  }
+}

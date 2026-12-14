@@ -1,0 +1,99 @@
+{
+  "archive": {
+    "file": "evidence.tar.gz",
+    "members_read_back": 57,
+    "sha256": "9c0148331b66070fdd999012a58bac3b9dc4c9b2b75d64de5bcee2dc9d2c6221"
+  },
+  "budget": {
+    "cap_weekly_points": 5,
+    "meter_latest": [
+      "2026-12-03T02:25:34.603Z",
+      61.0,
+      1796790982
+    ],
+    "meter_start": [
+      "2026-12-03T02:00:53.958Z",
+      61,
+      1796790982
+    ],
+    "scope": "account-wide, displayed precision"
+  },
+  "closed": 9,
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "decision": "resume uniform reconstruction; no unconditional object-R deduction produced",
+  "diagnostics": "ProofSpecific.Direct.deduction-400000000",
+  "direct": 14,
+  "evaluation_ceiling": 400000000,
+  "inherited": 5125,
+  "kernel": "d7602d60bd5c811795d49b52ceec3c65568a69a67e9d075419526a83e0e13080",
+  "loaded": 5139,
+  "partial_templates": {
+    "HV": {
+      "census": {
+        "D": 1,
+        "M": 4,
+        "V": 2,
+        "all": 4,
+        "and": 4,
+        "ex": 2,
+        "false": 1,
+        "imp": 15
+      },
+      "free_slots": 0,
+      "input": "hierarchy.dag",
+      "input_sha256": "d5ef2c3855b1b716edf31e2718497fa1aee704aa9ce47e65c2d5a4990e0a27a3",
+      "root": 32,
+      "source_rows": 51,
+      "template_rows": 33,
+      "template_sha256": "b1fa9211f1823f409cd0078187eb213230b18525d0ff20de478a7f3b0d2d1862"
+    },
+    "P": {
+      "census": {
+        "=": 369,
+        "D": 1,
+        "M": 155,
+        "all": 43077,
+        "false": 1,
+        "imp": 305082
+      },
+      "free_slots": 0,
+      "input": "NAT0.dag.gz",
+      "input_sha256": "84cf1422d0c5c7fbc7c6797abeb5f8170d3185a1156485dabc4387e4bd010d7e",
+      "root": 348684,
+      "source_rows": 305756,
+      "template_rows": 348685,
+      "template_sha256": "50fd993030e5a8d89b209a5012d9027157073ef570f126d91c71db9c8f85a9a6"
+    }
+  },
+  "positive_root": "Direct.deduction with explicit DNE at literal zero-margin target",
+  "pristine": 150,
+  "provenance": {
+    "coverage": "f41ba4c44764314e0ed2d3a613b9d92bcc0afe5986d80e26208f717d66cf1adc",
+    "diagnostic_commands": "d319ef6dd967cea33bf136d9346bde2e577e08ab0232267a93d6ea11ed696899",
+    "fresh_pristine": "aeb2a0e8a654fd923119fad270f99e40a912e64fd3863e7058d7756d2354811b",
+    "head": "2990dd552",
+    "rocq": "9.2.0",
+    "zero_margin_receipt": "6343d408188b400f70318e3549f5209e0e1d2264749cbfd4b91d537e5dfb3ba0"
+  },
+  "reference_search_exponent_from_native_census": 243903160052,
+  "source_and_object": {
+    "Direct": {
+      "object": "06ab0cd7fe4be5ed8045078f2547a23ee669b793090ba9dde498b1e9608025e0",
+      "source": "161432b86f47d54e6abade29b16c89e5807fe945a0ccce6d84899f446093f87a"
+    },
+    "Fields": {
+      "object": "d6408a82799398516b98435bdd329aa8971c458f47415fddc824eca06aad9954",
+      "source": "31c5103c995032c435468ff40d441485880253039bcc67bb1c0568b6f83dfd76"
+    },
+    "Search": {
+      "object": "96dc960fbfc589d9719d0bf78020e0a3658075b7751e0efbd773f201bfc14564",
+      "source": "afdcb9d1bf8a5f7bebb0ca048765d1baefe85df8fa1d0f04edf19acfb6440ea1"
+    },
+    "Target": {
+      "object": "61532d22097967b3c972aa3d724d7fcb44b9c6c14b613d173b091b957abfbd50",
+      "source": "d4d7e4249752c71f8cb879a8e3747e81a2ab51d998aae7ad3f74fb16b5259494"
+    }
+  },
+  "time_utc": "2026-12-03T02:26:29.953184+00:00",
+  "uncovered": 0
+}

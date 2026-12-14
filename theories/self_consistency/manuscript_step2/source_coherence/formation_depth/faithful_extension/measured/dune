@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptFaithfulMeasured)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass ManuscriptArithmeticDecoration
+  ManuscriptArithmeticTyping ManuscriptSourceCoherence ManuscriptArithmeticElaboration ManuscriptSourceSix
+  ManuscriptPassRounds ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptSourceTyping
+  ManuscriptFormationGraph ManuscriptFormedBinder))

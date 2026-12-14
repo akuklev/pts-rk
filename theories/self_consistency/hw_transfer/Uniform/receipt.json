@@ -1,0 +1,122 @@
+{
+  "focused_rocq": "9.2.0",
+  "finished_utc": "2026-12-02T21:21:06.656124+00:00",
+  "guard": "Selector.finite_branch",
+  "units": {
+    "Language": {
+      "source": "theories/self_consistency/hw_transfer/Uniform/Language.v",
+      "source_sha256": "842dea27092739cda43548b670c33e2029495bad2f6c335b3b4de860bfa4da4a",
+      "object": "_build/step3-selector/Uniform/Language.vo",
+      "object_sha256": "3d409b071bcf0ce6e4281f102610099ba29a60accdb5e063f681ddb471fcd41f",
+      "compiler_record": "_build/step3-selector/Language.json",
+      "compiler_record_sha256": "9517bfe024ee26253289e03c5bc600cf73cd7132326d380ca909b342a47e3625",
+      "closed": 0
+    },
+    "FiniteTable": {
+      "source": "theories/self_consistency/hw_transfer/Uniform/FiniteTable.v",
+      "source_sha256": "a96772e0cd6294c7cb992b247cd8ff7565ec381a596e56c6361df3c429ebc5b4",
+      "object": "_build/step3-selector/Uniform/FiniteTable.vo",
+      "object_sha256": "5343c105e677d9792a55f6649cb1a55ff652f25c714119cc62104058a47b5f86",
+      "compiler_record": "_build/step3-selector/FiniteTable.json",
+      "compiler_record_sha256": "6a7aef0daeb5fee6cb3b08bd25b030789dd40beb3619ee0169b49c21490f96c7",
+      "closed": 1
+    },
+    "Certificates": {
+      "source": "theories/self_consistency/hw_transfer/Uniform/Certificates.v",
+      "source_sha256": "f17f5e067f93fdadfdb9eaafe0e436e5ae97b424ac0708ddd0e69a20ba6ed4c6",
+      "object": "_build/step3-selector/Uniform/Certificates.vo",
+      "object_sha256": "2f87489a36c5b2248361ddb1e778ebb898d90d3bdfb6f509694167844fc5e1df",
+      "compiler_record": "_build/step3-selector/Certificates.json",
+      "compiler_record_sha256": "452f63a5b040ab843bc19762e5132a2517c4dd2be5454f43d077f8482944afc8",
+      "closed": 0
+    },
+    "Selector": {
+      "source": "theories/self_consistency/hw_transfer/Uniform/Selector.v",
+      "source_sha256": "c292296bb6dbf4b58ccddd41719a78d3f1a4fa7953d42437827df7aa7531f9b1",
+      "object": "_build/step3-selector/Uniform/Selector.vo",
+      "object_sha256": "e52969d1813306c007043e0a98d8e1a0aa3e6f9c8efd63c7fdcea231696dd5a0",
+      "compiler_record": "_build/step3-selector/Selector.json",
+      "compiler_record_sha256": "fccd00ea7b23018eb6631f550bcb738035853199e323b272d2e0c060ce75e4a6",
+      "closed": 0
+    },
+    "GroundLogic": {
+      "source": "theories/self_consistency/hw_transfer/Uniform/GroundLogic.v",
+      "source_sha256": "4bdd4469f4174282639eff1caad7ba695b303135e253acb6f036d3d63433bf87",
+      "object": "_build/step3-selector/Uniform/GroundLogic.vo",
+      "object_sha256": "bf6fbd8c844c07f3d414396b6977306a608ec56f404270673e7285da78c2af0d",
+      "compiler_record": "_build/step3-selector/GroundLogic.json",
+      "compiler_record_sha256": "773f2592b6e967be8f997fbb36bd0219343d1225987903380c7b718c5737334f",
+      "closed": 0
+    },
+    "RowProof": {
+      "source": "theories/self_consistency/hw_transfer/Uniform/RowProof.v",
+      "source_sha256": "fd1bd0441f6836b7f85053914ac6f06cde418c09e58c85474e31e3f0b94d8aac",
+      "object": "_build/step3-selector/Uniform/RowProof.vo",
+      "object_sha256": "fecc10684f43283552c88c3301fa5a5e4d5b395befbd6eea9c0cabce97944ff8",
+      "compiler_record": "_build/step3-selector/RowProof.json",
+      "compiler_record_sha256": "b8b23f320cfaded8d439c2bf540b637d121382a1dfcc5ee99cbc38129a42f15d",
+      "closed": 0
+    },
+    "StandardLevel": {
+      "source": "theories/self_consistency/hw_transfer/Uniform/StandardLevel.v",
+      "source_sha256": "1d9f130e2c894e1dd81e7086a795aea256ff2e65af5ba36bc8598d048ceb8f26",
+      "object": "_build/step3-selector/Uniform/StandardLevel.vo",
+      "object_sha256": "f10abc467b5e6e0028233dcdcb532a31b5df66e0e79c25e3abebb7ec6feabe75",
+      "compiler_record": "_build/step3-selector/StandardLevel.json",
+      "compiler_record_sha256": "0e0fdc8f3a0bd635b01978523e0f6746be5b608175b3f42c7eba0d7b98c608c4",
+      "closed": 1
+    },
+    "Standard": {
+      "source": "theories/self_consistency/hw_transfer/Uniform/Standard.v",
+      "source_sha256": "61727e061864438cc7cf35ae9ec94e29e8fca845f6a61c4fc2d8abf78daf0617",
+      "object": "_build/step3-selector/Uniform/Standard.vo",
+      "object_sha256": "d6446f169e64e8980aecf9ba90fe2752cc479f0230cc4f54f51013bd445d7524",
+      "compiler_record": "_build/step3-selector/Standard.json",
+      "compiler_record_sha256": "258768900a31bfb82ff0ccd584b1f240145960bc68b085ca06cb8ddb0fbec744",
+      "closed": 2
+    },
+    "Capacity": {
+      "source": "theories/self_consistency/hw_transfer/Uniform/Capacity.v",
+      "source_sha256": "bca80767b193d070e553315edccf7f38ad637efe8acab63a13735ce0a1d5bca6",
+      "object": "_build/step3-selector/Uniform/Capacity.vo",
+      "object_sha256": "d1983bc4f8aeaf6fe64f48ffc58315583ee3a053d0e3af97ef2d2f1a171ea798",
+      "compiler_record": "_build/step3-selector/Capacity.json",
+      "compiler_record_sha256": "d7b8eff2b3dd0235faae328f9a53a2f9f9b5a7b8a0a80477ce3a68981c7111a9",
+      "closed": 2
+    },
+    "Validation": {
+      "source": "theories/self_consistency/hw_transfer/Uniform/Validation.v",
+      "source_sha256": "9e7ad472c9d2f98795b25ce9afaefb1c59d11cbe78c7d25c5328b9fd94eef324",
+      "object": "_build/step3-selector/Uniform/Validation.vo",
+      "object_sha256": "04685855e6ba3b2ecf917041908910131c67b8262dd8d80436a1951c2f9413f9",
+      "compiler_record": "_build/step3-selector/Validation.json",
+      "compiler_record_sha256": "229b2eabb8b57d084094bfa6b5d9e15917bbc26d4dd30a3946c28a7321cc6889",
+      "closed": 2
+    },
+    "Boundary": {
+      "source": "theories/self_consistency/hw_transfer/Uniform/Readback/Boundary.v",
+      "source_sha256": "05e91c84204866e5026ac3532092743662542557bd0f2c9ef6df71e2990d6b13",
+      "object": "_build/step3-selector/UniformReadback/Boundary.vo",
+      "object_sha256": "db43488fa4540f65c97f2011cffff739dedae3089ff2beeacb82d16d23499621",
+      "compiler_record": "_build/step3-selector/Boundary.json",
+      "compiler_record_sha256": "4330f44ecbe9383ee487173c10187cb26ddab7bdf6bc7b409a24dd1211584f6d",
+      "closed": 4
+    }
+  },
+  "external_cut_source": "ec0dd574f8b64730498818db42a3451db9c47dd8aa59f01411fef79178a1e509",
+  "external_cut_object": "ce7e5d75a24f6a87ab3513edc44ff0f712e27bd6ab8799aba7ddff1661bf23f2",
+  "notes": "theories/self_consistency/hw_transfer/Uniform/README.md",
+  "notes_sha256": "da8be021090fae19282bdc3f1aa39cfd2fb791d823e829357f03de2451d0a45a",
+  "primary_source_preprint": {
+    "local_primary_source": "/Users/akuklev/Downloads/preprint279.pdf",
+    "sha256": "7077bd1d124804711227ce13e2d00b2b749acce657be799a11462f810e392049",
+    "reference": "Albert Visser, Why the theory R is special, 10 August 2009, Theorem 5.1, pp. 8\u201311",
+    "extraction": "Swift PDFKit read-pdf.swift; output stays in _build",
+    "arithmetic_sections_read": [
+      "docs/direct-r-handoff/reference/Direct_interpretation_of_R_in_PTS_rk.tex: sections 1\u20135",
+      "PTS_rk_interprets_Tarski_Mostowski_Robinson_arithmetic_R_harmonized.tex: sections 1\u20135"
+    ]
+  },
+  "visser_extracted_text_sha256": "cf08934f27d6d1bac384cc1ec5bb49904061205812423a354ac6af7587e1de8c",
+  "scope": "Signed R-language guard, finite arithmetic table and ground size, canonical boundary, direct focused builds. Combined acceptance is maintained separately."
+}

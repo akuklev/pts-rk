@@ -1,0 +1,7 @@
+# Fixed-width execution of the 36-clause degree pass
+
+`Endpoint.universal` proves an object-EA sentence. Given an original checker of width z, two Scope rows at one depth and d ≤ z, EA constructs an original service model R and a pass table H serviced by R. The returned packet contains the literal pass row, its count and both output Scope rows in R. The service and history widths are fixed expressions of z. The measured-row invariant bounds each output node count by the exponential of its own input count and preserves its original sort support. [Endpoint](../Endpoint.v) · [Measured rows](../PassMeasures.v)
+
+On 30 November 2026 the Linux worker l2hab compiled the 1,783 source modules from a fresh directory with Dune caching disabled and Rocq 9.2. Eleven named probes reported closed assumptions, including the endpoint and combined table budget. Recursive kernel checks covered 1,982 libraries for the candidate and 150 for the pristine ranks root. Their context summaries matched, including the upstream dependent functional extensionality declaration. All five recorded commands exited 0. [Linux receipt](linux-receipt.json) · [Commands, logs and hashes](evidence.tar.gz)
+
+The source archive includes the exact staged source tree, root and source manifests and the worker driver. Extract it into an empty directory and run `python3 worker.py` in the pinned project environment. [Frozen input](sources.tar.gz)

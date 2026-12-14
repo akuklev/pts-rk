@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-12T19:11:34.131469+00:00",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "scope": "Frozen dependency closure of ExplicitPTS.Audit for both sequential bounds, independent record decision, PRAM subroutines and physical net subroutines. The two end-to-end parallel bounds are open in this snapshot.",
+  "stages": {
+    "archive": 0,
+    "assumptions": 0,
+    "versions": 0,
+    "kernel": 0,
+    "coverage": 0,
+    "build": 0,
+    "unpack": 0,
+    "upstream-kernel": 0,
+    "upstream-build": 0
+  },
+  "source_modules": 95,
+  "public_reports": 87,
+  "kernel_libraries": 306,
+  "pristine_libraries": 150,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pdf_checked_links": 41,
+  "pdf_pages": 16,
+  "manuscript_artifacts": {
+    "Explicit-PTS-rk.tex": "a329c79b91821b0d086eefb4a7977aaba6d658f0b818e5dbf43a843756906205",
+    "Explicit-PTS-rk.pdf": "7a2ad79fad4702f10e5cb90bfbd74710f5f1e9888c6be5c1654bee7e00ee953c",
+    "rocq.html": "37e9e3c6a66cc56db5b8ccf6719474f11f33e560cb102779f33a74dafae17711"
+  },
+  "archive_sha256": "e76777946b3b250fc2fefa01c7bfe2ef61752ff732ba609a3cc7bf5519a7ee07",
+  "archive_members": 168
+}

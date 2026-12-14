@@ -1,6 +1,6 @@
 -- Generic finite derivation traces, checked over pinned upstream Peano arithmetic.
 -- No project axioms. This is not yet a PTS/Hilbert correspondence instance.
-import "upstream/peano.mm1";
+import "FrameProjections.mm1";
 
 -- A trace is stored newest first. A step sees only its strictly earlier tail.
 @_ abstract def proofEdges (L: nat): nat =

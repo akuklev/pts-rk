@@ -1,7 +1,7 @@
 (** Construct product validity from its two strict observations in the
     actual parent and child contexts. Domain-shape tables are chosen here. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticDiscreteOrder
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallSyntax ArithmeticBinaryConstructors ArithmeticArgumentPruning
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetSetup ArithmeticOffsetSubstitutionSetup ArithmeticOffsetShiftEnvelopes
@@ -11,13 +11,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedFramedLambdaAssembly.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticEquality.ArithmeticEquality
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.ProjectField.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation sort:=(unary TSort). Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation node:=ArithmeticFusedInsertionPaths.node. Local Abbreviation rn:=rename_term.
 Local Abbreviation grd q a i:=(fact (ArithmeticTypingOffsetParameters.src_original q) (Succ (ArithmeticTypingOffsetParameters.src_bound q)) Natural [a;i]).
 Local Abbreviation ctx q n D:=(fact (ArithmeticTypingOffsetParameters.scope_table q) (Succ (ArithmeticTypingOffsetParameters.scope_bound q)) Context [n;D]).
 Local Abbreviation fee:=ArithmeticFusedIndexedProductValidity.fee.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
 Local Abbreviation tag:=ArithmeticFusedJointPathAbstraction.Binder.
 Local Abbreviation static_rates:=ArithmeticFusedIndexedProductAssembly.rates.
 Local Abbreviation lam:=(binary TLam).

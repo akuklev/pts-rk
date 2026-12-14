@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptHeightEquality)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptHeightSchedule
+   ManuscriptArithmeticDecoration ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptObservationCost ManuscriptPassSize
+   ManuscriptUntaggedEquality ManuscriptUntaggedErasure ManuscriptErasedCutAgreement
+   ManuscriptSourceSix ManuscriptPassRounds ManuscriptRoundPropagation))

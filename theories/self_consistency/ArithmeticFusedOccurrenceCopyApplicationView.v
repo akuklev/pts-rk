@@ -2,7 +2,7 @@
     the caller's codomain grade and the actual ranked operand gives the
     domain grade. Both are tied to the same raw application node. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticContextInsertionSyntax
  ArithmeticCallSyntax ArithmeticCallCongruence ArithmeticPairDeductions ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedCompactRows
  ArithmeticRankedOccurrenceInduction ArithmeticRankedGradeFunctionality ArithmeticUniformRankedNodes ArithmeticUniformStampObservers
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyApplicationView.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation st:=subst_term.
 Local Abbreviation app:=(binary TApp). Local Abbreviation stamp:=ArithmeticRankedRedexProgram.app_stamp. Local Abbreviation op:=ArithmeticRankedRedexProgram.Application.
 Local Abbreviation ent:=ArithmeticRankedRedexCases.entry. Local Abbreviation model:=ArithmeticRankedRedexCases.model_at.
@@ -38,7 +38,6 @@ Lemma reading_ext p q n t l i j (E:forall k,p k=q k):reading p n t l i j=reading
 Proof. apply ArithmeticOccurrenceRouteAlternatives.branch_ext;exact E. Qed.
 Lemma reading_bounded p n t l i j:bounded(reading p n t l i j).
 Proof. apply ArithmeticOccurrenceRouteAlternatives.branch_bounded. Qed.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition pack G p d n t l fn x f a i j pg ph h (T:derives G(Eq t(app fn x)))(L:derives G(Eq l(stamp j f a)))
  (F:derives G(ent p d n fn f pg ph))(X:derives G(ent p d n x a i h)):derives G(reading p n t l i j).
 Proof.

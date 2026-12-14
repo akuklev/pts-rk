@@ -1,0 +1,148 @@
+{
+  "additional_kernel": {
+    "checked": 86,
+    "kernel_log_sha256": "6f5cb2f1e12a00aff711728ccf5cadf2fa7f9137f22f6343827db780e4cc7bb0",
+    "loaded": 2784,
+    "manifest_sha256": "60419433d34b7cd7b67b0379fe91c3d8f10c9044e2962f92d0dfc8179d8d025f",
+    "roots": [
+      "LocalLookup.BinderFields"
+    ],
+    "seconds": 48.132
+  },
+  "anchor_only": [],
+  "archive": "pass-rebuilt-fixed-linux.tar.gz",
+  "archive_sha256": "cd5cefe7846cb1584311ca18bcf08be7346858642f959936bd37f0d279264eff",
+  "author_runs": {
+    "LocalLookup.PassAppSource": "run.vdAoSXQM",
+    "LocalLookup.PassApplicationRows": "run.9ycDatdr",
+    "LocalLookup.PassRebuilt": "run.ulPuV0SU"
+  },
+  "base_inventory_sha256": "0973f230550c04a5b0fb952f1b86727612fb73ba2e66db8cbbb6a386e269115e",
+  "baseline_manifest_sha256": "60915f621d32055863a3c3bcbc05f5e385cd711a98a6c7bd3fad791c6718e0ba",
+  "baseline_receipt_sha256": "80faf44d0d72b4049397a93be9201907ef7fe950ed18f2ed004d74560be7e322",
+  "contents_sha256": "bc5684da536783caa8f7796ffdda20088a98d45357acabb0d760b3ddca8e13e1",
+  "declarations_log_sha256": "b8c464bc80dd4668681d318a7e69ec5ce34bc76caacccc413e1b38004ab4429c",
+  "different_native_objects": [
+    "LocalLookup.PassAppSource",
+    "LocalLookup.PassApplicationRows",
+    "LocalLookup.PassRebuilt"
+  ],
+  "direct_imports": 95910,
+  "directory": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/rebuilt-fixed.2j28d4zb",
+  "elapsed_seconds": 137.138,
+  "end": "2026-11-29T20:12:05.534477+00:00",
+  "fixed_references_sha256": "66d0df67c1cbc56fd83a48ab7c4fbcb521ad303bfdefb596dc73c1c74165a281",
+  "freeze": "run.ulPuV0SU",
+  "fresh": [
+    "LocalLookup.PassAppSource",
+    "LocalLookup.PassApplicationRows",
+    "LocalLookup.PassRebuilt"
+  ],
+  "fresh_reports": 5,
+  "generation": "build.v3p5xq0v",
+  "inherited": 4502,
+  "kernels": {
+    "author": {
+      "checked": 88,
+      "log_sha256": "73e30159c583245eb6b693b0a119ca1bbe0595906c476fd972020263bc98123b",
+      "manifest_sha256": "d11a3a9db0b0161d618b35eb1f8d1c3975fe1c65653a6f67fa2521196041f221",
+      "seconds": 26.882
+    },
+    "rebuilt": {
+      "checked": 88,
+      "log_sha256": "2dcb9c374dc2ab3c31b0fe07c44e08d7b02ee716ed1505365e4dc67576753927",
+      "manifest_sha256": "a73dd06063c322f0f8b099d8d1da5bd9ef653823987460c9815e2e7c9ade6f69",
+      "seconds": 27.098
+    }
+  },
+  "launcher_sha256": "2e64f5958bd7b3034420e165a76672651f598d6140236e7d4b23b7c359b3cd84",
+  "lineage_sha256": "1b7f14d0bde27742343ee1d08bb2d4440c66227d5bf37b9e1a1f4641d043b2ee",
+  "loaded": 4505,
+  "other_inherited": [
+    "LocalLookup.BinderFields"
+  ],
+  "principal_manifest_sha256": "f449119279596d2d5c68fd608104a8960d96f6e828195821b4fb2d5e1b7c8707",
+  "principal_objects_matched": 4501,
+  "principal_overlay_loaded": [
+    "Growing.Filter",
+    "Growing.Seed",
+    "LocalLookup.PassCallee",
+    "LocalLookup.PassClause",
+    "LocalLookup.PassNodes",
+    "LocalLookup.PassPrincipal",
+    "PaidRoute.Travel",
+    "ParallelDigit.Spine"
+  ],
+  "principal_receipt_sha256": "bc408b6d032443da00f6e865ce2beadf88d938b040d65bed705e1cd11de7ec52",
+  "principal_sources_sha256": "c48479e357f09ee134c515e918fa218a0b87cce3cce76ae8dc73ab9f9e47e450",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "reports": [
+    "LocalLookup.PassAppSource.read",
+    "LocalLookup.PassApplicationRows.signed",
+    "LocalLookup.PassApplicationRows.rebuilt",
+    "LocalLookup.PassApplicationRows.fixed_operand",
+    "LocalLookup.PassRebuilt.fixed"
+  ],
+  "root_intersection": 2780,
+  "root_reports": [
+    "LocalLookup.PassApplicationRows.signed",
+    "LocalLookup.PassApplicationRows.rebuilt",
+    "LocalLookup.PassApplicationRows.fixed_operand",
+    "LocalLookup.PassAppSource.read",
+    "LocalLookup.PassRebuilt.fixed"
+  ],
+  "roots": [
+    "LocalLookup.PassApplicationRows",
+    "LocalLookup.PassAppSource",
+    "LocalLookup.PassRebuilt"
+  ],
+  "source_build_seconds": 48.447,
+  "sources": {
+    "LocalLookup.PassAppSource": "4cb4a5a72a0910e4e91df61e7050809766e892f78ff9e810d8774eefb3200324",
+    "LocalLookup.PassApplicationRows": "4d2d7fded313a96d541c7a57f765b3b6c8942027d5f89488ae9d5d07e02ca608",
+    "LocalLookup.PassRebuilt": "02514083142e2c8df8ffb274e3503ad1dac8ad8042fc2325c3bf3ff33eb07533"
+  },
+  "sources_archive": "pass-rebuilt-fixed-linux-sources.tar.gz",
+  "sources_archive_sha256": "3a8056f100a02bd05eea6080135bdc53578cee97c52f15b54e5aa47f59ccb5a2",
+  "sources_sha256": "d955e74e6a7ebcb03b97fa625f95aaa83b5682f9afe9aead338b1ae847b155df",
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "tracks_manifest_sha256": "0758b9261a1a87322a91cbb814893c5c072d16ded4db776a01416468f5d6a902",
+  "tracks_receipt_sha256": "d656bae3f0103fbf2e2f3f7dc0bcbc2270ba3257ac03f7a5194ddfc94b0c3149",
+  "uncovered": 0,
+  "unions": {
+    "LocalLookup.PassAppSource": 2802,
+    "LocalLookup.PassApplicationRows": 3176,
+    "LocalLookup.PassRebuilt": 4505
+  },
+  "unions_sha256": "0961ba9f79dd268ffaa0265bd65a8dbacb583ed032799467ce5b72bef990dec7",
+  "unique_union": 4505
+}

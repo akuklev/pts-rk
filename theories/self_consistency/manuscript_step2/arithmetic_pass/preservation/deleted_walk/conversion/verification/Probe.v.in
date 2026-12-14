@@ -1,0 +1,10 @@
+From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax.
+From ManuscriptArithmeticTyping Require TypingProgram.
+From ManuscriptDeletionWalk Require Rules Walk LambdaRule.
+From ManuscriptDeletionConversion Require Bank.
+Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.
+Definition run S (fund:Bank.operand S) (binder:LambdaRule.access(And(Bank.ready Var)S))
+ (product:Rules.branch(Walk.setup(And(Bank.ready Var)S))TypingProgram.ax_pi)
+ (app:Rules.branch(Walk.setup(And(Bank.ready Var)S))TypingProgram.elim_app) :=
+ Walk.run (And(Bank.ready Var)S) binder product app (Bank.deduct S fund).
+Print Assumptions run.

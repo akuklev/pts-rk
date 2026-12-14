@@ -2,7 +2,7 @@
     three independent original tables. Only their numeric bounds enter the
     common standardization observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDomainSyntax ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticOriginalStepProgram
  ArithmeticNormalHistorySyntax ArithmeticGreedyStandardReadback ArithmeticGreedyStandardCount ArithmeticGreedyStandardAdvance
@@ -26,7 +26,7 @@ Local Abbreviation chain:=ArithmeticStandardChainSyntax.common.
 Local Abbreviation ready:=ArithmeticGreedyStandardHistoryStep.settings.
 
 Local Ltac sum_part:=first [apply reflexive|apply ArithmeticAdditionCancellation.extend_right|eapply transitive;[|apply ArithmeticDigitBounds.extend_left];sum_part].
-Local Ltac carried m H law:=let e:=fresh in pose proof (m _ H) as e;rewrite law in e;exact e.
+Local Ltac carried m H law := ea_transport m H law.
 Definition start G p I U (F:ready G p) (MI:derives G (model I U (Succ I))) (SC:derives G (fact U (Succ I) Scope [p 13;p 14]))
  (Room:derives G (Le (ArithmeticStandardBounds.limit I) (p 0))):
  derives G (ArithmeticGreedyStandardHistorySyntax.reach p (p 14) Zero).

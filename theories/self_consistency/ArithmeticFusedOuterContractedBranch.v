@@ -1,6 +1,6 @@
 (** The contracted branch of the literal fifteen-variable application row. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticBinaryConstructors ArithmeticFusedFutureFrameEntries
  ArithmeticFusedOuterApplicationSelection ArithmeticFusedOuterApplicationNamed ArithmeticFusedOuterApplicationFamily ArithmeticFusedOuterApplicationWindow
  ArithmeticFusedPrepaidBudgetScale ArithmeticFusedIndexedNestedRequest ArithmeticFusedMemoryCall ArithmeticFusedOuterContractedCompact
@@ -11,12 +11,11 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries ArithmeticFusedOuterApplicationSelection.ArithmeticFusedOuterApplicationSelection
- ArithmeticFusedOuterApplicationNamed.ArithmeticFusedOuterApplicationNamed.
+ ArithmeticFusedOuterApplicationNamed.ArithmeticFusedOuterApplicationNamed EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation lam:=(binary TLam). Local Abbreviation app:=(binary TApp). Local Abbreviation one:=(Succ Zero).
 Local Abbreviation stride:=ArithmeticFusedPrepaidBudgetScale.stride.
 Local Abbreviation pm:=ArithmeticFusedOuterApplicationChildren.map.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition contract G X u V q H B VB ann h (b:named G X u V q H B VB)
  (paid:derives G (Le (Add (stride (observer X)) (remaining (caller X))) (horizon X)))
  (literal:derives G (Eq (u 1) (lam ann h))):derives G (ArithmeticFusedOuterContractedEndpoint.result X).

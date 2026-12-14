@@ -1,7 +1,7 @@
 (** Reassemble an application whose observed function is neutral. The argument
     quotes to itself, and the codomain readback supplies its actual two witnesses. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticNormalizedProgram ArithmeticNormalizedFacts
  ArithmeticSourceModelWitnesses ArithmeticTypedSourcePackets ArithmeticFactTransport ArithmeticTypingLocalConstructors ArithmeticFusedZeroApplication ArithmeticNormalConstructors ArithmeticBinaryConstructors ArithmeticNormalCallBounds
  ArithmeticNeutralClassifierReadback ArithmeticSourceTypedEndpoint ArithmeticFusedDomainQuotation ArithmeticPolynomialWorkerScope ArithmeticQuoteOutputSyntax ArithmeticArgumentPruning ArithmeticTermTowerBounds
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticNeutralApplicationTyping.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Definition act f (p:nat->term) i:=rn f (p i).
 Local Abbreviation nrm:=ArithmeticHereditaryNormalSyntax.normal.
@@ -45,7 +45,6 @@ Definition children Q p:=And (typing Q (p 0)(p 1)(p 2)(pi (p 5)(p 6))) (And (nrm
  (And (raw Q Natural [p 7;p 9])(And (raw Q Natural [p 8;p 10])(Not (lambda (p 2)))))))))))).
 Lemma children_ren Q p f:rename_formula f (children Q p)=children (rename_parameters f Q)(act f p).
 Proof. unfold children,Not;cbn [rename_formula];rewrite !typing_rename,!ArithmeticHereditaryNormalSyntax.normal_rename,!ArithmeticBinaryConstructors.binary_rename,!ArithmeticArgumentPruning.unary_rename,!fact_rename,lambda_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let o:=constr:(and_right _ _ _ H) in get o].
 Definition at_read G Q p du dc s (M:derives G (conditions Q))(H:derives G (children Q p))
  (A:derives G (read Q (p 0)(p 3) du (p 3)))(S:derives G (raw Q Substitute [Zero;p 3;p 6;s]))
  (C:derives G (read Q (p 0) s dc (p 4)))(sz:derives G (Le (cost (p 0)(p 1)(app (p 2)(p 3))(p 4))(normal_bound Q))):derives G (conclusion Q p).
@@ -59,7 +58,7 @@ Proof.
    eapply ArithmeticNormalConstructors.atomic;[exact m| |eapply transitive;[exact (ArithmeticNormalCallBounds.kind_bound _ true _ _)|exact both0]].
    eapply (ArithmeticNormalConstructors.node _ ArithmeticBinaryConstructors.AppNode);[exact m|eapply ArithmeticFusedZeroApplication.normal_nonlambda;[exact M|get H|get H]|get H|eapply transitive;[exact (ArithmeticNormalCallBounds.kind_bound _ false _ _)|exact both0]].
 Qed.
-Local Ltac take m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac take m H law := ea_transport m H law.
 Lemma size_ren Q p f:rename_formula f (Le (cost (p 0)(p 1)(app (p 2)(p 3))(p 4))(normal_bound Q))=Le (cost (rn f (p 0))(rn f (p 1))(app (rn f (p 2))(rn f (p 3)))(rn f (p 4)))(normal_bound (rename_parameters f Q)).
 Proof. unfold cost,sum,aux;cbn [rename_formula fold_right rename_term];rewrite !ArithmeticCallSyntax.invoke_rename,ArithmeticNormalCallBounds.both_rename;cbn [map];rewrite ArithmeticBinaryConstructors.binary_rename;reflexivity. Qed.
 Definition with_quote G Q p du (M:derives G (conditions Q))(H:derives G (children Q p))(A:derives G (read Q (p 0)(p 3) du (p 3)))

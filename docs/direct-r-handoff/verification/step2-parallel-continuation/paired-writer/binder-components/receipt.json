@@ -1,0 +1,61 @@
+{
+  "scope": "Direct Rocq compilation and marked Print Assumptions of the binder components. The final source congruence handlers remain open.",
+  "units": {
+    "Ranked": {
+      "source": "7a053ca7f2abf57a2e08e1d81735ff4f7dfc51f9e7b28be383f7194152eae06e",
+      "object": "5743eb83827ba532cb7527f45a0d1966b9e662fe9b7ad6dd216e3a50152cf4f0",
+      "log": "134901b87691c7e0b6e7d9cb3b1926f41beaac02fb3bbff71417f6bd8d5554ae",
+      "closed_reports": 1
+    },
+    "Product": {
+      "source": "289112edcaec1e0d4d80e3ad118b79fb780a906c6a14ffb6856cdbba7ad2be87",
+      "object": "db7d25a000f3893f8b7cf8ebd2f22736215475b2be989afb2df85ac57c337baa",
+      "log": "0e2479b778fcf101dafcd72f951d898dbca8b16283df12e4928ce4bebf96772c",
+      "closed_reports": 1
+    },
+    "Lambda": {
+      "source": "0b1e4099ba208ca95dd6c92a4198d8a007162f8e0816396c20fd4e91737a38cc",
+      "object": "02af0b7cb12da76582b7e794c67e60d4bd727cd7a298eca0d246ace67e0bc53b",
+      "log": "0953565c147110e8fec4332e5de7c6aa1474a3ce3d7b56239dd9afd0672bdc4c",
+      "closed_reports": 1
+    },
+    "Binder": {
+      "source": "2c773dacf3894c9ee35128d8d5e286d62987b58155c76cd00b41a5a46ad2b6e1",
+      "object": "51a58c0e4eb3aa837d94dc4034648af08fd4ce923d373e805dafeac1b686c07b",
+      "log": "719229387e0b1fa3c427871bba58f28a21bf299f8e03e37360837514a39d0a56",
+      "closed_reports": 1
+    },
+    "Lift": {
+      "source": "b6f3186b7c579987965a977ccf51032318e42996cdc3be3f756e81be8f682a1b",
+      "object": "f1b78ad6abc60e73b2f73ebb4bf96ec43176d391063aa7e05e537237763df41c",
+      "log": "ab2f31242168c10745b46b3b52d8512df3f9225e8ec4efd5295a4250fed57c96",
+      "closed_reports": 1
+    },
+    "Borrow": {
+      "source": "e75cd1e1a63e33b0e963e2d79c760a671595a1c93a48a78a376afa2fefe80a4c",
+      "object": "f4725457b92b25bca0f5e0fe78f2f69849d6b78da312ce337c91341f7db885bc",
+      "log": "b69d5346fa4cc44ad56cfae6bf56ad8786ba3a7a6f8208e8a2b7a3fe6aab5064",
+      "closed_reports": 1
+    },
+    "Drive": {
+      "source": "5e0543a0a1fd512e99f30575da21eae30c40211e3c8c31bcc49a460584d3f62c",
+      "object": "999c8edca8c95225f9f5cb5d940cae47372c1b4beadf62b3ddf4b377d3175bc1",
+      "log": "673c598dfc62fba482a480f2cce2d3182a70858e45155c70f4f87da0b4c75f64",
+      "closed_reports": 1
+    },
+    "Measured": {
+      "source": "f140b0aa0fa7f30ca0c8d4f9c56cad80d8956ccd308c115ed183142d66bf8c29",
+      "object": "07182992470ae563bc3e18abcc4aee731fe83ed8a8a58c37fb13977260eec7f6",
+      "log": "11033d76a8ce6a2383df281f10bb0b7296743718ccc5f12537b809775f9ce48c",
+      "closed_reports": 1
+    },
+    "Cut": {
+      "source": "bf244000bede24c0beeeb7b3cc4a811c29af106b6a8010fc9669999717b48e27",
+      "object": "c81669dcfdd7ead28b9706fca22a3138992392fde75b9c6037e5752600e47c66",
+      "log": "4c4d2da052d6247b71240bab577185d3ab1af7cf34af4ea5c8736ffc027b33e3",
+      "closed_reports": 1
+    }
+  },
+  "archive_sha256": "ab0b0e7f913e1ce777d193908f41ca7b67d52c74d2305601b28565f3ba19592c",
+  "members_read_back": 27
+}

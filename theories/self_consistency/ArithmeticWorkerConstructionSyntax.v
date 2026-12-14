@@ -1,7 +1,7 @@
 (** Bounded joint construction property on the SMALL source-worker graph.
     Destination computations occur only as existential conclusions. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticCallSyntax ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNaturalitySetup ArithmeticWorkerConstructionMode ArithmeticIteratedEnvironmentSetup ArithmeticWorkerTransportSyntax ArithmeticWorkerTransportResults ArithmeticWorkerEnvironmentState ArithmeticWorkerConstructionSetup.
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticCallSyntax ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNaturalitySetup ArithmeticWorkerConstructionMode ArithmeticIteratedEnvironmentSetup ArithmeticWorkerTransportSyntax ArithmeticWorkerTransportResults ArithmeticWorkerEnvironmentState ArithmeticWorkerConstructionSetup.
 Module ArithmeticWorkerConstructionSyntax.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDigitSubstitution.ArithmeticDigitSubstitution ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticClauseRenaming.ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax.ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax.ArithmeticGroundHornSyntax ArithmeticLocalAssignments.ArithmeticLocalAssignments ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks.ArithmeticUniversalBlocks ArithmeticCallSyntax.ArithmeticCallSyntax ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticWorkerConstructionMode.ArithmeticWorkerConstructionMode ArithmeticWorkerConstructionSetup.ArithmeticWorkerConstructionSetup.
 Definition worker_bound P:=ArithmeticHereditaryNormalSetup.worker_bound (source P).
@@ -107,21 +107,21 @@ Definition replace_range mode P r n E t v:=alls 3 (range_bound P) (replace_point
 Lemma replace_range_bounded mode P r n E t v : bounded (replace_range mode P r n E t v).
 Proof. apply alls_bounded,replace_point_bounded. Qed.
 Lemma replace_range_rename mode P r n E t v rho : rename_formula rho (replace_range mode P r n E t v)=replace_range mode (rename_parameters rho P) (rename_term rho r) (rename_term rho n) (rename_term rho E) (rename_term rho t) (rename_term rho v).
-Proof. unfold replace_range;rewrite all_block_rename,replace_point_rename,range_bound_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold replace_range; ea_block_with ltac:(rewrite replace_point_rename, range_bound_rename, up_parameters_rename). Qed.
 Lemma replace_range_subst mode P r n E t v rho : subst_formula rho (replace_range mode P r n E t v)=replace_range mode (subst_parameters rho P) (subst_term rho r) (subst_term rho n) (subst_term rho E) (subst_term rho t) (subst_term rho v).
 Proof. unfold replace_range;rewrite ArithmeticUniversalBlocks.block_subst,replace_point_subst,range_bound_subst,up_parameters_subst,!lifted_up;cbn [subst_term ArithmeticGroundHornSyntax.lifts lift_subst];reflexivity. Qed.
 Definition apply_range P r n f u v:=alls 3 (range_bound P) (apply_point (up_parameters 3 P) (up 3 r) (up 3 n) (up 3 f) (up 3 u) (up 3 v) (Var 2) (Var 1) (Var 0)).
 Lemma apply_range_bounded P r n f u v : bounded (apply_range P r n f u v).
 Proof. apply alls_bounded,apply_point_bounded. Qed.
 Lemma apply_range_rename P r n f u v rho : rename_formula rho (apply_range P r n f u v)=apply_range (rename_parameters rho P) (rename_term rho r) (rename_term rho n) (rename_term rho f) (rename_term rho u) (rename_term rho v).
-Proof. unfold apply_range;rewrite all_block_rename,apply_point_rename,range_bound_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold apply_range; ea_block_with ltac:(rewrite apply_point_rename, range_bound_rename, up_parameters_rename). Qed.
 Lemma apply_range_subst P r n f u v rho : subst_formula rho (apply_range P r n f u v)=apply_range (subst_parameters rho P) (subst_term rho r) (subst_term rho n) (subst_term rho f) (subst_term rho u) (subst_term rho v).
 Proof. unfold apply_range;rewrite ArithmeticUniversalBlocks.block_subst,apply_point_subst,range_bound_subst,up_parameters_subst,!lifted_up;cbn [subst_term ArithmeticGroundHornSyntax.lifts lift_subst];reflexivity. Qed.
 Definition substitute_range P r m n t u v:=alls 3 (range_bound P) (substitute_point (up_parameters 3 P) (up 3 r) (up 3 m) (up 3 n) (up 3 t) (up 3 u) (up 3 v) (Var 2) (Var 1) (Var 0)).
 Lemma substitute_range_bounded P r m n t u v : bounded (substitute_range P r m n t u v).
 Proof. apply alls_bounded,substitute_point_bounded. Qed.
 Lemma substitute_range_rename P r m n t u v rho : rename_formula rho (substitute_range P r m n t u v)=substitute_range (rename_parameters rho P) (rename_term rho r) (rename_term rho m) (rename_term rho n) (rename_term rho t) (rename_term rho u) (rename_term rho v).
-Proof. unfold substitute_range;rewrite all_block_rename,substitute_point_rename,range_bound_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold substitute_range; ea_block_with ltac:(rewrite substitute_point_rename, range_bound_rename, up_parameters_rename). Qed.
 Lemma substitute_range_subst P r m n t u v rho : subst_formula rho (substitute_range P r m n t u v)=substitute_range (subst_parameters rho P) (subst_term rho r) (subst_term rho m) (subst_term rho n) (subst_term rho t) (subst_term rho u) (subst_term rho v).
 Proof. unfold substitute_range;rewrite ArithmeticUniversalBlocks.block_subst,substitute_point_subst,range_bound_subst,up_parameters_subst,!lifted_up;cbn [subst_term ArithmeticGroundHornSyntax.lifts lift_subst];reflexivity. Qed.
 Definition replace_result P r n E t v:=Imp (source_environment P n E) (And (replace_range Mapped P r n E t v) (And (replace_range SameCutoff P r n E t v) (replace_range NextCutoff P r n E t v))).
@@ -159,7 +159,7 @@ Lemma replace_at_bounded P x : bounded (replace_at P x).
 Proof. apply alls_bounded,replace_case_bounded. Qed.
 Lemma replace_at_rename P x rho : rename_formula rho (replace_at P x)=
   replace_at (rename_parameters rho P) (rename_term rho x).
-Proof. unfold replace_at;rewrite all_block_rename,replace_case_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold replace_at; ea_block_with ltac:(rewrite replace_case_rename, up_parameters_rename). Qed.
 Lemma replace_at_subst P x sigma : subst_formula sigma (replace_at P x)=
   replace_at (subst_parameters sigma P) (subst_term sigma x).
 Proof. unfold replace_at;rewrite ArithmeticUniversalBlocks.block_subst,replace_case_subst,up_parameters_subst,!lifted_up;cbn [subst_term ArithmeticGroundHornSyntax.lifts lift_subst];reflexivity. Qed.
@@ -177,7 +177,7 @@ Lemma apply_at_bounded P x : bounded (apply_at P x).
 Proof. apply alls_bounded,apply_case_bounded. Qed.
 Lemma apply_at_rename P x rho : rename_formula rho (apply_at P x)=
   apply_at (rename_parameters rho P) (rename_term rho x).
-Proof. unfold apply_at;rewrite all_block_rename,apply_case_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold apply_at; ea_block_with ltac:(rewrite apply_case_rename, up_parameters_rename). Qed.
 Lemma apply_at_subst P x sigma : subst_formula sigma (apply_at P x)=
   apply_at (subst_parameters sigma P) (subst_term sigma x).
 Proof. unfold apply_at;rewrite ArithmeticUniversalBlocks.block_subst,apply_case_subst,up_parameters_subst,!lifted_up;cbn [subst_term ArithmeticGroundHornSyntax.lifts lift_subst];reflexivity. Qed.
@@ -195,7 +195,7 @@ Lemma substitute_at_bounded P x : bounded (substitute_at P x).
 Proof. apply alls_bounded,substitute_case_bounded. Qed.
 Lemma substitute_at_rename P x rho : rename_formula rho (substitute_at P x)=
   substitute_at (rename_parameters rho P) (rename_term rho x).
-Proof. unfold substitute_at;rewrite all_block_rename,substitute_case_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold substitute_at; ea_block_with ltac:(rewrite substitute_case_rename, up_parameters_rename). Qed.
 Lemma substitute_at_subst P x sigma : subst_formula sigma (substitute_at P x)=
   substitute_at (subst_parameters sigma P) (subst_term sigma x).
 Proof. unfold substitute_at;rewrite ArithmeticUniversalBlocks.block_subst,substitute_case_subst,up_parameters_subst,!lifted_up;cbn [subst_term ArithmeticGroundHornSyntax.lifts lift_subst];reflexivity. Qed.

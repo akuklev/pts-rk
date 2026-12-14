@@ -2,7 +2,7 @@
     gaps at any physical cutoff. The same observer reads the destination of
     the composed path. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds
   ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
   ArithmeticFiniteSetActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypingOffsetParameters
@@ -25,7 +25,7 @@ Local Abbreviation ctx P n D:=(ArithmeticCheckerFacts.fact (Q.scope_table P) (Su
 Local Abbreviation old:=ArithmeticFusedFutureTyping.possible.
 Local Abbreviation pre:=ArithmeticFusedFutureAnchor.start.
 Local Abbreviation dest a n X u V:=(H.node (Add Zero a) (Add n a) X u V).
-Local Ltac field H0:=first [exact H0|exact (and_left _ _ _ H0)|let K:=constr:(and_right _ _ _ H0) in field K].
+Import EAProofTactics.ProjectField.
 
 Definition wider G P r e h m n D t A d I0 k Y y B (room:derives G (Le e h))
   (w:derives G (W.possible (wp P r e m) n D t A d I0 k Y y B)) :

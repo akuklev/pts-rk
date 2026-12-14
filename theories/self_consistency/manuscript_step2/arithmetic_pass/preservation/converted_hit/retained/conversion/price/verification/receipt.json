@@ -1,0 +1,52 @@
+{
+  "namespace": "ManuscriptConversionPrice",
+  "roots": [
+    "Reserve.signed",
+    "Reserve.lambda",
+    "Startup.initialize",
+    "Prices.child_at",
+    "Prices.rebuild"
+  ],
+  "mode": "single-job incremental rocq compile -time; registered cached dependencies",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "workspace": "_build/dec2-conversion-price",
+  "dune_sha256": "206d9ee4ec2e6a68da8a8b12b3eb8585bd0aa48031036af17012709a2d59d914",
+  "compile_records": {
+    "Reserve": {
+      "start": "2026-12-02T00:07:42.256278+00:00",
+      "end": "2026-12-02T00:07:47.084166+00:00",
+      "exit": 0,
+      "sha256": {
+        "Reserve.v": "56c16e107b2c41e3863fa12593f1a84e528ee9c89010643e4bef88c125aac840",
+        "Reserve.log": "236bc51c314459c5c094f9d2b1a83fdfd006fb58caedab474cb86c80c0fa14af",
+        "Reserve.vo": "c8c2df4e442cff8ea65af1028bdb38e93145e4436aab819b1f659e7f0a330f93"
+      },
+      "closed_reports": 4
+    },
+    "Startup": {
+      "start": "2026-12-02T00:08:30.420243+00:00",
+      "end": "2026-12-02T00:08:33.775368+00:00",
+      "exit": 0,
+      "sha256": {
+        "Startup.v": "00541ff89ac1d9eb7d2b33c3eb2ee4641b1813b72d75b6972cd9e41aee53a1d1",
+        "Startup.log": "c1055978d0db473104c64a00281ca6603ce7e4c48c567e674c550aa6b75c9940",
+        "Startup.vo": "057a74270e6c1ac9a7487d3a939634c57004623a1c2ee6fe05e699316c0872a9"
+      },
+      "closed_reports": 1
+    },
+    "Prices": {
+      "start": "2026-12-02T00:09:36.733137+00:00",
+      "end": "2026-12-02T00:09:40.899915+00:00",
+      "exit": 0,
+      "sha256": {
+        "Prices.v": "7f89f76c02416e1d4e69495acd8b11f1dd8fc24773422eeed8e88ae48adb1964",
+        "Prices.log": "3585430bd7da9a79a179436fb02eff028d1ea53a4d297dbe3aef08edacf1aad8",
+        "Prices.vo": "248be130e8500d4f51722e8c8fec4175f991c09a002151e94b5efdc6bc63a198"
+      },
+      "closed_reports": 3
+    }
+  },
+  "closed_reports": 8,
+  "commands_and_logs": "incremental.tar.gz",
+  "archive_sha256": "f7bbca893296ba070dd8bed70d975fc1b29dff09bd967dc12e985ff9ea5e3887"
+}

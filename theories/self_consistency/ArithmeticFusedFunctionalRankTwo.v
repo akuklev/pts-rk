@@ -2,7 +2,7 @@
     grade-zero operand on its next use. Construct its complete dependent
     application, with both body and classifier outputs, in the observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticTypedEnvironmentSyntax ArithmeticTypingFunctionality
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSingleSetup ArithmeticTypedLiftSetup ArithmeticTypedProductGrades
@@ -12,7 +12,7 @@ Module ArithmeticFusedFunctionalRankTwo.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticTypedSingleSetup.source.
 Local Abbreviation dst:=ArithmeticTypedSingleSetup.target.
 Local Abbreviation born:=ArithmeticTypedSingleSetup.new_source.
@@ -32,7 +32,6 @@ Local Abbreviation size:=ArithmeticFusedRankOneBeta.output.
 Local Abbreviation done N n D U v B z:=(ArithmeticFusedWorkerStep.completed N (size n v B z) Zero n D U v B z).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|assumption|exact tt].
 
 Record call G H N n D U v X B z:Type:=Call {

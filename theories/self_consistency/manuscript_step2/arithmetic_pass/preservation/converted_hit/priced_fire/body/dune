@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptPricedFireBody)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptPassRounds ManuscriptPassLabels ManuscriptPassCertificateCost ManuscriptPositiveRouting
+  ManuscriptReachSetup ManuscriptReachComputation ManuscriptHitCommon ManuscriptHitDelivery
+  ManuscriptHitPricedStart ManuscriptPricedLabels ManuscriptPricedGeneration ManuscriptPricedErasure
+  ManuscriptPricedJoin ManuscriptPricedReturn ManuscriptPricedDeletion ManuscriptPricedPrincipal
+  ManuscriptPricedBodyConversion ManuscriptPricedFire ManuscriptPricedOneConversion
+  ManuscriptPositiveDescent ManuscriptPricedFireOne ManuscriptBodyConversionLeaf))

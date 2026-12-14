@@ -1,17 +1,16 @@
 (** Recover the actual supplied WeakTarget row, its shape witnesses and
     its beta substitution in the original path's fixed observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticWeakTargetModelRecovery ArithmeticNormalizedFacts ArithmeticNormalizedProgram
  ArithmeticFusedSymbolicHeadStore ArithmeticFusedSymbolicHeadRootBeta ArithmeticGuardedWeakStripClock ArithmeticFusedSymbolicHeadData ArithmeticGuardedSubstitutionSweep
  ArithmeticShapeModelRecovery ArithmeticSubstitutionModelRecovery ArithmeticReadbackShapeSyntax ArithmeticCallBounds.
 Module ArithmeticFusedSymbolicHeadOriginal.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticGuardedWeakStripClock.ArithmeticGuardedWeakStripClock.
+ ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticGuardedWeakStripClock.ArithmeticGuardedWeakStripClock EAProofTactics.ProjectField.
 Local Abbreviation ready:=ArithmeticFusedSymbolicHeadStore.ready. Local Abbreviation action:=ArithmeticFusedSymbolicHeadStore.action. Local Abbreviation shape:=ArithmeticFusedSymbolicHeadRootBeta.shape.
 Local Abbreviation raw:=ArithmeticGuardedSubstitutionSweep.raw. Local Abbreviation app:=(binary TApp). Local Abbreviation lam:=(binary TLam).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition observer G p (m:derives G (tables p)):derives G (ready (p 6)p):=and_right _ _ _ (and_right _ _ _ m).
 Definition weak G p n t c u x (m:derives G (tables p))(i:derives G (inputs p n t c u x)):derives G (action p n t c u).
 Proof.

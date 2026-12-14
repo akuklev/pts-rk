@@ -1,7 +1,7 @@
 (** A physical application supplies its dependent readback for arbitrary
     small tables chosen later by the marked path proof. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedModelSyntax ArithmeticWorkerConstructionSetup
  ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext
@@ -25,7 +25,7 @@ Local Abbreviation pi:=(binary TPi). Local Abbreviation app:=(binary TApp). Loca
 Local Abbreviation cap:=ArithmeticFusedZeroApplicationClosure.capacity.
 Local Abbreviation rd:=ArithmeticFusedZeroTypedApplication.read. Local Abbreviation rr s v:=(replaced (K s) (Succ Zero) (depth v) (env v)).
 Local Abbreviation nf:=ArithmeticFusedFutureFamilyBinder.normal.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
+Import EAProofTactics.ProjectField.
 Definition cost s:=cap (R.model (X.carrier s)).
 Lemma cost_ren s f:rn f (cost s)=cost (move_setup f s).
 Proof. unfold cost;rewrite ArithmeticFusedZeroApplicationClosure.capacity_rename,R.model_ren,X.carrier_ren;reflexivity. Qed.

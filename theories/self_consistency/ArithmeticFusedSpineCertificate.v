@@ -2,7 +2,7 @@
     along with its zero-body reset. These two finite witnesses are the
     input for the next functional result along the same spine. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticBoundedClauseSyntax ArithmeticClauseFormula ArithmeticFormulaActions ArithmeticDigitSubstitution
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticWitnessAssignments ArithmeticLocalAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
@@ -13,7 +13,7 @@ Module ArithmeticFusedSpineCertificate.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticTypedSingleSetup.source.
 Local Abbreviation born:=ArithmeticTypedSingleSetup.new_source.
 Local Abbreviation md:=ArithmeticTypedSingleSetup.conditions.
@@ -31,7 +31,6 @@ Local Abbreviation rn:=rename_term.
 Local Abbreviation st:=subst_term.
 Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation grades:=ArithmeticFusedReturnedProduct.grades.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|assumption|exact tt].
 Definition point H n D A t X Z u b j:=And (lower H n D A t X Z u Zero j)
  (And (typing (born H) (Succ n)(ext D X) Z (sort b)) (And (grd (born H) b j) (And (nf (born H) (Succ n) Z) (typing (src H) n D u X)))).

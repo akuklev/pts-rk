@@ -2,7 +2,7 @@
     The SAME allocated identity supplies its atomic rows, both actual
     replacements and the environment envelope used by repeated append. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup
@@ -32,7 +32,7 @@ Local Abbreviation current:=ArithmeticOffsetIdentityEnvironment.current.
 Local Abbreviation target:=ArithmeticOffsetIdentityEnvironment.target.
 Local Abbreviation stored:=ArithmeticFusedClosureBudget.stored.
 Local Abbreviation val:=ArithmeticFusedRankOneReplaySyntax.sibling.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Local Lemma val_sub m f:subst_term f (val m)=val (subst_term f m).
 Proof. unfold val,ArithmeticFusedRankOneReplaySyntax.sibling,ArithmeticFusedRankOneReplaySyntax.computed;
  cbn [subst_term];rewrite ArithmeticWorkerBodyRankOneResult.code_subst;

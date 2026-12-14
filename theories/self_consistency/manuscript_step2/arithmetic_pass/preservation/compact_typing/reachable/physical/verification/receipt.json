@@ -1,0 +1,151 @@
+{
+  "mode": "Single-job local rocq compile on registered dependencies. Two physical endpoints checked through Qed and Print Assumptions. Recursive/pristine acceptance is a separate integration run.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "scope": "Actual flag-one pass link and a literal abstraction certificate whose grade codes, domain and codomain agree with the application fields.",
+  "public": [
+    "ManuscriptReachPhysical.Fired.contract",
+    "ManuscriptReachPhysical.Fired.from_joint"
+  ],
+  "closed_reports": 8,
+  "units": {
+    "ManuscriptReachPrincipal.PrincipalBody": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/principal/PrincipalBody.v",
+      "source_sha256": "79ec402d4bc54d02a4c20e19b13449c1e5bef83d5c1a11e35da6dc7f634c5641",
+      "object_sha256": "d959d68f05299325c953252ef4f6714ca3a0be243a1ae2df7ce4fbad729e7541",
+      "closed": [
+        "from_typing"
+      ],
+      "log": "stages/PrincipalBody-1796098306263291000.log",
+      "start_utc": "2026-12-01T04:11:46.263295+00:00",
+      "end_utc": "2026-12-01T04:11:47.794349+00:00",
+      "exit": 0
+    },
+    "ManuscriptReachPrincipal.PhysicalCuts": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/principal/PhysicalCuts.v",
+      "source_sha256": "409e65626686f8a0efcefc21f4f48b49e61c4cb2102217403d893014dfe70846",
+      "object_sha256": "3fa42812cdcb82876bf1bd052f54f776999fb06e0954c2bc2cdeb02271fcb969",
+      "closed": [
+        "from_link"
+      ],
+      "log": "stages/PhysicalCuts-1796098307795572000.log",
+      "start_utc": "2026-12-01T04:11:47.795577+00:00",
+      "end_utc": "2026-12-01T04:11:51.231853+00:00",
+      "exit": 0
+    },
+    "ManuscriptReachPrincipal.ClassifierCut": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/principal/ClassifierCut.v",
+      "source_sha256": "7c0f7b29583ba1c2b77102820b90117a3f171fb99d904ae752623995935b05ff",
+      "object_sha256": "aa82806e15df5a0b937ed74c03bc9ecbd5b4bd214a3d96b1de12a5375343a687",
+      "closed": [
+        "select"
+      ],
+      "log": "stages/ClassifierCut-1796098311232756000.log",
+      "start_utc": "2026-12-01T04:11:51.232761+00:00",
+      "end_utc": "2026-12-01T04:11:54.469879+00:00",
+      "exit": 0
+    },
+    "ManuscriptReachPrincipal.PrincipalInput": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/principal/PrincipalInput.v",
+      "source_sha256": "a8c04a67543be6805282ea720f5c2e37fcfb8f669f5f567cf2ac5eab0523d9e6",
+      "object_sha256": "b71ed3c102f2fde950bbb90994f440a0555c10121b098f7430449b00bb9358f9",
+      "closed": [
+        "from_pairs"
+      ],
+      "log": "stages/PrincipalInput-1796098314471067000.log",
+      "start_utc": "2026-12-01T04:11:54.471071+00:00",
+      "end_utc": "2026-12-01T04:11:58.045788+00:00",
+      "exit": 0
+    },
+    "ManuscriptReachPrincipal.AtLink": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/principal/AtLink.v",
+      "source_sha256": "5ee989eedf4866716bf36fdb85ba961ec0a0dd1c490f4c0ff6fe51dba7e28c8d",
+      "object_sha256": "1c747e043e2802a8ec60ef86b148cae9bc919c25f158dde737fc640c85e5ad2c",
+      "closed": [
+        "from_joint"
+      ],
+      "log": "stages/AtLink-1796098318046627000.log",
+      "start_utc": "2026-12-01T04:11:58.046630+00:00",
+      "end_utc": "2026-12-01T04:12:01.502153+00:00",
+      "exit": 0
+    },
+    "ManuscriptReachPrincipal.RootTest": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/principal/RootTest.v",
+      "source_sha256": "d83456d45764894bbf416b39cdc700c3f96352268c50aa2e9486313e71e0fea7",
+      "object_sha256": "379dad9994705dc5017cf2ddcc7b5e38447b7818bf95d78dddf821888c388ff1",
+      "closed": [
+        "joint"
+      ],
+      "log": "stages/RootTest-1796098361046385000.log",
+      "start_utc": "2026-12-01T04:12:41.046387+00:00",
+      "end_utc": "2026-12-01T04:12:44.995549+00:00",
+      "exit": 0
+    },
+    "ManuscriptReachPhysical.Statement": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/physical/Statement.v",
+      "source_sha256": "f5d8edfda53fd5bec1c6f39f09c9143d1d091e7653ca1d5af6c68ae02cfc2b57",
+      "object_sha256": "503c287d30698c4f121310ce4868807ed45811ebe11619761cc8f6734d080883",
+      "closed": [],
+      "log": "stages/Statement-1796098501297286000.log",
+      "start_utc": "2026-12-01T04:15:01.297288+00:00",
+      "end_utc": "2026-12-01T04:15:04.632097+00:00",
+      "exit": 0
+    },
+    "ManuscriptReachPhysical.Source": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/physical/Source.v",
+      "source_sha256": "da577fb4b69537d4a768016c3cff17e0acd0db4e9d17d2ff0fb4a978e6f67a30",
+      "object_sha256": "40dd27638dda634ae17bdd96b6adb47498060bc9fd4af99cf1f3b4c7af252c36",
+      "closed": [],
+      "log": "stages/Source-1796098462963170000.log",
+      "start_utc": "2026-12-01T04:14:22.963172+00:00",
+      "end_utc": "2026-12-01T04:14:25.884637+00:00",
+      "exit": 0
+    },
+    "ManuscriptReachPhysical.Fired": {
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/physical/Fired.v",
+      "source_sha256": "9fe8a29ca9b92334f0d10f918ad71dc059c694c91ea42424b8774a08014d00ab",
+      "object_sha256": "27f75a7fb79b84800192e319add601040563230c9ee6540dba765ef60c5beb29",
+      "closed": [
+        "contract",
+        "from_joint"
+      ],
+      "log": "stages/Fired-1796098519824357000.log",
+      "start_utc": "2026-12-01T04:15:19.824359+00:00",
+      "end_utc": "2026-12-01T04:15:26.975145+00:00",
+      "exit": 0
+    }
+  },
+  "unsuccessful_attempts": [
+    {
+      "module": "ManuscriptReachPrincipal.RootTest",
+      "log": "stages/RootTest-1796098321502960000.log",
+      "exit": 1
+    },
+    {
+      "module": "ManuscriptReachPhysical.Statement",
+      "log": "stages/Statement-1796098417781102000.log",
+      "exit": 1
+    },
+    {
+      "module": "ManuscriptReachPhysical.Statement",
+      "log": "stages/Statement-1796098465885570000.log",
+      "exit": 1
+    },
+    {
+      "module": "ManuscriptReachPhysical.Source",
+      "log": "stages/Source-1796098446113571000.log",
+      "exit": 1
+    },
+    {
+      "module": "ManuscriptReachPhysical.Fired",
+      "log": "stages/Fired-1796098504633252000.log",
+      "exit": 1
+    },
+    {
+      "module": "ManuscriptReachPrincipal.RootTest",
+      "log": "initial-overlay/RootTest-1796098143482787000.log",
+      "exit": 1,
+      "reason": "Incoherent dependency overlay; reran all nine modules against the common registered dependencies."
+    }
+  ],
+  "archive_sha256": "50b00182255d7653b7bb55922a5aa0b45f28624ab60911263c38e2e6cbe5d584"
+}

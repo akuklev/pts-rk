@@ -524,7 +524,12 @@ local function emit_structured_authors(metadata)
       part = part .. "\\textsuperscript{" .. table.concat(affiliation_parts, ",") .. "}"
     end
     if has_email then
-      part = part .. " ‹\\protect\\url{" .. tex_url_arg(author.email) .. "}›"
+      local email = tex_url_arg(author.email)
+      if token.is_defined("href") then
+        part = part .. " ‹\\protect\\href{mailto:" .. email .. "}{\\protect\\nolinkurl{" .. email .. "}}›"
+      else
+        part = part .. " ‹\\protect\\url{" .. email .. "}›"
+      end
     end
 
     if has_email and has_affiliations then

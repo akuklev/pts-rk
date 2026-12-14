@@ -2,7 +2,7 @@
     supply all three required scopes; the intermediate and transformed
     substitutions are chosen internally. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticEquality ArithmeticOrderDeductions ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors
  ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticNormalizedModelExistence ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedSourcePackets ArithmeticNormalCallBounds ArithmeticCallSyntax ArithmeticScopeCarrier ArithmeticTypingScopes
@@ -13,7 +13,7 @@ Module ArithmeticFusedSymbolicTypedClassifier.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticBinaryConstructors.ArithmeticBinaryConstructors
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs := (nat -> term). Local Abbreviation rn := rename_term.
 Local Abbreviation rs := ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation ext := ArithmeticSourceModelWitnesses.extends. Local Abbreviation pi := (binary TPi).
@@ -30,7 +30,6 @@ Local Abbreviation cut := ArithmeticScopeCarrier.scope_limit.
 Local Abbreviation extra := ArithmeticFusedSymbolicClassifierCopies.bound.
 Local Abbreviation fresh := ArithmeticFusedSymbolicClassifierSquare.fresh.
 Local Abbreviation both := ArithmeticNormalCallBounds.both_head.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in get q].
 Definition width P:=Add (normal_bound P)(syntax_bound P).
 Definition size P:=cut (width P).
 Lemma size_ren P f:rn f (size P)=size (rename_parameters f P).

@@ -2,7 +2,7 @@
     complete old child rows are projections of the one selected old
     row; the target children are the actual current rank derivation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticStampGuardCompaction ArithmeticFactTransport ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedSubstitutionNodeData
  ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepActions ArithmeticUniformLambdaView ArithmeticUniformSweepChildren ArithmeticUniformSweepBetaSource
  ArithmeticSelectedStampProgram ArithmeticOccurrenceCopyDescent ArithmeticFusedOccurrenceCopyTreeView ArithmeticFusedOccurrenceCopyTreeLive ArithmeticFusedOccurrenceCopyInduction
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyMatch.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram
- ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation row:=ArithmeticUniformStampObservers.row. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation current:=ArithmeticFusedOccurrenceCopyShiftReconstruction.current. Local Abbreviation shape:=ArithmeticRankedSubstitutionNodeData.shape.
 Local Abbreviation args:=ArithmeticFusedOccurrenceCopyOperand.extras. Local Abbreviation settings:=ArithmeticFusedOccurrenceCopyActiveSite.settings. Local Abbreviation action:=ArithmeticFusedOccurrenceCopyOperand.action.
@@ -42,7 +42,6 @@ Proof.
  apply and_intro;[eapply ArithmeticFactTransport.transport;[|eapply and_left;exact O]|apply and_intro;[eapply ArithmeticFactTransport.transport;[|eapply and_left;eapply and_right;exact O]|eapply ArithmeticFactTransport.transport;[|do 2 eapply and_right;exact O]]];
  repeat first[split|apply eq_reflexivity|apply symmetry;assumption|exact tt].
 Defined.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem kept G Q p callbit s r P cb d b v z w ov o
  (F:frame G p callbit s d r P)(M:derives G(cm cb))(pol:maps G Q p cb P s r)
  (top:derives G(current p b v z))(after:data G(shape b v)(pars p)z)(stored:derives G(site Q p cb P s r b v z w))

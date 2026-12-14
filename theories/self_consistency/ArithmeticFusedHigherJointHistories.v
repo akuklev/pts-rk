@@ -2,7 +2,7 @@
     A single greedy observation of the penultimate body at the final normal
     argument is enough to determine every positive-length subject history. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticInductionSyntax ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticFactTransport ArithmeticNormalHistorySyntax ArithmeticNormalHistoryTraversal
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticLambdaWorkerProfile ArithmeticProjectedRawInput ArithmeticParallelPassObservation
  ArithmeticGuardedSubstitutionSweep ArithmeticFusedZeroFrameWitnesses ArithmeticSourceModelWitnesses ArithmeticFusedHigherSweepSubstitution ArithmeticFusedOuterSourcePass
@@ -12,11 +12,10 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticInductionSyntax.ArithmeticInductionSyntax
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticParallelPassObservation.ArithmeticParallelPassObservation
  ArithmeticGuardedJointHistorySyntax.ArithmeticGuardedJointHistorySyntax ArithmeticGuardedJointHistoryFrames.ArithmeticGuardedJointHistoryFrames
- ArithmeticGuardedJointHistorySupply.ArithmeticGuardedJointHistorySupply.
+ ArithmeticGuardedJointHistorySupply.ArithmeticGuardedJointHistorySupply EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation one:=(Succ Zero).
 Local Abbreviation raw:=ArithmeticGuardedSubstitutionSweep.raw. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation model:=ArithmeticCheckerFacts.model. Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Definition arg_last G p a (rows:derives G (arg_history p))(bound:derives G (Le one (p 1)))(digit:derives G (arg_digit p one a)):
  derives G (actual (observer Argument p)(p 0)a(p 16)).
 Proof.
@@ -48,7 +47,7 @@ Proof.
  - apply or_right;eapply (ArithmeticFusedOuterSourcePass.history G (observer Subject p)(p 0)t u one L);[apply eq_reflexivity|field d].
  - exact ov.
 Defined.
-Local Ltac moved m h law:=let z:=fresh in pose proof (m _ h) as z;rewrite law in z;exact z.
+Local Ltac moved m h law := ea_transport m h law.
 Theorem at_one G N p q W R body v {ordinary}(F:observed G N p ordinary)
  (qm:derives G (frame q))(mr:derives G (model W R (Succ W)))(db:derives G (body_digit p one body))(nv:derives G (nf N (p 0)(p 16)))
  (rv:derives G (raw W R body (p 16)v))(ov:derives G (obs q (p 0)v(p 10))):derives G (level p one).

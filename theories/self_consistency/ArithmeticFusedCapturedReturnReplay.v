@@ -3,7 +3,7 @@
     existential. Its ordinary typing point suffices to discharge the
     requested destination judgment. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDigitBounds
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticAdditionOrder ArithmeticSuccessorDeductions ArithmeticFactTransport ArithmeticCheckerProgram
@@ -18,7 +18,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation N s:=(ArithmeticWorkerConstructionSetup.transport (worker s)).
 Local Abbreviation funded s:=(ArithmeticFusedFutureCompactChoice.funded (maps s) (worker s) (width s) (duration s)).
@@ -34,7 +34,6 @@ Local Abbreviation result s L:= (ArithmeticTypedReplacementSyntax.result (interp
 Local Abbreviation cap:=ArithmeticFusedCapturedMemory.answer_point.
 Local Abbreviation env:=ArithmeticFusedClosureEnvironment.state_index_at.
 Local Abbreviation one:=(Succ Zero).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
 
 Local Lemma bound_up s : up 2 (ArithmeticHereditaryNormalSetup.worker_bound (K s)) =
  ArithmeticHereditaryNormalSetup.worker_bound (K (move_setup (fun i=>2+i) s)).

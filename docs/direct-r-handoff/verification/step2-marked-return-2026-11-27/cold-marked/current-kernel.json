@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "rocq",
+    "check",
+    "-o",
+    "-bytecode-compiler",
+    "yes",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-marked-high-products-cold/current-build/default/theories",
+    "PTSrk",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-marked-high-products-cold/current-build/default/theories/Interpretation_of_R",
+    "Interpretation_of_R",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-marked-high-products-cold/current-build/default/theories/NormalizationComplexity",
+    "PTSrk.NormalizationComplexity",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-marked-high-products-cold/current-build/default/theories/self_consistency",
+    "PTSrk.SelfConsistency",
+    "PTSrk.SelfConsistency.PortableStep2Audit"
+  ],
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-marked-high-products-cold/current-sources",
+  "end": "2026-11-27T01:40:07.890556+00:00",
+  "exit": 0,
+  "log_sha256": "ec2b3cf336d7a7127a494fc01bb971d63f9c30235fcc5d7a2d83e06b3228c60c",
+  "seconds": 1901.4578979580037,
+  "start": "2026-11-27T01:08:26.420023+00:00"
+}

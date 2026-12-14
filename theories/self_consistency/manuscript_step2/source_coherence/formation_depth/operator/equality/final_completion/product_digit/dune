@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptProductDigit)
+ (package pts-rk)
+ (modules Strong)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationJoin ManuscriptFormationDepth
+  ManuscriptFormationOperator ManuscriptFormationEquality ManuscriptFinalRoot ManuscriptAnnotatedRetag
+  ManuscriptFinalCompletion ManuscriptProductShapes ManuscriptSignedBinders
+  ManuscriptTransportDigits ManuscriptWholePair ManuscriptBinderBudget ManuscriptBinderSources
+  ManuscriptMeasuredRules ManuscriptFormedBinder ManuscriptAnnotatedEquality
+  ManuscriptArithmeticElaboration ManuscriptSourceDescendants ManuscriptHeightEquality ManuscriptObservationCost))

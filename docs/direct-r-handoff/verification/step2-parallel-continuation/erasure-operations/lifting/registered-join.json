@@ -1,0 +1,58 @@
+{
+  "log_sha256": "07cf0baea6820f3ded9164562e5ac26825f27b571a434bde74f2523dd880f5f1",
+  "modules": {
+    "ManuscriptErasedCutAgreement.Agreement": {
+      "object_sha256": "d720651e0067f9ec1e59523676804b2d31874053c503c4abed0292f8368d4b78",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/substitute/handoff/Agreement.v",
+      "source_sha256": "88989fc089615f077f89fe02c4d24b7a5f571f3c1dee0ba5753c5873fd582b53"
+    },
+    "ManuscriptErasureLifting.Donor": {
+      "object_sha256": "975423306472cbaf233d9c0fd88ff13d65c17d3171a6c9afdd1d2a77d807f070",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/lifting/Donor.v",
+      "source_sha256": "a9bb34b7d8a9df9104579e55e7d1d668acd5efe82de22fb05335e0570aa3266e"
+    },
+    "ManuscriptErasureShift.Existence": {
+      "object_sha256": "18bc0ff3d0874299c6a5d9a23f4ab122fa0fd7efa2de1f53f07a8507fbb05724",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/shift/Existence.v",
+      "source_sha256": "b6434d9ae46ecebdb9b9aa3274b0176299d430d0b45b9267d3a0997178fdf363"
+    },
+    "ManuscriptFixedSubstitute.Endpoint": {
+      "object_sha256": "0e67ecd72e15d300eb001fdf04a3f352259fb95560af107dfe8b735e1b303fbf",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/substitute/fixed/Endpoint.v",
+      "source_sha256": "8ef2348dd26fba2715e48560c06c4d688c5389455b0fef41d2e93dbe64cf99ad"
+    },
+    "ManuscriptFixedSubstitute.Provider": {
+      "object_sha256": "0fcfbeb05b4c54f065a801f044acae6c455e40541a246b9a88bf0e62c8438886",
+      "source": "theories/self_consistency/manuscript_step2/erasure_operations/substitute/fixed/Provider.v",
+      "source_sha256": "56156423a6071161e938dc3d1510a3b00d3713cffd75cedf6f1d65c861806a17"
+    },
+    "ManuscriptUntaggedEquality.ErasedCut": {
+      "object_sha256": "75b98e025e7bf10f23c313f9275cee03e323671fe5c19c9eaa2e3ceae6fca809",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/equations/ErasedCut.v",
+      "source_sha256": "a8c45856eb21915ce8fb7b2797176f6acb60c1e201ec0b0e7d8faf434ba65908"
+    }
+  },
+  "ours": {
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/erasure_operations/shift/Existence.vo theories/self_consistency/manuscript_step2/erasure_operations/lifting/BoundedPacket.vo theories/self_consistency/manuscript_step2/erasure_operations/lifting/Sites.vo theories/self_consistency/manuscript_step2/erasure_operations/lifting/client/Slots.vo theories/self_consistency/manuscript_step2/erasure_operations/lifting/client/Seed.vo",
+    "elapsed-seconds": "97",
+    "end": "2026-11-30T15:26:08Z",
+    "exit": "0",
+    "start": "2026-11-30T15:24:31Z"
+  },
+  "ramanujan": {
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 4 theories/self_consistency/manuscript_step2/erasure_operations/substitute/handoff/Agreement.vo theories/self_consistency/manuscript_step2/erasure_operations/substitute/source/OriginalProvider.vo",
+    "elapsed-seconds": "67",
+    "end": "2026-11-30T15:22:52Z",
+    "exit": "0",
+    "start": "2026-11-30T15:21:45Z"
+  },
+  "reports": [
+    "ManuscriptErasureLifting.Donor.enter",
+    "ManuscriptFixedSubstitute.Provider.provider",
+    "ManuscriptFixedSubstitute.Endpoint.construct",
+    "ManuscriptUntaggedEquality.ErasedCut.from_witness",
+    "ManuscriptErasedCutAgreement.Agreement.agrees",
+    "ManuscriptErasureShift.Existence.construct"
+  ],
+  "status": "passed"
+}

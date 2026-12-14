@@ -2,13 +2,13 @@
     required query witnesses follow the actual shifted operator or go
     back to the original lambda with its unchanged stamp. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticUniformRankedNodes ArithmeticOffsetGradeRecovery ArithmeticOffsetShiftProgram
  ArithmeticFusedOccurrenceCopyRequests ArithmeticFusedOccurrenceCopyMotive ArithmeticFusedOccurrenceCopyTreeLive ArithmeticFusedOccurrenceCopyPrices ArithmeticFusedOccurrenceCopyNodes
  ArithmeticFusedOccurrenceCopyActivePrices ArithmeticFusedOccurrenceCopyInduction ArithmeticFusedOccurrenceCopyShiftActive.
 Module ArithmeticFusedOccurrenceCopyShiftPrices.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation model:=ArithmeticRankedRedexCases.model_at.
 Local Abbreviation ent:=ArithmeticRankedRedexCases.entry. Local Abbreviation raw:=ArithmeticCheckerFacts.model. Local Abbreviation offset:=ArithmeticOffsetShiftProgram.model.
 Local Abbreviation good:=ArithmeticFusedOccurrenceCopyTreeLive.good. Local Abbreviation answers:=ArithmeticFusedOccurrenceCopyMotive.answers.
@@ -17,7 +17,6 @@ Local Abbreviation app:=(binary TApp). Local Abbreviation lam:=(binary TLam). Lo
 Local Abbreviation back:=ArithmeticFusedOccurrenceCopyNodes.backward. Local Abbreviation pack:=(ArithmeticFusedOccurrenceCopyInduction.pack 6).
 Local Abbreviation moved:=ArithmeticFusedOccurrenceCopyShiftActive.moved. Local Abbreviation scoped:=ArithmeticFusedOccurrenceCopyShiftActive.scoped.
 Definition tables (p a:fs):=And(model(pars p))(And(raw(a 0)(a 1)(Succ(a 0)))(offset(a 2)(a 3)(Succ(a 2))(a 4)(Succ(a 2)))).
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition child G p a n m t u l d i h D I H k
  (M:derives G(tables p a))(source:derives G(ent(pars p)d n t l i h))(dest:derives G(ent(pars p)D m u l I H))
  (shift:derives G(moved(pack p a)k t u))(scope:derives G(scoped(pack p a)m u)):derives G(Eq i I).

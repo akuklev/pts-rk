@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptChangedTagReadback)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency BinderConstruction ManuscriptObservationCost ManuscriptArithmeticElaboration
+  ManuscriptBottomFormation ManuscriptProbeEntry ManuscriptSourceCoherence ManuscriptSignedShift
+  ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptMeasuredBottom ManuscriptSourceSix
+  ManuscriptSourceExit ManuscriptFormationOperator ManuscriptFormationJoin ManuscriptSourceTyping
+  ManuscriptFullCutRoot ManuscriptFormedBinder ManuscriptFullCutObserver ManuscriptSourceDescendants
+  ManuscriptFormationEquality ManuscriptFinalBeta ManuscriptMeasuredBetaCut))

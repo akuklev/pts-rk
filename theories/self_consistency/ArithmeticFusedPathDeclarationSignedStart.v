@@ -1,7 +1,7 @@
 (** Activate the actual captured copy using one signed operand whose
     domain and body prices remain observable on its chosen mark. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticSelectedDeclarations ArithmeticSelectedStampStorage ArithmeticSelectedStampProgram ArithmeticTypingShiftSetup
  ArithmeticFusedSelectedTypedMarkWitness ArithmeticFusedSelectedTypedMarkTable ArithmeticFusedPathDeclarationExactLambda ArithmeticRankStampChildren ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection
@@ -22,7 +22,7 @@ Local Abbreviation ranks0:=ArithmeticRankedLookupInterfaces.grades. Local Abbrev
 Local Abbreviation src:=ArithmeticSelectedLambdaComparison.source. Local Abbreviation reading:=ArithmeticFusedOccurrenceCopyInterface.reading.
 Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation val:=ArithmeticProjectedRawInput.value. Local Abbreviation fr:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation act:=ArithmeticSuperdevelopmentSubstitutionInduction.ren. Local Abbreviation origin:=ArithmeticDevelopedIndexedLive.origin.
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
+Local Ltac take m h law := ea_transport m h law.
 Definition classifier G X S n k C T c i a result (mx:derives G(ready X))(fs:derives G(frame S X))
  (normal:derives G(nf(obs X)(Succ n)T))(typ:derives G(ty(obs X)(Succ n)C T(srt c)))(tr:derives G(tracks(prefixes X)(Succ n)C k i))
  (value:derives G(num(obs X)a i))(cut:derives G(Le k n))

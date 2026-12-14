@@ -1,0 +1,60 @@
+{
+  "root": "ManuscriptRetainedOperatorSpine.Spine.at_bound",
+  "mode": "Single-job local incremental Rocq compilation and selective kernel check over cached dependencies",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "units": {
+    "BodyKey": {
+      "exit": 0,
+      "start": "2026-12-01T19:28:21.068978+00:00",
+      "end": "2026-12-01T19:28:22.134735+00:00",
+      "log_sha256": "675afb54c1f54c5631ac342123f37466b25c457edfb7c75fc19fa0968885ef71",
+      "source_sha256": "703a8cd0f0bf757136fa2c44c77d510471a7b7e8dc9ce60653fdc88884a40f98",
+      "object_sha256": "228b371979a83f072c2a5430e828e00c3c2b132c182c9d8e7e37c72b63df74b5",
+      "assumptions_closed": [
+        "replace"
+      ]
+    },
+    "Spine": {
+      "exit": 0,
+      "start": "2026-12-01T19:29:11.900327+00:00",
+      "end": "2026-12-01T19:29:13.878561+00:00",
+      "log_sha256": "19b2b8dea8c5cf3fc6e4993349e097b6402597821b32f3e9251f11dd79bd31f7",
+      "source_sha256": "40ad85300e4f54387220880626e9a33d6407b402d34fc3cc23ae6156f5b44c1a",
+      "object_sha256": "c0cb2bfcd7c3708dc89c21b35af403d812679d8414417276255a867e785848f4",
+      "assumptions_closed": [
+        "from_pair",
+        "at_bound"
+      ]
+    }
+  },
+  "development_failures": [],
+  "kernel": {
+    "exit": 0,
+    "start": "2026-12-01T19:29:44.910915+00:00",
+    "end": "2026-12-01T19:29:49.146606+00:00",
+    "log_sha256": "035ef07058ac5d4314212bdb26266e36b60d55b17d1e12bf88cdd15c5f59e372",
+    "checked": [
+      "Corelib.ssr.ssrunder",
+      "Stdlib.Arith.PeanoNat",
+      "ManuscriptRetainedOperatorSpine.BodyKey",
+      "ManuscriptRetainedOperatorSpine.Spine"
+    ],
+    "previous_pristine": "_build/nov30-source-pass-scope/pristine-footer.txt",
+    "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "identical": true
+  },
+  "overlay_inputs": {
+    "ManuscriptRetainedOperator": {
+      "Ends.vo": "6472f9dccab990706ac150e1dbea6f494d6470d5405736e85eb7d0f13f2f8465",
+      "Exact.vo": "bc8b0aef22468e46b4b69b831f7dcdbaf55cbafbc81b3f509407087cea856fad",
+      "Grammar.vo": "c3ba057931f5f2cda0397fa39bef514a5b7353df210df6dceec2e482a054cf8d"
+    },
+    "ManuscriptRetainedOperatorPath": {
+      "Extension.vo": "3abe462b83f320f69321da6e55f78d93981c4ef6e73480ea58cf29fdeeda8771",
+      "Pinned.vo": "23b3fdff6c364c38ebea0f341847969b42284d70f857898d0317f7955cc8bab6"
+    }
+  },
+  "replay": "Use the same pinned cache and listed overlay objects. Place the archived check.py and kernel.py under _build/retained-operator-spine. At repository root run python3 _build/retained-operator-spine/check.py BodyKey Spine then python3 _build/retained-operator-spine/kernel.py.",
+  "archive_sha256": "2ebdf13d852eb57043d33a4f8db44dd2e7e4996fd36ec32f16de00c7e1482b9f"
+}

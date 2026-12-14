@@ -1,0 +1,86 @@
+{
+  "archive_sha256": "a6cf7edeb3a79dd6ce1a29479103c64eb190b6467daf0df19ffeb0da90821e06",
+  "checks": {
+    "including_erasing_beta": {
+      "candidate": 775,
+      "pristine": 150
+    },
+    "retraction_and_consumer": {
+      "candidate": 769,
+      "pristine": 150
+    }
+  },
+  "context": "CONTEXT SUMMARY\n===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms:\n    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>\n  \n",
+  "fresh_object_dir": "/private/tmp/observer-retract/fresh/build/default/ObserverSubstitution",
+  "identical_pristine_context": true,
+  "normal_builds": [
+    {
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/observer_substitution/SubstitutePullPath.vo theories/self_consistency/manuscript_step2/observer_expansion/BankBinder.vo",
+      "exit": 0,
+      "log_sha256": "db47d9a0be2df3811968d23fcb7d32c8a880da97ee8b4d725a6128521eb0dcfd"
+    },
+    {
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/observer_substitution/ErasingBeta.vo",
+      "exit": 0,
+      "log_sha256": "fdc4dc5a5bfa164f04bc459ba1a8a51495f19ad4bcc3fb11b06fa2d39c77fa48"
+    },
+    {
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/observer_substitution/PullInsertion.vo",
+      "exit": 0,
+      "log_sha256": "e8fdc9c93ef4cd7a8ca7e057ca366a7eb0c41824ac9f29b60534465826376d8e"
+    }
+  ],
+  "normal_object_dir": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution",
+  "objects_sha256": "a68ec20ddb0521ea664d384e0f45ed198762156abd015b9d1d6d4b4f1ff0575c",
+  "previous_archive_sha256": "ba8c48897cb170f79f28ea4e000a091d14c7d7cf7799f86e6c4419d8bad17412",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "registered_consumer": "ObserverExpansion.BankBinder.under_binder",
+  "reports": [
+    "NumeralOrder.natural",
+    "ShiftOrder.universal",
+    "ShiftPreimage.node",
+    "ShiftPreimage.variable",
+    "PullLookup.extend",
+    "PullBranches.lambda_case",
+    "PullBranches.app_case",
+    "PullBranches.cons_case",
+    "PullShift.transport",
+    "PullShift.remove_head",
+    "PullShift.same_table",
+    "PullInsertion.agreement",
+    "PullInsertion.shift",
+    "PullInsertion.universal",
+    "SubstitutePullPath.walk",
+    "SubstitutePullPath.selected",
+    "SubstitutePullPath.universal",
+    "BankBinder.initial",
+    "BankBinder.under_binder",
+    "ErasingBeta.substituted",
+    "ErasingBeta.universal"
+  ],
+  "revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "source_object_records": 576,
+  "stage_seconds": {
+    "candidate": 64.9678573749843,
+    "compile": 185.34306283295155,
+    "erasing-candidate": 51.125101166951936,
+    "erasing-compile": 5.718213333049789,
+    "erasing-pristine": 6.852657125040423,
+    "erasing-pristine-tree": 0.022032000008039176,
+    "erasing-revision": 0.02214387501589954,
+    "erasing-versions": 0.3915396250085905,
+    "pristine": 7.15845350001473,
+    "pristine-tree": 0.02377708302810788,
+    "revision": 0.02264291699975729,
+    "versions": 0.3847338329651393
+  },
+  "status": "passed",
+  "unchanged_compound_sources": 18,
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

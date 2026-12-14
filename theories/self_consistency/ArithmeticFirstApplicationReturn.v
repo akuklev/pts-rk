@@ -2,9 +2,9 @@
     Equality of its raw input and input label identifies both children and
     the old root grade, without assumptions naming any of these five fields. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFactTransport ArithmeticPairDeductions ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticRankStampWitness ArithmeticSelectedStampWitness ArithmeticFirstApplicationRoutes ArithmeticApplicationOccurrenceReturn ArithmeticApplicationOccurrenceRoutes ArithmeticSharedApplicationReturn ArithmeticSharedOccurrenceRoutes ArithmeticOccurrenceRouteLive ArithmeticOccurrenceRoutes ArithmeticUniformSweepNodeFrame ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta ArithmeticUniformSweepSite ArithmeticUniformSweepProvenance ArithmeticUniformContractumSupply ArithmeticLiftedPassStorage ArithmeticLiftedPassInvariant.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFactTransport ArithmeticPairDeductions ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticRankStampWitness ArithmeticSelectedStampWitness ArithmeticFirstApplicationRoutes ArithmeticApplicationOccurrenceReturn ArithmeticApplicationOccurrenceRoutes ArithmeticSharedApplicationReturn ArithmeticSharedOccurrenceRoutes ArithmeticOccurrenceRouteLive ArithmeticOccurrenceRoutes ArithmeticUniformSweepNodeFrame ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta ArithmeticUniformSweepSite ArithmeticUniformSweepProvenance ArithmeticUniformContractumSupply ArithmeticLiftedPassStorage ArithmeticLiftedPassInvariant.
 Module ArithmeticFirstApplicationReturn.
-Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation app:=(binary TApp).
 Local Abbreviation extend:=(binary GExtend).
@@ -28,7 +28,6 @@ Local Abbreviation cert:=ArithmeticUniformContractumSupply.certified.
 Local Abbreviation worker:=ArithmeticUniformSweepBetaSource.worker.
 Local Abbreviation edge:=ArithmeticUniformSweepProvenance.call_edges.
 Local Abbreviation deco:=ArithmeticLiftedPassInvariant.decorate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in get q].
 Definition current G p z i w n t l m u a m' u' a' (N:derives G (Eq m m'))(U:derives G (Eq u u'))(A:derives G (Eq a a'))(S:derives G (live p z i w n t l m u a)):derives G (live p z i w n t l m' u' a').
 Proof.
  pose proof (and_left _ _ _ (and_right _ _ _ (and_right _ _ _ S))) as bounds.

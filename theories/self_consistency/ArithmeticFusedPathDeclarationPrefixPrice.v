@@ -3,7 +3,7 @@
     the replacement. A 640-level common Standard checker then carries
     both named substituted endpoints, at every cutoff. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedSourcePackets ArithmeticProjectedRawInput ArithmeticTermTowerBounds
  ArithmeticReadbackCommonChain ArithmeticReadbackScopeBounds ArithmeticStandardIdentity ArithmeticStandardBounds ArithmeticStandardChainSyntax ArithmeticStandardProgram ArithmeticStandardChainTransport
  ArithmeticConstructedSubstitutionSyntax ArithmeticCountedModelBounds ArithmeticCountedSquareHeight ArithmeticFusedPathDeclarationReadCut ArithmeticFusedSymbolicReadPath ArithmeticFusedSymbolicReadSubstitution
@@ -23,7 +23,7 @@ Local Abbreviation common:=ArithmeticStandardChainSyntax.common. Local Abbreviat
 Local Abbreviation pkg:=ArithmeticConstructedSubstitutionSyntax.package. Local Abbreviation pt:=ArithmeticConstructedSubstitutionSyntax.point.
 Local Abbreviation small:=(iterate 142). Local Abbreviation large:=(iterate 640). Local Abbreviation start:=ArithmeticSeededGreedyReadback.start.
 Local Abbreviation obs:=ArithmeticDevelopedClassifierPrefix.observers.
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Local Opaque iterate.
 Lemma low_height:height(low(Var 0))=70. Proof. vm_compute;reflexivity. Qed.

@@ -1,7 +1,7 @@
 (** Every accepted paired environment advances through two compact maps
     and the actual shift of its substituted argument. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticStrongInduction ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticFactTransport
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticDiscreteOrder
@@ -23,7 +23,7 @@ Local Abbreviation sh Q k a b:=(M.shifted (A.core Q) k a b).
 Local Abbreviation map Q E F:=(M.envshift (A.core Q) E F).
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation var:=(unary TVar).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
+Import EAProofTactics.ProjectField.
 Definition arg_bound G Q w v (s:derives G (sh Q Zero w v)):derives G (Le v (A.box Q)).
 Proof. eapply transitive;[apply ArithmeticDiscreteOrder.reflects;exact (ArithmeticCheckerFacts.field_bound G _ _ Shift [Zero;w;v] 2 s)|apply ArithmeticDigitBounds.extend_left]. Defined.
 Definition regular G Q k w v E a F b X Z (m:derives G (A.conditions Q)) (cut:derives G (Le (Succ k) (A.width Q)))

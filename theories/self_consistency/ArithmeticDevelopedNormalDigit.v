@@ -2,16 +2,15 @@
     the original term. Both its normality and its reading may have been
     established outside the physical observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticNormalizedProgram ArithmeticTypedSourcePackets ArithmeticTypedSourceTransfer ArithmeticNormalReadIdentity
  ArithmeticDevelopedReadbackAgreement ArithmeticDevelopedReadbackHistory ArithmeticDevelopedReadback ArithmeticDevelopedReadbackFixed ArithmeticSourceModelWitnesses
  ArithmeticParallelPassObservation ArithmeticNormalHistorySyntax ArithmeticBoundedDigits ArithmeticDomainSyntax.
 Module ArithmeticDevelopedNormalDigit.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
 Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history. Local Abbreviation digit:=ArithmeticBoundedDigits.digitF. Local Abbreviation fr:=ArithmeticParallelPassObservation.frame.
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
 Definition identity G P Q n t d u (mp:derives G(conditions P))(mq:derives G(conditions Q))(nt:derives G(nf P n t))(r:derives G(read Q n t d u)):derives G(Eq t u).
 Proof.
  eapply(ArithmeticDevelopedReadbackAgreement.together G P Q Zero _ mp mq);intros J f K m mk ip iq _.

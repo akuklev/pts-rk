@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "rocq",
+    "check",
+    "-o",
+    "-bytecode-compiler",
+    "yes",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-proper-firing-20261127/current-build/default/theories",
+    "PTSrk",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-proper-firing-20261127/current-build/default/theories/Interpretation_of_R",
+    "Interpretation_of_R",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-proper-firing-20261127/current-build/default/theories/NormalizationComplexity",
+    "PTSrk.NormalizationComplexity",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-proper-firing-20261127/current-build/default/theories/self_consistency",
+    "PTSrk.SelfConsistency",
+    "PTSrk.SelfConsistency.PortableStep2Audit"
+  ],
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-proper-firing-20261127/current-sources",
+  "end": "2026-11-27T23:22:15.118159+00:00",
+  "exit": 0,
+  "log_sha256": "d073aea2ad8ffde57962129d296b8aa80a615ed772b61916120a5fdb304413cd",
+  "seconds": 1684.752402375001,
+  "start": "2026-11-27T22:54:10.356965+00:00"
+}

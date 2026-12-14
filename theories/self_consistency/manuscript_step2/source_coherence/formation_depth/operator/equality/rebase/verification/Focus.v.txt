@@ -1,0 +1,16 @@
+From ManuscriptMeasuredRebase Require Clock Price Source Endpoint Cut.
+From ManuscriptRebaseEntry Require Entry.
+From ManuscriptChangedBinders Require Change.
+Check Entry.at_intake.
+Check Entry.at_occurrence.
+Check Change.from_saved.
+Check Change.from_tree.
+Print Assumptions Cut.at_seed.
+Print Assumptions Endpoint.from_rows.
+Print Assumptions Source.from_images.
+Print Assumptions Clock.occurrence.
+Print Assumptions Price.funded.
+Print Assumptions Entry.at_intake.
+Print Assumptions Entry.at_occurrence.
+Print Assumptions Change.from_saved.
+Print Assumptions Change.from_tree.

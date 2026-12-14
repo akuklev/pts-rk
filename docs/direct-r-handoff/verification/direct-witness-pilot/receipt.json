@@ -1,0 +1,155 @@
+{
+  "archive_sha256": "ee7510c8ba0a8ed2a2eefda9f6b56003befbaad3005b3cecd3ec1e02d85de834",
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "direct": 34,
+  "inherited": 288,
+  "loaded": 322,
+  "members": 160,
+  "pristine": 150,
+  "reports": 52,
+  "uncovered": 0,
+  "units": 17,
+  "wasm_sha256": "0b19b43869c9b05a19ece24aeb709cdc6428989a1f46bcb71dd4c9aee1411b83",
+  "wat_sha256": "2f9f8a531223e96a097a76741c198d7948f0ce389b7ec20fa0bb7e6cd251af1f",
+  "wire": {
+    "actual-continuation": {
+      "bytes": 8156385,
+      "check_ms": 3173,
+      "classifier": 345066,
+      "memory_bytes": 320471040,
+      "result": 1,
+      "sha256": "187f6d0903007fea61be73ba609c9a8e4bfef30f0c2810da56b8da79549c19ad",
+      "subject": 7811319
+    },
+    "hereditary-input": {
+      "bytes": 34,
+      "check_ms": 0,
+      "classifier": 5,
+      "memory_bytes": 65536,
+      "normal": "03000001000000000400000000",
+      "result": 1,
+      "sha256": "a019c4cd9dee05633f68e9c63caa1953c9aa1681698a61e7528a67914cfca691",
+      "subject": 29
+    },
+    "hereditary-result": {
+      "bytes": 13,
+      "check_ms": 0,
+      "classifier": 5,
+      "memory_bytes": 65536,
+      "normal": "03000001000000000400000000",
+      "result": 1,
+      "sha256": "df0e5044ca162186161450b888d60a179fd8ba494b714ff0ae5c3ce1ca0ad4e3",
+      "subject": 8
+    },
+    "invariant-rank": {
+      "bytes": 23400,
+      "check_ms": 1,
+      "classifier": 201,
+      "memory_bytes": 524288,
+      "result": 1,
+      "sha256": "c964bbe45b8d517da86f6314dc44cae5e0e991a21c888f5caa6c25f2a7d6ac4a",
+      "subject": 23199
+    },
+    "machine-id": {
+      "bytes": 40299,
+      "check_ms": 1,
+      "classifier": 20439,
+      "memory_bytes": 917504,
+      "result": 1,
+      "sha256": "8a4eebecb8bfd9709c0ab2102edcc266d85a1079437c7b958219cd8706a5c4b7",
+      "subject": 19860
+    },
+    "original": {
+      "bytes": 94,
+      "check_ms": 0,
+      "classifier": 44,
+      "memory_bytes": 65536,
+      "normal": "03040000010000000003040000010000000002010000000002010100000000000404000001000000000404000001000000000201010000000000",
+      "result": 1,
+      "sha256": "c8d7365b95ea72c76640657064127ca49346b9df060013be4cc7b882af1d3dc5",
+      "subject": 50
+    },
+    "processed": {
+      "bytes": 85,
+      "check_ms": 0,
+      "classifier": 44,
+      "memory_bytes": 65536,
+      "normal": "03040000010000000003040000010000000002010000000002010100000000000404000001000000000404000001000000000201010000000000",
+      "result": 1,
+      "sha256": "0158c05fa143f905665a250d3d7579f438b3d84876dd34d072c6cd1a863804ea",
+      "subject": 41
+    },
+    "self-application": {
+      "bytes": 31,
+      "check_ms": 0,
+      "classifier": 2,
+      "memory_bytes": 65536,
+      "result": 0,
+      "sha256": "46e4236a397628792eeac85f6a7ee893556b96ae5ad5039e3103fbb656f796df",
+      "subject": 29
+    },
+    "suspension": {
+      "bytes": 174460,
+      "check_ms": 5,
+      "classifier": 77009,
+      "memory_bytes": 4128768,
+      "result": 1,
+      "sha256": "2f4950a0a3ebbc9a1f080b566ef21589e10cfd03edd641ba44b59e51f9a47814",
+      "subject": 97451
+    },
+    "suspension-twice": {
+      "bytes": 385763,
+      "check_ms": 15,
+      "classifier": 110076,
+      "memory_bytes": 11534336,
+      "result": 1,
+      "sha256": "94cb9cb052a9c3413054808b72da1e62b1c41c94918818bd5e3a044045769d90",
+      "subject": 275687
+    },
+    "symbolic": {
+      "bytes": 2100,
+      "check_ms": 0,
+      "classifier": 831,
+      "memory_bytes": 65536,
+      "result": 1,
+      "sha256": "4000955e75c6bf642a5b9220915c0657619dcde77a0170cac0390774d46ff3c7",
+      "subject": 1269
+    },
+    "symbolic-twice": {
+      "bytes": 4898,
+      "check_ms": 1,
+      "classifier": 981,
+      "memory_bytes": 327680,
+      "result": 1,
+      "sha256": "436abcacf130b8db280588fcc4af021108d861ffb9fb49d46c7a83ca85e03adc",
+      "subject": 3917
+    },
+    "true-query": {
+      "bytes": 8138970,
+      "check_ms": 1739,
+      "classifier": 243742,
+      "memory_bytes": 227672064,
+      "result": 1,
+      "sha256": "53278c175a54eb019374f7fec1c78507afa023d8f1c67b1a5a49e44564ca9fbc",
+      "subject": 7895228
+    },
+    "two-source-applications": {
+      "bytes": 6129699,
+      "check_ms": 1657,
+      "classifier": 347352,
+      "memory_bytes": 212729856,
+      "result": 1,
+      "sha256": "9012c9ba0646c16a20b2e5d231cc8aafb9b99228fefba9d5fc327a680e181448",
+      "subject": 5782347
+    },
+    "wrong-classifier": {
+      "bytes": 43,
+      "check_ms": 0,
+      "classifier": 2,
+      "memory_bytes": 65536,
+      "result": 0,
+      "sha256": "3cc533fa512aadf3604b7a54af5260dcecbe08a5ac3f23d1d8ae85c16b25a8eb",
+      "subject": 41
+    }
+  }
+}

@@ -2,7 +2,7 @@
     Its full product formation rule uses exactly the requested pair, at
     the original binder depth and environment. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticDomainSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticWorkerBodyLabelledLambda
  ArithmeticBetaProductTyping ArithmeticTypedSourceProductTyping ArithmeticFreshProductGrades ArithmeticRankStampRequest ArithmeticCapturedBetaEndpoint ArithmeticRankedLookupInterfaces ArithmeticSelectedProductRoot
@@ -10,13 +10,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSelectedQueryFormation.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation env:=(binary GExtend). Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation sorted:=ArithmeticWorkerBodyLabelledLambda.sorted. Local Abbreviation grades:=ArithmeticRankedLookupInterfaces.grades.
 Local Abbreviation declared:=ArithmeticFusedSelectedQueryLambda.declaration. Local Abbreviation comp:=ArithmeticTypedSourceProductTyping.components.
 Local Abbreviation orig:=ArithmeticSelectedProductRoot.input.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in field V].
 Definition fields (n D A B c cv a i b j:term) k:=match k with 0=>n|1=>D|2=>A|3=>B|4=>c|5=>cv|6=>a|7=>i|8=>b|_=>j end.
 Definition prices G P n D A B cv a u b v i j (H:derives G(comp P n D A B cv a u b v))(E:derives G(And(Eq i u)(Eq j v))):
  derives G(comp P n D A B cv a i b j).

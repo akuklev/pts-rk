@@ -1,0 +1,1772 @@
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/weak_head
+was previously bound to PTSrk.self_consistency.manuscript_step2.weak_head; it
+is remapped to PTSrk.SelfConsistency.manuscript_step2.weak_head
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/terminal_separation
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.terminal_separation; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.terminal_separation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_induction
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_induction; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_induction
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_decoration
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_decoration; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_decoration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/height/schedule
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence.height.schedule; it
+is remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.height.schedule
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/height/equalities
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence.height.equalities;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.height.equalities
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/height
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence.height; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.source_coherence.height
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence.formation_depth.graph;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.formation_depth.graph
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth/edge
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence.formation_depth.edge;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.formation_depth.edge
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence.formation_depth; it
+is remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.formation_depth
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/erasure
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence.erasure; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.source_coherence.erasure
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/equations
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence.equations; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.source_coherence.equations
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/assignments/weakening
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence.assignments.weakening;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.assignments.weakening
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/assignments/height
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence.assignments.height;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.assignments.height
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/assignments/chosen
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence.assignments.chosen;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.assignments.chosen
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/assignments
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence.assignments; it is
+remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.assignments
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.source_coherence; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/sort_separation
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.sort_separation; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.sort_separation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/raw_observation
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.raw_observation; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.raw_observation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/telescope
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.probe_entry.telescope; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.probe_entry.telescope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/signed_shift
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.probe_entry.signed_shift; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.probe_entry.signed_shift
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/seed/entry
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.probe_entry.seed.entry; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.probe_entry.seed.entry
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/seed
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.probe_entry.seed; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.seed
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/depth
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.probe_entry.depth; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.depth
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry
+was previously bound to PTSrk.self_consistency.manuscript_step2.probe_entry;
+it is remapped to PTSrk.SelfConsistency.manuscript_step2.probe_entry
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_window
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_window; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.observer_window
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution/measured
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_substitution.measured; it is
+remapped to
+PTSrk.SelfConsistency.manuscript_step2.observer_substitution.measured
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution/forward
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_substitution.forward; it is
+remapped to
+PTSrk.SelfConsistency.manuscript_step2.observer_substitution.forward
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution/context_walk
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_substitution.context_walk;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.observer_substitution.context_walk
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_substitution; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.observer_substitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_expansion/roots
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_expansion.roots; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.observer_expansion.roots
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_expansion/priced
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_expansion.priced; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.observer_expansion.priced
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_expansion
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observer_expansion; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.observer_expansion
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observation_cost
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.observation_cost; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.observation_cost
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations/substitute/scope
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.erasure_operations.substitute.scope;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.erasure_operations.substitute.scope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations/substitute/handoff
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.erasure_operations.substitute.handoff;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.erasure_operations.substitute.handoff
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations/substitute/fixed
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.erasure_operations.substitute.fixed;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.erasure_operations.substitute.fixed
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations/substitute/core
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.erasure_operations.substitute.core;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.erasure_operations.substitute.core
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations/substitute
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.erasure_operations.substitute; it is
+remapped to
+PTSrk.SelfConsistency.manuscript_step2.erasure_operations.substitute
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations/shift
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.erasure_operations.shift; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.erasure_operations.shift
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations/lifting
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.erasure_operations.lifting; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.erasure_operations.lifting
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.erasure_operations; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.erasure_operations
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/elaboration_cost
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.elaboration_cost; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.elaboration_cost
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/costed_terminal
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.costed_terminal; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.costed_terminal
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/costed_context
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.costed_context; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.costed_context
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/constant_separation
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.constant_separation; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.constant_separation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/bottom_formation/measured
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.bottom_formation.measured; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.bottom_formation.measured
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/bottom_formation
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.bottom_formation; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.bottom_formation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/binder_construction
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.binder_construction; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.binder_construction
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_typing
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_typing; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_typing
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_transport
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_transport; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.arithmetic_transport
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_terminal
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_terminal; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.arithmetic_terminal
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/size
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.size; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.size
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/terminal
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.rounds.propagation.terminal;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds.propagation.terminal
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/stable
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.rounds.propagation.stable;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds.propagation.stable
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/open
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.rounds.propagation.open;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds.propagation.open
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/identity
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.rounds.propagation.identity;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds.propagation.identity
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.rounds.propagation;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds.propagation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.rounds; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/variables
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.variables;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.variables
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/telescope
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.telescope;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.telescope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/substitution
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.substitution;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.substitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/signed_walk
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.signed_walk;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.signed_walk
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/signed_cut
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.signed_cut;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.signed_cut
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/paid_conversion
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.paid_conversion;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.paid_conversion
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outputs
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.outputs;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.outputs
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening/walk
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening.walk;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening.walk
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening/telescope
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening.telescope;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening.telescope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening/scope
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening.scope;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening.scope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening/compound
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening.compound;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening.compound
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.lookup;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.lookup
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/labels
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.labels;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.labels
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/joins
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.joins;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.joins
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_rules
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.deleted_rules;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.deleted_rules
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_operand
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.deleted_operand;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.deleted_operand
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_formation
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.deleted_formation;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.deleted_formation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_compound
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.deleted_compound;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.deleted_compound
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.deleted;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.deleted
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/signed_substitution/physical
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.cost.signed_substitution.physical;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.cost.signed_substitution.physical
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/signed_substitution
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.cost.signed_substitution;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.cost.signed_substitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/shells
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.cost.shells;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.cost.shells
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.cost; it
+is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.cost
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_erasure
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.compact_erasure;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.compact_erasure
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation.compact;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.compact
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.preservation; it is
+remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/fixed
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.fixed; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.fixed
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/descent
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass.descent; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.descent
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_pass; it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_equations/integration
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_equations.integration; it
+is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_equations.integration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_equations
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_equations; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.arithmetic_equations
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/writes
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six.typing.writes;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.writes
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/stage
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six.typing.stage;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.stage
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/root
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six.typing.root;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.root
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/height
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six.typing.height;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.height
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/generated
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six.typing.generated;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.generated
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/dispatch
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six.typing.dispatch;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.dispatch
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six.typing.cases;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.cases
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/bounds
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six.typing.bounds;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.bounds
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/application
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six.typing.application;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.application
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six.typing;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/lookup/sites
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six.lookup.sites;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.lookup.sites
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/lookup
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six.lookup;
+it is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.lookup
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration.source_six; it
+is remapped to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_elaboration; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_decoration
+was previously bound to
+PTSrk.self_consistency.manuscript_step2.arithmetic_decoration; it is remapped
+to PTSrk.SelfConsistency.manuscript_step2.arithmetic_decoration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2
+was previously bound to PTSrk.self_consistency.manuscript_step2; it is
+remapped to PTSrk.SelfConsistency.manuscript_step2
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency
+was previously bound to PTSrk.self_consistency; it is remapped to
+PTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_decoration
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_decoration; it is remapped
+to ManuscriptArithmeticDecoration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/writes
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.writes;
+it is remapped to ManuscriptArithmeticElaboration.source_six.typing.writes
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/stage
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.stage;
+it is remapped to ManuscriptArithmeticElaboration.source_six.typing.stage
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/root
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.root;
+it is remapped to ManuscriptArithmeticElaboration.source_six.typing.root
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/height
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.height;
+it is remapped to ManuscriptArithmeticElaboration.source_six.typing.height
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/generated
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.generated;
+it is remapped to ManuscriptArithmeticElaboration.source_six.typing.generated
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/dispatch
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.dispatch;
+it is remapped to ManuscriptArithmeticElaboration.source_six.typing.dispatch
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.cases;
+it is remapped to ManuscriptArithmeticElaboration.source_six.typing.cases
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/bounds
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.bounds;
+it is remapped to ManuscriptArithmeticElaboration.source_six.typing.bounds
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/application
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing.application;
+it is remapped to
+ManuscriptArithmeticElaboration.source_six.typing.application
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.typing;
+it is remapped to ManuscriptArithmeticElaboration.source_six.typing
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/lookup/sites
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.lookup.sites;
+it is remapped to ManuscriptArithmeticElaboration.source_six.lookup.sites
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/lookup
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six.lookup;
+it is remapped to ManuscriptArithmeticElaboration.source_six.lookup
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration.source_six; it
+is remapped to ManuscriptArithmeticElaboration.source_six
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_elaboration; it is remapped
+to ManuscriptArithmeticElaboration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_equations/integration
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_equations.integration; it
+is remapped to ManuscriptArithmeticEquations.integration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_equations
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_equations; it is remapped
+to ManuscriptArithmeticEquations
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/size
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.size; it is remapped
+to ManuscriptArithmeticPass.size
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/terminal
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds.propagation.terminal;
+it is remapped to ManuscriptArithmeticPass.rounds.propagation.terminal
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/stable
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds.propagation.stable;
+it is remapped to ManuscriptArithmeticPass.rounds.propagation.stable
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/open
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds.propagation.open;
+it is remapped to ManuscriptArithmeticPass.rounds.propagation.open
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/identity
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds.propagation.identity;
+it is remapped to ManuscriptArithmeticPass.rounds.propagation.identity
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds.propagation; it
+is remapped to ManuscriptArithmeticPass.rounds.propagation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.rounds; it is remapped
+to ManuscriptArithmeticPass.rounds
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/variables
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.variables;
+it is remapped to ManuscriptArithmeticPass.preservation.variables
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/telescope
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.telescope;
+it is remapped to ManuscriptArithmeticPass.preservation.telescope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/substitution
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.substitution;
+it is remapped to ManuscriptArithmeticPass.preservation.substitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/signed_walk
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.signed_walk;
+it is remapped to ManuscriptArithmeticPass.preservation.signed_walk
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/signed_cut
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.signed_cut;
+it is remapped to ManuscriptArithmeticPass.preservation.signed_cut
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/paid_conversion
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.paid_conversion;
+it is remapped to ManuscriptArithmeticPass.preservation.paid_conversion
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outputs
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.outputs;
+it is remapped to ManuscriptArithmeticPass.preservation.outputs
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening/walk
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening.walk;
+it is remapped to
+ManuscriptArithmeticPass.preservation.operand_weakening.walk
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening/telescope
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening.telescope;
+it is remapped to
+ManuscriptArithmeticPass.preservation.operand_weakening.telescope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening/scope
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening.scope;
+it is remapped to
+ManuscriptArithmeticPass.preservation.operand_weakening.scope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening/compound
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening.compound;
+it is remapped to
+ManuscriptArithmeticPass.preservation.operand_weakening.compound
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.operand_weakening;
+it is remapped to ManuscriptArithmeticPass.preservation.operand_weakening
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.lookup;
+it is remapped to ManuscriptArithmeticPass.preservation.lookup
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/labels
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.labels;
+it is remapped to ManuscriptArithmeticPass.preservation.labels
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/joins
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.joins; it
+is remapped to ManuscriptArithmeticPass.preservation.joins
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_rules
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.deleted_rules;
+it is remapped to ManuscriptArithmeticPass.preservation.deleted_rules
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_operand
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.deleted_operand;
+it is remapped to ManuscriptArithmeticPass.preservation.deleted_operand
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_formation
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.deleted_formation;
+it is remapped to ManuscriptArithmeticPass.preservation.deleted_formation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_compound
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.deleted_compound;
+it is remapped to ManuscriptArithmeticPass.preservation.deleted_compound
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.deleted;
+it is remapped to ManuscriptArithmeticPass.preservation.deleted
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/signed_substitution/physical
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.cost.signed_substitution.physical;
+it is remapped to
+ManuscriptArithmeticPass.preservation.cost.signed_substitution.physical
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/signed_substitution
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.cost.signed_substitution;
+it is remapped to
+ManuscriptArithmeticPass.preservation.cost.signed_substitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/shells
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.cost.shells;
+it is remapped to ManuscriptArithmeticPass.preservation.cost.shells
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.cost; it
+is remapped to ManuscriptArithmeticPass.preservation.cost
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_erasure
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.compact_erasure;
+it is remapped to ManuscriptArithmeticPass.preservation.compact_erasure
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation.compact;
+it is remapped to ManuscriptArithmeticPass.preservation.compact
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.preservation; it is
+remapped to ManuscriptArithmeticPass.preservation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/fixed
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.fixed; it is remapped
+to ManuscriptArithmeticPass.fixed
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/descent
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass.descent; it is
+remapped to ManuscriptArithmeticPass.descent
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_pass; it is remapped to
+ManuscriptArithmeticPass [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_terminal
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_terminal; it is remapped to
+ManuscriptArithmeticTerminal [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_transport
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_transport; it is remapped
+to ManuscriptArithmeticTransport
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_typing
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.arithmetic_typing; it is remapped to
+ManuscriptArithmeticTyping [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/binder_construction
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.binder_construction; it is remapped to
+BinderConstruction [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/constant_separation
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.constant_separation; it is remapped to
+PTSrk.FiniteObservations [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/costed_context
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.costed_context; it is remapped to
+ManuscriptCostedContext [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/costed_terminal
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.costed_terminal; it is remapped to
+ManuscriptCostedTerminal [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/elaboration_cost
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.elaboration_cost; it is remapped to
+ManuscriptElaborationCost [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observation_cost
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observation_cost; it is remapped to
+ManuscriptObservationCost [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_expansion/roots
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_expansion.roots; it is
+remapped to ObserverExpansion.roots
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_expansion/priced
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_expansion.priced; it is
+remapped to ObserverExpansion.priced
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_expansion
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_expansion; it is remapped to
+ObserverExpansion [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution/measured
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_substitution.measured; it is
+remapped to ObserverSubstitution.measured
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution/forward
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_substitution.forward; it is
+remapped to ObserverSubstitution.forward
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution/context_walk
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_substitution.context_walk; it
+is remapped to ObserverSubstitution.context_walk
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_substitution; it is remapped
+to ObserverSubstitution [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_window
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.observer_window; it is remapped to
+ManuscriptObserverWindow [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/telescope
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.telescope; it is remapped
+to ManuscriptProbeEntry.telescope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/signed_shift
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.signed_shift; it is
+remapped to ManuscriptProbeEntry.signed_shift
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/seed/entry
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.seed.entry; it is remapped
+to ManuscriptProbeEntry.seed.entry
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/seed
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.seed; it is remapped to
+ManuscriptProbeEntry.seed [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/depth
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.probe_entry.depth; it is remapped to
+ManuscriptProbeEntry.depth [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry
+was previously bound to PTSrk.SelfConsistency.manuscript_step2.probe_entry;
+it is remapped to ManuscriptProbeEntry
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/raw_observation
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.raw_observation; it is remapped to
+ManuscriptRawObservation [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/sort_separation
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.sort_separation; it is remapped to
+ManuscriptSortSeparation [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/height/schedule
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.height.schedule; it
+is remapped to ManuscriptSourceCoherence.height.schedule
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/height/equalities
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.height.equalities; it
+is remapped to ManuscriptSourceCoherence.height.equalities
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/height
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.height; it is
+remapped to ManuscriptSourceCoherence.height
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.formation_depth.graph;
+it is remapped to ManuscriptSourceCoherence.formation_depth.graph
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth/edge
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.formation_depth.edge;
+it is remapped to ManuscriptSourceCoherence.formation_depth.edge
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.formation_depth; it
+is remapped to ManuscriptSourceCoherence.formation_depth
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/erasure
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.erasure; it is
+remapped to ManuscriptSourceCoherence.erasure
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/equations
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.equations; it is
+remapped to ManuscriptSourceCoherence.equations
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/assignments/weakening
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.assignments.weakening;
+it is remapped to ManuscriptSourceCoherence.assignments.weakening
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/assignments/height
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.assignments.height;
+it is remapped to ManuscriptSourceCoherence.assignments.height
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/assignments/chosen
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.assignments.chosen;
+it is remapped to ManuscriptSourceCoherence.assignments.chosen
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/assignments
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence.assignments; it is
+remapped to ManuscriptSourceCoherence.assignments
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_coherence; it is remapped to
+ManuscriptSourceCoherence [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_decoration
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_decoration; it is remapped to
+ManuscriptSourceDecoration [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_induction
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.source_induction; it is remapped to
+SourceInduction [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/weak_head
+was previously bound to PTSrk.SelfConsistency.manuscript_step2.weak_head; it
+is remapped to ManuscriptWeakHead
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/writes
+was previously bound to
+ManuscriptArithmeticElaboration.source_six.typing.writes; it is remapped to
+ManuscriptSourceSix.typing.writes
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/stage
+was previously bound to
+ManuscriptArithmeticElaboration.source_six.typing.stage; it is remapped to
+ManuscriptSourceSix.typing.stage
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/root
+was previously bound to
+ManuscriptArithmeticElaboration.source_six.typing.root; it is remapped to
+ManuscriptSourceSix.typing.root
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/height
+was previously bound to
+ManuscriptArithmeticElaboration.source_six.typing.height; it is remapped to
+ManuscriptSourceSix.typing.height
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/generated
+was previously bound to
+ManuscriptArithmeticElaboration.source_six.typing.generated; it is remapped
+to ManuscriptSourceSix.typing.generated
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/dispatch
+was previously bound to
+ManuscriptArithmeticElaboration.source_six.typing.dispatch; it is remapped to
+ManuscriptSourceSix.typing.dispatch
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/cases
+was previously bound to
+ManuscriptArithmeticElaboration.source_six.typing.cases; it is remapped to
+ManuscriptSourceSix.typing.cases
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/bounds
+was previously bound to
+ManuscriptArithmeticElaboration.source_six.typing.bounds; it is remapped to
+ManuscriptSourceSix.typing.bounds
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/application
+was previously bound to
+ManuscriptArithmeticElaboration.source_six.typing.application; it is remapped
+to ManuscriptSourceSix.typing.application
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing
+was previously bound to ManuscriptArithmeticElaboration.source_six.typing; it
+is remapped to ManuscriptSourceSix.typing
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/lookup/sites
+was previously bound to
+ManuscriptArithmeticElaboration.source_six.lookup.sites; it is remapped to
+ManuscriptSourceSix.lookup.sites
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/lookup
+was previously bound to ManuscriptArithmeticElaboration.source_six.lookup; it
+is remapped to ManuscriptSourceSix.lookup
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six
+was previously bound to ManuscriptArithmeticElaboration.source_six; it is
+remapped to ManuscriptSourceSix
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_equations/integration
+was previously bound to ManuscriptArithmeticEquations.integration; it is
+remapped to AgreementIntegration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/descent
+was previously bound to ManuscriptArithmeticPass.descent; it is remapped to
+ManuscriptDegreeDescent [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/fixed
+was previously bound to ManuscriptArithmeticPass.fixed; it is remapped to
+ManuscriptFixedPass [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/variables
+was previously bound to ManuscriptArithmeticPass.preservation.variables; it
+is remapped to ManuscriptPassPreservation.variables
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/telescope
+was previously bound to ManuscriptArithmeticPass.preservation.telescope; it
+is remapped to ManuscriptPassPreservation.telescope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/substitution
+was previously bound to ManuscriptArithmeticPass.preservation.substitution;
+it is remapped to ManuscriptPassPreservation.substitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/signed_walk
+was previously bound to ManuscriptArithmeticPass.preservation.signed_walk; it
+is remapped to ManuscriptPassPreservation.signed_walk
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/signed_cut
+was previously bound to ManuscriptArithmeticPass.preservation.signed_cut; it
+is remapped to ManuscriptPassPreservation.signed_cut
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/paid_conversion
+was previously bound to
+ManuscriptArithmeticPass.preservation.paid_conversion; it is remapped to
+ManuscriptPassPreservation.paid_conversion
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outputs
+was previously bound to ManuscriptArithmeticPass.preservation.outputs; it is
+remapped to ManuscriptPassPreservation.outputs
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening/walk
+was previously bound to
+ManuscriptArithmeticPass.preservation.operand_weakening.walk; it is remapped
+to ManuscriptPassPreservation.operand_weakening.walk
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening/telescope
+was previously bound to
+ManuscriptArithmeticPass.preservation.operand_weakening.telescope; it is
+remapped to ManuscriptPassPreservation.operand_weakening.telescope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening/scope
+was previously bound to
+ManuscriptArithmeticPass.preservation.operand_weakening.scope; it is remapped
+to ManuscriptPassPreservation.operand_weakening.scope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening/compound
+was previously bound to
+ManuscriptArithmeticPass.preservation.operand_weakening.compound; it is
+remapped to ManuscriptPassPreservation.operand_weakening.compound
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/operand_weakening
+was previously bound to
+ManuscriptArithmeticPass.preservation.operand_weakening; it is remapped to
+ManuscriptPassPreservation.operand_weakening
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup
+was previously bound to ManuscriptArithmeticPass.preservation.lookup; it is
+remapped to ManuscriptPassPreservation.lookup
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/labels
+was previously bound to ManuscriptArithmeticPass.preservation.labels; it is
+remapped to ManuscriptPassPreservation.labels
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/joins
+was previously bound to ManuscriptArithmeticPass.preservation.joins; it is
+remapped to ManuscriptPassPreservation.joins
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_rules
+was previously bound to ManuscriptArithmeticPass.preservation.deleted_rules;
+it is remapped to ManuscriptPassPreservation.deleted_rules
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_operand
+was previously bound to
+ManuscriptArithmeticPass.preservation.deleted_operand; it is remapped to
+ManuscriptPassPreservation.deleted_operand
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_formation
+was previously bound to
+ManuscriptArithmeticPass.preservation.deleted_formation; it is remapped to
+ManuscriptPassPreservation.deleted_formation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_compound
+was previously bound to
+ManuscriptArithmeticPass.preservation.deleted_compound; it is remapped to
+ManuscriptPassPreservation.deleted_compound
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted
+was previously bound to ManuscriptArithmeticPass.preservation.deleted; it is
+remapped to ManuscriptPassPreservation.deleted
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/signed_substitution/physical
+was previously bound to
+ManuscriptArithmeticPass.preservation.cost.signed_substitution.physical; it
+is remapped to ManuscriptPassPreservation.cost.signed_substitution.physical
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/signed_substitution
+was previously bound to
+ManuscriptArithmeticPass.preservation.cost.signed_substitution; it is
+remapped to ManuscriptPassPreservation.cost.signed_substitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/shells
+was previously bound to ManuscriptArithmeticPass.preservation.cost.shells; it
+is remapped to ManuscriptPassPreservation.cost.shells
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost
+was previously bound to ManuscriptArithmeticPass.preservation.cost; it is
+remapped to ManuscriptPassPreservation.cost
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_erasure
+was previously bound to
+ManuscriptArithmeticPass.preservation.compact_erasure; it is remapped to
+ManuscriptPassPreservation.compact_erasure
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact
+was previously bound to ManuscriptArithmeticPass.preservation.compact; it is
+remapped to ManuscriptPassPreservation.compact
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation
+was previously bound to ManuscriptArithmeticPass.preservation; it is remapped
+to ManuscriptPassPreservation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/terminal
+was previously bound to ManuscriptArithmeticPass.rounds.propagation.terminal;
+it is remapped to ManuscriptPassRounds.propagation.terminal
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/stable
+was previously bound to ManuscriptArithmeticPass.rounds.propagation.stable;
+it is remapped to ManuscriptPassRounds.propagation.stable
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/open
+was previously bound to ManuscriptArithmeticPass.rounds.propagation.open; it
+is remapped to ManuscriptPassRounds.propagation.open
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/identity
+was previously bound to ManuscriptArithmeticPass.rounds.propagation.identity;
+it is remapped to ManuscriptPassRounds.propagation.identity
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation
+was previously bound to ManuscriptArithmeticPass.rounds.propagation; it is
+remapped to ManuscriptPassRounds.propagation
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds
+was previously bound to ManuscriptArithmeticPass.rounds; it is remapped to
+ManuscriptPassRounds [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/size
+was previously bound to ManuscriptArithmeticPass.size; it is remapped to
+ManuscriptPassSize [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations/lifting
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.erasure_operations.lifting; it is
+remapped to ManuscriptErasureLifting
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations/shift
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.erasure_operations.shift; it is
+remapped to ManuscriptErasureShift
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_expansion/priced
+was previously bound to ObserverExpansion.priced; it is remapped to
+ObserverExpansionPriced [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_expansion/roots
+was previously bound to ObserverExpansion.roots; it is remapped to
+ObserverExpansionRoots [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution/context_walk
+was previously bound to ObserverSubstitution.context_walk; it is remapped to
+ObserverContextWalk [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution/forward
+was previously bound to ObserverSubstitution.forward; it is remapped to
+ObserverContraction [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/observer_substitution/measured
+was previously bound to ObserverSubstitution.measured; it is remapped to
+ObserverForwardCost [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/depth
+was previously bound to ManuscriptProbeEntry.depth; it is remapped to
+ManuscriptProbeDepth [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/signed_shift
+was previously bound to ManuscriptProbeEntry.signed_shift; it is remapped to
+ManuscriptSignedShift [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/probe_entry/telescope
+was previously bound to ManuscriptProbeEntry.telescope; it is remapped to
+ManuscriptProbeTelescope [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/equations
+was previously bound to ManuscriptSourceCoherence.equations; it is remapped
+to ManuscriptUntaggedEquality
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/source_coherence/erasure
+was previously bound to ManuscriptSourceCoherence.erasure; it is remapped to
+ManuscriptUntaggedErasure [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_erasure
+was previously bound to ManuscriptPassPreservation.compact_erasure; it is
+remapped to ManuscriptPassCompactErasure
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/signed_substitution/physical
+was previously bound to
+ManuscriptPassPreservation.cost.signed_substitution.physical; it is remapped
+to ManuscriptPassCertificateCost.signed_substitution.physical
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/signed_substitution
+was previously bound to ManuscriptPassPreservation.cost.signed_substitution;
+it is remapped to ManuscriptPassCertificateCost.signed_substitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/shells
+was previously bound to ManuscriptPassPreservation.cost.shells; it is
+remapped to ManuscriptPassCertificateCost.shells
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost
+was previously bound to ManuscriptPassPreservation.cost; it is remapped to
+ManuscriptPassCertificateCost
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted
+was previously bound to ManuscriptPassPreservation.deleted; it is remapped to
+ManuscriptPassDeleted [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_rules
+was previously bound to ManuscriptPassPreservation.deleted_rules; it is
+remapped to ManuscriptPassDeletedRules
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/joins
+was previously bound to ManuscriptPassPreservation.joins; it is remapped to
+ManuscriptPassJoins [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/labels
+was previously bound to ManuscriptPassPreservation.labels; it is remapped to
+ManuscriptPassLabels [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/lookup
+was previously bound to ManuscriptPassPreservation.lookup; it is remapped to
+ManuscriptPassLookup [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outputs
+was previously bound to ManuscriptPassPreservation.outputs; it is remapped to
+ManuscriptPassOutputs [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/paid_conversion
+was previously bound to ManuscriptPassPreservation.paid_conversion; it is
+remapped to ManuscriptPaidConversion
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/signed_cut
+was previously bound to ManuscriptPassPreservation.signed_cut; it is remapped
+to ManuscriptPassSignedCut [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/signed_walk
+was previously bound to ManuscriptPassPreservation.signed_walk; it is
+remapped to ManuscriptPassSignedWalk
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/substitution
+was previously bound to ManuscriptPassPreservation.substitution; it is
+remapped to ManuscriptPassSubstitution
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/telescope
+was previously bound to ManuscriptPassPreservation.telescope; it is remapped
+to ManuscriptPassTelescope [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/variables
+was previously bound to ManuscriptPassPreservation.variables; it is remapped
+to ManuscriptPassVariableDeletion
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/terminal
+was previously bound to ManuscriptPassRounds.propagation.terminal; it is
+remapped to ManuscriptRoundPropagation.terminal
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/stable
+was previously bound to ManuscriptPassRounds.propagation.stable; it is
+remapped to ManuscriptRoundPropagation.stable
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/open
+was previously bound to ManuscriptPassRounds.propagation.open; it is remapped
+to ManuscriptRoundPropagation.open
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation/identity
+was previously bound to ManuscriptPassRounds.propagation.identity; it is
+remapped to ManuscriptRoundPropagation.identity
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/rounds/propagation
+was previously bound to ManuscriptPassRounds.propagation; it is remapped to
+ManuscriptRoundPropagation [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations/substitute/core
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.erasure_operations.substitute.core; it
+is remapped to ManuscriptErasureSubstitute
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations/substitute/fixed
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.erasure_operations.substitute.fixed;
+it is remapped to ManuscriptFixedSubstitute
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/erasure_operations/substitute/scope
+was previously bound to
+PTSrk.SelfConsistency.manuscript_step2.erasure_operations.substitute.scope;
+it is remapped to ManuscriptErasureScope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/shells
+was previously bound to ManuscriptPassCertificateCost.shells; it is remapped
+to ManuscriptCertificateShells
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/signed_substitution/physical
+was previously bound to
+ManuscriptPassCertificateCost.signed_substitution.physical; it is remapped to
+ManuscriptSignedSubstitution.physical
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/signed_substitution
+was previously bound to ManuscriptPassCertificateCost.signed_substitution; it
+is remapped to ManuscriptSignedSubstitution
+[overriding-logical-loadpath,filesystem,default]
+Chars 155 - 191 [From~Stdlib~Require~Import~Lis...] 0.096 secs (0.078u,0.018s)
+Chars 192 - 468 [From~PTSrk.SelfConsistency~Req...] 0.057 secs (0.035u,0.021s)
+Chars 469 - 517 [From~ManuscriptArithmeticPass~...] 0.393 secs (0.275u,0.11s)
+Chars 518 - 613 [From~ManuscriptArithmeticTypin...] 0.006 secs (0.002u,0.002s)
+Chars 614 - 664 [From~ManuscriptPassCertificate...] 0.001 secs (0.u,0.s)
+Chars 665 - 713 [From~ManuscriptSignedSubstitut...] 0.009 secs (0.003u,0.002s)
+Chars 714 - 765 [From~ManuscriptErasureLifting~...] 0.176 secs (0.128u,0.035s)
+Chars 766 - 826 [From~ManuscriptDeletionConvers...] 1.897 secs (1.605u,0.178s)
+Chars 827 - 872 [From~ManuscriptPassRounds~Requ...] 0. secs (0.u,0.s)
+Chars 873 - 1236 [Import~ListNotations~Arithmeti...] 0. secs (0.u,0.s)
+Chars 1237 - 1296 [#[local]~Abbreviation~amb~:=~A...] 0. secs (0.u,0.s)
+Chars 1297 - 1340 [#[local]~Abbreviation~cap~:=~O...] 0. secs (0.u,0.s)
+Chars 1499 - 1598 [Lemma~address~G~V~H~n~D~E~c~t~...] 0. secs (0.u,0.s)
+Chars 1599 - 1605 [Proof.] 0. secs (0.u,0.s)
+Chars 1607 - 1661 [pose~(args~:=~[n;~D;~E;~c;~t;~...] 0.058 secs (0.052u,0.005s)
+Chars 1663 - 1700 [assert~(item~:~derives~G~(Le~(...] 0. secs (0.u,0.s)
+Chars 1702 - 1703 [{] 0. secs (0.u,0.s)
+Chars 1704 - 1844 [unfold~xs,~args;~cbn[tuple_ter...] 0. secs (0.u,0.s)
+Chars 1848 - 1890 [apply~ArithmeticPairDeductions...] 0. secs (0.u,0.s)
+Chars 1891 - 1892 [}] 0. secs (0.u,0.s)
+Chars 1894 - 1935 [assert~(base~:~derives~G~(Le~(...] 0. secs (0.u,0.s)
+Chars 1937 - 1938 [{] 0. secs (0.u,0.s)
+Chars 1939 - 2045 [eapply~transitive;~[~~|~apply~...] 0.001 secs (0.001u,0.s)
+Chars 2046 - 2047 [}] 0. secs (0.u,0.s)
+Chars 2049 - 2137 [eapply~transitive;~~[~~|~exact...] 0. secs (0.u,0.s)
+Chars 2139 - 2185 [pose~(sum~:=~Add~(numeral~(opc...] 0. secs (0.u,0.s)
+Chars 2187 - 2262 [assert~(big~:~derives~G~(Le~xs...] 0. secs (0.u,0.s)
+Chars 2264 - 2318 [unfold~amb,~ArithmeticNumericE...] 0. secs (0.u,0.s)
+Chars 2320 - 2454 [eapply~transitive;~~[~exact~~~...] 0. secs (0.u,0.s)
+Chars 2456 - 2583 [unfold~pair_term;~eapply~trans...] 0. secs (0.u,0.s)
+Chars 2584 - 2588 [Qed.] 0.001 secs (0.001u,0.s)
+Chars 2589 - 3017 [Theorem~from_witness~G~p~V~H~n...] 0.001 secs (0.001u,0.s)
+Chars 3018 - 3024 [Proof.] 0. secs (0.u,0.s)
+Chars 3026 - 3093 [pose~(a~:=~transitive~_~_~_~_~...] 0. secs (0.u,0.s)
+Chars 3095 - 3180 [pose~~(b~:=~~~transitive~_~_~_...] 0. secs (0.u,0.s)
+Chars 3182 - 3242 [assert~(size~:~derives~G~(Le~t...] 0. secs (0.u,0.s)
+Chars 3244 - 3245 [{] 0. secs (0.u,0.s)
+Chars 3246 - 3339 [eapply~transitive;~[~exact~(Wo...] 0. secs (0.u,0.s)
+Chars 3343 - 3459 [eapply~transitive;~~[~apply~Ar...] 0. secs (0.u,0.s)
+Chars 3460 - 3461 [}] 0. secs (0.u,0.s)
+Chars 3463 - 3584 [pose~~(h~:=~~~Donor.start~_~_~...] 0. secs (0.u,0.s)
+Chars 3586 - 3642 [apply~and_intro;~[~exact~h~|~a...] 0. secs (0.u,0.s)
+Chars 3644 - 3752 [eapply~transitive;~~[~exact~(R...] 0. secs (0.u,0.s)
+Chars 3753 - 3757 [Qed.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 3758 - 3784 [Print~Assumptions~address.] 0.162 secs (0.154u,0.007s)
+Closed under the global context
+Chars 3785 - 3816 [Print~Assumptions~from_witness.] 0.31 secs (0.3u,0.009s)

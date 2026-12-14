@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptFullCutSyntax)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticTyping ManuscriptArithmeticDecoration ManuscriptArithmeticElaboration
+  ManuscriptSourceCoherence ManuscriptSourceSix ManuscriptFormationDepth ManuscriptFormationGraph
+  ManuscriptStandaloneWeak ManuscriptCutOffset ManuscriptFundedBoard ManuscriptFundedBinders
+  ManuscriptFundedStructural ManuscriptFundedSource ManuscriptShiftSchema ManuscriptShiftNodes
+  ManuscriptShiftInduction ManuscriptShiftHandler ManuscriptShiftSyntax ManuscriptShiftOlder))

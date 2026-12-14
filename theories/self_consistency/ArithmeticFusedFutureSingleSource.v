@@ -3,7 +3,7 @@
     extended context and the actual lift model already pays for lookup
     completion there. Its two stored images and classifier origins persist. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticFormulaActions ArithmeticDomainDeductions ArithmeticCallBounds ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticModelCarrier ArithmeticContextLookupModelSyntax ArithmeticContextLookupRecovery ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedLiftSetup ArithmeticTypingShiftSetup ArithmeticTypedClassShift ArithmeticTypedInsertion ArithmeticTypedSingleFrame ArithmeticTypedSingleSetup ArithmeticFusedSingleFields
@@ -20,7 +20,7 @@ Module S:=ArithmeticSupportedEnvironmentSyntax.ArithmeticSupportedEnvironmentSyn
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ctx B R k C:=(fact R (Succ B) Context [k;C]).
 Local Abbreviation ext n D:=(binary GExtend n D).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition room O J B R k C:=And (conditions O) (And (conditions J) (And (model B R (Succ B)) (And (ctx B R k C)
  (Le (ArithmeticContextLookupModelSyntax.completion_limit B) (syntax_bound O))))).
 Lemma room_ren O J B R k C f:rename_formula f (room O J B R k C)=room (rename_parameters f O) (rename_parameters f J) (rn f B) (rn f R) (rn f k) (rn f C).

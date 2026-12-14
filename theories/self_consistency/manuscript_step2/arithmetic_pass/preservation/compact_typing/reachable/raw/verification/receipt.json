@@ -1,0 +1,56 @@
+{
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "git_head": "2990dd552",
+  "result": "Endpoint.from_pairs derives all three original zero-substitution rows from two actual six-rule typing and certificate-label judgments in their common source models.",
+  "width": "iterate 153 (Add (Add V W) L)",
+  "assumptions": "Induction.from_pair, Cuts.make/read and Endpoint.at_width/from_pairs closed.",
+  "scope": "Single compiler job. Nonrecursive VM kernel check of all five new modules and both upstream context owners.",
+  "units": {
+    "Cuts": {
+      "source": "66e87d407b5f600acd0e438ff95184a51bc8ef68f1720ef0cf5a575c9f58c217",
+      "object": "dd82bf37547dd08c9e823abbb7449749ce1cf49b12369d701159f58ec57b9972",
+      "command": "Cuts-1796098131875582000.json",
+      "closed": 2
+    },
+    "MarkLogic": {
+      "source": "fb6ac68d939309a557e228b5dc9fa8bb110a71ffa79f2cbfafd47bbc61ea6218",
+      "object": "5d0fcbbc645d91bf0f220ccf59e50937215cd0f94a2b5a9aa0fa72c0a7a7dbc1",
+      "command": "MarkLogic-1796098135689145000.json",
+      "closed": 0
+    },
+    "Marks": {
+      "source": "fadb4fd6b9fb06b27d0658495d8ffc025ae5bbcfef80914f93f3fbeff364ed11",
+      "object": "cf24c8061dd2bde464ee6c2777d42074c10f28cc07ec8d7335168407b7fc445a",
+      "command": "Marks-1796098276202302000.json",
+      "closed": 0
+    },
+    "Induction": {
+      "source": "d9716a2694ba48e6425acf979ef0a87b121e09fb78e3840e7d0ed1d186f47633",
+      "object": "4e8aeea3ee5a3404c7cd70a4d66b2f844d1fbad12da9c32b08ccf3a8e2bba895",
+      "command": "Induction-1796098332385375000.json",
+      "closed": 1
+    },
+    "Endpoint": {
+      "source": "575da1681e85b1c33cc0be58d5c0c082fdc632e166fe9d5d210a982a47e1532d",
+      "object": "4c1b184c67c566d1f9fd4b4f633232d1af7b6252fb19e5a113203b23aa0e6d52",
+      "command": "Endpoint-1796098476761648000.json",
+      "closed": 2
+    }
+  },
+  "kernel_exit": 0,
+  "pristine_context_equal": true,
+  "reference": "_build/native-priced-main/evidence/upstream-kernel.log",
+  "dune": [
+    {
+      "run": "run.jr5pqs",
+      "exit": 1
+    }
+  ],
+  "archive_sha256": "c77a94170f5443d83fa1c52b6c8887de00de9c2400e7421e099b27b887ea5851",
+  "registered_endpoint": {
+    "path": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/raw/Endpoint.vo",
+    "sha256": "a4ce57be4ad2ac1d799b9168cc027d356dd53ddfa2a42fe93dba7ebed8e97e11",
+    "source_matches": true,
+    "status": "Parent confirmed successful registered build in the shared cache."
+  }
+}

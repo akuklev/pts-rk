@@ -1,0 +1,61 @@
+{
+  "scope": "Private serial Rocq 9.2 compilation and focused nonrecursive kernel check of Classified",
+  "pin": "/Users/akuklev/air/pts-rk/_build/dec2-measured-beta",
+  "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta/Classified.v",
+  "sha256": {
+    "Classified.v": "1b8963b0266ee9aebfe5ecf0b841b73c6f35b4eb9eee34aed16d5770499492f6",
+    "Classified.log": "3007e44e8e3d0591a695227fce286e4a68e09fbd39d74f1500f26188a68f4a90",
+    "Classified.vo": "a2ec5679bf94c86f80f001e593f7851c1d483ad576054b716263d260d3c616f3"
+  },
+  "imports": {
+    "ManuscriptMeasuredBeta.Endpoint": {
+      "path": "/Users/akuklev/air/pts-rk/_build/dec2-measured-beta/Endpoint.vo",
+      "sha256": "8618af3f1dc5414160503b3843ea0f8474c0508a314ae52e61a5132f9f659689"
+    },
+    "ManuscriptMeasuredBeta.Rows": {
+      "path": "/Users/akuklev/air/pts-rk/_build/dec2-measured-beta/Rows.vo",
+      "sha256": "c8293de54d6c1c36c980512f16475bff646bff9a4d890660e8988da3562badb6"
+    },
+    "ManuscriptMeasuredBetaCut.Physical": {
+      "path": "/Users/akuklev/air/pts-rk/_build/dec2-measured-beta-cut/Physical.vo",
+      "sha256": "edf8547e722acb6f7bf0e349bdbe2003eeb9788eec289a603439e51cb4846f77"
+    },
+    "ManuscriptMeasuredBetaCut.Endpoint": {
+      "path": "/Users/akuklev/air/pts-rk/_build/dec2-measured-beta-cut/Endpoint.vo",
+      "sha256": "3accb475d9b4783ee65bfdb733a5097b521061083dc8eccc456ca29c469f9ba0"
+    },
+    "ManuscriptMeasuredRules.Ports": {
+      "path": "/tmp/pts-rk-dec2-eq-joint/ManuscriptMeasuredRules/Ports.vo",
+      "sha256": "4331ea1935096fd971fed3d971694893c01b3c0365cabd39aefd19d40e28178a"
+    },
+    "ManuscriptMeasuredRules.Classifier": {
+      "path": "/tmp/pts-rk-dec2-eq-joint/ManuscriptMeasuredRules/Classifier.vo",
+      "sha256": "bb9248e55a776a31ec3a3e2f66ee8fcc6a63d627d3c5bd47b9a9d8046cf932c5"
+    },
+    "ManuscriptMeasuredRules.Generic": {
+      "path": "/tmp/pts-rk-dec2-eq-joint/ManuscriptMeasuredRules/Generic.vo",
+      "sha256": "070283c9dc2ecf931ba6e68c68385f305a7e53cef5911884050ef50874fd6605"
+    },
+    "ManuscriptMeasuredRules.Stronger": {
+      "path": "/tmp/pts-rk-dec2-eq-joint/ManuscriptMeasuredRules/Stronger.vo",
+      "sha256": "0450549dc56c0be7ec6626e86bcf17380362bcc29840ce4a9f41877392ba7c8d"
+    },
+    "ManuscriptOriginalReplay.Formation": {
+      "path": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/complete/Formation.vo",
+      "sha256": "b72731e65261ce65895f9cac9dcf701f633daa20900900154ffa11dde5772c9c"
+    }
+  },
+  "closed_reports": [
+    "at_tables",
+    "formation",
+    "at_rule"
+  ],
+  "compile_exit": 0,
+  "kernel_exit": 0,
+  "kernel_checked": [
+    "ManuscriptMeasuredBeta.Classified"
+  ],
+  "pristine_context_match": true,
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "archive_sha256": "52c39c11abcbbf0cb31e44a0833cb7ceb7f88d0c1334825c49bfe8a0cf3ff872"
+}

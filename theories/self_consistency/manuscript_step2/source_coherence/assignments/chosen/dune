@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptChosenAssignments)
+ (package pts-rk)
+ (theories Stdlib Equations PTSrk PTSrk.NormalizationComplexity PTSrk.SelfConsistency
+  ManuscriptSourceDecoration ManuscriptWeakHead ManuscriptArithmeticEquations ManuscriptArithmeticTyping
+  ManuscriptArithmeticPass ManuscriptObservationCost ManuscriptArithmeticDecoration ManuscriptFormationHeight ManuscriptFormationDepth))

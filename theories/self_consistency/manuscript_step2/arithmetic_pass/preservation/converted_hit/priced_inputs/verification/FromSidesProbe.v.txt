@@ -1,0 +1,45 @@
+(** Link the four public projections to the registered return theorem.
+    A reversed operand paid at the input height plus five fits the erased
+    slot for every positive pool. *)
+From ManuscriptPricedInputs Require Receive.
+From ManuscriptPricedReturn Require FromSides Shell Schedule Heights Payment Judgment.
+From ManuscriptPricedJoin Require Key.
+From ManuscriptSourceSix Require Import SignedRows.
+From ManuscriptPassLabels Require CertificateLabels.
+From ManuscriptPassCertificateCost Require Composition Double.
+From ManuscriptReachSetup Require Models.
+From ManuscriptOperandWeakening Require Install Conversion.
+From PTSrk.SelfConsistency Require Import ArithmeticTermTowerBounds.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax
+ ElementaryArithmetic.ElementaryArithmetic ArithmeticCheckerProgram.ArithmeticCheckerProgram
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticOrderDeductions.ArithmeticOrderDeductions.
+Local Abbreviation le G n m := (derives G(Le n m)).
+Local Abbreviation Q := Double.ceiling.
+Theorem link G W R V H L K W0 R0 V0 H0 U P X S Z M v n D E c s marks g
+ u B T w b oldU B0 Y o t eb eu base old pool
+ (src:Models.models G W R V H L K)(orig:derives G(model W0 R0(Succ W0)))
+ (eqs:derives G(TypingProgram.model V0 R0(Succ W0)H0))
+ (dst:Models.models G U P X S Z M)(room:Schedule.rooms G v U X Z)
+ (child:derives G(CertificateLabels.paired L K V H n D E c s marks T g))
+ (packet:Receive.sides G W0 R0 V0 H0 n u B T w b oldU B0 Y o t eb(unary ESym eu))
+ (base_fit:le G base v)(old_fit:le G old v)
+ (visible:Install.fit G(ArithmeticTermTowerBounds.iterate 768 v)[n;D;E;s;Y;g])
+ (fields:Install.fit G(Q(Payment.inputs pool))[u;B;oldU;B0])
+ (family:le G eb(Q(Payment.erased pool)))
+ (reversed:le G(unary ESym eu)(Key.cap 5(Payment.inputs pool)))
+ (child_price:le G c(Q(Payment.written pool)))(pos:le G(Succ Zero)pool)
+ (account:le G(Shell.height(Payment.written pool))(Composition.weight base old)):
+ derives G(Judgment.judgment X S Z M n D E s marks Y g base old).
+Proof.
+ pose(delta:=Payment.steps G 5 64 pool (Payment.inputs pool) ltac:(lia) ltac:(lia) pos(reflexive _ _)).
+ assert(slot:le G (unary ESym eu)(Q(Payment.erased pool))).
+ { eapply transitive;[exact reversed|apply Double.mono].
+   eapply transitive;[exact delta|apply Heights.grow;lia]. }
+ exact(FromSides.install G W R V H L K W0 R0 V0 H0 U P X S Z M v n D E c s marks g
+  u B T w b oldU B0 Y o t eb(unary ESym eu)base old pool src orig eqs dst room child
+  (Receive.principal packet)(Receive.caller packet)(Receive.family packet)(Receive.operand packet)
+  base_fit old_fit visible fields
+  (Conversion.cons_fit _ _ _ _ family(Conversion.cons_fit _ _ _ _ slot(Conversion.nil_fit _ _)))
+  child_price pos account).
+Qed.
+Print Assumptions link.

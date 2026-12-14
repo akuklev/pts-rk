@@ -2,7 +2,7 @@
     public captured-call result refers only to the compact worker and the
     already selected destination; no binder provider is an input. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedModelSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureCompactChoice ArithmeticFusedZeroSelection
@@ -13,7 +13,7 @@ Module ArithmeticFusedCapturedCall.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Definition target_wf s v:=ArithmeticFusedWorkerRow.wf (interpretation s) (depth v) (context v).
 Lemma target_wf_ren s v f:rename_formula f (target_wf s v)=target_wf (move_setup f s) (move_frame f v).
 Proof.
@@ -52,7 +52,6 @@ Lemma inputs_ren O S0 s v k C Env t A f:rename_formula f (inputs O S0 s v k C En
  (rename_parameters f O) (ArithmeticTypingOffsetParameters.rename_parameters f S0)
  (move_setup f s) (move_frame f v) (rename_term f k) (rename_term f C) (rename_term f Env) (rename_term f t) (rename_term f A).
 Proof. unfold inputs;rewrite inputs_for_ren;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
 Definition at_models from_type witness G O S0 s v k C Env t A Rs Ns p Rt Nt Wt It
  (IN:derives G (inputs_for from_type witness O S0 s v k C Env t A))
  (MP:derives G (ArithmeticTypingOffsetSetup.conditions (ArithmeticFusedCapturedPrefix.source O s v Rs Ns p)))

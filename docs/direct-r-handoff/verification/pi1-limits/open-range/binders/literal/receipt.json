@@ -1,0 +1,36 @@
+{
+  "archive_sha256": "ec5e333db3febd6a9d9de95ae6712544c35cb5b5709e3ca8f1856c887ef03fe5",
+  "predecessor": "c6ae5fc6a3b99df9488dcfaa2344199aabd1692ee2eb9da883c4adf79cb557c8",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "units": {
+    "GroundBinderLiteral": {
+      "source": "8e6e3e40a05262786196b713f5aeef83e14ebe3b0b49c39d39d7d5314671475d",
+      "object": "44a4179577f9f79565421348d3c8622edacf78076e181cebada451b4ccbc20ea",
+      "closed": 3
+    }
+  },
+  "ascription_object": "dbb1c47f81a532ef363d7fc1de6060a5fdfd0f81cc14a64e3eaf5379f50ea241",
+  "reports": 5,
+  "loaded": 820,
+  "direct": [
+    "Pi1Limits.GroundBinderLiteral",
+    "OpenRangeAudit.GroundLiteralProbe",
+    "Stdlib.Arith.PeanoNat",
+    "Corelib.ssr.ssrunder"
+  ],
+  "inherited": 816,
+  "uncovered": 0,
+  "files": {
+    "GroundLiteralProbe.v": "08a99912d8d75aba6b6454d05d5d4c7b66e70ff43800adffcd1fd13092d56438",
+    "verify-binder-literal.py": "8687adeffd2ece77b86dcc4f908768745163f95d08acb2c38cef40b5f1a522f9",
+    "literal-coverage.json": "d00ff117479e88ca311efd6019c1cd657eb86df11bc518674400f5d21cf80258",
+    "literal-kernel.log": "d1a7c57f2a0cceb11e8dcbe39dd52e248345427d2a93daf78782e373208142ec",
+    "literal-kernel.json": "ab6a1c2831dee26da515e885015a407fa81cb5ebd6bfddfd8cf33fd0e4f46aea",
+    "literal-ascription.log": "0aac50689cdbd9f8f98a6d16d4550e878d4a97177377618a2b17b20b42abec7f",
+    "literal-ascription.json": "89d2b7870eb0f4325fe78e328542fd99f018998e399bbac6b6ac53a106a6f267",
+    "literal-version.log": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76",
+    "GroundBinderLiteral.v": "8e6e3e40a05262786196b713f5aeef83e14ebe3b0b49c39d39d7d5314671475d",
+    "GroundBinderLiteral-producer.log": "d869a7c8599be490784b70f539bb0d5e0c3ae5f0f416573a6a53e2641eebc9fd"
+  },
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+}

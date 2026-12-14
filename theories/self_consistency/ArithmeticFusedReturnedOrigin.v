@@ -2,7 +2,7 @@
     of a proper source lambda. Its body and classified dependent codomain
     are available for the next zero-rank substitution in the extended source. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions
  ArithmeticBoundedClauseSyntax ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticClauseFormula ArithmeticBoundedBlockMapping ArithmeticCallBounds
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameActions ArithmeticFusedZeroFrameLeaves
@@ -14,7 +14,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticFusedZeroFrameSyntax.ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameLeaves.ArithmeticFusedZeroFrameLeaves
- ArithmeticFusedZeroFrameProvider.ArithmeticFusedZeroFrameProvider.
+ ArithmeticFusedZeroFrameProvider.ArithmeticFusedZeroFrameProvider EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation nn:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation act:=ArithmeticFusedZeroStructuralInputs.pmap.
@@ -24,7 +24,6 @@ Local Abbreviation source:=ArithmeticWorkerBodyParallelResetGrade.fields.
 Local Abbreviation sort:=(unary TSort).
 Local Abbreviation lam:=(binary TLam).
 Local Abbreviation pi:=(binary TPi).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Record frame_for (mode:bool) G O S w v k C:Type:=FrameFor {
  models:ready G (layout O S w);

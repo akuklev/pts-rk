@@ -1,0 +1,28 @@
+{
+  "groups": {
+    "typing/generated": [
+      "Conversion",
+      "SetupQuery",
+      "CommonSlot",
+      "PhysicalRead",
+      "ApplicationStep",
+      "EqualityCredit",
+      "ConversionStep"
+    ]
+  },
+  "reports": [
+    "ManuscriptGeneratedComparison.Conversion.from_equality",
+    "ManuscriptGeneratedComparison.Conversion.from_parent",
+    "ManuscriptGeneratedComparison.Conversion.right",
+    "ManuscriptGeneratedComparison.Conversion.left",
+    "ManuscriptGeneratedComparison.SetupQuery.prepare",
+    "ManuscriptGeneratedComparison.CommonSlot.open_slot",
+    "ManuscriptGeneratedComparison.CommonSlot.read",
+    "ManuscriptGeneratedComparison.PhysicalRead.physical_child",
+    "ManuscriptGeneratedComparison.PhysicalRead.at_slot",
+    "ManuscriptGeneratedComparison.ApplicationStep.from_history",
+    "ManuscriptGeneratedComparison.EqualityCredit.at_height",
+    "ManuscriptGeneratedComparison.EqualityCredit.from_child",
+    "ManuscriptGeneratedComparison.ConversionStep.from_history"
+  ]
+}

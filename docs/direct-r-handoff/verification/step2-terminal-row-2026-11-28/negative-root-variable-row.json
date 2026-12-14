@@ -1,0 +1,121 @@
+{
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "version_exit": 0,
+  "sources": {
+    "Growth": {
+      "sha256": "f4a7a8b8bba93d1a88a59550fdedd5949cb891037b18b6fd5575aa04e961293b",
+      "vo": "2aa997b4d080c2127631a64bde5b7b9777be758db43b5cf8ccdb65985706e8cf",
+      "compile": "run-Growth.WdTZ15",
+      "closed": 1
+    },
+    "Replay": {
+      "sha256": "729c5f1ee29fc11dc1a5b550b947ea4e48c74c9928d32085b8ac30465065d0d4",
+      "vo": "2c407796074c23a08f22b7323e703c447daeb9f0c608786da2bad5a9ecc57e7f",
+      "compile": "run-Replay.XNWyGW",
+      "closed": 2
+    },
+    "Blocks": {
+      "sha256": "526601eaf428e32d318c0daedd3eac6e88781f50c76b19e7ce66d4419d94dc96",
+      "vo": "1fc4a2d4fda049a62035d417ecaf3c53047a0c2c9250f9f458e8c1bffc0dd111",
+      "compile": "run-Blocks.36fG0L",
+      "closed": 1
+    },
+    "Collect": {
+      "sha256": "68df6b24e28fed9fd5ef6316c659056ecc3b10fc75bef14ff71e003d136e8d91",
+      "vo": "c2c31982f668df3205949349e1ac0e36c3b6ba4827f9e15e6100e3bdf0c0c2f8",
+      "compile": "run-Collect.JdLOSQ",
+      "closed": 2
+    },
+    "Packet": {
+      "sha256": "75f0237ad945235bf7d05f57afd59234fffb74c47aae4279ebedeff22614e25f",
+      "vo": "5492bd285682a9243e35492d553c33e091355cc49ff662e20de98d4961cb3a10",
+      "compile": "run-Packet.jvRu6g",
+      "closed": 1
+    },
+    "Wallet": {
+      "sha256": "571938a3d77e6ef0ae19d47f5a0229e23cbd4ec0c0862794e6977ad66ad4e284",
+      "vo": "7b52257ff85f767c019bccd38d529fe180d1af4b323c94f707060f72c2c53a9a",
+      "compile": "run-Wallet.RE7v6A",
+      "closed": 1
+    },
+    "Final": {
+      "sha256": "3fe96c87b70c42b1a2a0e4f04c6f113ac0be47b082439034156e040b00c55e1e",
+      "vo": "2d6f07f29bf08c8f1088888d1ac24212ddb25e77bfd27958174cc1debea3f011",
+      "compile": "run-Final.k8Natm",
+      "closed": 1
+    },
+    "Logic": {
+      "sha256": "dd9d62ab806505ff9a35d89eace48a93d165defce153d8071db26ac99a96bc8a",
+      "vo": "576561d1a06d90a43eb557cf005633f6413418b87473d046d80c3f75ecbddde0",
+      "compile": "run-Logic.Csx7xR",
+      "closed": 2
+    },
+    "Vault": {
+      "sha256": "6508129d0ec62e1892b6f1e93902850d35d9b6513fa50396aa0a1653995bea4e",
+      "vo": "6648ed5e56c6e9616f2ab48c55819240c68e04362c361e5408d59bf88fd310ef",
+      "compile": "run-Vault.gpWLkv",
+      "closed": 1
+    },
+    "RootReceipt": {
+      "sha256": "bb6d952382d4410bd3ac32d53a3c868a660a37fc3d39c520b0daece8ff709188",
+      "vo": "a06109c7032f66895ae8548d420c2e0050d8a9bd257d9afdc791441f6310ff76",
+      "compile": "run-RootReceipt.hjGBHm",
+      "closed": 1
+    },
+    "Syntax": {
+      "sha256": "3076977b058bf289355c49f9154632d083c4309ece38b4196dd3a9f7a3363b06",
+      "vo": "ff65c4d62c4e722d9aa6fdb94b2dc287abd8bb6556254f68d7d97aea48355445",
+      "compile": "run-Syntax.TU00pl",
+      "closed": 1
+    },
+    "Allocation": {
+      "sha256": "a6889ffff7930da807589f05a80bc0dd49fe95a002a7bad5cd26a01d29d4e34b",
+      "vo": "f90278b1b1938441d8b6a3f9ef3cab704a1b3c6bb1e49d336040a36dbd4a1daa",
+      "compile": "run-Allocation.ZwNbyn",
+      "closed": 1
+    },
+    "Output": {
+      "sha256": "ae8e5c565d1051e3dbd86a2d394dbf922387fd55cf431b3bb22633b38da67c38",
+      "vo": "609c8b37a8e777277a5e360c465136f30f5afc3a579e941aacd4fede79e316f7",
+      "compile": "run-Output.ofFKWU",
+      "closed": 1
+    },
+    "Funding": {
+      "sha256": "72a79a42340ea93f05833dc7aba41b276923746633b089edfcb9b05b66f7a752",
+      "vo": "e8f1bb8c6264826325b706047eea4183c78a9c1191ea8ca05fe36a4b38304357",
+      "compile": "run-Funding.7iLxN0",
+      "closed": 2
+    },
+    "GrowthSyntax": {
+      "sha256": "43eb4e69ef514703642dca2f161dc4ee53ad1840e2349e1bdc0b40c879cecedf",
+      "vo": "8ad3c57a1ce58ac3da6996e4812651307affb8ec365be86de87b66043bec112a",
+      "compile": "run-GrowthSyntax.Epmemf",
+      "closed": 1
+    }
+  },
+  "compile_and_kernel_exit_counts": {
+    "1": 24,
+    "0": 16,
+    "124": 2
+  },
+  "kernel": {
+    "run-recursive.wYrdRO": {
+      "exit": 0,
+      "mode": "recursive",
+      "cmp": 0,
+      "inventory": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+    }
+  },
+  "pristine": "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/combinatory-goal5-reentry-revision-2026-11-07/acceptance/pristine-inventory.txt",
+  "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "matched_project_source_count": 2453,
+  "different_cached_source": [],
+  "missing_project_glob": [],
+  "external_library_namespaces": [
+    "Corelib",
+    "Equations",
+    "Stdlib"
+  ],
+  "archive": "negative-root-variable-row.tar.gz",
+  "archive_sha256": "c32fb22cb8dd775840f2b3d08d27044e14f48782d81deb05d6a01d4c2a1fd85f"
+}

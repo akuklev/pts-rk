@@ -1,0 +1,89 @@
+{
+  "toolchain": "Rocq 9.2 / OCaml 4.14.2",
+  "commands": [
+    "bash check.sh BinderReplay",
+    "bash check.sh PairedSubstitution",
+    "bash check.sh BetaReplay",
+    "bash check.sh Height",
+    "bash check.sh BetaFields",
+    "bash check.sh ExactRounds",
+    "bash check.sh SourceFields",
+    "bash check.sh kernel Probe.SourceFields Probe.ExactRounds Probe.BetaFields Probe.BetaReplay Probe.PairedSubstitution Probe.BinderReplay",
+    "bash audit-fields.sh fields",
+    "bash audit-fields.sh pristine"
+  ],
+  "exits": {
+    "BetaReplay": 0,
+    "PairedSubstitution": 0,
+    "BinderReplay": 0,
+    "Height": 0,
+    "kernel": 0,
+    "SourceFields": 0,
+    "ExactRounds": 0,
+    "BetaFields": 0,
+    "fields-recursive": 0,
+    "pristine-recursive": 0
+  },
+  "scratch_compile_first_attempt_exits": {
+    "BetaReplay": [
+      1,
+      1
+    ],
+    "PairedSubstitution": [
+      1
+    ],
+    "BinderReplay": [
+      1,
+      1
+    ],
+    "BetaFields": [
+      1
+    ],
+    "SourceFields": [
+      1
+    ]
+  },
+  "fresh_closed_declaration_reports": {
+    "BetaReplay": 2,
+    "PairedSubstitution": 2,
+    "BinderReplay": 6,
+    "Height": 0,
+    "SourceFields": 1,
+    "ExactRounds": 2,
+    "BetaFields": 5
+  },
+  "source_sha256": {
+    "BetaReplay": "735926ebf50ac8fb7515e860abb8ff0b92315ec886c2d31e699ed20cf91cf324",
+    "PairedSubstitution": "ad808113ec1dfd061ce5cb58d3636416a0e9fe949027810d149c67daa90e7150",
+    "BinderReplay": "f324a75e8497100f6e581ff87ff838ceeb26e109df7fbf0dd89ce194c388aff1",
+    "Height": "1cc46938888aa149df77250897f2538be4105c1cbc0853f8dc597fea545dcb03",
+    "SourceFields": "a6d1ebcaedc91d27d7b25823499f33dc9c7e1ca75dbe7fede14ad3b99e6ca30e",
+    "ExactRounds": "1c107960325cf99ecb801476027c0afea0c7bba58dc4129da471e58dcbd8ade9",
+    "BetaFields": "6ff8b1ebb1874c563e5c105f9e2296c694073969426f8588086db2a799da36df"
+  },
+  "kernel_scope": "All six scratch proof modules, focused (-norec), bytecode compiler yes",
+  "source_comparison": {
+    "cached_project_sources": 2538,
+    "different_or_missing": []
+  },
+  "archived_pristine_footer": "docs/direct-r-handoff/verification/step2-captured-result-2026-11-26/receiving/pristine-footer.txt",
+  "focused_footer_equals_archived_recursive_footer": false,
+  "fresh_recursive_pristine_audit": {
+    "root": "Probe.ExactRounds",
+    "includes": [
+      "Probe.BetaFields",
+      "Probe.BinderReplay"
+    ],
+    "recursive_exit": 0,
+    "fresh_pristine_recursive_exit": 0,
+    "exact_footer_match": true,
+    "coverage": "Native original-typing, grade-descent and captured-binder tests. EA scratch probes received focused checking."
+  },
+  "beta_table_height": 95,
+  "paired_substitution_table_storage_height": 105,
+  "pristine_first_build_exit": 1,
+  "pristine_retry": "Used -R for the original unqualified upstream imports. All 12 archived upstream sources matched the cached kernel sources before fresh compilation.",
+  "base": "2990dd55",
+  "source_workspace": "/Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F",
+  "archive_sha256": "b8aff32c16a9038d147cb6306d5deb5f80a06645db76013eb3119bc3a4f932e4"
+}

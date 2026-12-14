@@ -1,0 +1,56 @@
+{
+  "mode": "Incremental Dune integration with the pinned workspace toolchain",
+  "stages": {
+    "registered-endpoint": {
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/native_substitution/Endpoint.vo",
+      "start": "2026-12-01T02:10:48Z",
+      "end": "2026-12-01T02:11:06Z",
+      "exit": "0",
+      "elapsed-seconds": "18",
+      "log": "/Users/akuklev/air/pts-rk/_build/rocq-dev-logs/run.7rI9mL/build.log",
+      "sha256": "5aed53ab0385d0ba2cc6cf575c31b37e2eb9396cca27eaa8ce971c081cd4c53f"
+    },
+    "registered-degree": {
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/native_substitution/Degree.vo",
+      "start": "2026-12-01T02:13:34Z",
+      "end": "2026-12-01T02:13:53Z",
+      "exit": "0",
+      "elapsed-seconds": "19",
+      "log": "/Users/akuklev/air/pts-rk/_build/rocq-dev-logs/run.vPViKo/build.log",
+      "sha256": "53334b490e36c334afb4b6fd3cb9278542bc6816685b085f9561fd7c8ca295e1"
+    },
+    "registered-symbolic": {
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/joint/Six.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/seed/initial/Initial.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/feasibility/NestedPass.vo",
+      "start": "2026-12-01T02:18:01Z",
+      "end": "2026-12-01T02:21:49Z",
+      "exit": "1",
+      "elapsed-seconds": "228",
+      "log": "/Users/akuklev/air/pts-rk/_build/rocq-dev-logs/run.dVT2b7/build.log",
+      "sha256": "94f609e0eff9cf6ef53616d93f27d6bf12cbbf85ad03c2c4d775b18eee0d347f",
+      "first_errors": [
+        "Cannot load ManuscriptSignedShift.Allocated: no physical path bound to",
+        "Cannot load ManuscriptProbeDepth.DomainScope:",
+        "Cannot load ManuscriptProbeDepth.DepthView: no physical path bound to",
+        "Cannot load ManuscriptSignedShift.Schedule: no physical path bound to"
+      ]
+    },
+    "registered-seedrows": {
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 4 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/seed/SeedRows.vo",
+      "start": "2026-12-01T02:22:13Z",
+      "end": "2026-12-01T02:23:54Z",
+      "exit": "0",
+      "elapsed-seconds": "101",
+      "log": "/Users/akuklev/air/pts-rk/_build/rocq-dev-logs/run.4I6SP6/build.log",
+      "sha256": "8d9c63b1a82cf87e8de7adfd734866fe654c5c9fa59819b8ac595a6adc01c8e7"
+    },
+    "registered-symbolic-final": {
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 4 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/joint/Six.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/deleted_walk/conversion/seed/initial/Initial.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/cost/feasibility/NestedPass.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/tip-only/Endpoint.vo",
+      "start": "2026-12-01T02:24:00Z",
+      "end": "2026-12-01T02:28:38Z",
+      "exit": "0",
+      "elapsed-seconds": "278",
+      "log": "/Users/akuklev/air/pts-rk/_build/rocq-dev-logs/run.kp5ssr/build.log",
+      "sha256": "84e4556d6c7918f39da31b73ac33da8731cade487408089588b976d767cd381e"
+    }
+  }
+}

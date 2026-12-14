@@ -2,7 +2,7 @@
     root, including contexts extended under its products. A numeral code of
     bounded value is recovered in a new model independent of the source. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDomainDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticFusedNormalRetyping ArithmeticFusedNormalRetypingProduct
  ArithmeticFusedSpineLength ArithmeticFusedSpineProductGrades ArithmeticFusedSpineVariableResult ArithmeticFusedSpineSortResult ArithmeticFusedDataEnvironment
@@ -13,7 +13,7 @@ Module ArithmeticFusedNormalRetypingLeaves.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation srt:=(unary TSort).
 Local Abbreviation var:=(unary TVar).
 Local Abbreviation s0:=(srt (nc 0)).
@@ -26,7 +26,6 @@ Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed.
 Local Abbreviation input:=ArithmeticFusedNormalRetyping.input.
 Local Abbreviation natf:=ArithmeticTypedSourcePackets.nat_value.
 Local Abbreviation prodroom:=ArithmeticFusedNormalRetypingProduct.room.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Local Ltac fields:=repeat first [assumption|apply reflexive|apply ArithmeticStructuralCallBounds.pair_monotone].
 Definition room S K w root r:=And (prodroom S K w root r) (And (Le (syntax_bound K) (syntax_bound S))
  (And (Le (lookup (compact root (lim w root))) (syntax_bound K)) (And (Le (invoke Natural [root;root]) (syntax_bound K))

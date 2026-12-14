@@ -2,7 +2,7 @@
     Its actual high typing then supplies the hidden product and the dependent
     substitution row for those same two values. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticRelativeHornCases ArithmeticRelativeHornArguments ArithmeticTreeCodes
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticArgumentPruning ArithmeticBinaryConstructors
@@ -15,7 +15,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectField.
 Local Abbreviation app:= (binary TApp).
 Local Abbreviation ren:=rename_parameters.
 Local Abbreviation rn:=rename_term.
@@ -24,7 +24,6 @@ Local Abbreviation op:=ArithmeticHereditaryProgram.slot.
 Local Abbreviation rep:=ArithmeticHereditaryProgram.Replace.
 Local Abbreviation ap:=ArithmeticHereditaryProgram.Apply.
 Local Abbreviation rule:=ArithmeticHereditaryProgram.replace_application.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
 Definition images G K n E f u y goal (m:derives G (conditions K))
  (row:derives G (replaced K Zero n E (app f u) y))
  (go:forall J g F U,ext G J g -> derives J (Eq (rn g y) (app F U)) ->

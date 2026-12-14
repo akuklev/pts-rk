@@ -1,0 +1,72 @@
+{
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "directly_checked": 273,
+  "loaded": 2512,
+  "matched_prior_only": 2239,
+  "normal_builds": {
+    "original-equality": {
+      "elapsed-seconds": "453",
+      "end": "2026-11-30T15:11:07Z",
+      "exit": "0",
+      "log_sha256": "52596caa41b27931e5af991aee4380c9581667bd513fe8615915bb018ee7dc50",
+      "start": "2026-11-30T15:03:34Z"
+    },
+    "prior-endpoint": {
+      "elapsed-seconds": "523",
+      "end": "2026-11-30T15:21:18Z",
+      "exit": "1",
+      "log_sha256": "605f101ff1418f6381f536246c4404382c3eed564714716fe757a3b283e17d5c",
+      "start": "2026-11-30T15:12:35Z"
+    },
+    "registered": {
+      "elapsed-seconds": "67",
+      "end": "2026-11-30T15:22:52Z",
+      "exit": "0",
+      "log_sha256": "5434cdc5b37bdbd3284508ca778cc5544112bb881f140e53a097f7727f77ada4",
+      "start": "2026-11-30T15:21:45Z"
+    }
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "prior_receipts": {
+    "product-fields.tar.gz": "ae4a29923eca00432dabcafb5ae66dadf14ab0468b1a610ff69ddff1525668d3",
+    "registered-product-fields.tar.gz": "fbd2b7c79b8f18446a9c042bd1bd1604ca4ffffa5f97c2f2d08612f361c80fcc"
+  },
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "project_modules": 2311,
+  "registered_archive": "80c31b97169c8677e35608505fa91b217207c68d5c289b7b46cdfb75e03bdd14",
+  "replay_archive": "aec6a2b9d222433d3f96d068a7976baadcd222ddc33c27892433591c0e81d0f8",
+  "reports": [
+    "ManuscriptErasureSubstitute.Induction.walk",
+    "ManuscriptFixedSubstitute.Provider.start",
+    "ManuscriptFixedSubstitute.Provider.provider",
+    "ManuscriptFixedSubstitute.Prices.geometry",
+    "ManuscriptFixedSubstitute.Prices.source_slot",
+    "ManuscriptFixedSubstitute.Allocate.with_tables",
+    "ManuscriptFixedSubstitute.Endpoint.in_tables",
+    "ManuscriptFixedSubstitute.Endpoint.construct",
+    "ManuscriptSubstituteSourceDonor.OriginalProvider.provider",
+    "ManuscriptErasedCutAgreement.Agreement.agrees",
+    "ManuscriptErasedCutAgreement.Agreement.beta",
+    "ManuscriptErasedCutAgreement.Agreement.at_digit",
+    "ManuscriptErasedCutAgreement.Agreement.from_frame"
+  ],
+  "roots": [
+    "ManuscriptErasureSubstitute.Induction",
+    "ManuscriptFixedSubstitute.Provider",
+    "ManuscriptFixedSubstitute.Prices",
+    "ManuscriptFixedSubstitute.Allocate",
+    "ManuscriptFixedSubstitute.Endpoint",
+    "ManuscriptSubstituteSourceDonor.OriginalProvider",
+    "ManuscriptErasedCutAgreement.Agreement"
+  ],
+  "source_inventory": "b289eae6cab44e3df0c80448a65d446ec23e026756e2dc7c00de9d3423002870",
+  "uncovered": 0,
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

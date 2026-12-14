@@ -1,7 +1,7 @@
 (** Models and terminal cases for two independently normalizing greedy
     histories connected by a single superdevelopment. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticParallelPassObservation ArithmeticSourceModelWitnesses ArithmeticBoundedDigitSubstitution
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticNormalHistorySyntax ArithmeticNormalHistoryTraversal ArithmeticNormalHistoryNodeSyntax
  ArithmeticNormalReductionRigidity ArithmeticGuardedSweepAbsorption ArithmeticParallelHistoryInvariant ArithmeticParallelHistoryInvariantSyntax ArithmeticGuardedUnequalClock
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticGuardedUnequalModels.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticGuardedUnequalClock.ArithmeticGuardedUnequalClock.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticGuardedUnequalClock.ArithmeticGuardedUnequalClock EAProofTactics.ProjectField.
 Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history. Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation supplied:=ArithmeticGuardedHistoryComparison.supplied.
@@ -32,7 +32,6 @@ Proof. destruct s as [N O l r u v lp0 rp0 hl hr money]. refine (Support _ _ (ren
  pose proof(m _ hl)as z;unfold left_hist in z;rewrite ArithmeticNormalHistorySyntax.history_rename in z;exact z|pose proof(m _ hr)as z;unfold right_hist in z;rewrite ArithmeticNormalHistorySyntax.history_rename in z;exact z|
  pose proof(m _ money)as z;unfold funds in z;rewrite ArithmeticGuardedHistoryComparison.supplied_ren in z;exact z].
 Qed.
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let b:=constr:(and_right _ _ _ h) in field b].
 Definition scoped G p j a (s:support G p)(idx:derives G(Le j(p 2)))(digit:derives G(D p j a)):
  derives G(ArithmeticCheckerFacts.fact(p 13)(Succ(p 11)) Scope [p 10;a]).
 Proof. pose (fund:=paid _ _ s);eapply (ArithmeticGuardedHistoryScope.at_digit _ (lp p));[exact(lf _ _ s)|field fund|field fund|field fund|exact(lh _ _ s)|exact idx|exact digit]. Qed.

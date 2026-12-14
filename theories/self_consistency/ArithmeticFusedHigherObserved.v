@@ -1,19 +1,18 @@
 (** Combine a forward greedy observation and an original checker readback
     against the two actual substitution rows, with independent observers. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticFusedHigherReturnValue
  ArithmeticFusedHigherReadback ArithmeticFusedOuterReadback ArithmeticTypedSourceTransfer ArithmeticSourceTypedEndpoint ArithmeticFusedZeroFrameWitnesses ArithmeticGuardedRankTwoSweep
  ArithmeticNeutralClassifierReadback ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax ArithmeticLambdaWorkerProfile ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks.
 Module ArithmeticFusedHigherObserved.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation one:=(Succ Zero). Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation work P r n U t v:=(ArithmeticHereditaryFacts.fact (worker_table P)(Succ(worker_bound P)) ArithmeticHereditaryProgram.SubstituteForm [r;Zero;n;t;U;v]).
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move. Local Abbreviation rhs P n U t u x h:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound P)(syntax_table P)(normal_bound P)(normal_table P)n U t u x h).
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame. Local Abbreviation sub:=ArithmeticParallelPassViewSyntax.contracted.
 Local Abbreviation hist:=ArithmeticLambdaWorkerProfile.prefix. Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Local Ltac moved mv d k rule:=pose proof (mv _ d) as k;rewrite rule in k.
 Definition observation G N rank n U t seen:=forall J f,mv G J f->forall out,
  derives J (work (rename_parameters f N)(rn f rank)(rn f n)(rn f U)(rn f t)out)->derives J (Eq (rn f seen)out).

@@ -3,7 +3,7 @@
     come from genuine compact operations. No target Wf in an earlier
     auxiliary model is needed. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionCancellation ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticGroundHornSyntax ArithmeticBoundedClauseSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticLocalAssignments ArithmeticWitnessAssignments ArithmeticBoundedBlockMapping ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalCallBounds ArithmeticScopeCarrier ArithmeticTypingScopes ArithmeticModelCarrier ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNaturalitySetup
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedDestinationCarriers ArithmeticTypedReplacementSyntax ArithmeticJointEnvironment ArithmeticWorkerSourceScope ArithmeticWorkerConstructionSetup
@@ -32,7 +32,7 @@ Local Abbreviation output P t A u V:=(ArithmeticTypedReplacementSyntax.point (so
 Local Abbreviation prior:=ArithmeticFusedFutureProperChild.prior.
 Local Abbreviation nr:=ArithmeticHereditaryNaturalitySetup.rename_parameters.
 Local Abbreviation nu:=ArithmeticHereditaryNaturalitySetup.up_parameters.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition allocation P N:=And (ArithmeticFusedFutureNaturality.aligned N (maps P) (prefixes P))
  (Le (ArithmeticWorkerConstructionSetup.scope_bound (construction P)) (ArithmeticOffsetSubstitutionSetup.source_bound (Q P))).
 Definition anchored P t v:=And (small P t v) (sc (prefixes P) (depth P) v).

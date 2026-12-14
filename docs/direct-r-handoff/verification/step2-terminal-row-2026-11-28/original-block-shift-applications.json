@@ -1,0 +1,116 @@
+{
+  "base": "2990dd55",
+  "scope": "Both dependent application clauses, original rules 6 and 14, accept an arbitrary block size in the fixed original checker. They derive the offset of the full hidden Pi using the operator child, scope its shifted binder directly from that Pi, shift all four actual children and commute raw substitution with the block offset. Only the shared classification of a context frame is taken as input. Production and the full block context transfer remain open.",
+  "stages": {
+    "Source": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-offset-app/check.sh",
+        "Source.v"
+      ],
+      "start": "2026-11-29T09:08:40.339157+00:00",
+      "end": "2026-11-29T09:08:43.600376+00:00",
+      "seconds": 3.26,
+      "exit": 0,
+      "log": "Source.log",
+      "log_sha256": "5e2a6bd395766ffd1c17d0c45483d95545cb02cab0d68aec25c091f1b285b059",
+      "source_sha256": "23f03bea265cd115a9d5ab1d18b4d0df78d3c5cb2d8150248e4f74ee473dedeb",
+      "vo_sha256": "92fc44b932a09622bb98ca4492ce944f720463941b6959e92506bc198031751b",
+      "closed": 0
+    },
+    "Joint": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-offset-app/check.sh",
+        "Joint.v"
+      ],
+      "start": "2026-11-29T09:08:43.601876+00:00",
+      "end": "2026-11-29T09:08:47.341868+00:00",
+      "seconds": 3.74,
+      "exit": 0,
+      "log": "Joint.log",
+      "log_sha256": "5daf29ceb14122239b629a44b93bf7bac4c34b913d9f8b5b6ce4aad81ffaa4d7",
+      "source_sha256": "8992d4563f788ae8ef3bb0e4e94821442cfe602fc49a321bcf5e395095413535",
+      "vo_sha256": "dcc0c788ffc882eb6c5eb358fafd7994b92409449ccbc5e74aa0839824c5affb",
+      "closed": 1
+    },
+    "Run": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-offset-app/check.sh",
+        "Run.v"
+      ],
+      "start": "2026-11-29T09:08:47.343890+00:00",
+      "end": "2026-11-29T09:08:51.826342+00:00",
+      "seconds": 4.48,
+      "exit": 0,
+      "log": "Run.log",
+      "log_sha256": "0f9c176d48ea0271bf7e19c2d7664b77d9eea00b0d8c871117184794f48fa6fe",
+      "source_sha256": "0fecd112b877e45f5a327fc15cb97ffe243a8f0495a415a50ccf13aa13d4c40e",
+      "vo_sha256": "4cae4261d9cccc0ca2815fc2ace6deee6b0f226b2e60e670e169009ec2d5122e",
+      "closed": 1
+    },
+    "Align": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-offset-app/check.sh",
+        "Align.v"
+      ],
+      "start": "2026-11-29T09:08:51.827973+00:00",
+      "end": "2026-11-29T09:08:55.834320+00:00",
+      "seconds": 4.01,
+      "exit": 0,
+      "log": "Align.log",
+      "log_sha256": "67863ca67d82885d3a37bc3e2361c694d4480044d5666e992c05efe953619a22",
+      "source_sha256": "042505c8258f326ff3d30c634a706313eb9cc909be102203a3d11fa10c6943c3",
+      "vo_sha256": "7085b4f494ca88cd6bcdbe08ec728e62e7e9c431352ace6f89c43effb807760a",
+      "closed": 0
+    },
+    "Slots": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-offset-app/check.sh",
+        "Slots.v"
+      ],
+      "start": "2026-11-29T09:08:55.835909+00:00",
+      "end": "2026-11-29T09:09:02.292952+00:00",
+      "seconds": 6.46,
+      "exit": 0,
+      "log": "Slots.log",
+      "log_sha256": "32bd38bf8f51b4fc333336f79680f22c9f3b345725640b8c6b6741f44c09e73c",
+      "source_sha256": "a3b7737fd2b23d93a163aaede37e8f1e11954d1a2f4c0fd7eb9e17f143d8a5e2",
+      "vo_sha256": "d0b903f7e74fbef8d9a5e3243f6daa2ccd8f132b077fbb623489d4ce892cc7c7",
+      "closed": 2
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-offset-app/check.sh",
+        "kernel",
+        "-norec",
+        "OffsetApp.Source",
+        "-norec",
+        "OffsetApp.Joint",
+        "-norec",
+        "OffsetApp.Run",
+        "-norec",
+        "OffsetApp.Align",
+        "-norec",
+        "OffsetApp.Slots"
+      ],
+      "start": "2026-11-29T09:09:02.293789+00:00",
+      "end": "2026-11-29T09:09:08.530865+00:00",
+      "seconds": 6.24,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "5d52e01fc9224ca7a609d06d3a02b17402b3a933b350491c1941d8f34bfd359b"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "original-substitution-application-slots",
+    "original-block-shift-operand"
+  ],
+  "archive": "original-block-shift-applications.tar.gz",
+  "archive_sha256": "ff73a47f1b2d752a0917c449ce05226b1c4b938101361d575a011d1a20722cb1"
+}

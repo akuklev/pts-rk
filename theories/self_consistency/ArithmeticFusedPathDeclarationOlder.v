@@ -1,7 +1,7 @@
 (** Every older declaration at a reached captured site has an actual target
     lookup and the two direct offsets from its original root classifier. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetCarrier ArithmeticTypingOffsetInsertion ArithmeticScopeSerialization
  ArithmeticFusedPathDeclarationOlderMap ArithmeticFusedPathDeclarationOlderStep ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetLambdaPath
@@ -23,7 +23,7 @@ Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path. Local Abbreviati
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame. Local Abbreviation slots:=ArithmeticFusedSymbolicPathPrices.slots.
 Local Abbreviation val:=ArithmeticFusedSymbolicVectorClock.value. Local Abbreviation assign:=ArithmeticFusedSymbolicVectorClock.assignment.
 Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 
 Definition template m Q F n j C D:=M.tracked(up_parameters m Q)(O.up_parameters m F)(up m n)(Var j)(Var C)(Var D).
 Lemma eval m Q F n j C D f v (jc:j<m)(cc:C<m)(dc:D<m):val m(template m Q F n j C D)(ren f Var)v=

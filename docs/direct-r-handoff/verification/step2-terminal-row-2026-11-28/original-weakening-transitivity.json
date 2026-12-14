@@ -1,0 +1,221 @@
+{
+  "base": "2990dd55",
+  "toolchain": "pinned Rocq 9.2.0 with OCaml 4.14.2",
+  "stages": {
+    "RuleReplay": {
+      "command": [
+        "bash",
+        "check.sh",
+        "RuleReplay.v"
+      ],
+      "start": "2026-11-29T07:18:24.992459+00:00",
+      "end": "2026-11-29T07:18:33.244769+00:00",
+      "elapsed_s": 8.25,
+      "exit": 0,
+      "log": "RuleReplay.log",
+      "sha256": "2085dfc496722cce23299cc74eff5af71998f2d181018b8a60a540b7c6c8c68d",
+      "closed": 1,
+      "source_sha256": "5e719bfe6c023fdaf54915585d1a472294d07d28b04c9b7fb1436bc4f316bdc6",
+      "object_sha256": "a98a2245f12fd16cc6ed7fa59747d8bf9e3a1ebf7979f605605d3bf9150fe6d0"
+    },
+    "Layout": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Layout.v"
+      ],
+      "start": "2026-11-29T07:18:33.252009+00:00",
+      "end": "2026-11-29T07:18:34.530359+00:00",
+      "elapsed_s": 1.28,
+      "exit": 0,
+      "log": "Layout.log",
+      "sha256": "93a4bd6b471577fd0c1b66761363902fedea649bc1f714918cb2d99610c8408f",
+      "closed": 1,
+      "source_sha256": "78e7f0501812f02fbb38051b50bcaf12bb7186d5ff5e3b117870fa9c21b00de2",
+      "object_sha256": "fc96e6eee6b84bc22a3774f7cd2ac3abb8344ae3e16dd4c2f49d8c1d340fd71f"
+    },
+    "EqualityStep": {
+      "command": [
+        "bash",
+        "check.sh",
+        "EqualityStep.v"
+      ],
+      "start": "2026-11-29T07:18:34.535873+00:00",
+      "end": "2026-11-29T07:18:52.686028+00:00",
+      "elapsed_s": 18.15,
+      "exit": 0,
+      "log": "EqualityStep.log",
+      "sha256": "02ed5f26e85d87b688f129e97e9b223a30cbe4ba739020a6eeda7f10275a6c82",
+      "closed": 1,
+      "source_sha256": "591fcbe0e1880ccf4275459bbb7a086de499b38f34531d69fbd364ec691ecf3b",
+      "object_sha256": "32e8402ce28c7821d1f64e15d100545ad67b387bde9509a3b1ae1c6eb30a8fbb"
+    },
+    "Request": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Request.v"
+      ],
+      "start": "2026-11-29T07:18:52.689139+00:00",
+      "end": "2026-11-29T07:18:54.694246+00:00",
+      "elapsed_s": 2.01,
+      "exit": 0,
+      "log": "Request.log",
+      "sha256": "db0ffc31020b7afb0c86036640a8de39693c7bfb90ae6a1bdaa4cca3c486c59c",
+      "closed": 2,
+      "source_sha256": "816aa4938a479702a3570ead535406f89f4037d11d6832f55d5c30982eee9539",
+      "object_sha256": "9b477c920a779c6199477f846c4bbdec757ca4bc649459f634a0adf66f9ccc90"
+    },
+    "Environment": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Environment.v"
+      ],
+      "start": "2026-11-29T07:18:54.695663+00:00",
+      "end": "2026-11-29T07:18:56.146312+00:00",
+      "elapsed_s": 1.45,
+      "exit": 0,
+      "log": "Environment.log",
+      "sha256": "3a24c3bcdbc349a0a818cce8b9d6a7c3c5137b689a7c60acf185f41592ef047f",
+      "closed": 1,
+      "source_sha256": "beddb5ed4be425ed394095508db77bec32ad6e07ea779633a027191904a64ecf",
+      "object_sha256": "ef09d847779b63932f1f784a92c60e6d6777f5fb965e40606316149ad6064ec9"
+    },
+    "Midpoint": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Midpoint.v"
+      ],
+      "start": "2026-11-29T07:18:56.147628+00:00",
+      "end": "2026-11-29T07:19:02.447879+00:00",
+      "elapsed_s": 6.3,
+      "exit": 0,
+      "log": "Midpoint.log",
+      "sha256": "56a124d81a815774695527d7ab3bef348354c5098658324d650b3f47f80f9303",
+      "closed": 1,
+      "source_sha256": "97673afbfc83a1bd987524db0cca26742614df90855453ac27f374bfbcd41e5c",
+      "object_sha256": "39389bb9880184192c628b9540c2f85f03f835e23b0d5936f8b4adf0df1e6fb4"
+    },
+    "MiddleCalls": {
+      "command": [
+        "bash",
+        "check.sh",
+        "MiddleCalls.v"
+      ],
+      "start": "2026-11-29T07:19:02.452673+00:00",
+      "end": "2026-11-29T07:19:07.452116+00:00",
+      "elapsed_s": 5.0,
+      "exit": 0,
+      "log": "MiddleCalls.log",
+      "sha256": "44f80fd52426f3ded91c25a8e960a72157216b0c828e2a8be4bd4f53e078d313",
+      "closed": 1,
+      "source_sha256": "cfe4f9ff82fa57189e8157c98604d8039a9052a65a2c0ea213e2e08b80c25586",
+      "object_sha256": "59a11c34cc40daf0571fdbdcb2c479aa554129239ed56bd66ce6f1acddbe2f72"
+    },
+    "AtMiddle": {
+      "command": [
+        "bash",
+        "check.sh",
+        "AtMiddle.v"
+      ],
+      "start": "2026-11-29T07:19:07.455654+00:00",
+      "end": "2026-11-29T07:19:12.519102+00:00",
+      "elapsed_s": 5.06,
+      "exit": 0,
+      "log": "AtMiddle.log",
+      "sha256": "07f74120d3649c89c01f246eea45c364f906800446462e4f828cea09f14ea049",
+      "closed": 1,
+      "source_sha256": "18506205a9daa637b7c4c59417b3888bfca98f853da3102d604c2da0e83c8bc6",
+      "object_sha256": "c8c5a37ff3581b67ec015d0f31e7b980c4894810d181640cf3dd3f5cfde64659"
+    },
+    "OpenRequest": {
+      "command": [
+        "bash",
+        "check.sh",
+        "OpenRequest.v"
+      ],
+      "start": "2026-11-29T07:19:12.521189+00:00",
+      "end": "2026-11-29T07:19:14.294677+00:00",
+      "elapsed_s": 1.77,
+      "exit": 0,
+      "log": "OpenRequest.log",
+      "sha256": "e7a4b62b4f5a48e4c68f098b62e5fa8995a8a3bf6dbc250e5b93a52089602a61",
+      "closed": 1,
+      "source_sha256": "5a2eec3597f358b06d41b3519ce207ad6f19f37f6d7490cf30dab6d41a8553aa",
+      "object_sha256": "e6de3948bad5f8a59b1f3d991b7b761a46b6a0b10702ac38a77358108c0c8de3"
+    },
+    "SourceTrans": {
+      "command": [
+        "bash",
+        "check.sh",
+        "SourceTrans.v"
+      ],
+      "start": "2026-11-29T07:19:14.296732+00:00",
+      "end": "2026-11-29T07:19:18.877309+00:00",
+      "elapsed_s": 4.58,
+      "exit": 0,
+      "log": "SourceTrans.log",
+      "sha256": "a110434fe98928cc18695aace354c3594925d8f4d1b116350c4405d26b082ca6",
+      "closed": 1,
+      "source_sha256": "a957aad6eb5c527df67feda9c8d6b67f3ffbc2a6d61c08b00ce24ee5486f9112",
+      "object_sha256": "619077bfc87ae0806e1fc4c91ef008738606b2b28da32756bde2e5b68449c247"
+    }
+  },
+  "prerequisite": "original-weakening.json",
+  "prerequisite_sha256": "d9112656f20dadbb41de422333ec1267f8a1508a6c05fa5a31af2f6173d72661",
+  "scope": "All sixteen original constructors replay from their literal checked arithmetic guards and transformed children. The equality-transitivity weakening branch is an actual original source-tree induction case, arbitrary cutoff and intermediate term. No other weakening cases or final EA consistency deduction claimed here.",
+  "kernel": {
+    "command": [
+      "bash",
+      "check.sh",
+      "kernel",
+      "-norec",
+      "OriginalTraversal.RuleReplay",
+      "-norec",
+      "OriginalTraversal.Layout",
+      "-norec",
+      "OriginalTraversal.EqualityStep",
+      "-norec",
+      "OriginalTraversal.Request",
+      "-norec",
+      "OriginalTraversal.Environment",
+      "-norec",
+      "OriginalTraversal.Midpoint",
+      "-norec",
+      "OriginalTraversal.MiddleCalls",
+      "-norec",
+      "OriginalTraversal.AtMiddle",
+      "-norec",
+      "OriginalTraversal.OpenRequest",
+      "-norec",
+      "OriginalTraversal.SourceTrans"
+    ],
+    "start": "2026-11-29T07:19:18.878738+00:00",
+    "end": "2026-11-29T07:19:30.635917+00:00",
+    "elapsed_s": 11.76,
+    "exit": 0,
+    "log": "kernel.log",
+    "sha256": "5084149c7b776f23d395d6aa41e8316261dee29f2f7efb9e63baf38b97571e6b"
+  },
+  "archive": "original-weakening-transitivity.tar.gz",
+  "archive_sha256": "201eb143894884c41c69952bfcd1a51dc837c38a4edc4438d37448f33a854651",
+  "recursive": {
+    "command": [
+      "bash",
+      "check.sh",
+      "kernel",
+      "-silent",
+      "OriginalTraversal.SourceTrans"
+    ],
+    "start": "2026-11-29T07:19:30.714451+00:00",
+    "end": "2026-11-29T07:49:30.870056+00:00",
+    "elapsed_s": 1800.14,
+    "exit": 124,
+    "log": "recursive.log",
+    "sha256": "f95530585c47ae62802c6e71259d45facb1a3f2f07536142bff44069bc9bf5f1",
+    "pristine_sha256": "f8d07a2a39d7c3c4a4377cbad3efadbff50cd7db9877aa8f210562d5c86aa489",
+    "pristine_match": false
+  }
+}

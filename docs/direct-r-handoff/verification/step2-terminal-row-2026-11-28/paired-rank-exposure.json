@@ -1,0 +1,211 @@
+{
+  "base_commit": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "switch": "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci",
+  "packages": [
+    "rocq-core.9.2.0",
+    "rocq-equations.1.3.2+9.2",
+    "rocq-stdlib.9.1.0",
+    "rocq-prover.meta.1",
+    "ocaml-base-compiler.4.14.2",
+    "dune.3.23.1"
+  ],
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "source_sha256": {
+    "PairedExample.v": "a0264eb9f4eaba2f5646ec329e197f2341ca04bb5a69920ca2c089d88816ffd1",
+    "GroundRows.v": "1f9261a19390ded6aecf3d8bc0c717fc7b27b3a02c6fbb7a755b8cc3f6d549bf",
+    "Replay.v": "510cadf8aae8754ed35d8f4dd216fb472325ad67e5995d47415c2019d99320bb",
+    "RankRows.v": "f153071e55b7d2fbb7e0bf5360f308830ef2a52ea9ffada0413de8a7482e94f9",
+    "PhysicalRows.v": "090e5d6c3961078bd3281946d8edd924ef367133658563bbad78cffb68ccec3f",
+    "PairedDeadlineCounterexample.v": "70fe20b0ef709592f6b2c0b14af4a10edb20b619e007620a85e48417e1f0f2dd"
+  },
+  "object_sha256": {
+    "PairedExample.vo": "477f0c6e4681781871fea3dd6e49e1c700353e61b52f9023e0a6de2cb42c2f96",
+    "GroundRows.vo": "5097f0e10f528aedec61b7fb301159dfd8dda7689409ff6784f27df55c57929b",
+    "Replay.vo": "891b07b21e4a462da371c38f091d12cce6d3cded3ac5d6c7f0b70f1e8248a4af",
+    "RankRows.vo": "25ae95a8bb269738fffbd68a7659ec53c5cada89839f608258dada88dd285930",
+    "PhysicalRows.vo": "0d2846bbf8b1b6260b867320775058177a41d863ef64326730bddb9411c8f72a",
+    "PairedDeadlineCounterexample.vo": "7a1d57de9c33ae49562bdb2428d78499b1e5771daa1a7a08bb6eb39c4047f306"
+  },
+  "external_inputs_sha256": {
+    "_build/step2-original-tree/Projection.vo": "290af78328584d3d82a2998dcf233a11ff0ff3f561cb56b7ef73f1fa28185d0c",
+    "_build/step2-original-tree/Projection.v": "f21c3a36683fae398f3b06e21eae3eba3451c471124aab763092f35411bdbb22",
+    "_build/step2-original-tree/Complete.vo": "c2b259e8138769350c834bfd8ee5bfc0aaa08dd39183e69685bc160f54d8d001",
+    "_build/step2-original-tree/Complete.v": "da88325d4e69c651ed0188a54be15a584eeb8ccfc1545e9ab49f8c5743c9d328",
+    "_build/step2-original-tree/input/Projected.vo": "234fad263457b4ef7190b81fe28ee25a61c3b2800b42f676d6f96df2ad0eb886",
+    "_build/step2-original-tree/input/Projected.v": "461fe1b2812378506530cf28135441f6ba0396a8b657b1b8eb5dc3954b6c570b",
+    "_build/step2-original-tree/input/Expansion.vo": "ef3f6bd06d14b98c2d615f14662a229f53ea26167211ec323f331652c4436955",
+    "_build/step2-original-tree/input/Expansion.v": "7af189b1b9a8a6221e5861c15051c02d31b96c52b985c9f6255848232b451338",
+    "_build/cut-transform.WTGPY7N8/Ground.vo": "c79aae8435425e58dcfbaa65d1286e82a4f22ca954c162a55fb40b4c1d5ed382",
+    "_build/cut-transform.WTGPY7N8/Ground.v": "7dbf42cca17754a4310727436c8898e7b3f039216ee88a88ef09712e89296ee3",
+    "_build/direct-cut.PK1oBVUt/PairDeadline.vo": "1ac77f84cbcd5c7acec668ba1706479119e6e05f4ead9f2d0adf1886c8197c8d",
+    "_build/direct-cut.PK1oBVUt/PairDeadline.v": "1f5b9173e1d8d37064556d81f75fb5b2a92fde1e6a34da3e65f8f1bd542d5e7b",
+    "_build/direct-cut.PK1oBVUt/BetaTests.vo": "4848761e024629f6d61a746813f93b4b1bae672b0d28a8a54daf2757ac1a8424",
+    "_build/direct-cut.PK1oBVUt/BetaTests.v": "20375db50173c35820f45d8fac59867a07fd28e876c19871496cdbc5f342c346",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/ArithmeticRankedRedexProgram.vo": "6c3b4c101d86e8216598c17394cb41cd76200794d3d77fb16a1a7fb671827944",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/ArithmeticRankStampConstructors.vo": "b92b92a149b1d9ba5f786c5a14bdb4ab602884db7a61bd3730fbbd8243e5557f",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/ArithmeticWorkerBodyParallelProgram.vo": "9d589e5693d28c0d9b130cdf70ca901b3f020f63de132aa26bc8c2cd467c3e2b",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/ArithmeticParallelPassNormal.vo": "176f335d5f8b9b372c1f4b94b7289aef111ddac274d08486a25e65c9ba4808d4",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/WorkerBodyLabelledDescent.vo": "d1023dc100eaea6853079500c0ff3210d8be57facd4bc267ba3afc740c7ece6e",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/ExplicitJudgments.vo": "681e25f7d706137a70baf8bdd8dc7ba67329558dbe69340b7d91e95eaa4668d0",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/ExplicitProofChecker.vo": "290dd0a202408f2d9f21d5539e613dbabc599f427dd7b322a578c056e8abed8e"
+  },
+  "driver_sha256": {
+    "verify.py": "fc9c6738b4203a7ad51b53457fb67924808dc69a3becc462ee8d69630f52fc55",
+    "check.sh": "a8650ddf6d24bd7540562ac47452f5a7df048c165b0810b23a45d889fc281be4"
+  },
+  "stages": [
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/paired-rank-exposure/check.sh",
+        "PairedExample.v"
+      ],
+      "start": "2026-11-29T06:38:21.595872+00:00",
+      "end": "2026-11-29T06:38:22.674833+00:00",
+      "seconds": 1.078,
+      "exit": 0,
+      "log": "PairedExample.log",
+      "log_sha256": "a89454f41854bfc3d9bea09a883fd9bf1d7754c3f05e851586ae0d38af12a9b3",
+      "closed_declarations": [
+        "two_certificates",
+        "exact_sweeps",
+        "binder_consistent",
+        "semantic_failure"
+      ]
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/paired-rank-exposure/check.sh",
+        "GroundRows.v"
+      ],
+      "start": "2026-11-29T06:38:22.676813+00:00",
+      "end": "2026-11-29T06:38:23.766021+00:00",
+      "seconds": 1.089,
+      "exit": 0,
+      "log": "GroundRows.log",
+      "log_sha256": "9c0d1551e90200adbb72a666d1b636adfacfce1e767e774fc746912f29fa2686",
+      "closed_declarations": [
+        "finite_carrier",
+        "ground_bit"
+      ]
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/paired-rank-exposure/check.sh",
+        "Replay.v"
+      ],
+      "start": "2026-11-29T06:38:23.767644+00:00",
+      "end": "2026-11-29T06:38:26.644538+00:00",
+      "seconds": 2.877,
+      "exit": 0,
+      "log": "Replay.log",
+      "log_sha256": "44776cabacfe871c6f85421b4ff916cc4d87fb43c436a60f40ef300bf57e7d51",
+      "closed_declarations": [
+        "from_tree",
+        "original_row"
+      ]
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/paired-rank-exposure/check.sh",
+        "RankRows.v"
+      ],
+      "start": "2026-11-29T06:38:26.646318+00:00",
+      "end": "2026-11-29T06:38:32.540978+00:00",
+      "seconds": 5.895,
+      "exit": 0,
+      "log": "RankRows.log",
+      "log_sha256": "bc46951dffb5872784d3ffb711c47ccbb438ceefcefc2dc6bcc0497dbd5b8bb5",
+      "closed_declarations": [
+        "rank_subject",
+        "rank_classifier"
+      ]
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/paired-rank-exposure/check.sh",
+        "PhysicalRows.v"
+      ],
+      "start": "2026-11-29T06:38:32.544049+00:00",
+      "end": "2026-11-29T06:38:34.849675+00:00",
+      "seconds": 2.306,
+      "exit": 0,
+      "log": "PhysicalRows.log",
+      "log_sha256": "99f9242acfe4601e0a64002f57083ec269b2cca6d10e7876af98f56f8a88d9dc",
+      "closed_declarations": [
+        "subject_edge",
+        "classifier_edge",
+        "neither"
+      ]
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-remote/paired-rank-exposure/check.sh",
+        "PairedDeadlineCounterexample.v"
+      ],
+      "start": "2026-11-29T06:38:34.851101+00:00",
+      "end": "2026-11-29T06:38:38.484619+00:00",
+      "seconds": 3.634,
+      "exit": 0,
+      "log": "PairedDeadlineCounterexample.log",
+      "log_sha256": "53a3af87cef406fed36be145700526c7fc832fd902fb632fbd164c095624725f",
+      "closed_declarations": [
+        "closed_counterexample",
+        "root_calibration",
+        "actual_callee_grade",
+        "semantic_pair_at_two",
+        "joint"
+      ]
+    }
+  ],
+  "named": {
+    "command": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-remote/paired-rank-exposure/check.sh",
+      "Named.v"
+    ],
+    "start": "2026-11-29T06:38:38.486650+00:00",
+    "end": "2026-11-29T06:38:47.173289+00:00",
+    "seconds": 8.687,
+    "exit": 0,
+    "log": "named.log",
+    "log_sha256": "64cca506742906f72ebee9909a7efd0756307feafeac00d51e2983bc51303628"
+  },
+  "closed_reports": 18,
+  "kernel": {
+    "command": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-remote/paired-rank-exposure/check.sh",
+      "kernel",
+      "PairRank.PairedExample",
+      "PairRank.GroundRows",
+      "PairRank.Replay",
+      "PairRank.RankRows",
+      "PairRank.PhysicalRows",
+      "PairRank.PairedDeadlineCounterexample"
+    ],
+    "start": "2026-11-29T06:38:47.176547+00:00",
+    "end": "2026-11-29T06:38:54.603622+00:00",
+    "seconds": 7.427,
+    "exit": 0,
+    "log": "kernel.log",
+    "log_sha256": "276b4ce9e442263bbb6e2a15372d7a231629ab506fe7c9afe942cfac310159f0"
+  },
+  "kernel_scope": "six new libraries, external objects from the pinned dependency trees",
+  "checked_directory": "/Users/akuklev/air/pts-rk/_build/step2-remote/paired-rank-exposure/verified-4itw8l2q",
+  "linux_check": {
+    "shell": "ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=yes akuklev@100.94.101.11 uptime",
+    "exit": 255,
+    "observed": "ssh: connect to host 100.94.101.11 port 22: Operation timed out",
+    "recorded_during": "2026-11-29 06:35 UTC"
+  },
+  "retrieved_utc": "2026-11-29T06:38:54.677649+00:00",
+  "archive": "paired-rank-exposure.tar.gz",
+  "archive_sha256": "9a38543aa9ee98634eadc05669440a006f8509be44de3c3355cc5f820ee1b832"
+}

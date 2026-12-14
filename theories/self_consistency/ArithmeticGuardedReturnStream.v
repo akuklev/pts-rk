@@ -2,7 +2,7 @@
     histories to bounded digit streams. The length pays every transition,
     including successive literal lambdas at an unchanged grade. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticOrderDeductions ArithmeticDigitBounds ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticSuccessorDeductions
  ArithmeticMultiplicationOrder ArithmeticExponentLaws ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticBoundedDigits ArithmeticTableAppend ArithmeticCapturedLowerEntry
@@ -44,7 +44,7 @@ Proof.
 Defined.
 Context (new_row:derives G (Le after cap)) (syntax_room:derives G (Le (syntax_bound Q) cap)) (normal_room:derives G (Le (normal_bound Q) cap)).
 Local Abbreviation pair n0 a t z x0 h0:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound Q)(syntax_table Q)(normal_bound Q)(normal_table Q) n0 a t z x0 h0).
-Local Ltac field d:=first [exact d|exact (and_left _ _ _ d)|let r:=constr:(and_right _ _ _ d) in field r].
+Import EAProofTactics.ProjectField.
 Definition history_bounds n0 a t z x0 h0 (rw:derives G (pair n0 a t z x0 h0)):derives G (And (Le x0 cap) (Le h0 cap)).
 Proof.
  apply and_intro;eapply transitive;[|exact syntax_room| |exact normal_room];apply ArithmeticDiscreteOrder.reflects.

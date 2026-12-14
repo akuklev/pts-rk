@@ -2,7 +2,7 @@
     formation rule takes residual observations of the two earlier children.
     The closed two-sort product needs only the actual two replacement rows. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup
  ArithmeticHereditaryFunctionLeaves ArithmeticFusedBinderAssembly ArithmeticFusedBinderOutputs ArithmeticSupportedLiftResult
@@ -40,7 +40,7 @@ Local Abbreviation orig P op xs:=(fact (Q.src_original (W.core P)) (Succ (Q.src_
 Local Abbreviation grd P r i:=(orig P Natural [r;i]).
 Local Abbreviation quote P n A j:=(fact (Q.src_aux (W.core P)) (Succ (Q.src_bound (W.core P)))
  (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.ReadN) [n;A;j;A]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
+Import EAProofTactics.ProjectField.
 
 Definition sorted G K r n E a v (m:derives G (conditions K)) (row:derives G (run K r n E (sort a) v)):
  derives G (Eq (sort a) v).

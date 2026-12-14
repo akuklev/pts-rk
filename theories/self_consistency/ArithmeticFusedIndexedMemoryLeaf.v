@@ -1,6 +1,6 @@
 (** Augment each physical leaf at its literal output witnesses. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedMemoryLeaf ArithmeticFusedCapturedSlotOriginCapture ArithmeticFusedCapturedSlotOriginReturn ArithmeticFusedIndexedMemoryFamily ArithmeticFusedIndexedMemoryResult StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedMemoryLeaf ArithmeticFusedCapturedSlotOriginCapture ArithmeticFusedCapturedSlotOriginReturn ArithmeticFusedIndexedMemoryFamily ArithmeticFusedIndexedMemoryResult StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticCheckerProgram ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticArgumentPruning
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryFunctionLeaves ArithmeticTypedEnvironmentSyntax
@@ -20,14 +20,13 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation rn := rename_term.
 Local Abbreviation joined := ArithmeticFusedFutureComputedEntry.joined.
 Local Abbreviation K s := (ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation uv kind a := (unary (ArithmeticTypingLeafSteps.tag kind) a).
 Local Abbreviation memory := ArithmeticFusedFutureSourceMemory.memory.
 Local Abbreviation funded s := (ArithmeticFusedFutureCompactChoice.funded (maps s) (worker s) (width s) (duration s)).
-Local Ltac field H := first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in field t].
 
 Definition sort G s v a A u V (h:derives G (start s v))
  (out:derives G (joined (local s v) (uv false a) A u V)):

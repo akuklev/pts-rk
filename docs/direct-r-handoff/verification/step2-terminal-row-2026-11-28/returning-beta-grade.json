@@ -1,0 +1,117 @@
+{
+  "sources": {
+    "Preimage.v": "ab7fd65d895a40bea8e1f0220c635f7ab3908f92f73f8b46a780cb49a89ff929",
+    "Returning.v": "29f7a7ae7629bda1f149d5368d0fe158d31896bd9fdd2b0245f2543e1e10e000",
+    "Caller.v": "a4927a924b582f3bd132d61ede9e5b014ce4e3da880e1631400352b39eb5ce8a",
+    "Paid.v": "80cefeb386a30bdad2afb25888575433ff6b79ccc92f40dacda5eabf64e91209",
+    "Rule11.v": "d22985bb2ec2f3c61855a6bbad0de158d517133f9c09c35f4109496f4cab490b",
+    "check.sh": "2c23f2effca2e425c362a648d4d8786a39df60270984af3c165b0a06581225f3",
+    "verify.py": "c8089957a23f68bd55c28ece481889e3332ebaf0c11d6b5e15b2ad8977712869"
+  },
+  "objects": {
+    "Preimage.vo": "6281ef61da6773fe8077ad662a90ec8f40cb4d7c4c0dbe93dc8d70583bb415d6",
+    "Returning.vo": "bae388c87b511132a0cd6ecb76e3920572a525bada19911bd40b89b6b18982ac",
+    "Caller.vo": "d63eceb00242884f4b4246db4c072e70c02530ca858e7396ad9e7c1c061d466a",
+    "Paid.vo": "c1e86d4f3cb11abe7daf91857b1fedb93a1a26ef68e6ba7b9f37c3918d5d53a8",
+    "Rule11.vo": "2f6d158525b6b80dd1995797d3d19e220d272998b9ff63338e8bb5333e9331ab"
+  },
+  "inputs": {
+    "_build/cut-transform.WTGPY7N8/OriginalCut.v": "e1242e6407e1bb389c88e178b6e0ff724212a4a22fb06a9412d70d09c53dda62",
+    "_build/cut-transform.WTGPY7N8/OriginalCut.vo": "b9f705081a844a7365d1a58659cb6ac4c4e2907148a1db16247bcab8a7c17599",
+    "_build/cut-transform.WTGPY7N8/CheckedCut.v": "1069d14bb57880c8e990fe5065aa654bf544eae6b28155895c8c9db8aa3353e2",
+    "_build/cut-transform.WTGPY7N8/CheckedCut.vo": "f0e3f925f94ea4e16a76503e4a537dfec5a2114c2762eb3fadda5e6d9c50fb71",
+    "_build/cut-transform.WTGPY7N8/NumeralCut.v": "ba0bc08494868928d424fec5e8e2c8875eaf1ef971c435e919a8984683f84cea",
+    "_build/cut-transform.WTGPY7N8/NumeralCut.vo": "40ae79c3e549d84394ec71d08bf52bba12d5b9ed17e9ad7b9c61846338990687",
+    "_build/step2-remote/intro-application-return/Shape.v": "1a8149ba8dccf5207f89d118fa7477dcddcff4c56311952f1616ba771a8a76c9",
+    "_build/step2-remote/intro-application-return/Shape.vo": "1d09edd2b67d86e095b6eb43571c16551cd9cbeb4d3aa177bbbda306d5f56d72",
+    "_build/step2-remote/intro-application-return/ReadRule.v": "01295f6959418d526f83bc95b75d4fef57449409c42e95a223ab368dd4f0742c",
+    "_build/step2-remote/intro-application-return/ReadRule.vo": "ffdc5a869a0ad2dc30c4a95ef96ced8960849e1b836eeb1635a92a594dbcc0b5",
+    "_build/cut-local.EzM8RUF1/BetaLocal.v": "1490051f4567ad067bde5d4b7b27757c6587862e63d90618bd9d49baf450d3a4",
+    "_build/cut-local.EzM8RUF1/BetaLocal.vo": "e1c6d7bc487831ee3d1c4eb83e2478688f23e7a2b1c7e1e0488871581b7afa8c",
+    "_build/cut-local.EzM8RUF1/Payload.v": "a4f62d2cb4c65b92e3d5f3a3ecad10009c8fc05ec73229c54f8125407ec9a0e4",
+    "_build/cut-local.EzM8RUF1/Payload.vo": "124a113cfa01c8f41ee9ef8815271ee92d191f3a71f170d7d3ee7d8383d21f76",
+    "_build/step2-remote/original-physical-beta/verified-1Z0Apr1n/src/Rule.v": "88b51a9560dd94dc90ea3969465f2603b78099cc55ddfc817a64a0d7f515c4bd",
+    "_build/step2-remote/original-physical-beta/verified-1Z0Apr1n/src/Rule.vo": "3e1ba0f70964a72ac70a2a1c0e3793d77f628d7731d551450f63edad2778bdd0",
+    "_build/cut-operand-port.GuDdDNRT/RootFromBeta.v": "a405481dd03d729e429b9d27dd719e2985e5d199d0ccfb65083d5b3f68e35bc5",
+    "_build/cut-operand-port.GuDdDNRT/RootFromBeta.vo": "7c8e2546530f4764ccac5ec53120abce7203a07cf841f9bef5e1f2a4d04f1ec0"
+  },
+  "stages": [
+    {
+      "command": "TYPED_EDGE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-read-typed-edge/checked-st01ncxg bash /Users/akuklev/air/pts-rk/_build/step2-read-typed-edge/check.sh Preimage.v",
+      "start": "2026-11-29T13:48:28.130738+00:00",
+      "end": "2026-11-29T13:48:38.342140+00:00",
+      "exit": 0,
+      "log": "checked-st01ncxg/Preimage.log",
+      "sha256": "b03db0ddaf50db7143a9d557eec22fb4683e9583a64453275cfc174241a3d04e",
+      "closed": 1
+    },
+    {
+      "command": "TYPED_EDGE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-read-typed-edge/checked-st01ncxg bash /Users/akuklev/air/pts-rk/_build/step2-read-typed-edge/check.sh Returning.v",
+      "start": "2026-11-29T13:48:38.342846+00:00",
+      "end": "2026-11-29T13:48:43.775661+00:00",
+      "exit": 0,
+      "log": "checked-st01ncxg/Returning.log",
+      "sha256": "173a99f204b90f9d5179a3befd953524578567476f027df37e2ff844a31c84e6",
+      "closed": 10
+    },
+    {
+      "command": "TYPED_EDGE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-read-typed-edge/checked-st01ncxg bash /Users/akuklev/air/pts-rk/_build/step2-read-typed-edge/check.sh Caller.v",
+      "start": "2026-11-29T13:48:43.776340+00:00",
+      "end": "2026-11-29T13:48:45.007306+00:00",
+      "exit": 0,
+      "log": "checked-st01ncxg/Caller.log",
+      "sha256": "1e20071d1418e01b6290eba0f2be14a94c21b94c2e8a6cbe8cbce3d53ecb3ba6",
+      "closed": 3
+    },
+    {
+      "command": "TYPED_EDGE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-read-typed-edge/checked-st01ncxg bash /Users/akuklev/air/pts-rk/_build/step2-read-typed-edge/check.sh Paid.v",
+      "start": "2026-11-29T13:48:45.007973+00:00",
+      "end": "2026-11-29T13:48:50.426096+00:00",
+      "exit": 0,
+      "log": "checked-st01ncxg/Paid.log",
+      "sha256": "6ed3209d03071b3f00950f66606df55ecce4ad80a2a9515b397fe862b1518089",
+      "closed": 6
+    },
+    {
+      "command": "TYPED_EDGE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-read-typed-edge/checked-st01ncxg bash /Users/akuklev/air/pts-rk/_build/step2-read-typed-edge/check.sh Rule11.v",
+      "start": "2026-11-29T13:48:50.426956+00:00",
+      "end": "2026-11-29T13:51:15.706285+00:00",
+      "exit": 0,
+      "log": "checked-st01ncxg/Rule11.log",
+      "sha256": "076093452b37d739790827490988e0ccb1970b3924dd6710f57a4a175d37ba7d",
+      "closed": 2
+    },
+    {
+      "command": "TYPED_EDGE_BUILD=/Users/akuklev/air/pts-rk/_build/step2-read-typed-edge/checked-st01ncxg bash /Users/akuklev/air/pts-rk/_build/step2-read-typed-edge/check.sh kernel -norec ReadTypedEdge.Preimage -norec ReadTypedEdge.Returning -norec ReadTypedEdge.Caller -norec ReadTypedEdge.Paid -norec ReadTypedEdge.Rule11",
+      "start": "2026-11-29T13:51:15.707004+00:00",
+      "end": "2026-11-29T13:51:38.300327+00:00",
+      "exit": 0,
+      "log": "checked-st01ncxg/kernel.log",
+      "sha256": "e44caca641532aa88f0b7bfc812e2b067067b2129b4b937fea41801c87f26029",
+      "closed": 0
+    }
+  ],
+  "fresh": "checked-st01ncxg",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "compiler": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "kernel_roots": [
+    "ReadTypedEdge.Preimage",
+    "ReadTypedEdge.Returning",
+    "ReadTypedEdge.Caller",
+    "ReadTypedEdge.Paid",
+    "ReadTypedEdge.Rule11"
+  ],
+  "dependencies": "cached pinned objects; five fresh modules with focused kernel replay",
+  "assumption_baseline": "_build/step2-remote/erasing-spine-gates/fresh-ykd9t_oy/kernel.log",
+  "baseline_sha256": "7fe9edb71135ac8e52b49a0c9dab5cd4a2047a94bcbf65d3571ea6a74ab6fbd6",
+  "added_kernel_assumptions": [],
+  "closed": 22,
+  "result": "At every native rank j, Caller.site is an actual normalized application. Caller.actual identifies its substituted classifier, two successive weak targets, checked strong read and actual read result. Paid.source_tree, end_tree, equality_tree and caller_tree are closed EA deductions for each literal rank through the original checker. Paid.reject_rule11 excludes every candidate family, both formation grades and any list of children at the returning redex in the caller sort.",
+  "arithmetic": "Preimage.sort holds for arbitrary object terms and cutoffs. Rule11.at_rule and at_tree extract the original body child at U_g from any direct beta at U_g with operand different from U_g, using the same original checker.",
+  "scope": "The native negative theorem uses original typing uniqueness and Church-Rosser. The arithmetic pricing window and universal EA projection of typed readback from arbitrary Formation.output remain open. The example uses the original conversion square, which can be physically inspected in its source. No global failure of typed equality is claimed.",
+  "archive": "returning-beta-grade.tar.gz",
+  "archive_sha256": "4ab116f8ce67cdc893f934336f0e51e2261c575fa64314497a0c2c908f772edc"
+}

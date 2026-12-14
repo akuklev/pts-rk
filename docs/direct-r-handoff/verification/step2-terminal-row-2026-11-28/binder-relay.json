@@ -1,0 +1,18 @@
+{
+  "closed_reports": 25,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "fresh_sources": 16,
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "in_prior": 3338,
+  "inputs": 3354,
+  "prior": "_build/step2-binder-window.Q3DPlGIr/receipt.json",
+  "prior_archive_sha256": "af44892a78b16cdf53484b6541b3a6194186bd49f2b522ec08b9e5371a85d4f3",
+  "prior_sha256": "8a6c7580945a00340d450ee1309bde47d88e75f522a89908869eab789d54b687",
+  "private_sources": 16,
+  "uncovered": 0,
+  "archive": "binder-relay.tar.gz",
+  "archive_sha256": "d006b2bc032a40e3f6ee85fc564208196c5dd415457e3989788ca1672e4a66b4",
+  "manifest_sha256": "6db4aacc2fe1f3bdab7c414e1eeeb62bce177052a107500b8368b41a155d8bff",
+  "members": 163
+}

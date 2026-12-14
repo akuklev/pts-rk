@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13T02:40:06.890796+00:00",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "scope": "Complete ExplicitPTS sources and every labeled claim of the manuscript, including the end-to-end CREW and finite interaction-net checkers and the head-only lower bound.",
+  "headings": {
+    "paths": "Paths.valid",
+    "rules": "Judgment.judgment",
+    "erasure": "Judgment.erasure_lifting",
+    "budget": "Demands.expected_types",
+    "linear": "RAMLinear.tree_verification",
+    "file": "TheoremFile.checked_file",
+    "mn": "WordBounds.statement_length_bound",
+    "pram": "PRAMTheorem.parallel_verification",
+    "first": "ClosedTarget.first_occurrence",
+    "pair": "PairTest.preprocessed_pair",
+    "inet": "PRAMPortInteraction.verification"
+  },
+  "checked_pdf_pages": [
+    4,
+    7,
+    10,
+    12,
+    13
+  ],
+  "stages": {
+    "archive": 0,
+    "assumptions": 0,
+    "versions": 0,
+    "kernel": 0,
+    "coverage": 0,
+    "build": 0,
+    "unpack": 0,
+    "upstream-kernel": 0,
+    "upstream-build": 0
+  },
+  "source_modules": 529,
+  "public_reports": 152,
+  "kernel_libraries": 741,
+  "pristine_libraries": 150,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pdf_checked_links": 60,
+  "pdf_pages": 16,
+  "manuscript_artifacts": {
+    "Explicit-PTS-rk.tex": "dbb862d25600da9b2843c8badf4c2abfc28c355a5b00f148eada17f37dd72885",
+    "Explicit-PTS-rk.pdf": "7a996b7a9cdb9dd4ff297c9cd9f489b5c1a550e2f0c69c2528b9dffb2d66adbe",
+    "rocq.html": "1f6f140ff3e630dd7b13f7720450816bef489e9772ba59193ae216210965fbf4"
+  },
+  "archive_sha256": "6c0b80d88267c2a88a3dab1a88ea116034d00005e0faec945170e757cbbf8a37",
+  "archive_members": 621
+}

@@ -2,7 +2,7 @@
     lookup-map extension. Its annotation is read in the recorded source
     checker; its target context is the one in the offset invariant. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer
  ArithmeticFusedSymbolicFreshLookup ArithmeticFusedSymbolicDeclarationExtension ArithmeticFusedSymbolicDeclarationMap ArithmeticFusedSymbolicDeclarationOrigin ArithmeticFusedSymbolicOffsetSite
  ArithmeticFusedSymbolicOffsetEvidence ArithmeticFusedSymbolicVariableDepth ArithmeticFusedSymbolicTargetWindow ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetSetup
@@ -17,7 +17,7 @@ Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbrevia
 Local Abbreviation line:=ArithmeticFusedSymbolicOffsetSite.fields. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation dep:=ArithmeticFusedSymbolicVariableDepth.depth. Local Abbreviation it:=ArithmeticTermTowerBounds.iterate. Local Abbreviation xt:=(binary GExtend).
 Local Abbreviation mapped:=ArithmeticFusedSymbolicDeclarationMap.mapped. Local Abbreviation frame:=ArithmeticFusedSymbolicDeclarationExtension.frame.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let hh:=constr:(and_right _ _ _ h) in field hh].
+Import EAProofTactics.ProjectField.
 Definition extension G Q F T A budget r n j C D u a b x h y V g (ready:derives G(cfg Q F T A budget r))(age:derives G(dep(r 0)j n))
  (prior:derives G(pt Q F r n j C D u V))(step:derives G(line Q n j C D u a b x h y))
  (decl:derives G(ty Q(Succ n)C a g))(old:derives G(mapped Q F n j u C D)):derives G(mapped Q F(Succ n)(Succ j)y(xt C a)(xt D b)).

@@ -1,0 +1,382 @@
+{
+  "start": "2026-11-30T04:27:05.420946+00:00",
+  "total_wall_limit_s": 240,
+  "stage_wall_limit_s": 90,
+  "inputs": {
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/Target.v": "dd18ae7c0f06b39069b2b93e7b9b519e8104c1380b8121f0acc55f4bdcd9d7bc",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/Export.v": "439fd43f490bbcb77b7adf55675584f36c167adf0022ac3af08059f0bdfa3b69",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/emit.py": "6493141cd44086e47a72db331f4cbfdfe5669495678d9776b4645d760f37060c",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/crosscheck.py": "5b6c760e1ee9fc838eea4a16714c1245eeb442ea9ed2745aca07ca015e0eabb6",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/check.ml": "dec75fed28eb8065a6b69f18683d86ac84cdf87f41903f3ed15876fe5bf87c69",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/memo.py": "f4f8c5bbed3f78621ac588aebf88ef97c9d7a85f1e9efe7c4654140e899657fb",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/accept.py": "28490191551a64c3dfee670bccdcf6ed1ab4f65d345cfe2c24b9cefab2ab2823",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/NAT0.dag.gz": "84cf1422d0c5c7fbc7c6797abeb5f8170d3185a1156485dabc4387e4bd010d7e",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/DoubleS.dag.gz": "b367cac2a1307404f48d2bfe73dc37be22603a169cfd905227fc6771a9fa7e25",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/dag.ml": "099049be177a2c7a52ad05bea0ff5152b967139d0ac3806f38e70a910c41c437",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/receipt.json": "ca77f627b2cc00aeac0655cf51e936dfe996e5592971a3225aba5cc9a1e05f41",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/encoded-C.cts.gz": "00b6c4a78dec87ec38b65a942e5aa3799c7dfaaf3d585e1a2b3cbdd3cb873e54",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/size/counts.json": "8020a07387e0e2dacd492207dc52ef78e28988b17df3d86a17fefda4af2f48b9",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/size/controls.tar.gz": "d69ca3ab291f6a670a361f85479694f4845d76a9dc601e301c181a6bf2e58ba2",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/size/replay/count.py": "5a754d3a40e0657bd2d43676fe6530595a9ecc19f92613677a0a7794187dc789",
+    "_build/hw-nov30/native-transfer/fresh-2/_build/default/Hw/Syntax.v": "19c96eeb7c2e53f7c5a068214deba8fdd665abd98175f92f5608011b2be81b66",
+    "_build/hw-nov30/native-transfer/fresh-2/_build/default/Hw/RelationalInterpretation.v": "128f4d7002c71fd0a4ee86548785d6b6f3f1c6fcd1c12e4ca33eb47cbdb3204d",
+    "_build/hw-nov30/native-transfer/fresh-2/_build/default/Hw/FullNATInterpretation.v": "8e597cbbe16f0193a2ec5860f1b7637fe2731fba281b6c3048ef2a842bc4d108",
+    "_build/hw-nov30/native-transfer/fresh-2/_build/default/Hw/EAInterpretation.v": "31412226ee7e680948b3eb9112636c0954039cf8710b69703cb771136426ef5b",
+    "_build/hw-nov30/native-transfer/fresh-2/_build/default/Hw/HFullNatGraphs.v": "86955005a801e35cfaac1a7c6bd8262587f6312cf25d3bcc5372560610481e63",
+    "_build/hw-nov30/native-transfer/fresh-2/_build/default/Hw/SuperexponentialCut.v": "b5aa4e5742daaef9f02229fbb2987f420c6c5ae4f20988a0c66271253571947b",
+    "_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSHw/HWFormulaCodec.v": "682b2263f8aaa38932b9d86b390b66e2b659bf392da7546d1a408fbfe43a2975",
+    "_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSHw/HWFormulaC.v": "16bf86aaff7c22537f01d68661e9c465b0021f7f03b32506cc0a41db9b8ae20b",
+    "_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSrk.SelfConsistency/ArithmeticCheckerArithmetization.v": "1d8c8853f1eea77748529c3ff989851a3f26185b5946fc385078a3f4609a8da8",
+    "_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSrk.SelfConsistency/ArithmeticCheckerRules.v": "86a5955cb9d1ff3a714b2f4a5d58cab9f7faf591c4850415610eb3b665f15af5",
+    "_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSrk.SelfConsistency/ArithmeticProgramTrace.v": "5cbbb39fafe7d3273856104fb4c67b93f605ad5fa2c701544c957ec6d34df13c",
+    "_build/hw-nov30/work/roots/repository/ocaml/hw_checker.ml": "220aa383e6c330280ec59567c690b47f391e922cf852b631af6737be96c1289e"
+  },
+  "stages": [
+    {
+      "stage": "rocq-version",
+      "command": [
+        "rocq",
+        "--version"
+      ],
+      "start": "2026-11-30T04:27:05.428912+00:00",
+      "exit": 0,
+      "finish": "2026-11-30T04:27:05.439356+00:00",
+      "log_sha256": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76"
+    },
+    {
+      "stage": "ocaml-version",
+      "command": [
+        "ocamlopt",
+        "-version"
+      ],
+      "start": "2026-11-30T04:27:05.439750+00:00",
+      "exit": 0,
+      "finish": "2026-11-30T04:27:05.480473+00:00",
+      "log_sha256": "adb2e521b42258280c3d33f0baa7a21ec82c893443fcd1b44ebda0e92af5dd2d"
+    },
+    {
+      "stage": "emit",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/emit.py",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/translated-acceptance-01"
+      ],
+      "start": "2026-11-30T04:27:05.480975+00:00",
+      "exit": 0,
+      "finish": "2026-11-30T04:27:08.454158+00:00",
+      "log_sha256": "fc049d198db8c1fc5f8930318f7588b6796ace94119148ea8b692e5a36078a31"
+    },
+    {
+      "stage": "structural-census",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/crosscheck.py"
+      ],
+      "start": "2026-11-30T04:27:08.467384+00:00",
+      "exit": 0,
+      "finish": "2026-11-30T04:27:13.897581+00:00",
+      "log_sha256": "9cab1f08b0290b7e1922c908f626ed9814711cd9f8fdc5f47e5977c4786ccfe8"
+    },
+    {
+      "stage": "compile",
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/Hw",
+        "Hw",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSHw",
+        "PTSHw",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSrk",
+        "PTSrk",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSrk.SelfConsistency",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSrk.NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/NativeTransfer",
+        "NativeTransfer",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/NTCompat",
+        "NTCompat",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/FOL",
+        "FOL",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/Undecidability",
+        "Undecidability",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/Bridge",
+        "Bridge",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/translated-acceptance-01",
+        "Translated",
+        "Target.v"
+      ],
+      "start": "2026-11-30T04:27:13.899005+00:00",
+      "exit": 0,
+      "finish": "2026-11-30T04:27:14.197271+00:00",
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335"
+    },
+    {
+      "stage": "extract",
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/Hw",
+        "Hw",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSHw",
+        "PTSHw",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSrk",
+        "PTSrk",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSrk.SelfConsistency",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSrk.NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/NativeTransfer",
+        "NativeTransfer",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/NTCompat",
+        "NTCompat",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/FOL",
+        "FOL",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/Undecidability",
+        "Undecidability",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/Bridge",
+        "Bridge",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/translated-acceptance-01",
+        "Translated",
+        "Export.v"
+      ],
+      "start": "2026-11-30T04:27:14.198263+00:00",
+      "exit": 0,
+      "finish": "2026-11-30T04:27:14.551890+00:00",
+      "log_sha256": "07b343da915fb094a6d2cd77dcfc57afda9b3fb31bfef3584f782c0449b587e3"
+    },
+    {
+      "stage": "memoize",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/memo.py"
+      ],
+      "start": "2026-11-30T04:27:14.552611+00:00",
+      "exit": 0,
+      "finish": "2026-11-30T04:27:14.593894+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "native-build",
+      "command": [
+        "ocamlopt",
+        "-o",
+        "check",
+        "hw_checker.ml",
+        "dag.ml",
+        "input.mli",
+        "input.ml",
+        "fold.mli",
+        "fold.ml",
+        "check.ml"
+      ],
+      "start": "2026-11-30T04:27:14.594338+00:00",
+      "exit": 0,
+      "finish": "2026-11-30T04:27:16.428732+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "native-roots",
+      "command": [
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/translated-acceptance-01/check"
+      ],
+      "start": "2026-11-30T04:27:16.429290+00:00",
+      "exit": 0,
+      "finish": "2026-11-30T04:27:21.989703+00:00",
+      "log_sha256": "f49274b0906fe8994192148fd9d9136bf965d2227130c4c6d6803be5ed222a20"
+    },
+    {
+      "stage": "kernel",
+      "command": [
+        "rocq",
+        "check",
+        "-o",
+        "-bytecode-compiler",
+        "yes",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/Hw",
+        "Hw",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSHw",
+        "PTSHw",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSrk",
+        "PTSrk",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSrk.SelfConsistency",
+        "PTSrk.SelfConsistency",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/PTSrk.NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/NativeTransfer",
+        "NativeTransfer",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/NTCompat",
+        "NTCompat",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/FOL",
+        "FOL",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/Undecidability",
+        "Undecidability",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/native-transfer/fresh-2/_build/default/Bridge",
+        "Bridge",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/translated-acceptance-01",
+        "Translated",
+        "Translated.Target",
+        "Translated.Export"
+      ],
+      "start": "2026-11-30T04:27:21.990353+00:00",
+      "exit": 0,
+      "finish": "2026-11-30T04:27:36.686298+00:00",
+      "log_sha256": "86ea54412c027b8e34a1c8f9173766d70c4ff32784039f90932e3000620bda1e"
+    }
+  ],
+  "versions": [
+    "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+    "4.14.2",
+    "3.13.0 (v3.13.0:60403a5409f, Oct  7 2024, 00:37:40) [Clang 15.0.0 (clang-1500.3.9.4)]"
+  ],
+  "tables": {
+    "source": {
+      "sha256": "1c8a3d5626fdc903794afbbd71346a4dff511caa00013fdc57656e619184c584",
+      "rows": 260346,
+      "root": 260345,
+      "bytes": 3132691
+    },
+    "DoubleS": {
+      "sha256": "6ee20c221641cc211da8c3384ef2884b0c7f9442fa93af275842816eb92fd73f",
+      "rows": 303215,
+      "root": 303214,
+      "bytes": 3792287,
+      "gzip_bytes": 961453
+    },
+    "NAT0": {
+      "sha256": "de54bdb6f84d27271444f3c966237f9505716b70e09e5ff1d0275ea22b68af33",
+      "rows": 305756,
+      "root": 305755,
+      "bytes": 3805656,
+      "gzip_bytes": 974570
+    }
+  },
+  "anchors": {
+    "source": {
+      "root": 260345,
+      "rows": 260346,
+      "term_rows": 150,
+      "formula_rows": 260196,
+      "required_outer_slots": 0,
+      "structural_sha256": "75d01944d3c00bf6e9d1636bad2f6dcf0031dd6adca251d2922899f611673f66",
+      "census": {
+        "formulas": 234953246,
+        "terms": 105805874,
+        "parser_nodes": 838150578,
+        "depth": 951,
+        "cells": 3010856301,
+        "maxvar": 149,
+        "tree_nodes": 994782915,
+        "tree_depth": 1300,
+        "ast_nodes": 340759120,
+        "text_with_LF": 2454393402,
+        "minified_text_no_LF": 2113634282,
+        "formula_code_bit_length": 2974206704,
+        "formula_code_min_bytes": 371775838
+      }
+    },
+    "NAT0": {
+      "root": 305755,
+      "rows": 305756,
+      "term_rows": 150,
+      "formula_rows": 305606,
+      "required_outer_slots": 0,
+      "structural_sha256": "adc6c4a531c142d67b0487b7dcba645ab14b0a86a39c044cf36c6d4d915e61df",
+      "census": {
+        "formulas": 20704064058,
+        "terms": 11531653664,
+        "parser_nodes": 79620457295,
+        "depth": 1303,
+        "cells": 23183603400,
+        "maxvar": 149,
+        "tree_nodes": 94769479145,
+        "tree_depth": 1841,
+        "ast_nodes": 32235717722,
+        "text_with_LF": 225545707413,
+        "minified_text_no_LF": 193309989691,
+        "formula_code_bit_length": 243903160053,
+        "formula_code_min_bytes": 30487895007
+      }
+    },
+    "DoubleS": {
+      "root": 303214,
+      "rows": 303215,
+      "term_rows": 195,
+      "formula_rows": 303020,
+      "required_outer_slots": 0,
+      "structural_sha256": "66ab87f67424d308116a5bd10af7942798894f3455aca789c9415ec3e7ccf36c",
+      "census": {
+        "formulas": 5064537901,
+        "terms": 4881792887,
+        "parser_nodes": 25635948596,
+        "depth": 1154,
+        "cells": 8915511235,
+        "maxvar": 149,
+        "tree_nodes": 31379235615,
+        "tree_depth": 1671,
+        "ast_nodes": 9946330788,
+        "text_with_LF": 71838233592,
+        "minified_text_no_LF": 61891902804,
+        "formula_code_bit_length": 81945013453,
+        "formula_code_min_bytes": 10243126682
+      }
+    }
+  },
+  "oracle": [
+    "NAT0 native root 305755, 305756/305756 structural nodes, 379 distinct native atom translations",
+    "NAT0 reversed outer implication rejected",
+    "DoubleS native root 303214, 303215/303215 structural nodes, 379 distinct native atom translations",
+    "DoubleS reversed outer implication rejected"
+  ],
+  "checked_libraries": 298,
+  "closed_reports": 2,
+  "identical_pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "outputs": {
+    "Target.vo": "48c1d4366814e4cd80db9f533787d4678e72508e56db1c4051bee96bec90015c",
+    "Export.vo": "93b807b5074bab3584b2c51b4fd053e319c5871f094fdbab37a3df1a9a2322ba",
+    "input.ml": "5ded15fe9acd6fcfe87932736816b773ff4ab8ef592c83340d3f5cca4ca0a873",
+    "fold.ml": "8713b93a49057339a9e6968cd3fd4a3626ebc2e551290c31400ccc9d525bee00",
+    "check": "d47c4a1615bf673468470c0a6bd27f1e778d9508d483d140e2af737462510f18"
+  },
+  "finish": "2026-11-30T04:27:36.702537+00:00",
+  "wall_seconds": 31.281,
+  "status": "PASS"
+}

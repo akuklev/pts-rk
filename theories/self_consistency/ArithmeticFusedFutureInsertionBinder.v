@@ -2,12 +2,12 @@
     inductively supplies the extended context size and the cutoff increases
     on the body in the same finite graph. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticCallCongruence ArithmeticFactTransport ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticAuxiliaryTypingConstructors ArithmeticTypedEnvironmentSyntax
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticCallCongruence ArithmeticFactTransport ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticAuxiliaryTypingConstructors ArithmeticTypedEnvironmentSyntax
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetReamount ArithmeticTypingOffsetCarrier ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetModels ArithmeticTypingOffsetInsertion ArithmeticTypingOffsetHeads ArithmeticTypingOffsetOperations ArithmeticTypingOffsetTransport ArithmeticTypingOffsetResults ArithmeticOffsetContextData ArithmeticOffsetSubstitutionSetup
  ArithmeticFusedFutureInsertions ArithmeticFusedFutureEntry.
 Module ArithmeticFusedFutureInsertionBinder.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectField.
 Local Abbreviation world:=ArithmeticFusedFutureInsertions.world.
 Local Abbreviation possible:=ArithmeticFusedFutureInsertions.possible.
 Local Abbreviation every:=ArithmeticFusedFutureInsertions.all.
@@ -22,7 +22,6 @@ Local Abbreviation grd P g i:=(fact (src_original P) (Succ (src_bound P)) Natura
 Local Abbreviation ext X A:=(binary GExtend X A).
 Local Abbreviation sort i:=(unary TSort i).
 Local Abbreviation ins P I n D k E:=(ArithmeticOffsetContextData.insertion I (Succ (context_bound P)) n D k E).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
 Definition admissible G P d I n D k E (hp:derives G (cert P)) (loc:derives G (world P d I n D k E)):derives G (cert (tr P d I)).
 Proof. eapply ArithmeticTypingOffsetReamount.ready;[exact hp|field loc|field loc]. Defined.
 Definition grade_shift G P d I n D k E g i (hp:derives G (cert P)) (loc:derives G (world P d I n D k E))

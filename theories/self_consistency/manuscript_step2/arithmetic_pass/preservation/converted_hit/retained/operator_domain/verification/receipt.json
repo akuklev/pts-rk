@@ -1,0 +1,46 @@
+{
+  "toolchain": "Rocq 9.2, isolated one-job incremental compile",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "cwd": "/Users/akuklev/air/pts-rk/_build/retained-operator-dec1",
+  "units": {
+    "Grammar": {
+      "start": "2026-12-01T19:27:58.718588+00:00",
+      "end": "2026-12-01T19:28:00.560248+00:00",
+      "exit": 0,
+      "sha256": {
+        "Grammar.v": "31ac9b65671996a9c41f7911e8f11daefb4e8b5722ba03da13ac543ef87a0a56",
+        "Grammar.log": "311ec9c5fd68de3b97fc417dd313cfcc04cd29cf92c329034c4a4b5ce88878ad",
+        "Grammar.vo": "c3ba057931f5f2cda0397fa39bef514a5b7353df210df6dceec2e482a054cf8d"
+      },
+      "closed": 3
+    },
+    "Ends": {
+      "start": "2026-12-01T19:28:56.843076+00:00",
+      "end": "2026-12-01T19:28:58.901450+00:00",
+      "exit": 0,
+      "sha256": {
+        "Ends.v": "97a7e53bbce66cb3a3b494684c5bbd392ffa2af76a891e5d027c6855146fa0a0",
+        "Ends.log": "8eb4089f16e63c56b973fbfcb8395427ceec18df161c2320b03f7e6e62c9f07d",
+        "Ends.vo": "6472f9dccab990706ac150e1dbea6f494d6470d5405736e85eb7d0f13f2f8465"
+      },
+      "closed": 6
+    },
+    "Exact": {
+      "start": "2026-12-01T19:29:50.797348+00:00",
+      "end": "2026-12-01T19:29:52.547201+00:00",
+      "exit": 0,
+      "sha256": {
+        "Exact.v": "d592cadd44bfcfaa61b1c04c338f4482fd84cdd73fbd7af62eb4b8c697ca4b48",
+        "Exact.log": "81ac9c8ac7a89fbd2a2242d6b5841c776f5fabc0196dbe633b977047c82dfd74",
+        "Exact.vo": "bc8b0aef22468e46b4b69b831f7dcdbaf55cbafbc81b3f509407087cea856fad"
+      },
+      "closed": 3
+    }
+  },
+  "focus": "rocq check -o -norec on all three new objects; dependencies loaded from cache. Combined recursive/pristine acceptance separate.",
+  "dune": "9c74cac797eb8548200a1cf1ed664dcc2769cb6ee4a69f17bb92f27ea348c80d",
+  "archive_sha256": "2218b1f0c31e4f69bbcd16f23220008311a55ff8aa121cc40e5af80afa652c1e",
+  "intermediate_failures": [
+    "Grammar failed once on missing Nat.eq_dec import. Adding the pinned PeanoNat import resolved it."
+  ]
+}

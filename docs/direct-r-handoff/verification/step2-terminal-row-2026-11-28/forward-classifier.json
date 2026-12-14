@@ -1,0 +1,147 @@
+{
+  "archive": "forward-classifier.tar.gz",
+  "archive_sha256": "786434e2d1de4799ec739077d4b52e729b0616c25735bd5fcb3e2f74a96b7cc5",
+  "verification": {
+    "sources": {
+      "Formation.v": "c558db8bbf5288734a238fd322fb8d363b4e8427a5e202fe75aa23e3a258a67a",
+      "Operator.v": "46d5c9d3e0f24330c30b21bec0645f188cfdc1c7f30448551c390b8999636f90",
+      "Lookup.v": "631308218060515e768f072c22429dff4ae2b2a881f14abd9ee45817073fd7e7",
+      "Shared.v": "5dc84fa7e97207ff7259ee6738b92dfc3da222b7c09f1d4ad7cd262c5daa9192",
+      "check.sh": "c281e72981def0bff651a6dadf2831b7ddd9b041f191f11dfe4647cab7995d93",
+      "verify.py": "e74a9f3918b4e8f0b70bd9ceeb844414f2842d72c1ef52c0a42e1275be3a5628"
+    },
+    "objects": {
+      "Formation.vo": "4277d391eeaa3f0238aa54ac6d66038928581cce28cebc37d8ed259c8fab74d5",
+      "Operator.vo": "19240f80363a980f5951af49db4c6563c3459ff208938982b15491d3f23febf4",
+      "Lookup.vo": "06ee9b55f9a6b5dc7d7c3524cc4f8fdccd2e603e32ad8e582be91c82ecea61f4",
+      "Shared.vo": "1e140a2b9bc6497dc13ca374346cc910709d962cb910bd6b4cd5f03dcdc573b0"
+    },
+    "inputs": {
+      "_build/step2-normal-entry/Readback.v": "1269b1662cd30de9ae1f00cfb3cdcbe4d48bad99299f47345d767efb72d39d95",
+      "_build/step2-normal-entry/Readback.vo": "520bb5532b7ab505558576ca1d46aad05c5cf337199d73919150e3810f5e1dc0",
+      "_build/step2-normal-entry/Stage.v": "9b069c6d8b82d9b55ca02006df14d2a125e59ca8bc2024262d45b23aeb9990c9",
+      "_build/step2-normal-entry/Stage.vo": "e7b7410810ffd46c22560125d8d713753a6260c703f07cf60675007b082f8dfa",
+      "_build/step2-normal-entry/Schema.v": "b5469fa0328fb4b376b2353b93573ead429eed4dd41be02502b169efa45d3c54",
+      "_build/step2-normal-entry/Schema.vo": "be64584b5dcec0b1757eb61dbd5119ecc2a03662487b930629a127e205cf3588",
+      "_build/step2-normal-entry/Call.v": "8119c6ae2006e2888493c7c79fc781c1a5e8dba929c2071ac886600c2a8a9e0a",
+      "_build/step2-normal-entry/Call.vo": "7560b56272a9f48040b4ff21c888e8d365f12364cda843c75577e5ae4142134a",
+      "_build/step2-normal-entry/Leaves.v": "f98ae63120c8b543be428f4b2a82656c16b605e5cf70654797e6285abf52f922",
+      "_build/step2-normal-entry/Leaves.vo": "d4281711a10529163c594832f701b03e4f077a19263ce4685dbb0f20994d11a6",
+      "_build/step2-normal-entry/Factory.v": "5a0f928c54ae74e885446a21545b2dc934b49bf8106b4fd1948745837543b7f2",
+      "_build/step2-normal-entry/Factory.vo": "6f04a30e4faa41e52017949808b460079ce4d8fddde09d3abb2905f35980a827",
+      "_build/step2-normal-entry/Price.v": "b2b3c08d337e2de738243d70a23c4d7ecca1ac86b8b4bf653d518259bf81dcaa",
+      "_build/step2-normal-entry/Price.vo": "b09203342eb32b67f4731f40cd15d753623e79077ac99ca427bf0b0210edf8a5",
+      "_build/step2-selected-original-cut/Family.v": "ad503c55e66739873f3ec2add0da24fd89acb288ecf50c0e1aa9b076fc517686",
+      "_build/step2-selected-original-cut/Family.vo": "75a9cd9552591644656dcf4981507af2f204e05baaef60e813164fd55454fe7e",
+      "_build/step2-selected-original-cut/Tables.v": "50e88577ce90a529976c38defbd4c5e7cea385f2c17ab3cc40e9b8117466954c",
+      "_build/step2-selected-original-cut/Tables.vo": "0940b926b09315fcef9823231114609e23ea0d6578eac47f6533f050285fdb0c",
+      "_build/step2-selected-original-cut/AppDigits.v": "d622d70c7d97fef081b1ffa2999c3172c25ab0d1d15e8c409178d7a666cc367b",
+      "_build/step2-selected-original-cut/AppDigits.vo": "5cb6f01235a4f56ba49dcb8dcfbbdf828c92f9999af0bf27fb9ec39fe7bcece8",
+      "_build/step2-selected-original-cut/Forest.v": "a392b8073b5fe8b6b08070d903aed7ae6dbb7dcaefe7d4646f545219f62b1c15",
+      "_build/step2-selected-original-cut/Forest.vo": "fd7246ec84ba6bd450a8654d8279a213046faf93f8f9ebbd3eea4166f482c9ef",
+      "_build/step2-selected-original-cut/FromSource.v": "624caa35fe3fac999d06374e65e65096bb538c26b51c8dab358d05410ec6ea65",
+      "_build/step2-selected-original-cut/FromSource.vo": "c7aa4b2afc22af6e88189179f8a34420497f68d3341d3e46c40610306b3f18cc",
+      "_build/step2-selected-original-cut/Immediate.v": "5858722092b71ba3a80a0a1e3711b8fe92fe93498fab95631b7662a718741e3d",
+      "_build/step2-selected-original-cut/Immediate.vo": "df6e9585fd6c96e91efc47b219e8fa99d8f4b9508bed884835778ddd20a33dfe",
+      "_build/step2-selected-original-cut/actual-read/Atomic.v": "db97aae6f26fc38d3b46e4ff47faef19e8dcb6981c8f5d140b6b262b6e2cf5bf",
+      "_build/step2-selected-original-cut/actual-read/Atomic.vo": "10f3e501877ceb76d9792d5dfc46b7558f73aada71d23466ecbcb423d1a1bb52",
+      "_build/step2-anchored-cut/Returning.v": "c9a73e79428b31eda9b9bcb3354ce9eec20d6508dc53a46d852fc30927efef11",
+      "_build/step2-anchored-cut/Returning.vo": "08a0806ef2b2dbf3b6cc7f26c363024ecee92339324e1017b6c47d0c200f6405",
+      "_build/step2-remote/intro-application-return/Budget.v": "339afe2f6a32150d63432bf54f9b98f56e2592718bba03365660b17d27cd9806",
+      "_build/step2-remote/intro-application-return/Budget.vo": "6ec9d63488eba33fe59f2dad33024b123da8fb4111fe6f85a6a56c6bccc5efd8",
+      "_build/step2-remote/intro-application-return/Window.v": "3b91c82792fefc4ebc4acb372ced31eff97f4f90da178ecd69c83892fe33ede6",
+      "_build/step2-remote/intro-application-return/Window.vo": "16360e19eac5c1cb87b08e542723e3491025baa53044cadd5afe04c8e1d6dc8e",
+      "_build/step2-remote/original-physical-beta/verified-1Z0Apr1n/src/Instance.v": "b466aec9cc16ee2abf6d62099a9304a89614223a8e0237c0e277584e836bb7b2",
+      "_build/step2-remote/original-physical-beta/verified-1Z0Apr1n/src/Instance.vo": "26647cd525179bd1e574def019114a2b010f986031e6585d5d6e068db783aa8f",
+      "_build/step2-remote/original-cut-allocation/verified-EuwyVlyR/src/Price.v": "e65137449c9f3204ffbd7e9700c894b9fcbf3b08f311fc1f05d470fa2ec5cd02",
+      "_build/step2-remote/original-cut-allocation/verified-EuwyVlyR/src/Price.vo": "dbdf3b08b745c6810090ff75cac02902291888524191bb17b5c27d3c6cced905",
+      "_build/cut-local.EzM8RUF1/CutProjection.v": "f21c3a36683fae398f3b06e21eae3eba3451c471124aab763092f35411bdbb22",
+      "_build/cut-local.EzM8RUF1/CutProjection.vo": "395a13782b58c6c5e1225114292a63206a94cda0499f4b4c55335b02a6aaeae1",
+      "_build/cut-replay-135.Wam3O9Q1/tree/Complete.v": "da88325d4e69c651ed0188a54be15a584eeb8ccfc1545e9ab49f8c5743c9d328",
+      "_build/cut-replay-135.Wam3O9Q1/tree/Complete.vo": "70e3dc6a18ad89cfc7344ef8a73886041ef09fabfd2a2c7d2a83a51ec00172bd",
+      "_build/cut-replay-135.Wam3O9Q1/tree/Price.v": "9da45151b069f80d9889f70a5d7391e1832a4ce3fd72a56a441a8979815e6654",
+      "_build/cut-replay-135.Wam3O9Q1/tree/Price.vo": "b59aeb9a884485545a7115349390d79dc765b0f3bcdec8adb98a17b86139a471",
+      "_build/cut-replay-135.Wam3O9Q1/tree/Storage.v": "a83196d3e174becc24becdddbee7809404f516ba0c0baf0bd3b0da39f4ec082a",
+      "_build/cut-replay-135.Wam3O9Q1/tree/Storage.vo": "90853cccf3640acdce15d7f6f62724d3e4df8d4c1e730fe8f9bf45928d30e797"
+    },
+    "stages": [
+      {
+        "command": "FORWARD_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-forward-classifier/checked-z2acz2fk bash /Users/akuklev/air/pts-rk/_build/step2-forward-classifier/check.sh Formation.v",
+        "start": "2026-11-29T12:47:39.122820+00:00",
+        "end": "2026-11-29T12:47:49.986352+00:00",
+        "exit": 0,
+        "log": "checked-z2acz2fk/Formation.log",
+        "sha256": "bf62394720c73828c8399ff55385976497bbeb7b7451c0f76dabada9e724f88b",
+        "closed": 4
+      },
+      {
+        "command": "FORWARD_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-forward-classifier/checked-z2acz2fk bash /Users/akuklev/air/pts-rk/_build/step2-forward-classifier/check.sh Operator.v",
+        "start": "2026-11-29T12:47:49.987046+00:00",
+        "end": "2026-11-29T12:47:57.864965+00:00",
+        "exit": 0,
+        "log": "checked-z2acz2fk/Operator.log",
+        "sha256": "3cc9cc5588d00a42f82e219a2a0a0b234642bcd772a043465d978c3b9c7327ab",
+        "closed": 3
+      },
+      {
+        "command": "FORWARD_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-forward-classifier/checked-z2acz2fk bash /Users/akuklev/air/pts-rk/_build/step2-forward-classifier/check.sh Lookup.v",
+        "start": "2026-11-29T12:47:57.865488+00:00",
+        "end": "2026-11-29T12:48:06.089808+00:00",
+        "exit": 0,
+        "log": "checked-z2acz2fk/Lookup.log",
+        "sha256": "bfb80be8081d25d4597b1e5f7261910717f10f957683e57ba64b8e58f07bd11e",
+        "closed": 4
+      },
+      {
+        "command": "FORWARD_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-forward-classifier/checked-z2acz2fk bash /Users/akuklev/air/pts-rk/_build/step2-forward-classifier/check.sh Shared.v",
+        "start": "2026-11-29T12:48:06.090406+00:00",
+        "end": "2026-11-29T12:48:13.904809+00:00",
+        "exit": 0,
+        "log": "checked-z2acz2fk/Shared.log",
+        "sha256": "6b1994f4c8c77a89a9411e706b84c8a98822112585684e1875c4c05aaa59d05b",
+        "closed": 4
+      },
+      {
+        "command": "FORWARD_CLASSIFIER_BUILD=/Users/akuklev/air/pts-rk/_build/step2-forward-classifier/checked-z2acz2fk bash /Users/akuklev/air/pts-rk/_build/step2-forward-classifier/check.sh kernel -norec ForwardClassifier.Formation -norec ForwardClassifier.Operator -norec ForwardClassifier.Lookup -norec ForwardClassifier.Shared",
+        "start": "2026-11-29T12:48:13.905399+00:00",
+        "end": "2026-11-29T12:48:26.120651+00:00",
+        "exit": 0,
+        "log": "checked-z2acz2fk/kernel.log",
+        "sha256": "8aef4d592b8889c67f9cfd937c166246f6b27a09dbd7cf5ad51087ddb1522cc8",
+        "closed": 0
+      }
+    ],
+    "fresh": "checked-z2acz2fk",
+    "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+    "compiler": [
+      "The Rocq Prover, version 9.2",
+      "compiled with OCaml 4.14.2"
+    ],
+    "kernel_roots": [
+      "ForwardClassifier.Formation",
+      "ForwardClassifier.Operator",
+      "ForwardClassifier.Lookup",
+      "ForwardClassifier.Shared"
+    ],
+    "dependencies": "cached pinned objects; four fresh modules with focused kernel replay",
+    "assumption_baseline": "_build/step2-remote/erasing-spine-gates/fresh-ykd9t_oy/kernel.log",
+    "baseline_sha256": "7fe9edb71135ac8e52b49a0c9dab5cd4a2047a94bcbf65d3571ea6a74ab6fbd6",
+    "added_kernel_assumptions": [],
+    "closed": 15,
+    "result": "Formation.at_family_booking produces both original Tree witnesses X : U_g and U_g : U_0 from the projected family row and the actual point. Formation.at_site discharges that row from origin normality of the family. No Readback.comparison.",
+    "unconditional": "Operator.at_application_operator discharges origin codomain normality by literal rule inversion. Operator.same_table_atomic and same_table_if_normal book the result directly in the input projection.",
+    "residual": "Lookup.family_normal reduces the normality premise to an actual WF product-valued variable lookup. Lookup.at_site accepts a smaller WF/lookup provenance chart at that variable only. The current site does not explicitly book that chart. No counterexample to local same-origin normality is asserted.",
+    "prices": {
+      "input_original_carrier_W": {
+        "physical": 358,
+        "stored_table": 363
+      },
+      "factory_source_bounding_both_original_and_normalized_carriers": {
+        "physical": 526,
+        "stored_table": 531
+      },
+      "exact": "physical = Complete.carrier (Price.destination (Forest.size W)); storage = Storage.table_bound (Price.destination (Forest.size W))",
+      "reuse": "Shared.strict proves W < physical W. Shared.into_shared imports into any original projection whose checker carrier covers physical W."
+    }
+  }
+}

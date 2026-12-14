@@ -1,6 +1,6 @@
 (** Bounded insertion invariant under actual environment shifts. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticPrefixRules ArithmeticCallSyntax ArithmeticStructuralCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticEnvironmentInsertionProgram.
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticPrefixRules ArithmeticCallSyntax ArithmeticStructuralCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticEnvironmentInsertionProgram.
 Module ArithmeticInsertionShiftSyntax.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticInductionSyntax.ArithmeticInductionSyntax ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticClauseRenaming.ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax.ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax.ArithmeticGroundHornSyntax ArithmeticLocalAssignments.ArithmeticLocalAssignments ArithmeticUniversalBlocks.ArithmeticUniversalBlocks ArithmeticPrefixRules ArithmeticCallSyntax.ArithmeticCallSyntax ArithmeticStructuralCallBounds.ArithmeticStructuralCallBounds ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryProgram.ArithmeticHereditaryProgram.
 Definition shift T h E X:=fact T h (slot EnvShift) [E;X].
@@ -22,7 +22,7 @@ Lemma point_rename W T V I Y J E k F X Z f : rename_formula f (point W T V I Y J
 Proof. unfold point,inserted,shift;cbn [rename_formula];rewrite !ArithmeticEnvironmentInsertionProgram.fact_rename,!fact_rename;reflexivity. Qed.
 Lemma at_rename W T V I Y J E f : rename_formula f (at_code W T V I Y J E)=
   at_code (rename_term f W) (rename_term f T) (rename_term f V) (rename_term f I) (rename_term f Y) (rename_term f J) (rename_term f E).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma limit_subst W s : subst_term s (limit W)=limit (subst_term s W).
 Proof. unfold limit;rewrite ArithmeticEnvironmentInsertionProgram.query_subst;reflexivity. Qed.
 Lemma point_subst W T V I Y J E k F X Z s : subst_formula s (point W T V I Y J E k F X Z)=
@@ -30,7 +30,7 @@ Lemma point_subst W T V I Y J E k F X Z s : subst_formula s (point W T V I Y J E
 Proof. unfold point,inserted,shift;cbn [subst_formula];rewrite !ArithmeticEnvironmentInsertionProgram.fact_subst,!fact_subst;reflexivity. Qed.
 Lemma at_subst W T V I Y J E s : subst_formula s (at_code W T V I Y J E)=
   at_code (subst_term s W) (subst_term s T) (subst_term s V) (subst_term s I) (subst_term s Y) (subst_term s J) (subst_term s E).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst W T V I Y J E : inst E (property W T V I Y J)=at_code W T V I Y J E.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename W T V I Y J f : rename_formula (lift_rename f) (property W T V I Y J)=

@@ -2,7 +2,7 @@
     same child. Every child is packed with its own literal substitution,
     the previous operand, and the same registered root. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCallSyntax ArithmeticBinaryConstructors ArithmeticSelectedStampProgram ArithmeticSelectedStampViews ArithmeticOffsetShiftEnvelopes ArithmeticOffsetSubstitutionSetup
  ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepActions ArithmeticUniformSweepBeta ArithmeticUniformSweepBetaSource
  ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceBinderAction ArithmeticFusedOccurrenceCopyInduction ArithmeticFusedOccurrenceCopyActiveSite ArithmeticFusedOccurrenceCopyOperand ArithmeticFusedOccurrenceCopyActiveBinder
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyRootedChildren.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation row:=ArithmeticUniformStampObservers.row.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation ent:=ArithmeticRankedRedexCases.entry. Local Abbreviation models:=ArithmeticUniformStampObservers.models. Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models.
 Local Abbreviation settings:=ArithmeticFusedOccurrenceCopyActiveSite.settings. Local Abbreviation guard:=ArithmeticUniformStampObservers.guard_size. Local Abbreviation limit:=ArithmeticOffsetShiftEnvelopes.limit.
@@ -34,7 +34,6 @@ Proof.
  pose(v:=fields r a k f x fl xl j i y z yl zl J I);assert(br:forall i,i<4->derives G(Le(v i)(rank p)))by(intros t ht;do 4(destruct t as [|t];[apply B;lia|]);lia).
  apply and_intro;[exact(ArithmeticFusedOccurrenceCopyPositionTrack.descend G Z(rank p)m false v M br H)|exact(ArithmeticFusedOccurrenceCopyPositionTrack.descend G Z(rank p)m true v M br H)].
 Defined.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem application G Q p cb u Z r a d n k arg mark price f x j fl xl gf hf gx hx y z v bl cl
  (T:derives G(model(size(rank p))Z))(B:rooms G p r)
  (pos0:derives G(pos Z p r a k(binary TApp f x)(app j fl xl)(binary TApp y z)(app v bl cl)))

@@ -1,0 +1,77 @@
+{
+  "namespace": "ManuscriptPricedSpine",
+  "mode": "Single-job direct compilation of each changed source against the local warm dependency closure. Combined recursive and pristine acceptance belongs to the integration run.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed_reports": 4,
+  "units": {
+    "ProductPath": {
+      "source_sha256": "98e2d9038d798dcf836ab392c180180f503fb171f583e71b7445e4d2a5c3954d",
+      "object_sha256": "71ab685772af58bb92c869e8df95944c5d6a535528be73741941d931d70b15c3",
+      "closed": [
+        "read",
+        "price"
+      ],
+      "stage": "stages/ProductPath-1796102006788229000.json",
+      "log": "stages/ProductPath-1796102006788229000.log",
+      "start": 1796102006.7882318,
+      "end": 1796102008.5790248,
+      "exit": 0
+    },
+    "Diagonal": {
+      "source_sha256": "e2aef01678390d8a514ce9a7ec5531d18b3c146827b340888a288c42c10dcdca",
+      "object_sha256": "943ff71c846d95a5ed7f058ffd06f3f730b22e9c9393d607ea2d3e170ac7a0e5",
+      "closed": [
+        "from_typing"
+      ],
+      "stage": "stages/Diagonal-1796102008580120000.json",
+      "log": "stages/Diagonal-1796102008580120000.log",
+      "start": 1796102008.580124,
+      "end": 1796102012.603552,
+      "exit": 0
+    },
+    "Whole": {
+      "source_sha256": "c6e7c0e95ec0567920a2e130f59f8b956546f62e797888839ee5fe0cbcd4470c",
+      "object_sha256": "1f525d46c09e69581dc3f508a542ea929c6983c3b03ecaa57ae3ed6a76d647a4",
+      "closed": [
+        "from_pair"
+      ],
+      "stage": "stages/Whole-1796102031746871000.json",
+      "log": "stages/Whole-1796102031746871000.log",
+      "start": 1796102031.746874,
+      "end": 1796102036.107841,
+      "exit": 0
+    }
+  },
+  "earlier_errors": [
+    {
+      "unit": "ProductPath",
+      "exit": 1,
+      "log": "stages/ProductPath-1796101865730075000.log"
+    },
+    {
+      "unit": "ProductPath",
+      "exit": 1,
+      "log": "stages/ProductPath-1796101882370007000.log"
+    },
+    {
+      "unit": "ProductPath",
+      "exit": 1,
+      "log": "stages/ProductPath-1796101927981454000.log"
+    },
+    {
+      "unit": "ProductPath",
+      "exit": 1,
+      "log": "stages/ProductPath-1796101936428775000.log"
+    },
+    {
+      "unit": "ProductPath",
+      "exit": 1,
+      "log": "stages/ProductPath-1796101987066916000.log"
+    },
+    {
+      "unit": "Whole",
+      "exit": 1,
+      "log": "stages/Whole-1796102012604760000.log"
+    }
+  ]
+}

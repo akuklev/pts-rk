@@ -1,0 +1,165 @@
+{
+  "workspace_base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "scope": "scratch only",
+  "toolchain": "Rocq 9.2 / OCaml 4.14.2",
+  "rocq_library": "PTSrk.SelfConsistency",
+  "dependency_overlay": "/Users/akuklev/air/pts-rk/_build/step2-remote/two-weak-heads.m73baJDz",
+  "previous_kernel_root": {
+    "name": "TwoHeadJoinEA.vo",
+    "sha256": "9e54d79836165a9f720a68e54bdbebf36c1808ec85d32b3b86482ac4b67b8773"
+  },
+  "compile_invocation": "bash compile.sh NAME.v",
+  "compiler_import_map": "compile.sh",
+  "sources": {
+    "JoinSupply": {
+      "source_sha256": "aff037db02b84dfe16311002414f0872e9030339ba803060a5ba8b757538d955",
+      "vo_sha256": "906e4db24d8c7f67d436eb1527f18d97e192380c2de50a9eebe57072a4632a0c",
+      "lines": 62,
+      "compile_exit": 0,
+      "compile_log": "supply.log",
+      "log_sha256": "08f2f09e53ea6617836286719d57b44f05389f6fb2edbd3b7ed0c7b2410b66bf",
+      "closed_assumptions": []
+    },
+    "EqualityFork": {
+      "source_sha256": "f75c58f5df5f5592707b4183e92196631466a367d977020ed0748a5e4751f39e",
+      "vo_sha256": "e60cdbd7984ebf6e46e8c19b8c6216ea5d3c13d94fe69219c18d017afc783a8d",
+      "lines": 74,
+      "compile_exit": 0,
+      "compile_log": "fork.log",
+      "log_sha256": "6a84807a8611c3f636fc3ba36eca6ae6b7e2ed2993b145ed0aef0198bd81f460",
+      "closed_assumptions": [
+        "EqualityFork.fork"
+      ]
+    },
+    "OptionalWalkNodes": {
+      "source_sha256": "ee53c0de785c9b2d4b3b54de0e9faa1fdaa0844f06e849f46883b45da846badc",
+      "vo_sha256": "e512dac3951cf05038d1595a8ef1ad17b2979a800ddc413c4e47a3be498c0d09",
+      "lines": 90,
+      "compile_exit": 0,
+      "compile_log": "nodes.log",
+      "log_sha256": "37ca28f12b45536f0a8956b587beb5e587952e337042cb2b31144d04842d2b78",
+      "closed_assumptions": []
+    },
+    "OptionalOriginalWalk": {
+      "source_sha256": "3c133e07beeb42de54d5a6d52c9de7279096420b653a8cb8a3de557ffd67f48f",
+      "vo_sha256": "ffc20b0ffa619fd00f994cf325f4f486d2c0a1f3399ccdf808bd2e51d220010d",
+      "lines": 90,
+      "compile_exit": 0,
+      "compile_log": "walk.log",
+      "log_sha256": "d856e61d18f47a8e1f2bec0bc8033123b003ff886cbab0373fb26768f0fa0b96",
+      "closed_assumptions": [
+        "OptionalOriginalWalk.serialize"
+      ]
+    },
+    "OriginalJoinPacket": {
+      "source_sha256": "8b18b1b7f3d28876f4e736bec40568081558015ccb7baa7da8f1abcd3f8d718a",
+      "vo_sha256": "a6605fed75b00e04519fa35342dbc536837a71b688634e0b239cfedbb8f63302",
+      "lines": 55,
+      "compile_exit": 0,
+      "compile_log": "packet.log",
+      "log_sha256": "951ce7becbe7d2e6a0ad77be6f6c3993e364ca1395d4d1e886caab7a1ca8f5f7",
+      "closed_assumptions": [
+        "OriginalJoinPacket.fork"
+      ]
+    },
+    "SignedBetaJoin": {
+      "source_sha256": "39864e22585973fd087429b7178dc5f1d35548eabf38b172a472d89f5bf244b8",
+      "vo_sha256": "e1d1963fcfbbcf3ec843bdcb12baa3b1d227b7f81793b2a0a0a5f9b4c2a29898",
+      "lines": 83,
+      "compile_exit": 0,
+      "compile_log": "beta.log",
+      "log_sha256": "ad094ba96c74ba0fd7379746983961ee8e2674e0b0e36255708f319d0e118218",
+      "closed_assumptions": [
+        "SignedBetaJoin.rule_11",
+        "SignedTransitivityFork.rule_10_peak"
+      ]
+    },
+    "OriginalEdgeInclusion": {
+      "source_sha256": "7941c3df149a97cc057c899b7e6a5e75edc1170265e99c86da150ab813306e26",
+      "vo_sha256": "2ff7e64e84865a04f07ab85637cfdeec860d4f3c08adc0914da685a454587797",
+      "lines": 150,
+      "compile_exit": 0,
+      "compile_log": "edge.log",
+      "log_sha256": "97001237d4842adaf2e37b4e92013cc7d54b9c8ff81677de226e78fb645284f0",
+      "closed_assumptions": [
+        "OriginalEdgeInclusion.embed"
+      ]
+    },
+    "OriginalOneStepJoin": {
+      "source_sha256": "4535f43426c1d880b92ebb60ea57d4c3c60a88796756288d7133a80f57d5b5b3",
+      "vo_sha256": "91fe1e49fca8620c7643553666204cb1b9cdb59d4cebf15257174f8a8ac5c269",
+      "lines": 60,
+      "compile_exit": 0,
+      "compile_log": "rows.log",
+      "log_sha256": "a871f6340d5fd4c4018093967cf740b000400bb10a0135660aa2fd545519b720",
+      "closed_assumptions": [
+        "OriginalOneStepJoin.fork",
+        "OriginalOneStepJoin.rule_10"
+      ]
+    },
+    "JoinedHeadDiscrimination": {
+      "source_sha256": "a02df34139fe6bfdc2aff0384e957a98dd2d018908c8c7083f5e35f51b6c7cf7",
+      "vo_sha256": "29e57ba26ce84c085227bed5ab4a4a0b16ad77f54ccbb4479fdb3e295422092b",
+      "lines": 50,
+      "compile_exit": 0,
+      "compile_log": "heads.log",
+      "log_sha256": "170fd46a9b10173654b6a60822259d1a0143d209f33bf3c80761b0284cd7efd5",
+      "closed_assumptions": [
+        "JoinedHeadDiscrimination.incompatible",
+        "JoinedHeadDiscrimination.original_peak"
+      ]
+    },
+    "OriginalStripCell": {
+      "source_sha256": "36df796f46983a031b3cfaa81e8e4530b8382e9b2eb796dbf961d4f40efbf488",
+      "vo_sha256": "46e8749af12586a6d7b82bb61e664e0b8b9c6d6b84a0c1e216602bcfc38485ee",
+      "lines": 56,
+      "compile_exit": 0,
+      "compile_log": "strip.log",
+      "log_sha256": "01008ecf5334ca1f0d1fc966fd15a199ac344f1a8a4f4c6fc2d19aaf1ea64a5d",
+      "closed_assumptions": [
+        "OriginalStripCell.mapped"
+      ]
+    },
+    "OriginalStripAdvance": {
+      "source_sha256": "68a61ec332081aad031628ab8d156ff8077c981b76c30713e998295d8815f4c6",
+      "vo_sha256": "7206b894dd176af1b75e4cdd079851ecc153c2e478f8a235a8c77f734448c0d7",
+      "lines": 91,
+      "compile_exit": 0,
+      "compile_log": "advance.log",
+      "log_sha256": "cd2295a2df8da62c7ea461488327914e8f462a31bf6e260b8400e1dc4c7ccae8",
+      "closed_assumptions": [
+        "OriginalStripAdvance.advance"
+      ]
+    }
+  },
+  "total_closed_reports": 12,
+  "kernel": {
+    "command": "bash kernel.sh",
+    "exit": 0,
+    "mode": "rocq check -o -bytecode-compiler yes, individually named -norec roots with precompiled imports",
+    "roots": [
+      "JoinSupply",
+      "EqualityFork",
+      "OptionalWalkNodes",
+      "OptionalOriginalWalk",
+      "OriginalJoinPacket",
+      "SignedBetaJoin",
+      "OriginalEdgeInclusion",
+      "OriginalOneStepJoin",
+      "JoinedHeadDiscrimination",
+      "OriginalStripCell",
+      "OriginalStripAdvance"
+    ],
+    "log_sha256": "c1979186227423fe3fe8baaf0ef1d60b247e86444ef17643b696dec07cd50efe"
+  },
+  "mathematics": {
+    "actual_beta_rule": "SignedBetaJoin.rule_11 takes the original checker model and the signed premise list of rule 11. Premise 10 (zero-based) is the term substitution. It produces the bounded common-endpoint packet directly.",
+    "original_rows": "OriginalOneStepJoin.fork takes source scope and two actual original step rows. Each can have its own original checker and step table. It returns OriginalJoinPacket.join, a bounded EA formula storing z, a shared checker, and an original history on each side.",
+    "cost": "For fork source s at depth n, common endpoint z <= A = iterate 1983 (Add n s). Each residual history from u has length <= u and step-table carrier ArithmeticGreedyWalkBudget.region (Add A Zero) u. This is a local elementary bound.",
+    "strip": "OriginalStripAdvance.advance takes source scope, one original row s -> t, and a framed greedy observation s -> x. It derives scope of t, constructs a framed greedy observation t -> y and scope of y, and supplies a bounded directed original history x ->* y. The second residual comparison uses budget n t and its source is x.",
+    "residual": "For rule 10 arbitrary joins from its two equality children provide middle ->* p and middle ->* q. Need an EA join of those two arbitrary-length histories, with a common bound and stored row concatenations, then append both outer legs. Source-funded iteration of this construction under the original cut remains open."
+  },
+  "source_lines": 861,
+  "archive": "original-equality-join.tar.gz",
+  "archive_sha256": "7eb25fe13b90c5e09955eeb4b9f2cc83e6a677e6ed3b77978a1331937931a470"
+}

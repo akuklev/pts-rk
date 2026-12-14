@@ -2,7 +2,7 @@
     a much larger worker observer, a lambda returned by its zero-grade
     replacement comes from a literal lambda in the retained original term. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCallSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticBinaryConstructors ArithmeticTreeCodes ArithmeticFactTransport ArithmeticRawReplacementProgram ArithmeticSharedEnvironmentAgreement ArithmeticWorkerBodyZeroProjection
@@ -14,7 +14,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation Lam:=(binary TLam).
 Local Abbreviation raw_model:=ArithmeticWorkerBodyParallelHead.raw_model.
 Local Abbreviation raw:=ArithmeticWorkerBodyParallelHead.replacement.
@@ -23,7 +23,6 @@ Local Abbreviation dims:=ArithmeticFusedRankOneEnvironmentReplay.inputs.
 Local Abbreviation cost:=ArithmeticFusedRankOneEnvironmentReplay.cost.
 Local Abbreviation models:=ArithmeticFusedRankOneEnvironmentReplay.models.
 Local Abbreviation seed:=ArithmeticFusedRankOneEnvironmentReplay.seed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition room S K m:=And (conditions S) (And (conditions K) (And (Le (syntax_bound K) (syntax_bound S))
  (And (Le (worker_bound K) (worker_bound S)) (And (Le (cost m) (syntax_bound K)) (Le (cost m) (worker_bound K)))))).
 Lemma room_ren S K m g:rename_formula g (room S K m)=room (rename_parameters g S) (rename_parameters g K) (rename_term g m).

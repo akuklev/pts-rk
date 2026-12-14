@@ -1,0 +1,35 @@
+{
+  "local_verification_utc": "2026-11-28T16:20:45.195422+00:00",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/acceptance-any-endpoint-copy.d46311ac-r2",
+  "start": "2026-11-28T13:57:52Z",
+  "end": "2026-11-28T16:19:55Z",
+  "driver_exit": 0,
+  "snapshot_sha256": "d46311ac25125785d1526b9e749224dd2ef342e61fdc2411384f5eefbcf9caf3",
+  "overlay_changes": 673,
+  "roots": 854,
+  "counts": {
+    "current": {
+      "built": 5032,
+      "recursively_checked": 5267
+    },
+    "pristine": {
+      "built": 12,
+      "recursively_checked": 150
+    }
+  },
+  "closed_reports": 1407,
+  "seconds": {
+    "pristine-build": 4.762,
+    "pristine-kernel": 9.617,
+    "current-build": 6216.869,
+    "current-kernel": 2285.422
+  },
+  "footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "footer_bytes": 369,
+  "archive": {
+    "sha256": "e57d4f36d6a3a5a9b8219cc7969082fbe16816efcea3d100a06d21a78718c48e",
+    "bytes": 5894993,
+    "files": 34,
+    "driver_exit": 0
+  }
+}

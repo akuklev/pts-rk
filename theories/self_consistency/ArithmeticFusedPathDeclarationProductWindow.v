@@ -2,7 +2,7 @@
     bounded by the original context and the single compact observer.
     Extending a binder consumes no additional tower height along the run. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicSortedChildren
  ArithmeticFusedZeroBinderPrice ArithmeticPairEnvelope ArithmeticContextInsertionBounds ArithmeticShiftEnvelopes ArithmeticAdditionCancellation ArithmeticExponentLaws
  ArithmeticTermTowerBounds ArithmeticCapturedBinderRows ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicOffsetEvidence ArithmeticFusedSymbolicOffsetSite
@@ -20,8 +20,8 @@ Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviati
 Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbreviation ev:=ArithmeticFusedSymbolicOffsetEvidence.evidence. Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window.
 Local Abbreviation dep:=ArithmeticFusedSymbolicVariableDepth.depth. Local Abbreviation track:=ArithmeticFusedSymbolicOffsetEvidence.point.
 Local Abbreviation num:=ArithmeticTypedSourcePackets.nat_value. Local Abbreviation ext:=(binary GExtend). Local Abbreviation srt:=(unary TSort).
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Import EAProofTactics.ProjectField.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Definition ceiling v:=iterate 1150 v.
 Lemma ceiling_ren v f:rn f(ceiling v)=ceiling(rn f v). Proof. apply iterate_rename. Qed.

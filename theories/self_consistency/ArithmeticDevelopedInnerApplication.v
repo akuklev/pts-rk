@@ -2,19 +2,18 @@
     suffices even when the outer replacement is a lambda. Recover both
     components of the operator's hidden product from its original rule. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection
  ArithmeticFusedPathDeclarationApplicationSource ArithmeticDevelopedApplicationHead ArithmeticDevelopedAtomicContractum ArithmeticScopeCarrier ArithmeticProjectedRawInput
  ArithmeticFusedPathDeclarationSquareRows ArithmeticFusedPathDeclarationNeutralSquare ArithmeticCapturedBinderRows ArithmeticBinaryConstructors ArithmeticDomainSyntax ArithmeticCapturedBetaEndpoint.
 Module ArithmeticDevelopedInnerApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda.
 Local Abbreviation fields:=ArithmeticFusedPathDeclarationApplicationSource.fields. Local Abbreviation wit:=ArithmeticFusedPathDeclarationSquareRows.witness.
 Local Abbreviation smove:=ArithmeticProjectedRawInput.scoped_up. Local Abbreviation wm:=ArithmeticFusedPathDeclarationNeutralSquare.wmove. Local Abbreviation pi:=(binary TPi).
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
 Definition result G n k u T X:=forall J f K raw h value,mv G J f->derives J(conditions K)->derives J(row K(rn f n)(rn f k)(rn f u)(rn f T)raw h value)->derives J(rename_formula f X).
 Definition at_source G Q P PA PB j n D g a T A B c cv d dv x h p k u ur ar br ha hb na nb X
  (mq:derives G(conditions Q))(mp:derives G(conditions P))(ma:derives G(conditions PA))(mb:derives G(conditions PB))

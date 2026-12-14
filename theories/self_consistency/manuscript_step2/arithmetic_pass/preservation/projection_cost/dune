@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptProjectionCost)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency AgreementIntegration BinderConstruction
+   ManuscriptArithmeticDecoration ManuscriptArithmeticEquations ManuscriptArithmeticPass
+   ManuscriptArithmeticTyping ManuscriptErasureLifting ManuscriptPassPreservation
+   ManuscriptPassRounds ManuscriptPhysicalSigned ManuscriptRoundPropagation ManuscriptSignedShift
+   ManuscriptUntaggedEquality ManuscriptWeakHead))

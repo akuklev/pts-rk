@@ -1,0 +1,51 @@
+{
+  "prior_sha256": "fe3830ce3e07f78e9a1d34d128ee64e1f7f21369b5d367da1a1003e8fabf2ca1",
+  "fresh": "slice-checked-gzp44kzb",
+  "sources": {
+    "Slice.v": "844046d8f609aff0a8af1e7a6b6419cf0d8a86bcc2fb6200eb383bcb68fd6dd9",
+    "Separation.v": "63c0cf1101988c288cd3d201fffb77f43dfd8e36e55510bed55bd23fb602c9cf",
+    "verify-slice.py": "8d73afc1eb3dd9369994904d8ca2b4b32eb06bef385aa4f1690a69f0b952c76f"
+  },
+  "compiler": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "stages": [
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh Slice.v",
+      "start": "2026-11-29T14:44:27.269962+00:00",
+      "end": "2026-11-29T14:44:29.339497+00:00",
+      "exit": 0,
+      "log": "slice-checked-gzp44kzb/Slice.log",
+      "sha256": "4df9a44bf9e6b6a196d7f6099dabdc030257e9d99dfc9eb9e53fe79d638fdfc8",
+      "closed": 2
+    },
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh Separation.v",
+      "start": "2026-11-29T14:44:29.339737+00:00",
+      "end": "2026-11-29T14:44:30.557578+00:00",
+      "exit": 0,
+      "log": "slice-checked-gzp44kzb/Separation.log",
+      "sha256": "f0e0abbef2ac24a6e7d032e9551e337deb14395bce6944ccd5957ab4a2494580",
+      "closed": 2
+    },
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/slice-checked-gzp44kzb bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh kernel -norec ProductJoin.Slice -norec ProductJoin.Separation",
+      "start": "2026-11-29T14:44:30.557790+00:00",
+      "end": "2026-11-29T14:44:31.807914+00:00",
+      "exit": 0,
+      "log": "slice-checked-gzp44kzb/kernel.log",
+      "sha256": "8a4e42000769c27f4ab391a7547ab3bc22142f070cb3c6fe2172e9b024f75b6b",
+      "closed": 0
+    }
+  ],
+  "objects": {
+    "Slice.vo": "695b1a67eda2cc5143249f7bb1821a522d700be0d55f54299a3b4e5dd5fa39bf",
+    "Separation.vo": "7f05a4f744ba0aa3867db896132bd0dba5b777374fc9a55b56bdc26660140c81"
+  },
+  "added_kernel_assumptions": [],
+  "closed": 4,
+  "result": "Slice.both_components reconstructs the original signed domain and left-context family certificates from a successful walk measurement. Domain height < h and family height + 2 <= h. Separation.nine supplies three literal original Tree queries and their closed ground EA deductions under one numeric query ceiling W = 2^(6*4^307), while every common domain reduct exceeds W. The ceiling prices the numeric Tree queries; it does not bound their Horn trace witnesses or establish relative least-model membership at W.",
+  "archive": "signed-product-decomposition.tar.gz",
+  "archive_sha256": "b5b10c57101341aef691499bd21801b1c4ea5cc5114a7d8c6effa1e5ee5fe8e8"
+}

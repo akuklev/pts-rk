@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptTransportCut)
+ (package pts-rk)
+ (modules Raw Source Join)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticDecoration ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationDepth
+  ManuscriptFormationGraph ManuscriptStandaloneWeak ManuscriptFundedBoard ManuscriptChangedDomain
+  ManuscriptCutOffset ManuscriptMeasuredCut ManuscriptMeasuredRoot ManuscriptMeasuredRebase ManuscriptShiftSchema
+  ManuscriptFullCutRoot ManuscriptFullCutObserver ManuscriptAnnotatedRetag))

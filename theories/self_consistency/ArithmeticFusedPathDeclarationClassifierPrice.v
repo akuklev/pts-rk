@@ -2,7 +2,7 @@
     in syntax and normal tables of height at most 1100 over the caller's
     data. The designated output checker is used solely for normality. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourcePackets
  ArithmeticFusedPathDeclarationPrefixPrice ArithmeticDevelopedClassifierPrefix ArithmeticCapturedBinderRows ArithmeticNormalHistorySyntax ArithmeticParallelPassObservation
  ArithmeticProjectedRawInput ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticTermTowerBounds
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedPathDeclarationClassifierPrice.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history. Local Abbreviation fr:=ArithmeticParallelPassObservation.frame.
@@ -21,8 +21,7 @@ Local Abbreviation sub W R k u t x:=(fact R(Succ W)Substitute[k;u;t;x]). Local A
 Local Abbreviation inst:=ArithmeticTypedModelSyntax.instance. Local Abbreviation paid:=ArithmeticNeutralSquarePrice.paid. Local Abbreviation fields:=ArithmeticNeutralTraceReadback.fields.
 Local Abbreviation pkg:=ArithmeticConstructedStandardReadbackSyntax.package. Local Abbreviation start:=ArithmeticSeededGreedyReadback.start.
 Local Abbreviation obs:=ArithmeticDevelopedClassifierPrefix.observers. Local Abbreviation one:=ArithmeticFusedZeroBinderPrice.one.
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
+Local Ltac take m h law := ea_transport m h law.
 Local Ltac grow h:=eapply transitive;[exact h|apply height_monotone;lia].
 Local Ltac base h:=eapply transitive;[exact h|apply increasing].
 Local Opaque iterate.

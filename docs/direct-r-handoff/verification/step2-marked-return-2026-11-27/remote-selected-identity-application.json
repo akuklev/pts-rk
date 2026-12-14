@@ -1,0 +1,249 @@
+{
+  "status": "diagnostic-errors",
+  "end": "2026-11-28T12:18:45.915512+00:00",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/selected-identity-application-bae48abf",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "snapshot_sha256": "bae48abfa0bfa4a56e4f0d48947f8e2cd86a89136c7216a25087069c26df3973",
+  "archive_sha256": "632b25a897e26e32d2a7ce6f169fe325e130103635f18708c668fd98320fa2e9",
+  "tree": {
+    "files": 6097,
+    "sha256": "b33c4bf5bde958d4557702bd680f167be4dcd400e116a14afc615960befe8e49"
+  },
+  "outputs": {
+    "ArithmeticDevelopedReadTreeArgument": {
+      "prior_object_sha256": null,
+      "input_sha256": "22f97f8938a45a2f7e930efb2c6610303129194f323ffbceaceee41d7ea40f99",
+      "object_sha256": "b765260680672415ad5b974e316026f95cab075ae64be814c0c48691a5f81032",
+      "object_bytes": 21241,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    },
+    "ArithmeticDevelopedReadTreeApplicationSource": {
+      "prior_object_sha256": null,
+      "input_sha256": "0de5ce65ca5dfc5cb03f37c5e4452c3d30cd77bba7d6be1f928f2711fbe8eaf3",
+      "object_sha256": "ddf1efeff43e5512ccf2cac87ce51bf70786945a013e86f9a217bac53b930299",
+      "object_bytes": 20044,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    },
+    "ArithmeticDevelopedReadTreePrecedingSweep": {
+      "prior_object_sha256": null,
+      "input_sha256": "672a94079dd6afd4acb01f3b8b7fedb23de37a58070a5a812c564f6fa385d41e",
+      "object_sha256": "ea170a05989a24afc7b31a7f9e15d86571531467ad16fa72ab1b7f0aa9240d56",
+      "object_bytes": 13456,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    },
+    "ArithmeticDevelopedReadTreeMissedCall": {
+      "prior_object_sha256": "2bfc2e03d1f435d0ae8b4127107611f69018a59912cf402f2ee4c31ecd80b4d9",
+      "input_sha256": "f54fc381d644ec804ec3f0edeb9700c5e6b5a9d680971035bb5a0e3a51c36e3b",
+      "object_sha256": "bd287eb5fb66895865d1852ccbcc13ee94ead4de01538e96fdcd695432d40631",
+      "object_bytes": 14389,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    }
+  },
+  "errors": {
+    "ArithmeticDevelopedReadTreeIdentityCall": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeIdentityCall.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:18:14.321235+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:18:40.604541+00:00",
+      "seconds": 26.283,
+      "log_sha256": "8e165ec01c8d989cd262db08ab74748e1221576df62359f6799158b338fee8ad"
+    }
+  },
+  "group_build": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "dune",
+      "build",
+      "--root",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "--build-dir",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+      "--cache=disabled",
+      "--display=short",
+      "-j",
+      "8",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeIdentityCall.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeArgument.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeApplicationSource.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreePrecedingSweep.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeMissedCall.vo"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+    "start": "2026-11-28T12:16:49.567089+00:00",
+    "exit": 1,
+    "end": "2026-11-28T12:18:14.320577+00:00",
+    "seconds": 84.753,
+    "log_sha256": "cd8d0c6dfecc9fb30efe192d6ec0da874c4529a2acd6eb0172f1c470fafaa850"
+  },
+  "group_compiled_modules": [
+    "theories/self_consistency/ArithmeticDevelopedReadTreeApplicationSource",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeTypingHistory",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeArgument",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeMissedCall",
+    "theories/self_consistency/ArithmeticDevelopedReadTreePrecedingSweep"
+  ],
+  "stages": {
+    "ArithmeticDevelopedReadTreeIdentityCall": {
+      "input_sha256": "632951b80a9ff30b4852c37af15f6383126986119ad14146e45881310652baaa",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeIdentityCall.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:18:14.321235+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:18:40.604541+00:00",
+      "seconds": 26.283,
+      "log_sha256": "8e165ec01c8d989cd262db08ab74748e1221576df62359f6799158b338fee8ad",
+      "diagnostic": "File \"theories/self_consistency/dune\", lines 1-5769, characters 0-210805:\n   1 | (rocq.theory\n   2 |  (name PTSrk.SelfConsistency)\n   3 |  (package pts-rk)\n......\n5767 |    FiniteFragmentAudit FiniteDictionaryAudit ComparisonExecutionAudit Audit)\n5768 |  (theories Stdlib Equations Ltac2 PTSrk PTSrk.NormalizationComplexity\n5769 |    PTSrk.Combinatory Interpretation_of_R))\n        rocq theories/self_consistency/ArithmeticDevelopedReadTreeIdentityCall.{glob,vo} (exit 1)\nWarning:\n/home/akuklev/pts-rk-step2.QkHy3sCq/build/default/theories/Interpretation_of_R\nwas previously bound to PTSrk.Interpretation_of_R; it is remapped to\nInterpretation_of_R [overriding-logical-loadpath,filesystem,default]\nWarning:\n/home/akuklev/pts-rk-step2.QkHy3sCq/build/default/theories/self_consistency\nwas previously bound to PTSrk.self_consistency; it is remapped to\nPTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]\nFile \"./theories/self_consistency/ArithmeticDevelopedReadTreeIdentityCall.v\", line 74, characters 33-34:\nError: Cannot infer this placeholder of type \"formula\" in\nenvironment:\nG : list formula\nQ, K : parameters\nF : ArithmeticFusedSymbolicOffsetRoot.O.parameters\nT, R, budget, v : term\nr : nat -> term\nj, n, k, E, D, A, b, c, a, W : term\nM := dst F T R : parameters\nres : sup G Q K M F T R budget v r\nfund : derives G (paid v K)\nprevious : derives G (tick Q K M F v r (cap Q) j)\npoint :\n  derives G\n    (input Q M F v r (cap Q) (Succ j) n k E D (id0 A b) (app (vt c) a) W)\nidentity : derives G (num K b Zero)\nJ : list formula\nf : nat -> nat\nU, V : term\nmore :\n  ArithmeticSourceModelWitnesses.ArithmeticSourceModelWitnesses.extends\n    (num K c k :: G) J f\nspace :\n  room J (rm f K) (rn f v) (rn f n) (rn f k) (id0 (rn f A) (rn f b))\n    (rn f (vt c)) (rn f a)\nleft :\n  derives J\n    (input (rm f Q) (rm f (dst F T R)) (rf f F) (rn f v) \n       (rr f r) (cap (rm f Q)) (rn f j) (rn f n) (rn f k) \n       (rn f E) (rn f D) (rn f (id0 A b)) (rn f (vt c)) \n       (binary TPi U V))\nright :\n  derives J\n    (input (rm f Q) (rm f (dst F T R)) (rf f F) (rn f v) \n       (rr f r) (cap (rm f Q)) (rn f j) (rn f n) (rn f k) \n       (rn f E) (rn f D) (id0 (rn f A) (rn f b)) (rn f a) U)\nrd :\n  derives J\n    (result true (rm f K) (rn f v) (rn f n) (rn f k) \n       (id0 (rn f A) (rn f b)) (rn f a))\n\n"
+    },
+    "ArithmeticDevelopedReadTreeArgument": {
+      "input_sha256": "22f97f8938a45a2f7e930efb2c6610303129194f323ffbceaceee41d7ea40f99",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeArgument.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:18:40.605159+00:00",
+      "exit": 0,
+      "end": "2026-11-28T12:18:41.858329+00:00",
+      "seconds": 1.253,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    },
+    "ArithmeticDevelopedReadTreeApplicationSource": {
+      "input_sha256": "0de5ce65ca5dfc5cb03f37c5e4452c3d30cd77bba7d6be1f928f2711fbe8eaf3",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeApplicationSource.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:18:41.859035+00:00",
+      "exit": 0,
+      "end": "2026-11-28T12:18:43.111814+00:00",
+      "seconds": 1.253,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    },
+    "ArithmeticDevelopedReadTreePrecedingSweep": {
+      "input_sha256": "672a94079dd6afd4acb01f3b8b7fedb23de37a58070a5a812c564f6fa385d41e",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreePrecedingSweep.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:18:43.112403+00:00",
+      "exit": 0,
+      "end": "2026-11-28T12:18:44.424021+00:00",
+      "seconds": 1.312,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    },
+    "ArithmeticDevelopedReadTreeMissedCall": {
+      "input_sha256": "f54fc381d644ec804ec3f0edeb9700c5e6b5a9d680971035bb5a0e3a51c36e3b",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeMissedCall.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:18:44.424534+00:00",
+      "exit": 0,
+      "end": "2026-11-28T12:18:45.683782+00:00",
+      "seconds": 1.259,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    }
+  },
+  "receipt_bundle_sha256": "f280a812481638ea04ce0bd052eaedaf3402809753b8bf09872104e50b1c77b1",
+  "verified_utc": "2026-11-28T12:18:49.445747+00:00"
+}

@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptStrongRoot)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticDecoration
+  ManuscriptArithmeticElaboration ManuscriptArithmeticTyping ManuscriptArithmeticPass ManuscriptBottomFormation
+  ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptMeasuredBottom
+  ManuscriptSourceSix ManuscriptFormationGraph ManuscriptHeightEquality ManuscriptFormationJoin
+  ManuscriptSourceExit ManuscriptFormationOperator ManuscriptSourceTyping ManuscriptFormedBinder
+  ManuscriptFaithfulMeasured ManuscriptSourceDescendants ManuscriptFormationEquality ManuscriptWholeRoot
+  ManuscriptWholePair ManuscriptWholeStart ManuscriptFinalRoot ManuscriptFinalWalk))

@@ -1,0 +1,35 @@
+{
+  "local_verification_utc": "2026-11-28T14:34:55.650910+00:00",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/acceptance-registered-firing-read.16bf9f7e",
+  "start": "2026-11-28T12:29:01Z",
+  "end": "2026-11-28T14:33:52Z",
+  "driver_exit": 0,
+  "snapshot_sha256": "16bf9f7e331ea0e2373bf1a9be787986431129c3d90c34b11ab45027138d5a26",
+  "overlay_changes": 630,
+  "roots": 813,
+  "counts": {
+    "current": {
+      "built": 4990,
+      "recursively_checked": 5225
+    },
+    "pristine": {
+      "built": 12,
+      "recursively_checked": 150
+    }
+  },
+  "closed_reports": 1244,
+  "seconds": {
+    "pristine-build": 4.984,
+    "pristine-kernel": 10.047,
+    "current-build": 5302.488,
+    "current-kernel": 2168.273
+  },
+  "footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "footer_bytes": 369,
+  "archive": {
+    "sha256": "639e88e4a3aa0a0e5fe7dc073aa44cee98375f2ca66b512d8165648deadef093",
+    "bytes": 5870064,
+    "files": 34,
+    "driver_exit": 0
+  }
+}

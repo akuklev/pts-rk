@@ -1,7 +1,7 @@
 (** Identify both values of the recorded return, including the dependent
     classifier hidden in the original normalized application derivation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticArgumentPruning ArithmeticBinaryConstructors
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticNormalizedProgram
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormalOperations
@@ -28,7 +28,7 @@ Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
 Local Abbreviation nm J a i:=(fact (syntax_table J) (Succ (syntax_bound J)) Natural [a;i]).
 Local Abbreviation world:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
+Import EAProofTactics.ProjectField.
 Definition classifier G J n D f u V A B a av b bv raw dc du (m:derives G (conditions J))
  (ft:derives G (typing J n D f prod0)) (sub:derives G (low_sub J u))
  (p:derives G (ArithmeticNormalizedApplicationOrigin.parts J n D f u V A B a av b bv raw dc du)):

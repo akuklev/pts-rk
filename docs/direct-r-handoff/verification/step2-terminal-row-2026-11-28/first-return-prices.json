@@ -1,0 +1,88 @@
+{
+  "base": "2990dd55",
+  "toolchain": "Rocq 9.2.0 / OCaml 4.14.2",
+  "scope": "Individual fresh compile reports and a focused kernel check of four production modules.",
+  "modules": {
+    "ArithmeticDevelopedOffsetGrade": {
+      "source_sha256": "3720ca4074a70aef45f4b6606266b15fb2ac8a8ed1762837c1d341f5a7224b7e",
+      "object_sha256": "1c261e29b41d15abe285135166bf18990a0a1ad6233ebefd701cc2c5c4f89e54",
+      "closed": 2,
+      "compile": {
+        "module": "ArithmeticDevelopedOffsetGrade",
+        "utc_start": 1795923035.1286762,
+        "elapsed": 8.818444728851318,
+        "code": 0,
+        "sha": "3720ca4074a70aef45f4b6606266b15fb2ac8a8ed1762837c1d341f5a7224b7e",
+        "closed": 2
+      },
+      "compile_log_sha256": "c81bf54467f8e546f9b418591fff77eccefb8ce2c62c1433a9f61e870cee4a8f"
+    },
+    "ArithmeticDevelopedNormalHistory": {
+      "source_sha256": "44ced0aaa04ae4eaf53613a476eb4ff31e327104579d837f986d726643c9d677",
+      "object_sha256": "98a02a62d74ca25bcb28feeb7fc7038a2ffe3439e904fdb48e31cb6a01f5eac9",
+      "closed": 1,
+      "compile": {
+        "command": [
+          "bash",
+          "check.sh",
+          "ArithmeticDevelopedNormalHistory.v"
+        ],
+        "started": "2026-11-29T03:36:04.340487+00:00",
+        "log": "compile-03.log",
+        "source_sha256": "44ced0aaa04ae4eaf53613a476eb4ff31e327104579d837f986d726643c9d677",
+        "finished": "2026-11-29T03:36:16.173395+00:00",
+        "seconds": 11.832,
+        "exit": 0
+      },
+      "compile_log_sha256": "bcf96ad03b5645a90d210b7c8fed09e8bf713c8590eff3c972d251597d6f1399"
+    },
+    "ArithmeticDevelopedRegionalOperatorReturn": {
+      "source_sha256": "50c5d29bf3b197520d0b16a9b059e1d52caa5916c2a349d32ac7b37be79ce079",
+      "object_sha256": "be7e273657d4f0362add5d818f137cb0db2ce7126ecbbb656164e74e72f1881c",
+      "closed": 5,
+      "compile": {
+        "module": "ArithmeticDevelopedRegionalOperatorReturn",
+        "utc_start": 1795923531.981538,
+        "elapsed": 21.928557872772217,
+        "code": 0,
+        "sha": "50c5d29bf3b197520d0b16a9b059e1d52caa5916c2a349d32ac7b37be79ce079",
+        "closed": 5
+      },
+      "compile_log_sha256": "14a8d7e75aa838ec8f0bb614897c221d9d5e2d5551fdd6f6c6727da1d5f37a62"
+    },
+    "ArithmeticDevelopedRegionalReturns": {
+      "source_sha256": "7d548ddd9285cd8ca7bc89544ef26b24db0d5a53a4f1ee0c3757a2e296e39d47",
+      "object_sha256": "d6c098545130739670d41cb4570331d5fe51d1ca04a9bcc4655aca12410fdb35",
+      "closed": 5,
+      "compile": {
+        "module": "ArithmeticDevelopedRegionalReturns",
+        "utc_start": 1795923989.074025,
+        "elapsed": 45.48879408836365,
+        "code": 0,
+        "sha": "7d548ddd9285cd8ca7bc89544ef26b24db0d5a53a4f1ee0c3757a2e296e39d47",
+        "closed": 5
+      },
+      "compile_log_sha256": "7cb7c22d4014c2a61875ef09409743ab6fb1243fb6c6d08d7f7e510ce13cc7fa"
+    }
+  },
+  "kernel": {
+    "exit": 0,
+    "start": "2026-11-29T03:50:36.939284+00:00",
+    "end": "2026-11-29T03:50:52.538534+00:00",
+    "command": [
+      "bash",
+      "kernel.sh"
+    ],
+    "log_sha256": "a7404dfbf74fda3bc3ff3480719bacbf7d29e29a733b6b45b98bf545ace671ed"
+  },
+  "archive_sha256": "36b11dae4b634cb13f94a4bd69587b57fa390f20b10f1d8120a02403280d2d36",
+  "dune": {
+    "exit": 0,
+    "targets": [
+      "ArithmeticDevelopedNormalHistory",
+      "ArithmeticDevelopedRegionalOperatorReturn",
+      "ArithmeticDevelopedRegionalReturns"
+    ],
+    "fresh_assumptions": false
+  }
+}

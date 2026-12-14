@@ -1,7 +1,7 @@
 (** Select the strict application window in the same bounded box, and read
     the four same-context typings at their successor grade in that window. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureFamilySetup
@@ -14,7 +14,7 @@ Module ArithmeticFusedOuterApplicationWindow.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Import ArithmeticFusedFutureApplicationInputs.ArithmeticFusedFutureApplicationInputs (child, Domain, Range, Function, Argument, Classifier).
 Import ArithmeticFusedOuterApplicationChildren.ArithmeticFusedOuterApplicationChildren (ar, ctx, tm, ty, Child, NormalType).
 Local Abbreviation scene:=ArithmeticFusedOuterApplicationFamily.scene.
@@ -29,7 +29,6 @@ Local Abbreviation seed:=ArithmeticFusedFramedFunding.seed.
 Local Abbreviation narrow:=ArithmeticFusedFutureWindow.narrow.
 Local Abbreviation result:=ArithmeticFusedOuterBinderInputs.result.
 Local Abbreviation app:=(binary TApp). Local Abbreviation pi:=(binary TPi). Local Abbreviation sort:=(unary TSort).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Section Actual.
 Context (G:list formula) (O:parameters) (s:setup) (v:frame) (w cash Z M j T L g:term) (p:nat->term)
  (a:scene G O s v w cash Z M j T L g p).

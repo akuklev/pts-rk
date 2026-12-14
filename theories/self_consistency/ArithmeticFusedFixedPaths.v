@@ -2,7 +2,7 @@
     insertions. The protected gap is the initial gap plus the amount
     spent by the path. The same gap controls lookup and terminal typing. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionAssociativity
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticOffsetLookupSyntax
@@ -29,7 +29,7 @@ Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation limit:=ArithmeticFusedInsertionPaths.limit.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation sb:=subst_term.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let p:=constr:(and_right _ _ _ h) in field p].
+Import EAProofTactics.ProjectField.
 
 Definition certificate Q n D p X u V := And (ctx Q (Add n p) X) (And (middle Q D X p) (entry Q n D p u V)).
 Definition value Q n D p a l X u V := And (Eq l (Add n (Add p a))) (certificate Q n D (Add p a) X u V).

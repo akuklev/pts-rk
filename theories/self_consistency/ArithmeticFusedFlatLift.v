@@ -1,6 +1,6 @@
 (** Recover the real lifted environment from a completed binder replacement. Its code is at most the square of the flat environment, uniformly in the observer. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticEnvironmentShiftPolynomial ArithmeticPairSquaring ArithmeticFusedSpineHead ArithmeticFusedSpineReplay ArithmeticFusedSpineImages ArithmeticFusedSpineOrigin ArithmeticFusedSpineExtension ArithmeticFusedZeroVisibleBudget ArithmeticFusedRankOneEnvironmentReplay ArithmeticFusedSpineContinue ArithmeticFusedZeroFrameWitnesses ArithmeticUniformRawReplacement StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticEnvironmentShiftPolynomial ArithmeticPairSquaring ArithmeticFusedSpineHead ArithmeticFusedSpineReplay ArithmeticFusedSpineImages ArithmeticFusedSpineOrigin ArithmeticFusedSpineExtension ArithmeticFusedZeroVisibleBudget ArithmeticFusedRankOneEnvironmentReplay ArithmeticFusedSpineContinue ArithmeticFusedZeroFrameWitnesses ArithmeticUniformRawReplacement StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseAssignments ArithmeticCallSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTreeCodes ArithmeticBinaryConstructors ArithmeticHereditaryInversion ArithmeticHereditaryFunctionBinder ArithmeticRelativeHornSyntax
@@ -12,7 +12,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation tag:=ArithmeticHereditaryFunctionBinder.binder_tag.
 Local Abbreviation Lam:=(binary TLam).
 Local Abbreviation Pi:=(binary TPi).
@@ -21,7 +21,6 @@ Local Abbreviation fresh:=(unary TVar Zero).
 Local Abbreviation shifted:=ArithmeticSupportedLiftResult.shifted.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation sq:=ArithmeticPairSquaring.square.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Definition lift K E:=BEx (sq E) (shifted (rename_parameters Datatypes.S K)(shift_term E)(Var 0)).
 Lemma lift_ren K E g:rename_formula g (lift K E)=lift (rename_parameters g K)(rn g E).
 Proof. unfold lift,BEx;cbn [rename_formula rename_term lift_rename];rewrite ArithmeticSupportedLiftResult.shifted_rename,parameters_shift,!ArithmeticFormulaActions.rename_shift;cbn [rename_term lift_rename];rewrite ?ArithmeticPairSquaring.square_rename;reflexivity. Qed.

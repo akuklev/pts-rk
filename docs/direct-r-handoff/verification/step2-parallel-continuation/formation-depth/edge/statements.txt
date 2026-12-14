@@ -1,0 +1,383 @@
+Site.clause_head
+     : forall z : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term,
+       ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.subst_term z
+         (ArithmeticHornProofs.ArithmeticHornProofs.head
+            ArithmeticCheckerRules.ArithmeticCheckerRules.rule_lambda_equality) =
+       ArithmeticCheckerProgram.ArithmeticCheckerProgram.invoke
+         ArithmeticCheckerProgram.ArithmeticCheckerProgram.Rule
+         (ProductEdge.key 13 (z 0 :: z 1 :: z 4 :: z 5 :: z 6 :: z 7 :: z 8 :: z 9 :: z 10 :: nil)
+          :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.ej (z 0) 
+               (z 1)
+               (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary StructuralCodes.TLam 
+                  (z 4) (z 7))
+               (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary StructuralCodes.TLam 
+                  (z 5) (z 8))
+               (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary StructuralCodes.TPi 
+                  (z 4) (z 6))
+             :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.codes (Site.goals13 z) :: nil)
+Closed under the global context
+Site.from_guards
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (W R : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (z : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticClauseInvariant.ArithmeticClauseInvariant.values
+            (ArithmeticHornInstanceSyntax.ArithmeticHornInstanceSyntax.predicate R
+               (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W))
+            (ListDef.map (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.subst_term z)
+               (ArithmeticHornProofs.ArithmeticHornProofs.premises
+                  ArithmeticCheckerRules.ArithmeticCheckerRules.rule_lambda_equality))) ->
+       CostProgram.facts G W R (Site.inputs z)
+Closed under the global context
+Grade.select
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (Q R B a b av bv : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (Z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model Q R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (Workspace.price B) Q) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural (a :: av :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural (b :: bv :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le a B) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le b B) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le av B) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le bv B) ->
+       (forall (J : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+          (f : nat -> nat) (m v : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+        CostProgram.mv G J f ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le m
+             (Workspace.price
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term f B))) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le v
+             (Workspace.price
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term f B))) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term f R)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term f Q))
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural 
+             (m :: v :: nil)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term f R)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term f Q))
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Maximum
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term f av)
+              :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term f bv :: v :: nil)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_formula f Z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G Z
+Closed under the global context
+Build.raw
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (Q S : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (v : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (B : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model Q S
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)) ->
+       Workspace.small G v B ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (Build.room B) Q) ->
+       CostProgram.facts G Q S (ProductEdge.guards v) ->
+       CostProgram.facts G Q S (ProductEdge.grade v) ->
+       CostProgram.facts G Q S (ProductEdge.proofs v) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact S
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (ProductEdge.proof v :: ProductEdge.back v :: nil))
+Closed under the global context
+Build.measured
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (Q S0 V H B : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (v : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (h k : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model Q S0
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Depth.model V H) ->
+       Workspace.small G v B ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (Build.room B) Q) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (Workspace.price (Build.room B))
+            V) ->
+       CostProgram.facts G Q S0 (ProductEdge.guards v) ->
+       CostProgram.facts G Q S0 (ProductEdge.grade v) ->
+       CostProgram.facts G Q S0 (ProductEdge.proofs v) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Depth.tree V H (v 13) h) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Depth.tree V H (v 14) k) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le h (v 15)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k (v 15)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.And
+            (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact S0
+               (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)
+               ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+               (ProductEdge.proof v :: ProductEdge.back v :: nil))
+            (Depth.tree V H (ProductEdge.proof v) (Build.level 3 (v 15))))
+Closed under the global context
+Site.sponsor
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (j r cs : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+               (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                  (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ cs)))
+            (ArithmeticTreeCodes.ArithmeticTreeCodes.pair_term j
+               (ArithmeticTreeCodes.ArithmeticTreeCodes.pair_term r cs)))
+Closed under the global context
+Physical.from_rows
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (W R Q S0 V H : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (z : CostProgram.env)
+         (cs p q : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model Q S0
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Depth.model V H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (Physical.raw_space W) Q) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (Physical.depth_space W) V) ->
+       CostProgram.facts G W R (Site.inputs z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (p
+             :: ListDef.nth 0 (Site.goals13 z)
+                  ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+                :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (q
+             :: ListDef.nth 2 (Site.goals13 z)
+                  ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+                :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le p cs) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le q cs) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le cs W) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Physical.output Q S0 V H z cs)
+Closed under the global context
+Physical.from_children
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (W R Q S V H : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (z : CostProgram.env) (cs : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model Q S
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Depth.model V H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (Physical.raw_space W) Q) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (Physical.depth_space W) V) ->
+       CostProgram.facts G W R (Site.inputs z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Children
+            (cs :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.codes (Site.goals13 z) :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Physical.output Q S V H z cs)
+Closed under the global context
+Interpreter.read
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (d D x y h n : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (Z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula),
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Resources.data e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le h (e 8)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact (e 1)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 0))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural (d :: n :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Packet.pack (e 0) (e 1) (e 18) (e 19) d D x y h) ->
+       Interpreter.receiver G e h n x y Z -> ElementaryArithmetic.ElementaryArithmetic.derives G Z
+Closed under the global context
+Interpreter.lambda_conversion
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (W R : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term) 
+         (z : CostProgram.env)
+         (cs c j r : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (Z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula),
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Resources.data e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (Physical.raw_space W) (e 0)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (Physical.depth_space W) (e 18)) ->
+       CostProgram.facts G W R (Site.inputs z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Children
+            (cs :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.codes (Site.goals13 z) :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq
+            (ArithmeticTreeCodes.ArithmeticTreeCodes.pair_term j
+               (ArithmeticTreeCodes.ArithmeticTreeCodes.pair_term r cs))
+            c) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le c (e 8)) ->
+       Interpreter.receiver G e (Physical.height cs) (z 2)
+         (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary StructuralCodes.TPi (z 5) (z 6))
+         (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary StructuralCodes.TPi (z 4) (z 6))
+         Z ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G Z
+Closed under the global context
+Trace.paid
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (q : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G (PriorOccurrence.frame e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticBoundedDigits.ArithmeticBoundedDigits.digitF (e 14) (e 13) (Formation.stop e) q) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (Physical.raw_space (e 0)) q)
+Closed under the global context
+Trace.raw_credit
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (a : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G (TraceEntry.entry a) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le (Physical.raw_space (a 20))
+            (a 0))
+Closed under the global context
+Trace.allocated_depth
+     : forall (e : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (q R H : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term) 
+         (f : nat -> nat) (Tag S0 K z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       let a := SourceSeed.params (CostProgram.act f (Formation.checker e q R H)) Tag S0 K z in
+       a 18 = Workspace.price (a 0)
+Closed under the global context
+Trace.at_tables
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (q R H : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (Z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula),
+       ElementaryArithmetic.ElementaryArithmetic.derives G (PriorOccurrence.frame e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticBoundedDigits.ArithmeticBoundedDigits.digitF (e 14) (e 13) (Formation.stop e) q) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Formation.rows e q R H) ->
+       (forall (J : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+          (f : nat -> nat) (Tag S K v : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+        let a := SourceSeed.params (CostProgram.act f (Formation.checker e q R H)) Tag S K v in
+        CostProgram.mv G J f ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J (Resources.data a) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J (Trace.room a) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_formula f Z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G Z
+Closed under the global context
+Trace.lambda_site
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (a : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (z : CostProgram.env)
+         (cs c j r : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (Z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula),
+       ElementaryArithmetic.ElementaryArithmetic.derives G (TraceEntry.entry a) ->
+       CostProgram.facts G (a 20) (a 21) (Site.inputs z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact (a 21)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (a 20))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Children
+            (cs :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.codes (Site.goals13 z) :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq
+            (ArithmeticTreeCodes.ArithmeticTreeCodes.pair_term j
+               (ArithmeticTreeCodes.ArithmeticTreeCodes.pair_term r cs))
+            c) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le c (a 8)) ->
+       Interpreter.receiver G a (Physical.height cs) (z 2)
+         (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary StructuralCodes.TPi (z 5) (z 6))
+         (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary StructuralCodes.TPi (z 4) (z 6))
+         Z ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G Z
+Closed under the global context
+AtSource.from_formation
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (q R H : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (Z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula),
+       ElementaryArithmetic.ElementaryArithmetic.derives G (PriorOccurrence.frame e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticBoundedDigits.ArithmeticBoundedDigits.digitF (e 14) (e 13) (Formation.stop e) q) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Formation.rows e q R H) ->
+       (forall (J : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+          (f : nat -> nat) (Tag S K v : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+        let a := SourceSeed.params (CostProgram.act f (Formation.checker e q R H)) Tag S K v in
+        CostProgram.mv G J f ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J (Resources.data a) ->
+        AtSource.action J a ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_formula f Z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G Z
+Closed under the global context
+AtSource.at_entry
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (a : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G (TraceEntry.entry a) ->
+       AtSource.action G a
+Closed under the global context
+AtSource.from_matrix
+     : forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (Z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticDomainSyntax.ArithmeticDomainSyntax.domain_at
+            ArithmeticDoubleTowerDomain.ArithmeticDoubleTowerDomain.domain 0) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.embed
+            ArithmeticCheckerArithmetization.ArithmeticCheckerArithmetization.A) ->
+       (forall (J : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+          (f : nat -> nat) (a : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+        CostProgram.mv G J f ->
+        a 20 =
+        ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term f
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Var 0) ->
+        a 7 =
+        ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term f
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Var 1) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J (TraceEntry.entry a) ->
+        AtSource.action J a ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_formula f Z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G Z
+Closed under the global context

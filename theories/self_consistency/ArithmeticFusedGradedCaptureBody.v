@@ -3,7 +3,7 @@
     and argument supply their actual rank-one witnesses, including the
     argument's atomicity and the product classifier's code bound. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedIndexedNestedOperands StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedIndexedNestedOperands StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax ArithmeticTypingOffsetParameters
  ArithmeticTypingOffsetReamount ArithmeticWorkerConstructionSetup ArithmeticOffsetIdentityBudget
@@ -25,7 +25,7 @@ Local Abbreviation lam := (binary StructuralCodes.TLam).
 Local Abbreviation pi := (binary StructuralCodes.TPi).
 Local Abbreviation ext := (binary StructuralCodes.GExtend).
 Local Abbreviation K s := (ArithmeticWorkerConstructionSetup.source (worker s)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let next:=constr:(and_right _ _ _ h) in field next].
+Import EAProofTactics.ProjectField.
 
 Definition initial G s v w Z (ready:R.ready G s v w Z):
  derives G (ArithmeticFusedFutureWorldEnvironment.initial (local s v)).

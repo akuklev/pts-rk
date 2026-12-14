@@ -2,7 +2,7 @@
     The classifier branch has grade zero. The subject branch keeps the
     codomain's actual sort value in its root entry. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticWorkerBodyLabelledLambda ArithmeticTypedContractumInitialization ArithmeticTypedContractumStamps ArithmeticContractumStampStore ArithmeticTypedContractumScope ArithmeticRankStampWitness
  ArithmeticTypedSourceApplicationCases ArithmeticTypedSourceImages ArithmeticTypedSourceImageBinders ArithmeticTypedSourceBetaFrame ArithmeticTypedSourceBetaDispatch
@@ -11,7 +11,7 @@ Module ArithmeticSourceContractumGrades.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation fact:=ArithmeticCheckerFacts.fact.
 Local Abbreviation raw:=ArithmeticCheckerFacts.model.
@@ -20,7 +20,6 @@ Local Abbreviation Sort:=(unary TSort).
 Local Abbreviation classifier:=ArithmeticTypedContractumStamps.classifier.
 Local Abbreviation image_type:=ArithmeticTypedSourceImages.typed.
 Local Abbreviation image_normal:=ArithmeticTypedSourceImages.normal_value.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in get q].
 Definition fields (n D A z a x t T c v y W R:term) (i:nat):=nth i [n;D;A;z;a;x;t;T;c;v;y;a;W;R] Zero.
 Definition stamp P W k n y g:=let V:=ArithmeticTypedContractumScope.target P W in
  ArithmeticTypedContractumInitialization.certified (ArithmeticContractumStampStore.ceiling (ArithmeticRankStampWitness.carrier P) V k) V k n y g.

@@ -1,0 +1,327 @@
+{
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "compiler": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "build": "checked-ivn0a1r7",
+  "env": {
+    "SPLIT_SCOPE_BUILD": "/Users/akuklev/air/pts-rk/_build/step2-split-scope/checked-ivn0a1r7/SplitScope"
+  },
+  "sources": {
+    "SplitScope/Bill.v": {
+      "sha256": "691e55263df2f7834be3a3822c3750599102e9f9e7994873aaf496d08d4cb9e2",
+      "lines": 62,
+      "bytes": 4529
+    },
+    "SplitScope/Packing.v": {
+      "sha256": "00c45bef7b820aaf1401900f3a28105bfce853d91e68a4938692c9457efeaba1",
+      "lines": 61,
+      "bytes": 4139
+    },
+    "SplitScope/AtFamily.v": {
+      "sha256": "8f41a5d0797f7ce71e274dc240a935ad4752b15a154dd06073a9ef51b12ad020",
+      "lines": 80,
+      "bytes": 5506
+    },
+    "SplitScope/Endpoint.v": {
+      "sha256": "1682a6c44c09a5e24a26604e45db860fa5224b7d66043960349e7c71357eb092",
+      "lines": 71,
+      "bytes": 5190
+    },
+    "SplitScope/Signed.v": {
+      "sha256": "d459f59beacd9e7a1f1a3f530a18d4748dfc41220e661a99a0f121e3204d603c",
+      "lines": 44,
+      "bytes": 3761
+    },
+    "SplitScope/Lean.v": {
+      "sha256": "749401fb57fd25894debb3988c97c122d7659a515a3eebb35c511199a56fc185",
+      "lines": 29,
+      "bytes": 2210
+    },
+    "SplitScope/Boundary.v": {
+      "sha256": "aad9cf99510c78278cc1fc40d2fa0d8a7a3c7801a860aedde3783fd5bbc8ce08",
+      "lines": 31,
+      "bytes": 2204
+    },
+    "SplitScope/Minimum.v": {
+      "sha256": "29ca54f6047f771d50a91441af47f212000b2e226ae14087ece6bc572d2e0b71",
+      "lines": 25,
+      "bytes": 1747
+    }
+  },
+  "stages": {
+    "SplitScope.Bill": {
+      "start": "2026-11-29T16:22:14.574586+00:00",
+      "end": "2026-11-29T16:22:22.092039+00:00",
+      "seconds": 7.517,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-split-scope/check.sh",
+        "Bill.v"
+      ],
+      "exit": 0,
+      "log_sha256": "f3d4905e1afa07c0621f05231408306156965f18ac326cda2ab0c856f174a766",
+      "closed": 1,
+      "object_sha256": "4fffd7fe46cfe6d153ce782fd0ffe9660048ebc6afc07e911faeac3c209ef224"
+    },
+    "SplitScope.Packing": {
+      "start": "2026-11-29T16:22:22.093231+00:00",
+      "end": "2026-11-29T16:22:25.364836+00:00",
+      "seconds": 3.272,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-split-scope/check.sh",
+        "Packing.v"
+      ],
+      "exit": 0,
+      "log_sha256": "20a738882f729f7a3cef0d5a226633265919d0096a21eb0462166beaa996db95",
+      "closed": 3,
+      "object_sha256": "8e1bbf8bf787dcb3e0cbff06bad489791361a41d66ec09f7e71d85c442e87dda"
+    },
+    "SplitScope.AtFamily": {
+      "start": "2026-11-29T16:22:25.365640+00:00",
+      "end": "2026-11-29T16:22:33.019031+00:00",
+      "seconds": 7.653,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-split-scope/check.sh",
+        "AtFamily.v"
+      ],
+      "exit": 0,
+      "log_sha256": "5fafa9352baf95b78eee2ac1aa3390bc1ea290c14504e00a219bd0d168369387",
+      "closed": 2,
+      "object_sha256": "3c4b8f7ec43d8ec16d16be7dd55cc682a14af7433d8d942943ab65e8d3a77303"
+    },
+    "SplitScope.Endpoint": {
+      "start": "2026-11-29T16:22:33.020275+00:00",
+      "end": "2026-11-29T16:22:38.916914+00:00",
+      "seconds": 5.897,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-split-scope/check.sh",
+        "Endpoint.v"
+      ],
+      "exit": 0,
+      "log_sha256": "8864aa559d1c2e3e9c4669a79596709f6ed2298eb98ea800f95a320bac1264de",
+      "closed": 4,
+      "object_sha256": "a021ac368bce6a7bf0e558b5fc896e1685adc88c08d4b4c61942ab25dfc0c6dc"
+    },
+    "SplitScope.Signed": {
+      "start": "2026-11-29T16:22:38.918426+00:00",
+      "end": "2026-11-29T16:22:41.985674+00:00",
+      "seconds": 3.067,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-split-scope/check.sh",
+        "Signed.v"
+      ],
+      "exit": 0,
+      "log_sha256": "1693cd90a0271971842d69fcb4342f3f443ed4c2994c5ed9a49d163fe9f90025",
+      "closed": 1,
+      "object_sha256": "516e298bb37e227b3eb1da548cb6ca5e932527bd52ee8e414d83886935906741"
+    },
+    "SplitScope.Lean": {
+      "start": "2026-11-29T16:22:41.986898+00:00",
+      "end": "2026-11-29T16:22:45.352839+00:00",
+      "seconds": 3.366,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-split-scope/check.sh",
+        "Lean.v"
+      ],
+      "exit": 0,
+      "log_sha256": "c0b6758788b0a9a7e2831bea98c5697c8a6fc86b285e1a403cc4baec38e48037",
+      "closed": 1,
+      "object_sha256": "f52f6de642bfab175ead334fc9247412a61ac74a45c6e98df08bdb42e5ee4b64"
+    },
+    "SplitScope.Boundary": {
+      "start": "2026-11-29T16:22:45.353696+00:00",
+      "end": "2026-11-29T16:22:48.241883+00:00",
+      "seconds": 2.888,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-split-scope/check.sh",
+        "Boundary.v"
+      ],
+      "exit": 0,
+      "log_sha256": "d13943287f803fedd47c2ae818f6b0d26d3cf3077b723a5d342a01b6bd5ffe4c",
+      "closed": 2,
+      "object_sha256": "53e8864489c3ac8bf36dc43decfad2d266473d1767de6b5327a20dd2942e6ab0"
+    },
+    "SplitScope.Minimum": {
+      "start": "2026-11-29T16:22:48.242551+00:00",
+      "end": "2026-11-29T16:22:51.190479+00:00",
+      "seconds": 2.948,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-split-scope/check.sh",
+        "Minimum.v"
+      ],
+      "exit": 0,
+      "log_sha256": "33c90693ea1e98847a0b472f44a55a032da8a53327bac40b4a1daffde98d50df",
+      "closed": 1,
+      "object_sha256": "7126efcde260615ce1c506bfba25d6cc84896b115798d66b26722ab5f8658221"
+    },
+    "kernel": {
+      "start": "2026-11-29T16:22:51.198977+00:00",
+      "end": "2026-11-29T16:23:03.612429+00:00",
+      "seconds": 12.413,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-split-scope/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "SplitScope.Bill",
+        "-norec",
+        "SplitScope.Packing",
+        "-norec",
+        "SplitScope.AtFamily",
+        "-norec",
+        "SplitScope.Endpoint",
+        "-norec",
+        "SplitScope.Signed",
+        "-norec",
+        "SplitScope.Lean",
+        "-norec",
+        "SplitScope.Boundary",
+        "-norec",
+        "SplitScope.Minimum"
+      ],
+      "exit": 0,
+      "log_sha256": "f4a7edf7caeacbf4f9d08071d1d9e39113a433145f269d9569a392158aa36587",
+      "closed": 0
+    },
+    "supplement": {
+      "start": "2026-11-29T16:23:03.870570+00:00",
+      "end": "2026-11-29T16:23:52.444810+00:00",
+      "seconds": 48.574,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-split-scope/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "EqualityEdge.Budget",
+        "-norec",
+        "EqualityEdge.Edge",
+        "-norec",
+        "EqualityEdge.Guards",
+        "-norec",
+        "Growing.Filter",
+        "-norec",
+        "Growing.Seed",
+        "-norec",
+        "LocalLookup.AbsentSubject",
+        "-norec",
+        "LocalLookup.ApplicationOrigin",
+        "-norec",
+        "LocalLookup.BinderFields",
+        "-norec",
+        "LocalLookup.CastFunds",
+        "-norec",
+        "LocalLookup.CastProjection",
+        "-norec",
+        "LocalLookup.ForwardApplication",
+        "-norec",
+        "LocalLookup.ForwardEndpoint",
+        "-norec",
+        "LocalLookup.ForwardPaid",
+        "-norec",
+        "LocalLookup.LiteralIntroduction",
+        "-norec",
+        "LocalLookup.OriginalIntroduction",
+        "-norec",
+        "LocalLookup.PaidApplication",
+        "-norec",
+        "LocalLookup.ProjectedFold",
+        "-norec",
+        "LocalLookup.ProjectedSubject",
+        "-norec",
+        "LocalLookup.ProjectionRows",
+        "-norec",
+        "LocalLookup.SubjectPredicate",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedBinderAllowance",
+        "-norec",
+        "PaidRoute.Absent",
+        "-norec",
+        "PaidRoute.Node",
+        "-norec",
+        "PaidRoute.Origin",
+        "-norec",
+        "PaidRoute.Route",
+        "-norec",
+        "PaidRoute.Travel",
+        "-norec",
+        "SameChecker.Conversion",
+        "-norec",
+        "TypedSubject.Fire",
+        "-norec",
+        "TypedSubject.Price"
+      ],
+      "exit": 0,
+      "log_sha256": "8e24b613057d798151e8eab299132e9a9c67884803974a6b5f0f90ae368434fe",
+      "closed": 0
+    }
+  },
+  "closed": 15,
+  "prior": {
+    "forward-paid-application": {
+      "manifest": "14b9b3f43bd1c91a8792195790b58ddd83c0294b7d4c9a564c71dbca2b6f77b2",
+      "archive_sha256": "adb9ba7aa7246967d10a796b1d00ee0257573f70ef27f49c5b7085181c3667f2",
+      "objects": 2816
+    }
+  },
+  "roots": [
+    "SplitScope.Bill",
+    "SplitScope.Packing",
+    "SplitScope.AtFamily",
+    "SplitScope.Endpoint",
+    "SplitScope.Signed",
+    "SplitScope.Lean",
+    "SplitScope.Boundary",
+    "SplitScope.Minimum"
+  ],
+  "additional": [
+    "EqualityEdge.Budget",
+    "EqualityEdge.Edge",
+    "EqualityEdge.Guards",
+    "Growing.Filter",
+    "Growing.Seed",
+    "LocalLookup.AbsentSubject",
+    "LocalLookup.ApplicationOrigin",
+    "LocalLookup.BinderFields",
+    "LocalLookup.CastFunds",
+    "LocalLookup.CastProjection",
+    "LocalLookup.ForwardApplication",
+    "LocalLookup.ForwardEndpoint",
+    "LocalLookup.ForwardPaid",
+    "LocalLookup.LiteralIntroduction",
+    "LocalLookup.OriginalIntroduction",
+    "LocalLookup.PaidApplication",
+    "LocalLookup.ProjectedFold",
+    "LocalLookup.ProjectedSubject",
+    "LocalLookup.ProjectionRows",
+    "LocalLookup.SubjectPredicate",
+    "PTSrk.SelfConsistency.ArithmeticFusedBinderAllowance",
+    "PaidRoute.Absent",
+    "PaidRoute.Node",
+    "PaidRoute.Origin",
+    "PaidRoute.Route",
+    "PaidRoute.Travel",
+    "SameChecker.Conversion",
+    "TypedSubject.Fire",
+    "TypedSubject.Price"
+  ],
+  "loaded": 2825,
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "4cb56dfa6ebdf979b10ea5f119c07b350893cc53d1a99de56ac09837f2f89ff3",
+  "result": "Signed.forward preserves ForwardEndpoint.comparisons and finish. Endpoint.selected reaches the requested classifier by paid conversions in the selected projection. The source signed child rows bound the whole result application by W. The same conversion grant covers the literal rule-14 head (polynomial pairing depth 78), and three exponent levels above W pay this grant. Lean.selected takes W within 132 levels of the stage radius. The 526-level source gives a 529-level whole carrier. Boundary.literal characterizes exact raw head storage and Minimum.two_fail rules out the present Travel grant even at iterate 2 W for every application endpoint.",
+  "archive": "split-scope.tar.gz",
+  "archive_sha256": "468cedbde46d3647b365f3be994d5fbb980c68a6b73a99e64b23d65bfe7aa8b6"
+}

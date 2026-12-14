@@ -1,0 +1,541 @@
+{
+  "arch": "x86_64",
+  "archive": "neutral-operator-spine-linux.tar.gz",
+  "archive_sha256": "79ee836a09e425dd25fba2d893ad33ad8d53de192dbcd1fed2275cc711ffbc4c",
+  "cached_provider_counts": {
+    "nov29-saved-typing.O7zQwwOq/final": 3202,
+    "nov29-signed-binders.MvNwwJ1I": 18
+  },
+  "compiled": 16,
+  "compiled_units": {
+    "AtomicProduct.Step": {
+      "closed": 4,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/AtomicProduct/Step.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/AtomicProduct.Step",
+      "end": "2026-11-29T16:47:29.476006+00:00",
+      "exit": 0,
+      "log_sha256": "f0532d0e8a885018e887fe9f2fc1415078fabe8f12825919a931ee3c625a3996",
+      "object_sha256": "e660e19c17854725597028feacab7ed72eb26b12b202a086735341a6da0d182e",
+      "seconds": 5.359,
+      "source_sha256": "db319d5398590f1bc0b0610749e374a417abca8f1073202f733136407cc8d4f5",
+      "start": "2026-11-29T16:47:24.117259+00:00"
+    },
+    "AtomicProduct.View": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/AtomicProduct/View.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/AtomicProduct.View",
+      "end": "2026-11-29T16:47:24.116224+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "0586b1120228806f75fefb49d17f32c494d4b344caa0f43671562198dabfdbc4",
+      "seconds": 4.525,
+      "source_sha256": "f858c76961b62d84d787b0813fabcded45143c9dc8f0a054fb5bdeec98dad70a",
+      "start": "2026-11-29T16:47:19.591696+00:00"
+    },
+    "BinderRead.VectorDescent": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/BinderRead/VectorDescent.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/BinderRead.VectorDescent",
+      "end": "2026-11-29T16:47:21.045285+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "3386e3c3ba6fbee3a7e9a47dbb6816858d0b28353a681368da42e848b4a7cdbe",
+      "seconds": 1.453,
+      "source_sha256": "cd94cbabada75e4c83276e99ab06058f915f9af8d2d9898328a9985715fc596f",
+      "start": "2026-11-29T16:47:19.592173+00:00"
+    },
+    "LocalLookup.OperatorActual": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/LocalLookup/OperatorActual.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/LocalLookup.OperatorActual",
+      "end": "2026-11-29T16:47:56.217895+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "9115441a1d7311013ac05cda3f228694353d2e2db946c82c2be39a7949ecbf08",
+      "seconds": 3.915,
+      "source_sha256": "9c646d201152f1d391a4b82e7fd1fb208e3b7803d072faef95208447b9af95f2",
+      "start": "2026-11-29T16:47:52.303082+00:00"
+    },
+    "LocalLookup.OperatorDescent": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/LocalLookup/OperatorDescent.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/LocalLookup.OperatorDescent",
+      "end": "2026-11-29T16:47:28.815364+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "265e303a615f161d403a438eb7962774b834c59bb2e3fbf6526268b1798e8463",
+      "seconds": 4.071,
+      "source_sha256": "31a4389c9c52b6a03e2b3227274bf49ff7f61b0c3d41e1e88b371a5a6e824612",
+      "start": "2026-11-29T16:47:24.744354+00:00"
+    },
+    "LocalLookup.OperatorGoal": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/LocalLookup/OperatorGoal.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/LocalLookup.OperatorGoal",
+      "end": "2026-11-29T16:48:02.390116+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "9feb6ae481c0aba99581db9eef3e4c1cf92d00a4cc6c3519dd8c727b6e6e16e9",
+      "seconds": 6.171,
+      "source_sha256": "3351973c9091a748d36cb3103c723976f0eea4c07b32b0dbc7b9244c71aef5a5",
+      "start": "2026-11-29T16:47:56.218719+00:00"
+    },
+    "LocalLookup.OperatorInput": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/LocalLookup/OperatorInput.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/LocalLookup.OperatorInput",
+      "end": "2026-11-29T16:47:24.743430+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "0d9a515b447a7ffb8bc46adf3f27cbe5eb7349b4861ca6c9ac9c11525ea2cd14",
+      "seconds": 3.697,
+      "source_sha256": "c39aa98814d90749fc466953a4174c31b01675761ce45d5889f730b22c4b33fa",
+      "start": "2026-11-29T16:47:21.046354+00:00"
+    },
+    "LocalLookup.OperatorRoot": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/LocalLookup/OperatorRoot.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/LocalLookup.OperatorRoot",
+      "end": "2026-11-29T16:47:52.302270+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "0ee1e82363d252aa2ec4dcf034867c682e0f59eb4acd7f7968c12266147e4685",
+      "seconds": 3.939,
+      "source_sha256": "3107cd00714cafa140f351f45858e3683bc6bb66356f4d8ae36e47e4ee66b5fc",
+      "start": "2026-11-29T16:47:48.363570+00:00"
+    },
+    "LocalLookup.OperatorRule": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/LocalLookup/OperatorRule.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/LocalLookup.OperatorRule",
+      "end": "2026-11-29T16:47:43.830806+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "6535b11eb75c56f24be8e0399e6d29e4331fd36cde408eb24a785cc253edde25",
+      "seconds": 3.455,
+      "source_sha256": "345014b52f3bb481339789d3e97c98d35baaa4cd721c3993bee5da0e791dda43",
+      "start": "2026-11-29T16:47:40.375764+00:00"
+    },
+    "LocalLookup.OperatorSpine": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/LocalLookup/OperatorSpine.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/LocalLookup.OperatorSpine",
+      "end": "2026-11-29T16:47:48.362825+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "45948eaf272480e69812cccd102fed0980761cdcc778e44bac907d3f244d3cd3",
+      "seconds": 4.531,
+      "source_sha256": "9ba510287f6df766675581e9b27e26f5f1951e8ad47d2e8a7f35e1a37945ef28",
+      "start": "2026-11-29T16:47:43.831616+00:00"
+    },
+    "LocalLookup.PaidApplication": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/LocalLookup/PaidApplication.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/LocalLookup.PaidApplication",
+      "end": "2026-11-29T16:47:40.374900+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "63dffcb385db91f5227e9b4925f614010bf720e19e14fa6f698bb5fe5540097b",
+      "seconds": 6.291,
+      "source_sha256": "520c21e14537701dad136581a2f659d1004cdb4dc286d88853fa36205363b3eb",
+      "start": "2026-11-29T16:47:34.084192+00:00"
+    },
+    "LocalLookup.ReverseNode": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/LocalLookup/ReverseNode.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/LocalLookup.ReverseNode",
+      "end": "2026-11-29T16:47:23.826845+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "7f208e6e1a7b2aaa53446f8e2d915cac101bb33d99bd7a7a7938751747cd04fd",
+      "seconds": 4.235,
+      "source_sha256": "bdb5eb152209697991cedb393d69bce490c6d2d3d476d5c2aff81098ed224954",
+      "start": "2026-11-29T16:47:19.591869+00:00"
+    },
+    "PaidRoute.Absent": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/PaidRoute/Absent.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/PaidRoute.Absent",
+      "end": "2026-11-29T16:47:27.142447+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "4a79c21a3f5a42576a0f3c0456c74758917a72838748048de5d2e695cce23d14",
+      "seconds": 3.485,
+      "source_sha256": "273ef01dfab0373cb68dd62268ea76c9ed4656d0a1761331d2b4870a99ffbb04",
+      "start": "2026-11-29T16:47:23.657660+00:00"
+    },
+    "PaidRoute.Node": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/PaidRoute/Node.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/PaidRoute.Node",
+      "end": "2026-11-29T16:47:34.083389+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "4f2501020aa933f56bd663bb0f6bfe266f4fda999be35570bd2a71c9049a6989",
+      "seconds": 3.404,
+      "source_sha256": "71c5dc437e045d1ee8a33d54637ca5ee0f6cadb2fbf2d5129e05ebdc86512532",
+      "start": "2026-11-29T16:47:30.678976+00:00"
+    },
+    "PaidRoute.Origin": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/PaidRoute/Origin.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/PaidRoute.Origin",
+      "end": "2026-11-29T16:47:30.678213+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "a5f4266c893d6364b2f97cbe6aaedf43e825b511a8d6f4317edd2fc3d186cc40",
+      "seconds": 3.535,
+      "source_sha256": "d070b1f260406207bec9a5a9d483c1a2e3806a62e68f4b9aed560602b6e349c5",
+      "start": "2026-11-29T16:47:27.143267+00:00"
+    },
+    "PaidRoute.Route": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/src/PaidRoute/Route.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-operator-spine.0DGGGKdO/final/run/compile/PaidRoute.Route",
+      "end": "2026-11-29T16:47:23.656810+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "fb379eceb84e13d60a2e593af4ac9b541cfbdc2e3bbbe086f400dfb7b6857f54",
+      "seconds": 4.064,
+      "source_sha256": "16e73c6c4512e7676e89cbff312844a954970aa457d775032558005c2c140d03",
+      "start": "2026-11-29T16:47:19.592836+00:00"
+    }
+  },
+  "compiler_manifest_sha256": "0a2d6aec8b150e733b4a083d60e7453d2e18b2b68f1a4bbe6d81f2baf97b55eb",
+  "covered_by_prior_only": 3135,
+  "direct_imports": 70002,
+  "end": "2026-11-29T16:48:19.284856+00:00",
+  "endpoint_types_sha256": "bab8c929add9093ced6cc1d07b596e8eac8b25f4789ebd8f193fd80ac98b2cad",
+  "endpoints": [
+    "AtomicProduct.Step.observe",
+    "AtomicProduct.Step.at_fields",
+    "AtomicProduct.Step.product",
+    "AtomicProduct.Step.signed",
+    "AtomicProduct.View.invert",
+    "BinderRead.VectorDescent.all",
+    "BinderRead.VectorDescent.smaller",
+    "LocalLookup.OperatorActual.actual",
+    "LocalLookup.OperatorDescent.direct",
+    "LocalLookup.OperatorGoal.recover",
+    "LocalLookup.OperatorGoal.compare",
+    "LocalLookup.OperatorInput.prices",
+    "LocalLookup.OperatorRoot.pair",
+    "LocalLookup.OperatorRule.start",
+    "LocalLookup.OperatorSpine.at_node",
+    "LocalLookup.OperatorSpine.run",
+    "LocalLookup.PaidApplication.source",
+    "LocalLookup.ReverseNode.at_fields",
+    "PaidRoute.Absent.excludes",
+    "PaidRoute.Node.source",
+    "PaidRoute.Origin.with_path",
+    "PaidRoute.Route.advance"
+  ],
+  "evidence_archive_sha256": "79ee836a09e425dd25fba2d893ad33ad8d53de192dbcd1fed2275cc711ffbc4c",
+  "exact_declarations": {
+    "OperatorGoal.compare": ": OperatorGoal.residual -> SavedSite.comparison",
+    "OperatorGoal.recover": ": OperatorGoal.residual -> SavedGoal.residual",
+    "OperatorSpine.run": ": forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)\n         (p : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)\n         (R : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)\n         (xs : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),\n       Stage.ready G (OperatorInput.frame p) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (Schema.guard (OperatorInput.frame p) (p 16) (p 17) (p 18)) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G\n         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model (p 14) R\n            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (p 14))) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (Projected.Projected.model (p 14) R (p 15)) ->\n       OperatorRule.policy G p R ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (OperatorInput.input p xs) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (OperatorInput.result p xs)"
+  },
+  "fresh_receipt_reports": 22,
+  "host": "l2hab",
+  "inherited_receipt_reports": 0,
+  "joined_references": {
+    "LocalLookup.OperatorActual": [
+      "LocalLookup.OperatorRoot.pair"
+    ],
+    "LocalLookup.OperatorDescent": [
+      "BinderRead.VectorDescent.all",
+      "BinderRead.VectorDescent.smaller"
+    ],
+    "LocalLookup.OperatorGoal": [
+      "LocalLookup.OperatorActual.actual",
+      "LocalLookup.SavedGoal.compare",
+      "LocalLookup.OperatorGoal.recover"
+    ],
+    "LocalLookup.OperatorRoot": [
+      "LocalLookup.OperatorSpine.run",
+      "LocalLookup.PaidApplication.source"
+    ],
+    "LocalLookup.OperatorSpine": [
+      "LocalLookup.OperatorDescent.direct",
+      "LocalLookup.PaidApplication.source",
+      "AtomicProduct.Step.product"
+    ],
+    "LocalLookup.PaidApplication": [
+      "PaidRoute.Node.source"
+    ]
+  },
+  "kernel_checked": 101,
+  "kernel_manifest_sha256": "2207bef2d34993ba6a68f7b31332e76b56fec0577c19b65b6533c3b1b449d817",
+  "kernel_seconds": 12.982,
+  "loaded": 3236,
+  "mac_archive_sha256": "62db9bb231d733040872c85e9ebfc03bce9ec08c446ff093c24441c93ac340e9",
+  "mac_graph_sha256": "10b3de21687ffa1f84af80228b4fd75edb7fc8bfec4aa3b0fc24e629c2001264",
+  "mac_receipt_sha256": "0854559851dec4a9f779317a3bd08550d54b28015b128fa16918ee885d194fcf",
+  "native_build_order": "Direct import order with up to eight independent compilations.",
+  "native_kernel_manifest_member": "run/evidence/kernel-manifest.json",
+  "native_type_log_member": "run/logs/endpoint-types.log",
+  "operator_goal_transitive_libraries": 3236,
+  "operator_goal_transitive_requested_units": [
+    "BinderRead.VectorDescent",
+    "PaidRoute.Route",
+    "PaidRoute.Absent",
+    "PaidRoute.Origin",
+    "PaidRoute.Node",
+    "LocalLookup.PaidApplication",
+    "LocalLookup.ReverseNode",
+    "LocalLookup.OperatorInput",
+    "LocalLookup.OperatorDescent",
+    "AtomicProduct.View",
+    "AtomicProduct.Step",
+    "LocalLookup.OperatorRule",
+    "LocalLookup.OperatorSpine",
+    "LocalLookup.OperatorRoot",
+    "LocalLookup.OperatorActual",
+    "LocalLookup.OperatorGoal"
+  ],
+  "original_mac_kernel_log_sha256": "e4f014510c9a696c221b9d5a41a4b71157a5b853de5d974615a64223289a3752",
+  "phase": "final",
+  "preflight_seconds": 2.231,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pristine_log_sha256": "32b615323d3e3a6e9f279b8c9ffd028c2208bec49d6c8015cda4502ea0e49130",
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "project_head_at_intake": "2990dd552",
+  "providers": {
+    "nov29-saved-typing.O7zQwwOq/final": {
+      "archive_sha256": "2340be638c189496689bb84bc1d09f1b4267e9367e34af592a8ba429b2901b20",
+      "kernel_manifest_sha256": "8a22900515d4c83ae8d2b8e662d30a3480021f5bf649055c0843a33e06ef7589",
+      "source_manifest_sha256": "55b0a1486acfd79a91eff4a8a52476dbfaba5460192d66880c840f92727b086c"
+    },
+    "nov29-signed-binders.MvNwwJ1I": {
+      "archive_sha256": "7f16350307a7bb63f3be81f9ea4c5ce81bdbe93de90a7161e1b8ce35588420ff",
+      "kernel_manifest_sha256": "a6b906f143b890bfb3bbc3f364687d918003f404a10dce6f7e9c0bb08c6e50b8",
+      "source_manifest_sha256": "6b6b55b2442eb1099c8bd2918507060480150f97521a92512dac0897a5b9815f"
+    }
+  },
+  "reused": 3220,
+  "root_source_sha256": {
+    "AtomicProduct.Step": "db319d5398590f1bc0b0610749e374a417abca8f1073202f733136407cc8d4f5",
+    "AtomicProduct.View": "f858c76961b62d84d787b0813fabcded45143c9dc8f0a054fb5bdeec98dad70a",
+    "BinderRead.VectorDescent": "cd94cbabada75e4c83276e99ab06058f915f9af8d2d9898328a9985715fc596f",
+    "LocalLookup.OperatorActual": "9c646d201152f1d391a4b82e7fd1fb208e3b7803d072faef95208447b9af95f2",
+    "LocalLookup.OperatorDescent": "31a4389c9c52b6a03e2b3227274bf49ff7f61b0c3d41e1e88b371a5a6e824612",
+    "LocalLookup.OperatorGoal": "3351973c9091a748d36cb3103c723976f0eea4c07b32b0dbc7b9244c71aef5a5",
+    "LocalLookup.OperatorInput": "c39aa98814d90749fc466953a4174c31b01675761ce45d5889f730b22c4b33fa",
+    "LocalLookup.OperatorRoot": "3107cd00714cafa140f351f45858e3683bc6bb66356f4d8ae36e47e4ee66b5fc",
+    "LocalLookup.OperatorRule": "345014b52f3bb481339789d3e97c98d35baaa4cd721c3993bee5da0e791dda43",
+    "LocalLookup.OperatorSpine": "9ba510287f6df766675581e9b27e26f5f1951e8ad47d2e8a7f35e1a37945ef28",
+    "LocalLookup.PaidApplication": "520c21e14537701dad136581a2f659d1004cdb4dc286d88853fa36205363b3eb",
+    "LocalLookup.ReverseNode": "bdb5eb152209697991cedb393d69bce490c6d2d3d476d5c2aff81098ed224954",
+    "PaidRoute.Absent": "273ef01dfab0373cb68dd62268ea76c9ed4656d0a1761331d2b4870a99ffbb04",
+    "PaidRoute.Node": "71c5dc437e045d1ee8a33d54637ca5ee0f6cadb2fbf2d5129e05ebdc86512532",
+    "PaidRoute.Origin": "d070b1f260406207bec9a5a9d483c1a2e3806a62e68f4b9aed560602b6e349c5",
+    "PaidRoute.Route": "16e73c6c4512e7676e89cbff312844a954970aa457d775032558005c2c140d03"
+  },
+  "roots": [
+    "AtomicProduct.Step",
+    "AtomicProduct.View",
+    "BinderRead.VectorDescent",
+    "LocalLookup.OperatorActual",
+    "LocalLookup.OperatorDescent",
+    "LocalLookup.OperatorGoal",
+    "LocalLookup.OperatorInput",
+    "LocalLookup.OperatorRoot",
+    "LocalLookup.OperatorRule",
+    "LocalLookup.OperatorSpine",
+    "LocalLookup.PaidApplication",
+    "LocalLookup.ReverseNode",
+    "PaidRoute.Absent",
+    "PaidRoute.Node",
+    "PaidRoute.Origin",
+    "PaidRoute.Route"
+  ],
+  "scope": "OperatorSpine.run derives OperatorInput.result from its input, ready stage, guard, models and OperatorRule.policy. OperatorGoal.recover and OperatorGoal.compare both take OperatorGoal.residual. The operator induction uses saved operator history and selected operand comparisons. Product and weak cases remain premises of the overall residual.",
+  "seconds": 61.925,
+  "source_archive_member": "sources.tar.gz",
+  "source_manifest_sha256": "a8f09159c0290b9f46f3b48cfab5dd54224d80f7e683dd1335a20bbac13011aa",
+  "source_order": [
+    "BinderRead.VectorDescent",
+    "PaidRoute.Route",
+    "PaidRoute.Absent",
+    "PaidRoute.Origin",
+    "PaidRoute.Node",
+    "LocalLookup.PaidApplication",
+    "LocalLookup.ReverseNode",
+    "LocalLookup.OperatorInput",
+    "LocalLookup.OperatorDescent",
+    "AtomicProduct.View",
+    "AtomicProduct.Step",
+    "LocalLookup.OperatorRule",
+    "LocalLookup.OperatorSpine",
+    "LocalLookup.OperatorRoot",
+    "LocalLookup.OperatorActual",
+    "LocalLookup.OperatorGoal"
+  ],
+  "source_receipt": "neutral-operator-spine.json",
+  "sources_archive_sha256": "9621f04490e95bdd1b0da07cea274316105448ce2aad05a4d5201c9e8a61fb02",
+  "start": "2026-11-29T16:47:17.359775+00:00",
+  "support_reports": 0,
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "type_assertions_sha256": "6204c80a36d05cfddf0105ce04ee2510580f31ccb531c6d3e849ee5daab5c240",
+  "uncovered": 0,
+  "verified_local": "2026-11-29T16:48:36.217678+00:00",
+  "warm_seconds": 42.8
+}

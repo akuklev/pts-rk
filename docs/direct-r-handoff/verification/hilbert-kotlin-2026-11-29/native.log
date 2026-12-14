@@ -1,0 +1,13 @@
+Verification directory /private/tmp/hilbert-kotlin.s1hv2t/hilbert-kotlin-check.HUD8G9
+Hilbert.kt  125 lines
+Catalogue.kt  98 lines
+Checks.kt  162 lines
+Hilbert.kt  125 lines
+Catalogue.kt  98 lines
+Checks.kt  162 lines
+Kotlin checks passed
+Warning:
+/private/tmp/hilbert-kotlin.s1hv2t/reference-build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Rocq checked 396 subject/type pairs.

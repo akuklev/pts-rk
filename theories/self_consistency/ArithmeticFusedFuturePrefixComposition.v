@@ -2,7 +2,7 @@
     The original finite source checker reads the intermediate lookup.
     The final context, code and well-formedness are the suffix's own facts. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticAdditionAssociativity
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticAdditionAssociativity
  ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport
  ArithmeticIndexOffset ArithmeticLookupScope ArithmeticOffsetSubstitutionSetup ArithmeticOffsetSubstitutionSyntax ArithmeticOffsetSubstitutionWitnesses ArithmeticOffsetLookupSyntax ArithmeticTypingOffsetParameters
  ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypedOffsetPrefix ArithmeticFusedFutureOffsetComposition.
@@ -30,7 +30,7 @@ Definition ready P n D d X e Y:=And (ArithmeticTypingOffsetSetup.conditions P) (
 Lemma ready_ren P n D d X e Y f:rename_formula f (ready P n D d X e Y)=ready (rename_parameters f P) (rename_term f n) (rename_term f D)
  (rename_term f d) (rename_term f X) (rename_term f e) (rename_term f Y).
 Proof. unfold ready,middle,shifted;cbn [rename_formula];rewrite ArithmeticTypingOffsetSetup.conditions_rename,!ArithmeticCheckerFacts.fact_rename,!ArithmeticOffsetLookupSyntax.mapped_rename;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition scoped G P n X i a (H:derives G (ArithmeticTypingOffsetSetup.conditions P)) (C:derives G (ctx P n X)) (T:derives G (get P X i a)):derives G (sc P n a).
 Proof. eapply ArithmeticLookupScope.scope_lookup;[exact (ArithmeticTypingOffsetModels.scope_input_capacity _ _ H)|exact (ArithmeticTypingOffsetModels.scope_original _ _ H)|
  exact (U.source_model _ _ (ArithmeticTypingOffsetModels.substitution_conditions _ _ H))|exact C|exact T]. Defined.

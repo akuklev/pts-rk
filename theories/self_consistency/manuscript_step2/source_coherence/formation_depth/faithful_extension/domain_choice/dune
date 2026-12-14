@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptDomainChoice)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass ManuscriptArithmeticDecoration
+  ManuscriptArithmeticTyping ManuscriptArithmeticElaboration ManuscriptSourceCoherence ManuscriptFormationHeight
+  ManuscriptFormationDepth ManuscriptSourceSix ManuscriptPassPreservation ManuscriptVariableFormation
+  ManuscriptFormationGraph ManuscriptSourceTyping ManuscriptHeightEquality ManuscriptFormedBinder
+  ManuscriptFaithfulMeasured ManuscriptFaithfulExtension ManuscriptFaithfulReceiver ManuscriptLookupPhysical))

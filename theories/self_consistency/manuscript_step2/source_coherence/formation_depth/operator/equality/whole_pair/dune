@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptWholePair)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptSourceCoherence
+  ManuscriptArithmeticElaboration ManuscriptArithmeticDecoration ManuscriptArithmeticTyping
+  ManuscriptArithmeticPass ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptSourceSix
+  ManuscriptPassRounds ManuscriptPassSize ManuscriptPassPreservation ManuscriptFormationEdge
+  ManuscriptFormationGraph ManuscriptHeightEquality ManuscriptSourceTyping ManuscriptPassLabels
+  ManuscriptFormationOffer ManuscriptFormationJoin ManuscriptComparisonNodes ManuscriptComparisonCases
+  ManuscriptFormedBinder ManuscriptFaithfulMeasured ManuscriptFullCutCaller ManuscriptSourceDescendants))

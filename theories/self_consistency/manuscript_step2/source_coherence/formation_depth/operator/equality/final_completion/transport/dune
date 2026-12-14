@@ -1,0 +1,11 @@
+(rocq.theory
+ (name ManuscriptAdjacentTransport)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency BinderConstruction ManuscriptAnnotatedRetag
+  ManuscriptArithmeticDecoration ManuscriptArithmeticPass ManuscriptChangedDomain
+  ManuscriptFinalBeta ManuscriptFormationGraph ManuscriptFormationHeight ManuscriptFormedBinder
+  ManuscriptFullCutApplication ManuscriptFullCutObserver ManuscriptFullCutSyntax
+  ManuscriptFundedBoard ManuscriptHeightEquality ManuscriptLookupFull ManuscriptMeasuredCut
+  ManuscriptMeasuredRebase ManuscriptMeasuredRoot ManuscriptObservationCost ManuscriptShiftChoice
+  ManuscriptShiftComparison ManuscriptShiftOlder ManuscriptShiftSyntax ManuscriptStandaloneWeak
+  SourceInduction))

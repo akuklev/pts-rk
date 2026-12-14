@@ -2,7 +2,7 @@
     returns the exact selected replacement and its complete decoration,
     even when arbitrarily many real passes follow that selection. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticCallSyntax ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticOccurrenceRoutes
  ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceRouteLive ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteInduction
@@ -14,7 +14,7 @@ Module ArithmeticFusedSymbolicVariableReturn.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation rn := rename_term.
 Local Abbreviation var := (unary TVar).
 Local Abbreviation lam := (binary TLam).
@@ -27,7 +27,6 @@ Local Abbreviation live := ArithmeticOccurrenceRouteLive.live.
 Local Abbreviation seed := ArithmeticVariableRouteBounds.seed.
 Local Abbreviation model := ArithmeticRankedRedexCases.model_at.
 Local Abbreviation rank := ArithmeticRankedRedexCases.entry.
-Local Ltac get H := first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in get V].
 Definition returned p c k n x e m u a :=
  And (number (box p) c k) (And (Eq m n)(same x e u a)).
 Theorem at_lambda G X p q o z H n D c l g h cap plane x e grade flag

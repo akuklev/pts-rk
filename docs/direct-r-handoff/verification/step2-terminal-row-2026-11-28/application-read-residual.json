@@ -1,0 +1,473 @@
+{
+  "head": "2990dd55",
+  "source": "paired-weak-edge-closure.json",
+  "prior_archive_sha256": "4e779c8623a1b46508382a656726d57ac063e0069fc53555e8c316481ea89f8b",
+  "total_objects": 3188,
+  "new_kernel_checked": 26,
+  "supplement": [
+    "PTSrk.SelfConsistency.ArithmeticSortedHeadExclusion"
+  ],
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "closed_reports": 49,
+  "stages": {
+    "same-checker/Conversion": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "same-checker/Conversion.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:29:29.983782+00:00",
+      "end": "2026-11-29T15:29:34.234404+00:00",
+      "seconds": 4.25,
+      "log_sha256": "b8c8a16f0407dd60241d9642fb4f7b5bf8b8e2066b05118e5b26292ad90a2993",
+      "closed": 3,
+      "source_sha256": "72515f9339209c4e266cc2656618bcac9bcbbeea7ddbe9dd2a18ea6c35d65d6b",
+      "object_sha256": "83047917bf0032e601104178e476b3891333f613149592a3e3f212204fd51d1f"
+    },
+    "same-checker/Rule6": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "same-checker/Rule6.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:29:34.236202+00:00",
+      "end": "2026-11-29T15:29:41.655344+00:00",
+      "seconds": 7.42,
+      "log_sha256": "3c46ed28c01c31e32b8a67a6fcd92c8ee7f3499d274eacfcdd01eaed6b7bd53f",
+      "closed": 3,
+      "source_sha256": "e23da266c8d66f97cd3a3048f4e09428f09bd146c175273a151596d3dfda2a00",
+      "object_sha256": "c5932415c54b6ec5719d52f43092d4352d07e1dc81ec2ebb4b04cb504265209c"
+    },
+    "same-checker/Application": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "same-checker/Application.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:29:41.656932+00:00",
+      "end": "2026-11-29T15:29:46.699258+00:00",
+      "seconds": 5.04,
+      "log_sha256": "16a6e075809058c0b5bc727fc9213e79b051458b9f341ce402805db8e5df099c",
+      "closed": 4,
+      "source_sha256": "5a5f7543cce430bea56281ca9dd32aa3360686385c50474dfac1a8f2b939d029",
+      "object_sha256": "0d86f2604fc081c7fcfed835289fae7c36775ac50a408c80228f197fd9974410"
+    },
+    "ProjectedFold": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "ProjectedFold.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:29:46.700631+00:00",
+      "end": "2026-11-29T15:29:49.772712+00:00",
+      "seconds": 3.07,
+      "log_sha256": "d7d4c2ae2759d54f322f1cb38a2cbe2677edb491105bf4182b3c021c7f2f4f98",
+      "closed": 1,
+      "source_sha256": "59c8572854597bd550e89ea99fd58d4b28bf2a3f8c04d13522a3401b22b3b650",
+      "object_sha256": "1b6c87fd5c6d533bcf19b16f21982b3fa2b681ec8eaff58c7aa0f03be0b02c90"
+    },
+    "ProjectionRows": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "ProjectionRows.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:29:49.773996+00:00",
+      "end": "2026-11-29T15:29:52.718195+00:00",
+      "seconds": 2.94,
+      "log_sha256": "948603c875230e24f28749a3e8b442c2e5b8e4950e761ce992d25ad8f9b98439",
+      "closed": 1,
+      "source_sha256": "1dd547641e711a99d53c41a078916427a1566762665a1671fd3720921b963f93",
+      "object_sha256": "f38fcbe95b7991290eeb55a00ed7440f8f095af8c487866dd2dcccadaf810c80"
+    },
+    "SubjectPredicate": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "SubjectPredicate.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:29:52.719488+00:00",
+      "end": "2026-11-29T15:29:55.493365+00:00",
+      "seconds": 2.77,
+      "log_sha256": "7e78e03990773d72ee0e5548e4c35316cca9ef13c4d6512f3db7c0d1e75a1d12",
+      "closed": 0,
+      "source_sha256": "d66b1c4d02d4075ac84749a504048b8f8764f36778fa6db5ed8ad4157a4fadc2",
+      "object_sha256": "479bfc5d75aac02e10af594efb4d6770c8076d2567c9260eb6502541c7bc66a3"
+    },
+    "ProjectedSubject": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "ProjectedSubject.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:29:55.494703+00:00",
+      "end": "2026-11-29T15:29:58.786811+00:00",
+      "seconds": 3.29,
+      "log_sha256": "7f05c7da80de8b7046305130f8cef54692ee668e59b90740ded41bf61823b528",
+      "closed": 1,
+      "source_sha256": "a1d0842cfe10e52efc020e2a0af2f667d8fd66299522c27751406bb4dc96c03e",
+      "object_sha256": "e0bb3ce597f1240a5d918223023b6eded1ad80309e8c338d02f6f5a669dacb4a"
+    },
+    "CastProjection": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "CastProjection.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:29:58.788997+00:00",
+      "end": "2026-11-29T15:30:03.858398+00:00",
+      "seconds": 5.07,
+      "log_sha256": "92630e79375e0183d9a8cffa5bd523d407be277afd6d60f8ba6cd3a8f64a335e",
+      "closed": 2,
+      "source_sha256": "1f3dd55ce0938529bcd88cefe1f7c854008825f17836cca3fafa974b6f668c5c",
+      "object_sha256": "55d3f817d13457c4e04a3692b4adae844a3f53c4ba30c3b6cc3817a1624bfb0e"
+    },
+    "FixedFunction": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "FixedFunction.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:30:03.860341+00:00",
+      "end": "2026-11-29T15:30:14.862173+00:00",
+      "seconds": 11.0,
+      "log_sha256": "ade63915f65068eca915eb09754b32e5dc719db1d64af608162c62e02df110d6",
+      "closed": 2,
+      "source_sha256": "8da4f5ee48fa38b85beba7155f9dd8f44499533bb32ed375a6c51079668c87fc",
+      "object_sha256": "6534577344254b2e911ba01bff4acfcff831afc3eb0fe56d2d7f1469563d54db"
+    },
+    "FixedStart": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "FixedStart.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:30:14.863657+00:00",
+      "end": "2026-11-29T15:30:19.472747+00:00",
+      "seconds": 4.61,
+      "log_sha256": "666bbf73648b3c788a001fd15414fe0724303a918ccd06622caa2e721d5850bf",
+      "closed": 1,
+      "source_sha256": "82357137ea06884d6191454821eb2e8f8a0970f08828cb3b71cd1e562bec1be4",
+      "object_sha256": "55a6f876add7ab739901e21a67f95d26b4046ec0a0ddd401dde93937365269cc"
+    },
+    "FixedRead": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "FixedRead.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:30:19.474470+00:00",
+      "end": "2026-11-29T15:30:23.357783+00:00",
+      "seconds": 3.88,
+      "log_sha256": "4a741eb2664b81510f8db99de38561d8e02545ab693ac44093de078109e0091b",
+      "closed": 3,
+      "source_sha256": "d3caa4ffa079605b36a236d869408974642970a01e3243520d33bb9e2859706e",
+      "object_sha256": "af4e6ef5de99af698c9c0b22091eaffb9c882765bf1ad8d701950c0765bec7a5"
+    },
+    "PinnedJoin": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "PinnedJoin.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:30:23.359613+00:00",
+      "end": "2026-11-29T15:30:27.341360+00:00",
+      "seconds": 3.98,
+      "log_sha256": "a57802bc11af173a5b1abc51a01d1d93298551f1880a65d4992647db731e2f7d",
+      "closed": 2,
+      "source_sha256": "422364fcef123b5492373da10c463f9d8ef5f552dedbf61b92e4d73798b574d0",
+      "object_sha256": "5fc6327936e5a632123ab868b0d58779f112b7f368b3a1ef387a041c81077b4f"
+    },
+    "ReadFields": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "ReadFields.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:30:27.343225+00:00",
+      "end": "2026-11-29T15:30:30.513148+00:00",
+      "seconds": 3.17,
+      "log_sha256": "2f1bb5fdecf3e2c1217b80bcbb12964cef9efcef5e29a7cb7260888c4f3d4dc8",
+      "closed": 1,
+      "source_sha256": "ef47ec75527adc99203ef49a7176b5d8f49146295247c69f7c8548bf12b0916f",
+      "object_sha256": "5f0df5358b901c7a2fe2fb7baa8432f9800b909a5a1fccad4cf504add1eeea05"
+    },
+    "ReadTurns": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "ReadTurns.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:30:30.514556+00:00",
+      "end": "2026-11-29T15:30:34.057522+00:00",
+      "seconds": 3.54,
+      "log_sha256": "b347c9f5d011b0dead6e336714e5725d904f30f4be7078cf97eefdbb8c401903",
+      "closed": 2,
+      "source_sha256": "1d575797c7e3a85e79313dcd7a25db0cfc2db4ebc93c4ffe0840fb019b08bfda",
+      "object_sha256": "9d8477c9006532e9f5c9dfa2ace55719c22f294f06cbc75ab87a252442c8be67"
+    },
+    "PinnedCaller": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "PinnedCaller.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:30:34.058805+00:00",
+      "end": "2026-11-29T15:30:40.372986+00:00",
+      "seconds": 6.31,
+      "log_sha256": "104144e89bd460a4fabc2479becda1003574a058158b33d5cf55c876c854714d",
+      "closed": 2,
+      "source_sha256": "39720a15e1f91c6f048a32fde5901c21af3659a30db5dd905807ccf30afea8b5",
+      "object_sha256": "d2d3af61f6dd78cb1db5d399c580240d9a08543919e0d87a79f9ff3ecc6022db"
+    },
+    "projected-weak/Interface": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "projected-weak/Interface.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:30:40.375110+00:00",
+      "end": "2026-11-29T15:30:43.916147+00:00",
+      "seconds": 3.54,
+      "log_sha256": "0d0c404ca94f3361cfc064da93c7ca518d49bf746df498171c01236e7c8f72c2",
+      "closed": 1,
+      "source_sha256": "cbcb53e2544c284ecd7c71745e0d37e32558748bccaafc7ae09e6a2675277c64",
+      "object_sha256": "aecbc231e394c39c11658cad6caba6d35642969ce40751bc868264aebf59dd81"
+    },
+    "projected-weak/Clock": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "projected-weak/Clock.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:30:43.918083+00:00",
+      "end": "2026-11-29T15:30:47.046821+00:00",
+      "seconds": 3.13,
+      "log_sha256": "86ef318ca6a61bc608558d24cd477f4e520ee7cc08ee6dd17da791e0deb0b83c",
+      "closed": 2,
+      "source_sha256": "9d24b4b24691186369dc8c58703bc3563a4a044f9ab801a0e61c4b440a35670a",
+      "object_sha256": "33fa8aecf1f682eee6e0c59e2b7d826fac473e11e2cbc7b385f163c9a7875895"
+    },
+    "projected-weak/Cases": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "projected-weak/Cases.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:30:47.048184+00:00",
+      "end": "2026-11-29T15:30:57.731999+00:00",
+      "seconds": 10.68,
+      "log_sha256": "9acdbbb2374ba88c2a88bf615b258c48f490bb1d720284bbd1b2430332b2cead",
+      "closed": 4,
+      "source_sha256": "ce6c66682b203d9c322838f19b427b8e2fbd511eeb468f8b6b535a46802e0d92",
+      "object_sha256": "b26681e8b2e057565486c075cddbbab2e04d3f41c5000b3eb98555a196ae255b"
+    },
+    "projected-weak/Dispatch": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "projected-weak/Dispatch.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:30:57.733774+00:00",
+      "end": "2026-11-29T15:31:03.657003+00:00",
+      "seconds": 5.92,
+      "log_sha256": "210ba9c6db0e04d25416a84ab0e9a37b35ee1dcd9c177aade5a83a8e514d75a1",
+      "closed": 3,
+      "source_sha256": "a3202f49ff86e90cdb59b42c3b0eca94c0708c13f06a3401ea7576831bf45898",
+      "object_sha256": "d730611a8a7333d2f9aa78af97653148bec2c4cd0410a1a46a610f5bf3c0f6e6"
+    },
+    "projected-weak/Beta": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "projected-weak/Beta.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:31:03.658197+00:00",
+      "end": "2026-11-29T15:31:06.878521+00:00",
+      "seconds": 3.22,
+      "log_sha256": "66f50a7d4026e9531f620a4138e3984e918ba3d69e5016dc10ce1a8c4a28fa88",
+      "closed": 2,
+      "source_sha256": "e019d02ecc167eadbca8970fb9b1ea8f4e3c9d91a068a4ec53d3a6c27cbc4e89",
+      "object_sha256": "b1b2dbf78bc23295dc6757491c1d395fbe01c6b3f5329e87e631c06a53a77af1"
+    },
+    "projected-weak/Run": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "projected-weak/Run.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:31:06.880151+00:00",
+      "end": "2026-11-29T15:31:10.623440+00:00",
+      "seconds": 3.74,
+      "log_sha256": "7d7da1ec64c962c13edb44e2b34a19ba78d173f4df60aba081f8cde41299e707",
+      "closed": 2,
+      "source_sha256": "f61ad13ac5212a087649412c27038182d31075de2121324d92a808135a11b565",
+      "object_sha256": "eb25d998e62b72714f14016b737e6b7a30b8f861c29809df7b0a23a66721395d"
+    },
+    "ReadTerminal": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "ReadTerminal.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:31:10.624778+00:00",
+      "end": "2026-11-29T15:31:14.399624+00:00",
+      "seconds": 3.77,
+      "log_sha256": "95b48a994052c8681537c0c7acb2696a1f897e2f43763a90cc34176b4cf2579c",
+      "closed": 2,
+      "source_sha256": "79a4104201f290d274200273d3159804939dc35788d9701ee28c2400fcde1a41",
+      "object_sha256": "15593d7439b84b4ba466f6c377ad07e0b94b5cd958cacd02fca8ad02bab1bcc7"
+    },
+    "ReadEdges": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "ReadEdges.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:31:14.400838+00:00",
+      "end": "2026-11-29T15:31:18.148222+00:00",
+      "seconds": 3.75,
+      "log_sha256": "f038776b075a2b97b1a3162e2def420477a1817e70c76992fa0513da7c372adb",
+      "closed": 2,
+      "source_sha256": "eb38729b8decae8189a8d848e0d3e1d23f896d1d07b70d3b7312c6d6c2af63e8",
+      "object_sha256": "89d3ec88bb5f6e97f3eb4b18d857363bd08b5ba9f675b56952b6be04a9b86694"
+    },
+    "ReadResidual": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "ReadResidual.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:31:18.150415+00:00",
+      "end": "2026-11-29T15:31:21.456329+00:00",
+      "seconds": 3.31,
+      "log_sha256": "09b6c540858083589e26b6481b785e5071762fb6130ab5192ddb3c9245f25eeb",
+      "closed": 1,
+      "source_sha256": "d480d35f3cea8446372dda39cdb67a577df5d273e84800628df2028fcf55212c",
+      "object_sha256": "a7d3556d0d56923d42c4681de59816c29a1782a7b36622d013dd824f7f15b469"
+    },
+    "ReadGoal": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "ReadGoal.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:31:21.458120+00:00",
+      "end": "2026-11-29T15:31:28.554250+00:00",
+      "seconds": 7.1,
+      "log_sha256": "5785b2359d96760c8c66004d497c56507fef34f8d419c4de02722122bb9feb43",
+      "closed": 2,
+      "source_sha256": "4d9af27c6ab85fb8df06f248dae49d9c55eed383082178862aedce4c72502eac",
+      "object_sha256": "4c32bf090fde50f3d3af5c7050c7abca2888c5b260dfcac03d7c6454adb0a88d"
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "SameChecker.Conversion",
+        "-norec",
+        "SameChecker.Rule6",
+        "-norec",
+        "SameChecker.Application",
+        "-norec",
+        "LocalLookup.ProjectedFold",
+        "-norec",
+        "LocalLookup.ProjectionRows",
+        "-norec",
+        "LocalLookup.SubjectPredicate",
+        "-norec",
+        "LocalLookup.ProjectedSubject",
+        "-norec",
+        "LocalLookup.CastProjection",
+        "-norec",
+        "LocalLookup.FixedFunction",
+        "-norec",
+        "LocalLookup.FixedStart",
+        "-norec",
+        "LocalLookup.FixedRead",
+        "-norec",
+        "LocalLookup.PinnedJoin",
+        "-norec",
+        "LocalLookup.ReadFields",
+        "-norec",
+        "LocalLookup.ReadTurns",
+        "-norec",
+        "LocalLookup.PinnedCaller",
+        "-norec",
+        "ProjectedWeak.Interface",
+        "-norec",
+        "ProjectedWeak.Clock",
+        "-norec",
+        "ProjectedWeak.Cases",
+        "-norec",
+        "ProjectedWeak.Dispatch",
+        "-norec",
+        "ProjectedWeak.Beta",
+        "-norec",
+        "ProjectedWeak.Run",
+        "-norec",
+        "LocalLookup.ReadTerminal",
+        "-norec",
+        "LocalLookup.ReadEdges",
+        "-norec",
+        "LocalLookup.ReadResidual",
+        "-norec",
+        "LocalLookup.ReadGoal"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:31:28.556028+00:00",
+      "end": "2026-11-29T15:31:46.822045+00:00",
+      "seconds": 18.27,
+      "log_sha256": "114289c2e4e40f0fea823f381d625be124796e7177567c0473cecd97064496b3"
+    },
+    "additional-kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-read.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticSortedHeadExclusion"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T15:31:47.363252+00:00",
+      "end": "2026-11-29T15:31:54.715779+00:00",
+      "seconds": 7.35,
+      "log_sha256": "b608d1d3e030eb23826c208468ad05ad2431cf3c8f412c89cf58b053ed36cb9e"
+    }
+  },
+  "archive": "application-read-residual.tar.gz",
+  "archive_sha256": "e945f1e4660cf375b05738f9e044e56518fe3895e10ca2cb68135e4664688de4",
+  "scope": "At the true normalized application, the selected signed comparison and successor typing are propagated by bounded induction on the recorded read. The universe-typed normalized endpoint rules out the lambda branch, and sort and variable reads agree literally. The structural residual consists of the product and neutral application branches. At a genuine weak step, source identity and returning endpoint typing are derived. For distinct intermediate codes that shrink, conversion and all operator steps reduce to the projected principal beta substitution. Signed equality in the selected checker, genuinely growing intermediate typing, and the remaining principal substitution are still required. The past selected equality and the current working typing are accessible to every residual handler."
+}

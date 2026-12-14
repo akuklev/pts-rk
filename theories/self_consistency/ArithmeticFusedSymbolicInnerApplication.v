@@ -3,7 +3,7 @@
     that lambda's literal body and the entire remaining route to the outer
     call, including the common history of its actual argument. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticCallSyntax ArithmeticArgumentPruning ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticRankedSubstitutionFrame
  ArithmeticRankStampBudget ArithmeticOccurrenceRouteObservers ArithmeticOccurrenceCopyCarrier ArithmeticSharedOccurrenceRoutes ArithmeticLiftedPassProgram
  ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions
@@ -17,7 +17,7 @@ Module ArithmeticFusedSymbolicInnerApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs := (nat -> term).
 Local Abbreviation lam := (binary TLam).
 Local Abbreviation var := (unary TVar).
@@ -36,7 +36,6 @@ Local Abbreviation width := ArithmeticOccurrenceRouteBudget.width.
 Local Abbreviation rank := ArithmeticRankedRedexCases.entry.
 Local Abbreviation model := ArithmeticRankedRedexCases.model_at.
 Local Abbreviation src := ArithmeticSelectedLambdaComparison.source.
-Local Ltac get H := first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in get V].
 Definition returned (q s:fs) z c k body r x xl n d w m u a :=
  And (number (box q) c k)
  (And (cp (box q) Zero (s 8)(s 10) body r (s 12)(s 13))

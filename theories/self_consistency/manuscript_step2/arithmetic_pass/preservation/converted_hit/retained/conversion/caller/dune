@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptConversionCaller)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptPositiveRouting
+  ManuscriptArithmeticTyping ManuscriptHitCommon ManuscriptReachSetup ManuscriptPricedReturn
+  ManuscriptPricedGeneration ManuscriptPricedFire ManuscriptPricedFireBody ManuscriptPricedFireClosed
+  ManuscriptPricedPositive ManuscriptPricedNested
+  ManuscriptRetainedBudget ManuscriptArithmeticDecoration ManuscriptPassCertificateCost
+  ManuscriptConversionPrice ManuscriptConversionRoot))

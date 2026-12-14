@@ -1,7 +1,7 @@
 (** Substituting a typed normal non-lambda into the normal lambda body
     yields an ordinary checker substitution whose returned term is normal. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticDiscreteOrder ArithmeticNormalizedProgram
  ArithmeticSingleModelSelection ArithmeticTypedSingleSetup ArithmeticGuardedArgumentEndpoint ArithmeticGuardedArgumentSelection ArithmeticGuardedArgumentCarriers
  ArithmeticFusedRankOneBeta ArithmeticFusedWorkerStep ArithmeticFusedZeroFrameWitnesses ArithmeticFusedOuterSourceSelect ArithmeticSourceBinderOffsets
@@ -9,12 +9,11 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticFormulaActions ArithmeticOrderDeductions.
 Module ArithmeticFusedHigherNeutralRaw.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work. Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda.
 Local Abbreviation guarded:=ArithmeticGuardedArgumentEndpoint.input. Local Abbreviation size:=ArithmeticGuardedArgumentSelection.size. Local Abbreviation funded:=ArithmeticGuardedArgumentSelection.funded.
 Local Abbreviation raw N U b x:=(ArithmeticCheckerFacts.fact (syntax_table N)(Succ (syntax_bound N)) Substitute [Zero;U;b;x]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition point N n U b x:=And (raw N U b x)(nf N n x).
 Definition result N n U b:=BEx (normal_bound N)(point (rename_parameters S N)(shift_term n)(shift_term U)(shift_term b)(Var 0)).
 Lemma point_ren N n U b x f:rename_formula f (point N n U b x)=point (rename_parameters f N)(rn f n)(rn f U)(rn f b)(rn f x).

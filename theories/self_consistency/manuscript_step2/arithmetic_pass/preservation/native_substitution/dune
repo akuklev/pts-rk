@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptPricedSubstitution)
+ (package pts-rk)
+ (theories Stdlib Equations PTSrk PTSrk.SelfConsistency ManuscriptWeakHead ManuscriptElaborationCost
+  ManuscriptArithmeticTyping))

@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptOuterService)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptRoundPropagation
+  ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptDegreeDescent ManuscriptPassLabels
+  ManuscriptPositiveRouting ManuscriptPricedFire ManuscriptOuterWalk))

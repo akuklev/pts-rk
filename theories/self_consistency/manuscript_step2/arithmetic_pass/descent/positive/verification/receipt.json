@@ -1,0 +1,67 @@
+{
+  "archive": "mac-acceptance.tar.gz",
+  "archive_sha256": "be3c10c1c4fe7879f52b8d04a52db87ff49a4e22abab5b4db30d5c6a4f5f5736",
+  "attempts": {
+    "candidate_check": 0,
+    "cold_combined_exit": 130,
+    "cold_core_exit": 130,
+    "final_compile": 0,
+    "pristine_check": 0,
+    "private_registered_exits": [
+      1,
+      1,
+      0
+    ],
+    "shared_dune": "three attempts met the receiving workspace lock"
+  },
+  "checked": {
+    "candidate": 2051,
+    "pristine": 150
+  },
+  "closed": [
+    "ManuscriptPositiveDescent.Fire.plug",
+    "ManuscriptPositiveDescent.Fire.descend",
+    "ManuscriptPositiveDescent.HeadGrade.head_grade",
+    "ManuscriptPositiveDescent.Transport.shift",
+    "ManuscriptPositiveDescent.Transport.substitute",
+    "ManuscriptPositiveDescent.TypedCap.rehead",
+    "ManuscriptPositiveDescent.TypedCap.operand",
+    "ManuscriptPositiveDescent.Variables.paired_variable",
+    "ManuscriptPositiveRouting.Accepted.lower",
+    "ManuscriptPositiveRouting.Accepted.positive",
+    "ManuscriptPositiveRouting.Application.route",
+    "ManuscriptPositiveRouting.HitTyping.put",
+    "ManuscriptPositiveRouting.HitTyping.open_packet",
+    "ManuscriptPositiveRouting.Walk.positive",
+    "ManuscriptPositiveRouting.Walk.lower",
+    "ManuscriptPrincipalLambda.Body.open_packet",
+    "ManuscriptPrincipalLambda.Body.extract",
+    "ManuscriptPrincipalLambda.ConversionSize.composed"
+  ],
+  "completed": "2026-11-30T14:34:09.749765+00:00",
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "fresh_pristine": 12,
+  "fresh_project_objects": 31,
+  "identical_context": true,
+  "inventory_sha256": "f7af458c8bd97a5b697b922933cd655471d40cce62876b93af93f0577f9035f8",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "prior_closure_verified": true,
+  "prior_receipt_sha256": "9b47f0161618e7d3e15ac2e74cae1ebee7a08760bb397d31efd11c86ce3712a2",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "project_revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "scope": "Accepted.lower requires the typed hit provider. Body.extract recovers the paired physical body and its principal grades.",
+  "source_and_object_hash_verified_reused": 1820,
+  "sources": 1851,
+  "staged_roots": [
+    "ManuscriptPositiveRouting.RoutingAudit",
+    "PeakAudit.Probe"
+  ],
+  "status": "passed",
+  "versions": [
+    "dune                3.23.1",
+    "ocaml-base-compiler 4.14.2",
+    "rocq-core           9.2.0",
+    "rocq-equations      1.3.2+9.2",
+    "rocq-stdlib         9.1.0"
+  ]
+}

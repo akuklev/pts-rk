@@ -23,20 +23,8 @@ pub theorem mm0ACSelfCompilation (G r: nat):
  $ mm0ACContext G /\ (mm0ACTypeRepresentation G A b e /\
    (mm0ACFormed G r /\ (mm0ACTypeRepresentation G (mm0ACClassifier r) a d /\
     mm0ACBracketShift r s))) $;
-theorem bracketContext (G A r s a b d e: nat):
- $ mm0ACBracketConstantFrame G A r s a b d e -> mm0ACContext G $ = 'anl;
-theorem bracketDomain (G A r s a b d e: nat):
- $ mm0ACBracketConstantFrame G A r s a b d e -> mm0ACTypeRepresentation G A b e $ =
- '(syl anl anr);
-theorem bracketFormed (G A r s a b d e: nat):
- $ mm0ACBracketConstantFrame G A r s a b d e -> mm0ACFormed G r $ =
- '(syl (syl anl anr) anr);
-theorem bracketClassifier (G A r s a b d e: nat):
- $ mm0ACBracketConstantFrame G A r s a b d e -> mm0ACTypeRepresentation G (mm0ACClassifier r) a d $ =
- '(syl (syl (syl anl anr) anr) anr);
-theorem bracketShifts (G A r s a b d e: nat):
- $ mm0ACBracketConstantFrame G A r s a b d e -> mm0ACBracketShift r s $ =
- '(syl (syl (syl (syl id anr) anr) anr) anr);
+do (frame-projections 'mm0ACBracketConstantFrame
+  '(bracketContext bracketDomain bracketFormed bracketClassifier bracketShifts));
 theorem bracketConstantInput (G A r s a b d e: nat):
  $ mm0ACBracketConstantFrame G A r s a b d e ->
    mm0ACKRepresentationInput G (mm0ACClassifier r) A (mm0ACSubject r) a b d e r $ =

@@ -1,7 +1,7 @@
 (** Identify all five application classifiers using the actual worker calls.
     The output witnesses are preserved, including their guarded typings. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax ArithmeticFactTransport
  ArithmeticFusedBinderAssembly ArithmeticFusedBinderOutputs ArithmeticHereditaryFunctionality ArithmeticHereditaryFunctionLeaves
@@ -13,12 +13,11 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries
- ArithmeticFusedFutureApplicationInputs.ArithmeticFusedFutureApplicationInputs.
+ ArithmeticFusedFutureApplicationInputs.ArithmeticFusedFutureApplicationInputs EAProofTactics.ProjectField.
 Local Abbreviation point:=ArithmeticFusedFutureBinderExecution.point.
 Local Abbreviation pmap:=ArithmeticFusedFutureBinderInputs.pmap.
 Local Abbreviation d:=ArithmeticFusedFutureFrameEntries.depth.
 Local Abbreviation dc:=ArithmeticFusedFutureFrameEntries.context.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Definition at_setup s v q i:=match i with Range=>ArithmeticFusedFutureBinderExecution.child s v q|_=>s end.
 Definition at_frame s v (p:nat->term) Y H0 i:=match i with
  |Range=>ArithmeticFusedFutureBinderExecution.after s v (p 0) Y H0|_=>v end.

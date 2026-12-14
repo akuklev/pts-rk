@@ -2,7 +2,7 @@
     induction constructs each predecessor offset and uses the original Shift
     preservation lemmas. The observation models do not bound the result code. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticDomainDeductions ArithmeticInductionSyntax ArithmeticCallBounds ArithmeticCallSyntax
  ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticClauseAssignments ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
@@ -84,7 +84,7 @@ Proof. unfold property;rewrite at_sub,next0;reflexivity. Qed.
 Lemma at_bounded P d:bounded (at_offset P d).
 Proof. apply bounded_imp;[constructor|apply alls_bounded,bounded_imp;[apply ArithmeticCheckerFacts.fact_bounded|]].
  apply bounded_and;[apply N.entry_bounded|apply S.fact_bounded]. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let Z:=constr:(and_right _ _ _ H) in field Z].
+Import EAProofTactics.ProjectField.
 Definition use_range G P d u (ih:derives G (range P d))
  (sh:derives G (O.renamed (offsets P) (cutoff P) d (subject P) u)):derives G (shape P u).
 Proof.

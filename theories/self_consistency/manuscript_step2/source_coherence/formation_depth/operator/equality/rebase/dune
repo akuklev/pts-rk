@@ -1,0 +1,11 @@
+(rocq.theory
+ (name ManuscriptMeasuredRebase)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticDecoration SourceInduction BinderConstruction
+  ManuscriptObservationCost ManuscriptArithmeticPass ManuscriptSourceCoherence ManuscriptPassRounds
+  ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptFormationGraph ManuscriptFormationOperator
+  ManuscriptStandaloneWeak ManuscriptFormationJoin ManuscriptFormationEquality ManuscriptSourceDescendants
+  ManuscriptFundedFrame ManuscriptFundedEntrance ManuscriptFundedBinders ManuscriptFundedImages
+  ManuscriptFundedDepth ManuscriptFundedApplication ManuscriptChangedDomain ManuscriptMeasuredCut
+  ManuscriptMeasuredRoot ManuscriptFundedBoard ManuscriptFundedSource ManuscriptFundedReplay
+  ManuscriptOriginalReplay ManuscriptCutOffset ManuscriptFormationStages))

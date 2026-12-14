@@ -1,0 +1,60 @@
+29 November 2026. Hilbert WebAssembly edition. Commands run from pts-rk unless shown otherwise.
+Source checkout 2990dd5527a4f6fad99f72a3fceb97a96f1209bd, Rust edition 976624dbcddb95eae741c05c9d82d71f7e0d903f.
+Node v20.2.0, Python 3.13.0, Rust 1.67.1, WABT npm 1.0.37, LuaTeX 1.24.0, latexmk 4.88, Rocq 9.2 (OCaml 4.14.2).
+Cross target downloaded into a temporary sysroot. Rust release SHA-256 cfde7cdda580f5b13d181b252c2f7736a5f634840b65a516eaa25fb2ae791002.
+
+$ env PATH=/private/tmp/hilbert-wasm.xMl1AA/package/bin:$PATH WASM_SYSROOT=/private/tmp/hilbert-wasm.xMl1AA/rust-std-1.67.1-wasm32-unknown-unknown/rust-std-wasm32-unknown-unknown WASM_LINKER=/Users/akuklev/.rustup/toolchains/stable-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/rust-lld bash hilbert-rust/wasm/build.sh /private/tmp/hilbert-wasm.xMl1AA/final
+Build directory /private/tmp/hilbert-wasm.xMl1AA/final
+hilbert.rs  127 lines
+hilbert.table  116 lines
+verify.rs  163 lines
+hilbert.wat  267 lines
+verify.mjs  102 lines
+hilbert.wat  267 lines
+verify.mjs  102 lines
+rustc 1.67.1 (d5a82bbd2 2023-02-07)
+1.0.36 (git~1.0.37)
+622 accepted, 4701 rejected on 3 module(s)
+WAT file             physical lines    functions    WASM bytes
+rust-baseline.wat              9403           78         27078
+hilbert.wat                     267           22          2362
+hilbert-flat.wat                885           22          2362
+exit 0
+Distributed binaries and both flat disassemblies compare byte for byte with this rebuild.
+The reassembled Rust module is 25169 bytes; re-disassembly is byte-identical to rust-baseline.wat.
+
+$ (cd hilbert-rust/wasm && node verify.mjs && node verify.mjs hilbert.wasm)
+622 accepted, 4701 rejected on 2 module(s)
+622 accepted, 4701 rejected on 1 module(s)
+exit 0
+
+$ node hilbert-rust/wasm/catalogue.mjs hilbert-rust/wasm/hilbert.wasm /private/tmp/hilbert-rust.mcTkc7/HilbertExamples.v > /private/tmp/hilbert-wasm.xMl1AA/accept/WasmExamples.v
+$ cmp /private/tmp/hilbert-wasm.xMl1AA/accept/WasmExamples.v /private/tmp/hilbert-rust.mcTkc7/HilbertExamples.v
+$ (cd /private/tmp/hilbert-wasm.xMl1AA/accept && /Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq compile -q -Q /private/tmp/hilbert-rust.mcTkc7/build/default/theories PTSrk -Q /private/tmp/hilbert-rust.mcTkc7/build/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /private/tmp/hilbert-rust.mcTkc7/build/default/theories/Interpretation_of_R Interpretation_of_R -Q /private/tmp/hilbert-rust.mcTkc7/build/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity WasmExamples.v)
+Warning:
+/private/tmp/hilbert-rust.mcTkc7/build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Each command exited 0. The generated file contains 396 pairs, SHA-256 26eeef3d54444b0ecb88a6a54d9a9d3e7deaa967963365c96aca1ac1c0b3cbb6.
+
+$ env TMPDIR=/private/tmp TEXMFCACHE=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache TEXMFVAR=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache bash hilbert-rust/build-paper.sh wat
+Paper build directory /private/tmp/hilbert-paper.MSbxq6
+hilbert.wat  267 lines
+verify.mjs  102 lines
+hilbert.wat  267 lines
+verify.mjs  102 lines
+Output written on Hilbert-PTS-rk-WAT.pdf (15 pages, 122967 bytes).
+exit 0, including extraction and comparison of both PDF attachments. Ghostscript 10.07 rendered 29 complete numbered listings (267 WAT lines, 102 test lines), and all three authors appear.
+The original Rust edition also rebuilt in a separate directory and passed its documentation example and all seven tests.
+
+Initial dependency fetches exited 6 due to sandbox DNS. Scoped downloads succeeded. The first WAT paper build exited 1 because a percent sign was interpreted as a Markdown-TeX command; the next exited 1 on an overwide table. The corrected paper passed with no missing characters, overfull boxes, undefined references or hyperref warnings.
+
+Distributed SHA-256 hashes:
+f7d64726de91209314b80532b8f97034b35aee4f77e107f5dc4d30264714ebb7  hilbert.wat
+fe825e47b4375ee98a44e9b8d2b106c67537bc78349c6b8910ac813e15e538d2  hilbert.wasm
+0985a8e2cb670a54eeac89d0f925710dd5bf4065d2f04117a59c67608f209d1d  rust-baseline.wat
+2823fc41ae6d5f462590807983190744c3a6c14cf275d7cfab3cf1f8f90b074a  rust-baseline.wasm
+f4fdbf53176eaa2f6006c9dc72ded4813eebc031222cb4ee76be0c2b9dbe9559  hilbert-flat.wat
+34ee48a8950c06e130bb26d4cae482ed521bb870721ea1c8abb86d8000f9e4e9  verify.mjs
+931f95897f4c156ee10c34a7661d4770aaed32cc2bbb0e2f66683058e93ecdcf  Hilbert-PTS-rk-WAT.tex
+bf0fd2996a600834a0472297a4f3029c13540876f11e9407c842a46ec679ec7b  Hilbert-PTS-rk-WAT.pdf

@@ -1,0 +1,53 @@
+{
+  "archived_source_count": 10,
+  "closed": [
+    "ManuscriptReachSetup.Endpoint.first_bill",
+    "ManuscriptReachSetup.Endpoint.at_middle",
+    "ManuscriptReachSetup.Endpoint.from_window",
+    "ManuscriptReachSetup.Models.copy",
+    "ManuscriptReachSetup.Models.allocate",
+    "ManuscriptReachSetup.Source.copy",
+    "ManuscriptReachSetup.Source.open_packet",
+    "ManuscriptReachSetup.Standalone.prepare",
+    "ManuscriptReachSetup.Standalone.allocate",
+    "ManuscriptReachSetup.Endpoint.donor_prices",
+    "ManuscriptReachSetup.Endpoint.oracle_room"
+  ],
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "coverage_sha256": "4657f804b4fb6743016617bb65a83baab5d918ca9c5abcb2b65e0174a0063e03",
+  "direct": 20,
+  "evidence_archive_sha256": "883434d7cb78579b188146daeb4ea45930034b20e64a9aa5a3583c6aea96e333",
+  "focus": 4,
+  "focus_roots": [
+    "ManuscriptReachSetup.Endpoint",
+    "ManuscriptReachSetup.Models",
+    "ManuscriptReachSetup.Source",
+    "ManuscriptReachSetup.Standalone"
+  ],
+  "freeze_sha256": "5b9e2ebc54168d83824c7426826e4b874efc8eb6b6748b29b57d51fc7adf6fc0",
+  "loaded": 3201,
+  "parents": {
+    "docs/direct-r-handoff/verification/step2-parallel-continuation/descendant-formation/macos-evidence.tar.gz": "47fbb61c0788f8bb38896de363d5bd6f7f50eeee417c6cce7f95327b941fb813",
+    "docs/direct-r-handoff/verification/step2-parallel-continuation/descendant-formation/sources.tar.gz": "4ad71e134c585881db66e0e60c2f878730324d9b05f45f343f83bf8075e74b0c",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-pass/erasure-substitution/registered.tar.gz": "80c31b97169c8677e35608505fa91b217207c68d5c289b7b46cdfb75e03bdd14",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-pass/product-fields.tar.gz": "ae4a29923eca00432dabcafb5ae66dadf14ab0468b1a610ff69ddff1525668d3",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-pass/registered-product-fields.tar.gz": "fbd2b7c79b8f18446a9c042bd1bd1604ca4ffffa5f97c2f2d08612f361c80fcc"
+  },
+  "previous_receipt_sha256": "dd178faa508cbf45bfeac7873d1aa2fe26b76807bc28c2a8fabc4b3d0dec40e0",
+  "prior_only": 3181,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_count": 150,
+  "project_source_count": 3000,
+  "reports": 11,
+  "source_archive_sha256": "7f37174c8c9172d6faa7c663f603692e91a91f5dc48c20583a4cf3a51361fd0e",
+  "target_sha256": "0d3da8ed2f99e74f4dbbea0dcd5a40560715c76407522bc4fd397b7ab6bc8e51",
+  "uncovered": 0,
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

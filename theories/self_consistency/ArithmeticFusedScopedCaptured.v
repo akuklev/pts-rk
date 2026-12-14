@@ -1,7 +1,7 @@
 (** The actual retained prefix supplies its own small-lookup certificate
     and therefore enters the restricted transport path without an oracle. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds
   ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
   ArithmeticFiniteSetActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypingOffsetParameters
@@ -25,7 +25,7 @@ Local Abbreviation ctx P n D:=(ArithmeticCheckerFacts.fact (Q.scope_table P) (Su
 Local Abbreviation old:=ArithmeticFusedFutureTyping.possible.
 Local Abbreviation pre:=ArithmeticFusedFutureAnchor.start.
 Local Abbreviation dest a n X u V:=(ArithmeticFusedInsertionPaths.node (Add Zero a) (Add n a) X u V).
-Local Ltac field H0:=first [exact H0|exact (and_left _ _ _ H0)|let K:=constr:(and_right _ _ _ H0) in field K].
+Import EAProofTactics.ProjectField.
 
 Definition first G P r n D t A a X e m u V data (typed:derives G (pre P n D a X e data))
   (root:derives G (Le r n)) (room:derives G (W.room (wp P r (Add a e) m)))

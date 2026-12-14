@@ -1,0 +1,72 @@
+{
+  "logical_name": "ManuscriptFundedBetaEndpoint",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "isolated_object_path": "/Users/akuklev/air/pts-rk/_build/dec2-funded-beta-endpoint",
+  "units": {
+    "Incoming": {
+      "start": "2026-12-02T02:01:24.225515+00:00",
+      "end": "2026-12-02T02:01:28.028437+00:00",
+      "exit": 0,
+      "sha256": {
+        "Incoming.v": "ff17fc25b3c0455d9cb80034fb11a416b39a12632e4723073e4f78d9ab0b241a",
+        "Incoming.log": "f1921df8640589d6bef9f36a1f392ffb045fcedc1968464fd1a269024415f002",
+        "Incoming.vo": "c4cd02b28f812779e8bbeb51990dee120f3849f4489242281bac76c21a8a0862"
+      },
+      "closed": 0
+    },
+    "Depths": {
+      "start": "2026-12-02T02:02:39.988216+00:00",
+      "end": "2026-12-02T02:02:42.721322+00:00",
+      "exit": 0,
+      "sha256": {
+        "Depths.v": "e7b912fbc68d4e20a32c2a449273bf610ec2938af38b05fa190068fe65f75ad7",
+        "Depths.log": "7821ae8028128f87c20cdeb33cfdc63ddee6697d57c8fba78d5b53f0173695b7",
+        "Depths.vo": "e7acd0d6c62f738dc28c1dbbbbc722ad57fd85249a423c2407f0d6ed5a095801"
+      },
+      "closed": 0
+    },
+    "Finish": {
+      "start": "2026-12-02T02:04:10.675496+00:00",
+      "end": "2026-12-02T02:04:22.923568+00:00",
+      "exit": 0,
+      "sha256": {
+        "Finish.v": "a550b2d208b565ad859635a409d9412d96140ade40c3b989cc8b190fc52308a6",
+        "Finish.log": "12ec84cb7cf69e3784cb713f0358a52e0c4c67fcd01fb1bb84a92a2221a97eec",
+        "Finish.vo": "8199502f876e751db7f0de370ff73020a385edb7c062326d3b286e91549e8559"
+      },
+      "closed": 1
+    },
+    "Endpoint": {
+      "start": "2026-12-02T02:04:23.062277+00:00",
+      "end": "2026-12-02T02:04:30.071552+00:00",
+      "exit": 0,
+      "sha256": {
+        "Endpoint.v": "afcc16caecc4f102ec6525b0c73c9b88c391a041809c13330c4784d208304036",
+        "Endpoint.log": "420a582bba99904289dd0cfb7c848780a9e2bd275ef0eecbf9d915d5ba427739",
+        "Endpoint.vo": "0ca5947034d87f7e650788620bba0887b48ad31546194aab2154b2e13c1e8658"
+      },
+      "closed": 1
+    },
+    "Receipt": {
+      "start": "2026-12-02T02:05:10.928055+00:00",
+      "end": "2026-12-02T02:05:22.455139+00:00",
+      "exit": 0,
+      "sha256": {
+        "Receipt.v": "f2deecbcfe4023399f33207ff582abef78bcde9507cfae2a8bb6bb1f5b1b3456",
+        "Receipt.log": "c50afcdf1119fd70fb12c06b508b2bcd9c30292c6ba0413b194e9d2eeb8db8cb",
+        "Receipt.vo": "64d6510b6eab6c08d20554fd45e50de86f10417825ab8b34eb7a4049e940432c"
+      },
+      "closed": 1
+    }
+  },
+  "dune_sha256": "51c3068856d4d9dde4cef52b8f093eb0df694fc62ccc8acc6f17a0871d73845d",
+  "archive_sha256": "93837d9b72485d2c08b9af02ea98df6ca97d739ce6460e753facdf5852f37576",
+  "kernel": "rocq check -o -norec on all four source modules, the public ascription, Corelib.ssr.ssrunder and Stdlib.Arith.PeanoNat",
+  "kernel_exit": 0,
+  "pristine_context_match": true,
+  "pristine_kernel": "/Users/akuklev/air/pts-rk/_build/funded-source-accept.MHYZCMIw/pristine-kernel.log",
+  "pristine_kernel_sha256": "40d1889b53bb176cbb8dc2df94f924206cb3317ef61cd4ec5a998e7ce9145439",
+  "independent_probe": "Definition layout : Site.at_layout true := Endpoint.at_layout.",
+  "integration": "An earlier optional probe also imported an existing Inspect.vo in the separate source-completion scratch. It had a different ManuscriptCutScope.Tip fingerprint. The successful type ascription imports Site directly. The enclosing at_visit and whole-graph recursive build belong to the joint run."
+}

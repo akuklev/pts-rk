@@ -1,0 +1,19 @@
+# Open inputs to the direct classifier
+
+The published predicate `A(p,w)` fixes a numerical proof code and a witness bound. The previous binary classifier quantified over two arbitrary Church trees and used different programs to interpret the proof tree as a number and as a serialized derivation. Its every-standard-pair theorem remains valid. The symbolic admission experiment found a failure on other inputs.
+
+For every number `p`, use the one-element list whose sole digit is the unary tree for `p`. The old integer program returns `p`. The parser consumes the sole digit as its sentinel and returns the empty tree. No original source code encodes as the empty tree. At `p` equal to the genuine application in `Second.before j`, both required source-child addresses are absent. All eight original telescope premises have actual closed annotated witnesses for the positive proof query and its actual witness bound. The same choice of input and empty source works conditionally on success for *any* opcode, including the Bottom query. [Numerical and parser equations](Alias.v) · [All eight original premises](Telescope.v)
+
+The failure also has an object-language test. Replace only the conclusion of the old positive-query telescope by the assertion that its source has an outer node. This assertion computes to Bottom at an empty source and admits the same explicit inhabitant at every fork. `Presence.refuter` constructs a closed original PTS term from that proposed uniform assertion to Bottom. The test uses an accepted application. It needs no derivation of closed Bottom. [Nonempty-source test and refutation](Presence.v)
+
+## Repaired classifier
+
+`Fixed.classifier Op.BottomQuery` uses the same eight premises and the same published arithmetic query. Both readers first normalize their raw word. The empty word represents zero. A nonempty word gets a leading one and all remaining digits are interpreted as bits. The proof word and the bound word use the same numerical convention. Every finite input normalizes to the canonical spelling of its value, and normalization fixes every original standard spelling. Each ordinary pair retains its original observation and effective specialization. [Normalizer](Normalize.v) · [Original and repaired telescope layouts](Interface.v) · [Closed rank and attacker](Fixed.v)
+
+For arbitrary finite words, `Admission.applications` takes successful execution of the repaired programs and returns a checked original source at the exact parser output. It supplies both original normalized typing premises at every actual application occurrence through the existing source-coverage theorem. This is a Rocq deduction from concrete machine execution. The direct consistency witness still requires an annotated PTS term that works on a variable evaluation proof in the target telescope. [Arbitrary-word admission](Admission.v)
+
+## Reading an open evaluation proof
+
+`Trace.read` is a closed original PTS term polymorphic in the claim and its evaluation proof. It records rule tags, data fields and premise traces using the Church algebra of the output. For composition, `Trace.opens_both` verifies the computation with the two subproofs and the intermediate value still variables. Composition here is an evaluator instruction. Recovering a certified source typing premise from this trace remains open.
+
+The structural generator used by the source cursor has rank six on precisely the trace just read. The evaluation fold accepts a motive returning rank one. `Trace.low_generation_impossible` proves that assigning rank one to this generator family violates uniqueness of original typing. A pointwise elimination that directly discharges a consumer, or a separately indexed and generated execution history, still needs a proof. [Open reader, computation and rank boundary](Trace.v) · [Executable checks](../../../../docs/direct-r-handoff/verification/direct-word/)

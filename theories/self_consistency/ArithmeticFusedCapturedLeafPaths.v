@@ -1,7 +1,7 @@
 (** A returned variable can be observed through every retained insertion using
     its readout typing and the context's recovered lookups. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticAdditionCancellation ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticArgumentPruning ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
@@ -20,7 +20,7 @@ Module ArithmeticFusedCapturedLeafPaths.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation Q := ArithmeticTypingOffsetParameters.parameters.
 Local Abbreviation var := (unary StructuralCodes.TVar).
 Local Abbreviation sort := (unary StructuralCodes.TSort).
@@ -31,7 +31,6 @@ Local Abbreviation node := ArithmeticFusedInsertionPaths.node.
 Local Abbreviation rn := rename_term.
 Local Abbreviation raw P op xs := (fact (ArithmeticTypingOffsetParameters.out_original P)
   (Succ (ArithmeticTypingOffsetParameters.out_bound P)) op xs).
-Local Ltac field h := first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
 
 Definition index_witness G (P:Q) n D a i A (m:derives G (ArithmeticTypingOffsetSetup.conditions P))
  (ctx:derives G (ArithmeticFusedLookupRecovery.result P n D))

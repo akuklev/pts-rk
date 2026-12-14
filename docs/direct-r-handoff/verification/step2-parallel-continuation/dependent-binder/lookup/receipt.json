@@ -1,0 +1,376 @@
+{
+  "archived_source_count": 36,
+  "closed": [
+    "ManuscriptLookupCaller.AtTrace.at_lookup",
+    "ManuscriptLookupCaller.ContextChild.occurs",
+    "ManuscriptLookupCaller.ContextChild.joint",
+    "ManuscriptLookupCaller.Endpoint.variable",
+    "ManuscriptLookupCaller.Endpoint.tagged",
+    "ManuscriptLookupCaller.Endpoint.paired",
+    "ManuscriptLookupCaller.Funding.from_occurrence",
+    "ManuscriptLookupCaller.Intake.lookup",
+    "ManuscriptLookupCaller.Readback.tagged",
+    "ManuscriptLookupCaller.Readback.in_context",
+    "ManuscriptLookupCaller.Writer.write",
+    "ManuscriptLookupExtension.Endpoint.incoming",
+    "ManuscriptLookupExtension.Endpoint.rule_extend",
+    "ManuscriptLookupExtension.Extension.from_child",
+    "ManuscriptLookupExtension.Receiver.packet",
+    "ManuscriptLookupExtension.Step.newest",
+    "ManuscriptLookupExtension.Step.older",
+    "ManuscriptLookupInduction.Cases.all_rules",
+    "ManuscriptLookupInduction.Child.forward",
+    "ManuscriptLookupInduction.Child.extension",
+    "ManuscriptLookupInduction.Funding.first",
+    "ManuscriptLookupInduction.Query.install",
+    "ManuscriptLookupInduction.Query.read",
+    "ManuscriptLookupInduction.Walk.run",
+    "ManuscriptLookupInduction.Walk.at_typing_request",
+    "ManuscriptLookupInduction.Walk.at_typing",
+    "ManuscriptLookupPhysical.Allocate.from_children",
+    "ManuscriptLookupPhysical.Allocate.from_extension",
+    "ManuscriptLookupPhysical.Cases.split",
+    "ManuscriptLookupPhysical.Cases.promote",
+    "ManuscriptLookupPhysical.Physical.at_receiver",
+    "ManuscriptLookupPhysical.Physical.newest",
+    "ManuscriptLookupPhysical.Physical.prefix",
+    "ManuscriptLookupPrice.AtLookup.newest",
+    "ManuscriptLookupPrice.AtLookup.older",
+    "ManuscriptLookupPrice.Schedule.bill",
+    "ManuscriptLookupPrice.Schedule.paid",
+    "ManuscriptLookupPrice.Schedule.dispatch",
+    "ManuscriptLookupPrice.Schedule.digits",
+    "ManuscriptLookupFull.Carry.same",
+    "ManuscriptLookupFull.Carry.at_receiver",
+    "ManuscriptLookupFull.Extension.small",
+    "ManuscriptLookupFull.Extension.from_receipt",
+    "ManuscriptLookupFull.Extension.forget",
+    "ManuscriptLookupFull.Invariant.small",
+    "ManuscriptLookupFull.Invariant.from_port",
+    "ManuscriptLookupFull.Invariant.read",
+    "ManuscriptLookupFull.Invariant.typed",
+    "ManuscriptLookupFull.Mark.choose",
+    "ManuscriptLookupFull.Mark.at_key",
+    "ManuscriptLookupFull.Port.newest",
+    "ManuscriptLookupFull.Port.older",
+    "ManuscriptLookupFull.Port.typed",
+    "ManuscriptLookupFull.Rows.small",
+    "ManuscriptLookupFull.Rows.read",
+    "ManuscriptLookupPublish.Cost.price",
+    "ManuscriptLookupPublish.Donor.at_key",
+    "ManuscriptLookupPublish.Donor.head",
+    "ManuscriptLookupPublish.Publish.newest",
+    "ManuscriptLookupPublish.Publish.older",
+    "ManuscriptLookupPublish.Repack.publish",
+    "ManuscriptLookupPublish.Separate.newest",
+    "ManuscriptLookupPublish.Separate.older",
+    "ManuscriptLookupInduction.Walk.at_request"
+  ],
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "coverage_sha256": "e1007e4138e1890929e4c252981283d04c41f258b7f43290ac5eaa2f469ac3a6",
+  "direct": 37,
+  "directly_checked_registrations": 7,
+  "evidence_archive_sha256": "9331dc27caa8f83428fa0972cbb707df8a5c3a20ab83f5ffda42c850c20a031f",
+  "focus": 32,
+  "focus_roots": [
+    "ManuscriptLookupCaller.AtTrace",
+    "ManuscriptLookupCaller.ContextChild",
+    "ManuscriptLookupCaller.Endpoint",
+    "ManuscriptLookupCaller.Funding",
+    "ManuscriptLookupCaller.Intake",
+    "ManuscriptLookupCaller.Readback",
+    "ManuscriptLookupCaller.Writer",
+    "ManuscriptLookupExtension.Endpoint",
+    "ManuscriptLookupExtension.Extension",
+    "ManuscriptLookupExtension.Receiver",
+    "ManuscriptLookupExtension.Step",
+    "ManuscriptLookupFull.Carry",
+    "ManuscriptLookupFull.Extension",
+    "ManuscriptLookupFull.Invariant",
+    "ManuscriptLookupFull.Mark",
+    "ManuscriptLookupFull.Port",
+    "ManuscriptLookupFull.Rows",
+    "ManuscriptLookupInduction.Cases",
+    "ManuscriptLookupInduction.Child",
+    "ManuscriptLookupInduction.Funding",
+    "ManuscriptLookupInduction.Query",
+    "ManuscriptLookupInduction.Walk",
+    "ManuscriptLookupPhysical.Allocate",
+    "ManuscriptLookupPhysical.Cases",
+    "ManuscriptLookupPhysical.Physical",
+    "ManuscriptLookupPrice.AtLookup",
+    "ManuscriptLookupPrice.Schedule",
+    "ManuscriptLookupPublish.Cost",
+    "ManuscriptLookupPublish.Donor",
+    "ManuscriptLookupPublish.Publish",
+    "ManuscriptLookupPublish.Repack",
+    "ManuscriptLookupPublish.Separate"
+  ],
+  "freeze_sha256": "29376a6232cedf2aed5d664fca1b7c641fc1a8c0adb6aea85f1f804e164498ec",
+  "independent_pristine": true,
+  "interface_probes": {
+    "Index-receipt": {
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "phase": "Index-1",
+      "reports": 1,
+      "source_sha256": "f4e3a4a876a9df30c3dd532443239d36ccd56326e8802351aad680061a5a3a2c"
+    },
+    "Joint-receipt": {
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "phase": "Joint-1",
+      "reports": 2,
+      "source_sha256": "e96184f593c436ac6e1b1fd9f210f16fba443310bd3bf95761cfd6a49654172d"
+    },
+    "Public-receipt": {
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "phase": "Public-1",
+      "reports": 1,
+      "source_sha256": "d5f8ac5a822cb0805315d9eeaaf1ce33256e07309a983258eae26cd4f7c00456"
+    },
+    "Write-receipt": {
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "phase": "Write-1",
+      "reports": 1,
+      "source_sha256": "3550bb3bc13ef2978e5a8c91aed25bfc8d8800a8744b22579e8633919c14d70c"
+    }
+  },
+  "loaded": 3298,
+  "normal": {
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/AtTrace.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/ContextChild.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Funding.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Intake.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Readback.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Writer.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Extension.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Receiver.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Step.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Cases.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Child.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Funding.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Query.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Walk.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/physical/Allocate.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/physical/Cases.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/physical/Physical.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/AtLookup.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/Schedule.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Carry.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Extension.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Invariant.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Mark.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Port.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Rows.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Cost.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Donor.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Publish.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Repack.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Separate.vo",
+    "earlier_registered": [
+      {
+        "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Readback.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Funding.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Extension.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Separate.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/physical/Allocate.vo",
+        "elapsed_seconds": 95,
+        "end": "2026-12-02T04:55:21Z",
+        "errors": [
+          "Error: Cannot load ManuscriptFormationHeight.Depth: no physical path bound to\nManuscriptFormationHeight"
+        ],
+        "exit": 1,
+        "log_sha256": "0cefc472a0364c06d6a3c47fb4af00072dbdde56262d8b214721fd404a29f352",
+        "requested": [
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Readback.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Funding.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Extension.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Separate.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/physical/Allocate.vo"
+        ],
+        "run": "run.cAUNW0",
+        "start": "2026-12-02T04:53:46Z"
+      },
+      {
+        "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Query.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Funding.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Readback.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Funding.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Extension.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Separate.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/physical/Allocate.vo",
+        "elapsed_seconds": 60,
+        "end": "2026-12-02T04:56:42Z",
+        "errors": [],
+        "exit": 0,
+        "log_sha256": "f1e087216a2631f34f8f9c678b5a88d499ee9db8355d651f522bd642065be350",
+        "requested": [
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Query.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Funding.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Readback.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Funding.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Extension.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Separate.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/physical/Allocate.vo"
+        ],
+        "run": "run.i4A0bk",
+        "start": "2026-12-02T04:55:42Z"
+      },
+      {
+        "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/AtTrace.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Writer.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Cases.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Extension.vo",
+        "elapsed_seconds": 56,
+        "end": "2026-12-02T05:01:17Z",
+        "errors": [
+          "Error: Cannot find a physical path bound to logical path\nBinary with prefix ManuscriptSourceDescendants.",
+          "Error: Cannot load ManuscriptSourceDescendants.Binary:\nno physical path bound to ManuscriptSourceDescendants"
+        ],
+        "exit": 1,
+        "log_sha256": "7671f74b474e1fd6c7f2e4be4d10bf0344e209d85693abe7f53b248143edc932",
+        "requested": [
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/AtTrace.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Writer.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Cases.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Endpoint.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Extension.vo"
+        ],
+        "run": "run.LwOlFH",
+        "start": "2026-12-02T05:00:21Z"
+      },
+      {
+        "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Invariant.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Port.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Endpoint.vo",
+        "elapsed_seconds": 42,
+        "end": "2026-12-02T05:02:40Z",
+        "errors": [
+          "Error: Cannot find a physical path bound to logical path\nBinary with prefix ManuscriptSourceDescendants.",
+          "Error: Cannot load ManuscriptSourceDescendants.Binary:\nno physical path bound to ManuscriptSourceDescendants"
+        ],
+        "exit": 1,
+        "log_sha256": "a8c13d2a52f2923e6355de4270fd279438334e903159a862bc5f550b16a8edcd",
+        "requested": [
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Endpoint.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Invariant.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Port.vo",
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Endpoint.vo"
+        ],
+        "run": "run.m05NN7",
+        "start": "2026-12-02T05:01:58Z"
+      }
+    ],
+    "elapsed_seconds": 48,
+    "end": "2026-12-02T05:04:29Z",
+    "errors": [],
+    "exit": 0,
+    "log_sha256": "69b1eb807e75a7953e0716785e25290c64a0581099c1bbf640b6824cca51f48e",
+    "requested": [
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/AtTrace.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/ContextChild.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Endpoint.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Funding.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Intake.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Readback.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/caller/Writer.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Endpoint.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Extension.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Receiver.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/extension/Step.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Cases.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Child.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Funding.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Query.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/induction/Walk.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/physical/Allocate.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/physical/Cases.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/physical/Physical.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/AtLookup.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/Schedule.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Carry.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Extension.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Invariant.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Mark.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Port.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/price/full/Rows.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Cost.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Donor.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Publish.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Repack.vo",
+      "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/regular/publish/Separate.vo"
+    ],
+    "run": "run.GoGKnO",
+    "start": "2026-12-02T05:03:41Z"
+  },
+  "parents": {
+    "docs/direct-r-handoff/verification/step2-parallel-continuation/descendant-formation/macos-evidence.tar.gz": "47fbb61c0788f8bb38896de363d5bd6f7f50eeee417c6cce7f95327b941fb813",
+    "docs/direct-r-handoff/verification/step2-parallel-continuation/descendant-formation/sources.tar.gz": "4ad71e134c585881db66e0e60c2f878730324d9b05f45f343f83bf8075e74b0c",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-pass/erasure-substitution/registered.tar.gz": "80c31b97169c8677e35608505fa91b217207c68d5c289b7b46cdfb75e03bdd14",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-pass/product-fields.tar.gz": "ae4a29923eca00432dabcafb5ae66dadf14ab0468b1a610ff69ddff1525668d3",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-pass/registered-product-fields.tar.gz": "fbd2b7c79b8f18446a9c042bd1bd1604ca4ffffa5f97c2f2d08612f361c80fcc"
+  },
+  "previous_receipt_sha256": "e504b6d47eba208889cc3cab6316b1099cc0d544354f707678dcbef87e0bb289",
+  "prior_directory": "..",
+  "prior_only": 3261,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_count": 150,
+  "project_source_count": 3097,
+  "registration_manifest_sha256": "e3f7374b28631d319287fe9bbd7c882f5d0f9f4e718b831bf317a6107c254eee",
+  "reports": 64,
+  "retained": {
+    "archive": "12d5210029e4c151ca15f3b2b45e3352919ef31fac7c8daa4ee837166aa839a6",
+    "receipt": "33ec877a2388154478492a4663f8d935869827918c7cd4c01397fd50bdfc0063"
+  },
+  "sealed_archive_readback": true,
+  "source_archive_sha256": "3d53372288d62b5cc0c5b81ecc2cc1aab5a14d07d373c372f6047068a9e5400b",
+  "target_sha256": "c9609f86801977391dfaa01b7825d6a0624a179ebbb16e8914e1a586a640b350",
+  "uncovered": 0,
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  },
+  "weekly": [
+    {
+      "count": 318,
+      "first": [
+        "2026-12-02T04:20:01.366Z",
+        69.0,
+        1796677218,
+        "primary"
+      ],
+      "last": [
+        "2026-12-02T04:36:33.248Z",
+        71.0,
+        1796677218,
+        "primary"
+      ],
+      "peak": 71.0,
+      "reset": 1796677218
+    },
+    {
+      "count": 1,
+      "first": [
+        "2026-12-02T04:36:25.851Z",
+        0.0,
+        1796790976,
+        "primary"
+      ],
+      "last": [
+        "2026-12-02T04:36:25.851Z",
+        0.0,
+        1796790976,
+        "primary"
+      ],
+      "peak": 0.0,
+      "reset": 1796790976
+    },
+    {
+      "count": 626,
+      "first": [
+        "2026-12-02T04:36:35.642Z",
+        0.0,
+        1796790982,
+        "primary"
+      ],
+      "last": [
+        "2026-12-02T05:07:05.574Z",
+        3.0,
+        1796790982,
+        "primary"
+      ],
+      "peak": 3.0,
+      "reset": 1796790982
+    },
+    {
+      "count": 1,
+      "first": [
+        "2026-12-02T04:51:49.050Z",
+        1.0,
+        1796790983,
+        "primary"
+      ],
+      "last": [
+        "2026-12-02T04:51:49.050Z",
+        1.0,
+        1796790983,
+        "primary"
+      ],
+      "peak": 1.0,
+      "reset": 1796790983
+    }
+  ],
+  "weekly_charge": {
+    "accounted": 3.0,
+    "latest": [
+      "2026-12-02T05:07:05.574Z",
+      3.0,
+      1796790982,
+      "primary"
+    ],
+    "new_peak": 3.0,
+    "old_last": 71.0,
+    "old_last_utc": "2026-12-02T04:36:33.248Z",
+    "old_start": 71,
+    "remaining_of_six": 3.0
+  }
+}

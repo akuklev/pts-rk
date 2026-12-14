@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptErasureScope)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticTyping ManuscriptArithmeticPass
+  ManuscriptArithmeticEquations ManuscriptObservationCost ManuscriptProbeDepth))

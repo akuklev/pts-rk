@@ -1,0 +1,296 @@
+{
+  "archive": "returned-callee-formation.tar.gz",
+  "archive_sha256": "af72b60aab63999bfec4528be2967d307fdc50388c28f8f91e6540a7f5705abd",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "groups": {
+    "caller": {
+      "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-returned-callee-formation/replay-e9_1nouq/caller",
+      "roots": {
+        "Caller": {
+          "closed": 2,
+          "source_sha256": "0ae36d5e397c6c1611976349c9823e3c69c58e3a41bc979cb2b1c88b1a15fa3f",
+          "vo_sha256": "6e557f6482be588b031fb93e6e9b8a5db980351b73cb3067e89891bbc8695e3a"
+        },
+        "Forwarded": {
+          "closed": 1,
+          "source_sha256": "2a132d2dce3cb69c80e8170875e3f82252918f050faa69ef4d299da095702ea4",
+          "vo_sha256": "c75cf46e2c4b94a1fac764aa677a92820b22bc1f1ff031b700a436d797d5dea9"
+        }
+      },
+      "runs": [
+        {
+          "command": [
+            "bash",
+            "caller.sh",
+            "Forwarded"
+          ],
+          "end": "2026-11-29T20:42:55.476751+00:00",
+          "exit": 0,
+          "log": "Forwarded.log",
+          "log_sha256": "f745d4bdd62f4e3b91d3f4aae02c53692d1c9dc061b7d0486cc87bb50f8ec7b5",
+          "start": "2026-11-29T20:42:40.681767+00:00"
+        },
+        {
+          "command": [
+            "bash",
+            "caller.sh",
+            "Caller"
+          ],
+          "end": "2026-11-29T20:43:02.996428+00:00",
+          "exit": 0,
+          "log": "Caller.log",
+          "log_sha256": "6d47b1c8ec12d3e31bc86384a47b37f7edecd5c8fd33d268b18fb9e528906f45",
+          "start": "2026-11-29T20:42:55.477968+00:00"
+        },
+        {
+          "command": [
+            "bash",
+            "caller.sh",
+            "kernel",
+            "Stdlib.Arith.PeanoNat",
+            "Corelib.ssr.ssrunder",
+            "-norec",
+            "ReturnedFormation.Forwarded",
+            "-norec",
+            "ReturnedFormation.Caller"
+          ],
+          "end": "2026-11-29T20:43:18.420044+00:00",
+          "exit": 0,
+          "log": "caller-kernel.log",
+          "log_sha256": "92fed593597dcae22afc0ea696f3c763a58409b5c5da3c3396c161984ed539a6",
+          "start": "2026-11-29T20:43:02.996823+00:00"
+        }
+      ],
+      "scripts": "caller.sh"
+    },
+    "check": {
+      "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-returned-callee-formation/replay-e9_1nouq/check",
+      "roots": {
+        "Application": {
+          "closed": 2,
+          "source_sha256": "2fb161bddef1682bcf1580dd9495968b6f2483430128401384581d5a08b35fcf",
+          "vo_sha256": "3083b6022ddf1a257fc605ed6df2c5290342594da10517759390f1f83f420b97"
+        },
+        "Formed": {
+          "closed": 1,
+          "source_sha256": "3177bad7dfe8aa2fe84ccbe862bd7ba2f9e09e47ad4e04c84d545f6b93db8843",
+          "vo_sha256": "b5b486aceec65e7d114bb79efddc49af3dfeed2c5bb8b4d06e1a12978b918763"
+        },
+        "ProductOutput": {
+          "closed": 1,
+          "source_sha256": "2c63405f1cf7a2b8d71c21f0853e2c08ab0f7809938369cc13500e3ecf0b320e",
+          "vo_sha256": "90841cdabc4c7bf036d1b6369ee9ea8835d61e59069637abb082f668f8e294db"
+        },
+        "Window": {
+          "closed": 2,
+          "source_sha256": "36f555f3644ba798a2dc54140c8a2cf50af09bfb72edd801d88806d4defa8af5",
+          "vo_sha256": "4bdca211c871f817dc5153fe96caa54170dccbf54837be3486f8d14b73c9b276"
+        }
+      },
+      "runs": [
+        {
+          "command": [
+            "bash",
+            "check.sh",
+            "ProductOutput.v"
+          ],
+          "end": "2026-11-29T20:42:42.683055+00:00",
+          "exit": 0,
+          "log": "ProductOutput.log",
+          "log_sha256": "fd73f71fa0e1163683460e9637c3052c7e45a185ed12beeac48f6e9459224993",
+          "start": "2026-11-29T20:42:40.680067+00:00"
+        },
+        {
+          "command": [
+            "bash",
+            "check.sh",
+            "Formed.v"
+          ],
+          "end": "2026-11-29T20:42:46.644240+00:00",
+          "exit": 0,
+          "log": "Formed.log",
+          "log_sha256": "1432cc5287b17a9fe799603ae8a04482fe94de9853bf212a8628fe17887e0e1d",
+          "start": "2026-11-29T20:42:42.684025+00:00"
+        },
+        {
+          "command": [
+            "bash",
+            "check.sh",
+            "Application.v"
+          ],
+          "end": "2026-11-29T20:42:51.966465+00:00",
+          "exit": 0,
+          "log": "Application.log",
+          "log_sha256": "6a7f28b76b3d928bfeae60acf24aaefc668d12f8ddcbd2f8adc9d3f67fdca670",
+          "start": "2026-11-29T20:42:46.645472+00:00"
+        },
+        {
+          "command": [
+            "bash",
+            "check.sh",
+            "Window.v"
+          ],
+          "end": "2026-11-29T20:43:00.676706+00:00",
+          "exit": 0,
+          "log": "Window.log",
+          "log_sha256": "00ec87bf37000f25dbe417c2470232b8c12af27d880740f03a66cf2889b2713b",
+          "start": "2026-11-29T20:42:51.968008+00:00"
+        },
+        {
+          "command": [
+            "bash",
+            "check.sh",
+            "kernel",
+            "Stdlib.Arith.PeanoNat",
+            "Corelib.ssr.ssrunder",
+            "-norec",
+            "ReturnedFormation.ProductOutput",
+            "-norec",
+            "ReturnedFormation.Formed",
+            "-norec",
+            "ReturnedFormation.Application",
+            "-norec",
+            "ReturnedFormation.Window"
+          ],
+          "end": "2026-11-29T20:43:15.957428+00:00",
+          "exit": 0,
+          "log": "check-kernel.log",
+          "log_sha256": "c02c8d7d54000d0f21868ff520e5a5105f9d5b82eba2f6832266a0432ab4fbe6",
+          "start": "2026-11-29T20:43:00.677354+00:00"
+        }
+      ],
+      "scripts": "check.sh"
+    },
+    "native": {
+      "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "cwd": "/Users/akuklev/air/pts-rk/_build/step2-returned-callee-formation/replay-e9_1nouq/native",
+      "roots": {
+        "Concrete": {
+          "closed": 2,
+          "source_sha256": "3f877be92a93717089dccb371082d00954953dad651a335b113e41159bc251db",
+          "vo_sha256": "bad2e020022afb70e64f3a072a1d149611a10bf1fd4ee4ba01c658de100227e4"
+        },
+        "Grades": {
+          "closed": 1,
+          "source_sha256": "270e0708523dfd94e90fb1054528d766057fb132eacfc117f297f44b9a9e09cb",
+          "vo_sha256": "8d5cceac4c6430444d10804c95eafc682ce4652da8171d7eabafc273356788c0"
+        },
+        "InstanceOnly": {
+          "closed": 2,
+          "source_sha256": "70f6b792d8301f2086e03831909a1c21cb2b895a8ae54cc2cdd2aa277b1b5c7f",
+          "vo_sha256": "05b30e04186279ce19dfd98b3ad1f0acf8e2a31e888cadecd22983964fd2a6f5"
+        },
+        "Native": {
+          "closed": 2,
+          "source_sha256": "7f3c47695e5c612f65c658f5997f06cc3992636d78ff62c2cd1c021eda76b26b",
+          "vo_sha256": "304327a5dcf73306baef90dc87a6590b7f69d8bd1cece4d5b4eea6a91f80e554"
+        }
+      },
+      "runs": [
+        {
+          "command": [
+            "bash",
+            "native.sh",
+            "Native.v"
+          ],
+          "end": "2026-11-29T20:42:41.731614+00:00",
+          "exit": 0,
+          "log": "Native.log",
+          "log_sha256": "ff497d1b89b38b983fc997539dac340ee66afa431b01ad721d7e7664043d9b83",
+          "start": "2026-11-29T20:42:40.680245+00:00"
+        },
+        {
+          "command": [
+            "bash",
+            "native.sh",
+            "Grades.v"
+          ],
+          "end": "2026-11-29T20:42:42.320853+00:00",
+          "exit": 0,
+          "log": "Grades.log",
+          "log_sha256": "c41c883812e59d04c4b5184faf707ccaf71fbbd6e511a6f9311104697f27de86",
+          "start": "2026-11-29T20:42:41.732731+00:00"
+        },
+        {
+          "command": [
+            "bash",
+            "native.sh",
+            "InstanceOnly.v"
+          ],
+          "end": "2026-11-29T20:42:43.167104+00:00",
+          "exit": 0,
+          "log": "InstanceOnly.log",
+          "log_sha256": "9f2658b851adf3db75360aa2a2a44d746b8d25dfe140f71286e26668fa9488a5",
+          "start": "2026-11-29T20:42:42.321586+00:00"
+        },
+        {
+          "command": [
+            "bash",
+            "native.sh",
+            "Concrete.v"
+          ],
+          "end": "2026-11-29T20:42:44.043459+00:00",
+          "exit": 0,
+          "log": "Concrete.log",
+          "log_sha256": "19e75d4f9011ff048dd778fc97b5e30ace696d6cf3997a79e5f8cdbae7625baf",
+          "start": "2026-11-29T20:42:43.168112+00:00"
+        },
+        {
+          "command": [
+            "bash",
+            "native.sh",
+            "kernel",
+            "Stdlib.Arith.PeanoNat",
+            "Corelib.ssr.ssrunder",
+            "-norec",
+            "ReturnedFormation.Native",
+            "-norec",
+            "ReturnedFormation.Grades",
+            "-norec",
+            "ReturnedFormation.InstanceOnly",
+            "-norec",
+            "ReturnedFormation.Concrete"
+          ],
+          "end": "2026-11-29T20:42:52.516207+00:00",
+          "exit": 0,
+          "log": "native-kernel.log",
+          "log_sha256": "af84c6e54c852829753ec05f1c41aa8b061661b10336d121df6c05400b92bc52",
+          "start": "2026-11-29T20:42:44.043984+00:00"
+        }
+      ],
+      "scripts": "native.sh"
+    }
+  },
+  "inputs_sha256": "87d9acc3f91f25783858352f2ca0da7ba1e3fef946484d65934580c469f49fbf",
+  "loaded": {
+    "caller": 3224,
+    "check": 3186,
+    "native": 298
+  },
+  "mode": "fresh compile and focused kernel check",
+  "namespace": "ReturnedFormation",
+  "replay": "replay-e9_1nouq",
+  "sources_and_scripts": {
+    "Application.v": "2fb161bddef1682bcf1580dd9495968b6f2483430128401384581d5a08b35fcf",
+    "Caller.v": "0ae36d5e397c6c1611976349c9823e3c69c58e3a41bc979cb2b1c88b1a15fa3f",
+    "Concrete.v": "3f877be92a93717089dccb371082d00954953dad651a335b113e41159bc251db",
+    "Formed.v": "3177bad7dfe8aa2fe84ccbe862bd7ba2f9e09e47ad4e04c84d545f6b93db8843",
+    "Forwarded.v": "2a132d2dce3cb69c80e8170875e3f82252918f050faa69ef4d299da095702ea4",
+    "Grades.v": "270e0708523dfd94e90fb1054528d766057fb132eacfc117f297f44b9a9e09cb",
+    "InstanceOnly.v": "70f6b792d8301f2086e03831909a1c21cb2b895a8ae54cc2cdd2aa277b1b5c7f",
+    "Native.v": "7f3c47695e5c612f65c658f5997f06cc3992636d78ff62c2cd1c021eda76b26b",
+    "ProductOutput.v": "2c63405f1cf7a2b8d71c21f0853e2c08ab0f7809938369cc13500e3ecf0b320e",
+    "RESULT.md": "4a9e2674f1580dc907f70f07a62229e83f5fe5b7f626a7b3ae2df46057f54c94",
+    "Window.v": "36f555f3644ba798a2dc54140c8a2cf50af09bfb72edd801d88806d4defa8af5",
+    "caller.sh": "24217dcfbc903638ba85a241020cb32e120ba0f1929d18aaf42b2b0c4dd531fa",
+    "check.sh": "bd7e19db1707ad8de9aa6c5cbc0f85bb926f7c8cb5de111d9f5b1c78e3ade35f",
+    "native.sh": "deb7ed71ce9dcbe2da792653da981e1f515b901938ccf93dd2e5ddf61d84819d",
+    "verify.py": "fc5408b4393a953787bbe999801b4b9bc747158058b1974c00311d2fa16dc200"
+  },
+  "version": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ]
+}

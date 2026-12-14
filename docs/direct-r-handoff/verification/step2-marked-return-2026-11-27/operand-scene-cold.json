@@ -1,0 +1,78 @@
+{
+  "pristine-build": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "dune",
+      "build",
+      "--root",
+      "/Users/akuklev/air/pts-rk/_build/step2-operand-scene-cold/pristine-sources",
+      "--build-dir",
+      "/Users/akuklev/air/pts-rk/_build/step2-operand-scene-cold/pristine-build",
+      "--cache=disabled",
+      "--display=short",
+      "--no-buffer",
+      "-j",
+      "4",
+      "theories/Ranks.vo"
+    ],
+    "cwd": "/Users/akuklev/air/pts-rk/_build/step2-operand-scene-cold/pristine-sources",
+    "end": "2026-11-27T05:19:06.535836+00:00",
+    "exit": 0,
+    "log_sha256": "ec20d0a89a9d9f5b914e9ab4205d3a562eb174af223c721c81c56393cd053b46",
+    "seconds": 3.6521688749999157,
+    "start": "2026-11-27T05:19:02.883682+00:00"
+  },
+  "pristine-kernel": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "rocq",
+      "check",
+      "-o",
+      "-bytecode-compiler",
+      "yes",
+      "-Q",
+      "/Users/akuklev/air/pts-rk/_build/step2-operand-scene-cold/pristine-build/default/theories",
+      "PTSrk",
+      "PTSrk.Ranks"
+    ],
+    "cwd": "/Users/akuklev/air/pts-rk/_build/step2-operand-scene-cold/pristine-sources",
+    "end": "2026-11-27T05:19:14.364028+00:00",
+    "exit": 0,
+    "log_sha256": "34a8fb9203ef30c3b3c63623e2f1fa7fde2501d39c452ba2cae5f7cfafe920df",
+    "seconds": 7.8237302909983555,
+    "start": "2026-11-27T05:19:06.540298+00:00"
+  },
+  "current-build": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "dune",
+      "build",
+      "--root",
+      "/Users/akuklev/air/pts-rk/_build/step2-operand-scene-cold/current-sources",
+      "--build-dir",
+      "/Users/akuklev/air/pts-rk/_build/step2-operand-scene-cold/current-build",
+      "--cache=disabled",
+      "--display=short",
+      "--no-buffer",
+      "-j",
+      "4",
+      "theories/self_consistency/PortableStep2Audit.vo"
+    ],
+    "cwd": "/Users/akuklev/air/pts-rk/_build/step2-operand-scene-cold/current-sources",
+    "end": "2026-11-27T09:59:05.609984+00:00",
+    "exit": 130,
+    "log_sha256": "7be85f1e5cec2766f04a3e298d995dc7693e5f7c36b14fda176de81c509e5db2",
+    "seconds": 14344.093994041992,
+    "start": "2026-11-27T05:19:14.370314+00:00"
+  },
+  "result": {
+    "error": "current-build exited 130; see /Users/akuklev/air/pts-rk/_build/step2-operand-scene-cold/current-build.log",
+    "status": "failed"
+  }
+}

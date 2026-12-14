@@ -1,0 +1,44 @@
+{
+  "namespace": "ManuscriptRetainedPrice",
+  "mode": "single-job incremental rocq compile -time; cached dependencies",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "workspace": "_build/retained-price.XSyKuH2Z",
+  "dune_sha256": "0e7904cb7e6889a39b8ff6b0fc62b9365050c68990c540b4c194cd145720bfef",
+  "compile_records": {
+    "Shell": {
+      "start": "2026-12-01T19:08:35.799096+00:00",
+      "end": "2026-12-01T19:08:39.170645+00:00",
+      "exit": 0,
+      "sha256": {
+        "Shell.v": "8c1512d499803312aeb117cd77a6c3f485412af8038ff465754a67dee7ee2bca",
+        "Shell.log": "f2cd667d970a8c687bb2f822ca582d5b13fa64395e358c21c24bbb15efa680f1",
+        "Shell.vo": "027cd64239306854f4ca5bfaaa898ab1abedf56a746e4613d9b2b43fc7ead37d"
+      },
+      "closed_reports": 4
+    },
+    "Transfer": {
+      "start": "2026-12-01T19:10:10.692793+00:00",
+      "end": "2026-12-01T19:10:15.912829+00:00",
+      "exit": 0,
+      "sha256": {
+        "Transfer.v": "69bd40cde8bbebc24e64b52e83e0a16e7f2906164463114383db4a761c3c441f",
+        "Transfer.log": "9f922fe93c7e6e6368d7c5c3e0f413313205bce9c46cf861772175a5f419c727",
+        "Transfer.vo": "6aaf72d88b9dcd5002f502eca8b41256bfe6798b9b72bfd81a9d9e20676fb622"
+      },
+      "closed_reports": 6
+    },
+    "Once": {
+      "start": "2026-12-01T19:12:55.027232+00:00",
+      "end": "2026-12-01T19:12:58.607041+00:00",
+      "exit": 0,
+      "sha256": {
+        "Once.v": "157fa8017c1f4aab4eb12fad2dcadb0a92d3113cb0d60c7d24eb4719124afdee",
+        "Once.log": "c81d606f3660ae841064b7779e60a65e88d909f3121d49c73b37041bb16489db",
+        "Once.vo": "cce19c84fd8c727be0ffb5fbd39f9031483d88fff8ab03a90f88d05dd0c45665"
+      },
+      "closed_reports": 4
+    }
+  },
+  "commands_and_logs": "incremental.tar.gz",
+  "archive_sha256": "5a96c2fd6114e61825379fdc2747f3aeef433b16579c28f150becb93d7a1b4c0"
+}

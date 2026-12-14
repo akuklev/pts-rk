@@ -2,7 +2,7 @@
     two independent frame observations may use different rank observers,
     depth bounds and local contexts. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport
  ArithmeticBinaryConstructors ArithmeticPairDeductions ArithmeticRankedGradeFunctionality ArithmeticRankedRedexProgram
  ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformLambdaView ArithmeticOccurrenceRouteAlternatives
@@ -11,12 +11,11 @@ Module ArithmeticFusedOccurrenceCopySweepRead.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction
- ArithmeticFusedOccurrenceCopySweepCode.ArithmeticFusedOccurrenceCopySweepCode.
+ ArithmeticFusedOccurrenceCopySweepCode.ArithmeticFusedOccurrenceCopySweepCode EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation lam:=(binary TLam).
 Local Abbreviation rk:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation models:=ArithmeticUniformStampObservers.models.
 Local Abbreviation view:=ArithmeticUniformLambdaView.parts. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation rank:=ArithmeticRankedRedexProgram.fact.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition reading G p q n A B l i j s k d m g al bl ag bg dom h h'
  (mp:derives G (models p))(mq:derives G (models q))
  (record:derives G (side (rk p)(p 4)n (lam A B)l i j s k))

@@ -1,14 +1,14 @@
 (** At domain grade zero the selected history yields an unconditional
     readback of the original raw substitution in its designated table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticBoundedBlockMapping ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticFusedZeroFrameWitnesses ArithmeticHereditaryNormalSetup
  ArithmeticGradedSourceRemainder ArithmeticSourceSubstitutionDestination ArithmeticSourceSubstitutionRawReadback ArithmeticTypedSourceParallelContractum
  ArithmeticParallelPassObservation ArithmeticParallelPassBounds ArithmeticSourceLocations ArithmeticTypedSourceReadbackWindow ArithmeticTypedSourceApplicationReadback
  ArithmeticTypedSourceReadbackReceipts ArithmeticTypedSourceLocalSweeps ArithmeticTypedModelSyntax ArithmeticSourceStageConstruction ArithmeticTypedSourceParallelFunding ArithmeticTermTowerBounds ArithmeticBoundedDigits.
 Module ArithmeticGradedSourceReadback.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation graded:=ArithmeticGradedSourceRemainder.graded.
 Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next.
 Local Abbreviation raw:=ArithmeticSourceSubstitutionRawReadback.raw.
@@ -18,8 +18,7 @@ Local Abbreviation ready:=ArithmeticParallelPassBounds.ready.
 Local Abbreviation readable:=ArithmeticTypedSourceApplicationReadback.readable.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
+Local Ltac carry m H law := ea_transport m H law.
 Definition forget G P q n t x L r u g (H:derives G (graded P q n t x L r u g)):derives G (next q n t x L r u).
 Proof. refine (ArithmeticBoundedBlockMapping.map_block 1 (q 0) G _ _ _ H);eapply and_left;apply here. Qed.
 Theorem receive G P a v p Z u r L g (D:derives G (raw P a)) (W:derives G (Le (a 0) v)) (M:derives G (ready v p))

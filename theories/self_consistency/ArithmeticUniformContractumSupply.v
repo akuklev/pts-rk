@@ -1,7 +1,7 @@
 (** Allocate the intermediate graphs of a copied contraction in EA and
     deliver its single result stamp in the observers fixed for the history. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax ArithmeticOrderDeductions ArithmeticCheckerFacts ArithmeticRankedOccurrenceInduction ArithmeticSourceModelWitnesses ArithmeticRankedRedexProgram ArithmeticOffsetSubstitutionSetup ArithmeticRankedLabelCeiling ArithmeticRankedSubstitutionResult ArithmeticRankedSubstitutionBudget ArithmeticRankedSubstitutionSupply ArithmeticStampCopyGuardedSource ArithmeticStampCopyGuardedSetup ArithmeticStampCopyGuardedSupply ArithmeticStampCopySupply ArithmeticStampCopyProgram ArithmeticStampCopyResult ArithmeticStampCopyLexicalWorkspace ArithmeticUniformStampObservers ArithmeticUniformStampSupply ArithmeticUniformContractumRows ArithmeticGuardedContractumCeiling ArithmeticGuardedContractumAmbient ArithmeticSuperdevelopmentSubstitutionInduction.
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax ArithmeticOrderDeductions ArithmeticCheckerFacts ArithmeticRankedOccurrenceInduction ArithmeticSourceModelWitnesses ArithmeticRankedRedexProgram ArithmeticOffsetSubstitutionSetup ArithmeticRankedLabelCeiling ArithmeticRankedSubstitutionResult ArithmeticRankedSubstitutionBudget ArithmeticRankedSubstitutionSupply ArithmeticStampCopyGuardedSource ArithmeticStampCopyGuardedSetup ArithmeticStampCopyGuardedSupply ArithmeticStampCopySupply ArithmeticStampCopyProgram ArithmeticStampCopyResult ArithmeticStampCopyLexicalWorkspace ArithmeticUniformStampObservers ArithmeticUniformStampSupply ArithmeticUniformContractumRows ArithmeticGuardedContractumCeiling ArithmeticGuardedContractumAmbient ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticUniformContractumSupply.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticStampCopyGuardedSource.ArithmeticStampCopyGuardedSource ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
 Local Abbreviation fs:=(nat->term).
@@ -21,7 +21,7 @@ Local Abbreviation graph:=ArithmeticStampCopySupply.copy_graph.
 Local Abbreviation rg:=ArithmeticRankedSubstitutionBudget.graph.
 Local Abbreviation rsize:=ArithmeticRankedSubstitutionBudget.cost.
 Local Abbreviation joint:=ArithmeticStampCopySupply.joint.
-Local Ltac moved m H L:=let v:=fresh in pose proof (m _ H) as v;rewrite L in v;exact v.
+Local Ltac moved m H L := ea_transport m H L.
 Definition lex G p s o P Z C l h A U D T V (F:fam G s P) (O:derives G (origins s o)) (L:derives G (limits s (p 0) A U D T)) (W:derives G (window p s))
  (Z0:derives G (rank s Z l h)) (CM:derives G (graph s C)) (CP:derives G (copy s C l))
  (MC:derives G (ArithmeticRankedLabelCeiling.model (cost s (sourceB P) (p 0) D) V)):derives G (fixed p s o l h).

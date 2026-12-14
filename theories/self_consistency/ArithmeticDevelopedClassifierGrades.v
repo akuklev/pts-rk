@@ -2,7 +2,7 @@
     classifier reading. The incoming and outgoing substitution values can
     differ, and the readback checkers and script lengths are independent. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticArgumentPruning ArithmeticDomainSyntax
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets ArithmeticTypedSourceProductTyping
  ArithmeticWorkerBodyLabelledLambda ArithmeticBetaProductTyping ArithmeticGreedyProductGrades ArithmeticGreedyClassifierGrades ArithmeticGreedyBetaInterfaces
@@ -11,15 +11,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticDevelopedClassifierGrades.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.TransportLift EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation pi:=(binary TPi).
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sort:=(unary TSort). Local Abbreviation xt:=(binary GExtend).
 Local Abbreviation typed:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation sorted:=ArithmeticWorkerBodyLabelledLambda.sorted.
 Local Abbreviation raw Q op xs:=(fact (syntax_table Q)(Succ(syntax_bound Q))op xs).
 Local Abbreviation interface:=ArithmeticGreedyBetaInterfaces.interface. Local Abbreviation prod:=ArithmeticFusedSymbolicReadProduct.product.
 Local Abbreviation adv:=ArithmeticFusedSymbolicClassifierAdvance.advanced.
-Local Ltac lift m a law:=let h:=fresh in pose proof(m _ a) as h;rewrite law in h;exact h.
-Local Ltac field a:=first[exact a|exact(and_left _ _ _ a)|let x:=constr:(and_right _ _ _ a) in field x].
 Theorem at_read G P n B v old new U t A C d terminal dom cod sh q D a b j L av bv e y
  (mp:derives G(conditions P))(ad:adv G n B v old new)(path:prod G n U t A C d old terminal dom cod sh)
  (caller:interface G q n D dom cod(pi a b)j L a b av bv)(reading:derives G(read P n new e y)):derives G(Eq y(pi a b)).

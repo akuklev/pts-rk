@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptFundedEntrance)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptPassRounds
+  ManuscriptArithmeticPass ManuscriptFormationGraph ManuscriptFundedFrame))

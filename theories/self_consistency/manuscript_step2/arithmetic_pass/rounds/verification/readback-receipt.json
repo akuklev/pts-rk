@@ -1,0 +1,21 @@
+{
+  "host": "l2hab",
+  "base_receipt": "7f840c4a3c62d9b7c2006ae972f32a8d9ebc1c2ecb32ef5ddd8391be63a53ebc",
+  "closed": [
+    "at_round",
+    "shared_field",
+    "descending",
+    "final_degree"
+  ],
+  "candidate_libraries": 2233,
+  "identical_context": true,
+  "sources": {
+    "RoundReadback.v": "2ca04b10d0dad013de0fd43cffbd5edb6d5e34f070818c333380035dfceeeef4",
+    "ReadbackProbe.v": "d1351d60631007501fd48725d88e10ea8544949f85e12cb0fcadd693bfb9a898",
+    "readback.py": "a09aa64304c36a10cd130186a1e5f120e472bab07c160c3e0b054c0db915d4dd"
+  },
+  "objects": {
+    "RoundReadback.vo": "03d0d560ba6fe8d4cb53edf048e359be978279fb1b0825848925a839f59eb094",
+    "ReadbackProbe.vo": "6d978e734f88586eed5c32b4c62e3929984ceba2bd28140e3878e1893b8c8ab5"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "endpoint": "ManuscriptHigherApplication.Realized.checked",
+  "kind": "pinned local one-job incremental Rocq compile",
+  "version": "Rocq 9.2, OCaml 4.14.2",
+  "fresh_dependency_audit": false,
+  "retrieved_utc": "2026-11-30T23:16:49.305574+00:00",
+  "dependencies_receipt": "receipt.json",
+  "scratch": "/Users/akuklev/air/pts-rk/_build/higher-application.2gRNQpSE",
+  "commands": [
+    "bash check RawServices",
+    "bash check DomainCodes",
+    "bash check Realized"
+  ],
+  "artifacts": {
+    "RawServices": {
+      "source_sha256": "0b881781a6669a8dd27694525412ef8950319bd848e7eb384bb780e9fcd64797",
+      "object_sha256": "0a12ceb731096c09fb04b25ecf673c45873b45064e12170deeb729490e95758a",
+      "log_sha256": "f683b703f07a88cd45f2dde248ee6239e5c1b8fe10a010ae2e43ca962563c87b",
+      "closed_reports": 0,
+      "exit": 0
+    },
+    "DomainCodes": {
+      "source_sha256": "6ea1eda305aa747a739f71f6932823d0e28006a3f2c742c61e8a4ca9d56bfc68",
+      "object_sha256": "3b35122fdb14e7d6c5ae07ce9236f92edcc5c58dbdcb17569c4cd6c198458e25",
+      "log_sha256": "fda468da58c3479de353ceb6044478df056a22d122ad6fa874673db26fa5c8f8",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Realized": {
+      "source_sha256": "db019222ce1e0740b0fa845211201f7cb8d9ca2c084762043def1b63d4923d7e",
+      "object_sha256": "588fe20e29a52e4a1ba0c54dda1412f27eb2aeddba01bb79c3187695a924a78b",
+      "log_sha256": "bbd9918089f54944d1cd6383934a294d98c172e312c86409dc4f2f44416f8b2c",
+      "closed_reports": 1,
+      "exit": 0
+    }
+  },
+  "logs_archive": "realized-incremental.tar.gz",
+  "logs_sha256": "33f3d80c2867a454163d8f47f804d549327938d05118163cbf5620afeabe3ee2",
+  "resolved_incremental_errors": [
+    "RawServices: missing nat annotation; unqualified finite-index lemma; pair-bound tactic goal count.",
+    "Realized: disambiguated structural atom and telescope extension."
+  ],
+  "remaining_premises": [
+    "original, pass, six and labels model rows",
+    "four literal width bounds, one for each model"
+  ]
+}

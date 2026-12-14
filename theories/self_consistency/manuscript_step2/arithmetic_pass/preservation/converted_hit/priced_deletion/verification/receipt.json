@@ -1,0 +1,226 @@
+{
+  "namespace": "ManuscriptPricedDeletion",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "mode": "Sequential incremental compilation against the local registered dependency cache. No shared Dune, cold recursive or pristine replay.",
+  "replay": "From the repository root run python3 _build/dec1-priced-deletion/check.py Tight Leaves Select SmallTable Pick Inputs Physical Formation Ledger Rows Allocated. The driver is archived as check.py and uses the pinned local opam switch.",
+  "units": {
+    "Tight": {
+      "source_sha256": "baaa87b9551e7c3e3548a33c6bc4275d177a1bc518562920f20474370cf57a7a",
+      "object_sha256": "fbc04b10b2a8927660438a61b3417ec11a78cfd09b5b50c4db52fee0b970d5f0",
+      "assumptions_closed": [],
+      "stage": "stages/Tight-1796101602169551000.json",
+      "log": "stages/Tight-1796101602169551000.log",
+      "start": "2026-12-01T05:06:42.169590+00:00",
+      "end": "2026-12-01T05:06:49.322065+00:00",
+      "exit": 0
+    },
+    "Leaves": {
+      "source_sha256": "4ee8a4c391704b7e52ce6fa6b92bdea4ddcf08cb912b8b7e2a50aec98a3c58d2",
+      "object_sha256": "1005576a53520d4c40bfb5ee652de0b4c4cf8fd35d6f2d58ece10681ad94df4b",
+      "assumptions_closed": [
+        "run"
+      ],
+      "stage": "stages/Leaves-1796101685137181000.json",
+      "log": "stages/Leaves-1796101685137181000.log",
+      "start": "2026-12-01T05:08:05.137217+00:00",
+      "end": "2026-12-01T05:08:09.940941+00:00",
+      "exit": 0
+    },
+    "Select": {
+      "source_sha256": "c785d8b5556690958ffc7fc343941c8aef654145e3f314bb6169774b1ce2a076",
+      "object_sha256": "0a004ba1eae681b9b688040c4cab1fb38375175f952bed5486f41698eb9fa6aa",
+      "assumptions_closed": [
+        "from_rows"
+      ],
+      "stage": "stages/Select-1796101772335339000.json",
+      "log": "stages/Select-1796101772335339000.log",
+      "start": "2026-12-01T05:09:32.335376+00:00",
+      "end": "2026-12-01T05:09:39.825128+00:00",
+      "exit": 0
+    },
+    "SmallTable": {
+      "source_sha256": "560e6b149559168aa570450c49504c85ad91bf5955ee1714a56d528ffa98cc6a",
+      "object_sha256": "70c6a74ef53d936555d9810c43ac445d83e812a91394dc110980c8f501b68b81",
+      "assumptions_closed": [
+        "select"
+      ],
+      "stage": "stages/SmallTable-1796101912278409000.json",
+      "log": "stages/SmallTable-1796101912278409000.log",
+      "start": "2026-12-01T05:11:52.278448+00:00",
+      "end": "2026-12-01T05:11:59.748650+00:00",
+      "exit": 0
+    },
+    "Pick": {
+      "source_sha256": "116a874f2edc27d36334eacfab85263faadc24c88def070b392e24b265f2bb74",
+      "object_sha256": "7afff0313b96c91eb63827dd900b957641ef0d99494f89ab3c38d5ce3b59b850",
+      "assumptions_closed": [
+        "read"
+      ],
+      "stage": "stages/Pick-1796101975804672000.json",
+      "log": "stages/Pick-1796101975804672000.log",
+      "start": "2026-12-01T05:12:55.804713+00:00",
+      "end": "2026-12-01T05:12:59.017471+00:00",
+      "exit": 0
+    },
+    "Inputs": {
+      "source_sha256": "e19c6b11931af1ce26ca5ed76fee951f8da64dd50cf44f0cc5885d883f69e217",
+      "object_sha256": "ad091b0b80ae1618295b26eff6bf1c45e074d9e030fe32d9e58a33e5a92809b6",
+      "assumptions_closed": [],
+      "stage": "stages/Inputs-1796102031954604000.json",
+      "log": "stages/Inputs-1796102031954604000.log",
+      "start": "2026-12-01T05:13:51.954643+00:00",
+      "end": "2026-12-01T05:13:55.373241+00:00",
+      "exit": 0
+    },
+    "Physical": {
+      "source_sha256": "56469b65cdcd3dbb7a5bd8464fef01ca0fb402a52ce98418aee044f8236a803a",
+      "object_sha256": "fa285766fad1c14fedc0acf717ccdeb661136cf632f22c2eadfbbf0fea122b5a",
+      "assumptions_closed": [
+        "from_cuts",
+        "from_link"
+      ],
+      "stage": "stages/Physical-1796102099112472000.json",
+      "log": "stages/Physical-1796102099112472000.log",
+      "start": "2026-12-01T05:14:59.112501+00:00",
+      "end": "2026-12-01T05:15:05.026851+00:00",
+      "exit": 0
+    },
+    "Formation": {
+      "source_sha256": "f60512bcc78300cb458b073b1200213b42af9706704c86f55bf422115b2da2d6",
+      "object_sha256": "6a13cfe81cd721a111b8cd4c1f42e70e9e176f8d2ac6a00f77a5a9b89ac141c0",
+      "assumptions_closed": [
+        "from_link"
+      ],
+      "stage": "stages/Formation-1796102345671700000.json",
+      "log": "stages/Formation-1796102345671700000.log",
+      "start": "2026-12-01T05:19:05.671732+00:00",
+      "end": "2026-12-01T05:19:10.002148+00:00",
+      "exit": 0
+    },
+    "Ledger": {
+      "source_sha256": "a6b1216653a3668072c89ae54dc6c278ae54a9aee6ff5cb6856519982a1c9454",
+      "object_sha256": "9a423fa1d1a549b64e23a0fa38a090c748a393c6968c31e221d158d1e388cf6d",
+      "assumptions_closed": [
+        "with_table",
+        "budget"
+      ],
+      "stage": "stages/Ledger-1796102397977639000.json",
+      "log": "stages/Ledger-1796102397977639000.log",
+      "start": "2026-12-01T05:19:57.977675+00:00",
+      "end": "2026-12-01T05:20:01.191541+00:00",
+      "exit": 0
+    },
+    "Rows": {
+      "source_sha256": "05cf1083b8e83ffbafa13d7a6244216f9d410f16728a5735677d7b107c6ccf12",
+      "object_sha256": "0d0c278c721b6343ce9083ff2fa0e111d503ffec551c738127301c99fafc7d01",
+      "assumptions_closed": [
+        "from_cuts"
+      ],
+      "stage": "stages/Rows-1796102433659504000.json",
+      "log": "stages/Rows-1796102433659504000.log",
+      "start": "2026-12-01T05:20:33.659546+00:00",
+      "end": "2026-12-01T05:20:37.987333+00:00",
+      "exit": 0
+    },
+    "Allocated": {
+      "source_sha256": "085905035ba55833ff9babe6e9c87202c925c24b2551a824f2dca64b321abf54",
+      "object_sha256": "bacdd1dad1186084c76f3e8b53ee30ca6a5e47ad528003bc93bbbfa86185d20e",
+      "assumptions_closed": [
+        "from_link"
+      ],
+      "stage": "stages/Allocated-1796102531240569000.json",
+      "log": "stages/Allocated-1796102531240569000.log",
+      "start": "2026-12-01T05:22:11.240610+00:00",
+      "end": "2026-12-01T05:22:16.250712+00:00",
+      "exit": 0
+    }
+  },
+  "failed_development_attempts": [
+    {
+      "unit": "Leaves",
+      "stage": "Leaves-1796101650627323000",
+      "exit": 1,
+      "diagnostic": "File \"./Leaves.v\", line 28, characters 125-129:\nError:  (in proof small): Attempt to save an incomplete proof",
+      "log_sha256": "cb46f85d3773d23a64ab27ccbe4e62ed76b3ad8e30dfd8173509cb5e623b50e3"
+    },
+    {
+      "unit": "Select",
+      "stage": "Select-1796101736392025000",
+      "exit": 1,
+      "diagnostic": "File \"./Select.v\", line 28, characters 26-31:\nError: The reference unary was not found in the current environment.",
+      "log_sha256": "7bc0138d774cad36ce3b8d70e0de699fc5195d2ba6c96bd82996f3049da6d3d8"
+    },
+    {
+      "unit": "Select",
+      "stage": "Select-1796101758146537000",
+      "exit": 1,
+      "diagnostic": "File \"./Select.v\", line 40, characters 3-36:\nError: The reference ArithmeticEquality.eq_reflexivity was not found",
+      "log_sha256": "111ad2c591c1ca9042f3b3eb5373723d6b2b4b47614eb7df8295975a1336e73f"
+    },
+    {
+      "unit": "SmallTable",
+      "stage": "SmallTable-1796101892494963000",
+      "exit": 1,
+      "diagnostic": "File \"./SmallTable.v\", line 49, characters 52-53:\nError: Cannot infer this placeholder of type \"term\" in",
+      "log_sha256": "2f6ba050f682f38a37af04a5276e4f3fa384cb9ecff8014a83a2ba3935045c47"
+    },
+    {
+      "unit": "Physical",
+      "stage": "Physical-1796102079086807000",
+      "exit": 1,
+      "diagnostic": "File \"./Physical.v\", line 39, characters 50-52:\nError: Syntax error: ',' or ')' expected after [term level 200] (in [term]).",
+      "log_sha256": "047606626e66b889f519f0eedc9667eefda894d6e576442c7834b3d64b1f6341"
+    },
+    {
+      "unit": "Formation",
+      "stage": "Formation-1796102186208203000",
+      "exit": 1,
+      "diagnostic": "File \"./Formation.v\", line 45, characters 59-60:\nError: Cannot infer this placeholder of type \"term\" in",
+      "log_sha256": "d11b8fad3d6938c025c63fa18dba2b7f882a4f4656e59c270c7c2cacd128792c"
+    },
+    {
+      "unit": "Formation",
+      "stage": "Formation-1796102321735202000",
+      "exit": 1,
+      "diagnostic": "File \"./Formation.v\", line 45, characters 59-77:\nError: Illegal application (Non-functional construction): ",
+      "log_sha256": "efe7e62456f2e4325a74a50e07f18bf7c8f7630ba5590fa22a18fa28206d91b6"
+    },
+    {
+      "unit": "Ledger",
+      "stage": "Ledger-1796102385164484000",
+      "exit": 1,
+      "diagnostic": "File \"./Ledger.v\", line 26, characters 36-37:\nError:",
+      "log_sha256": "0ac10e22ac14829ccd85f844d8144a6447494c89c49761cded0e11b46f630491"
+    },
+    {
+      "unit": "Allocated",
+      "stage": "Allocated-1796102466580001000",
+      "exit": 1,
+      "diagnostic": "File \"./Allocated.v\", line 32, characters 10-45:\nError: The reference ArithmeticOrderDeductions.reflexive was not found",
+      "log_sha256": "6b620059d0dedd4845d5ed286840a95e4600d82c7396e857abb2cf269b625bd0"
+    },
+    {
+      "unit": "Allocated",
+      "stage": "Allocated-1796102480930036000",
+      "exit": 1,
+      "diagnostic": "File \"./Allocated.v\", line 56, characters 1-72:\nError: Found no subterm matching \"rn ?M1331 (rn ?M1332 ?M1330)\" in pair.",
+      "log_sha256": "6e4e1dceedb8b1499ec212e72daf4ed608447a292d1776b1dfadb4e4647049f9"
+    },
+    {
+      "unit": "Allocated",
+      "stage": "Allocated-1796102499030718000",
+      "exit": 1,
+      "diagnostic": "File \"./Allocated.v\", line 58, characters 13-23:\nError: No such assumption.",
+      "log_sha256": "436675234a9af44d3b01ce0a8ccc60459cb8b4352ffaa0dc1d29d56eb296a85a"
+    },
+    {
+      "unit": "Allocated",
+      "stage": "Allocated-1796102513363121000",
+      "exit": 1,
+      "diagnostic": "File \"./Allocated.v\", line 58, characters 30-34:\nError:",
+      "log_sha256": "e8f82741e08be5839e5ec5c807a56684e0b8727b5e9250eb5aa7eec3871180a2"
+    }
+  ],
+  "closed_reports": 11,
+  "archive_sha256": "c3945405db5196270fbd4f4fb0130da894ea1c97db6c1de42eaf4e7b1e77a08c"
+}

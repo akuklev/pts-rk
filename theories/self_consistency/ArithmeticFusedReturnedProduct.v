@@ -1,7 +1,7 @@
 (** The two component grades of a reappearing product survive the actual
     hereditary computation, including the computation below its binder. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticFactTransport
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryFunctionality ArithmeticFusedBinderAssembly ArithmeticFusedSpineBinder
  ArithmeticFusedReturnedClassifier ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameActions ArithmeticFusedZeroFrameBounds ArithmeticFusedZeroFrameLeaves
@@ -14,7 +14,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedZeroFrameSyntax.ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameLeaves.ArithmeticFusedZeroFrameLeaves
  ArithmeticFusedZeroFrameWitnesses.ArithmeticFusedZeroFrameWitnesses ArithmeticFusedZeroStructuralInputs.ArithmeticFusedZeroStructuralInputs
- ArithmeticFusedZeroStructuralExecution.ArithmeticFusedZeroStructuralExecution.
+ ArithmeticFusedZeroStructuralExecution.ArithmeticFusedZeroStructuralExecution EAProofTactics.ProjectGet.
 Local Abbreviation sort:=(unary TSort).
 Local Abbreviation pi:=(binary TPi).
 Local Abbreviation ext:=(binary GExtend).
@@ -66,7 +66,6 @@ Proof.
 Qed.
 Definition fields k C A B a i b j c h (l:nat):=match l with
  |0=>k|1=>C|2=>A|3=>B|7=>a|8=>i|9=>b|10=>j|11=>c|12=>h|_=>Zero end.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Theorem from_source_scoped G O S w (v:nat->term) k C A B c h a i b j X Z
  (F:=ArithmeticFusedZeroFrameProvider.layout O S w) (M:ready G F) (P:ArithmeticFusedZeroFrameProvider.supplied_scoped G O S w)
  (bd:forall l,l<15->derives G (Le (v l) (box F))) (st:derives G (state F v k C))

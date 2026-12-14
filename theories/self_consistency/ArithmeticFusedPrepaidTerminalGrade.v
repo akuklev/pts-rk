@@ -1,7 +1,7 @@
 (** Ordinary terminal queries can exceed even the funded lookup grade.
     The inserted universe is chosen after the graded capacity is known. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticDigitBounds ArithmeticCallBounds
  ArithmeticCheckerProgram ArithmeticTermTowerBounds ArithmeticFusedBinderAllowance ArithmeticFusedGradedFunding
  ArithmeticFusedGradedLookup ArithmeticFusedFutureFamilyContext ArithmeticFusedCapturedNumerics ArithmeticFusedFutureFrameEntries
@@ -20,7 +20,7 @@ Local Abbreviation X:=ArithmeticFusedCapturedNumerics.carrier.
 Local Abbreviation num:=ArithmeticFusedReentryCarrier.ArithmeticFusedReentryCarrier.data.
 Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation one:=(Succ Zero).
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
+Import EAProofTactics.ProjectField.
 Definition ceiling s:=Add (X s) (duration s).
 Definition threshold s:=A.cap (F.seed s) (ceiling s).
 Definition cost w d h b x:=O.size (A.cap (F.context_seed w h d b) (Add x h)).

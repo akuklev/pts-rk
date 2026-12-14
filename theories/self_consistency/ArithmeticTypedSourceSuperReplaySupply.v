@@ -1,7 +1,7 @@
 (** The little superdevelopment graph can be selected inside EA or enlarged
     into an arbitrary common graph whose carriers cover the local calls. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticDomainDeductions ArithmeticDomainSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula
  ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticFiniteSetActions ArithmeticCallBounds ArithmeticAdditionCancellation ArithmeticPositiveMonotonicity ArithmeticPositiveClosureSyntax
  ArithmeticWorkerBodyParallelProgram ArithmeticSuperdevelopment ArithmeticTypedSourceSuperReplay ArithmeticTypedSourceSuperReplayData ArithmeticParallelPassBounds ArithmeticParallelPassBudget
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticTypedSourceSuperReplaySupply.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticParallelPassBounds.ArithmeticParallelPassBounds.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticParallelPassBounds.ArithmeticParallelPassBounds EAProofTactics.ProjectGet.
 Local Abbreviation extends:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation loc:=ArithmeticTypedSourceSuperReplayData.local.
 Local Abbreviation val:=ArithmeticTypedSourceSuperReplayData.value.
@@ -18,7 +18,6 @@ Local Abbreviation super:=ArithmeticSuperdevelopment.model.
 Local Abbreviation original:=ArithmeticCheckerFacts.model.
 Local Abbreviation reach:=ArithmeticWorkerBodyParallelProgram.pass.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition graph G w p X (Y:derives G (ready w p))
  (use:forall K f Z,extends G K f->derives K (loc (rename_term f w) (acted f p) Z)->derives K (rename_formula f X)):derives G X.
 Proof.

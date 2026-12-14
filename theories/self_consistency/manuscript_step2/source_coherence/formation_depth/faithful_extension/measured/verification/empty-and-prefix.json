@@ -1,0 +1,41 @@
+{
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "theorems": [
+    "ManuscriptFaithfulMeasured.Empty.empty",
+    "ManuscriptFaithfulPrefix.Read.from_extension"
+  ],
+  "stages": {
+    "empty": {
+      "exit": 0,
+      "start": 1796201354.520031,
+      "end": 1796201356.6163719,
+      "assumption_reports": 1
+    },
+    "joint": {
+      "exit": 0,
+      "start": 1796201415.0576289,
+      "end": 1796201423.385995,
+      "assumption_reports": 2
+    },
+    "kernel": {
+      "exit": 0,
+      "start": 1796201450.5466151,
+      "end": 1796201457.957984,
+      "assumption_reports": 0
+    }
+  },
+  "sources": {
+    "measured/Contract.v": "2a7974d245e289b7d72cccbb62f74246131c8a3473ab62e1d71613d889280168",
+    "measured/Empty.v": "8972be171bd360e4adb2e7ddef4dee6e72c8428bc19e5133c0bcfcaf8f1cb919",
+    "prefix/Read.v": "70541d3503da274b8fc67df47b977e5fa011a9ed243f2febb55f29771287707c"
+  },
+  "objects": {
+    "Contract.vo": "674ef51d5cb31791fd76159ff67abe83659b3a38ffac45856ab2ee4effacbe38",
+    "Empty.vo": "4675fa0723937b12029ebf16d152e18b9f935c211bd579f3b6124a92277fd111",
+    "Read.vo": "bad2c6a293d8e8562c3d640fe139570fc7babf20e09d8a4af0c1df4ae169ecc4"
+  },
+  "scope": "Direct kernel checks of Contract, Empty, Read and the joint probe. The focused kernel context matches the previous focused prefix check. Dependencies were loaded from the pinned cache.",
+  "prior_read_kernel_log_sha256": "cab5327b85f72d9b0194b1e72794ceb172b9812115d9c4ae67084faa7a6aac2f",
+  "evidence": "empty-and-prefix.zip",
+  "evidence_sha256": "113c57118629a7383e0dd99ffc6468ccf058e766e9bf5759768a6a2c0b2ec587"
+}

@@ -1,6 +1,6 @@
 (** The annotation and the body of an abstraction follow the same table at successive cutoffs. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDigitBounds
  ArithmeticAdditionCancellation ArithmeticRawNormalRecoverySyntax ArithmeticScopePolynomialRecovery ArithmeticWorkerBodyRankOneResult
  ArithmeticScopeCarrier ArithmeticFusedGradedBinder ArithmeticFusedAnnotationEdge ArithmeticFusedPathClosure ArithmeticStructuralCallBounds
@@ -15,12 +15,11 @@ Module ArithmeticFusedFramedLambdaPath.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation grd q a i:=(fact (ArithmeticTypingOffsetParameters.src_original q) (Succ (ArithmeticTypingOffsetParameters.src_bound q)) Natural [a;i]).
 Local Abbreviation ctx q n D:=(fact (ArithmeticTypingOffsetParameters.scope_table q) (Succ (ArithmeticTypingOffsetParameters.scope_bound q)) Context [n;D]).
 Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
 Local Abbreviation code:=ArithmeticWorkerBodyRankOneResult.code.
 Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Import ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks

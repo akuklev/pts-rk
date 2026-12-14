@@ -3,7 +3,8 @@
  (package pts-rk)
  (modules Core Presentation FiniteBasis ProductCatalogue Hilbert ProductHilbert
    IdentityCatalogue ConstantCatalogue SubstitutionCatalogue CatalogueHilbert
-   CatalogueEconomy CatalogueCompact ContextualHilbert ProductExposure ContextualSubstitution
+   CatalogueEconomy CatalogueCompact CatalogueProductCompression
+   ContextualHilbert ProductExposure ContextualSubstitution
    HilbertAbstraction CatalogueShapes HilbertReplay HilbertApplicative HilbertGeneration
    HilbertHeadReduction
    HilbertNeutral
@@ -43,7 +44,7 @@
  (name audit)
  (deps Core.vo Presentation.vo FiniteBasis.vo ProductCatalogue.vo Hilbert.vo
    ProductHilbert.vo IdentityCatalogue.vo ConstantCatalogue.vo
-   SubstitutionCatalogue.vo CatalogueHilbert.vo CatalogueEconomy.vo
+   SubstitutionCatalogue.vo CatalogueHilbert.vo CatalogueEconomy.vo CatalogueProductCompression.vo
    ContextualHilbert.vo ProductExposure.vo ContextualSubstitution.vo
    HilbertAbstraction.vo CatalogueShapes.vo HilbertReplay.vo HilbertApplicative.vo
    HilbertGeneration.vo

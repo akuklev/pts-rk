@@ -1,7 +1,7 @@
 (** A rank-one compact singleton identifies the actual last sweep of the
     firing-time raw image even if its substituent was still reducing. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticFusedOuterPassSingleFrame ArithmeticFusedOuterPassSingle ArithmeticGuardedSweepSingleton ArithmeticTypedDestinationCarriers
  ArithmeticTypedSourceSubstitutionExposure ArithmeticProjectedRawInput ArithmeticFusedZeroFrameWitnesses ArithmeticFusedZeroFrameProvider ArithmeticFusedZeroSelection
@@ -10,13 +10,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherSweepWorker.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticParallelPassObservation.ArithmeticParallelPassObservation.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticParallelPassObservation.ArithmeticParallelPassObservation EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move. Local Abbreviation seed:=ArithmeticFusedOuterPassSingleFrame.seed. Local Abbreviation sub:=ArithmeticParallelPassViewSyntax.contracted.
 Local Abbreviation wr:=ArithmeticTypedEnvironmentSyntax.replaced. Local Abbreviation sf:=ArithmeticFusedOuterPassSingleFrame.work. Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation one:=(Succ Zero).
-Local Ltac sent m h rule:=let e:=fresh in pose proof (m _ h) as e;rewrite rule in e;exact e.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in field a].
+Local Ltac sent m h rule := ea_transport m h rule.
 Definition scoped G P n y goal (mp:derives G (conditions P))(ny:derives G (nf P n y))
  (use:forall J f,mv G J f->sc J (rn f n)(rn f y)->derives J (rename_formula f goal)):derives G goal.
 Proof.

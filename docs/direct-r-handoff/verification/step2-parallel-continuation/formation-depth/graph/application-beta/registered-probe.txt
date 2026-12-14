@@ -1,0 +1,822 @@
+Chars 0 - 181 [From~ManuscriptFormationGraph~...] 2.382 secs (2.107u,0.258s)
+CutAppBase.root
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : nat ->
+              ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (q p : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 2)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 1))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (q
+             :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.tj 
+                  (e 12) (e 13) (e 16) (e 14)
+                :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 2)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 1))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (p :: CutCodomain.old e :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le 
+            (e 1) (e 7)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.certified e (CutSpine.cut_base e))
+Chars 182 - 204 [Check~CutAppBase.root.] 0. secs (0.u,0.s)
+CutAppTips.certified
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (mode : bool) (e w : CostProgram.env)
+         (tape
+          seed : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutFrames.geometry e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutBranches.setup e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutFrames.traces mode e w tape seed) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.certified e (CutSpine.tip w))
+Chars 205 - 232 [Check~CutAppTips.certified.] 0. secs (0.u,0.s)
+CutAppView.read
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (beta mode : bool) (e w a : CostProgram.env)
+         (y : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutFrames.syntax mode e w (RuleGraph.label (CutAppView.tag beta) a)
+            y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutAppView.actions beta mode e w a y)
+Chars 233 - 255 [Check~CutAppView.read.] 0. secs (0.u,0.s)
+CutAppGuards.cut
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (beta : bool) (a : CostProgram.env)
+         (C S0 Q R n k z l d D ds A B t u U r
+          b : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (RuleGraph.guard C S0 (CutAppGuards.tag beta) a) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model C S0
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ C)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model Q R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ArithmeticScopeCarrier.ArithmeticScopeCarrier.scope_limit C) Q) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ArithmeticShiftEnvelopes.ArithmeticShiftEnvelopes.limit C) Q) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.iterate 153
+               b)
+            Q) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq 
+            (a 2)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ n)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact S0
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ C)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Scope
+            (n :: z :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact S0
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ C)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Shift
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+             :: z :: l :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact S0
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ C)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Substitute
+            (k :: z :: a 4 :: A :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact S0
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ C)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Substitute
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ k
+             :: l :: a 5 :: B :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (if beta
+          then
+           ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact S0
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ C)
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Substitute
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ k
+              :: l :: a 6 :: t :: nil)
+          else
+           ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact S0
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ C)
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Substitute
+             (k :: z :: a 6 :: t :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact S0
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ C)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Substitute
+            (k :: z :: a 7 :: u :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact S0
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ C)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Substitute
+            (k :: z :: CutAppGuards.output beta a :: U :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (if beta
+          then
+           ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact S0
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ C)
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Substitute
+             (k :: z :: a 13 :: r :: nil)
+          else
+           ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq
+             ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+             ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (d :: n :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Context
+            (n :: D :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (if beta
+          then
+           ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+             (ds
+              :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ n
+                 :: nil)
+          else
+           ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq
+             ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+             ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le n b) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le u b) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le B b) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (if beta
+          then ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le t b
+          else
+           ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq
+             ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+             ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (RuleGraph.guard Q R (CutAppGuards.tag beta)
+            (CutAppGuards.fresh beta a d D n ds A B t u U r))
+Chars 256 - 279 [Check~CutAppGuards.cut.] 0.002 secs (0.002u,0.s)
+CutAppHidden.product
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (beta : bool) (a : CostProgram.env)
+         (C S0 P T n k
+          z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (Z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (RuleGraph.guard C S0 (CutAppGuards.tag beta) a) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model C S0
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ C)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model P T
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ P)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ArithmeticCheckerProgram.ArithmeticCheckerProgram.invoke
+               ArithmeticCheckerProgram.ArithmeticCheckerProgram.Scope
+               (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ n
+                :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary
+                     StructuralCodes.TPi (a 4) (a 5)
+                   :: nil))
+            C) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ArithmeticRawSubstitutionModelSyntax.ArithmeticRawSubstitutionModelSyntax.target
+               C)
+            P) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq 
+            (a 2)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ n)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k n) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact S0
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ C)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Scope
+            (n :: z :: nil)) ->
+       (forall
+          (J : list
+                 ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+          (f : nat -> nat)
+          (A B
+           l : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+        CostProgram.mv G J f ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+             (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary
+                StructuralCodes.TPi A B)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f P)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le l
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f P)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f T)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f P))
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Shift
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+              :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f z
+                 :: l :: nil)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f T)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f P))
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Substitute
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f k
+              :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f z
+                 :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                      f (a 4)
+                    :: A :: nil)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f T)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f P))
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Substitute
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f k)
+              :: l
+                 :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                      f (a 5)
+                    :: B :: nil)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f T)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f P))
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Substitute
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f k
+              :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f z
+                 :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary
+                      StructuralCodes.TPi
+                      (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                         f (a 4))
+                      (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                         f (a 5))
+                    :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary
+                         StructuralCodes.TPi A B
+                       :: nil)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_formula
+             f Z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G Z
+Chars 280 - 307 [Check~CutAppHidden.product.] 0.001 secs (0.001u,0.s)
+CutAppOffset.weak
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (beta : bool) (a : CostProgram.env)
+         (W O0 : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (P : ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.parameters)
+         (k amount d D ds A B t u U
+          r : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (RuleGraph.guard W O0 (CutAppGuards.tag beta) a) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W O0
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.conditions
+            P) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ArithmeticScopeCarrier.ArithmeticScopeCarrier.scope_limit W)
+            (ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.source_bound
+               P)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le k (a 2)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le amount
+            (ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.source_bound
+               P)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticOffsetSubstitutionSyntax.ArithmeticOffsetSubstitutionSyntax.offset
+            P k amount (a 4) A) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticOffsetSubstitutionSyntax.ArithmeticOffsetSubstitutionSyntax.offset
+            P (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ k)
+            amount (a 5) B) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticOffsetSubstitutionSyntax.ArithmeticOffsetSubstitutionSyntax.offset
+            P
+            (if beta
+             then
+              ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ k
+             else k)
+            amount (a 6) t) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticOffsetSubstitutionSyntax.ArithmeticOffsetSubstitutionSyntax.offset
+            P k amount (a 7) u) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticOffsetSubstitutionSyntax.ArithmeticOffsetSubstitutionSyntax.offset
+            P k amount (CutAppGuards.output beta a) U) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (if beta
+          then
+           ArithmeticOffsetSubstitutionSyntax.ArithmeticOffsetSubstitutionSyntax.offset
+             P k amount (a 13) r
+          else
+           ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq
+             ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+             ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact
+            (ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.target_table
+               P)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+               (ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.target_bound
+                  P))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (d
+             :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Add
+                  (a 2) amount
+                :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact
+            (ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.target_table
+               P)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+               (ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.target_bound
+                  P))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Context
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Add 
+               (a 2) amount
+             :: D :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (if beta
+          then
+           ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact
+             (ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.target_table
+                P)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.target_bound
+                   P))
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+             (ds
+              :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                   (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Add
+                      (a 2) amount)
+                 :: nil)
+          else
+           ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq
+             ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+             ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (RuleGraph.guard
+            (ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.target_bound
+               P)
+            (ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.target_table
+               P)
+            (CutAppGuards.tag beta)
+            (CutAppGuards.fresh beta a d D
+               (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Add
+                  (a 2) amount)
+               ds A B t u U r))
+Chars 308 - 332 [Check~CutAppOffset.weak.] 0.001 secs (0.001u,0.s)
+CutAppDescent.descend
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (mode : bool) (e w : CostProgram.env)
+         (tape seed n m dn dm l A A' p x
+          T : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       let next := CutAppDescent.below w dn dm l A A' in
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutFrames.geometry e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutBranches.setup e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutFrames.traces mode e w tape seed) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 2)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 1))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (p
+             :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.tj dn
+                  (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary
+                     StructuralCodes.GExtend (w 1) A)
+                  x T
+                :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 6)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 5))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (w 0 :: n :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 6)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 5))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (w 2 :: m :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 6)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 5))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (dn
+             :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ n
+                :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 6)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 5))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (dm
+             :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ m
+                :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.act_term mode e (w 5) (w 4) A A') ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (if mode
+          then
+           ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+             (e 6)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (e 5))
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Shift
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+              :: w 4 :: l :: nil)
+          else
+           ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq (w 4) l) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le n (e 7)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le m (e 7)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le dm (e 7)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary
+               StructuralCodes.GExtend (w 3) A')
+            (e 7)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le l (e 7)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutFrames.traces mode e next
+            (CutAppDescent.next_tape e w tape dn dm l A A') seed)
+Chars 333 - 361 [Check~CutAppDescent.descend.] 0.001 secs (0.001u,0.s)
+CutAppChildren.application
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (mode : bool) (e v : CostProgram.env)
+         (s : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (w : nat ->
+              ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (tape n m A B f u U A' B' f' u'
+          U' : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (ps : list
+                 ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       let a := CutAppChildren.app_regs (w 0) (w 1) n A B f u U in
+       let a' := CutAppChildren.app_regs (w 2) (w 3) m A' B' f' u' U' in
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutState.ready (CutCodomain.relation CutFrames.opened) mode e v s) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutBranches.setup e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq 
+            (e 5) (e 0)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le 
+            (e 1) (e 0)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutFrames.traces mode e w tape (v 6)) ->
+       (forall i : nat,
+        i < 13 ->
+        ElementaryArithmetic.ElementaryArithmetic.derives G
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le 
+             (w i) (e 0))) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le tape (e 0)) ->
+       Workspace.small G a' (e 7) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Workspace.price (e 7)) (e 0)) ->
+       CutPlan.source_children G e v ps
+         (RuleGraph.kids RuleGraph.application a) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.act_term mode e (w 5) (w 4) f f') ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.act_term mode e (w 5) (w 4)
+            (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary
+               StructuralCodes.TPi A B)
+            (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary
+               StructuralCodes.TPi A' B')) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.act_term mode e (w 5) (w 4) u u') ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.act_term mode e (w 5) (w 4) A A') ->
+       forall (i : nat)
+         (j : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       List.nth_error (RuleGraph.kids RuleGraph.application a') i = Some j ->
+       CutBranches.port G (CutCodomain.relation CutFrames.opened) mode e v
+         (CutPlan.at_slot ps i)
+         (CutPlan.at_slot (RuleGraph.kids RuleGraph.application a) i) j
+Chars 362 - 395 [Check~CutAppChildren.application.] 0.001 secs (0.001u,0.s)
+CutAppBeta.children
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (mode : bool) (e v : CostProgram.env)
+         (s : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (w : nat ->
+              ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (tape n m dn dm l A B t u U r A' B' t' u' U' r' i j I
+          J : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (ps : list
+                 ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       let a := CutAppBeta.regs (w 0) (w 1) n dn A B t u i j I J U r in
+       let a' := CutAppBeta.regs (w 2) (w 3) m dm A' B' t' u' i j I J U' r'
+         in
+       let b := CutAppDescent.below w dn dm l A A' in
+       let next := CutAppDescent.next_tape e w tape dn dm l A A' in
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutState.ready (CutCodomain.relation CutFrames.opened) mode e v s) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutBranches.setup e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutFrames.geometry e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq 
+            (e 5) (e 0)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le 
+            (e 1) (e 0)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutFrames.traces mode e w tape (v 6)) ->
+       (forall h : nat,
+        h < 13 ->
+        ElementaryArithmetic.ElementaryArithmetic.derives G
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le 
+             (w h) (e 0))) ->
+       (forall h : nat,
+        h < 13 ->
+        ElementaryArithmetic.ElementaryArithmetic.derives G
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le 
+             (b h) (e 0))) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le tape (e 0)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le next (e 0)) ->
+       Workspace.small G a' (e 7) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Workspace.price (e 7)) (e 0)) ->
+       CutPlan.source_children G e v ps (RuleGraph.kids RuleGraph.beta a) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 6)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 5))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (w 0 :: n :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 6)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 5))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (w 2 :: m :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 6)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 5))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (dn
+             :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ n
+                :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 6)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 5))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (dm
+             :: ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ m
+                :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (if mode
+          then
+           ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+             (e 6)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (e 5))
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Shift
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+              :: w 4 :: l :: nil)
+          else
+           ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq (w 4) l) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le n (e 7)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le 
+            (b 3) (e 7)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le l (e 7)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.act_term mode e (w 5) (w 4) A A') ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.act_term mode e (b 5) (b 4) B B') ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.act_term mode e (b 5) (b 4) t t') ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.act_term mode e (w 5) (w 4) u u') ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.act_term mode e (w 5) (w 4)
+            (ArithmeticCheckerProgram.ArithmeticCheckerProgram.unary
+               StructuralCodes.TSort i)
+            (ArithmeticCheckerProgram.ArithmeticCheckerProgram.unary
+               StructuralCodes.TSort i)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutSpine.act_term mode e (b 5) (b 4)
+            (ArithmeticCheckerProgram.ArithmeticCheckerProgram.unary
+               StructuralCodes.TSort j)
+            (ArithmeticCheckerProgram.ArithmeticCheckerProgram.unary
+               StructuralCodes.TSort j)) ->
+       forall (h : nat)
+         (x : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       List.nth_error (RuleGraph.kids RuleGraph.beta a') h = Some x ->
+       CutBranches.port G (CutCodomain.relation CutFrames.opened) mode e v
+         (CutPlan.at_slot ps h)
+         (CutPlan.at_slot (RuleGraph.kids RuleGraph.beta a) h) x
+Chars 396 - 422 [Check~CutAppBeta.children.] 0.003 secs (0.003u,0.s)
+CutFrames.cut
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (X : CutFrames.costs)
+         (W R V H Q S b cap q d D A ds u B g U0 K c h
+          y : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       let e := CutCodomain.window W R V H Q S b cap q d D A ds u B g U0 K in
+       CutFrames.primitive X ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutFrames.reserve X e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutCollect.available e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le W b) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticOffsetShiftProgram.ArithmeticOffsetShiftProgram.model U0
+            S (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ Q)
+            K (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ U0)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (q
+             :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.tj d D u A
+                :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (c :: CutCodomain.old e :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Depth.tree V H c h) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Substitute
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+             :: u :: B :: y :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (CutCodomain.root_cost q h) cap) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (MeasuredRow.pack Q S V H (CutCodomain.dest e y)
+            (CutCodomain.root_cost q h))
+Chars 423 - 443 [Check~CutFrames.cut.] 0. secs (0.u,0.s)
+CutInitial.from_rows
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : nat ->
+              ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (y n g q
+          p : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model 
+            (e 1) (e 2)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 1))) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model 
+            (e 5) (e 6)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 5))) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le 
+            (e 1) (e 7)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Workspace.price (e 7)) (e 5)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 2)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 1))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Natural
+            (e 18 :: g :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 2)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 1))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Scope
+            (n :: e 16 :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 2)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 1))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (q
+             :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.tj 
+                  (e 12) (e 13) (e 16) (e 14)
+                :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 2)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 1))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (p :: CutCodomain.old e :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact 
+            (e 2)
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (e 1))
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Substitute
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Zero
+             :: e 16 :: e 17 :: y :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (CutFrames.layout true e (CutInitial.registers e y)
+            (CutBinder.fresh_tape e (CutSpine.cut_base e))
+            (CutCodomain.old e) (CutCodomain.dest e y)
+            (CutCodomain.context e))
+Chars 444 - 471 [Check~CutInitial.from_rows.] 0.001 secs (0.001u,0.s)
+Closed under the global context
+Chars 472 - 506 [Print~Assumptions~CutAppBase.r...] 0.241 secs (0.232u,0.008s)
+Closed under the global context
+Chars 507 - 546 [Print~Assumptions~CutAppTips.c...] 0.126 secs (0.125u,0.001s)
+Closed under the global context
+Chars 547 - 581 [Print~Assumptions~CutAppView.r...] 0.565 secs (0.559u,0.002s)
+Closed under the global context
+Chars 582 - 617 [Print~Assumptions~CutAppGuards...] 0.483 secs (0.471u,0.01s)
+Closed under the global context
+Chars 618 - 657 [Print~Assumptions~CutAppHidden...] 0.312 secs (0.31u,0.001s)
+Closed under the global context
+Chars 658 - 694 [Print~Assumptions~CutAppOffset...] 0.832 secs (0.829u,0.002s)
+Closed under the global context
+Chars 695 - 735 [Print~Assumptions~CutAppDescen...] 0.196 secs (0.195u,0.s)
+Closed under the global context
+Chars 736 - 781 [Print~Assumptions~CutAppChildr...] 0.209 secs (0.207u,0.001s)
+Closed under the global context
+Chars 782 - 820 [Print~Assumptions~CutAppBeta.c...] 0.464 secs (0.463u,0.s)
+Closed under the global context
+Chars 821 - 853 [Print~Assumptions~CutFrames.cut.] 0.513 secs (0.508u,0.003s)
+Closed under the global context
+Chars 854 - 893 [Print~Assumptions~CutInitial.f...] 0.206 secs (0.205u,0.s)

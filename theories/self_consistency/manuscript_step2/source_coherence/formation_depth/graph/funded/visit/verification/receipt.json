@@ -1,0 +1,37 @@
+{
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "logical_name": "ManuscriptFundedVisit",
+  "isolated_object_path": "/Users/akuklev/air/pts-rk/_build/dec2-funded-visit",
+  "units": {
+    "Live": {
+      "start": "2026-12-02T01:56:57.413493+00:00",
+      "end": "2026-12-02T01:57:00.652231+00:00",
+      "exit": 0,
+      "sha256": {
+        "Live.v": "6878054dc5c1edafd46cbf369c4cb4080c7cb9d605b2f5ba9eff5cf4f51165d3",
+        "Live.log": "c3454c6bac9530647776916f32970bcde49a1790d2038470b68c89bbeff5e46a",
+        "Live.vo": "028c30d9e59b616412d3a8de3755db23142e5b0f36657de4f5ce2f51b05a8736"
+      },
+      "closed": 1
+    },
+    "Visit": {
+      "start": "2026-12-02T01:57:51.894799+00:00",
+      "end": "2026-12-02T01:57:56.247709+00:00",
+      "exit": 0,
+      "sha256": {
+        "Visit.v": "f80073131e8a0a987fb693c66f10e132e6be59e7327854e512c22e3ce3b18dbc",
+        "Visit.log": "ca16b7ff40639de829c4e962c37a9e1e74e7b643fbd71bcb76d8452e603c1b5f",
+        "Visit.vo": "68294ef01488aa4a0d4565ce2fb061bb06cbe7b60bf29ba2611a8fde6b786dc0"
+      },
+      "closed": 2
+    }
+  },
+  "archive_sha256": "0da44a4b8fe23cdb2b339b5f212f5b9c368e4004e14242c38d6180ed79034ecc",
+  "dune_sha256": "260551ca75ec79942d91956d0ae640141515190adc7f05fb1def6e62e21adbae",
+  "kernel": "rocq check -o -norec on all listed units plus Corelib.ssr.ssrunder and Stdlib.Arith.PeanoNat",
+  "pristine_context_match": true,
+  "pristine_kernel": "/Users/akuklev/air/pts-rk/_build/funded-source-accept.MHYZCMIw/pristine-kernel.log",
+  "pristine_kernel_sha256": "40d1889b53bb176cbb8dc2df94f924206cb3317ef61cd4ec5a998e7ce9145439",
+  "scope": "Incremental focused check; whole-graph recursive acceptance is owned by the joint run."
+}

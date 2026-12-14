@@ -1,21 +1,20 @@
 (** The normalized application rule itself funds the two component
     formations of a product-valued codomain in its binder context. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax
  ArithmeticCheckerProgram ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticOriginalApplicationOccurrences ArithmeticNormalizedApplicationOrigin ArithmeticRankedLookupInterfaces
  ArithmeticFusedPathDeclarationProductSource ArithmeticFusedPathDeclarationRootProduct ArithmeticDevelopedReadbackAgreement ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticArgumentPruning ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection.
 Module ArithmeticFusedSelectedResultOriginal.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation xt:=(binary GExtend). Local Abbreviation srt:=(unary TSort).
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation orig:=ArithmeticOriginalApplicationOccurrences.origin. Local Abbreviation ranks:=ArithmeticRankedLookupInterfaces.grades. Local Abbreviation models:=ArithmeticTypedSourceTransfer.models.
-Local Ltac get h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in get a].
 Local Ltac eqs:=repeat first[split|exact tt|assumption|apply eq_reflexivity].
-Local Ltac carry m h law:=let z:=fresh in pose proof(m _ h)as z;rewrite law in z;exact z.
+Local Ltac carry m h law := ea_transport m h law.
 Definition members G Q P n D V W T result (mq:derives G(conditions Q))(mp:derives G(conditions P))(ts:derives G(ty Q n D(pi V W)T))(ns:derives G(nf P n(pi V W)))
  (use:forall J f K a i b j,mv G J f->derives J(models K)->derives J(ranks K(rn f n)(rn f D)(rn f V)(rn f W)a i b j)->derives J(rename_formula f result)):derives G result.
 Proof.

@@ -1,7 +1,7 @@
 (** Two compact appends at a common physical destination retain the strict
     caller's argument at index one until a later binder consumes its credit. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticFormulaActions ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryConstructors ArithmeticTypedEnvironmentSyntax
  ArithmeticWorkerConstructionSetup ArithmeticFusedClosureBudget ArithmeticFusedClosureEnvironment ArithmeticFusedAtomicAppendBudget
@@ -36,7 +36,7 @@ Local Abbreviation rr s v t y:=(replaced (K s) one (depth v) (env v) t y).
 Local Abbreviation slots:=ArithmeticFusedCapturedSlots.slots.
 Local Abbreviation valid p seed g n D u A:=(ArithmeticFusedResidualObservation.validity p seed g
  (ArithmeticFusedInsertionPaths.node Zero n D u A)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 
 Definition lookup G S K0 m q E x z (room:derives G (ArithmeticFusedRankOneReplaySyntax.room S K0 m))
  (credit:derives G (Le (Succ (Succ q)) m)) (base:derives G (stored (size m) q E))

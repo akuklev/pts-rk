@@ -18,11 +18,10 @@ Record observation G n old dom cod d:=Head {
  head_path:derives G (hp heads paths n old count (pi left right));
  domain_path:derives G (std standard table n left left_count dom);
  codomain_path:derives G (std standard table (Succ n) right right_count cod) }.
-Definition select G n L t U V d old terminal dom cod lift X (p:prod G n L t U V d old terminal dom cod lift)
- (go:forall J f,mv G J f->observation J (rn f n)(rn f old)(rn f dom)(rn f cod)(rn f d)->derives J (rename_formula f X)):derives G X.
+Theorem from_walk G O N C S V0 T H F n old cost dom cod d X
+ (graphs:derives G(chain O N C S V0 T H F))(bound:derives G(Le cost d))(red:derives G(std S F n old cost(pi dom cod)))
+ (go:forall J f,mv G J f->observation J(rn f n)(rn f old)(rn f dom)(rn f cod)(rn f d)->derives J(rename_formula f X)):derives G X.
 Proof.
- destruct p as [path same shift0 subA subB];destruct path as [A R mr sr tr O N C S V0 T H F graphs cost bound red0].
- assert (red:derives G (std S F n old cost (pi dom cod))) by (eapply ArithmeticFactTransport.transport;[|exact red0];repeat first [split|apply eq_reflexivity|exact same|exact tt]).
  pose (view:=ArithmeticStandardViews.node_view G ArithmeticBinaryConstructors.PiNode S F C H n old cost dom cod
  (ArithmeticStandardChainSyntax.standard _ _ _ _ _ _ _ _ _ graphs) red).
  eapply (ArithmeticBoundedQuantifierBlocks.eliminate 5);[|exact view];unfold ArithmeticQuantifierBlocks.raise.
@@ -33,6 +32,13 @@ Proof.
  - do 3 eapply and_right;exact rows.
  - eapply and_left;eapply and_right;exact rows.
  - eapply and_left;do 2 eapply and_right;exact rows.
+Qed.
+Definition select G n L t U V d old terminal dom cod lift X (p:prod G n L t U V d old terminal dom cod lift)
+ (go:forall J f,mv G J f->observation J (rn f n)(rn f old)(rn f dom)(rn f cod)(rn f d)->derives J (rename_formula f X)):derives G X.
+Proof.
+ destruct p as [path same shift0 subA subB];destruct path as [A R mr sr tr O N C S V0 T H F graphs cost bound red0].
+ assert (red:derives G (std S F n old cost (pi dom cod))) by (eapply ArithmeticFactTransport.transport;[|exact red0];repeat first [split|apply eq_reflexivity|exact same|exact tt]).
+ exact(from_walk G O N C S V0 T H F n old cost dom cod d X graphs bound red go).
 Qed.
 Definition product_up G n L t U V d old terminal dom cod lift J f (m:mv G J f)(p:prod G n L t U V d old terminal dom cod lift):
  prod J (rn f n)(rn f L)(rn f t)(rn f U)(rn f V)(rn f d)(rn f old)(rn f terminal)(rn f dom)(rn f cod)(rn f lift).

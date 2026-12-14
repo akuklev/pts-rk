@@ -1,7 +1,7 @@
 (** The original lambda operand pays every selected query at its stored
     mark. The initializer then produces the full physical classifier
     certificate with no outstanding source-price obligations. *)
-From PTSrk.SelfConsistency Require Import ArithmeticFusedPathDeclarationVariableLaw StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticBinaryConstructors
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedPathDeclarationVariableLaw StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticBinaryConstructors
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedLambdaComparison ArithmeticFusedSelectedTypedMarkWitness ArithmeticFusedSelectedTypedMarkTable ArithmeticSelectedStampStorage
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticRankStampWitness ArithmeticRankedLookupInterfaces ArithmeticFusedOccurrenceCopyInterface
  ArithmeticFusedPathDeclarationProductReceipt ArithmeticFusedPathDeclarationLambdaPrices ArithmeticFusedSelectedIndexedSupply ArithmeticFusedSelectedIndexedPacket ArithmeticFusedSelectedIndexedAccepted
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import ArithmeticFusedPathDeclarationVariable
  ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticOffsetSubstitutionSetup.
 Module ArithmeticFusedSelectedIndexedLambda.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rr:=ArithmeticSuperdevelopmentSubstitutionInduction.ren. Local Abbreviation rp:=ArithmeticOffsetSubstitutionSetup.rename_parameters.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation cap:=ArithmeticFusedSelectedQuerySource.cap. Local Abbreviation observer:=ArithmeticFusedSelectedIndexedSupply.observer.
 Local Abbreviation rec:=ArithmeticFusedPathDeclarationProductReceipt.receipt. Local Abbreviation grades:=ArithmeticRankedLookupInterfaces.grades. Local Abbreviation lam:=(binary TLam).
@@ -26,7 +26,6 @@ Proof. unfold source;cbn[rename_formula];rewrite ArithmeticFusedPathDeclarationP
  ArithmeticRankedLookupInterfaces.grades_ren,ArithmeticFusedOccurrenceCopyInterface.reading_ren;reflexivity. Qed.
 Lemma source_ext X (w q:fs) D a (e:forall j,j<>14->w j=q j):source X w D a=source X q D a.
 Proof. unfold source;repeat rewrite e by discriminate;reflexivity. Qed.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H)in get z].
 Definition declaration G X w D a(M:derives G(ready X))(S:derives G(source X w D a)):derives G(ArithmeticFusedPathDeclarationVariableLaw.law X w).
 Proof. eapply(ArithmeticFusedPathDeclarationVariableLaw.lambda G X w D(a 0)(a 2)(a 3)(a 4)(a 5)(a 6)(a 7));first[exact M|get S]. Qed.
 Theorem prices G X Z P w D V T y mark d oh th g h a (S:derives G(source X w D a)):

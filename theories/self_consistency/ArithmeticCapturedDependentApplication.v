@@ -1,7 +1,7 @@
 (** Discharge the unchanged head with the same child provider as the
     contracting head, and recover all endpoint fields left by the lower call. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets
  ArithmeticSourceModelWitnesses ArithmeticSourceLocations ArithmeticNeutralScopeInputs ArithmeticNeutralDependentSquare ArithmeticNeutralRawResult ArithmeticNeutralCompletedSquare ArithmeticNeutralLiteralProduct
  ArithmeticNeutralReadbackChildren ArithmeticNeutralTraceReadback ArithmeticNeutralProjectionBudget ArithmeticNeutralProductHistory ArithmeticNeutralCommonSubstitutions ArithmeticNeutralApplicationTyping ArithmeticNeutralClassifierReadback
@@ -14,7 +14,7 @@ From PTSrk.SelfConsistency Require Import ArithmeticCapturedApplicationOrigin Ar
 From PTSrk.SelfConsistency Require Import ArithmeticCapturedSourceApplication ArithmeticInductionSyntax ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticClauseRenaming ArithmeticClauseFormula.
 Module ArithmeticCapturedDependentApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation pi:=(binary TPi).
@@ -39,7 +39,6 @@ Local Abbreviation endpt:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation lambda:=ArithmeticTypedEnvironmentSyntax.lambda.
 Local Abbreviation tcost:=ArithmeticNeutralTraceReadback.budget.
 Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac near H:=first [get H|let a:=constr:(and_left _ _ _ H) in get a|let a:=constr:(and_right _ _ _ H) in near a].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|exact tt|assumption].
 
@@ -53,7 +52,7 @@ Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation lam:=(binary TLam).
 Local Abbreviation cap:=ArithmeticCapturedApplicationOrigin.history.
 Local Abbreviation store:=ArithmeticCapturedIntermediate.room.
-Local Ltac carry m H law:=let c:=fresh in pose proof (m _ H) as c;rewrite law in c;exact c.
+Local Ltac carry m H law := ea_transport m H law.
 Lemma smaller_ren Q n D F V aa bb z ca cb g:rename_formula g (kids Q n D F V aa bb z ca cb)=kids (rename_parameters g Q)(rn g n)(rn g D)(rn g F)(rn g V)(rn g aa)(rn g bb)(rn g z)(rn g ca)(rn g cb).
 Proof. unfold kids;cbn [rename_formula];rewrite !ArithmeticFusedCompactVariableOrigin.typed_ren,!ArithmeticBinaryConstructors.binary_rename,!ArithmeticArgumentPruning.unary_rename;reflexivity. Qed.
 Definition typed_up G Q S n D t z (M:derives G (inc Q S))(C:derives G (typed Q n D t z)):derives G (typed S n D t z).

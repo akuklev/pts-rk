@@ -1,6 +1,6 @@
 (** Recover the lift of the stored lambda and compare the captured return to the actual parent's named output. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticSupportedLiftResult
  ArithmeticFusedFlatLift ArithmeticFusedSpineBinder ArithmeticFusedIndexedNestedPhysical ArithmeticFusedIndexedNestedFusion
@@ -9,10 +9,9 @@ Module ArithmeticFusedIndexedNestedBody.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation lam:=(binary TLam). Local Abbreviation ext:=(binary GExtend). Local Abbreviation app:=(binary TApp).
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
 Definition sources K J n C E t ann D h U X V x y:=And (conditions K) (And (conditions J)
  (And (replaced K Zero n E (lam ann t) (lam D h)) (And (replaced K Zero n (ext E U) t x)
  (And (typing J n C (lam D h) X) (And (typing J n C U V)

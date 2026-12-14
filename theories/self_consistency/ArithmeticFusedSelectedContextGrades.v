@@ -2,7 +2,7 @@
     is the lifted preceding operand. The original variable's product
     grades are those of the declaration at the head of the typed prefix. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticDomainSyntax ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationTransport ArithmeticSelectedProductRoot ArithmeticSelectedProductPrefix
  ArithmeticRankedLookupInterfaces ArithmeticTypingOffsetParameters ArithmeticFusedSelectedContext ArithmeticFusedSelectedQuerySource ArithmeticFusedSelectedQueryLambda
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSelectedContextGrades.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rr:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation pos:=ArithmeticFusedSelectedContext.position. Local Abbreviation ctx:=ArithmeticFusedSelectedContext.state. Local Abbreviation box:=ArithmeticFusedSelectedQuerySource.box.
@@ -21,7 +21,6 @@ Local Abbreviation picked:=ArithmeticFusedOccurrenceCopyChoice.picked. Local Abb
 Local Abbreviation pi:=(binary TPi). Local Abbreviation app:=(binary TApp). Local Abbreviation var:=(unary TVar).
 Local Abbreviation typed:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation num:=ArithmeticWorkerBodyLabelledLambda.number.
 Local Abbreviation orig:=ArithmeticOriginalApplicationOccurrences.origin.
-Local Ltac field H:=first[exact H|exact(and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in field q].
 Definition named G P (b:fs) N E k t T z (M:derives G(conditions P))(C:derives G(cm b))(ch:derives G(picked b k t))(ty:derives G(typed P N E t T))
  (go:forall J f c,mv G J f->derives J(typed(rename_parameters f P)(rn f N)(rn f E)(var c)(rn f T))->
  derives J(num(rename_parameters f P)c(rn f k))->derives J(rename_formula f z)):derives G z.

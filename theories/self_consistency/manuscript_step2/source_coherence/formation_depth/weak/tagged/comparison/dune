@@ -1,0 +1,11 @@
+(rocq.theory
+ (name ManuscriptShiftComparison)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost
+  ManuscriptArithmeticPass ManuscriptArithmeticDecoration ManuscriptHeightEquality
+  ManuscriptFormationHeight ManuscriptFormationGraph ManuscriptFormationOperator
+  ManuscriptFormedBinder ManuscriptChosenClassifier ManuscriptComparisonCases
+  ManuscriptGeneratedComparison ManuscriptPassSize ManuscriptUntaggedEquality
+  ManuscriptStandaloneWeak ManuscriptLookupPublish ManuscriptFundedBoard ManuscriptLookupFull
+  ManuscriptLookupPhysical ManuscriptLookupExtension ManuscriptLookupPrice ManuscriptSourceTyping
+  ManuscriptShiftChoice ManuscriptShiftSyntax ManuscriptArithmeticElaboration ManuscriptSourceSix))

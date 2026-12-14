@@ -1,7 +1,7 @@
 (** Joint bounded source induction for existence of identity-readback
     scripts on normal and atomic-normal inputs. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules
   ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
   ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticCheckerFacts ArithmeticNormalizedProgram
@@ -35,10 +35,10 @@ Lemma point_subst normal V T Z U n t f : subst_formula f (point normal V T Z U n
 Proof. unfold point;cbn [subst_formula];rewrite fact_subst,certificate_subst;reflexivity. Qed.
 Lemma at_rename normal V T Z U t f : rename_formula f (at_code normal V T Z U t)=
   at_code normal (rename_term f V) (rename_term f T) (rename_term f Z) (rename_term f U) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst normal V T Z U t f : subst_formula f (at_code normal V T Z U t)=
   at_code normal (subst_term f V) (subst_term f T) (subst_term f Z) (subst_term f U) (subst_term f t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma joint_rename V T Z U t f : rename_formula f (joint V T Z U t)=
   joint (rename_term f V) (rename_term f T) (rename_term f Z) (rename_term f U) (rename_term f t).
 Proof. unfold joint;cbn [rename_formula];rewrite !at_rename;reflexivity. Qed.

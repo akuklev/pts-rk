@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptArithmeticTyping)
+ (package pts-rk)
+ (theories Stdlib PTSrk PTSrk.SelfConsistency ManuscriptArithmeticEquations ManuscriptWeakHead ManuscriptArithmeticTerminal))

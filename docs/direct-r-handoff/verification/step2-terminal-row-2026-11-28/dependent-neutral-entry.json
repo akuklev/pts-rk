@@ -1,0 +1,69 @@
+{
+  "scope": "Original typing of f I at its actual classifier C and original typed equality I S = C : S. The neutral family and closed argument are fixed, while C, context depth and variable position vary. The EA composition rebuilds both proof trees in the same checker.",
+  "stages": [
+    {
+      "stage": "verification.KpLBP6aR/Compare",
+      "exit": 0,
+      "closed": 3,
+      "log_sha256": "617b064b32f2874e7bb1619aea8b9195b260e3664d03ab79588e20bad0c7ee6e"
+    },
+    {
+      "stage": "verification.KpLBP6aR/Dag",
+      "exit": 0,
+      "closed": 1,
+      "log_sha256": "fca812827f7a3233acd608cbcd1039e92929e8a28d23c652e3ee2a0e9b506f74"
+    },
+    {
+      "stage": "verification.KpLBP6aR/DirectEntry",
+      "exit": 0,
+      "closed": 3,
+      "log_sha256": "3009bf7e4a6aceb04d1e0f3ec461979b4c94437e8100c9c5e8aa5d0bad7f10dd"
+    },
+    {
+      "stage": "verification.KpLBP6aR/Entry",
+      "exit": 0,
+      "closed": 1,
+      "log_sha256": "447348433a35927dd5149ae6bd47e7b629f60d865b4090e518549f1da6c4ccdc"
+    },
+    {
+      "stage": "verification.KpLBP6aR/GroundSite",
+      "exit": 0,
+      "closed": 7,
+      "log_sha256": "766d2f238995b892ff7ee74946e27153657691b38ddcc7f04b369e5d0ae5a13e"
+    },
+    {
+      "stage": "verification.KpLBP6aR/Replay",
+      "exit": 0,
+      "closed": 0,
+      "log_sha256": "5bff929547fe341f73827743bfe8e9f84ec456a6cb9ff42fa5056e9f7a994848"
+    },
+    {
+      "stage": "verification.KpLBP6aR/Source",
+      "exit": 0,
+      "closed": 1,
+      "log_sha256": "3735d9689f1e2b12c0cf84ed26ab62ebcafd2c7948f22848c91cad6b64130933"
+    },
+    {
+      "stage": "verification.KpLBP6aR/kernel",
+      "exit": 0,
+      "closed": 0,
+      "log_sha256": "2ca5dda22a7d13bdc94c345d98810ed06ed0425c1159de9d792d0cc2fb75b15e"
+    },
+    {
+      "stage": "regeneration.u5NLzI2w/compile",
+      "exit": 0,
+      "closed": 2,
+      "log_sha256": "f27c626dcdd66469c15235030d33423da4a91c626743d71789490d8bcf991579"
+    },
+    {
+      "stage": "regeneration.u5NLzI2w/kernel",
+      "exit": 0,
+      "closed": 0,
+      "log_sha256": "069e70a3d9608a2cb2b404f825317efb42f208f553621e4e43c788972e406af9"
+    }
+  ],
+  "regeneration_prerequisite": "original-proof-regeneration.json",
+  "base": "2990dd55",
+  "archive": "dependent-neutral-entry.tar.gz",
+  "archive_sha256": "736c08754c6900c30b4cc82ceb01c7ba4e048f4d864cdc05f567c21992e3864a"
+}

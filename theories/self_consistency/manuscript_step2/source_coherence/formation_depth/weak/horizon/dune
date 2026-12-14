@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptWeakHorizon)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost
+  SourceInduction ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationJoin
+  ManuscriptSourceDescendants ManuscriptFormationDepth ManuscriptFormationGraph ManuscriptFormationEquality
+  ManuscriptEqualityDeclaration ManuscriptFormationOffer
+  ManuscriptFundedStructural ManuscriptStandaloneWeak))

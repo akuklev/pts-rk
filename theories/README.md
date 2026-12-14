@@ -19,8 +19,8 @@ These kernel files are unchanged by the directory reorganization.
 
 The [development expositions](../docs/developments/README.md) provide
 README.tex sources and compiled PDFs for the finished AI-assisted developments.
-The reference set-model exposition is stored outside its frozen source
-directory; BZC is ongoing and the self-interpreter has its separate
+The [Zermelo model archive](../archives/zermelo-model/README.md) preserves the
+reference development and the unfinished BZC work. The self-interpreter has its separate
 [research note](../PTS-rk_self_interpreter.tex).
 
 | Folder | Library | Audit target |

@@ -2,7 +2,7 @@
     even when its typing was computed in a larger observer S. Both literal
     binder calls are reconstructed locally from the original visible fields. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
  ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedDestinationCarriers ArithmeticFusedSpineExtension ArithmeticFusedSpineImages ArithmeticFusedSpineTyping
  ArithmeticFusedSpineHead ArithmeticFusedSpineOrigin ArithmeticFusedRankOneEnvironmentReplay ArithmeticFusedZeroReentry ArithmeticFusedZeroVisibleBudget ArithmeticUniformRawReplacement
@@ -11,11 +11,10 @@ Module ArithmeticFusedSpineReplay.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation Lam:=(binary TLam).
 Local Abbreviation Pi:=(binary TPi).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition resources O K S w:=let d:=Add (normal_bound O) (syntax_bound O) in And (ArithmeticFusedSpineTyping.observer K S)
  (And (conditions O) (And (Le (normal_bound K) (normal_bound S)) (And (Le (entry_bound K) (entry_bound S))
  (And (Le (ArithmeticScopeCarrier.scope_limit d) (syntax_bound S)) (And (Le (ArithmeticNormalCallBounds.both_head d d) (normal_bound S))

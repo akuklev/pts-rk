@@ -2,7 +2,7 @@
     annotation. Its readback and greedy sweep lead to the named output
     annotation at the unchanged substitution cutoff and source depth. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets
  ArithmeticFusedCompactVariableOrigin ArithmeticFusedZeroHead ArithmeticFactTransport ArithmeticFusedSymbolicSite ArithmeticFusedSymbolicSiteStep ArithmeticFusedSymbolicSiteSuccessor ArithmeticCapturedBinderRead
  ArithmeticFusedSymbolicRecursiveTyping ArithmeticFusedSymbolicRecursiveBinder ArithmeticFusedSymbolicFixedCell ArithmeticFusedSymbolicPlateauSweep
@@ -11,14 +11,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicDomainPremise.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation state:=ArithmeticFusedSymbolicSite.state. Local Abbreviation link:=ArithmeticFusedSymbolicSiteStep.link. Local Abbreviation cell:=ArithmeticFusedSymbolicRecursiveBinder.cell.
 Local Abbreviation src:=ArithmeticFusedSymbolicRecursiveTyping.source. Local Abbreviation loc:=ArithmeticTypingRowDescent.result.
 Local Abbreviation low:=ArithmeticTypingRowDescent.carrier. Local Abbreviation key:=ArithmeticGuardedPlateauDescent.key.
 Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi). Local Abbreviation srt:=(unary TSort).
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in field a].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|exact tt|assumption].
 Definition selected G Q s p q a v X (mq:derives G (conditions Q))(site:derives G (state Q p q s))(edge:derives G (link Q s v a))
  (use:forall J f da,mv G J f->derives J (src (rename_parameters f Q)(rn f(v 15))(Succ(rn f(s 0)))(rn f(s 1))(rn f a)(srt da))->derives J (rename_formula f X)):derives G X.

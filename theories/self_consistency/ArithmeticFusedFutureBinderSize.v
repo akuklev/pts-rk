@@ -4,7 +4,7 @@
     rank-one bound then applies before the final checker's parent head is
     installed. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallSyntax ArithmeticModelCarrier ArithmeticBinaryConstructors ArithmeticScopeConstructors ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedDestinationCarriers ArithmeticHereditaryConstructors ArithmeticSupportedLiftResult ArithmeticLiftedEnvironmentSyntax ArithmeticTypedModelSyntax
  ArithmeticFusedRankOneReplaceBound ArithmeticWorkerBodyRankOneResult ArithmeticFusedZeroSelection ArithmeticFusedZeroModelChoice.
@@ -30,7 +30,7 @@ Definition input K b m n k E A B x u Y:=And (conditions K) (And (sc K k (bind b 
  (replaced K one (Succ n) (ArithmeticLiftedEnvironmentSyntax.lifted Y) B u)))))))))).
 Lemma input_ren K b m n k E A B x u Y f:rename_formula f (input K b m n k E A B x u Y)=input (rename_parameters f K) b (rn f m) (rn f n) (rn f k) (rn f E) (rn f A) (rn f B) (rn f x) (rn f u) (rn f Y).
 Proof. unfold input;cbn [rename_formula];rewrite conditions_rename,!fact_rename,scoped_rename,!replaced_rename,ArithmeticSupportedLiftResult.shifted_rename;cbn [rename_term map];rewrite !bind_ren,ArithmeticLiftedEnvironmentSyntax.lifted_rename;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition witness G K b m n k E A B x u Y R N U I (M:derives G (input K b m n k E A B x u Y))
  (V:derives G (T.point (budget K b n E A B x u) R N U I)):derives G (Le (bind b x u) (C.code m)).
 Proof.

@@ -1,0 +1,7 @@
+{
+  "scope": "A signed equality subtree with two changing application arguments returns an actual terminal read at a non-normal transitivity midpoint. 37 freshly compiled modules, 52 closed reports. Focused and native/pristine checks passed. Full recursive EA timed out at 120 and 480 seconds.",
+  "source_directory": "_build/midpoint-clock.Guhj8IBT",
+  "archive": "terminal-midpoint-clock.tar.gz",
+  "archive_sha256": "d110a5131579d877fd2e8792fa08086c5634503340e2b579d4deb6bdf6799f08",
+  "audit": "audit.txt"
+}

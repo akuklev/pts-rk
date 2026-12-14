@@ -1,0 +1,116 @@
+{
+  "started": "2026-11-29T07:43:50.068357+00:00",
+  "host": "Darwin arm64",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "input_manifest_sha256": "5c69cca71c5daced4c1e7dc5fae66abd016e4a0170afbcc849913e51327d16ae",
+  "suite": "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci",
+  "versions": {
+    "rocq --version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+    "ocamlc -version": "4.14.2",
+    "dune --version": "3.23.1",
+    "switch_packages": [
+      "rocq-core.9.2.0",
+      "rocq-equations.1.3.2+9.2",
+      "rocq-prover.meta.1",
+      "rocq-stdlib.9.1.0"
+    ]
+  },
+  "directory": "/Users/akuklev/air/pts-rk/_build/step2-remote/original-rule-branches/verified-g6x4nq2v",
+  "stages": {
+    "ExtensionCase": {
+      "command": "+ [[ ExtensionCase.v == kernel ]]",
+      "start": "2026-11-29T07:43:50.476134+00:00",
+      "end": "2026-11-29T07:43:57.491511+00:00",
+      "elapsed_s": 7.015,
+      "exit": 0,
+      "log": "ExtensionCase.log",
+      "sha256": "be0b7af9c3a9929e01eb2650e331f0e55166958620165079fc5b7aac003dc294"
+    },
+    "ApplicationReplay": {
+      "command": "+ [[ ApplicationReplay.v == kernel ]]",
+      "start": "2026-11-29T07:43:57.495011+00:00",
+      "end": "2026-11-29T07:44:03.559299+00:00",
+      "elapsed_s": 6.064,
+      "exit": 0,
+      "log": "ApplicationReplay.log",
+      "sha256": "296f659ff5fcfdf075cd8ee4e73a06fb24c8654596d84802c52133a7dd6f0089"
+    },
+    "ApplicationEquality": {
+      "command": "+ [[ ApplicationEquality.v == kernel ]]",
+      "start": "2026-11-29T07:44:03.563799+00:00",
+      "end": "2026-11-29T07:44:18.055038+00:00",
+      "elapsed_s": 14.491,
+      "exit": 0,
+      "log": "ApplicationEquality.log",
+      "sha256": "4d88170db4f82762c20640a9e3f5f97b027923eaefdcf5d9b9836c66cd805323"
+    },
+    "kernel": {
+      "command": "+ [[ kernel == kernel ]]",
+      "start": "2026-11-29T07:44:18.060925+00:00",
+      "end": "2026-11-29T07:44:29.714891+00:00",
+      "elapsed_s": 11.654,
+      "exit": 0,
+      "log": "kernel.log",
+      "sha256": "73cf40965e813058bbb25f3a80fb7ebf69adadfc3ebef5d6d8e0e5304981e5f4"
+    },
+    "additional-libraries": {
+      "command": "+ [[ kernel == kernel ]]",
+      "start": "2026-11-29T07:44:29.738703+00:00",
+      "end": "2026-11-29T07:44:44.652443+00:00",
+      "elapsed_s": 14.914,
+      "exit": 0,
+      "log": "additional-libraries.log",
+      "sha256": "5f9206586fd868b596c58612ce1a975401b9bfa07fdbce44199072a89c641b52"
+    }
+  },
+  "modules": {
+    "ExtensionCase": {
+      "source_sha256": "937e54adf0cad9fe27bec7b29d2a5a0d50659fee80c5e71ce3b329b0bdf58661",
+      "vo_sha256": "68fda96009652011423fc15e0b67e4cc2b559a17b27a6d6acfdba739945e09e0",
+      "closed": [
+        "original_local"
+      ]
+    },
+    "ApplicationReplay": {
+      "source_sha256": "03ccac7d1825eb549598a3818f8bda4eefe2fdbfea66469ca885cf4e2275a1f1",
+      "vo_sha256": "daba9d4adc76027bedacfc8559676c7e53ab340255317de5f354ab430f490f4a",
+      "closed": [
+        "construct"
+      ]
+    },
+    "ApplicationEquality": {
+      "source_sha256": "8bd048dbf4f5a4ebf34596c377d5ed8053ceebbd50781b24fbc266edd2c89aad",
+      "vo_sha256": "b76fdfaece3ee6a0832dbbf3dd1a78e463758f8f2d98bdea5239e02fb85652bb",
+      "closed": [
+        "at_launch",
+        "original_local"
+      ]
+    }
+  },
+  "scope": "Original context extension and dependent application equality at exact slots 1 and 14 of all_layouts.",
+  "additional_libraries": {
+    "baseline_inventory": "_build/step2-remote/original-binder-equality/verified-6cyue29j/kernel.log",
+    "baseline_log_sha256": "55479d8da6c4b7019876f69aade7b86a7e6f000d36e2269eecdd79cdaeaa1a04",
+    "current_count": 2760,
+    "shared_count": 2748,
+    "roots_checked": [
+      "OriginalRuleBranches.ApplicationEquality",
+      "OriginalRuleBranches.ApplicationReplay",
+      "OriginalRuleBranches.ExtensionCase",
+      "OriginalTraversal.AppFinish",
+      "OriginalTraversal.AppOrigin",
+      "OriginalTraversal.AppReplay",
+      "OriginalTraversal.ApplicationCase",
+      "OriginalTraversal.ChildRequest",
+      "OriginalTraversal.OpenProduct",
+      "OriginalWeakening.Funded",
+      "TreePilot.Price",
+      "TreePilot.Storage"
+    ],
+    "baseline_recursive_log": "_build/step2-remote/original-weakening-extension/verified-6f3crmvq/recursive.log"
+  },
+  "loadpaths_sha256": "ca7f18b3bb689edf43522e33d4f5b17f5dd174c2f2dd1419ec9258e67e79106c",
+  "finished": "2026-11-29T07:44:44.711714+00:00",
+  "archive": "original-weakening-rule-branches.tar.gz",
+  "archive_sha256": "7415c6beb1a20f2fab7bb0c5d394f554a8e5797a7b2f5da0b7734e67a16b5b6a"
+}

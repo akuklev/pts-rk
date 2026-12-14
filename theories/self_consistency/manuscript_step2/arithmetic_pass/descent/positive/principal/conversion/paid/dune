@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptPricedOperator)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPrincipalLambda ManuscriptConvertedOperator
+  ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptDegreeDescent ManuscriptPositiveDescent
+  ManuscriptPassLabels ManuscriptPassRounds ManuscriptRoundPropagation ManuscriptProjectionCost))

@@ -2,7 +2,7 @@
     The returned body's stamp may change throughout its tree. The actual
     two independent copy graphs identify that stamp with its graded copy. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticTreeDeductions ArithmeticPairDeductions ArithmeticCallSyntax
  ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedOccurrenceInduction ArithmeticRankStampShiftFrame ArithmeticRankedSubstitutionFrame
  ArithmeticRankedSubstitutionSyntax ArithmeticRankedSubstitutionRequest ArithmeticStampCopyStorage ArithmeticStampCopyCases ArithmeticStampCopyProgram ArithmeticStampCopyViews
@@ -12,7 +12,7 @@ Module ArithmeticRetainedLambdaGrades.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors
  ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation lam:=(binary TLam).
 Local Abbreviation bind:=binder_stamp.
@@ -27,7 +27,6 @@ Local Abbreviation raw:=ArithmeticCheckerFacts.model.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation frame:=ArithmeticRankedSubstitutionRequest.node.
 Local Abbreviation base:=ArithmeticRankedSubstitutionFrame.setup.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition at_node G p q s k j m x B u V C W R label a v al bl ag bg dom ah bh
  (M:derives G (model_at p))(T:tables G p)(S:rq G p (Binder true) s k j m x (lam B u))
  (Q:derives G (models q))(CM:derives G (cm V R (Succ W) C))(RM:derives G (raw W R (Succ W)))

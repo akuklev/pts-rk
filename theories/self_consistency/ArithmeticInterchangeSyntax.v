@@ -2,7 +2,7 @@
     Original facts stay in the smaller model; only the derived replacement
     shift inhabits the one fixed larger model. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules
   ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
   ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts.
@@ -31,11 +31,9 @@ Proof. unfold point;cbn [rename_formula];rewrite !fact_rename;reflexivity. Qed.
 Lemma point_subst S n T m j k u v t s x h y f : subst_formula f (point S n T m j k u v t s x h y)=point (subst_term f S) (subst_term f n) (subst_term f T) (subst_term f m) (subst_term f j) (subst_term f k) (subst_term f u) (subst_term f v) (subst_term f t) (subst_term f s) (subst_term f x) (subst_term f h) (subst_term f y).
 Proof. unfold point;cbn [subst_formula];rewrite !fact_subst;reflexivity. Qed.
 Lemma at_rename B S n T m t f : rename_formula f (at_code B S n T m t)=at_code (rename_term f B) (rename_term f S) (rename_term f n) (rename_term f T) (rename_term f m) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;
-  cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst B S n T m t f : subst_formula f (at_code B S n T m t)=at_code (subst_term f B) (subst_term f S) (subst_term f n) (subst_term f T) (subst_term f m) (subst_term f t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;
-  cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst B S n T m t : inst t (property B S n T m)=at_code B S n T m t.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename B S n T m f : rename_formula (lift_rename f) (property B S n T m)=property (rename_term f B) (rename_term f S) (rename_term f n) (rename_term f T) (rename_term f m).

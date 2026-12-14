@@ -3,7 +3,7 @@
     the substituted T. This derives the third read of the dependent
     application square in a newly constructed checker. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourcePackets
  ArithmeticFusedPathDeclarationReadCut ArithmeticDevelopedClassifierPrefix ArithmeticCapturedBinderRows ArithmeticParallelPassObservation ArithmeticNormalHistorySyntax
  ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticFusedZeroSelection ArithmeticProjectedRawInput ArithmeticNeutralRawResult
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedPathDeclarationClassifier.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history. Local Abbreviation fr:=ArithmeticParallelPassObservation.frame.
@@ -23,7 +23,6 @@ Definition offer G n k u t z X:=forall J f W R total P d,mv G J f->derives J(ori
 Definition carry G n k u t z X J f (m:mv G J f)(go:offer G n k u t z X):offer J(rn f n)(rn f k)(rn f u)(rn f t)(rn f z)(rename_formula f X).
 Proof. intros K l W R total P d more mr ss mm rr;rewrite ArithmeticDomainSyntax.rename_formula_comp;repeat rewrite rename_term_comp in ss;repeat rewrite rename_term_comp in rr.
  exact(go K _ W R total P d(join _ _ _ _ _ m more)mr ss mm rr). Qed.
-Local Ltac lift m h law:=let v:=fresh in pose proof(m _ h)as v;rewrite law in v;exact v.
 Definition observed G Q Z q n k u t h T y s z rounds L W R total X
  (mq:derives G(conditions Q))(mz:derives G(conditions Z))(mf:derives G(fr q))(depth:derives G(Le k n))(su:sc G n u)
  (source:derives G(read Q(Succ n)t h T))(op:derives G(row Q n k u T y s z))(walk:derives G(hist(q 0)(q 5)n y z rounds L))

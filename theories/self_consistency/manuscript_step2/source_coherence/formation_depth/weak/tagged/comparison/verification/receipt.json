@@ -1,0 +1,152 @@
+{
+  "library": "ManuscriptShiftComparison",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "verification": "Single-job direct compilation against pinned dependency objects",
+  "loadpath": "-Q _build/dec2-shift-comparison ManuscriptShiftComparison",
+  "sources": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/comparison",
+  "units": {
+    "Recorded": {
+      "start": "2026-12-02T06:07:23.786189+00:00",
+      "end": "2026-12-02T06:07:25.518006+00:00",
+      "exit": 0,
+      "sha256": {
+        "Recorded.v": "f0b0d5c4077501257f0c425b8469645176d3efd8746d76875bd087c606b8d547",
+        "Recorded.log": "4023ba8e737e6a2309799b89281a87adec1fb0833136bed91d045d02d5a1a095",
+        "Recorded.vo": "afbbcf705ba300ead9ff524e84f8b01cacc74c115d094cac1a1438a0cbe1dbc6"
+      },
+      "assumptions_closed": []
+    },
+    "Same": {
+      "start": "2026-12-02T06:11:26.664162+00:00",
+      "end": "2026-12-02T06:11:32.033693+00:00",
+      "exit": 0,
+      "sha256": {
+        "Same.v": "8d7e1d597aece86d9c9029f60a6ba96065cb7f9c7182542c2f8b3ac93dbe51e9",
+        "Same.log": "101ea82821b37ccec49183f6baa3cc4d4f50ece4735b98d42ddcae3bfe7d7896",
+        "Same.vo": "d0ad6917a1ad905bbb393d94c05ee71829ad5756cd0bd7d594fca7511f0702d7"
+      },
+      "assumptions_closed": [
+        "classifiers",
+        "ranks"
+      ]
+    },
+    "Replay": {
+      "start": "2026-12-02T06:13:08.428088+00:00",
+      "end": "2026-12-02T06:13:16.888595+00:00",
+      "exit": 0,
+      "sha256": {
+        "Replay.v": "0194a7fa6bc5161eb000ceb4656a0c8f8774558e466aaebdd5db2e2ef4142e6a",
+        "Replay.log": "34eeaf1ee66b984a6ac78fffb0c2f4e33013d9bffa057afd6cccfd8867ac03f9",
+        "Replay.vo": "d61e707233bdf3f3d32030d1ec4d4075bf0b8604e965abf0b27efd56132e4bac"
+      },
+      "assumptions_closed": [
+        "typed",
+        "formation"
+      ]
+    },
+    "Changed": {
+      "start": "2026-12-02T06:14:12.762913+00:00",
+      "end": "2026-12-02T06:14:23.421008+00:00",
+      "exit": 0,
+      "sha256": {
+        "Changed.v": "29a0c64c504bda3975af7ce81e52a1e54065c3e4939e1351c9feb8b862428dd0",
+        "Changed.log": "1f6b41be260f3712701576b1dde03b03618cd1e6e457a490ab7b175dc8d49341",
+        "Changed.vo": "46d8f186fcacbfa24a6b07aa3676a65b8e0528caf82add9e689618be69054414"
+      },
+      "assumptions_closed": [
+        "classifiers",
+        "ranks"
+      ]
+    },
+    "RankValue": {
+      "start": "2026-12-02T06:18:13.217063+00:00",
+      "end": "2026-12-02T06:18:16.453205+00:00",
+      "exit": 0,
+      "sha256": {
+        "RankValue.v": "96bc1dd0d30246f691f745b21e51c9b438eb814f433aaad8238cb10790138a4e",
+        "RankValue.log": "928b68f9fe2fb4bea66d8059aaf8a29a24c12689a5b5a36379537897e0ee1926",
+        "RankValue.vo": "5a3e998d21c7b1abdb1414e6e92c0400f7676965cf611b07d29165b62ca86995"
+      },
+      "assumptions_closed": [
+        "from_tree"
+      ]
+    },
+    "AtShift": {
+      "start": "2026-12-02T07:12:15.054213+00:00",
+      "end": "2026-12-02T07:12:26.449180+00:00",
+      "exit": 0,
+      "sha256": {
+        "AtShift.v": "14c6836588b9443b8d5a5b8af76927e398104013892dc686edfd6d9e5d96ca6d",
+        "AtShift.log": "88ec5091b5cbf58ec13622d9af0c1a10f40b6ec0332fc35b0a574c14e4d697ef",
+        "AtShift.vo": "e2548a2593894450afe1d2738357d2ec44c34ed0414663681da2e8d6b6153e80"
+      },
+      "assumptions_closed": [
+        "formation",
+        "classifiers"
+      ]
+    },
+    "Offset": {
+      "start": "2026-12-02T07:01:17.248898+00:00",
+      "end": "2026-12-02T07:01:22.006498+00:00",
+      "exit": 0,
+      "sha256": {
+        "Offset.v": "d490a7432d2302c5b84cdf4afe0cc8bf0f2d60bab937425f24aa6bbaab812b70",
+        "Offset.log": "1a2ec0224b327f689a9737757cc88a828f6d8318d4497d3f643894d5187c5dea",
+        "Offset.vo": "04efa8d794b53c546fef0f8e17315b5c97ef5d03e842ae60ed6ae7b99901594d"
+      },
+      "assumptions_closed": [
+        "write"
+      ]
+    },
+    "Independent": {
+      "start": "2026-12-02T07:11:14.838042+00:00",
+      "end": "2026-12-02T07:11:23.028216+00:00",
+      "exit": 0,
+      "sha256": {
+        "Independent.v": "19a5514ae916706da8a9e1547e0e731fe935fbbf8429a02411925b04199785ed",
+        "Independent.log": "1814d8e299c1ff5f3491c4382f53ed8c9d5fe464e68fda37ce0883370a285575",
+        "Independent.vo": "8e3efadbc88df14b69fcc29dc2122ddb3a213ed8821d887cd009f42398eb74ec"
+      },
+      "assumptions_closed": [
+        "identify",
+        "from_rows"
+      ]
+    },
+    "Fee": {
+      "start": "2026-12-02T07:21:49.796523+00:00",
+      "end": "2026-12-02T07:21:55.482794+00:00",
+      "exit": 0,
+      "sha256": {
+        "Fee.v": "aeeb6c33d5a02c97c758287b3607f44b7ca659fd495d4fb86ce1857e7edb26ac",
+        "Fee.log": "89e9b2b94db5f837362cd48e79ba3d021ed43ff45c3c0e87ec8a8ea73c804b98",
+        "Fee.vo": "4a904d3fbad20467d512ff2b6de5c31f4d05357957b961678ba8dcc4777e1a54"
+      },
+      "assumptions_closed": [
+        "paid"
+      ]
+    },
+    "Splice": {
+      "start": "2026-12-02T07:23:43.599198+00:00",
+      "end": "2026-12-02T07:23:50.773672+00:00",
+      "exit": 0,
+      "sha256": {
+        "Splice.v": "b1cb5ca015b5192e8541757922b41d2cdfe12e0de2552da2d774e4df59a6352b",
+        "Splice.log": "e9d949f09782b2f1277bf59ec178cacaeed6f496c9cbb9826db301034de2109f",
+        "Splice.vo": "bd9aa10872fbab33fd8d5f1b0828cd177fd0e67b48d27a5330d9a481fa94e74b"
+      },
+      "assumptions_closed": [
+        "at_parent"
+      ]
+    }
+  },
+  "archive": "direct-checks.tar.gz",
+  "archive_sha256": "7e6ed3a7cc4a2b8d4d96291ab2fe666474610a8d33e05dc90624de9eb2951ffe",
+  "numeric": {
+    "offset": 123,
+    "entering_lookup": 3108
+  },
+  "normal_build_targets": [
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/comparison/Splice.vo",
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/comparison/AtShift.vo"
+  ]
+}

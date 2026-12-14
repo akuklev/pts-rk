@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptFormationPairs)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticTyping ManuscriptArithmeticDecoration ManuscriptPassLabels
+  ManuscriptFormationOperator ManuscriptFormationGraph ManuscriptFormationHeight
+  ManuscriptSourceWrites ManuscriptDeletionWalk ManuscriptReachPrincipal ManuscriptSourceTyping
+  ManuscriptUntaggedEquality ManuscriptComparisonNodes ManuscriptComparisonCases))

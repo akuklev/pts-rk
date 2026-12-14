@@ -2,7 +2,7 @@
     its exact two component prices, before the mark is used for the
     physical substitution. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticSelectedStampWitness
  ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticTypingShiftSetup ArithmeticRankedRedexProgram ArithmeticRankedLookupInterfaces ArithmeticOriginalLambdaArgument
  ArithmeticLambdaGradeDecoration ArithmeticLambdaCallOrigin ArithmeticLambdaClassifierComponents ArithmeticTypedSourceProductTyping ArithmeticMaximumFunctionality ArithmeticWorkerBodyLabelledLambda
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedPathDeclarationExactLambda.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi). Local Abbreviation xt:=(binary GExtend). Local Abbreviation srt:=(unary TSort).
 Local Abbreviation args:=ArithmeticOriginalLambdaArgument.args. Local Abbreviation input0:=ArithmeticLambdaCallOrigin.input. Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation typ:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation ranks0:=ArithmeticRankedLookupInterfaces.grades. Local Abbreviation actual:=ArithmeticSourceBinderOffsets.input. Local Abbreviation marked:=ArithmeticLambdaGradeDecoration.marked.
@@ -22,8 +22,7 @@ Local Abbreviation read0:=ArithmeticFusedOccurrenceCopyInterface.reading. Local 
 Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready. Local Abbreviation frame S X:=(ArithmeticSelectedDeclarationHead.inputs S(prefixes X)(obs X)).
 Local Abbreviation sorted:=ArithmeticWorkerBodyLabelledLambda.sorted. Local Abbreviation view:=ArithmeticMaximumFunctionality.view.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let e:=constr:(and_right _ _ _ h)in field e].
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
+Local Ltac take m h law := ea_transport m h law.
 Definition top G X S Z n D t a (mx:derives G(ready X))(fr:derives G(frame S X))(chart:derives G(table X Z))
  (nf:derives G(normal(obs X)n t))(ty:derives G(typ(obs X)n D t(srt a))):derives G(output X Z n D t(srt a)Zero).
 Proof.

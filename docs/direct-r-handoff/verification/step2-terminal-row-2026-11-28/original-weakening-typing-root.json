@@ -1,0 +1,61 @@
+{
+  "base": "2990dd55",
+  "scope": "Original typing weakening at a certified insertion and the designated root. EA constructs both shifted terms and a genuine original proof of typing in the same destination checker. Original source scopes, length and source and destination models remain explicit",
+  "stages": {
+    "WeakenedTyping": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "WeakenedTyping.v"
+      ],
+      "start": "2026-11-29T07:54:58.288270+00:00",
+      "end": "2026-11-29T07:55:05.315576+00:00",
+      "seconds": 7.03,
+      "exit": 0,
+      "log": "WeakenedTyping.log",
+      "log_sha256": "f1f73856919b6746f771d93c3468d07a482bd4223ff147ffe52a55685233dabf",
+      "source_sha256": "37cddcc2211e4e3297638579d7805dfbc355ca8b7885770f7b6da0f96e8deb3a",
+      "vo_sha256": "cf39d52d36aa03a86a2644493bf570afe07e5e01acf6e43759b6de4c0e012f78",
+      "closed": 1
+    },
+    "RootTyping": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "RootTyping.v"
+      ],
+      "start": "2026-11-29T07:55:05.319373+00:00",
+      "end": "2026-11-29T07:55:12.644721+00:00",
+      "seconds": 7.33,
+      "exit": 0,
+      "log": "RootTyping.log",
+      "log_sha256": "d9a14c1e77996ad94d71e7d2cc3744f54b17c6047e51d757a78fb5d2d87d1143",
+      "source_sha256": "c3a064424902e4577d0ce6475154bafe3d40f17d04ce61486ce6cbddc3d268dc",
+      "vo_sha256": "74b70eb2641336c559a6e9ec9cf77feff15d593f3b076ab3b6756968fb1fbd70",
+      "closed": 2
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "kernel",
+        "-norec",
+        "OriginalRules.WeakenedTyping",
+        "-norec",
+        "OriginalRules.RootTyping"
+      ],
+      "start": "2026-11-29T07:55:12.648357+00:00",
+      "end": "2026-11-29T07:55:21.273280+00:00",
+      "seconds": 8.63,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "6f5c610c270790f69d1a617fc9ee1d30cedb8445b18a36c14b19c265cc241ba8"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "original-weakening-all-rules"
+  ],
+  "archive": "original-weakening-typing-root.tar.gz",
+  "archive_sha256": "518c50d465ff81b69429ed50aa95978d20412e1c5b114ed62e59122a81d21fc2"
+}

@@ -1,0 +1,34 @@
+{
+  "mode": "Local one-job direct Rocq compilation with existing dependency objects",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "project_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "dune_sha256": "252063c725277c9b403fff619a29e847895b80afc473a09a9fcddf8128a55579",
+  "objects": {
+    "AtSite": {
+      "source": "21bde255e573ab8020e1deaa44e24667c255c725409d74ae588240293cc98ef8",
+      "object": "5eddf52682716314cec8108c533440d465cfbe5aac3a9e3950f20ae813408c87",
+      "closed_reports": 2,
+      "exit": 0
+    }
+  },
+  "archive_sha256": "d0d85251b6f7a664809f2b562f5fc73dae46e0d14aee76538c1e6b9eba2a5d3b",
+  "dependency_objects": {
+    "ManuscriptHitSite.Paths": "3d93b4653c7f500d146c37b5be14b284e0dc477477357eb30c0dd5fd8260be06",
+    "ManuscriptHitSite.Physical": "94ab0b2cf2fe72682e870430053006c7b953c9a62efe4361057e40640cab1bd1",
+    "ManuscriptHitSite.Site": "1028261c6e15efeff7e08aeff884f5e8d9492e284f1a1f5461582c1818722e33",
+    "ManuscriptHitSite.Gather": "e8173e394851b00e7a003224c42e1ecf7d775e3b4a3d60367fd1ad28c6274f66",
+    "ManuscriptHitSite.Slot": "e408cb554bce53ac5ee69a879eb05d4b29c08b96eadd6be18d109f342203fedf",
+    "ManuscriptHitEndpoint.Preservation": "6545ecac7b7b84e4c6b305c2da7529df2042e97850d761f6a8ecc9d38ad5f57f",
+    "ManuscriptHitEndpoint.Endpoint": "4069d5d909a8aee815b8d5dd1473024d93fdfb8df5a77b9f0999c2c6f87813c8",
+    "ManuscriptHitBound.Height": "2995920817d40e4e4c4de0480749d8fc8d0dcbee7e7b1807079de7289b68ee60",
+    "ManuscriptHitPacket.Answer": "5525b5bf6819efe7860f8b4d8dcdf638b553d39ce2394f675883ec799c9a77f5",
+    "ManuscriptConvertedHit.Case": "1d901a8e158b101f322ed68e0c90c5d60fc43dabadabddf05ebfa7a936540d35"
+  },
+  "source_matches": {
+    "ManuscriptHitSite": true,
+    "ManuscriptHitEndpoint": true,
+    "ManuscriptHitBound": true,
+    "ManuscriptHitPacket": true
+  },
+  "site_intake_checks_sha256": "417a58fab1c08f803a5deb74136ccbfdd5515e6f6e467c6b8a44cd372a579e32"
+}

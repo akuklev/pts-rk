@@ -1,0 +1,153 @@
+{
+  "namespace": "ManuscriptRetainedChain",
+  "mode": "Single-job direct compilation of each changed source against the local warm dependency closure. Combined recursive and pristine acceptance belongs to the integration run.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed_reports": 9,
+  "units": {
+    "Spine": {
+      "source_sha256": "70fd621a96ad5479c6c633c5924f4b10d256738113483b075c7c21eb3665e0f6",
+      "object_sha256": "b8d6c5f8ac96643b71cebad426c79f832f9e88a7dff63a7f1ad47cd21235e618",
+      "closed": [
+        "code_ren"
+      ],
+      "stage": "stages/Spine-1796152495342539000.json",
+      "log": "stages/Spine-1796152495342539000.log",
+      "start": 1796152495.342541,
+      "end": 1796152498.194261,
+      "exit": 0
+    },
+    "Reached": {
+      "source_sha256": "42e8aeacfa4c74a91fda6e744428c4f68dcf9172666f52a8cd72027f5381e146",
+      "object_sha256": "2951a705edcc7dc1110b8a8174ec7904ce7dad2fa667640a6eeb48f500bd0e06",
+      "closed": [
+        "child"
+      ],
+      "stage": "stages/Reached-1796152505975730000.json",
+      "log": "stages/Reached-1796152505975730000.log",
+      "start": 1796152505.9757318,
+      "end": 1796152508.8880482,
+      "exit": 0
+    },
+    "Header": {
+      "source_sha256": "09b1b39262fda51803d1eb62e0ced76d81dc62bb2390f0ebde364578e2e225e1",
+      "object_sha256": "abc45b4261e32c9b436b541f151e3c0a948c2aeae086ec9fa0b1aaca83cdf0da",
+      "closed": [
+        "inspect"
+      ],
+      "stage": "stages/Header-1796152570270532000.json",
+      "log": "stages/Header-1796152570270532000.log",
+      "start": 1796152570.2705338,
+      "end": 1796152573.607768,
+      "exit": 0
+    },
+    "Point": {
+      "source_sha256": "d93f6909caee024c6343e7ff2fe62c8e9b5a911e9b338d73e0a196b9b8bc117b",
+      "object_sha256": "0f5dab3dad73cc4f42e769e06b63630f0127ebcce3f9af3dca9f498ff89a7847",
+      "closed": [
+        "grade_at",
+        "leaf"
+      ],
+      "stage": "stages/Point-1796152830738430000.json",
+      "log": "stages/Point-1796152830738430000.log",
+      "start": 1796152830.7384331,
+      "end": 1796152837.721716,
+      "exit": 0
+    },
+    "Node": {
+      "source_sha256": "f42c42eaa463b880d2085e85d67dcd8ebcd973963590b92c0f73e8294455ac41",
+      "object_sha256": "fa9e63b9be88b53ba818a6a2735f6ec621a1d63c0824c6bd026e71a35aaf33d0",
+      "closed": [
+        "from_packet"
+      ],
+      "stage": "stages/Node-1796152837723192000.json",
+      "log": "stages/Node-1796152837723192000.log",
+      "start": 1796152837.723197,
+      "end": 1796152845.502663,
+      "exit": 0
+    },
+    "Walk": {
+      "source_sha256": "486d9526bc2a46874edc65ba5a0dd1b0b13df76e12c236cb3de299367ef41e7b",
+      "object_sha256": "4b194a162b75a2bdbdd22e2052cfd14bb8241f50d3302f77ea07e708033d3bd2",
+      "closed": [
+        "build"
+      ],
+      "stage": "stages/Walk-1796152845503808000.json",
+      "log": "stages/Walk-1796152845503808000.log",
+      "start": 1796152845.503816,
+      "end": 1796152850.656043,
+      "exit": 0
+    },
+    "Ascription": {
+      "source_sha256": "697c1f4e06e0bbe15e83677d4c176f4ce188246f2b455d0ef7dada4d61f9c1c9",
+      "object_sha256": "3380e219f48c5d21fb2750e93199fa30f3d50640f5326fe806a784aa949827f1",
+      "closed": [
+        "all_layers",
+        "two_headers"
+      ],
+      "stage": "stages/Ascription-1796152950907082000.json",
+      "log": "stages/Ascription-1796152950907082000.log",
+      "start": 1796152950.907084,
+      "end": 1796152957.217819,
+      "exit": 0
+    }
+  },
+  "earlier_errors": [
+    {
+      "unit": "Reached",
+      "exit": 1,
+      "log": "stages/Reached-1796152498195645000.log"
+    },
+    {
+      "unit": "Ascription",
+      "exit": 1,
+      "log": "stages/Ascription-1796152923809014000.log"
+    }
+  ],
+  "physical_dependencies": {
+    "ManuscriptRetainedEntry.View": {
+      "object_sha256": "947185b328de2edf343bf95ea0d25c4d156c1895eea22d40d5b9c06ce7e7b666",
+      "object": "/Users/akuklev/air/pts-rk/_build/retained-entry-dec1/View.vo",
+      "source_sha256": "15447cf806fcef8175dfb279a71807339abd14a010f35f161a52cfcc3d0826e9"
+    },
+    "ManuscriptRetainedEntry.Credit": {
+      "object_sha256": "a27e45bc4f9a619228e2ade87539f00bfd80f514eda0a6eeaaacbd3ee066bafc",
+      "object": "/Users/akuklev/air/pts-rk/_build/retained-entry-dec1/Credit.vo",
+      "source_sha256": "b8af212a1be379fa204ec8d09e5421212feb25bb0ce08aa81e2c57b5ea653273"
+    },
+    "ManuscriptRetainedEntry.Entry": {
+      "object_sha256": "225bb69195e6f99bde2af38ae8562230363f587f61671a633c9bcbcc56c56f74",
+      "object": "/Users/akuklev/air/pts-rk/_build/retained-entry-dec1/Entry.vo",
+      "source_sha256": "d24224334fa4ab8d43ec578c9aa59d3a099c4f20872a2d546c05d440ca35c046"
+    },
+    "ManuscriptRetainedBudget.Budget": {
+      "object_sha256": "699840d3a2103892227ed02aec2ff0eb562ee6307eea8cec4de3923dffdda0b5",
+      "object": "/private/tmp/pts-rk-receiving-projections/ManuscriptRetainedBudget/Budget.vo",
+      "source_sha256": "273109e1d53cdf7a041dc9dfae09bc3b4475db3801da1354a28f174c73324c56"
+    },
+    "ManuscriptRetainedPrice.Shell": {
+      "object_sha256": "027cd64239306854f4ca5bfaaa898ab1abedf56a746e4613d9b2b43fc7ead37d",
+      "object": "/Users/akuklev/air/pts-rk/_build/retained-price.XSyKuH2Z/Shell.vo",
+      "source_sha256": "8c1512d499803312aeb117cd77a6c3f485412af8038ff465754a67dee7ee2bca"
+    },
+    "ManuscriptRetainedSelection.Leaf": {
+      "object_sha256": "c0faed025fef1d343a7f80d6c7abd2cbae4c7d926d4494b7843a514728b862c7",
+      "object": "/Users/akuklev/air/pts-rk/_build/dec1-retained-selection/Leaf.vo",
+      "source_sha256": "794d244cbcfde54bf742528def4344a9dc3303ff10aeb9e3d76f8f6ef079c086"
+    },
+    "ManuscriptRetainedRoot.Visit": {
+      "object_sha256": "7b9f2e8c6d4456b0245b5c7a9c95bcba4a84df195358f29cf0864d131ac999e6",
+      "object": "/Users/akuklev/air/pts-rk/_build/retained-root-dec1/Visit.vo",
+      "source_sha256": "5a4699af49b18aea31db0371b0e64cd48afc4ec86d41364957b9c59add38c16f"
+    },
+    "ManuscriptRetainedRoot.Coordinates": {
+      "object_sha256": "ea172826e119faab318bb5b91e5ef3d233d01e0a7f007e2d3632e8a375ef82c4",
+      "object": "/Users/akuklev/air/pts-rk/_build/retained-root-dec1/Coordinates.vo",
+      "source_sha256": "731d75fc3e17a610726487c035febbd20feaa465560ec0694a1e7bd3aeb74d44"
+    },
+    "ManuscriptRetainedRecursive.Step": {
+      "object_sha256": "b415f13b88bcd0b1a41e7280799a420a54681a27b5e942863548f862fbc9cd88",
+      "object": "/Users/akuklev/air/pts-rk/_build/retained-recursive-dec1/Step.vo",
+      "source_sha256": "58c199b78e6a4915ac8b721ea8c4486df92b8196a831d5065f0786d97d661c21"
+    }
+  }
+}

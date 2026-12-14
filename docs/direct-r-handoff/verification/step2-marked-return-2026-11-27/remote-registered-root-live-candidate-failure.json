@@ -1,0 +1,80 @@
+{
+  "status": "failed",
+  "verified_utc": "2026-11-28T05:40:40.411680+00:00",
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/registered-root-live-candidate-7b0c8781",
+  "snapshot_sha256": "7b0c87818a87e740c05f573f109208a5d8014dc0774b551fa7545069494e7969",
+  "archive_sha256": "1153edada84b69e67149f522faa6dfd9ff7f7b00206c820aeef60ceef82d494b",
+  "tree": {
+    "files": 5972,
+    "sha256": "9ecf68afbbd716e56d8186eb5af87fc2951e53c9a8f2c141e799ed5125489d84"
+  },
+  "receipt_bundle_sha256": "486544d4a9432fa0db2ec05fd39c44f9acab03e0a693afc98acd7ac2d28a5adb",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "first_failed_target": "ArithmeticDevelopedRegisteredInduction",
+  "stages": {
+    "ArithmeticDevelopedRegisteredInduction": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedRegisteredInduction.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T05:40:24.266528+00:00",
+      "exit": 1,
+      "end": "2026-11-28T05:40:38.217258+00:00",
+      "seconds": 13.951,
+      "log_sha256": "3db4061766939761eeb1039a56d30ee8fc756a5cc7f9f2166b18f122719b9cf6"
+    },
+    "versions": {
+      "argv": [
+        "opam",
+        "list",
+        "--installed",
+        "--columns=name,version",
+        "--short",
+        "dune",
+        "ocaml-base-compiler",
+        "rocq-prover",
+        "rocq-core",
+        "rocq-stdlib",
+        "rocq-equations"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq",
+      "start": "2026-11-28T05:40:23.267155+00:00",
+      "exit": 0,
+      "end": "2026-11-28T05:40:23.754361+00:00",
+      "seconds": 0.487,
+      "log_sha256": "28fe8ce308b4f9c318b4cf67a2612bf875b4ceb001d3dd74d77a51c15f9064ba"
+    }
+  },
+  "diagnostic": {
+    "file": "theories/self_consistency/ArithmeticDevelopedRegisteredInduction.v",
+    "line": 83,
+    "characters": [
+      "30",
+      "74"
+    ],
+    "source_sha256": "1ec886e584cac9e36d2651639ae7ca58ee378d0a7d149ef35b549d45a3dd7a69",
+    "source_context": "79: Lemma enable G e route grade t T l u a R\n80:  (ih:derives G(Imp(app_head t)(test(qualified(Some route)grade(motive R))e Zero t T l u a)))\n81:  (allowed:derives G(inputs(Some route)grade e t T l)):\n82:  derives G(Imp(app_head t)(demand R e t T l u a)).\n83: Proof. apply imp_intro;eapply ArithmeticDevelopedPrefixedSelection.require;[eapply imp_elim;[apply under;exact ih|apply here]|apply under;exact allowed]. Qed.\n84: Lemma right_input G e route grade f x T o W V J g z (ext:mv G J g)(eq:forall i,z i=rn g(wire e i))\n85:  (support:derives G(ArithmeticDevelopedOperandAncestry.supports route))(table:ArithmeticDevelopedPrefixedSelection.support true G(wire e 23)(wire e 22)W V)\n86:  (parent:derives J(inputs(Some route)grade z(app f x)T(lab o))):derives J(inputs(Some route)grade z x(o 0)(o 12)).\n87: Proof.",
+    "compiler_output": "File \"./theories/self_consistency/ArithmeticDevelopedRegisteredInduction.v\", line 83, characters 30-74:\nError:\nIn environment\nG : list formula\ne : fs\nroute : ArithmeticDevelopedOperandAncestry.route\ngrade, t, T, l, u, a : term\nR : ArithmeticRankedOccurrenceInduction.motive\nih :\n  derives G\n    (Imp (app_head t)\n       (test (qualified (Some route) grade (motive R)) e Zero t T l u a))\nallowed : derives G (inputs (Some route) grade e t T l)\nUnable to unify \"derives ?G (test ?R ?e ?d ?t ?T ?l ?u ?a)\" with\n \"derives (app_head t :: G) (demand R e t T l u a)\".\n\n"
+  }
+}

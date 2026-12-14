@@ -1,0 +1,30 @@
+{
+  "kind": "local incremental checkpoint at requested budget stop",
+  "retrieved_utc": "2026-11-30T23:22:57.777398+00:00",
+  "version": "Rocq 9.2, OCaml 4.14.2",
+  "checked": [
+    "ManuscriptHigherApplication.BudgetShift.raw",
+    "ManuscriptHigherApplication.BudgetShift.passes",
+    "ManuscriptHigherApplication.BudgetShift.six",
+    "ManuscriptHigherApplication.BudgetShift.labels"
+  ],
+  "commands": [
+    {
+      "cmd": "bash check BudgetShift",
+      "exit": 0
+    },
+    {
+      "cmd": "bash check Allocated",
+      "exit": 1
+    }
+  ],
+  "fresh_audit": false,
+  "budget_shift_source": "41911fcd3c65a2cbc9bddfdb57616681449c527bc7d6296636d787d1636a902a",
+  "budget_shift_object": "1f0c4ba2ec852e5cf2fccc7ba4ec1f5546b5480828ad7f0dd1ca750e3c5b2305",
+  "allocated_candidate": "Allocated.v.txt",
+  "candidate_sha256": "e63116a9764dcf9754419c01e53ff0c11059a8dcf4ee3df6311822a45814cf10",
+  "log_archive": "allocation-progress.tar.gz",
+  "archive_sha256": "8cd6a0bc6f9cf4d62a3acf9ce178d6fbb6d3831712e3ed21c00744890d243f60",
+  "first_failure": "Allocated.v:32 in lift_raw. Rocq cannot infer the list formula placeholder in change (derives _ ... ) in h. The existing context in h is B :: context 1 A G. The remainder is unverified.",
+  "checked_two_hit_receipt": "realized.json"
+}

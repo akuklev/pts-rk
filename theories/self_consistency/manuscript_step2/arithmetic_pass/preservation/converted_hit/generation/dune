@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptHitGeneration)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency AgreementIntegration
+  ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptArithmeticEquations
+  ManuscriptDegreeDescent ManuscriptPositiveDescent ManuscriptPassLabels ManuscriptPassJoins
+  ManuscriptPassPreservation ManuscriptRoundPropagation ManuscriptPassRounds
+  ManuscriptPrincipalLambda ManuscriptConvertedOperator ManuscriptFiringDomain
+  ManuscriptPositiveRouting ManuscriptProjectionCost ManuscriptPricedOperator ManuscriptUntaggedEquality))

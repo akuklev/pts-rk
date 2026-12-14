@@ -1,0 +1,11 @@
+{
+  "checked_instance": "k=1",
+  "source_sha256": "199b667c230798a2760259e1ade72c8ccf5f833baf2ec671d115eb6b99b904a0",
+  "linux_host": "l2hab",
+  "linux_start": "2026-11-29T21:09:44Z",
+  "linux_end": "2026-11-29T21:10:01Z",
+  "recursive_kernel_exit": 0,
+  "closed_reports": 4,
+  "libraries_recursively_checked": 208,
+  "mac_receipt": "receipt.txt"
+}

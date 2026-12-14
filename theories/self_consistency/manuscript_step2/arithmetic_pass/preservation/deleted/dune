@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptPassDeleted)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticTyping ManuscriptArithmeticPass
+  ManuscriptPassPreservation ManuscriptPassLookup ManuscriptPassLabels))

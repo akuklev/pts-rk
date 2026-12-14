@@ -1,0 +1,122 @@
+--- /dev/null
++++ b/ReviewCapacity.v
+@@ -0,0 +1,27 @@
++From Stdlib Require Import Lia.
++From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
++ ArithmeticHereditaryNormalSetup ArithmeticOrderDeductions ArithmeticProjectedSweepWindow
++ ArithmeticDevelopedProjectedHistory ArithmeticDevelopedCompactPackage ArithmeticTermTowerBounds.
++Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
++ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticOrderDeductions.ArithmeticOrderDeductions
++ ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
++
++Ltac transport_using shift evidence law :=
++  let moved := fresh "moved" in
++  pose proof (shift _ evidence) as moved;
++  rewrite law in moved;
++  exact moved.
++
++Local Opaque iterate.
++Lemma raw_syntax_capacity G e mid len peak K
++ (window : ArithmeticProjectedSweepWindow.paid G e mid len peak)
++ (fund : derives G (ArithmeticDevelopedCompactPackage.funded peak K)) :
++ derives G (Le (iterate 153 (ArithmeticProjectedSweepWindow.source mid)) (syntax_bound K)).
++Proof.
++  eapply transitive with (t := ArithmeticProjectedSweepWindow.start_value mid).
++  - unfold ArithmeticProjectedSweepWindow.source, ArithmeticProjectedSweepWindow.start_value.
++    rewrite <- iterate_add. apply height_monotone. lia.
++  - eapply transitive; [exact (ArithmeticDevelopedProjectedHistory.window_bound _ _ _ _ _ window)|].
++    eapply transitive; [apply (height_monotone 48 850); lia|exact (and_left _ _ _ fund)].
++Qed.
++Print Assumptions raw_syntax_capacity.
+--- a/ReviewLocated.v
++++ b/ReviewLocated.v
+@@ -10,6 +10,7 @@
+  ArithmeticDevelopedTreeInclusion ArithmeticDevelopedQueryInclusion ArithmeticDevelopedSourcePolicy ArithmeticDevelopedDeclarationGate
+  ArithmeticDevelopedDeclarationLink ArithmeticDevelopedCompactPackage ArithmeticDevelopedBookedRead ArithmeticDevelopedBookedChart
+  ArithmeticFusedOccurrenceCopyTreeLive ArithmeticDevelopedHistoryClock ArithmeticDevelopedReadTreeBookedRows ArithmeticDevelopedProjectedHistory.
++From Step2Review Require Import ReviewCapacity.
+ Module ArithmeticDevelopedLocatedGradeClock.
+ Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
+  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticSourceLocations.ArithmeticSourceLocations
+@@ -26,7 +27,6 @@
+ Local Abbreviation chart:=ArithmeticFusedSelectedIndexedSupply.observer. Local Abbreviation cap:=ArithmeticFusedSelectedQuerySource.cap.
+ Local Abbreviation offer:=ArithmeticDevelopedBookedRead.offer. Local Abbreviation loc:=ArithmeticFusedSelectedIndexedEndpoint.located.
+ Local Abbreviation fund:=ArithmeticDevelopedCompactPackage.funded. Local Opaque iterate.
+-Local Ltac lift m h law:=let z:=fresh in pose proof(m _ h)as z;rewrite law in z;exact z.
+ 
+ Definition preceding G R X v pass n y d:=forall J f Z P w base Q U D V T oh th mark flag,
+  let Y:=rx f X in let p:=chart base Q U(cap Y w) in let machine:=sh(dst(rn f v))(act f pass) in
+@@ -50,24 +50,19 @@
+  { destruct size as [[at_depth child] [at_index [at_context at_type]]].
+    apply(ArithmeticDevelopedDeclarationGate.install J Y Z P w base Q U D V0 T(rn f y)mark(rn f d)oh th Zero flag q path cost table aux orig law).
+    - unfold ArithmeticDevelopedSourcePolicy.depth;rewrite child;apply eq_reflexivity.
+-   - rewrite at_depth,at_index,at_context,at_type;lift more registered ArithmeticDevelopedDeclarationLink.declared_ren. }
++   - rewrite at_depth,at_index,at_context,at_type;ReviewCapacity.transport_using more registered ArithmeticDevelopedDeclarationLink.declared_ren. }
+  pose(mem:=ArithmeticDevelopedTreeInclusion.transfer J seed R inside _ _ _ _ tree).
+  pose(clock:=previous J f Z P w base Q U D V0 T oh th mark flag more current access mem).
+  pose(w1:=ArithmeticProjectedNormalSweeps.window_up _ _ _ _ _ _ _ more w0).
+  pose(v1:=ArithmeticProjectedNestedHistories.value_up _ _ _ _ _ _ _ J f more raw);rewrite ArithmeticProjectedNormalSweeps.source_ren in v1.
+  pose proof(more _ nn)as n1;cbn[rename_formula]in n1;rewrite ArithmeticProjectedNormalSweeps.source_ren in n1.
+  pose proof(more _ tab)as tb;rewrite ArithmeticParallelPassBounds.ready_rename in tb;unfold dst in tb;rewrite iterate_rename in tb.
+- pose(cash1:=ltac:(lift more cash ArithmeticDevelopedCompactPackage.funded_ren):derives J(fund(rn f v)(rm f K))).
+- assert(room:derives J(Le(iterate 153(src(moved f mid)))(syntax_bound(rm f K)))).
+- { eapply transitive with(t:=ArithmeticProjectedSweepWindow.start_value(moved f mid)).
+-   - unfold src,ArithmeticProjectedSweepWindow.source,ArithmeticProjectedSweepWindow.start_value;rewrite <-iterate_add;apply height_monotone;lia.
+-   -
+-   eapply transitive;[exact(ArithmeticDevelopedProjectedHistory.window_bound _ _ _ _ _ w1)|].
+-   eapply transitive;[apply(height_monotone 48 850);lia|exact(and_left _ _ _ cash1)]. }
++ pose(cash1:=ltac:(ReviewCapacity.transport_using more cash ArithmeticDevelopedCompactPackage.funded_ren):derives J(fund(rn f v)(rm f K))).
++ pose(room:=ReviewCapacity.raw_syntax_capacity _ _ _ _ _ _ w1 cash1).
+  eapply(ArithmeticDevelopedReadTreeBookedRows.at_value J(fixed R)pol p q _ (moved f mid)(rn f len)(rn f v)(act f pass)(rm f K)
+    (src(moved f mid))(rn f n)(rn f k)(rn f u)(rn f t)(rn f y)(rn f d)mark Zero flag(rename_formula f goal)
+    w1 tb(more _ time)v1(ArithmeticDevelopedProjectedHistory.raw_bound _ _ _ _ _ _ _ n1 v1)current mem clock
+-   ltac:(lift more mk conditions_rename)cash1 room).
++   ltac:(ReviewCapacity.transport_using more mk conditions_rename)cash1 room).
+  intros L g script z next _ _ rd;rewrite ArithmeticDomainSyntax.rename_formula_comp.
+  rewrite ArithmeticCapturedBetaEndpoint.model_comp,!rename_term_comp in rd.
+  exact(go L(fun i=>g(f i))script z(ArithmeticSourceStageSelection.compose _ _ _ _ _ more next)rd).
+--- a/ReviewPaid.v
++++ b/ReviewPaid.v
+@@ -15,6 +15,7 @@
+  ArithmeticDevelopedProjectedHistory ArithmeticDevelopedDomainGradeClock ArithmeticDevelopedDomainGradeCases ArithmeticDevelopedPhysicalOperandJoint
+  ArithmeticDevelopedPhysicalOperandPredecessor ArithmeticDevelopedQueryInclusion ArithmeticFusedSelectedOperandLookup.
+ 
++From Step2Review Require Import ReviewCapacity.
+ Module ArithmeticDevelopedPaidCopyClock.
+ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
+  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
+@@ -48,11 +49,7 @@
+  pose(scope:=ArithmeticUniformSweepSite.destination G p q d _ _ _ supply(ArithmeticUniformSweepSite.source_scoped call)(ArithmeticUniformSweepSite.real call)).
+  pose(book:=ArithmeticDevelopedPhysicalOperandJoint.post_chart G R P p q d n(phys s)(tag s)(s 10)Zero(r 9)mark flag supply enabled
+    (ArithmeticLiftedPassInvariant.graphs _ _ _ _ enabled)scope(and_intro _ _ _ post edge)).
+- assert(room:derives G(Le(it 153(src mid))(syntax_bound K))).
+- { eapply transitive with(t:=start mid).
+-   - unfold src,start;rewrite <-iterate_add;apply height_monotone;lia.
+-   - eapply transitive;[exact(ArithmeticDevelopedProjectedHistory.window_bound _ _ _ _ _ window)|].
+-     eapply transitive;[apply(height_monotone 48 850);lia|exact(and_left _ _ _ fund)]. }
++ pose(room:=ReviewCapacity.raw_syntax_capacity _ _ _ _ _ _ window fund).
+  eapply(ArithmeticDevelopedReadTreeBookedRows.at_value G R P p q e mid len peak pass K(src mid)n Zero(r 6)(r 3)(r 9)d mark(s 10)flag
+    _ window tables deadline value(ArithmeticDevelopedProjectedHistory.raw_bound _ _ _ _ _ _ _ depth value)
+    (and_left _ _ _ book)(and_right _ _ _ book)previous mk fund room).
+--- /dev/null
++++ b/ReviewTypes.v
+@@ -0,0 +1,19 @@
++From PTSrk.SelfConsistency Require ArithmeticDevelopedLocatedGradeClock ArithmeticDevelopedPaidCopyClock.
++From Step2Review Require ReviewLocated ReviewPaid.
++
++Definition original_read_type := ltac:(let T := type of ArithmeticDevelopedLocatedGradeClock.ArithmeticDevelopedLocatedGradeClock.read in exact T).
++Definition same_read : original_read_type := ReviewLocated.ArithmeticDevelopedLocatedGradeClock.read.
++
++Definition original_copy_type := ltac:(let T := type of ArithmeticDevelopedPaidCopyClock.ArithmeticDevelopedPaidCopyClock.at_copy in exact T).
++Definition same_copy : original_copy_type := ReviewPaid.ArithmeticDevelopedPaidCopyClock.at_copy.
++
++Definition original_firing_type := ltac:(let T := type of ArithmeticDevelopedPaidCopyClock.ArithmeticDevelopedPaidCopyClock.at_firing in exact T).
++Definition same_firing : original_firing_type := ReviewPaid.ArithmeticDevelopedPaidCopyClock.at_firing.
++
++Definition original_argument_type := ltac:(let T := type of ArithmeticDevelopedPaidCopyClock.ArithmeticDevelopedPaidCopyClock.at_argument in exact T).
++Definition same_argument : original_argument_type := ReviewPaid.ArithmeticDevelopedPaidCopyClock.at_argument.
++
++Print Assumptions same_read.
++Print Assumptions same_copy.
++Print Assumptions same_firing.
++Print Assumptions same_argument.

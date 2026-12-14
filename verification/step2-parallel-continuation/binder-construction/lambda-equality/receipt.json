@@ -1,0 +1,63 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/lambda-equality.LQqv8bA4/accept-c330x3c6",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "prior_join": "bc7f0b4848c4e7368531242ea233f8990b19079690c05ace733f940f28aee6f6",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "source_sha256": {
+    "LambdaChildren.v": "9f3f3960bce91f716381ef278cc4dcb298e15d9b23e5f5160573b79de0d8b230",
+    "LambdaClauses.v": "dbf1d283bd3cf205758d70c31b0a791f2b1902d7de1ee52b69ef6384fe816845",
+    "LambdaPacket.v": "76d2402dbf9ca862bee56b614a0f220a6a420d2896eb6eb68886066acaee4acb",
+    "LambdaRank.v": "c9b9d6b0aab18ffd5717c7ba47ce0cb9bbcf69aac5a8b1519a78376e343bb5ee",
+    "SchedulerInterface.v": "093fd59de412e1ede125476b7f62815665ef51940556a7b3369b5fbc1c73f26d"
+  },
+  "checked_object_sha256": {
+    "/Users/akuklev/air/pts-rk/_build/lambda-equality.LQqv8bA4/accept-c330x3c6/binder/LambdaChildren.vo": "0868a241a7773dbbac87022c602926ae1391be90de83e3b30dfc25622a42b7cc",
+    "/Users/akuklev/air/pts-rk/_build/lambda-equality.LQqv8bA4/accept-c330x3c6/binder/LambdaClauses.vo": "0d89da4d6cb933ca89cb3a012462bf1eed8638cc68d5797f203bb99551b08bb6",
+    "/Users/akuklev/air/pts-rk/_build/lambda-equality.LQqv8bA4/accept-c330x3c6/binder/LambdaPacket.vo": "6445c5a8eaf2cecfda795e1bc72aefcd9cf0526a82b338f4125f1ddc1175a6dd",
+    "/Users/akuklev/air/pts-rk/_build/lambda-equality.LQqv8bA4/accept-c330x3c6/binder/LambdaRank.vo": "e97141821e8bfddffd9905ddfc00724332f26c40d51910acdf30ec132d45d01f",
+    "/Users/akuklev/air/pts-rk/_build/lambda-equality.LQqv8bA4/accept-c330x3c6/binder/SchedulerInterface.vo": "fc4f643e1563d2ae289a6fe3ac1bf9ddf136cf43a85dc18a7d3bdf78bbb78353",
+    "/Users/akuklev/air/pts-rk/_build/lambda-equality.LQqv8bA4/scheduler/BetaRule.vo": "3221004737d1c0a4a0aab0fa328fb2de15e643f8713522bce5aea8a240885e8b",
+    "/Users/akuklev/air/pts-rk/_build/lambda-equality.LQqv8bA4/scheduler/Certificate.vo": "39dabfb8b351d1e22aa71da3dc0cc7d168c2cf712056a9038c5b2f3b698e3d7d",
+    "/Users/akuklev/air/pts-rk/_build/lambda-equality.LQqv8bA4/scheduler/LambdaRule.vo": "8f6614ef5da4a9a988ddef1fe306053b17b6a7aea2fb37b9b37d77ba0259f605"
+  },
+  "closed": {
+    "LambdaClauses": 1,
+    "LambdaChildren": 1,
+    "LambdaRank": 1,
+    "LambdaPacket": 2,
+    "SchedulerInterface": 1
+  },
+  "scheduler_sources": {
+    "SourceLengths": "d5d63e9bc07ac57bc1c8af99ad468bfb8ca6b49e601236c66a977ce8e118e895",
+    "ArchiveRules": "9afbfa7f05248aa27f9072835075cec5130b884a1a668ae91874ddb0952ac849",
+    "OriginalPackets": "0484d73b47cd8c38afd45c6226334b98e1bffc843ccad5cba5b608729c79ce76",
+    "LiteralChildren": "ee20d4a4c37e9af98efd5d3cb7e2bdb6d2b1856c62f7b7cc158b7cfeec1ba4e6",
+    "ProductRule": "eeb88fce49961d664610c008cd7b95245caeaea43d594987ebb8ff28469819e1",
+    "ApplicationRule": "81cb58e1ca5af16b54919154061045daaa1c759438fa1b7e07c9e1c565d72bb9",
+    "SortRows": "31d703ddb43775f272ff72a039b8fb005daaf8c7047ba6fb3c251c6d1707761d",
+    "BinderSite": "50f807c25a363d35d6c0da8960ce745364063935e9aec4614aca28a9e8b98628",
+    "PacketRows": "4076139ed9fdcda7980b4349706b210a3d259a8d47d007710e60ca1fb5f2549f",
+    "Assembler": "e658420b6b1e07a2430415a6f0df117e4af81c1ce46515e012c13f662d13234a",
+    "PacketSchedule": "e334f516de07fc8e526b904835e1346b4e7d479f48ef773bd5da464d419d2ee6",
+    "BetaRule": "dd15c2936dd3cfbf35838d2550ef63369a94b4574867d4dcd3def86fe9799cd9",
+    "RuleAssembly": "18e483ec764d6cb89ba97087b38fa4321fa9cada71c24594c081d2a862c6490e",
+    "Certificate": "aeae471eb3004377c7eec9d6d8ea392738dc24a693a0d19a8bb004aff27973dd",
+    "LambdaRule": "81153e26b919eae74aa6fb429b87f497f3b760dc8af8bdf5d4658ed939ac45cb"
+  },
+  "loaded": 3238,
+  "matched_prior": 3230,
+  "kernel_roots": [
+    "BinderLambda.LambdaClauses",
+    "BinderLambda.LambdaChildren",
+    "BinderLambda.LambdaRank",
+    "BinderLambda.LambdaPacket",
+    "BinderLambda.SchedulerInterface"
+  ],
+  "supplement": [
+    "SourceInduction.BetaRule",
+    "SourceInduction.Certificate",
+    "SourceInduction.LambdaRule"
+  ],
+  "uncovered": 0,
+  "inputs_sha256": "edc89a2db757bb6c1894ee6e7682458798b3286f4d6b796cf0cde9391971ae16"
+}

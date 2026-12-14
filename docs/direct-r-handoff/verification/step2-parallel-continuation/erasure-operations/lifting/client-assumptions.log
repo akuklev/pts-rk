@@ -1,0 +1,144 @@
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/Interpretation_of_R
+was previously bound to ErasureLiftingReceipt.objects.Interpretation_of_R; it
+is remapped to Interpretation_of_R
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptArithmeticDecoration
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptArithmeticDecoration; it is remapped
+to ManuscriptArithmeticDecoration
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptArithmeticEquations
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptArithmeticEquations; it is remapped
+to ManuscriptArithmeticEquations
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptArithmeticPass
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptArithmeticPass; it is remapped to
+ManuscriptArithmeticPass [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptArithmeticTyping
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptArithmeticTyping; it is remapped to
+ManuscriptArithmeticTyping [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptErasureLifting
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptErasureLifting; it is remapped to
+ManuscriptErasureLifting [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptErasureLiftingClient
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptErasureLiftingClient; it is remapped
+to ManuscriptErasureLiftingClient
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptErasureScope
+was previously bound to ErasureLiftingReceipt.objects.ManuscriptErasureScope;
+it is remapped to ManuscriptErasureScope
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptErasureShift
+was previously bound to ErasureLiftingReceipt.objects.ManuscriptErasureShift;
+it is remapped to ManuscriptErasureShift
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptErasureSubstitute
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptErasureSubstitute; it is remapped to
+ManuscriptErasureSubstitute [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptObservationCost
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptObservationCost; it is remapped to
+ManuscriptObservationCost [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptPassPreservation
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptPassPreservation; it is remapped to
+ManuscriptPassPreservation [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptPassRounds
+was previously bound to ErasureLiftingReceipt.objects.ManuscriptPassRounds;
+it is remapped to ManuscriptPassRounds
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptProbeDepth
+was previously bound to ErasureLiftingReceipt.objects.ManuscriptProbeDepth;
+it is remapped to ManuscriptProbeDepth
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptSignedShift
+was previously bound to ErasureLiftingReceipt.objects.ManuscriptSignedShift;
+it is remapped to ManuscriptSignedShift
+[overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/ManuscriptUntaggedErasure
+was previously bound to
+ErasureLiftingReceipt.objects.ManuscriptUntaggedErasure; it is remapped to
+ManuscriptUntaggedErasure [overriding-logical-loadpath,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/erasure-lifting.HGsHBxNE/receipt/objects/PTSrk
+was previously bound to ErasureLiftingReceipt.objects.PTSrk; it is remapped
+to PTSrk [overriding-logical-loadpath,filesystem,default]
+Slots.resources
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (z V H W
+          R : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (q : nat ->
+              ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le V z) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le W z) ->
+       Slots.models G (Slots.layout z V H W R q) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.subst_formula
+            (Slots.layout z V H W R q)
+            (Provider.resources
+               ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Var))
+BEGIN ManuscriptErasureLiftingClient.Slots.resources
+Closed under the global context
+END ManuscriptErasureLiftingClient.Slots.resources
+Slots.table_codes
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (z b : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le b
+            (ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.iterate 1448
+               z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (ArithmeticFiniteSetActions.ArithmeticFiniteSetActions.capacity
+               (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ b))
+            (ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.iterate 1456
+               z))
+BEGIN ManuscriptErasureLiftingClient.Slots.table_codes
+Closed under the global context
+END ManuscriptErasureLiftingClient.Slots.table_codes
+Seed.from_substitution
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (e : RoundLogic.env)
+         (n k u y t
+          x : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Provider.resources e) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ErasureFunctionViews.erases (e 1) (e 2) n u y) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (RawWrites.sub (e 3) (e 4) k u t x) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Donor.live Provider.provenance e n k u y)
+BEGIN ManuscriptErasureLiftingClient.Seed.from_substitution
+Closed under the global context
+END ManuscriptErasureLiftingClient.Seed.from_substitution

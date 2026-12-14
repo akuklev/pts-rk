@@ -1,0 +1,76 @@
+{
+  "aggregate": {
+    "all_raw_output_bytes": 873785427,
+    "file": "HMM0FullNatMulExp.v",
+    "sha256": "28460d75d223841cb75458b45be3edc87dedb2feb612933bdd09b17b0627ae46"
+  },
+  "checked_9_2_zeros": [
+    "RelativeCardGraphBase.hilbert_mul_zero",
+    "RelativeCardGraphBase.hilbert_exp_zero"
+  ],
+  "fresh_compiler_reports": 3,
+  "generated_digest_index": "b9898a139700b88c1cf287a65f9b97c78f4b091ce9cf15c7bce98b3e9abc5feb",
+  "generated_source_parts": 249,
+  "kernel": {
+    "direct": [
+      "Corelib.ssr.ssrunder",
+      "Hw.HilbertMM0Bridge",
+      "Pi1Limits.LiteralAdd",
+      "Pi1Limits.LiteralExp",
+      "Pi1Limits.LiteralMul",
+      "Stdlib.Arith.PeanoNat",
+      "Stdlib.Logic.FunctionalExtensionality"
+    ],
+    "loaded": 175,
+    "matched": 168,
+    "pristine_footer": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "standalone": "CONTEXT SUMMARY\n===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms: <none>\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>\n  \n",
+    "uncovered": 0
+  },
+  "legacy_import": "File \"/Users/akuklev/air/pts-rk/_build/pi1-relative-hlaws.WoZBbp3T/Pi1Limits/OldAdditionImport.v\", line 1, characters 0-59:\nError:\nError when parsing .vo (from file /Users/akuklev/air/pts-rk/_build/pi1-relative-hlaws.WoZBbp3T/archive-9.0.1/HMM0FullNatAdditionPart85.vo) for library Hw.generated.HMM0FullNatAdditionPart85: File /Users/akuklev/air/pts-rk/_build/pi1-relative-hlaws.WoZBbp3T/archive-9.0.1/HMM0FullNatAdditionPart85.vo\nhas bad version number 90001 (expected 90299). It is corrupted or was\ncompiled with another version of Rocq.\n\n",
+  "operation": {
+    "add": {
+      "checked_log": "LiteralAdd-1796551064151149000.log",
+      "formula": "hmm_hmm_nat_add_successor_f1353",
+      "formula_identity_unit": "Pi1Limits.LiteralAdd.statement",
+      "immediate_predecessor": "hmm_h_nat_add_successor_iff_instance_1085",
+      "literal_lemma": "hmm_hmm_nat_add_successor",
+      "object": "0a6358e185fa266e2967f8a52389e0a8e10f95ac0ed43e9264911f07672a152f",
+      "source": "_build/hw-nov30/work/roots/repository/rocq/generated/HMM0FullNatAdditionPart85.v",
+      "source_body_checked_in_9_2": false,
+      "source_line": 5281,
+      "source_sha256": "d8b00fb23fbfd14cd2c9e879188bfc80d0ed42dc4520d38a05e3c7ec73149fcd",
+      "syntax_nodes": 1354
+    },
+    "exp": {
+      "checked_log": "LiteralExp-1796551303412185000.log",
+      "formula": "hmm_hmm_nat_exp_successor_f1551",
+      "formula_identity_unit": "Pi1Limits.LiteralExp.statement",
+      "immediate_predecessor": "hmm_h_nat_exp_successor_iff_instance_1926",
+      "literal_lemma": "hmm_hmm_nat_exp_successor",
+      "object": "0e6345dddb7485ad1f350c0847f12a8ae7518f2d4675840e676b02bf566c7f39",
+      "source": "_build/pi1-relative-hlaws.WoZBbp3T/emission/HMM0FullNatMulExpPart248.v",
+      "source_body_checked_in_9_2": false,
+      "source_line": 5292,
+      "source_sha256": "2627fd9e6f866fbad3076d4eaed89189da4076df880e9e69c728c5bc0bb592fc",
+      "syntax_nodes": 1552
+    },
+    "mul": {
+      "checked_log": "LiteralMul-1796551066831621000.log",
+      "formula": "hmm_hmm_nat_mul_successor_f2555",
+      "formula_identity_unit": "Pi1Limits.LiteralMul.statement",
+      "immediate_predecessor": "hmm_h_nat_mul_successor_iff_instance_1250",
+      "literal_lemma": "hmm_hmm_nat_mul_successor",
+      "object": "8b3c687dc1a93083f18b4a201a01b6c84a1dfcdb128cecad935bfa943a396446",
+      "source": "_build/pi1-relative-hlaws.WoZBbp3T/emission/HMM0FullNatMulExpPart172.v",
+      "source_body_checked_in_9_2": false,
+      "source_line": 9226,
+      "source_sha256": "e3ad211a8886de03a7245c6cd6c4103d606da08499f49bb753ef3ea051f4e456",
+      "syntax_nodes": 2556
+    }
+  },
+  "primary_archive": "20c60d5b2c98f92c882b9aae2ddd4f2b610230eed933d45c5aaa4719150091b3",
+  "rocq_stage": "The three output formulas are kernel-convertible to the exact hfg statements. This probes syntax only.",
+  "source_receipt": "92e893d431abd77142ff89f1bee86b83cdcbcf202ba5f4d96a4393b52be59daf",
+  "source_stage": "Published MM0 MMB checked against joined specification; all seven theorem declarations recovered in MMU."
+}

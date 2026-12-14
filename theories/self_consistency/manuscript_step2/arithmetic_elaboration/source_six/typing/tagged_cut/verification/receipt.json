@@ -1,0 +1,22 @@
+{
+  "theorem": "ManuscriptFormedTagCut.Variable.selected",
+  "conclusion": "ApplicationWrite.cut W R (ApplicationBridge.registers a t D E ac bc A B cp cq i j r) X",
+  "verification": "Private single-job Rocq 9.2 direct compilation, OCaml 4.14.2. Print Assumptions selected reported Closed under the global context. Shared candidate and pristine acceptance are separate.",
+  "scope": "Principal variable formation at the original family #0. No syntactic sort domain or principal operand/result proof requirement. Measured operand child and independent formed result. Destination receives the exact full Substitute row.",
+  "premises": "Real application view and variable-family view, independent Faithful.formed result, original family shape, comparison digit and two measured heights, raw receiver, scope bank for the full operand at the application depth, Q <= W and Workspace.price M <= W.",
+  "remaining": "For a compound family, show that the full substitution computed on its chosen tag and the operand tag equals the full tag of an independently typed result. Under a binder this includes a real Shift on the lifted full operand. The pilot also does not strip conversion chains on the family formation.",
+  "source_sha256": {
+    "Variable.v": "617eb44e7ada3cff098197080fcfdcf38e9f1c09845288b7684a321b516c90f4",
+    "Variable.log": "e22dd5754486c18f2b2acf4e66587c8af329233a18b3984fab51a10980c32168",
+    "Variable.vo": "a024b5234f4d049646c925809f7e829e3fb1e4637fea041968ef662cf9a296c1"
+  },
+  "dune_sha256": "682bd65870556aa139525e2513b2171bc795a6bda04c58dbf0910b1099c41caa",
+  "objects": "_build/dec2-formed-tag-cut",
+  "start": 1796182017.301955,
+  "end": 1796182024.2366369,
+  "exit": 0,
+  "archive": {
+    "incremental.tar.gz": "b40c0ebc769afc08c3ad37a17225098b49026abf15f2583a868455c2d007bfe9"
+  },
+  "dependency_loadpath_sha256": "e86d76b5d18b64da914b998d7ea3d4c0e8eaf26c1fc385ada7c29359c4daea1f"
+}

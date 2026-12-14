@@ -2,7 +2,7 @@
     of a computed term. Both operations of the literal joint result are
     compared with their root results using the same offset environment. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDigitSubstitution ArithmeticDiscreteOrder ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticUniversalBlocks ArithmeticLocalAssignments ArithmeticWitnessAssignments
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax ArithmeticFactTransport
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedFutureSibling.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation nr:=ArithmeticHereditaryNormalSetup.rename_parameters.
 Local Abbreviation nu:=ArithmeticHereditaryNormalSetup.up_parameters.
 Local Abbreviation kr:=ArithmeticHereditaryNaturalitySetup.rename_parameters.
@@ -39,7 +39,6 @@ Local Abbreviation avail:=ArithmeticFusedFutureInduction.available.
 Local Abbreviation models:=ArithmeticFusedFutureNaturality.aligned.
 Local Abbreviation box:=ArithmeticFusedFutureTyping.box.
 Local Abbreviation ob P:=(ArithmeticOffsetSubstitutionSetup.source_bound (ArithmeticTypingOffsetParameters.substitutions P)).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition basis K L P r n E t s:=And (origin K L P (h P) r n E t s) (avail K L (h P) r n E t).
 Lemma basis_ren K L P r n E t s g:rename_formula g (basis K L P r n E t s)=basis (kr g K) (lr g L) (pr g P) (rename_term g r) (rename_term g n) (rename_term g E) (rename_term g t) (rename_term g s).
 Proof. unfold basis;cbn [rename_formula];rewrite ArithmeticFusedFutureInduction.start_ren,ArithmeticFusedFutureInduction.available_ren;reflexivity. Qed.

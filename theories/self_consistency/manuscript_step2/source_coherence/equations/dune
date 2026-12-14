@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptUntaggedEquality)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptSourceCoherence ManuscriptUntaggedErasure ManuscriptObservationCost
+  ManuscriptArithmeticTyping ManuscriptArithmeticEquations ManuscriptArithmeticPass ManuscriptPassPreservation
+  ManuscriptSourceSix ManuscriptPassSize ManuscriptPassRounds ManuscriptRoundPropagation ManuscriptErasureScope ManuscriptSignedShift AgreementIntegration))

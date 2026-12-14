@@ -2,7 +2,7 @@
     A successor lookup first exposes the physical predecessor classifier
     in the source checker, which selects its certificate in the old map. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHornCases ArithmeticLookupCases ArithmeticQuantifierBlocks ArithmeticSourceModelWitnesses ArithmeticParallelPassObservation
  ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetSetup ArithmeticTypingOffsetOrigin ArithmeticOffsetSubstitutionSetup
  ArithmeticOffsetSubstitutionCarrier ArithmeticModelCarrier ArithmeticSelectedDeclarationTransport ArithmeticTypedSourceTransfer ArithmeticSelectedVariableClassifier ArithmeticSortedLookupExtension
@@ -17,7 +17,7 @@ Local Abbreviation xt:=(binary GExtend). Local Abbreviation mapped:=ArithmeticFu
 Local Abbreviation basis:=ArithmeticFusedSymbolicDeclarationOrigin.basis. Local Abbreviation sc:=ArithmeticTypingOffsetOrigin.type_scope. Local Abbreviation sh:=ArithmeticTypingOffsetOrigin.shifted.
 Local Abbreviation raw Q op xs:=(fact(syntax_table Q)(Succ(syntax_bound Q))op xs). Local Abbreviation code F t:=(fact(O.out_original F)(Succ(O.out_bound F))Code[t]).
 Local Abbreviation src:=ArithmeticSelectedDeclarationTransport.source. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition frame Q F (p:nat->term)C E y:=And (ArithmeticTypingOffsetSetup.conditions F)(And (inc Q(src F))(And (basis F p)
  (And (Le (Succ(p 0))(O.amount F))(And (Le(xt E(p 6))(O.context_bound F))(And(code F E)(And(code F(p 6))

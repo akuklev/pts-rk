@@ -2,7 +2,7 @@
     typed substitution environment. The needed binder frames are constructed
     internally within the established zero-worker allowance. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticBoundedBlockMapping ArithmeticBoundedClauseSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticNormalizedProgram ArithmeticHereditaryProgram ArithmeticHereditaryFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceSubstitutionExposure
@@ -29,7 +29,7 @@ Local Abbreviation obs:=ArithmeticFusedZeroReset.observation.
 Local Abbreviation graded:=ArithmeticFusedReturnedProduct.grades.
 Local Abbreviation grd:=ArithmeticFusedBinderAssembly.grade.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
+Import EAProofTactics.ProjectGet.
 Definition grades G S J Q n D X Z a i b j (M:derives G (obs S Q J)) (H:derives G (graded Q n D X Z a i b j)):
  derives G (graded J n D X Z a i b j).
 Proof. pose proof (and_left _ _ _ H) as dom;pose proof (and_right _ _ _ H) as cod.

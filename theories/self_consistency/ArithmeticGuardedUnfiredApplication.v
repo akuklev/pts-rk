@@ -3,7 +3,7 @@
     For positive length the very last retained step certifies a neutral
     terminal head. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticInductionSyntax
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticInductionSyntax
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticClauseRenaming
  ArithmeticNormalHistorySyntax ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax ArithmeticTypedEnvironmentSyntax ArithmeticApplicationHistoryCases
  ArithmeticReadbackParallelHistorySyntax ArithmeticReadbackParallelHistories ArithmeticReadbackParallelDigits ArithmeticSourceStageSelection ArithmeticSourceModelWitnesses
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedUnfiredApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticReadbackParallelHistorySyntax.ArithmeticReadbackParallelHistorySyntax.
+ ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticReadbackParallelHistorySyntax.ArithmeticReadbackParallelHistorySyntax EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history.
 Local Abbreviation digit:=ArithmeticBoundedDigits.digitF. Local Abbreviation app:=(binary TApp). Local Abbreviation beta:=ArithmeticParallelPassViewSyntax.beta.
 Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda. Local Abbreviation one:=(Succ Zero). Local Abbreviation final:=ArithmeticGuardedApplicationLast.edge.
@@ -34,7 +34,6 @@ Proof.
  apply (h G f m k z b a);unfold event,beta,ArithmeticParallelPassViewSyntax.radius,ArithmeticParallelPassViewSyntax.beta_body,ArithmeticParallelPassViewSyntax.contracted,ren,f.
  repeat rewrite ArithmeticClauseRenaming.term_identity;exact d.
 Defined.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Definition shape_at G p q s v i w b a (h:derives G (data p q s v))(no:forbidden G p q s v)(idx:derives G (Le i(v 1)))
  (dw:derives G (digit(v 2)(Succ(p 0))i w))(db:derives G (digit(v 3)(Succ(q 0))i b))(da:derives G (digit(v 4)(Succ(s 0))i a)):
  derives G (Eq w(app b a)).

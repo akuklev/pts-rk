@@ -14,13 +14,21 @@ Local Abbreviation actual:=ArithmeticFusedSelectedIndexedWorker.actual. Local Ab
 Local Abbreviation original:=ArithmeticFusedSelectedIndexedLambdaWorker.original. Local Abbreviation endpoint:=ArithmeticFusedSelectedIndexedEndpoint.use.
 Local Abbreviation event:=ArithmeticDevelopedIndexedLive.origin. Local Abbreviation keep:=ArithmeticFusedSelectedLive.keep. Local Abbreviation insert:=ArithmeticLiftedPassSupply.insert.
 Local Abbreviation booked:=ArithmeticDevelopedBookedChart.booked. Local Abbreviation pass:=ArithmeticFusedSelectedIndexedPacket.pass. Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
-Definition controls G X q q' n y d result(E:forall j,q' j=q j)(consume:endpoint G X q n y d result):endpoint G X q' n y d result.
+Local Abbreviation endpoint_for:=ArithmeticFusedSelectedIndexedEndpoint.use_for.
+Local Abbreviation endpoint_at:=ArithmeticFusedSelectedIndexedEndpoint.use_at.
+Local Abbreviation located:=ArithmeticFusedSelectedIndexedEndpoint.located.
+Local Abbreviation anonymous:=ArithmeticFusedSelectedIndexedEndpoint.anonymous.
+Definition offered kind (r:fs):=ArithmeticFusedSelectedIndexedEndpoint.address_for kind (r 1) (r 2) (r 7) (r 3) (r 6) (r 4) (r 5).
+Definition address (linked:bool) (r:fs) := if linked then located(r 1)(r 2)(r 7) else anonymous.
+Definition controls_at full key G X q q' n y d result(E:forall j,q' j=q j)(consume:endpoint_at full key G X q n y d result):endpoint_at full key G X q' n y d result.
 Proof. intros J f step Z P w base Q U D V T mark oh th flag m eq depth;apply(consume J f step Z P w base Q U D V T mark oh th flag m);[intro j;rewrite eq,E;reflexivity|exact depth]. Defined.
+Definition controls_for full:=controls_at full anonymous.
+Definition controls:=controls_for false.
 Definition certified G X Z r d y W R:=forall I M J f s o p B mark out extra a result,mv G J f->
  (forall j,s j=rn f(slots X r d y W R I M j))->ArithmeticFusedSelectedObserver.packet J p s o extra B mark out->
  ArithmeticFusedSelectedIndexedWorker.client ArithmeticFusedSelectedIndexedAccepted.accepted J X Z r f s o p B mark out a result->derives J result.
-Theorem acquire G X Z r d y W R q result (launch:certified G X Z r d y W R)
- (clock:derives G(frame q))(go:endpoint G X q(r 0)y d result):
+Theorem acquire_mode full kind G X Z r d y W R q result (launch:certified G X Z r d y W R)
+ (clock:derives G(frame q))(go:endpoint_at full(offered kind r)G X q(r 0)y d result):
  event G X X(r 0)(r 1)(r 6)(r 4)(r 8)(r 9)(r 10)(r 11)(r 12)d y W R q result.
 Proof.
  intros I M J f s o p B mark out m E owner packet live stamp.
@@ -36,17 +44,37 @@ Proof.
  { rewrite <-zero;apply and_intro;[exact ready|apply and_intro;assumption]. }
  rewrite ArithmeticDomainSyntax.rename_formula_comp.
  eapply(launch I M K fk ss oo pp(rn k B)(rn k mark)(rn k out)_ pp(rename_formula fk result)move fields obs).
- eapply ArithmeticFusedSelectedIndexedEndpoint.client_at;[exact zero|exact scheduled|].
- rewrite(fields 26),(fields 36),(fields 9);eapply controls;[intro j;exact(rename_term_comp(q j)k f)|].
- exact(ArithmeticFusedSelectedIndexedEndpoint.later _ _ _ _ _ _ _ _ _ move go).
+ pose(key:=ArithmeticFusedSelectedIndexedEndpoint.rename_address fk(offered kind r)).
+ eapply(ArithmeticFusedSelectedIndexedEndpoint.client_with_address full key);[exact zero|destruct full;[unfold ArithmeticFusedSelectedIndexedEndpoint.geometry;rewrite(fields 29),(fields 26);reflexivity|constructor]| |exact scheduled|].
+ - destruct kind;[constructor| |];repeat split;first[exact(fields 34)|exact(fields 17)|exact(fields 30)|reflexivity].
+ - rewrite(fields 26),(fields 36),(fields 9);eapply controls_at;[intro j;exact(rename_term_comp(q j)k f)|].
+   exact(ArithmeticFusedSelectedIndexedEndpoint.later_at full (offered kind r) _ _ _ _ _ _ _ _ _ move go).
 Qed.
-Theorem lambda G X Z r d y W R q cash result (S:derives G(actual X Z r))(C:derives G(source X(original r)(r 3)cash))
- (clock:derives G(frame q))(go:endpoint G X q(r 0)y d result):
+Theorem acquire_at full linked G X Z r d y W R q result (launch:certified G X Z r d y W R)
+ (clock:derives G(frame q))(go:endpoint_at full(address linked r)G X q(r 0)y d result):
+ event G X X(r 0)(r 1)(r 6)(r 4)(r 8)(r 9)(r 10)(r 11)(r 12)d y W R q result.
+Proof. destruct linked;[exact (acquire_mode full ArithmeticFusedSelectedIndexedEndpoint.declaration G X Z r d y W R q result launch clock go)|
+ exact (acquire_mode full ArithmeticFusedSelectedIndexedEndpoint.unspecified G X Z r d y W R q result launch clock go)]. Qed.
+Definition acquire_for full:=acquire_at full false.
+Definition acquire:=acquire_for false.
+Theorem lambda_mode full kind G X Z r d y W R q cash result (S:derives G(actual X Z r))(C:derives G(source X(original r)(r 3)cash))
+ (clock:derives G(frame q))(go:endpoint_at full(offered kind r)G X q(r 0)y d result):
  event G X X(r 0)(r 1)(r 6)(r 4)(r 8)(r 9)(r 10)(r 11)(r 12)d y W R q result.
 Proof.
- eapply(acquire G X Z r d y W R q result);[|exact clock|exact go].
+ eapply(acquire_mode full kind G X Z r d y W R q result);[|exact clock|exact go].
  intros I M J f s o p B mark out extra a target later fields packet use.
  exact(ArithmeticFusedSelectedIndexedLambdaWorker.at_worker G X Z r d y W R I M J f s o p B mark out extra a cash target S C later fields packet use).
 Qed.
+Theorem lambda_at full linked G X Z r d y W R q cash result (S:derives G(actual X Z r))(C:derives G(source X(original r)(r 3)cash))
+ (clock:derives G(frame q))(go:endpoint_at full(address linked r)G X q(r 0)y d result):
+ event G X X(r 0)(r 1)(r 6)(r 4)(r 8)(r 9)(r 10)(r 11)(r 12)d y W R q result.
+Proof. destruct linked;[exact (lambda_mode full ArithmeticFusedSelectedIndexedEndpoint.declaration G X Z r d y W R q cash result S C clock go)|
+ exact (lambda_mode full ArithmeticFusedSelectedIndexedEndpoint.unspecified G X Z r d y W R q cash result S C clock go)]. Qed.
+Definition lambda_for full:=lambda_at full false.
+Definition lambda_located:=lambda_at true true.
+Definition lambda:=lambda_for false.
+Definition lambda_depth:=lambda_for true.
 End ArithmeticFusedSelectedIndexedBooked.
 Print Assumptions ArithmeticFusedSelectedIndexedBooked.lambda.
+Print Assumptions ArithmeticFusedSelectedIndexedBooked.lambda_depth.
+Print Assumptions ArithmeticFusedSelectedIndexedBooked.lambda_located.

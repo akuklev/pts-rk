@@ -1,0 +1,9 @@
+# Full substitution at an original dependent application
+
+`ManuscriptFullCutCaller.Caller.from_ticket` takes the original application occurrence, the regularity induction's two-child ticket, and the two processed child typings. The caller supplies independent formations for the codomain and the result, together with the scheduled receiving models and their capacities. EA writes the full substitution and the paired six-rule application judgment on the designated tables. The subject and label wires come from the physical application. The resulting classifier and grade are the independently selected ones. [Paired rule](caller/Caller.v) · [Regularity ticket](application/Offered.v)
+
+The cut is proved for arbitrary EA inputs. Below a binder, EA distinguishes the surviving variable from the index that selects the operand. In the latter case the weakening induction provides the shifted full annotation at the proof actually used for the operand. The root returns the new original proof, its depth row and tagger row together. This allows the comparison with the independent result formation to use the same proof at both observations. [Physical induction](physical_walk/Walk.v) · [Root readback](root/Readback.v) · [Independent choices](application/Align.v)
+
+The child-list and parent serializations select digits three blocks apart. The parent provides 2,442 tower levels for a seven-table bill of 2,339. The operator's regularity packet pays for the **height** of the selected product formation. Its proof code can grow in the larger receiving table. [Digit selection](funding/Child.v) · [Measured operator](funding/Prior.v) · [Table price](funding/Price.v)
+
+The public Step 2 endpoint still requires source elaboration for a whole input proof. Its equality cases must produce both original typings at the stated classifier with a measured height at each physical equality occurrence. [Joint equality contract](../operator/equality/Joint.v)

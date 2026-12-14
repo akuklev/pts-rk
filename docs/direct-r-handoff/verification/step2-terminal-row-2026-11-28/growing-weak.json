@@ -1,0 +1,242 @@
+{
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "fresh": "checked-0z4530l2",
+  "version": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "namespace": "GrowingWeak",
+  "roots": [
+    "GrowingWeak.Frame",
+    "GrowingWeak.Walk",
+    "GrowingWeak.Clock",
+    "GrowingWeak.Cases",
+    "GrowingWeak.Dispatch",
+    "GrowingWeak.Scope",
+    "GrowingWeak.Run"
+  ],
+  "delegated_kernel_checks": [
+    "LocalLookup.RuleWidth",
+    "LocalLookup.ReplayWidth",
+    "LocalLookup.PaidApplication",
+    "PaidRoute.Route",
+    "LocalLookup.ScopeDescent"
+  ],
+  "stages": {
+    "Frame": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-growing-weak/check.sh",
+        "Frame.v"
+      ],
+      "start": "2026-11-29T17:38:48.429590+00:00",
+      "end": "2026-11-29T17:39:05.624286+00:00",
+      "seconds": 17.19,
+      "exit": 0,
+      "log_sha256": "1d9076b15452fe4007c7c1b07c4b4873b6b99f8d06e8a609361735181eb33ab5",
+      "source_sha256": "2dd60537210e4d6178cdc0372d490f9cbe8f030e089dae3745cf5b1f09a296ee",
+      "object_sha256": "5d4efee0fec0f2c94e704380a4dd51db91ef19212fad28207a4fbd76a0bcf865",
+      "closed": 2
+    },
+    "Walk": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-growing-weak/check.sh",
+        "Walk.v"
+      ],
+      "start": "2026-11-29T17:39:05.625798+00:00",
+      "end": "2026-11-29T17:39:09.279870+00:00",
+      "seconds": 3.65,
+      "exit": 0,
+      "log_sha256": "d466d661e38c6971cea96403db011c3ac77dacaef01257e15758a31ca661cd01",
+      "source_sha256": "3a96975d9ea085e8c96e29fb1e1a4f64a63250634ddeba80d71aaecf87a6b3d2",
+      "object_sha256": "1a7f4d49c7d0fc79de84af85250a68e9ad720c50ffdae275392051d50adb9035",
+      "closed": 1
+    },
+    "Clock": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-growing-weak/check.sh",
+        "Clock.v"
+      ],
+      "start": "2026-11-29T17:39:09.280774+00:00",
+      "end": "2026-11-29T17:39:13.084078+00:00",
+      "seconds": 3.8,
+      "exit": 0,
+      "log_sha256": "20e4235bee51c13b4d0bb2f525286fdd6d197a1df807a8ded1a9fd3684edc3a5",
+      "source_sha256": "59aa31375e09fce86faf041d468ead5b484566ed8a8934e1c53b89dfee362ada",
+      "object_sha256": "57d82409cf24566f148aeaa4bba3817daf7845ad9b68c0d50b76dcbd0a0b1b2a",
+      "closed": 2
+    },
+    "Cases": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-growing-weak/check.sh",
+        "Cases.v"
+      ],
+      "start": "2026-11-29T17:39:13.085086+00:00",
+      "end": "2026-11-29T17:39:22.184558+00:00",
+      "seconds": 9.1,
+      "exit": 0,
+      "log_sha256": "4bcb9bde25936d4cc33199b3a96254dafb52877d51714da816bbd1ffc5834eaf",
+      "source_sha256": "70a13d9d39958c9fec85c05f622abd93577ef79c915a8b2734106d3f667c9ca7",
+      "object_sha256": "487d6007e05efa41425e39c30845b7b017a1c35610441cbbac4747d7a641598a",
+      "closed": 3
+    },
+    "Dispatch": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-growing-weak/check.sh",
+        "Dispatch.v"
+      ],
+      "start": "2026-11-29T17:39:22.185959+00:00",
+      "end": "2026-11-29T17:39:30.273944+00:00",
+      "seconds": 8.09,
+      "exit": 0,
+      "log_sha256": "30a4439c2f8ca6c2adf3b9497ebfe599f4aa81ab6e4517177409983533a53b15",
+      "source_sha256": "cf39d9bf29e289c7bffb44cf5c085cd04a765d8905c525ad38d68c9b8f835031",
+      "object_sha256": "90377d981b3682160fdf15c893456bdfd6382a53dcaac7fc79c8ad44b42bef69",
+      "closed": 3
+    },
+    "Scope": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-growing-weak/check.sh",
+        "Scope.v"
+      ],
+      "start": "2026-11-29T17:39:30.275470+00:00",
+      "end": "2026-11-29T17:39:44.680963+00:00",
+      "seconds": 14.41,
+      "exit": 0,
+      "log_sha256": "9e6e4b788b74194bca5a9398eee0413bb8741cdd845ce63052b86edca374dcdf",
+      "source_sha256": "30da2a516ff4b48fcbffd658186455a503c7caf588791202b9b2e7f5cd23b79e",
+      "object_sha256": "b01929507a839db1183e8ae78e488f3caa2273c6175c6f18f701b354753763ad",
+      "closed": 2
+    },
+    "Run": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-growing-weak/check.sh",
+        "Run.v"
+      ],
+      "start": "2026-11-29T17:39:44.683579+00:00",
+      "end": "2026-11-29T17:39:53.481116+00:00",
+      "seconds": 8.8,
+      "exit": 0,
+      "log_sha256": "493754fa27b64dc69bbaa053991f67097b5e319bb13547ab7ddd412d71f55b6a",
+      "source_sha256": "9cff9cb74a108e1ff12212ddb2f618a89913d68045841d445150be065a675249",
+      "object_sha256": "f29951ee3e0d887da7aba2bbd00d4d42a1c8886bdf96d2bc6b5c9755e2446ec8",
+      "closed": 4
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-growing-weak/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "GrowingWeak.Frame",
+        "-norec",
+        "GrowingWeak.Walk",
+        "-norec",
+        "GrowingWeak.Clock",
+        "-norec",
+        "GrowingWeak.Cases",
+        "-norec",
+        "GrowingWeak.Dispatch",
+        "-norec",
+        "GrowingWeak.Scope",
+        "-norec",
+        "GrowingWeak.Run",
+        "-norec",
+        "LocalLookup.RuleWidth",
+        "-norec",
+        "LocalLookup.ReplayWidth",
+        "-norec",
+        "LocalLookup.PaidApplication",
+        "-norec",
+        "PaidRoute.Route",
+        "-norec",
+        "LocalLookup.ScopeDescent"
+      ],
+      "start": "2026-11-29T17:39:53.499357+00:00",
+      "end": "2026-11-29T17:40:12.167819+00:00",
+      "seconds": 18.67,
+      "exit": 0,
+      "log_sha256": "8f42378e2de8a708abb1ff959d05a82dad33a7ac37f500c8d8c0dfb426b2a8d5"
+    },
+    "supplement": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-growing-weak/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "Growing.Filter",
+        "-norec",
+        "Growing.Seed",
+        "-norec",
+        "PaidRoute.Travel"
+      ],
+      "start": "2026-11-29T17:40:12.583310+00:00",
+      "end": "2026-11-29T17:40:28.677828+00:00",
+      "seconds": 16.09,
+      "exit": 0,
+      "log_sha256": "3b9b7310c55da521264ba9c094ee8b9bd4708570483a24505b4fef6b105785f4"
+    }
+  },
+  "closed": 17,
+  "baselines": {
+    "certified-public-root": {
+      "receipt_sha256": "a480fd312f2e935337052fc165825af19316b5c27fa1958b979ae24818ea26b5",
+      "archive_sha256": "5b9a722bf3a084441e1b4e168bfa022534de694e231b401b058280efc0708ca9",
+      "objects": 4788
+    }
+  },
+  "loaded": 3172,
+  "extra": [
+    "Growing.Filter",
+    "Growing.Seed",
+    "PaidRoute.Travel"
+  ],
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "ec70206072b75f98d8d793ca1209852a566e04cb90b8472b005fac47edf9f460",
+  "driver_sha256": "539bf99095b5388628c6d4115287cf9a4c3169dd54ddf728336c9af6cc83f13d",
+  "pinned_inputs": {
+    "_build/step2-local-lookup-normal/signed-origin-work/ScopeDescent.vo": "97e17a6beb066361508b2eca9e3f1c1bc6aaf88f4018ba68bfc6d9b8f3b1e8f1",
+    "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticNumericFiniteModel.vo": "78d4a4be140a434c9660a5ee27d0ab5661aecef0095b9b881cd3c18ffc43f820",
+    "_build/paid-signed-path.5wvXdwKL/Route.vo": "03a32b65c76b72c2fc439109870142cece70cd58e177a19a700011e210c8b3a5",
+    "_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticReadbackScopes.vo": "23a254c5c9b9295baa6fefff9e3277e9780c09eb4d9e3cb369d69826c0097e58",
+    "_build/weak-typed-script.BwEliAZB/typed-subject/Fire.vo": "b5240ab4056fcab3d1af33512821a8c47182e13396866f5367b3aafeffb045d3",
+    "_build/step2-local-lookup-normal/signed-origin-work/CastOpen.vo": "09ec41cdf21fb2236501413f50d59e07a14bd432a0c152be81b222126a6b65cd",
+    "_build/step2-local-lookup-normal/signed-origin-work/PaidApplication.vo": "bbcccf71b493f76c9668c29b81dffbcc97ee6b70646561810de236dafde06339",
+    "_build/step2-local-lookup-normal/signed-origin-work/ProjectionRows.vo": "5f58c9ba4fbb60e455e79556a09a70f695717d6a11d41b96e080483959a9e323",
+    "_build/step2-local-lookup-normal/signed-origin-work/ReplayWidth.vo": "6e9f25ae59da69d810a810f54a65a5b12aae958db5f6977e4ff569f06126496c",
+    "_build/step2-local-lookup-normal/signed-origin-work/RuleWidth.vo": "e551ee25535d7f412f74d55c798f84b8c7809aa4858d03b4a2c82192954e9694",
+    "_build/step2-anchored-cut/Route.vo": "99631e6f6cf8dde1ded16b412a53782e371bdfa6a7d8af2c329cd08cf5b734fa",
+    "_build/step2-remote/original-substitution-binders/prior-verified-T0onqE91/src/Route.vo": "4d2416748f59cc3d81ef81df25394cae117030d4f058dd5a98b44470f7ed392f",
+    "_build/step2-remote/intro-application-return/Route.vo": "cf5f5b226f68180da1f96fdcc08146f527fa662f25a796b75ddae871834d76ea",
+    "_build/step2-local-lookup-normal/same-checker/Rule6.vo": "29f415a0db84fdf5fcb364ebe841c28c17e3eaf20d0b57ea530014aaca9f7c96"
+  },
+  "callback": "GrowingWeak.Clock.beta_at under EA extensions of the fixed pair. The actual original lambda has the source application's product, its operand has that domain, the raw body substitution yields Y, and the raw family substitution yields T. The required output is the destination typing of Y at that principal T.",
+  "conclusion": "GrowingWeak.Run.at_width: projected tj d D X T at width b i and the observed WeakTarget[n;X;w;Y] imply projected tj d D Y T in any W >= width b (Succ i), conditional only on the genuine principal beta deduction. All application/conversion frames reuse that W.",
+  "inputs": [
+    "installed raw models and projections at source/destination",
+    "conditions P",
+    "Natural[d;n] in the destination (Run.source_depth accepts it in the source)",
+    "5 <= b",
+    "width b (Succ i) <= W",
+    "Y <= width b i (or normal_bound P <= width b i using Run.from_observer)"
+  ],
+  "coverage": "One arbitrary object-EA weak script. Arbitrary nested function applications and conversions, including a changed subject larger than its original. Output is typing at the exact original classifier. The one-step theorem does not take a weak-result typing provider outside the principal beta case.",
+  "source_pins": {
+    "_build/step2-local-lookup-normal/signed-origin-work/PaidApplication.v": "520c21e14537701dad136581a2f659d1004cdb4dc286d88853fa36205363b3eb",
+    "_build/step2-local-lookup-normal/signed-origin-work/ReplayWidth.v": "1fb06098d9a195d82ef19aa08d7efb8cf141d527284ff21a473607c003d94195",
+    "_build/step2-local-lookup-normal/signed-origin-work/RuleWidth.v": "ed38eb92abec9036cb1816b79ef36f750ab1975ab6ae02eea265ddd4cf18a3a5"
+  },
+  "archive": "growing-weak.tar.gz",
+  "archive_sha256": "b05270fa25e7adc985e574c0db97d3313b773829a38667da497b4cd7c1514740"
+}

@@ -2,7 +2,7 @@
     compact declaration replacement has the same classifier as the actual
     function value, including its dependent codomain. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticClauseAssignments ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticRelativeHornSyntax ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryFunctionLeaves ArithmeticRelativeHornCases
@@ -21,13 +21,12 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation var a:=(unary TVar a).
 Local Abbreviation pi A B:=(binary TPi A B).
 Local Abbreviation K0 s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation natf P a i:=(ArithmeticCheckerFacts.fact (syntax_table P) (Succ (syntax_bound P)) Natural [a;i]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 
 Definition classifier_value G O K J r k C n D E a i A y T F U
  (mk:derives G (conditions K)) (mj:derives G (conditions J)) (ni:derives G (natf K a i))

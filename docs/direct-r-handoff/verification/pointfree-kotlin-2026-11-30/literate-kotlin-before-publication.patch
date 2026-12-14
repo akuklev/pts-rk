@@ -1,0 +1,1984 @@
+diff --git a/TOOLS.md b/TOOLS.md
+index 416b7a2..996b22b 100644
+--- a/TOOLS.md
++++ b/TOOLS.md
+@@ -22,6 +22,38 @@ Stock `.kt` and `.kts` files retain the standard Pygments lexer by default. Sele
+ 
+ The lexers distinguish contextual keywords from identifiers. In `file.open()` the receiver `file` is an ordinary name. In `@file:JvmName` it belongs to an annotation target. Likewise, `join` introduces a pattern in `join fun` and can also name a function. The paper builder uses these same token rules for code spans and listings. [Manuscript syntax](papers/README.md#inline-code)
+ 
++## Package-first paper headers
++
++Start a paper with its Kotlin package and a YAML mapping. Put a blank line between the header and the body. The package enters the extracted Kotlin once. On the PDF title page it appears on the left in the listing's font and syntax colors, with the source link on the right. The Markdown edition keeps the fields as front matter.
++
++```text
++@package example.arithmetic
++title: An arithmetic checker
++source: https://example.org/arithmetic
++author:
++- Ada Example:
++    email: ada@example.org
++    affiliation:
++    - Department of Mathematics
++date: November 30, 2026
++lualatex: layouts/preamble.tex
++```
++
++Give each author a separate name record. Its optional fields are `orcid`, `email` and a list of affiliations. The PDF preserves their order in the byline and puts each author's contact information on a separate line of document metadata.
++
++The `lualatex` value selects a complete UTF-8 preamble beginning with its document class, or a precompiled LuaLaTeX `.fmt` containing the preamble. Use a manuscript-relative path, an absolute path or an HTTP(S) URL. Local preambles can load files from their own directory. Set the page size, margins, text and mathematics fonts, and monospace listing font in the preamble. For example:
++
++```tex
++\documentclass[11pt,a4paper]{article}
++\usepackage[margin=25mm]{geometry}
++\usepackage{unicode-math}
++\setmainfont{Libertinus Serif}
++\setmathfont{Latin Modern Math}
++\setmonofont{DejaVu Sans Mono}
++```
++
++`litkt --extract-only` produces Kotlin and Markdown offline. A PDF build reads the selected preamble. For a binary format it uses the matching LuaLaTeX engine and saves a content-named `.fmt` alongside the generated `.tex`. The first line of the TeX file names that format for subsequent builds with `lualatex --fmt=NAME`. A preamble may redefine `\LiterateTitleRow` (two arguments, package and link) with `\newcommand` to choose another title layout.
++
+ ## Write and extract a document
+ 
+ A top-level `@` introduces a declaration, directive or Kotlin annotation. Its indented lines belong to it, including across blank lines. Other text is the paper. Markdown fenced examples are displayed exactly where the author puts them. Only top-level directives outside such fences contribute executable code.
+diff --git a/literate_kotlin/LiterateImmutable.kt b/literate_kotlin/LiterateImmutable.kt
+new file mode 100644
+index 0000000..ddf765c
+--- /dev/null
++++ b/literate_kotlin/LiterateImmutable.kt
+@@ -0,0 +1,37 @@
++package literate.kotlin.immutable
++
++import kotlinx.collections.immutable.ImmutableList
++import kotlinx.collections.immutable.PersistentList
++import kotlinx.collections.immutable.PersistentMap
++import kotlinx.collections.immutable.PersistentSet
++import kotlinx.collections.immutable.persistentListOf
++import kotlinx.collections.immutable.persistentMapOf
++import kotlinx.collections.immutable.persistentSetOf
++import kotlinx.collections.immutable.plus
++
++fun <T> emptyList(): PersistentList<T> = persistentListOf()
++fun <T> emptySet(): PersistentSet<T> = persistentSetOf()
++fun <K, V> emptyMap(): PersistentMap<K, V> = persistentMapOf()
++
++inline fun <T, R> Iterable<T>.mapPersistent(transform: (T) -> R): PersistentList<R> =
++    mapTo(persistentListOf<R>().builder(), transform).build()
++
++// A slice or other immutable view can share its prefix across successive appends.
++private class AppendedList<E>(val prefix: ImmutableList<E>, val tail: PersistentList<E>) :
++    AbstractList<E>(), ImmutableList<E> {
++    override val size = (prefix.size + tail.size).also { check(it >= 0) { "List size overflow" } }
++    override fun get(index: Int): E = if (index < prefix.size) prefix[index] else tail[index - prefix.size]
++    override fun subList(fromIndex: Int, toIndex: Int) = super<ImmutableList>.subList(fromIndex, toIndex)
++}
++
++private inline fun <E> ImmutableList<E>.appendToTail(update: (PersistentList<E>) -> PersistentList<E>): ImmutableList<E> =
++    when (this) {
++        is PersistentList<E> -> update(this)
++        is AppendedList<E> -> AppendedList(prefix, update(tail))
++        else -> AppendedList(this, update(persistentListOf()))
++    }
++
++operator fun <E> ImmutableList<E>.plus(element: E): ImmutableList<E> = appendToTail { it.add(element) }
++operator fun <E> ImmutableList<E>.plus(elements: Iterable<E>): ImmutableList<E> = appendToTail { it + elements }
++operator fun <E> ImmutableList<E>.plus(elements: Array<out E>): ImmutableList<E> = this + elements.asIterable()
++operator fun <E> ImmutableList<E>.plus(elements: Sequence<E>): ImmutableList<E> = this + elements.asIterable()
+diff --git a/literate_kotlin/cli.py b/literate_kotlin/cli.py
+index fe8b4d8..b3bde61 100644
+--- a/literate_kotlin/cli.py
++++ b/literate_kotlin/cli.py
+@@ -12,9 +12,13 @@ from textwrap import indent
+ from pygments.token import Comment, Whitespace
+ 
+ from .lexers import scan
++from .immutable import RUNTIME, expand_defaults, runtime_source
+ from .integers import BIG, INTEGER, big_literal
++from .naturals import file_record_types
+ from .document import SourceError, directive_body, parts, run_cell
+-from .render import compile_pdf, latex, markdown
++from .render import markdown
++from .paper import weave
++from .records import collect_overrides
+ from .tangle import Context, lower
+ 
+ 
+@@ -50,9 +54,9 @@ def checked_result(code, expected):
+             comparison + ' { "Unexpected result: $actual" }\n}')
+ 
+ 
+-def notebook(entries):
++def notebook(entries, *, jvm_records=False, project=None):
+     cells = []
+-    conventions = Context()
++    conventions = Context(jvm_records=jvm_records)
+     last_run = None
+     for b, implementation in entries:
+         if b.kind == "prose":
+@@ -97,6 +101,8 @@ def notebook(entries):
+         last_run = cell if b.kind == "run" else None
+     for idx, cell in enumerate(cells):
+         cell.pop("_annotation", None)
++        if project and cell["cell_type"] == "code":
++            cell["source"] = project(cell["source"])
+         digest = hashlib.sha256(cell["source"].encode()).hexdigest()[:12]
+         cell["id"] = f"{idx}-{digest}"
+         cell["source"] = cell["source"].splitlines(keepends=True)
+@@ -106,39 +112,62 @@ def notebook(entries):
+                          "language_info": {"name": "kotlin", "file_extension": ".kt"}}}
+ 
+ 
+-def convert(path, output, extract_only=False):
++def convert(path, output, extract_only=False, *, jvm_records=False):
+     if path.suffix not in {".lkt", ".nkt"}:
+         raise ValueError("expected a .lkt or .nkt file")
+-    entries = parts(path.read_text(encoding="utf-8-sig"))
++    entries = parts(path.read_text(encoding="utf-8-sig"), paper=path.suffix == ".lkt")
+     output.mkdir(parents=True, exist_ok=True)
++    needs_runtime = False
++
++    def project(source):
++        nonlocal needs_runtime
++        if jvm_records:
++            source, used = expand_defaults(source)
++            needs_runtime |= used
++        return source
++
+     with TemporaryDirectory(dir=output, prefix=".litkt-") as temp:
+         work = Path(temp).resolve()
+         base = path.stem
+         if path.suffix == ".nkt":
+             targets = [work / (base + ".ipynb")]
+-            targets[0].write_text(json.dumps(notebook(entries), ensure_ascii=False, indent=1) + "\n",
++            targets[0].write_text(json.dumps(notebook(entries, jvm_records=jvm_records, project=project), ensure_ascii=False, indent=1) + "\n",
+                                   encoding="utf-8")
+         else:
+-            conventions = Context()
++            conventions = Context(jvm_records=jvm_records, naturals=file_record_types(entries))
++            program = entries
++            if jvm_records:
++                program, conventions.record_overrides = collect_overrides(entries)
+             code = []
+-            for block, implementation in entries:
++            for block, implementation in program:
+                 if block.kind == "code":
+                     fragment = implementation if implementation is not None else lower(
+                         block.text, block.line, conventions)
+                     if fragment:
+                         code.append(fragment)
++            if conventions.record_overrides:
++                owner, methods = next(iter(conventions.record_overrides.items()))
++                raise SourceError(methods[0][0], f"unknown value record {owner} for qualified override")
+             kt, md, tex, pdf = (work / (base + suffix) for suffix in (".kt", ".md", ".tex", ".pdf"))
+-            kt.write_text("\n\n".join(code) + ("\n" if code else ""), encoding="utf-8")
+-            paper = markdown(entries)
++            kt.write_text(project("\n\n".join(code) + ("\n" if code else "")), encoding="utf-8")
++            paper = markdown(entries, source_dir=path.parent)
+             md.write_text(paper, encoding="utf-8")
+             targets = [kt, md]
+             if not extract_only:
+-                tex.write_text(latex(paper, work, path.parent), encoding="utf-8")
+-                compile_pdf(tex, path.parent)
++                fmt = weave(entries, tex, path.parent)
+                 targets += [tex, pdf]
+-        for file in targets:
+-            os.replace(file, output / file.name)
+-        return [output / file.name for file in targets]
++                if fmt:
++                    targets.append(fmt)
++        if needs_runtime:
++            runtime = work / "runtime" / RUNTIME
++            runtime.parent.mkdir()
++            runtime.write_text(runtime_source(), encoding="utf-8")
++            targets.append(runtime)
++        destinations = [output / file.relative_to(work) for file in targets]
++        for file, dest in zip(targets, destinations):
++            dest.parent.mkdir(parents=True, exist_ok=True)
++            os.replace(file, dest)
++        return destinations
+ 
+ 
+ def main(argv=None):
+@@ -147,6 +176,7 @@ def main(argv=None):
+     parser.add_argument("-o", "--output-dir", type=Path, help="default: beside each source")
+     parser.add_argument("--extract-only", action="store_true",
+                         help="write .kt and .md without invoking Pandoc and LuaLaTeX")
++    parser.add_argument("--jvm-records", action="store_true", help="project value types and collection defaults to stock Kotlin")
+     args = parser.parse_args(argv)
+     destinations = set()
+     for path in args.source:
+@@ -157,7 +187,7 @@ def main(argv=None):
+         destinations.add(key)
+     for path in args.source:
+         try:
+-            for file in convert(path, args.output_dir or path.parent, args.extract_only):
++            for file in convert(path, args.output_dir or path.parent, args.extract_only, jvm_records=args.jvm_records):
+                 print(file)
+         except SourceError as e:
+             parser.exit(1, f"{path}:{e.line}: {e}\n")
+diff --git a/literate_kotlin/document.py b/literate_kotlin/document.py
+index 4453684..db550bb 100644
+--- a/literate_kotlin/document.py
++++ b/literate_kotlin/document.py
+@@ -4,11 +4,45 @@ from dataclasses import dataclass
+ import re
+ from textwrap import dedent
+ 
++from pygments.token import Comment, Whitespace
++
++from .lexers import scan
++
+ FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+ DIRECTIVE = re.compile(r"^@([^\W\d]\w*)")
+ SPECIAL = {"run", "expect", "kotlin"}
+ 
+ 
++def align_header(source, rendered):
++    """Keep a hanging argument under the first one when a declaration prefix changes."""
++    header = r"^[^()\n=\"']*\( *(?=[^\s)])"
++    before, after = re.match(header, source), re.match(header, rendered)
++    if not before or not after or before.end() == after.end():
++        return rendered
++    original = " " * before.end()
++    if "\n" + original not in source:
++        return rendered
++    # Inspect separator tokens, so commas or newlines inside a literal are untouched.
++    opening = rendered.index("(")
++    depth, next_arg = 0, False
++    edits = []
++    for token in scan(rendered, True):
++        if token.pos < opening or token.kind in Whitespace or token.kind in Comment:
++            continue
++        if next_arg:
++            start = rendered.rfind("\n", 0, token.pos) + 1
++            if rendered[start:token.pos] == original:
++                edits.append(start)
++        word = token.value
++        next_arg = depth == 1 and word == ","
++        depth += (word in {"(", "[", "{"}) - (word in {")", "]", "}"})
++        if depth == 0:
++            break
++    for start in reversed(edits):
++        rendered = rendered[:start] + " " * after.end() + rendered[start + before.end():]
++    return rendered
++
++
+ class SourceError(ValueError):
+     def __init__(self, line, message):
+         self.line = line
+@@ -22,9 +56,18 @@ class Block:
+     line: int
+ 
+ 
+-def blocks(source):
++def blocks(source, *, paper=True):
+     lines = source.splitlines(keepends=True)
+     i = 0
++    # A package followed immediately by paper metadata is both code and a title-page header.
++    if (paper and len(lines) > 1 and re.fullmatch(r"@package[ \t]+[^\r\n]+\s*", lines[0])
++            and re.match(r"(title|source|author|date|lualatex):(?:\s|$)", lines[1])):
++        yield Block("code", lines[0], 1)
++        i = 1
++        while i < len(lines) and (lines[i].startswith((" ", "\t", "- ")) or
++                                  re.match(r"[\w-]+:(?:\s|$)", lines[i])):
++            i += 1
++        yield Block("header", "".join(lines[1:i]), 2)
+     while i < len(lines):
+         start = i
+         head = DIRECTIVE.match(lines[i])
+@@ -88,10 +131,10 @@ def fenced(source, language):
+     return f"{delimiter}{language}\n{source.rstrip(chr(10))}\n{delimiter}\n"
+ 
+ 
+-def parts(source):
++def parts(source, *, paper=True):
+     """An optional @kotlin block supplies ordinary code for the preceding display."""
+     result = []
+-    for block in blocks(source):
++    for block in blocks(source, paper=paper):
+         if block.kind != "kotlin":
+             result.append((block, None))
+             continue
+@@ -104,4 +147,13 @@ def parts(source):
+         if head or not body:
+             raise SourceError(block.line, "@kotlin takes an indented ordinary Kotlin implementation")
+         result[i] = result[i][0], body
+-    return result
++    # Consecutive imports are one listing. Resolve per-declaration overrides first.
++    grouped = []
++    for block, implementation in result:
++        if (implementation is None and block.text.startswith("@import ") and grouped
++                and grouped[-1][1] is None and grouped[-1][0].text.startswith("@import ")):
++            previous = grouped[-1][0]
++            grouped[-1] = Block("code", previous.text + block.text, previous.line), None
++        else:
++            grouped.append((block, implementation))
++    return grouped
+diff --git a/literate_kotlin/immutable.py b/literate_kotlin/immutable.py
+new file mode 100644
+index 0000000..1274ba0
+--- /dev/null
++++ b/literate_kotlin/immutable.py
+@@ -0,0 +1,44 @@
++"""The import bundle used by Literate Kotlin's immutable collection defaults."""
++from importlib.resources import files
++
++from pygments.token import Comment, Whitespace
++
++from .lexers import scan
++
++PACKAGE = "kotlinx.collections.immutable"
++RUNTIME = "LiterateImmutable.kt"
++
++
++def jvm_imports():
++    aliases = [(f"Immutable{kind}", kind) for kind in ("Collection", "List", "Set", "Map")]
++    for kind in ("List", "Set", "Map", "HashSet", "HashMap"):
++        aliases.append((f"persistent{kind}Of", kind[:1].lower() + kind[1:] + "Of"))
++        aliases.append((f"toPersistent{kind}", f"to{kind}"))
++    imports = [f"import {PACKAGE}.*", f"import {PACKAGE}.plus", "import literate.kotlin.immutable.plus"]
++    imports.extend(f"import {PACKAGE}.{name} as {alias}" for name, alias in aliases)
++    imports.append("import literate.kotlin.immutable.mapPersistent as map")
++    imports.extend(f"import literate.kotlin.immutable.empty{kind}" for kind in ("List", "Set", "Map"))
++    return "\n".join(imports)
++
++
++def expand_defaults(source):
++    """Expand the wildcard import without rewriting examples in comments or strings."""
++    if "collections" not in source or "Default" not in source:
++        return source, False
++    tokens = [t for t in scan(source, False) if t.kind not in Whitespace and t.kind not in Comment]
++    words = [t.value for t in tokens]
++    pattern = ["import", "collections", ".", "immutable", ".", "Default", ".", "*"]
++    edits = []
++    for i, word in enumerate(words):
++        if word != "import" or words[i:i+len(pattern)] != pattern:
++            continue
++        start = tokens[i].pos
++        end = tokens[i+len(pattern)-1].pos + 1
++        edits.append((start, end))
++    for start, end in reversed(edits):
++        source = source[:start] + jvm_imports() + source[end:]
++    return source, bool(edits)
++
++
++def runtime_source():
++    return files(__package__).joinpath(RUNTIME).read_text(encoding="utf-8")
+diff --git a/literate_kotlin/lexers.py b/literate_kotlin/lexers.py
+index d21b8c3..3ced059 100644
+--- a/literate_kotlin/lexers.py
++++ b/literate_kotlin/lexers.py
+@@ -145,7 +145,7 @@ def word_kind(word, prev, tail, literate, *, accessor, in_accessor):
+         return Name.Attribute
+     if prev in {"val", "var"}:
+         return Name.Variable
+-    if prev in {"class", "interface", "object", "structure", "typealias"} and word not in DECL | MOD:
++    if prev in {"class", "interface", "object", "structure", "typealias", "data"} and word not in DECL | MOD:
+         return Name.Class
+     if word in DECL or (literate and word == "def"):
+         return Keyword.Declaration
+diff --git a/literate_kotlin/naturals.py b/literate_kotlin/naturals.py
+new file mode 100644
+index 0000000..037fecb
+--- /dev/null
++++ b/literate_kotlin/naturals.py
+@@ -0,0 +1,331 @@
++"""Lower literals and collection sizes where a declaration determines a natural type."""
++
++from collections import defaultdict
++from dataclasses import dataclass, field
++import re
++
++from pygments.token import Comment, Number, Whitespace
++
++from .integers import BIG, INTEGER, big_literal
++from .lexers import scan
++from .records import RECORD
++
++
++SIZED_COLLECTIONS = {
++    prefix + name for prefix in ("", "Mutable", "Immutable", "Persistent")
++    for name in ("Collection", "List", "Set", "Map")
++} | {"Array", "ByteArray", "ShortArray", "IntArray", "LongArray", "FloatArray", "DoubleArray",
++     "BooleanArray", "CharArray", "UByteArray", "UShortArray", "UIntArray", "ULongArray", "ArrayDeque"}
++
++
++def size_and_nat_operands(words, visible, source, parameters, bindings, pairs):
++    """Find collection sizes, their local aliases and Nat operands in this declaration."""
++    size = "<collection size>"
++    declarations = defaultdict(list)
++    for i, name in enumerate(words):
++        if i in bindings or i and words[i-1] in {"val", "var"}:
++            declarations[name].append(i)
++            if words[i+1:i+2] == [":"] and i+2 < len(words):
++                bindings[i] = words[i+2]
++        # An untyped lambda or loop parameter may shadow a typed binding.
++        if name in {"fun", "for", "val", "var"} and words[i+1:i+2] == ["("] and i+1 in pairs:
++            for j in range(i+2, pairs[i+1]):
++                if words[j-1] in {"(", ","} and words[j].isidentifier() and j not in bindings:
++                    declarations[words[j]].append(j)
++        if name == "{":
++            j = i + 1
++            while j < len(words) and words[j].isidentifier() and words[j+1:j+2] == [","]:
++                j += 2
++            if words[j+1:j+2] in (["↦"], ["->"]):
++                for k in range(i+1, j+1, 2):
++                    declarations[words[k]].append(k)
++    local_types = {words[i]: typ.partition("<")[0] for i, typ in bindings.items()}
++
++    def member(owner, name):
++        if owner not in parameters and name == "size" and owner in SIZED_COLLECTIONS:
++            return size
++        fields = {dict(sig).get(name, "") for sig in parameters.get(owner, ())}
++        return fields.pop().partition("<")[0] if len(fields) == 1 else ""
++
++    sizes, naturals = set(), set()
++    for i, name in enumerate(words):
++        if i and words[i-1] in {".", "?."}:
++            continue
++        if name not in local_types or len(declarations[name]) != 1:
++            continue
++        typ = local_types[name]
++        end = i + 1
++        while words[end:end+1] == ["."] and end + 1 < len(words):
++            typ = member(typ, words[end+1])
++            end += 2
++        if typ == "Nat":
++            naturals.add((i, end))
++        elif typ == size:
++            sizes.add((i, end))
++            # An inferred JVM local keeps its Int type for ordinary indexing.
++            # A subsequent call may consume the same binding as a Nat.
++            if (i >= 3 and words[i-3] == "val" and words[i-1] == "="
++                    and (end == len(words) or words[end] in {";", "}"} or
++                         "\n" in source[visible[end-1].pos:visible[end].pos])):
++                local_types[words[i-2]] = size
++    return sizes, naturals, declarations
++
++
++@dataclass
++class NaturalTypes:
++    parameters: dict = field(default_factory=dict)
++    postfix: set = field(default_factory=set)
++    singleton_calls: dict = field(default_factory=dict)
++
++
++def file_record_types(entries):
++    """Top-level record constructors and their fields are visible throughout an .lkt file."""
++    types = NaturalTypes()
++    for block, implementation in entries:
++        if block.kind == "code" and implementation is None and (record := RECORD.match(block.text)):
++            natural_literals(block.text, scan(block.text, True), types, {record.start(1)}, fields_only=True)
++    return types
++
++
++def natural_literals(source, tokens, types, constructors=(), singletons=None, *, jvm_sizes=False, fields_only=False):
++    visible = [t for t in tokens if t.kind not in Whitespace and t.kind not in Comment]
++    words = [t.value.removeprefix("@") for t in visible]
++    pairs, opened = {}, []
++    for i, w in enumerate(words):
++        if w in ("(", "[", "{"):
++            opened.append(i)
++        elif w in (")", "]", "}") and opened:
++            pairs[opened.pop()] = i
++
++    def indent(pos):
++        start = source.rfind("\n", 0, pos) + 1
++        return re.compile(" *").match(source, start).end() - start
++
++    def after_type_arguments(i):
++        if words[i:i+1] != ["<"]:
++            return i
++        depth, i = 1, i + 1
++        while i < len(words) and depth:
++            depth += (words[i] == "<") - (words[i] == ">")
++            i += 1
++        return i
++
++    def arguments(opening, declaration=False):
++        """Split on outer commas, skipping nested expressions and generic parameter types."""
++        end = pairs[opening]
++        start = i = opening + 1
++        angles = 0
++        while i < end:
++            w = words[i]
++            if w == "," and angles == 0:
++                yield start, i
++                start = i + 1
++            elif declaration and w in ("<", ">"):
++                angles = max(0, angles + (1 if w == "<" else -1))
++            i = pairs.get(i, i) + 1
++        if start < end:
++            yield start, end
++
++    bindings = {}
++    integer_packs = []
++    for i, w in enumerate(words):
++        if visible[i].pos in constructors:
++            name = i
++        elif not fields_only and w in ("def", "fun", "class"):
++            name = i + 1
++        else:
++            continue
++        while words[name+1:name+2] == ["."]:
++            name += 2
++        op = after_type_arguments(name + 1)
++        if words[op:op+1] != ["("] or op not in pairs:
++            continue
++        params = []
++        defaults = True
++        variadic = None
++        for a, b in arguments(op, declaration=True):
++            group = words[a:b]
++            defaults &= "=" in group
++            if ":" in group:
++                colon = group.index(":")
++                end = group.index("=") if "=" in group else len(group)
++                typ = "".join(group[colon+1:end])
++                if "vararg" in group[:colon]:
++                    variadic = len(params)
++                    if typ == "Int":
++                        # A pack belongs to the body of this declaration.
++                        body = visible[pairs[op]].pos + 1
++                        stop = re.compile(r"\n {0," + str(indent(visible[i].pos)) + r"}\S").search(source, body)
++                        integer_packs.append((group[colon-1], body, stop.start() if stop else len(source)))
++                modifiers = {"val", "var", "vararg", "crossinline", "noinline"}
++                for j in range(a, a+colon):
++                    if words[j] not in modifiers:
++                        params.append((words[j], typ))
++                        bindings[j] = typ
++            else:
++                params.append(("", ""))
++        if name > i+1 and defaults:
++            types.postfix.add(words[name])
++        signatures = types.parameters.setdefault(words[name], set())
++        signatures.add(tuple(params))
++        if singletons and words[name] == "invoke" and i and words[i-1] == "operator":
++            owner, members = singletons
++            for member in members:
++                types.singleton_calls.setdefault((owner, member), set()).add((tuple(params), variadic))
++
++    if fields_only:
++        return {}
++
++    # Initializers of singleton alternatives take the fields of their declaring type.
++    initializers = set()
++    if singletons:
++        owner, members = singletons
++        cursor = words.index(owner) + 1
++        if words[cursor:cursor+1] == ["("]:
++            cursor = pairs[cursor] + 1
++        for member in members:
++            cursor = words.index(member, cursor) + 1
++            if words[cursor:cursor+1] == ["("]:
++                initializers.add(cursor)
++                cursor = pairs[cursor] + 1
++
++    result = {}
++    sizes, naturals, declarations = (size_and_nat_operands(words, visible, source, types.parameters, bindings, pairs)
++                                     if jvm_sizes else (set(), set(), {}))
++
++    def is_integer_pack(i):
++        name, pos = words[i], visible[i].pos
++        for param, start, stop in integer_packs:
++            if name == param and start <= pos < stop:
++                return not any(start <= visible[k].pos < pos and indent(visible[k].pos) <= indent(pos)
++                               for k in declarations.get(name, ()))
++        return False
++
++    def widen(start, end):
++        first, last = visible[start], visible[end-1]
++        if first.pos == last.pos:
++            result[first.pos] = f"Nat({first.value})"
++        else:
++            result[first.pos] = "Nat(" + first.value
++            result[last.pos] = last.value + ")"
++
++    # A comparison can supply the expected type from either side.
++    left_edge = {"(", "[", "{", ",", ";", "=", "≔", "return", "else", "↦", "->", "∧", "∨", "&&", "||"}
++    right_edge = {")", "]", "}", ",", ";", "else", "↦", "->", "∧", "∨", "&&", "||"}
++    def starts_operand(i):
++        return i == 0 or words[i-1] in left_edge
++    def ends_operand(i):
++        return i == len(words) or words[i] in right_edge or (
++            words[i] in {"val", "var", "return", "def", "fun", "if", "when"} and
++            "\n" in source[visible[i-1].pos:visible[i].pos])
++    nat_ends = {end for start, end in naturals if starts_operand(start)}
++    nat_starts = {start for start, end in naturals if ends_operand(end)}
++    comparisons = {"=", "==", "!=", "≠", "<", ">", "<=", ">=", "≤", "≥"}
++    for a, b in sizes:
++        if ((a >= 2 and words[a-1] in comparisons and a-1 in nat_ends and ends_operand(b)) or
++                (b < len(words) and words[b] in comparisons and b+1 in nat_starts and starts_operand(a))):
++            widen(a, b)
++
++    def literal(i):
++        t = visible[i]
++        if t.kind not in Number or not INTEGER.fullmatch(t.value):
++            return
++        text = t.value.replace("_", "").lower()
++        radix = 16 if text.startswith("0x") else 2 if text.startswith("0b") else 10
++        digits = (text if radix == 10 else text[2:]).lstrip("0")
++        if not digits:
++            result[t.pos] = "Nat.ZERO"
++        elif len(digits) <= {2: 31, 10: 10, 16: 8}[radix] and int(digits, radix) <= 2147483647:
++            result[t.pos] = f"Nat({t.value})"
++        else:
++            result[t.pos] = f'Nat({BIG}("{digits}", {radix}))'
++
++    def fit(a, b, expected):
++        if expected == "Nat":
++            if (a, b) in sizes:
++                widen(a, b)
++            elif a + 1 == b:
++                literal(a)
++        elif expected == "Int":
++            i = a + (words[a] in {"+", "-"})
++            if (a, b) in naturals:
++                result[visible[b-1].pos] = words[b-1] + ".value"
++            elif i + 1 == b and INTEGER.fullmatch(words[i]):
++                result[visible[i].pos] = big_literal(words[i])
++        elif (expected and expected.startswith(("List<", "PersistentList<")) and
++              words[a:a+2] == ["listOf", "("] and pairs.get(a+1) == b-1):
++            element = expected[expected.index("<")+1:-1]
++            if jvm_sizes and element == "Nat" and b == a + 5 and words[a+2] == "*" and is_integer_pack(a+3):
++                # Build the immutable list once, converting each mathematical integer.
++                result[visible[a].pos] = words[a+3] + ".asIterable().map"
++                result[visible[a+2].pos] = "::"
++                result[visible[a+3].pos] = "Nat"
++                return
++            for start, end in arguments(a + 1):
++                fit(start, end, element)
++        elif expected in {"List<Nat>", "PersistentList<Nat>"} and words[a:a+2] == ["List", "("] and a+1 in pairs:
++            block = pairs[a+1] + 1
++            if words[block:block+1] == ["{"] and pairs.get(block) == b-1:
++                fit(block + 1, b - 1, "Nat")
++
++    def ends_expression(i):
++        if i+1 == len(words) or words[i+1] in (",", ")", ";", "}", "]"):
++            return True
++        t = visible[i]
++        return "\n" in source[t.pos+len(t.value):visible[i+1].pos]
++
++    size_ends = dict(sizes)
++
++    def natural_result(start):
++        end = size_ends.get(start, start + 1)
++        if ends_expression(end - 1):
++            fit(start, end, "Nat")
++
++    # Bindings, parameter defaults and direct result arms have explicit expected types.
++    nat_when = None
++    for i, w in enumerate(words):
++        if w == "in" and words[max(0, i-2):i] == [":", "Nat"] and words[i+2:i+3] == [".."]:
++            literal(i+1)
++            if words[i+4:i+5] == [")"]:
++                literal(i+3)
++        if w == "listOf" and words[i+1:i+2] == ["<"]:
++            j = after_type_arguments(i+1)
++            if j in pairs and words[j] == "(":
++                element = "".join(words[i+2:j-1])
++                for a, b in arguments(j):
++                    fit(a, b, element)
++        if words[max(0, i-3):i] == [":", "Nat", "="]:
++            if w == "when":
++                nat_when = indent(visible[i].pos)
++            else:
++                natural_result(i)
++        elif nat_when is not None and i and w == "↦" and i+1 < len(words):
++            if indent(visible[i].pos) == nat_when + 2:
++                natural_result(i+1)
++        if nat_when is not None and i+1 < len(words):
++            following = visible[i+1].pos
++            if "\n" in source[visible[i].pos:following] and indent(following) <= nat_when:
++                nat_when = None
++        if w != "(" or i == 0 or i not in pairs:
++            continue
++        if i in initializers:
++            signatures = [(s, None) for s in types.parameters.get(singletons[0], ())]
++        elif i >= 3 and words[i-2] == "." and (words[i-3], words[i-1]) in types.singleton_calls:
++            signatures = types.singleton_calls[words[i-3], words[i-1]]
++        else:
++            signatures = [(s, None) for s in types.parameters.get(words[i-1], ())]
++        if not signatures:
++            continue
++        for slot, (a, b) in enumerate(arguments(i)):
++            named = a+1 < b and words[a+1] in (":", "=")
++            expected = set()
++            for sig, repeat in signatures:
++                if named:
++                    expected.add(dict(sig).get(words[a]))
++                elif repeat is not None and repeat == len(sig)-1 and slot >= repeat:
++                    expected.add(sig[repeat][1])
++                else:
++                    expected.add(sig[slot][1] if slot < len(sig) else None)
++            if len(expected) == 1:
++                fit(a+2 if named else a, b, expected.pop())
++    return result
+diff --git a/literate_kotlin/overlays.py b/literate_kotlin/overlays.py
+new file mode 100644
+index 0000000..8c02e6a
+--- /dev/null
++++ b/literate_kotlin/overlays.py
+@@ -0,0 +1,119 @@
++"""Indented comparison panels and inclusive, manuscript-relative source references."""
++import re
++from dataclasses import dataclass
++from pathlib import Path
++from textwrap import dedent
++
++from .document import FENCE, fenced
++
++LANGUAGE = r"[A-Za-z0-9_+-]+"
++OVERLAY = re.compile(r"%collapsedOverlay(?:\[(" + LANGUAGE + r")\])?[ \t]*")
++SOURCE = re.compile(r"%source\[(" + LANGUAGE + r")\]\{([^{}\n]+):(\d+)-(\d+)\}[ \t]*")
++
++
++@dataclass(frozen=True)
++class Overlay:
++    language: str
++    body: str
++
++
++@dataclass(frozen=True)
++class Reference:
++    language: str
++    name: str
++    first: int
++    last: int
++
++
++def outside_fences(lines):
++    """Recognize directives only outside Markdown examples, including longer fences."""
++    fence = None
++    for i, line in enumerate(lines):
++        text = line.rstrip("\r\n")
++        if fence is not None:
++            if re.fullmatch(r" {0,3}" + fence[0] + "{" + str(len(fence)) + r",}[ \t]*", text):
++                fence = None
++        elif match := FENCE.match(text):
++            fence = match[1]
++        else:
++            yield i, text
++
++
++def contents(body):
++    """Yield interleaved Markdown and source slices without interpreting fenced examples."""
++    lines = body.splitlines(keepends=True)
++    start = 0
++    for i, text in outside_fences(lines):
++        if not re.match(r"%source\b", text):
++            continue
++        match = SOURCE.fullmatch(text)
++        if not match:
++            raise ValueError(f"expected %source[language]{{file:first-last}}, got {text!r}")
++        yield "".join(lines[start:i])
++        yield Reference(match[1], match[2], int(match[3]), int(match[4]))
++        start = i + 1
++    yield "".join(lines[start:])
++
++
++def overlays(prose):
++    lines = prose.splitlines(keepends=True)
++    start = 0
++    for i, text in outside_fences(lines):
++        if i < start or not (header := OVERLAY.fullmatch(text)):
++            continue
++        end = i + 1
++        while end < len(lines) and (not lines[end].strip() or lines[end].startswith((" ", "\t"))):
++            end += 1
++        while end > i + 1 and not lines[end - 1].strip():
++            end -= 1
++        body = dedent("".join(lines[i+1:end]))
++        imports = [s for s in contents(body) if isinstance(s, Reference)]
++        fence = next((m for line in body.splitlines() if (m := FENCE.match(line))), None)
++        language = header[1] or (imports[0].language if imports else fence[2].strip() if fence else "")
++        if not re.fullmatch(LANGUAGE, language):
++            raise ValueError("collapsedOverlay needs a language, a source reference or a language fence")
++        yield "".join(lines[start:i])
++        yield Overlay(language, body)
++        start = end
++    yield "".join(lines[start:])
++
++
++class Sources:
++    def __init__(self, directory):
++        self.directory = Path(directory).resolve()
++        self.files = {}
++        self.used = {}
++
++    def read(self, ref):
++        path = (self.directory / ref.name).resolve()
++        if Path(ref.name).is_absolute() or not path.is_relative_to(self.directory):
++            raise ValueError(f"source must be inside the manuscript directory: {ref.name}")
++        if path not in self.files:
++            self.files[path] = path.read_bytes().decode("utf-8").splitlines(keepends=True)
++        lines = self.files[path]
++        if not 1 <= ref.first <= ref.last <= len(lines):
++            raise ValueError(f"{ref.name}:{ref.first}-{ref.last} outside 1-{len(lines)}")
++        selected = range(ref.first - 1, ref.last)
++        self.used.setdefault((ref.language, path), set()).update(selected)
++        return "".join(lines[i] for i in selected)
++
++    def complete(self, language):
++        matches = [(p, used) for (lang, p), used in self.used.items() if lang == language]
++        if len(matches) != 1:
++            raise ValueError(f"expected one {language} source, found {len(matches)}")
++        path, used = matches[0]
++        lines = self.files[path]
++        if len(used) != len(lines):
++            first = next(i + 1 for i in range(len(lines)) if i not in used)
++            raise ValueError(f"{path.name}: line {first} is missing from the source ranges")
++        return "".join(lines[i] for i in sorted(used)).encode("utf-8")
++
++    def expand(self, body):
++        result = []
++        for part in contents(body):
++            if isinstance(part, Reference):
++                result.extend((f"\n*{Path(part.name).name}, lines {part.first}–{part.last}*\n\n",
++                               fenced(self.read(part), part.language), "\n"))
++            else:
++                result.append(part)
++        return "".join(result)
+diff --git a/literate_kotlin/paper.py b/literate_kotlin/paper.py
+new file mode 100644
+index 0000000..296f7ba
+--- /dev/null
++++ b/literate_kotlin/paper.py
+@@ -0,0 +1,136 @@
++"""Weave a package-first manuscript with its own LuaLaTeX preamble or format."""
++import hashlib
++import json
++from pathlib import Path
++from textwrap import indent
++from urllib.parse import unquote, urlsplit
++from urllib.request import urlopen
++
++from .render import FORMAT, compile_pdf, highlighted, latex, markdown, run_command
++
++
++def paper_metadata(yaml, work):
++    # Pandoc defaults read metadata as literal YAML. Markdown interpretation would
++    # turn a URL or filename containing _name_ into a different address.
++    defaults = work / "paper-metadata.yaml"
++    defaults.write_text("metadata:\n" + indent(yaml, "  "), encoding="utf-8")
++    template = work / "metadata.template"
++    template.write_text("$meta-json$", encoding="utf-8")
++    fields = json.loads(run_command(["pandoc", "-f", "markdown", "-t", "plain", "--wrap=none",
++                                     "--defaults", str(defaults), "--template", str(template)], work, input=""))
++    for key in ("title", "lualatex"):
++        if not isinstance(fields.get(key), str) or not fields[key].strip():
++            raise ValueError(f"the paper header needs a {key} field")
++    for key in ("source", "date"):
++        if key in fields and not isinstance(fields[key], str):
++            raise ValueError(f"{key} must be a scalar in the paper header")
++    return fields
++
++
++def preamble(location, source_dir, work):
++    url = urlsplit(location)
++    remote = url.scheme in {"http", "https"}
++    if url.scheme and not remote and "://" in location:
++        raise ValueError("lualatex expects a filesystem path or an HTTP(S) URL")
++    path = Path(unquote(url.path)) if remote else (source_dir / Path(location).expanduser()).resolve()
++    suffix = path.suffix.lower()
++    if suffix not in {".tex", ".fmt"}:
++        raise ValueError("lualatex expects a .tex preamble or a .fmt format")
++    if remote:
++        with urlopen(location, timeout=30) as response:
++            data = response.read()
++    else:
++        data = path.read_bytes()
++    if suffix == ".tex":
++        return data.decode("utf-8-sig"), None, None if remote else path.parent
++    # The sibling format travels with the .tex. Its name is safe for latexmk's engine command.
++    fmt = work / ("lkt-" + hashlib.sha256(data).hexdigest()[:20] + ".fmt")
++    fmt.write_bytes(data)
++    return f"%&{fmt.stem}\n" + r"\csname endofdump\endcsname", fmt, None
++
++
++_SYMBOLS = str.maketrans({"\\": r"\textbackslash{}", "{": r"\{", "}": r"\}",
++                          "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
++                          **{c: "\\" + c for c in "%$&#_"}})
++
++
++def escape(s):
++    return s.translate(_SYMBOLS)
++
++
++def author_lines(authors):
++    printed, metadata = [], []
++    for item in authors:
++        if not isinstance(item, dict) or len(item) != 1:
++            raise ValueError("each author must be a name with its contact fields")
++        name, info = next(iter(item.items()))
++        info = info or {}
++        if not isinstance(info, dict):
++            raise ValueError(f"expected author fields for {name}")
++        orcid, email = info.get("orcid", ""), info.get("email", "")
++        affiliations = info.get("affiliation", [])
++        if isinstance(affiliations, str):
++            affiliations = [affiliations]
++        if not (isinstance(affiliations, list) and all(isinstance(s, str) for s in affiliations)
++                and isinstance(orcid, str) and isinstance(email, str)):
++            raise ValueError(f"invalid contact fields for {name}")
++        byline = escape(name)
++        if orcid:
++            byline += r"\,\orcidlink{" + escape(orcid) + "}"
++        note = list(map(escape, affiliations))
++        if email:
++            note.append(r"\href{mailto:" + escape(email) + "}{" + escape(email) + "}")
++        if note:
++            byline += r"\thanks{" + ". ".join(note) + "}"
++        printed.append(byline)
++        contacts = [name, "https://orcid.org/" + orcid if orcid else "", email, *affiliations]
++        metadata.append(escape(" · ".join(filter(None, contacts))))
++    return r" \and ".join(printed), r"\textLF{}".join(metadata)
++
++
++def title_page(fields, package):
++    authors = fields.get("author", [])
++    if not isinstance(authors, list):
++        raise ValueError("author must be a list of name records")
++    byline, metadata = author_lines(authors)
++    title = escape(fields["title"])
++    source = fields.get("source", "")
++    # \urldef preserves percent escapes, query strings and fragments inside \title.
++    url = source.replace("{", "%7B").replace("}", "%7D")
++    package_code = highlighted("package " + package, "literate-kotlin")
++    before = r"""\RequirePackage{xcolor,fvextra,hyperref,xurl}
++\providecommand{\orcidlink}[1]{\href{https://orcid.org/#1}{\textsuperscript{iD}}}
++\providecommand{\LiterateTitleRow}[2]{%
++  \noindent\makebox[\linewidth][l]{#1\hfill
++    \begin{minipage}[t]{.54\linewidth}\raggedleft\normalfont\small #2\end{minipage}}\par\medskip}
++\newsavebox{\LiteratePackageBox}
++"""
++    link = r"\LiterateSource" if url else ""
++    if url:
++        before += r"\urldef\LiterateSource\url{" + url + "}\n"
++    before += (r"\title{\LiterateTitleRow{\usebox{\LiteratePackageBox}}{" + link + "}" + title + "}\n" +
++               r"\author{" + byline + "}\n" + r"\date{" + escape(fields.get("date", "")) + "}\n" +
++               r"\AtBeginDocument{\hypersetup{pdftitle={" + title + "},pdfauthor={" + metadata + "}}}\n")
++    opening = (r"\begin{document}" + "\n" +
++               r"\begin{lrbox}{\LiteratePackageBox}\begin{minipage}[t]{.44\linewidth}" +
++               "\n" + r"\VerbatimPygments{\PYG}{\PYG}\fvset{breaklines,breakanywhere,breakautoindent=false,breaksymbolleft={}}" +
++               "\n" + package_code + r"\end{minipage}\end{lrbox}" + "\n" + r"\maketitle")
++    return before, opening
++
++
++def weave(entries, tex, source_dir):
++    tex, source_dir = tex.resolve(), source_dir.resolve()
++    fmt = directory = None
++    if len(entries) > 1 and entries[1][0].kind == "header":
++        fields = paper_metadata(entries[1][0].text, tex.parent)
++        layout, fmt, directory = preamble(fields["lualatex"], source_dir, tex.parent)
++        package = entries[0][0].text.split(maxsplit=1)[1].strip()
++        before, opening = title_page(fields, package)
++        body = markdown(entries[2:], typeset=True, source_dir=source_dir)
++        body = latex(body, tex.parent, source_dir, standalone=False)
++        text = "\n".join((layout, before, FORMAT.get_style_defs(), opening, body, r"\end{document}", ""))
++    else:
++        text = latex(markdown(entries, typeset=True, source_dir=source_dir), tex.parent, source_dir)
++    tex.write_text(text, encoding="utf-8")
++    compile_pdf(tex, source_dir, fmt=fmt, preamble_dir=directory)
++    return fmt
+diff --git a/literate_kotlin/records.py b/literate_kotlin/records.py
+new file mode 100644
+index 0000000..3946b3e
+--- /dev/null
++++ b/literate_kotlin/records.py
+@@ -0,0 +1,310 @@
++"""Recognize value records and project their constructors and display aliases to Kotlin."""
++import json
++import re
++from textwrap import indent
++
++from pygments.token import Comment, String, Whitespace
++
++from .document import SourceError
++from .lexers import ExtendedKotlinLexer, MARKER_WORDS, WORD, scan
++
++
++RECORD = re.compile(r"^@data[ \t]+(?!class\b|object\b)(" + WORD + r")")
++LINES = re.compile(r"(?m)^  (" + WORD + r"|\.\.\.)(?=[(<:\s]|$)")
++QUALIFIED_OVERRIDE = re.compile(r"^@override[ \t]+(?:def|fun)[ \t]+(" + WORD +
++                                r"(?:\." + WORD + r")*)\.(" + WORD + r")[ \t]*\(")
++
++
++def collect_overrides(entries):
++    """Keep the document order for the paper and collect qualified record methods for the JVM."""
++    program, overrides = [], {}
++    for block, implementation in entries:
++        match = QUALIFIED_OVERRIDE.match(block.text) if block.kind == "code" and implementation is None else None
++        if match:
++            method = block.text[1:match.start(1)] + block.text[match.start(2):].rstrip()
++            overrides.setdefault(match[1], []).append((block.line, method))
++        else:
++            program.append((block, implementation))
++    return program, overrides
++
++
++def scoped_displays(code):
++    """Lower class-local record printers without changing the records' own toString."""
++    if "override fun" not in code or not re.match(r"^class +" + WORD + r" *\{", code):
++        return code
++    printer = "recordText"
++    while printer in code:
++        printer += "_"
++    declaration = re.compile(r"override\s+fun\s+(" + WORD + r"(?:\." + WORD
++                             + r")*)\.toString\s*\(\s*\)")
++    owners, members, edits = [], [], []
++    depth = 0
++    for token in scan(code, False):
++        word, pos = token.value, token.pos
++        if depth == 1:
++            if word == "}":
++                closing = pos
++                break
++            if word in {"class", "interface", "object", "fun", "val", "var", "init", "constructor"}:
++                prefix = code[code.rfind("\n", 0, pos) + 1:pos]
++                if re.fullmatch(r"[ \t]*(?:" + WORD + r"[ \t]+)*", prefix):
++                    static = word in {"class", "interface", "object"} and "inner" not in prefix.split()
++                    members.append((pos, static))
++            if word == "override" and (m := declaration.match(code, pos)):
++                owners.append(m[1])
++                edits.append((pos, pos + len(word), "private"))
++        depth += (word in {"{", "(", "["}) - (word in {"}", ")", "]"})
++    else:
++        return code
++    if not owners:
++        return code
++    # A nested class has no enclosing instance. Its own string conversions stay intact.
++    members.append((closing, False))
++    excluded = [(a, b) for (a, static), (b, _) in zip(members, members[1:]) if static]
++
++    # The lexer distinguishes literal dollars, shorthand names and nested expressions.
++    tokens = iter(ExtendedKotlinLexer().get_tokens_unprocessed(code[:closing]))
++    before, previous = "", ""
++    for pos, kind, word in tokens:
++        if any(a <= pos < b for a, b in excluded):
++            continue
++        if kind == String.Interpol:
++            if word == "$":
++                end, _, name = next(tokens)
++                edits.append((pos, end + len(name), "${" + name + "." + printer + "()}"))
++            else:
++                replacement = "${(" if word == "${" else ")." + printer + "()}"
++                edits.append((pos, pos + len(word), replacement))
++        elif (word == "toString" and previous in {".", "?."} and before != "super"
++              and re.match(r"\s*\(\s*\)", code[pos + len(word):])):
++            edits.append((pos, pos + len(word), printer))
++        if kind not in Whitespace and kind not in Comment:
++            before, previous = previous, word
++
++    cases = "".join(f"    is {owner} -> this.{printer}()\n" for owner in owners)
++    dispatch = (f"  private fun Any?.{printer}(): String = when (this) {{\n" + cases
++                + "    else -> this.toString()\n  }\n")
++    edits.append((closing, closing, dispatch))
++    for start, end, replacement in sorted(edits, reverse=True):
++        code = code[:start] + replacement + code[end:]
++    return code
++
++
++def display_method(alias, fields):
++    """A field name in a backticked pattern prints that field by interpolation."""
++    pieces = re.split("(" + WORD + ")", alias[1:-1])
++    body = "".join("${" + s + "}" if s in fields else
++                   json.dumps(s, ensure_ascii=False)[1:-1].replace("$", r"\$") for s in pieces)
++    return 'override fun toString() = "' + body + '"'
++
++
++def record_headers(source, first_line, families, stock=False, overrides=None):
++    """Return record constructor positions for the tangler, or a stock declaration."""
++    root = RECORD.match(source)
++    if not root:
++        return set(), source, None
++
++    tokens = [t for t in scan(source, True) if t.kind not in Whitespace and t.kind not in Comment]
++    index = {t.pos: i for i, t in enumerate(tokens)}
++    words = [t.value for t in tokens]
++
++    def skip(i, left, right):
++        if words[i:i+1] != [left]:
++            return i
++        depth = 1
++        for j in range(i + 1, len(words)):
++            depth += (words[j] == left) - (words[j] == right)
++            if not depth:
++                return j + 1
++        raise SourceError(first_line + source.count("\n", 0, tokens[i].pos), f"unclosed {left}")
++
++    def header(pos):
++        i = skip(index[pos] + 1, "<", ">")
++        return i, skip(i, "(", ")")
++
++    def finish(i):
++        return tokens[i].pos + len(words[i])
++
++    def has_alias(i):
++        return (i < len(words) and words[i].startswith("`")
++                and "\n" not in source[finish(i-1):tokens[i].pos])
++
++    def alias_start(i):
++        return len(source[:tokens[i].pos].rstrip(" \t"))
++
++    def type_arguments(opening):
++        """Recover the declared type names, skipping variance and nested bounds."""
++        end = skip(opening, "<", ">")
++        names = []
++        i = opening + 1
++        while i < end - 1:
++            if words[i] in ("in", "out"):
++                i += 1
++            names.append(words[i])
++            while i < end - 1 and words[i] != ",":
++                i = skip(i, "<", ">") if words[i] == "<" else i + 1
++            i += 1
++        return "<" + ", ".join(names) + ">" if names else ""
++
++    # A comma-separated list of names (with optional constructor arguments)
++    # is a closed sum of singletons. Its separator before member methods is ';'.
++    def singleton_sum(i):
++        names, aliases = [], []
++        if words[i:i+1] == ["{"]:
++            i += 1
++        while (i < len(words) and words[i] not in MARKER_WORDS
++               and (words[i].isidentifier() or words[i].startswith("`"))):
++            names.append(words[i])
++            if words[i+1:i+2] == ["("] and (words[i+3:i+4] == [":"] or words[i+2:i+3] in (["val"], ["var"])):
++                break  # A typed constructor declares a record alternative.
++            i = skip(i + 1, "(", ")")
++            if has_alias(i):
++                aliases.append(i)
++                i += 1
++            if words[i:i+1] == [","]:
++                i += 1
++                if i < len(words) and words[i] not in (";", "}"):
++                    continue
++            if i == len(words) or words[i] in (";", "}"):
++                return (root[1], names), aliases
++            break
++        return None, []
++
++    headers = [root.start(1)]
++    root_params, after_root = header(headers[0])
++    fieldless = root_params == after_root or words[root_params:after_root] == ["(", ")"]
++    parent_type = root[1] + type_arguments(index[headers[0]] + 1)
++    after_root += has_alias(after_root)
++    singletons, singleton_aliases = singleton_sum(after_root)
++    ellipsis = None
++    for match in LINES.finditer(source):
++        pos = match.start(1)
++        if pos not in index or match[1] in MARKER_WORDS:
++            continue
++        if match[1] == "...":
++            tail = words[index[pos] + 1:]
++            if any(w != "}" for w in tail):
++                raise SourceError(first_line + source.count("\n", 0, pos), "... must be the last member")
++            ellipsis = pos
++        elif not singletons:
++            _, end = header(pos)
++            end += has_alias(end)
++            ends_header = (end == len(words) or words[end] in ("{", "}")
++                           or "\n" in source[finish(end-1):tokens[end].pos])
++            if words[end:end+2] == [":", root[1]] or (fieldless and ends_header):
++                headers.append(pos)
++    if words[after_root:after_root+1] == [":"]:
++        if after_root + 1 == len(words):
++            raise SourceError(first_line, "missing record supertype")
++        parent = words[after_root + 1]
++        if parent in families and not families[parent]:
++            raise SourceError(first_line, f"{parent} needs a trailing ... for a later alternative")
++    families[root[1]] = ellipsis is not None
++
++    if not stock:
++        return set(headers), source, singletons
++
++    if overrides:
++        insertions = []
++        for pos in headers:
++            owner = root[1] if pos == headers[0] else root[1] + "." + words[index[pos]]
++            methods = overrides.pop(owner, [])
++            if not methods:
++                continue
++            _, tail = header(pos)
++            tail += has_alias(tail)
++            if words[tail:tail+1] == [":"]:
++                tail = skip(skip(tail + 2, "<", ">"), "(", ")")
++            padding = "" if pos == headers[0] else " " * (pos - source.rfind("\n", 0, pos) - 1)
++            body = "\n" + indent("\n".join(method for _, method in methods), padding + "  ")
++            braced = words[tail:tail+1] == ["{"]
++            start = end = finish(tail if braced else tail - 1)
++            if braced:
++                # Put an existing inline member on its own off-side line.
++                end += len(source[end:]) - len(source[end:].lstrip(" \t"))
++                if source[end:end+1] != "\n":
++                    body += "\n" + padding + ("" if words[tail+1] == "}" else "  ")
++            insertions.append((start, end, body))
++        if insertions:
++            for start, end, body in sorted(insertions, reverse=True):
++                source = source[:start] + body + source[end:]
++            return record_headers(source, first_line, families, stock=True)
++
++    # Edit the declarations only. The ordinary tangler handles all method bodies.
++    edits = []
++
++    def add_display_method(pos, tail, method):
++        indent = 0 if pos == headers[0] else pos - source.rfind("\n", 0, pos) - 1
++        braced = words[tail:tail+1] == ["{"]
++        if braced:
++            i, stop = tail + 1, skip(tail, "{", "}") - 1
++            insertion, code = finish(tail), " " + method + "; "
++        else:
++            i, stop = tail, len(words)
++            insertion, code = finish(tail-1), "\n" + " " * (indent + 2) + method
++        while i < stop:
++            p = tokens[i].pos
++            prefix = source[source.rfind("\n", 0, p)+1:p]
++            if not braced and not prefix.strip() and len(prefix) <= indent:
++                break
++            if (braced or prefix == " " * (indent + 2)) and words[i:i+5] in (
++                    ["override", "fun", "toString", "(", ")"], ["override", "def", "toString", "(", ")"]):
++                return
++            i = skip(i, "{", "}") if words[i] == "{" else i + 1
++        edits.append((insertion, insertion, code))
++
++    if ellipsis is not None:
++        edits.append((ellipsis, ellipsis + 3, ""))
++    for pos in headers:
++        start, end = header(pos)
++        alias = end if has_alias(end) else None
++        tail = end + (alias is not None)
++        if alias is not None:
++            edits.append((alias_start(alias), finish(alias), ""))
++        is_sum = pos == headers[0] and (len(headers) > 1 or ellipsis is not None)
++        has_fields = end > start + 2
++        if is_sum and has_fields:
++            raise SourceError(first_line, "the JVM record projection requires a fieldless sum")
++        if singletons and pos == headers[0]:
++            kind = "enum class"
++        elif is_sum:
++            kind = "sealed interface"
++        else:
++            kind = "data class" if has_fields else "data object"
++        begin = 0 if pos == headers[0] else pos
++        prefix = "@" if pos == headers[0] else ""
++        edits.append((begin, pos, prefix + kind + " "))
++        if end == start + 2:
++            edits.append((tokens[start].pos, tokens[end-1].pos + 1, ""))
++        if words[tail:tail+1] == [":"]:
++            tail = skip(tail + 2, "<", ">")
++            if words[tail:tail+2] == ["(", ")"]:
++                edits.append((tokens[tail].pos, tokens[tail+1].pos + 1, ""))
++                tail += 2
++        elif pos != headers[0]:
++            edits.append((finish(end-1), finish(end-1), " : " + parent_type))
++        fields = set()
++        i = start + 1
++        while has_fields and i < end - 1:
++            if words[i] == "var":
++                raise SourceError(first_line, "a value record field must be immutable")
++            if words[i] != "val":
++                edits.append((tokens[i].pos, tokens[i].pos, "val "))
++            fields.add(words[i+1] if words[i] == "val" else words[i])
++            in_type = True
++            delimiters = {"(": ")", "[": "]", "{": "}"}
++            while i < end - 1 and words[i] != ",":
++                if words[i] == "=":
++                    in_type = False
++                close = ">" if in_type and words[i] == "<" else delimiters.get(words[i])
++                i = skip(i, words[i], close) if close else i + 1
++            i += 1
++        if alias is not None:
++            add_display_method(pos, tail, display_method(words[alias], fields))
++        if pos == headers[0]:
++            for entry in singleton_aliases:
++                method = display_method(words[entry], fields)
++                edits.append((alias_start(entry), finish(entry), " { " + method + " }"))
++    for start, end, replacement in sorted(edits, reverse=True):
++        source = source[:start] + replacement + source[end:]
++    return set(), source, singletons
+diff --git a/literate_kotlin/render.py b/literate_kotlin/render.py
+index 761cfb0..3237da1 100644
+--- a/literate_kotlin/render.py
++++ b/literate_kotlin/render.py
+@@ -1,25 +1,42 @@
+ """Generate the Markdown edition and a standalone, highlighted LaTeX edition."""
+ 
+ import os
++import json
+ import re
+ import subprocess
+ from pathlib import Path
+ from textwrap import dedent
+ 
+ from pygments import highlight
++from pygments.styles.default import DefaultStyle
++from pygments.token import Keyword, String
+ from pygments.formatters import LatexFormatter
+ from pygments.lexers import get_lexer_by_name
++from pygments.lexer import inherit
++from pygments.lexers.webassembly import WatLexer
++from pygments.token import Name
+ from pygments.lexers.special import TextLexer
+ from pygments.util import ClassNotFound
+ 
+-from .document import FENCE, fenced
+-from .lexers import ExtendedKotlinLexer, KotlinDocumentLexer, LiterateKotlinLexer
++from .document import FENCE, align_header, fenced
++from .overlays import Overlay, Sources, overlays
++from .lexers import ExtendedKotlinLexer, KotlinDocumentLexer, LiterateKotlinLexer, scan
+ 
+-FORMAT = LatexFormatter(commandprefix="PYG", style="default")
++class LiterateKotlinStyle(DefaultStyle):
++    styles = {**DefaultStyle.styles, String.Other: "italic " + DefaultStyle.styles[String]}
++
++
++FORMAT = LatexFormatter(commandprefix="PYG", style=LiterateKotlinStyle)
+ LEXERS = {name: cls for cls in (ExtendedKotlinLexer, LiterateKotlinLexer, KotlinDocumentLexer)
+           for name in cls.aliases}
+ 
+ 
++class ModuleLexer(WatLexer):
++    tokens = {"root": [(r"memory\.(copy|fill)\b", Name.Builtin), inherit]}
++
++LEXERS["wat"] = ModuleLexer
++
++
+ def highlighted(code, language):
+     if language in LEXERS:
+         lexer = LEXERS[language]()
+@@ -31,13 +48,53 @@ def highlighted(code, language):
+     return highlight(code, lexer, FORMAT)
+ 
+ 
+-def markdown(parts):
++def markdown(parts, *, typeset=False, source_dir=".", sources=None):
+     chunks = []
++    if len(parts) > 1 and parts[1][0].kind == "header":
++        package = parts[0][0].text.split(maxsplit=1)[1].strip()
++        chunks.append("---\npackage: " + json.dumps(package, ensure_ascii=False) + "\n" +
++                      parts[1][0].text.rstrip() + "\n---\n\n")
++        parts = parts[2:]
++    sources = Sources(source_dir) if sources is None else sources
++    previous = None
+     for block, _ in parts:
+         if block.kind == "prose":
+-            chunks.append(block.text)
++            for piece in overlays(block.text):
++                if not isinstance(piece, Overlay):
++                    chunks.append(sources.expand(piece) if "%source" in piece else piece)
++                    if piece.strip():
++                        previous = None
++                    continue
++                target = sources.expand(piece.body)
++                if typeset:
++                    panel = (f"\n%begin{{collapsedOverlay}}{{{piece.language}}}\n\n" + target +
++                             "\n%end{collapsedOverlay}\n\n")
++                    if previous is None:
++                        chunks.append(panel)
++                    else:
++                        index, code = previous
++                        match = re.search(r"\b(package|import|def|fun|data|class|val)\s+([\w.]+)", code)
++                        title = ("Imports" if match and match[1] == "import" else
++                                 match[2] if match else "Kotlin")
++                        listing = chunks[index]
++                        # Prepare the layer before a page break can separate its control from its code.
++                        chunks[index] = (f"\n%begin{{overlaySource}}{{{title}}}\n" + listing +
++                                         "\n%end{overlaySource}\n" + panel +
++                                         f"%begin{{overlayListing}}{{{piece.language}}}\n" + listing +
++                                         "\n%end{overlayListing}\n\n")
++                else:
++                    label = "Wasm" if piece.language.lower() == "wat" else piece.language.upper()
++                    chunks.extend(("\n<details>\n<summary>" + label + " 🔍</summary>\n\n",
++                                   target, "\n</details>\n\n"))
++                previous = None
+         else:
+-            chunks.append("\n" + fenced(block.text, "literate-kotlin") + "\n")
++            code = block.text
++            if typeset and block.kind == "code":
++                code = "".join(t.value.removeprefix("@") if t.kind in Keyword else t.value
++                               for t in scan(code, True))
++                code = align_header(block.text, code)
++            previous = (len(chunks), code) if block.kind == "code" else None
++            chunks.append("\n" + fenced(code, "literate-kotlin") + "\n")
+     return "".join(chunks)
+ 
+ 
+@@ -125,20 +182,22 @@ def run_command(args, cwd, **kwargs):
+     return result.stdout
+ 
+ 
+-def latex(md, work, source_dir):
++def latex(md, work, source_dir, *, standalone=True):
+     chunks = []
+     envs = []
+     for language, body, _ in code_fences(md):
+         chunks.append(hybrid(body, envs) if language is None else raw_tex(highlighted(body, language)))
+     if envs:
+         raise ValueError("unclosed Markdown environment " + envs[-1])
++    command = ["pandoc", "-f", "markdown+raw_tex+raw_attribute", "-t", "latex"]
++    if not standalone:
++        return run_command(command, source_dir, input="".join(chunks))
+     header = work / "listing-header.tex"
+     header.write_text(r"\usepackage{xcolor,fancyvrb,caption,tikz}" + "\n" + FORMAT.get_style_defs() +
+                       "\n" + r"""\directlua{luaotfload.add_fallback("litktmath", {"Latin Modern Math:mode=base;", "DejaVu Sans:mode=base;"})}
+ \IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[RawFeature={fallback=litktmath}]}{}""",
+                       encoding="utf-8")
+-    return run_command(["pandoc", "-f", "markdown+raw_tex+raw_attribute", "-t", "latex",
+-                        "--standalone", "--include-in-header", str(header)], source_dir,
++    return run_command(command + ["--standalone", "--include-in-header", str(header)], source_dir,
+                        input="".join(chunks))
+ 
+ 
+@@ -152,10 +211,17 @@ def tex_environment(cache):
+     return env
+ 
+ 
+-def compile_pdf(tex, source_dir):
++def compile_pdf(tex, source_dir, *, fmt=None, preamble_dir=None):
+     env = tex_environment(tex.parent / "tex-cache")
+-    env["TEXINPUTS"] = str(source_dir.resolve()) + os.pathsep + env.get("TEXINPUTS", "")
+-    run_command(["latexmk", "-lualatex", "-halt-on-error", "-interaction=nonstopmode", tex.name],
++    search = [str(source_dir.resolve())]
++    if preamble_dir is not None:
++        search.append(str(preamble_dir))
++    env["TEXINPUTS"] = os.pathsep.join([*search, env.get("TEXINPUTS", "")])
++    options = ["latexmk", "-lualatex"]
++    if fmt:
++        env["TEXFORMATS"] = str(tex.parent.resolve()) + os.pathsep + env.get("TEXFORMATS", "")
++        options.append(f"-lualatex=lualatex --fmt={fmt.stem} %O %S")
++    run_command(options + ["-halt-on-error", "-interaction=nonstopmode", tex.name],
+                 tex.parent, env=env)
+     log = tex.with_suffix(".log").read_text(errors="replace")
+     if missing := re.search(r"^Missing character:.*", log, re.M):
+diff --git a/literate_kotlin/tangle.py b/literate_kotlin/tangle.py
+index 3aadad8..1244b45 100644
+--- a/literate_kotlin/tangle.py
++++ b/literate_kotlin/tangle.py
+@@ -8,8 +8,10 @@ from textwrap import dedent
+ 
+ from pygments.token import Comment, Error, Keyword, Name, Number, String, Whitespace
+ 
+-from .document import SourceError
++from .document import SourceError, align_header
+ from .integers import BIG, IntegerTypes, numeric_literals
++from .records import record_headers, scoped_displays
++from .naturals import NaturalTypes, natural_literals
+ from .lexers import MARKER_WORDS, PROPOSAL, WORD, interpolation_end, scan
+ 
+ NATIVE = {"Int": BIG, "Int16": "Short", "Int32": "Int", "Int64": "Long", "def": "fun",
+@@ -28,6 +30,10 @@ class Context:
+     aliases: dict = field(default_factory=dict)
+     capitals: set = field(default_factory=set)
+     integers: IntegerTypes = field(default_factory=IntegerTypes)
++    naturals: NaturalTypes = field(default_factory=NaturalTypes)
++    record_families: dict = field(default_factory=dict)
++    record_overrides: dict = field(default_factory=dict)
++    jvm_records: bool = False
+ 
+     def reserved_type(self, arg):
+         for (mode, word), typ in reversed(self.defaults.items()):
+@@ -128,7 +134,8 @@ def pipelines(s, opens_block):
+     pattern = re.compile(r"\s*▸(\?)?(" + WORD + r")(\?)?")
+     def method(m):
+         suffix = s[m.end():].lstrip()
+-        call = "" if suffix.startswith(("(", "{")) or (not suffix and opens_block) else "()"
++        trailing_lambda = opens_block and (not suffix or re.match(r"fun\s*\(", suffix))
++        call = "" if suffix.startswith(("(", "{")) or trailing_lambda else "()"
+         return ("?." if m[1] else ".") + m[2] + ("OrNull" if m[3] else "") + call
+     return pattern.sub(method, s)
+ 
+@@ -237,6 +244,10 @@ def translate_line(line, conventions, names, opens_block, big):
+         spelling = m[1]
+         return "::" + operator_names[spelling] if spelling in operator_names else m[0]
+     line = re.sub(r"::\(([ +*/%\-]+)\)", reference, line)
++    if conventions.naturals.postfix:
++        methods = "|".join(map(re.escape, sorted(conventions.naturals.postfix)))
++        pattern = r"(" + WORD + r"|[)\]])[ \t]+(" + methods + r")(?=[ \t]+!?is\b)"
++        line = re.sub(pattern, lambda m: m[0] if m[1] in MARKER_WORDS else m[1] + "." + m[2] + "()", line)
+     line = pipelines(line, opens_block)
+     if opens_block:
+         line = re.sub(r"\s+fun\(([^()]*)\)\s*$",
+@@ -260,19 +271,26 @@ def lower(source, first_line=1, conventions=None):
+         literals.append(value)
+         return f"\x00{len(literals)-1}\x00"
+ 
++    original = source
++    constructors, source, singletons = record_headers(source, first_line, conventions.record_families,
++                                                      conventions.jvm_records, conventions.record_overrides)
+     tokens = list(scan(source, True))
+     big_literals, big_domain = numeric_literals(tokens, conventions.integers, conventions.reserved_type)
++    big_literals.update(natural_literals(source, tokens, conventions.naturals, constructors, singletons,
++                                         jvm_sizes=conventions.jvm_records))
+     capitals = conventions.capitals | {t.value for t in tokens if re.fullmatch("[A-Z]", t.value)}
+     if binding := re.match(r"@(?:val|var)\s+([A-Z])\b", source):
+         conventions.capitals.add(binding[1])
+     pieces = []
+     line_no = first_line
+     lines = [first_line]
+-    prev = ""
++    prev, prev_piece = "", 0
+     flags = [False]  # one initializer/assignment flag per delimiter
+     groups = []
++    closed_call = None
+     can_define_params = False
+     for i, t in enumerate(tokens):
++        piece = len(pieces)
+         v = t.value
+         kind = t.kind
+         next_line = line_no + v.count("\n")
+@@ -280,9 +298,25 @@ def lower(source, first_line=1, conventions=None):
+             v = v[1:]
+         if kind == String.Other:
+             value = keep(tidy(v, line_no, conventions))
+-            if prev == ":":
+-                pieces.append(value)
+-            elif prev == "=" or not prev:
++            if prev == ")" and closed_call:
++                callee, callee_piece, opening, closing = closed_call
++                if callee == "fun":
++                    # The literal is the body of this anonymous function.
++                    pieces[callee_piece] = "{"
++                    pieces[opening] = " " if callee_piece + 1 == opening else ""
++                    params = "".join(pieces[opening+1:closing]).strip()
++                    pieces[closing] = " -> " if params else ""
++                    pieces.extend((value, " }"))
++                elif callee in {"require", "requireNotNull", "check", "checkNotNull"}:
++                    # Kotlin's preconditions take a lazy message.
++                    pieces.extend((" { ", value, " }"))
++                else:
++                    args = "".join(pieces[opening + 1:closing]).strip()
++                    separator = " " if args.endswith(",") else ", " if args else ""
++                    pieces[closing] = separator + value + ")"
++            elif prev in {"=", "≔", "↦", "->"}:
++                pieces.extend((" ", value))
++            elif prev == ":" or not prev:
+                 pieces.append(value)
+             else:
+                 pieces.extend(("(", value, ")"))
+@@ -320,26 +354,28 @@ def lower(source, first_line=1, conventions=None):
+                 following = source[t.pos+len(t.value):].lstrip()
+                 if not (v in {"join", "with", "let"} and following.startswith(("(", "{"))):
+                     raise SourceError(line_no, f"{v} requires an ordinary Kotlin implementation (@kotlin)")
+-            if kind in Keyword and v == "data" and not re.match(r"\s+(class|object)\b", source[t.pos+len(t.value):]):
++            if kind in Keyword and v == "data" and not constructors and not re.match(r"\s+(class|object)\b", source[t.pos+len(t.value):]):
+                 raise SourceError(line_no, "a proposed record requires an @kotlin implementation")
+             if kind == Error or (t.kind not in Name and v in {"≡", "∩", "△", "⌊", "⌋"}):
+                 raise SourceError(line_no, f"no stock Kotlin spelling for {v!r}; supply @kotlin")
+-            if v in {"fun", "def", "class", "constructor", "interface"}:
++            if t.pos in constructors or v in {"fun", "def", "class", "constructor", "interface"}:
+                 can_define_params = True
+             if v in {"val", "var", "fun", "def", "typealias", "set"}:
+                 flags[-1] = True
+             if v in {"(", "[", "{"}:
+                 group = "params" if v == "(" and can_define_params else (
+                     "call" if v == "(" and prev not in {"if", "when", "while", "for", ""} else v)
+-                groups.append(group)
++                groups.append((group, prev, prev_piece, len(pieces)))
+                 flags.append(group == "params")
+                 if v == "(":
+                     can_define_params = False
+             elif v in {")", "]", "}"} and groups:
+-                groups.pop()
++                group, callee, callee_piece, opening = groups.pop()
++                takes_string = group == "call" or (group == "params" and callee == "fun")
++                closed_call = (callee, callee_piece, opening, len(pieces)) if v == ")" and takes_string else None
+                 flags.pop()
+             elif v == "," and groups:
+-                flags[-1] = groups[-1] == "params"
++                flags[-1] = groups[-1][0] == "params"
+             elif v == ";":
+                 flags[-1] = False
+             emitted = conventions.aliases.get(v, NATIVE.get(v, v))
+@@ -354,7 +390,7 @@ def lower(source, first_line=1, conventions=None):
+             elif v == "=":
+                 emitted = "=" if flags[-1] else "=="
+                 flags[-1] = False
+-            elif v == ":" and groups and groups[-1] == "call" and i and tokens[i-1].kind in Name:
++            elif v == ":" and groups and groups[-1][0] == "call" and i and tokens[i-1].kind in Name:
+                 emitted = " ="
+             elif kind in Name and i and tokens[i-1].kind in Number:
+                 emitted = "*" + emitted
+@@ -364,7 +400,7 @@ def lower(source, first_line=1, conventions=None):
+         if added:
+             lines.extend(range(next_line - added + 1, next_line + 1))
+         if kind not in Whitespace and kind not in Comment:
+-            prev = v
++            prev, prev_piece = v, piece
+         line_no = next_line
+ 
+     def restore(s):
+@@ -394,7 +430,8 @@ def lower(source, first_line=1, conventions=None):
+         records.append((len(leading), code, comment, no))
+ 
+     output = []
+-    frames = [(0, False)]
++    # Indentation, generated braces, and whether the body contains when entries.
++    frames = [(0, False, False)]
+     last_code = None
+     last_pos = None
+     for indent, code, comment, no in records:
+@@ -402,7 +439,7 @@ def lower(source, first_line=1, conventions=None):
+             output.append(" " * indent + comment)
+             continue
+         while len(frames) > 1 and indent < frames[-1][0]:
+-            depth, implicit = frames.pop()
++            depth, implicit, _ = frames.pop()
+             if implicit:
+                 output.append(" " * (depth - 2) + "}")
+         if re.fullmatch(r"■(?:\s+.*)?", code):
+@@ -410,18 +447,23 @@ def lower(source, first_line=1, conventions=None):
+             continue
+         if indent == frames[-1][0] + 2 and last_code is not None:
+             implicit = not last_code.endswith(("{", "->", "(", "[", "=", ",", "+", "&&", "||"))
+-            frames.append((indent, implicit))
++            when_arm = (frames[-1][2] and last_code.endswith("->")
++                        and last_code.count("{") == last_code.count("}"))
++            implicit = implicit or when_arm
++            when_body = bool(re.search(r"\bwhen(?:\s*\(.*\))?\s*\{?$", last_code))
++            frames.append((indent, implicit, when_body))
+             if implicit:
+                 old_indent, old_code, old_comment = last_pos
+                 tail = translate_line(old_code, conventions, names, True, big_domain)
+-                opener = "" if tail.endswith(("->", "{")) else " {"
++                opener = " {" if when_arm or not tail.endswith(("->", "{")) else ""
+                 output[last_index] = " " * old_indent + restore(tail) + opener + old_comment
+         suffix = "  " + comment if comment else ""
+         last_pos = (indent, code, suffix)
+         last_index = len(output)
+         last_code = code
+         output.append(" " * indent + restore(translate_line(code, conventions, names, False, big_domain)).lstrip() + suffix)
+-    for depth, implicit in reversed(frames[1:]):
++    for depth, implicit, _ in reversed(frames[1:]):
+         if implicit:
+             output.append(" " * (depth - 2) + "}")
+-    return "\n".join(output)
++    code = align_header(original, "\n".join(output))
++    return scoped_displays(code) if conventions.jvm_records else code
+diff --git a/tests/test_overlays.py b/tests/test_overlays.py
+new file mode 100644
+index 0000000..10120fb
+--- /dev/null
++++ b/tests/test_overlays.py
+@@ -0,0 +1,70 @@
++import unittest
++from pathlib import Path
++from tempfile import TemporaryDirectory
++
++from literate_kotlin.cli import convert
++from literate_kotlin.document import parts
++from literate_kotlin.overlays import Sources
++from literate_kotlin.render import markdown
++
++
++class CollapsedOverlays(unittest.TestCase):
++    def test_imports_display_in_manuscript_order_and_tangle_in_file_order(self):
++        with TemporaryDirectory() as work:
++            root = Path(work)
++            module = b"(module\r\n\r\n  (func))"
++            (root / "module.wat").write_bytes(module)
++            source = root / "example.lkt"
++            source.write_text("""@def first() = 1
++
++%collapsedOverlay
++  The last line first.
++
++  %source[wat]{module.wat:3-3}
++
++@def second() = 2
++
++%collapsedOverlay
++  %source[wat]{module.wat:1-3}
++
++A literal example:
++
++~~~~text
++%collapsedOverlay
++  %source[wat]{no-such-file:0-77}
++~~~~
++""")
++            convert(source, root / "out", extract_only=True)
++            self.assertEqual((root / "out/example.kt").read_text(), "fun first() = 1\n\nfun second() = 2\n")
++            md = (root / "out/example.md").read_text()
++            self.assertEqual(md.count("<details>"), 2)
++            self.assertLess(md.index("lines 3–3"), md.index("lines 1–3"))
++            used = Sources(root)
++            tex = markdown(parts(source.read_text()), typeset=True, sources=used)
++            self.assertIn("%begin{collapsedOverlay}{wat}", tex)
++            self.assertIn("%begin{overlaySource}{second}", tex)
++            self.assertEqual(tex.count("%begin{overlayListing}{wat}"), 2)
++            self.assertLess(tex.index("%end{collapsedOverlay}"), tex.index("%begin{overlayListing}"))
++            self.assertEqual(used.complete("wat"), module)
++
++    def test_invalid_ranges_and_gaps_are_reported(self):
++        with TemporaryDirectory() as work:
++            root = Path(work)
++            (root / "a.wat").write_text("one\n\nthree\n")
++            sources = Sources(root)
++            for span in ["0-1", "3-2", "1-4"]:
++                with self.assertRaisesRegex(ValueError, "outside"):
++                    sources.expand(f"%source[wat]{{a.wat:{span}}}\n")
++            with self.assertRaisesRegex(ValueError, "inside the manuscript directory"):
++                sources.expand("%source[wat]{../elsewhere.wat:1-1}\n")
++            sources.expand("%source[wat]{a.wat:1-1}\n%source[wat]{a.wat:3-3}\n")
++            with self.assertRaisesRegex(ValueError, "line 2 is missing"):
++                sources.complete("wat")
++
++    def test_inline_fence_and_explicit_language(self):
++        sample = "%collapsedOverlay[wat]\n  ~~~~text\n  %source[wat]{absent:5-8}\n  ~~~~\n"
++        md = markdown(parts(sample))
++        self.assertIn("<summary>Wasm 🔍</summary>", md)
++        self.assertIn("%source[wat]{absent:5-8}", md)
++        self.assertNotIn("overlaySource", markdown(parts(sample), typeset=True))
++        self.assertNotIn("overlayListing", markdown(parts(sample), typeset=True))
+diff --git a/tests/test_paper_headers.py b/tests/test_paper_headers.py
+new file mode 100644
+index 0000000..5fa1c95
+--- /dev/null
++++ b/tests/test_paper_headers.py
+@@ -0,0 +1,81 @@
++import io
++import shutil
++import unittest
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import patch
++
++from literate_kotlin.cli import convert
++from literate_kotlin.document import parts
++from literate_kotlin.paper import paper_metadata, preamble, title_page
++from literate_kotlin.render import highlighted
++
++HEADER = """title: 'A & B: 100% of $x$'
++source: https://example.org/_project_?x=3&y=two%20words#demo
++author:
++- M. A.:
++    orcid: 0009-0001-6922-2870
++    email: _a_@example.org
++    affiliation:
++    - First place
++    - Second place
++- GPT6:
++    affiliation:
++    - OpenAI
++date: November 30, 2026
++lualatex: https://example.org/_layout_.tex
++"""
++
++
++class PaperHeaders(unittest.TestCase):
++    def test_tangle_keeps_package_and_markdown_keeps_header_offline(self):
++        with TemporaryDirectory() as name:
++            root = Path(name)
++            src = root / "example.lkt"
++            text = "@package demo.paper\n" + HEADER + "\n# Body\n\n@val answer = 42\n"
++            src.write_text(text, encoding="utf-8-sig")
++            with patch("literate_kotlin.paper.urlopen", side_effect=AssertionError("unexpected network I/O")):
++                convert(src, root / "out", extract_only=True)
++            self.assertEqual((root / "out/example.kt").read_text(), "package demo.paper\n\nval answer = 42\n")
++            md = (root / "out/example.md").read_text()
++            self.assertIn(HEADER, md)
++            self.assertNotIn("@package", md)
++            self.assertIn("# Body", md)
++            last = parts(text)[-1][0]
++            self.assertEqual(last.line, text.splitlines().index("@val answer = 42") + 1)
++
++    def test_existing_package_and_fenced_examples_are_ordinary_content(self):
++        for text in ("@package test\n\n# Section\n", "```text\n@package x\ntitle: X\n```\n"):
++            self.assertNotIn("header", [b.kind for b, _ in parts(text)])
++        self.assertNotIn("header", [b.kind for b, _ in parts("@package x\ntitle: notes\n", paper=False)])
++
++    @unittest.skipUnless(shutil.which("pandoc"), "typesetting requires Pandoc")
++    def test_metadata_preserves_literal_paths_authors_and_package_highlighting(self):
++        with TemporaryDirectory() as name:
++            fields = paper_metadata(HEADER, Path(name))
++        self.assertEqual(fields["lualatex"], "https://example.org/_layout_.tex")
++        self.assertEqual(fields["author"][0]["M. A."]["email"], "_a_@example.org")
++        before, opening = title_page(fields, "demo.paper")
++        self.assertIn(fields["source"], before)
++        self.assertIn(r"A \& B: 100\% of \$x\$", before)
++        self.assertIn(r"First place · Second place\textLF{}GPT6 · OpenAI", before)
++        self.assertIn(highlighted("package demo.paper", "literate-kotlin"), opening)
++
++    def test_relative_preamble_and_remote_formats(self):
++        with TemporaryDirectory() as name:
++            root = Path(name)
++            local = root / "Nested style.tex"
++            local.write_text("% style\n", encoding="utf-8-sig")
++            self.assertEqual(preamble(local.name, root, root), ("% style\n", None, root))
++            with patch("literate_kotlin.paper.urlopen", return_value=io.BytesIO(b"format")) as get:
++                text, fmt, directory = preamble("https://example.org/_test_.fmt?v=1", root, root)
++            get.assert_called_once_with("https://example.org/_test_.fmt?v=1", timeout=30)
++            self.assertEqual(fmt.read_bytes(), b"format")
++            self.assertTrue(text.startswith("%&" + fmt.stem))
++            self.assertIsNone(directory)
++            with self.assertRaisesRegex(ValueError, "preamble or a .fmt"):
++                preamble("unrelated.pdf", root, root)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_record_aliases.py b/tests/test_record_aliases.py
+new file mode 100644
+index 0000000..8d2b241
+--- /dev/null
++++ b/tests/test_record_aliases.py
+@@ -0,0 +1,158 @@
++import unittest
++from pathlib import Path
++from tempfile import TemporaryDirectory
++
++from literate_kotlin.cli import convert
++from literate_kotlin.document import SourceError
++from literate_kotlin.tangle import Context, lower
++
++
++class RecordAliases(unittest.TestCase):
++    def test_singleton_and_parameterized_aliases(self):
++        binder = "@data Binder { Lambda `lam`, Pi `Π` }"
++        term = """@data Term
++  Sort(rank : Nat) `(𝓤 rank)`
++  Bind(kind : Binder, body : Term) `(kind body)`
++  ..."""
++        later = "@data Extra(x : Term) : Term"
++        for stock in (False, True):
++            context = Context(jvm_records=stock)
++            kinds = lower(binder, conventions=context)
++            tree = lower(term, conventions=context)
++            extra = lower(later, conventions=context)
++            if stock:
++                self.assertIn('Lambda { override fun toString() = "lam" }', kinds)
++                self.assertIn('Pi { override fun toString() = "Π" }', kinds)
++                self.assertIn('data class Sort(val rank : Nat) : Term', tree)
++                self.assertIn('override fun toString() = "(𝓤 ${rank})"', tree)
++                self.assertIn('override fun toString() = "(${kind} ${body})"', tree)
++                self.assertIn('data class Extra(val x : Term) : Term', extra)
++            else:
++                self.assertIn("Lambda `lam`", kinds)
++                self.assertIn("Sort(rank : Nat) `(𝓤 rank)`", tree)
++                self.assertIn("Extra(x : Term) : Term", extra)
++
++    def test_override_and_literal_parts_of_an_alias(self):
++        term = """@data T
++  Leaf(x : String) `($: x next)`
++    def sample() = "override fun toString()"
++  Head(x : String) `(x)`
++    override def toString() = x
++  Pair(x : String) `{x}` { def field() = x }"""
++        code = lower(term, conventions=Context(jvm_records=True))
++        self.assertIn(r'override fun toString() = "(\$: ${x} next)"', code)
++        self.assertIn('override fun toString() = x', code)
++        self.assertNotIn('"(${x})"', code)
++        self.assertIn('override fun toString() = "{${x}}"', code)
++
++    def test_implicit_alternative_in_a_closed_generic_family(self):
++        context = Context(jvm_records=True)
++        tree = lower("@data Tree<out T>\n  Leaf<T>(item : T) `item`", conventions=context)
++        self.assertIn('sealed interface Tree<out T>', tree)
++        self.assertIn('data class Leaf<T>(val item : T) : Tree<T>', tree)
++        with self.assertRaisesRegex(SourceError, "trailing"):
++            lower("@data Other(item : String) : Tree<String>", conventions=context)
++
++    def test_qualified_overrides_in_the_paper_and_jvm_record(self):
++        source = """@data Tree
++  Leaf(text : String) `(text)`
++  Pair(left : Tree, right : Tree)
++
++The test prints a tree.
++
++@override def Tree.Pair.toString() =~ [\\{left}, \\{right}]
++
++@override def Tree.Leaf.toString() : String
++  return text
++"""
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            paper = root / "example.lkt"
++            paper.write_text(source)
++            convert(paper, root / "paper", extract_only=True)
++            convert(paper, root / "stock", extract_only=True, jvm_records=True)
++            published = (root / "paper/example.kt").read_text()
++            stock = (root / "stock/example.kt").read_text()
++            self.assertIn("override fun Tree.Pair.toString()", published)
++            self.assertEqual((root / "paper/example.md").read_text(), (root / "stock/example.md").read_text())
++            self.assertIn('data class Pair(val left : Tree, val right : Tree) : Tree {\n'
++                          '    override fun toString() = "[${left}, ${right}]"', stock)
++            self.assertIn("data class Leaf(val text : String) : Tree {\n"
++                          "    override fun toString() : String {\n      return text", stock)
++            self.assertEqual(stock.count("override fun toString()"), 2)
++
++    def test_unknown_qualified_override_reports_the_declaration(self):
++        with TemporaryDirectory() as temp:
++            paper = Path(temp) / "missing.lkt"
++            paper.write_text("Intro.\n\n@override def Tree.Leef.toString() = name\n")
++            with self.assertRaisesRegex(SourceError, "unknown value record Tree.Leef") as failure:
++                convert(paper, paper.parent, extract_only=True, jvm_records=True)
++            self.assertEqual(failure.exception.line, 3)
++
++    def test_scoped_record_printers(self):
++        source = r'''@data Tree
++  Leaf(text : String) `text`
++  Pair(left : Tree, right : Tree)
++
++@class Show
++  override def Tree.Pair.toString() =~ [\{left}, \{right}]
++  class Nested
++    def show(tree : Tree) = "$tree"
++  def show(tree : Tree) = "$tree ${tree.toString()} \$tree"
++
++@class Debug
++  def show(tree : Tree) = "$tree"
++'''
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            paper = root / "example.lkt"
++            paper.write_text(source)
++            convert(paper, root / "paper", extract_only=True)
++            convert(paper, root / "stock", extract_only=True, jvm_records=True)
++            published = (root / "paper/example.kt").read_text()
++            self.assertIn("class Show {\n  override fun Tree.Pair.toString()", published)
++            records, classes = (root / "stock/example.kt").read_text().split("class Show {")
++            show, debug = classes.split("class Debug {")
++            self.assertNotIn("recordText", records + debug)
++            self.assertNotIn("override fun toString", records.split("data class Pair")[1])
++            self.assertIn('private fun Tree.Pair.recordText() = "[${(left).recordText()}, ${(right).recordText()}]"', show)
++            self.assertIn("is Tree.Pair -> this.recordText()", show)
++            self.assertIn("else -> this.toString()", show)
++            self.assertIn('class Nested {\n    fun show(tree : Tree) = "$tree"\n  }', show)
++            self.assertIn(r'"${tree.recordText()} ${(tree.recordText()).recordText()} \$tree"', show)
++            self.assertIn('"$tree"', debug)
++
++    def test_existing_inline_record_member_keeps_its_own_body(self):
++        source = """@data Box(x : String) { def original() = x }
++
++@override def Box.toString() = original()
++"""
++        with TemporaryDirectory() as temp:
++            paper = Path(temp) / "box.lkt"
++            paper.write_text(source)
++            convert(paper, paper.parent, extract_only=True, jvm_records=True)
++            code = paper.with_suffix(".kt").read_text()
++            self.assertIn("override fun toString() = original()\n  fun original() = x }", code)
++
++    def test_forward_record_fields_in_file_order(self):
++        source = """@def make() = Batch(listOf("item"), 0)
++@def full(b : Batch<String>, n : Nat) = n == b.items.size
++@def score(x : Int32) = x
++@def before() = score(0)
++
++@data Batch<T>(items : List<T>,
++               limit : Nat)
++  def score(x : Nat) = x
++"""
++        with TemporaryDirectory() as temp:
++            root = Path(temp)
++            paper = root / "batch.lkt"
++            paper.write_text(source)
++            for jvm in (False, True):
++                out = root / ("jvm" if jvm else "published")
++                convert(paper, out, extract_only=True, jvm_records=jvm)
++                code = (out / "batch.kt").read_text()
++                self.assertIn('Batch(listOf("item"), Nat.ZERO)', code)
++                self.assertIn("n == " + ("Nat(b.items.size)" if jvm else "b.items.size"), code)
++                self.assertIn("fun before() = score(0)", code)
++                self.assertLess(code.index("fun make"), code.index("Batch<T>"))

@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "rocq",
+    "check",
+    "-o",
+    "-bytecode-compiler",
+    "yes",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-proper-firing-20261127/pristine-build/default/theories",
+    "PTSrk",
+    "PTSrk.Ranks"
+  ],
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-proper-firing-20261127/pristine-sources",
+  "end": "2026-11-27T19:59:53.882920+00:00",
+  "exit": 0,
+  "log_sha256": "0d1eb4acf7de0abb4f0800355eece043aeac3be20ad9000e1d4298fae040ce2d",
+  "seconds": 7.059293250000337,
+  "start": "2026-11-27T19:59:46.823626+00:00"
+}

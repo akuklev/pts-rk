@@ -1,7 +1,7 @@
 (** A normal endpoint of the residual history supplies an actual clock in
     the source rule's designated destination, starting at its raw result. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticFusedZeroFrameWitnesses ArithmeticTermTowerBounds
  ArithmeticSourceSubstitutionRawReadback ArithmeticSourceSubstitutionReadbackPrice ArithmeticGreedyBoundedEndpoint ArithmeticConstructedStandardReadbackSyntax
  ArithmeticReadbackWitness ArithmeticTypedSourceApplicationReadback ArithmeticTypedSourceTransfer ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
@@ -11,7 +11,7 @@ Module ArithmeticSourceSubstitutionDestination.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax
- ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation sx:=ArithmeticConstructedStandardReadbackSyntax.syntax_bound.
 Local Abbreviation nx:=ArithmeticConstructedStandardReadbackSyntax.normal_bound.
 Local Abbreviation package:=ArithmeticConstructedStandardReadbackSyntax.package.
@@ -23,7 +23,6 @@ Local Abbreviation win:=ArithmeticTypedSourceParallelFunding.window.
 Local Abbreviation ready:=ArithmeticParallelPassBounds.ready.
 Local Abbreviation final:=ArithmeticTypedSourceLocalSweeps.final.
 Local Abbreviation digitF:=ArithmeticBoundedDigits.digitF.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Definition transfer G P B n s u (M:derives G (conditions P)) (S:derives G (Le (sx B) (syntax_bound P))) (N:derives G (Le (nx B) (normal_bound P)))
  (D:derives G (package B n s u)):derives G (readable P n s u).
 Proof.

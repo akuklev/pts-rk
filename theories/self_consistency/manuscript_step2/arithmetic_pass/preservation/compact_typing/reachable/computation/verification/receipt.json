@@ -1,0 +1,41 @@
+{
+  "closed": [
+    "Computation.with_contract",
+    "Computation.from_cuts"
+  ],
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "coverage_sha256": "0c1e6dbc320106775a05d7ffc47185f7e394fba51f26c93e8d3f13ec15e2b2cf",
+  "direct": [
+    "Corelib.ssr.ssrunder",
+    "ManuscriptReachComputation.Computation",
+    "ManuscriptReachDeletion.Contract",
+    "ManuscriptReachOperand.Concrete",
+    "ManuscriptReachOperand.Root",
+    "ManuscriptReachOperand.Standalone",
+    "ManuscriptReachPacket.Packet",
+    "ManuscriptReachPacket.Rows",
+    "ManuscriptReachRoot.Entry",
+    "ManuscriptReachRoot.Layout",
+    "ManuscriptReachRoot.Test",
+    "ManuscriptReachSetup.Endpoint",
+    "ManuscriptReachSetup.Models",
+    "ManuscriptReachSetup.Source",
+    "ManuscriptReachSetup.Standalone",
+    "Stdlib.Arith.PeanoNat"
+  ],
+  "evidence_sha256": "5144bd26587c9e04c83b0da520658dca5d5b56724eb63afb694aad2bc7f5c684",
+  "kernel_log_sha256": "a85fa3dca3365d11d88b812dd44be2b104d8450ac1a9a35350192b6add2e9356",
+  "loaded": 3258,
+  "module": "ManuscriptReachComputation.Computation",
+  "object_sha256": "e03b992233a905761cadf9a06f9e1526875453f068bd356ab3cb100e5036b768",
+  "parents": {
+    "docs/direct-r-handoff/verification/step2-parallel-continuation/reachable-deletion/receipt.json": "1f884e06675a9225708aedd52c0914083d900ce14ef5ecb9ac19465aa710e522",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/setup/verification/receipt.json": "4a57493e38864674f08e5309cccfd744f8add3e72c99bfe44351a58a1b1a8f06"
+  },
+  "prior_matches": 3242,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_count": 150,
+  "scope": "Private pinned Rocq 9.2 compilation and kernel check; prior coverage matched on logical name and object SHA-256.",
+  "source_sha256": "fa2e73d49f0cc75e89dce4d7dc35df301499753510b43d6c3a32eadf341185cb",
+  "uncovered": 0
+}

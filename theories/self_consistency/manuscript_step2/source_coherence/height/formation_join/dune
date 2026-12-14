@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptFormationJoin)
+ (package pts-rk)
+ (modules TypedRoot SelectedRoot TraceEndpoint)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptSourceCoherence ManuscriptProbeEntry
+  ManuscriptArithmeticElaboration ManuscriptArithmeticDecoration ManuscriptArithmeticPass
+  ManuscriptArithmeticTyping ManuscriptDegreeDescent ManuscriptPassLabels ManuscriptObservationCost
+  ManuscriptRoundPropagation ManuscriptPassSize ManuscriptProbeSeed ManuscriptSourceSix
+  ManuscriptUntaggedEquality ManuscriptUntaggedErasure ManuscriptHeightEquality
+  ManuscriptBottomFormation ManuscriptMeasuredBottom ManuscriptSourceExit ManuscriptPositiveRouting))

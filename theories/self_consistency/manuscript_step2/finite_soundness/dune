@@ -1,0 +1,5 @@
+(rocq.theory
+ (name FiniteSoundness)
+ (package pts-rk)
+ (modules DemandNumerals DemandStage)
+ (theories Stdlib PTSrk PTSrk.SelfConsistency))

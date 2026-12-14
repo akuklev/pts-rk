@@ -2,7 +2,7 @@
     typing from the same guarded conclusion, constructing the insertion
     table at the requested amount. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticDomainDeductions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticFiniteSetActions ArithmeticTypedEnvironmentSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup
@@ -15,14 +15,13 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+ ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectField.
 Local Abbreviation core:=ArithmeticFusedFutureGuardedWorld.core.
 Local Abbreviation reach:=ArithmeticFusedFutureGuardedWorld.reach.
 Local Abbreviation ren:=ArithmeticFusedFutureGuardedWorld.ren.
 Local Abbreviation wall:=ArithmeticFusedFutureGuardedWorld.all.
 Local Abbreviation out:=ArithmeticFusedFutureEntry.readout.
 Local Abbreviation scope P n D:=(fact (scope_table (core P)) (Succ (scope_bound (core P))) Context [n;D]).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Definition window P I:=ArithmeticTypingOffsetReamount.at_amount (core P) (reach P) I.
 Lemma window_ren P I f:rename_parameters f (window P I)=window (ren f P) (rename_term f I).
 Proof. apply ArithmeticTypingOffsetReamount.at_amount_rename. Qed.

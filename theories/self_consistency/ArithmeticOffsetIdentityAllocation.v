@@ -2,7 +2,7 @@
     This lets clients derive additional replacements before hiding the local
     witnesses, without adding them to the recursive family. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticHereditaryNormalSetup ArithmeticWorkerConstructionSetup ArithmeticIdentityReplaceSetup ArithmeticIdentityReplaceSyntax
  ArithmeticVariableListBounds ArithmeticFusedSmallIdentity ArithmeticElementaryIdentityExport ArithmeticFusedSpineDuplicate
@@ -21,7 +21,7 @@ Local Abbreviation pr:=ArithmeticTypingOffsetParameters.rename_parameters.
 Local Abbreviation basis:=ArithmeticOffsetIdentityEnvironment.basis.
 Local Abbreviation common:=ArithmeticOffsetIdentityEnvironment.common.
 Local Abbreviation current:=ArithmeticOffsetIdentityEnvironment.current.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition body O I W L P J m h n C E t T d D:=BEx (ArithmeticOffsetEnvironmentSetup.map_bound L)
  (current (rename_parameters Datatypes.S O) (ir Datatypes.S I) (wr Datatypes.S W) (lr Datatypes.S L) (pr Datatypes.S P) (rename_parameters Datatypes.S J)
  (shift_term m) (shift_term h) (shift_term n) (shift_term C) (shift_term E) (shift_term t) (shift_term T) (shift_term d) (shift_term D) (Var 0)).

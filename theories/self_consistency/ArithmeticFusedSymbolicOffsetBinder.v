@@ -1,17 +1,16 @@
 (** Obtain the exact target declaration required by offset weakening from
     the recorded annotation projection of either retained binder. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicDomainPremise
  ArithmeticFusedSymbolicSortedChildren ArithmeticFusedSymbolicRecursiveBinder ArithmeticFusedSymbolicTargetWindow ArithmeticCapturedBinderRead ArithmeticCapturedBinderRows
  ArithmeticTypingOffsetParameters ArithmeticParallelPassObservation ArithmeticBinaryConstructors ArithmeticDiscreteOrder.
 Module ArithmeticFusedSymbolicOffsetBinder.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config.
 Local Abbreviation site:=ArithmeticFusedSymbolicOffsetSite.site. Local Abbreviation cell:=ArithmeticFusedSymbolicRecursiveBinder.cell. Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation bind:=ArithmeticCapturedBinderRead.binder. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
 Definition advance G Q F T A budget r n k C D u a b y rx script (ready:derives G(cfg Q F T A budget r))(parent:derives G(site Q F r n k C D u))
  (n1:derives G (Le (Succ n)(normal_bound Q)))(c1:derives G (Le (ext C a)(normal_bound Q)))(sh:derives G (fact(syntax_table Q)(Succ(syntax_bound Q))Shift [Zero;u;y]))
  (child:derives G(row Q n k u a rx script b)):derives G(site Q F r (Succ n)(Succ k)(ext C a)(ext D b)y).

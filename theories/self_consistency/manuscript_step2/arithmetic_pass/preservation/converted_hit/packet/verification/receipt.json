@@ -1,0 +1,22 @@
+{
+  "module": "ManuscriptHitPacket.Answer",
+  "mode": "Fresh single-job compilation of Answer.v against cached dependencies. Combined recursive and pristine checks belong to the integration run.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "public_reports": [
+    "put",
+    "use",
+    "small",
+    "result_ren",
+    "result_sub"
+  ],
+  "closed_reports": 5,
+  "entry": "Answer.result",
+  "source_sha256": "4371f231508704cd6f64f8d1cab541d9e3744dff4171266337eb1de08ee04c7e",
+  "object_sha256": "bf8ed82044654539b5eec10caa2cbbaf4a147873e499a6f0244f98e93c30d929",
+  "dune_sha256": "2ae77fe70027c78de97a7708e0e9155deefaa92700761abeb8e7327a9b3dec50",
+  "exit": 0,
+  "start": 1796099957.950433,
+  "end": 1796099960.2306821,
+  "stage": "stages/Answer-1796099957950431000.json",
+  "log": "stages/Answer-1796099957950431000.log"
+}

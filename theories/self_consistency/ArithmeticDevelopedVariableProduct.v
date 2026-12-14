@@ -2,7 +2,7 @@
     at a reached site. The two substituted components, lifted operand,
     and both component reads come from its actual declaration. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceLeafPackets
  ArithmeticCapturedBinderRows ArithmeticDevelopedDeclarationPath ArithmeticDevelopedDeclarationRead ArithmeticVariableIndexObservation ArithmeticSelectedVariableClassifier
  ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicSiteGraph ArithmeticParallelPassObservation ArithmeticArgumentPruning ArithmeticBinaryConstructors
@@ -17,7 +17,7 @@ Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPa
 Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbreviation site:=ArithmeticFusedSymbolicOffsetSite.site. Local Abbreviation dst:=ArithmeticFusedSymbolicOffsetRoot.target.
 Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path. Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex. Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation pi:=(binary TPi).
-Local Ltac lift m h law:=let v:=fresh in pose proof(m _ h)as v;rewrite law in v;exact v.
+Import EAProofTactics.TransportLift.
 Definition at_variable_in G Q F W A H T1 A1 budget v r p q root s D a T Z (ready:derives G(cfg Q F W A budget r))(fr:derives G(ArithmeticParallelPassObservation.frame p))
  (base:derives G(site Q F r(root 0)(root 2)(root 1)(r 1)(root 3)))(zero_cut:derives G(Eq(root 2)Zero))(root_ctx:derives G(Eq(root 1)(binary GExtend(r 1)(r 3))))
  (hit:derives G(path Q p q(vertex root(r 1))s D))(formed:derives G(wf(dst F W A)(s 0)D))

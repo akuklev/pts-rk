@@ -2,18 +2,17 @@
     bounded successor. Its source clock cannot be zero. The same ambient
     model, two observers and spending limit are used on both sides. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticFusedSymbolicSite ArithmeticFusedSymbolicSiteBounds ArithmeticFusedSymbolicSiteStep
  ArithmeticFusedSymbolicFixedDescent ArithmeticFusedSymbolicRecursiveTyping ArithmeticFusedSymbolicRecursivePair ArithmeticParallelPassObservation
  ArithmeticNormalHistoryTraversal ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticTypingRowDescent ArithmeticCallBounds.
 Module ArithmeticFusedSymbolicSiteSuccessor.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation frm:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation src:=ArithmeticFusedSymbolicRecursiveTyping.source. Local Abbreviation state:=ArithmeticFusedSymbolicSite.state.
 Local Abbreviation lim:=ArithmeticFusedSymbolicSiteBounds.limit. Local Abbreviation step:=ArithmeticFusedSymbolicSiteStep.step.
 Local Abbreviation xt:=(binary GExtend). Local Abbreviation pi:=(binary TPi). Local Abbreviation lam:=(binary TLam).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in field a].
 Definition clock G Q i j n D t T (e:derives G (Eq i j))(s:derives G (src Q i n D t T)):derives G (src Q j n D t T).
 Proof. pose proof (eq_subst G i j (src (rename_parameters S Q)(Var 0)(shift_term n)(shift_term D)(shift_term t)(shift_term T))) as h;
  unfold inst in h;rewrite !ArithmeticFusedSymbolicSite.src_sub,!parameters_inst,!ArithmeticEquality.instantiate_shift_term in h;exact (h e s). Defined.

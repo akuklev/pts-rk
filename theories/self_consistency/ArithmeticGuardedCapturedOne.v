@@ -2,7 +2,7 @@
     original destination, also when the two readbacks are given as ordinary
     substitution and ReadN histories rather than greedy pass observations. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedSingleSetup ArithmeticTypedSingleFrame ArithmeticTypedSourceTransfer
  ArithmeticSourceBinderOffsets ArithmeticFusedOuterSourceSelect ArithmeticFusedOuterRootOutput ArithmeticFusedOuterRootIdentity ArithmeticFusedOuterSourceCases
  ArithmeticFusedOuterApplication ArithmeticFusedOuterCapturedEndpoint ArithmeticFusedContractedPriceOrigins ArithmeticFusedContractedPriceDestination
@@ -10,13 +10,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticSelectedCodomainLeaves ArithmeticTypedSingleModelLimits ArithmeticCapturedIntermediate ArithmeticGuardedStreamStart.
 Module ArithmeticGuardedCapturedOne.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation one:=(Succ Zero). Local Abbreviation single:=ArithmeticTypedSingleSetup.rename_parameters.
 Local Abbreviation row:=ArithmeticCapturedLowerEntry.row. Local Abbreviation typed:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work.
 Local Abbreviation input:=ArithmeticFusedOuterRootOutput.input. Local Abbreviation cap:=ArithmeticGuardedCapturedStream.cap.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate. Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
 Local Ltac deep a:=first [field a|let b:=constr:(and_left _ _ _ a) in field b|let b:=constr:(and_right _ _ _ a) in deep b].
 Definition argument G P s b x h y j (previous:derives G (row P s b x h y j)):derives G (arg P (s 0)(s 1)(s 2)(s 3)(s 7)(s 8)).
 Proof. unfold arg;repeat first [field previous|apply and_intro]. Defined.

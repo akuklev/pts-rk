@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptRawObservation)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency PTSrk.FiniteObservations ManuscriptArithmeticEquations ManuscriptArithmeticTyping ManuscriptArithmeticTransport ManuscriptArithmeticTerminal ObserverExpansion))

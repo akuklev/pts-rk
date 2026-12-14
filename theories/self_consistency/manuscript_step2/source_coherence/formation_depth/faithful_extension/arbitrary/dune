@@ -1,0 +1,11 @@
+(rocq.theory
+ (name ManuscriptFaithfulArbitrary)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass ManuscriptArithmeticDecoration
+  ManuscriptArithmeticElaboration ManuscriptSourceCoherence SourceInduction ManuscriptFormationHeight
+  ManuscriptPassSize ManuscriptFormationDepth ManuscriptSourceSix ManuscriptUntaggedEquality
+  ManuscriptHeightEquality ManuscriptSourceTyping ManuscriptVariableFormation ManuscriptStandaloneWeak
+  ManuscriptFormationJoin ManuscriptFormationOffer ManuscriptFormedBinder ManuscriptChosenClassifier
+  ManuscriptComparisonCases ManuscriptGeneratedComparison ManuscriptFaithfulDispatch ManuscriptFaithfulMeasured
+  ManuscriptTraceRegularity ManuscriptShiftComparison ManuscriptLookupPrice ManuscriptLookupInduction
+  ManuscriptLookupCaller ManuscriptLookupFull))

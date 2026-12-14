@@ -2,9 +2,9 @@
     any real subsequent operation. New scalar bounds come from the external
     operations themselves; all digits use a single fixed relation and radix. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOccurrenceRoutes ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceRouteBudget ArithmeticLiftedPassProgram ArithmeticSuperdevelopmentSubstitutionInduction.
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOccurrenceRoutes ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceRouteBudget ArithmeticLiftedPassProgram ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticOccurrenceRouteLive.
-Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticOccurrenceRoutes.ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteBudget.ArithmeticOccurrenceRouteBudget ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticOccurrenceRoutes.ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteBudget.ArithmeticOccurrenceRouteBudget ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation active:=ArithmeticLiftedPassProgram.fact.
@@ -17,7 +17,6 @@ Lemma width_ren z f:rn f (width z)=width (rn f z).
 Proof. unfold width,code;cbn [rename_term];rewrite ArithmeticCallSyntax.invoke_rename;reflexivity. Qed.
 Lemma live_ren p z d w m t l n u a f:rename_formula f (live p z d w m t l n u a)=live (ren f p)(rn f z)(rn f d)(rn f w)(rn f m)(rn f t)(rn f l)(rn f n)(rn f u)(rn f a).
 Proof. unfold live,short,triple;cbn [rename_formula rename_term];rewrite track_ren,width_ren;reflexivity. Qed.
-Local Ltac get V:=first [exact V|exact (and_left _ _ _ V)|let W:=constr:(and_right _ _ _ V) in get W].
 Local Ltac components V:=first [get V|get (and_left _ _ _ (and_right _ _ _ V))|get (and_left _ _ _ (and_right _ _ _ (and_right _ _ _ V)))].
 Definition start G p z H m t l (M:derives G (funds p z H))(F:derives G (triple z m t l)):derives G (live p z Zero Zero m t l m t l).
 Proof.

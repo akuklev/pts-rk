@@ -1,7 +1,7 @@
 (** Chain a counted Standard reduction into the literal greedy suffix.
     Every table in the prefix may differ from those in the suffix. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticGreedyResidualReadback
  ArithmeticGreedySeparateReadback ArithmeticGreedySweepHistorySyntax ArithmeticGreedySweepHistory ArithmeticSeededStandardReadback
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOriginalStepProgram ArithmeticStandardChainSyntax ArithmeticStandardProgram ArithmeticNormalizedFacts ArithmeticNormalizedProgram
@@ -22,7 +22,7 @@ Local Abbreviation norm:=ArithmeticNormalizedFacts.fact.
 Local Abbreviation normal_model:=ArithmeticNormalizedFacts.model.
 Local Abbreviation out:=ArithmeticConstructedStandardReadbackSyntax.package.
 Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Definition start (z:nat->term) n s j y:=And (ArithmeticStandardChainSyntax.chain (z 0) (z 1) (z 2) (z 3) (z 4) (z 5) (z 6) (z 7))
  (And (fact (z 4) (Succ(z 0)) Scope [n;s]) (ArithmeticStandardProgram.fact (z 3) (z 7) n s j y)).
 Lemma start_ren z n s j y f:rename_formula f (start z n s j y)=start (ren f z) (rename_term f n) (rename_term f s) (rename_term f j) (rename_term f y).

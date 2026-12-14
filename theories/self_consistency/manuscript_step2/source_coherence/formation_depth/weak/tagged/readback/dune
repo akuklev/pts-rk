@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptShiftReadback)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptPassRounds
+  ManuscriptArithmeticDecoration ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptFormationGraph
+  ManuscriptStandaloneWeak
+  ManuscriptShiftSchema ManuscriptShiftInduction))

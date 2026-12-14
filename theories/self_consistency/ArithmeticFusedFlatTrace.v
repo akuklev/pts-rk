@@ -1,6 +1,6 @@
 (** Build a sequential substitution directly from the computed flat worker output and its retained source. The cutoff-one shift and both scope certificates are constructed locally. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedSpineTrace ArithmeticFusedFlatSubstitution ArithmeticFusedFlatPreparation StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedSpineTrace ArithmeticFusedFlatSubstitution ArithmeticFusedFlatPreparation StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticCallSyntax ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal
  ArithmeticIdentityReplaceSetup ArithmeticIdentityReplaceSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup ArithmeticWorkerConstructionSyntax ArithmeticHereditaryNaturalitySetup
@@ -12,7 +12,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation aux:=ArithmeticWorkerConstructionSetup.transport.
@@ -31,7 +31,6 @@ Local Abbreviation sf N n v u x:=(ArithmeticHereditaryFacts.fact (worker_table N
 Local Abbreviation model:=ArithmeticCheckerFacts.model.
 Local Abbreviation syntax N op xs:=(ArithmeticCheckerFacts.fact (syntax_table N) (Succ (syntax_bound N)) op xs).
 Local Abbreviation work N op xs:=(ArithmeticHereditaryFacts.fact (worker_table N) (Succ (worker_bound N)) op xs).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition input P O N m k n F u t v:=And (normal O (Succ k) t) (And (Le (invoke Scope [Succ k;t]) (syntax_bound O))
  (And (Le (invoke Scope [Succ k;fresh]) (syntax_bound N)) (And (ArithmeticHereditaryNormalSyntax.environment (src P) (Succ n) (Ext F fresh))
  (And (replaced (src P) Zero (Succ n) (Ext F fresh) t v) (And (syntax N Scope [n;u])

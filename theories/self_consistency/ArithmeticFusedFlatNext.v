@@ -2,7 +2,7 @@
     classifier, lifted telescope, lower worker rows, and component grades
     are selected from the preceding substitution and its stored origin. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticDigitSubstitution ArithmeticFusedZeroTypedApplication StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticDomainDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticDigitSubstitution ArithmeticFusedZeroTypedApplication StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticDomainDeductions ArithmeticOrderDeductions
  ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticBoundedClauseSyntax
  ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticTypedVariable ArithmeticContextInsertionSyntax ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticWorkerBodyParallelResetGrade ArithmeticFusedBinderAssembly ArithmeticFusedReturnedProduct ArithmeticFusedReturnedOrigin ArithmeticFusedObservedReturn ArithmeticFusedFlatOrigin ArithmeticFusedFlatLift
@@ -25,7 +25,7 @@ Local Abbreviation shifted:=ArithmeticSupportedLiftResult.shifted.
 Local Abbreviation room:=ArithmeticFusedSpineReplay.resources.
 Local Abbreviation earlier:=ArithmeticFusedSpineReplay.history.
 Local Abbreviation shapes:=ArithmeticFusedSpineOrigin.result.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
+Import EAProofTactics.ProjectGet.
 Lemma preserved_sub O Q k C n D A t T r X Z B a i b j g:subst_formula g (Old.preserved O Q k C n D A t T r X Z B a i b j)=
  Old.preserved (subst_parameters g O)(subst_parameters g Q)(st g k)(st g C)(st g n)(st g D)(st g A)(st g t)(st g T)(st g r)(st g X)(st g Z)(st g B)(st g a)(st g i)(st g b)(st g j).
 Proof. unfold Old.preserved,ArithmeticFusedReturnedProduct.grades,ArithmeticFusedZeroTypedApplication.grade;cbn [subst_formula];rewrite ArithmeticWorkerBodyParallelResetGrade.fields_subst,

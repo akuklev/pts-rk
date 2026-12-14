@@ -1,9 +1,9 @@
 (** Exact source and returned lambda component grades for the original
     application of the first selected variable. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFactTransport ArithmeticPairDeductions ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticLambdaGradeDecoration ArithmeticSelectedLambdaComparison ArithmeticFirstApplicationRoutes ArithmeticFirstCalleeIdentity ArithmeticSharedApplicationReturn ArithmeticApplicationOccurrenceReturn ArithmeticLiftedPassStorage ArithmeticLiftedPassConstructors ArithmeticUniformStampObservers ArithmeticUniformLambdaView ArithmeticUniformRankedNodes ArithmeticRankedRedexCases ArithmeticRankedRedexProgram ArithmeticRankedGradeFunctionality.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFactTransport ArithmeticPairDeductions ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticLambdaGradeDecoration ArithmeticSelectedLambdaComparison ArithmeticFirstApplicationRoutes ArithmeticFirstCalleeIdentity ArithmeticSharedApplicationReturn ArithmeticApplicationOccurrenceReturn ArithmeticLiftedPassStorage ArithmeticLiftedPassConstructors ArithmeticUniformStampObservers ArithmeticUniformLambdaView ArithmeticUniformRankedNodes ArithmeticRankedRedexCases ArithmeticRankedRedexProgram ArithmeticRankedGradeFunctionality.
 Module ArithmeticFirstCalleeGrades.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation var:=(unary TVar).
 Local Abbreviation lam:=(binary TLam).
@@ -21,7 +21,6 @@ Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp.
 Local Abbreviation marked:=ArithmeticLambdaGradeDecoration.marked.
 Local Abbreviation returned:=ArithmeticApplicationOccurrenceReturn.returned.
 Local Abbreviation word:=ArithmeticFirstApplicationRoutes.word.
-Local Ltac get A:=first [exact A|exact (and_left _ _ _ A)|let B:=constr:(and_right _ _ _ A) in get B].
 Definition literal G X p n D A t cv i j l h r b d m B u s v l0 r0 a0 b0 c0 h0 j0
  (M:derives G (ready X))(P:derives G (models p))(L:derives G (marked X n D A t cv i j l h r b))
  (H:derives G (view p d m B u s v l0 r0 a0 b0 c0 h0 j0))(T:derives G (Eq(lam B u)(lam A t)))(E:derives G (Eq s(bind cv i l r))):

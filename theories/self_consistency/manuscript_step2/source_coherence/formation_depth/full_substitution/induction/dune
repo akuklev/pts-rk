@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptFullCutWalk)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass ManuscriptArithmeticDecoration
+  ManuscriptSourceCoherence ManuscriptArithmeticElaboration ManuscriptPassRounds ManuscriptSourceSix
+  ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptFormationGraph ManuscriptFormationOperator
+  ManuscriptStandaloneWeak ManuscriptErasureSubstitute ManuscriptFundedBoard ManuscriptCutOffset
+  ManuscriptFundedFrame ManuscriptFundedEntrance ManuscriptFundedSource ManuscriptFundedReplay
+  ManuscriptOriginalReplay ManuscriptShiftInduction ManuscriptFundedVisit ManuscriptFundedStructural
+  ManuscriptFundedVariable ManuscriptShiftHandler ManuscriptShiftSchema))

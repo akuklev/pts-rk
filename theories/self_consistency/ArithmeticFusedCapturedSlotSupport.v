@@ -2,7 +2,7 @@
     subsequent ordinary prefixes of the shifted term and its actual type.
     Every entry may use the same reamounted insertion table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
  ArithmeticDigitBounds ArithmeticDiscreteOrder ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFiniteSetActions
@@ -20,7 +20,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation W:=ArithmeticFusedFutureGuardedWorld.Parameters.
 Local Abbreviation world:=ArithmeticFusedFutureGuardedWorld.world.
@@ -31,7 +31,6 @@ Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset.
 Local Abbreviation K0 s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation Qcond:=ArithmeticTypingOffsetSetup.conditions.
 Local Abbreviation validity Q seed g n D t A:=(ArithmeticFusedResidualObservation.validity Q seed g (node Zero n D t A)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 
 Definition node_after G Q root reach price n D d I k X u A y B next_root e
  (edge:derives G (world (W Q root reach price) d I n D k X))

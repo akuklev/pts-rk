@@ -1,7 +1,7 @@
 (** Project a hidden product while retaining the concrete graph prices on
     which its arguments' standard readbacks depend. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticProjectedRawInput ArithmeticProductResidualHistories ArithmeticSourceModelWitnesses ArithmeticDomainSyntax
  ArithmeticParallelPassBounds ArithmeticParallelPassObservation ArithmeticParallelPassNodeView ArithmeticLambdaWorkerProfile ArithmeticNormalHistorySyntax ArithmeticGreedyProductProjection ArithmeticGreedyProductExposure
  ArithmeticGreedyProjectionObserver ArithmeticNeutralProjectionBudget ArithmeticNeutralTraceReadback ArithmeticTermTowerBounds ArithmeticSourceStageSelection
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticDiscreteOrder ArithmeticTypedSourceParallelContractum ArithmeticTypedSourceSuperReplayHeight ArithmeticTypedSourceGreedyReplay.
 Module ArithmeticNeutralFundedProduct.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
@@ -31,8 +31,7 @@ Local Opaque iterate.
 Definition prices p v:=And (Le (p 0)(it 350 v))(And (Le (p 2)(it 350 v))(Le (p 4)(it 350 v))).
 Lemma prices_ren p v f:rename_formula f (prices p v)=prices (ren f p)(rn f v).
 Proof. unfold prices;cbn [rename_formula];rewrite iterate_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
-Local Ltac take m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac take m H law := ea_transport m H law.
 Local Ltac grow h:=eapply transitive;[exact h|apply height_monotone;lia].
 Definition project G p v n a b u r L X (P:derives G (frame p))(C:derives G (prices p v))
  (A:derives G (Le a (it 350 v)))(B:derives G (Le b (it 350 v)))(H:derives G (hist (p 0)(p 5) n (pi a b) u r L))

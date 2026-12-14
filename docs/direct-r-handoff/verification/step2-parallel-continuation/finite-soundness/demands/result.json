@@ -1,0 +1,101 @@
+{
+  "archive_sha256": "41c4e2b5be289560fe93c50906b557a49524496e2f9203528e42dfd153b40193",
+  "checked": {
+    "candidate": 363,
+    "pristine": 150
+  },
+  "identical_context": true,
+  "input_sha256": "2d8e21629178a801da09d0b440f628a61d14dfb3ac864d4ceba90609be74310a",
+  "objects": {
+    "ApplicationDemands": "/private/tmp/finite-demand.f4LxoT/acceptance/build/default/FiniteSoundness/ApplicationDemands.vo",
+    "ApplicationTableEA": "/private/tmp/finite-demand.f4LxoT/acceptance/build/default/FiniteSoundness/ApplicationTableEA.vo",
+    "DemandExample": "/private/tmp/finite-demand.f4LxoT/acceptance/build/default/FiniteSoundness/DemandExample.vo",
+    "DemandNumerals": "/private/tmp/finite-demand.f4LxoT/acceptance/build/default/FiniteSoundness/DemandNumerals.vo",
+    "DemandReturn": "/private/tmp/finite-demand.f4LxoT/acceptance/build/default/FiniteSoundness/DemandReturn.vo",
+    "DemandStage": "/private/tmp/finite-demand.f4LxoT/acceptance/build/default/FiniteSoundness/DemandStage.vo"
+  },
+  "preserved_obstruction_archive": "84e0a2539a20275730526bef9eb26dbc926a8bc12b9604b7405db71729cd184a",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "replay_sha256": "86ab966647c2333664a8cbcaa9b5ddc2d91eccb6c9dc164f637bf0f38939bef1",
+  "reports": [
+    "DemandNumerals.bounded_report",
+    "DemandStage.receipt",
+    "DemandStage.fixed_model",
+    "DemandStage.replay",
+    "ApplicationDemands.other_valid",
+    "ApplicationDemands.checked_path",
+    "ApplicationDemands.table_valid",
+    "ApplicationDemands.source_redex",
+    "ApplicationDemands.paths_exact",
+    "ApplicationDemands.tree_checked",
+    "ApplicationDemands.operand_step",
+    "ApplicationTableEA.binary_stage",
+    "ApplicationTableEA.lookup",
+    "ApplicationTableEA.exists_packet",
+    "ApplicationTableEA.binary_model",
+    "ApplicationTableEA.advance",
+    "DemandExample.accepted",
+    "DemandExample.different_fibres",
+    "DemandExample.signed_ea",
+    "DemandExample.returned_operand_ea",
+    "DemandReturn.caller_rows",
+    "DemandReturn.caller_ea",
+    "DemandReturn.actual_return"
+  ],
+  "retrieved_by_utc": "2026-11-30T05:39:19.581985+00:00",
+  "revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "sources": {
+    "ApplicationDemands.v": "cbf12b5e2ed4b5fdff6bcf4197b3a352baafd242d69ff46ef25f0bef6a9ebdda",
+    "ApplicationTableEA.v": "f2fac6be2c0fcdf400452871569f25a41c2341f44e27979be58b4fbb89bbf61a",
+    "DemandExample.v": "e6485fa5e2ebe258bfc9f466e2b0e250791ab6f80a108042f99fc13702c2063e",
+    "DemandNumerals.v": "624f016720d3e1b35d4253ad81ce57cbbf8ad4f98e3807e697bd3371892c7e9f",
+    "DemandReturn.v": "db9542d84c38a2f6368980da31b45c30221e5e820ad1dafa78807f8fffed4b01",
+    "DemandStage.v": "83a3c38999813df7febb9d3a02911dfc644f253813ec5588b88305f8d8c6bdc9"
+  },
+  "stages": {
+    "candidate": {
+      "end": "2026-11-30T05:38:46.073492+00:00",
+      "exit": 0,
+      "seconds": 15.22892183298245,
+      "start": "2026-11-30T05:38:30.844526+00:00"
+    },
+    "compile": {
+      "end": "2026-11-30T05:38:23.779564+00:00",
+      "exit": 0,
+      "seconds": 42.794339667016175,
+      "start": "2026-11-30T05:37:40.985089+00:00"
+    },
+    "pristine": {
+      "end": "2026-11-30T05:38:30.829679+00:00",
+      "exit": 0,
+      "seconds": 6.980510749970563,
+      "start": "2026-11-30T05:38:23.849167+00:00"
+    },
+    "pristine-tree": {
+      "end": "2026-11-30T05:38:23.847738+00:00",
+      "exit": 0,
+      "seconds": 0.021225792006589472,
+      "start": "2026-11-30T05:38:23.826544+00:00"
+    },
+    "revision": {
+      "end": "2026-11-30T05:37:40.915264+00:00",
+      "exit": 0,
+      "seconds": 0.018788124958518893,
+      "start": "2026-11-30T05:37:40.896491+00:00"
+    },
+    "versions": {
+      "end": "2026-11-30T05:37:40.895958+00:00",
+      "exit": 0,
+      "seconds": 0.34882383298827335,
+      "start": "2026-11-30T05:37:40.547160+00:00"
+    }
+  },
+  "status": "passed",
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

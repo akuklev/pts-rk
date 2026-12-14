@@ -2,7 +2,7 @@
     The intermediate model accepts the old row and both of its histories.
     Its own storage reserve bounds the exact two table codes recorded here. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticAdditionCancellation ArithmeticExponentLaws ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticDiscreteOrder ArithmeticTypedSourceTransfer ArithmeticCapturedLowerEntry
  ArithmeticCapturedIntermediate ArithmeticGuardedStreamFrame ArithmeticGuardedStreamReserve ArithmeticGuardedStreamCertificate ArithmeticGuardedCapturedStream
@@ -11,12 +11,11 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedStreamStart.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticGuardedReturnStream.ArithmeticGuardedReturnStream.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticGuardedReturnStream.ArithmeticGuardedReturnStream EAProofTactics.ProjectField.
 Local Abbreviation row:=ArithmeticCapturedLowerEntry.row. Local Abbreviation dg:=ArithmeticBoundedDigits.digitF.
 Local Abbreviation low:=ArithmeticTypingRowDescent.carrier. Local Abbreviation cap:=ArithmeticGuardedCapturedStream.cap.
 Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed.
 Local Abbreviation pair P:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound P)(syntax_table P)(normal_bound P)(normal_table P)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition transfer G P Q s b x h y d (inc:derives G (ArithmeticTypedSourceTransfer.includes P Q))
  (previous:derives G (row P s b x h y d)):derives G (row Q s b x h y d).
 Proof.

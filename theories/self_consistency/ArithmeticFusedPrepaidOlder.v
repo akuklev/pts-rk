@@ -1,6 +1,6 @@
 (** Follow one computed argument through subsequent compact appends. The later
     cells can come from other calls: only their compact storage price enters. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryConstructors ArithmeticTypedEnvironmentSyntax ArithmeticFactTransport
  ArithmeticEnvironmentLookupFunctionality ArithmeticFusedClosureBudget ArithmeticFusedClosureEnvironment
@@ -26,7 +26,7 @@ Local Abbreviation valid p seed g n D x A:=(ArithmeticFusedResidualObservation.v
  (ArithmeticFusedInsertionPaths.node Zero n D x A)).
 Local Abbreviation sc:=ArithmeticFusedPrepaidSlotScope.pair.
 Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 
 Definition cell K0 J p seed g n D m q E i x A:=And (stored (size m) q E) (And (Le (Succ i) q)
  (And (Le x (size m)) (And (get K0 E i x) (And (typing J n D x A)

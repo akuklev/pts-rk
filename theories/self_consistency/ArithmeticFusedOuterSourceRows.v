@@ -1,6 +1,6 @@
 (** Read the root typing data of the actual positive-lambda source rules. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticCheckerProgram
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticSourceLocations
  ArithmeticSourceBetaLeafCases ArithmeticSourceBetaCommonRoom ArithmeticSourceBetaSelection ArithmeticSourceBinderOffsets ArithmeticSourceApplicationObservations
  ArithmeticTypedSourceBetaFrame ArithmeticTypedSourceImageBinders ArithmeticTypedSourceImages ArithmeticSourceApplicationSelection ArithmeticTypedSourceParallelEntries
@@ -9,10 +9,9 @@ Module ArithmeticFusedOuterSourceRows.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectField.
 Local Abbreviation one:=(Succ Zero). Local Abbreviation ext:=(binary GExtend). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation rn:=rename_term.
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
 Local Ltac nested a:=first [field a|let x:=constr:(and_left _ _ _ a) in field x|let y:=constr:(and_right _ _ _ a) in nested y].
 Definition rows P n D A u a av t B c:=And (ArithmeticSourceBinderOffsets.input P n D u A a av)
  (And (Le av one) (And (typing P (Succ n) (ext D A) t B)

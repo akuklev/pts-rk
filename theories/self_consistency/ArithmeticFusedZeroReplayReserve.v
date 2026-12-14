@@ -1,7 +1,7 @@
 (** The existing rank-one replay price already funds rank-zero replay.
     Its reset component contains the three required zero-worker ceilings. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCallSyntax ArithmeticHereditaryNormalSetup
  ArithmeticUniformRawReplacement ArithmeticJointApplicationBounds ArithmeticRawNormalRecoverySyntax ArithmeticFusedZeroReentry
  ArithmeticFusedZeroSelection ArithmeticFusedZeroBinderBudget ArithmeticFusedRankOneResetReplay ArithmeticFusedRankOneReplaySyntax
@@ -16,7 +16,7 @@ Local Abbreviation width:=ArithmeticFusedRankOneResetReplay.width.
 Local Abbreviation raw_size:=ArithmeticUniformRawReplacement.size.
 Local Abbreviation zero_scope:=ArithmeticFusedZeroReentry.scope_limit.
 Local Abbreviation normal_size:=ArithmeticRawNormalRecoverySyntax.limit.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition original_bound G m:derives G (Le m (width (sibling m))).
 Proof.
  eapply transitive with (t:=ArithmeticFusedRankOneReplaySyntax.visible m).

@@ -2,7 +2,7 @@
     caller and substitute it into the independently observed open classifier.
     The classifier uses one fewer parallel round than the caller. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport
  ArithmeticModelCarrier ArithmeticHereditaryNormalSetup ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedSubstitutionResult
  ArithmeticRankedSubstitutionSupply ArithmeticRankedSubstitutionBudget ArithmeticRankedSubstitutionSyntax ArithmeticSelectedStampWitness ArithmeticSelectedStampStorage
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicClassifierRank.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation act:=ArithmeticSuperdevelopmentSubstitutionInduction.ren. Local Abbreviation mod W R:=(model W R (Succ W)).
 Local Abbreviation obs:=ArithmeticSelectedStampWitness.obs. Local Abbreviation marks:=ArithmeticSelectedStampWitness.ranks.
@@ -22,8 +22,7 @@ Local Abbreviation storage:=ArithmeticSelectedStampStorage.size. Local Abbreviat
 Local Abbreviation rk:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation rm:=ArithmeticRankedRedexProgram.model.
 Local Abbreviation entry:=ArithmeticRankedRedexProgram.fact. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame. Local Abbreviation advance:=ArithmeticFusedSymbolicClassifierAdvance.advanced.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in field v].
-Local Ltac lifted m x law:=let v:=fresh in pose proof (m _ x) as v;rewrite law in v;exact v.
+Local Ltac lifted m x law := ea_transport m x law.
 Definition slots X (p s r:fs) d B l h new W R C T j:=match j with
  |0=>cap(obs X)|1=>marks X|2|21=>syntax_table(obs X)|3=>Succ(syntax_bound(obs X))|6=>T|7=>C
  |9|27=>d|10=>s 7|11=>r 7|12=>r 8|13=>W|14=>R|17=>r 6|18=>storage(obs X)|19=>sels X

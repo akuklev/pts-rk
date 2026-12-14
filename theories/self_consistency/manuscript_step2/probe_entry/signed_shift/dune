@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptSignedShift)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticEquations ManuscriptArithmeticTyping
+  ManuscriptArithmeticPass ManuscriptPassPreservation ManuscriptPassRounds ManuscriptObservationCost ManuscriptProbeDepth))

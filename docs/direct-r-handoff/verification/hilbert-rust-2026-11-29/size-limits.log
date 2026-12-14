@@ -1,0 +1,53 @@
+29 November 2026. Local main at 2990dd55. Rust 1.67.1 (64-bit native
+and wasm32), Node 20.2.0, Python 3.13.0, LuaTeX 1.24.0, latexmk 4.88,
+Ghostscript 10.07.0, Rocq 9.2. The term encodings and checker binaries
+are those in the original editions.
+
+The native checker and both distributed WebAssembly modules evaluated
+t₀ = U₇, tₙ₊₁ = I₀ U₀ tₙ at n = 10,000. Wire bytes are [13,0,1,0,0]
+repeated n times, followed by [1,7,0] and n zero bytes. All returned U₇ : U₀.
+$ /private/tmp/hilbert-size.yQa9Hv/native-limits
+Exit 0. 64-bit Vec<u8> ceiling 9223372036854775807 bytes. Accepted the
+60,003-byte chain and 70,002-byte universe, checking both normal forms
+and types. try_reserve_exact(isize::MAX as usize + 1) returned an error.
+
+$ node --wasm-max-mem-pages=2 docs/direct-r-handoff/verification/hilbert-rust-2026-11-29/size-boundary.mjs
+Exit 0. Input base 3232. The first length that wraps the unsigned end
+address (4294964064) trapped without growing memory. Reserving input
+requires n ≤ 4294964063. This is an address-arithmetic upper bound.
+The dictionary initialization independently gives 2048 + 52×8 + 32×24 = 3232.
+For a d-digit universe, 20 bytes of field table, two 16-byte sorts, a
+16-byte frame and two 8-byte pairs give 84 working bytes. The input
+occupies d+2 bytes, output d+4, so the final offset is 3232+2d+90.
+63877 input bytes accepted, output ends at 131072.
+63878 input bytes fit, run trapped at two pages.
+Under ordinary growth both shipped modules passed the full 70,000-digit
+case. The rust-baseline prepare(2**31) probe on a fresh instance with a
+32-page engine limit trapped without growing beyond its initial 17 pages.
+
+$ export TMPDIR=/private/tmp/hilbert-size.yQa9Hv
+$ export TEXMFCACHE=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache TEXMFVAR=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache
+$ bash hilbert-rust/build-paper.sh rust
+Exit 0. hilbert-paper.oigs2x, 17 pages, 188405 bytes. All three PDF
+attachments match the sources tangled from the manuscript.
+$ bash hilbert-rust/build-paper.sh wat
+Exit 0. hilbert-paper.lIgIww, 17 pages, 185089 bytes. Both attachments match.
+Ghostscript text and image inspection found the complete size sections
+on page 3 of both PDFs, Rust §2.3 and WAT §1.4.
+$ python3 docs/direct-r-handoff/verification/hilbert-rust-2026-11-29/listing-audit.py hilbert-rust/Hilbert-PTS-rk.tex hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex
+Exit 0. Rust: 31 excerpts, 406 visible lines. WAT: 29 excerpts, 369 lines.
+All listing pages contain 2–5 syntax colors.
+$ texlua /private/tmp/hilbert-authors.JYKs6p/check-info.lua hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+Exit 0. Both PDFs passed the author metadata checks, including ORCID and email links.
+$ env HILBERT_ROCQ_THEORIES=/private/tmp/hilbert-rust.mcTkc7/build/default/theories ROCQ=/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq bash hilbert-rust/check.sh
+Exit 0. One documentation example, seven unit tests, 396 ground comparisons
+checked against the compiled reference libraries. The existing
+Interpretation_of_R loadpath remapping was reported.
+$ node hilbert-rust/wasm/verify.mjs hilbert-rust/wasm/hilbert.wasm hilbert-rust/wasm/rust-baseline.wasm /private/tmp/hilbert-wasm.xMl1AA/final/roundtrip.wasm
+Exit 0. All three modules agreed in 5,323 cases (622 accepted, 4,701 rejected).
+
+$ shasum -a 256 hilbert-rust/Hilbert-PTS-rk.tex hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+abd2a37869ae5957417b58e7b0b38f3ebfad01f314efb2abbf17c51134f11e25  hilbert-rust/Hilbert-PTS-rk.tex
+7019648b44b8ae65818bbdeaacfd5a021c116a9c9b2e72e9d5b20796203b24f5  hilbert-rust/Hilbert-PTS-rk.pdf
+9b890bd089106319a2995abfce38ddfef3d71508e5798c5ea6e404137d668094  hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex
+659e50958b6623848b1f029f71115f31a4560f9368b24aaf68c673a20c714254  hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf

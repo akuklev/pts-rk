@@ -1,7 +1,7 @@
 (** Choose the hidden product and residual offsets from the previous
     vertex, then open both node views on the actual application edge. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticEquality ArithmeticDiscreteOrder ArithmeticClauseFormula ArithmeticFormulaActions ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticOffsetSubstitutionWitnesses
  ArithmeticOffsetShiftNodeView ArithmeticTypingOffsetParameters ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetModels ArithmeticTypingOffsetReamount
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedIndexedApplicationAdvance.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation ren:=ArithmeticFusedIndexedApplicationVertex.ren.
 Local Abbreviation joint:=ArithmeticFusedIndexedApplicationVertex.joint.
@@ -24,7 +24,6 @@ Local Abbreviation value:=ArithmeticFusedIndexedApplicationPathSyntax.value.
 Local Abbreviation view tag q k d a b z x y:=(ArithmeticOffsetShiftNodeView.point tag (ArithmeticTypingOffsetParameters.offset_table q)
  (Succ (ArithmeticTypingOffsetParameters.offset_bound q)) k d a b z x y).
 Local Abbreviation vv f v:=(fun i=>rn f (v i)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 Local Ltac moved h act f go:=let h':=fresh in pose proof (go _ h) as h';rewrite act in h';exact h'.
 (** The assignment consists of the old vertex, then the observed insertion:
     cost, depth, context, head, argument, domain, codomain, classifier, raw

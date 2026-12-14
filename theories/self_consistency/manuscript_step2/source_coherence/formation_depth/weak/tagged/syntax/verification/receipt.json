@@ -1,0 +1,67 @@
+{
+  "library": "ManuscriptShiftSyntax",
+  "check": "Single-job direct Rocq compilation on the pinned receiving objects",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "sources": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/syntax",
+  "objects": "/Users/akuklev/air/pts-rk/_build/dec2-shift-syntax",
+  "units": {
+    "Ports": {
+      "exit": 0,
+      "start": "2026-12-02T06:12:53.747592+00:00",
+      "end": "2026-12-02T06:12:56.389310+00:00",
+      "closed": [
+        "named",
+        "from_parent"
+      ],
+      "sha256": {
+        "Ports.v": "544fa11778e3103c697207a50d0ba01006b756c4b0068c2e488fe26fec468f03",
+        "Ports.log": "289d101e86ab08738fe6e92b3c70cb7714871bda5c3b861bf522b8cb341c8328",
+        "Ports.vo": "21d98e7daee939fd14150e6fa0b204e8e4c556dd1ecba53e64539813260724fb"
+      }
+    },
+    "Recover": {
+      "exit": 0,
+      "start": "2026-12-02T06:36:56.824516+00:00",
+      "end": "2026-12-02T06:37:03.278551+00:00",
+      "closed": [
+        "compact",
+        "from_scope"
+      ],
+      "sha256": {
+        "Recover.v": "ceddcf1a338456b06a25ee4dc8d837a91d34266d24baac178b0c7bf2658b1358",
+        "Recover.log": "89bb8ac4de982c70bd2128db11f83bf53beea12480bccce60cffee7402c7c963",
+        "Recover.vo": "711846fd1ecf665b2caaf690a097b04e30e5c8811d0aa29929a309b47067c0c5"
+      }
+    },
+    "Child": {
+      "exit": 0,
+      "start": "2026-12-02T06:55:59.515846+00:00",
+      "end": "2026-12-02T06:56:04.069785+00:00",
+      "closed": [
+        "one",
+        "from_parent"
+      ],
+      "sha256": {
+        "Child.v": "21aa4364727fa6666945dc8d0918bcd4a66efbdf4b0f33e4d4a79bb342081b14",
+        "Child.log": "ac2a126178b41848d1777818de673bb058ba7237b4e25c347f3e3649ececdda9",
+        "Child.vo": "44e6d7a8ec6328b09cc4ad9ed0d79681a1ca4aac115885c435a0d419995b76d8"
+      }
+    },
+    "Write": {
+      "exit": 0,
+      "start": "2026-12-02T07:04:01.366094+00:00",
+      "end": "2026-12-02T07:04:04.175780+00:00",
+      "closed": [
+        "at_node"
+      ],
+      "sha256": {
+        "Write.v": "18aecf84e2bfe9258a192d9ae4781c74be211fa0fdc0155e5aa307ba908346e7",
+        "Write.log": "9d68a041eac2ac9102dc816c468664b1651dca57a6300ae2d7b71e9b2c26cbdd",
+        "Write.vo": "3cff5d9ddc8f04ad4a8b5c6a4fb131df72357831f0ef58b92ab5aaa32383652d"
+      }
+    }
+  },
+  "loadpath": "-Q /Users/akuklev/air/pts-rk/_build/dec2-shift-syntax ManuscriptShiftSyntax",
+  "archive_sha256": "199ebdae9f9fc20ccb792968aafcf67f23f1a9a3ffcf10245b5edfa73257851a",
+  "integration": "ManuscriptShiftHandler imports Ports. Child and Write provide independent direct physical-node interfaces. Registered combined acceptance is separate."
+}

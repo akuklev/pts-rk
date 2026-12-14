@@ -1,7 +1,7 @@
 (** Bounded induction on the literal normal target code. The output retains
     the exact standard count and certificate budget (j+1)*u. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticDiscreteOrder ArithmeticStandardProgram ArithmeticNormalizedProgram
@@ -56,9 +56,9 @@ Proof. unfold point;cbn [rename_formula rename_term];rewrite source_rename,norma
 Lemma point_subst P u n t j f : subst_formula f (point P u n t j)=point (subst_parameters f P) (subst_term f u) (subst_term f n) (subst_term f t) (subst_term f j).
 Proof. unfold point;cbn [subst_formula subst_term];rewrite source_subst,normal_subst,output_subst;reflexivity. Qed.
 Lemma at_rename P u f : rename_formula f (one_at P u)=one_at (rename_parameters f P) (rename_term f u).
-Proof. unfold one_at;rewrite all_block_rename,point_rename,up_parameters_rename,up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold one_at; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma at_subst P u f : subst_formula f (one_at P u)=one_at (subst_parameters f P) (subst_term f u).
-Proof. unfold one_at;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold one_at; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma property_inst P u : inst u (property P)=one_at P u.
 Proof. unfold property,inst;rewrite at_subst,parameters_inst;reflexivity. Qed.
 Lemma property_rename P f : rename_formula (lift_rename f) (property P)=property (rename_parameters f P).

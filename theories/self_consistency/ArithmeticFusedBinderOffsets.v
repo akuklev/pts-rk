@@ -1,7 +1,7 @@
 (** Invert the actual lambda/classifier offsets at an edge. Both outputs
     use the same shifted annotation and both body offsets use Succ k. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticBinaryConstructors ArithmeticOffsetShiftNodeView ArithmeticOffsetScopedFunctionality
  ArithmeticOffsetSubstitutionSetup ArithmeticOffsetSubstitutionSyntax
@@ -26,7 +26,7 @@ Local Abbreviation sb:=subst_term.
 Local Abbreviation la:=StructuralCodes.TLam.
 Local Abbreviation pi:=StructuralCodes.TPi.
 Local Abbreviation point_view q P:= (V.point q (Q.offset_table P) (Succ (Q.offset_bound P))).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let J:=constr:(and_right _ _ _ H) in field J].
+Import EAProofTactics.ProjectField.
 
 Definition point P k d b t B u U a v A:=And (Eq u (node la a v)) (And (Eq U (node pi a A))
  (And (off P k d b a) (And (off P (Succ k) d t v) (off P (Succ k) d B A)))).

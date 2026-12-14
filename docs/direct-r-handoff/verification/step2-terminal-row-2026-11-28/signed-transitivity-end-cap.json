@@ -1,0 +1,217 @@
+{
+  "scope": "At a physical signed transitivity node, two supplied child joins with end caps at most E686(v) compose and pay an actual destination read at the caller sort. Recovering those caps from both children remains open.",
+  "archive": "signed-transitivity-end-cap.tar.gz",
+  "archive_sha256": "ff8b2b0f392b0ab2f5325e96715285d6a3cc4ee3097335bc5fbc273d2d1e9cc3",
+  "verification": {
+    "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+    "version_exit": 0,
+    "sources": 3133,
+    "current_source_matches": 3004,
+    "external_namespaces": [
+      "Corelib",
+      "Equations",
+      "Ltac2",
+      "Stdlib"
+    ],
+    "missing": [],
+    "different": [],
+    "modules": {
+      "History": {
+        "source": "47931f3776cb4ca883fa658623fb65694eece29dd4d5b9ebe6a8a97706ce3937",
+        "object": "fe4ffc5454f1ea8d694d557550126e5876d96469986472ef70c8868f69a999b0",
+        "run": "run-History.DYJbsS",
+        "closed_reports": 1
+      },
+      "Tail": {
+        "source": "8ccfe3ffa4dded578f64b6fd4c396f59e05841773db13b5aa40efdd72f719deb",
+        "object": "4a4153e0071fe962c4d4dc76ef878516bc4b92a486baefb43811dd02f960f785",
+        "run": "run-Tail.WvC3eH",
+        "closed_reports": 1
+      },
+      "Package": {
+        "source": "9e4a9f4ccf0caa22ce465545755f80c3714ea15a19b0699088c9cb65a243d6dd",
+        "object": "8b01d7063fd967d34f7aa704d52c8f94b22aa1dfa6c5f961c280cf2425cf45f4",
+        "run": "run-Package.Vv77Iq",
+        "closed_reports": 1
+      },
+      "Tariff": {
+        "source": "edad1673a92e14fb4db6034e533091405c359593edec68b0f9baacbcc81c10a2",
+        "object": "02c92183ab1b04bef7a04b9a066292d595d03ca05998652a55a6d7ca5d70f841",
+        "run": "run-Tariff.Nttrjw",
+        "closed_reports": 3
+      },
+      "Separation": {
+        "source": "2d9b512c59ec986d88e84758280e0d8d36a93c76f8221709be3def0f58af9954",
+        "object": "d8425f906c3afcdb240872a5b3b2562211f08859647faa63fda6c4ed2a3d1c5d",
+        "run": "run-Separation.ggsi2d",
+        "closed_reports": 1
+      },
+      "Gate": {
+        "source": "c2136d631448c7fbead2056d64864e89d98faf027ce9359b21598a0683e60d0b",
+        "object": "584fb610eca35be285c7a768957ff4e8c31be5fe4aa572d50fb445d036fd5780",
+        "run": "run-Gate.XbpG06",
+        "closed_reports": 0
+      },
+      "Direct": {
+        "source": "570d61dd4181e1eddb96b77c401f494caeeb90c76b479590dd5cb8bf42a0a614",
+        "object": "9df56690aeb9646eb398cb0f0425878f9791d5b58f9dcbf4ddd944832eac9655",
+        "run": "run-Direct.KNzxeb",
+        "closed_reports": 2
+      },
+      "Unroll": {
+        "source": "ad15e1db9cf55e0ab5473468fd0d7622792dcb5a35cc2cace3b2220ff31b6039",
+        "object": "88d98aab28c08e0743f3096cef0dd0d59de76203e1482944b709d6f5142ad265",
+        "run": "run-Unroll.Dsr2yq",
+        "closed_reports": 1
+      },
+      "SortPath": {
+        "source": "f5acfc331c9cae29f564ea05ed4a9a2089936d2d512b48d2975202a127b53c7a",
+        "object": "1b25700bc02adca9e14be8f0178eff31dc6bbaab4561a0425d1cc842491a3a5f",
+        "run": "run-SortPath.nFollN",
+        "closed_reports": 1
+      },
+      "Digit": {
+        "source": "f611c7378a8759bf4b28e854439d4258c943f982fe8a46089af2b877f961d99b",
+        "object": "3c41fc2d80da69ac3aee648aeaeab390dec4922d78060489397645655d650cde",
+        "run": "run-Digit.GSznQm",
+        "closed_reports": 1
+      },
+      "Forward": {
+        "source": "1ef4dfc0f7d4d0568da7cfee262208354589bae3e312e2486139d9a085548e4f",
+        "object": "051f0c780a867cd603fd990ffa47a43c338c3d78f94a2799b990d05027ac05a8",
+        "run": "run-Forward.9elPb4",
+        "closed_reports": 1
+      },
+      "Miss": {
+        "source": "edc4ae25c1c6fca5e2e0c164c40ffd43addbdb2f5b0fa8fc7adfea5f8deb2330",
+        "object": "cba3621fc73308d99d19b9b6ebc24f4628653b9d57d902ed1eb6116f1341228d",
+        "run": "run-Miss.czbCUf",
+        "closed_reports": 1
+      },
+      "TreePort": {
+        "source": "0c450894414d3d850110cc19e4e18a46513da7b5b64bdf6ed930dff2879f25b9",
+        "object": "158efb0b362d1b6651fc6cfafe9692a60d50c60d1089905f10548ae84cb37b4d",
+        "run": "run-TreePort.HMqSpk",
+        "closed_reports": 1
+      },
+      "Agreement": {
+        "source": "9282aa042b22517df630bacd8b7aefa95d556f0aab37b7293cabf5f6a00fc9eb",
+        "object": "d33eedbfe9e991fdb254b0f8a5945d5ea5231ed4fa7190dfdda56fb6b63cb39e",
+        "run": "run-Agreement.YCK6bV",
+        "closed_reports": 1
+      },
+      "StrictTail": {
+        "source": "4129c24481f82ff0c5cd1a5f45bcac199451917c70537ec4ac0eb0314e88e215",
+        "object": "78e6f5f08b427cf2d611642a7e3de1828bdfd61186cdabb324c9b9a4c964ecd9",
+        "run": "run-StrictTail.aIkeKE",
+        "closed_reports": 1
+      },
+      "Finish": {
+        "source": "7a28eccc28281e3dbd7c8efda7597513ee7d088e6a424842e53e644980a9d268",
+        "object": "8da2135c6712c23bc1e6f4b409c70df148fc13c20da653dca94338bedc36f7ff",
+        "run": "run-Finish.Vm6hSt",
+        "closed_reports": 2
+      },
+      "Shortcut": {
+        "source": "bc92f50d415d30d10f75bc627f7396aae79f2d09537f97598b7516419e5be701",
+        "object": "e81b0582536d5f4525f0bba9617c1436695cdb759acc96ce3bedad57af61eebb",
+        "run": "run-Shortcut.K3AFy7",
+        "closed_reports": 1
+      },
+      "Boundary": {
+        "source": "f8c3c088e1ba4424caa662963a85a1d3d5925f533cb4d0ad5cc1ad2fb4d20ece",
+        "object": "40831b081be406e9470de7175e34172b65fbd9d791d4c14bd25a8c10b0a2adb7",
+        "run": "run-Boundary.9PqHT7",
+        "closed_reports": 1
+      },
+      "TableHeight": {
+        "source": "3e0944acf080bf543c27f0a8643255482a13e40b419478a954cb221484b963bb",
+        "object": "2519253521ef694f65c7722ac3b76c4f01fb06cf5b1ef10772b0b34997bbd98e",
+        "run": "run-TableHeight.zRk7xS",
+        "closed_reports": 0
+      },
+      "RootPort": {
+        "source": "7b640d6996a58bd053ea2ef72c27117fc0fd39ad28a614f9d12aafe086a79df6",
+        "object": "564762c6868385a876f44c634f907e42f6382edd3e6d45e4a982db967cbf9e11",
+        "run": "run-RootPort.e2L0ay",
+        "closed_reports": 1
+      },
+      "TableCost": {
+        "source": "d60dca4f9eccdfb034411627f77f8e352a1312286de3e317baf0fcab3cb93147",
+        "object": "08234d8dc57a6912ffaf704876235208492fa03f72830821c3143c35fc23cde5",
+        "run": "run-TableCost.PreBc1",
+        "closed_reports": 3
+      },
+      "Source": {
+        "source": "bd4af371fe02cf9fcc3d4e29ea9a669dd7ac8e317bdc3c4fff2c46f9bec5f3ed",
+        "object": "51f3c9f31c309423e7a10fea0af3454df96aa62a48447b9c5ab122c4ee927f79",
+        "run": "run-Source.4RgSpv",
+        "closed_reports": 3
+      },
+      "Selected": {
+        "source": "6381b40a4b24e5c0bd00e2225cc85e4a169cf14cdf0f5a704abb47c18eae328e",
+        "object": "f8d54a3608d45e8801e44f176cd54377622c6caecec0baef137f5865823f3a38",
+        "run": "run-Selected.zJBhfn",
+        "closed_reports": 3
+      },
+      "Invoice": {
+        "source": "c17af52b4c4215a441e60d37d866bb751f0e9c4e75362f7061ca0774dee21094",
+        "object": "46b8a67dfa2f5ee16eacf115cfd6df1a6f8b7170dac8fca17b01bc24396d834c",
+        "run": "run-Invoice.da78O0",
+        "closed_reports": 2
+      }
+    },
+    "kernel": {
+      "run-recursive.p4yRQd": {
+        "exit": 0,
+        "inventory_cmp": 0,
+        "command": "rocqchk -silent -o -bytecode-compiler yes -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/step2-coded-rectangle.56jYrMms Rect -Q /Users/akuklev/air/pts-rk/_build/step2-ea-variable-row.T1Y1S8W0 Row -Q /Users/akuklev/air/pts-rk/_build/step2-second-arm.bdbaGEgN Arm -Q . Tag -Q /Users/akuklev/air/pts-rk/_build/step2-tag10.RlLWJ43Q/lib PTSrk.SelfConsistency Tag.Boundary ",
+        "elapsed_start": "2026-11-29T11:02:53Z",
+        "elapsed_end": "2026-11-29T11:11:12Z"
+      },
+      "run-recursive.Uac3y5": {
+        "exit": 0,
+        "inventory_cmp": 0,
+        "command": "rocqchk -silent -o -bytecode-compiler yes -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/step2-coded-rectangle.56jYrMms Rect -Q /Users/akuklev/air/pts-rk/_build/step2-ea-variable-row.T1Y1S8W0 Row -Q /Users/akuklev/air/pts-rk/_build/step2-second-arm.bdbaGEgN Arm -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q . Tag -Q /Users/akuklev/air/pts-rk/_build/step2-tag10.RlLWJ43Q/lib PTSrk.SelfConsistency Tag.Finish Tag.Separation ",
+        "elapsed_start": "2026-11-29T11:12:44Z",
+        "elapsed_end": "2026-11-29T11:21:27Z"
+      },
+      "run-recursive.5l4qOt": {
+        "exit": 0,
+        "inventory_cmp": 0,
+        "command": "rocqchk -silent -o -bytecode-compiler yes -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/step2-coded-rectangle.56jYrMms Rect -Q /Users/akuklev/air/pts-rk/_build/step2-ea-variable-row.T1Y1S8W0 Row -Q /Users/akuklev/air/pts-rk/_build/step2-second-arm.bdbaGEgN Arm -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q . Tag -Q /Users/akuklev/air/pts-rk/_build/step2-tag10.RlLWJ43Q/lib PTSrk.SelfConsistency Tag.Digit Tag.Miss ",
+        "elapsed_start": "2026-11-29T11:16:36Z",
+        "elapsed_end": "2026-11-29T11:25:27Z"
+      },
+      "run-recursive.dw5uwL": {
+        "exit": 0,
+        "inventory_cmp": 0,
+        "command": "rocqchk -silent -o -bytecode-compiler yes -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/step2-coded-rectangle.56jYrMms Rect -Q /Users/akuklev/air/pts-rk/_build/step2-ea-variable-row.T1Y1S8W0 Row -Q /Users/akuklev/air/pts-rk/_build/step2-second-arm.bdbaGEgN Arm -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q . Tag -Q /Users/akuklev/air/pts-rk/_build/step2-tag10.RlLWJ43Q/lib PTSrk.SelfConsistency Tag.Direct ",
+        "elapsed_start": "2026-11-29T11:27:36Z",
+        "elapsed_end": "2026-11-29T11:39:32Z"
+      },
+      "run-recursive.32qexb": {
+        "exit": 0,
+        "inventory_cmp": 0,
+        "command": "rocqchk -silent -o -bytecode-compiler yes -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/step2-coded-rectangle.56jYrMms Rect -Q /Users/akuklev/air/pts-rk/_build/step2-ea-variable-row.T1Y1S8W0 Row -Q /Users/akuklev/air/pts-rk/_build/step2-second-arm.bdbaGEgN Arm -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q . Tag -Q /Users/akuklev/air/pts-rk/_build/step2-tag10.RlLWJ43Q/lib PTSrk.SelfConsistency Tag.RootPort Tag.Invoice ",
+        "elapsed_start": "2026-11-29T11:36:29Z",
+        "elapsed_end": "2026-11-29T12:07:07Z"
+      },
+      "run-recursive.Nx73FO": {
+        "exit": 0,
+        "inventory_cmp": 0,
+        "command": "rocqchk -silent -o -bytecode-compiler yes -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/step2-coded-rectangle.56jYrMms Rect -Q /Users/akuklev/air/pts-rk/_build/step2-ea-variable-row.T1Y1S8W0 Row -Q /Users/akuklev/air/pts-rk/_build/step2-second-arm.bdbaGEgN Arm -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q . Tag -Q /Users/akuklev/air/pts-rk/_build/step2-tag10.RlLWJ43Q/lib PTSrk.SelfConsistency Tag.Source Tag.RootPort Tag.Invoice ",
+        "elapsed_start": "2026-11-29T11:43:25Z",
+        "elapsed_end": "2026-11-29T12:17:51Z"
+      },
+      "run-recursive.OLPjng": {
+        "exit": 0,
+        "inventory_cmp": 0,
+        "command": "rocqchk -silent -o -bytecode-compiler yes -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/step2-coded-rectangle.56jYrMms Rect -Q /Users/akuklev/air/pts-rk/_build/step2-ea-variable-row.T1Y1S8W0 Row -Q /Users/akuklev/air/pts-rk/_build/step2-second-arm.bdbaGEgN Arm -Q /Users/akuklev/air/pts-rk/_build/signed-equality.aJ4ScWty Signed -Q /Users/akuklev/air/pts-rk/_build/certificate-directed.IB7L9F Probe -Q /Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF TerminalProbe -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl Universal -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/universal-reify.9GBsLfrl/frozen-cut CutTransform -Q /Users/akuklev/air/pts-rk/_build/terminal-equality.uQcVgjg1 TerminalEquality -Q /Users/akuklev/air/pts-rk/_build/terminal-chain.SVB9Gyt5 Chain -Q /Users/akuklev/air/pts-rk/_build/midpoint-clock.Guhj8IBT MidClock -Q . Tag -Q /Users/akuklev/air/pts-rk/_build/step2-tag10.RlLWJ43Q/lib PTSrk.SelfConsistency Tag.TreePort ",
+        "elapsed_start": "2026-11-29T11:49:54Z",
+        "elapsed_end": "2026-11-29T12:27:07Z"
+      }
+    },
+    "previous_archive_sha256": "febb42fb0b0c303e29139f49c4850f6c0d46b5a1ffe6a6b51d5b8d7b98c07912"
+  }
+}

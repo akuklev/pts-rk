@@ -2,18 +2,17 @@
     variable or an application. A source lambda cannot have a sort
     classifier. A source sort retypes at the actual well-formed context. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticSortedHeadExclusion
  ArithmeticSortEndpointTyping ArithmeticTypingLeafValues ArithmeticFusedSymbolicSortedSite ArithmeticFusedSymbolicReachedSort ArithmeticFusedSymbolicLambdaReturn
  ArithmeticFusedSymbolicTargetWindow ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticPairDeductions ArithmeticTermTowerBounds ArithmeticFactTransport.
 Module ArithmeticFusedSymbolicSortedLeaves.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation srt:=(unary TSort). Local Abbreviation lam:=(binary TLam). Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation state:=ArithmeticFusedSymbolicSortedSite.state. Local Abbreviation result:=ArithmeticFusedSymbolicSortedSite.result.
 Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window. Local Abbreviation radius:=ArithmeticFusedSymbolicTargetWindow.radius. Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition source G Q Z p s (st:derives G (state Q Z p s)):derives G (ty Q (Succ(s 1))(s 2)(s 5)(srt(s 6))).
 Proof. exact (and_left _ _ _ (and_left _ _ _ (and_left _ _ _ (and_right _ _ _ st)))). Defined.

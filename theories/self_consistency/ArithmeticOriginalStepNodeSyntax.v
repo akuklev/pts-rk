@@ -1,6 +1,6 @@
 (** Bounded quadratic node-count invariant for the literal original step graph. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticDigitSubstitution
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticCallSyntax ArithmeticCallBounds
@@ -52,11 +52,11 @@ Proof. apply alls_bounded,point_bounded. Qed.
 Lemma point_rename W R V T C H K t n u s f : rename_formula f (point W R V T C H K t n u s)=point (rename_term f W) (rename_term f R) (rename_term f V) (rename_term f T) (rename_term f C) (rename_term f H) (rename_term f K) (rename_term f t) (rename_term f n) (rename_term f u) (rename_term f s).
 Proof. unfold point,count;cbn [rename_formula];rewrite ArithmeticTermNodesProgram.fact_rename,step_rename,result_rename;reflexivity. Qed.
 Lemma at_rename W R V T C H K t f : rename_formula f (at_code W R V T C H K t)=at_code (rename_term f W) (rename_term f R) (rename_term f V) (rename_term f T) (rename_term f C) (rename_term f H) (rename_term f K) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma point_subst W R V T C H K t n u s f : subst_formula f (point W R V T C H K t n u s)=point (subst_term f W) (subst_term f R) (subst_term f V) (subst_term f T) (subst_term f C) (subst_term f H) (subst_term f K) (subst_term f t) (subst_term f n) (subst_term f u) (subst_term f s).
 Proof. unfold point,count;cbn [subst_formula];rewrite ArithmeticTermNodesProgram.fact_subst,step_subst,result_subst;reflexivity. Qed.
 Lemma at_subst W R V T C H K t f : subst_formula f (at_code W R V T C H K t)=at_code (subst_term f W) (subst_term f R) (subst_term f V) (subst_term f T) (subst_term f C) (subst_term f H) (subst_term f K) (subst_term f t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst W R V T C H K t : inst t (property W R V T C H K)=at_code W R V T C H K t.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename W R V T C H K f : rename_formula (lift_rename f) (property W R V T C H K)=

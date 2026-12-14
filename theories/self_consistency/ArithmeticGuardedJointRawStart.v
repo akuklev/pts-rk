@@ -1,18 +1,17 @@
 (** Price the first raw digit of an original source child at the starting
     tower row. This bound retains the time available at a later firing. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticSourceLocations ArithmeticTermTowerBounds ArithmeticParallelPassObservation ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticProjectedSweepWindow ArithmeticProjectedNormalSweeps ArithmeticProjectedRawInput ArithmeticProjectedNormalInputs ArithmeticTypedSourceTransfer
  ArithmeticTypedSourceParallelEntries ArithmeticCapturedSourceScopes ArithmeticNeutralApplicationResiduals.
 Module ArithmeticGuardedJointRawStart.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticParallelPassObservation.ArithmeticParallelPassObservation.
+ ArithmeticParallelPassObservation.ArithmeticParallelPassObservation EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation price:=ArithmeticProjectedSweepWindow.start_value.
 Local Abbreviation seed:=ArithmeticProjectedSweepWindow.source. Local Abbreviation it:=ArithmeticTermTowerBounds.iterate. Local Abbreviation row:=ArithmeticNeutralApplicationResiduals.row.
 Local Abbreviation mods:=ArithmeticTypedSourceTransfer.models. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
-Local Ltac lift m e law:=let H:=fresh in pose proof (m _ e) as H;rewrite law in H;exact H.
 Local Opaque it.
 Definition scoped G mid p n x t r u y H (m:derives G (frame p))(v:derives G (row p n t x r u y H))
  (ns:derives G (Le n (seed mid)))(xs:derives G (Le x (seed mid)))(ts:derives G (Le t (seed mid)))(sa:sc G n x)(sb:sc G (Succ n)t):

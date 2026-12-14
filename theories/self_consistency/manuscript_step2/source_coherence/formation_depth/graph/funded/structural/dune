@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptFundedStructural)
+ (package pts-rk)
+ (theories Stdlib ManuscriptFundedImages ManuscriptFundedReplay ManuscriptFundedSource ManuscriptFundedApplication))

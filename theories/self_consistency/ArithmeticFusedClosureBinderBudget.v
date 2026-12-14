@@ -2,7 +2,7 @@
     logarithmic envelope. Charging its full code as a fresh entry bound
     would add an unnecessary exponent before every body call. *)
 From Stdlib Require Import Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticExponentLaws
  ArithmeticNumericEnvelopes ArithmeticVariableListBounds ArithmeticShiftEnvelopes ArithmeticCallEnvelope ArithmeticCallBounds
  ArithmeticEnvironmentLiftBudget ArithmeticFusedZeroBinderBudget ArithmeticFusedClosureBudget ArithmeticFusedRankOneReplaySyntax
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedClosureBinderBudget.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticSuccessorDeductions.ArithmeticSuccessorDeductions ArithmeticCallEnvelope.ArithmeticCallEnvelope ArithmeticTreeCodes.ArithmeticTreeCodes.
+ ArithmeticSuccessorDeductions.ArithmeticSuccessorDeductions ArithmeticCallEnvelope.ArithmeticCallEnvelope ArithmeticTreeCodes.ArithmeticTreeCodes EAProofTactics.ProjectField.
 Local Abbreviation val:=ArithmeticFusedRankOneReplaySyntax.sibling.
 Definition entry m:=ArithmeticVariableListBounds.exponent (val m) m.
 Definition input G m:derives G (Le m (entry m)).
@@ -162,7 +162,6 @@ Definition reserve G S N m h (HH:derives G (Le h m))
  (R:derives G (ArithmeticFusedRankOneReplaySyntax.room S N m)):
  derives G (ArithmeticFusedZeroReentry.reserve N (ArithmeticFusedZeroBinderBudget.data (entry m) h)).
 Proof.
- Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in field T].
  assert (BS:derives G (Le (ArithmeticFusedRankOneReplaySyntax.cost m) (ArithmeticHereditaryNormalSetup.syntax_bound N))) by
  (field R).
  assert (BW:derives G (Le (ArithmeticFusedRankOneReplaySyntax.cost m) (ArithmeticHereditaryNormalSetup.worker_bound N))) by

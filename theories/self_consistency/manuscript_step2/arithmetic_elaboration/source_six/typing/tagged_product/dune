@@ -1,0 +1,14 @@
+(rocq.theory
+ (name ManuscriptTaggedProduct)
+ (package pts-rk)
+ (modules Parts Principal Occurrence Action Rule6 Children Specimen Caller)
+ (theories
+  PTSrk PTSrk.SelfConsistency ManuscriptSourceCoherence ManuscriptFormationHeight
+  ManuscriptFormationJoin ManuscriptChosenClassifier ManuscriptArithmeticDecoration ManuscriptArithmeticElaboration ManuscriptArithmeticEquations
+  ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptComparisonCases
+  ManuscriptComparisonNodes ManuscriptCompoundWeak ManuscriptFormationGraph
+  ManuscriptFormedBinder ManuscriptGeneratedComparison
+  ManuscriptHeightEquality ManuscriptObservationCost ManuscriptPassLabels
+  ManuscriptPassRounds ManuscriptQuotedBinder ManuscriptSourceDecoration
+  ManuscriptSourceSix ManuscriptSourceStageTyping ManuscriptSourceTyping
+  ManuscriptSourceWrites ManuscriptUntaggedErasure Stdlib))

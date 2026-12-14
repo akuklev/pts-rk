@@ -1,7 +1,7 @@
 (** In both application source clauses, sorts and every de Bruijn variable
     satisfy the endpoint obligation. Three binary syntax shapes remain. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticFactTransport ArithmeticArgumentPruning ArithmeticBinaryConstructors
  ArithmeticSourceLocations ArithmeticSourceModelWitnesses ArithmeticSourcePremiseInduction ArithmeticSourceApplicationSelection ArithmeticSourceApplicationObservations
  ArithmeticSourceApplicationLeafCases ArithmeticSourceApplicationDeclarationOrigin ArithmeticOuterCodomainVariable ArithmeticOuterVariableEndpoint ArithmeticSelectedVariableClassifier
@@ -12,7 +12,7 @@ Module ArithmeticSourceApplicationHeadCases.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticSourceLocations.ArithmeticSourceLocations
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticSourcePremiseInduction.acted.
@@ -28,7 +28,6 @@ Local Abbreviation sorted:=ArithmeticWorkerBodyLabelledLambda.sorted.
 Local Abbreviation share:=ArithmeticTypedSourceParallelContractum.shared.
 Local Abbreviation lift_obs:=ArithmeticSourceApplicationObservations.lift.
 Local Ltac fields:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Local Ltac ren_target:=rewrite ArithmeticSourceApplicationObservations.target_ren,at_model_rename.
 Local Ltac ren_tag m H:=let z:=fresh in pose proof (m _ H) as z;cbn [rename_formula] in z;rewrite ArithmeticArgumentPruning.unary_rename in z;try rewrite ArithmeticSourceApplicationSelection.sub_ren in z;exact z.
 Local Ltac ren_obs G m O:=let z:=fresh in pose proof (lift_obs G _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ m O) as z;exact z.

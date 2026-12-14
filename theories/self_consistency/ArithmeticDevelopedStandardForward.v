@@ -2,7 +2,7 @@
     Standard reduct at the same context reads to that same value. The
     cutoff, datatype clocks and the checker for the target scope are independent. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedSourcePackets ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection
  ArithmeticDomainSyntax ArithmeticTypedModelSyntax ArithmeticFusedZeroSelection ArithmeticStandardChainSyntax ArithmeticStandardChainTransport ArithmeticStandardProgram
  ArithmeticReadbackCommonChain ArithmeticUniformSubstitutionReadback ArithmeticFusedSymbolicReadSubstitution ArithmeticProjectedRawInput ArithmeticModelCarrier
@@ -10,12 +10,11 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticDevelopedStandardForward.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation cm:=ArithmeticStandardChainSyntax.common. Local Abbreviation path:=ArithmeticStandardProgram.fact.
 Local Abbreviation chain:=ArithmeticStandardChainSyntax.chain. Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation price W d:=(ArithmeticElementaryForwardCapacity.limit(Add W d)). Local Abbreviation co:=ArithmeticReadbackCommonChain.result.
-Local Ltac lift m h law:=let v:=fresh in pose proof(m _ h)as v;rewrite law in v;exact v.
 Definition result G n u z X:=forall J f K e,mv G J f->derives J(conditions K)->derives J(read K(rn f n)(rn f u)e(rn f z))->derives J(rename_formula f X).
 Definition fixed G K W R N H S n t d z i u X (mk:derives G(conditions K))(m:derives G(cm W R N H S))
  (start:derives G(co W R N S n t d z))(su:derives G(fact R(Succ W)Scope[n;u]))(reach:derives G(path W S n t i u))

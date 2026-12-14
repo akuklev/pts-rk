@@ -3,7 +3,7 @@
     original operations. Lambda classification is inherited from the source
     entry through the actual shifts. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticAdditionOrder ArithmeticCallSyntax ArithmeticCallBounds ArithmeticDiscreteOrder ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticGroundHornSyntax ArithmeticBoundedClauseSyntax ArithmeticLocalAssignments ArithmeticWitnessAssignments ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryCarrier ArithmeticFactTransport ArithmeticModelCarrier
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedShiftLambda
@@ -103,7 +103,7 @@ Definition box P:=Add (lb (maps P)) (qb (offsets P)).
 Definition row P d:=Imp (Le d (height P)) (alls 3 (box P) (point (lift 3 P) (up 3 d) (Var 2) (Var 1) (Var 0))).
 Definition previous P d:=exists_block 3 (box P) (observed (lift 3 P) (up 3 d) (Var 2) (Var 1) (Var 0)).
 Definition invariant P:=row (ren Datatypes.S P) (Var 0).
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 
 Lemma beginning_ren P g:rename_formula g (beginning P)=beginning (ren g P).
 Proof. unfold beginning;cbn [rename_formula];rewrite sufficient_ren,ArithmeticOffsetEnvironmentSyntax.source_scoped_rename,!ArithmeticCheckerFacts.fact_rename,ArithmeticHereditaryNormalSyntax.environment_rename,entry_get_ren,replaced_rename;unfold rank;destruct high;reflexivity. Qed.

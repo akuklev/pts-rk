@@ -1,19 +1,18 @@
 (** The stored endpoint permission funds the actual lambda component
     comparison after the generated site's object-language substitution. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticCheckerProgram
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticCheckerProgram
  ArithmeticDevelopedSourceChecks ArithmeticDevelopedSourcePolicy ArithmeticDevelopedSourceDecode ArithmeticFusedSelectedQueryPolicy
  ArithmeticFusedSelectedIndexedQuery ArithmeticFusedPathDeclarationNestedBook ArithmeticFusedPathDeclarationImmediatePrice ArithmeticFusedOccurrenceCopyInterface ArithmeticUniformRankedNodes
  ArithmeticUniformSweepSite ArithmeticRankedRedexCases ArithmeticSelectedStampWitness ArithmeticOffsetSubstitutionSetup ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticFusedPathDeclarationNestedSite.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation st:=subst_term. Local Abbreviation sx:=ArithmeticSelectedStampWitness.sub. Local Abbreviation sp:=ArithmeticOffsetSubstitutionSetup.subst_parameters.
 Local Abbreviation ss:=ArithmeticSuperdevelopmentSubstitutionInduction.sub. Local Abbreviation env:=ArithmeticFusedSelectedQueryPolicy.env.
 Local Abbreviation allow:=ArithmeticUniformSweepSite.allowed. Local Abbreviation permit:=ArithmeticDevelopedSourcePolicy.permission.
 Local Abbreviation matrix:=ArithmeticFusedSelectedIndexedQuery.matrix. Local Abbreviation read0:=ArithmeticFusedOccurrenceCopyInterface.reading.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation model:=ArithmeticRankedRedexCases.model_at. Local Abbreviation rank:=ArithmeticRankedRedexCases.entry.
 Local Abbreviation lam:=(binary TLam).
-Local Ltac get h:=first[exact h|exact(and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h)in get z].
 Theorem at_site G X Z P w base Q U D V T oh th p q k s L t d g h (f:=env p)
  (source:derives G(allow(permit X Z P w base Q U D V T oh th)p q))(mp:derives G(model(pars p)))
  (query:derives G(matrix(sx f X)(st f Z)(sp f P)(ss f w)k s))(head:derives G(Eq(s 6)(lam L t)))

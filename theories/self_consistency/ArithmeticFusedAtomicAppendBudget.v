@@ -1,7 +1,7 @@
 (** The existing reset allowance also pays for the larger atomic append.
     Entry replay keeps its original budget; appending uses the reset width. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCallBounds
  ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticWorkerConstructionSetup ArithmeticWorkerConstructionSyntax
  ArithmeticWorkerConstructionOperations ArithmeticHereditaryNaturalitySetup ArithmeticFusedFutureEnvironmentStep ArithmeticFusedSpineExtension
@@ -25,7 +25,7 @@ Local Abbreviation data:=ArithmeticUniformRawReplacement.data_limit.
 Local Abbreviation syn:=ArithmeticUniformRawReplacement.syntax_limit.
 Local Abbreviation env B:=(ArithmeticIteratedEnvironmentBounds.target_limit (syn B) (data B)).
 Local Abbreviation get:=ArithmeticEnvironmentLookupShiftConstruction.limit.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in getH T].
+Local Ltac getH H := ea_project H.
 Definition budget m:=ArithmeticFusedRankOneResetReplay.width (ArithmeticFusedRankOneReplaySyntax.sibling m).
 Lemma budget_ren m f:rename_term f (budget m)=budget (rename_term f m).
 Proof. unfold budget;rewrite ArithmeticFusedRankOneResetReplay.width_ren,ArithmeticFusedRankOneReplaySyntax.sibling_ren;reflexivity. Qed.

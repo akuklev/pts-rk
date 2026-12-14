@@ -1,7 +1,7 @@
 (** A captured body that selects its newest argument returns the same graded
     subject and classifier, including when the argument is a neutral application. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryProgram ArithmeticHereditaryInversion ArithmeticRelativeHornActions ArithmeticRelativeHornArguments
@@ -18,7 +18,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryProgram.ArithmeticHereditaryProgram ArithmeticRelativeHornActions.ArithmeticRelativeHornActions
  ArithmeticRelativeHornArguments.ArithmeticRelativeHornArguments ArithmeticRelativeHornCases.ArithmeticRelativeHornCases
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation var:=(unary TVar).
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
@@ -72,7 +72,6 @@ Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation point s v seed g:= (ArithmeticFusedResidualResult.point (local s v) (worlds s v) seed g).
 Local Abbreviation terminal s v seed g t A:=(ArithmeticFusedResidualObservation.validity (worlds s v) seed g (node Zero (depth v) (context v) t A)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 Section Body.
 Variables (G:list formula) (O:parameters) (s:setup) (v:frame) (P Q:ArithmeticTypingOffsetParameters.parameters).
 Variables (m q clock k C E u a B b r y V seed g arg T X:term).

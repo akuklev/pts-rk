@@ -1,0 +1,74 @@
+{
+  "archive_sha256": "bb4af5f17aa7e973b33b00309ee1f9ea777be451da96a808bf56e27da6da5d74",
+  "predecessor": "d767f8626655d2f450c323762caef6d5d3f7a66a963aa5630a9a2c9d2c8dbdef",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "units": {
+    "GroundBinderValue": {
+      "source": "2559167a5645a308b3adae1ca8c9087f463eddd69ab747817eb7399d60f98b60",
+      "object": "0c482cafa4d38f36da10e6b5d36a1ed25516ad99ea3c2393a7cc9e7961f08819",
+      "closed": 1
+    },
+    "GroundBinderEstimate": {
+      "source": "bb612bbd2728aec9e890ad00e33fbd012c995568454a3f8b620a14521c3ed153",
+      "object": "42c3f0ed47b49f470b78f2c3a8b5fbed1e84df2ecc2f2fd841539255c98a73af",
+      "closed": 1
+    },
+    "GroundBinderBudget": {
+      "source": "8793b44c3d80d7005f3e26f179cc3d1edbe5b8872160c56a2c073e02eeb9fa12",
+      "object": "bec4de405322aca78bb27a3bf491ce880b4f927c1524b3a7d768b698f222c771",
+      "closed": 1
+    },
+    "GroundBinderEvaluated": {
+      "source": "a7b44ac337ccc6559aa495ddbc17d766f4f0e799c57d9110b5b4484843ba2788",
+      "object": "595bdeeeeee6063d3d6d58fd240f46a8aea8c78c87689fd3d734fd5bd54ae3b2",
+      "closed": 1
+    }
+  },
+  "dependency_rechecks": [
+    "GroundProofAtoms",
+    "GroundProofOrder",
+    "GroundProofCases",
+    "GroundProofRanks",
+    "GroundEmitRules",
+    "GroundProofSubstitution"
+  ],
+  "ascription_object": "ecb3a03e35a6a3e51b01bf42bcc8546bb40ef528eb042c6790d0115c590eae22",
+  "reports": 6,
+  "loaded": 830,
+  "direct": [
+    "Pi1Limits.GroundBinderValue",
+    "Pi1Limits.GroundBinderEstimate",
+    "Pi1Limits.GroundBinderBudget",
+    "Pi1Limits.GroundBinderEvaluated",
+    "Pi1Limits.GroundProofAtoms",
+    "Pi1Limits.GroundProofOrder",
+    "Pi1Limits.GroundProofCases",
+    "Pi1Limits.GroundProofRanks",
+    "Pi1Limits.GroundEmitRules",
+    "Pi1Limits.GroundProofSubstitution",
+    "OpenRangeAudit.GroundEvaluatedProbe",
+    "Stdlib.Arith.PeanoNat",
+    "Corelib.ssr.ssrunder"
+  ],
+  "inherited": 817,
+  "uncovered": 0,
+  "files": {
+    "GroundEvaluatedProbe.v": "8fea5ff4b1d5045203bc4e0a5fa5964cc316aad28e05f7d5b2a4a85cc055a002",
+    "verify-binder-evaluated.py": "0f1807fce7004cd1a4d5f6df1a0630b899e7fb346054b036aea99e42a0af1699",
+    "evaluated-coverage.json": "297c50f5c84042b856b535cf8c76274956eaa8a8b31e0cc9e57aeabacf587d37",
+    "evaluated-kernel.log": "4a0ebe5dd2e2acd90d5c7b32a33ba310fcdf42344fc153a948f24773665c102f",
+    "evaluated-kernel.json": "6a9d7b8adf027949528bbdcf8cfa8309f51632d62b9c0ef2213da87db90b8150",
+    "evaluated-ascription.log": "e66065cea92ca726277ca2c04977824622c138e82382c361ee3c20d070c14739",
+    "evaluated-ascription.json": "58ea8aefb281383fcd5061c6718f3c36892310f4ab5cc914f967662dd3a0051d",
+    "evaluated-version.log": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76",
+    "GroundBinderValue.v": "2559167a5645a308b3adae1ca8c9087f463eddd69ab747817eb7399d60f98b60",
+    "GroundBinderValue-producer.log": "33d8fcd23135e65c5baed70b7c534ae00e5024a389400e9a8fa438026d4ae97e",
+    "GroundBinderEstimate.v": "bb612bbd2728aec9e890ad00e33fbd012c995568454a3f8b620a14521c3ed153",
+    "GroundBinderEstimate-producer.log": "1ee5ed4830166283a8da4185791d5e112cfd67a27976c822b830d748e6d0a64b",
+    "GroundBinderBudget.v": "8793b44c3d80d7005f3e26f179cc3d1edbe5b8872160c56a2c073e02eeb9fa12",
+    "GroundBinderBudget-producer.log": "db6aa9f6d8676585a0dd9d63b56f6d7b6f1f1a6aae5d22b72ad58c2a14f0e683",
+    "GroundBinderEvaluated.v": "a7b44ac337ccc6559aa495ddbc17d766f4f0e799c57d9110b5b4484843ba2788",
+    "GroundBinderEvaluated-producer.log": "33d8fcd23135e65c5baed70b7c534ae00e5024a389400e9a8fa438026d4ae97e"
+  },
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+}

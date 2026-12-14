@@ -1,6 +1,6 @@
 (** Open a computed head and its operational return before constructing the caller observation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticClauseFormula ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureGuardedFrame ArithmeticFusedFutureGuardedWorld ArithmeticFusedResidualResult
  ArithmeticFusedMemoryCall ArithmeticFusedCapturedActivation ArithmeticFusedCapturedMemory ArithmeticFusedCapturedPrefix ArithmeticFusedCapturedNumerics ArithmeticFusedCapturedOrigin
@@ -19,7 +19,7 @@ Module B:=ArithmeticFusedCapturedSlotOriginReturn.ArithmeticFusedCapturedSlotOri
 Module P:=ArithmeticFusedCapturedPrefix.ArithmeticFusedCapturedPrefix.
 Local Abbreviation rn:=rename_term. Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi).
 Local Abbreviation seed0:=ArithmeticFusedFramedFunding.seed. Local Abbreviation level:=ArithmeticFusedPrepaidBudgetScale.absolute.
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Local Ltac move_at n bound0 G s v w z p O r call req i mv rd ca data here0:=
  pose (i:=fun j:nat=>n+j);
  match goal with |-derives (?aa::?H) _=>pose (mv:=ArithmeticFusedZeroFrameWitnesses.raised n bound0 G aa);

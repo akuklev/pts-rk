@@ -1,7 +1,7 @@
 (** Formation of the selected declaration survives substitution. Both
     classifier sorts are compared at their actual source typings. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer
  ArithmeticCapturedBinderRows ArithmeticParallelPassObservation ArithmeticTypingOffsetParameters ArithmeticFusedPathDeclarationHead ArithmeticFusedPathDeclarationSourceGrade
  ArithmeticFusedPathDeclarationSourcePrefix ArithmeticFusedPathDeclarationSelected ArithmeticFusedPathDeclarationChildLookup ArithmeticFusedPathDeclarationSortRanks ArithmeticFusedPathDeclarationSquarePrice
@@ -22,7 +22,7 @@ Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path. Local Abbreviati
 Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbreviation get Q C k U:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[C;k;U]).
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation op:=ArithmeticCapturedBinderRows.row. Local Abbreviation bp:=ArithmeticFusedPathDeclarationSquarePrice.bounds.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption]. Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Definition context_order G Q p q root D0 s D (hit:derives G(path Q p q(vertex root D0)s D)):derives G(Le(root 1)(s 1)).
 Proof.

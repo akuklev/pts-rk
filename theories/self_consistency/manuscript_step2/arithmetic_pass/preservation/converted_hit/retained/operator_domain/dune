@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptRetainedOperator)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticTyping ManuscriptPassLabels))

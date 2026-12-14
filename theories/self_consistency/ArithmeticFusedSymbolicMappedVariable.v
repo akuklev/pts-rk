@@ -1,19 +1,18 @@
 (** A mapped telescope and its typed substitution operand close the
     variable leaf of a sorted product subtree in all three index cases. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticFusedCompactVariableOrigin ArithmeticSortedLookupMap
  ArithmeticSubstitutionVariableCases ArithmeticFusedSymbolicVariableSource ArithmeticFusedSymbolicVariableTarget ArithmeticFusedSymbolicLookupGrade ArithmeticSourceModelWitnesses
  ArithmeticFactTransport ArithmeticArgumentPruning ArithmeticProjectedBinderWeakening ArithmeticTypedSourcePackets ArithmeticDiscreteOrder ArithmeticCallBounds.
 Module ArithmeticFusedSymbolicMappedVariable.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSubstitutionVariableCases.ArithmeticSubstitutionVariableCases.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSubstitutionVariableCases.ArithmeticSubstitutionVariableCases EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation srt:=(unary TSort). Local Abbreviation get Q D i c:=(fact (syntax_table Q)(Succ(syntax_bound Q)) Lookup [D;i;srt c]).
 Local Abbreviation map0 Q Z:=(ArithmeticSortedLookupMap.mapped (syntax_bound Q)(syntax_table Q)(syntax_bound Z)(syntax_table Z)).
 Local Abbreviation typed:=ArithmeticProjectedBinderWeakening.typed. Local Abbreviation needed:=ArithmeticFusedSymbolicVariableTarget.needed.
 Local Abbreviation facts:=ArithmeticFusedSymbolicVariableSource.facts. Local Abbreviation index:=ArithmeticFusedSymbolicVariableSource.index.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition guard q k i:=match q with Below=>Le (Succ i)k|Selected=>Eq Zero Zero|Above=>Le k i end.
 Lemma guard_ren q k i f:rename_formula f (guard q k i)=guard q (rn f k)(rn f i). Proof. destruct q;reflexivity. Qed.

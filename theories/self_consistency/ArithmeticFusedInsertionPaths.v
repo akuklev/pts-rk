@@ -3,7 +3,7 @@
     Reachability is membership in every closed subset of a fixed finite
     carrier containing the source. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticInductionSyntax ArithmeticClauseRenaming ArithmeticSuccessorDeductions ArithmeticCallBounds ArithmeticFiniteSets ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
   ArithmeticDiscreteOrder ArithmeticDigitBounds ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts
   ArithmeticStructuralCallBounds ArithmeticFiniteComprehension ArithmeticFiniteSetActions ArithmeticBoundedDigits
@@ -23,7 +23,7 @@ Module Q:=ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
 Module I:=ArithmeticFusedFutureInsertions.ArithmeticFusedFutureInsertions.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation sb:=subst_term.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in field K].
+Import EAProofTactics.ProjectField.
 Definition box P:=Add (W.reach P) (I.box (W.core P)).
 Definition node s n D t A:=tuple_term [s;n;D;t;A].
 Definition limit P:=let b:=box P in node b (Add b b) b b b.

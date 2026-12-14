@@ -1,0 +1,127 @@
+{
+  "head": "2990dd55",
+  "sources": [
+    "ReadInduction",
+    "PathSyntax",
+    "PositiveInputs",
+    "OriginalStep",
+    "CallerRead"
+  ],
+  "source_lines": 1007,
+  "stages": {
+    "ReadInduction": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-sort-read-path/check.sh",
+        "ReadInduction.v"
+      ],
+      "start": "2026-11-29T12:13:35.844825+00:00",
+      "end": "2026-11-29T12:13:45.746635+00:00",
+      "seconds": 9.9,
+      "exit": 0,
+      "log_sha256": "ad20ade118472e80a06d7b77ef7aa254dfe471bb54d84d956add76314657dbba",
+      "closed": 2,
+      "source_sha256": "a32c04e4fd2ecc8cbc1514e861ed7f0c2f37ab7e14434c5cde3948784ee81f9a",
+      "object_sha256": "e41251383916dae6ad9438ddfa2777434cc6f47e3dd216ffec83148c626aec86"
+    },
+    "PathSyntax": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-sort-read-path/check.sh",
+        "PathSyntax.v"
+      ],
+      "start": "2026-11-29T12:13:35.842063+00:00",
+      "end": "2026-11-29T12:13:45.176378+00:00",
+      "seconds": 9.3,
+      "exit": 0,
+      "log_sha256": "18da0d8810fc5b2a0a4262494350110add4f8ed9e04243376eac325efa33b53e",
+      "closed": 2,
+      "source_sha256": "133ba1cda40b2b45f04e2b28a16ab4e5b7e7f35376995951e66fe46acad2219b",
+      "object_sha256": "a3b18f2cc72ca0e226770ee83820c16f4cf3b42bb136b6d3d5d336e713d7917b"
+    },
+    "PositiveInputs": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-sort-read-path/check.sh",
+        "PositiveInputs.v"
+      ],
+      "start": "2026-11-29T12:13:45.182089+00:00",
+      "end": "2026-11-29T12:13:46.868196+00:00",
+      "seconds": 1.7,
+      "exit": 0,
+      "log_sha256": "842c154c2752e87f668b152f8b1ef2076dc99c98ed31b60ad7a7b1f9582446b1",
+      "closed": 6,
+      "source_sha256": "cf242ba3e849ed7e93470cb0ec426c2789331e464108a3f5ad8d832aa3b9ae71",
+      "object_sha256": "d9561e3b90a70e0c298f6aae6bb5ca6fd1b7b7624d40712d0f1966ba45f26be3"
+    },
+    "OriginalStep": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-sort-read-path/check.sh",
+        "OriginalStep.v"
+      ],
+      "start": "2026-11-29T12:13:46.874267+00:00",
+      "end": "2026-11-29T12:13:54.523053+00:00",
+      "seconds": 7.6,
+      "exit": 0,
+      "log_sha256": "88ec7d1aa05a1a4b9171f234167b60e3db9b5b1d8a7f995e9665a35aa491b94b",
+      "closed": 3,
+      "source_sha256": "7620004d01c4ba47b53807901790dfbf92a7c2b31e830f467cba9fdcb8811795",
+      "object_sha256": "e5a5626aa28f15110b265f0c6317eebed8bd39e648a6d5586979ede4d16951e0"
+    },
+    "CallerRead": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-sort-read-path/check.sh",
+        "CallerRead.v"
+      ],
+      "start": "2026-11-29T12:13:54.524857+00:00",
+      "end": "2026-11-29T12:14:02.240434+00:00",
+      "seconds": 7.7,
+      "exit": 0,
+      "log_sha256": "9c0342a895c1c112cec2547c68600f47febb6bb297b888794029951d93d53b6e",
+      "closed": 3,
+      "source_sha256": "37b5e6390b8c224ec5035d9a3f08d8981caed69de6788662dcdfda82ad584c63",
+      "object_sha256": "652fdcb1a9520bb85b026a720f4be307365d3400b78578a6ccc2c6e4501c3463"
+    }
+  },
+  "kernel": {
+    "command": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-sort-read-path/check.sh",
+      "kernel",
+      "-norec",
+      "SortPath.ReadInduction",
+      "-norec",
+      "SortPath.PathSyntax",
+      "-norec",
+      "SortPath.PositiveInputs",
+      "-norec",
+      "SortPath.OriginalStep",
+      "-norec",
+      "SortPath.CallerRead"
+    ],
+    "start": "2026-11-29T12:14:02.242569+00:00",
+    "end": "2026-11-29T12:14:12.058358+00:00",
+    "seconds": 9.8,
+    "exit": 0,
+    "log_sha256": "5acc4ceb9e4e3bb656f89c39e577dcc309dafb83b0a98cf9faf526908fdc37ca"
+  },
+  "comparison": "Focused VM check of five new roots. The input inventory pins every loaded prerequisite object. Whole-project CI and a fresh recursive check of this new package are separate.",
+  "setup": {
+    "command": [
+      "python3",
+      "/Users/akuklev/air/pts-rk/_build/step2-sort-read-path/actual_read.py"
+    ],
+    "start": "2026-11-29T12:13:35.733913+00:00",
+    "end": "2026-11-29T12:13:35.838711+00:00",
+    "seconds": 0.1,
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "loaded_objects": 3014,
+  "closed_reports": 16,
+  "archive": "normalized-read-chains.tar.gz",
+  "archive_sha256": "aab0d5aef8434f03dfdd9b317801abb014e09ec530d8c01c11c29659ceabf2eb",
+  "scope": "Entry.source_comparison restricts the actual remaining lambda source-entry gate to substituted classifiers outside a bounded identity-chain class. EA constructs its finite membership table from any syntactic chain word. Its length is an object variable and the actual destination type is arbitrary. Every intermediate weak contraction and transitivity step is supplied by the original rules in one paid checker. There is no original typing, equality or read script for an intermediate operand in the syntax-class assumptions. Two genuine native source families give original checked callers and reads at every standard depth, with a sort or a product as result. The general substituted classifier, arbitrary changing sweeps and the closed consistency theorem are open."
+}

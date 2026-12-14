@@ -1,0 +1,14 @@
+{
+  "worker": "l2hab",
+  "scratch": "/home/akuklev/pts-rk-step2.QkHy3sCq/beta-supply.gsYPkewW",
+  "feedback": [
+    {"module": "Returning", "host": "macOS", "exit": 1, "diagnostic": "Local Module did not accept the local attribute. Used a module alias."},
+    {"module": "Replay", "exit": 1, "diagnostic": "Qualified physical frame, rename composition, and arithmetic lemmas needed explicit imports."},
+    {"module": "Operand", "exit": 1, "diagnostic": "Renamed identifiers parsed as notation; qualified RetainedCut.Seed.start to select the budget theorem."},
+    {"module": "Guards", "exit": 1, "diagnostic": "Exposed the successor of the padded carrier before rewriting."},
+    {"module": "Guards", "runs_stopped": 2, "diagnostic": "Stopped isolated compiler PIDs 749766 and 750591 with SIGTERM. The timed trace located an expensive conversion at exact dest after rewriting only the outer bound. Explicitly normalized both renamed bounds and kept the pad opaque."},
+    {"module": "Guards", "exit": 1, "diagnostic": "Added an explicit import for pair_rename. The final proof also tightened the register bound from 120 levels to 29."},
+    {"module": "FundedSite", "exit": 1, "diagnostic": "Made the height of the original zero-grade query explicit at the final slot."},
+    {"module": "FundedSite", "exit": 0, "diagnostic": "The corrected final theorem compiled and printed Closed under the global context in the Linux development snapshot."}
+  ]
+}

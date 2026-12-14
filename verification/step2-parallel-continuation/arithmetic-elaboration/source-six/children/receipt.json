@@ -1,0 +1,32 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/source-six-children-c139_ncm",
+  "platform": "darwin",
+  "sources": {
+    "ManuscriptSourceSix.ApplicationChildren": "4123a25edbd31023609e92da998b2d32822ac4800a91200e7a8d738a52b7e91b",
+    "ManuscriptSourceSix.VariableSelection": "b96b9cac83ff94df565a7dc24e17c62bec899298ebf297b845a97155b9c4ed39",
+    "ManuscriptSourceSix.SelectionBounds": "918da2b24bba04cb2eabd82650db68e330f660c7b05eba73d3a5b9c0c7dfc1d4"
+  },
+  "compile_reports": {
+    "ManuscriptSourceSix.ApplicationChildren": 3,
+    "ManuscriptSourceSix.VariableSelection": 4,
+    "ManuscriptSourceSix.SelectionBounds": 2
+  },
+  "loadpath_sha256": "0af971a23c3e74baba24b18be7d61e9f349cf1326f389d2d201d8b8111a225d4",
+  "probes": [
+    "ApplicationChildren.decompose",
+    "ApplicationChildren.at_node",
+    "ApplicationChildren.from_original",
+    "VariableSelection.from_tree",
+    "VariableSelection.independent",
+    "VariableSelection.reflexivity",
+    "SelectionBounds.fields",
+    "SelectionBounds.both"
+  ],
+  "fully_checked": 2279,
+  "pristine_checked": 150,
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "c90defd13efb8f567e692b5098c45a0afc53ab03525a5ad2025e947334016385",
+  "driver_sha256": "ce5cbf08b63c27aeaa4dee472d3a4641a3230189c73057456e7299fb87812c70",
+  "evidence_sha256": "338ce4d3fd27ad6f83d5a5e85fcbea7c8e91c2b7e8a8da76bacce833f8106942"
+}

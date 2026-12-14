@@ -2,7 +2,7 @@
     compact scope and increased storage index are established on the very
     witness used by the arbitrary-cutoff map. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticDiscreteOrder ArithmeticNormalizedProgram
@@ -31,7 +31,7 @@ Local Abbreviation budget:=ArithmeticFusedAtomicAppendBudget.budget.
 Local Abbreviation stored:=ArithmeticFusedClosureBudget.stored.
 Local Abbreviation scope:=ArithmeticTypedEnvironmentSyntax.scoped.
 Local Abbreviation one:=(Succ Zero).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 
 Definition point K m q c n k E F:=And (M.image K c n k E F)
  (And (stored (norm m) (Succ q) F) (scope (C.source K) (Succ n) k F)).

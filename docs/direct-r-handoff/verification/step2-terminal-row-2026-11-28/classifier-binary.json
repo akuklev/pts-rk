@@ -1,0 +1,90 @@
+{
+  "compiler": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "platform": "Darwin",
+  "driver_sha256": "7a8ecf29bc9f91ff599c96252f0372c6ac484eefb515ee1c08eeb51654555a6e",
+  "source_pins": {
+    "ArithmeticFusedOccurrenceCopyRootedDeadline": "890a602c01ae809474c67de4cfa4145cefc0bde485922a8f295643f3db24e76a",
+    "ArithmeticFusedOccurrenceCopyRootedLayer": "b4b2c9a4a0d945d2234d83270095cee9c6e6c4ff9f54fa5871e60c300f712ff5",
+    "ArithmeticFusedOccurrenceCopyRootedNode": "48b8e64f004ea59399005f45af9924206bf9d582341ae87108ff1db2212085bb",
+    "ArithmeticDevelopedFilteredDeadline": "dcca20295d962cbdc7b7c06ee19e79fe02a542286ad5c6d58525bf97d4be9c82",
+    "ArithmeticDevelopedClassifierSites": "179a796659a952eb6881071f612ea76a58e02174442ad68332d4861a6c2beb9b"
+  },
+  "checks": [
+    {
+      "module": "ArithmeticDevelopedClassifierBinary",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedClassifierBinary.v"
+      ],
+      "start_utc": "2026-11-28T23:31:58.366811+00:00",
+      "end_utc": "2026-11-28T23:32:07.251395+00:00",
+      "seconds": 8.884,
+      "exit": 0,
+      "closed": 8,
+      "expected": 8,
+      "source_sha256": "1b1ed406719af52e5ceeff0c3ede58c081cd9512879b15bd3c0a378781c2b108",
+      "log": "ArithmeticDevelopedClassifierBinary.compile.log",
+      "log_sha256": "c4afa98a899da3e83661d1b10901e59ba7692f0ee30d0a7dd1ee9ce8d24b9d1d",
+      "object_sha256": "e0d295b7b05c6955c41db78749907ca3db9f8138178349b5087192b845bb49f9"
+    },
+    {
+      "module": "ArithmeticDevelopedClassifierOperators",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedClassifierOperators.v"
+      ],
+      "start_utc": "2026-11-28T23:31:58.367296+00:00",
+      "end_utc": "2026-11-28T23:32:07.070321+00:00",
+      "seconds": 8.703,
+      "exit": 0,
+      "closed": 6,
+      "expected": 6,
+      "source_sha256": "969557081b72a8ee798080c5b18cd8636ed25c2bd3e8a9cf408fa0832f7627d7",
+      "log": "ArithmeticDevelopedClassifierOperators.compile.log",
+      "log_sha256": "eaadf98500f53b1c1a57d7bb819b8d006533ce290d07d825b6705a427cf68e55",
+      "object_sha256": "38c3c38a5ba619f47d13ab3dc9bc639b6fc02740e3d4a37d9bcc1da3e1e951cc"
+    },
+    {
+      "module": "ArithmeticDevelopedClassifierLayers",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedClassifierLayers.v"
+      ],
+      "start_utc": "2026-11-28T23:32:07.070753+00:00",
+      "end_utc": "2026-11-28T23:32:12.269352+00:00",
+      "seconds": 5.199,
+      "exit": 0,
+      "closed": 2,
+      "expected": 2,
+      "source_sha256": "a4214f904a32cd1692dcb54c80338f8aa614491a0c68f5786ee5ded5285fba6f",
+      "log": "ArithmeticDevelopedClassifierLayers.compile.log",
+      "log_sha256": "cd8e26b6c0eea7d1e9d0ef6089a0ced92fd1fbfa2fd8f13e1c2f4417e7aa1a5b",
+      "object_sha256": "855b6dc0d681f8c2a6b0c9768e9159455d1b524e5ac2d485cfe4ed261a6bb746"
+    },
+    {
+      "module": "ArithmeticDevelopedClassifierRoot",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedClassifierRoot.v"
+      ],
+      "start_utc": "2026-11-28T23:32:12.269759+00:00",
+      "end_utc": "2026-11-28T23:32:21.403367+00:00",
+      "seconds": 9.134,
+      "exit": 0,
+      "closed": 5,
+      "expected": 5,
+      "source_sha256": "4e939d31711158bc6f53eeb5aa6fe060492743b543b0c3cefaae1fb42f9d6e9d",
+      "log": "ArithmeticDevelopedClassifierRoot.compile.log",
+      "log_sha256": "837bff385e0af445de8a3d3ea10f67b561f043f4337e9a4baee7ceb30c6cad30",
+      "object_sha256": "8db94bbd0465169de850ffe21e54606fb1bff2133865afef09207eee7096073c"
+    }
+  ],
+  "closed": 21
+}

@@ -1,17 +1,16 @@
 (** An accepting hereditary substitution fixes its ordinary contractum when
     that contractum is already normal. The worker grade is unrestricted. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticNormalizedProgram ArithmeticFusedHigherReadback
  ArithmeticFusedOuterComparison ArithmeticFusedOuterCompareRows ArithmeticFusedZeroSelection ArithmeticFusedZeroModelChoice ArithmeticTypedModelSyntax ArithmeticTypedSourceTransfer ArithmeticModelCarrier
  ArithmeticPolynomialWorkerScope ArithmeticFusedDomainQuotation ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax ArithmeticQuoteOutputSyntax ArithmeticTypedSourcePackets.
 Module ArithmeticFusedHigherNormalRaw.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum.
 Local Abbreviation work N r n U t v:=(ArithmeticHereditaryFacts.fact (worker_table N)(Succ (worker_bound N)) ArithmeticHereditaryProgram.SubstituteForm [r;Zero;n;t;U;v]).
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame. Local Abbreviation sub:=ArithmeticParallelPassViewSyntax.contracted.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition cost N q n x:=let d:=sum [n;x] in sum [syntax_bound N;normal_bound N;q 2;ArithmeticPolynomialWorkerScope.capacity d;ArithmeticFusedDomainQuotation.capacity d].
 Lemma cost_ren N q n x f:rn f (cost N q n x)=cost (rename_parameters f N)(ArithmeticParallelPassObservation.ren f q)(rn f n)(rn f x).
 Proof. unfold cost;rewrite ArithmeticFusedOuterComparison.sum_ren;cbn [map];rewrite ArithmeticPolynomialWorkerScope.capacity_rename,ArithmeticFusedDomainQuotation.capacity_rename;unfold sum;cbn [fold_right rename_term];reflexivity. Qed.

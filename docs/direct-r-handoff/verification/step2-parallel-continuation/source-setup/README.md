@@ -1,0 +1,7 @@
+# Source reserve and zero-rank translation
+
+The original tower reserve covers 16,384 positions for each visited source stage, followed by the probe setup and all literal pass degrees. The source check also constructs the original formation of Bottom and its selected classifier. At an arbitrary original scope, the auxiliary syntax translation constructs a bounded output with zero ranks on every product. [Source slots](../../../../../theories/self_consistency/manuscript_step2/arithmetic_pass/size/SourceSlots.v) · [Translation](../../../../../theories/self_consistency/manuscript_step2/source_coherence/UntaggedTotal.v)
+
+A cache-disabled macOS build of the frozen 1,990 project modules passed eight named assumption reports. Rocq 9.2.0 recursively checked 2,189 libraries and the 150-library pristine build produced the same kernel context. The inventory records the precise revision of the translation constructors. Their later shift and substitution clients have separate checks. [Receipt](macos.json) · [Commands and logs](macos-evidence.tar.gz) · [Frozen sources and verifier](sources.tar.gz)
+
+Extract the source archive in a fresh directory and run `opam exec -- python3 -u linux.py` in the pinned environment. Generate a snapshot from the working tree with `python3 docs/direct-r-handoff/verification/step2-parallel-continuation/terminal-separation/package.py --source-setup /private/tmp/pts-source-setup-current`.

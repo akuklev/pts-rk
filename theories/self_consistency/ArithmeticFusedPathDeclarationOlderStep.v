@@ -2,7 +2,7 @@
     adjacent offsets make the parent source classifier exactly the next
     target classifier. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup
  ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticSourceModelWitnesses
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypingOffsetOrigin
@@ -24,7 +24,7 @@ Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbrevia
 Local Abbreviation sub:=O.substitutions. Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset.
 Local Abbreviation get Q C i T:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[C;i;T]).
 Local Abbreviation code F t:=(fact(O.out_original F)(Succ(O.out_bound F))Code[t]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 
 Definition initial G Q F T A budget r (ready:derives G(cfg Q F T A budget r)):

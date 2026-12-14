@@ -1,0 +1,148 @@
+{
+  "started": "2026-11-29T07:34:13.593981+00:00",
+  "host": "Darwin arm64",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "input_manifest_sha256": "fe6121325d783877d27fd3c4f5f54836a876897c90e914e87c7cfcfdfd0da82a",
+  "suite": "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci",
+  "versions": {
+    "rocq --version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+    "ocamlc -version": "4.14.2",
+    "dune --version": "3.23.1",
+    "switch_packages": [
+      "rocq-core.9.2.0",
+      "rocq-equations.1.3.2+9.2",
+      "rocq-prover.meta.1",
+      "rocq-stdlib.9.1.0"
+    ]
+  },
+  "directory": "/Users/akuklev/air/pts-rk/_build/step2-remote/original-binder-equality/verified-6cyue29j",
+  "stages": {
+    "EqualityCall": {
+      "command": "+ [[ EqualityCall.v == kernel ]]",
+      "start": "2026-11-29T07:34:13.789189+00:00",
+      "end": "2026-11-29T07:34:20.272553+00:00",
+      "elapsed_s": 6.486,
+      "exit": 0,
+      "log": "EqualityCall.log",
+      "sha256": "9a702772c1138a2e04f523e448d4641d944b6d4c4aa5eb26b1de6825ef9957eb"
+    },
+    "EqualityReplay": {
+      "command": "+ [[ EqualityReplay.v == kernel ]]",
+      "start": "2026-11-29T07:34:20.292510+00:00",
+      "end": "2026-11-29T07:39:14.827203+00:00",
+      "elapsed_s": 294.533,
+      "exit": 0,
+      "log": "EqualityReplay.log",
+      "sha256": "491814f8a55368a0642d0c76a8403a54396adfabe6b5eb1fabe3ea5b168742da"
+    },
+    "ProductEquality": {
+      "command": "+ [[ ProductEquality.v == kernel ]]",
+      "start": "2026-11-29T07:39:14.843171+00:00",
+      "end": "2026-11-29T07:39:28.186042+00:00",
+      "elapsed_s": 13.344,
+      "exit": 0,
+      "log": "ProductEquality.log",
+      "sha256": "d514bd6c3d4a302af30b9537308476fecc0df9e0b3697e0f8bceb6c22636e7f1"
+    },
+    "LambdaEquality": {
+      "command": "+ [[ LambdaEquality.v == kernel ]]",
+      "start": "2026-11-29T07:39:28.195635+00:00",
+      "end": "2026-11-29T07:39:48.231998+00:00",
+      "elapsed_s": 20.036,
+      "exit": 0,
+      "log": "LambdaEquality.log",
+      "sha256": "391197c6176d6864fdf9d916390dc4b149161fb0eeed1e8d109c6230924a4a8f"
+    },
+    "Entry": {
+      "command": "+ [[ Entry.v == kernel ]]",
+      "start": "2026-11-29T07:39:48.243070+00:00",
+      "end": "2026-11-29T07:40:12.481673+00:00",
+      "elapsed_s": 24.239,
+      "exit": 0,
+      "log": "Entry.log",
+      "sha256": "596fb36e6df60ca6740c83bad439049a72e9974b36b493cec0c0ec9e10c3be26"
+    },
+    "kernel": {
+      "command": "+ [[ kernel == kernel ]]",
+      "start": "2026-11-29T07:40:12.490605+00:00",
+      "end": "2026-11-29T07:40:54.636119+00:00",
+      "elapsed_s": 42.145,
+      "exit": 0,
+      "log": "kernel.log",
+      "sha256": "55479d8da6c4b7019876f69aade7b86a7e6f000d36e2269eecdd79cdaeaa1a04"
+    },
+    "additional-libraries": {
+      "command": "+ [[ kernel == kernel ]]",
+      "start": "2026-11-29T07:40:54.662878+00:00",
+      "end": "2026-11-29T07:41:37.030427+00:00",
+      "elapsed_s": 42.368,
+      "exit": 0,
+      "log": "additional-libraries.log",
+      "sha256": "63262db7811eebb90b94ff02d4e5eaaed3d3240082d0c030440234e7d533f496"
+    }
+  },
+  "modules": {
+    "EqualityCall": {
+      "source_sha256": "80fb33c819427337766718303cef71e80255e7e1005971c7a32e043e963b3c47",
+      "vo_sha256": "dbb109dfd91b3642aa14183c5ef55ee81ffc30e7db6527a017b88a6678db895b",
+      "closed": [
+        "ask",
+        "align"
+      ]
+    },
+    "EqualityReplay": {
+      "source_sha256": "9e984dd90b92a401768afe1ba1e515e2db2c9fd97282639a1d1dde58d7091181",
+      "vo_sha256": "f51949bda3f92542f85e3c3fab3a02a32c117fd3887570244a2f7ecaf637df7e",
+      "closed": [
+        "product",
+        "lambda"
+      ]
+    },
+    "ProductEquality": {
+      "source_sha256": "d85f03266459d2bf46e0c17fe94fa6a92ccad57bd0adc5c92ef8afa10ff24579",
+      "vo_sha256": "4dd1b817fb52eac23f6106908765d16cfcd12b4694cbb46a208591e346f797ce",
+      "closed": [
+        "at_launch",
+        "original_local"
+      ]
+    },
+    "LambdaEquality": {
+      "source_sha256": "8d846825dcf9e811d1c8ef90905c546a3bc7aafde590034060ace87f7c9e61e2",
+      "vo_sha256": "e79b7a7665589c3938efb9e5a063154ffd13396b6151232593be01f695e3d885",
+      "closed": [
+        "at_launch",
+        "original_local"
+      ]
+    },
+    "Entry": {
+      "source_sha256": "9441597493a44d07fa0d077523a47b54058775bb4714a8554ac2e358a0fdaa9e",
+      "vo_sha256": "6b510b59e513a13b99799312d030f2ff90b484f71e932e20a8eea073af4147c7",
+      "closed": [
+        "product",
+        "lambda"
+      ]
+    }
+  },
+  "scope": "Original product equality and lambda equality at exact slots 12 and 13 of all_layouts.",
+  "additional_libraries": {
+    "baseline_inventory": "_build/step2-remote/original-binder-weakening/verified-vxn_95ap/kernel.log",
+    "baseline_log_sha256": "7a431b45f26365322acb2217f79c8233f2c9a70d884860b571c0d99054feeab9",
+    "current_count": 2752,
+    "shared_count": 2743,
+    "roots_checked": [
+      "OriginalBinderEquality.Entry",
+      "OriginalBinderEquality.EqualityCall",
+      "OriginalBinderEquality.EqualityReplay",
+      "OriginalBinderEquality.LambdaEquality",
+      "OriginalBinderEquality.ProductEquality",
+      "OriginalTraversal.AtMiddle",
+      "OriginalTraversal.CaseData",
+      "OriginalTraversal.MiddleCalls",
+      "OriginalTraversal.SourceTrans"
+    ],
+    "baseline_recursive_log": "_build/step2-remote/original-weakening-extension/verified-6f3crmvq/recursive.log"
+  },
+  "finished": "2026-11-29T07:41:37.073273+00:00",
+  "archive": "original-weakening-binder-equality.tar.gz",
+  "archive_sha256": "cdcec35a26745b8377abe69e797925fda9986386a1ae66e056beb63683f25746"
+}

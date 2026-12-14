@@ -2,7 +2,7 @@
     identification of its result in a comparison table, and an independently
     observed normal endpoint. No replacement call at the target is assumed. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDomainDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticFusedZeroReplaySyntax ArithmeticFusedZeroReplay
  ArithmeticRawReplacementProgram ArithmeticRawReplacementCarrier ArithmeticRawNormalRecovery ArithmeticFusedZeroReentry ArithmeticRawNormalRecoverySyntax
@@ -12,7 +12,7 @@ Module ArithmeticFusedRawEndpoint.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation size:=ArithmeticFusedZeroReentry.size.
 Local Abbreviation reserve:=ArithmeticFusedZeroReentry.reserve.
 Local Abbreviation raw:=ArithmeticFusedZeroReplaySyntax.raw.
@@ -20,7 +20,6 @@ Local Abbreviation raw_model:=ArithmeticFusedZeroReplaySyntax.raw_model.
 Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation work:=ArithmeticUniformRawReplacement.inputs.
 Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition model G P B A (run:forall J g,move G J g->forall T,derives J (raw_model (rename_parameters g P) (rename_term g B) T)->derives J (rename_formula g A)):
  derives G A.
 Proof. eapply ex_elim;[exact (ArithmeticRawReplacementProgram.exists_model G B (syntax_table P) (Succ (syntax_bound P)) (Succ B))|].

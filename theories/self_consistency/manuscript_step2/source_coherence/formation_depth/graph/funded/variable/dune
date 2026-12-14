@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptFundedVariable)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptPassRounds ManuscriptFormationGraph ManuscriptFundedApplication ManuscriptFundedFrame
+  ManuscriptFundedEntrance ManuscriptFundedSource ManuscriptFundedDepth ManuscriptCutOffset
+  ManuscriptCutScope ManuscriptCutContext ManuscriptCompactPrice ManuscriptPricedCuts
+  ManuscriptPassCertificateCost ManuscriptErasureSubstitute ManuscriptFundedStructural
+  ManuscriptFundedReplay ManuscriptFundedLookup ManuscriptFundedWeakLookup))

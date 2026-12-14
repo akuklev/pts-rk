@@ -1,0 +1,21 @@
+{
+  "archive": "original-typed-product-detour.tar.gz",
+  "archive_sha256": "ef513a10a9726e4b6ccc25c658b40f03b92791ef393aa90406ffca49b2354f00",
+  "verification": "verification.cIJrdIrj",
+  "receipt_sha256": "fab9f3dd3d2544bc5603c732bda2748c1ebc8982910f82dd667b4a7df58858d8",
+  "source_manifest_sha256": "afeea76d483d6cedbb33d424ec79acbd0c403a4afc18ff1337bd2e76e3182b6e",
+  "proof_object_manifest_sha256": "d2ce1bc52ce2e91d924b4173b14e45b98692ade463515ccdea5e9b565da83aad",
+  "direct_inputs_manifest_sha256": "9cce2e73156cdd7e3016ed2664974a4166e8e515e3d953738f478a57426aaf7d",
+  "entries_verified": 141,
+  "verified_utc": "2026-11-29T08:57:13.283766+00:00",
+  "focused_compiles": 16,
+  "kernel_exit": 0,
+  "closed_assumption_reports": 27,
+  "previous_attempt": {
+    "path": "verification.tkf0ubP6",
+    "failed_stage": "Interfaces",
+    "exit": 1,
+    "cause": "Missing outer logical module qualifier on the rule-9 assumptions query. Corrected in the audit source."
+  },
+  "scope": "Transport across the original beta/application/beta detour at the recorded grade. Arbitrary conversion midpoints remain open."
+}

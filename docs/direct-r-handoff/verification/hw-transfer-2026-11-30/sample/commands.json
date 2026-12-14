@@ -1,0 +1,79 @@
+[
+  {
+    "command": [
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/ocamlrun",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/work/roots/repository/build/bin/hw-translate",
+      "ea-source",
+      "2S",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/phi",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/DoubleS"
+    ],
+    "exit": 0,
+    "stdout": "PASS EA source: cut 2S; written to /Users/akuklev/air/pts-rk/_build/hw-nov30/example01/DoubleS\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/ocamlrun",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/work/roots/repository/build/bin/hw-translate",
+      "nat-target",
+      "0",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/phi",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/Nat0"
+    ],
+    "exit": 0,
+    "stdout": "PASS full NAT target: written to /Users/akuklev/air/pts-rk/_build/hw-nov30/example01/Nat0\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/ocamlrun",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/work/roots/repository/build/bin/hw-checker",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/EA.proof"
+    ],
+    "exit": 0,
+    "stdout": "ACCEPT\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/ocamlrun",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/work/roots/repository/build/bin/hw-translate",
+      "ea-proof",
+      "2S",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/phi",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/EA.proof",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/returned.proof",
+      "--candidate",
+      "0",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/H.proof"
+    ],
+    "exit": 0,
+    "stdout": "PASS EA-to-H: cut 2S; margin 0; 12 EA lines; 12 H lines; certificate and numerical code checked; written to /Users/akuklev/air/pts-rk/_build/hw-nov30/example01/returned.proof\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/ocamlrun",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/work/roots/repository/build/bin/hw-checker",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/returned.proof"
+    ],
+    "exit": 0,
+    "stdout": "ACCEPT\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/ocamlrun",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/work/roots/repository/build/bin/hw-translate",
+      "ea-proof",
+      "S",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/phi",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/EA.proof",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/wrong.proof"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "REJECT source proof target differs from the requested exact EA interpretation\n"
+  }
+]

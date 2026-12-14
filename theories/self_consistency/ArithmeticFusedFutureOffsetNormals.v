@@ -1,7 +1,7 @@
 (** Normality of the mapped simultaneous environment, including when it has
     no entries. The induction uses the literal finite map at each offset. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDigitSubstitution ArithmeticCallBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryCarrier ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticModelCarrier ArithmeticFactTransport ArithmeticWorkerConstructionSetup ArithmeticOffsetEnvironmentSetup ArithmeticOffsetEnvironmentSyntax ArithmeticOffsetEnvironmentBridge
@@ -18,7 +18,7 @@ Local Abbreviation ms:=ArithmeticOffsetEnvironmentSyntax.mapped.
 Local Abbreviation lb:=ArithmeticOffsetEnvironmentSetup.map_bound.
 Local Abbreviation sb:=ArithmeticOffsetEnvironmentSetup.completion_bound.
 Local Abbreviation wb:=ArithmeticOffsetEnvironmentSetup.target_bound.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition start P:=And (ArithmeticFusedFutureEnvironmentStep.fixed (work P) (maps P) (observer P) (budget P)) (And (Le (height P) (ArithmeticOffsetEnvironmentSetup.base_bound (maps P)))
  (And (ArithmeticOffsetEnvironmentSyntax.source_scoped (maps P) (depth P) (arity P) (env P)) (normalenv (K P) (depth P) (env P)))).
 Definition point P d H:=Imp (out (maps P) d (depth P) (arity P) (env P) H) (normalenv (K P) (Add (depth P) d) H).

@@ -2,7 +2,7 @@
     membership of the actual readback result in the same finite grammar.
     Every binder uses the variable produced by its own original Shift. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticCapturedBinderRead ArithmeticCapturedBinderRows ArithmeticBinderSkeletonGrammar ArithmeticBinderSkeletonSyntax
  ArithmeticFiniteComprehension ArithmeticFiniteSetActions ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticSourceModelWitnesses ArithmeticStrongInduction ArithmeticInductionSyntax
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula ArithmeticShiftVariableShape ArithmeticFusedPathDeclarationTreeReadClock ArithmeticFusedPathDeclarationTreeReadLeaves
@@ -16,7 +16,7 @@ Module C:=ArithmeticFusedPathDeclarationTreeReadClock.ArithmeticFusedPathDeclara
 Local Abbreviation before:=ArithmeticInductionSyntax.before. Local Abbreviation rn:=rename_term. Local Abbreviation mem:=ArithmeticFiniteComprehension.member.
 Local Abbreviation var:=(unary TVar). Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation binder:=ArithmeticCapturedBinderRead.binder.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
+Local Ltac take m h law := ea_transport m h law.
 Definition under_shift G Q X n k name u t raw h z (mq:derives G(conditions Q))(earlier:derives G(C.at_code Q X t))
  (size:derives G(Le t(normal_bound Q)))(keep:derives G(mem X t))(shift:derives G(fact(syntax_table Q)(Succ(syntax_bound Q))Shift[Zero;var name;u]))
  (op:derives G(row Q n k u t raw h z)):derives G(mem X z).

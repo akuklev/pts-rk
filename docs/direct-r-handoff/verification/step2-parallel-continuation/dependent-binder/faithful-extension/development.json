@@ -1,0 +1,170 @@
+{
+  "description": "Registered Dune feedback for the extension, both typing binders and the final linked caller. The frozen production audit is recorded separately in receipt.json.",
+  "runs": [
+    {
+      "run": "run.FfJNF7",
+      "started": "2026-12-02T08:17:10Z",
+      "completed": "2026-12-02T08:17:36Z",
+      "exit": 1,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/measured/Contract.vo",
+      "log_path": "_build/rocq-dev-logs/run.FfJNF7/build.log",
+      "log_sha256": "40c58e70d9abf7de43088ab3ab8e340a685540267a186d76f6bb7b2f90ea09d8",
+      "first_diagnostic": [
+        "./theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/measured/Contract.v",
+        53,
+        "No such goal."
+      ]
+    },
+    {
+      "run": "run.mOGELn",
+      "started": "2026-12-02T08:18:15Z",
+      "completed": "2026-12-02T08:18:42Z",
+      "exit": 0,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/measured/Contract.vo",
+      "log_path": "_build/rocq-dev-logs/run.mOGELn/build.log",
+      "log_sha256": "97c77da341166ba181cb727f9abbafb26a1c376c7bc56933895a85f34e810e9b",
+      "first_diagnostic": null
+    },
+    {
+      "run": "run.nwN3CU",
+      "started": "2026-12-02T08:33:40Z",
+      "completed": "2026-12-02T08:34:32Z",
+      "exit": 1,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Site.vo",
+      "log_path": "_build/rocq-dev-logs/run.nwN3CU/build.log",
+      "log_sha256": "5970907bc2047c01763249ec86f82540b51744f3cad35c4e044d0c26d6cf77e9",
+      "first_diagnostic": [
+        "./theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Stage.v",
+        6,
+        "Cannot load ManuscriptFormationHeight.Depth: no physical path bound to\nManuscriptFormationHeight"
+      ]
+    },
+    {
+      "run": "run.d8I62v",
+      "started": "2026-12-02T08:45:56Z",
+      "completed": "2026-12-02T08:48:33Z",
+      "exit": 0,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Zero.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Read.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Wide.vo",
+      "log_path": "_build/rocq-dev-logs/run.d8I62v/build.log",
+      "log_sha256": "32766ab69095441ae549794b07379bf58d802e6d78411e2a299a63a3e9578c11",
+      "first_diagnostic": null
+    },
+    {
+      "run": "run.5GfFgz",
+      "started": "2026-12-02T08:58:58Z",
+      "completed": "2026-12-02T09:00:24Z",
+      "exit": 0,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Address.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Any.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Canonical.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Literal.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Physical.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Position.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Scope.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Wide.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/Banks.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/Dispatch.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/Introduce.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/Split.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/contract/Literal.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/contract/Measured.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Bindings.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Site.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Successor.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Zero.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/measured/Contract.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/measured/Empty.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Frame.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Install.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Prepare.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Stage.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Board.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Fixed.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Funds.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Offer.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Read.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Select.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Stage.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/receiver/Prefix.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/receiver/Receiver.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/receiver/Schedule.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/receiver/Scheduled.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/variable/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/variable/usage/Caller.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Compact.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Context.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Declaration.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Grades.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Invert.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Payment.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Write.vo",
+      "log_path": "_build/rocq-dev-logs/run.5GfFgz/build.log",
+      "log_sha256": "3f4a81cac5dc49be68cfc4a4aa5f0c621d8ef8576993082372257f747089ffd2",
+      "first_diagnostic": null
+    },
+    {
+      "run": "run.uD6MQh",
+      "started": "2026-12-02T09:03:40Z",
+      "completed": "2026-12-02T09:04:46Z",
+      "exit": 1,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Branches.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/flexible/Frame.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_writes/AtBinder.vo",
+      "log_path": "_build/rocq-dev-logs/run.uD6MQh/build.log",
+      "log_sha256": "ca9ded4f31b261f1dd9e0f39478b6112b748e6fe182e68ad74ead316480f34da",
+      "first_diagnostic": [
+        "./theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Branches.v",
+        33,
+        "The reference ArithmeticBinaryConstructors.binary_rename was not found\nin the current environment."
+      ]
+    },
+    {
+      "run": "run.aBy75J",
+      "started": "2026-12-02T09:05:27Z",
+      "completed": "2026-12-02T09:06:35Z",
+      "exit": 0,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Branches.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/domain_choice/Extended.vo",
+      "log_path": "_build/rocq-dev-logs/run.aBy75J/build.log",
+      "log_sha256": "c4caccb058c2e61f44aa28f8cee842c0f6ff2b2ef6e9331be95282684375b9a6",
+      "first_diagnostic": null
+    },
+    {
+      "run": "run.hVpz4T",
+      "started": "2026-12-02T09:06:51Z",
+      "completed": "2026-12-02T09:07:23Z",
+      "exit": 0,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Assemble.vo",
+      "log_path": "_build/rocq-dev-logs/run.hVpz4T/build.log",
+      "log_sha256": "b133c1ec9d2b60603e07b2bdcf1f3f832e94439f65721e0d5fc413497817cd10",
+      "first_diagnostic": null
+    },
+    {
+      "run": "run.kOMyp8",
+      "started": "2026-12-02T09:08:36Z",
+      "completed": "2026-12-02T09:09:04Z",
+      "exit": 1,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/First.vo",
+      "log_path": "_build/rocq-dev-logs/run.kOMyp8/build.log",
+      "log_sha256": "a4fd0fdf87fc245c0b06fe972cdb513412a1ce81bfd0ec7a119961f24a226da9",
+      "first_diagnostic": [
+        "./theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/First.v",
+        23,
+        "The reference pair_term was not found in the current environment."
+      ]
+    },
+    {
+      "run": "run.AubSyY",
+      "started": "2026-12-02T09:12:12Z",
+      "completed": "2026-12-02T09:13:32Z",
+      "exit": 1,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Endpoint.vo",
+      "log_path": "_build/rocq-dev-logs/run.AubSyY/build.log",
+      "log_sha256": "5cf2e97b0b3479f2dfd1a2417dca63d7077b0f300a9fe162b77f8bb8bbae8e63",
+      "first_diagnostic": [
+        "./theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/First.v",
+        44,
+        "The reference acted was not found in the current environment."
+      ]
+    },
+    {
+      "run": "run.TG47xa",
+      "started": "2026-12-02T09:15:40Z",
+      "completed": "2026-12-02T09:16:59Z",
+      "exit": 0,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Address.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Any.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Canonical.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Literal.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Matrix.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Physical.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Position.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Scope.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Tables.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Wide.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_funds/Binders.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_use/Source.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_writes/AtBinder.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_writes/Node.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_writes/Trace.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_writes/Write.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Assemble.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Branches.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/First.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Opening.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/Banks.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/Dispatch.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/Introduce.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/Split.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/contract/Literal.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/contract/Measured.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/domain_choice/Domain.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/domain_choice/Extended.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Bindings.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Site.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Successor.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Zero.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/flexible/Frame.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/flexible/Install.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/flexible/Stage.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/measured/Contract.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/measured/Empty.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Frame.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Install.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Prepare.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Stage.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Board.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Fixed.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Funds.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Offer.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Read.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Select.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Stage.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/receiver/Prefix.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/receiver/Receiver.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/receiver/Schedule.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/receiver/Scheduled.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/variable/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/variable/usage/Caller.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Compact.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Context.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Declaration.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Grades.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Invert.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Payment.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Write.vo",
+      "log_path": "_build/rocq-dev-logs/run.TG47xa/build.log",
+      "log_sha256": "f07020bd25d2d8a2661f3ec848dc45c4198e57f932961b5fa3c91dc4e35180eb",
+      "first_diagnostic": null
+    },
+    {
+      "run": "run.NOQP0C",
+      "started": "2026-12-02T09:17:57Z",
+      "completed": "2026-12-02T09:18:53Z",
+      "exit": 1,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/literal_binder/Family.vo",
+      "log_path": "_build/rocq-dev-logs/run.NOQP0C/build.log",
+      "log_sha256": "511bd7ebaa5e31728b5bb98f41b37e2c45d829a4305fc64a81774c9b729af39c",
+      "first_diagnostic": [
+        "./theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/literal_binder/Family.v",
+        29,
+        "Cannot infer the type of G."
+      ]
+    },
+    {
+      "run": "run.X5ScZD",
+      "started": "2026-12-02T09:21:04Z",
+      "completed": "2026-12-02T09:22:11Z",
+      "exit": 0,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/literal_binder/Endpoint.vo",
+      "log_path": "_build/rocq-dev-logs/run.X5ScZD/build.log",
+      "log_sha256": "3c583a5e9a74f51b2f2d4b36b0f5912bea7f05c2a9c1aa6d90ea7d2435e12d89",
+      "first_diagnostic": null
+    },
+    {
+      "run": "run.w2HL8f",
+      "started": "2026-12-02T09:22:29Z",
+      "completed": "2026-12-02T09:22:31Z",
+      "exit": 0,
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Address.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Any.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Canonical.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Literal.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Matrix.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Opening.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Physical.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Position.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Scope.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Tables.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/arbitrary/Wide.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_funds/Binders.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_use/Board.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_use/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_use/Source.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_writes/AtBinder.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_writes/Node.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_writes/Trace.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binder_writes/Write.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Assemble.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Branches.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/First.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/binders/Opening.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/Banks.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/Dispatch.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/Introduce.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/Split.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/contract/Literal.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/dispatch/contract/Measured.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/domain_choice/Domain.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/domain_choice/Extended.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Bindings.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Site.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Successor.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/extension/Zero.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/flexible/Frame.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/flexible/Install.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/flexible/Stage.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/literal_binder/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/literal_binder/Family.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/measured/Contract.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/measured/Empty.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Frame.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Install.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Prepare.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/newest/Stage.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Board.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Fixed.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Funds.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Offer.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Read.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Select.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/prefix/Stage.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/receiver/Prefix.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/receiver/Receiver.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/receiver/Schedule.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/receiver/Scheduled.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/variable/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/variable/usage/Caller.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Compact.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Context.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Declaration.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Grades.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Invert.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Payment.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/faithful_extension/writes/Write.vo",
+      "log_path": "_build/rocq-dev-logs/run.w2HL8f/build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_diagnostic": null
+    }
+  ],
+  "final_run": "run.w2HL8f"
+}

@@ -2,7 +2,7 @@
     the compact worker. The worker heads themselves bound the two answers.
     The temporary binder observer and its witness width disappear. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticJointEnvironment ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameActions
@@ -20,7 +20,7 @@ Module V:=ArithmeticFusedZeroFrameWitnesses.ArithmeticFusedZeroFrameWitnesses.
 Module J:=ArithmeticJointEnvironment.ArithmeticJointEnvironment.
 Module T:=ArithmeticFusedMixedTelescope.ArithmeticFusedMixedTelescope.
 Local Abbreviation rn:=rename_term.
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let h':=constr:(and_right _ _ _ h) in field h'].
+Import EAProofTactics.ProjectField.
 
 Definition support O K S b n k C E:=And (conditions K)
  (And (Le (syntax_bound K) (syntax_bound S)) (And (Le (worker_bound K) (worker_bound S))

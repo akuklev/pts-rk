@@ -1,0 +1,42 @@
+[
+  {
+    "m": 0,
+    "key_h": 10,
+    "redex_h": 7,
+    "midpoint_h": 3,
+    "key_bits": 876,
+    "midpoint_bits": 6
+  },
+  {
+    "m": 1,
+    "key_h": 12,
+    "redex_h": 9,
+    "midpoint_h": 7,
+    "key_bits": 3599,
+    "midpoint_bits": 108
+  },
+  {
+    "m": 2,
+    "key_h": 14,
+    "redex_h": 11,
+    "midpoint_h": 11,
+    "key_bits": 14043,
+    "midpoint_bits": 1717
+  },
+  {
+    "m": 3,
+    "key_h": 16,
+    "redex_h": 13,
+    "midpoint_h": 15,
+    "key_bits": 56018,
+    "midpoint_bits": 27471
+  },
+  {
+    "m": 4,
+    "key_h": 18,
+    "redex_h": 15,
+    "midpoint_h": 19,
+    "key_bits": 224067,
+    "midpoint_bits": 439521
+  }
+]

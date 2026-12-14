@@ -1,0 +1,117 @@
+{
+  "namespace": "ManuscriptPricedNested",
+  "mode": "Single-job direct compilation of each changed source against the local warm dependency closure. Combined recursive and pristine acceptance belongs to the integration run.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed_reports": 9,
+  "units": {
+    "Physical": {
+      "source_sha256": "a87885c951e4e006b6bbdcc88b73802643c7a4c49fd59829d2adaf7c3efd38c4",
+      "object_sha256": "df6301646023e168bb4cd82b3187c09aac79cb137f44e3e5ddd7f8969ff0f1e8",
+      "closed": [
+        "matrix",
+        "scoped"
+      ],
+      "stage": "stages/Physical-1796104138457114000.json",
+      "log": "stages/Physical-1796104138457114000.log",
+      "start": 1796104138.457116,
+      "end": 1796104142.064416,
+      "exit": 0
+    },
+    "Signed": {
+      "source_sha256": "16db348ff0667533927e08d7b3464e9ef9bb797ce645c8a91d0a0d947521eedc",
+      "object_sha256": "4db09c77aceb2e34abcf65e24fd36f2f912ff6f6bc402a4903dce6d10d2e179a",
+      "closed": [
+        "finish"
+      ],
+      "stage": "stages/Signed-1796104142065836000.json",
+      "log": "stages/Signed-1796104142065836000.log",
+      "start": 1796104142.0658429,
+      "end": 1796104146.456855,
+      "exit": 0
+    },
+    "Endpoint": {
+      "source_sha256": "6707b5c1eed2d3cafd23294a8f683b5747b5f5f77a98316cd663aa6225e53280",
+      "object_sha256": "b3459fa23f9d8d37b73893b7c9b1418944f418c143e7a6c7dbb37aca44482274",
+      "closed": [
+        "construct",
+        "universal"
+      ],
+      "stage": "stages/Endpoint-1796104168571716000.json",
+      "log": "stages/Endpoint-1796104168571716000.log",
+      "start": 1796104168.571718,
+      "end": 1796104176.179518,
+      "exit": 0
+    },
+    "Literal": {
+      "source_sha256": "2211acbe890d1c872c046a23c48272b9267a642e80947ce8ad77fd0c598f37be",
+      "object_sha256": "582b771763ca9666ff770c8eb0069041417a76edda1367c5de21306685d00f82",
+      "closed": [
+        "weak_layout",
+        "strong_layout"
+      ],
+      "stage": "stages/Literal-1796104146458075000.json",
+      "log": "stages/Literal-1796104146458075000.log",
+      "start": 1796104146.458081,
+      "end": 1796104149.576583,
+      "exit": 0
+    },
+    "Ascription": {
+      "source_sha256": "98ddea1c50f9a3b2738eb501c74d7ba8fc7f8fa7c422045a4692a931e7d9e252",
+      "object_sha256": "e646b3567263be382e642ffb1d35ceb4a6a166e57d313dabe65db7ee3e3f88b8",
+      "closed": [
+        "weak",
+        "strong"
+      ],
+      "stage": "stages/Ascription-1796104176180388000.json",
+      "log": "stages/Ascription-1796104176180388000.log",
+      "start": 1796104176.18039,
+      "end": 1796104183.6964731,
+      "exit": 0
+    }
+  },
+  "earlier_errors": [
+    {
+      "unit": "Signed",
+      "exit": 1,
+      "log": "stages/Signed-1796104024307271000.log"
+    }
+  ],
+  "preflight": "The first registered Generate import detected a digest mismatch with the pre-registration Leaf overlay. All final sources built against the same registered dependency set in extra.json.",
+  "physical_dependencies": {
+    "ManuscriptPricedFireClosed.Matrix": {
+      "source_sha256": "4a64a7566cff1418b785aa3a047c8afc13a92a374e5cd49dbc8dd75990d49a50",
+      "object_sha256": "1e56c92ae4dd795b489e5de0769a8ea49e093bbaef229e23de24b09ab3d54299",
+      "object": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/closed/Matrix.vo"
+    },
+    "ManuscriptPricedFireClosed.Registers": {
+      "source_sha256": "0ece8b2de07c219a6b371e3091b0bf2cde72d41e5dd3dde0ac0c8838e59f32ed",
+      "object_sha256": "ca321627b6ca8fa3b51dcaa7cb97d8d141a307bc54cfe6b1ed34631e3c791775",
+      "object": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/closed/Registers.vo"
+    },
+    "ManuscriptPricedFireOne.Leaf": {
+      "source_sha256": "bb581b850e071129f6c8f510c23a562949db74e54a406f0fb9fe9c9425511c48",
+      "object_sha256": "f261974118c5ea0c858dadb94edaebaf9bae6c7d03c9df46838eff7f22aec09d",
+      "object": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/one/Leaf.vo"
+    },
+    "ManuscriptPricedFireOne.Strong": {
+      "source_sha256": "89fab377313546db6977802a94b0993310bcff79e6dfe1fd393a2b661bf4260d",
+      "object_sha256": "271cb2a8713ce59991ed7287a0b1a6defc60678cdef028324fdb6518cdca9627",
+      "object": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/one/Strong.vo"
+    },
+    "ManuscriptPricedPositive.Endpoint": {
+      "source_sha256": "e704236f581b8c8b418f3af13158d70e62878ebee82891352351feab8ebb4ac7",
+      "object_sha256": "ebb082d61e0f22dc97fe75c886d43fa217956c727b9d74141f492dbd3784d491",
+      "object": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/positive/Endpoint.vo"
+    },
+    "ManuscriptPricedPositive.Guards": {
+      "source_sha256": "d5f26a873c8a1a654893020a8d703a3f3c731f68c2a6ec9d2906f74687e2dcdf",
+      "object_sha256": "4ed826f54b02c966cda36af3698362a02e9aad91d0d8528c0374b107ca794665",
+      "object": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/positive/Guards.vo"
+    },
+    "ManuscriptPricedFireBody.Nested": {
+      "source_sha256": "6c9b3a3d4cc9cad838965a6769283b27ab802d60c749cf07afd9cb9ba006387a",
+      "object_sha256": "23b3013b1c8434af5b0549627af857ce9f6226a774ecf6dd8c91027901efd3a9",
+      "object": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/body/Nested.vo"
+    }
+  }
+}

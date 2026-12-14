@@ -1,0 +1,88 @@
+{
+  "library": "ManuscriptMeasuredEqConversion",
+  "private_objects": "_build/dec2-measured-eq-conversion",
+  "production_target": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/conversion/Endpoint.vo",
+  "endpoints": [
+    "Endpoint.at_rule",
+    "Endpoint.classified",
+    "Endpoint.components"
+  ],
+  "units": {
+    "Rows": {
+      "exit": 0,
+      "sha256": {
+        "Rows.v": "84abfa4388667f5ccd0b5d0dd0334bb1f8c04ddd676ee7dc0266d6fa26c7ac08",
+        "Rows.log": "76930a05c7693d262669a01cce5de3df99eb0e669559af4f692fc466672b8436",
+        "Rows.vo": "baa85c908309a6a78d0c7ce70adf0a28abdf493e6eb8b2b30f5465976ee54e1c"
+      },
+      "closed": [
+        "guard",
+        "charge"
+      ]
+    },
+    "Write": {
+      "exit": 0,
+      "sha256": {
+        "Write.v": "c65c4be8b433bfd52367afcb061b56e80c1f971a62b67a4a5fbc69aa09effa5d",
+        "Write.log": "959434026771a7e5c589ab651b6e0474b3f1a7a5d63519d8bf10cae5de84f7e1",
+        "Write.vo": "59238d00c379ab5d809447733fc02ab91a1ab77dc8b8750cc394c1a6c4714337"
+      },
+      "closed": [
+        "keyed"
+      ]
+    },
+    "Publish": {
+      "exit": 0,
+      "sha256": {
+        "Publish.v": "829512250fab0b413b67c4271f8d1f176f73a990249f75e201945b470d54d2f5",
+        "Publish.log": "8007d0ac0d66229c86523c1f1a92fdfd39071bed316827bc299009d0658b13f0",
+        "Publish.vo": "a8c05c2c665d4d31096a779ec80f1d914eae2a1e943174585ce0223f5fbb78ab"
+      },
+      "closed": [
+        "at_tables",
+        "saved"
+      ]
+    },
+    "Endpoint": {
+      "exit": 0,
+      "sha256": {
+        "Endpoint.v": "384d010aedf078f67c7a3846945185a6890e04225fa1c65882a91f4523cc4f27",
+        "Endpoint.log": "cbc31d61b603d66f26481d516ded53cd5e254615447083407914f9f8610a71e3",
+        "Endpoint.vo": "3f8e420fa8b2f5f2f5ac63373d28ba827bc45c0a27df15bd7207c583ec6ed036"
+      },
+      "closed": [
+        "components",
+        "at_rule",
+        "classified"
+      ]
+    }
+  },
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "stanza_sha256": "eac16aca659baf9ceb8b53532bfd0225aa804006f364c8c57a76c3443f9f1e4d",
+  "integration": "Local Dune stanza added after successful direct compilation. Shared Dune acceptance is separate.",
+  "rule": "Both original rule-7 keys use the selected endpoint key and the identical physical second equality key. Each measured height is successor(codes[p;r]) and lies below the original rule-15 cap. Formation of B uses the right measured typing of the second equality.",
+  "kernel": {
+    "exit": 0,
+    "log_sha256": "da712382cf803b4ed92c14d0804033d731abcfe312f0b531f717efe36eac1fa9"
+  },
+  "pristine": {
+    "exit": 0,
+    "log_sha256": "587890a87d8e60d56f5ea1e7cfc73c7c1ee3fae487fea7545ab7ee8db1d88087"
+  },
+  "check_scope": "rocqchk -norec on the four new units with identical sorted context entries to pristine PTSrk.Ranks.",
+  "shared_binder_bank": {
+    "Bank": {
+      "source": "211867d63727368a2d9e920bd3c83814c850f9061a25cbff391d9fed285950cf",
+      "object": "e464612963f26c9b75e22b0afb9996f1d1375e38eebbc07ecc3fdaa855ed4ecd"
+    },
+    "Select": {
+      "source": "04ad2d0c670f99f9b3495fa23dfee96841041fcc85d869272ff2db4141591831",
+      "object": "a4f8ca3a37dcef8a1a75cf7f0d61e586c383ef6f4b5a3afe83959f33d1569563"
+    },
+    "Node": {
+      "source": "7fd51778b68f8466016a430c91fa00d097618d989b3047a084022741dc744085",
+      "object": "aa60f8908017d31f5ccfa822bcabb77f54a4398d029245cc1b7fa01815633809"
+    }
+  },
+  "archive_sha256": "048e8659da73e150e979648a1638dfd8a6d92e1baa0ebb4c2831b025626744de"
+}

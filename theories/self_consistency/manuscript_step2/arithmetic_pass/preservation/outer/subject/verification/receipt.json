@@ -1,0 +1,65 @@
+{
+  "namespace": "ManuscriptOuterSubject",
+  "mode": "Private single-job incremental Rocq compile on existing project dependencies",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/subject",
+  "dune_sha256": "c6640c47e3c5a947946b0edd786ea484bf23e560d58ee7b779ea56b5da82e79b",
+  "private_build": "_build/dec2-outer-subject",
+  "units": {
+    "Geometry": {
+      "exit": 0,
+      "start": "2026-12-02T00:34:15.431644+00:00",
+      "end": "2026-12-02T00:34:18.665059+00:00",
+      "closed": [
+        "store",
+        "ticket_room"
+      ],
+      "sha256": {
+        "Geometry.v": "d17a0b69666c0c25c02a5989a6f559dcdbb6d1ddc666051d1ca2d9d57fe6a676",
+        "Geometry.log": "9967cea2cfdbacad015d32a419f151bf0d24e7d46ae3b0d50fdf5db2577826bf",
+        "Geometry.vo": "d635cb2d43083f94cfce012a58ced9d599c908d57ffbf1e29aadd241cd907c2b"
+      }
+    },
+    "Join": {
+      "exit": 0,
+      "start": "2026-12-02T00:34:07.834828+00:00",
+      "end": "2026-12-02T00:34:11.567790+00:00",
+      "closed": [
+        "construct"
+      ],
+      "sha256": {
+        "Join.v": "1644bd1e688ba041b5a3d3ff72c3f509c669ffc67eac374d7749ecb9175172d6",
+        "Join.log": "b96cc5d0b94c4e416005283ac8f04a49da75ff191818f4555bf27f146ad7bcce",
+        "Join.vo": "af9dd96d10a4030a4cd4ab1198d914027723421c00d85c94090e3cc57768dab7"
+      }
+    },
+    "Endpoint": {
+      "exit": 0,
+      "start": "2026-12-02T00:35:32.208607+00:00",
+      "end": "2026-12-02T00:35:38.508584+00:00",
+      "closed": [
+        "read",
+        "subject"
+      ],
+      "sha256": {
+        "Endpoint.v": "b8381e96413eb948e5c2fd5f5185250ecc0b432316796fb8c318f857a79e706f",
+        "Endpoint.log": "a18349e98a423172ddd0e88edd77a4b54e9388a39bfbec93f9e1b88d66344c30",
+        "Endpoint.vo": "b2d6e5347ec658819425a209acce99e689a63882533a5ec93677f32d629a5b01"
+      }
+    }
+  },
+  "retained_site": {
+    "object": "_build/dec2-outer-retained/Site.vo",
+    "sha256": "18f4a8de7a22322c4910d2a4100876c3533ce48477074818b78e5f445da2ef37",
+    "source_sha256": "8ffdcfb1cda97af5de0e3110ea488d49312affa53a5ea5efaf6299b38578d23a"
+  },
+  "archive": {
+    "incremental.tar.gz": "437fd68167f17ee521f733cd659213a8b84d32b2a077d3ad0723beced772b683"
+  },
+  "scope": "Five closed Print Assumptions reports. Candidate/pristine acceptance and the combined outer driver are outside this private check.",
+  "development_fixes": [
+    "Added the equality and Lia imports to Geometry.",
+    "Mounted the dependency closure of the separately checked retained Site object.",
+    "Qualified ManuscriptPricedSubject.Result.put in the consumer adapter."
+  ]
+}

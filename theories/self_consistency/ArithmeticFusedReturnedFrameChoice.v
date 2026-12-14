@@ -1,7 +1,7 @@
 (** Select the ordinary rank-zero frame and its observer before inspecting any
     term or how an earlier application returned its value. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticTypingOffsetSetup ArithmeticTypingOffsetParameters ArithmeticHereditaryNormalSetup ArithmeticTypedModelSyntax ArithmeticJointEnvironment ArithmeticFusedWorkerRow
  ArithmeticFusedTerminalEnvironment ArithmeticFusedZeroFrameBounds ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameProvider ArithmeticFusedZeroInitialFrame
  ArithmeticFusedZeroSelection ArithmeticFusedZeroSelectionActions ArithmeticFusedZeroObserved ArithmeticFusedZeroModelGroup
@@ -58,7 +58,7 @@ Definition input O K J k C n D cap L e:=And (conditions O)(And (conditions K)(An
 Lemma input_ren O K J k C n D cap L e f:rename_formula f (input O K J k C n D cap L e)=
  input (rename_parameters f O)(rename_parameters f K)(rename_parameters f J)(rn f k)(rn f C)(rn f n)(rn f D)(rn f cap)(rn f L)(rn f e).
 Proof. unfold input,wf;cbn [rename_formula];rewrite !conditions_rename,Obs.room_ren,!ArithmeticCheckerFacts.fact_rename,ArithmeticJointEnvironment.environment_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
+Import EAProofTactics.ProjectGet.
 Definition use_at G O K J k C n D cap L e (a:nat->nat->term) X
  (M:derives G (input O K J k C n D cap L e))
  (M0:derives G (Group.point (Group.prefix (A.old O)(normal_bound O)(A.helpers O K k C n D cap L)(A.data O K k C n D cap L))(a 0)))

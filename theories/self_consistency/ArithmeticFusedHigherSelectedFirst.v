@@ -1,7 +1,7 @@
 (** At a literal selected-variable callee, the substituted normal lambda
     fires on the first greedy sweep. Retain the exact predecessor length
     and the three scoped digits from the original histories. *)
-From PTSrk.SelfConsistency Require Import ArithmeticBoundedDigits.
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticBoundedDigits.
 From Stdlib Require Import Lists.List.
 From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticTypedEnvironmentSyntax ArithmeticTypedShiftLambda ArithmeticHereditaryNormalSetup
@@ -12,13 +12,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherSelectedFirst.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticParallelPassObservation.ArithmeticParallelPassObservation.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticParallelPassObservation.ArithmeticParallelPassObservation EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation var:=(unary TVar). Local Abbreviation app:=(binary TApp). Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda.
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation cap:=ArithmeticApplicationResidualCases.capture.
 Local Abbreviation row:=ArithmeticNeutralApplicationResiduals.row. Local Abbreviation inputs:=ArithmeticScopedApplicationCases.inputs. Local Abbreviation paid:=ArithmeticProjectedSweepWindow.paid.
 Local Abbreviation moved:=ArithmeticSourceLocations.moved. Local Abbreviation mdl:=ArithmeticSourceLocations.at_model.
 Local Abbreviation whole:=ArithmeticReadbackParallelHistorySyntax.whole. Local Abbreviation left:=ArithmeticReadbackParallelHistorySyntax.left. Local Abbreviation right:=ArithmeticReadbackParallelHistorySyntax.right.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition exposed G p q n r u F V U k goal:=forall J g z f a,mv G J g->sc J (rn g n)f->sc J (rn g n)a->sc J (rn g n)z->
  derives J (Eq f (rn g U))->derives J (cap (ren g p)(ren g q)(ren g q)(rn g n)(rn g r)(rn g u)(rn g F)(rn g V)(rn g k) z f a)->derives J (rename_formula g goal).
 Definition digits G p q n r u F V U k J K goal:=forall C g z f a,mv G C g->sc C (rn g n)f->sc C (rn g n)a->sc C (rn g n)z->

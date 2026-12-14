@@ -1,0 +1,1060 @@
+{
+  "compiler": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "compiler_binary": "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq",
+  "compiler_sha256": "54241de9f796066f9cb09633ca16c09acaf75986bb3e6456877df4202801d3d7",
+  "load_paths_in_command_order": [
+    [
+      "-R",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories",
+      "Corelib"
+    ],
+    [
+      "-Q",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Ltac2",
+      "Ltac2"
+    ],
+    [
+      "-Q",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib",
+      "Stdlib"
+    ],
+    [
+      "-Q",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations",
+      "Equations"
+    ],
+    [
+      "-Q",
+      "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories",
+      "PTSrk"
+    ],
+    [
+      "-Q",
+      "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R",
+      "Interpretation_of_R"
+    ],
+    [
+      "-Q",
+      "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk",
+      "PTSrk.Combinatory"
+    ],
+    [
+      "-Q",
+      "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity",
+      "PTSrk.NormalizationComplexity"
+    ],
+    [
+      "-Q",
+      "/Users/akuklev/air/pts-rk/_build/step2-remote/classifier-addressed.ucYF8t",
+      "PTSrk.SelfConsistency"
+    ]
+  ],
+  "checker_script": "check.sh",
+  "checker_script_sha256": "7a8ecf29bc9f91ff599c96252f0372c6ac484eefb515ee1c08eeb51654555a6e",
+  "named_source_receipt": "verified.json",
+  "named_source_receipt_sha256": "f503e337b9675fb284c8cf72e75133ac6783bb498acdc23f4cca6816ca8fb5df",
+  "compile_order": [
+    "ArithmeticDevelopedClassifierBinary",
+    "ArithmeticDevelopedClassifierOperators",
+    "ArithmeticDevelopedClassifierLayers",
+    "ArithmeticDevelopedClassifierRoot",
+    "ArithmeticDevelopedClassifierOperatorCap",
+    "ArithmeticDevelopedClassifierAddressed"
+  ],
+  "modules": {
+    "ArithmeticDevelopedClassifierBinary": {
+      "source": "ArithmeticDevelopedClassifierBinary.v",
+      "module": "PTSrk.SelfConsistency.ArithmeticDevelopedClassifierBinary",
+      "sha256": "1b1ed406719af52e5ceeff0c3ede58c081cd9512879b15bd3c0a378781c2b108",
+      "receiver_imports": [],
+      "existing_project_imports": [
+        "EAProofTactics",
+        "StructuralCodes",
+        "ElementaryArithmeticSyntax",
+        "ElementaryArithmetic",
+        "ArithmeticEquality",
+        "ArithmeticLogicalDeductions",
+        "ArithmeticOrderDeductions",
+        "ArithmeticDiscreteOrder",
+        "ArithmeticCheckerProgram",
+        "ArithmeticRankedRedexProgram",
+        "ArithmeticRankedRedexCases",
+        "ArithmeticRankedOccurrenceInduction",
+        "ArithmeticRankedCompactRows",
+        "ArithmeticUniformRankedNodes",
+        "ArithmeticUniformStampObservers",
+        "ArithmeticUniformSweepNormal",
+        "ArithmeticUniformSweepSite",
+        "ArithmeticUniformSweepBeta",
+        "ArithmeticUniformSweepBetaSource",
+        "ArithmeticUniformContractumSupply",
+        "ArithmeticUniformSweepProvenance",
+        "ArithmeticUniformSweepWitness",
+        "ArithmeticFactTransport",
+        "ArithmeticClauseFormula",
+        "ArithmeticQuantifierBlocks",
+        "ArithmeticBoundedQuantifierBlocks",
+        "ArithmeticSourceModelWitnesses",
+        "ArithmeticSuperdevelopmentSubstitutionInduction",
+        "ArithmeticFusedSelectedOperandLookup",
+        "ArithmeticFusedOccurrenceCopyHead",
+        "ArithmeticFusedOccurrenceCopyTreeLive",
+        "ArithmeticFusedOccurrenceCopyInduction",
+        "ArithmeticFusedOccurrenceCopyCanonicalQuery",
+        "ArithmeticFusedOccurrenceCopyShiftQuery",
+        "ArithmeticFusedOccurrenceCopyRequests",
+        "ArithmeticDevelopedNormalDemand",
+        "ArithmeticDevelopedQueryInclusion",
+        "ArithmeticDevelopedFilteredDeadline",
+        "ArithmeticFusedOccurrenceCopyPolicy",
+        "ArithmeticFusedSelectedOrigins",
+        "ArithmeticFusedOccurrenceCopyDeep",
+        "ArithmeticFusedOccurrenceCopyMotive",
+        "ArithmeticFusedOccurrenceCopyActiveDeadline",
+        "ArithmeticDevelopedReturnCases",
+        "ArithmeticDevelopedReturnPrices",
+        "ArithmeticFusedOccurrenceCopyRootedDeadline",
+        "ArithmeticDevelopedNormalClass",
+        "ArithmeticDevelopedRigidReturn",
+        "ArithmeticTreeCodes"
+      ]
+    },
+    "ArithmeticDevelopedClassifierOperators": {
+      "source": "ArithmeticDevelopedClassifierOperators.v",
+      "module": "PTSrk.SelfConsistency.ArithmeticDevelopedClassifierOperators",
+      "sha256": "969557081b72a8ee798080c5b18cd8636ed25c2bd3e8a9cf408fa0832f7627d7",
+      "receiver_imports": [],
+      "existing_project_imports": [
+        "StructuralCodes",
+        "ElementaryArithmeticSyntax",
+        "ElementaryArithmetic",
+        "ArithmeticEquality",
+        "ArithmeticLogicalDeductions",
+        "ArithmeticOrderDeductions",
+        "ArithmeticDiscreteOrder",
+        "ArithmeticCheckerProgram",
+        "ArithmeticCheckerFacts",
+        "ArithmeticFactTransport",
+        "ArithmeticTreeDeductions",
+        "ArithmeticBinaryConstructors",
+        "ArithmeticRankedRedexProgram",
+        "ArithmeticRankedRedexCases",
+        "ArithmeticRankedOccurrenceInduction",
+        "ArithmeticRankedCompactRows",
+        "ArithmeticUniformRankedNodes",
+        "ArithmeticUniformStampObservers",
+        "ArithmeticUniformSweepBetaSource",
+        "ArithmeticSuperdevelopmentSubstitutionInduction",
+        "ArithmeticFusedOccurrenceCopyRootedLayer",
+        "ArithmeticFusedOccurrenceCopyActiveLayer",
+        "ArithmeticFusedOccurrenceCopyOperatorView",
+        "ArithmeticFusedOccurrenceCopyOperatorCases",
+        "ArithmeticFusedOccurrenceCopyHead",
+        "ArithmeticFusedOccurrenceCopyChoice",
+        "ArithmeticFusedOccurrenceCopyShiftQuery",
+        "ArithmeticFusedOccurrenceCopyCanonicalQuery",
+        "ArithmeticFusedOccurrenceCopyRequests",
+        "ArithmeticFusedOccurrenceCopySpineDemand",
+        "ArithmeticFusedOccurrenceCopySpineClosed",
+        "ArithmeticFusedOccurrenceCopySpineGenerated",
+        "ArithmeticFusedSelectedOperandLookup",
+        "ArithmeticDevelopedNormalClass",
+        "ArithmeticDevelopedNormalDemand",
+        "ArithmeticDevelopedFilteredDeadline",
+        "ArithmeticLiftedPassRows",
+        "ArithmeticOccurrenceCopyDescent",
+        "ArithmeticFusedOccurrenceCopyRigid",
+        "ArithmeticDevelopedRigidReturn",
+        "ArithmeticTreeCodes",
+        "ArithmeticFusedOccurrenceCopyTreeView",
+        "ArithmeticRankedSubstitutionNodeData",
+        "ArithmeticFusedOccurrenceCopySpinePrefix",
+        "ArithmeticFusedOccurrenceCopySpinePrefixOperators",
+        "ArithmeticOccurrenceVariableAction"
+      ]
+    },
+    "ArithmeticDevelopedClassifierLayers": {
+      "source": "ArithmeticDevelopedClassifierLayers.v",
+      "module": "PTSrk.SelfConsistency.ArithmeticDevelopedClassifierLayers",
+      "sha256": "a4214f904a32cd1692dcb54c80338f8aa614491a0c68f5786ee5ded5285fba6f",
+      "receiver_imports": [],
+      "existing_project_imports": [
+        "StructuralCodes",
+        "ElementaryArithmeticSyntax",
+        "ElementaryArithmetic",
+        "ArithmeticEquality",
+        "ArithmeticLogicalDeductions",
+        "ArithmeticCheckerProgram",
+        "ArithmeticRankedRedexProgram",
+        "ArithmeticRankedRedexCases",
+        "ArithmeticRankedCompactRows",
+        "ArithmeticRankStampShiftFrame",
+        "ArithmeticRankedSubstitutionNodeData",
+        "ArithmeticRankedOccurrenceInduction",
+        "ArithmeticSelectedStampProgram",
+        "ArithmeticUniformRankedNodes",
+        "ArithmeticUniformStampObservers",
+        "ArithmeticOffsetSubstitutionSetup",
+        "ArithmeticOccurrenceCopyDescent",
+        "ArithmeticUniformSweepBetaSource",
+        "ArithmeticFusedOccurrenceCopyTreeView",
+        "ArithmeticFusedOccurrenceCopyTreeLive",
+        "ArithmeticFusedOccurrenceCopyInduction",
+        "ArithmeticFusedOccurrenceCopyActive",
+        "ArithmeticFusedOccurrenceCopyActiveSite",
+        "ArithmeticFusedOccurrenceCopyOperand",
+        "ArithmeticFusedOccurrenceCopyActiveChildren",
+        "ArithmeticFusedOccurrenceCopyRequests",
+        "ArithmeticFusedOccurrenceCopyPrices",
+        "ArithmeticFusedOccurrenceCopyMotive",
+        "ArithmeticFusedOccurrenceCopyNodes",
+        "ArithmeticFusedOccurrenceCopyPosition",
+        "ArithmeticFusedOccurrenceCopyRootedSite",
+        "ArithmeticFusedOccurrenceCopyRootedChildren",
+        "ArithmeticFusedOccurrenceCopyRootedBinder",
+        "ArithmeticFusedOccurrenceCopyCanonicalBinders",
+        "ArithmeticFusedOccurrenceCopyShiftQuery",
+        "ArithmeticFusedOccurrenceCopyActiveLayer",
+        "ArithmeticFusedOccurrenceCopyActiveNodes",
+        "ArithmeticFusedOccurrenceCopyActivePrices",
+        "ArithmeticFusedOccurrenceCopyActiveBinder",
+        "ArithmeticFusedOccurrenceCopyShiftLayer",
+        "ArithmeticSourceModelWitnesses",
+        "ArithmeticSuperdevelopmentSubstitutionInduction",
+        "ArithmeticFusedOccurrenceCopyRootedLayer",
+        "ArithmeticFusedOccurrenceCopyRootedMatch",
+        "ArithmeticFusedOccurrenceCopyActiveRoutes",
+        "ArithmeticFusedOccurrenceCopyShiftSelected",
+        "ArithmeticFusedOccurrenceCopyShiftReconstruction",
+        "ArithmeticFusedOccurrenceCopyShiftClosure",
+        "ArithmeticFusedOccurrenceCopyMatch",
+        "ArithmeticFusedOccurrenceCopyChoice",
+        "ArithmeticFusedOccurrenceCopyDeep",
+        "ArithmeticFusedOccurrenceCopyPolicy",
+        "ArithmeticFusedSelectedOperandLookup",
+        "ArithmeticDevelopedFilteredDeadline",
+        "ArithmeticUniformSweepProvenance",
+        "ArithmeticFusedOccurrenceCopyOperatorCases",
+        "EAProofTactics"
+      ]
+    },
+    "ArithmeticDevelopedClassifierRoot": {
+      "source": "ArithmeticDevelopedClassifierRoot.v",
+      "module": "PTSrk.SelfConsistency.ArithmeticDevelopedClassifierRoot",
+      "sha256": "4e939d31711158bc6f53eeb5aa6fe060492743b543b0c3cefaae1fb42f9d6e9d",
+      "receiver_imports": [
+        "ArithmeticDevelopedClassifierBinary",
+        "ArithmeticDevelopedClassifierOperators"
+      ],
+      "existing_project_imports": [
+        "ElementaryArithmeticSyntax",
+        "ElementaryArithmetic",
+        "ArithmeticLogicalDeductions",
+        "ArithmeticSuperdevelopmentSubstitutionInduction",
+        "ArithmeticSourceModelWitnesses",
+        "ArithmeticUniformStampObservers",
+        "ArithmeticOffsetSubstitutionSetup",
+        "ArithmeticUniformSweepBetaSource",
+        "ArithmeticUniformSweepBeta",
+        "ArithmeticUniformContractumSupply",
+        "ArithmeticUniformSweepSite",
+        "ArithmeticUniformSweepWitness",
+        "ArithmeticUniformSweepProvenance",
+        "ArithmeticRankedRedexProgram",
+        "ArithmeticLiftedPassEdges",
+        "ArithmeticFusedOccurrenceCopyPosition",
+        "ArithmeticFusedOccurrenceCopyPositionStart",
+        "ArithmeticFusedOccurrenceCopyRootedDeadline",
+        "ArithmeticFusedOccurrenceCopyResidual",
+        "ArithmeticFusedOccurrenceCopyBetaEdge",
+        "ArithmeticOccurrenceCopyDescent",
+        "ArithmeticFusedOccurrenceCopyShiftQuery",
+        "ArithmeticFusedOccurrenceCopyPolicy",
+        "ArithmeticFusedOccurrenceCopyMotive",
+        "ArithmeticFusedOccurrenceCopyDeep",
+        "ArithmeticFusedSelectedOrigins",
+        "ArithmeticFusedSelectedOperandLookup",
+        "ArithmeticDevelopedFilteredDeadline",
+        "ArithmeticFusedOccurrenceCopyTreeLive",
+        "ArithmeticFusedOccurrenceCopyRequests",
+        "ArithmeticRankedOccurrenceInduction",
+        "ArithmeticFusedOccurrenceCopyCapturedQuery",
+        "ArithmeticFusedOccurrenceCopyDeadline",
+        "ArithmeticUniformSweepEffects",
+        "StructuralCodes",
+        "ArithmeticEquality",
+        "ArithmeticCheckerProgram",
+        "ArithmeticTreeCodes",
+        "ArithmeticFusedOccurrenceCopySweep",
+        "ArithmeticFusedOccurrenceCopyActiveDeadline",
+        "ArithmeticLiftedPassInvariant",
+        "ArithmeticDevelopedRegisteredPrices",
+        "ArithmeticDevelopedRigidReturn",
+        "ArithmeticFusedOccurrenceCopySpineReturn",
+        "ArithmeticDevelopedNormalReturn",
+        "ArithmeticDevelopedReturnPrices"
+      ]
+    },
+    "ArithmeticDevelopedClassifierOperatorCap": {
+      "source": "ArithmeticDevelopedClassifierOperatorCap.v",
+      "module": "PTSrk.SelfConsistency.ArithmeticDevelopedClassifierOperatorCap",
+      "sha256": "ccf3009ba5eef88a341286a4cac734a800a004b9ad1182889af734ec5c61e7b6",
+      "receiver_imports": [],
+      "existing_project_imports": [
+        "StructuralCodes",
+        "ElementaryArithmeticSyntax",
+        "ElementaryArithmetic",
+        "ArithmeticEquality",
+        "ArithmeticLogicalDeductions",
+        "ArithmeticOrderDeductions",
+        "ArithmeticDiscreteOrder",
+        "ArithmeticBinaryConstructors",
+        "ArithmeticPairDeductions",
+        "ArithmeticCallSyntax",
+        "ArithmeticTreeDeductions",
+        "ArithmeticFactTransport",
+        "ArithmeticRankedGradeFunctionality",
+        "ArithmeticCheckerProgram",
+        "ArithmeticRankedRedexProgram",
+        "ArithmeticRankedRedexCases",
+        "ArithmeticRankedCompactRows",
+        "ArithmeticRankedOccurrenceInduction",
+        "ArithmeticSuperdevelopmentSubstitutionInduction",
+        "ArithmeticUniformRankedNodes",
+        "ArithmeticFusedOccurrenceCopySpineClosed",
+        "ArithmeticFusedOccurrenceCopySpineGenerated",
+        "ArithmeticFusedOccurrenceCopySpineDemand",
+        "ArithmeticLiftedPassRows"
+      ]
+    },
+    "ArithmeticDevelopedClassifierAddressed": {
+      "source": "ArithmeticDevelopedClassifierAddressed.v",
+      "module": "PTSrk.SelfConsistency.ArithmeticDevelopedClassifierAddressed",
+      "sha256": "5e20bb2e4cb328c9837c86f2d91e8e64382cb286732b99897369acf0b3102832",
+      "receiver_imports": [
+        "ArithmeticDevelopedClassifierOperatorCap",
+        "ArithmeticDevelopedClassifierOperators",
+        "ArithmeticDevelopedClassifierRoot",
+        "ArithmeticDevelopedClassifierBinary"
+      ],
+      "existing_project_imports": [
+        "EAProofTactics",
+        "StructuralCodes",
+        "ElementaryArithmeticSyntax",
+        "ElementaryArithmetic",
+        "ArithmeticEquality",
+        "ArithmeticLogicalDeductions",
+        "ArithmeticOrderDeductions",
+        "ArithmeticCheckerProgram",
+        "ArithmeticTreeCodes",
+        "ArithmeticRankedRedexProgram",
+        "ArithmeticRankedRedexCases",
+        "ArithmeticRankedCompactRows",
+        "ArithmeticUniformRankedNodes",
+        "ArithmeticUniformStampObservers",
+        "ArithmeticSuperdevelopmentSubstitutionInduction",
+        "ArithmeticOffsetShiftEnvelopes",
+        "ArithmeticUniformSweepBeta",
+        "ArithmeticUniformSweepBetaSource",
+        "ArithmeticOccurrenceCopyDescent",
+        "ArithmeticSelectedStampViews",
+        "ArithmeticFusedOccurrenceCopyOperatorView",
+        "ArithmeticFusedOccurrenceCopyOperatorCases",
+        "ArithmeticFusedOccurrenceCopySpineDemand",
+        "ArithmeticFusedOccurrenceCopySpineClosed",
+        "ArithmeticFusedOccurrenceCopySpineGenerated",
+        "ArithmeticFusedOccurrenceCopyActiveGrades",
+        "ArithmeticFusedOccurrenceCopyActiveLayer",
+        "ArithmeticFusedOccurrenceCopyRootedLayer",
+        "ArithmeticFusedOccurrenceCopyChoice",
+        "ArithmeticFusedOccurrenceCopyHead",
+        "ArithmeticFusedOccurrenceCopyShiftQuery",
+        "ArithmeticFusedOccurrenceCopyRequests",
+        "ArithmeticDevelopedFilteredDeadline",
+        "ArithmeticDevelopedNormalDemand",
+        "ArithmeticFusedSelectedOperandLookup",
+        "ArithmeticSourceModelWitnesses",
+        "ArithmeticOffsetSubstitutionSetup",
+        "ArithmeticFusedOccurrenceCopyRootedDeadline",
+        "ArithmeticFusedOccurrenceCopyPosition",
+        "ArithmeticFusedOccurrenceCopyPositionStart",
+        "ArithmeticFusedOccurrenceCopyBetaEdge",
+        "ArithmeticLiftedPassRows",
+        "ArithmeticLiftedPassEdges",
+        "ArithmeticFusedOccurrenceCopyResidual",
+        "ArithmeticUniformContractumSupply",
+        "ArithmeticUniformSweepSite",
+        "ArithmeticUniformSweepWitness",
+        "ArithmeticUniformSweepProvenance",
+        "ArithmeticFusedOccurrenceCopyDeep",
+        "ArithmeticFusedSelectedOrigins",
+        "ArithmeticFusedOccurrenceCopyMotive",
+        "ArithmeticFusedOccurrenceCopyPolicy",
+        "ArithmeticFusedOccurrenceCopyActiveDeadline",
+        "ArithmeticDevelopedReturnPrices",
+        "ArithmeticDevelopedReturnCases",
+        "ArithmeticDevelopedRigidReturn",
+        "ArithmeticOccurrenceRouteAlternatives",
+        "ArithmeticLiftedPassStorage",
+        "ArithmeticLiftedPassInvariant",
+        "ArithmeticFusedOccurrenceCopySweep",
+        "ArithmeticDevelopedRegisteredPrices",
+        "ArithmeticFusedOccurrenceCopySpineReturn",
+        "ArithmeticDevelopedNormalReturn",
+        "ArithmeticFusedOccurrenceCopyRigid",
+        "ArithmeticBoundedQuantifierBlocks",
+        "ArithmeticQuantifierBlocks",
+        "ArithmeticFusedOccurrenceCopySpinePrefix",
+        "ArithmeticOccurrenceVariableAction",
+        "ArithmeticRankedOccurrenceInduction",
+        "ArithmeticDevelopedNormalClass",
+        "ArithmeticFusedOccurrenceCopyCanonicalQuery",
+        "ArithmeticTreeDeductions",
+        "ArithmeticFusedOccurrenceCopyTreeLive",
+        "ArithmeticFactTransport",
+        "ArithmeticBinaryConstructors"
+      ]
+    }
+  },
+  "existing_direct_dependencies": {
+    "EAProofTactics": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/EAProofTactics.vo",
+      "object_sha256": "46b59a09aa61c7005ac88f4d0aee0c38e40f5622c68dd79df6c033c955e62a79",
+      "workspace_source_sha256": "390de8f0e937d73031e1d4ca907373c0ec728876d7825c5c73803ca7183ba047"
+    },
+    "StructuralCodes": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/StructuralCodes.vo",
+      "object_sha256": "13608b80f6c32f251a2399472875408e353db9a85eb5db697043db3bc7c46ace",
+      "workspace_source_sha256": "4b3e63d9a75d599d0f2a91ee495a8c4c1989193059b9dac4c56bd5f8a1ab399c"
+    },
+    "ElementaryArithmeticSyntax": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmeticSyntax.vo",
+      "object_sha256": "821cb853c3722a2b445b1da4e7ccef025c38f8de84209ef04a46d9a85a8d80c4",
+      "workspace_source_sha256": "7ced95ffe6247bacd06d23c9440d655c52bea9d89187b68a7d512b125efe81e9"
+    },
+    "ElementaryArithmetic": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmetic.vo",
+      "object_sha256": "24f06398cac0fb4a9f4cfc47791121baed773f4f19c173ee0fa61b3d0d5ae171",
+      "workspace_source_sha256": "5104792f53f4954f36b29d05a53b6972d4d463a774a0a70564e269da6fbd34e7"
+    },
+    "ArithmeticEquality": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticEquality.vo",
+      "object_sha256": "8aa1b6d9e77cb3bfcef0ba530528de937e2c85208c2a9f240e07d88f7ae6060e",
+      "workspace_source_sha256": "061dd8514593948577d91a9ce38c0c0b6628be485eeb0a7a1b79cddb25fdafa1"
+    },
+    "ArithmeticLogicalDeductions": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLogicalDeductions.vo",
+      "object_sha256": "368717ca6a440b2877c440286699a6cf886c8bf45ec9edd876de0dac5bcc2386",
+      "workspace_source_sha256": "c481f7928116ade3ea4cb046e8f953add469e1e9179b4144485192e324d37d34"
+    },
+    "ArithmeticOrderDeductions": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOrderDeductions.vo",
+      "object_sha256": "d8e6f6a19c7ff6826661fc41ac68abdebe0587a0c79bc23a2ad1c12f77ade999",
+      "workspace_source_sha256": "82609080e96c2192069acf13282bcf69fc7db7fbc0a821d40dd7a2f875e036bc"
+    },
+    "ArithmeticDiscreteOrder": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDiscreteOrder.vo",
+      "object_sha256": "2ba13b4e38ca1c84e5d17c555b8f075489ebcd3efa6114c306f69e27ede8d9f0",
+      "workspace_source_sha256": "b7e60f81c3a37763a33b43169a45e83b166d47dbc223ca72389cc23af24b4ba3"
+    },
+    "ArithmeticCheckerProgram": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerProgram.vo",
+      "object_sha256": "f4ce2cbb74969370d05aeca9a87a4a5630ddba2e6a04e771be98487eb23b09cd",
+      "workspace_source_sha256": "8ff975d35b0b14cca3189b665bb8f255aefb9a5dd36a270d38df30ac42660c2a"
+    },
+    "ArithmeticRankedRedexProgram": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexProgram.vo",
+      "object_sha256": "6c3b4c101d86e8216598c17394cb41cd76200794d3d77fb16a1a7fb671827944",
+      "workspace_source_sha256": "38d1bc9e8deca954e9b053359ab0e4b1bb4f35f277895adb2823a42ec868f3b2"
+    },
+    "ArithmeticRankedRedexCases": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexCases.vo",
+      "object_sha256": "212e4fe20ef49b61162c324c8fb7f7eec8a0b7aa24e451622132a2c3fdcbff4f",
+      "workspace_source_sha256": "6b514d3dc4d8a8f845bb7528e144b0e818d230681b3406f44dc9fcb183c26f60"
+    },
+    "ArithmeticRankedOccurrenceInduction": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedOccurrenceInduction.vo",
+      "object_sha256": "854fd6c3815d1625e5af5e5fbdec7844cd6d8b7756284b29e4a65d33078eae28",
+      "workspace_source_sha256": "0878a11b3cfa6c62de65346a6712290823b80af0aba61c1f2a80c318b0043cb7"
+    },
+    "ArithmeticRankedCompactRows": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedCompactRows.vo",
+      "object_sha256": "cd1e5a632358cea996ccb296cba4b36b42f0a0d493a723dae783e9ec38e6e4a4",
+      "workspace_source_sha256": "414d52127e13f1f4094000868a44235af60a5c228433e6f7a7b675a7a9a28415"
+    },
+    "ArithmeticUniformRankedNodes": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformRankedNodes.vo",
+      "object_sha256": "c1b1e6d8b798ee1973c9308b327cf3629adca04663a565764dfde1597528ed21",
+      "workspace_source_sha256": "edd527faa55e0fab4212cbbdbe7434da32f2d053fcebd3c67bf1bc5a19e4aa54"
+    },
+    "ArithmeticUniformStampObservers": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformStampObservers.vo",
+      "object_sha256": "285d208148f9198e65dc393bca45580fb9ac5d8cac3054222bc71cbafd62bcd3",
+      "workspace_source_sha256": "06dce3ad10205fdc8910ab816029698608b2f8cae78d6d75b27dad32a8c61eee"
+    },
+    "ArithmeticUniformSweepNormal": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepNormal.vo",
+      "object_sha256": "1ee53d46c8368d4b462c3a58448e2a3ef4407cf2b8cb455dbb57ebbd0be34af3",
+      "workspace_source_sha256": "d84d3c43406c690ccd065f6cce4834df67bfba7671105c02dafb72dd3b281172"
+    },
+    "ArithmeticUniformSweepSite": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepSite.vo",
+      "object_sha256": "86d72540959b1b10276959ba133d83d6c92cadbb3877690ad2d503097016f263",
+      "workspace_source_sha256": "dbcaad63c7f75459e3429a1ed25c514743193cb61a623f3c4ed063083cdd6c2c"
+    },
+    "ArithmeticUniformSweepBeta": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepBeta.vo",
+      "object_sha256": "21f62d17441b87d1a7971c33bf99848bb66eb5d17dd3cbd036446e1029c9e4c0",
+      "workspace_source_sha256": "c4d0dd540f0c32a18356282c37d75c58a17ab9a3b827a5d249408a6be5177d9c"
+    },
+    "ArithmeticUniformSweepBetaSource": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepBetaSource.vo",
+      "object_sha256": "7e2d51923d3c70278c9df32ec5d60ef44946565409331977feb74ae3238fc460",
+      "workspace_source_sha256": "38a9e0a0faeb61b7c3733673756715e040d4a10993e3f7018266915191c4451c"
+    },
+    "ArithmeticUniformContractumSupply": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformContractumSupply.vo",
+      "object_sha256": "f67e7294e5c4146be87adc7b604e29c3ee691e312cefad6faa6e0ba74dfb62f7",
+      "workspace_source_sha256": "2ea21f6f16bb6b87afc2394bbf335c068f0e6bbf32b724bf9cf9443fca81f636"
+    },
+    "ArithmeticUniformSweepProvenance": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepProvenance.vo",
+      "object_sha256": "c48126dc2243a46b76dcdedf538d0f88f3ccbec97dfa1d765688c6cb209fa5af",
+      "workspace_source_sha256": "f5e9f5afdf8b52946c515edd2d3fbf2dfba3302291f3036c00d58cdd70207f6f"
+    },
+    "ArithmeticUniformSweepWitness": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepWitness.vo",
+      "object_sha256": "0204d01bc3441d39499c091635b21df5dd6596b3c284396cb6a165a614135a95",
+      "workspace_source_sha256": "02b4be046482e49e066237ef2ab99d56e44f999056f9394cc35116a3efab5a13"
+    },
+    "ArithmeticFactTransport": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFactTransport.vo",
+      "object_sha256": "ca2ad06596a20cde2f1db3a9afbbb6a27c516d5a6361192f8b2d8c855f33a0cc",
+      "workspace_source_sha256": "a2a1c87fc50ae851e0f527e98ba5ababad98c9a53b7fa53b2da25d22ba6d15da"
+    },
+    "ArithmeticClauseFormula": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticClauseFormula.vo",
+      "object_sha256": "2c39b655c3dd608b1bcede4772f2d592e0f8aa4fc104573090c4fbe9be0974e8",
+      "workspace_source_sha256": "784f9ec056fdeae45c101d49921f7a80c82ea911996a828a9f81b394ffe78fdd"
+    },
+    "ArithmeticQuantifierBlocks": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticQuantifierBlocks.vo",
+      "object_sha256": "eaaa4a71a0bb9b407fd718cc9dc3cc4214d85c2a3a57d2480b44e55188708ff5",
+      "workspace_source_sha256": "223d37fcb64e17f20d905124533f52673dbe7bac3ae960c2babb05502e11bbe9"
+    },
+    "ArithmeticBoundedQuantifierBlocks": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBoundedQuantifierBlocks.vo",
+      "object_sha256": "1ae2051c6be2bf12657157b3ae425bfdd6c8297f16b3b7fef48165ca8b6ab77f",
+      "workspace_source_sha256": "31434a92dd83f6c6ece8659d218f6ff41e66777514a994d3b24a152e8d95a61a"
+    },
+    "ArithmeticSourceModelWitnesses": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceModelWitnesses.vo",
+      "object_sha256": "067c61f49e7013aab141c2a71be6c0f8bfd1a82c2a5fce91d6fd836c087d60ec",
+      "workspace_source_sha256": "a3648d4c2d728937632b7d0f8f57a023c960681b10ef6e87741c0328d6c340e2"
+    },
+    "ArithmeticSuperdevelopmentSubstitutionInduction": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionInduction.vo",
+      "object_sha256": "89a6b55494a3f2b3247cd2973e8f026b6f4dd827bcb5dbcd3d0d98009cc906ad",
+      "workspace_source_sha256": "0062b4d2262ec10629833696e3ad4e8f8a73ed8cd21fbbe30f49d58cd5993ec9"
+    },
+    "ArithmeticFusedSelectedOperandLookup": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedSelectedOperandLookup.vo",
+      "object_sha256": "ec7b195f6100f6ed74c58a00ec68627fb06b5a27410cfedc3e26573570875c73",
+      "workspace_source_sha256": "2c4a3a212abfc278fab17f485ddb777c9849791bcd10060d000c686542e96aaa"
+    },
+    "ArithmeticFusedOccurrenceCopyHead": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyHead.vo",
+      "object_sha256": "958f27209692485ab6ce52e41eb7da315070db6059d5fe0014740c810a53181d",
+      "workspace_source_sha256": "dabfac40da13402178f700a56d19ab126a722335539d20c30376beac7606d567"
+    },
+    "ArithmeticFusedOccurrenceCopyTreeLive": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyTreeLive.vo",
+      "object_sha256": "f52b99b6b4072c461bcac7090b043c3e13107ae198415f096f78c785d729c8c3",
+      "workspace_source_sha256": "569ce034a0695423f23acdf98b570d8364c100e625fbe808a07a5b14cde69b92"
+    },
+    "ArithmeticFusedOccurrenceCopyInduction": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyInduction.vo",
+      "object_sha256": "a66827c0c4cdcbeda75ed3d583547fe50ac772af8adc6491c1418f464158b959",
+      "workspace_source_sha256": "bf0a6245b04b6b8ede9d2217b6a4f25cf2da460d1d6fa4c5e7eead19a1c4e6f1"
+    },
+    "ArithmeticFusedOccurrenceCopyCanonicalQuery": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyCanonicalQuery.vo",
+      "object_sha256": "fae0587fb44af150adf02173ab70b1fb98ddd49c6f4332b1505b470f2d378c64",
+      "workspace_source_sha256": "4cd580f860b27b849efebeba3736035745e351ab8ff24cd2fb70c53d1e404706"
+    },
+    "ArithmeticFusedOccurrenceCopyShiftQuery": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyShiftQuery.vo",
+      "object_sha256": "cde5e9345278995f7f93d8a6fe43dfe77c1a57cf5bed5bf7a5d4bb8c9ac54ac8",
+      "workspace_source_sha256": "e6d2cb89f8504bba019482aec7849f1bbb4ad28c21afa93b43060d40abbc0ddb"
+    },
+    "ArithmeticFusedOccurrenceCopyRequests": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyRequests.vo",
+      "object_sha256": "6a84b62a22d8b00286ada58ca076bbf7d948780557c86f9360a48f73bcc16327",
+      "workspace_source_sha256": "c5922c930e2fcf5a8f5c1d784601293e9cdda5d7d3b51b1fae81361f5cfde856"
+    },
+    "ArithmeticDevelopedNormalDemand": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedNormalDemand.vo",
+      "object_sha256": "624910a6e30ef4bb7216ff5bc29167d3445f3e911bb5343875e9fb5ca26cdebe",
+      "workspace_source_sha256": "ca4dfcbeff3cf588e5f4e871d0b07ec294e5ca700dbea090446da9ec6b3cbb3d"
+    },
+    "ArithmeticDevelopedQueryInclusion": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedQueryInclusion.vo",
+      "object_sha256": "4351380ff5c3e17b483e6664ffc1a9dd7a56f0a931c895995f1f62280860d2a4",
+      "workspace_source_sha256": "d40a67730a507e130ca6b5a8fa270b0ed329a2ede76ff2556ed1360c20a37873"
+    },
+    "ArithmeticDevelopedFilteredDeadline": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedFilteredDeadline.vo",
+      "object_sha256": "1149fd505580a763cf42fb8b8f5d5722651a4d0c83c0b320b2638a64f788cf81",
+      "workspace_source_sha256": "dcca20295d962cbdc7b7c06ee19e79fe02a542286ad5c6d58525bf97d4be9c82"
+    },
+    "ArithmeticFusedOccurrenceCopyPolicy": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyPolicy.vo",
+      "object_sha256": "6e4d4a7a2d5c7dc5429ccd0d94291d8c6344124d7f225fbfb9d34c7293c79680",
+      "workspace_source_sha256": "86be00f46fc5c0bc126987057237ce8386ac24ac97828ce6459721afcfc74688"
+    },
+    "ArithmeticFusedSelectedOrigins": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedSelectedOrigins.vo",
+      "object_sha256": "8aab76212281fad2b0bc788f93822bba83658505d7d84f256bcf6afcc6a28774",
+      "workspace_source_sha256": "dc61ea38fc7928441c10565ad2e98b239ccce33f89114c0caa820fd4bef37156"
+    },
+    "ArithmeticFusedOccurrenceCopyDeep": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyDeep.vo",
+      "object_sha256": "607c8b17ed46a8519ba599a750f5fd3e384db896a84f7c722d7a023f23999fd1",
+      "workspace_source_sha256": "e54e09acd4e08b04092ec1f3126f6f0151149a589467da3467845f4edb4f3d1a"
+    },
+    "ArithmeticFusedOccurrenceCopyMotive": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyMotive.vo",
+      "object_sha256": "a0ed79b64f0e93b3b0fdbc89bdbe09257259bf4d1fc9c493f64cc937ca280ffb",
+      "workspace_source_sha256": "8386939001da30f3c7858a666564c6fc4e446e2fa10a137e52170680a5ab3b5d"
+    },
+    "ArithmeticFusedOccurrenceCopyActiveDeadline": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyActiveDeadline.vo",
+      "object_sha256": "91fd822f5dabeecdd5c08da387ae5fae52e50c3c47bca3297a404f503d5a753c",
+      "workspace_source_sha256": "367bc23c793ba21e60b656b5d9b7ea60a230d8257b84d1778ab794528d60cd8e"
+    },
+    "ArithmeticDevelopedReturnCases": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedReturnCases.vo",
+      "object_sha256": "f9bb22a901baae2eb8a34cba76f6272677a7042c87f50d6b84bd1170ea09ad0f",
+      "workspace_source_sha256": "2134294293afededd72fd944043f20640a09ad6e9ffe80da4f326a7eeeb54815"
+    },
+    "ArithmeticDevelopedReturnPrices": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedReturnPrices.vo",
+      "object_sha256": "df328dd5ddc3a0b45a6a4efeea770bb697b267fa4a59fc33f979c37c790a2b54",
+      "workspace_source_sha256": "159eb04e26a36e036555b6a3514ee3d57f15a99f25852e23392a4c3da2a102d2"
+    },
+    "ArithmeticFusedOccurrenceCopyRootedDeadline": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyRootedDeadline.vo",
+      "object_sha256": "2235f1dbb38507913314f7870f5db83ecdea78988eab990d95e90ee185ba442d",
+      "workspace_source_sha256": "890a602c01ae809474c67de4cfa4145cefc0bde485922a8f295643f3db24e76a"
+    },
+    "ArithmeticDevelopedNormalClass": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedNormalClass.vo",
+      "object_sha256": "952035199392a9417e5d105d36b0715d109459e26b166ee41d405d489609f80b",
+      "workspace_source_sha256": "8ab9e98d341b97474ae316d2dbb87390a2f5a65cb8de518feb52b7e488e27e41"
+    },
+    "ArithmeticDevelopedRigidReturn": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedRigidReturn.vo",
+      "object_sha256": "2719e286ae846344eb443ddbcba078f77001af13e4f4bd0707a227253ba9e1c6",
+      "workspace_source_sha256": "2a25f6550502ce86151d765c69fd689a4e6df4f6217da75ae7e21dedbf88527d"
+    },
+    "ArithmeticTreeCodes": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeCodes.vo",
+      "object_sha256": "ae6ad21aa9dbab720d07ffda6f708c95a9709f2f52808b976c92459e5bc173cb",
+      "workspace_source_sha256": "04894f95d66a059ed07f0f87487789cdf4b649522618bf2adc1177dc0fbd54c0"
+    },
+    "ArithmeticCheckerFacts": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerFacts.vo",
+      "object_sha256": "c87813bf066fab3abb405798c38c9c5bff0ff60dbdf322bc2615d1849eec2ce9",
+      "workspace_source_sha256": "bd6ae4e0266ba13d6d517d0e4877b422632cbbdc8ee844d34212c33b45412fac"
+    },
+    "ArithmeticTreeDeductions": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeDeductions.vo",
+      "object_sha256": "002dcb22989c9afb69ebbac9b9c9503d985b44a4c4c91fdf348e856a54a8086b",
+      "workspace_source_sha256": "f987d5ca1ac052bf9bbd62b8e5c646ae88d6ab759be1a9e02f7fb111b1524c45"
+    },
+    "ArithmeticBinaryConstructors": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBinaryConstructors.vo",
+      "object_sha256": "f7233db38c67fddab61e2b5975129854dd5b4cc3c78d2d1675829a4891977a81",
+      "workspace_source_sha256": "bb03b6695342905bbe8f3089432cf327f96068cfbd9fc7d5646cba8be2cfad3a"
+    },
+    "ArithmeticFusedOccurrenceCopyRootedLayer": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyRootedLayer.vo",
+      "object_sha256": "4c58b5d88cb8780bb90e941894cd13d9ab8db2971bcbad821ce9dfadd478947c",
+      "workspace_source_sha256": "b4b2c9a4a0d945d2234d83270095cee9c6e6c4ff9f54fa5871e60c300f712ff5"
+    },
+    "ArithmeticFusedOccurrenceCopyActiveLayer": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyActiveLayer.vo",
+      "object_sha256": "d6e6b0ed59d822675b536630e216d875c46089912e8b843593d07e508c0f183e",
+      "workspace_source_sha256": "bf5a72c593b6e9323992510cb5f6c3bd841bb470dec9510bf50e4f43e798ba27"
+    },
+    "ArithmeticFusedOccurrenceCopyOperatorView": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyOperatorView.vo",
+      "object_sha256": "713bc039e060549b1f4ddd8f97427afbde35d717c785688cf983d0f347f89323",
+      "workspace_source_sha256": "e4cbb28456f29b0cb0b8051ced3a56e7fcc7a1cb8f94fa2e0ff0910e0ebe1d9c"
+    },
+    "ArithmeticFusedOccurrenceCopyOperatorCases": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyOperatorCases.vo",
+      "object_sha256": "ad8a13d86d8e4fe83c21616612b5eabcbc1a6257de6f15147ae7a453e49b5783",
+      "workspace_source_sha256": "b068ac45527b5b424d9b6234463508fba6cf9127b5852ff66e5ffe6fea3fde49"
+    },
+    "ArithmeticFusedOccurrenceCopyChoice": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyChoice.vo",
+      "object_sha256": "af70e4beee128743a96f1360ab73b483f32081bc0b479aa6dca2b599708e915e",
+      "workspace_source_sha256": "9a51f0298338632db922fdef5446b0bf6ef8661111ad00c52c1b1dc1ef27bf62"
+    },
+    "ArithmeticFusedOccurrenceCopySpineDemand": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopySpineDemand.vo",
+      "object_sha256": "3bb8e30b3c89e803e87b86e745d74eaf56fe0dab08d53edc1ac87aa15e076e37",
+      "workspace_source_sha256": "0daae107586eb65dea0900abf4ceb9de2ccaa84c928850be9598efa0ad5b2193"
+    },
+    "ArithmeticFusedOccurrenceCopySpineClosed": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopySpineClosed.vo",
+      "object_sha256": "0e408c7dff1a2d006104224d3712ae84978bdb4e6ba91ffaf360ef38dc0ed61b",
+      "workspace_source_sha256": "fbddb49c7c71e069efacb5690cea8cc07f2956e81fa5ccdbec788b456ac23b04"
+    },
+    "ArithmeticFusedOccurrenceCopySpineGenerated": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopySpineGenerated.vo",
+      "object_sha256": "be8263684f3fc71dce4ecd908b20133b4e303daea61886897016f658fac9fc32",
+      "workspace_source_sha256": "0afc3ef25080e8b6c6109d4abe71f96a1c8cdd2cbb473a88030c19a61f6671d1"
+    },
+    "ArithmeticLiftedPassRows": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassRows.vo",
+      "object_sha256": "c084216aed36c06da6113f02b56d7f4697494be171987250b4fb1f3bd7309553",
+      "workspace_source_sha256": "eddfbe25034c267eed53294eea2010f9e86affb9b536e916b16d11b3c9fdc345"
+    },
+    "ArithmeticOccurrenceCopyDescent": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOccurrenceCopyDescent.vo",
+      "object_sha256": "6c0201485bbf44dff45035c9837e22d8175abef8221a258f69257bed545d076c",
+      "workspace_source_sha256": "89139cf4e056f83ad021f8362766df071e535b43387509a73cb308505490be5e"
+    },
+    "ArithmeticFusedOccurrenceCopyRigid": {
+      "object": "/Users/akuklev/air/pts-rk/_build/step2-remote/classifier-sites.XyWuMk/ArithmeticFusedOccurrenceCopyRigid.vo",
+      "object_sha256": "4e983b0bb8518ecd434e887eb6ee808d0e29cc500423f8d486dc6b018803b1ef",
+      "workspace_source_sha256": "7954b57965d8d1c4bd750c4605782e1a37cdfd373b8065ae602b64fd04d0039a"
+    },
+    "ArithmeticFusedOccurrenceCopyTreeView": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyTreeView.vo",
+      "object_sha256": "12f8b48140a38e5be68fc2fb3a6849422067eb3858c3630f5a1f0f4183580506",
+      "workspace_source_sha256": "63067df8da8c7f97650d4f4bbb1d6710bfc2c086d26544b518ae86ab3bf44b9a"
+    },
+    "ArithmeticRankedSubstitutionNodeData": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedSubstitutionNodeData.vo",
+      "object_sha256": "bb878317c7505b5cdd33358a0de950f2ad7010cfa0f0c0fa91e9d2877427cfc0",
+      "workspace_source_sha256": "1c643dabf71a2684183761ae50f3d1ba15801b21f2621a9bfcd700088904a971"
+    },
+    "ArithmeticFusedOccurrenceCopySpinePrefix": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopySpinePrefix.vo",
+      "object_sha256": "dc76fc8e546b63c9a152c3081de7e0c745859bab7a1f40bc1d41dbd42603bab6",
+      "workspace_source_sha256": "a9d797580f76521765a54280aee0ee4599036c4f543785eb1f9d276641b22a80"
+    },
+    "ArithmeticFusedOccurrenceCopySpinePrefixOperators": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopySpinePrefixOperators.vo",
+      "object_sha256": "e3b8e444d98590dcf4a76b522faf7f86e7dfe47ce38adbcc7a7616ac51c6b913",
+      "workspace_source_sha256": "359a4a186232f0d36243e1134a2f4309276cb3e4495bc465853ab23f2d04372f"
+    },
+    "ArithmeticOccurrenceVariableAction": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOccurrenceVariableAction.vo",
+      "object_sha256": "ddb65342af84133716430e83414ca5a1c93eed2db7ebc533f8f7ebf0bab85bb1",
+      "workspace_source_sha256": "5f7f9f536f6281f45c0274a8b0e417883b1aa9cae6e041c634ea95233fb2781f"
+    },
+    "ArithmeticRankStampShiftFrame": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankStampShiftFrame.vo",
+      "object_sha256": "aa8feecf014887d5861e7e03d168873ea00778c07614a257d7d5fac7c7b29c27",
+      "workspace_source_sha256": "6ba384f4bc1b1b28d2662dbe5d7446236393426adb8027193c1c5fcfcbf98149"
+    },
+    "ArithmeticSelectedStampProgram": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSelectedStampProgram.vo",
+      "object_sha256": "c39f9a3cab89849fae58ca2be88ec68cec97777d329b24f2f862f67d0e62c856",
+      "workspace_source_sha256": "7b5571e6de753e900801c1bb4c265f76d0eec9a10659f554585187b5728531b6"
+    },
+    "ArithmeticOffsetSubstitutionSetup": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOffsetSubstitutionSetup.vo",
+      "object_sha256": "db9c0552779ae8bf5ef11b03d2555d54b1f2a2d3b1f73475581bd27b35d43002",
+      "workspace_source_sha256": "57979dba6e8e2801145cdfac1edd34ce345deb8c34eb69796de2fb7f1954abd7"
+    },
+    "ArithmeticFusedOccurrenceCopyActive": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyActive.vo",
+      "object_sha256": "48880c7d7d0d1fc9468643c7bfc044ec575b21eee48469a01843847c293ffc66",
+      "workspace_source_sha256": "bf18b9d40f4ec700799f9a7359734c64e5f54a154831642f210920e1b9ffbcc3"
+    },
+    "ArithmeticFusedOccurrenceCopyActiveSite": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyActiveSite.vo",
+      "object_sha256": "b2f04b920270e427bc908ed03311a91e5478cfb37138f42c25a29ee8888ca48f",
+      "workspace_source_sha256": "5514978348b702028bff6a625ed6587f23896e621a0c3323f3a85779aa5ad968"
+    },
+    "ArithmeticFusedOccurrenceCopyOperand": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyOperand.vo",
+      "object_sha256": "76b0fd0274afb5fac6a323636bc7e9e6e0c53b47929063d0859e1cead124b012",
+      "workspace_source_sha256": "90534baef6c6a670511f2fbbc1ddc1388aaaf7c2982679f9ccb371c71f303031"
+    },
+    "ArithmeticFusedOccurrenceCopyActiveChildren": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyActiveChildren.vo",
+      "object_sha256": "87ca5310ff35ab9ae6b1f241b9769d26937339a41ed3ff3cad6fc200580c37de",
+      "workspace_source_sha256": "a5938db37e7bf79b1d4162ed37757fce051086d2c8a4dd9394a0c97369f82b3f"
+    },
+    "ArithmeticFusedOccurrenceCopyPrices": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyPrices.vo",
+      "object_sha256": "76eec752ad06931cea1ea77fb805a3aa2c0c1f102531aa139f9d6173e6c40cb7",
+      "workspace_source_sha256": "0cf2ad5675005a91596a546c7e6a3cad32d961e2b6a7148e4363f0cdb7dd0db1"
+    },
+    "ArithmeticFusedOccurrenceCopyNodes": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyNodes.vo",
+      "object_sha256": "0b1a1a94a72670ece1af417e58d05041d2da1d37b171cfe4899c12e1d9422f1d",
+      "workspace_source_sha256": "f8750da64b7affdde376752f8eeba7b6c4a5112555619c0371f7e552f4ea51ef"
+    },
+    "ArithmeticFusedOccurrenceCopyPosition": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyPosition.vo",
+      "object_sha256": "b3ab246c36296cb4f65664b8f2295042d515e233512a90bbc0a6f5ad8030ae36",
+      "workspace_source_sha256": "065ae11d68359a9118ae0461a9f42c3576b5f3d9a8c873486c02d58242c5f944"
+    },
+    "ArithmeticFusedOccurrenceCopyRootedSite": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyRootedSite.vo",
+      "object_sha256": "5606fd07450d697d23a39c5d7fe7cf6feb88b40a3d6096b37dbdb1499ea8de80",
+      "workspace_source_sha256": "34c72dedd4cfb49d1d377779dfc8c590bb3d0593fb624d466383c6afbca7b17a"
+    },
+    "ArithmeticFusedOccurrenceCopyRootedChildren": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyRootedChildren.vo",
+      "object_sha256": "671ad90e1d24634c6798c2667cca971229c6bb75a14859cbda5b5fa21a149235",
+      "workspace_source_sha256": "c7550456c70d82744586ad9cb1aea8dad26dc120ea93b8d865585a5938ce68b8"
+    },
+    "ArithmeticFusedOccurrenceCopyRootedBinder": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyRootedBinder.vo",
+      "object_sha256": "f6bbbc8df0931049aaa8772dcb5313f0d07c642c22a0bae5c8f649f97072586f",
+      "workspace_source_sha256": "550feaa9c741ee903ba33ef71a8818b7e9e6bff00befafd76a41d7d93dd9c6c0"
+    },
+    "ArithmeticFusedOccurrenceCopyCanonicalBinders": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyCanonicalBinders.vo",
+      "object_sha256": "34f64ac5b6dba8a55576737bcb3e6e19e4541235494cd0df35964676e0cb63eb",
+      "workspace_source_sha256": "18b52d2acdb54e4dc2be78be6c49cc3932a67dbf1117f2ecd920369d2240ceac"
+    },
+    "ArithmeticFusedOccurrenceCopyActiveNodes": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyActiveNodes.vo",
+      "object_sha256": "a08cbf28eca846949655d0f18aafefb98838b9fb3a027c6f24cbae6cf3c19cf6",
+      "workspace_source_sha256": "a56b3b28066e5bc7a3c7e6995088ed8f61811d89ee1d486fe8e54bdd3ce07603"
+    },
+    "ArithmeticFusedOccurrenceCopyActivePrices": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyActivePrices.vo",
+      "object_sha256": "0141ea86377469b78c305131fd34ca4dbc7aca96bfad55d906cda26c203133ad",
+      "workspace_source_sha256": "c6482e02ad625ce490d4570d69dec7cf653638a66604876b1e413560ddac6945"
+    },
+    "ArithmeticFusedOccurrenceCopyActiveBinder": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyActiveBinder.vo",
+      "object_sha256": "f1d3a1ae056abca86158e7f06b45d8338c22d2520abf0d36c5c5d08c85c4701d",
+      "workspace_source_sha256": "06dbc838c964ec722151eccf58587b13f938ff98620c6faea7cee0d9ea5bec9a"
+    },
+    "ArithmeticFusedOccurrenceCopyShiftLayer": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyShiftLayer.vo",
+      "object_sha256": "9662d66a299c537bf6f8a8ac64656cdfc2376bcb23ba79d670a0a005a66d9192",
+      "workspace_source_sha256": "3f1c4eafdb02ef51de7663c862154311c7a751160a01a521086f6c727520a8d9"
+    },
+    "ArithmeticFusedOccurrenceCopyRootedMatch": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyRootedMatch.vo",
+      "object_sha256": "ebeb89a3a6dbcd35c0ce6362da913dad703895baaea2c4ca917b6d8c43d9a1f3",
+      "workspace_source_sha256": "8c04384a7ce16a2ce23e755271c34bbdd3e3da72fb250cc9057a53e6f03a1610"
+    },
+    "ArithmeticFusedOccurrenceCopyActiveRoutes": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyActiveRoutes.vo",
+      "object_sha256": "2a228709f608e59f3e7550c29303313aea2b6757e953e95a629ef5dfab13fe34",
+      "workspace_source_sha256": "9ecd31720d0879ac47e72d38a8a4cb9fce93b2b81ed93352a54feba9c9b757f0"
+    },
+    "ArithmeticFusedOccurrenceCopyShiftSelected": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyShiftSelected.vo",
+      "object_sha256": "691fc5517e3da4f21a93977688a0be32ac7dcfb3b6dd4e180c67821e37db2e12",
+      "workspace_source_sha256": "9c810f1d57e9d00cb98546aff6df94d7d45e7704a7632503be25b06244aafcd5"
+    },
+    "ArithmeticFusedOccurrenceCopyShiftReconstruction": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyShiftReconstruction.vo",
+      "object_sha256": "20c2b26124c9b58400d5f6ccbff4bb2c4a34e73716d24d02d62c31a036715a9a",
+      "workspace_source_sha256": "a0e5b0741a7ff4666eb73b2ded4143628006b5dbd8434988f5c4fa35b1c195ae"
+    },
+    "ArithmeticFusedOccurrenceCopyShiftClosure": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyShiftClosure.vo",
+      "object_sha256": "cab6de951c78683e5ae5c7208328b805ea61750296d3ce447fb941ff70102cf0",
+      "workspace_source_sha256": "b26b041df05ed183259f65bf01c7b60f9df0388b51e9436c84c09d12b29a23b1"
+    },
+    "ArithmeticFusedOccurrenceCopyMatch": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyMatch.vo",
+      "object_sha256": "0251f201122182d0e6c85d022b19787ccc2436c0ed953829ce4318c8cbfa6f85",
+      "workspace_source_sha256": "6cc16658db2bbf11129603f090a48d116c640acefbd6855d17ed1e59a0e7aae6"
+    },
+    "ArithmeticLiftedPassEdges": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassEdges.vo",
+      "object_sha256": "093ba795739038a1d87853ef2adeb0de03e13b3904a99ffb0a110795d2dfb65c",
+      "workspace_source_sha256": "868bf7eadbdcee8eda9ddcee5f75f970baf040954337b317165339faaacde2ac"
+    },
+    "ArithmeticFusedOccurrenceCopyPositionStart": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyPositionStart.vo",
+      "object_sha256": "413cd60132b0d6a5decc333ac100bd928c64010075236ff7279129ac8ecab494",
+      "workspace_source_sha256": "9bba8aa2f62dad562580630034fc12c1d613b94c9936efed8ed3c8cef3cf6860"
+    },
+    "ArithmeticFusedOccurrenceCopyResidual": {
+      "object": "/Users/akuklev/air/pts-rk/_build/step2-remote/classifier-binary.Svg2Eb/ArithmeticFusedOccurrenceCopyResidual.vo",
+      "object_sha256": "4f66619ae850070dacd4122d188d58cc71985ec9b76396a2ab46128340cb068c",
+      "workspace_source_sha256": "063f86b8e5833fd39fcb21d2cd62226edaa5bb524261b2bc88cee4fbf1a50d62"
+    },
+    "ArithmeticFusedOccurrenceCopyBetaEdge": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyBetaEdge.vo",
+      "object_sha256": "7f0d98f9cd2fbee08c8fb1620ebb8e696bca5f4d07a4c49cc0e9ef23266b6b69",
+      "workspace_source_sha256": "c587b5fa2085870cce2d033e74a22f44acd948a317b844ecc886ad1d405e948f"
+    },
+    "ArithmeticFusedOccurrenceCopyCapturedQuery": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyCapturedQuery.vo",
+      "object_sha256": "582ead80e4702f440bcc8ee9c8d4d324cadfd4a0d67014e203aa910f7bb0ea3d",
+      "workspace_source_sha256": "7508573b98315f2e78030e05c495685b4bc44a89753fda1f3f716cdfeb62119b"
+    },
+    "ArithmeticFusedOccurrenceCopyDeadline": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyDeadline.vo",
+      "object_sha256": "25da650ff743594ae673cefc7da7a5dbe865fbdd9e9431ab157b84c3264e3c5c",
+      "workspace_source_sha256": "94146a28bb5b9085472d25c7bc9b5ca4ca2c7d85196142dddd6fd95a5f4a9aa7"
+    },
+    "ArithmeticUniformSweepEffects": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepEffects.vo",
+      "object_sha256": "bdc4f26aaf3a4d62575f3b07ac2217222c688134c4e2659ccfb90c8e106f0689",
+      "workspace_source_sha256": "c6af76219ecbb9714ad9b75f6163e14ac3e972cd2837396d25dc259b31521504"
+    },
+    "ArithmeticFusedOccurrenceCopySweep": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopySweep.vo",
+      "object_sha256": "f7a4eb66a47d86cca1ab71efd6d6d790b257b4760c0335d2410db73598b11d1f",
+      "workspace_source_sha256": "c2e1e35c9fd59a182c07ed8e063c77c63833327872b7d8f160796dbd49016bfe"
+    },
+    "ArithmeticLiftedPassInvariant": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassInvariant.vo",
+      "object_sha256": "c5ae1eaee87f42f09c833232e96591d73084f08d8da7ab39fe6e63c9f7893c24",
+      "workspace_source_sha256": "1d2b0e180745b51d5be9c8d39659f491dc7d4caead27e8ce35af47710f3c3a5e"
+    },
+    "ArithmeticDevelopedRegisteredPrices": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedRegisteredPrices.vo",
+      "object_sha256": "40af9182e2484eeae65f599c4c51070d89cc8c7e225134af7d9b4c6f2d69fe99",
+      "workspace_source_sha256": "145cc780b28aa2e0ec715ddfb0730f9a38b5a5f85cf66a02e92c2e11b922b699"
+    },
+    "ArithmeticFusedOccurrenceCopySpineReturn": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopySpineReturn.vo",
+      "object_sha256": "2285914eb9f93132e9dcdf73a4ecb3738028c1de5397626b942d12b6060ec448",
+      "workspace_source_sha256": "3bf2b81ecb78dc6e93e315312df4ae2f05f7b9a83dd89bf23381253d7a639533"
+    },
+    "ArithmeticDevelopedNormalReturn": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedNormalReturn.vo",
+      "object_sha256": "2ec5242598562427d738440d6fd08314d95a3a0343381f20396f5f34d1f9def3",
+      "workspace_source_sha256": "9209c019e64b5518e0942cf706c704865e709d0635275beafcc1d4483cab1d91"
+    },
+    "ArithmeticPairDeductions": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticPairDeductions.vo",
+      "object_sha256": "0666efa1fbf3812175ba28e73425553bec5d4a989d8bad3d7b72e1b455ec0ac6",
+      "workspace_source_sha256": "b73ea1a14a56bf9f44b2eebab26cbed6bc6ce4c33a401fdb1fe74b19dad30783"
+    },
+    "ArithmeticCallSyntax": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallSyntax.vo",
+      "object_sha256": "eeb059c2783890d3bc39899063eed7d857d7314978759608a713f6b8d33f1a88",
+      "workspace_source_sha256": "c9d85584282642d0fd8ca213ca98d10a90573343ddf857e0aa6510817c71480d"
+    },
+    "ArithmeticRankedGradeFunctionality": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedGradeFunctionality.vo",
+      "object_sha256": "2d1d29d7266e6743b525130b7ca291774fd96cf00e3fc924503be8a7026d7276",
+      "workspace_source_sha256": "ca92eabae3c239e24dbc71fd66016273fb8b6decb7e3415ee71d4a7be494c806"
+    },
+    "ArithmeticOffsetShiftEnvelopes": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOffsetShiftEnvelopes.vo",
+      "object_sha256": "b21bafc7217ad581b0a5740e274d3e684f97d28a344c0a9950b44ba332eb2a22",
+      "workspace_source_sha256": "5402ab43c9c3ba3b065087de5407900cc1756ff8a28d586dcb16288d0481bc7e"
+    },
+    "ArithmeticSelectedStampViews": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSelectedStampViews.vo",
+      "object_sha256": "4472fae974ccb02d0576d62035ad5afb09784c9fcd80bd8db5a2248594d1b6f7",
+      "workspace_source_sha256": "bd0392022e79bbed7dd43b8e310dbc3e97d03feac96d02ee81e4a601d8bb12ed"
+    },
+    "ArithmeticFusedOccurrenceCopyActiveGrades": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyActiveGrades.vo",
+      "object_sha256": "6a2af64b05e4bdbadbbc82f5ed8d804f8fcb726bc0289b3dde5e6e90096918ad",
+      "workspace_source_sha256": "0e5093ce8fa91a4a9c8ee2af8d5a03c84427de0c7e08391ee2c1a9613f69717e"
+    },
+    "ArithmeticOccurrenceRouteAlternatives": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOccurrenceRouteAlternatives.vo",
+      "object_sha256": "7ea7784fe27b155a2061321acc75cbbdf5b9d548528326179eef427a7dfa48a0",
+      "workspace_source_sha256": "cbe08ae467445ac0796cfb56e838cb116e9efe13b67c48fc2befc0b5576e3b89"
+    },
+    "ArithmeticLiftedPassStorage": {
+      "object": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassStorage.vo",
+      "object_sha256": "9b950861e38762234be601dad090c486127ebdb311ac4fb00c60fc2162e7119b",
+      "workspace_source_sha256": "6ea5e25e0491a2673ebb7bedf5c2f4a87a51bd66bd9c89850ec0737209a20531"
+    }
+  },
+  "checks": [
+    {
+      "module": "ArithmeticDevelopedClassifierOperatorCap",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedClassifierOperatorCap.v"
+      ],
+      "start_utc": "2026-11-28T23:42:30.829727+00:00",
+      "end_utc": "2026-11-28T23:42:34.988267+00:00",
+      "seconds": 4.158,
+      "exit": 0,
+      "closed": 3,
+      "expected": 3,
+      "source_sha256": "ccf3009ba5eef88a341286a4cac734a800a004b9ad1182889af734ec5c61e7b6",
+      "log": "ArithmeticDevelopedClassifierOperatorCap.compile.log",
+      "log_sha256": "f79be69f0598350f8440ba852843e24c00a922bea183c99a6cdd67c7442b4114",
+      "object_sha256": "e9ecbef9503a6c08890a2da6a681579026b4f79c1bde03504438292e83d44ca6"
+    },
+    {
+      "module": "ArithmeticDevelopedClassifierAddressed",
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedClassifierAddressed.v"
+      ],
+      "start_utc": "2026-11-28T23:42:34.988589+00:00",
+      "end_utc": "2026-11-28T23:42:44.589839+00:00",
+      "seconds": 9.601,
+      "exit": 0,
+      "closed": 12,
+      "expected": 12,
+      "source_sha256": "5e20bb2e4cb328c9837c86f2d91e8e64382cb286732b99897369acf0b3102832",
+      "log": "ArithmeticDevelopedClassifierAddressed.compile.log",
+      "log_sha256": "7a98db469a06cdd073f3ddacbae5861ff9924911bd549ba621896903054a1daa",
+      "object_sha256": "c116bcf828b53a83e3a6914f99473bed843d5d8ebb19f4a9ed419ed9c37b086b"
+    },
+    {
+      "module": "ConsumerCheck",
+      "command": [
+        "bash",
+        "check.sh",
+        "ConsumerCheck.v"
+      ],
+      "start_utc": "2026-11-28T23:42:44.590201+00:00",
+      "end_utc": "2026-11-28T23:42:47.558185+00:00",
+      "seconds": 2.968,
+      "exit": 0,
+      "closed": 0,
+      "expected": 0,
+      "source_sha256": "ff6c5b389a74c61424f4269599921c27e9c28ab17ccc20042602ac1b2e6ab779",
+      "log": "ConsumerCheck.compile.log",
+      "log_sha256": "37d2aa606118a24550b48e8bd7f36284fb185d14dd95c0580ea0306dca7a87c8",
+      "object_sha256": "d998ef0cf8f2a446d2851a5bf43a730c3a48217a2016ff926199555cc1d2d612"
+    }
+  ],
+  "closed_assumption_reports": 36,
+  "frozen_source_map": {
+    "ClassifierBinary": {
+      "sha256": "0c38f40582f6dc7a2d022844aedeace978911ef1ed18244b35d4f07587e6dbfd",
+      "receiver": "ArithmeticDevelopedClassifierBinary"
+    },
+    "ClassifierOperators": {
+      "sha256": "b879b019801c9c33f843dc2e9be4f5bef97d81eaa301f820acd38ff44b12b016",
+      "receiver": "ArithmeticDevelopedClassifierOperators"
+    },
+    "ClassifierLayers": {
+      "sha256": "3f9d5870dde3b2b3c219c388d892b5b3bb29c1971cf76df27cdbced8b2c4124a",
+      "receiver": "ArithmeticDevelopedClassifierLayers"
+    },
+    "ClassifierRoot": {
+      "sha256": "d1f3a1fc8ed9f22d70a3197b83717bc05db6fe146ac28e9a13e3cedbf16193e4",
+      "receiver": "ArithmeticDevelopedClassifierRoot"
+    }
+  },
+  "frozen_receipt_sha256": "46391c2b7f6d4901af46b23e983b408a97f5594043053a0add0800eb2c4fecea"
+}

@@ -1,6 +1,6 @@
 (** Bounded source-code induction for construction of identity replacement. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
   ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules
   ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
   ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
@@ -41,9 +41,9 @@ Lemma point_subst q P r n E t s : subst_formula s (point q P r n E t)=
   point q (subst_parameters s P) (subst_term s r) (subst_term s n) (subst_term s E) (subst_term s t).
 Proof. destruct P;unfold point,normal,identity,result,subst_parameters,map_parameters;cbn [syntax_bound normal_bound worker_bound entry_bound syntax_table normal_table source_table worker_table entry_table subst_formula];rewrite !fact_subst;reflexivity. Qed.
 Lemma at_rename q P t f : rename_formula f (at_code q P t)=at_code q (rename_parameters f P) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma at_subst q P t s : subst_formula s (at_code q P t)=at_code q (subst_parameters s P) (subst_term s t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma joint_rename P t f : rename_formula f (joint P t)=joint (rename_parameters f P) (rename_term f t).
 Proof. unfold joint;cbn [rename_formula];rewrite !at_rename;reflexivity. Qed.
 Lemma joint_subst P t s : subst_formula s (joint P t)=joint (subst_parameters s P) (subst_term s t).

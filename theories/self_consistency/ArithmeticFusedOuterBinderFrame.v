@@ -1,7 +1,7 @@
 (** The actual rank-one child frame retains the captured source environment
     and admits the earlier row for its body or codomain at the prepaid grade. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryProgram ArithmeticTypedEnvironmentSyntax ArithmeticTypedDestinationCarriers
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyInstance ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureFamilyChild
@@ -16,14 +16,13 @@ Module ArithmeticFusedOuterBinderFrame.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation one:=(Succ Zero). Local Abbreviation ext:=(binary GExtend). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation seed:=ArithmeticFusedFramedFunding.seed.
 Local Abbreviation state:=ArithmeticFusedGradedLookup.state. Local Abbreviation mem:=ArithmeticFusedFutureSourceMemory.memory.
 Local Abbreviation absolute:=ArithmeticFusedPrepaidBudgetScale.absolute.
 Local Abbreviation family s v w z seed0 g O:=(ArithmeticFusedMemoryFamily.Family (ArithmeticFusedGradedFamily.Family
  (ArithmeticFusedFutureFamilyInstance.family s (source_depth v) (target_depth v) w (remaining v) z) seed0 g) O).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let H:=constr:(and_right _ _ _ h) in field H].
 Section Child.
 Context (G:list formula) (s:setup) (v:frame) (w Z:term) (ready:ArithmeticFusedFutureFamilyContext.ready G s v w Z).
 Let old:=ArithmeticFusedFutureFamilyContext.facts ready ArithmeticFusedFutureFamilyContext.Started.

@@ -3,7 +3,7 @@
     If substituting the two terminal operands is normal, the observed result
     is exactly that normal substitution, even for non-normal firing operands. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticParallelPassObservation ArithmeticParallelPassNodeAgreement
  ArithmeticParallelPassNodeView ArithmeticGreedyReturningApplication ArithmeticParallelPassViewSyntax ArithmeticApplicationResidualCases
  ArithmeticRankOneApplicationCases ArithmeticCapturedBetaEndpoint ArithmeticProjectedRawInput ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
@@ -24,7 +24,7 @@ Proof.
  pose proof (move _ last) as eq;cbn [rename_formula] in eq;rewrite binary_rename in eq.
  eapply ArithmeticGreedyReturningApplication.output;[eapply binary_second;eapply transitivity;[apply symmetry;exact (and_right _ _ _ (and_right _ _ _ view))|exact eq]|exact (and_left _ _ _ (and_right _ _ _ view))].
 Defined.
-Local Ltac component h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in component a].
+Local Ltac component h := ea_project h.
 Theorem one G N p q s W R n r z F U k x f a A B v
  (mp:derives G (frame p))(mq:derives G (frame q))(ms:derives G (frame s))(mn:derives G (conditions N))
  (m:derives G (ArithmeticCheckerFacts.model W R (Succ W)))(run:derives G (cap p q s n r z F U k x f a))(unit:derives G (Eq k (Succ Zero)))

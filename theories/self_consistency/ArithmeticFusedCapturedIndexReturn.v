@@ -1,7 +1,7 @@
 (** A captured call returns literal target typing/classification and retains
     its ORIGINAL lambda closure, without fresh model witnesses. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticWorkerConstructionSetup
  ArithmeticFusedFutureFrameEntries ArithmeticFusedCapturedNumerics ArithmeticFusedCapturedPrefix ArithmeticFusedCapturedCall
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedCapturedIndexReturn.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation sort:=(ArithmeticCheckerProgram.unary TSort).
 Definition inputs O S0 s v q k C Env t B b bv r:=And
  (ArithmeticFusedCapturedIndexCall.inputs false Zero O S0 s v q k C Env t B)
@@ -18,7 +18,6 @@ Definition inputs O S0 s v q k C Env t B b bv r:=And
 Definition result O S0 s v q k C Env t B b r:=ArithmeticFusedRetainedClosure.result O
  (ArithmeticWorkerConstructionSetup.source (worker s)) (interpretation s) S0 (ArithmeticFusedCapturedPrefix.target s v)
  (bound s) q (ArithmeticFusedCapturedNumerics.width O s) k C (depth v) (context v) Env t B b r.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
 Definition codomain_inputs G O S0 s v q k C Env t B b bv r
  (IN:derives G (inputs O S0 s v q k C Env t B b bv r)):
  derives G (ArithmeticFusedCapturedIndexCall.inputs true t O S0 s v q k C Env B (sort b)).

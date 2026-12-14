@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptShiftFunding)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticDecoration ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationDepth
+  ManuscriptFormationGraph ManuscriptFormationStages ManuscriptFundedBoard ManuscriptStandaloneWeak ManuscriptLookupPublish ManuscriptLookupPrice
+  ManuscriptWeakPrice ManuscriptShiftNodes ManuscriptShiftSyntax ManuscriptShiftComparison))

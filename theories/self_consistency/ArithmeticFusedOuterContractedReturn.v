@@ -1,7 +1,7 @@
 (** Reconstruct the enclosing application from the named physical worker
     rows and the separately funded return of its stored lambda body. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticFactTransport ArithmeticBinaryConstructors
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedEnvironment ArithmeticTypedRankDescent ArithmeticTypedReplacementSyntax
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureGuardedFrame ArithmeticFusedFutureWindow
  ArithmeticFusedFutureComputedEntry ArithmeticFusedPrepaidBudgetRule ArithmeticFusedPrepaidBudgetScale ArithmeticFusedFutureSourceNormality
@@ -30,7 +30,7 @@ Local Abbreviation wr:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation joint:=ArithmeticFusedFutureComputedEntry.joined.
 Local Abbreviation seed0:=ArithmeticFusedFramedFunding.seed. Local Abbreviation L:=Scale.absolute.
 Local Abbreviation grd:=ArithmeticFusedBinderAssembly.grade.
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Definition class_source G s v w z f u D B A a av b bv F V (r:C.ready G s v w z)
  (old:derives G (typing (origin s) (arity v) (domain v) f (pi D B)))
  (dom:derives G (typing (origin s) (arity v) (domain v) D (sort a)))

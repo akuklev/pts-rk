@@ -2,7 +2,7 @@
     direct offset supplies scope of its output in the raw checker. The
     visible head bound recovers that scope in the local source checker. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticCallSyntax ArithmeticRelativeModelCarrier ArithmeticNormalizedProgram ArithmeticScopePolynomialRecovery ArithmeticTypingOffsetParameters
  ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetTypeScope ArithmeticTypingOffsetReamount
@@ -25,7 +25,7 @@ Local Abbreviation off Q d t u:=(ArithmeticTypingOffsetOrigin.offset Q Zero d t 
 Local Abbreviation sub:=P.substitutions.
 Local Abbreviation nr:=ArithmeticHereditaryNormalSetup.rename_parameters.
 Local Abbreviation rn:=rename_term.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition data P0 J n D d X h data u V:=And (A.anchor P0 n D d X h) (And (F.interpretation P0 J)
  (And (Le (ArithmeticScopePolynomialRecovery.capacity data) (U.source_bound (sub P0))) (And (Le (invoke Scope [Add n d;u]) data) (Le (invoke Scope [Add n d;V]) data)))).
 Definition local_value P0 J n d X h I u V:=And (sc P0 (Add n d) u) (And (sc P0 (Add n d) V) (F.all_prefixes (R.at_amount P0 h I) J (Add n d) X u V)).

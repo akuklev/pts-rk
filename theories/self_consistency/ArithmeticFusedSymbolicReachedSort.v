@@ -2,7 +2,7 @@
     output classifier supplies target well-formedness. Both sort endpoints
     are identified by the original substitution and ReadN rows. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedSymbolicReachedMotive ArithmeticFusedSymbolicLambdaReturn ArithmeticFusedSymbolicSite ArithmeticFusedSymbolicTargetWindow ArithmeticCapturedBinderRows
  ArithmeticParallelPassObservation ArithmeticSortEndpointTyping ArithmeticOperationLeaves ArithmeticRigidReadback ArithmeticTypingContext ArithmeticTypingLeafValues
@@ -10,12 +10,11 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicReachedSort.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation srt:=(unary TSort).
 Local Abbreviation state:=ArithmeticFusedSymbolicSite.state. Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window. Local Abbreviation s0:=(srt(nc 0)).
 Local Abbreviation radius:=ArithmeticFusedSymbolicTargetWindow.radius. Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation result:=ArithmeticFusedSymbolicReachedMotive.result.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition fixed G Q n k U t raw h z a (mq:derives G (conditions Q))(rr:derives G (row Q n k U t raw h z))(shape:derives G (Eq t(srt a))):
  derives G (Eq (srt a) z).

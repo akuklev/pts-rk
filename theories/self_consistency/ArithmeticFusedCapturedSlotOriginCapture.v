@@ -2,7 +2,7 @@
     identity and its offset image are opened once for both replacements
     and for the proof about lookups in that same image. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticAdditionCancellation
  ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup
@@ -23,7 +23,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K0:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation rt:=ArithmeticTypingOffsetReamount.at_amount.
 Local Abbreviation wr:=ArithmeticWorkerConstructionSetup.rename_parameters.
@@ -31,7 +31,6 @@ Local Abbreviation ir:=ArithmeticIdentityReplaceSetup.rename_parameters.
 Local Abbreviation lr:=ArithmeticOffsetEnvironmentSetup.rename_parameters.
 Local Abbreviation pr:=ArithmeticTypingOffsetParameters.rename_parameters.
 Local Abbreviation rn:=rename_term.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition result O S P W m tick k d D u V a IT:=ArithmeticFusedCapturedSlotOrigin.origin O (K0 W) S
  (rt P a IT) m tick (Add k d) D u V.
 Lemma result_ren O S P W m tick k d D u V a IT f:rename_formula f (result O S P W m tick k d D u V a IT)=

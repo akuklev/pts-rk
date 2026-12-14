@@ -1,0 +1,274 @@
+{
+  "directory": "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg",
+  "retrieved": "2026-11-26T20:39:03.860941+00:00",
+  "stages": {
+    "current-archive": {
+      "argv": [
+        "git",
+        "archive",
+        "--format=tar",
+        "-o",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current.tar",
+        "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+        "--",
+        "dune-project",
+        "theories",
+        "docs/direct-r-handoff/STEP2-AUDIT-ROOTS.txt",
+        "dune",
+        "vendor"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk",
+      "end": "2026-11-26T12:55:54.588444+00:00",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.23018820800098183,
+      "start": "2026-11-26T12:55:54.358276+00:00"
+    },
+    "current-build": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-sources",
+        "--build-dir",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-build",
+        "--cache=disabled",
+        "--display=short",
+        "--no-buffer",
+        "-j",
+        "4",
+        "theories/self_consistency/PortableStep2Audit.vo"
+      ],
+      "cwd": "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-sources",
+      "end": "2026-11-26T18:54:08.267658+00:00",
+      "exit": 0,
+      "log_sha256": "2faff1b7d10ebf6445dfcbb46596a2bf9a2d6df987959b89f695fe7cd21d6c07",
+      "seconds": 8995.034440708998,
+      "start": "2026-11-26T12:56:08.678743+00:00"
+    },
+    "current-extract": {
+      "argv": [
+        "tar",
+        "-xf",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current.tar",
+        "-C",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-sources"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk",
+      "end": "2026-11-26T12:55:55.621481+00:00",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 1.0325560419987596,
+      "start": "2026-11-26T12:55:54.588945+00:00"
+    },
+    "current-kernel": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "rocq",
+        "check",
+        "-o",
+        "-bytecode-compiler",
+        "yes",
+        "-Q",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-build/default/theories",
+        "PTSrk",
+        "-Q",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-build/default/theories/Interpretation_of_R",
+        "Interpretation_of_R",
+        "-Q",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-build/default/theories/NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-build/default/theories/self_consistency",
+        "PTSrk.SelfConsistency",
+        "PTSrk.SelfConsistency.PortableStep2Audit"
+      ],
+      "cwd": "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/current-sources",
+      "end": "2026-11-26T19:19:27.195548+00:00",
+      "exit": 0,
+      "log_sha256": "24a02bd14b6e23241d482880feda9e9b1db394929e255a20612811e760985f81",
+      "seconds": 1515.7626910840008,
+      "start": "2026-11-26T18:54:11.420836+00:00"
+    },
+    "current-revision": {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--verify",
+        "--end-of-options",
+        "HEAD^{commit}"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk",
+      "end": "2026-11-26T12:55:54.338857+00:00",
+      "exit": 0,
+      "log_sha256": "40e98d09fce009b7855f783c5206c84c4150777ef759f9bae3f0cd37941b681e",
+      "seconds": 0.01696987499963143,
+      "start": "2026-11-26T12:55:54.321920+00:00"
+    },
+    "current-tree": {
+      "argv": [
+        "git",
+        "ls-tree",
+        "--name-only",
+        "2990dd5527a4f6fad99f72a3fceb97a96f1209bd"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk",
+      "end": "2026-11-26T12:55:54.357784+00:00",
+      "exit": 0,
+      "log_sha256": "3d6653087021440201e3e951179419ed7bab207bd6ab2743c4953a7907118eaf",
+      "seconds": 0.018571000000520144,
+      "start": "2026-11-26T12:55:54.339250+00:00"
+    },
+    "pristine-archive": {
+      "argv": [
+        "git",
+        "archive",
+        "--format=tar",
+        "-o",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/pristine.tar",
+        "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+        "--",
+        "dune-project",
+        "theories"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk",
+      "end": "2026-11-26T12:55:54.311792+00:00",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.019682124999235384,
+      "start": "2026-11-26T12:55:54.292194+00:00"
+    },
+    "pristine-build": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/pristine-sources",
+        "--build-dir",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/pristine-build",
+        "--cache=disabled",
+        "--display=short",
+        "--no-buffer",
+        "-j",
+        "4",
+        "theories/Ranks.vo"
+      ],
+      "cwd": "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/pristine-sources",
+      "end": "2026-11-26T12:56:00.939100+00:00",
+      "exit": 0,
+      "log_sha256": "ec20d0a89a9d9f5b914e9ab4205d3a562eb174af223c721c81c56393cd053b46",
+      "seconds": 4.9324524580006255,
+      "start": "2026-11-26T12:55:56.006674+00:00"
+    },
+    "pristine-extract": {
+      "argv": [
+        "tar",
+        "-xf",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/pristine.tar",
+        "-C",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/pristine-sources"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk",
+      "end": "2026-11-26T12:55:54.321508+00:00",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.009140500000285101,
+      "start": "2026-11-26T12:55:54.312420+00:00"
+    },
+    "pristine-kernel": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "rocq",
+        "check",
+        "-o",
+        "-bytecode-compiler",
+        "yes",
+        "-Q",
+        "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/pristine-build/default/theories",
+        "PTSrk",
+        "PTSrk.Ranks"
+      ],
+      "cwd": "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/pristine-sources",
+      "end": "2026-11-26T12:56:08.672912+00:00",
+      "exit": 0,
+      "log_sha256": "b17d7a9fa0bfa14c35c80244ac9dbcf397cf0bf83677832eb706c1bf0c30eba6",
+      "seconds": 7.729392207998899,
+      "start": "2026-11-26T12:56:00.943550+00:00"
+    },
+    "pristine-revision": {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--verify",
+        "--end-of-options",
+        "723cf2ec61c737ae82ba33d2e7db44f650122b0e^{commit}"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk",
+      "end": "2026-11-26T12:55:54.274773+00:00",
+      "exit": 0,
+      "log_sha256": "b6ed14e8aba8f9787649d816285df801896b6a5326ce842c96f02dc0b1dd948e",
+      "seconds": 0.018874124998546904,
+      "start": "2026-11-26T12:55:54.255920+00:00"
+    },
+    "pristine-tree": {
+      "argv": [
+        "git",
+        "ls-tree",
+        "--name-only",
+        "723cf2ec61c737ae82ba33d2e7db44f650122b0e"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk",
+      "end": "2026-11-26T12:55:54.291809+00:00",
+      "exit": 0,
+      "log_sha256": "efc1ccc026e1f00514db87e0c26b006b1a5d90eeb885aa208ac119ba7461cbdc",
+      "seconds": 0.016569333000006736,
+      "start": "2026-11-26T12:55:54.275282+00:00"
+    },
+    "rocq-version": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "rocq",
+        "--version"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk",
+      "end": "2026-11-26T12:55:56.006243+00:00",
+      "exit": 0,
+      "log_sha256": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76",
+      "seconds": 0.022261582998908125,
+      "start": "2026-11-26T12:55:55.983998+00:00"
+    },
+    "versions": {
+      "argv": [
+        "opam",
+        "list",
+        "--installed",
+        "--color=never",
+        "--columns=name,version",
+        "--short",
+        "dune",
+        "ocaml-base-compiler",
+        "rocq-core",
+        "rocq-stdlib",
+        "rocq-equations"
+      ],
+      "cwd": "/Users/akuklev/air/pts-rk",
+      "end": "2026-11-26T12:55:55.983501+00:00",
+      "exit": 0,
+      "log_sha256": "3abd04975ee47c28750d2ac6533e5afb2be545321bdc5b95d6bad205a7b939ce",
+      "seconds": 0.3476096249996772,
+      "start": "2026-11-26T12:55:55.635931+00:00"
+    }
+  }
+}

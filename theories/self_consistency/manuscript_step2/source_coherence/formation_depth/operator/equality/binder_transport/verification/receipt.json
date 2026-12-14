@@ -1,0 +1,124 @@
+{
+  "theory": "ManuscriptMeasuredBinder",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "mode": "private sequential direct incremental compilation",
+  "root_units": [
+    "Endpoint",
+    "Products",
+    "Lambda"
+  ],
+  "loadpath": "/Users/akuklev/air/pts-rk/_build/dec2-measured-binder",
+  "registered_dependencies": "_build/nov30-source-pass-scope/build/default",
+  "private_dependencies": [
+    "_build/dec2-measured-binder/ManuscriptFormationGraph ManuscriptFormationGraph",
+    "/tmp/pts-rk-dec2-eq-joint/ManuscriptMeasuredRules ManuscriptMeasuredRules"
+  ],
+  "ChangedSort": {
+    "source_sha256": "40a6ef7fb60e4d963daebbb6a126e5dbd8ab261f462c385fed90bb8083e78528",
+    "object_sha256": "d81d5c79574ed94c2e5ef81af3c358503eff3780ca783a2cee99a28100bc1736"
+  },
+  "units": {
+    "Bank": {
+      "source_sha256": "211867d63727368a2d9e920bd3c83814c850f9061a25cbff391d9fed285950cf",
+      "object_sha256": "e464612963f26c9b75e22b0afb9996f1d1375e38eebbc07ecc3fdaa855ed4ecd",
+      "exit": 0,
+      "start": 1796224267.4813702,
+      "end": 1796224271.301892,
+      "closed": 2,
+      "log_sha256": "418028c21883b489efd2287f42584ab866a552d2e4a37cf47ac50f2664ef15dc"
+    },
+    "Endpoint": {
+      "source_sha256": "09de6e389dbc8a8cbc6e278f0b096396f69912f2b5e7ce6e7e2754ace71723ff",
+      "object_sha256": "a5cde272e514a2fc04cad6b286a8a17f74d2a6553163e5c3a4c820a103044d32",
+      "exit": 0,
+      "start": 1796225016.421443,
+      "end": 1796225019.6343522,
+      "closed": 1,
+      "log_sha256": "2772db69d946c21110dbb333327654c2e9a9e7dcf3c5d9fbcb8d385a3163e23f"
+    },
+    "Forest": {
+      "source_sha256": "14d4f781e37bd92447102af5e0c7d1c7cf6c6f08f9367d92917d0cdc886a3694",
+      "object_sha256": "c6ede63a0b77c7d32580ea7c2126ae5b714a5b3e9d6ab3ba62628430209006e3",
+      "exit": 0,
+      "start": 1796225316.94816,
+      "end": 1796225320.861621,
+      "closed": 1,
+      "log_sha256": "44dbdc6cd1531f6174d483f6414117da044b1b552bc6a0d4b9aefa1d92feafdf"
+    },
+    "Graft": {
+      "source_sha256": "9b61148e88d0b5fe024bbac08ac733edce7e49e564a8c1a58542af5bfbc8013b",
+      "object_sha256": "031da0b92dbd67723333313f8992dd32134f54a33d38dd791bc1e9e99e728e09",
+      "exit": 0,
+      "start": 1796225491.267682,
+      "end": 1796225494.4679139,
+      "closed": 1,
+      "log_sha256": "d1845c5e02488595dd80de57a993a5ef78c48864639af006c1eb98923104a6d4"
+    },
+    "Lambda": {
+      "source_sha256": "da0c95b77d220513c75502e314360e602ff535be6e2bebea63ee37fa732b2ec5",
+      "object_sha256": "87e895f77462c11558463b8cb9d51e9cd65d31eb48861180215164fe8818167c",
+      "exit": 0,
+      "start": 1796225494.469256,
+      "end": 1796225499.1551318,
+      "closed": 2,
+      "log_sha256": "e5dab2f3b22968a7696e92c8307e6a49b1d79afe2529b03bb60d1681a22ce634"
+    },
+    "Node": {
+      "source_sha256": "7fd51778b68f8466016a430c91fa00d097618d989b3047a084022741dc744085",
+      "object_sha256": "aa60f8908017d31f5ccfa822bcabb77f54a4398d029245cc1b7fa01815633809",
+      "exit": 0,
+      "start": 1796224786.6138,
+      "end": 1796224789.6812642,
+      "closed": 1,
+      "log_sha256": "95d078e7549a6c6a165c4b74e1eb86a226ccbdc0c8a6c585e292a2305e3be60b"
+    },
+    "Products": {
+      "source_sha256": "b9a8f2f5ea007de71499643cf3630fd0c14c6f789646fdf67f856fefed15eba6",
+      "object_sha256": "77994d5c598e419f0adf6adeb80e79f741c3557153ffcd73a40ffd0a7036761d",
+      "exit": 0,
+      "start": 1796225596.093292,
+      "end": 1796225601.269632,
+      "closed": 2,
+      "log_sha256": "5017ef417cc2a0a2a14870f3dcd3f1bb1d7385538ea048e09c23af6a1209ff1f"
+    },
+    "Projection": {
+      "source_sha256": "f34373ce60f53194caa99ff0c91e2b5fe42a58fa30129f29faf3ffecb8f60347",
+      "object_sha256": "c52f4efc1cc4456fce70957fa0c70156de6da940c8dfec18d735f23f239a88a2",
+      "exit": 0,
+      "start": 1796224976.897624,
+      "end": 1796224978.550349,
+      "closed": 0,
+      "log_sha256": "dcda21efae57eac4a0f4cbb1a42a8cd86d83a5c66ca2c985b786d6c5a196fe88"
+    },
+    "Select": {
+      "source_sha256": "04ad2d0c670f99f9b3495fa23dfee96841041fcc85d869272ff2db4141591831",
+      "object_sha256": "a4f8ca3a37dcef8a1a75cf7f0d61e586c383ef6f4b5a3afe83959f33d1569563",
+      "exit": 0,
+      "start": 1796224443.0702798,
+      "end": 1796224446.965471,
+      "closed": 1,
+      "log_sha256": "365db9fe611cea927093b237fa252fa60b49fcd25a68f6614dc2a9c540595504"
+    },
+    "SortProduct": {
+      "source_sha256": "2bd1eadf2c716706c5f0306bdcdf66a07c201c675a64f98e93673327c01f03a7",
+      "object_sha256": "f4d49ec29fdd9d75f8073c56de3db53b29f5aa577f0e557bcd74e7e62c9c4871",
+      "exit": 0,
+      "start": 1796224845.99763,
+      "end": 1796224850.150691,
+      "closed": 1,
+      "log_sha256": "8e912738413458124d01425c0152037e916fb64d56beb6a47e7397afd34c1447"
+    },
+    "SortSide": {
+      "source_sha256": "cfa41669e0ff64143d5d55b8c1c4f0a9781631fc72e71aab31b424948e051d4a",
+      "object_sha256": "8cc8ec50cbed2d7989b15758477b7f8c3b0389a9225df944d341c8a9abb2e0c3",
+      "exit": 0,
+      "start": 1796224875.500201,
+      "end": 1796224878.639232,
+      "closed": 1,
+      "log_sha256": "5d48741c9ad6ff2d7a4081d760326b6ed6c929dd4204585376240e102212560d"
+    }
+  },
+  "closed": 13,
+  "commands_and_logs": "private-checks.tar.gz",
+  "archive_sha256": "24f9b3edbe77fafb45947e0579573aa70418b73fe2dba9542d84093dce04669e"
+}

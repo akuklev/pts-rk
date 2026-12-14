@@ -3,7 +3,7 @@
     typed application, its selected-variable guard fixes the new
     operand's grade, including when that operand itself is selected. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticRankedRedexCases
  ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepSite ArithmeticUniformSweepBetaSource
  ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRouteSteps ArithmeticSelectedStampProgram ArithmeticSelectedStampViews
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticFusedSymbolicGuardedCopyGrade ArithmeticFusedOccurrenceCopyFlow ArithmeticFusedOccurrenceCopyInterface ArithmeticFusedOccurrenceCopyInterfaceUse.
 Module ArithmeticFusedOccurrenceCopyCaller.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
- ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation app:=(binary TApp). Local Abbreviation lam:=(binary TLam).
 Local Abbreviation stamp:=ArithmeticRankedRedexProgram.app_stamp. Local Abbreviation op:=ArithmeticRankedRedexProgram.Application.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation model:=ArithmeticRankedRedexCases.model_at.
@@ -25,7 +25,6 @@ Local Abbreviation after:=ArithmeticFusedOccurrenceCopyFlow.after. Local Abbrevi
 Local Abbreviation price:=ArithmeticFusedOccurrenceCopyFlow.price. Local Abbreviation box:=ArithmeticOccurrenceRouteSteps.copy_tables.
 Local Abbreviation site:=ArithmeticUniformSweepSite.site. Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame.
 Local Abbreviation align:=ArithmeticUniformSweepBetaSource.align. Local Abbreviation reading:=ArithmeticFusedOccurrenceCopyInterface.reading.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition from_entry G prev w p cb n fn x j f a i v d k e l g h cap m N old s
  (R:derives G(model prev))(W:derives G(models w))(P:derives G(model p))(C:derives G(cm cb))
  (right0:derives G(ent prev d n x a i v))(repl:derives G(ent (pars w)cap m e l g h))

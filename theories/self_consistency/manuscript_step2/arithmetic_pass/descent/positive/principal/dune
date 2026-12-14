@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptPrincipalLambda)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticEquations
+  ManuscriptArithmeticTyping ManuscriptArithmeticDecoration ManuscriptArithmeticPass
+  ManuscriptObservationCost ManuscriptPassLabels ManuscriptPassRounds ManuscriptDegreeDescent ManuscriptPositiveDescent))

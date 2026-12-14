@@ -1,0 +1,74 @@
+{
+  "base": "2990dd55",
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "root": {
+    "Head": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Head.v"
+      ],
+      "utc_start": "2026-11-29T05:49:18.744120+00:00",
+      "utc_end": "2026-11-29T05:49:24.258078+00:00",
+      "seconds": 5.51,
+      "exit": 0,
+      "log_sha256": "15a4113637c604761178b027ae56ab6a3e6ef3a6e938be5129da31c2fc51a4f2",
+      "source_sha256": "6e41baff9b8bf7730e9a0736d651167c732db7899d23efccf84c6853874dc446",
+      "object_sha256": "77f6bf95a1fedda0514b91669b8e0665be869b8974e4856a287f1055348a2c26",
+      "closed": 2
+    },
+    "Destination": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Destination.v"
+      ],
+      "utc_start": "2026-11-29T05:49:24.271861+00:00",
+      "utc_end": "2026-11-29T05:49:33.506221+00:00",
+      "seconds": 9.24,
+      "exit": 0,
+      "log_sha256": "d4c9664cc0662482a40995f27303f656612634b026fd2d0d9c24e5ba55880d79",
+      "source_sha256": "13318056d2ae5c1723a3bcc699b8ace0ba9b9394ac7e3c6a7523e0df4e3222a0",
+      "object_sha256": "d455405d748dcc570133ca35d84a77f8c118942969a431a267579404abdebeb5",
+      "closed": 1
+    },
+    "Examples": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Examples.v"
+      ],
+      "utc_start": "2026-11-29T05:49:33.545864+00:00",
+      "utc_end": "2026-11-29T05:49:38.276612+00:00",
+      "seconds": 4.73,
+      "exit": 0,
+      "log_sha256": "4bb7b3b05ccf05353fb79e0a0ba1c45a84601e1d0a201835e9d55af359ce2402",
+      "source_sha256": "652de6bcbc7628debcee513e3fa45205ae56a8cf278753464ca6795c0ffeded6",
+      "object_sha256": "abf55c3fe6057c9d7cfff3e48221e8d5af1f44dd2941fa6fcc7db101b43bc29e",
+      "closed": 2
+    }
+  },
+  "kernel": {
+    "command": [
+      "bash",
+      "check.sh",
+      "kernel",
+      "-norec",
+      "HeadPilot.Head",
+      "-norec",
+      "HeadPilot.Destination",
+      "-norec",
+      "HeadPilot.Examples"
+    ],
+    "utc_start": "2026-11-29T05:49:38.279302+00:00",
+    "utc_end": "2026-11-29T05:49:51.571992+00:00",
+    "seconds": 13.29,
+    "exit": 0,
+    "log_sha256": "b9a43cba3bf7ae1dede1f3c1a4af47872cb348a26dff0fefb72c855024755edb"
+  },
+  "dependency": "Exact dependency source bundled under modules/. Compile the dependency there before replay on a fresh overlay.",
+  "dependency_source_sha256": "ae80202a7e746f0bcce4b6bedc78bc6a66255ba55fc0bae18c27723c8f66742c",
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-weak-head-pilot",
+  "archive_sha256": "3a757485e1a260d84074f7923cf2b5410889fdc4d4d3c09ba2ff388ec1354ed9",
+  "scope": "Fresh scratch sources and focused kernel check with cached dependencies. Refutes a bounded terminal weak-head observation with an auxiliary typing row at the literal Bottom. Termination and original-certificate preservation remain open in EA."
+}

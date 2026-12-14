@@ -2,7 +2,7 @@
     The extended edge uses the same table, cutoff successor and amount.
     No graded lookup in the terminal destination is used. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
  ArithmeticDigitBounds ArithmeticDiscreteOrder ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticContextConstructors ArithmeticTypingOffsetModels ArithmeticTypingOffsetCarrier ArithmeticTypingOffsetOrigin
@@ -35,7 +35,7 @@ Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
+Import EAProofTactics.ProjectField.
 Definition cost n D A h x:=Add (invoke Context [Succ n;ext D A]) (expn h x x).
 Lemma cost_sub n D A h x f:subst_term f (cost n D A h x)=cost (subst_term f n) (subst_term f D)
  (subst_term f A) (subst_term f h) (subst_term f x).

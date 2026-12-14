@@ -1,0 +1,192 @@
+{
+  "stages": [
+    {
+      "name": "Names",
+      "command": [
+        "bash",
+        "check.sh",
+        "Names.v"
+      ],
+      "start": "2026-11-29T09:26:36.197044+00:00",
+      "end": "2026-11-29T09:26:40.045412+00:00",
+      "exit": 0
+    },
+    {
+      "name": "Tables",
+      "command": [
+        "bash",
+        "check.sh",
+        "Tables.v"
+      ],
+      "start": "2026-11-29T09:26:40.046153+00:00",
+      "end": "2026-11-29T09:26:43.867178+00:00",
+      "exit": 0
+    },
+    {
+      "name": "Actions",
+      "command": [
+        "bash",
+        "check.sh",
+        "Actions.v"
+      ],
+      "start": "2026-11-29T09:26:43.867774+00:00",
+      "end": "2026-11-29T09:26:49.218203+00:00",
+      "exit": 0
+    },
+    {
+      "name": "Image",
+      "command": [
+        "bash",
+        "check.sh",
+        "Image.v"
+      ],
+      "start": "2026-11-29T09:26:49.219112+00:00",
+      "end": "2026-11-29T09:26:52.891283+00:00",
+      "exit": 0
+    },
+    {
+      "name": "Slot",
+      "command": [
+        "bash",
+        "check.sh",
+        "Slot.v"
+      ],
+      "start": "2026-11-29T09:26:52.892333+00:00",
+      "end": "2026-11-29T09:26:57.607763+00:00",
+      "exit": 0
+    },
+    {
+      "name": "Rebase",
+      "command": [
+        "bash",
+        "check.sh",
+        "Rebase.v"
+      ],
+      "start": "2026-11-29T09:26:57.608973+00:00",
+      "end": "2026-11-29T09:27:01.185067+00:00",
+      "exit": 0
+    },
+    {
+      "name": "Compressed",
+      "command": [
+        "bash",
+        "check.sh",
+        "Compressed.v"
+      ],
+      "start": "2026-11-29T09:27:01.186109+00:00",
+      "end": "2026-11-29T09:27:05.783517+00:00",
+      "exit": 0
+    },
+    {
+      "name": "Concrete",
+      "command": [
+        "bash",
+        "check.sh",
+        "Concrete.v"
+      ],
+      "start": "2026-11-29T09:27:05.784557+00:00",
+      "end": "2026-11-29T09:27:13.175601+00:00",
+      "exit": 0
+    },
+    {
+      "name": "Physical",
+      "command": [
+        "bash",
+        "check.sh",
+        "Physical.v"
+      ],
+      "start": "2026-11-29T09:27:13.176663+00:00",
+      "end": "2026-11-29T09:27:20.524741+00:00",
+      "exit": 0
+    },
+    {
+      "name": "Installed",
+      "command": [
+        "bash",
+        "check.sh",
+        "Installed.v"
+      ],
+      "start": "2026-11-29T09:27:20.525739+00:00",
+      "end": "2026-11-29T09:27:24.799387+00:00",
+      "exit": 0
+    },
+    {
+      "name": "Site",
+      "command": [
+        "bash",
+        "check.sh",
+        "Site.v"
+      ],
+      "start": "2026-11-29T09:27:24.801126+00:00",
+      "end": "2026-11-29T09:27:32.222298+00:00",
+      "exit": 0
+    },
+    {
+      "name": "Funded",
+      "command": [
+        "bash",
+        "check.sh",
+        "Funded.v"
+      ],
+      "start": "2026-11-29T09:27:32.223302+00:00",
+      "end": "2026-11-29T09:27:40.309332+00:00",
+      "exit": 0
+    },
+    {
+      "name": "kernel",
+      "command": [
+        "bash",
+        "check.sh",
+        "kernel",
+        "-silent",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "BlockVariable.Names",
+        "-norec",
+        "BlockVariable.Tables",
+        "-norec",
+        "BlockVariable.Actions",
+        "-norec",
+        "BlockVariable.Image",
+        "-norec",
+        "BlockVariable.Slot",
+        "-norec",
+        "BlockVariable.Rebase",
+        "-norec",
+        "BlockVariable.Compressed",
+        "-norec",
+        "BlockVariable.Concrete",
+        "-norec",
+        "BlockVariable.Physical",
+        "-norec",
+        "BlockVariable.Installed",
+        "-norec",
+        "BlockVariable.Site",
+        "-norec",
+        "BlockVariable.Funded"
+      ],
+      "start": "2026-11-29T09:27:40.312593+00:00",
+      "end": "2026-11-29T09:28:23.559966+00:00",
+      "exit": 0
+    }
+  ],
+  "sources": {
+    "Compressed.v": "cf74b2b2f91ed044ca820ea4de34859ae9c94e0da77f2427b76850bfc9539d9b",
+    "Installed.v": "1852db0783c2ee0563b9130bdbce77c8d879b46b872b0e030b5f586da1aee418",
+    "Names.v": "e39a9c992feb611ccf0162344bd9f5b9c06679eeeaa6eb4b0fc061fd0eae7a6f",
+    "Tables.v": "241213b3ca4730f8becb1105bdf2804c4d27e132227869910de672bc5ce89f69",
+    "Physical.v": "906585e884e5e8b91875f270080485bdc6216012af2b4d68a38af25147b30c35",
+    "Slot.v": "184b4fdd3438e4c8badee458acb1a31ed6ddb848174a2133907265a9a8c7ff51",
+    "Image.v": "2592d1c1c6edf6093b49a0d517345db8e433f49f6da166c5e5b78bcbaa70a383",
+    "Concrete.v": "bf1bfef67e5240918ef435da1c9576852c0ba1b34f6e694caf66a9bd95e80bd5",
+    "Actions.v": "8e7bb55ea9952bcfbdf406e3d8506905c8b7aee445f2b954b33966b9b2598e86",
+    "Site.v": "06eae90dcf5fad9d558d0574f4e0212bd9a1f3b03f9783450530ce0546d9d541",
+    "Funded.v": "c29fd69d6b275972da6297f824c5e32c3d05b4a0fda9c77c475a1c63832fabd0",
+    "Rebase.v": "c2260a27affc43231b8c8587335934d8a1b5f1b535caa5f76997ab31bf376be2"
+  },
+  "direct_closed": 22,
+  "inventory_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "archive": "original-block-variable.tar.gz",
+  "archive_sha256": "38e45cb3193e1ac761bae8a82b8022eedc7c617a7160ae7b985f73fa35dd2c80"
+}

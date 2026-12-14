@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "rocq",
+    "check",
+    "-o",
+    "-bytecode-compiler",
+    "yes",
+    "-Q",
+    "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/pristine-build/default/theories",
+    "PTSrk",
+    "PTSrk.Ranks"
+  ],
+  "cwd": "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/pts-rk-step2-f9h0a7jg/pristine-sources",
+  "end": "2026-11-26T12:56:08.672912+00:00",
+  "exit": 0,
+  "log_sha256": "b17d7a9fa0bfa14c35c80244ac9dbcf397cf0bf83677832eb706c1bf0c30eba6",
+  "seconds": 7.729392207998899,
+  "start": "2026-11-26T12:56:00.943550+00:00"
+}

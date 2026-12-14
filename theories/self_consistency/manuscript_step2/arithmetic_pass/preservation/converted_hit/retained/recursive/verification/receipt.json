@@ -1,0 +1,22 @@
+{
+  "namespace": "ManuscriptRetainedRecursive",
+  "mode": "single-job incremental rocq compile -time; cached dependencies",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "workspace": "_build/retained-recursive-dec1",
+  "dune_sha256": "d34cb354b08905c4eb05cf1ec325904ad3403c2f34ecee009c4fc18d4f7e56e0",
+  "compile_records": {
+    "Step": {
+      "start": "2026-12-01T19:18:47.202638+00:00",
+      "end": "2026-12-01T19:18:53.529704+00:00",
+      "exit": 0,
+      "sha256": {
+        "Step.v": "58c199b78e6a4915ac8b721ea8c4486df92b8196a831d5065f0786d97d661c21",
+        "Step.log": "1dd9ee7372b8cf859c546d85e233d54af8664dc4daddcf158795c49ca9dcb4ca",
+        "Step.vo": "b415f13b88bcd0b1a41e7280799a420a54681a27b5e942863548f862fbc9cd88"
+      },
+      "closed_reports": 6
+    }
+  },
+  "commands_and_logs": "incremental.tar.gz",
+  "archive_sha256": "b5a148fcad0e53c2e1206ab5b12cdd4fe4b07e84733c3620575bf1e6519539d8"
+}

@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptHigherApplication)
+ (package pts-rk)
+ (theories Stdlib Equations PTSrk PTSrk.SelfConsistency ManuscriptWeakHead ManuscriptArithmeticDecoration
+  ManuscriptArithmeticEquations ManuscriptArithmeticTyping ManuscriptArithmeticPass ManuscriptPassLabels))

@@ -3,7 +3,7 @@
     observer, it gives the very same hereditary output in the smaller table.
     The graph and its bounded result are constructed here. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticPrefixRules ArithmeticLocalAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticTreeCodes ArithmeticFactTransport ArithmeticCallSyntax ArithmeticCallBounds
@@ -20,7 +20,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticPrefixRules.ArithmeticPrefixRules ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticSourcePremiseInduction.ArithmeticSourcePremiseInduction.
+ ArithmeticSourcePremiseInduction.ArithmeticSourcePremiseInduction EAProofTactics.ProjectGet.
 
 (** The seven fields are input bound, target and source scopes, environment,
     source term, terminal result, and hereditary rank. *)
@@ -38,7 +38,6 @@ Proof. unfold ordinary,ArithmeticFusedZeroReplaySyntax.raw_model,ArithmeticFused
  ArithmeticRawReplacementProgram.fact_rename,fact_rename;cbn [rename_term];rewrite !ArithmeticUniformRawReplacement.size_rename;reflexivity. Qed.
 Lemma success_rename N p u f:rename_formula f (success N p u)=success (rename_parameters f N) (acted f p) (rename_term f u).
 Proof. unfold success;cbn [rename_formula];rewrite ArithmeticTypedEnvironmentSyntax.replaced_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition replay G S N p T u (H:derives G (request S N p)) (R:derives G (ordinary N p T u))
  (NU:derives G (normal S (p 1) u)):derives G (success N p u).
 Proof.

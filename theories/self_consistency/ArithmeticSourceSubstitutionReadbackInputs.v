@@ -1,19 +1,18 @@
 (** The beta rule supplies two literal source substitutions. The application
     and application-equality rules supply their literal classifier substitution. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticCheckerFacts ArithmeticCheckerProgram
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticCheckerFacts ArithmeticCheckerProgram
  ArithmeticSourceSubstitutionRawReadback ArithmeticHereditaryNormalSetup ArithmeticTypedSourceApplicationCases ArithmeticTypedSourceApplicationInputs
  ArithmeticTypedSourcePackets ArithmeticTypedSourceImages ArithmeticSourceBetaChildren ArithmeticSourceBinderDomain ArithmeticTypedSourceBetaDispatch
  ArithmeticSourceEqualityPackets ArithmeticSourceLocations ArithmeticSourceTreeInduction ArithmeticSourceStageConstruction.
 Module ArithmeticSourceSubstitutionReadbackInputs.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation raw:=ArithmeticSourceSubstitutionRawReadback.raw.
 Local Abbreviation point:=ArithmeticSourceEqualityPackets.left_point.
 Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Definition fields (e:fs) n x X t T s b d i:=nth i [e 0;e 1;Zero;Zero;n;x;X;t;T;s;Zero;b;d] Zero.
 Definition left_read G P n D t A w (H:derives G (point P n D t A w)):derives G (read P n t (w 5) (w 7)).
 Proof. exact (and_left _ _ _ (and_left _ _ _ (and_right _ _ _ H))). Defined.

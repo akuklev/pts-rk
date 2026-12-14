@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptTraceRegularity)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost SourceInduction ManuscriptArithmeticPass
+  ManuscriptArithmeticDecoration ManuscriptArithmeticElaboration ManuscriptSourceCoherence ManuscriptFormationHeight
+  ManuscriptFormationOperator ManuscriptFormationOffer ManuscriptSourceDescendants ManuscriptUntaggedEquality
+  ManuscriptHeightEquality ManuscriptFormationGraph ManuscriptTaggedApplication))

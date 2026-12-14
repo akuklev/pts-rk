@@ -2,7 +2,7 @@
     returned product classifiers have the same exact grade. At a sort
     result this recovers any hidden domain, including application terms. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets ArithmeticTypedSourceTransfer
  ArithmeticCapturedBinderRows ArithmeticParallelPassObservation ArithmeticTypingOffsetParameters ArithmeticFusedPathDeclarationHead ArithmeticFusedPathDeclarationSelectedSort ArithmeticFusedPathDeclarationProductSuccessor
  ArithmeticFusedPathDeclarationSortRanks ArithmeticFusedPathDeclarationSortedNeutral ArithmeticFusedPathDeclarationApplicationSource ArithmeticFusedPathDeclarationSquarePrice
@@ -23,7 +23,7 @@ Local Abbreviation raw Q k u a x:=(fact(syntax_table Q)(Succ(syntax_bound Q))Sub
 Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbreviation pay:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation ret:=(ArithmeticCapturedInnerReadCases.result ArithmeticCapturedInnerReadCases.Neutral).
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption]. Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
+Local Ltac take m h law := ea_transport m h law.
 Definition physical G Q F T A budget v r p q root s D C f rawf h z Y name (b:H.basis G Q F T A budget v r p q root s D C)
  (seen:derives G(op Q(s 0)(s 2)(s 3)f rawf h z))(shape:derives G(Eq f(var name)))(hit_var:derives G(num Q name(s 2)))(z_type:derives G(ty(dst F T A)(s 0)D z Y)):
  derives G(ty(dst F T A)(s 0)D Y(srt(r 7))).

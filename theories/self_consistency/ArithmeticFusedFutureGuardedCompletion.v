@@ -1,7 +1,7 @@
 (** Complete the actual output certificate from guarded typing.  Its
     ordinary-prefix field is derived, not a second recursive obligation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax ArithmeticHereditaryNormalSetup
  ArithmeticWorkerConstructionSetup ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureWorldEnvironment
@@ -18,7 +18,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectField.
 Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation Ftarget:=ArithmeticFusedFutureWorldEnvironment.target.
 Local Abbreviation Fsource:=ArithmeticFusedFutureWorldEnvironment.source.
@@ -26,7 +26,6 @@ Local Abbreviation Fprefix:=ArithmeticFusedFutureWorldEnvironment.prefixes.
 Local Abbreviation output s v t A u V:=(ArithmeticTypedReplacementSyntax.point (classifier s) (interpretation s)
  (worker_bound (interpretation s)) (worker_table (interpretation s)) (Succ Zero) (arity v) (domain v)
  (depth v) (context v) (env v) t A u V).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Definition ready G s v
  (priced:price s=ArithmeticFusedFuturePhysicalAssembly.credit_limit (bound s))
  (visible:bound s=ArithmeticFusedFutureMapChoice.visible (width s) (duration s))

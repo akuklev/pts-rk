@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptFiringDomain)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptProbeTelescope ManuscriptPrincipalLambda ManuscriptConvertedOperator
+  ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptPassRounds ManuscriptPassLabels
+  ManuscriptPositiveDescent ManuscriptPositiveRouting ManuscriptRoundPropagation ManuscriptUntaggedEquality AgreementIntegration ManuscriptPassJoins ManuscriptPassPreservation ManuscriptArithmeticEquations))

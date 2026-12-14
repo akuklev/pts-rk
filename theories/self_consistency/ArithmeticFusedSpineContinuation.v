@@ -2,7 +2,7 @@
     argument to its actual lambda annotation. The output itself determines
     the next dependent codomain and constructs the next reset certificate. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticClauseFormula ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticBoundedClauseSyntax ArithmeticBoundedBlockMapping ArithmeticGroundHornSyntax ArithmeticClauseAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticBinaryConstructors ArithmeticContextInsertionSyntax ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSingleSetup
@@ -12,7 +12,7 @@ Module ArithmeticFusedSpineContinuation.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticTypedSingleSetup.source.
 Local Abbreviation born:=ArithmeticTypedSingleSetup.new_source.
 Local Abbreviation dst:=ArithmeticTypedSingleSetup.target.
@@ -28,7 +28,6 @@ Local Abbreviation state:=ArithmeticFusedSpineCertificate.state.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation st:=subst_term.
 Local Abbreviation graded:=ArithmeticFusedSpineClassifier.graded.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|assumption|exact tt].
 Lemma state_sub H n D A t X Z u f:subst_formula f (state H n D A t X Z u)=state (sub f H)(st f n)(st f D)(st f A)(st f t)(st f X)(st f Z)(st f u).
 Proof. unfold state;rewrite ArithmeticGroundHornSyntax.block_subst,ArithmeticFusedSpineCertificate.point_sub,!ArithmeticGroundHornSyntax.lifted_up.

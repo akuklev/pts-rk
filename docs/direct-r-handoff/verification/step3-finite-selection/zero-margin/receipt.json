@@ -1,0 +1,41 @@
+{
+  "complete_receipt_sha256": "6157ac92ef315e2969ae62659e60e4f7a3024b31a751cef6777b8a1bf3b61aad",
+  "coverage_sha256": "ecbc02d93d3d6791986bb8834a0aebd154cf7564c93d3a768728a3ff78d2a299",
+  "directly_checked": 128,
+  "evidence": {
+    "all_members_read_back": true,
+    "members": 259,
+    "name": "evidence.tar.gz",
+    "sha256": "7cfe0baad81ff7dc99ee52a1e39f6bed30b86ffdb4788b9b7b6f6234db77c86f"
+  },
+  "exact_inherited": 5134,
+  "extra_compatible_direct": [
+    "HRealization.HInterpretCertificate",
+    "LineInstantiate.Unused",
+    "SeparationTest.Source"
+  ],
+  "identical_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "independent_closed_reports": 2,
+  "kernel_end": "2026-12-03T01:32:18.068478+00:00",
+  "kernel_sha256": "a522bcb50f9a2b8fe4893e8d2af7df3a3856dafb5b29c122684246caf16d35e9",
+  "kernel_start": "2026-12-03T01:32:04.819358+00:00",
+  "loaded": 5262,
+  "predecessor_sha256": "61cb00077a8e017222e936b0191484725e561a776a237f33f2abd104ffe57df3",
+  "pristine_libraries": 150,
+  "producer_recompiled": 122,
+  "production_sources": 125,
+  "root": "Algebraic.Actual.stopped",
+  "root_and_probe_closed": 3,
+  "root_closed_reports": 1,
+  "root_object_sha256": "d1e76eed9241293c167b57fab9dfe5e69e5b1f1950f76b9beffbab09158fa9ca",
+  "root_source_sha256": "d4135de4010b28bd7ce6733e1b14f4eaf36e473446f0fae47b45209ecb7bd780",
+  "sealed_utc": "2026-12-03T01:33:31.981877+00:00",
+  "sources": {
+    "all_members_read_back": true,
+    "members": 131,
+    "name": "sources.tar.gz",
+    "sha256": "3af1a7fa6b5aba46d878ae16f339f2505ed048c947427f52f0c458d36567544e"
+  },
+  "status": "accepted",
+  "uncovered": 0
+}

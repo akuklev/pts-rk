@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectAlgebra)
+ (package pts-rk)
+ (theories DirectPremise DirectWitness DirectBinder DirectBinary PTSrk Interpretation_of_R PTSrk.Combinatory PTSrk.NormalizationComplexity PTSrk.SelfConsistency))

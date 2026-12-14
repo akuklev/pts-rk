@@ -1,6 +1,6 @@
 (** The computed argument atom and product price depend on the literal joined rows at any grade and seed. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ArithmeticFusedFutureComputedEntry StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedFutureComputedEntry StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax ArithmeticTypingOffsetParameters
  ArithmeticTypingOffsetReamount ArithmeticWorkerConstructionSetup ArithmeticOffsetIdentityBudget
@@ -22,7 +22,7 @@ Local Abbreviation lam := (binary StructuralCodes.TLam).
 Local Abbreviation pi := (binary StructuralCodes.TPi).
 Local Abbreviation ext := (binary StructuralCodes.GExtend).
 Local Abbreviation K s := (ArithmeticWorkerConstructionSetup.source (worker s)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let next:=constr:(and_right _ _ _ h) in field next].
+Import EAProofTactics.ProjectField.
 
 Section Actual.
 Variables (G:list formula) (s:setup) (v:frame) (w Z:term) (ready:R.ready G s v w Z).

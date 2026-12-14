@@ -2,7 +2,7 @@
     original domain of its physical replacement. Both requested scores
     appear in that domain's actual product formation, before any shift. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticWorkerBodyLabelledLambda ArithmeticTypedSourceProductTyping ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves
  ArithmeticLambdaCallOrigin ArithmeticFusedSelectedCall ArithmeticFusedOccurrenceCopyHead ArithmeticFusedOccurrenceCopyRequests
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSelectedQueryAnswer.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation act:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation pi:=(binary TPi). Local Abbreviation env:=(binary GExtend).
 Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sorted:=ArithmeticWorkerBodyLabelledLambda.sorted.
@@ -21,7 +21,6 @@ Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models. Local Abbreviatio
 Local Abbreviation book:=ArithmeticFusedSelectedQueryTable.book. Local Abbreviation cap:=ArithmeticFusedSelectedQuerySource.cap.
 Local Abbreviation key:=ArithmeticFusedOccurrenceCopyRequests.key. Local Abbreviation Q:=ArithmeticFusedSelectedQuery.motive.
 Local Abbreviation shape:=ArithmeticFusedOccurrenceCopyHead.shape.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in field V].
 Definition domain P n D A c cv:=And(norm P n A)(sorted P n D A c cv).
 Definition original G X n (a:fs) body (I:derives G(ArithmeticLambdaCallOrigin.input X (ArithmeticFusedSelectedCall.root n a)body)):
  derives G(domain(obs X)n(a 1)(a 2)(a 6)(a 7)).

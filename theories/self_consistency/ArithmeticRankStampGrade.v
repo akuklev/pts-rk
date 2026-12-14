@@ -1,7 +1,7 @@
 (** Recover exactly the numerical grade observed at a normal product, using
     its original two sorted children and the literal typing rule. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticTreeDeductions ArithmeticNaturalFunctionality ArithmeticFactTransport ArithmeticCheckerProgram
  ArithmeticTypingLeafValues ArithmeticTypedSourceLeafPackets ArithmeticTypedSourcePackets ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax ArithmeticWorkerBodyLabelledLambda ArithmeticTypedProductGrades
@@ -13,11 +13,10 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
  ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda ArithmeticClauseFormula.ArithmeticClauseFormula
- ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks.
+ ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks EAProofTactics.ProjectGet.
 Local Abbreviation Pi:=(binary TPi).
 Local Abbreviation Ext:=(binary GExtend).
 Local Abbreviation Sort:=(unary TSort).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Definition sort_value G P n D u z v (M:derives G (conditions P)) (S:derives G (sorted P n D (Sort u) z v)):
  derives G (Eq v Zero).
 Proof.

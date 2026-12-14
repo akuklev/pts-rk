@@ -1,7 +1,7 @@
 (** A successful rank-one singleton supplies its own final substitution
     and greedy observation in a fresh finite table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal ArithmeticAdditionOrder ArithmeticTypedEnvironmentSyntax ArithmeticBinaryConstructors
  ArithmeticFusedOuterPassSingleFrame ArithmeticFusedOuterPassSingle ArithmeticGuardedSweepSingleton ArithmeticTypedDestinationCarriers ArithmeticTypedSourceSubstitutionExposure
@@ -9,12 +9,11 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherJointWorker.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticParallelPassObservation.ArithmeticParallelPassObservation.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticParallelPassObservation.ArithmeticParallelPassObservation EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation one:=(Succ Zero). Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation raw:=ArithmeticParallelPassViewSyntax.contracted. Local Abbreviation sf:=ArithmeticFusedOuterPassSingleFrame.work.
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac lift m e law:=let H:=fresh in pose proof (m _ e) as H;rewrite law in H;exact H.
 Local Ltac move_worker m row:=let H:=fresh in pose proof (m _ row) as H;unfold sf in H;rewrite ArithmeticHereditaryFacts.fact_rename in H;exact H.
 Definition normal G K n t y v (mk:derives G (conditions K))(ny:derives G (nf K n y))(row:derives G (sf K ArithmeticHereditaryProgram.SubstituteForm [one;Zero;n;t;y;v])):derives G (nf K n v).
 Proof.

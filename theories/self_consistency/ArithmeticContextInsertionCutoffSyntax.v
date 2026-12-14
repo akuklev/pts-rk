@@ -1,7 +1,7 @@
 (** A bounded property for cutoff validity, with induction on the original
     context code. No context-shape or cutoff premise is added to insertion. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
   ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
   ArithmeticBoundedQuantifierBlocks ArithmeticPositiveSyntax ArithmeticPositiveActions ArithmeticBoundedHornOperator ArithmeticHornOperatorActions
   ArithmeticHornInstanceSyntax ArithmeticPositiveClosureSyntax ArithmeticFiniteComprehension ArithmeticFiniteSetActions ArithmeticFiniteLeastRelation
@@ -30,11 +30,11 @@ Proof. apply alls_bounded,point_bounded. Qed.
 Lemma point_rename I r D n k E f : rename_formula f (point I r D n k E)=point (rename_term f I) (rename_term f r) (rename_term f D) (rename_term f n) (rename_term f k) (rename_term f E).
 Proof. unfold point;cbn [rename_formula];rewrite insertion_rename;reflexivity. Qed.
 Lemma at_rename V I r D f : rename_formula f (at_code V I r D)=at_code (rename_term f V) (rename_term f I) (rename_term f r) (rename_term f D).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma point_subst I r D n k E f : subst_formula f (point I r D n k E)=point (subst_term f I) (subst_term f r) (subst_term f D) (subst_term f n) (subst_term f k) (subst_term f E).
 Proof. unfold point;cbn [subst_formula];rewrite insertion_subst;reflexivity. Qed.
 Lemma at_subst V I r D f : subst_formula f (at_code V I r D)=at_code (subst_term f V) (subst_term f I) (subst_term f r) (subst_term f D).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst V I r D : inst D (property V I r)=at_code V I r D.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename V I r f : rename_formula (lift_rename f) (property V I r)=property (rename_term f V) (rename_term f I) (rename_term f r).

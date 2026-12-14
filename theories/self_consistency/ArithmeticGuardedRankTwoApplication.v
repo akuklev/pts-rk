@@ -3,7 +3,7 @@
     actual values select the effect. A rank-two Apply consumes the result
     of that sweep and the full remaining original history. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticHereditaryNormal ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyZeroSyntax ArithmeticRawReplacementProgram ArithmeticLambdaWorkerProfile
  ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax ArithmeticParallelPassEffect ArithmeticFusedOuterPassSyntax ArithmeticFusedOuterPassViews
@@ -11,11 +11,10 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedRankTwoApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticFusedOuterPassSyntax.ArithmeticFusedOuterPassSyntax.
+ ArithmeticFusedOuterPassSyntax.ArithmeticFusedOuterPassSyntax EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ready:=ArithmeticFusedOuterPassViews.ready. Local Abbreviation app:=(binary TApp).
 Local Abbreviation AP:=ArithmeticHereditaryProgram.Apply. Local Abbreviation two:=(Succ(Succ Zero)). Local Abbreviation prefix:=ArithmeticLambdaWorkerProfile.prefix.
 Local Abbreviation apply2 S n F U v:=(ArithmeticHereditaryFacts.fact (worker_table (checker S))(Succ(worker_bound (checker S))) AP [two;n;F;U;v]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition inputs S n E f u F U v:=And (ready S)(And (env S n E)(And (worker S n E f F)(And (worker S n E u U)(apply2 S n F U v)))).
 Lemma inputs_ren S n E f u F U v g:rename_formula g (inputs S n E f u F U v)=inputs (ren g S)(rn g n)(rn g E)(rn g f)(rn g u)(rn g F)(rn g U)(rn g v).
 Proof. unfold inputs,env,worker;cbn [rename_formula];rewrite ArithmeticFusedOuterPassViews.ready_ren,ArithmeticHereditaryNormalSyntax.environment_rename,

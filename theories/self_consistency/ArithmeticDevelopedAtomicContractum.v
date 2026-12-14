@@ -2,7 +2,7 @@
     ordinary substitution into its normalized codomain is already normal.
     Construct the actual raw result, checker and zero-round history. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourcePackets ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedModelSyntax ArithmeticNormalCarrier ArithmeticReadbackNormalTransport ArithmeticFusedZeroSelection ArithmeticDevelopedNeutralRows ArithmeticTermTowerBounds
  ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticParallelPassObservation ArithmeticTypedSourceParallelContractum ArithmeticWorkerBodyParallelProgram
@@ -10,12 +10,11 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticDevelopedAtomicContractum.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda.
 Local Abbreviation fr:=ArithmeticParallelPassObservation.frame. Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum. Local Abbreviation it:=ArithmeticTermTowerBounds.iterate. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
 Definition observed G P n t d u X (mp:derives G(conditions P))(rd:derives G(read P n t d u))
  (go:forall J f K,mv G J f->derives J(conditions K)->derives J(nf K(rn f n)(rn f u))->derives J(rename_formula f X)):derives G X.
 Proof.

@@ -1,7 +1,7 @@
 (** Read the original outer-variable substitution and the cancellation of
     its classifier against the same two residual histories. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticFormulaActions
  ArithmeticArgumentPruning ArithmeticOriginalModelExistence ArithmeticSourceModelWitnesses ArithmeticSubstitutionVariableValues ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticSelectedSubstitutionLeaves ArithmeticParallelPassObservation ArithmeticTypedSourceParallelContractum ArithmeticModelCarrier ArithmeticFactTransport ArithmeticRetainedVariableLookup
@@ -26,7 +26,7 @@ Local Abbreviation ty:=ArithmeticNormalizedProgram.Typing.
 Local Abbreviation nf:=ArithmeticNormalizedProgram.Normal.
 Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf.
 Local Opaque iterate.
-Local Ltac carry m H law:=let h:=fresh in pose proof (m _ H) as h;rewrite law in h;exact h.
+Local Ltac carry m H law := ea_transport m H law.
 Local Ltac fields:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition above_cross G B R W T a b i x y (MR:derives G (model B R (Succ B))) (MT:derives G (model W T (Succ W)))
  (N:derives G (fact R (Succ B) Natural [a;Succ i])) (P:derives G (fact R (Succ B) Natural [b;i]))

@@ -1,0 +1,51 @@
+{
+  "mode": "Local one-job direct Rocq compilation with existing dependency objects",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "project_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "dune_sha256": "37377380b2b7b444b40ed528d1086cbc90804f8906c307e2c917aa99efda9137",
+  "objects": {
+    "Price": {
+      "source": "148140f53ecb89bcea141abec23bbac90ad928b8479ed984fe315bd2cc2acf17",
+      "object": "ca91fb1705da529e51f7a8cc6e61acd5f2334f6e6d75c23a32f24b6fa7dd8ab0",
+      "closed_reports": 0,
+      "exit": 0
+    },
+    "Prepare": {
+      "source": "91ba273d10ef9f8befc99c6393a8200c5e815af139252d0ae1b4cd8f2f4e931e",
+      "object": "1b1ff7a2f3b68a074aa94eb778ccff167a53624082bf53eda8bf92131eaa26da",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Comparison": {
+      "source": "a24e862aaac132ea1517e591d677ffe694b96836881eb58606366a8f87e82fa8",
+      "object": "3e9fac70f4cfef01a909fa562d4ba0e7c32d43438673b88e6caa6b35c60c604f",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Output": {
+      "source": "9ee7071c911286dfa698da235c6aa280c95f6a40ffb4dbe77a2aca7daf72d7db",
+      "object": "6536c12464d2523820ef8f0abe0138490ad4a80cdb1aabfcde5eeaa5f2d1a6a4",
+      "closed_reports": 0,
+      "exit": 0
+    },
+    "Destination": {
+      "source": "bf894ef0e21eb5c775f92de00b8eba49d29a530047f044e694a60ab58701205d",
+      "object": "c409a23016a50e516bbd731de9217b5eea3b156d86e3f9c6e9043ebabc2f1fb4",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Stage": {
+      "source": "1c99b43dc32308b79dc53f0c3e4157f8608996d6cf5a60c75d24a45a52e363aa",
+      "object": "5ca9e545c8d9b088a9c2a26f9876ae3f67b12bebb2f47134b355453c6b729257",
+      "closed_reports": 1,
+      "exit": 0
+    },
+    "Family": {
+      "source": "8e32a2e32c5db48eba8cd596bf79554bb3d215a1fd7ccbdea9e25f2f4439386f",
+      "object": "2cf9a4920476673179cf97cd8ae9a9ca614d177ac9025cf4ceb16647c10881b4",
+      "closed_reports": 2,
+      "exit": 0
+    }
+  },
+  "archive_sha256": "1e5fc0656fc060ee44d4d5f7e7fbb47aea2d450239eea1632011d0f28b0bab06"
+}

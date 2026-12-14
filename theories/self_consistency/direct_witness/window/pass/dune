@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectWindowPass)
+ (package pts-rk)
+ (theories DirectWindow ManuscriptObservationCost ManuscriptOuterWalk PTSrk Interpretation_of_R))

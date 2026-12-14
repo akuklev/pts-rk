@@ -1,0 +1,188 @@
+{
+  "head": "2990dd55",
+  "sources": [
+    "Price",
+    "Depth",
+    "CallPrice",
+    "ScopeDescent",
+    "LookupBound",
+    "NormalClauses",
+    "NormalStep",
+    "NormalDescent",
+    "Caller"
+  ],
+  "source_lines": 673,
+  "stages": {
+    "Price": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "Price.v"
+      ],
+      "start": "2026-11-29T13:30:32.008020+00:00",
+      "end": "2026-11-29T13:30:32.717495+00:00",
+      "seconds": 0.7,
+      "exit": 0,
+      "log_sha256": "f165fca33f9368800f0b7125a47de986cd29588f41334f9cc6f8884fc12b4b2d",
+      "closed": 2,
+      "source_sha256": "b416be28d91949e8d1b100a67b47d2079c83bcce471deabaf1a1efe5aaae7011",
+      "object_sha256": "e15d6477f55ccc961632a68e0aa10ed6d34d369e4f8f055538edf36388b7f983"
+    },
+    "Depth": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "Depth.v"
+      ],
+      "start": "2026-11-29T13:30:32.011066+00:00",
+      "end": "2026-11-29T13:30:32.996061+00:00",
+      "seconds": 1.0,
+      "exit": 0,
+      "log_sha256": "05c7cd7ef716df146358911f519681295ecc98c7c26a9360789968566971d2b2",
+      "closed": 1,
+      "source_sha256": "3da2960dc9379d37925292721537d077801ce94a1c35d452c11d74f9a27a3233",
+      "object_sha256": "2fdc00435797cdad729f77854dd747a66f8be948487984a7c92fd5cc2784aa03"
+    },
+    "CallPrice": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "CallPrice.v"
+      ],
+      "start": "2026-11-29T13:30:32.008215+00:00",
+      "end": "2026-11-29T13:30:33.332011+00:00",
+      "seconds": 1.3,
+      "exit": 0,
+      "log_sha256": "1381e1463347f99f2bf8c575f5c851b367173dec649d115b25f384a7ae956352",
+      "closed": 4,
+      "source_sha256": "92ac51063feac3c62a0b287ad7d41d6042d9ae3e720c95ec9a63b65c106b2ac3",
+      "object_sha256": "5f7c97ffa577952117b5a5bf229377c68262cdbf217cd1c278f76aa35d43f9f6"
+    },
+    "ScopeDescent": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "ScopeDescent.v"
+      ],
+      "start": "2026-11-29T13:30:32.720454+00:00",
+      "end": "2026-11-29T13:30:33.592040+00:00",
+      "seconds": 0.9,
+      "exit": 0,
+      "log_sha256": "5425e2b11c840a92e04f6478486d9b0470dd8dceabe0ae80a342671f93e71462",
+      "closed": 1,
+      "source_sha256": "d63f1e3ae6cca5939c8c05432673b161275549f5bb25caac8f21bca4d200d72a",
+      "object_sha256": "97e17a6beb066361508b2eca9e3f1c1bc6aaf88f4018ba68bfc6d9b8f3b1e8f1"
+    },
+    "LookupBound": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "LookupBound.v"
+      ],
+      "start": "2026-11-29T13:30:33.593526+00:00",
+      "end": "2026-11-29T13:30:34.300649+00:00",
+      "seconds": 0.7,
+      "exit": 0,
+      "log_sha256": "ea6902368f303fccc37b9fc944b7c178ccc8e027617f916e00893000f3098625",
+      "closed": 1,
+      "source_sha256": "39bfab5e5600091e35c254787d87acb64397c766d773e1b1b94d5b46261b5c01",
+      "object_sha256": "3fa880bbb39be450abea7b2e7fd56e61562198eecf5e9935902e2f012dd6cc95"
+    },
+    "NormalClauses": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "NormalClauses.v"
+      ],
+      "start": "2026-11-29T13:30:34.301771+00:00",
+      "end": "2026-11-29T13:30:35.241599+00:00",
+      "seconds": 0.9,
+      "exit": 0,
+      "log_sha256": "28887fabda448809ccc7660b7b18e4a37d9fcd4862eefab3e91a0fe5719b953f",
+      "closed": 2,
+      "source_sha256": "e1d9792fe658d0843d117292cbd782942396bf97a400c5ca0352bf93bb04eae7",
+      "object_sha256": "28d4b4bedb88764e65ec87f6ed8e89be0357e5f5640cc026ec7486910eb7f9bc"
+    },
+    "NormalStep": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "NormalStep.v"
+      ],
+      "start": "2026-11-29T13:30:35.242587+00:00",
+      "end": "2026-11-29T13:30:36.297454+00:00",
+      "seconds": 1.1,
+      "exit": 0,
+      "log_sha256": "0c6727870bd1dae8f03eef6499035b11b33ce9234e01fdaffc04795e26193a31",
+      "closed": 2,
+      "source_sha256": "83c2f29140a2089f4523325d547d749411840df8f2c764104676dfaf8ef12b5d",
+      "object_sha256": "d1f895e7f3a32a9fd7fdd4f93c6e4585bb5ae7aa4dc18b04990081791b44d6f7"
+    },
+    "NormalDescent": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "NormalDescent.v"
+      ],
+      "start": "2026-11-29T13:30:36.298388+00:00",
+      "end": "2026-11-29T13:30:37.090009+00:00",
+      "seconds": 0.8,
+      "exit": 0,
+      "log_sha256": "4cebcfff563502378db58bd9825dbbf290ccff8b729b7d34cf39726f6f1ac35e",
+      "closed": 1,
+      "source_sha256": "237378c65e7870973a54b3c464f9bed04f496b29ec2fdc5de7e65888b521c188",
+      "object_sha256": "61f31891f15d1e574f80f6d2b890a06628fbfea843ce325d56e0c9df98a943c3"
+    },
+    "Caller": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+        "Caller.v"
+      ],
+      "start": "2026-11-29T13:30:37.090937+00:00",
+      "end": "2026-11-29T13:30:42.565991+00:00",
+      "seconds": 5.5,
+      "exit": 0,
+      "log_sha256": "e0d0adfd07578480fee0171c9f13f76ae9c5e7f6cb57110dce4e043754dd30f1",
+      "closed": 3,
+      "source_sha256": "b46a07ca85bd6faa1f304e2e56640f9c407277b5d36e659b08859d7de1b85249",
+      "object_sha256": "9b7092169c5f0562d216a5cc8d128ae111acb4a375643c035edbdcf571f52daa"
+    }
+  },
+  "kernel": {
+    "command": [
+      "bash",
+      "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check.sh",
+      "kernel",
+      "-norec",
+      "LocalLookup.Price",
+      "-norec",
+      "LocalLookup.Depth",
+      "-norec",
+      "LocalLookup.CallPrice",
+      "-norec",
+      "LocalLookup.ScopeDescent",
+      "-norec",
+      "LocalLookup.LookupBound",
+      "-norec",
+      "LocalLookup.NormalClauses",
+      "-norec",
+      "LocalLookup.NormalStep",
+      "-norec",
+      "LocalLookup.NormalDescent",
+      "-norec",
+      "LocalLookup.Caller"
+    ],
+    "start": "2026-11-29T13:30:42.566667+00:00",
+    "end": "2026-11-29T13:30:47.812309+00:00",
+    "seconds": 5.2,
+    "exit": 0,
+    "log_sha256": "a7453c1f6fec8c6c366f1293c6abe38f82d9a6fb9c4a54c47299c270ade621da"
+  },
+  "loaded_objects": 3116,
+  "closed_reports": 17,
+  "archive": "same-carrier-classifier.tar.gz",
+  "archive_sha256": "7b3939e5a7c8819941edf9a7f8b4ffa512c7036c798690b9468ab331750de1dd",
+  "target": "Caller.family_at_site derives normality in the actual original observer for the family of every normalized application caller, including arbitrary product-valued variable operators. Caller.formation yields a bounded original typing witness for its substituted raw classifier X at the selected universe grade. It requires only Stage.ready, the actual Readback.site, depth and context, and the normal application; no extra lookup, normality, numeral, syntax certificate, or head-room premise. It does not assert a typed equality for the read from raw X to C. High beta, high application and the closed sentence remain open.",
+  "toolchain": "Pinned local Rocq 9.2.0, reused dependency object inventory. Focused kernel plus a separate exact-hash coverage report."
+}

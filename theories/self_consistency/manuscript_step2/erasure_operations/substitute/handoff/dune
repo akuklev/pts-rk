@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptErasedCutAgreement)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptFixedSubstitute ManuscriptUntaggedEquality
+   ManuscriptArithmeticTyping ManuscriptErasureSubstitute))

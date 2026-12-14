@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptProbeDepth)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticEquations ManuscriptArithmeticTyping
+  ManuscriptObservationCost ManuscriptProbeEntry))

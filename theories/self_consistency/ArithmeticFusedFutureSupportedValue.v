@@ -2,7 +2,7 @@
     by a new frame.  A fresh variable recovers its literal numeral and
     lookup, including when the source and destination observers differ. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticArgumentPruning ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticDomainDeductions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallBounds ArithmeticCallSyntax ArithmeticPairDeductions ArithmeticCallCongruence ArithmeticStructuralCallBounds ArithmeticNaturalHeadRecovery
  ArithmeticScopeConstructors ArithmeticScopePolynomialRecovery ArithmeticFusedContextRecovery ArithmeticOriginalModelExistence ArithmeticContextLookupRecovery ArithmeticModelCarrier
@@ -31,7 +31,7 @@ Local Abbreviation var:=ArithmeticPrefixVariableSyntax.point.
 Local Abbreviation loc:=S.local_value.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation nr:=ArithmeticHereditaryNormalSetup.rename_parameters.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Local Ltac pair:=apply ArithmeticStructuralCallBounds.pair_monotone.
 Definition start P0 J n D d X h c s u V:=And (A.start P0 n D d X h c) (And (ArithmeticFusedFutureTyping.interpretation P0 J)
  (And (Le (box s) (U.source_bound (sub P0))) (And (Le (invoke Scope [Add n d;u]) s) (Le (invoke Scope [Add n d;V]) s)))).

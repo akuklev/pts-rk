@@ -1,7 +1,7 @@
 (** A shared bounded source-code induction for original numeral and Scope
     facts. The premise order is explicit and does not change either relation. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
   ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules
   ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
   ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
@@ -31,10 +31,10 @@ Lemma point_subst op scoped B R W T t n s : subst_formula s (point op scoped B R
 Proof. unfold point;cbn [subst_formula];rewrite fact_subst,certificate_subst;destruct scoped;reflexivity. Qed.
 Lemma at_rename op scoped B R W T t f : rename_formula f (at_code op scoped B R W T t)=
   at_code op scoped (rename_term f B) (rename_term f R) (rename_term f W) (rename_term f T) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst op scoped B R W T t s : subst_formula s (at_code op scoped B R W T t)=
   at_code op scoped (subst_term s B) (subst_term s R) (subst_term s W) (subst_term s T) (subst_term s t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst op scoped B R W T t : inst t (property op scoped B R W T)=at_code op scoped B R W T t.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename op scoped B R W T f : rename_formula (lift_rename f) (property op scoped B R W T)=

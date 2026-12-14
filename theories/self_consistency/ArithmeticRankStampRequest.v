@@ -2,7 +2,7 @@
     already gives the two components of its function type. This avoids
     constructing a fresh product typing in a potentially smaller table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda ArithmeticRankStampGrade ArithmeticMaximumFunctionality ArithmeticTreeDeductions
  ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticTypedProductGrades.
@@ -11,7 +11,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda.
+ ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda EAProofTactics.ProjectGet.
 Local Abbreviation Pi:=(binary TPi).
 Local Abbreviation Ext:=(binary GExtend).
 Local Abbreviation Sort:=(unary TSort).
@@ -37,7 +37,6 @@ Proof. apply and_intro;[|exact (and_right _ _ _ S)]. eapply ArithmeticFactTransp
  split;[apply eq_reflexivity|split;[exact ED|split;[exact ET|split;[apply eq_reflexivity|exact tt]]]]. Defined.
 Definition normal_eq G P n t u (E:derives G (Eq t u)) (S:derives G (normal P n t)):derives G (normal P n u).
 Proof. eapply ArithmeticFactTransport.transport;[|exact S];split;[apply eq_reflexivity|split;[exact E|exact tt]]. Defined.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Local Ltac left_case:=apply here.
 Definition at_sort G P n D z g A B a i b j (M:derives G (conditions P))
  (H:derives G (request P n D (Sort z) g A B a i b j)):derives G (Eq g Zero).

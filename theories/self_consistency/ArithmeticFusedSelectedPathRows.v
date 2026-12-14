@@ -2,7 +2,7 @@
     path. The recorded paired copy pays for the actual term and stamp.
     All binder and application edges fit in one fixed finite path table. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOrderDeductions ArithmeticCallBounds ArithmeticDiscreteOrder ArithmeticDigitBounds ArithmeticAdditionCancellation
  ArithmeticStructuralCallBounds ArithmeticTreeCodes ArithmeticBinaryConstructors ArithmeticPairDeductions ArithmeticRankStampWitness ArithmeticRankStampNodes ArithmeticHereditaryNormalSetup
  ArithmeticSelectedStampWitness ArithmeticTypedEnvironmentSyntax ArithmeticFusedSelectedQueryCopy ArithmeticFusedSelectedQuerySource ArithmeticFusedSelectedContext
@@ -10,12 +10,11 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSelectedPathRows.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedPath.ArithmeticFusedSelectedPath.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedPath.ArithmeticFusedSelectedPath EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation width:=ArithmeticFusedSelectedQuerySource.width. Local Abbreviation pos:=ArithmeticFusedSelectedContext.position.
 Local Abbreviation box:=ArithmeticFusedSelectedQuerySource.box. Local Abbreviation app:=(binary TApp). Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp.
 Local Abbreviation stamp:=ArithmeticRankedRedexProgram.app_stamp. Local Abbreviation tag:=ArithmeticSelectedStampViews.btag. Local Abbreviation xt:=(binary GExtend).
 Definition room V E k t l:=And(Le E V)(And(Le k V)(And(Le t V)(Le l V))).
-Local Ltac field H:=first[exact H|exact(and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in field q].
 Theorem from_position G X P w N E k n x t l u b T (H:derives G(pos X P w N E k n x t l u b))(ty:derives G(ArithmeticTypedEnvironmentSyntax.typing(obs X)N E t T)):
  derives G(room(width X w)E k t l).
 Proof.

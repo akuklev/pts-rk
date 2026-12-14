@@ -2,7 +2,7 @@
     worker, at every formation grade of the operand and for every typed
     normal body. Both worker rows carry the original raw substitution. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedSingleSetup ArithmeticFusedBetaReset ArithmeticFusedRankOneBeta ArithmeticFusedWorkerStep ArithmeticWorkerBodyZeroOutputs
  ArithmeticHereditaryFacts ArithmeticHereditaryProgram ArithmeticSubstitutionModelRecovery ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticClauseFormula
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedArgumentWorker.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula EAProofTactics.ProjectGet.
 Local Abbreviation source:=ArithmeticTypedSingleSetup.source.
 Local Abbreviation young:=ArithmeticTypedSingleSetup.new_source.
 Local Abbreviation target:=ArithmeticTypedSingleSetup.target.
@@ -26,7 +26,6 @@ Local Abbreviation done:=ArithmeticFusedWorkerStep.completed.
 Local Abbreviation width:=ArithmeticFusedRankOneBeta.output.
 Local Abbreviation room:=ArithmeticFusedRankOneBeta.room.
 Local Abbreviation data N d n t U:=(ArithmeticWorkerBodyZeroOutputs.data (syntax_bound N)(syntax_table N) d n t U).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Definition run G H N n D A U a av t C
  (M:derives G (ArithmeticTypedSingleSetup.conditions H))(MN:derives G (conditions N))(Pay:derives G (room (young H)(target H) N n D A t A C U))
  (TA:derives G (ty (source H) n D A (srt a)))(NA:derives G (nf (source H) n A))(TU:derives G (ty (source H) n D U A))(NU:derives G (nf (source H) n U))

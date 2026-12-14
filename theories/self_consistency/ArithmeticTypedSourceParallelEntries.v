@@ -2,7 +2,7 @@
     graph. Their domain, body, codomain, argument and depth are read from
     the accepted normalized child data. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticDomainSyntax ArithmeticTreeCodes ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticWitnessAssignments ArithmeticLocalAssignments
  ArithmeticGroundHornSyntax ArithmeticTermTowerBounds ArithmeticTreeDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
@@ -21,7 +21,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticTermTowerBounds.ArithmeticTermTowerBounds
- ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticParallelPassBounds.ArithmeticParallelPassBounds.
+ ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticParallelPassBounds.ArithmeticParallelPassBounds EAProofTactics.ProjectGet.
 Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation root:=ArithmeticWorkerBodyParallelRoot.root.
 Local Abbreviation setup:=ArithmeticParallelRoundStep.setup.
@@ -30,7 +30,6 @@ Local Abbreviation slots:=ArithmeticParallelPassExistence.slots.
 Local Abbreviation space:=ArithmeticParallelPassExistence.space.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation up:=ArithmeticClauseFormula.up.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition parts P n ann t C x:=And (normal P n ann) (And (normal P (Succ n) t) (And (normal P (Succ n) C) (normal P n x))).
 Lemma parts_rename P n a t C x f:rename_formula f (parts P n a t C x)=parts (rename_parameters f P) (rename_term f n) (rename_term f a) (rename_term f t) (rename_term f C) (rename_term f x).
 Proof. unfold parts;cbn [rename_formula];rewrite !normal_rename;reflexivity. Qed.

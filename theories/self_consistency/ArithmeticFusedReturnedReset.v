@@ -1,7 +1,7 @@
 (** Recover the source of the function returned by a genuine rank-one beta
     call at the same allowance used by the original contraction. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticCallBounds ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax ArithmeticTypedSingleSetup ArithmeticTypedLiftSetup ArithmeticTypedSingleOperations ArithmeticTypedDestinationCarriers
@@ -25,7 +25,7 @@ Local Abbreviation fact P op xs:=(ArithmeticHereditaryFacts.fact (worker_table P
 Local Abbreviation wf:=ArithmeticFusedWorkerRow.wf.
 Local Abbreviation origin:=ArithmeticFusedReturnedOrigin.origin.
 Local Abbreviation nn:=ArithmeticHereditaryNormalSyntax.normal.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
+Import EAProofTactics.ProjectGet.
 Definition identity G K n u I (M:derives G (conditions K)) (P:derives G (fact K Push [Zero;n;u;ext I u])):
  derives G (fact K Identity [n;I]).
 Proof.

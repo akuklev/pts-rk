@@ -1,0 +1,97 @@
+{
+  "base": "2990dd55",
+  "toolchain": "Rocq 9.2 / OCaml 4.14.2",
+  "prerequisite": "original-proof-regeneration.json",
+  "prerequisite_sha256": "f623a652955dcbb30e15ba6cee95ce52e5824276d716ae28f3f78b0d87e5c7dc",
+  "compile": {
+    "Projection": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Projection.v"
+      ],
+      "start": "2026-11-29T06:24:11.595976+00:00",
+      "end": "2026-11-29T06:24:15.573260+00:00",
+      "seconds": 3.98,
+      "exit": 0,
+      "log": "Projection-entry.log",
+      "log_sha256": "0ecc73c0f6e64ce8b25ec826807a783a3348c84e2464a78e3bcb36c67416a951",
+      "source_sha256": "f21c3a36683fae398f3b06e21eae3eba3451c471124aab763092f35411bdbb22",
+      "object_sha256": "290af78328584d3d82a2998dcf233a11ff0ff3f561cb56b7ef73f1fa28185d0c",
+      "closed": 1
+    },
+    "Trace": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Trace.v"
+      ],
+      "start": "2026-11-29T06:24:15.574435+00:00",
+      "end": "2026-11-29T06:24:17.775685+00:00",
+      "seconds": 2.2,
+      "exit": 0,
+      "log": "Trace-entry.log",
+      "log_sha256": "6fecd131d3920fbdb8b7b9f018d00291cc36106074d89f8b609ab1440a1a15c7",
+      "source_sha256": "58b27da97e35e15b4eda4771a9b48eac70d2576eb6581ff9ce6389cde75a6cf2",
+      "object_sha256": "1b438dfcfbcdb1719c40cd72f147c8573e1e454bce544021caae20398676f0fd",
+      "closed": 1
+    },
+    "Storage": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Storage.v"
+      ],
+      "start": "2026-11-29T06:24:17.776900+00:00",
+      "end": "2026-11-29T06:24:19.855479+00:00",
+      "seconds": 2.08,
+      "exit": 0,
+      "log": "Storage-entry.log",
+      "log_sha256": "346d577c034a6263b20676a0adb548f5b8f875d90a7d8cc00811fbbf9a57fc47",
+      "source_sha256": "a83196d3e174becc24becdddbee7809404f516ba0c0baf0bd3b0da39f4ec082a",
+      "object_sha256": "33b8bef526c5911ac7f96a1719d37fa7377e9b6dc765b2036dff90908b2a754f",
+      "closed": 1
+    }
+  },
+  "kernel": {
+    "command": [
+      "bash",
+      "check.sh",
+      "kernel",
+      "-norec",
+      "TreePilot.Projection",
+      "-norec",
+      "TreePilot.Trace",
+      "-norec",
+      "TreePilot.Storage"
+    ],
+    "start": "2026-11-29T06:24:19.856699+00:00",
+    "end": "2026-11-29T06:24:24.285787+00:00",
+    "seconds": 4.43,
+    "exit": 0,
+    "log": "entry-focused.log",
+    "log_sha256": "8a1e55b746a1019f0e5edb7a8ff77f0b3c9de9ee6d81be3dbe50d6b4df595565"
+  },
+  "table_storage_height": 53,
+  "archive_sha256": "4c17c25c76bb787169a6883c049f86311073b544c581a0dc4619bbd1a403ad84",
+  "scope": "All sixteen original rule shapes project at the original checker carrier. Closed EA trace-entry theorem preserves the original binary, proof tree and literal Bottom. Regeneration and its table bits fit the actual 1100-level test window when its source carrier fits level 301.",
+  "recursive": {
+    "command": [
+      "bash",
+      "check.sh",
+      "kernel",
+      "-silent",
+      "TreePilot.Projection",
+      "TreePilot.Trace",
+      "TreePilot.Storage"
+    ],
+    "start": "2026-11-29T06:24:24.318548+00:00",
+    "end": "2026-11-29T06:27:47.104921+00:00",
+    "seconds": 202.79,
+    "exit": 0,
+    "log": "entry-recursive.log",
+    "log_sha256": "14b473548315e8eb2da7e7b534a082e18c8cf4e2a54d46bf376980ffe2e07fa3",
+    "pristine_log_sha256": "f8d07a2a39d7c3c4a4377cbad3efadbff50cd7db9877aa8f210562d5c86aa489",
+    "inventory_matches_fresh_pristine": true
+  }
+}

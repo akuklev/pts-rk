@@ -1,0 +1,128 @@
+{
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "version_exit": 0,
+  "sources": {
+    "Lambda": {
+      "sha256": "1d360dc542072b4db26303d08bcb8ab3dfec7ba44c49f0646789201b63832d36",
+      "vo": "9f51f872f20338763aafd25c17d92a01189cb7b72f1c72a7690bb79be001293b",
+      "compile": "run-Lambda.odXCSP",
+      "closed": 3
+    },
+    "RanksEA": {
+      "sha256": "1ad4a12f94c5666792f7347a5c1765a06e0c94b8199c5119b0a6435076bdc3fa",
+      "vo": "0f17acb3e73ab16594ef7ef9b7dfe893882e775d3c44b34405788b4bbe475d5d",
+      "compile": "run-RanksEA.Yttdqa",
+      "closed": 1
+    },
+    "Transport": {
+      "sha256": "d3f75ec274fd1e277954743d0abbba6f1a0588f39c2761eacfe2cbd31d84b621",
+      "vo": "83737988c53a6022e8a318d884950ffba627745190fa96e68edc79c9bdd77085",
+      "compile": "run-Transport.0X1lF8",
+      "closed": 3
+    },
+    "StageEA": {
+      "sha256": "857dba141039124c63d3e4685d9a74a756a49e68837f3b43ebb36e7531bf5224",
+      "vo": "a6c4a571032090702f2319287f252c3e163269b9b5bd8bf510ad65f483354514",
+      "compile": "run-StageEA.o7Tfuj",
+      "closed": 2
+    },
+    "Sequent": {
+      "sha256": "64a113d84913b05a48626a6444c2d4ddfc82905b2eb73728127ca356f5277d53",
+      "vo": "46d065ed1b173d246b43e6496960b2201cc7105fbd7207dae64420d47e53b644",
+      "compile": "run-Sequent.NdulvU",
+      "closed": 3
+    },
+    "Paths": {
+      "sha256": "f773f3aef306fa57f2e93cff4ebe5917b540a3dee5d980116561f7001b9d5e04",
+      "vo": "4da6901ad5611d3e7f91b8739eb48be26db3031b34f61c8fbbbd5fa9f8387f7e",
+      "compile": "run-Paths.pLAOzK",
+      "closed": 3
+    },
+    "ReadEA": {
+      "sha256": "5cb144d13fd62dcc4379b266c6bfd4650f8eb50f6344b0c6cefd58f9c0a5f84a",
+      "vo": "2aea4ca437d2e705e8c460f1a1b117511e2dba7cc71d784937e34ce51e21299e",
+      "compile": "run-ReadEA.bGUeIn",
+      "closed": 2
+    },
+    "Input": {
+      "sha256": "260c42f8550040e291073fcb11d40ab7c9f4968cbdc58dd2c4430e5b816c4858",
+      "vo": "f2354692c5e808cc06c1277e2b0ca4ddadc031fb9ae4e877da10ae577194a210",
+      "compile": "run-Input.ZEWqyT",
+      "closed": 2
+    },
+    "Pack": {
+      "sha256": "e24f0992e9186616275292f8ff7284773054c7bebe2e0d9c6c1977efe4be9651",
+      "vo": "659254a50e2253f68b29cbdd72c91486a440e9faa557f422747e80767db2bc3a",
+      "compile": "run-Pack.6bJGT8",
+      "closed": 3
+    },
+    "Control": {
+      "sha256": "a6cc213d4d5665251977c30655c452b7fd15cbff9430e9aea7382fd28daca5c3",
+      "vo": "2ef0a5e120e22bcd0bb69cd9986ca2b190cbce8f892802995732b2347d13f9cf",
+      "compile": "run-Control.pcY7om",
+      "closed": 3
+    },
+    "Meet": {
+      "sha256": "4c550c6d19c3cfc1687c6eacd09f13b2878db5576c469056648f5ac41d32a6d3",
+      "vo": "7b2e58bb35a5502a1bfa607107a8eb6f515acca138de16887595a26dcbdd58fd",
+      "compile": "run-Meet.ojIkLb",
+      "closed": 1
+    },
+    "Observed": {
+      "sha256": "28923d7e0d2772046787e8fa028d386633812b04cf71912d63a3ba4352841a43",
+      "vo": "e037fe27798d25782c1c310c6bb22ac2acbaef4c5c36b5da7d17a4533dd3ecd4",
+      "compile": "run-Observed.25JEt7",
+      "closed": 3
+    },
+    "Source": {
+      "sha256": "b56a8b771f4c8cb767a2169359ee97304167934296ef069c41e8f2a5841e7faa",
+      "vo": "d4e6be60a1f2dceac1192018b6855b5fde25286cf8497ce45a0d52d56a2bce9f",
+      "compile": "run-Source.nO53a5",
+      "closed": 2
+    },
+    "Strata": {
+      "sha256": "1c8eca75dc2f45029205454d25f8ae746ab28ccc9e4318edd404f3b291bc6152",
+      "vo": "25469ebdff413df4d1fcd323919c50bf471c67cd48b9507ece26a39a23839790",
+      "compile": "run-Strata.Z9z1bY",
+      "closed": 3
+    }
+  },
+  "compile_and_kernel_exit_counts": {
+    "0": 24,
+    "1": 20,
+    "124": 1
+  },
+  "kernel": {
+    "run-recursive.aEghMB": {
+      "exit": 0,
+      "mode": "recursive",
+      "cmp": 0,
+      "inventory": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+    },
+    "run-recursive.UlP9Ic": {
+      "exit": 0,
+      "mode": "recursive",
+      "cmp": 0,
+      "inventory": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+    },
+    "run-recursive.rM3y6n": {
+      "exit": 0,
+      "mode": "recursive",
+      "cmp": 0,
+      "inventory": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+    }
+  },
+  "pristine": "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/combinatory-goal5-reentry-revision-2026-11-07/acceptance/pristine-inventory.txt",
+  "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "matched_project_source_count": 147,
+  "different_cached_source": [],
+  "missing_project_glob": [],
+  "external_library_namespaces": [
+    "Corelib",
+    "Equations",
+    "Stdlib"
+  ],
+  "archive": "counterfactual-sequents.tar.gz",
+  "archive_sha256": "aed103d2ae738e6b77b3b22b766c1694c3bc7fabe6912d92ad907051932760e6",
+  "scope": "A finite disjunctive sequent survives enlarging a supplied schedule of dependent calls. 14 modules and 34 closed reports. From an accepted closed Bottom the sufficient schedule and contradiction still need construction."
+}

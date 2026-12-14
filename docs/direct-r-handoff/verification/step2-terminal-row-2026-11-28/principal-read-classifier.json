@@ -1,0 +1,108 @@
+{
+  "source_head": "2990dd55",
+  "scope": "Original caller-grade equality at a principal application follows an actual finite read of a substituted classifier to its universe. The checked family has B = #0 U_i and a lambda operand returning a sort. The literal-grade alternatives both fail there. The actual classifier read, earlier operand row and immediate normal return remain required.",
+  "steps": [
+    [
+      "Descriptor",
+      "2026-11-29T11:19:24.675851+00:00",
+      "2026-11-29T11:19:28.315978+00:00",
+      "0",
+      "bash check.sh Descriptor.v"
+    ],
+    [
+      "Frame",
+      "2026-11-29T11:19:28.316411+00:00",
+      "2026-11-29T11:19:31.849129+00:00",
+      "0",
+      "bash check.sh Frame.v"
+    ],
+    [
+      "Cast",
+      "2026-11-29T11:19:31.849383+00:00",
+      "2026-11-29T11:19:39.149282+00:00",
+      "0",
+      "bash check.sh Cast.v"
+    ],
+    [
+      "Change",
+      "2026-11-29T11:19:39.149889+00:00",
+      "2026-11-29T11:19:44.674875+00:00",
+      "0",
+      "bash check.sh Change.v"
+    ],
+    [
+      "Constant",
+      "2026-11-29T11:19:44.675319+00:00",
+      "2026-11-29T11:19:49.716137+00:00",
+      "0",
+      "bash check.sh Constant.v"
+    ],
+    [
+      "Hop",
+      "2026-11-29T11:19:49.716667+00:00",
+      "2026-11-29T11:19:54.922289+00:00",
+      "0",
+      "bash check.sh Hop.v"
+    ],
+    [
+      "Selected",
+      "2026-11-29T11:19:54.922894+00:00",
+      "2026-11-29T11:20:02.704739+00:00",
+      "0",
+      "bash check.sh Selected.v"
+    ],
+    [
+      "Fold",
+      "2026-11-29T11:20:02.705270+00:00",
+      "2026-11-29T11:20:06.365744+00:00",
+      "0",
+      "bash check.sh Fold.v"
+    ],
+    [
+      "Iterate",
+      "2026-11-29T11:20:06.366487+00:00",
+      "2026-11-29T11:20:12.038538+00:00",
+      "0",
+      "bash check.sh Iterate.v"
+    ],
+    [
+      "Birth",
+      "2026-11-29T11:20:12.039209+00:00",
+      "2026-11-29T11:20:16.741190+00:00",
+      "0",
+      "bash check.sh Birth.v"
+    ],
+    [
+      "Start",
+      "2026-11-29T11:20:16.741898+00:00",
+      "2026-11-29T11:20:20.300701+00:00",
+      "0",
+      "bash check.sh Start.v"
+    ],
+    [
+      "Normal",
+      "2026-11-29T11:20:20.301734+00:00",
+      "2026-11-29T11:20:23.520748+00:00",
+      "0",
+      "bash check.sh Normal.v"
+    ],
+    [
+      "Live",
+      "2026-11-29T11:20:23.521007+00:00",
+      "2026-11-29T11:20:29.953168+00:00",
+      "0",
+      "bash check.sh Live.v"
+    ],
+    [
+      "kernel",
+      "2026-11-29T11:20:29.954387+00:00",
+      "2026-11-29T11:20:35.912046+00:00",
+      "0",
+      "bash check.sh kernel -norec ClassifierRead.Descriptor -norec ClassifierRead.Frame -norec ClassifierRead.Cast -norec ClassifierRead.Change -norec ClassifierRead.Constant -norec ClassifierRead.Hop -norec ClassifierRead.Selected -norec ClassifierRead.Fold -norec ClassifierRead.Iterate -norec ClassifierRead.Birth -norec ClassifierRead.Start -norec ClassifierRead.Normal -norec ClassifierRead.Live"
+    ]
+  ],
+  "closed": 28,
+  "report": "REPORT.md",
+  "archive": "principal-read-classifier.tar.gz",
+  "archive_sha256": "01e9e3af0364fc7ecfa215ff16d612192caefc79e2e1c393ece758d5b7c66c16"
+}

@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptProbeTelescope)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticEquations ManuscriptArithmeticTyping ManuscriptArithmeticPass ManuscriptPassPreservation ManuscriptPassSubstitution ManuscriptProbeEntry ManuscriptProbeDepth))

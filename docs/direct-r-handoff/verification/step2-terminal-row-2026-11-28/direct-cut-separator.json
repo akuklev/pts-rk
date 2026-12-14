@@ -1,0 +1,35 @@
+{
+  "base": "2990dd55",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "scratch_path": "/Users/akuklev/air/pts-rk/_build/step2-cut-refutation.QDwmkm",
+  "scope": "Five scratch compiles, focused and recursive kernel checks, and comparison with the archived baseline. The separating finite table remains a premise in EA.",
+  "closed_reports": 15,
+  "sources": {
+    "Cut.v": "0c5be25a8d245132ff4eff48c811eae717a95140fd3e4775cc0f4cf0028cfdd5",
+    "Probe.v": "acc85ba8d861580d96479c3499abbc4ef0450335b9b9dc72b591014930f759cc",
+    "Standard.v": "2296e1351cd5958ce560e3a75329e51451ad7bd545146b10679281a244149b18",
+    "Separator.v": "9b5f171b176171062a092fc8ea64598219439facdca15e358bc9164660a7b750",
+    "Endpoint.v": "00cf2ab3875d9251f0298d0b9fb9e1e01f77798eeec164c844dae6703e11475e"
+  },
+  "archive_sha256": "3cb15579289e98d24662806e845e5ed92c7dfbd825b546e0508db3bc2c3ef9b4",
+  "exits": [
+    "Cut.log 1",
+    "Cut.log 0",
+    "Probe.log 0",
+    "Cut.log 0",
+    "Probe.log 0",
+    "Probe.log 0",
+    "kernel.log 0",
+    "Standard.log 0",
+    "Cut.log 0",
+    "kernel.log 0",
+    "recursive.log 0",
+    "Separator.log 0",
+    "Endpoint.log 0",
+    "kernel.log 0",
+    "recursive.log 0",
+    "archived-pristine-diff 0"
+  ],
+  "pristine_comparison": "Archived inventory, recursive check. The kernel inventory includes upstream dependent functional extensionality.",
+  "inventory": "CONTEXT SUMMARY\n===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms:\n    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>\n  \n"
+}

@@ -1,0 +1,37 @@
+{
+  "namespace": "ManuscriptFullTagActions",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "check": "Single-job direct compile against pinned warm dependencies",
+  "loadpath": "-Q _build/dec2-full-tag-actions ManuscriptFullTagActions",
+  "dune_sha256": "b8d891a9febdcb929ad17dfb77426e2bbe5f5d812641b316d341f60dd67318cb",
+  "modules": {
+    "Product": {
+      "source_sha256": "39803c341173b491e6349395fdcba4f64b2d203a64c35802f8eb0d372e2f4a1c",
+      "object_sha256": "d4ed5747d3b67ecc89a0d7da6283ab5cbe6d26bec2dfe2b77c9abdf7b84a8aea",
+      "log_sha256": "b5364aa1f66de282cc773297ad04801dc95fa94ba471ac2ed9b0862d920559f8",
+      "closed_reports": 3,
+      "exit": 0,
+      "start": "2026-12-02T03:57:13.400067+00:00",
+      "end": "2026-12-02T03:57:15.225363+00:00",
+      "matching_source_in_registered_cache": true
+    },
+    "Dependent": {
+      "source_sha256": "b8848266bfe85e0fabf8953fec79893941baf11fdf4de1e1501db4c344de4580",
+      "object_sha256": "afbfa06d9d566cd5a83c59f86b59baedbdd348c272a45bad7e72fedcfac5581d",
+      "log_sha256": "9eef84ad331ebf429838c487b7f12bded233eb9bc7183e38efd14fb3fa97a3c6",
+      "closed_reports": 1,
+      "exit": 0,
+      "start": "2026-12-02T04:15:13.700861+00:00",
+      "end": "2026-12-02T04:15:16.408621+00:00",
+      "matching_source_in_registered_cache": true
+    }
+  },
+  "public": [
+    "Product.shift",
+    "Product.substitute",
+    "Product.raised",
+    "Dependent.run"
+  ],
+  "command_log_archive": "direct.zip",
+  "archive_sha256": "ea30118e979b50925063fa650dbed14956f2c309c76dac8335fae8d31d3552af"
+}

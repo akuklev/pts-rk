@@ -1,0 +1,278 @@
+[
+  {
+    "stage": "toolchain",
+    "cmd": [
+      "rocq",
+      "--version"
+    ],
+    "start": "2026-11-30T04:09:54.418234+00:00",
+    "end": "2026-11-30T04:09:54.428919+00:00",
+    "exit": 0,
+    "log_sha256": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76",
+    "output": null,
+    "output_sha256": null
+  },
+  {
+    "stage": "ocaml",
+    "cmd": [
+      "ocamlopt",
+      "-version"
+    ],
+    "start": "2026-11-30T04:09:54.429340+00:00",
+    "end": "2026-11-30T04:09:54.470056+00:00",
+    "exit": 0,
+    "log_sha256": "adb2e521b42258280c3d33f0baa7a21ec82c893443fcd1b44ebda0e92af5dd2d",
+    "output": null,
+    "output_sha256": null
+  },
+  {
+    "stage": "python",
+    "cmd": [
+      "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+      "-V"
+    ],
+    "start": "2026-11-30T04:09:54.470459+00:00",
+    "end": "2026-11-30T04:09:54.490531+00:00",
+    "exit": 0,
+    "log_sha256": "ec62cb02bd84cd3766388b7f89b08eb5d6a87a8498ef638982634aefac1d5fb4",
+    "output": null,
+    "output_sha256": null
+  },
+  {
+    "stage": "extract",
+    "cmd": [
+      "rocq",
+      "compile",
+      "-q",
+      "-R",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories",
+      "Corelib",
+      "-Q",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib",
+      "Stdlib",
+      "-Q",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations",
+      "Equations",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/Hw",
+      "Hw",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/PTSHw",
+      "PTSHw",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/PTSrk",
+      "PTSrk",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/PTSrk.SelfConsistency",
+      "PTSrk.SelfConsistency",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/PTSrk.NormalizationComplexity",
+      "PTSrk.NormalizationComplexity",
+      "-Q",
+      "/Users/akuklev/air/pts-rk/_build/hw-size.yX9Z1bCF/footprint-1durjlp_",
+      "Footprint",
+      "CensusInput.v"
+    ],
+    "start": "2026-11-30T04:09:54.491033+00:00",
+    "end": "2026-11-30T04:09:54.785306+00:00",
+    "exit": 0,
+    "log_sha256": "e425fffb9c218fef9e6cd274c50a8a8d66e69386a03c6ec80b91fb689a467a75",
+    "output": null,
+    "output_sha256": null
+  },
+  {
+    "stage": "fixture-compile",
+    "cmd": [
+      "rocq",
+      "compile",
+      "-q",
+      "-R",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories",
+      "Corelib",
+      "-Q",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib",
+      "Stdlib",
+      "-Q",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations",
+      "Equations",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/Hw",
+      "Hw",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/PTSHw",
+      "PTSHw",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/PTSrk",
+      "PTSrk",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/PTSrk.SelfConsistency",
+      "PTSrk.SelfConsistency",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/PTSrk.NormalizationComplexity",
+      "PTSrk.NormalizationComplexity",
+      "-Q",
+      "/Users/akuklev/air/pts-rk/_build/hw-size.yX9Z1bCF/footprint-1durjlp_",
+      "Footprint",
+      "CensusControl.v"
+    ],
+    "start": "2026-11-30T04:09:54.785757+00:00",
+    "end": "2026-11-30T04:09:55.293749+00:00",
+    "exit": 0,
+    "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+    "output": null,
+    "output_sha256": null
+  },
+  {
+    "stage": "fixture-kernel",
+    "cmd": [
+      "rocq",
+      "check",
+      "-bytecode-compiler",
+      "yes",
+      "-R",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/theories",
+      "Corelib",
+      "-Q",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Stdlib",
+      "Stdlib",
+      "-Q",
+      "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/lib/coq/user-contrib/Equations",
+      "Equations",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/Hw",
+      "Hw",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/PTSHw",
+      "PTSHw",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/PTSrk",
+      "PTSrk",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/PTSrk.SelfConsistency",
+      "PTSrk.SelfConsistency",
+      "-Q",
+      "/private/tmp/HWFormula-l9zuvahk/acceptance/adapter-build/default/PTSrk.NormalizationComplexity",
+      "PTSrk.NormalizationComplexity",
+      "-Q",
+      "/Users/akuklev/air/pts-rk/_build/hw-size.yX9Z1bCF/footprint-1durjlp_",
+      "Footprint",
+      "-norec",
+      "Footprint.CensusControl"
+    ],
+    "start": "2026-11-30T04:09:55.294264+00:00",
+    "end": "2026-11-30T04:09:55.689553+00:00",
+    "exit": 0,
+    "log_sha256": "b88c6acce899d192166ac4d2d40cfdbc60bf2d1f39e108f9ee8d74be614145c6",
+    "output": null,
+    "output_sha256": null
+  },
+  {
+    "stage": "build-trace",
+    "cmd": [
+      "ocamlopt",
+      "-w",
+      "-a",
+      "-o",
+      "trace",
+      "dag.ml",
+      "input.mli",
+      "input.ml",
+      "dump.ml"
+    ],
+    "start": "2026-11-30T04:09:55.690043+00:00",
+    "end": "2026-11-30T04:09:56.146700+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output": null,
+    "output_sha256": null
+  },
+  {
+    "stage": "trace",
+    "cmd": [
+      "./trace"
+    ],
+    "start": "2026-11-30T04:09:56.147125+00:00",
+    "end": "2026-11-30T04:09:56.335067+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output": "trace.dag",
+    "output_sha256": "8d0d5c595a0de1a223fad01f5f25652087c0e3fbdd0eb68c3874429f6b1f5476"
+  },
+  {
+    "stage": "build-templates",
+    "cmd": [
+      "ocamlopt",
+      "-w",
+      "-a",
+      "-o",
+      "profiles",
+      "hw_checker.ml",
+      "templates.ml"
+    ],
+    "start": "2026-11-30T04:09:56.335715+00:00",
+    "end": "2026-11-30T04:09:57.813230+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output": null,
+    "output_sha256": null
+  },
+  {
+    "stage": "templates",
+    "cmd": [
+      "./profiles"
+    ],
+    "start": "2026-11-30T04:09:57.813739+00:00",
+    "end": "2026-11-30T04:09:57.891610+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output": "templates.dag",
+    "output_sha256": "1093c0a1baa0b8482a18388a71addb9bb726df3f6726ee8fddeac59f5704adbe"
+  },
+  {
+    "stage": "build-controls",
+    "cmd": [
+      "ocamlopt",
+      "-w",
+      "-a",
+      "-o",
+      "controls",
+      "hw_checker.cmx",
+      "certificate_io.ml",
+      "controls.ml"
+    ],
+    "start": "2026-11-30T04:09:57.892163+00:00",
+    "end": "2026-11-30T04:09:58.243221+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output": null,
+    "output_sha256": null
+  },
+  {
+    "stage": "controls",
+    "cmd": [
+      "./controls",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/EA.proof",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01/H.proof"
+    ],
+    "start": "2026-11-30T04:09:58.243729+00:00",
+    "end": "2026-11-30T04:09:58.376677+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output": "controls.out",
+    "output_sha256": "e936936ab6ede4664eeb6faca833b49825a5724f3c4a9d849c7e2ed653a01e53"
+  },
+  {
+    "stage": "count",
+    "cmd": [
+      "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+      "count.py",
+      "/Users/akuklev/air/pts-rk/_build/hw-nov30/example01"
+    ],
+    "start": "2026-11-30T04:09:58.377156+00:00",
+    "end": "2026-11-30T04:09:59.216854+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output": "counts.json",
+    "output_sha256": "8020a07387e0e2dacd492207dc52ef78e28988b17df3d86a17fefda4af2f48b9"
+  }
+]

@@ -2,7 +2,7 @@
     declaration classifier. The original supported environment supplies
     the old worker row for the same source declaration. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryProgram
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup
@@ -29,7 +29,7 @@ Local Abbreviation b:=ArithmeticFusedAtomicAppendBudget.budget.
 Local Abbreviation get:=ArithmeticTypedEnvironmentSyntax.lookup.
 Local Abbreviation run:=ArithmeticTypedEnvironmentSyntax.replaced.
 Local Abbreviation env:=ArithmeticFusedClosureEnvironment.enveloped.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in field v].
+Import EAProofTactics.ProjectField.
 Definition data O W P R m q k C0 n D E c F:=And (C.conditions W)
  (And (env O P R (K W) m q k C0 n D E) (And (Le c n) (T.mapped (tr W) c E F))).
 Lemma data_ren O W P R m q k C0 n D E c F f:rename_formula f (data O W P R m q k C0 n D E c F)=

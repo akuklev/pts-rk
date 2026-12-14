@@ -1,0 +1,78 @@
+{
+  "library": "ManuscriptLookupInduction",
+  "scope": "Private incremental Rocq compilation and Print Assumptions",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "published": [
+    "Walk.run",
+    "Walk.at_typing_request",
+    "Walk.at_typing"
+  ],
+  "dune_sha256": "c552c4c29185d67239eccd8babc249006048c3ff7a2083784492eaf88d5dda70",
+  "runs": [
+    {
+      "unit": "Query",
+      "start": "2026-12-02T04:53:03.251530+00:00",
+      "end": "2026-12-02T04:53:06.985199+00:00",
+      "exit": 0,
+      "closed": 2,
+      "sha256": {
+        "Query.v": "10fc79d40df37a1705ed3f80e5bd97e0691645800282636e18f37f9073bb84d4",
+        "Query.log": "4b5b9e33625a34133159ff3ebaba0077958f81e741f7f437bede690031e7f8ac",
+        "Query.vo": "f88e34999bacf359cc5eaa480a03b2a719c277abfc4c29e0e91f8b3b96854131"
+      },
+      "command_record": "_build/dec2-lookup-induction/Query.json"
+    },
+    {
+      "unit": "Funding",
+      "start": "2026-12-02T04:54:12.180069+00:00",
+      "end": "2026-12-02T04:54:15.947713+00:00",
+      "exit": 0,
+      "closed": 1,
+      "sha256": {
+        "Funding.v": "dff10e73778d824cbbd610f76dc722d3b8d64b38b1dd020b411880eb82960a59",
+        "Funding.log": "49881ba5798b04c0911699050257c53b276c8efc383d517159c087e356978247",
+        "Funding.vo": "228ad825ac883f10d4d5cce7aafd891527628240023e51dd15b2e725e12fa6ca"
+      },
+      "command_record": "_build/dec2-lookup-induction/Funding.json"
+    },
+    {
+      "unit": "Child",
+      "start": "2026-12-02T04:58:46.733966+00:00",
+      "end": "2026-12-02T04:58:53.433762+00:00",
+      "exit": 0,
+      "closed": 2,
+      "sha256": {
+        "Child.v": "e1a0ca0ed95059ed776a79d7aa1e7c2f744ac719136911a0899a1db8bc718c96",
+        "Child.log": "6cfc8c5e197e1c0bda76d1ba837395e75507c1b6229b6ff820c15ab7f83eb51a",
+        "Child.vo": "e5658a3eb6b717604154e6e8718e69d150c2393fba74dd9526bd7511e873c6ad"
+      },
+      "command_record": "_build/dec2-lookup-induction/Child.json"
+    },
+    {
+      "unit": "Cases",
+      "start": "2026-12-02T04:59:50.601819+00:00",
+      "end": "2026-12-02T04:59:57.574179+00:00",
+      "exit": 0,
+      "closed": 1,
+      "sha256": {
+        "Cases.v": "41c76c460d6ce3da97cb40255eb223e48203be533a69d327b72c7cc2c7880b1e",
+        "Cases.log": "add4daf97541de81ec44fdd03b7b15d6de136bcb23a56ab73e6cd2de9a69a63b",
+        "Cases.vo": "199fab47e647677f6d34255aaaa15fe84f4346dc03a4b7ee3659ec33748f15ec"
+      },
+      "command_record": "_build/dec2-lookup-induction/Cases.json"
+    },
+    {
+      "unit": "Walk",
+      "start": "2026-12-02T05:00:21.053474+00:00",
+      "end": "2026-12-02T05:00:31.400818+00:00",
+      "exit": 0,
+      "closed": 3,
+      "sha256": {
+        "Walk.v": "719ce568046277bbd8713d0be786ffff8dd412ebf5ac4e720375c161013d2b20",
+        "Walk.log": "43db2bbe09ab3386e3ad86ca783dccc1eb4562a925ca97488ca12379b2a6f41b",
+        "Walk.vo": "cf6e092f6f03b7c9c68bf8ac3035c79cc192ec4984a8410e32ba6d105845f631"
+      },
+      "command_record": "_build/dec2-lookup-induction/Walk.json"
+    }
+  ]
+}

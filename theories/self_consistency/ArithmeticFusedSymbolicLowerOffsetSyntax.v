@@ -1,7 +1,7 @@
 (** Uniformly weaken the argument, subject, and result at the same cutoff.
     Substitution consequently takes place at the shifted index j+d. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticUniversalBlocks ArithmeticBoundedQuantifierBlocks ArithmeticLocalAssignments ArithmeticGroundHornSyntax
  ArithmeticOffsetSubstitutionSetup ArithmeticOffsetSubstitutionSyntax ArithmeticOffsetShiftProgram ArithmeticCheckerFacts ArithmeticFormulaActions ArithmeticInductionSyntax.
 Module ArithmeticFusedSymbolicLowerOffsetSyntax.
@@ -26,9 +26,9 @@ Proof. unfold point;cbn [rename_formula];rewrite !offset_rename,output_rename;re
 Lemma point_subst P j k u t s d v h x f : subst_formula f (point P j k u t s d v h x)=point (subst_parameters f P) (subst_term f j) (subst_term f k) (subst_term f u) (subst_term f t) (subst_term f s) (subst_term f d) (subst_term f v) (subst_term f h) (subst_term f x).
 Proof. unfold point;cbn [subst_formula];rewrite !offset_subst,output_subst;reflexivity. Qed.
 Lemma range_rename P j k u t s d f : rename_formula f (range P j k u t s d)=range (rename_parameters f P) (rename_term f j) (rename_term f k) (rename_term f u) (rename_term f t) (rename_term f s) (rename_term f d).
-Proof. unfold range;rewrite all_block_rename,point_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold range; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma range_subst P j k u t s d f : subst_formula f (range P j k u t s d)=range (subst_parameters f P) (subst_term f j) (subst_term f k) (subst_term f u) (subst_term f t) (subst_term f s) (subst_term f d).
-Proof. unfold range;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold range; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma at_rename P j k u t s d f : rename_formula f (at_offset P j k u t s d)=at_offset (rename_parameters f P) (rename_term f j) (rename_term f k) (rename_term f u) (rename_term f t) (rename_term f s) (rename_term f d).
 Proof. unfold at_offset;cbn [rename_formula];rewrite range_rename;reflexivity. Qed.
 Lemma at_subst P j k u t s d f : subst_formula f (at_offset P j k u t s d)=at_offset (subst_parameters f P) (subst_term f j) (subst_term f k) (subst_term f u) (subst_term f t) (subst_term f s) (subst_term f d).

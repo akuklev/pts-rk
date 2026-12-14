@@ -1,0 +1,13 @@
+(rocq.theory
+ (name ManuscriptOuterNodes)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency AgreementIntegration
+  ManuscriptArithmeticDecoration ManuscriptArithmeticEquations ManuscriptArithmeticPass
+  ManuscriptArithmeticTyping ManuscriptPassRounds ManuscriptPassPreservation ManuscriptPassLabels
+  ManuscriptPassCertificateCost ManuscriptApplicationMargin ManuscriptPassJoins ManuscriptPositiveDescent
+  ManuscriptPositiveRouting ManuscriptRoundPropagation ManuscriptProbeTelescope ManuscriptOperandWeakening
+  ManuscriptPassDeletedRules ManuscriptSourceSix ManuscriptDeletionWalk ManuscriptDeletionConversion
+  ManuscriptDeletionSeed ManuscriptCompactGuards
+  ManuscriptCompactPassInput ManuscriptUntaggedEquality ManuscriptHitSubject ManuscriptPricedLift
+  ManuscriptPricedJoin ManuscriptPricedReturn ManuscriptPricedSubject ManuscriptPricedSubjectSite
+  ManuscriptOuterWalk))

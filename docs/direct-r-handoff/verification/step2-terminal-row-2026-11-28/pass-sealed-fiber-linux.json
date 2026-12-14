@@ -1,0 +1,190 @@
+{
+  "address_reports": 17,
+  "addresses_probe_log_sha256": "50a42f93a901ca30c1167e2e22f36739f962dc64ac817384ead7c2ae5cc11f2f",
+  "addresses_sha256": "f243122a42bc621edc16b94a2812f310a98a4a88e8daacd00fa2e8313fdec973",
+  "anchor_only": [],
+  "archive": "pass-sealed-fiber-linux.tar.gz",
+  "archive_sha256": "c7d267125e9ab20565b1666017f08d3cafd0bb61929e46b38e419b054ee5e77f",
+  "base_inventory_sha256": "0973f230550c04a5b0fb952f1b86727612fb73ba2e66db8cbbb6a386e269115e",
+  "baseline_manifest_sha256": "60915f621d32055863a3c3bcbc05f5e385cd711a98a6c7bd3fad791c6718e0ba",
+  "baseline_receipt_sha256": "80faf44d0d72b4049397a93be9201907ef7fe950ed18f2ed004d74560be7e322",
+  "common_raw_tree_reports": 17,
+  "contents_sha256": "6886787f2a16f8d0aa0e54f0c78c71255c005a4376603429467b5d8500ef3f14",
+  "declarations_log_sha256": "f4ef5e5806c874c59dbfd032f2c5498bd4e4811915f8897d00a7c3f36bd0aa64",
+  "different_native_objects": [
+    "Detour.Physical",
+    "LocalLookup.PassFiber",
+    "LocalLookup.PassSealed",
+    "SignedDescent.AtSource",
+    "SignedDescent.Fiber",
+    "SignedDescent.Positions",
+    "SignedDescent.Sealed",
+    "TreePilot.Projection"
+  ],
+  "direct_imports": 69366,
+  "directory": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/sealed-fiber.c6yrf8es",
+  "elapsed_seconds": 372.854,
+  "end": "2026-11-29T19:49:03.601403+00:00",
+  "fresh": [
+    "Detour.Physical",
+    "LocalLookup.PassFiber",
+    "LocalLookup.PassSealed",
+    "SignedDescent.AtSource",
+    "SignedDescent.Fiber",
+    "SignedDescent.Positions",
+    "SignedDescent.Sealed",
+    "TreePilot.Projection"
+  ],
+  "fresh_reports": 15,
+  "generation": "build.8f1mmm98",
+  "inherited": 3179,
+  "kernels": {
+    "author": {
+      "checked": 93,
+      "log_sha256": "0a45641cd02823c57e4786120bb555b36257912d35d42a2b248ea4b9459ea514",
+      "manifest_sha256": "904274dbac672828bf0b6e30d11a3225751e15804a0496b1b6f1d411c87b247a",
+      "seconds": 87.809
+    },
+    "rebuilt": {
+      "checked": 93,
+      "log_sha256": "f87f3239da555eeb002f7e19b65db284917dfba1bdde4906b643d59bee732b86",
+      "manifest_sha256": "a91d69e8577816a9b72dcd53a4720046e699f28cca4f1e38cde6cb30e1d43125",
+      "seconds": 86.721
+    }
+  },
+  "launcher_sha256": "d8f302d7c6efe026c20253a5956deabbeeb736d0894f56edb08493a6f698bddc",
+  "loaded": 3187,
+  "operand_input_sources": {
+    "CancelDetour.Circuit": "593a72baaad3cad325af97dab58223f01201dbb94feaabe6cb4d65ecfb0e74d1",
+    "CancelDetour.Instructions": "49722128ff41cc408c8d5dd3fe9c479b5a1c4412a12eae6e420b69ff07a6d1a4",
+    "LocalLookup.PassCircuit": "1c7e509bb3b0563d504ae1a941fe93d6bc67d79a52725f7e527ed5f2fbd4baba",
+    "LocalLookup.PassOperand": "383d3901fcd92a81d6a909a2a44ed703847103dd9aba5f5c9933603123e946b8",
+    "SignedDescent.Operand": "0de3b933c9d3c97e427bc0947ec246988f27fd967aeceea9bee98858f2e6c1bf"
+  },
+  "operand_loaded": [
+    "CancelDetour.Circuit",
+    "CancelDetour.Instructions",
+    "LocalLookup.PassCircuit",
+    "SignedDescent.Operand"
+  ],
+  "operand_manifest_sha256": "aaa2d0e40e2f907619bde3a9f30a0118d9335ea9d4109f93662812207729363e",
+  "operand_outside_roots": [
+    "LocalLookup.PassOperand"
+  ],
+  "operand_receipt_sha256": "3e8cb05edb3ce310e7bcd89996fc88ca3f2647c4d630f960f841fa2f02d0dc2c",
+  "operand_sources_sha256": "f6831c8f52f45b141bf9713d8be3728efd1c82a2fcefb1b9e04030e227b5cadc",
+  "pass_fiber_compiler": {
+    "command": [
+      "rocq",
+      "compile",
+      "-q",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/sealed-fiber.c6yrf8es/inherited",
+      "",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/sealed-fiber.c6yrf8es/rebuilt",
+      "",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/sealed-fiber.c6yrf8es/rebuilt/LocalLookup/PassFiber.v"
+    ],
+    "end": "2026-11-29T19:45:41.151789+00:00",
+    "exit": 0,
+    "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+    "seconds": 163.186,
+    "start": "2026-11-29T19:42:57.965757+00:00"
+  },
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "raw_tree_log_sha256": "50a42f93a901ca30c1167e2e22f36739f962dc64ac817384ead7c2ae5cc11f2f",
+  "reports": [
+    "Detour.Physical.subtree",
+    "LocalLookup.PassFiber.returned",
+    "LocalLookup.PassSealed.returned",
+    "LocalLookup.PassSealed.universal",
+    "SignedDescent.AtSource.at_tree",
+    "SignedDescent.AtSource.universal",
+    "SignedDescent.Fiber.booked",
+    "SignedDescent.Fiber.fibers",
+    "SignedDescent.Fiber.returned",
+    "SignedDescent.Positions.fills",
+    "SignedDescent.Positions.field",
+    "SignedDescent.Positions.get",
+    "SignedDescent.Sealed.at_application",
+    "SignedDescent.Sealed.universal",
+    "TreePilot.Projection.project"
+  ],
+  "root_intersection": 3181,
+  "root_reports": [
+    "LocalLookup.PassSealed.returned",
+    "LocalLookup.PassSealed.universal",
+    "LocalLookup.PassFiber.returned"
+  ],
+  "roots": [
+    "LocalLookup.PassSealed",
+    "LocalLookup.PassFiber"
+  ],
+  "source_archive_units": {
+    "CancelDetour.Circuit": "593a72baaad3cad325af97dab58223f01201dbb94feaabe6cb4d65ecfb0e74d1",
+    "CancelDetour.Instructions": "49722128ff41cc408c8d5dd3fe9c479b5a1c4412a12eae6e420b69ff07a6d1a4",
+    "Detour.Physical": "1090a46494362c6bf5c6626d0bb662c4ad129e984fc1817a11d3448bcb427ac5",
+    "LocalLookup.PassCircuit": "1c7e509bb3b0563d504ae1a941fe93d6bc67d79a52725f7e527ed5f2fbd4baba",
+    "LocalLookup.PassFiber": "b32efc92274bbfd6567880cb5f6fd33be1205c70ad71b9422fcafedc52e6d3b6",
+    "LocalLookup.PassOperand": "383d3901fcd92a81d6a909a2a44ed703847103dd9aba5f5c9933603123e946b8",
+    "LocalLookup.PassSealed": "f29a0bc8f004c9b9ad4f9e3d5a726f79da8f51a93e7acce3c51d7d33ef09a646",
+    "SignedDescent.AtSource": "32786f48d18c51dd7a79b33f6fc2abb3ed4f928b727cbae0c28d1c8835435aa7",
+    "SignedDescent.Fiber": "631a20cf14894f38d792693c98bd90a43f1cf624e888aef4b0b1df63be4c9e63",
+    "SignedDescent.Operand": "0de3b933c9d3c97e427bc0947ec246988f27fd967aeceea9bee98858f2e6c1bf",
+    "SignedDescent.Positions": "20f588ba50a95a80b2341621a16288e92fe6bf7705394df93622cb6f01e06635",
+    "SignedDescent.Sealed": "fce699f8d492fd4d1458751f913168e47056d989b0d8daf5267e47434b2b67d3",
+    "TreePilot.Projection": "f21c3a36683fae398f3b06e21eae3eba3451c471124aab763092f35411bdbb22"
+  },
+  "source_build_seconds": 189.079,
+  "sources": {
+    "Detour.Physical": "1090a46494362c6bf5c6626d0bb662c4ad129e984fc1817a11d3448bcb427ac5",
+    "LocalLookup.PassFiber": "b32efc92274bbfd6567880cb5f6fd33be1205c70ad71b9422fcafedc52e6d3b6",
+    "LocalLookup.PassSealed": "f29a0bc8f004c9b9ad4f9e3d5a726f79da8f51a93e7acce3c51d7d33ef09a646",
+    "SignedDescent.AtSource": "32786f48d18c51dd7a79b33f6fc2abb3ed4f928b727cbae0c28d1c8835435aa7",
+    "SignedDescent.Fiber": "631a20cf14894f38d792693c98bd90a43f1cf624e888aef4b0b1df63be4c9e63",
+    "SignedDescent.Positions": "20f588ba50a95a80b2341621a16288e92fe6bf7705394df93622cb6f01e06635",
+    "SignedDescent.Sealed": "fce699f8d492fd4d1458751f913168e47056d989b0d8daf5267e47434b2b67d3",
+    "TreePilot.Projection": "f21c3a36683fae398f3b06e21eae3eba3451c471124aab763092f35411bdbb22"
+  },
+  "sources_archive": "pass-sealed-fiber-linux-sources.tar.gz",
+  "sources_archive_sha256": "65373ab25c421db933481f69cfb56829bfe87c81c29bdf8148280ae10b5989b3",
+  "sources_sha256": "4febeb0925a57eb6ca99189b1e857655991edc892173dd0d4fa21788b4723a44",
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "uncovered": 0,
+  "unions": {
+    "LocalLookup.PassFiber": 3181,
+    "LocalLookup.PassSealed": 3187
+  },
+  "unions_sha256": "fcc10369b37ed5777d2f5947d2de333554c8b39325e2f542d24558ae9411d4a9",
+  "unique_union": 3187
+}

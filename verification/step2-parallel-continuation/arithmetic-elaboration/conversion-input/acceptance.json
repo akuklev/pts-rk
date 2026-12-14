@@ -1,0 +1,43 @@
+{
+  "start": "2026-11-30T08:42:49.535078+00:00",
+  "end": "2026-11-30T08:43:31.449104+00:00",
+  "root": "ManuscriptArithmeticElaboration.ConversionInput.exact_conversion",
+  "platform": "darwin",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "sources": {
+    "ManuscriptArithmeticElaboration.ConversionInput": "7224054b3efae65399ea83b860340b925f841926628e0e21a23826bd12012dda",
+    "ManuscriptArithmeticElaboration.NumericFormation": "d6c1b34653040cf6d0b6c1d9de8c6c4b3ab3da6db0098f325ba41c3db6dc1605"
+  },
+  "closed_reports": {
+    "ManuscriptArithmeticElaboration.NumericFormation": 2,
+    "ManuscriptArithmeticElaboration.ConversionInput": 2
+  },
+  "endpoints": [
+    "necessary",
+    "from_entries",
+    "sufficient",
+    "exact_conversion"
+  ],
+  "loaded": 1936,
+  "fresh_roots": [
+    "ManuscriptArithmeticElaboration.ConversionInput",
+    "ManuscriptArithmeticElaboration.NumericFormation"
+  ],
+  "supplemental_checked": [
+    "ManuscriptArithmeticEquations.EquationProgram",
+    "ManuscriptArithmeticEquations.EquationRows",
+    "ManuscriptArithmeticTyping.TypingProgram",
+    "ManuscriptArithmeticTyping.TypingRows",
+    "ManuscriptArithmeticTyping.TypingViews"
+  ],
+  "other_matching_prior": 1929,
+  "uncovered": 0,
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "5143032a426c6ce624a6fcb852656325190bb2662b178613cad24dddb4a50518",
+  "prior_receipt_sha256": "b375594b2e6fffea2ce71df9fa2f19933e53ef1afb6575adae46e68c4df899cb",
+  "directory": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/conversion-8ssqt8b9",
+  "driver_sha256": "f8a118cf6d5665c2fe386410045125a8f14595ea59cb58c82946969509284a6c",
+  "evidence_sha256": "5de6e08c428e2524440b3b043c3ee970707a810e7d519e09a1c058e2ac7d187f",
+  "source_archive_sha256": "b0743d0409371196f5dc9106828e2c01c52add494954d1dc4db2a29a69807338"
+}

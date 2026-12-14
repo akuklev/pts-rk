@@ -1,0 +1,1378 @@
+[
+  {
+    "log": "_build/marked-callee/check.5ER53D",
+    "start": "Thu Nov 26 22:23:35 UTC 2026",
+    "end": "Thu Nov 26 22:23:58 UTC 2026",
+    "exit": 1,
+    "sha256": "13525ac14814c472d0850a730f882b2c3010667a59a54d63834bcf484346cfa9",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCallee.v\", line 108, characters 13-50:\nError: The reference ArithmeticTypedLiftSetup.source_model was not found\nin the current environment. Did you mean\nArithmeticTypedSingleSetup.lookup_model, ArithmeticTypedSingleSetup.source or\nArithmeticTypedSingleSetup.single_cover?\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.De8sOO",
+    "start": "Thu Nov 26 22:26:53 UTC 2026",
+    "end": "Thu Nov 26 22:27:14 UTC 2026",
+    "exit": 1,
+    "sha256": "3a41efebba5dde268392c3c46a173e1222f6300bfa5715a0cd011d2453483484",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCallee.v\", line 187, characters 16-69:\nError: Found no subterm matching\n\"ArithmeticGuardedArgumentSelection.size (rename_parameters ?M1302 ?M1294)\n   (rn ?M1302 ?M1295) (rn ?M1302 ?M1296) (rn ?M1302 ?M1297)\n   (rn ?M1302 ?M1298) (rn ?M1302 ?M1299) (rn ?M1302 ?M1300)\n   (rn ?M1302 ?M1301)\"\nin the current goal.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.v4lAe5",
+    "start": "Thu Nov 26 22:30:07 UTC 2026",
+    "end": "Thu Nov 26 22:30:29 UTC 2026",
+    "exit": 1,
+    "sha256": "2d90849fbd8be85f67812fa96e436d37ba210a189b9e9897e55b25e88c1d08c0",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCalleeHistory.v\", line 37, characters 33-73:\nError: The reference ArithmeticNeutralClassifierReadback.pair was not found\nin the current environment.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.oGtHUD",
+    "start": "Thu Nov 26 22:30:33 UTC 2026",
+    "end": "Thu Nov 26 22:30:55 UTC 2026",
+    "exit": 1,
+    "sha256": "e6aaa95681a7f18ab327b2e7699594c0830affeef66b00ca23c65d0e0e0a7cc7",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCalleeHistory.v\", line 102, characters 95-101:\nError:\nIn environment\nG : list formula\nQ : parameters\nq : nat -> term\nn, a, t, v, l, r : term\nZ : formula\nmq : derives G (conditions Q)\nfq : derives G (fr q)\nnormal : derives G (nf Q n v)\nsa : sc G n a\nst : sc G (Succ n) t\nhistory : derives G (next q n t a l r v)\ngo : reads G n a t v Z\nJ :=\n  And (Le (Var 0) (shift_term (q 0)))\n    (ArithmeticTypedSourceParallelContractum.next_value \n       (ren S q) (shift_term n) (shift_term t) (shift_term a) \n       (shift_term l) (shift_term r) (shift_term v) \n       (Var 0))\n  :: map shift_formula G : list formula\nm :=\n  ArithmeticSourceModelWitnesses.under_binder G\n    (And (Le (Var 0) (shift_term (q 0)))\n       (ArithmeticTypedSourceParallelContractum.next_value \n          (ren S q) (shift_term n) (shift_term t) \n          (shift_term a) (shift"
+  },
+  {
+    "log": "_build/marked-callee/check.Wxr0uB",
+    "start": "Thu Nov 26 22:31:29 UTC 2026",
+    "end": "Thu Nov 26 22:31:50 UTC 2026",
+    "exit": 1,
+    "sha256": "dfd479e6cde6d9c97601400c990bfb3e3d7c6ac7bc7a8e00f8988362ee8cf15a",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCalleeHistory.v\", line 141, characters 29-30:\nError: The reference w was not found in the current environment.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.RH7QcM",
+    "start": "Thu Nov 26 22:33:12 UTC 2026",
+    "end": "Thu Nov 26 22:33:34 UTC 2026",
+    "exit": 1,
+    "sha256": "64611e608d8247fa7b9dd1543d160d1d90d42818ffbcbe209b79aab3626acb3e",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCalleeHistory.v\", line 207, characters 29-56:\nError: The reference ArithmeticCallSyntax.invoke was not found in the current\nenvironment. Did you mean ArithmeticCallSyntax.invoke_subst,\nArithmeticCallSyntax.invoke_rename, ArithmeticCallSyntax.pair_subst or\nArithmeticCallSyntax.pair_rename?\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.k6NHXV",
+    "start": "Thu Nov 26 22:34:12 UTC 2026",
+    "end": "Thu Nov 26 22:34:36 UTC 2026",
+    "exit": 1,
+    "sha256": "7bdc48a93c3ed3eb06dd45ea08fcb081c7b493f62391e7dd82da530497d3c3fb",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCalleeHistory.v\", line 239, characters 63-82:\nError:\nIn environment\nG : list formula\nP, K, Y, C : parameters\nq, r, s : nat -> term\nt, d1, k1, d2, k2 : term\nZ : formula\nmp : derives G (conditions P)\nmk : derives G (conditions K)\nmy : derives G (conditions Y)\nmc : derives G (conditions C)\nsource : derives G (declaration P s t)\noperand : derives G (typed K (s 0) (s 1) (s 2) (s 3))\nfq : derives G (fr q)\nfr0 : derives G (fr r)\nna : derives G (nf Y (s 0) (s 5))\nnb : derives G (nf C (s 0) (s 6))\na : derives G (next q (s 0) t (s 2) d1 k1 (s 5))\nb : derives G (next r (s 0) (s 4) (s 2) d2 k2 (s 6))\ngo : prepared G s t Z\nw :=\n  sum\n    [syntax_bound P; syntax_bound K; invoke Scope [s 0; s 2];\n     invoke Scope [Succ (s 0); t]; invoke Scope [Succ (s 0); s 4]]\n  : term\nJ : list formula\nf : nat -> nat\nR : term\nm : mv G J f\nmr : derives J (model"
+  },
+  {
+    "log": "_build/marked-callee/check.gavWkr",
+    "start": "Thu Nov 26 22:41:13 UTC 2026",
+    "end": "Thu Nov 26 22:41:36 UTC 2026",
+    "exit": 1,
+    "sha256": "726cb4c012191a0e36828294cfef21b9ec1b3bf92ab1b0ff574bb9b1a556cddf",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCalleeGrades.v\", line 117, characters 9-46:\nError: The reference ArithmeticArgumentPruning.unary_equal was not found\nin the current environment. Did you mean\nArithmeticArgumentPruning.unary_rename, ArithmeticArgumentPruning.prune,\nArithmeticArgumentPruning.plan_sind, ArithmeticArgumentPruning.plan_rect,\nArithmeticArgumentPruning.plan_rec, ArithmeticArgumentPruning.plan_ind,\nArithmeticArgumentPruning.nth_rename, ArithmeticArgumentPruning.plan,\nArithmeticArgumentPruning.keep, ArithmeticArgumentPruning.done,\nArithmeticArgumentPruning.checker, ArithmeticArgumentPruning.impossible or\nArithmeticArgumentPruning.discard?\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.LRYMXw",
+    "start": "Thu Nov 26 22:44:20 UTC 2026",
+    "end": "Thu Nov 26 22:44:43 UTC 2026",
+    "exit": 1,
+    "sha256": "c6f83740d7606ae1c60d878133dc1a8a3a9b1ae72830ebfdc3a7f925dfc57ce1",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCalleeGrades.v\", line 185, characters 90-100:\nError:\nIn environment\nG : list formula\nP : parameters\ns : nat -> term\nt, old, new, A, B, depth, dl, dr, a, b, ca, i, cb, k : term\nZ : formula\nmp : derives G (conditions P)\nad : advanced G (s 0) (s 4) (s 2) old new\nsite : exposed G (s 0) old new A B depth\nsrc :\n  derives G\n    (reference P (s 0) (s 1) (left G (s 0) old new A B depth site)\n       (right G (s 0) old new A B depth site) dl dr a b ca i cb k)\ngo : return_to G s ca i cb k Z\nJ : list formula\nf : nat -> nat\nQ : parameters\nx, h, y, j : term\nm : mv G J f\nmq : derives J (conditions Q)\ncall : derives J (row Q (act f s) (rn f t) x h y j)\ntyped0 :\n  derives J\n    (ArithmeticTypedEnvironmentSyntax.typing Q (rn f (s 0)) \n       (rn f (s 1)) (rn f (s 5)) (rn f (s 6)))\nad1 :=\n  ArithmeticFusedSymbolicFiringProduct.up G (s 0) \n    (s 4) ("
+  },
+  {
+    "log": "_build/marked-callee/check.Goh9s9",
+    "start": "Thu Nov 26 22:49:32 UTC 2026",
+    "end": "Thu Nov 26 22:49:35 UTC 2026",
+    "exit": 1,
+    "sha256": "3a9a3dab11fa8ddaa75d6238dcfa20197e0e5e93873b99582a70e36b5ba0a8cd",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSourceLiteralProduct.v\", line 39, characters 9-42:\nError: The reference ArithmeticCallSyntax.invoke_subst was not found\nin the current environment.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.oQ1MJc",
+    "start": "Thu Nov 26 22:49:53 UTC 2026",
+    "end": "Thu Nov 26 22:49:56 UTC 2026",
+    "exit": 1,
+    "sha256": "0ba1725b0241517c08325af0c5651f2fa43eb2d203816912e9319e6784ec165f",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSourceLiteralProduct.v\", line 93, characters 4-119:\nError:\nIn environment\nG : list formula\nP, Q : parameters\nv, n, D, m, E, a, b, ca, i, cb, j, c, cv : term\nrs : derives G (resources P Q v n D)\nctx : derives G (wf Q n D)\nold : derives G (components P m E (srt a) (srt b) cv ca i cb j)\nnum : derives G (raw P Natural [c; cv])\ncc : derives G (Le c (normal_bound P))\nmp :=\n  and_left G (conditions P)\n    (And (conditions Q)\n       (And (inc P Q)\n          (And (Le (normal_bound P) v)\n             (And (Le (iterate 384 v) (syntax_bound Q))\n                (And (Le (iterate 384 v) (normal_bound Q))\n                   (And (Le n v) (Le D v)))))))\n    rs\n  : derives G (conditions P)\nmq :=\n  and_left G (conditions Q)\n    (And (inc P Q)\n       (And (Le (normal_bound P) v)\n          (And (Le (iterate 384 v) (syntax_bound Q))\n             (And (Le (i"
+  },
+  {
+    "log": "_build/marked-callee/check.3cejjw",
+    "start": "Thu Nov 26 22:50:45 UTC 2026",
+    "end": "Thu Nov 26 22:50:48 UTC 2026",
+    "exit": 1,
+    "sha256": "4c0152a78add8e5c314393dc0ff7cb72027c6ae9bcb89ff2e1574019adee974a",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSourceLiteralProduct.v\", line 97, characters 0-4:\nError:  (in proof formed): Attempt to save an incomplete proof\n(there are remaining open goals).\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.u5vGxV",
+    "start": "Thu Nov 26 22:54:10 UTC 2026",
+    "end": "Thu Nov 26 22:54:24 UTC 2026",
+    "exit": 1,
+    "sha256": "2a78700f76cb46c5bae640816ee158d687aff6464fab0a3fa51b22bb6b2bd5ac",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSourceLiteralProduct.v\", line 246, characters 3-82:\nError: Tactic failure: Incorrect number of goals (expected 4 tactics).\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.jjDXtB",
+    "start": "Thu Nov 26 22:58:22 UTC 2026",
+    "end": "Thu Nov 26 22:58:48 UTC 2026",
+    "exit": 1,
+    "sha256": "fe8a755b564cb4eec6520f5e7c1b3e754247ef61b2379993a378dc30c05b8ff7",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedOperandSweep.v\", line 75, characters 4-60:\nError: Found no subterm matching\n\"rename_formula ?M1364 (normal ?M1361 ?M1362 ?M1363)\" in H.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.LnaznS",
+    "start": "Thu Nov 26 22:59:38 UTC 2026",
+    "end": "Thu Nov 26 23:00:05 UTC 2026",
+    "exit": 1,
+    "sha256": "ce8a7c0ae4f5accd9aeff26d93483fd5f379ce5c70e29799f918361ee3ba4bd7",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedOperandSweep.v\", line 69, characters 1-47:\nError: The first term has type\n\"derives G\n   (ArithmeticNormalizedFacts.ArithmeticNormalizedFacts.fact \n      (normal_table N) (Succ (normal_bound N))\n      ArithmeticNormalizedProgram.Normal [Succ n; t])\"\nwhile the second term has incompatible type \"Set\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.t03G4O",
+    "start": "Thu Nov 26 23:01:49 UTC 2026",
+    "end": "Thu Nov 26 23:02:18 UTC 2026",
+    "exit": 1,
+    "sha256": "7111104dad4fa29663bc61a1f2309ef589c29d99bb51106b0b06e89016cfd9bb",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedOperandSweep.v\", line 280, characters 42-81:\nError: The reference ArithmeticSourceModelWitnesses.identity was not found\nin the current environment. Did you mean\nArithmeticSourceModelWitnesses.limit, ArithmeticSourceModelWitnesses.extends,\nArithmeticSourceModelWitnesses.with_digit,\nArithmeticSourceModelWitnesses.storage,\nArithmeticSourceModelWitnesses.carriers, ArithmeticSourceModelWitnesses.cap,\nArithmeticSourceModelWitnesses.with_model,\nArithmeticSourceModelWitnesses.under_block,\nArithmeticSourceModelWitnesses.under_binder or\nArithmeticSourceModelWitnesses.limit_rename?\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.2jRt5i",
+    "start": "Thu Nov 26 23:07:16 UTC 2026",
+    "end": "Thu Nov 26 23:07:16 UTC 2026",
+    "exit": 1,
+    "sha256": "9d5f75d7236f23b3144e5ea63f0b9bc25b70a107751478c3cf0132da2b23b49e",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCallerReturn.v\", line 16, characters 34-63:\nError: Unable to locate library\nArithmeticTypedSourceEndpoint with prefix PTSrk.SelfConsistency (while searching for a .vos file).\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.WqYJg9",
+    "start": "Thu Nov 26 23:07:43 UTC 2026",
+    "end": "Thu Nov 26 23:08:23 UTC 2026",
+    "exit": 1,
+    "sha256": "3a13804bfee3275ec54e1afb717bfe3cf858acf4eedba82a4cdc1bae65c1ed02",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCallerReturn.v\", line 90, characters 72-73:\nError: This variable is used in conclusion.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.izdgih",
+    "start": "Thu Nov 26 23:09:16 UTC 2026",
+    "end": "Thu Nov 26 23:10:26 UTC 2026",
+    "exit": 1,
+    "sha256": "3e8087a134456187c3b5ff7fe51391fb3016dd23a0cb7ccf4129ebb6fe96ee2d",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCallerReturn.v\", line 131, characters 7-49:\nError: Unable to find an instance for the variable v.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.HcaXIK",
+    "start": "Thu Nov 26 23:13:31 UTC 2026",
+    "end": "Thu Nov 26 23:13:58 UTC 2026",
+    "exit": 1,
+    "sha256": "18463553ecb4e865589530c5a2454f6587206b2b58d93cf55c1a55f0893872b5",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedCallerReturn.v\", line 208, characters 1-101:\nError: No such goal.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.5tH4jy",
+    "start": "Thu Nov 26 23:22:00 UTC 2026",
+    "end": "Thu Nov 26 23:22:35 UTC 2026",
+    "exit": 1,
+    "sha256": "45e34d1421f29be52dd5af3e5a051c2ec546be777702be4a37e55e9a02022de2",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSelectedProductWitness.v\", line 122, characters 17-18:\nError: Cannot infer this placeholder of type \"list formula\" in\nenvironment:\nG : list formula\nn : term\nZ : formula\ngo :\n  forall (J : list formu\n\u2026\n           (Le (Var 0)\n                (shift_term\n                   (Exp (ArithmeticNumericEnvelopes.ambient (rn f n)))))\n             (And\n                (ArithmeticPairEnvelope.ArithmeticPairEnvelope.envelope\n                   (ArithmeticNumericEnvelopes.ambient (shift_term (rn f n)))\n                   (Var 0))\n                (fact (shift_term R) (Succ (shift_term (rn f W))) Natural\n                   [Var 0; shift_term (rn f n)])))))\n  : derives\n      (And\n         (Le (Var 0)\n            (shift_term (Exp (ArithmeticNumericEnvelopes.ambient (rn f n)))))\n         (And\n            (ArithmeticPairEnvelope.ArithmeticPairEnvelope.envelope\n               (ArithmeticNumericEnvelopes.ambient (shift_term (rn f n)))\n               (Var 0))\n            (fact (shift_term R) (Succ (shift_term (rn f W))) Natural\n               [Var 0; shift_term (rn f n)]))\n       :: map shift_formula J)\n      (fact (shift_term R) (Succ (shift_term (rn f W))) Natural\n         [Var 0; shift_term (rn f n)])\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.zhE3VA",
+    "start": "Thu Nov 26 23:23:25 UTC 2026",
+    "end": "Thu Nov 26 23:24:11 UTC 2026",
+    "exit": 1,
+    "sha256": "9a3dcd55f17ebfc1d35b1b47d7db1dc4d3cfe428bb79c930b9be6547d8f56853",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSelectedProductWitness.v\", line 122, characters 1-94:\nError: The first term has type\n\"derives\n   (And\n      (Le (Var 0)\n         (shift_term (Exp (ArithmeticNumericEnvelopes.ambient (rn f n)))))\n      (And\n         (ArithmeticPairEnvelope.ArithmeticPairEnvelope.envelope\n            (ArithmeticNumericEnvelopes.ambient (shift_term (rn f n)))\n            (Var 0))\n         (fact (shift_term R) (Succ (shift_term (rn f W))) Natural\n            [Var 0; shift_term (rn f n)]))\n    :: map shift_formula J)\n   (fact (shift_term R) (Succ (shift_term (rn f W))) Natural\n      [Var 0; shift_term (rn f n)])\"\nwhile the second term has incompatible type \"Set\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.LJS286",
+    "start": "Thu Nov 26 23:25:03 UTC 2026",
+    "end": "Thu Nov 26 23:25:55 UTC 2026",
+    "exit": 1,
+    "sha256": "9a3dcd55f17ebfc1d35b1b47d7db1dc4d3cfe428bb79c930b9be6547d8f56853",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSelectedProductWitness.v\", line 122, characters 1-94:\nError: The first term has type\n\"derives\n   (And\n      (Le (Var 0)\n         (shift_term (Exp (ArithmeticNumericEnvelopes.ambient (rn f n)))))\n      (And\n         (ArithmeticPairEnvelope.ArithmeticPairEnvelope.envelope\n            (ArithmeticNumericEnvelopes.ambient (shift_term (rn f n)))\n            (Var 0))\n         (fact (shift_term R) (Succ (shift_term (rn f W))) Natural\n            [Var 0; shift_term (rn f n)]))\n    :: map shift_formula J)\n   (fact (shift_term R) (Succ (shift_term (rn f W))) Natural\n      [Var 0; shift_term (rn f n)])\"\nwhile the second term has incompatible type \"Set\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.LkIMmd",
+    "start": "Thu Nov 26 23:25:45 UTC 2026",
+    "end": "Thu Nov 26 23:26:31 UTC 2026",
+    "exit": 1,
+    "sha256": "e492e47540a8b70b251c8e8ae2c4d959563f3a0df27c99cf34a42c632b4b5854",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSelectedProductWitness.v\", line 123, characters 41-46:\nError:\nIn environment\nG : list formula\nn : term\nZ : formula\ngo :\n  forall (J : list formula) (f : nat -> nat) (c : term),\n  mv G J f -> wit J N\n\u2026\nral\n               [Var 0; shift_term (rn f n)]))\n       :: map shift_formula J)\n      (fact (shift_term R) (Succ (shift_term (rn f W))) Natural\n         [Var 0; shift_term (rn f n)])\ncert1 :\n  derives K0\n    (fact (rn S R) (Succ (rn (fun i : nat => S (f i)) W)) Natural\n       [Var 0; rn S (rn f n)])\nThe term \"cert1\" has type\n \"derives K0\n    (fact (rn S R) (Succ (rn (fun i : nat => S (f i)) W)) Natural\n       [Var 0; rn S (rn f n)])\"\nwhile it is expected to have type\n \"derives\n    (And\n       (Le (Var 0)\n          (shift_term (Exp (ArithmeticNumericEnvelopes.ambient (rn f n)))))\n       (And\n          (ArithmeticPairEnvelope.ArithmeticPairEnvelope.envelope\n             (ArithmeticNumericEnvelopes.ambient (shift_term (rn f n)))\n             (Var 0))\n          (fact (shift_term R) (Succ (shift_term (rn f W))) Natural\n             [Var 0; shift_term (rn f n)]))\n     :: map shift_formula J)\n    (fact (rn S R) (Succ (rn S (rn f W))) Natural\n       [Var 0; rn (fun z : nat => S (f z)) n])\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.ju0V6b",
+    "start": "Thu Nov 26 23:27:14 UTC 2026",
+    "end": "Thu Nov 26 23:28:00 UTC 2026",
+    "exit": 1,
+    "sha256": "19933661b64ed12bda7fbea96a129df9f615ee7465afc4e5daf982e7dfbfcecd",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSelectedProductWitness.v\", line 189, characters 26-61:\nError: The reference ArithmeticSourceTypedEndpoint.typed was not found\nin the current environment.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.Rj887d",
+    "start": "Thu Nov 26 23:30:27 UTC 2026",
+    "end": "Thu Nov 26 23:31:28 UTC 2026",
+    "exit": 1,
+    "sha256": "88489997a5fb479ce9c0e159b7e099d5af74bccfa3bf6f9b6124758458541f07",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSelectedOneProduct.v\", line 56, characters 14-46:\nError: Not convertible.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.mxgze6",
+    "start": "Thu Nov 26 23:31:53 UTC 2026",
+    "end": "Thu Nov 26 23:32:43 UTC 2026",
+    "exit": 1,
+    "sha256": "cba8ee40e2e02c2c1d9bfc428b97016a403daace677db4cb6d080e859d98d248",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSelectedOneProduct.v\", line 63, characters 3-60:\nError: Found no subterm matching \"room (rename_parameters ?M1340 ?M1339)\"\nin the current goal.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.1te441",
+    "start": "Thu Nov 26 23:33:25 UTC 2026",
+    "end": "Thu Nov 26 23:34:30 UTC 2026",
+    "exit": 1,
+    "sha256": "1329565d52bc955b6a7d7130a2fdd76f4b1d7af708a6df86a0794767300aa961",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSelectedOneProduct.v\", line 88, characters 10-49:\nError:\nIn environment\nG : list formula\nX : ArithmeticSelectedStampWitness.settings\nn, D, f, a, L, H : term\no : nat -> term\nU, V : term\nY : parameter\n\u2026\ne_formula g (grades Q n D (o 0) (o 1) (o 2) (o 3) (o 4) (o 5)))\n         (fun f : formula => derives J f) H0\n         (grades (rename_parameters g Q) (rn g n) \n            (rn g D) (rn g (o 0)) (rn g (o 1)) (rn g (o 2)) \n            (rn g (o 3)) (rn g (o 4)) (rn g (o 5)))\n         (ArithmeticRankedLookupInterfaces.grades_ren Q n D \n            (o 0) (o 1) (o 2) (o 3) (o 4) (o 5) g)\n       in\n     H1)\n  : derives J\n      (grades (ArithmeticTypedModelSyntax.instance (rn g w) R N T E) \n         (rn g n) (rn g D) (rn g (o 0)) (rn g (o 1)) \n         (rn g (o 2)) (rn g (o 3)) (rn g (o 4)) (rn g (o 5)))\nraw : wit J Substitute [rn g Zero; rn g a; pi (rn g U) (rn g V); rn g (o 6)]\nr0 :\n  derives J\n    (rd (rename_parameters g Q) (rn g n) (rn g (o 6)) \n       (rn g (o 7)) (pi (rn g L) (rn g H)))\nUnable to unify\n \"derives ?G\n    (ArithmeticNormalizedFacts.ArithmeticNormalizedFacts.fact\n       (normal_table ?Q) (Succ (normal_bound ?Q)) \n       ?op ?xs)\"\nwith \"derives J (nf M (rn g n) (rn g a))\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.nKgM4n",
+    "start": "Thu Nov 26 23:35:03 UTC 2026",
+    "end": "Thu Nov 26 23:36:23 UTC 2026",
+    "exit": 1,
+    "sha256": "e920e27939ff4152fd207a973a10c435b17d9d5bfa09cd0769744e096d21559a",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSelectedOneProduct.v\", line 88, characters 117-173:\nError: Found no subterm matching\n\"rename_formula ?M1561 (nf ?M1558 ?M1559 ?M1560)\" in H0.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.Q5x2RW",
+    "start": "Thu Nov 26 23:36:37 UTC 2026",
+    "end": "Thu Nov 26 23:37:57 UTC 2026",
+    "exit": 1,
+    "sha256": "3175d46419c7a4a9f227d54b73bbce17bad8d92bd18b3c4af1d32fd43b5acd47",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSelectedOneProduct.v\", line 158, characters 11-84:\nError:\nIn environment\nG : list formula\nQ : parameters\nF : ArithmeticFusedSymbolicOffsetRoot.O.parameters\nT, Z, v : term\nr, p, q, root, s : nat -> t\n\u2026\n    f q)\n    (ArithmeticParallelPassObservation.ArithmeticParallelPassObservation.ren\n       f root)\n    (ArithmeticParallelPassObservation.ArithmeticParallelPassObservation.ren\n       f s)\n    (rn f D) (rn f C)\nshp :\n  derives (Le (o 3) one :: J)\n    (Eq (rn f V0) (pi (rn f A) (pi (rn f B) (rn f E))))\ntar :\n  derives (Le (o 3) one :: J)\n    (grades (rename_parameters f Y) (rn f (Succ (s 0)))\n       (xt (rn f D) (rn f A)) (rn f B) (rn f E) (rn f ca) \n       (rn f i) (rn f cb) (rn f j))\nout :\n  derives (Le (o 3) one :: J)\n    (orig (ArithmeticSelectedStampWitness.ren f X) \n       (rn f (Succ (s 0))) (rn f (s 1))\n       (binary TApp (unary TVar (rn f name)) (rn f a)) \n       (rn f x) (rn f T1)\n       (ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.ren\n          f parent))\nUnable to unify \"derives K0 (And (Eq (?parent 3) ?i) (Eq (?parent 5) ?j))\"\nwith\n \"derives K0\n    (And (Eq (rn f (parent 3)) (rn f i)) (Eq (rn f (parent 5)) (rn f j)))\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.FYyXXV",
+    "start": "Thu Nov 26 23:50:25 UTC 2026",
+    "end": "Thu Nov 26 23:51:00 UTC 2026",
+    "exit": 1,
+    "sha256": "3a5071bb3467aa15383bb8494ca6143d7f07497f1eb11982019db96d63ec54d9",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMarkedOperandHistory.v\", line 59, characters 24-28:\nError:\nIn environment\nG : list formula\nP : parameters\nq : nat -> term\nn, t, x, v, len, L, j, z, old, d, u : term\nZ : formula\nmp : derives G (condi\n\u2026\ng (rn f u))))\nm1 := join G J K f g m more : mv G K (fun z : nat => g (f z))\nall0 := join G K H (fun z : nat => g (f z)) h m1 last\n  : mv G H (fun z : nat => h ((fun z0 : nat => g (f z0)) z))\nfgh := fun k : nat => h (g (f k)) : nat -> nat\nmy1 : derives K (conditions (rename_parameters g Y))\nsub1 :\n  derives H\n    (ArithmeticGuardedSubstitutionSweep.raw\n       (rn (fun i : nat => h (g i)) (syntax_bound Y))\n       (rn (fun i : nat => h (g i)) (syntax_table Y))\n       (rn (fun i : nat => h (g (f i))) t)\n       (rn (fun i : nat => h (g (f i))) z) (rn h a))\nThe term \"sub1\" has type\n \"derives H\n    (ArithmeticGuardedSubstitutionSweep.raw\n       (rn (fun i : nat => h (g i)) (syntax_bound Y))\n       (rn (fun i : nat => h (g i)) (syntax_table Y))\n       (rn (fun i : nat => h (g (f i))) t)\n       (rn (fun i : nat => h (g (f i))) z) (rn h a))\"\nwhile it is expected to have type\n \"derives H\n    (fact (syntax_table Y2) (Succ (syntax_bound Y2)) Substitute\n       [Zero; rn fgh z; rn fgh t; rn h a])\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.b0u9AT",
+    "start": "Fri Nov 27 00:25:09 UTC 2026",
+    "end": "Fri Nov 27 00:25:18 UTC 2026",
+    "exit": 1,
+    "sha256": "8422e16b85c34f0f0200c721b9f01c1d7765c1debc421636fb3669c81c159a77",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCopiedBodyHistory.v\", line 35, characters 58-76:\nError:\nIn environment\nG : list formula\nP : parameters\np, q : nat -> term\nn, A, t, x, l, v, lab, out : term\nmp : derives G (conditions P)\ncfg : derives G (ready p q)\nfn : derives G (nf P n (lam A t))\narg : derives G (seen p n x l v lab)\ncon : derives G (obs q n (app (lam A t) x) out)\nfq :=\n  and_right G (model (p 3) (p 2) (Succ (p 3))) (frame q)\n    (and_right G (ArithmeticLiftedPassConstructors.tables p)\n       (And (model (p 3) (p 2) (Succ (p 3))) (frame q)) cfg)\n  : derives G (frame q)\nThe term\n \"or_right G\n    (ArithmeticParallelPassObservation.same q n\n       (binary (ArithmeticBinaryConstructors.tag ?q) ?a ?b) \n       ?v)\n    (obs q n (app (lam A t) x) out) con\"\nhas type\n \"derives G\n    (Or\n       (ArithmeticParallelPassObservation.same q n\n          (binary (ArithmeticBinaryConstructors.tag ?q) ?a ?b) \n          ?v)\n       (obs q n (app (lam A t) x) out))\"\nwhile it is expected to have type\n \"derives G\n    (ArithmeticParallelPassObservation.obs q n\n       (binary (ArithmeticBinaryConstructors.tag ?q) ?a ?b) \n       ?v)\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.5IF7HL",
+    "start": "Fri Nov 27 00:27:22 UTC 2026",
+    "end": "Fri Nov 27 00:27:30 UTC 2026",
+    "exit": 1,
+    "sha256": "b0d138fd9bfb94f996a1d75b8dab278e22d4f83b937ed6cf74638cf1403e0b44",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCopiedBodyHistory.v\", line 85, characters 46-49:\nError:\nIn environment\nG : list formula\nP : parameters\np, q : nat -> term\nW, R, n, A, t, c, x, x0, l, v, lab, original, final, L, len, k : term\nZ : fo\n\u2026\nnat => g (f z)) (q 0))\n       (And\n          (ArithmeticBoundedDigits.ArithmeticBoundedDigits.digitF\n             (shift_term H)\n             (ArithmeticNormalHistorySyntax.width\n                (rn S (rn (fun z : nat => g (f z)) (q 0))))\n             (shift_term (rn (fun z : nat => g (f z)) k)) \n             (Var 0))\n          (And\n             (fact (rn S (rn (fun z : nat => g (f z)) (q 1)))\n                (Succ (rn S (rn (fun z : nat => g (f z)) (q 2)))) Substitute\n                [Zero; shift_term (rn (fun z : nat => g (f z)) v);\n                 shift_term (rn (fun z : nat => g (f z)) t); \n                 Var 0])\n             (ArithmeticLambdaWorkerProfile.prefix\n                (rn S (rn (fun z : nat => g (f z)) (q 0)))\n                (rn S (rn (fun z : nat => g (f z)) (q 5)))\n                (shift_term (rn (fun z : nat => g (f z)) n)) \n                (Var 0) (shift_term (rn (fun z : nat => g (f z)) final))\n                (shift_term (rn (fun z : nat => g (f z)) k))))))\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.ex9l6J",
+    "start": "Fri Nov 27 00:27:47 UTC 2026",
+    "end": "Fri Nov 27 00:27:56 UTC 2026",
+    "exit": 1,
+    "sha256": "d9aeb10c7c4e43693b95e00ec425f63b5276e006a7f97fd5dfef72f43a2a5cb6",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCopiedBodyHistory.v\", line 84, characters 49-52:\nError:\nIn environment\nG : list formula\nP : parameters\np, q : nat -> term\nW, R, n, A, t, c, x, x0, l, v, lab, original, final, L, len, k : term\nZ : fo\n\u2026\nx (rn (fun z : nat => g (f z)) (q 0))\n       (And\n          (ArithmeticBoundedDigits.ArithmeticBoundedDigits.digitF\n             (shift_term H)\n             (ArithmeticNormalHistorySyntax.width\n                (rn (fun i : nat => S (g (f i))) (q 0)))\n             (shift_term (rn (fun z : nat => g (f z)) k)) \n             (Var 0))\n          (And\n             (fact (rn (fun i : nat => S (g (f i))) (q 1))\n                (Succ (rn (fun i : nat => S (g (f i))) (q 2))) Substitute\n                [Zero; shift_term (rn (fun z : nat => g (f z)) v);\n                 shift_term (rn (fun z : nat => g (f z)) t); \n                 Var 0])\n             (ArithmeticLambdaWorkerProfile.prefix\n                (rn (fun i : nat => S (g (f i))) (q 0))\n                (rn (fun i : nat => S (g (f i))) (q 5))\n                (shift_term (rn (fun z : nat => g (f z)) n)) \n                (Var 0) (shift_term (rn (fun z : nat => g (f z)) final))\n                (shift_term (rn (fun z : nat => g (f z)) k))))))\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.aqtZK8",
+    "start": "Fri Nov 27 00:30:52 UTC 2026",
+    "end": "Fri Nov 27 00:47:25 UTC 2026",
+    "exit": 1,
+    "sha256": "6a4819a5439f49a72784f1eac7d67bf129f82d78b48844eb8f7c41059cf23594",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCopiedProductReturn.v\", line 98, characters 1-79:\nError: No such goal.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.YskXMi",
+    "start": "Fri Nov 27 00:36:08 UTC 2026",
+    "end": "Fri Nov 27 00:55:53 UTC 2026",
+    "exit": 1,
+    "sha256": "a6083e550d9119586b81d34aeab049f645f20d2544ac5eddc0985846139b3f95",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCopiedFiringHistories.v\", line 50, characters 81-82:\nError:\nIn environment\nG : list formula\nP : parameters\np, q, r : nat -> term\nW, R, n, A, t, c, x, original, x0, l, v, tag, F, y, L, H, len, k : te\n\u2026\n   (And (model (p 3) (p 2) (Succ (p 3))) (frame q)) cfg)\n    (and_left G (model (p 3) (p 2) (Succ (p 3))) (frame q)\n       (and_right G (ArithmeticLiftedPassConstructors.tables p)\n          (And (model (p 3) (p 2) (Succ (p 3))) (frame q)) cfg))\n    mr arg step clock arun\n  : derives G (pre (r 0) (r 5) n v y k)\nJ : list formula\nf : nat -> nat\nword : term\nm : mv G J f\nbody :\n  derives J\n    (next (ren f q) (rn f n) (rn f t) (rn f v) word (rn f k) (rn f F))\nK : list formula\ng : nat -> nat\ndigits : term\nmore : mv J K g\nloc :\n  derives K\n    (pos (ren g (ren f r)) (rn g (rn f n)) (rn g (rn f v)) \n       (rn g (rn f y)) (rn g (rn f k)) digits Zero \n       (rn g (rn f y)))\nh0 :\n  derives K\n    (next (ren g (ren f q)) (rn (fun i : nat => g (f i)) n)\n       (rn (fun i : nat => g (f i)) t) (rn (fun i : nat => g (f i)) v)\n       (rn g word) (rn (fun i : nat => g (f i)) k)\n       (rn (fun i : nat => g (f i)) F))\ni : nat\nThe term \"f\" has type \"nat -> nat\" while it is expected to have type \"term\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.WOmo3N",
+    "start": "Fri Nov 27 00:46:09 UTC 2026",
+    "end": "Fri Nov 27 00:59:08 UTC 2026",
+    "exit": 1,
+    "sha256": "37f4f24adae26d0938c4c461be3eaef662a04a39b3c5ad1ab9cde8770abfaa6f",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCallerHeadGrades.v\", line 75, characters 64-72:\nError:\nIn environment\nG : list formula\nn, old, new, dom, cod, price : term\ne : site G n old new dom cod price\nP : parameters\na, b, d : term\nZ : formul\n\u2026\n  (ArithmeticStandardProgram.ArithmeticStandardProgram.fact S E n L j dom)\ncs :\n  derives G\n    (ArithmeticStandardProgram.ArithmeticStandardProgram.fact S E \n       (Succ n) V k cod)\nl', r', c : term\ncarried : ArithmeticGuardedHeadStorePath.path G n new (pi L V) i (pi l' r') c\njoint : derives G (Le (Add c (Add j k)) price)\nea :\n  derives G\n    (ArithmeticSuperdevelopmentBinder.ArithmeticSuperdevelopmentBinder.observed\n       (proj ArithmeticGuardedHeadStorePath.super carried)\n       (proj ArithmeticGuardedHeadStorePath.developments carried) n L l')\neb :\n  derives G\n    (ArithmeticSuperdevelopmentBinder.ArithmeticSuperdevelopmentBinder.observed\n       (proj ArithmeticGuardedHeadStorePath.super carried)\n       (proj ArithmeticGuardedHeadStorePath.developments carried) \n       (Succ n) V r')\nThe term \"original\" has type\n \"derives G (ArithmeticHeadPathProgram.fact C H n old i (pi L V))\"\nwhile it is expected to have type\n \"derives G (ArithmeticHeadPathProgram.fact C H n old k (pi L V))\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.YrYjW2",
+    "start": "Fri Nov 27 00:47:46 UTC 2026",
+    "end": "Fri Nov 27 00:59:16 UTC 2026",
+    "exit": 1,
+    "sha256": "8be9c8b62233fb68c27d14100bd4f0a2d7977225c9a7e0208dfba4ecc1081f26",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCopiedProductReturn.v\", line 98, characters 0-4:\nError:  (in proof at_reads): Attempt to save an incomplete proof\n(the proof term is not complete).\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.zR3Rlp",
+    "start": "Fri Nov 27 00:57:58 UTC 2026",
+    "end": "Fri Nov 27 00:59:27 UTC 2026",
+    "exit": 1,
+    "sha256": "567f27a88576107b1e82076a7b5f3b99e16c71f366fa90e9e21d513fddb18252",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCopiedFiringHistories.v\", line 96, characters 1-234:\nError: No such goal.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.kTKKD9",
+    "start": "Fri Nov 27 01:00:00 UTC 2026",
+    "end": "Fri Nov 27 01:01:29 UTC 2026",
+    "exit": 1,
+    "sha256": "cc085c7f31130daa365de9a0dc5b75818453ebcd1a581ad9b9ac2d52f66b1252",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCallerHeadGrades.v\", line 77, characters 36-39:\nError:\nIn environment\nG : list formula\nn, old, new, dom, cod, price : term\ne : site G n old new dom cod price\nP : parameters\na, b, d : term\nZ : formul\n\u2026\nopmentBinder.ArithmeticSuperdevelopmentBinder.observed\n       (proj ArithmeticGuardedHeadStorePath.super carried)\n       (proj ArithmeticGuardedHeadStorePath.developments carried) n L l')\neb :\n  derives G\n    (ArithmeticSuperdevelopmentBinder.ArithmeticSuperdevelopmentBinder.observed\n       (proj ArithmeticGuardedHeadStorePath.super carried)\n       (proj ArithmeticGuardedHeadStorePath.developments carried) \n       (Succ n) V r')\nJ : list formula\nf : nat -> nat\nM : parameters\nlen, dl, dr, a1, b1 : term\nm : mv G J f\nmm : derives J (conditions M)\npay : derives J (Le (Add (rn f i) len) (rn f d))\nscript : derives J (Eq len (ArithmeticCapturedBinderRead.script false dl dr))\nshape : derives J (Eq (pi (rn f a) (rn f b)) (pi a1 b1))\nra : derives J (read M (rn f n) (rn f L) dl a1)\nrb : derives J (read M (Succ (rn f n)) (rn f V) dr b1)\nThe term \"pay\" has type \"derives J (Le (Add (rn f i) len) (rn f d))\"\nwhile it is expected to have type\n \"derives J (Le (Add (rn f (count false)) len) (rn f d))\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.8yyEQl",
+    "start": "Fri Nov 27 01:01:54 UTC 2026",
+    "end": "Fri Nov 27 01:02:18 UTC 2026",
+    "exit": 1,
+    "sha256": "a124142850a903dc10f4e8567883eef46cd234496984bbd097158a4c8c05f85e",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCopiedHistoryReturn.v\", line 57, characters 50-82:\nError: The reference ArithmeticCapturedLowerEntry.row was not found\nin the current environment. Did you mean\nArithmeticCapturedLiteralEntry.slots?\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.WGFJFg",
+    "start": "Fri Nov 27 01:06:00 UTC 2026",
+    "end": "Fri Nov 27 01:06:04 UTC 2026",
+    "exit": 1,
+    "sha256": "ef79b0314397dd4af5e745141ca498691e6b8528fbc2a1c1fcfd48f34c87b332",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCopiedVariableOperand.v\", line 27, characters 84-91:\nError: The reference Falsity was not found in the current environment.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.VZcmTP",
+    "start": "Fri Nov 27 01:16:33 UTC 2026",
+    "end": "Fri Nov 27 01:16:38 UTC 2026",
+    "exit": 1,
+    "sha256": "8634641abe104252f8e4e3bfcfea698f72690ce79cf187cf9efcd88ab3148bed",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidReadReturn.v\", line 48, characters 14-44:\nError: The reference ArithmeticNormalizedFacts.fact was not found\nin the current environment. Did you mean ArithmeticCheckerFacts.fact?\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.21EHXH",
+    "start": "Fri Nov 27 01:18:21 UTC 2026",
+    "end": "Fri Nov 27 01:18:55 UTC 2026",
+    "exit": 1,
+    "sha256": "4474d60f74bca6afa08288eb6e97402eb696abe25c33f96e6c82e3a5855c28aa",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidFiringRead.v\", line 79, characters 1-67:\nError: Found no subterm matching \"iterate ?M1393 (rn ?M1395 ?M1394)\" in cost.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.Vf5ZWa",
+    "start": "Fri Nov 27 01:19:30 UTC 2026",
+    "end": "Fri Nov 27 01:20:00 UTC 2026",
+    "exit": 1,
+    "sha256": "3566ba58f4ba9405acb382af202f93f261c2a25df91fe7f9a02c1e4b7f889fcd",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidFiringRead.v\", line 82, characters 131-134:\nError:\nIn environment\nG : list formula\nM, Q : parameters\nq : nat -> term\nv, n, t, a, u, len, z : term\nZ : formula\nmm : derives G (conditions M)\nmq : d\n\u2026\n(rename_parameters g M1) (rn g (rn f n)) \n       (rn g (rn f z)) d (rn g (rn f u)))\nsub :\n  derives K\n    (fact (rn (fun i : nat => g (f i)) (syntax_table M))\n       (rn (fun i : nat => g (f i)) (Succ (syntax_bound M))) Substitute\n       [rn (fun i : nat => g (f i)) Zero; rn (fun i : nat => g (f i)) a;\n        rn (fun i : nat => g (f i)) t; rn (fun i : nat => g (f i)) z])\nThe term \"sub\" has type\n \"derives K\n    (fact (rn (fun i : nat => g (f i)) (syntax_table M))\n       (rn (fun i : nat => g (f i)) (Succ (syntax_bound M))) Substitute\n       [rn (fun i : nat => g (f i)) Zero; rn (fun i : nat => g (f i)) a;\n        rn (fun i : nat => g (f i)) t; rn (fun i : nat => g (f i)) z])\"\nwhile it is expected to have type\n \"derives K\n    (fact (syntax_table (rename_parameters (fun z : nat => g (f z)) M))\n       (Succ (syntax_bound (rename_parameters (fun z : nat => g (f z)) M)))\n       Substitute\n       [Zero; rn (fun z : nat => g (f z)) a; rn (fun z : nat => g (f z)) t;\n        rn g (rn f z)])\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.5VBGFc",
+    "start": "Fri Nov 27 01:20:13 UTC 2026",
+    "end": "Fri Nov 27 01:20:43 UTC 2026",
+    "exit": 1,
+    "sha256": "52c3335c34db69af5c9f4e8d9e81d0abd353bce47fa2039af82b6f235f1e7416",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidFiringRead.v\", line 83, characters 40-41:\nError:\nIn environment\nG : list formula\nM, Q : parameters\nq : nat -> term\nv, n, t, a, u, len, z : term\nZ : formula\nmm : derives G (conditions M)\nmq : der\n\u2026\nH0)\n  : derives J\n      (paid\n         (ArithmeticNeutralTraceReadback.budget q1 \n            (rn f n) (rn f u) (rn f len) v1)\n         (iterate 1100 v1))\nK : list formula\ng : nat -> nat\nd : term\nmore : mv J K g\ncost : derives K (Le d (rn (fun i : nat => g (f i)) (iterate 1100 v)))\nr :\n  derives K\n    (read (rename_parameters g M1) (rn (fun i : nat => g (f i)) n)\n       (rn (fun i : nat => g (f i)) z) d (rn (fun i : nat => g (f i)) u))\nThe term \"r\" has type\n \"derives K\n    (read (rename_parameters g M1) (rn (fun i : nat => g (f i)) n)\n       (rn (fun i : nat => g (f i)) z) d (rn (fun i : nat => g (f i)) u))\"\nwhile it is expected to have type\n \"derives K\n    (ArithmeticNormalizedFacts.fact\n       (normal_table (rename_parameters (fun z : nat => g (f z)) M))\n       (Succ (normal_bound (rename_parameters (fun z : nat => g (f z)) M)))\n       ArithmeticNormalizedProgram.ReadN\n       [rn (fun z : nat => g (f z)) n; rn (fun i : nat => g (f i)) z; d;\n        rn (fun z : nat => g (f z)) u])\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.F0Yor2",
+    "start": "Fri Nov 27 01:21:09 UTC 2026",
+    "end": "Fri Nov 27 01:21:40 UTC 2026",
+    "exit": 1,
+    "sha256": "c2903781d7edaf918e7a77d6b80daa22ddf129c4c8d3ab4c2e44abb7084a667f",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidFiringRead.v\", line 134, characters 3-27:\nError: Found no subterm matching \"iterate ?M1435 (rn ?M1437 ?M1436)\"\nin the current goal.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.TjvoKH",
+    "start": "Fri Nov 27 01:22:47 UTC 2026",
+    "end": "Fri Nov 27 01:24:24 UTC 2026",
+    "exit": 1,
+    "sha256": "7c60145e0b2cfdd147b7defaa3473c0d58f3266e9da850e1e5c686774e6c4401",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidCallerRead.v\", line 48, characters 3-69:\nError: User interrupt.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.wFCBx1",
+    "start": "Fri Nov 27 01:33:05 UTC 2026",
+    "end": "Fri Nov 27 01:34:04 UTC 2026",
+    "exit": 1,
+    "sha256": "ec429d468e4fe6f0297a6ebfdf75d8ee7a79473281a9bd990a8855a9f89add9e",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidCopyBounds.v\", line 76, characters 3-135:\nError: No applicable tactic.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.wdGFji",
+    "start": "Fri Nov 27 01:47:31 UTC 2026",
+    "end": "Fri Nov 27 01:48:23 UTC 2026",
+    "exit": 1,
+    "sha256": "3ea0543b0d0129cdaa4e7573c112497e7ee04f64b0099fd305538cece4680559",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSpineFormationCases.v\", line 68, characters 57-58:\nError: Cannot infer this placeholder of type \"list formula\" in\nenvironment:\nG : list formula\nX : ArithmeticSelectedStampWitness.settings\nM : parameters\nn, D, f, a, L, H : term\no : nat -> term\nU, V, ca, x, cb, y : term\nmx : derives G (ready X)\nmm : derives G (conditions M)\nspace : derives G (covers M (obs X))\nsource : derives G (orig X n D f a (pi L H) o)\nshape : derives G (Eq (o 1) (pi U V))\nafter : derives G (grades (obs X) n D L H ca x cb y)\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.9VkaaA",
+    "start": "Fri Nov 27 01:47:44 UTC 2026",
+    "end": "Fri Nov 27 01:48:34 UTC 2026",
+    "exit": 1,
+    "sha256": "581db889043490789de0170437493ac493d61cab0eb2d4c3207e8073ef4b0f0d",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidVariableSite.v\", line 45, characters 66-69:\nError: Tactic failure:  Cannot find witness.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.whOrTI",
+    "start": "Fri Nov 27 01:50:41 UTC 2026",
+    "end": "Fri Nov 27 01:51:10 UTC 2026",
+    "exit": 1,
+    "sha256": "8817adbb9cacc9d52895681d23e72e4747c4b550c5162cf3d2aaedb00872116a",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSpineFormationFold.v\", line 132, characters 3-65:\nError: Variable h should be bound to a term but is bound to a tacvalue.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.51a50g",
+    "start": "Fri Nov 27 01:54:17 UTC 2026",
+    "end": "Fri Nov 27 01:55:28 UTC 2026",
+    "exit": 1,
+    "sha256": "095f80e18e61445603720f39b71795e257ef29ba19d4294328babb20a7d9660c",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidCopyEvent.v\", line 122, characters 1-66:\nError: Found no subterm matching \"rn ?M1371 (binary ?M1368 ?M1369 ?M1370)\"\nin ref1.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.at4ZPw",
+    "start": "Fri Nov 27 02:12:20 UTC 2026",
+    "end": "Fri Nov 27 02:20:14 UTC 2026",
+    "exit": 1,
+    "sha256": "9ae191071ef64a1a9c8a981c0795c8b92314e3610292d295bc485094b6f4249a",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedRetainedCalleeFormation.v\", line 5, characters 0-1397:\nError: User interrupt.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.xEotfQ",
+    "start": "Fri Nov 27 02:22:22 UTC 2026",
+    "end": "Fri Nov 27 02:22:29 UTC 2026",
+    "exit": 1,
+    "sha256": "3a3ea056e9fb058e350f01dbc52712cd83045cca597a084eeddcad00a31762ba",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedGradedSpineArrival.v\", line 83, characters 64-67:\nError: Tactic failure:  Cannot find witness.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.ewe7xw",
+    "start": "Fri Nov 27 02:23:29 UTC 2026",
+    "end": "Fri Nov 27 02:24:44 UTC 2026",
+    "exit": 1,
+    "sha256": "42f4d5469696735affc20f9c5a5bf42529f7aa24e031097bf80437f4bd52018e",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedRetainedCalleeFormation.v\", line 144, characters 123-133:\nError: No such assumption.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.Vbs9xl",
+    "start": "Fri Nov 27 02:25:27 UTC 2026",
+    "end": "Fri Nov 27 02:25:32 UTC 2026",
+    "exit": 1,
+    "sha256": "9d2c20b8288fbc785e753e2d8e46d8331bf06ee57f20e90c72169163d6261ebf",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedGradedSpineArrival.v\", line 84, characters 86-94:\nError: The type of this term is a product while it is expected to be\n (derives J (Le (s0 0) (width z))).\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.NTktOL",
+    "start": "Fri Nov 27 02:30:57 UTC 2026",
+    "end": "Fri Nov 27 02:31:36 UTC 2026",
+    "exit": 1,
+    "sha256": "b6dda45c86e757d811a63f37dfe620ccc5104d133a332d5d638f79d02fffbf21",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidClassifierAgreement.v\", line 57, characters 1-40:\nError: Not convertible.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.bH6NN3",
+    "start": "Fri Nov 27 02:32:01 UTC 2026",
+    "end": "Fri Nov 27 02:36:20 UTC 2026",
+    "exit": 1,
+    "sha256": "900e36764ee49bd852a9325cc3b3e398dc8b3e8639c73e483b3674f93c45d886",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidClassifierAgreement.v\", line 65, characters 9-14:\nError:\nIn environment\nG : list formula\nM : parameters\nn, D, y, A, t, B, F, Z, T, ca, i, cb, j : term\ns := slots n D y A B F Z ca i cb j : nat ->\n\u2026\n nat -> nat\nboth := ArithmeticSourceStageSelection.compose G J K f g m m1\n  : ArithmeticSourceModelWitnesses.extends G K (fun z : nat => g (f z))\npair0 :\n  derives K\n    (ArithmeticNeutralClassifierReadback.pair (rn g (syntax_bound M1))\n       (rn g (syntax_table M1)) (rn g (normal_bound M1))\n       (rn g (normal_table M1)) (rn (fun i : nat => g (f i)) n)\n       (rn (fun i : nat => g (f i)) y) (rn (fun i : nat => g (f i)) t)\n       (rn (fun i : nat => g (f i)) F) (rn g x) (rn g h))\nThe term \"pair0\" has type\n \"derives K\n    (ArithmeticNeutralClassifierReadback.pair (rn g (syntax_bound M1))\n       (rn g (syntax_table M1)) (rn g (normal_bound M1))\n       (rn g (normal_table M1)) (rn (fun i : nat => g (f i)) n)\n       (rn (fun i : nat => g (f i)) y) (rn (fun i : nat => g (f i)) t)\n       (rn (fun i : nat => g (f i)) F) (rn g x) (rn g h))\"\nwhile it is expected to have type\n \"derives K\n    (script (rename_parameters fg M) (rn fg n) (rn fg y) \n       (rn fg t) (rn fg F) (rn g x) (rn g h))\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.f5rORI",
+    "start": "Fri Nov 27 02:36:47 UTC 2026",
+    "end": "Fri Nov 27 02:38:53 UTC 2026",
+    "exit": 1,
+    "sha256": "3f0e118fe15d6f78a50c6922ae94ba2029a99711ebd197e15504cf4216ef884d",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSpineWeakeningFormation.v\", line 82, characters 165-166:\nError: Cannot infer this placeholder of type \"formula\" in\nenvironment:\nG : list formula\nX : ArithmeticSelectedStampWitness.settings\nM : parameters\nn, D, f, a, L, H : term\no : nat -> term\nU, V, ca, x, cb, y : term\nmx : derives G (ready X)\nmm : derives G (conditions M)\nroom : derives G (covers M (obs X))\nsource : derives G (orig X n D f a (pi L H) o)\nshape : derives G (Eq (o 1) (pi U V))\nafter : derives G (grades (obs X) n D L H ca x cb y)\ng := fun i : nat => 1 + i : nat -> nat\nJ :=\n  fact (up 1 (syntax_table M)) (Succ (up 1 (syntax_bound M))) Shift\n    [Zero; Var 0; up 1 (pi U V)]\n  :: ArithmeticBoundedQuantifierBlocks.context 1 (syntax_bound M)\n       (image M (pi U V) :: G)\n  : list formula\nZ : formula\nh : derives G Z\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.mw6Obp",
+    "start": "Fri Nov 27 02:41:23 UTC 2026",
+    "end": "Fri Nov 27 02:41:34 UTC 2026",
+    "exit": 1,
+    "sha256": "d8631ea651469d829484658480112d116ca685686b6a10058ddb3cc88a04c064",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedRetainedPaidReturn.v\", line 5, characters 0-1389:\nError:\nCompiled library PTSrk.SelfConsistency.ArithmeticFusedPaidCopyBounds (in file /Users/akuklev/air/pts-rk/_build/marked-callee/overlay/ArithmeticFusedPaidCopyBounds.vo) makes inconsistent assumptions over library PTSrk.SelfConsistency.ArithmeticFusedPaidLowerRow\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.dGXFqg",
+    "start": "Fri Nov 27 02:55:57 UTC 2026",
+    "end": "Fri Nov 27 03:07:19 UTC 2026",
+    "exit": 1,
+    "sha256": "d90e18b2a4b35031f8c5729bc6c7e387490b650df1fbbff6b946f43a883fdc3b",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidSortReturn.v\", line 44, characters 43-54:\nError: No applicable tactic.\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.KCEzrs",
+    "start": "Fri Nov 27 03:08:07 UTC 2026",
+    "end": "Fri Nov 27 03:15:53 UTC 2026",
+    "exit": 1,
+    "sha256": "43e12978f361689c39ee282f61b1f66cd6881a0f80673dab49a2b66e3b8022df",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPaidSortReturn.v\", line 46, characters 92-94:\nError: Syntax Error: Lexer: Undefined token\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.On5SUF",
+    "start": "Fri Nov 27 03:17:27 UTC 2026",
+    "end": "Fri Nov 27 03:24:13 UTC 2026",
+    "exit": 1,
+    "sha256": "3a7c79d2dd4b395c0af45ea31c8e294385d8f1d76a0c2425a11c339bac12bc46",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedUnusedCalleeFormation.v\", line 118, characters 66-71:\nError:\nIn environment\nG : list formula\nM : parameters\nn, D, A, t, B, g, gv, e, ev, y, F, c, cv, Z, base : term\nmm : derives G (conditions M)\ndat\n\u2026\n (rn (fun z : nat => g1 (f z)) gv) (rn (fun z : nat => g1 (f z)) e)\n          (rn (fun z : nat => g1 (f z)) ev))\n       data1)\n  : derives K\n      (ArithmeticFusedCompactVariableOrigin.typed\n         (rename_parameters (fun z : nat => g1 (f z)) M)\n         (Succ (rn (fun z : nat => g1 (f z)) n))\n         (xt (rn (fun z : nat => g1 (f z)) D)\n            (rn (fun z : nat => g1 (f z)) A))\n         (rn (fun z : nat => g1 (f z)) t) (rn (fun z : nat => g1 (f z)) B))\nThe term \"left0\" has type\n \"derives K\n    (ArithmeticNeutralClassifierReadback.pair\n       (rn (fun i : nat => g1 (f i)) (syntax_bound M))\n       (rn (fun i : nat => g1 (f i)) (syntax_table M))\n       (rn (fun i : nat => g1 (f i)) (normal_bound M))\n       (rn (fun i : nat => g1 (f i)) (normal_table M)) \n       (rn g1 (rn f n)) (rn g1 (rn f y)) (rn g1 (rn f t)) \n       (rn g1 (rn f F)) (rn g1 x) (rn g1 h))\"\nwhile it is expected to have type\n \"derives K\n    (script M2 (rn fg n) (rn fg y) (rn fg t) (rn fg F) (rn g1 x) (rn g1 h))\".\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.5tMhMu",
+    "start": "Fri Nov 27 03:18:58 UTC 2026",
+    "end": "Fri Nov 27 03:35:47 UTC 2026",
+    "exit": 1,
+    "sha256": "f8a1a09f0e01ecf979f9f07bc15c795b82013399f9339e55a31a93167fd1783a",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSortGradeInduction.v\", line 63, characters 91-95:\nError:  (in proof sample_ren): Attempt to save an incomplete proof\n(there are remaining open goals).\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.Rf28CL",
+    "start": "Fri Nov 27 04:34:46 UTC 2026",
+    "end": "Fri Nov 27 04:42:36 UTC 2026",
+    "exit": 1,
+    "sha256": "b7ee0fd79a46f3f0f0eae76730cb01a8d11ca34428c4222ae3c3853f9e938c07",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedObservedVariableGrade.v\", line 93, characters 87-125:\nError: The reference ArithmeticTypedSourceTransfer.includes was not found\nin the current environment. Did you mean ArithmeticTypedSourcePackets.unique?\n\n"
+  },
+  {
+    "log": "_build/marked-callee/check.dvvlLB",
+    "start": "Fri Nov 27 05:14:04 UTC 2026",
+    "end": "Fri Nov 27 05:14:09 UTC 2026",
+    "exit": 1,
+    "sha256": "96de6d534211ebdb44291c01ebd4ad4069c5b3cca93b06f4e6d834aca4c3f7c4",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedOperandScene.v\", line 41, characters 7-183:\nError:\nIn environment\nQ : parameters\nF : ArithmeticFusedSymbolicOffsetEvidence.O.parameters\nv : term\nr : nat -> term\nn, k, C, D, u : term\nUnable to unify \"bounded (BEx ?t ?A)\" with \"bounded (win (ceil v) C D)\"."
+  },
+  {
+    "log": "_build/marked-callee/check.St3RQ8",
+    "start": "Fri Nov 27 05:18:27 UTC 2026",
+    "end": "Fri Nov 27 05:19:04 UTC 2026",
+    "exit": 1,
+    "sha256": "27677df537d2d4166c77a8adef45775acd1ab7b404d21b9d37c191c50b7152b6",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedOperandQuery.v\", line 154, characters 52-53:\nError:\nIn environment\nG : list formula\nQ, K, N : parameters\nF : ArithmeticTypingOffsetParameters.parameters\nv : term\nr : na\n...\nOren f F) s)\nf := fun i : nat => 15 + S i : nat -> nat\nh := fun i : nat => 15 + i : nat -> nat\nm :\n  mv G\n    (state (up_parameters 15 (rename_parameters S Q))\n       (up_parameters 15 (rename_parameters S K))\n       (up_parameters 15 (rename_parameters S N)) \n       (Oup 15 (Oren S F)) (up 15 (rn S v)) (fun i : nat => up 15 (rr S r i))\n       (up 15 (Var 0)) Var\n     :: ArithmeticBoundedQuantifierBlocks.context 15\n          (width (Oren S F) (rn S v))\n          (ArithmeticInductionSyntax.past (property Q K N F v r)\n           :: map shift_formula G))\n    f\ncomp :\n  forall P : parameters,\n  up_parameters 15 (rename_parameters S P) = rename_parameters f P\nco : Oup 15 (Oren S F) = Oren f F\ns : ?T\nThe term \"h\" has type \"nat -> nat\" while it is expected to have type \"term\"."
+  },
+  {
+    "log": "_build/marked-callee/check.M4qVzk",
+    "start": "Fri Nov 27 05:22:30 UTC 2026",
+    "end": "Fri Nov 27 05:24:50 UTC 2026",
+    "exit": 1,
+    "sha256": "777da71213985ebe4deaa66f90f179765cb8c88bcb4f61b94a762ed53a5ceba9",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedOperandQuery.v\", line 161, characters 25-26:\nError:\nIn environment\nG : list formula\nQ, K, N : parameters\nF : ArithmeticTypingOffsetParameters.parameters\nv : term\nr : na\n...\ni) (rr S r))\n       (rn (fun i : nat => 15 + i) (Var 0)))\"\nwhile it is expected to have type\n \"derives\n    (ArithmeticBoundedQuantifierBlocks.context 15 \n       (width (Oren S F) (rn S v))\n       (ArithmeticInductionSyntax.past (property Q K N F v r)\n        :: map shift_formula G))\n    ?x\"\n(cannot unify \"ArithmeticBoundedQuantifierBlocks.context 15\n                 (width (Oren S F) (rn S v))\n                 (prior (rename_parameters S Q) (rename_parameters S K)\n                    (rename_parameters S N) (Oren S F) \n                    (rn S v) (rr S r) (Var 0)\n                  :: map shift_formula G)\"\nand\n\"ArithmeticBoundedQuantifierBlocks.context 15 (width (Oren S F) (rn S v))\n   (ArithmeticInductionSyntax.past (property Q K N F v r)\n    :: map shift_formula G)\")."
+  },
+  {
+    "log": "_build/marked-callee/check.4clCuL",
+    "start": "Fri Nov 27 05:37:11 UTC 2026",
+    "end": "Fri Nov 27 05:38:29 UTC 2026",
+    "exit": 1,
+    "sha256": "bae39b3039d1e9444008a1e5609741cfe001556f730b4ef5e44169ddd59b9025",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedDependentLambdaReturn.v\", line 45, characters 9-34:\nError: Illegal application (Non-functional construction): \nThe expression \"input G Q K N F v r j U\" of type \"Set\"\ncannot be applied to the term\n \"t\" : \"term\""
+  },
+  {
+    "log": "_build/marked-callee/check.PYiCzM",
+    "start": "Fri Nov 27 05:55:29 UTC 2026",
+    "end": "Fri Nov 27 05:56:24 UTC 2026",
+    "exit": 1,
+    "sha256": "8d67f8591b3c8d4fcb0cdc305dbeed3d7bab637444cd22ddac094f594d84ebcb",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedOperandApplicationFormation.v\", line 64, characters 58-92:\nError: The reference ArithmeticNormalizedProgram.Normal was not found\nin the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.gFk611",
+    "start": "Fri Nov 27 05:59:43 UTC 2026",
+    "end": "Fri Nov 27 05:59:47 UTC 2026",
+    "exit": 1,
+    "sha256": "389439a0bdafcf7f5c4cc4d305766f3f002aa1a5701af5f3793873fb92f18157",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedOperandLambda.v\", line 5, characters 0-1313:\nError:\nCompiled library PTSrk.SelfConsistency.ArithmeticFusedLambdaOperandTyping (in file /Users/akuklev/air/pts-rk/_build/marked-callee/overlay/ArithmeticFusedLambdaOperandTyping.vo) makes inconsistent assumptions over library PTSrk.SelfConsistency.ArithmeticFusedOperandClock"
+  },
+  {
+    "log": "_build/marked-callee/check.jDiEOa",
+    "start": "Fri Nov 27 07:05:53 UTC 2026",
+    "end": "Fri Nov 27 07:05:57 UTC 2026",
+    "exit": 1,
+    "sha256": "2773ef4782819183800f0bac877bd784f67c907bee0a03ace22ee07b3e08b393",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedBinderSubstitutionNormal.v\", line 62, characters 94-126:\nError: The reference ArithmeticNormalizedProgram.slot was not found\nin the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.TTEEjr",
+    "start": "Fri Nov 27 07:59:47 UTC 2026",
+    "end": "Fri Nov 27 07:59:50 UTC 2026",
+    "exit": 1,
+    "sha256": "5ccf21c5a706deba4210f558fca104cd0bf42a79eb9fd853ba3b37f8024b4b73",
+    "diagnostic": "/marked-callee/overlay/ArithmeticFusedBinderContextOrigin.v\", line 31, characters 16-26:\nError: The reference Nat.ltb_lt was not found in the current environment.\nDid you mean Nat.ltb?"
+  },
+  {
+    "log": "_build/marked-callee/check.ehQtbb",
+    "start": "Fri Nov 27 08:29:12 UTC 2026",
+    "end": "Fri Nov 27 08:29:17 UTC 2026",
+    "exit": 1,
+    "sha256": "ef4a8b647ecf387eea9cd638992d5c3b4d870b95e374d8971757cb4bba3253a5",
+    "diagnostic": "Compiled library PTSrk.SelfConsistency.ArithmeticFusedStampedSpinePrice (in file /Users/akuklev/air/pts-rk/_build/marked-callee/overlay/ArithmeticFusedStampedSpinePrice.vo) makes inconsistent assumptions over library PTSrk.SelfConsistency.ArithmeticFusedStampedLeftSpine"
+  },
+  {
+    "log": "_build/marked-callee/check.TzUgLi",
+    "start": "Fri Nov 27 10:00:45 UTC 2026",
+    "end": "Fri Nov 27 10:02:18 UTC 2026",
+    "exit": 1,
+    "sha256": "5aaf35adb417374e7fabf0e2eec5351a16578c50f61c8579b168b8a5c3bda2cf",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedLowerSortSubstitution.v\", line 80, characters 10-81:\nError:\nIn environment\nG : list formula\nM : parameters\nv, n, D, y, A, t, u, ca, i, c, cv, d, dv, rank : term\nmm : de\n...\n (syntax_bound M)))\nnm := normal_model G M mm\n  : derives G\n      (ArithmeticNormalizedFacts.ArithmeticNormalizedFacts.model\n         (normal_bound M) (syntax_table M) (Succ (syntax_bound M))\n         (normal_table M) (Succ (normal_bound M)))\nzero_num : derives G (num M (nc 0) Zero)\nUnable to unify\n \"derives ?G\n    (ArithmeticNormalizedFacts.ArithmeticNormalizedFacts.fact \n       ?T (Succ ?W)\n       (ArithmeticReadbackImageSyntax.ArithmeticReadbackImageSyntax.normal_op\n          (ArithmeticReadbackNodeCases.ArithmeticReadbackNodeCases.normal\n             ArithmeticBinaryConstructors.PiNode))\n       [?n;\n        binary\n          (ArithmeticBinaryConstructors.tag\n             ArithmeticBinaryConstructors.PiNode)\n          ?a ?b])\"\nwith \"derives G (nf M n (pi A (srt c)))\"."
+  },
+  {
+    "log": "_build/marked-callee/check.fH00xy",
+    "start": "Fri Nov 27 10:08:34 UTC 2026",
+    "end": "Fri Nov 27 10:08:57 UTC 2026",
+    "exit": 1,
+    "sha256": "9759c02cde388683053e15106b3c0d6beaf52bc47a7cfa0c0edc5f2946d8e49c",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSpineLowerDomain.v\", line 77, characters 9-63:\nError: No such bound variable S (possible names are: G, P, Q, n, D, t, a, i,\nI and H)."
+  },
+  {
+    "log": "_build/marked-callee/check.2ANCoA",
+    "start": "Fri Nov 27 10:14:00 UTC 2026",
+    "end": "Fri Nov 27 10:14:04 UTC 2026",
+    "exit": 1,
+    "sha256": "fbacdb2f5748a66e793d136d547361f6b205c543a73b1ccf2e2e1c6fe951784d",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCodomainProbe.v\", line 46, characters 21-54:\nError: The reference ArithmeticFusedSpineSortResult.wf was not found\nin the current environment. Did you mean ArithmeticFusedSpineSortResult.sort,\nArithmeticFusedSpineSortResult.room, ArithmeticFusedSpineSortResult.heads,\nArithmeticFusedSpineSortResult.bound, ArithmeticFusedSpineSortResult.priced,\nArithmeticFusedSpineSortResult.nested,\nArithmeticFusedSpineSortResult.sibling,\nArithmeticFusedSpineSortResult.room_ren or\nArithmeticFusedSpineSortResult.at_index?"
+  },
+  {
+    "log": "_build/marked-callee/check.3mHmnL",
+    "start": "Fri Nov 27 10:18:56 UTC 2026",
+    "end": "Fri Nov 27 10:19:22 UTC 2026",
+    "exit": 1,
+    "sha256": "f127ed8c88bf18915fef61a0be67cfadbdc0201da14b05abab46c5757aca2852",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCodomainIteration.v\", line 116, characters 3-147:\nError: Tactic failure: Incorrect number of goals (expected 8 tactics)."
+  },
+  {
+    "log": "_build/marked-callee/check.LB4zc2",
+    "start": "Fri Nov 27 10:19:39 UTC 2026",
+    "end": "Fri Nov 27 10:20:06 UTC 2026",
+    "exit": 1,
+    "sha256": "d97a1a5360116351a087a60ee8f9d952922b8f7a4d4d01a2b5fbfdb61c147408",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCodomainIteration.v\", line 133, characters 55-79:\nError: Found no subterm matching\n\"rename_formula ?M1313 (fact ?M1309 ?M1310 ?M1311 ?M1312)\" in H."
+  },
+  {
+    "log": "_build/marked-callee/check.DWmggv",
+    "start": "Fri Nov 27 10:21:04 UTC 2026",
+    "end": "Fri Nov 27 10:21:31 UTC 2026",
+    "exit": 1,
+    "sha256": "81adf9108a41215dc783538eee219c035ebd554ab06c722bff8768cffda3f8e6",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCodomainIteration.v\", line 192, characters 19-97:\nError: Found no subterm matching\n\"ArithmeticEnvironmentMapSetup.ArithmeticEnvironmentMapSetup.subst_parameters\n   next_subst\n   (ArithmeticEnvironmentMapSetup.ArithmeticEnvironmentMapSetup.rename_parameters\n      S ?M1265)\"\nin the current goal."
+  },
+  {
+    "log": "_build/marked-callee/check.eq6Uzq",
+    "start": "Fri Nov 27 10:21:53 UTC 2026",
+    "end": "Fri Nov 27 10:22:20 UTC 2026",
+    "exit": 1,
+    "sha256": "6569db6b257567ed188083d5d4182136438eaef6c664533e4bd33a734fe7c094",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCodomainIteration.v\", line 204, characters 5-74:\nError: Cannot infer an instance of type \"list formula\" for the variable G in\nenvironment:\nG : list formula\nM : parameters\nv, n, C, m, D, k, y, raised, a, b, j : term\nB : basis G M v n C m D k y raised\nav : derives G (Le a v)\nbv : derives G (Le b v)\njv : derives G (Le j v)\nstart : derives G (result M v n C m D k y a b Zero)\nmove :\n  mv G\n    (Le (Succ (Var 0)) (shift_term v)\n     :: prop M v n C m D k y a b :: map shift_formula G)\n    S\nbase :=\n  later G M v n C m D k y raised\n    (Le (Succ (Var 0)) (shift_term v)\n     :: prop M v n C m D k y a b :: map shift_formula G)\n    S move B\n  : basis\n      (Le (Succ (Var 0)) (shift_term v)\n       :: prop M v n C m D k y a b :: map shift_formula G)\n      (rename_parameters S M) (rn S v) (rn S n) (rn S C) \n      (rn S m) (rn S D) (rn S k) (rn S y) (rn S raised)"
+  },
+  {
+    "log": "_build/marked-callee/check.cvlGkV",
+    "start": "Fri Nov 27 10:25:22 UTC 2026",
+    "end": "Fri Nov 27 10:25:47 UTC 2026",
+    "exit": 1,
+    "sha256": "57bf83530a956cd0316883787232e40d0acf71eb0f826a18ef3b8498a85ace2d",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCodomainComparison.v\", line 107, characters 3-241:\nError: Tactic failure: Incorrect number of goals (expected 1 tactic)."
+  },
+  {
+    "log": "_build/marked-callee/check.WTqG2z",
+    "start": "Fri Nov 27 10:30:43 UTC 2026",
+    "end": "Fri Nov 27 10:31:08 UTC 2026",
+    "exit": 1,
+    "sha256": "e917b72383b5e9b08224545caa783e901e2a545251150c0717948aecd87b98b0",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSpineDependentFormation.v\", line 57, characters 1-326:\nError: No applicable tactic."
+  },
+  {
+    "log": "_build/marked-callee/check.h175yt",
+    "start": "Fri Nov 27 10:40:23 UTC 2026",
+    "end": "Fri Nov 27 10:40:47 UTC 2026",
+    "exit": 1,
+    "sha256": "a5f01eee46722442b74d40d734ee5be6edc0c83b237b7c839139a38f29d6787e",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSpineCapturedPrice.v\", line 48, characters 15-20:\nError:\nSyntax error: [ltac_use_default] expected after [tactic] (in [tactic_command])."
+  },
+  {
+    "log": "_build/marked-callee/check.ZI5qGe",
+    "start": "Fri Nov 27 10:41:02 UTC 2026",
+    "end": "Fri Nov 27 10:41:26 UTC 2026",
+    "exit": 1,
+    "sha256": "d85009015708418a7828424e836038059ed2b63b536821151a2a87cdd6b301f7",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSpineCapturedPrice.v\", line 79, characters 30-67:\nError: The reference ArithmeticCallBounds.forget_successor was not found\nin the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.QFYjCC",
+    "start": "Fri Nov 27 10:50:53 UTC 2026",
+    "end": "Fri Nov 27 10:50:56 UTC 2026",
+    "exit": 1,
+    "sha256": "31f493616b25ecbae4811dd7a582372c3e5550d31e698a53a6fdef695cc5a6bd",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCompactSpineChild.v\", line 29, characters 78-157:\nError: Found no subterm matching\n\"rename_formula ?M1329 (nf ?M1326 ?M1327 ?M1328)\" in H."
+  },
+  {
+    "log": "_build/marked-callee/check.QiU0UE",
+    "start": "Fri Nov 27 10:51:45 UTC 2026",
+    "end": "Fri Nov 27 10:51:46 UTC 2026",
+    "exit": 1,
+    "sha256": "28f520e99410ac17c0d1304001e86ba405d48203ea6b62bb6c2a8df6ec8780e1",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedFundedSelectedReturn.v\", line 12, characters 140-172:\nError: Unable to locate library\nArithmeticFusedCompactSpineChild with prefix PTSrk.SelfConsistency (while searching for a .vos file)."
+  },
+  {
+    "log": "_build/marked-callee/check.KAti6F",
+    "start": "Fri Nov 27 10:52:05 UTC 2026",
+    "end": "Fri Nov 27 10:52:08 UTC 2026",
+    "exit": 1,
+    "sha256": "6d955a6561f601d51c77819f95523fd2e2667cfd6355f0a5119342d548e65990",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCompactSpineChild.v\", line 22, characters 41-64:\nError:\nIn environment\nG : list formula\nQ, M : parameters\nn, D, f, x, T, S : term\nmq : derives G (conditions Q)\nmm : der\n...\nadbackNodeCases.first_normal\n             ArithmeticBinaryConstructors.AppNode))\n       [n; f])\n    (ArithmeticNormalizedFacts.ArithmeticNormalizedFacts.fact\n       (normal_table Q) (Succ (normal_bound Q))\n       ArithmeticNormalizedProgram.Normal\n       [ArithmeticBinaryConstructors.next\n          ArithmeticBinaryConstructors.AppNode n;\n        x])\n    children\"\nhas type\n \"derives G\n    (ArithmeticNormalizedFacts.ArithmeticNormalizedFacts.fact\n       (normal_table Q) (Succ (normal_bound Q))\n       (ArithmeticReadbackImageSyntax.ArithmeticReadbackImageSyntax.normal_op\n          (ArithmeticReadbackNodeCases.ArithmeticReadbackNodeCases.first_normal\n             ArithmeticBinaryConstructors.AppNode))\n       [n; f])\"\nwhile it is expected to have type \"derives G (nf Q n f)\"."
+  },
+  {
+    "log": "_build/marked-callee/check.kCG7Mn",
+    "start": "Fri Nov 27 10:55:06 UTC 2026",
+    "end": "Fri Nov 27 10:55:36 UTC 2026",
+    "exit": 1,
+    "sha256": "9467415df2f4f6cfbdc244b27717d6b23f87813e62e474772113af6d4698e061",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedFundedSpinePrice.v\", line 76, characters 14-60:\nError: The reference ArithmeticTypedSourceLeafPackets.includes_refl\nwas not found in the current environment. Did you me\n...\nansfer.includes_rename,\nArithmeticTypedSourcePackets.unique, ArithmeticTypedSourcePackets.raw_read,\nArithmeticTypedSourcePackets.packet_rename,\nArithmeticTypedSourceTransfer.includes, ArithmeticTypedSourcePackets.convert,\nArithmeticTypedSourcePackets.classifier,\nArithmeticTypedSourcePackets.subject,\nArithmeticTypedSourcePackets.sorted_pair,\nArithmeticTypedSourcePackets.sorted, ArithmeticTypedSourcePackets.sort,\nArithmeticTypedSourcePackets.read_subst,\nArithmeticTypedSourcePackets.read_rename, ArithmeticTypedSourcePackets.read,\nArithmeticTypedSourcePackets.point_rename,\nArithmeticTypedSourcePackets.packet_subst,\nArithmeticTypedSourcePackets.packet, ArithmeticTypedSourcePackets.nat_value,\nArithmeticTypedSourcePackets.body_subst or\nArithmeticTypedSourcePackets.body_rename?"
+  },
+  {
+    "log": "_build/marked-callee/check.yk0VIE",
+    "start": "Fri Nov 27 10:58:28 UTC 2026",
+    "end": "Fri Nov 27 10:58:53 UTC 2026",
+    "exit": 1,
+    "sha256": "6eb2b0fe348626a5bd5285dba98b2f711917d4accd17a62c83949bfab73dc287",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedFundedSpineReturn.v\", line 90, characters 168-170:\nError: Syntax Error: Lexer: Undefined token"
+  },
+  {
+    "log": "_build/marked-callee/check.ewtsVz",
+    "start": "Fri Nov 27 11:06:01 UTC 2026",
+    "end": "Fri Nov 27 11:06:30 UTC 2026",
+    "exit": 1,
+    "sha256": "057e078be77f0760b84cf2624336aed6d587394dd350a46865f1977f1437ba4e",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCalleeProductRead.v\", line 29, characters 18-54:\nError:\nIncorrect elimination in the inductive type \"ex\":\nthe return type has sort \"Set\" while it should be SProp or Prop.\nElimination of an inductive object of sort Prop\nis not allowed on a predicate in sort \"Set\"\nbecause proofs can be eliminated only to build proofs."
+  },
+  {
+    "log": "_build/marked-callee/check.48AXUk",
+    "start": "Fri Nov 27 11:07:13 UTC 2026",
+    "end": "Fri Nov 27 11:07:47 UTC 2026",
+    "exit": 1,
+    "sha256": "c56b2a8bdd025481c5b33fc678e45f956076061a5d0aa2bb5618a9041fc4729d",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCalleeProductRead.v\", line 52, characters 75-81:\nError:\nIn environment\nG : list formula\nM : parameters\nv, n, D, y, A, aa, av, U, V, L, H, x, r, dh, dr, raised, twice, j\n...\n         (BinNums.xO\n                                               (BinNums.xO\n                                                 (BinNums.xO BinNums.xH)))))))))))\n              |} tt\n            in\n          ZMicromega.ZTautoChecker_sound __ff __wit\n            (eq_refl <: ZMicromega.ZTautoChecker __ff __wit = true)\n            (VarMap.find BinNums.Z0 __varmap)\n          in\n        __arith))\n  : derives G\n      (And (Le (iterate 1024 w) (syntax_bound M))\n         (Le (iterate 1024 w) (normal_bound M)))\nbase :\n  ArithmeticFusedCodomainIteration.basis G M w (Succ (Succ n))\n    (xt (xt D A) U) (Succ n) (xt D L) one raised twice\nThe term \"rawmod\" has type\n \"derives G (model (syntax_bound M) (syntax_table M) (Succ (syntax_bound M)))\"\nwhile it is expected to have type \"term\"."
+  },
+  {
+    "log": "_build/marked-callee/check.JrEpDR",
+    "start": "Fri Nov 27 11:08:08 UTC 2026",
+    "end": "Fri Nov 27 11:08:35 UTC 2026",
+    "exit": 1,
+    "sha256": "53f94ed6c802203fc7705649e2bf903a2a4281e90b7c6a251de399c6f40bf4c8",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCalleeProductRead.v\", line 140, characters 27-77:\nError: The first term has type\n\"derives J\n   (rename_formula f\n      (Le (nth 4 [n; D; y; A; pi U V; pi L H; x; h; j] Zero) v))\"\nwhile the second term has incompatible type \"Set\"."
+  },
+  {
+    "log": "_build/marked-callee/check.MWkW77",
+    "start": "Fri Nov 27 11:12:19 UTC 2026",
+    "end": "Fri Nov 27 11:12:22 UTC 2026",
+    "exit": 1,
+    "sha256": "d37f7bbea55f4ee48fd37533845b67097aa06ed0e0b07d712eda9449248e5bb6",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCalleeReadNormal.v\", line 51, characters 83-84:\nError: Cannot infer this placeholder of type \"term\" in\nenvironment:\nG : list formula\nP, M : parameters\nv, n, t, h, z : t\n...\n\nnn : derives G (Le n v)\nzz : derives G (Le z v)\nrd : derives G (read P n t h z)\nw := Add (syntax_bound P) (ArithmeticNormalCarrier.limit (normal_bound P))\n  : term\nJ : list formula\nf : nat -> nat\nR, N, T, A : term\nm : ArithmeticSourceModelWitnesses.extends G J f\ncfg :\n  derives J\n    (conditions\n       (ArithmeticSourceModelWitnesses.Models.instance (rn f w) R N T A))\nQ := ArithmeticTypedModelSyntax.instance (rn f w) R N T A : parameters\np :=\n  ((let H := m (conditions P) mp in\n    let H0 :=\n      eq_rec (rename_formula f (conditions P))\n        (fun f : formula => derives J f) H\n        (conditions (rename_parameters f P)) (conditions_rename P f)\n      in\n    H0)\n   :\n   derives J (conditions (rename_parameters f P)))\n  : derives J (conditions (rename_parameters f P))"
+  },
+  {
+    "log": "_build/marked-callee/check.wFdT2o",
+    "start": "Fri Nov 27 11:16:43 UTC 2026",
+    "end": "Fri Nov 27 11:17:10 UTC 2026",
+    "exit": 1,
+    "sha256": "dd55f4331d87b8c14a1396f35b11d15eeef4a3627a05e03608a7201fb88090be",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedExposedCalleeRow.v\", line 48, characters 148-183:\nError: The reference ArithmeticCallCongruence.pair_equal was not found\nin the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.IFM074",
+    "start": "Fri Nov 27 11:17:29 UTC 2026",
+    "end": "Fri Nov 27 11:18:00 UTC 2026",
+    "exit": 1,
+    "sha256": "0b24fb7aab48d245d0add6b83cc6faed692281815145bf457e8dc40098113910",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedExposedCalleeRow.v\", line 93, characters 28-103:\nError: Found no subterm matching\n\"rename_formula ?M1464 (nf ?M1461 ?M1462 ?M1463)\" in H0."
+  },
+  {
+    "log": "_build/marked-callee/check.QwHyjk",
+    "start": "Fri Nov 27 11:21:34 UTC 2026",
+    "end": "Fri Nov 27 11:22:06 UTC 2026",
+    "exit": 1,
+    "sha256": "c2817055004574e67e075284ec6bb092c353e009a31f722d05aaaaa158ed2245",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPhysicalCalleePair.v\", line 38, characters 50-85:\nError: The reference ArithmeticSourceBinderOffsets.input was not found\nin the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.tjOJAX",
+    "start": "Fri Nov 27 11:30:14 UTC 2026",
+    "end": "Fri Nov 27 11:30:45 UTC 2026",
+    "exit": 1,
+    "sha256": "edb5ed78c413d7effca29ffa5a03d77cc87a293c9fc2a9acbf050dac0bc5ee14",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCalleeReceipt.v\", line 19, characters 39-41:\nError: The reference up was not found in the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.RvohEz",
+    "start": "Fri Nov 27 11:31:09 UTC 2026",
+    "end": "Fri Nov 27 11:31:38 UTC 2026",
+    "exit": 1,
+    "sha256": "43c41222301fd50f74d3e078e8e95f040d75432b537c16b9084c32b59376be50",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCalleeReceipt.v\", line 22, characters 106-117:\nError:\nIn environment\nM : parameters\nw, n, a, t, u : term\nf : nat -> nat\nUnable to unify\n \"exists_block 2 (rn f w)\n    (p\n...\n  (syntax_bound (rename_parameters (fun i : nat => 2 + i) M)))\n       (rn (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 2 f)\n          (syntax_table (rename_parameters (fun i : nat => 2 + i) M)))\n       (rn (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 2 f)\n          (normal_bound (rename_parameters (fun i : nat => 2 + i) M)))\n       (rn (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 2 f)\n          (normal_table (rename_parameters (fun i : nat => 2 + i) M)))\n       (up 2 (rn f n)) (up 2 (rn f a)) (up 2 (rn f t)) \n       (up 2 (rn f u))\n       (rn (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 2 f)\n          (Var 1))\n       (rn (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 2 f)\n          (Var 0)))\"."
+  },
+  {
+    "log": "_build/marked-callee/check.rNfbcz",
+    "start": "Fri Nov 27 11:34:39 UTC 2026",
+    "end": "Fri Nov 27 11:35:41 UTC 2026",
+    "exit": 1,
+    "sha256": "7ddf5caefa70506f0b12a16c1317261cb8658d663b3523ca0f46cdabaf788af6",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedRetainedCalleeInputs.v\", line 15, characters 60-66:\nError: The reference binary was not found in the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.0DsVj0",
+    "start": "Fri Nov 27 11:35:54 UTC 2026",
+    "end": "Fri Nov 27 11:36:53 UTC 2026",
+    "exit": 1,
+    "sha256": "12c5ad04a5081de5000af7e9e5e2f83d65ca1fa7500f2947f15fc4d40a49d4bd",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedRetainedCalleeInputs.v\", line 21, characters 28-29:\nError: Syntax error: [ident] or ':=' expected (in [syntax_command])."
+  },
+  {
+    "log": "_build/marked-callee/check.5zBWM0",
+    "start": "Fri Nov 27 11:37:13 UTC 2026",
+    "end": "Fri Nov 27 11:38:06 UTC 2026",
+    "exit": 1,
+    "sha256": "05d94b947968584657add8b1a521fc85ca91943c37babb42d5663b3f9669dd02",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedRetainedCalleeInputs.v\", line 51, characters 63-79:\nError: The variable rename_term_comp was not found in the current\nenvironment."
+  },
+  {
+    "log": "_build/marked-callee/check.PBpbQN",
+    "start": "Fri Nov 27 11:38:40 UTC 2026",
+    "end": "Fri Nov 27 11:39:29 UTC 2026",
+    "exit": 1,
+    "sha256": "4118934ea646791bca13e3b58e531728fb171212de6959228186d236111aaf41",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedRetainedCalleeInputs.v\", line 65, characters 3-113:\nError: Tactic failure: Incorrect number of goals (expected 8 tactics)."
+  },
+  {
+    "log": "_build/marked-callee/check.KRg7BB",
+    "start": "Fri Nov 27 11:55:38 UTC 2026",
+    "end": "Fri Nov 27 11:55:42 UTC 2026",
+    "exit": 1,
+    "sha256": "5302d1be730316a381264d5b1aefc379fdca1f74d32aa4fd46e4851aa957c81d",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCalleeHeadBounds.v\", line 49, characters 33-66:\nError:\nIn environment\nG : list formula\nW, R, N, T, P, H, n, t, j, u, v : term\nmr : derives G (model W R (Succ W))\nmn : d\n...\nerives G (fact S0 (Succ C) Scope [n; t])\npath : derives G (hp P H n t j u)\nnn : derives G (Le n v)\ntt0 : derives G (Le t v)\njj : derives G (Le j v)\nw := ArithmeticFusedZeroSelection.sum [W; N; C] : term\nJ : list formula\nf : nat -> nat\nraw, normal0, ty, work : term\nm : ArithmeticSourceModelWitnesses.extends G J f\nbig :\n  derives J\n    (conditions\n       (ArithmeticSourceModelWitnesses.Models.instance \n          (rn f w) raw normal0 ty work))\nM := ArithmeticTypedModelSyntax.instance (rn f w) raw normal0 ty work\n  : parameters\nsmall :\n  forall a : term,\n  ArithmeticFusedZeroSelection.position a [W; N; C] ->\n  derives J (Le (rn f a) (rn f w))\nUnable to unify \"derives ?G (Le ?t (ArithmeticFusedZeroSelection.sum ?xs))\"\nwith \"ArithmeticFusedZeroSelection.position C [W; N; C]\"."
+  },
+  {
+    "log": "_build/marked-callee/check.rAXv4R",
+    "start": "Fri Nov 27 11:56:18 UTC 2026",
+    "end": "Fri Nov 27 11:56:21 UTC 2026",
+    "exit": 1,
+    "sha256": "7395c5a7946df708550b56e0e9d6b35d537e7502c5243407764b606cd926a665",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCalleeHeadBounds.v\", line 50, characters 116-118:\nError:\nIn environment\nG : list formula\nW, R, N, T, P, H, n, t, j, u, v : term\nmr : derives G (model W R (Succ W))\nmn :\n...\nerives G (hp P H n t j u)\nnn : derives G (Le n v)\ntt0 : derives G (Le t v)\njj : derives G (Le j v)\nw := ArithmeticFusedZeroSelection.sum [W; N; C] : term\nJ : list formula\nf : nat -> nat\nraw, normal0, ty, work : term\nm : ArithmeticSourceModelWitnesses.extends G J f\nbig :\n  derives J\n    (conditions\n       (ArithmeticSourceModelWitnesses.Models.instance \n          (rn f w) raw normal0 ty work))\nM := ArithmeticTypedModelSyntax.instance (rn f w) raw normal0 ty work\n  : parameters\nsmall :\n  forall a : term,\n  ArithmeticFusedZeroSelection.position a [W; N; C] ->\n  derives J (Le (rn f a) (rn f w))\ncw : derives J (Le (rn f C) (syntax_bound M))\nThe term \"cw\" has type \"derives J (Le (rn f C) (syntax_bound M))\"\nwhile it is expected to have type \"derives J (Le (rn f C) (rn f S0))\"."
+  },
+  {
+    "log": "_build/marked-callee/check.ax4qBp",
+    "start": "Fri Nov 27 12:05:53 UTC 2026",
+    "end": "Fri Nov 27 12:05:54 UTC 2026",
+    "exit": 1,
+    "sha256": "b6da6cff81a84b5506c12453e8db85e97652d34a4d9f30b49f47321a98efd383",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedExternalWeakRead.v\", line 34, characters 26-27:\nError: The reference J was not found in the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.UBwExW",
+    "start": "Fri Nov 27 12:07:11 UTC 2026",
+    "end": "Fri Nov 27 12:07:12 UTC 2026",
+    "exit": 1,
+    "sha256": "81710359c3f7122ffc19bdeaefbd5a130f06266b1f73a6cac6a42a61d08cb0e3",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedExternalHeadRead.v\", line 32, characters 15-21:\nError: The reference before was not found in the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.nutgZ5",
+    "start": "Fri Nov 27 12:07:36 UTC 2026",
+    "end": "Fri Nov 27 12:07:37 UTC 2026",
+    "exit": 1,
+    "sha256": "0dbbd1d9f8363aba0de8f7ae4dd53473fb441598d18bf733ea51058ca77d0ba9",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedExternalHeadRead.v\", line 40, characters 72-73:\nError: Cannot infer this placeholder of type \"list formula\" in\nenvironment:\nG : list formula\nQ, Y : parameters\nP, H, j, n, t, u, d, v : term\nqy : derives G (inc Q Y)\nmh : derives G (head Y P H)\nih : derives G (before (pred P H Q) j)\nhp : derives G (path P H n t j u)\nrd : derives G (read Q n t d v)\nJ :=\n  ArithmeticHeadPathFront.point (up 3 P) (up 3 H) \n    (up 3 (normal_table Y)) (up 3 (Succ (normal_bound Y))) \n    (up 3 n) (up 3 t) (up 3 j) (up 3 u) (Var 2) (Var 1) \n    (Var 0)\n  :: context 3 P\n       (ArithmeticHeadPathFront.positive P H (normal_table Y)\n          (Succ (normal_bound Y)) n t j u\n        :: G)\n  : list formula"
+  },
+  {
+    "log": "_build/marked-callee/check.8XqCIF",
+    "start": "Fri Nov 27 12:08:11 UTC 2026",
+    "end": "Fri Nov 27 12:08:13 UTC 2026",
+    "exit": 1,
+    "sha256": "5bf981bb54273d2d087676024366f0eff8af8ea2386f049923e5442d141f501d",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedExternalHeadRead.v\", line 55, characters 7-16:\nError:\nIn environment\nG : list formula\nQ, Y : parameters\nP, H, j : term\nqy : derives G (inc Q Y)\nmh : derives G (head Y P H)\nih : derives G (before (pred P H Q) j)\nB := Add P (normal_bound Q) : term\nf := fun i : nat => 5 + i : nat -> nat\nUnable to unify \"derives ?G (result ?N ?T ?n ?u ?j ?d ?v)\" with\n \"derives G (row P H Q j)\"."
+  },
+  {
+    "log": "_build/marked-callee/check.bCKkDE",
+    "start": "Fri Nov 27 12:08:23 UTC 2026",
+    "end": "Fri Nov 27 12:08:24 UTC 2026",
+    "exit": 1,
+    "sha256": "31e3b2ec0e545d1b026897ef116d6c71ba59f88636fbf3d75b2d8c4317ccdec2",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedExternalHeadRead.v\", line 69, characters 108-131:\nError: Found no subterm matching\n\"before\n   (property (shift_term ?M1284) (shift_term ?M1285) \n      (shift_term ?M1286) (shift_term ?M1287))\n   (Var 0)\"\nin the current goal."
+  },
+  {
+    "log": "_build/marked-callee/check.3k6qSW",
+    "start": "Fri Nov 27 12:09:22 UTC 2026",
+    "end": "Fri Nov 27 12:10:13 UTC 2026",
+    "exit": 1,
+    "sha256": "05a255588375be18f56f65764d72ad020e4a5c2633e06d66ddafbe7b6b8a6223",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedFixedHeadRead.v\", line 93, characters 12-45:\nError: The reference ArithmeticFactTransport.transport was not found\nin the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.oOpv5p",
+    "start": "Fri Nov 27 12:14:48 UTC 2026",
+    "end": "Fri Nov 27 12:15:54 UTC 2026",
+    "exit": 1,
+    "sha256": "7b23eb3fd7f29e5857a18a729952d8688bb057f5286d321509c01292db944802",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedReturnedProductHead.v\", line 42, characters 18-19:\nError: Cannot infer this placeholder of type \"list formula\" in\nenvironment:\nG : list formula\nQ : parameters\nn, t, d, \n...\nhmeticClauseFormula.ArithmeticClauseFormula.up 3 n))\n          (shift_term\n             (ArithmeticClauseFormula.ArithmeticClauseFormula.up 3 t))\n          (shift_term\n             (ArithmeticClauseFormula.ArithmeticClauseFormula.up 3 d))\n          (shift_term\n             (ArithmeticClauseFormula.ArithmeticClauseFormula.up 3 u))\n          (Var 0))\n     :: map shift_formula J)\n    (chain (rn (fun i : nat => S (f i)) (syntax_bound Q))\n       (rn (fun i : nat => S (f i)) (normal_bound Q))\n       (rn S (ArithmeticStandardBounds.limit (rn f (normal_bound Q))))\n       (rn S (ArithmeticStandardBounds.limit (rn f (normal_bound Q))))\n       (rn (fun i : nat => S (f i)) (syntax_table Q))\n       (rn (fun i : nat => S (f i)) (normal_table Q)) \n       (rn S (Var 2)) (rn S (Var 1)))"
+  },
+  {
+    "log": "_build/marked-callee/check.uD1eAe",
+    "start": "Fri Nov 27 12:16:18 UTC 2026",
+    "end": "Fri Nov 27 12:17:11 UTC 2026",
+    "exit": 1,
+    "sha256": "101df06a1bfe719892c675f7b688d37906c8d885fd36affd4368dbf561330125",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedReturnedProductHead.v\", line 42, characters 33-91:\nError: The first term has type\n\"derives\n   (And\n      (Le (Var 0)\n         (shift_term (ArithmeticClauseFormula.Arith\n...\nmula S)\n         (ArithmeticReadbackStandardModels.matrix\n            (ArithmeticReadbackStandardParameters.ArithmeticReadbackStandardParameters.up_parameters\n               3 (seed Q))\n            true (ArithmeticClauseFormula.ArithmeticClauseFormula.up 3 n)\n            (ArithmeticClauseFormula.ArithmeticClauseFormula.up 3 t)\n            (ArithmeticClauseFormula.ArithmeticClauseFormula.up 3 d)\n            (ArithmeticClauseFormula.ArithmeticClauseFormula.up 3 u) \n            (Var 2) (Var 1) (Var 0)\n          :: ArithmeticBoundedQuantifierBlocks.context 3\n               (ArithmeticReadbackStandardModelSyntax.storage (seed Q)) G))\n   (Le (Var 0)\n      (shift_term (ArithmeticClauseFormula.ArithmeticClauseFormula.up 3 d)))\"\nwhile the second term has incompatible type \"Set\"."
+  },
+  {
+    "log": "_build/marked-callee/check.pSxBQA",
+    "start": "Fri Nov 27 12:18:38 UTC 2026",
+    "end": "Fri Nov 27 12:20:11 UTC 2026",
+    "exit": 1,
+    "sha256": "f296cbae747f4663f44a3dc9578ac96a7899d586a391e8c557668362c93d0a96",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedReturnedProductHead.v\", line 89, characters 131-135:\nError:\nIn environment\nG : list formula\nQ : parameters\nn, t, d, a, b : term\nX : formula\nmq : derives G (conditions Q\n...\nf i)) n)\n       (rn g (rn f t)) ct (pi L U))\nle : derives K (sd S1 D1 (rn (fun i : nat => g (f i)) n) L i (rn g (rn f a)))\nri :\n  derives K\n    (sd S1 D1 (Succ (rn (fun i : nat => g (f i)) n)) U j1 (rn g (rn f b)))\nmore : mv J K g\nboth :\n  derives K\n    (packet (rename_parameters (fun i : nat => g (f i)) Q)\n       (rn (fun i : nat => g (f i)) n) L U (rn (fun i : nat => g (f i)) a)\n       (rn (fun i : nat => g (f i)) b) ct (rn (fun i : nat => g (f i)) d))\nThe term \"edge\" has type\n \"derives K\n    (ArithmeticHeadPathProgram.fact P1 H1 (rn (fun i : nat => g (f i)) n)\n       (rn g (rn f t)) ct (pi L U))\"\nwhile it is expected to have type\n \"derives K\n    (ArithmeticHeadPathProgram.fact P1 H1 (rn (fun i : nat => g (f i)) n)\n       (rn (fun i : nat => g (f i)) t) ct (pi L U))\"."
+  },
+  {
+    "log": "_build/marked-callee/check.nZiHSt",
+    "start": "Fri Nov 27 12:24:54 UTC 2026",
+    "end": "Fri Nov 27 12:25:47 UTC 2026",
+    "exit": 1,
+    "sha256": "8ce82a5d8a107d94752a0b40cfb206ad432e7536693278f4d551e447b016432d",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedRetainedPaidReturn.v\", line 110, characters 3-11:\nError: Syntax error: '.' expected after [command] (in [vernac_aux])."
+  },
+  {
+    "log": "_build/marked-callee/check.DQTzB8",
+    "start": "Fri Nov 27 12:34:58 UTC 2026",
+    "end": "Fri Nov 27 12:35:27 UTC 2026",
+    "exit": 1,
+    "sha256": "36a00b1e2a9f5aecd7a26f92438d0e2b6e4db6d32cbd526201fc2566a611d242",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedMovingProductRead.v\", line 53, characters 1-14:\nError: e is used in conclusion."
+  },
+  {
+    "log": "_build/marked-callee/check.KTlLFr",
+    "start": "Fri Nov 27 12:39:32 UTC 2026",
+    "end": "Fri Nov 27 12:40:41 UTC 2026",
+    "exit": 1,
+    "sha256": "9632d6c0961953bdccc27c2bbce3d86c91f5d406123e07d83e57db07ed828eab",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPhysicalClassifierHistory.v\", line 29, characters 186-197:\nError:\nIn environment\nM : parameters\nw, n, y, B, u, d : term\nf : nat -> nat\nUnable to unify\n \"exists_block 2 \n...\n(syntax_bound (up_parameters 2 M)))\n          (rn\n             (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 2 f)\n             (syntax_table (up_parameters 2 M)))\n          (rn\n             (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 2 f)\n             (normal_bound (up_parameters 2 M)))\n          (rn\n             (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 2 f)\n             (normal_table (up_parameters 2 M)))\n          (up 2 (rn f n)) (up 2 (rn f y)) (up 2 (rn f B)) \n          (up 2 (rn f u))\n          (rn\n             (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 2 f)\n             (Var 1))\n          (rn\n             (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 2 f)\n             (Var 0))))\"."
+  },
+  {
+    "log": "_build/marked-callee/check.Fh4Q1y",
+    "start": "Fri Nov 27 12:45:06 UTC 2026",
+    "end": "Fri Nov 27 12:46:47 UTC 2026",
+    "exit": 1,
+    "sha256": "73d963cc47fa2132caa5d5fb6e14e0e6ea9c08a93d79e577526d3ee74ea904c4",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPhysicalProductStep.v\", line 99, characters 42-46:\nError:\nIn environment\nG : list formula\nM : parameters\nq : nat -> term\nv, n, x, last, len, word, i, y, z, B, old, a, b\n...\n   (rn g fresh) (rn (fun i : nat => g (f i)) a)\n    (rn (fun i : nat => g (f i)) b) (rn (fun i : nat => g (f i)) d)\nboth :\n  derives K\n    (paired (rename_parameters (fun i : nat => g (f i)) M)\n       (rename_parameters (fun i : nat => g (f i)) M) K\n       (rn (fun i : nat => g (f i)) n) (rn (fun i : nat => g (f i)) old)\n       (rn g fresh) (rn (fun i : nat => g (f i)) a)\n       (rn (fun i : nat => g (f i)) b) (rn (fun i : nat => g (f i)) d) k e)\nThe term \"raw1\" has type\n \"derives K\n    (fact (rn g (syntax_table M1)) (rn g (Succ (syntax_bound M1))) Substitute\n       [rn g Zero; rn (fun i : nat => g (f i)) z;\n        rn (fun i : nat => g (f i)) B; rn g fresh])\"\nwhile it is expected to have type\n \"derives K (raw (rename_parameters fg M) (rn fg z) (rn fg B) (rn g fresh))\"."
+  },
+  {
+    "log": "_build/marked-callee/check.ENCt4p",
+    "start": "Fri Nov 27 12:47:06 UTC 2026",
+    "end": "Fri Nov 27 12:49:21 UTC 2026",
+    "exit": 1,
+    "sha256": "22a15e03b1cb0197b31c7f2ca34b9f0930ed9e7d1f999a9aeeb838ff7fcad316",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPhysicalProductStep.v\", line 101, characters 47-51:\nError:\nIn environment\nG : list formula\nM : parameters\nq : nat -> term\nv, n, x, last, len, word, i, y, z, B, old, a, \n...\nn g fresh) (rn (fun i : nat => g (f i)) a)\n    (rn (fun i : nat => g (f i)) b) (rn (fun i : nat => g (f i)) d)\nboth :\n  derives K\n    (paired (rename_parameters (fun i : nat => g (f i)) M)\n       (rename_parameters (fun i : nat => g (f i)) M) K\n       (rn (fun i : nat => g (f i)) n) (rn (fun i : nat => g (f i)) old)\n       (rn g fresh) (rn (fun i : nat => g (f i)) a)\n       (rn (fun i : nat => g (f i)) b) (rn (fun i : nat => g (f i)) d) k e)\nThe term \"next\" has type\n \"derives K\n    (read (rename_parameters (fun i : nat => g (f i)) M)\n       (rn (fun i : nat => g (f i)) n) (rn g fresh) k\n       (pi (rn g (rn f a)) (rn g (rn f b))))\"\nwhile it is expected to have type\n \"derives K\n    (read (rename_parameters fg M) (rn fg n) (rn g fresh) k\n       (pi (rn fg a) (rn fg b)))\"."
+  },
+  {
+    "log": "_build/marked-callee/check.vHsSXn",
+    "start": "Fri Nov 27 12:55:05 UTC 2026",
+    "end": "Fri Nov 27 12:55:06 UTC 2026",
+    "exit": 1,
+    "sha256": "cc1b4f70be0cea5c23afb17a1e38967f0be55f27a1c99e809918d255be13c004",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedVariableSpineWeak.v\", line 6, characters 85-108:\nError: Unable to locate library\nArithmeticHeadPathRigid with prefix PTSrk.SelfConsistency (while searching for a .vos file)."
+  },
+  {
+    "log": "_build/marked-callee/check.NLvMzO",
+    "start": "Fri Nov 27 12:55:57 UTC 2026",
+    "end": "Fri Nov 27 12:56:04 UTC 2026",
+    "exit": 1,
+    "sha256": "ac7c479838b25dc43ea67f9b795109aa0f0905306ed936df8df4697f832c058a",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedVariableSpineWeak.v\", line 23, characters 32-46:\nError:\nIn environment\nD : ?T\nZ : ?T0\nQ : parameters\nt : ?T1\nThe term \"normal_bound Q\" has type \"term\" while it is expected to have type\n \"formula\"."
+  },
+  {
+    "log": "_build/marked-callee/check.JYhjY8",
+    "start": "Fri Nov 27 12:56:49 UTC 2026",
+    "end": "Fri Nov 27 12:56:57 UTC 2026",
+    "exit": 1,
+    "sha256": "20b4f46d629c8b624acf0ca35152577ab9f01127d66252e0f77989eb445e7600",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedVariableSpineWeak.v\", line 27, characters 102-138:\nError: The reference ArithmeticNormalizedFacts.fact_subst was not found\nin the current environment. Did you mean\nArithmeticNormalizedFacts.fact_rename,\nArithmeticNormalizedFacts.fact_bounded, ArithmeticNormalizedFacts.fact,\nArithmeticNormalizedFacts.cases, ArithmeticNormalizedFacts.invert,\nArithmeticCheckerFacts.fact_subst, ArithmeticNormalizedFacts.selection,\nArithmeticNormalizedFacts.model or ArithmeticNormalizedFacts.model_rename?"
+  },
+  {
+    "log": "_build/marked-callee/check.xA5CTW",
+    "start": "Fri Nov 27 12:57:23 UTC 2026",
+    "end": "Fri Nov 27 12:57:32 UTC 2026",
+    "exit": 1,
+    "sha256": "b2a7175ab521a63a750229fa331e340c37991c8a6b48bd14a32fc1786b45480b",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedVariableSpineWeak.v\", line 90, characters 23-27:\nError:\nIn environment\nG : list formula\nD, Z : term\nQ : parameters\nt, n, d, u : term\nmz : derives G (model D Z)\nmq : der\n...\n :: row (up 3 (shift_term D)) (up 3 (shift_term Z)) (up 3 (Var 0))\n          :: context 3 (normal_bound (rename_parameters S Q))\n               (past\n                  (line (shift_term D) (shift_term Z) \n                     (rename_parameters S Q) (Var 0))\n                :: map shift_formula G))\n      (row (up 3 (shift_term D)) (up 3 (shift_term Z)) (up 3 (Var 0)))\nThe term \"prev\" has type\n \"derives\n    (before (property (rn S D) (rn S Z) (rename_parameters S Q)) (Var 0)\n     :: map shift_formula G)\n    (before (property (rn S D) (rn S Z) (rename_parameters S Q)) (Var 0))\"\nwhile it is expected to have type \"derives J ?X\"\n(cannot unify \"before (property (rn S D) (rn S Z) (rename_parameters S Q))\n                 (Var 0)\n               :: map shift_formula G\"\nand \"J\")."
+  },
+  {
+    "log": "_build/marked-callee/check.SGe1X5",
+    "start": "Fri Nov 27 13:00:20 UTC 2026",
+    "end": "Fri Nov 27 13:00:27 UTC 2026",
+    "exit": 1,
+    "sha256": "30cb4434733b48f5b834b3ba0007045b5cff0dc8833197eb92103a5c6439f182",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedReadFiringGrades.v\", line 5, characters 0-1202:\nError:\nCompiled library PTSrk.SelfConsistency.ArithmeticFusedRetainedSelectedDomain (in file /Users/akuklev/air/pts-rk/_build/marked-callee/overlay/ArithmeticFusedRetainedSelectedDomain.vo) makes inconsistent assumptions over library PTSrk.SelfConsistency.ArithmeticFusedRetainedPaidReturn"
+  },
+  {
+    "log": "_build/marked-callee/check.u4ehYv",
+    "start": "Fri Nov 27 13:00:46 UTC 2026",
+    "end": "Fri Nov 27 13:00:56 UTC 2026",
+    "exit": 1,
+    "sha256": "0385a746530551f989afb6bc411dded388fd823b109f37d66b95feef19257742",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedReadFiringGrades.v\", line 5, characters 0-1136:\nError:\nCompiled library PTSrk.SelfConsistency.ArithmeticFusedRetainedSelectedDomain (in file /Users/akuklev/air/pts-rk/_build/marked-callee/overlay/ArithmeticFusedRetainedSelectedDomain.vo) makes inconsistent assumptions over library PTSrk.SelfConsistency.ArithmeticFusedRetainedPaidReturn"
+  },
+  {
+    "log": "_build/marked-callee/check.yrXjJI",
+    "start": "Fri Nov 27 13:06:29 UTC 2026",
+    "end": "Fri Nov 27 13:06:37 UTC 2026",
+    "exit": 1,
+    "sha256": "dcb28d2480815fe8c59e137cd1e4ef0334e3f1985261d256c562ed22d36e6df8",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCopiedClassifierCut.v\", line 61, characters 10-46:\nError: The reference ArithmeticModelCarrier.original_fact was not found\nin the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.feYzsf",
+    "start": "Fri Nov 27 13:06:46 UTC 2026",
+    "end": "Fri Nov 27 13:06:59 UTC 2026",
+    "exit": 1,
+    "sha256": "0865cdcbd90a029645b48aa5053d9e9a0fb37776ec7882a69a05f1a6ce89c02b",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCopiedClassifierCut.v\", line 98, characters 85-86:\nError:\nIn environment\nG : list formula\nQ, P, K : parameters\nv, n, k, u, t, d, T, I, R, old, h, z : term\nX : formula\nm\n...\nat => l (g (f i))) n) a c\n       (rn (fun i : nat => l (g (f i))) z))\nThe term \"s\" has type\n \"derives L1\n    (raw\n       (syntax_bound\n          (rename_parameters l (rename_parameters (fun i : nat => g (f i)) K)))\n       (syntax_table\n          (rename_parameters l (rename_parameters (fun i : nat => g (f i)) K)))\n       (rn (fun i : nat => l (g (f i))) k)\n       (rn (fun i : nat => l (g (f i))) u)\n       (rn l (rn (fun i : nat => g (f i)) T)) a)\"\nwhile it is expected to have type\n \"derives L1\n    (raw (syntax_bound (rename_parameters (fun z : nat => l (g (f z))) K))\n       (syntax_table (rename_parameters (fun z : nat => l (g (f z))) K))\n       (rn (fun z : nat => l (g (f z))) k)\n       (rn (fun z : nat => l (g (f z))) u)\n       (rn (fun z : nat => l (g (f z))) T) a)\"."
+  },
+  {
+    "log": "_build/marked-callee/check.FmUwCZ",
+    "start": "Fri Nov 27 13:08:04 UTC 2026",
+    "end": "Fri Nov 27 13:10:27 UTC 2026",
+    "exit": 1,
+    "sha256": "560e4f08a3581e3cab21adee9cfb5cb58454150387c58b86efc5672bd1eaac81",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPhysicalClassifierPrice.v\", line 32, characters 53-58:\nError: The reference grade was not found in the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.a0sHtq",
+    "start": "Fri Nov 27 13:26:26 UTC 2026",
+    "end": "Fri Nov 27 13:26:35 UTC 2026",
+    "exit": 1,
+    "sha256": "10a5822e72ba1931678c4961b168896f7625584e797b6fde563768028b856e7a",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedReadSuffix.v\", line 18, characters 25-26:\nError: Syntax error: [ident] or ':=' expected (in [syntax_command])."
+  },
+  {
+    "log": "_build/marked-callee/check.hYZQtd",
+    "start": "Fri Nov 27 13:26:44 UTC 2026",
+    "end": "Fri Nov 27 13:26:50 UTC 2026",
+    "exit": 1,
+    "sha256": "5ffb9efc6204df90fdd0e5b0554b71882d05a5fb40ed0fcee5330e8c4c6aa4ee",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedReadSuffix.v\", line 71, characters 1-97:\nError: The first term has type\n\"derives G\n   (ArithmeticFixedForwardSyntax.result\n      (ArithmeticElementaryForwardSyntax.forward f g) \n      (f 7) (f 10))\"\nwhile the second term has incompatible type \"Set\"."
+  },
+  {
+    "log": "_build/marked-callee/check.2mqtoc",
+    "start": "Fri Nov 27 13:27:20 UTC 2026",
+    "end": "Fri Nov 27 13:27:24 UTC 2026",
+    "exit": 1,
+    "sha256": "409e3707852f5946f1fb5adb9b9b472f855cda113aab032acb513888e162f86d",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedReadSuffix.v\", line 76, characters 29-82:\nError: Found no subterm matching\n\"rename_formula ?M1291\n   (ArithmeticNormalizedFacts.model ?M1286 ?M1287 ?M1288 ?M1289 ?M1290)\"\nin mn1."
+  },
+  {
+    "log": "_build/marked-callee/check.O45rri",
+    "start": "Fri Nov 27 13:28:12 UTC 2026",
+    "end": "Fri Nov 27 13:28:16 UTC 2026",
+    "exit": 1,
+    "sha256": "a9c58f2eade64b2e72285d3baa2f0a79dbaa2b5511b81cd6a005291e24b4eab5",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedReadSuffix.v\", line 80, characters 13-133:\nError: Found no subterm matching \"original (ren k f)\" in the current goal."
+  },
+  {
+    "log": "_build/marked-callee/check.fqqo2O",
+    "start": "Fri Nov 27 13:29:01 UTC 2026",
+    "end": "Fri Nov 27 13:29:08 UTC 2026",
+    "exit": 1,
+    "sha256": "4915d3046ccfad57c82e8cbc0f86a58389d7785a132bc428fb741d6bd5168ad0",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedReadSuffix.v\", line 80, characters 16-17:\nError: Cannot infer this placeholder of type \"list formula\" in\nenvironment:\nG : list formula\nf, g, p : nat -> term\ns, j, O : t\n...\n \n          (up 2 (f 8)) (up 2 (f 7)) (Var 1) (Var 0)\n        :: ArithmeticBoundedQuantifierBlocks.context 2\n             (ArithmeticNormalHistorySyntax.storage (steps f)) G)\n       (Le (Var 1) (up 2 (f 7)))\n       (hist (up 2 (steps f)) (up 2 (g 13)) (up 2 (f 5)) \n          (up 2 (f 10)) (up 2 (f 8)) (Var 1) (Var 0))\n       pt)\n  : derives\n      (ArithmeticNormalHistorySyntax.point (up 2 (steps f)) \n         (up 2 (g 13)) (up 2 (f 5)) (up 2 (f 10)) \n         (up 2 (f 8)) (up 2 (f 7)) (Var 1) (Var 0)\n       :: ArithmeticBoundedQuantifierBlocks.context 2\n            (ArithmeticNormalHistorySyntax.storage (steps f)) G)\n      (hist (rn (fun i : nat => 2 + i) (steps f))\n         (rn (fun i : nat => 2 + i) O) (up 2 (f 5)) \n         (up 2 (f 10)) (up 2 (f 8)) (Var 1) (Var 0))"
+  },
+  {
+    "log": "_build/marked-callee/check.3S6NHD",
+    "start": "Fri Nov 27 13:33:05 UTC 2026",
+    "end": "Fri Nov 27 13:33:15 UTC 2026",
+    "exit": 1,
+    "sha256": "8e3e77ed5b92b00da53c55c93cb2beb325222af151317a7e58a8426052a64e95",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedReadPrefix.v\", line 60, characters 81-85:\nError:\nIn environment\nG : list formula\np : nat -> term\nn, s, j, y, h, z : term\nX : formula\nJ : list formula\nf : nat -> nat\nmov\n...\n\n       (rn (fun i : nat => g (f i)) n) (rn g (rn f s)) \n       (rn g (rn f z)))\nThe term \"done\" has type\n \"derives K\n    (package\n       (price (rn (fun i : nat => g (f i)) n) (rn g (rn f y)) i\n          (rn g (rn f z)) (rn g (rn f (p 0))) (rn g (rn f s)) \n          (rn g (rn f j)))\n       (rn (fun i : nat => g (f i)) n) (rn g (rn f s)) \n       (rn g (rn f z)))\"\nwhile it is expected to have type\n \"derives K\n    (package\n       (price (rn (fun z : nat => g (f z)) n) (rn (fun z : nat => g (f z)) y)\n          i (rn (fun z : nat => g (f z)) z)\n          (rn (fun z : nat => g (f z)) (p 0)) (rn (fun z : nat => g (f z)) s)\n          (rn (fun z : nat => g (f z)) j))\n       (rn (fun z : nat => g (f z)) n) (rn (fun z : nat => g (f z)) s)\n       (rn (fun z : nat => g (f z)) z))\"."
+  },
+  {
+    "log": "_build/marked-callee/check.HQYlNS",
+    "start": "Fri Nov 27 13:33:37 UTC 2026",
+    "end": "Fri Nov 27 13:33:45 UTC 2026",
+    "exit": 1,
+    "sha256": "5fbe8ac281007ec18efa85d452f58fcdf254e9a131e83e173913aeba85e08263",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedReadPrefix.v\", line 72, characters 61-130:\nError: Found no subterm matching \"base (rn ?M1258 ?M1256) (rn ?M1258 ?M1257)\"\nin the current goal."
+  },
+  {
+    "log": "_build/marked-callee/check.YFfC95",
+    "start": "Fri Nov 27 13:35:08 UTC 2026",
+    "end": "Fri Nov 27 13:36:32 UTC 2026",
+    "exit": 1,
+    "sha256": "a5105002c2953ce103e032a1a33bb0e5d1989317b2e99ec46272f00209d4a8b7",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedInterchangedRead.v\", line 60, characters 1-93:\nError: Found no subterm matching\n\"cost (rename_parameters f P)\n   (ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.ren\n      f a)\"\nin pre."
+  },
+  {
+    "log": "_build/marked-callee/check.y3yqoA",
+    "start": "Fri Nov 27 13:47:42 UTC 2026",
+    "end": "Fri Nov 27 13:47:46 UTC 2026",
+    "exit": 1,
+    "sha256": "df5b6e891d8c09c06f8fd0f86b57161073f76005b09b0c2985ac989468d30810",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedLocatedWalk.v\", line 27, characters 90-91:\nError:\nIn environment\nG, K : list formula\nf : nat -> nat\nm : mv G K f\np : nat -> term\nH : edge_map G p\nC : list formula\ng : nat -> nat\nh : mv K C g\ni, x, y : term\nI : derives C (Le (Succ i) (rn (fun i : nat => g (f i)) (p 5)))\nX :\n  derives C\n    (ArithmeticBoundedDigits.ArithmeticBoundedDigits.digitF\n       (rn (fun i : nat => g (f i)) (p 6)) (Succ (rn g (rn f (p 0))))\n       (Succ i) x)\nY :\n  derives C\n    (ArithmeticBoundedDigits.ArithmeticBoundedDigits.digitF\n       (rn (fun i : nat => g (f i)) (p 6)) (Succ (rn g (rn f (p 0)))) i y)\nE :\n  derives C\n    (step (rn (fun i : nat => g (f i)) (p 0)) (rn g (rn f (p 1)))\n       (rn g (rn f (p 2))) x y)\nThe term \"X\" has type\n \"derives C\n    (ArithmeticBoundedDigits.ArithmeticBoundedDigits.digitF\n       (rn (fun i : nat => g (f i)) (p 6)) (Succ (rn g (rn f (p 0))))\n       (Succ i) x)\"\nwhile it is expected to have type\n \"derives C (at_digit (ren (fun i : nat => g (f i)) p) (Succ i) x)\"."
+  },
+  {
+    "log": "_build/marked-callee/check.Vj5o4z",
+    "start": "Fri Nov 27 13:48:12 UTC 2026",
+    "end": "Fri Nov 27 13:48:13 UTC 2026",
+    "exit": 1,
+    "sha256": "1f1a8e0b0cc7a5f986bea96aae6d5b5a57fe9c6511e35d84e282383c9466f601",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedLocatedWalk.v\", line 39, characters 132-143:\nError:\nIn environment\nG : list formula\np : nat -> term\nF : valid G p\nK : list formula\nf : nat -> nat\nm : mv G K f\nz : term\nI : derives K (Le (rn f Zero) (rn f (p 5)))\nD : derives K (at_digit (ren f p) (rn f Zero) z)\nq := ren f p : nat -> term\nff := moved G K f m p F : valid K (ren f p)\neq :=\n  ArithmeticNormalHistoryTraversal.digit_unique K \n    (q 6) (Succ (q 0)) Zero z (q 4) D\n    (ArithmeticNormalHistorySyntax.initial K (ren f p 0) \n       (ren f p 1) (ren f p 2) (ren f p 3) (ren f p 4) \n       (ren f p 5) (ren f p 6) (original ff))\n  : derives K (Eq z (q 4))\nThe term \"same_end ff\" has type \"derives K (Eq (ren f p 4) (ren f p 11))\"\nwhile it is expected to have type \"derives K (Eq (ren f p 4) (ren f p 7))\"\n(cannot unify \"ren f p 11\" and \"ren f p 7\")."
+  },
+  {
+    "log": "_build/marked-callee/check.bHmnk6",
+    "start": "Fri Nov 27 13:48:32 UTC 2026",
+    "end": "Fri Nov 27 13:48:35 UTC 2026",
+    "exit": 1,
+    "sha256": "878e7ccff75084ee07c6d1b58cecc34f8953d89898fdaea333c022f360175192",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedLocatedWalk.v\", line 59, characters 60-62:\nError: Syntax Error: Lexer: Undefined token"
+  },
+  {
+    "log": "_build/marked-callee/check.F17O3n",
+    "start": "Fri Nov 27 13:48:52 UTC 2026",
+    "end": "Fri Nov 27 13:48:54 UTC 2026",
+    "exit": 1,
+    "sha256": "9f79b6e9c79fa383f834e5fe5e423e022ec86e490321edcddabf695dfb0dbb13",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedLocatedWalk.v\", line 59, characters 60-62:\nError: Syntax Error: Lexer: Undefined token"
+  },
+  {
+    "log": "_build/marked-callee/check.R0Bwr3",
+    "start": "Fri Nov 27 13:49:54 UTC 2026",
+    "end": "Fri Nov 27 13:49:57 UTC 2026",
+    "exit": 1,
+    "sha256": "1c72206c263580be8edddcbf52a4392b71d039fcb4961a6eac01fbbbcc02971b",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedSuffixCompression.v\", line 75, characters 34-48:\nError: carrier is opaque."
+  },
+  {
+    "log": "_build/marked-callee/check.tnZKhH",
+    "start": "Fri Nov 27 13:52:59 UTC 2026",
+    "end": "Fri Nov 27 13:53:04 UTC 2026",
+    "exit": 1,
+    "sha256": "48b0c3cbdff56000b089e8d2039aa83a4357d7f7de9b3ff6cfbf0574b2258c9e",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCountedSuffix.v\", line 81, characters 1-55:\nError: Found no subterm matching\n\"rn ?M1282 (ArithmeticAffineIterationEnvelope.value ?M1279 ?M1280 ?M1281)\"\nin the current goal."
+  },
+  {
+    "log": "_build/marked-callee/check.B68nW6",
+    "start": "Fri Nov 27 13:54:30 UTC 2026",
+    "end": "Fri Nov 27 13:54:32 UTC 2026",
+    "exit": 1,
+    "sha256": "1d3525bcc80ee04f5befed269096ca8c945adb6385f92d268f26554970185e9b",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCountedObserver.v\", line 37, characters 7-15:\nError:\nIn environment\nG : list formula\nB, n, s, d, z : term\ngo :\n  forall (J : list formula) (f : nat -> nat) (R N H S O :\n...\nshift_term (Succ (up 4 B))) (Var 0))\n     :: map shift_formula J)\n    (co (rn (fun i : nat => S (4 + i)) B) (Var 4) \n       (Var 3) (Var 1) (rn (fun i : nat => S (4 + i)) n)\n       (rn (fun i : nat => S (4 + i)) s) (rn (fun i : nat => S (4 + i)) d)\n       (rn (fun i : nat => S (4 + i)) z))\"\nwith\n \"derives\n    (And (Le (Var 0) (shift_term (cap (Succ (up 4 B)))))\n       (om (shift_term (up 4 B)) (shift_term (Var 3))\n          (shift_term (Succ (up 4 B))) (Var 0))\n     :: map (rename_formula S)\n          (cm (up 4 B) (Var 3) (Var 2) (Var 1) (Var 0)\n           :: ArithmeticBoundedQuantifierBlocks.context 4 (cap (Succ B)) G))\n    (co (rn S (up 4 B)) (rn S (Var 3)) (rn S (Var 2)) \n       (rn S (Var 0)) (rn S (up 4 n)) (rn S (up 4 s)) \n       (rn S (up 4 d)) (rn S (up 4 z)))\"."
+  },
+  {
+    "log": "_build/marked-callee/check.cj56iX",
+    "start": "Fri Nov 27 13:54:59 UTC 2026",
+    "end": "Fri Nov 27 13:55:02 UTC 2026",
+    "exit": 1,
+    "sha256": "aa58eb79d90895b5f855b178965d6039b29c7e197f8084999c2a7fd678bfe585",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCountedObserver.v\", line 36, characters 33-49:\nError: The variable rename_term_comp was not found in the current\nenvironment."
+  },
+  {
+    "log": "_build/marked-callee/check.CaX4y3",
+    "start": "Fri Nov 27 13:55:49 UTC 2026",
+    "end": "Fri Nov 27 13:55:50 UTC 2026",
+    "exit": 1,
+    "sha256": "3bd2d271b49fe18efb8fddde289559d67c1ce967c0b8052d8b10cb79d748dac7",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCompressedRead.v\", line 8, characters 24-54:\nError: Unable to locate library\nArithmeticFusedCountedObserver with prefix PTSrk.SelfConsistency (while searching for a .vos file)."
+  },
+  {
+    "log": "_build/marked-callee/check.2pbC63",
+    "start": "Fri Nov 27 13:57:24 UTC 2026",
+    "end": "Fri Nov 27 13:57:29 UTC 2026",
+    "exit": 1,
+    "sha256": "def01eeb3c73d4b7ef89f61c03e61ad8ed201ccf9eca9a11d0963348aa5b23bf",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCompressedRead.v\", line 48, characters 54-55:\nError: Cannot infer this placeholder of type \"list formula\" in\nenvironment:\nG : list formula\nf : nat -> term\nt, z, i, O : \n...\n)) (up 2 (f 13)) (up 2 t) (up 2 z) \n         (up 2 i) (Var 1) (Var 0)\n       :: ArithmeticBoundedQuantifierBlocks.context 2\n            (ArithmeticNormalHistorySyntax.storage V) G)\n      (ArithmeticNormalHistorySyntax.point (up 2 V) \n         (up 2 (f 11)) (up 2 (f 13)) (up 2 t) (up 2 z) \n         (up 2 i) (Var 1) (Var 0))\nk := fun a : nat => 2 + a : nat -> nat\nq := ren k f : nat -> term\nwh :\n  derives\n    (ArithmeticNormalHistorySyntax.point (up 2 V) \n       (up 2 (f 11)) (up 2 (f 13)) (up 2 t) (up 2 z) \n       (up 2 i) (Var 1) (Var 0)\n     :: ArithmeticBoundedQuantifierBlocks.context 2\n          (ArithmeticNormalHistorySyntax.storage V) G)\n    (ArithmeticNormalHistorySyntax.history (up 2 V) \n       (up 2 (f 11)) (up 2 (f 13)) (up 2 t) (up 2 z) \n       (Var 1) (Var 0))"
+  },
+  {
+    "log": "_build/marked-callee/check.U2xiVq",
+    "start": "Fri Nov 27 13:58:16 UTC 2026",
+    "end": "Fri Nov 27 13:58:21 UTC 2026",
+    "exit": 1,
+    "sha256": "b2e5f120cd73ebb77febfbed9d9fc05bbe5e8499953221652f076107391c344d",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCompressedRead.v\", line 70, characters 1-63:\nError: The first term has type\n\"derives G (walk (compact (v 0) (v 1)) O (v 13) (f 10) (f 8) (f 7))\" while\nthe second term has incompatible type \"Set\"."
+  },
+  {
+    "log": "_build/marked-callee/check.dwfKZ9",
+    "start": "Fri Nov 27 13:58:43 UTC 2026",
+    "end": "Fri Nov 27 13:58:49 UTC 2026",
+    "exit": 1,
+    "sha256": "0d16b06b8b3b5431c5ef74b1316b5ad213292d1fb58571dda980a25a31d37a9f",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedScalarRead.v\", line 15, characters 59-62:\nError: Syntax error: '.' expected after [syntax_command] (in [vernac_aux])."
+  },
+  {
+    "log": "_build/marked-callee/check.IkGO7m",
+    "start": "Fri Nov 27 14:04:19 UTC 2026",
+    "end": "Fri Nov 27 14:05:53 UTC 2026",
+    "exit": 1,
+    "sha256": "3cf33f8cdd4b57f27da19a190f6fdfc04979d82601fdebeede1ac9f3426bbe76",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedPricedInterchange.v\", line 45, characters 1-99:\nError: The first term has type\n\"derives G\n   (Le (ArithmeticFusedInterchangePrice.prefix_cost P (a 11) (a 12))\n      (iterate 1500 v))\"\nwhile the second term has incompatible type \"Set\"."
+  },
+  {
+    "log": "_build/marked-callee/check.sC4m2N",
+    "start": "Fri Nov 27 14:06:34 UTC 2026",
+    "end": "Fri Nov 27 14:06:47 UTC 2026",
+    "exit": 1,
+    "sha256": "78fbd62e4be873c26c8140c7ed9fcd4574a31e398c4aa29c76a805278a729de8",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedNormalFork.v\", line 35, characters 1-353:\nError:\nIn environment\nG : list formula\nf : nat -> term\nv : term\nnn : derives G (Le (f 5) (iterate 1650 v))\ntt : derives G (Le \n...\nrate 1650 v))\nresource :=\n  (zero G v : ArithmeticFusedOuterRootPriceArithmetic.level G v Zero 0)\n  : ArithmeticFusedOuterRootPriceArithmetic.level G v Zero 0\nresource0 :=\n  (ArithmeticFusedOuterRootPriceArithmetic.next G v Zero 0 resource\n   :\n   ArithmeticFusedOuterRootPriceArithmetic.level G v (Succ Zero) 1)\n  : ArithmeticFusedOuterRootPriceArithmetic.level G v (Succ Zero) 1\nresource1 :=\n  (ArithmeticFusedOuterRootPriceArithmetic.plus G v \n     (f 8) (f 10) 1650 1650 zz uu\n   :\n   ArithmeticFusedOuterRootPriceArithmetic.level G v (Add (f 8) (f 10)) 1652)\n  : ArithmeticFusedOuterRootPriceArithmetic.level G v (Add (f 8) (f 10)) 1652\nThe term \"Datatypes.tt\" has type \"unit\" while it is expected to have type\n \"ArithmeticFusedOuterRootPriceArithmetic.level G v (f 6) 1650\"."
+  },
+  {
+    "log": "_build/marked-callee/check.F4aE9w",
+    "start": "Fri Nov 27 14:13:20 UTC 2026",
+    "end": "Fri Nov 27 14:14:10 UTC 2026",
+    "exit": 1,
+    "sha256": "9308b2fb286dea3572224b3cee7776ed93a5358b1b9750c3291fb8c05e7a9c67",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedCountedProductCut.v\", line 69, characters 57-59:\nError: The variable y_ was not found in the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.KwfXaX",
+    "start": "Fri Nov 27 14:19:02 UTC 2026",
+    "end": "Fri Nov 27 14:19:08 UTC 2026",
+    "exit": 1,
+    "sha256": "99de7b1a89082f261afba960df652babf4d606f9a7ba578adc5839fc0b982498",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedResidentBinderOffsets.v\", line 23, characters 0-5:\nError: This command does not support this attribute: local.\n[unsupported-attributes,parsing,default]"
+  },
+  {
+    "log": "_build/marked-callee/check.vSggzK",
+    "start": "Fri Nov 27 14:20:56 UTC 2026",
+    "end": "Fri Nov 27 14:21:07 UTC 2026",
+    "exit": 1,
+    "sha256": "ae1da134c02dc93ccbc405ff209ca88e19084e30811ba00d84df24d82fd6a580",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedResidentScene.v\", line 53, characters 72-73:\nError: Cannot infer this placeholder of type \"term\" in\nenvironment:\nG : list formula\nQ, K, N : parameters\nF : ArithmeticFus\n...\ns.qsize res)\n  : derives G (Le (normal_bound Q) v)\nnv :=\n  transitive G (nth 0 [Succ n; C; a; g] Zero) (normal_bound Q) v\n    (ArithmeticRankStampNodes.visible G Q (Succ n) C a g 0 source) qb\n  : derives G (Le (nth 0 [Succ n; C; a; g] Zero) v)\nnb := ArithmeticCallBounds.forget_successor G n v nv : derives G (Le n v)\nab :=\n  transitive G (nth 2 [Succ n; C; a; g] Zero) (normal_bound Q) v\n    (ArithmeticRankStampNodes.visible G Q (Succ n) C a g 2 source) qb\n  : derives G (Le (nth 2 [Succ n; C; a; g] Zero) v)\nnc := transitive G n v (iterate 1150 v) nb (increasing 1150 G v)\n  : derives G (Le n (iterate 1150 v))\nac :=\n  transitive G (nth 2 [Succ n; C; a; g] Zero) v (iterate 1150 v) ab\n    (increasing 1150 G v)\n  : derives G (Le (nth 2 [Succ n; C; a; g] Zero) (iterate 1150 v))"
+  },
+  {
+    "log": "_build/marked-callee/check.L17WeB",
+    "start": "Fri Nov 27 14:35:18 UTC 2026",
+    "end": "Fri Nov 27 14:35:56 UTC 2026",
+    "exit": 1,
+    "sha256": "c09f805ea7040c12e3fa43f7d3c1805296debb0946affe00a397172ac5585324",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedResidentStamp.v\", line 103, characters 171-174:\nError: Tactic failure:  Cannot find witness."
+  },
+  {
+    "log": "_build/marked-callee/check.qqDYX1",
+    "start": "Fri Nov 27 14:37:31 UTC 2026",
+    "end": "Fri Nov 27 14:38:09 UTC 2026",
+    "exit": 1,
+    "sha256": "861879cd57195aba59ab29ddfe80522d01210a38df93050ba14103064cbf409e",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedResidentChildren.v\", line 42, characters 21-60:\nError: The reference ArithmeticHereditaryNormalSyntax.normal was not found\nin the current environment. Did you mean\nArithmeticHereditaryNormalSetup.normal_table,\nArithmeticHereditaryNormalSetup.normal_model,\nArithmeticHereditaryNormalSetup.normal_bound,\nArithmeticHereditaryNormalSetup.entry_table,\nArithmeticHereditaryNormalSetup.entry_model,\nArithmeticHereditaryNormalSetup.worker_table,\nArithmeticHereditaryNormalSetup.worker_model,\nArithmeticHereditaryNormalSetup.parameters,\nArithmeticHereditaryNormalSetup.syntax_table,\nArithmeticHereditaryNormalSetup.entry_bound or\nArithmeticHereditaryNormalSetup.conditions?"
+  },
+  {
+    "log": "_build/marked-callee/check.UUOQj0",
+    "start": "Fri Nov 27 14:43:32 UTC 2026",
+    "end": "Fri Nov 27 14:43:36 UTC 2026",
+    "exit": 1,
+    "sha256": "3935438d8a33399360abd21a7f516616f7b820ab387d067cd104d927a8020510",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedResidentInduction.v\", line 5, characters 0-1041:\nError:\nCompiled library PTSrk.SelfConsistency.ArithmeticFusedRetainedSelectedDomain (in file /Users/akuklev/air/pts-rk/_build/marked-callee/overlay/ArithmeticFusedRetainedSelectedDomain.vo) makes inconsistent assumptions over library PTSrk.SelfConsistency.ArithmeticFusedRetainedPaidReturn"
+  },
+  {
+    "log": "_build/marked-callee/check.fHFSPa",
+    "start": "Fri Nov 27 14:44:20 UTC 2026",
+    "end": "Fri Nov 27 14:44:26 UTC 2026",
+    "exit": 1,
+    "sha256": "e307482ddf86e3287e925732c13049e4387dc4794c4df8d9740e9a0128f9fcc5",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedResidentInduction.v\", line 5, characters 0-1114:\nError:\nCompiled library PTSrk.SelfConsistency.ArithmeticFusedRetainedSelectedDomain (in file /Users/akuklev/air/pts-rk/_build/marked-callee/overlay/ArithmeticFusedRetainedSelectedDomain.vo) makes inconsistent assumptions over library PTSrk.SelfConsistency.ArithmeticFusedRetainedPaidReturn"
+  },
+  {
+    "log": "_build/marked-callee/check.CbKkeu",
+    "start": "Fri Nov 27 14:52:01 UTC 2026",
+    "end": "Fri Nov 27 14:52:06 UTC 2026",
+    "exit": 1,
+    "sha256": "248d569abcca85354718ea10aab47bb47c96aa712914a8ded737ed3e9e2d2c34",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedHiddenRawHistory.v\", line 32, characters 8-226:\nError:\nIn environment\nG : list formula\ne : nat -> term\nmid, stop : location\ngrade, v : term\nq : nat -> term\nwindow : win\n...\nithmeticTowerFixedIteration.advance 306\n             (ArithmeticTowerFixedIteration.advance 384 (index mid)))\n          (Succ grade))\n       (index stop))\n    (ArithmeticParallelTypedSpines.ArithmeticParallelTypedSpines.paid \n       (e 3) (e 5) (e 6)\n       (ArithmeticTowerFixedIteration.advance 384 (index mid))\n       (iterate 384 (digit mid)) (Succ grade))\n    (ArithmeticFusedHiddenSweepWindow.window window)\n  : derives G\n      (ArithmeticParallelTypedSpines.ArithmeticParallelTypedSpines.paid \n         (e 3) (e 5) (e 6)\n         (ArithmeticTowerFixedIteration.advance 384 (index mid))\n         (iterate 384 (digit mid)) (Succ grade))\nUnable to unify\n \"derives G (Le (ArithmeticSourceWindowBudget.Bounds.iterate 0 ?x) ?y)\"\nwith \"derives G (Le (iterate 384 (digit mid)) v)\"."
+  },
+  {
+    "log": "_build/marked-callee/check.bS0aFN",
+    "start": "Fri Nov 27 14:58:51 UTC 2026",
+    "end": "Fri Nov 27 14:58:59 UTC 2026",
+    "exit": 1,
+    "sha256": "ac4300f12baadbecdf9a108f876137d99ced32f6f1200d203783094d9c6e51bd",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedHiddenFactorHistories.v\", line 73, characters 13-61:\nError: The reference ArithmeticFusedPathDeclarationSquareRows.witness\nwas not found in the current environment. Did\n...\nngs,\nArithmeticFusedPathDeclarationSquare.plan_ren,\nArithmeticFusedPathDeclarationSquare.commute,\nArithmeticFusedPathDeclarationSquare.capacity,\nArithmeticFusedPathDeclarationSquare.readings_ren,\nArithmeticFusedPathDeclarationSquare.diagram_ren,\nArithmeticFusedPathDeclarationSquare.capacity_ren,\nArithmeticFusedPathDeclarationRawPrice.table,\nArithmeticFusedPathDeclarationRawPrice.named,\nArithmeticFusedPathDeclarationProductRanks.later,\nArithmeticFusedPathDeclarationProductRanks.incl,\nArithmeticFusedPathDeclarationProductRanks.fire,\nArithmeticFusedPathDeclarationRawPrice.shift,\nArithmeticFusedPathDeclarationProductRanks.qsize,\nArithmeticFusedPathDeclarationRawPrice.origin,\nArithmeticFusedPathDeclarationProductRanks.leaf or\nArithmeticFusedPathDeclarationProductRanks.ksize?"
+  },
+  {
+    "log": "_build/marked-callee/check.t3npzs",
+    "start": "Fri Nov 27 15:03:21 UTC 2026",
+    "end": "Fri Nov 27 15:03:51 UTC 2026",
+    "exit": 1,
+    "sha256": "22e301b83b9a907b4d7565d3145f11198782daa7ce2bd8a741ef351228724c1c",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedHiddenFactorRead.v\", line 89, characters 11-58:\nError: The reference ArithmeticGuardedJointHistoryReturn.open_prefix\nwas not found in the current environment."
+  },
+  {
+    "log": "_build/marked-callee/check.JNNigf",
+    "start": "Fri Nov 27 15:11:19 UTC 2026",
+    "end": "Fri Nov 27 15:12:09 UTC 2026",
+    "exit": 1,
+    "sha256": "a57ff8895f21796d112a117e47dcd47d1436f66d92e86f6e2347f0045ea6e36a",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedHiddenBinderFactors.v\", line 21, characters 98-125:\nError: The reference ArithmeticCallSyntax.invoke was not found in the current\nenvironment. Did you mean ArithmeticCallSyntax.invoke_subst,\nArithmeticCallSyntax.invoke_rename, ArithmeticCallSyntax.pair_subst or\nArithmeticCallSyntax.pair_rename?"
+  },
+  {
+    "log": "_build/marked-callee/check.uuY35I",
+    "start": "Fri Nov 27 15:13:34 UTC 2026",
+    "end": "Fri Nov 27 15:14:01 UTC 2026",
+    "exit": 1,
+    "sha256": "736c82e241c137bfd91f6989332f3f1c79e1e1c35157f80553bdd7e46cb31787",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedHiddenBinderFactors.v\", line 52, characters 59-102:\nError: The reference ArithmeticNormalCallBounds.both_head_rename\nwas not found in the current environment. Did you mean\nArithmeticNormalCallBounds.both_rename, ArithmeticNormalCallBounds.both_head,\nArithmeticNormalCallBounds.both_equal, ArithmeticNormalCallBounds.both_subst,\nArithmeticNormalCallBounds.second_head,\nArithmeticNormalCallBounds.first_head,\nArithmeticNormalCallBounds.kind_bound or\nArithmeticNormalCallBounds.equal_bound?"
+  },
+  {
+    "log": "_build/marked-callee/check.Y4BzP1",
+    "start": "Fri Nov 27 15:17:52 UTC 2026",
+    "end": "Fri Nov 27 15:17:53 UTC 2026",
+    "exit": 1,
+    "sha256": "6f975644f829ec7dc46b8067ea06faa77f7c677792449b2f145fa3bc4775873f",
+    "diagnostic": "File \"./_build/marked-callee/overlay/ArithmeticFusedResidentBetaCallee.v\", line 13, characters 1-32:\nError: Unable to locate library\nArithmeticFusedReadFiringGrades with prefix PTSrk.SelfConsistency (while searching for a .vos file)."
+  },
+  {
+    "log": "_build/marked-callee/check.eTiOCL",
+    "start": "Fri Nov 27 15:21:24 UTC 2026",
+    "end": "Fri Nov 27 15:21:55 UTC 2026",
+    "exit": 1,
+    "sha256": "8a6aaf502545c347c62743dda6d10df7abb1b12d01c6b17154256ee022b1c2ab",
+    "diagnostic": "File \"./_build/marked-callee/canonical-overlay/ArithmeticFusedResidentBetaCallee.v\", line 83, characters 82-84:\nError:\nIn environment\nG : list formula\nQ, K, N : parameters\nF : ArithmeticFusedSymbolicOffsetRoot.O.paramete\n...\nMap.mapped\n             Q F n k u C D)\n          (And (ArithmeticFusedPathDeclarationSelected.tracked Q F (r 3) k C)\n             (And\n                (ArithmeticFusedPathDeclarationOlderMap.ArithmeticFusedPathDeclarationOlderMap.tracked\n                   Q F (r 0) k C D)\n                (ArithmeticFusedOperandSourcePrefix.ArithmeticFusedOperandSourcePrefix.held\n                   Q F (r 0) (r 1) n k C)))\n          maps))\n    lk\n  : derives G\n      (ArithmeticTypingOffsetOrigin.ArithmeticTypingOffsetOrigin.offset F\n         Zero (Succ k) (r 3) (pi U V))\nThe term \"mf\" has type \"derives G (ArithmeticTypingOffsetSetup.conditions F)\"\nwhile it is expected to have type\n \"derives G\n    (ArithmeticTypingOffsetOrigin.ArithmeticTypingOffsetOrigin.offset \n       ?F ?k ?d ?t ?u)\"."
+  },
+  {
+    "log": "_build/marked-callee/check.kLnvHW",
+    "start": "Fri Nov 27 15:32:46 UTC 2026",
+    "end": "Fri Nov 27 15:33:22 UTC 2026",
+    "exit": 1,
+    "sha256": "9e340d335e207c5d3a6b86ce74b024a16aaf89da8a2f71300e531758215c7563",
+    "diagnostic": "File \"./_build/marked-callee/default-overlay/ArithmeticFusedResidentBetaReturn.v\", line 18, characters 0-288:\nError: Required library ArithmeticFusedResidentBetaOperand matches several\nfiles in path (found\n/Users/akuklev/air/pts-rk/_build/marked-callee/default-overlay/ArithmeticFusedResidentBetaOperand.vo and\n/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedResidentBetaOperand.vo)."
+  },
+  {
+    "log": "_build/marked-callee/check.x9w6Zr",
+    "start": "Fri Nov 27 15:35:19 UTC 2026",
+    "end": "Fri Nov 27 15:35:28 UTC 2026",
+    "exit": 1,
+    "sha256": "e0b196bfd0391a944c195a69847f6520361e984cdae319ef9435ff7e66f5b894",
+    "diagnostic": "File \"./_build/marked-callee/default-overlay/ArithmeticFusedResidentArgumentRead.v\", line 13, characters 0-437:\nError: Required library ArithmeticFusedResidentBetaOperand matches several\nfiles in path (found\n/Users/akuklev/air/pts-rk/_build/marked-callee/default-overlay/ArithmeticFusedResidentBetaOperand.vo and\n/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedResidentBetaOperand.vo)."
+  },
+  {
+    "log": "_build/marked-callee/check.DHhXqc",
+    "start": "Fri Nov 27 15:38:14 UTC 2026",
+    "end": "Fri Nov 27 15:39:10 UTC 2026",
+    "exit": 1,
+    "sha256": "9992e9dd379cf48b2464447bd7a3605cd952a15ce76be49944e774ef2ec6712d",
+    "diagnostic": "File \"/Users/akuklev/air/pts-rk/_build/marked-callee/single.7WCtzh/ArithmeticFusedResidentArgumentRead.v\", line 119, characters 1-207:\nError: e is already declared."
+  },
+  {
+    "log": "_build/marked-callee/check.mRDKVn",
+    "start": "Fri Nov 27 15:50:39 UTC 2026",
+    "end": "Fri Nov 27 15:51:31 UTC 2026",
+    "exit": 1,
+    "sha256": "21101829937fa8912c89826f1a27a4b04c4ca730b1537d3054b6cf0b18db8011",
+    "diagnostic": "File \"/Users/akuklev/air/pts-rk/_build/marked-callee/single.cELS24/ArithmeticFusedResidentSortReturn.v\", line 98, characters 150-161:\nError:\nIn environment\nM : parameters\nv, n, D, ar, ann, body, ca, av, cb, bv, c : term\n\n...\nerReadback.receipt\n          (rn\n             (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 1 g)\n             (syntax_bound (up_parameters 1 M)))\n          (rn\n             (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 1 g)\n             (syntax_table (up_parameters 1 M)))\n          (rn\n             (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 1 g)\n             (normal_bound (up_parameters 1 M)))\n          (rn\n             (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 1 g)\n             (normal_table (up_parameters 1 M)))\n          (up 1 (rn g n)) (up 1 (rn g ar))\n          (rn\n             (ArithmeticClauseRenaming.ArithmeticClauseRenaming.lift_many 1 g)\n             (Var 0))\n          (srt (up 1 (rn g c)))))\"."
+  },
+  {
+    "log": "_build/marked-callee/check.hC7RzI",
+    "start": "Fri Nov 27 15:56:01 UTC 2026",
+    "end": "Fri Nov 27 15:57:22 UTC 2026",
+    "exit": 1,
+    "sha256": "096116e0f60637e583c1a93107ab12f7e1504e3abf1cf87a78dc793ccdeebb7e",
+    "diagnostic": "File \"/Users/akuklev/air/pts-rk/_build/marked-callee/single.atVOyT/ArithmeticFusedResidentProjection.v\", line 57, characters 3-91:\nError: Tactic failure: Incorrect number of goals (expected 6 tactics)."
+  },
+  {
+    "log": "_build/marked-callee/check.gC3My6",
+    "start": "Fri Nov 27 15:57:36 UTC 2026",
+    "end": "Fri Nov 27 16:00:53 UTC 2026",
+    "exit": 1,
+    "sha256": "9b7ffd0c507d9f5055947cb83e877bfecf56645ea2db123f12fe67f7cf4b93b1",
+    "diagnostic": "File \"/Users/akuklev/air/pts-rk/_build/marked-callee/single.0rwpGe/ArithmeticFusedResidentProjection.v\", line 15, characters 42-75:\nError: Unable to locate library\nArithmeticFusedResidentSortReturn with prefix PTSrk.SelfConsistency (while searching for a .vos file)."
+  },
+  {
+    "log": "_build/marked-callee/check.Oprg8v",
+    "start": "Fri Nov 27 15:59:18 UTC 2026",
+    "end": "Fri Nov 27 15:59:20 UTC 2026",
+    "exit": 1,
+    "sha256": "6b297e44ed37a44a9abe3cdfbcb328844c729795d6b1e04d181d3588e06c5099",
+    "diagnostic": "File \"/Users/akuklev/air/pts-rk/_build/marked-callee/single.ZYVIvm/ArithmeticFusedResidentBodyRules.v\", line 8, characters 101-134:\nError: Unable to locate library\nArithmeticFusedResidentSortReturn with prefix PTSrk.SelfConsistency (while searching for a .vos file)."
+  }
+]

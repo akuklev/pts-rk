@@ -1,0 +1,67 @@
+{
+  "endpoint": "ManuscriptProductFinish.Endpoint.at_rule",
+  "type": "Wide.at_rule Classifier.joint RuleGraph.product_eq",
+  "budget": 8140,
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "method": "Sequential private compile on the pinned dependency objects.",
+  "units": {
+    "Install": {
+      "start": "2026-12-02T17:01:58.041539+00:00",
+      "end": "2026-12-02T17:02:02.549248+00:00",
+      "exit": 0,
+      "log": "_build/dec2-product-finish/Install.log",
+      "full_command": "_build/dec2-product-finish/Install.json",
+      "closed_reports": 1,
+      "sha256": {
+        "Install.v": "1b5e270f94c8bc0f198cc6e4d7ec7b62d9f114b1380e914b6f16b91a2e7092f3",
+        "Install.log": "4e8674b26978eefc1298730344dd6459d5c3c5b3cdf5bf609396a10fc58cdba0",
+        "Install.vo": "c05d5fa50df64eed6250a6e44ae9cdd4adab5df13859bc95019b8130f03126e8"
+      }
+    },
+    "Publish": {
+      "start": "2026-12-02T17:02:47.656703+00:00",
+      "end": "2026-12-02T17:02:54.824623+00:00",
+      "exit": 0,
+      "log": "_build/dec2-product-finish/Publish.log",
+      "full_command": "_build/dec2-product-finish/Publish.json",
+      "closed_reports": 1,
+      "sha256": {
+        "Publish.v": "c00c981db42a4dcd41be16ff4b4b3d1c293abc640a25625252876a28e4569139",
+        "Publish.log": "823047b87db21f1ba9af2477cd5f19e529ab969bc84b0599a3c99d783d29baa7",
+        "Publish.vo": "e5ee4a1fb8dbd5158ee6c13261a2bb5029e6f2fc3bbd7796c36093f45d06ab89"
+      }
+    },
+    "Endpoint": {
+      "start": "2026-12-02T17:03:12.045441+00:00",
+      "end": "2026-12-02T17:03:20.975944+00:00",
+      "exit": 0,
+      "log": "_build/dec2-product-finish/Endpoint.log",
+      "full_command": "_build/dec2-product-finish/Endpoint.json",
+      "closed_reports": 2,
+      "sha256": {
+        "Endpoint.v": "629c24dd9bfe98a8cee106ed562e6767ef6fbd94f775cf5bc802465ac2218bfb",
+        "Endpoint.log": "68fc422a4b730da1d338682ebd78e4fee7771126215ef9cac5ce1d1246f5c4bd",
+        "Endpoint.vo": "a9c4858779ee4d9b9999cf8637f2af0ab77473d4757086ee9d677f042885fc2f"
+      }
+    }
+  },
+  "dependencies": {
+    "ManuscriptBinderSources.Intake": {
+      "object": "/tmp/pts-rk-dec2-source-assembly/ManuscriptBinderSources/Intake.vo",
+      "sha256": "013dbed48863a353c54d6633b83f992fc12b9849ca13b9e8023df9ba5bf428f0"
+    },
+    "ManuscriptChangedBinders.Change": {
+      "object": "/Users/akuklev/air/pts-rk/_build/dec2-changed-domain/ManuscriptChangedBinders/Change.vo",
+      "sha256": "917e40c76e0972b5569c3b2f5ee852eb868bf3844d037bfd5056a21fd7319236"
+    },
+    "ManuscriptChangedDomain.Finish": {
+      "object": "/Users/akuklev/air/pts-rk/_build/dec2-changed-domain/Finish.vo",
+      "sha256": "edea56fcb3fcd0cedc06f92936a35c3153f84614e24132c99f3a74279f9801b9"
+    },
+    "ManuscriptBinderBudget.Wide": {
+      "object": "/tmp/pts-rk-dec2-source-assembly/ManuscriptBinderBudget/Wide.vo",
+      "sha256": "03250a7781e78ac5e93a48b0852f9e496b334e172b7f8ac95da8ca95e5fb7bca"
+    }
+  },
+  "dune_sha256": "382f8dfa5f6ae81cde618fdf76047217416ac57abca457c43c043ad0a458b8d3"
+}

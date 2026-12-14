@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptPhysicalLeftLambda)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass ManuscriptArithmeticDecoration
+  ManuscriptSourceCoherence ManuscriptFormationDepth ManuscriptFormationHeight ManuscriptFormationGraph
+  ManuscriptFormationOperator ManuscriptFormationJoin ManuscriptFormationEquality ManuscriptSourceDescendants
+  ManuscriptMeasuredBinder ManuscriptBinderSources))

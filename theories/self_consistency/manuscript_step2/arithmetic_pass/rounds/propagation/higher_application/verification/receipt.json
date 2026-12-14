@@ -1,0 +1,32 @@
+{
+  "endpoint": "ManuscriptHigherApplication.HigherApplication.checked",
+  "kind": "single-job incremental Rocq compile",
+  "version": "Rocq 9.2, OCaml 4.14.2",
+  "fresh_dependency_audit": false,
+  "exit_code": 0,
+  "assumptions": "Closed under the global context",
+  "compiler_commands": "run and args in incremental.tar.gz",
+  "artifacts": {
+    "ExampleTerms": {
+      "source_sha256": "52563d24d14e51f365b0e6af1553710da5bf53481209bc6a4967044b0efa80e7",
+      "object_sha256": "65ed41798ace5a1f09ed3a6a5349a706c48899b803459a0c7fdf686ddfc45543",
+      "compiler_log_sha256": "b091da762da200fc8f4f9e8b0c0872cf68c6c4f067a8890189e35d8116871d0d"
+    },
+    "PhysicalPass": {
+      "source_sha256": "a305f0514530fc5347c7037ce208121985309b112caca36e0e1788a851edb5f1",
+      "object_sha256": "98743c07485e6ea7d0f838a8acdca5f00ddfe8b53827da3aa7e1605fa30f0aa6",
+      "compiler_log_sha256": "8b7ade465fcc271265d72511031fc01bdbc159d988c4425317d966b923f053bb"
+    },
+    "Certificates": {
+      "source_sha256": "513d0397df5b28b8dec40a8f1e4b93600c0280a6c7fafb448d4ff0ff8a55c438",
+      "object_sha256": "18ca2a454493dcef062efcace02a7c9b67dd3ff3192ba7cd05e99f0849035bcb",
+      "compiler_log_sha256": "d44a94034eded9e848715953fc75cdb7b4fc7f7215921bb4847aad98f842f251"
+    },
+    "HigherApplication": {
+      "source_sha256": "16700681932aa11b2ae09461f6639f836315ff5517f13c4cbebdc865a629ae56",
+      "object_sha256": "174b681ed8c9fb5518c61bb3aa5a8d6343d73533510f050609dcbfa17e6b71e3",
+      "compiler_log_sha256": "73cbeecbca72029e5ec3aa4b78792a7beb60fd9bb4acda6ba9cbf1e15bf9f08a"
+    }
+  },
+  "logs_sha256": "e50ad1fbf496ab2f24fc8f35b0ae6171c4b77129342eed8917f7bf0aea8e9319"
+}

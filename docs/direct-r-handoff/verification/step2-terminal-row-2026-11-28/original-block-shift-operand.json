@@ -1,0 +1,370 @@
+{
+  "workspace_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "toolchain": "Rocq 9.2 / OCaml 4.14.2",
+  "fresh_directory": "verify-vc_tedue",
+  "import": "From OperandOffset Require Caller Original Slots BetaSlot BetaSquare.",
+  "loadpath": [
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x",
+    "OperandOffset"
+  ],
+  "exports": [
+    "Slots.typing",
+    "Slots.equality",
+    "SquarePrice.fits",
+    "BetaSquare.result",
+    "BetaSlot.beta",
+    "Original.operand",
+    "Caller.offer"
+  ],
+  "original_slots": {
+    "closed_with_frame_WF_and_classification": [
+      0,
+      1,
+      2,
+      7,
+      8,
+      9,
+      10,
+      15
+    ],
+    "uses_bounded_child_frame": [
+      11
+    ],
+    "remaining": [
+      3,
+      4,
+      5,
+      6,
+      12,
+      13,
+      14
+    ]
+  },
+  "square_price": {
+    "exponential_depth": 9,
+    "polynomial_depth": 134,
+    "proved_tower_rows": 17,
+    "existing_caller_room": 135
+  },
+  "stages": [
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Requests.v",
+      "start_utc": "2026-11-29T09:02:50.002359+00:00",
+      "finish_utc": "2026-11-29T09:02:54.307604+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Requests.log",
+      "log_sha256": "f2d63afa02a507ce67fbb238d8ef00560fd2b8560292604cb370cbf6ab7a154d",
+      "closed_reports": 2
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Open.v",
+      "start_utc": "2026-11-29T09:02:54.308504+00:00",
+      "finish_utc": "2026-11-29T09:02:59.260259+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Open.log",
+      "log_sha256": "dfdbb086c87ea96dc01a09e2ae76767a9db76ce77141c5f0bd1a06b6bd478203",
+      "closed_reports": 0
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh OffsetFacts.v",
+      "start_utc": "2026-11-29T09:02:59.261012+00:00",
+      "finish_utc": "2026-11-29T09:03:04.085690+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/OffsetFacts.log",
+      "log_sha256": "f9429972d84174d1bc4483ee03cb82fa85f61d44fca7c31030760a4b5d8cf7e8",
+      "closed_reports": 0
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Children.v",
+      "start_utc": "2026-11-29T09:03:04.089980+00:00",
+      "finish_utc": "2026-11-29T09:03:09.001265+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Children.log",
+      "log_sha256": "9ea1c1ebbb3d3c52eb4acafd118f6d98ebfc0c8ec8b7dd7d00a5f4fc3d312f3e",
+      "closed_reports": 0
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Instance.v",
+      "start_utc": "2026-11-29T09:03:09.003692+00:00",
+      "finish_utc": "2026-11-29T09:03:14.809262+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Instance.log",
+      "log_sha256": "f41824bacd63af14f0799c60989798a2c3175af3255e67b7ddd7eefd1473f7df",
+      "closed_reports": 0
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh AtOffset.v",
+      "start_utc": "2026-11-29T09:03:14.810350+00:00",
+      "finish_utc": "2026-11-29T09:03:19.649740+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/AtOffset.log",
+      "log_sha256": "652a34484ec622010a4ebc46bdc4c4c0b6d1d2f98705176dc3111c8242f47830",
+      "closed_reports": 1
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Admission.v",
+      "start_utc": "2026-11-29T09:03:19.650425+00:00",
+      "finish_utc": "2026-11-29T09:03:27.083458+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Admission.log",
+      "log_sha256": "8c7e0234d4501aede6b6052032b1cc2196d0bf9230b09cea602d1f8da36a3269",
+      "closed_reports": 1
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Align.v",
+      "start_utc": "2026-11-29T09:03:27.085579+00:00",
+      "finish_utc": "2026-11-29T09:03:33.556228+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Align.log",
+      "log_sha256": "0b88d54e1d0766e28e53b563bdd309e8b2dcf560e4b7147ef5131410196835d8",
+      "closed_reports": 0
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Slots.v",
+      "start_utc": "2026-11-29T09:03:33.558001+00:00",
+      "finish_utc": "2026-11-29T09:03:45.294848+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Slots.log",
+      "log_sha256": "46738ec06741f69905f75a9d4de16c2a344ee9fdd3d577305dc3887e524d3577",
+      "closed_reports": 2
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Contexts.v",
+      "start_utc": "2026-11-29T09:03:45.296559+00:00",
+      "finish_utc": "2026-11-29T09:03:54.194724+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Contexts.log",
+      "log_sha256": "62357cd9984e3b4848e4b419f50289c69f1c22428f913ef06109ef8bd7f2b6e2",
+      "closed_reports": 2
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh SquarePrice.v",
+      "start_utc": "2026-11-29T09:03:54.195627+00:00",
+      "finish_utc": "2026-11-29T09:03:56.426288+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/SquarePrice.log",
+      "log_sha256": "b8726c55ff3916745a2153bbc32f112dfd5140e1a2466231289ee5aad937975e",
+      "closed_reports": 1
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh SquareWorld.v",
+      "start_utc": "2026-11-29T09:03:56.427530+00:00",
+      "finish_utc": "2026-11-29T09:04:09.122651+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/SquareWorld.log",
+      "log_sha256": "509fc97b6c38fcbcfe3d1194776d466e003f863a9afcfdc68a996318d787a74d",
+      "closed_reports": 1
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh BetaSquare.v",
+      "start_utc": "2026-11-29T09:04:09.126627+00:00",
+      "finish_utc": "2026-11-29T09:04:16.599956+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/BetaSquare.log",
+      "log_sha256": "190462a53d21518199b350a8e874edddc57e57322556fa2b11346a1c933e7ea3",
+      "closed_reports": 2
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Returning.v",
+      "start_utc": "2026-11-29T09:04:16.600989+00:00",
+      "finish_utc": "2026-11-29T09:04:25.103842+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Returning.log",
+      "log_sha256": "28001f763e82c1a1034e4a4c3e5f63d49c6d2bbeecd29c5df6f06b788b006963",
+      "closed_reports": 2
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh BetaNode.v",
+      "start_utc": "2026-11-29T09:04:25.104587+00:00",
+      "finish_utc": "2026-11-29T09:04:30.997844+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/BetaNode.log",
+      "log_sha256": "101e00fd8668b044d9494cd7ab3a35ab9688e5ffe0d491ada8afb2cf815a69a5",
+      "closed_reports": 1
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh BetaSlot.v",
+      "start_utc": "2026-11-29T09:04:30.998861+00:00",
+      "finish_utc": "2026-11-29T09:04:38.651478+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/BetaSlot.log",
+      "log_sha256": "f7c329e77106568a0e9f8c26ae22bdd46ab873a90077199bea7a810dcb6d7293",
+      "closed_reports": 1
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Unique.v",
+      "start_utc": "2026-11-29T09:04:38.652766+00:00",
+      "finish_utc": "2026-11-29T09:04:43.449042+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Unique.log",
+      "log_sha256": "f6f20803871f46bf006a64b91f421b830c047ed79e8f722536a91b31706bce26",
+      "closed_reports": 0
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Equalities.v",
+      "start_utc": "2026-11-29T09:04:43.449622+00:00",
+      "finish_utc": "2026-11-29T09:04:48.858327+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Equalities.log",
+      "log_sha256": "1e8152eb6aad5e3d987d37a2ee8b48f1edafa3f54b0cca5200d0977b9e6a3215",
+      "closed_reports": 0
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Edges.v",
+      "start_utc": "2026-11-29T09:04:48.859028+00:00",
+      "finish_utc": "2026-11-29T09:04:54.037630+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Edges.log",
+      "log_sha256": "bc67ff0ab846dfd2113ebb03b76616421b0411d1c24e2f04ec9ea263bdf5fe10",
+      "closed_reports": 1
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Joints.v",
+      "start_utc": "2026-11-29T09:04:54.038563+00:00",
+      "finish_utc": "2026-11-29T09:04:57.934672+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Joints.log",
+      "log_sha256": "ae0ab47ba84786705497301839e03e079a686174ff5752cf11a117459b725a9e",
+      "closed_reports": 1
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh EqualitySlots.v",
+      "start_utc": "2026-11-29T09:04:57.935260+00:00",
+      "finish_utc": "2026-11-29T09:05:05.409858+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/EqualitySlots.log",
+      "log_sha256": "21f0e89ec82f1000263119cf9ba5d190cd3f4c17cf57d694ce3408798729f7b0",
+      "closed_reports": 3
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Sort.v",
+      "start_utc": "2026-11-29T09:05:05.410513+00:00",
+      "finish_utc": "2026-11-29T09:05:12.336614+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Sort.log",
+      "log_sha256": "46dbfd17a8e594d4fe1c0afd1831ee856b10feab783b83d49f35cbc131d97656",
+      "closed_reports": 1
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Original.v",
+      "start_utc": "2026-11-29T09:05:12.338253+00:00",
+      "finish_utc": "2026-11-29T09:05:23.738478+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Original.log",
+      "log_sha256": "bc89aca92541a950c604a9cad568deca6f002c615559bbcad047bacdecf797cf",
+      "closed_reports": 2
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh Caller.v",
+      "start_utc": "2026-11-29T09:05:23.743899+00:00",
+      "finish_utc": "2026-11-29T09:05:36.402392+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/Caller.log",
+      "log_sha256": "71d1ad340e25571d2f340a4927464aa61536bf38dfcaf9ba92f2467e62c6ecde",
+      "closed_reports": 2
+    },
+    {
+      "command": "OFFSET_BUILD=/Users/akuklev/air/pts-rk/_build/step2-remote/operand-offset.Gjqt0v4x/verify-vc_tedue bash check.sh kernel -norec OperandOffset.Requests -norec OperandOffset.Open -norec OperandOffset.OffsetFacts -norec OperandOffset.Children -norec OperandOffset.Instance -norec OperandOffset.AtOffset -norec OperandOffset.Admission -norec OperandOffset.Align -norec OperandOffset.Slots -norec OperandOffset.Contexts -norec OperandOffset.SquarePrice -norec OperandOffset.SquareWorld -norec OperandOffset.BetaSquare -norec OperandOffset.Returning -norec OperandOffset.BetaNode -norec OperandOffset.BetaSlot -norec OperandOffset.Unique -norec OperandOffset.Equalities -norec OperandOffset.Edges -norec OperandOffset.Joints -norec OperandOffset.EqualitySlots -norec OperandOffset.Sort -norec OperandOffset.Original -norec OperandOffset.Caller",
+      "start_utc": "2026-11-29T09:05:36.407949+00:00",
+      "finish_utc": "2026-11-29T09:05:48.799043+00:00",
+      "exit": 0,
+      "log": "verify-vc_tedue/kernel.log",
+      "log_sha256": "ebdb9ada5ceaa2d41b74ed4e571728ecbcb26d40cf3e68b7f28b01058c8bbd43",
+      "closed_reports": 0
+    }
+  ],
+  "kernel_scope": "All listed private roots checked with -norec. Imported objects are trusted by this focused run.",
+  "sources_and_live_objects_sha256": {
+    "Requests.v": "d0377bb58391172f1b7f0889547ba3cb19d36755e7f0fbef7ff410c11fdfa1a7",
+    "Requests.vo": "4b9464e7e956e560b5dca28d93dec9c777493a723e4854f4eecb906cf78c004d",
+    "Open.v": "7bcf815f2681bbebf624897b59a0dbd439d1bbe3c1ac2f76005628debc088b00",
+    "Open.vo": "793d951c0fab1ea62da785e5dbc28a91a7036a8b11b54f886dd1444b3701fb24",
+    "OffsetFacts.v": "0b2ba2076a91759f213c791a13f175736ba54dccf03c457fbbc57f7ae47c515b",
+    "OffsetFacts.vo": "730edd728015c680c4c4cae2210508a4d408a26a5c2f490525f5b7609dfdb981",
+    "Children.v": "21f4f507af9ef105c42c4962438fe9470d79d07cceab94b20c8308771adc6508",
+    "Children.vo": "6ff24273aa2e5b2964ecd08f1baf74b387cd7975c63becc7f8ef9fcea384459d",
+    "Instance.v": "bc5de2a984c4fbfcded071ab58dd5c804fd26d60fdfbcf47f300835e641cfb90",
+    "Instance.vo": "3378496a310cb3f532299dc62b439528202def43a9586cdeaa31075760dfc8b1",
+    "AtOffset.v": "eedc6e6ee52447d4541f12fbdc260a60ac353c77e159f352d8ad92b0228b297f",
+    "AtOffset.vo": "be97d857f112d04be617539a179ea7e3aaf5fe7520d4969244955b709bd982df",
+    "Admission.v": "af873674d987bc10d36984a6436f5f01050a98263b5223e614e2f0f282090588",
+    "Admission.vo": "6426c227fdf84fa92999ce72186e711d486033b27d9e5d0aba080f679c5ac7dc",
+    "Align.v": "281c232a6c160718ee74f01aa52c19154fd5b091b385e43ca43aa8da915ca5a2",
+    "Align.vo": "f6dd1e73793b0e25703e27b6af34cd515af90c00324cbc49c64d556b5c35f233",
+    "Slots.v": "240f2c9abea5fb008a6e88100f5110f3ac4c9af742f732a8e33dba3f7b3499af",
+    "Slots.vo": "2ea67de8ff667cb97dde7f23b667809b309e1f415e1c6c779ecf0210a7b6f42d",
+    "Contexts.v": "fd3633673d2273aad5c19951a05026de1f5ae1fadd52957225671d651fcccfe9",
+    "Contexts.vo": "55916329cb3c4e26e8a9085f14396a94cb775babc891fcebd41fd815043f646c",
+    "SquarePrice.v": "21e9a9bbc2a9ba0b0ef50a87ad60559cf39da45606e7052017f488c7106bb90b",
+    "SquarePrice.vo": "cd2b08e85c688fe7a02c5257d87a183fd25f65c53224124d3e8a06b1f392cd5b",
+    "SquareWorld.v": "d0b50dc8ea64836b5f3ef48944e3d2bc86ea6cc39217910378681e091f8bc13f",
+    "SquareWorld.vo": "3554307fc10dba2b0cbab8c74c47eee929d48c1a2b73d54c5c05b6e7e81e5a73",
+    "BetaSquare.v": "9c779c160544786a3b81cc110e19ece98812ada3bd61c12439a493b83c40d7ad",
+    "BetaSquare.vo": "52cd09e3362e48b8c41a363c5c2d7a199b236bc7f914ff10f8b6201cc4569c01",
+    "Returning.v": "c77896db6a3895c2e4c7b418d2761b70b734902eef9f3b64ec076ecefbebd1ee",
+    "Returning.vo": "4eba45ab233476edd488d9cbe55c90e3fd1d89eb42a960c09b6050b984a6622a",
+    "BetaNode.v": "e4bbbf6fd7399dc027af72d2abf41505da03e6cc0ba255a0f1f3a0af13be853e",
+    "BetaNode.vo": "0363e47f6e923123282a49a2c0654d9fec8b5f3f70d794c124cfa63b73c7458b",
+    "BetaSlot.v": "d2c7b280d2dd0413624fbfbd5a48e25d49626742f2a49bdecb8c75ae53de3b9d",
+    "BetaSlot.vo": "b0e5ae8244beab50517bc82a7e55430e18d0cd057285e09840905e2cd4dd873d",
+    "Unique.v": "a694363513bcee6312bd34837a7506cce091dc2d5698ee79eef95199dc2d093d",
+    "Unique.vo": "702c86997381f2250e57adb6f1bc168a5fe33862de16caadb3898263cfcd815b",
+    "Equalities.v": "0c4083a4afb17be314d4a5981c083a464c62d893797d0903d5fe5cad3dcf48c1",
+    "Equalities.vo": "2cf4d01581bcc3453dc9f3f35f72b21fd01a2a424312292cf7a1aea0d5a958b3",
+    "Edges.v": "ee9b8c2568e580ab5fcfff6e655a7e3592c8243e84d0fbdfe16ada5c82c2bbd7",
+    "Edges.vo": "3b43529ca974b9f81be97c337b856632ab40a4030763b260d378e51db965f986",
+    "Joints.v": "410f58e8f7d95a3a5994a0caef04aeee5639a71ece223f1bb24cfff914c9938a",
+    "Joints.vo": "0fd1745bb8768041c1c5f18612c0e589fa22198c9287e4f6f516f671a1b7954a",
+    "EqualitySlots.v": "cfdd043656350f342af11a4b1104a045564bf588193ae1137de0b8bdef98e4e9",
+    "EqualitySlots.vo": "1680b32617d5ee9cf1db160052c7474429531d996ed0a5a9102847b0ce8d320b",
+    "Sort.v": "d252c7c8ebee5d39c0cdc364beb5b7b52c5e2cc2c92506ef386ea1f1c2c5dcba",
+    "Sort.vo": "8b3056545b124650a77e36c0a72e93eb4b4fa224ff9476e7ba80bd8a8d368b5f",
+    "Original.v": "9979bfbab9e6d5f354df3d1368f40689587f87354af70d2811e85dca58b30975",
+    "Original.vo": "0a200c9ccbee2f3556241c09dac9c1d8466a65674d29ce158d62724dbe0bcfbe",
+    "Caller.v": "2dd49a3e68448b6ed7c63f442ae43bfa380d9afd6dd896858aa5da1499bbb041",
+    "Caller.vo": "7f3a48e04e582bf819a4f26f3ca86593e932cb77ee7c50abbf18b29f5c792a01"
+  },
+  "fresh_objects_sha256": {
+    "Requests.vo": "4b9464e7e956e560b5dca28d93dec9c777493a723e4854f4eecb906cf78c004d",
+    "Open.vo": "793d951c0fab1ea62da785e5dbc28a91a7036a8b11b54f886dd1444b3701fb24",
+    "OffsetFacts.vo": "730edd728015c680c4c4cae2210508a4d408a26a5c2f490525f5b7609dfdb981",
+    "Children.vo": "6ff24273aa2e5b2964ecd08f1baf74b387cd7975c63becc7f8ef9fcea384459d",
+    "Instance.vo": "3378496a310cb3f532299dc62b439528202def43a9586cdeaa31075760dfc8b1",
+    "AtOffset.vo": "be97d857f112d04be617539a179ea7e3aaf5fe7520d4969244955b709bd982df",
+    "Admission.vo": "6426c227fdf84fa92999ce72186e711d486033b27d9e5d0aba080f679c5ac7dc",
+    "Align.vo": "f6dd1e73793b0e25703e27b6af34cd515af90c00324cbc49c64d556b5c35f233",
+    "Slots.vo": "2ea67de8ff667cb97dde7f23b667809b309e1f415e1c6c779ecf0210a7b6f42d",
+    "Contexts.vo": "55916329cb3c4e26e8a9085f14396a94cb775babc891fcebd41fd815043f646c",
+    "SquarePrice.vo": "cd2b08e85c688fe7a02c5257d87a183fd25f65c53224124d3e8a06b1f392cd5b",
+    "SquareWorld.vo": "3554307fc10dba2b0cbab8c74c47eee929d48c1a2b73d54c5c05b6e7e81e5a73",
+    "BetaSquare.vo": "52cd09e3362e48b8c41a363c5c2d7a199b236bc7f914ff10f8b6201cc4569c01",
+    "Returning.vo": "4eba45ab233476edd488d9cbe55c90e3fd1d89eb42a960c09b6050b984a6622a",
+    "BetaNode.vo": "0363e47f6e923123282a49a2c0654d9fec8b5f3f70d794c124cfa63b73c7458b",
+    "BetaSlot.vo": "b0e5ae8244beab50517bc82a7e55430e18d0cd057285e09840905e2cd4dd873d",
+    "Unique.vo": "702c86997381f2250e57adb6f1bc168a5fe33862de16caadb3898263cfcd815b",
+    "Equalities.vo": "2cf4d01581bcc3453dc9f3f35f72b21fd01a2a424312292cf7a1aea0d5a958b3",
+    "Edges.vo": "3b43529ca974b9f81be97c337b856632ab40a4030763b260d378e51db965f986",
+    "Joints.vo": "0fd1745bb8768041c1c5f18612c0e589fa22198c9287e4f6f516f671a1b7954a",
+    "EqualitySlots.vo": "1680b32617d5ee9cf1db160052c7474429531d996ed0a5a9102847b0ce8d320b",
+    "Sort.vo": "8b3056545b124650a77e36c0a72e93eb4b4fa224ff9476e7ba80bd8a8d368b5f",
+    "Original.vo": "0a200c9ccbee2f3556241c09dac9c1d8466a65674d29ce158d62724dbe0bcfbe",
+    "Caller.vo": "7f3a48e04e582bf819a4f26f3ca86593e932cb77ee7c50abbf18b29f5c792a01"
+  },
+  "selected_dependencies_sha256": {
+    "_build/cut-transform.WTGPY7N8/Projected.vo": "227218df2f3526de2281c88be29bd38e564dc40883b34526cba69e9f08ca5ce3",
+    "_build/cut-local.EzM8RUF1/OperandFrame.vo": "9a578d7571cd63cf43fef16937878dbc72fa727c67cbd222bdf7135caf5eeb40",
+    "_build/cut-operand-port.GuDdDNRT/OriginClassifier.vo": "736f04b9967cb8f6fd1dfb215d0818157601a1521661e7b467dadbdaf47980e2",
+    "_build/cut-operand-port.GuDdDNRT/Offer.vo": "8ec2f4119770fa5691344c8886d204cd60056f4660335d1eb93accd2c5cd2d74",
+    "_build/cut-operand-port.GuDdDNRT/Lift.vo": "c175389a62112514686fa4ba07220213888b4e75dcc74e1eea1c7b621be61481",
+    "_build/cut-local.EzM8RUF1/World.vo": "f43dc4ae50a205b71a9db651c1bcdd3d24c4b3e2f19881c80cc842f7d0d6fb6a",
+    "_build/step2-cut-simple/LeafReplay.vo": "d7f374ed38dcd14419e650abeb80bab3847f6512378d3ec913c4e96242cfa062",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/ArithmeticOffsetSubstitution.vo": "416b265b863e94b8ece8ed75f526e56053af90d2c1828b3f1ec11059b081ecbd"
+  },
+  "scripts_sha256": {
+    "check.sh": "56fac5e5a46d505a223172930fad53b8cd14250cbf60a0bb0aa140231e93bbc6",
+    "verify.py": "251c4ee93dd9ea8f759dce2836598de11a1a8dd0c86f74196aaf210c6686fe51"
+  },
+  "archive": "original-block-shift-operand.tar.gz",
+  "archive_sha256": "6d27865bf81ad71c5f36721bd8b9f46d60d4de7769ae10a70962e63e10e6771a"
+}

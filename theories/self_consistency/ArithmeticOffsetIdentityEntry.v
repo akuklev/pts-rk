@@ -2,7 +2,7 @@
     induction and installed in the supported environment at the current
     context. The identity supplies both lookup and classifier replacement. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticIdentityReplaceSetup ArithmeticIdentityReplaceSyntax ArithmeticIdentityReplaceOperations ArithmeticIdentityReplacementTotality
@@ -29,7 +29,7 @@ Local Abbreviation start W L P J m h n E i a A:=(ArithmeticFusedFutureOffsetEntr
 Definition scopes L n a A:=And
  (fact (ArithmeticOffsetEnvironmentSetup.base_table L) (Succ (ArithmeticOffsetEnvironmentSetup.base_bound L)) Scope [n;unary TVar a])
  (fact (ArithmeticOffsetEnvironmentSetup.base_table L) (Succ (ArithmeticOffsetEnvironmentSetup.base_bound L)) Scope [n;A]).
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let D:=constr:(and_right _ _ _ H) in getH D].
+Local Ltac getH H := ea_project H.
 Definition from_identity G I W L P J m h n E i a A
  (M:derives G (ArithmeticFusedSpineDuplicate.identity_origin I (K W)))
  (R:derives G (ArithmeticFusedFutureOffsetEntries.ready (frame W L P J m h n E i a A)))

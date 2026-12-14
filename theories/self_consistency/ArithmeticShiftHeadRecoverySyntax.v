@@ -1,6 +1,6 @@
 (** Recover original Shift while retaining one ceiling for all literal heads. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
@@ -34,10 +34,10 @@ Lemma point_subst B R W T D t k u s : subst_formula s (point B R W T D t k u)=
 Proof. unfold point;cbn [subst_formula];rewrite !fact_subst,invoke_subst;reflexivity. Qed.
 Lemma at_rename B R W T D t f : rename_formula f (at_code B R W T D t)=
  at_code (rename_term f B) (rename_term f R) (rename_term f W) (rename_term f T) (rename_term f D) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst B R W T D t s : subst_formula s (at_code B R W T D t)=
  at_code (subst_term s B) (subst_term s R) (subst_term s W) (subst_term s T) (subst_term s D) (subst_term s t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst B R W T D t : inst t (property B R W T D)=at_code B R W T D t.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename B R W T D f : rename_formula (lift_rename f) (property B R W T D)=

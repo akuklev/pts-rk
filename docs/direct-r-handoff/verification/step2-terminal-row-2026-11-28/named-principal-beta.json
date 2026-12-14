@@ -1,0 +1,94 @@
+{
+  "audit_exit": 0,
+  "audited_new": 14,
+  "binding": "NamedBeta",
+  "inputs": 3192,
+  "kernel": "run-kernel.CaCkxm",
+  "kernel_exit": 0,
+  "prior_covered": 3178,
+  "pristine": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "stages": {
+    "Context": {
+      "closed": 1,
+      "exit": 0,
+      "run": "run-Context.N3Teof",
+      "source": "55c9c17c36f6b590e099b991a3019cabe0aec80da2e6a2875ea508d06149485e",
+      "vo": "00a43d778471796b86c55b8101fbeebb0a0d512568ba2dedd84595ac927eff17"
+    },
+    "Entry": {
+      "closed": 2,
+      "exit": 0,
+      "run": "run-Entry.o8K0tg",
+      "source": "d50e0b38b19e8fb960b68af90b6c68ffd9db0c0dd14da802d93e107107236976",
+      "vo": "e3dd83e44d47e3990520088878d0162e0f6defcff9c152a5436086a8ca47a4d9"
+    },
+    "Equality": {
+      "closed": 1,
+      "exit": 0,
+      "run": "run-Equality.UlhqIO",
+      "source": "0c1f00b03f04555db15702ebdc3808062ed7c8583683dcfb0a7ed3029ff10558",
+      "vo": "c425db965befe72d60a20614fdb2218476dae5a69b5c9c8b41e9927c732f6e96"
+    },
+    "Named": {
+      "closed": 3,
+      "exit": 0,
+      "run": "run-Named.CxpRNI",
+      "source": "464298449080a89ced600c7a0b84b56e1f9c05fb31f6c5039f109c4e51d904af",
+      "vo": "c7a4e5f5a155108d8d87682e17f44e41db124ed1686461ad1524c47f3e5a43d8"
+    },
+    "Pattern": {
+      "closed": 0,
+      "exit": 0,
+      "run": "run-Pattern.fMlVdV",
+      "source": "33959912090d23a8710ed530060099de75279a436cdc5187018e232693ca834b",
+      "vo": "4e1bdb8868bfe8446a5152acd1963f4819b212ce939c8b02f02959b3836b9fd4"
+    },
+    "PriceTest": {
+      "closed": 1,
+      "exit": 0,
+      "run": "run-PriceTest.XWclGA",
+      "source": "06fb59ea94ee238f9f20f58ede1fcfadfba17cfbbeca928ebb0c75f3a0c5d421",
+      "vo": "738abbf384d77b8141d89d56a9abea8b57b2cf6be4854f786137469b93248dd4"
+    },
+    "Product": {
+      "closed": 1,
+      "exit": 0,
+      "run": "run-Product.theYF4",
+      "source": "d694f92ce3d8b8902e43297ed1469d813b7f9609c06cbf9632686d1e71d7f861",
+      "vo": "ecff383e54baf0aaf406862352802657467964001bfc4f4bce7b6d1656f3c87c"
+    },
+    "Residual": {
+      "closed": 1,
+      "exit": 0,
+      "run": "run-Residual.giqOGo",
+      "source": "c3266b2104b49733d9082ab961eca6d7b4b59e4ee049f86976b33cec3671ef0d",
+      "vo": "c5bf1b111eefad8fea7e8a5de4f78bc6f25d91123e6a41c03ddd825abc79b275"
+    },
+    "Signed": {
+      "closed": 2,
+      "exit": 0,
+      "run": "run-Signed.lBe9xO",
+      "source": "782b9c33d1c15f306f51f103a4c6965b6b093ef8a5e1b9a31e6b5c9dca183735",
+      "vo": "8bb89ca35530b0e1c918fcdd8e5be48f5cbd07ebd2b2dd5bc692d9f5f3b27671"
+    },
+    "Target": {
+      "closed": 3,
+      "exit": 0,
+      "run": "run-Target.xVFhgL",
+      "source": "0c89297ae52592225c08bccddf1ce15edf8eedb05220863c619b6817e0a6d7c1",
+      "vo": "ca363237db8db463dad297c397e46f94366260897b5fbe7ca86c40e9b7decdab"
+    },
+    "Typing": {
+      "closed": 1,
+      "exit": 0,
+      "run": "run-Typing.WSXU3W",
+      "source": "d3946932c434556bc76e1a25bab659f1ffcd9f9d566bfca3602f61a0366d4e4c",
+      "vo": "67e417b312cce91bdce9925043e531b551327d6b11735c976fc0a1848ab26b77"
+    }
+  },
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "archive": "named-principal-beta.tar.gz",
+  "archive_sha256": "37d1cc8a3f5972e851f1c9145c7a61e14913aa604cb0609441bca831c041ed4f",
+  "closed_reports": 16,
+  "scope": "EA recognizes one converted-lambda case by bounded inspection of its actual signed physical tree. At the normalized caller a named target can house the equality and typing trees at level 897. Other genuine beta shapes remain a premise."
+}

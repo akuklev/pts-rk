@@ -1,0 +1,31 @@
+{
+  "archive_sha256": "466b5d295344a72e84e85b903bf4366dec1e6709e422e8d37721e681f5923986",
+  "closed_reports": {
+    "Pi1Limits.GroundDegree": 2,
+    "Pi1Limits.GroundDegreeArithmetic": 3,
+    "Pi1Limits.GroundDegreeCases": 3,
+    "Pi1Limits.GroundDegreeContext": 1,
+    "Pi1Limits.GroundDegreeDiagram": 2,
+    "Pi1Limits.GroundDegreeMarks": 3,
+    "Pi1Limits.GroundDegreeNormal": 5,
+    "Pi1Limits.GroundDegreeSearch": 2,
+    "Pi1Limits.GroundDegreeStock": 0,
+    "Pi1Limits.GroundProofArguments": 3,
+    "Pi1Limits.GroundProofAssembly": 2,
+    "Pi1Limits.GroundProofSequent": 1,
+    "Pi1Limits.GroundProofTemplate": 2
+  },
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "direct": 28,
+  "inherited": 744,
+  "loaded": 772,
+  "marked": 29,
+  "members": 58,
+  "parent": "31394b58f63e960f8dbd835cf9a854feddb6f6cc15ca2ba07ebd0626d2e93027",
+  "pristine": 150,
+  "uncovered": 0,
+  "units": {
+    "Pi1Limits": 13,
+    "Pi1LimitsProbe": 0
+  }
+}

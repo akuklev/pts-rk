@@ -1,0 +1,52 @@
+{
+  "checked_outside_prior": [
+    "LocalLookup.AbsentSubject",
+    "LocalLookup.LiteralIntroduction",
+    "LocalLookup.OriginalIntroduction",
+    "Rebook.Block",
+    "Rebook.Boundary",
+    "Rebook.Changed",
+    "Rebook.Closed",
+    "Rebook.Example",
+    "Rebook.Reprice",
+    "Rebook.SortFee",
+    "Rebook.Uniform",
+    "Rebook.Window",
+    "SharpPrice.CallPrice"
+  ],
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "loaded": 3090,
+  "objects": {
+    "Block": "301289c600beb1187dacf6a03c8fd195102e035612186d8638d3ad1248ac4fae",
+    "Boundary": "15044276ae0a33f8c2f6e7886e8c7e437463cdd12ab303adbcf60592b65cd649",
+    "Changed": "62b10647d59d9cbe0eefae7744a4eb39dedb644af525801b1bdd500fbfb63f35",
+    "Closed": "b22b2bd3a1fa5c2dedaab008f638067a478601aa68d77355f687cf3891127bd8",
+    "Example": "f59b12b88bab9d4482edc85677d4e89692e071c667a348da2bdab77dab1da944",
+    "Reprice": "ad3b222bd8e59edfc2f885510bb08a0324cc2b7817616260b0db35cebe32fa16",
+    "SortFee": "7d468bb54d56c9d5bbf2869bea3154565f0c6c4800931b6ea3611a72e1241820",
+    "Uniform": "b7b1e4b77ecf5c4bdea681256030b47458917051e2e32d3cd1b0cb490fb6a547",
+    "Window": "86cebb3b52904a8c4b526d03a61b34ac3937fb75882a28fe4e625690e3464a21"
+  },
+  "prior": {
+    "applied-fiber.tar.gz": "7c55eac1063e0b7b2410454f158252b6010da2732d3d98bcd3ceabee3d53ab97",
+    "growing-filter-separation.tar.gz": "430cd8e9eff569cab698fbf379cc6901f82ca00cf14b34027c2cdc0c887b8f85",
+    "signed-product-observation.tar.gz": "7b8088c8a16065ebbeb206a03debbcbf06556f0b4b58664747b759cbecb778c0",
+    "weak-beta-some-type.tar.gz": "d44faf241fe58beef603003711e2ea4a23f5ede2a9151fa2a306d5037bf4931d"
+  },
+  "pristine_match": true,
+  "sources": {
+    "Block": "ca33aaea43da7ff446948e4fd695be438ee6029fdbd6f2b8b52a6d3c1306051b",
+    "Boundary": "51b13a6aefd3739069fa7223eff76dd9cb48acd3e3d2f9188e0e6a1e0867ebf6",
+    "Changed": "203ed9db901b838f409524cab5a0961256b7152d3c5805f9b32338c1fdaea3b9",
+    "Closed": "023abf13c50997e97b83de0a256d08370d60d49db4411e2e2fa6aef337d89264",
+    "Example": "8161d99d6368850ea7b85631e692acffca21a9c892997f10fa48c4a9278435c5",
+    "Reprice": "36f7264c47e3d46748aac0dc2a79ba5a6276f3af187172b52d05e60359946c91",
+    "SortFee": "cf01721660eb65d2ba4515b30f4ea3f8b2985edce57676be925ae6b1f44f35ba",
+    "Uniform": "9880b96088376cb65add828d9133cb0ff06e9eb792f0221f71f1146ed88a1c54",
+    "Window": "8e4a8e6afbbf60bc6f701251066774123a5156473899ef80e254e457af856ead"
+  },
+  "uncovered": 0,
+  "archive": "domain-rebook.tar.gz",
+  "archive_sha256": "8e170c2c5aed8e08d24bdf21a031820e418d2e26bd99b51f523259820f7b2dd7",
+  "receipt_source": "_build/domain-rebook.NQCMPcqO/verified-pl3vvi_3/audit.json"
+}

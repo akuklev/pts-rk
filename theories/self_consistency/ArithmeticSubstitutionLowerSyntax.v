@@ -1,7 +1,7 @@
 (** One bounded source-code induction for constructive substitution transport.
     All quantified inputs lie in the fixed insertion carrier Z. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticFormulaActions
   ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedQuantifierBlocks
   ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
@@ -34,11 +34,9 @@ Proof. unfold point;cbn [rename_formula];rewrite !fact_rename;reflexivity. Qed.
 Lemma point_subst B R V U Z S W T t n j k u s v x h f : subst_formula f (point B R V U Z S W T t n j k u s v x h)=point (subst_term f B) (subst_term f R) (subst_term f V) (subst_term f U) (subst_term f Z) (subst_term f S) (subst_term f W) (subst_term f T) (subst_term f t) (subst_term f n) (subst_term f j) (subst_term f k) (subst_term f u) (subst_term f s) (subst_term f v) (subst_term f x) (subst_term f h).
 Proof. unfold point;cbn [subst_formula];rewrite !fact_subst;reflexivity. Qed.
 Lemma at_rename B R V U Z S W T t f : rename_formula f (at_code B R V U Z S W T t)=at_code (rename_term f B) (rename_term f R) (rename_term f V) (rename_term f U) (rename_term f Z) (rename_term f S) (rename_term f W) (rename_term f T) (rename_term f t).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;
-  cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst B R V U Z S W T t f : subst_formula f (at_code B R V U Z S W T t)=at_code (subst_term f B) (subst_term f R) (subst_term f V) (subst_term f U) (subst_term f Z) (subst_term f S) (subst_term f W) (subst_term f T) (subst_term f t).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;
-  cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst B R V U Z S W T t : inst t (property B R V U Z S W T)=at_code B R V U Z S W T t.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename B R V U Z S W T f : rename_formula (lift_rename f) (property B R V U Z S W T)=

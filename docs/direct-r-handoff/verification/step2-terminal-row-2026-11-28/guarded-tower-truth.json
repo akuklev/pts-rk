@@ -1,0 +1,17 @@
+{
+  "verification": {
+    "verified": "2026-11-29T12:23:29.511578+00:00",
+    "production_sources": 521,
+    "scratch_roots": [
+      "GuardedPrefix",
+      "LocalTruth",
+      "PositiveTraces"
+    ],
+    "closed": 3,
+    "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+    "inventory_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+  },
+  "archive": "guarded-tower-truth.tar.gz",
+  "archive_sha256": "cc53e9ae25a77b3c4ff1214301f793bd769a4b95683b2498c03b72678bfe4840",
+  "scope": "EA derives prefix collection and tower graph lookup in both directions from the actual negative root. Positive original checker examples support a mathematical compactness counterexample to inferring general induction from two guards. The countermodel concerns the general rule. The fixed Bottom sentence remains open."
+}

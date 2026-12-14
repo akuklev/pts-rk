@@ -2,7 +2,7 @@
     tower row. The remaining rows of the source window can then pay for
     readback of those histories. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticGroundHornSyntax ArithmeticDomainSyntax ArithmeticTowerSyntax ArithmeticTowerRowSyntax
  ArithmeticTowerPrefixDigits ArithmeticTowerLocalPrefix ArithmeticTermTowerBounds ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution
  ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticSourceWindowBudget ArithmeticWorkerBodyParallelRoot ArithmeticParallelRoundResources
@@ -16,7 +16,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticTowerSyntax.ArithmeticTowerSyntax ArithmeticTowerRowSyntax.ArithmeticTowerRowSyntax ArithmeticBoundedDigits.ArithmeticBoundedDigits
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax
- ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation last:=ArithmeticParallelRoundResources.last.
 Local Abbreviation root:=ArithmeticWorkerBodyParallelRoot.root.
@@ -24,8 +24,7 @@ Local Abbreviation advance:=ArithmeticTowerFixedIteration.advance.
 Local Abbreviation parts:=ArithmeticTypedSourceParallelEntries.parts.
 Local Abbreviation cert:=ArithmeticTypedSourceParallelEntries.certificate.
 Local Abbreviation residuals:=ArithmeticTypedSourceParallelResiduals.certificate.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
+Local Ltac carry m H law := ea_transport m H law.
 Definition choose G h M b T n j w r k v P a t C x (F:derives G (segment h M b T)) (L:derives G (Le (last j r) k))
  (K:derives G (Le k h)) (D:derives G (digitF T b j w)) (E:derives G (digitF T b k v))
  (MP:derives G (conditions P)) (S0:derives G (Le (syntax_bound P) w)) (N0:derives G (Le (normal_bound P) w))

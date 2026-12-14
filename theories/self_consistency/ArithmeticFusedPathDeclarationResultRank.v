@@ -2,7 +2,7 @@
     its operand or copies a variable. These alternatives give the exact
     grade of the physical result for an arbitrary typed normal operand. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets ArithmeticCapturedBinderRows
  ArithmeticFusedPathDeclarationHead ArithmeticFusedPathDeclarationVariableRank ArithmeticFusedPathDeclarationApplicationSource ArithmeticFusedPathDeclarationSquarePrice
  ArithmeticFusedSymbolicVariableSource ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicReachedSort ArithmeticSortedLookupMap ArithmeticSubstitutionVariableCases
@@ -17,9 +17,9 @@ Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPa
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation bp:=ArithmeticFusedPathDeclarationSquarePrice.bounds.
 Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation parts:=ArithmeticFusedPathDeclarationApplicationSource.fields. Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation srt:=(unary TSort). Local Abbreviation var:=(unary TVar). Local Abbreviation get Q D i X:=(fact(syntax_table Q)(Succ (syntax_bound Q))Lookup[D;i;X]).
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Definition agree G Q n k u a b ar h na br h1 nb (mq:derives G(conditions Q))(eq:derives G(Eq a b))(left:derives G(row Q n k u a ar h na))(right:derives G(row Q n k u b br h1 nb)):derives G(Eq na nb).
 Proof.

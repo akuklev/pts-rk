@@ -1,0 +1,34 @@
+{
+  "compiler": "8.2.2",
+  "extraction_bytes": 103892918,
+  "extraction_sha256": "26acb239d52917437b0cbaabfaaa8a3c8848252630f294429d892988dc55fe2d",
+  "peano_compacted_sha256": "d2e081b15b8b57e8b4df7c69ebd633dedac680dbac28c63be9f8d4e0d66b9653",
+  "slice_sha256": "b283209112271bb6d6f9ccba6248a7f1242a4becd47c9b9e6c9badb854d4fd04",
+  "original_build_logs": {
+    "Size.log": "772acce4c2a313c1be542dd18b470fcc3d75ef24f718fc8ffa121fe604c7a1ce",
+    "ghc2.log": "dd69207eda458668ded1e011f972500450fc057a4f41463b3dd11bba3b33a36d",
+    "shared-ghc.log": "fa7a0ad6c8dca6254fbfec3d5afa816c86ffe9c79efbe7613ddf2d2818410d00"
+  },
+  "checks": {
+    "Extract.v": "85990bfe0c10959ec1216889300ae36bd49e5db6864ba6e0f8a6d8a4f446f439",
+    "slice.py": "74b31c6f58d3e086023ff4f2c66a21aa2e2b3949f329c4c275f8f303a43fbe4a",
+    "Shared.hs": "ec33bce6a49e104876e5471ce8bb9521414cb83e76578f80bd518c0c079cbb12",
+    "compact.py": "1e0ec541199883aa2aefb47e8f5fe72423e3950364291712b7479ee6919dfd31",
+    "Main.hs": "5c1092af45ffe527233344358b8d92616032b616a262f1bca2cedbc28ef10b22"
+  },
+  "flat": {
+    "args": [
+      "10000000"
+    ],
+    "output": "(10000000,166,[(\"construct0\",1),(\"downward0\",6),(\"exists_n\",555526),(\"from_trace\",1)])",
+    "exit": 0
+  },
+  "shared": {
+    "args": [
+      "200000",
+      "1000000000000000000"
+    ],
+    "output": "(1000000000000000000,200000,1548)",
+    "exit": 0
+  }
+}

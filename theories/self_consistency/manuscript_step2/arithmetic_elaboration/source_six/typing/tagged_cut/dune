@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptFormedTagCut)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptNewestApplication ManuscriptSourceWrites
+  ManuscriptComparisonCases ManuscriptComparisonNodes ManuscriptSourceStageTyping ManuscriptSourceTyping
+  ManuscriptSourceSix ManuscriptFormationHeight ManuscriptGeneratedComparison ManuscriptHeightEquality
+  ManuscriptArithmeticDecoration ManuscriptArithmeticPass))

@@ -2,7 +2,7 @@
     argument grade. A rank-one callee therefore discharges both residual
     substitutions in the original checker for every typed new operand. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax ArithmeticNormalizedProgram
  ArithmeticTypedSourceTransfer ArithmeticTypedRankDescent ArithmeticTypedProductGrades ArithmeticGuardedCapturedArgument ArithmeticGuardedArgumentSelection ArithmeticCapturedLowerEntry
  ArithmeticSourceTypedEndpoint ArithmeticTermTowerBounds ArithmeticCapturedIntermediate ArithmeticSourceLocations ArithmeticSourceBetaLeafCases ArithmeticSourceBetaCommonRoom
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedCapturedRank.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation row:=ArithmeticCapturedLowerEntry.row.
 Local Abbreviation cls:=ArithmeticTypedEnvironmentSyntax.classified.
 Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda.
@@ -20,7 +20,6 @@ Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation goal:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation obs:=ArithmeticSourceBetaLeafCases.observations.
 Local Abbreviation dst:=ArithmeticGuardedArgumentSelection.funded.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac near H:=first [get H|let a:=constr:(and_left _ _ _ H) in get a|let a:=constr:(and_right _ _ _ H) in near a].
 Definition bounds G P Q s b x h y j r (M:derives G (conditions Q))(I:derives G (inc P Q))
  (R:derives G (row P s b x h y j))(C:derives G (cls Q r (s 0)(s 1)(pi (s 3)(s 4)))):

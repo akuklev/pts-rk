@@ -1,0 +1,69 @@
+--- Baseline (666942fb0, identical to the 02:01:17 working copy backup)
++++ 04:38:35 relocate references (as found at 04:48:42)
+@@ -43,6 +43,9 @@
+ 
+ PTSrk is logically sound and strongly normalizing, and it can express nontrivial proofs
+-and every $\mathsf{ELEMENTARY}$ computation using rank-indexed terms. See our main article
+-for details \autocite{ranks}.
++and every $\mathsf{ELEMENTARY}$ computation using rank-indexed terms \autocite{ranks}.
++Most remarkably, PTSrk can express a proof of its own logical consistency
++\autocite{finite-diagram}, making it, to our knowledge, only the second natural formal
++system with this property, after Pakhomov’s finitistic set theory $\mathsf{H}_{<ω}$
++\autocite{pakhomov}.
+ 
+ ## Combinatory logic and its purpose
+@@ -62,4 +65,11 @@
+ Together the two rules give $S\,K\,K\,x \rightsquigarrow K\,x\,(K\,x) \rightsquigarrow x$.
+ 
++Bunder and Dekkers’ algorithm for Hilbert-style pure type systems takes the rules of PTSrk
++and generates a *catalogue of combinators* together with their typing axioms
++\autocite[Definition~7.3]{bunder-dekkers}. In PTSrk, types are terms too. Alongside
++typed versions of $S$, $K$ and the identity $I$, we therefore need the Π-type combinator
++$P$ to represent dependent function types. Applied to a domain $A$ and a family $B$, it
++represents $Π(x:A).B\,x$.
++
+ ## Typed lambda calculi and illative combinatory logic
+ 
+@@ -75,13 +85,8 @@
+ the same closed judgements \autocite[Theorem~9.4]{bunder-dekkers}.
+ 
+-Bunder and Dekkers’ algorithm for Hilbert-style pure type systems takes the rules of PTSrk
+-and generates a *catalogue of combinators* together with their typing axioms
+-\autocite[Definition~7.3]{bunder-dekkers}. It starts from the product combinator $P$,
+-identity $I$, constant $K$ and substitution $S$. Each row is a scheme $M:A$ whose universe
+-ranks determine both the closed term $M$ and its declared type $A$.
+-
+ ## What the typechecker must know
+ 
+-The catalogue row for $P_{a,b}$ specifies the arguments needed to form a dependent
++Each catalogue row is a scheme $M:T$ whose ranks determine the closed term $M$ and
++its type $T$. The row for $P_{a,b}$ specifies the arguments needed to form a dependent
+ function type. The first is a type $A:𝒰_a$. The second must be a family $B$ assigning a
+ type in $𝒰_b$ to each $x:A$. With $I_a$ denoting typed identity, the two rewrites are
+@@ -97,7 +102,7 @@
+ and also its exposed form $λ(A:𝒰_a).Π(x:A).A$, which can take a type as an argument.
+ Closure under taking types and exposing products accounts for the additional schemes. The
+-literal catalogue has 11 product, 7 identity, 18 constant and 30 substitution shapes
+-\autocite{catalogue}. Four domain sequences and their exposures suffice to generate the
+-entire table.
++literal catalogue has 11 shapes for the Π-type combinator, 7 for identity, 18 for the
++constant and 30 for substitution \autocite{catalogue}. Four domain sequences and their
++exposures suffice to generate the entire table.
+ 
+ # Normal forms and checked judgements
+@@ -425,5 +430,5 @@
+ Bunder and Dekkers give an algorithm that converts a supersorted pure type system into an
+ illative combinatory logic \autocite[Definition~7.3]{bunder-dekkers}. Specializing it to
+-PTSrk generates the entire executable table below. Start with the product combinator $P$,
++PTSrk generates the entire executable table below. Start with the Π-type combinator $P$,
+ identity $I$, constant $K$ and substitution $S$. The first closure rule takes a scheme’s
+ declared type as a new axiom subject when that type is not a sort. A repeated sort
+@@ -638,6 +643,6 @@
+ %compiled[Wasm]
+   Kotlin groups the rows by family. In the data segment, each site occupies four bytes in
+-  that same order. For example the first product row records two rank parameters, three
+-  domains, two lambdas and tail 8 (`Bx`). The 66 entries therefore occupy 264 bytes.
++  that same order. The first row for the Π-type combinator records two rank parameters,
++  three domains, two lambdas and tail 8 (`Bx`). The 66 entries therefore occupy 264 bytes.
+ 
+   %source[wat]{typechecker.wat:57-76}

@@ -2,14 +2,14 @@
     comes from accepted typing, numeral and history rows and the tables
     selected for the same original application. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticSuccessorDeductions ArithmeticAdditionCancellation ArithmeticExponentLaws ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticAuxiliaryTypingConstructors ArithmeticDiscreteOrder ArithmeticHereditaryNormalSetup ArithmeticCapturedLowerEntry ArithmeticGuardedMixedChain
  ArithmeticGuardedCapturedStream ArithmeticGuardedReturnStream ArithmeticTableAppend ArithmeticBoundedDigits ArithmeticDigitBounds.
 Module ArithmeticGuardedStreamFrame.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation link:=ArithmeticGuardedMixedChain.link. Local Abbreviation rn:=rename_term.
 Local Abbreviation width:=ArithmeticGuardedReturnStream.width. Local Abbreviation room:=ArithmeticGuardedReturnStream.room.
 Local Abbreviation dg:=ArithmeticBoundedDigits.digitF.
@@ -17,7 +17,6 @@ Definition fields Q (s:nat->term) body:=[syntax_bound Q;syntax_table Q;normal_bo
  s 0;s 1;s 2;s 3;s 4;s 5;s 6;s 7;s 8;s 9;s 10;body].
 Definition model_fields Q limit:=And (Le (syntax_bound Q) limit) (And (Le (normal_bound Q) limit)
  (And (Le (syntax_table Q) limit) (Le (normal_table Q) limit))).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition row_bound G Q s b x h y d limit m (range:derives G (model_fields Q limit))
  (physical:derives G (ArithmeticCapturedLowerEntry.row Q s b x h y d)):
  derives G (Le (nth m (fields Q s b) Zero) limit).

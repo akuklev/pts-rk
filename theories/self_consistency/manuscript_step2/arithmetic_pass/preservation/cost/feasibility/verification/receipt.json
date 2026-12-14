@@ -1,0 +1,53 @@
+{
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "check": "incremental single process per module",
+  "fresh_audit": false,
+  "retrieved_utc": "2026-12-01T02:09:59.227223+00:00",
+  "root": "ManuscriptProjectionFeasibility",
+  "modules": {
+    "PhysicalDepth": {
+      "exit": 0,
+      "closed_reports": 2,
+      "source_sha256": "b2ee49a6ea3fb69c10a6bbaae90df0c4fa9bfea40d6c72c2328c628701db11da",
+      "vo_sha256": "ac27e4d2cc5a685303b48eaa4fd0e753efb7dcfc99bb2a0cd087ad2be157447d",
+      "log_sha256": "9696aa349c1943d1436eb221ba3ea68996e0e735d4d5229685fb9e624c08e118"
+    },
+    "Projection": {
+      "exit": 0,
+      "closed_reports": 2,
+      "source_sha256": "66ccecceaf375003a42dc41bf7045051378762627b363160d19c90dc663270a0",
+      "vo_sha256": "6eb3f7c1a1c6e0941ce8bf812a4e353e8640266cedb89ac8bd39dc2fa79c21ef",
+      "log_sha256": "89be1233cf539e314617570bfd9811167255fbdae087cc01b50aea271cb3ad8d"
+    },
+    "ErasureDepth": {
+      "exit": 0,
+      "closed_reports": 1,
+      "source_sha256": "10097dcd6f564427500dc61851770b2f63bd1b505a2583f2ba2be37ae664a4cf",
+      "vo_sha256": "deaead023910d3e679ef0b37efe9435a0857806bee3b5488b2df67e3127bd91d",
+      "log_sha256": "c258f6769b43fc374ccd18d466f161f99ac479a8901cbca9dda585b661af7f82"
+    },
+    "SelectorBills": {
+      "exit": 0,
+      "closed_reports": 2,
+      "source_sha256": "25db6b0797e84602e82c2948906e6e7397ebd8dedb6be0177d37bd2b4799cb6c",
+      "vo_sha256": "b9c3020b6a7595426d303665e11da4802ec2384f62b08d861b642fa49fbab186",
+      "log_sha256": "fe9d9ca429507c28b7b9695fb162824b81a8b414d216a8eaa155d0c6e37b166c"
+    },
+    "Retyped": {
+      "exit": 0,
+      "closed_reports": 2,
+      "source_sha256": "f003c8606bef3782144f0a48070cad8b4e6e4ccbd40dbccfb4340c3ce7550b2b",
+      "vo_sha256": "46c97a4372ae42b2cfce50d58e307c9a015a4564ee4af52bae91c842aec8d3fb",
+      "log_sha256": "39e947d21cc6fe9da43b9968cbf91eddd3b7e90d7e9d20890688c188215ec5ec"
+    }
+  },
+  "archive": "incremental.tar.gz",
+  "archive_sha256": "3f298cb8e35193d4bd58fd9f23128c6f0a719666809fa549e7cb6e6dd0d0293a",
+  "scratch": "/Users/akuklev/air/pts-rk/_build/projection-feasibility.8duAo6gf",
+  "resolved_failures": [
+    "Explicit type and local index elaboration in native depth lemmas.",
+    "Unfolding Nat.max too far for lia on dependent checked equation shapes.",
+    "One cached dependency layout omitted Composition.vo. Used the receiving cache mount for ManuscriptPassCertificateCost.",
+    "Adjusted outer pair depth of the literal four-field conversion."
+  ]
+}

@@ -1,6 +1,6 @@
 (** The node bound uses only the two output scopes and the physical frame. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticDigitBounds ArithmeticAdditionCancellation
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureGuardedFrame
  ArithmeticFusedFutureGuardedLeaves ArithmeticFusedFutureInsertions ArithmeticFusedInsertionPaths
@@ -10,9 +10,8 @@ Module ArithmeticFusedOuterNeutralScope.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 
 Definition node_bound_scoped G s v u V (h:derives G (start s v))
  (su:derives G (ArithmeticTypingOffsetOrigin.type_scope (target s) (depth v) u))

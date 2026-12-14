@@ -1,13 +1,13 @@
 (** Compare a source sweep with the ordinary classifier ReadN that is
     actually stored in a captured return. The worker can be at any rank.
     Its acceptance and budget produce the second ordinary readback. *)
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticCheckerProgram
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup ArithmeticTypedSourceTransfer ArithmeticTypedSourceSingletonReadback ArithmeticQuoteOutputSyntax
  ArithmeticParallelPassObservation ArithmeticTypedSourceParallelContractum ArithmeticFusedSymbolicSweepReadback ArithmeticGuardedCapturedAlignment
  ArithmeticCapturedLowerEntry ArithmeticGuardedMixedChain ArithmeticSourceModelWitnesses ArithmeticNeutralClassifierReadback ArithmeticHereditaryNormalSyntax.
 Module ArithmeticFusedSymbolicCapturedSweep.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation cov:=ArithmeticTypedSourceSingletonReadback.covers.
 Local Abbreviation seed:=ArithmeticFusedSymbolicSweepReadback.seed.
@@ -15,7 +15,6 @@ Local Abbreviation cert K n x:=(ArithmeticQuoteOutputSyntax.certificate true (no
 Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next. Local Abbreviation value:=ArithmeticTypedSourceParallelContractum.next_value.
 Local Abbreviation pair P:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound P)(syntax_table P)(normal_bound P)(normal_table P)).
 Local Abbreviation move:=ArithmeticSourceModelWitnesses.extends.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in field a].
 Definition compare G p P K Q rank n I U t out L r observed old x h X
  (mp:derives G (frame p))(mk:derives G (conditions K))(mq:derives G (conditions Q))(incl:derives G (inc P Q))(fund:derives G (cov K Q))
  (pk:derives G (Le (p 2)(syntax_bound K)))(kq:derives G (Le (syntax_bound K)(syntax_bound Q)))

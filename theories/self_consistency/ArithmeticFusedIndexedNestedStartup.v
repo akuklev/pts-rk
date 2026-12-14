@@ -1,6 +1,6 @@
 (** Initialize the real remembered frame using the exact stage and environment of the physical contraction. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedModelSyntax
  ArithmeticTypingOffsetSetup ArithmeticWorkerConstructionSetup ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext
  ArithmeticFusedCapturedPrefix ArithmeticFusedCapturedNumerics ArithmeticFusedCapturedIndexCall ArithmeticFusedReentryCarrier
@@ -22,7 +22,7 @@ Local Abbreviation numer:=ArithmeticFusedCapturedNumerics.carrier.
 Local Abbreviation IN:=ArithmeticFusedCapturedIndexCall.inputs.
 Local Abbreviation pool O s v rs ns sel:=(ArithmeticTypingOffsetSetup.conditions (P.source O s v rs ns sel)).
 Local Abbreviation frozen s rt nt wt it:=(ArithmeticTypedModelSyntax.point (ArithmeticFusedReentryCarrier.terminal (numer s)) rt nt wt it).
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Definition frame G O s v P0 q k CT E t T rs ns sel rt nt wt it
  (initial:derives G (IN false Zero O P0 s v q k CT E t T))
  (source_model:derives G (pool O s v rs ns sel)) (terminal_model:derives G (frozen s rt nt wt it)):

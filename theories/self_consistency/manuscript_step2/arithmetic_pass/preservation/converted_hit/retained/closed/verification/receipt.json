@@ -1,0 +1,120 @@
+{
+  "namespace": "ManuscriptRetainedClosed",
+  "mode": "Single-job direct compilation of each changed source against the local warm dependency closure. Combined recursive and pristine acceptance belongs to the integration run.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed_reports": 9,
+  "units": {
+    "Physical": {
+      "source_sha256": "10aa7246bcf2fbbde9ca23ce4ffd0a0eae0e403b3d1d6ea7005980b33ce1c29e",
+      "object_sha256": "c7f359555e2dd5e4872d78f65b547b5eb0d7adc93cb59be117b852cdbe740965",
+      "closed": [
+        "matrix",
+        "scoped"
+      ],
+      "stage": "stages/Physical-1796152002176510000.json",
+      "log": "stages/Physical-1796152002176510000.log",
+      "start": 1796152002.176512,
+      "end": 1796152007.060694,
+      "exit": 0
+    },
+    "Dispatch": {
+      "source_sha256": "86d7c1b355e84d1c8fce8f78ead72899cdf3f10c1dc1da8dd3b7ea20e9dbb472",
+      "object_sha256": "e3eef3e63d7ce2f42be746def37c6daa66224f335ac27f1544c6102af28bdb18",
+      "closed": [
+        "cases"
+      ],
+      "stage": "stages/Dispatch-1796152074076869000.json",
+      "log": "stages/Dispatch-1796152074076869000.log",
+      "start": 1796152074.076871,
+      "end": 1796152079.129875,
+      "exit": 0
+    },
+    "Endpoint": {
+      "source_sha256": "cc3eb1c4992a1153a0980bbd4d4804dbc7028a7536b4c6bdcf4358d014cda0b3",
+      "object_sha256": "5337281d7efd69a9fb2bc3955088712fa3e7836c576e60a7d87a95dc4cbab3ad",
+      "closed": [
+        "construct",
+        "universal"
+      ],
+      "stage": "stages/Endpoint-1796152883939095000.json",
+      "log": "stages/Endpoint-1796152883939095000.log",
+      "start": 1796152883.939101,
+      "end": 1796152892.8898702,
+      "exit": 0
+    },
+    "Literal": {
+      "source_sha256": "96a68733122af567daf04b2cd946602cdd318f9eeaa65c9b395f579d9eecccde",
+      "object_sha256": "dfddd41459927cbcfdc0c6f84e1957345b807955debbde0bb6f1fc54976153e1",
+      "closed": [
+        "weak_layout",
+        "strong_layout"
+      ],
+      "stage": "stages/Literal-1796152007062520000.json",
+      "log": "stages/Literal-1796152007062520000.log",
+      "start": 1796152007.0625238,
+      "end": 1796152010.016105,
+      "exit": 0
+    },
+    "Ascription": {
+      "source_sha256": "436653b99f9e5e1adbb66f3f3f9fc9d0b10f50d560fd401b46032e3151bcdcac",
+      "object_sha256": "db74f38dd091a92ba89c3becd1bba82518ffaf400849cb2aafc18f8c8a25933d",
+      "closed": [
+        "weak",
+        "strong"
+      ],
+      "stage": "stages/Ascription-1796152892891272000.json",
+      "log": "stages/Ascription-1796152892891272000.log",
+      "start": 1796152892.891275,
+      "end": 1796152901.0039601,
+      "exit": 0
+    }
+  },
+  "earlier_errors": [],
+  "physical_dependencies": {
+    "ManuscriptPricedFireClosed.Matrix": {
+      "object_sha256": "1e56c92ae4dd795b489e5de0769a8ea49e093bbaef229e23de24b09ab3d54299",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/closed/Matrix.vo",
+      "source_sha256": "4a64a7566cff1418b785aa3a047c8afc13a92a374e5cd49dbc8dd75990d49a50"
+    },
+    "ManuscriptPricedFireClosed.Registers": {
+      "object_sha256": "ca321627b6ca8fa3b51dcaa7cb97d8d141a307bc54cfe6b1ed34631e3c791775",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/closed/Registers.vo",
+      "source_sha256": "0ece8b2de07c219a6b371e3091b0bf2cde72d41e5dd3dde0ac0c8838e59f32ed"
+    },
+    "ManuscriptPricedFireOne.Leaf": {
+      "object_sha256": "f261974118c5ea0c858dadb94edaebaf9bae6c7d03c9df46838eff7f22aec09d",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/one/Leaf.vo",
+      "source_sha256": "bb581b850e071129f6c8f510c23a562949db74e54a406f0fb9fe9c9425511c48"
+    },
+    "ManuscriptPricedFireOne.Strong": {
+      "object_sha256": "271cb2a8713ce59991ed7287a0b1a6defc60678cdef028324fdb6518cdca9627",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/one/Strong.vo",
+      "source_sha256": "89fab377313546db6977802a94b0993310bcff79e6dfe1fd393a2b661bf4260d"
+    },
+    "ManuscriptPricedNested.Signed": {
+      "object_sha256": "e0523a7ef7001fb4f4730bc8f88b01c9bb63dadbb015d4503cf5255368a50d50",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/body/closed/Signed.vo",
+      "source_sha256": "16db348ff0667533927e08d7b3464e9ef9bb797ce645c8a91d0a0d947521eedc"
+    },
+    "ManuscriptPricedPositive.Guards": {
+      "object_sha256": "4ed826f54b02c966cda36af3698362a02e9aad91d0d8528c0374b107ca794665",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/positive/Guards.vo",
+      "source_sha256": "d5f26a873c8a1a654893020a8d703a3f3c731f68c2a6ec9d2906f74687e2dcdf"
+    },
+    "ManuscriptPricedPositive.Endpoint": {
+      "object_sha256": "ebb082d61e0f22dc97fe75c886d43fa217956c727b9d74141f492dbd3784d491",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/positive/Endpoint.vo",
+      "source_sha256": "e704236f581b8c8b418f3af13158d70e62878ebee82891352351feab8ebb4ac7"
+    },
+    "ManuscriptPricedOneConversion.Lambda": {
+      "object_sha256": "334595b20f45e53501b202f0a81abb72341acb294f5588269205f4646fb95693",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/one_conversion/Lambda.vo",
+      "source_sha256": "f0f91d402c16563e7d053ca4c7da25bff87e04905e97d8ef7c084c5dc91472f4"
+    },
+    "ManuscriptRetainedFire.Endpoint": {
+      "object_sha256": "c5d3f0257d0e6a61b38cf2d0e95f90c6ec9ca490302f2e51644a1966fdfb00b5",
+      "object": "/tmp/pts-rk-receiving-projections/ManuscriptRetainedFire/Endpoint.vo",
+      "source_sha256": "f7aee9b63cc04337519d50de1db7d79a3ce3a0c4e9742e521045b5e87d77d60e"
+    }
+  }
+}

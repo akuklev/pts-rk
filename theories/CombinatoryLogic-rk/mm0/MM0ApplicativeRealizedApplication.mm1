@@ -24,33 +24,9 @@ pub theorem mm0ACRealizationClassifier (G M c T: nat):
    sylc mm0ACClassifierAgreement (syl anl anll) anlr);
 @_ def mm0ACRealizedApplicationFrame (G q b d e f x F E D B: nat): wff =
  $ mm0ContextFormed 1 G /\ (mm0ACFormed G x /\ (mm0ACRealization G F f /\ (mm0ACRealization G E e /\ (mm0ACTypeRepresentation G (mm0ACClassifier x) q d /\ (ptsOriginalTyped G F (ptsPi D B) /\ (ptsOriginalTyped G E (ptsPi D (ptsU b)) /\ (ptsOriginalTyped G (mm0ACSubject x) D /\ (mm0Red E (ptsLam D B))))))))) $;
-theorem acRAContext (G q b d e f x F E D B: nat):
- $ mm0ACRealizedApplicationFrame G q b d e f x F E D B -> mm0ContextFormed 1 G $ =
- 'anl;
-theorem acRAArgumentForm (G q b d e f x F E D B: nat):
- $ mm0ACRealizedApplicationFrame G q b d e f x F E D B -> mm0ACFormed G x $ =
- '(syl anl anr);
-theorem acRAFunction (G q b d e f x F E D B: nat):
- $ mm0ACRealizedApplicationFrame G q b d e f x F E D B -> mm0ACRealization G F f $ =
- '(syl (syl anl anr) anr);
-theorem acRAFamily (G q b d e f x F E D B: nat):
- $ mm0ACRealizedApplicationFrame G q b d e f x F E D B -> mm0ACRealization G E e $ =
- '(syl (syl (syl anl anr) anr) anr);
-theorem acRADomain (G q b d e f x F E D B: nat):
- $ mm0ACRealizedApplicationFrame G q b d e f x F E D B -> mm0ACTypeRepresentation G (mm0ACClassifier x) q d $ =
- '(syl (syl (syl (syl anl anr) anr) anr) anr);
-theorem acRAFunctionTyping (G q b d e f x F E D B: nat):
- $ mm0ACRealizedApplicationFrame G q b d e f x F E D B -> ptsOriginalTyped G F (ptsPi D B) $ =
- '(syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr);
-theorem acRAFamilyTyping (G q b d e f x F E D B: nat):
- $ mm0ACRealizedApplicationFrame G q b d e f x F E D B -> ptsOriginalTyped G E (ptsPi D (ptsU b)) $ =
- '(syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr);
-theorem acRAArgumentTyping (G q b d e f x F E D B: nat):
- $ mm0ACRealizedApplicationFrame G q b d e f x F E D B -> ptsOriginalTyped G (mm0ACSubject x) D $ =
- '(syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr);
-theorem acRAFamilyReduction (G q b d e f x F E D B: nat):
- $ mm0ACRealizedApplicationFrame G q b d e f x F E D B -> mm0Red E (ptsLam D B) $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl id anr) anr) anr) anr) anr) anr) anr) anr);
+do (frame-projections 'mm0ACRealizedApplicationFrame
+  '(acRAContext acRAArgumentForm acRAFunction acRAFamily acRADomain
+    acRAFunctionTyping acRAFamilyTyping acRAArgumentTyping acRAFamilyReduction));
 theorem acRAArgumentClass (G q b d e f x F E D B: nat):
  $ mm0ACRealizedApplicationFrame G q b d e f x F E D B ->
    ptsEquivalentAt (len G) (mm0ACClassifier x) D $ =

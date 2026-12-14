@@ -1,7 +1,7 @@
 (** Rebuild support for the actual compact lookup and replacement of a
     captured declaration, sharing one insertion table across the telescope. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormalOperations ArithmeticTypedEnvironmentSyntax
  ArithmeticWorkerConstructionSetup ArithmeticWorkerSourceScope ArithmeticModelCarrier ArithmeticJointApplicationBounds
@@ -21,7 +21,7 @@ Module ArithmeticFusedCapturedSupportedRows.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K0 s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation Rready:=ArithmeticFusedFutureFamilyContext.ready.
 Local Abbreviation W0:=ArithmeticFusedFutureGuardedFrame.worlds.
@@ -30,7 +30,6 @@ Local Abbreviation W1 s v e:=(ArithmeticFusedFutureGuardedWorld.Parameters (targ
 Local Abbreviation wd:=ArithmeticFusedFutureGuardedPrefixes.window.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.environment.
 Local Abbreviation L0 s:=(ArithmeticFusedAtomicAppendBudget.budget (bound s)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 
 Definition identity_frame G s v w Z (ready:Rready G s v w Z):
  derives G (ArithmeticSupportedAtomicInterpretation.frame (ArithmeticFusedCapturedPrefix.target s v)

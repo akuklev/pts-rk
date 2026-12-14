@@ -1,0 +1,37 @@
+29 November 2026. Local main 2990dd55. LuaHBTeX 1.24.0, latexmk 4.88,
+Biber 2.21 and Ghostscript 10.07.0.
+
+Section 1 is Introduction. Its first three subsections are Combinatory
+logic and its purpose, Typed lambda calculi and illative combinatory
+logic, and What the typechecker must know. The two supplied openings
+were checked against the text of both PDFs. Theorem 9.4 of Bunder and
+Dekkers gives equivalence for closed judgements under the supersortedness
+assumptions of Definition 7.1. https://lmcs.episciences.org/839/pdf
+
+$ export TMPDIR=/private/tmp/hilbert-illative.QOlXUm
+$ export TEXMFCACHE=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache TEXMFVAR=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache
+$ bash hilbert-rust/build-paper.sh rust
+Exit 0, hilbert-paper.q3osYt. 18 pages, 196690 bytes, three exact attachments.
+$ bash hilbert-rust/build-paper.sh wat
+Exit 0, hilbert-paper.KQaVoZ. 17 pages, 194910 bytes, two exact attachments.
+$ texlua docs/direct-r-handoff/verification/hilbert-rust-2026-11-29/intro-headings.lua hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+Exit 0. Both PDF bookmark trees contain the three titles in order as
+children of Introduction, with destinations subsection.1.1 through
+subsection.1.3. Both editions print §1.1 and §1.2 on page 1 and §1.3 on page 2.
+$ texlua docs/direct-r-handoff/verification/hilbert-rust-2026-11-29/paper-references.lua hilbert-rust/references.bib hilbert-rust/Hilbert-PTS-rk.tex hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex
+Exit 0. All 8 Rust and 11 WAT citation targets and source links resolve.
+$ python3 docs/direct-r-handoff/verification/hilbert-rust-2026-11-29/listing-audit.py hilbert-rust/Hilbert-PTS-rk.tex hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex
+Exit 0. All 406 Rust-edition and 369 WAT-edition source lines are visible.
+$ texlua /private/tmp/hilbert-authors.JYKs6p/check-info.lua hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+Exit 0. Both PDFs retain their three multiline author records and links.
+$ env HILBERT_ROCQ_THEORIES=/private/tmp/hilbert-rust.mcTkc7/build/default/theories ROCQ=/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq bash hilbert-rust/check.sh
+Exit 0. The documentation example, seven unit tests and 396 ground Rocq
+comparisons passed, with the existing loadpath remapping warning.
+$ node hilbert-rust/wasm/verify.mjs hilbert-rust/wasm/hilbert.wasm hilbert-rust/wasm/rust-baseline.wasm
+Exit 0. Both modules agreed on 622 accepted and 4701 rejected inputs.
+
+$ shasum -a 256 hilbert-rust/Hilbert-PTS-rk.tex hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+242491e4ac0e97707e587fc0ba2daff4397300ee47629bfec0033b2e07e4224a  hilbert-rust/Hilbert-PTS-rk.tex
+7562c5804e0cd443851360cd7e2c2d6cd46425aa0244ac675126fa35de784f19  hilbert-rust/Hilbert-PTS-rk.pdf
+910b941cda19ad75e4e198d3c38d589a543c98d059746e6f823a36f2e9107a9a  hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex
+e991b960ec43d289088298c97feb555d148b6e18e05f493ee0110dfc21c6e1a9  hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf

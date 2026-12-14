@@ -1,0 +1,23 @@
+# Original weakening of a selected product
+
+`ManuscriptAssignmentWeakening.SelectedProduct.choose` constructs the original product typing at the new depth from its two selected children. The code returned in the original checker, height graph and physical subject tagger is the same `Constructor.proof product_case` applied to the new registers and those children. The rule keeps source registers 6 through 11, including both grade codes and their decoded maximum. The proof reads their actual `Natural` and `Maximum` rows from the source rule. [SelectedProduct.v](../../../../../../theories/self_consistency/manuscript_step2/source_coherence/assignments/weakening/SelectedProduct.v)
+
+The theorem writes three original `Shift` facts at the supplied cutoff. They act on the plain dependent product, on the full product containing the two physical grade fields, and on the sort naming its classifier. The family shift uses the successor cutoff. The receiving raw table can differ from the table containing the two original proof codes. [Shift constructors](../../../../../../theories/self_consistency/ArithmeticShiftConstructors.v)
+
+## Premises for the selected node
+
+- The source product has a physical original proof row, its rule premises, and stored tagger results for its children.
+- At depth `Succ n`, the target frame supplies the depth numeral, context, scoped domain, scoped family at the next depth, and the next depth numeral. The caller supplies the two selected original child typings in that frame, their stored full tags and marks, and their heights strictly below the selected parent height. The domain and family children supply plain and full-tag shifts at their respective cutoffs.
+- The concrete new proof code, list of child judgments, and parent height fit a bound `B`. The original checker and height table each cover `Workspace.price B`. The shift receiver covers `Workspace.price (Storage.ceiling Q)` for the common original checker width `Q`, and the cutoff fits `Q`.
+
+These premises suffice to build the product rule, its child list and the original proof node, store its height and both tagger results, and construct the three shifts. A general symbolic weakening still needs to generate the child proofs and the target context frame under an arbitrary insertion, including replay of well-formedness and physical equality children. The captured operand below a binder then needs that symbolic weakening in the original substitution induction. [Constructor.v](../../../../../../theories/self_consistency/manuscript_step2/source_coherence/assignments/weakening/Constructor.v) · [Graft.v](../../../../../../theories/self_consistency/manuscript_step2/source_coherence/assignments/weakening/Graft.v)
+
+## Supplied native derivations
+
+The constructor-preserving replay also operates on arbitrary supplied native original typings. Its captured-variable case selects a thinned proof with the renamed tag. Its top-cut case constructs a proof at the substituted classifier with height at most `hw (ctx_of arg) + (1 + ht arg) * ht body`. Ordinary same-context comparison relates it to an independently supplied contractum typing. `Quoted.beta_rows` writes the tag substitution and signed classifier conversion on the physical quotations. This result quantifies over native derivations. The open symbolic induction above quantifies over proof codes inside EA. [ReplayTags.v](../../../../../../theories/self_consistency/manuscript_step2/source_coherence/assignments/chosen/ReplayTags.v) · [Top.v](../../../../../../theories/self_consistency/manuscript_step2/source_coherence/assignments/chosen/Top.v) · [Quoted.v](../../../../../../theories/self_consistency/manuscript_step2/source_coherence/assignments/chosen/Quoted.v)
+
+## Verification
+
+The one-job registered Dune build passed on macOS. A fresh assumption probe on a frozen copy of its objects reported all ten marked declarations closed under the global context. Recursive `rocq check` accepted 2,318 candidate libraries, covering all 2,117 project modules in the dependency manifest. The separate pristine run checked 150 libraries. The aggregate kernel contexts matched byte for byte and listed Stdlib dependent functional extensionality. The checked branch introduces no axiom. [Receipt](receipt.json) · [Verification logs and object hashes](evidence.tar.gz) · [Source snapshot and portable replay](sources.tar.gz)
+
+The first open original-source constructor obligation is a symbolic chosen child for an arbitrary captured operand under extension, with its own original typing, paid height, and full-tag shift. The product theorem consumes those child results at the two binder depths.

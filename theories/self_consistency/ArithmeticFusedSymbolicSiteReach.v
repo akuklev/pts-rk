@@ -2,7 +2,7 @@
     root with a named target context. The edge and its two tuple codes
     are paid out of the same fixed envelope. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticFusedSymbolicSite ArithmeticFusedSymbolicSiteBounds ArithmeticFusedSymbolicSiteStep
  ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicSiteGraph ArithmeticUniversalBlocks ArithmeticLocalAssignments ArithmeticClauseFormula
  ArithmeticGuardedStreamCertificate ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticCallBounds ArithmeticBinaryConstructors ArithmeticFusedPathClosure
@@ -10,12 +10,11 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicSiteReach.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticFusedSymbolicSiteGraph.ArithmeticFusedSymbolicSiteGraph ArithmeticClauseFormula.ArithmeticClauseFormula.
+ ArithmeticFusedSymbolicSiteGraph.ArithmeticFusedSymbolicSiteGraph ArithmeticClauseFormula.ArithmeticClauseFormula EAProofTactics.ProjectField.
 Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation sub:=ArithmeticParallelPassObservation.sub. Local Abbreviation rn:=rename_term.
 Local Abbreviation state:=ArithmeticFusedSymbolicSite.state. Local Abbreviation point:=ArithmeticFusedSymbolicSiteStep.point.
 Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window. Local Abbreviation limit:=ArithmeticFusedSymbolicSiteBounds.limit.
 Local Abbreviation xt:=(binary GExtend). Local Abbreviation member:=ArithmeticFiniteComprehension.member. Local Abbreviation paid:=ArithmeticFusedSymbolicSiteBounds.field.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
 Definition context_bound G Q p q s D (st:derives G (state Q p q s))(w:derives G (win (normal_bound Q)(s 1)D)):derives G (Le D (bound Q p q)).
 Proof. pose (bs:=ArithmeticFusedSymbolicTargetWindow.fields _ _ _ _ _ st).
  eapply transitive;[eapply ArithmeticFusedSymbolicTargetWindow.bound;[exact w|field bs]|apply ArithmeticDigitBounds.extend_left]. Defined.

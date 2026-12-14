@@ -1,0 +1,6 @@
+{
+  "TypingGoal": ["from_stored", "lift_small", "specialize"],
+  "TaggerSplit": ["at_node", "conversion_child"],
+  "TaggerFunction": ["functional", "unique"],
+  "SelectedTags": ["physical", "through_conversion", "sort_reflexivity"]
+}

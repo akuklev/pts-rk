@@ -2,7 +2,7 @@
     firing-time body is already normal, any number of outstanding operand
     sweeps is compatible with the successful rank-one singleton. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticSuccessorDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticBinaryConstructors ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax ArithmeticNormalHistorySyntax ArithmeticLambdaWorkerProfile
  ArithmeticProjectedRawInput ArithmeticCapturedBetaEndpoint ArithmeticCapturedArgumentEndpoint ArithmeticGreedyProductProjection ArithmeticFusedSymbolicFixedHistory ArithmeticFusedSymbolicPlateauSweep
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherJointCapture.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticBinaryConstructors.ArithmeticBinaryConstructors.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticBinaryConstructors.ArithmeticBinaryConstructors EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation lam:=(binary TLam). Local Abbreviation sub:=ArithmeticParallelPassViewSyntax.contracted.
 Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation cap:=ArithmeticApplicationResidualCases.capture. Local Abbreviation funds:=ArithmeticGuardedJointCapture.funds. Local Abbreviation one:=(Succ Zero).
@@ -27,7 +27,6 @@ Definition data N p q s v:=And (capture p q s v)(And (conditions N)(And (nf N (S
 Lemma data_ren N p q s v f:rename_formula f (data N p q s v)=data (rename_parameters f N)(ren f p)(ren f q)(ren f s)(ren f v).
 Proof. unfold data,sf;cbn [rename_formula];rewrite capture_ren,conditions_rename,!ArithmeticHereditaryNormalSyntax.normal_rename,ArithmeticHereditaryFacts.fact_rename;reflexivity. Qed.
 Local Ltac field h:=first [exact h|let x:=constr:(and_left _ _ _ h) in field x|let x:=constr:(and_right _ _ _ h) in field x].
-Local Ltac lift m h law:=let z:=fresh in pose proof (m _ h) as z;rewrite law in z;exact z.
 Definition terminal G N p q s v b L K (d:derives G (data N p q s v))(sb:sc G (Succ(v 6))(v 15))(sa:sc G (v 6)(v 9))(sy:sc G (v 6)(v 11))
  (body:derives G (hist (q 0)(q 5)(Succ(v 6))(v 15)b(v 7)L))(arg:derives G (hist (s 0)(s 5)(v 6)(v 9)(v 11)(v 7)K)):derives G (Eq (v 13)(v 16)).
 Proof.

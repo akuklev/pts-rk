@@ -3,7 +3,7 @@
     Their proved inclusion exports the child's actual Replace to the
     current physical table; no new worker-construction model is required. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticModelCarrier ArithmeticRelativeModelCarrier ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedDestinationCarriers
  ArithmeticWorkerConstructionSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticJointFrameSyntax ArithmeticJointBinderFrame ArithmeticJointWorkerStorage ArithmeticFusedZeroSelection ArithmeticSupportedEnvironmentSyntax
  ArithmeticFusedFutureBinderChoice ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureComputedEntry ArithmeticFusedFutureLiftedReplay ArithmeticFusedRankOneReplaySyntax ArithmeticFusedBinderAssembly.
@@ -19,7 +19,7 @@ Module K:=ArithmeticWorkerConstructionSetup.ArithmeticWorkerConstructionSetup.
 Module N:=ArithmeticNormalizedProgram.ArithmeticNormalizedProgram.
 Local Abbreviation one:=(Succ Zero).
 Local Abbreviation norm T V op xs:=(fact T (Succ V) (N.slot op) xs).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Section Mode.
 Variable retained:bool.
 Definition step_for s v A Y:=let b:=B.base (E.origin s) (E.worker s) in let log:=B.logarithm (E.worker s) (E.original_ctx s) (E.original_target s) in

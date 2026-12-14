@@ -2,7 +2,7 @@
     application, gives its dependent classifier and typing in the fixed
     destination. The target's own readback is produced here. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticDiscreteOrder ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourcePackets
  ArithmeticTypedSourceTransfer ArithmeticTypedEnvironmentSyntax ArithmeticCapturedBinderRows ArithmeticCapturedInnerReadCases ArithmeticProjectedRawInput
  ArithmeticParallelPassObservation ArithmeticNormalHistorySyntax ArithmeticTermTowerBounds ArithmeticFusedPathDeclarationApplicationSource
@@ -14,7 +14,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedPathDeclarationFunded.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
 Local Abbreviation raw W R op xs:=(fact R(Succ W)op xs). Local Abbreviation line Q op xs:=(raw(syntax_bound Q)(syntax_table Q)op xs).
 Local Abbreviation orig W R:=(model W R(Succ W)). Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
@@ -28,8 +28,7 @@ Local Abbreviation paid:=ArithmeticNeutralSquarePrice.paid. Local Abbreviation t
 Local Abbreviation st:=ArithmeticFusedSymbolicSite.state. Local Abbreviation pay:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window.
 Local Abbreviation src:=ArithmeticFusedPathDeclarationApplicationSource.fields. Local Abbreviation ret:=ArithmeticCapturedInnerReadCases.result. Local Abbreviation neutral:=ArithmeticCapturedInnerReadCases.Neutral.
 Local Abbreviation children:=ArithmeticFusedPathDeclarationNeutralEndpoint.children.
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Definition paid_ren b v f:rename_formula f(paid b v)=paid(rn f b)(rn f v).
 Proof. unfold paid;cbn [rename_formula];rewrite ArithmeticConstructedStandardReadbackSyntax.syntax_bound_rename,ArithmeticConstructedStandardReadbackSyntax.normal_bound_rename;reflexivity. Qed.

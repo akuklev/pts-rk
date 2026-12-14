@@ -1,7 +1,7 @@
 (** One bounded offset invariant for Normal and AtomicNormal. The normal
     relation and its original syntax model stay fixed at every depth. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticOrderDeductions
  ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticBoundedClauseSyntax ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
@@ -50,13 +50,11 @@ Proof. unfold point;cbn [subst_formula];rewrite renamed_subst,normal_subst;refle
 Lemma range_rename q P V T n k t d f : rename_formula f (range q P V T n k t d)=
  range q (rename_parameters f P) (rename_term f V) (rename_term f T) (rename_term f n)
  (rename_term f k) (rename_term f t) (rename_term f d).
-Proof. unfold range;rewrite all_block_rename,point_rename,up_parameters_rename,!up_rename;
- cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold range; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma range_subst q P V T n k t d f : subst_formula f (range q P V T n k t d)=
  range q (subst_parameters f P) (subst_term f V) (subst_term f T) (subst_term f n)
  (subst_term f k) (subst_term f t) (subst_term f d).
-Proof. unfold range;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,!lifted_up;
- cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold range; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma at_subst q P V T B n k t d f : subst_formula f (at_offset q P V T B n k t d)=
  at_offset q (subst_parameters f P) (subst_term f V) (subst_term f T) (subst_term f B)
  (subst_term f n) (subst_term f k) (subst_term f t) (subst_term f d).

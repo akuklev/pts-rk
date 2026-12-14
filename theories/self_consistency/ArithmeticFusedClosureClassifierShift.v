@@ -2,7 +2,7 @@
     actual target shift. The small shift model is constructed and eliminated;
     direct zero replay and functionality identify every accepted new value. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup
@@ -16,7 +16,7 @@ Module ArithmeticFusedClosureClassifierShift.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
- ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation K:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation budget:=ArithmeticFusedAtomicAppendBudget.budget.
 Local Abbreviation val:=ArithmeticFusedRankOneReplaySyntax.sibling.
@@ -37,7 +37,6 @@ Lemma inputs_ren O W L J S Q m q k C n D E F f:rename_formula f (inputs O W L J 
 Proof. unfold inputs;cbn [rename_formula];rewrite ArithmeticFusedFutureEnvironmentStep.fixed_ren,conditions_rename,
  ArithmeticScopeCarrier.scope_limit_rename,ArithmeticCheckerFacts.fact_rename,ArithmeticFusedClosureEnvironment.enveloped_ren,
  ArithmeticTypedEnvironmentSyntax.scoped_rename,ArithmeticHereditaryFacts.fact_rename;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let A:=constr:(and_right _ _ _ H) in field A].
 Section Row.
 Context (G:list formula) (O:parameters) (W:ArithmeticWorkerConstructionSetup.parameters)
  (L:ArithmeticOffsetEnvironmentSetup.parameters) (J:parameters)

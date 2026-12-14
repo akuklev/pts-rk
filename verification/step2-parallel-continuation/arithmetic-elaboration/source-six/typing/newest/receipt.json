@@ -1,0 +1,51 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/newest-selected",
+  "focus": "original application with newest-variable codomain",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed": {
+    "Physical": 2,
+    "RootBudget": 1,
+    "SelectedCut": 1,
+    "Write": 3
+  },
+  "loaded": 3336,
+  "matching_prior": 3319,
+  "directly_checked_delta": [
+    "ManuscriptArithmeticDecoration.TagInduction",
+    "ManuscriptFormationDepth.Margin",
+    "ManuscriptFormationDepth.Recurrence",
+    "ManuscriptFormationGraph.AppView",
+    "ManuscriptFormationGraph.Application",
+    "ManuscriptFormationGraph.Children",
+    "ManuscriptFormationGraph.LiteralProduct",
+    "ManuscriptFormationGraph.MeasuredRow",
+    "ManuscriptFormationGraph.Newest",
+    "ManuscriptFormationGraph.Peel",
+    "ManuscriptFormationGraph.ProductGeneration",
+    "ManuscriptFormationGraph.ProductRows",
+    "ManuscriptFormationGraph.Search",
+    "ManuscriptNewestApplication.Physical",
+    "ManuscriptNewestApplication.RootBudget",
+    "ManuscriptNewestApplication.SelectedCut",
+    "ManuscriptNewestApplication.Write"
+  ],
+  "kernel_checked": 102,
+  "uncovered": 0,
+  "source_sha256": {
+    "Physical": "0578919bf60262ef0b5fb94ea2c73a8af3f9450a8150f770ee08186e490a4709",
+    "RootBudget": "87dab8dba965bfc1b95c6f4c4164333418d736036b1443278e8cec52c20b0b1e",
+    "SelectedCut": "45ecce274442ef6af47ec49c747de5fb95dc074cb3dbe577764bd6814ccad3ad",
+    "Write": "908b62e3d996f9a31cee7b1543e2b84cabf5f34bd5cbca5375c23cebb747dd86"
+  },
+  "object_sha256": {
+    "ManuscriptNewestApplication.Physical": "9fddd334b00b7d85fd8038fea6b57ebf36c70cd15d50ea512b9d7ed7a4defcae",
+    "ManuscriptNewestApplication.RootBudget": "a8abf2d7767bea1fcd53371b233340a04167a0e84fb1237899f6b60d23b758b4",
+    "ManuscriptNewestApplication.SelectedCut": "01d3531c4f0f1acc8687caa72d279a8a67f58155e5f3faae1efc159c87bd9d17",
+    "ManuscriptNewestApplication.Write": "cb9cb28e49056874e3bb44a30e74ec18ee0a00848527e949abca8b3100399f22"
+  },
+  "parent_receipt_sha256": "73282e85cb308541378150a6fc17e1f25217adf19b3317be8706298333061ea8",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pins_sha256": "671677cb8a68539c48c6dad7f3be6f8fdc4c5f11e6fdb5c394264c17e5743acd",
+  "signatures_sha256": "0b5c230ca96d97cf757d80e681220e2dbffdd5226e490a21dbd4919669690edf",
+  "archive_sha256": "a84671294e3011025da0ad3703e8b939a2ec7e90ee04cdd76b7ecfe1040b0e53"
+}

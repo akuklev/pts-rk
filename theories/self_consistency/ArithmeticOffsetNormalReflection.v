@@ -2,7 +2,7 @@
     The recovered normal-query budget depends on the source scope carrier,
     not on the model in which the offset value was observed to be normal. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticStrongInduction ArithmeticPrefixRules
  ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
@@ -24,7 +24,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticRelativeHornSyntax.ArithmeticRelativeHornSyntax
  ArithmeticRelativeHornActions.ArithmeticRelativeHornActions ArithmeticRelativeHornCases.ArithmeticRelativeHornCases
  ArithmeticRelativeHornArguments.ArithmeticRelativeHornArguments ArithmeticReadbackImageSyntax.ArithmeticReadbackImageSyntax.
-Import ArithmeticReadbackNodeCases.ArithmeticReadbackNodeCases.
+Import ArithmeticReadbackNodeCases.ArithmeticReadbackNodeCases EAProofTactics.ProjectField.
 (** Scope carrier/table, recovered-normal carrier/table, offset carrier/table,
     observed-normal carrier/table, and the two external relation interfaces. *)
 Definition ren f (p:nat->term):=fun i=>rename_term f (p i).
@@ -53,7 +53,6 @@ Definition row p q t:=alls 5 (width p)
  (point (lift 5 p) q (up 5 t) (Var 4) (Var 3) (Var 2) (Var 1) (Var 0)).
 Definition joint p t:=And (row p true t) (row p false t).
 Definition property p:=joint (ren Datatypes.S p) (Var 0).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Lemma models_ren p f:rename_formula f (models p)=models (ren f p).
 Proof. unfold models;cbn [rename_formula];rewrite model_rename,!ArithmeticNormalizedFacts.model_rename,
  ArithmeticOffsetShiftProgram.model_rename,ArithmeticRawNormalRecoverySyntax.limit_rename;reflexivity. Qed.

@@ -1,0 +1,49 @@
+{
+  "namespace": "ManuscriptPricedDiagnostic",
+  "mode": "Single-job direct compilation of each changed source against the local warm dependency closure. Combined recursive and pristine acceptance belongs to the integration run.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed_reports": 6,
+  "units": {
+    "Rows": {
+      "source_sha256": "9d66dbf4a6b99c42405448a42b989fd13a78dc0ca88e96b1fad5956429bf6953",
+      "object_sha256": "1d042c46994de14bc7bafe3f0ba335d47729afc887e273c213bf3afbd72411b7",
+      "closed": [
+        "fits"
+      ],
+      "stage": "stages/Rows-1796103186231471000.json",
+      "log": "stages/Rows-1796103186231471000.log",
+      "start": 1796103186.231473,
+      "end": 1796103187.714371,
+      "exit": 0
+    },
+    "Diagnostic": {
+      "source_sha256": "b34a222ffd4bb2d939bb0c49d003d38b0e50af20c230df053a8e34bb376a9104",
+      "object_sha256": "3bc180f5b14d245a54a16e35a7954e07c35563a8ae08358826dcb9acc136c38e",
+      "closed": [
+        "put",
+        "read",
+        "small",
+        "result_ren",
+        "result_sub"
+      ],
+      "stage": "stages/Diagnostic-1796103200236330000.json",
+      "log": "stages/Diagnostic-1796103200236330000.log",
+      "start": 1796103200.236332,
+      "end": 1796103202.2098482,
+      "exit": 0
+    }
+  },
+  "earlier_errors": [
+    {
+      "unit": "Rows",
+      "exit": 130,
+      "log": "stages/Rows-1796103085655056000.log",
+      "reason": "Stopped exploratory boundedness tactic; replaced by direct bounded constructor proofs."
+    },
+    {
+      "unit": "Diagnostic",
+      "exit": 1,
+      "log": "stages/Diagnostic-1796103187715142000.log"
+    }
+  ]
+}

@@ -1,19 +1,18 @@
 (** Granting every physically normal neutral operator every price
     cannot add an obligation at a lambda-returning beta. A caller
     facing such a return already had its query before the grant. *)
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticRankedOccurrenceInduction ArithmeticRankedCompactRows ArithmeticRankedRedexCases ArithmeticUniformStampObservers ArithmeticUniformRankedNodes ArithmeticLiftedPassStorage ArithmeticLiftedPassRows ArithmeticLiftedPassInvariant
  ArithmeticFusedOccurrenceCopyCanonicalQuery ArithmeticFusedOccurrenceCopyShiftQuery ArithmeticFusedOccurrenceCopyRequests ArithmeticFusedOccurrenceCopyRoot ArithmeticFusedOccurrenceCopyMotive ArithmeticFusedOccurrenceCopyHead
  ArithmeticDevelopedFilterHistory ArithmeticDevelopedNormalDemand ArithmeticDevelopedNormalClass ArithmeticDevelopedNormalObserver ArithmeticDevelopedNormalSupply ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticDevelopedNormalReturn.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.TransportLift.
 Local Abbreviation grant:=ArithmeticDevelopedNormalDemand.motive. Local Abbreviation fixed:=ArithmeticFusedOccurrenceCopyShiftQuery.motive.
 Local Abbreviation key:=ArithmeticFusedOccurrenceCopyRequests.key. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation seen:=ArithmeticLiftedPassRows.edge. Local Abbreviation models:=ArithmeticUniformStampObservers.models. Local Abbreviation ready:=ArithmeticLiftedPassStorage.ready.
 Local Abbreviation row:=ArithmeticUniformStampObservers.row. Local Abbreviation shape:=ArithmeticFusedOccurrenceCopyHead.shape. Local Abbreviation ans:=ArithmeticFusedOccurrenceCopyMotive.answers.
 Local Abbreviation rn:=rename_term. Local Abbreviation bank:=ArithmeticDevelopedNormalObserver.observer.
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
 Theorem recover G Q p q R Z Y U T i j n t l u a d g h (B:bank G p R Z Y U T)(mp:derives G(models p))(pass:derives G(ready p q))(e:derives G(seen p n t l u a))
  (before:derives G(row p d n t l g h))(old:derives G(Not(shape true t)))(returned:derives G(shape true u))(issued:derives G(key(fixed(grant Q))true p n t l i j)):
  derives G(key(fixed Q)true p n t l i j).

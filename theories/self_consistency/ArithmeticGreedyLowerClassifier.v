@@ -2,7 +2,7 @@
     source typings. Any actual common greedy reduct of the raw classifiers
     suffices to identify those outputs and their numerical formation grades. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticWorkerBodyLabelledLambda ArithmeticSourceModelWitnesses ArithmeticParallelPassObservation ArithmeticGreedyNormalMembership ArithmeticGreedyJoinedNormals ArithmeticGreedyClassifierGrades.
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticWorkerBodyLabelledLambda ArithmeticSourceModelWitnesses ArithmeticParallelPassObservation ArithmeticGreedyNormalMembership ArithmeticGreedyJoinedNormals ArithmeticGreedyClassifierGrades.
 Module ArithmeticGreedyLowerClassifier.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticGreedyNormalMembership.ArithmeticGreedyNormalMembership.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
@@ -11,7 +11,7 @@ Record paths G p q r v n x y z a b i j k l I J K L:Type:=Paths{
   lower_left_model:derives G (frame r);lower_right_model:derives G (frame v);
   common_left:derives G (journey p n x z i I);common_right:derives G (journey q n y z j J);
   lower_left:derives G (journey r n x a k K);lower_right:derives G (journey v n y b l L)}.
-Local Ltac carry m H law:=let h:=fresh in pose proof (m _ H) as h;rewrite law in h;exact h.
+Local Ltac carry m H law := ea_transport m H law.
 Theorem values G P Q p q r v n x y z a b i j k l I J K L (M:derives G (conditions P)) (N:derives G (conditions Q)) (FA:derives G (normal P n a)) (FB:derives G (normal Q n b)) (H:paths G p q r v n x y z a b i j k l I J K L):derives G (Eq a b).
 Proof.
  destruct H as [mp mq mr mv cx cy ax yb]. apply (ArithmeticGreedyClassifierGrades.with_normal G P n a);[exact M|exact FA|].

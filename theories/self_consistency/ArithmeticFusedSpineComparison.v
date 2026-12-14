@@ -2,7 +2,7 @@
     the original identity's tail and the shifted actual argument, together
     with the literal double extension's scope in the insertion worker. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticCallSyntax ArithmeticCallBounds ArithmeticQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryConstructors ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticWorkerConstructionSetup ArithmeticIdentityReplaceSetup ArithmeticIdentityReplaceSyntax ArithmeticFusedSpineIdentity ArithmeticFusedSpineTyping ArithmeticFusedSpineHead ArithmeticFusedSpineTrace
@@ -13,7 +13,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation upI:=ArithmeticIdentityReplaceSetup.rename_parameters.
 Local Abbreviation upP:=ArithmeticWorkerConstructionSetup.rename_parameters.
@@ -26,7 +26,6 @@ Local Abbreviation orig N op xs:=(ArithmeticCheckerFacts.fact (syntax_table N) (
 Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum.
 Local Abbreviation common:=ArithmeticFusedSpineTyping.common.
 Local Abbreviation id:=ArithmeticFusedSpineIdentity.point.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition wsize n u:=Exp (ArithmeticShiftEnvelopes.exponent n u).
 Definition base I m n u:=sum [m;ArithmeticIdentityReplaceSetup.syntax_bound I;wsize n u;fresh].
 Definition heads b:=sum [invoke Scope [Succ b;fresh];query EnvScope [Succ b;Succ (Succ b);Ext (Ext b fresh) fresh];

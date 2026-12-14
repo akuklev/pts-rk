@@ -1,14 +1,14 @@
 (** Recover normality in the caller's actual prescribed model, using the
     tower cursor recorded when the source application fired. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticBinaryConstructors ArithmeticProjectedRawInput ArithmeticParallelPassObservation
  ArithmeticApplicationResidualCases ArithmeticRankOneApplicationCases ArithmeticFusedOuterSourceSelect ArithmeticSourceBinderOffsets ArithmeticGuardedJointCursor
  ArithmeticFusedHigherJointCapture ArithmeticFusedHigherJointTyped ArithmeticCapturedIntermediate ArithmeticGuardedCapturedNeutralNormal ArithmeticSourceModelWitnesses.
 Module ArithmeticFusedHigherJointNormal.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation cap:=ArithmeticApplicationResidualCases.capture. Local Abbreviation cur:=ArithmeticGuardedJointCursor.cursor. Local Abbreviation one:=(Succ Zero).
 Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work. Local Abbreviation room:=ArithmeticGuardedCapturedNeutralNormal.room.
@@ -18,7 +18,6 @@ Definition seen p q s (e:nat->term)n r z F U k x f a ann t i:=And (frame p)(And 
 Lemma seen_ren p q s e n r z F U k x f a ann t i g:rename_formula g (seen p q s e n r z F U k x f a ann t i)=
  seen (ren g p)(ren g q)(ren g s)(ren g e)(rn g n)(rn g r)(rn g z)(rn g F)(rn g U)(rn g k)(rn g x)(rn g f)(rn g a)(rn g ann)(rn g t)(rn g i).
 Proof. unfold seen;cbn [rename_formula];rewrite !frame_rename,ArithmeticGuardedJointCursor.cursor_ren,binary_rename,ArithmeticRankOneApplicationCases.capture_ren;reflexivity. Qed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Local Ltac lift m h name law:=pose proof (m _ h) as name;rewrite law in name.
 Theorem normal G P p q s e v n D A C r z F U k x f a ann t i ca av cb (mp:derives G (conditions P))(place:derives G (room P v n z))
  (run:derives G (seen p q s e n r z F U k x f a ann t i))(sf:sc G n f)(sa:sc G n a)

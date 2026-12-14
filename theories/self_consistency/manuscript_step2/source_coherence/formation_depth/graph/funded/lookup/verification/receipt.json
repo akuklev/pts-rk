@@ -1,0 +1,101 @@
+{
+  "verification": "Single-job direct Rocq compilation against existing dependency objects",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "objects": "_build/dec2-funded-lookup",
+  "units": {
+    "Classifier": {
+      "source": "3bf1722ebd36b63cbdceea51b658d4014bd4db02ecef98ad22e47f79bd3056b3",
+      "object": "7b720d2b986b3de934c6e0a81404697e9b599b367230438a0d77595952a6541f",
+      "exit": 0,
+      "closed_reports": 0
+    },
+    "Coordinates": {
+      "source": "558ba6f727963d9c9c00930b4da7ef8d93332552dc37344130be515cb1f0f7ce",
+      "object": "bcfa2e6315503671b38343f3ba55469f0dd2bbdde491edebe4276d5504b01f3b",
+      "exit": 0,
+      "closed_reports": 0
+    },
+    "Digit": {
+      "source": "22c5239888333368c6a6c6587087152aafa0eca913bf52d4e1b69890533b9dd9",
+      "object": "5c68aafed7d071f9b5cc994902095e56831f1dc4fd0dbc26c3fa2897208b745e",
+      "exit": 0,
+      "closed_reports": 0
+    },
+    "Donor": {
+      "source": "9431589f6b482617f63d048bf95f6ef40b59ce71830cdce56e6a35c642674aba",
+      "object": "14c4f8be5869d43612de4a5b7709b0593d854512242067de06174641516dbe67",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "Offsets": {
+      "source": "89ef5a216e842075269193b998ac6ca02e40e5505cde048e5908af52577e3e4d",
+      "object": "4ddbcce0119a2b7052c9577e3a9e0cbd5175d300f17eb53b9c1040fae61ed6fd",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "RootScope": {
+      "source": "d976b89d00f5e752ba74a994c3ad0f738333eb1c0e521fdceb9222254f3c8838",
+      "object": "4f35d31cd4ae15ed11521fc055ad162015d87c024b60707f148563f530e6d23e",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "Selected": {
+      "source": "dbf0e446d514685680dd3f42941f74f03fc42a484735b1b1844d445d0cbc7617",
+      "object": "447cc00544f3c8e6188257434162ceba5687455c75ef7b35dfd8665a11d631e6",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "SelectedWalk": {
+      "source": "9dbb37c5c3e4f3f7a3d520c888cd5c1e3d087a8017b1e1fe2bf69eef2aa1ce48",
+      "object": "6798e4a01230a3673d62bcc8460089e94e0b4a5935f549272473e9588e07ffda",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "Survivor": {
+      "source": "f3acd3493ee4d540f458168c70691c4683a7b7896e5d3af99d681b39e94b429c",
+      "object": "f2d883543dacb15044682f38e2b7c93b33a9f6b07f1189032afefb5baf3ca793",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "SurvivorBank": {
+      "source": "9db6f2d56573eaff51effc0912d3fbc027606d71b1f94da336b12fa2413fa1c6",
+      "object": "90285bc7f3684f24071234df43e977c761d1dfd6efd92f26595e1bef4eaa0860",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "SurvivorData": {
+      "source": "8347cdd22f35ada2fd3d4a1797ad090d70ef15f0b3d9f1733aee822f9a7c93ef",
+      "object": "7afd9ea494383e370e4a46b863867435a14ae41ff9006d865b962b76f2770da4",
+      "exit": 0,
+      "closed_reports": 0
+    },
+    "SurvivorStep": {
+      "source": "7be956e443b45a4e2ad414056b2b2bb46e5c567568ad1d9322bb034bc38de682",
+      "object": "5b5536b046b1e6e94b6797e453f173f339ca3144926df2dc139da91e92ed74eb",
+      "exit": 0,
+      "closed_reports": 0
+    },
+    "SurvivorWalk": {
+      "source": "75204f972371e662cd31c80935ef2b35eeaac6f81b85c84c1cf5f059f3bd59ea",
+      "object": "52e5feb7dc9386f9e171cb86b6ad0fb747e67ea1788e7bcf0181ddce45cce2f1",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "Tape": {
+      "source": "98cd2f237111921a384fb9ea18c660a8f28ee0606f983ca61efab3db163df2e8",
+      "object": "30afaa46f5c181e7d38ba4495e87a28ec4e0dcd28a867205e3cefdcf6100ebad",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "Consumer": {
+      "source": "31c9b614116d1913cb04cfe7b3f02d41217f67ffe1e904127899f598d66070fb",
+      "object": "590d0211e482b6e5a9dcf719055fa5dd4a4f328d4e26351b2068b6678a76e63e",
+      "exit": 0,
+      "closed_reports": 2
+    }
+  },
+  "archive_sha256": "1c6dc5fab437295d45c567a4aa4fba16f1f7f3024d9bca1088145a89dc94734f",
+  "consumer": "Consumer.cut : Visit.surviving true; Consumer.variable := Endpoint.from_lookups Consumer.cut",
+  "remaining_input": "Visit.surviving false in the consumer integration",
+  "scope": "No shared Dune build or recursive acceptance replay."
+}

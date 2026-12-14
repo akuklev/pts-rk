@@ -1,6 +1,6 @@
 (** Re-entry of both actual beta endpoints when its body is an outer variable. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticTermTowerBounds ArithmeticCheckerProgram ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets ArithmeticTypedSourceImages ArithmeticTypedSourceImageBinders ArithmeticTypedSourceBetaFrame
  ArithmeticTypedSourceTransfer ArithmeticSourceTypedEndpoint ArithmeticSourceBetaSelection ArithmeticSourceBinderTrip ArithmeticSourceBinderPass ArithmeticSourceLocations ArithmeticSourceBetaChildren
@@ -14,7 +14,7 @@ Module ArithmeticSourceBetaOuterVariable.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation srt:=(unary TSort).
 Local Abbreviation raw P op xs:=(ArithmeticCheckerFacts.fact (syntax_table P) (Succ(syntax_bound P)) op xs).
 Local Abbreviation sorted:=ArithmeticWorkerBodyLabelledLambda.sorted.
@@ -29,7 +29,6 @@ Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next.
 Local Abbreviation result:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Ltac fields:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Definition with_lookup G e a b c r d i k w p wa wc wt wx v q j h u z sc index U0 h0 hv (B:ArithmeticSourceBetaSelection.basis G e a b c r d i k w p wa wc wt wx)
  (Digit:derives G (ArithmeticBoundedDigits.digitF (e 6)(e 5)(ArithmeticTypedSourceLocalSweeps.final w (p 12)) v)) (F:derives G (ArithmeticParallelPassBounds.ready v q))
  (E:derives G (Eq (wt 7) (var sc))) (IV:derives G (raw (at_model w) Natural [sc;Succ index]))

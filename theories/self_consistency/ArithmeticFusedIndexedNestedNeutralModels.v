@@ -1,7 +1,7 @@
 (** Recover the actual physical binder's shift in the compact worker and fund
     both original syntax and compact environment evidence in one frozen model. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticTypedModelSyntax ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticRelativeModelCarrier ArithmeticTypedDestinationCarriers ArithmeticWorkerConstructionSetup
  ArithmeticSupportedLiftResult ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureBinderReturn
@@ -22,7 +22,7 @@ Module T:=ArithmeticTypedModelSyntax.ArithmeticTypedModelSyntax.
 Module L:=ArithmeticFusedFutureLiftedReplay.ArithmeticFusedFutureLiftedReplay.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation frozen s rt nt wt it:=(T.instance (R.terminal (N.carrier s)) rt nt wt it).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
+Import EAProofTactics.ProjectField.
 Section Models.
 Context (G:list formula) (s:setup) (v:frame) (w z:term) (ready:C.ready G s v w z).
 Let st:=C.facts ready C.Started.

@@ -2,7 +2,7 @@
     from the strict source premise. Each new edge uses the insertion that
     was supplied for the main path. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionAssociativity
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup
  ArithmeticTypingOffsetOrigin ArithmeticOffsetSubstitutionWitnesses ArithmeticOffsetSubstitutionSyntax
@@ -27,7 +27,7 @@ Local Abbreviation sort:=(unary StructuralCodes.TSort).
 Local Abbreviation ctx P n X:=(fact (Q.scope_table P) (Succ (Q.scope_bound P)) Context [n;X]).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation sb:=subst_term.
-Local Ltac field H0:=first [exact H0|exact (and_left _ _ _ H0)|let J:=constr:(and_right _ _ _ H0) in field J].
+Import EAProofTactics.ProjectField.
 Record parameters:=Parameters { world:W.parameters; width:term; nodes:term; nt:term;
  support:term; st:term; base:term; start:term; rank:term }.
 Definition action f P W0:=Parameters W0 (f (width P)) (f (nodes P)) (f (nt P))

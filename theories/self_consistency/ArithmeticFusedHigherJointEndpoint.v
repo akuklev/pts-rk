@@ -2,7 +2,7 @@
     last digit. Compare the caller's complete original history directly
     with a normal single sweep at the penultimate body and final argument. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticSourceBinderLayout ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticNormalHistorySyntax ArithmeticLambdaWorkerProfile ArithmeticFusedZeroFrameWitnesses ArithmeticParallelPassObservation ArithmeticParallelPassBounds
  ArithmeticParallelPassExistence ArithmeticParallelPassModels ArithmeticTypedSourceParallelContractum ArithmeticTowerRowSyntax ArithmeticTowerSyntax ArithmeticTowerFixedIteration
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedHigherJointEndpoint.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticGuardedJointHistoryFrames.ArithmeticGuardedJointHistoryFrames.
+ ArithmeticParallelPassObservation.ArithmeticParallelPassObservation ArithmeticGuardedJointHistoryFrames.ArithmeticGuardedJointHistoryFrames EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move. Local Abbreviation model:=ArithmeticCheckerFacts.model.
 Local Abbreviation sub:=ArithmeticParallelPassViewSyntax.contracted. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history. Local Abbreviation pre:=ArithmeticLambdaWorkerProfile.prefix. Local Abbreviation seg:=ArithmeticTowerSyntax.segment.
@@ -25,7 +25,6 @@ Record input G N b a o e h M B T j w n k i b0 b1 x0 x1 L K c t v z u:=Input {
  first_raw:derives G (sub o b0 x0 t); terminal_raw:derives G (sub e c x1 v); terminal_sweep:derives G (obs e n v z);
  tower:derives G (seg h M B T); room:derives G (Le (last (adv 155 j)k)h); start:derives G (digit T B j w);
  body_bound:derives G (Le (Add (Succ n)b0)w); arg_bound:derives G (Le (Add n x0)w) }.
-Local Ltac lift m e law:=let H:=fresh in pose proof (m _ e) as H;rewrite law in H;exact H.
 Definition move_input G N b a o e h M B T j w n k i b0 b1 x0 x1 L K c t v z u J f (m:mv G J f)
  (I:input G N b a o e h M B T j w n k i b0 b1 x0 x1 L K c t v z u):
  input J (rename_parameters f N)(ren f b)(ren f a)(ren f o)(ren f e)(rn f h)(rn f M)(rn f B)(rn f T)(rn f j)(rn f w)(rn f n)(rn f k)(rn f i)

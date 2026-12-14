@@ -2,7 +2,7 @@
     image at a paid, arbitrary-cutoff unit insertion. The destination table
     is shared by all declarations. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds
  ArithmeticFiniteSetActions ArithmeticFusedCapturedSlotSupport ArithmeticFusedZeroFrameWitnesses ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
@@ -40,7 +40,7 @@ Local Abbreviation mem:=ArithmeticFusedCapturedMemory.origin_point.
 Local Abbreviation slots:=ArithmeticFusedCapturedSlots.slots.
 Local Abbreviation grade:=ArithmeticFusedGradedLookup.state.
 Local Abbreviation rn:=rename_term.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 
 Section Unit.
 Context (G:list formula) (O:parameters) (S0:Q.parameters) (s:setup) (v:frame) (w Z:term) (physical:R.ready G s v w Z)

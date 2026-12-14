@@ -1,7 +1,7 @@
 (** The dependent readback result for the actual returned neutral function.
     All three outer replacements are the recorded compact rows of that call.
     The body row is recovered from its function slot's declaration. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup ArithmeticTypingOffsetParameters ArithmeticFusedFutureFrameEntries
  ArithmeticFusedCapturedIndexCall ArithmeticFusedCapturedCall ArithmeticFusedCapturedNumerics ArithmeticFusedTerminalChildren
@@ -10,13 +10,12 @@ Module ArithmeticFusedTerminalChildrenSquare.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation var a:=(unary TVar a).
 Local Abbreviation pi A B:=(binary TPi A B).
 Local Abbreviation app f u:=(binary TApp f u).
 Local Abbreviation rn:=rename_term.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 Definition result G s v O S0 mode q k C E a u A B b Ctype raw cert du quoted witness F X Z U V
  (call:derives G (ArithmeticFusedCapturedIndexCall.inputs mode witness O S0 s v q k C E (app (var a) u) Ctype))
  (old:derives G (ArithmeticFusedTerminalCodomain.premises O k C (var a) u A B b Ctype raw cert du quoted))

@@ -2,7 +2,7 @@
     including the depth of its endpoint. The workspace for storing its
     digits is larger than this bound on its term. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticDomainSyntax ArithmeticAdditionCancellation ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticNormalHistorySyntax ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticParallelPassBounds ArithmeticParallelPassData ArithmeticParallelPassObservation ArithmeticParallelPassModels ArithmeticParallelRoundSortAgreement
  ArithmeticParallelRoundResources ArithmeticParallelRoundsCertificate ArithmeticGreedyProductFunding ArithmeticGreedyProductProjection
@@ -26,7 +26,7 @@ Lemma last_ren j l f:rn f (last j l)=last (rn f j)(rn f l). Proof. reflexivity. 
 Definition result M p n x l y H:=And (hist (runs M)(p 4) n x y l H)(Le (Add n y) M).
 Lemma result_ren M p n x l y H f:rename_formula f (result M p n x l y H)=result (rn f M)(act f p)(rn f n)(rn f x)(rn f l)(rn f y)(rn f H).
 Proof. unfold result;cbn [rename_formula rename_term];rewrite ArithmeticNormalHistorySyntax.history_rename,ArithmeticParallelPassBounds.runs_rename;reflexivity. Qed.
-Local Ltac carry m H rule:=let v:=fresh in pose proof (m _ H) as v;rewrite rule in v;exact v.
+Local Ltac carry m H rule := ea_transport m H rule.
 Definition local G M h b T p j w n x l B (P:derives G (ready M p)) (SG:derives G (seg h M b T)) (J:derives G (digit T b j w)) (D:derives G (digit T b h M))
  (L:derives G (Le (last j l) h)) (X:derives G (Le (Add n x) w)) (S0:scoped G n x)
  (go:forall K f y H,ext G K f->derives K (result (rn f M)(act f p)(rn f n)(rn f x)(rn f l) y H)->derives K (rename_formula f B)):derives G B.

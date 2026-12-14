@@ -1,0 +1,123 @@
+{
+  "verification": "incremental local Rocq 9.2, OCaml 4.14.2",
+  "workspace": "/Users/akuklev/air/pts-rk/_build/formation-graph.AKMYYhZP",
+  "dependency_cache": "_build/rocq-dev-step2-receiving/default",
+  "registered_namespace": "ManuscriptFormationGraph",
+  "units": {
+    "CutState": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:24:08.556886+00:00",
+      "end_utc": "2026-11-30T21:24:13.327414+00:00",
+      "closed_reports": 0,
+      "source_sha256": "b3800a40504a8bd736f5d89a159e7376a9040bfbc80f121b318d1208c731942f",
+      "vo_sha256": "bdd15cca2d622830500c6f848c1eec135e863165048608df00962e23b61b9573"
+    },
+    "CutCollect": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:27:30.324732+00:00",
+      "end_utc": "2026-11-30T21:27:32.332399+00:00",
+      "closed_reports": 0,
+      "source_sha256": "891b34160f08510f4452e930c8ddc7014efc9b2b7791c6a97f09979807da7636",
+      "vo_sha256": "108cf82e87f1b9741ae47b2bf66f925a848e1c1e9eb5acc95ba67b1dc1074145"
+    },
+    "CutCredit": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:26:01.839267+00:00",
+      "end_utc": "2026-11-30T21:26:03.734705+00:00",
+      "closed_reports": 1,
+      "source_sha256": "aa7f0bea6861fb5235be32c98c2bb61745fb42c518321ac8615c3b12aa016010",
+      "vo_sha256": "d31d9d9bc13307839100ccb2f82f36c741fa73082c653bb4417f603a7f3d2aa2"
+    },
+    "CutEmit": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:30:15.577195+00:00",
+      "end_utc": "2026-11-30T21:30:17.594864+00:00",
+      "closed_reports": 1,
+      "source_sha256": "1b19abc7f048c825ecd88456d3dfe81ac864fb1786d2c9e8ffebb6e8de27a51b",
+      "vo_sha256": "183a108bcc9cb064b71687d57200c7cf92493c43cd8c59c1e112f063660794ea"
+    },
+    "CutClause": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:32:28.894661+00:00",
+      "end_utc": "2026-11-30T21:32:30.491107+00:00",
+      "closed_reports": 1,
+      "source_sha256": "4b39b68b15dc0267f09fa4362d98eef506375ef0cecae542ed7f964b497570ee",
+      "vo_sha256": "32efdeae33d154573d9be9291111adef634bd8e2db1f8af8131bf345d906a8b6"
+    },
+    "CutRequests": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:32:30.492087+00:00",
+      "end_utc": "2026-11-30T21:32:31.652088+00:00",
+      "closed_reports": 0,
+      "source_sha256": "7088c778f7963aa17523bd9ed6ec385997b9786b95adffd0fd3832e2ddea1547",
+      "vo_sha256": "5db06016f888ea42ec716d37e134a5033c762cf320d3da03e5e737d98b5b341a"
+    },
+    "CutBranches": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:34:00.106000+00:00",
+      "end_utc": "2026-11-30T21:34:02.083989+00:00",
+      "closed_reports": 2,
+      "source_sha256": "34447185f1256aa1c7bba152284977ec6eb428b5ff2ba7a6f2e4aed703584132",
+      "vo_sha256": "e92098b482fd676f7acd6d00db8f01b305b3ca426696b4c8b228e1d5db5a350a"
+    },
+    "CutPlan": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:35:00.759871+00:00",
+      "end_utc": "2026-11-30T21:35:02.140683+00:00",
+      "closed_reports": 1,
+      "source_sha256": "d0aa99eeae29ed304ffbf5e4b04ff458891549415e45cc256a7e32c262055a40",
+      "vo_sha256": "b1b7b496d09c579ef5598327db41fb75e3ae4360d464255e55f34d1501ef2b06"
+    },
+    "CutWalk": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:41:45.223803+00:00",
+      "end_utc": "2026-11-30T21:41:47.192107+00:00",
+      "closed_reports": 1,
+      "source_sha256": "8c25df8cb0f81a3c1f14705d4d8c01a095f8e97f19d0b4b0494e8444de088190",
+      "vo_sha256": "d0622001cf14ca16466af4b00b0b4db712399ef55745d07386360f1a29630fd1"
+    },
+    "CutSpine": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:44:55.628277+00:00",
+      "end_utc": "2026-11-30T21:44:57.111564+00:00",
+      "closed_reports": 1,
+      "source_sha256": "570bfee8d569e0f9ffc96afb51585981f6bd0aa42a2e4a2d9c47203fa8d88ce9",
+      "vo_sha256": "49c730ad8487372527b58a349698f1361e0038188082b9d3890a85ea89ef6135"
+    },
+    "CutCodomain": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:43:33.728082+00:00",
+      "end_utc": "2026-11-30T21:43:37.124700+00:00",
+      "closed_reports": 1,
+      "source_sha256": "87c7df3a2d829ba31f93f53b8e4c28683d7dfa200914d47c503a3a5808994c76",
+      "vo_sha256": "50ead41e6816a46222825bb5f68d10f74a1bc6026247e404d7d74faf8c8ea44c"
+    },
+    "CutFrames": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:48:47.517450+00:00",
+      "end_utc": "2026-11-30T21:48:53.117306+00:00",
+      "closed_reports": 2,
+      "source_sha256": "d5549c0c8f0c461ce813582c4b7f6897a6fadc8b2659b7fb3fcdf7d348bdaf17",
+      "vo_sha256": "3d2245ca2871074c9fcb66605730b4da15eeec6a4f55e89fd3f24cdaccf7462f"
+    },
+    "CutBinder": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:49:05.893940+00:00",
+      "end_utc": "2026-11-30T21:49:09.254451+00:00",
+      "closed_reports": 2,
+      "source_sha256": "13e9cfa5c3b04fdbe3de303cb2ef0a12352f4e2aacf8da3761ad7e6691e9c40f",
+      "vo_sha256": "1cf0edb39837acc21e36294dcaf86d51d501eab04637e2e57c8cf020fd7583f8"
+    },
+    "CutApplication": {
+      "exit": 0,
+      "start_utc": "2026-11-30T21:48:53.117901+00:00",
+      "end_utc": "2026-11-30T21:48:56.511853+00:00",
+      "closed_reports": 1,
+      "source_sha256": "514f0c1f1cb306e7c7227dde20b455d99f76082b7b7052d7de41869e3e16fa07",
+      "vo_sha256": "4256209d0c520fa2d367775854fe79ff14cb9620da6651eadfff75d8e807626e"
+    }
+  },
+  "closed_reports": 14,
+  "recursive_kernel_audit": false,
+  "remaining_premise": "CutFrames.primitive X"
+}

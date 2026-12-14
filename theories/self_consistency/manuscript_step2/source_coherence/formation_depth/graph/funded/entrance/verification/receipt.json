@@ -1,0 +1,63 @@
+{
+  "namespace": "ManuscriptFundedEntrance",
+  "mode": "Private single-job incremental",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/entrance",
+  "dune_sha256": "b62944991c666fdcda66d72a2da5b6cf449509fae587aa0a3b96225bd196ee8f",
+  "private_build": "_build/dec2-cut-entrance",
+  "units": {
+    "Original": {
+      "exit": 0,
+      "start": "2026-12-02T01:51:21.662686+00:00",
+      "end": "2026-12-02T01:51:22.979891+00:00",
+      "closed": [
+        "from_guards"
+      ],
+      "sha256": {
+        "Original.v": "561fd301687e13a8286bbed05564d321764fbdecf1a4c9c9d6b6d1e0c31112f2",
+        "Original.log": "0a1c5076763150871fd412c0b70501f5f4aac7a22446d898f1a48271de85999e",
+        "Original.vo": "9227a10f8d0703785151309a565e6ebb34cc30db60fd4596ba2017ad0d1b5d0d"
+      }
+    },
+    "Root": {
+      "exit": 0,
+      "start": "2026-12-02T01:52:20.047437+00:00",
+      "end": "2026-12-02T01:52:28.542728+00:00",
+      "closed": [
+        "at_anchor",
+        "from_application"
+      ],
+      "sha256": {
+        "Root.v": "9954747d4f2dcb216797fc4eaaf13df4beca6caad62298ab83a2e1dcaaab89f7",
+        "Root.log": "5fdc1b6d9e851d7f7001e94b81290588b8db38c669e720c5c01ce8475149b012",
+        "Root.vo": "df9bc5b7be4dba1c1da77638e1725dfda0b1438e4b2079981e60d61583d2c3b3"
+      }
+    },
+    "Borrow": {
+      "exit": 0,
+      "start": "2026-12-02T01:53:56.468523+00:00",
+      "end": "2026-12-02T01:54:00.695963+00:00",
+      "closed": [
+        "from_cut"
+      ],
+      "sha256": {
+        "Borrow.v": "277f994021b51054a39d6564d6f9a4decfd3bd4be87d61630700e5930520f948",
+        "Borrow.log": "391f5bc81a3bf6e9870a1a0b73dc95e7e9e692f6a2f3be4a9f4295304dbf459b",
+        "Borrow.vo": "7c2d857b6ce5dbc8656a69c0e1a6dcec4834e4b6b278df059d8d83454c8e6949"
+      }
+    }
+  },
+  "archive": {
+    "incremental.tar.gz": "2b39a6db03cae124920935decf67a1c84412f38b557bce2b194dbdea5829e305"
+  },
+  "frame": {
+    "file": "/tmp/pts-rk-dec2-source-tape/ManuscriptFundedFrame/Frame.vo",
+    "sha256": "2cc26b68a59a5ccd7881a6e2a522d7a07b87fdd378c971a981b1ccc1411fa8ce",
+    "source_sha256": "4d057240e8befc183b1e98057ef78ffbc740935ab8ca54d11d994249459caff8"
+  },
+  "scope": "Four closed reports across three modules. Shared build and pristine audit are separate.",
+  "development_fixes": [
+    "Reduced the original Horn guards before projection.",
+    "Qualified RoundLogic.call for the strict open frame formula."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "version_exit": 0,
+  "sources": {
+    "Receipt": {
+      "sha256": "ff609cfd6afc4a231decbbee444abf37142869b4887cd78fb1b6999ac1e964d3",
+      "vo": "a9298c862fb205830d7f0b1e02b11941d90cdf4b93843c7b4367bb2df07ae266",
+      "compile": "run-Receipt.xpImFI",
+      "closed": 1
+    },
+    "Strip": {
+      "sha256": "007b24d9d02c862c3e003be81a32d682897a67437603b1ee5dd874409868605b",
+      "vo": "b75bbbb188e5ecc77fcd0a5243c83d6e92284a458241bb0b8de11f0d6c879934",
+      "compile": "run-Strip.RsAOiH",
+      "closed": 2
+    },
+    "Storage": {
+      "sha256": "4f3d415f7b4b762e680acd142086dfe4286af716626378b2c68d800b2c3b36d5",
+      "vo": "ee4d4ad70d804de692ef712974d015056e1c9e84e486eac91242fa95e6009095",
+      "compile": "run-Storage.aH3Nwk",
+      "closed": 1
+    },
+    "Budget": {
+      "sha256": "134243fd436f8ddb2aee844398554d4c3d18b93b30772ba520bc4bf9f249dd30",
+      "vo": "3fe1b20e3ea98227834fe7fbfe793ccd8d3f1992099ee2a032261a0ba3fcb78c",
+      "compile": "run-Budget.7cXYXU",
+      "closed": 2
+    },
+    "Root": {
+      "sha256": "08b3a04c904ff8716f20f74fe826afa91664567f6d6d66f02a7aa7018daa2bc0",
+      "vo": "83f85cc89996e11d5e8150db04a762524ad759fbc1adac17a60939778cb792dc",
+      "compile": "run-Root.lFkmgv",
+      "closed": 1
+    },
+    "Located": {
+      "sha256": "f829d4600ed1d52d069273fc0067c89e23fc62c1b546a3b111e52501e4d34cbb",
+      "vo": "6f7990090b0e40d2ea21686ab32776763a8f4911ddab314ba30d5e92e9a0702d",
+      "compile": "run-Located.Lj0u5E",
+      "closed": 1
+    },
+    "Finish": {
+      "sha256": "412a6fb4c2824fc523ff5aafba818582db3bdb0bc94255becc36a89b5817cfb8",
+      "vo": "fb8ecb37fe376bcbb3085fd3147243af59c127568d22b4d2d931351720b803cb",
+      "compile": "run-Finish.QAUVQI",
+      "closed": 4
+    },
+    "Beta": {
+      "sha256": "70d540c116f4c60849a78ab165e779f0e6a3f493568b955d6075b3d3b61832c5",
+      "vo": "7a2a0650d74ac10f15587d66452d423c90b1c736c5187fd39ae1f13ed92e8c2d",
+      "compile": "run-Beta.yazxTj",
+      "closed": 2
+    },
+    "Cell": {
+      "sha256": "8285829d73b4de851dbec07b8e68f052dbe85d57949c9a9239a0a48572828a33",
+      "vo": "ac403ab2ebcc81f72b910ed6caa2370d376250c888b55c4af80b07da3a896fd5",
+      "compile": "run-Cell.Q1xP2g",
+      "closed": 1
+    },
+    "ArithmeticCutSourceTree": {
+      "sha256": "67c81bbd99c3e8e8c8668e684a14b8665942acb81d65e57125e05edf813c78bd",
+      "vo": "9123bdbad32910c0ee648070f293db810e170c6972490c0ecb33379006355647",
+      "compile": "run-ArithmeticCutSourceTree.X1Y9Wy",
+      "closed": 2
+    },
+    "ArithmeticTypedSourceBinaryBudget": {
+      "sha256": "5ab0df836244fbaf2ea3eca18ab60ceef4330ec28c646d727905adb48fb9c932",
+      "vo": "a8fdf75013931ea02ff17b532a207d4f6b291d4f0ced37dfc149ad0ef12f1709",
+      "compile": "run-ArithmeticTypedSourceBinaryBudget.K0bHp7",
+      "closed": 3
+    }
+  },
+  "compile_and_kernel_exit_counts": {
+    "1": 14,
+    "0": 13,
+    "124": 3
+  },
+  "kernel": {
+    "run-recursive.iRo5rX": {
+      "exit": 0,
+      "mode": "recursive",
+      "cmp": 0,
+      "inventory": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+    }
+  },
+  "pristine": "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/combinatory-goal5-reentry-revision-2026-11-07/acceptance/pristine-inventory.txt",
+  "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "matched_project_source_count": 2452,
+  "different_cached_source": [],
+  "missing_project_glob": [],
+  "external_library_namespaces": [
+    "Corelib",
+    "Equations",
+    "Stdlib"
+  ],
+  "archive": "negative-root-two-cell.tar.gz",
+  "archive_sha256": "887b6278e61161675d275a830e575dad793556ccaeeacbaef3f72bd45cfea0e8"
+}

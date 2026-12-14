@@ -1,0 +1,62 @@
+{
+  "archive_sha256": "45306152b130724f928b69a0f3f75107c553c033f62b8acd57fc7c06eef6f093",
+  "closed_reports_in_selected_compiles": 15,
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "direct": [
+    "Corelib.ssr.ssrunder",
+    "Stdlib.Arith.PeanoNat",
+    "BinderStress.Application",
+    "BinderStress.Case",
+    "BinderStress.Height",
+    "BinderStress.Lower",
+    "BinderStress.Obstruction",
+    "BinderStress.Retarget",
+    "BinderStress.Rows",
+    "BinderStress.Specimen",
+    "BinderStress.View",
+    "BinderStress.Write",
+    "FiniteSoundness.DemandNumerals",
+    "FiniteSoundness.DemandStage",
+    "ManuscriptFormationDepth.Quoted",
+    "ManuscriptFormationDepth.Transform"
+  ],
+  "direct_count": 16,
+  "direct_or_exact_prior": 3387,
+  "focus": "Independent dependent-product specimens; before public freeze",
+  "kernel_end": "2026-12-02T04:15:42.337259+00:00",
+  "kernel_start": "2026-12-02T04:15:34.576116+00:00",
+  "loaded": 3413,
+  "members": 88,
+  "outside_direct_and_three_prior_receipts": 26,
+  "parents": {
+    "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "declaration": {
+      "direct": 3,
+      "loaded": 3520,
+      "parent": "55fc4c582ad9a3a6b6f859e95746b9b99ffdc9d288e46a367f6f48a5745e77c7",
+      "sha256": "f256324e3de8ab12b0b7d98245302ad46a58d38323d83b725bbeef3e7b40310b"
+    },
+    "joint": {
+      "direct": 5,
+      "loaded": 3207,
+      "parent": "5415ac9be548bdfeb6218697087989daf96b851ceb3935a947595dcdc88a94e0",
+      "sha256": "55fc4c582ad9a3a6b6f859e95746b9b99ffdc9d288e46a367f6f48a5745e77c7"
+    },
+    "supplement": {
+      "direct": 280,
+      "loaded": 3768,
+      "parent": "11628b60c6c342208d65e0ba1da014ce7566328a152059c20e8559292815066c",
+      "sha256": "5415ac9be548bdfeb6218697087989daf96b851ceb3935a947595dcdc88a94e0"
+    }
+  },
+  "pristine": 150,
+  "readback": true,
+  "rocq": "9.2.0",
+  "successful_source_compiles": 14,
+  "weekly": {
+    "timestamp": "2026-12-02T04:13:58.822Z",
+    "used_percent": 69.0,
+    "window_minutes": 10080
+  }
+}

@@ -2,7 +2,7 @@
     formula. Every instance refers to the actual normalized input typing and
     to the strict-subterm induction hypothesis at that very application. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDomainDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticFiniteChoiceSyntax
  ArithmeticInductionSyntax ArithmeticWorkerTransportSyntax ArithmeticBoundedClauseSyntax ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticUniversalBlocks ArithmeticGroundHornSyntax ArithmeticClauseRenaming ArithmeticLocalAssignments ArithmeticCheckerProgram ArithmeticCheckerFacts
@@ -13,11 +13,10 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticInductionSyntax.ArithmeticInductionSyntax ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedNormalRetyping.ArithmeticFusedNormalRetyping.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedNormalRetyping.ArithmeticFusedNormalRetyping EAProofTactics.ProjectGet.
 Local Abbreviation ap:=(binary TApp).
 Local Abbreviation natf:=ArithmeticTypedSourcePackets.nat_value.
 Local Abbreviation srt:=(unary TSort).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition clause S K w root r t n D c cv:=Imp (before (property S K w root r) t) (point S K w root r t n D c cv).
 Lemma shifts P g:subst_parameters (lift_subst g) (rename_parameters Datatypes.S P)=rename_parameters Datatypes.S (subst_parameters g P).
 Proof. unfold subst_parameters,rename_parameters;rewrite !map_parameters_compose;apply map_parameters_ext;intro z;apply ArithmeticDigitSubstitution.lift_shift. Qed.

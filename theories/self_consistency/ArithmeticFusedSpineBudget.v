@@ -3,7 +3,7 @@
     only checks heads bounded by original data and the growing context.
     The larger workspace pays for the comparison and the two flat calls. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticCallSyntax ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticStructuralCallBounds
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryProgram ArithmeticTypedEnvironmentSyntax ArithmeticTermTowerBounds ArithmeticPairSquaring ArithmeticEnvironmentShiftPolynomial
@@ -13,13 +13,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSpineBudget.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedSpineLength.ArithmeticFusedSpineLength.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedSpineLength.ArithmeticFusedSpineLength EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation fresh:=(unary TVar Zero).
 Local Abbreviation spare:=ArithmeticFusedSpineIteration.spare.
 Local Abbreviation square:=ArithmeticPairSquaring.square.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition cost w root:=Add (spare w root) (square (limit w root)).
 Lemma seed_sub w root s:subst_term s (seed w root)=seed (subst_term s w) (subst_term s root).
 Proof. unfold seed,ArithmeticNumericEnvelopes.ambient,base;rewrite ArithmeticNumericEnvelopes.exponent_subst;cbn [subst_term];rewrite ArithmeticWorkerBodyRankOneResult.code_subst;reflexivity. Qed.

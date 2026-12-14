@@ -1,0 +1,153 @@
+{
+  "binding": "PaidRoute",
+  "coverage_audit_exit": 0,
+  "input_hash_manifest": "inputs.json",
+  "kernel": "run-kernel.3anGy7",
+  "kernel_exit": 0,
+  "modules": {
+    "Absent": {
+      "assumptions_closed": true,
+      "compile": "run-Absent.1P5lD8",
+      "source_sha256": "273ef01dfab0373cb68dd62268ea76c9ed4656d0a1761331d2b4870a99ffbb04",
+      "vo_sha256": "7aec08334f47d36a6eb81913e2c1505e4c434f3acc439eadcced0ca78299756d"
+    },
+    "AtCaller": {
+      "assumptions_closed": true,
+      "compile": "run-AtCaller.EhhSVy",
+      "source_sha256": "fd31dfcc9edf47e46101587af79a003139103f1736e88590c5903fba6891e69f",
+      "vo_sha256": "9108d1293406f0e19ae67507945272b981d4be4e90ffb8b8ab7eba288aa24ed7"
+    },
+    "Big": {
+      "assumptions_closed": true,
+      "compile": "run-Big.PNhzCQ",
+      "source_sha256": "b7790c99d857f34c326d979d4bd182b42352b48f6497119af84b9e1e9e663942",
+      "vo_sha256": "317c67f89505566c9b28abfc2d45fc2ca311b46a8162f7ca953634313fab68ce"
+    },
+    "Binders": {
+      "assumptions_closed": true,
+      "compile": "run-Binders.PNTqm2",
+      "source_sha256": "7de6730a93b922e36ec37a8b38a6b1bae298a07f2d3c44e8782c735a1d6768c0",
+      "vo_sha256": "b4f6391f600c2bc350349a395be96acb10b35cce2202c6a816bd40727b91d74f"
+    },
+    "Ceiling": {
+      "assumptions_closed": false,
+      "compile": "run-Ceiling.CSJiEb",
+      "source_sha256": "73459c9801ae205eb2de52d5dd431ce5ece3354b5296791cc869fd064d331436",
+      "vo_sha256": "fe42597f304f29e6f99990579d19ca9b4228b3f07933e5a0b832d6eb366832c9"
+    },
+    "Decision": {
+      "assumptions_closed": true,
+      "compile": "run-Decision.qpEBAu",
+      "source_sha256": "b5246d8c9e4fed2ede2710ff4b4468a7ab54ff4f49282bdc79815ac67c8a077e",
+      "vo_sha256": "1a37ebdda11b7b7b328a0af87ad3fdd5a7b073ea18a5d6c9910971b7bdcc4049"
+    },
+    "Double": {
+      "assumptions_closed": true,
+      "compile": "run-Double.6KGXeU",
+      "source_sha256": "4f3fcacbd50b58d0cf106aaa3bdb333811734743a76a8a7996fb4e0dafc9feac",
+      "vo_sha256": "c58af655fa489ef88d5c968a67f5b3a42202e93080e74da975919cd7d39e7f82"
+    },
+    "Family": {
+      "assumptions_closed": true,
+      "compile": "run-Family.BB59r5",
+      "source_sha256": "c6e24595c54f831c752cd487a5c40a7d50e4f9178cc9b315346ac79f453353a6",
+      "vo_sha256": "99acd90ac2b2099951ecaf98c205768e69037018f9ab24b5f81c468f587e7eb7"
+    },
+    "FromSource": {
+      "assumptions_closed": true,
+      "compile": "run-FromSource.P9E5wW",
+      "source_sha256": "4c43746424c42e50ee193e8acc28b3e08e2f49853338436bafc3281dfb2aabcb",
+      "vo_sha256": "d85f33c74daa282211c42648e701e96b2cfc54f98fcdc6b401bfe444895799d2"
+    },
+    "LargeCaller": {
+      "assumptions_closed": true,
+      "compile": "run-LargeCaller.3rn2Mz",
+      "source_sha256": "d13d2587f6735e694fee87c4203b8fc396b11fcb8c23fcadf9a450bc54806587",
+      "vo_sha256": "7fdb8292a1a9894bcdb6e97d7c22af034e631425581a41a05e87449a2a9faf1b"
+    },
+    "Limits": {
+      "assumptions_closed": false,
+      "compile": "run-Limits.SjhYoR",
+      "source_sha256": "3236fc91a8127b15ed71bcb4b36b1604c7a3e2908b29a4a2f6b2dc9b55f283da",
+      "vo_sha256": "a922f35380b9abc5982853e729b4fe877fb28fbf5937ece6791ad115ad18214b"
+    },
+    "Mixed": {
+      "assumptions_closed": true,
+      "compile": "run-Mixed.6V3K0l",
+      "source_sha256": "1438954c11e6e82aecddfbffffc23401e7259dd154612a336ad947825da8bd54",
+      "vo_sha256": "ae865c4d29a74ebbb31a8ce4ed06c3afb92284d794a19a87aef65a03c1bca21c"
+    },
+    "Node": {
+      "assumptions_closed": true,
+      "compile": "run-Node.qX6pWX",
+      "source_sha256": "71c5dc437e045d1ee8a33d54637ca5ee0f6cadb2fbf2d5129e05ebdc86512532",
+      "vo_sha256": "e311e31fc418d7ab111274b4999e4b55a34304769ffc4128a012687be1819419"
+    },
+    "Origin": {
+      "assumptions_closed": true,
+      "compile": "run-Origin.bpIn0d",
+      "source_sha256": "d070b1f260406207bec9a5a9d483c1a2e3806a62e68f4b9aed560602b6e349c5",
+      "vo_sha256": "3898db00eb4965f6b811a188a0dc90e6e4335497519396e64aa9325a0c72e0a6"
+    },
+    "Paired": {
+      "assumptions_closed": true,
+      "compile": "run-Paired.vqeRKm",
+      "source_sha256": "91135e090fb4d03336a50b230fe9379bc7b7fb51c112ba815e9a738b2305bf5e",
+      "vo_sha256": "8597ccb7f2c573f1e574dffe1718f532e4da1eee228688295b12cd89eebb28f8"
+    },
+    "Recorded": {
+      "assumptions_closed": true,
+      "compile": "run-Recorded.uuvNN9",
+      "source_sha256": "5008f6d17c64b6cfa351f34a50e0e74cbe03d5b30fbd0133e74db64d43585829",
+      "vo_sha256": "f0c9ede985991fa4748155e7223483ed7f335a63216494168dc38ca0707a123d"
+    },
+    "Reflect": {
+      "assumptions_closed": true,
+      "compile": "run-Reflect.ebAicX",
+      "source_sha256": "36d3371720f4128e630564d28b4c05634f3129bc7a2428191331c95cf296e149",
+      "vo_sha256": "4033626f7c95b3ba70b41951c375eb27d6bd3707f7963307c78e6c2a1d7afe51"
+    },
+    "Route": {
+      "assumptions_closed": true,
+      "compile": "run-Route.Q5rfit",
+      "source_sha256": "16e73c6c4512e7676e89cbff312844a954970aa457d775032558005c2c140d03",
+      "vo_sha256": "03a32b65c76b72c2fc439109870142cece70cd58e177a19a700011e210c8b3a5"
+    },
+    "Travel": {
+      "assumptions_closed": true,
+      "compile": "run-Travel.RVtXUk",
+      "source_sha256": "bfc636fb7a05b8a882b3c62397b8e12b707018bc1d2d82b9a3414c97e5c04a2f",
+      "vo_sha256": "36233d358ab6c3e1ad6aad0be750bd42eeadb50bb94c9e2c3eba465a1f0773a1"
+    },
+    "Universal": {
+      "assumptions_closed": true,
+      "compile": "run-Universal.hCyhbK",
+      "source_sha256": "d1aee6c498942efdd484b8ef84fff0a14a579d5988474ac892e233beb8a74c99",
+      "vo_sha256": "f0de106bd0aa8a198c65419facfe116366371ab60442396e0525f5f5920aa1b5"
+    }
+  },
+  "object_count": 3214,
+  "pristine_footer": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "reference_sources": {
+    "AbsentSubject.v": "de0f907c7a55b47fb47fe743960852fb88e37aab476253d03101f65902c90666",
+    "ApplicationOrigin.v": "0e7db2b554db2a1a03fefdc766466e84b74b2848b6f4c07fbbfcefb4999de6e4",
+    "BinderFields.v": "7b135529d8e6d5793debbe855f3554939b2dfa35b8227da6779076f260d6f0fe",
+    "BinderOrigin.v": "03be5ab0ab3500ffb5a2ca9455ec5fef03de1d14a2878340dcf68ab61157f39c",
+    "ForwardApplication.v": "5ba4a6eb684bfd160dd396179b87e57298dea295d9695e42be52df51dd8a3ea6",
+    "ForwardEndpoint.v": "a5447fe3fbeeec3216e8716d6186f90490f59adadeb3370ab1b6b8f7d00569bb",
+    "ForwardPaid.v": "24e226a9eeb163dff3461637f9201167923d8ac57179db334763c13d91c07e76",
+    "IdentityReturn.v": "e71c9c1648ddbf7bd9ad274fe8d763676941cae7f46989e1035669806748961f",
+    "LiteralIntroduction.v": "23b44ec096f2fc860133fe6a73116c00306d51924811365e07d66d5a725e251d",
+    "OriginalIntroduction.v": "8b1fb68c99126115d8e36e07a2a9b7758c57811c96f7b20b6b9d11606d817f31",
+    "PaidApplication.v": "520c21e14537701dad136581a2f659d1004cdb4dc286d88853fa36205363b3eb",
+    "PrincipalRead.v": "0218a852b71602605cce4a17707026bb45d9beb63356a86effe5563b3e22c5df",
+    "ResidualBeta.v": "8c50ff08b28db67051be3417cefc20a5986efcdfb2f0b720c3893461855b984c",
+    "SavedApplication.v": "3873386b1f0bfe1f655a2eb09fad81b8fb8f64800c283444f97f4d8d0aab4c6d",
+    "SavedCompare.v": "b2872146f7735f6692137bc68d071cf941213749bc11821717521d50b29d6f0b",
+    "SavedHistory.v": "01dfda9aca2a4b3c77c7671fac82c69e781f7ca3d43a3cb118d600864c451964",
+    "SavedPacket.v": "9e12186ce7b9880cb8859c1a4daa0b3f30e8f7bb5cc26d8228a1b479e4883020",
+    "SignedRoute.v": "0b2b4a8209f9661d95eb79c6dd2ffd87c1ec7d06d964d8f480cace4c5df43281"
+  },
+  "archive": "paid-signed-path.tar.gz",
+  "archive_sha256": "760f118dd55e43ba06897538051391905036011157296968f98be3262b48ed6a"
+}

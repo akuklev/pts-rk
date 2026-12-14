@@ -1,0 +1,200 @@
+{
+  "status": "diagnostic-errors",
+  "end": "2026-11-28T13:27:07.211759+00:00",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/located-grade-clock-2ad944db",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "snapshot_sha256": "2ad944db33fbcb147539c26389ac5bceb57f0f61fcc1b56001f2c81dbd87da81",
+  "archive_sha256": "55bba3b99c32275dcc6609773ffd58292a4ea6ca96ef3d3412ce8b6f3023956a",
+  "tree": {
+    "files": 6140,
+    "sha256": "a3e2ef024596a709ea7de4946220dd51c004a10d788b58d8d19136aa7b1df469"
+  },
+  "outputs": {
+    "ArithmeticDevelopedEnclosingRetainedDomain": {
+      "prior_object_sha256": null,
+      "input_sha256": "1032a071b7f554a3576ad640865331242e6ad96d17226132e3ae84b24185081b",
+      "object_sha256": "ff3472bb9a99066ef1e0f10e252d1302a2f8b3cc1ab110d2d57e7a96c12ea3ac",
+      "object_bytes": 38143,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    }
+  },
+  "errors": {
+    "ArithmeticDevelopedReadTreeNeutralCall": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeNeutralCall.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T13:25:58.082138+00:00",
+      "exit": 1,
+      "end": "2026-11-28T13:26:31.232753+00:00",
+      "seconds": 33.15,
+      "log_sha256": "2c7a6a8e14bfa2804f070bb1a87387b72f0b077d4f065b7a4e85809cfa246e7d"
+    },
+    "ArithmeticDevelopedLocatedGradeClock": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedLocatedGradeClock.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T13:26:31.233608+00:00",
+      "exit": 1,
+      "end": "2026-11-28T13:27:05.254453+00:00",
+      "seconds": 34.021,
+      "log_sha256": "867e386126511a754ac255ae0a094476ca3063451ef3834db3dcefdbbbd09f85"
+    }
+  },
+  "group_build": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "dune",
+      "build",
+      "--root",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "--build-dir",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+      "--cache=disabled",
+      "--display=short",
+      "-j",
+      "8",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeNeutralCall.vo",
+      "theories/self_consistency/ArithmeticDevelopedLocatedGradeClock.vo",
+      "theories/self_consistency/ArithmeticDevelopedEnclosingRetainedDomain.vo"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+    "start": "2026-11-28T13:23:34.367714+00:00",
+    "exit": 1,
+    "end": "2026-11-28T13:25:58.081345+00:00",
+    "seconds": 143.713,
+    "log_sha256": "e2f17d065ad6fab1f7b9ef642d294cf0b74e7a7a3a008c53100a34a5ba6352b3"
+  },
+  "group_compiled_modules": [
+    "theories/self_consistency/ArithmeticDevelopedBookedHistoryClock",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeFixed",
+    "theories/self_consistency/ArithmeticDevelopedTypingReadClock",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeNeutralContractum",
+    "theories/self_consistency/ArithmeticDevelopedEnclosingRetainedDomain",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeBookedRows",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeTypingHistory",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeClock",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeArgument",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeApplicationSource"
+  ],
+  "stages": {
+    "ArithmeticDevelopedReadTreeNeutralCall": {
+      "input_sha256": "cee7daa84c721367f52fba5bc6bb1370faeed17275ce83d6d3acb384cb5604aa",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeNeutralCall.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T13:25:58.082138+00:00",
+      "exit": 1,
+      "end": "2026-11-28T13:26:31.232753+00:00",
+      "seconds": 33.15,
+      "log_sha256": "2c7a6a8e14bfa2804f070bb1a87387b72f0b077d4f065b7a4e85809cfa246e7d",
+      "diagnostic": " : formula\nM := dst F T R : parameters\nu := lam A t : term\nres : sup G Q K M F T R b v r\nfund : derives G (ArithmeticDevelopedCompactPackage.funded v K)\nprevious :\n  derives G (ArithmeticDevelopedReadTreeClock.line Q K M F v r (cap Q) j)\npoint :\n  derives G (input Q M F v r (cap Q) (Succ j) n k E D u (app (vt c) a) W)\nw : win G e mid len v\ntab : derives G (ready (stop v) pass)\nbound : derives G (Le (normal_bound Q) (src mid))\nhit : derives G (num K c k)\ngo :\n  forall (J : list formula) (f : nat -> nat) (raw d y : term),\n  mv G J f ->\n  derives J\n    (row (rm f K) (rn f n) (rn f k) (lam (rn f A) (rn f t)) (rn f a) raw d y) ->\n  derives J\n    (Or\n       (result true (rm f K) (rn f v) (rn f n) (rn f k)\n          (lam (rn f A) (rn f t)) (app (vt (rn f c)) (rn f a)))\n       (Or (Not (Eq raw y)) (shape y))) ->\n  derives J (rename_formula f goal)\nJ : list formula\nf : nat -> nat\nU, V : term\nmore : mv G J f\nspace :\n  room J (rm f K) (rn f v) (rn f n) (rn f k) (rn f u) (rn f (vt c)) (rn f a)\nlhs :\n  derives J\n    (input (rm f Q) (rm f (dst F T R)) (rf f F) (rn f v) \n       (rr f r) (cap (rm f Q)) (rn f j) (rn f n) (rn f k) \n       (rn f E) (rn f D) (rn f u) (rn f (vt c)) (binary TPi U V))\nrhs :\n  derives J\n    (input (rm f Q) (rm f (dst F T R)) (rf f F) (rn f v) \n       (rr f r) (cap (rm f Q)) (rn f j) (rn f n) (rn f k) \n       (rn f E) (rn f D) (rn f u) (rn f a) U)\nright :\n  derives J\n    (result true (rm f K) (rn f v) (rn f n) (rn f k) (rn f u) (rn f a))\nL : list formula\ng : nat -> nat\nraw, d, y : term\nnext : mv J L g\nreceipt :\n  derives L\n    (ArithmeticDevelopedReadTreeNodes.record true \n       (rm g (rm f K)) (rn g (rn f v)) (rn g (rn f n)) \n       (rn g (rn f k)) (rn g (rn f u)) (rn g (rn f a)) raw d y)\nfg := fun i : nat => g (f i) : nat -> nat\nboth := ArithmeticSourceStageSelection.compose G J L f g more next\n  : mv G L (fun z : nat => g (f z))\nrd :\n  derives L\n    (row (rm (fun i : nat => g (f i)) K) (rn (fun i : nat => g (f i)) n)\n       (rn (fun i : nat => g (f i)) k)\n       (lam (rn (fun i : nat => g (f i)) A) (rn (fun i : nat => g (f i)) t))\n       (rn (fun i : nat => g (f i)) a) raw d y)\nsp :\n  room L (rm (fun i : nat => g (f i)) K) (rn (fun i : nat => g (f i)) v)\n    (rn (fun i : nat => g (f i)) n) (rn (fun i : nat => g (f i)) k)\n    (lam (rn (fun i : nat => g (f i)) A) (rn (fun i : nat => g (f i)) t))\n    (vt (rn (fun i : nat => g (f i)) c)) (rn (fun i : nat => g (f i)) a)\npt :\n  derives L\n    (input (rm (fun i : nat => g (f i)) Q)\n       (rm (fun i : nat => g (f i)) (dst F T R)) (rf g (rf f F))\n       (rn (fun i : nat => g (f i)) v) (rr g (rr f r))\n       (cap (rm (fun i : nat => g (f i)) Q)) (rn (fun i : nat => g (f i)) j)\n       (rn (fun i : nat => g (f i)) n) (rn (fun i : nat => g (f i)) k)\n       (rn (fun i : nat => g (f i)) E) (rn (fun i : nat => g (f i)) D)\n       (lam (rn (fun i : nat => g (f i)) A) (rn (fun i : nat => g (f i)) t))\n       (rn (fun i : nat => g (f i)) a) (rn g U))\nrs :=\n  ArithmeticFusedPathDeclarationProductRanks.later G Q K M F T R b v r L\n    (fun z : nat => g (f z)) both res\n  : sup L (rm (fun z : nat => g (f z)) Q) (rm (fun z : nat => g (f z)) K)\n      (rm (fun z : nat => g (f z)) M) (rf (fun z : nat => g (f z)) F)\n      (rn (fun z : nat => g (f z)) T) (rn (fun z : nat => g (f z)) R)\n      (rn (fun z : nat => g (f z)) b) (rn (fun z : nat => g (f z)) v)\n      (rr (fun z : nat => g (f z)) r)\nThe term \"pt\" has type\n \"derives L\n    (input (rm (fun i : nat => g (f i)) Q)\n       (rm (fun i : nat => g (f i)) (dst F T R)) (rf g (rf f F))\n       (rn (fun i : nat => g (f i)) v) (rr g (rr f r))\n       (cap (rm (fun i : nat => g (f i)) Q)) (rn (fun i : nat => g (f i)) j)\n       (rn (fun i : nat => g (f i)) n) (rn (fun i : nat => g (f i)) k)\n       (rn (fun i : nat => g (f i)) E) (rn (fun i : nat => g (f i)) D)\n       (lam (rn (fun i : nat => g (f i)) A) (rn (fun i : nat => g (f i)) t))\n       (rn (fun i : nat => g (f i)) a) (rn g U))\"\nwhile it is expected to have type\n \"derives L\n    (input (rm fg Q) (dst (rf fg F) (rn fg T) (rn fg R)) \n       (rf fg F) (rn fg v) (rr fg r) (cap (rm fg Q)) \n       (rn fg j) (rn fg n) (rn fg k) (rn fg E) (rn fg D)\n       (lam (rn fg A) (rn fg t)) (rn fg a) (rn g U))\".\n\n"
+    },
+    "ArithmeticDevelopedLocatedGradeClock": {
+      "input_sha256": "59b85090788c66a649f61e8322e85623d3d821da5f454eacbf83f974c6ffdf02",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedLocatedGradeClock.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T13:26:31.233608+00:00",
+      "exit": 1,
+      "end": "2026-11-28T13:27:05.254453+00:00",
+      "seconds": 34.021,
+      "log_sha256": "867e386126511a754ac255ae0a094476ca3063451ef3834db3dcefdbbbd09f85",
+      "diagnostic": "stem,default]\nFile \"./theories/self_consistency/ArithmeticDevelopedLocatedGradeClock.v\", line 62, characters 28-51:\nError:\nIn environment\nR :\n  ArithmeticRankedOccurrenceInduction.ArithmeticRankedOccurrenceInduction.motive\ninside : ArithmeticDevelopedQueryInclusion.included seed R\nG : list formula\nK : parameters\nX : ArithmeticSelectedStampWitness.settings\ne : nat -> term\nmid : location\nlen, v : term\npass : nat -> term\nn, k, C, V, u, t, y, d : term\ngoal : formula\nw0 : win G e mid len v\ntab : derives G (tbl (dst v) pass)\nnn : derives G (Le n (src mid))\nraw : val G (src mid) n k u t y\ntime : derives G (Le d len)\nprevious : preceding G R X v pass n y d\nmk : derives G (conditions K)\ncash : derives G (fund v K)\ngo : offer G K n k u t y goal\nregistered :\n  derives G\n    (ArithmeticDevelopedDeclarationLink.declared\n       (ArithmeticSelectedStampWitness.obs X) n k C V)\nJ : list formula\nf : nat -> nat\ncontrol : nat -> term\nZ : term\nP :\n  ArithmeticOffsetSubstitutionSetup.ArithmeticOffsetSubstitutionSetup.parameters\nw, base : nat -> term\nQ, U, D, V0, T, mark, oh, th, flag : term\nmore : mv G J f\nsame : forall i : nat, control i = rn f (sh (dst v) pass i)\nsize :\n  ArithmeticFusedSelectedIndexedEndpoint.position true (loc k C V) w V0 n f\npath :\n  derives J\n    (ArithmeticFusedSelectedPath.ArithmeticFusedSelectedPath.model\n       (ArithmeticFusedSelectedPath.ArithmeticFusedSelectedPath.capacity\n          (ArithmeticFusedSelectedQuerySource.width (rx f X) w))\n       (w 14))\ncost :\n  derives J\n    (ArithmeticFusedSelectedPathStart.ArithmeticFusedSelectedPathStart.funded\n       (rx f X) P w)\ntable :\n  derives J\n    (ArithmeticFusedSelectedIndexedTable.ArithmeticFusedSelectedIndexedTable.book\n       (rx f X) Z P w Q)\naux :\n  derives J\n    (ArithmeticFusedSelectedTypedMarkQuery.ArithmeticFusedSelectedTypedMarkQuery.book\n       (rx f X) Z w U)\norig :\n  derives J\n    (ArithmeticFusedSelectedIndexedInitialize.ArithmeticFusedSelectedIndexedInitialize.origin\n       (rx f X) Z w (chart base Q U (cap (rx f X) w)) D V0 T \n       (rn f y) mark (rn f d) oh th Zero flag)\nq := sh (dst (rn f v)) (act f pass) : nat -> term\ncurrent :\n  derives J\n    (booked (chart base Q U (cap (rx f X) w)) q (rn f d) \n       (rn f n) (rn f y) mark Zero flag)\ntree :\n  derives J\n    (good (fixed seed) (chart base Q U (cap (rx f X) w)) \n       (rn f n) (rn f y) mark)\nlaw :\n  derives J\n    (ArithmeticFusedPathDeclarationVariableLaw.ArithmeticFusedPathDeclarationVariableLaw.law\n       (rx f X) w)\nY := rx f X : ArithmeticSelectedStampWitness.settings\np := chart base Q U (cap Y w) : nat -> term\neq : forall i : nat, control i = q i\npol := permit Y Z P w base Q U D V0 T oh th\n  : ArithmeticRankedOccurrenceInduction.ArithmeticRankedOccurrenceInduction.motive\naccess : derives J (allowed pol p q)\nmem :=\n  ArithmeticDevelopedTreeInclusion.transfer J seed R inside\n    (chart base Q U (cap (rx f X) w)) (rn f n) (rn f y) mark tree\n  : derives J\n      (good (fixed R) (chart base Q U (cap (rx f X) w)) \n         (rn f n) (rn f y) mark)\nclock :=\n  previous J f Z P w base Q U D V0 T oh th mark flag more current access mem\n  : derives J\n      (line (clocked (fixed R) (permit (rx f X) Z P w base Q U D V0 T oh th))\n         (chart base Q U (cap (rx f X) w))\n         (ArithmeticParallelPassBounds.runs (dst (rn f v))) \n         (rn f (pass 4)) (rn f d))\nw1 := ArithmeticProjectedNormalSweeps.window_up G e mid len v J f more w0\n  : win J\n      (ArithmeticSourcePremiseInduction.ArithmeticSourcePremiseInduction.acted\n         f e)\n      (moved f mid) (rn f len) (rn f v)\nv1 : val J (src (moved f mid)) (rn f n) (rn f k) (rn f u) (rn f t) (rn f y)\nn1 : derives J (Le (rn f n) (src (moved f mid)))\ntb : derives J (tbl (iterate 48 (rn f v)) (act f pass))\ncash1 :=\n  ((let H := more (fund v K) cash in\n    let H0 :=\n      eq_rec (rename_formula f (fund v K)) (fun f : formula => derives J f) H\n        (fund (rn f v) (rm f K))\n        (ArithmeticDevelopedCompactPackage.funded_ren v K f)\n      in\n    H0)\n   :\n   derives J (fund (rn f v) (rm f K)))\n  : derives J (fund (rn f v) (rm f K))\nUnable to unify \"derives ?G (Le (iterate 409 ?t) (iterate 432 ?t))\" with\n \"derives J (Le (iterate 153 (src (moved f mid))) ?t)\".\n\n"
+    },
+    "ArithmeticDevelopedEnclosingRetainedDomain": {
+      "input_sha256": "1032a071b7f554a3576ad640865331242e6ad96d17226132e3ae84b24185081b",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedEnclosingRetainedDomain.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T13:27:05.255225+00:00",
+      "exit": 0,
+      "end": "2026-11-28T13:27:06.955090+00:00",
+      "seconds": 1.7,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    }
+  },
+  "receipt_bundle_sha256": "56efc8dfd89c38a921fd917588afd95d5ba167cf0ce0b56ddef2d7752ce2b1c3",
+  "verified_utc": "2026-11-28T13:27:10.006174+00:00"
+}

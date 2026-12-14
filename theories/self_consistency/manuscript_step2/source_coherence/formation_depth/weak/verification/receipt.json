@@ -1,0 +1,143 @@
+{
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "logical_library": "ManuscriptStandaloneWeak",
+  "public": [
+    "Endpoint.from_typing",
+    "Lookup.newest",
+    "Lookup.older"
+  ],
+  "modules": {
+    "Allocate": {
+      "source_sha256": "f96cd5350f3123f8ce946f13ed28983e560892a65fedcb74048a4a26ff62ccf4",
+      "object_sha256": "af634f59a1abdd924c8fe6609e657de71033aba59900336f47356d27be9347f0",
+      "command_record": "_build/dec2-standalone-weak/Allocate-1796184451308890000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Allocate-1796184451308890000.log",
+      "log_sha256": "0fa62e8bdc4656eb3df7949be9c14e9eefc8e306161db600615f39bfb02b52c8",
+      "closed_reports": 1
+    },
+    "Endpoint": {
+      "source_sha256": "6101807c81e81d48d258f21eca6d6a39a98242020d93133af292a2550928cc9b",
+      "object_sha256": "abc910387781be24ad288a3503a9b0416e6febba8291ad5c9551187c19203971",
+      "command_record": "_build/dec2-standalone-weak/Endpoint-1796185167649499000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Endpoint-1796185167649499000.log",
+      "log_sha256": "215c11c3bf9089921d99d99992ab00d315aed00122ef847dde1eed9d559ae699",
+      "closed_reports": 1
+    },
+    "Fixed": {
+      "source_sha256": "73b343a2b78beae44c75ec273e165249a1a029f4421b70499fc1abd8a0e72822",
+      "object_sha256": "aa21b6b3f37ac05e1c596f798db2c4d17227679e6817889033cb62fd20a90f13",
+      "command_record": "_build/dec2-standalone-weak/Fixed-1796184319417756000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Fixed-1796184319417756000.log",
+      "log_sha256": "9a5946b5e7e023e8581dc9ac125cf42e6bca439c48877ab9f924a0a1ea76c2fd",
+      "closed_reports": 1
+    },
+    "Input": {
+      "source_sha256": "44b9d0ce3877272e2a2698de17bb47327080c799dac54601c460f765227ae7bf",
+      "object_sha256": "ab0527a690053ae5b6e95a2da50f6fb687cb3b4f926c01ab6014331082032282",
+      "command_record": "_build/dec2-standalone-weak/Input-1796184799322188000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Input-1796184799322188000.log",
+      "log_sha256": "3c65172309204581e17692428e92096320d5697919876f84149c3bffe79e4213",
+      "closed_reports": 0
+    },
+    "Lookup": {
+      "source_sha256": "109fd898d8dd79d7c481f120d18edcf0133556ed16defe253f7bf9f86edf416f",
+      "object_sha256": "b2d17e65e1966643c14254e804c58a6ef27f82fced5033d23f379a13b1411efb",
+      "command_record": "_build/dec2-standalone-weak/Lookup-1796184982989457000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Lookup-1796184982989457000.log",
+      "log_sha256": "307067a8d0bedc3c557142110fd4f963f07a7b859026860f616b0a98c1a1e792",
+      "closed_reports": 2
+    },
+    "Operations": {
+      "source_sha256": "db9f1925d5fb55f0f1025c00ad02098052f94e4fb826ce37677bbb5d1b4ea45d",
+      "object_sha256": "9a0f4a9ffbc0cf195fcb993cd83113641b1fc803db276de9f9a5e7a06d9f2b9c",
+      "command_record": "_build/dec2-standalone-weak/Operations-1796184201305579000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Operations-1796184201305579000.log",
+      "log_sha256": "70242f71c087e94352d6d3bbda4efa39b4e2afca99c10403be5f35c70dbdf182",
+      "closed_reports": 2
+    },
+    "Output": {
+      "source_sha256": "c6e2d3d71332032e761c97d72f1feba21b644f71cf395900f3a52a5102528c27",
+      "object_sha256": "eee7650d01885c8809cffe397bed7ffb46da337b26efdef600b8a9b7fe09726c",
+      "command_record": "_build/dec2-standalone-weak/Output-1796185104294217000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Output-1796185104294217000.log",
+      "log_sha256": "07efbd63781f7f448864e89832418834784c444ff09657fc8ba3e4b4f80b086f",
+      "closed_reports": 1
+    },
+    "Prefix": {
+      "source_sha256": "57b39d77fae464bf4b2ed40296c30fe8bb28b6caa54baf6e78a2504c81594bea",
+      "object_sha256": "d50f9bba36b0d7a20173d9554c8170581ad64e0f6d8376b35139020a5f31eba3",
+      "command_record": "_build/dec2-standalone-weak/Prefix-1796183808776433000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Prefix-1796183808776433000.log",
+      "log_sha256": "fd5b596948c73235683a8ae2f8213abe04403cf2093335d5d4c624973b2c8fbb",
+      "closed_reports": 1
+    },
+    "Prepare": {
+      "source_sha256": "5d47e747ae831aef3178d90209015e9fd44ead5269578df1b5e882e010f74f67",
+      "object_sha256": "64f008003a98fdd611252dcab40d4fd68a4a77ddb6ef35cb9f08bcf6ecda9358",
+      "command_record": "_build/dec2-standalone-weak/Prepare-1796184513678718000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Prepare-1796184513678718000.log",
+      "log_sha256": "ef3321aab99c3449f5907ceaec440ebe754438c91516463f20e1d331a96e9b32",
+      "closed_reports": 1
+    },
+    "Receipt": {
+      "source_sha256": "c03209eefc5aed549e5d237cbc04bad59dccaf446ca49faa1201f80b7c9035cf",
+      "object_sha256": "3cf59cffe6c4be3dd55630f2a893c377bce868276ebd1df03a6c329890ef728d",
+      "command_record": "_build/dec2-standalone-weak/Receipt-1796184299551698000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Receipt-1796184299551698000.log",
+      "log_sha256": "6dc2dc8557daf3ee4070785fc49e6a7b3d7bfd07e2410c9529caca7c5e71b068",
+      "closed_reports": 1
+    },
+    "Scopes": {
+      "source_sha256": "6bd25f54f57d46d910da9e540d54ea72b9e40b27b2b4016b3e24898d7159598c",
+      "object_sha256": "e06dfdc561616b3edfc4c56de5918b353fb00c714f98008ca6cd6fe46e0fb712",
+      "command_record": "_build/dec2-standalone-weak/Scopes-1796185116068076000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Scopes-1796185116068076000.log",
+      "log_sha256": "e20aae058fb5d0a5fd477a48699aa46c85527049b66850ec9115b285a6b5d77a",
+      "closed_reports": 1
+    },
+    "Site": {
+      "source_sha256": "19dcbce3b65096d4bbb508199ba8249218b8711ce35c52c6f3dc6382445aac7a",
+      "object_sha256": "ba6eddc4a27672c3388739c7bfe7fc987b7ec1555cb4a44a239eff7706bd85c3",
+      "command_record": "_build/dec2-standalone-weak/Site-1796184121623186000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Site-1796184121623186000.log",
+      "log_sha256": "5daefb0cc5631c92c2b88966f22b53ba50c88970930707a70af16c06acf93478",
+      "closed_reports": 0
+    },
+    "Visit": {
+      "source_sha256": "4d27bc9ccccb46e939f70c59de29bcd842f7c5013fe2fec90e61d5e9a415f70f",
+      "object_sha256": "f2a1ea6340e4c07aeee3e102d35ea8f5b8d9bf26b044fa6704097e284e08bddb",
+      "command_record": "_build/dec2-standalone-weak/Visit-1796183898702083000.json",
+      "exit": 0,
+      "log": "_build/dec2-standalone-weak/Visit-1796183898702083000.log",
+      "log_sha256": "f7d87118d738c8e2c3d0f6e429ec17b1aa7bafb6a24ae2532f6120c4fd66e2b9",
+      "closed_reports": 1
+    }
+  },
+  "closed_reports": 13,
+  "focus": {
+    "roots": [
+      "Endpoint",
+      "Lookup"
+    ],
+    "flags": [
+      "-norec"
+    ],
+    "exit": 0,
+    "command_record": "_build/dec2-standalone-weak/focused-1796185190040622000.json",
+    "log": "_build/dec2-standalone-weak/focused-1796185190040622000.log",
+    "log_sha256": "aaec671110da7cdf2783e684026df7188ad302f71a2467b51343004b669975c5"
+  },
+  "shared_recursive_and_pristine_audit": "parent-owned"
+}

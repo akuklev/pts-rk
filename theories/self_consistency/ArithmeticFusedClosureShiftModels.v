@@ -2,7 +2,7 @@
     model. Each recovery uses the literal data-based head bound; the current
     worker's entire carrier never becomes the next replay input. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedZeroSelection ArithmeticFusedRankOneReplaySyntax ArithmeticFusedAtomicAppendBudget ArithmeticFusedClosureShiftPrice
@@ -14,7 +14,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedClosureShiftModels.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation D:=ArithmeticFusedClosureShiftPrice.seed.
 Local Abbreviation cost:=ArithmeticFusedClosureShiftPrice.cost.
 Local Abbreviation query:=ArithmeticHereditaryProgram.query.
@@ -24,7 +24,6 @@ Definition models K b X:=And (conditions K)
 Lemma models_ren K b X f:rename_formula f (models K b X)=models (rename_parameters f K) (rename_term f b) (rename_term f X).
 Proof. unfold models;cbn [rename_formula];rewrite conditions_rename,ArithmeticHereditaryFacts.model_rename,
  ArithmeticFusedClosureShiftPrice.seed_ren,ArithmeticFusedClosureShiftPrice.cost_ren;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let A:=constr:(and_right _ _ _ H) in field A].
 Local Ltac charge H:=eapply transitive;[|exact H];unfold cost;ArithmeticFusedZeroSelection.pick.
 Definition from_room G J K m X (R:derives G (ArithmeticFusedRankOneReplaySyntax.room J K m))
  (MX:derives G (ArithmeticHereditaryFacts.model (D (ArithmeticFusedAtomicAppendBudget.budget m))

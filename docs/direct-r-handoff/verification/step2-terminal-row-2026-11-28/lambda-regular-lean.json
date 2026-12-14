@@ -1,0 +1,62 @@
+{
+  "additional_origin_matches": {
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/base/LocalLookup/AbsentSubject.vo": "7b3251a9540e37c384ed589f9e87edda193b8cfd7dd8a5cf34d07407d8b438f2",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/base/LocalLookup/BinderOrigin.vo": "97b4726436617f5ef229ea4bffd3974f7404085df9bcb16dc9c10435d30aeacf",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/base/LocalLookup/LiteralIntroduction.vo": "6eff4c3c5daf360a37c601676a3d4e85e8125394e336a5b16060b33ab7470d14",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/base/LocalLookup/OriginalIntroduction.vo": "d115729b3d821c50fad47382f7ab0177d40fbe164949d979d2ec9e6d9a9df8e9",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/base/LocalLookup/SignedRoute.vo": "aa590ee6ba64552e36c4817e1e47e1b7f638f70a6cd6e70d896b24e2c33d10d1"
+  },
+  "archive": "lambda-regular-lean.tar.gz",
+  "archive_sha256": "8b8106db3a04a52495757d5c962233d9bd9145b208481a996a388f1eae334810",
+  "baseline_archive_sha256": "94c7100009e7ed26cd197fda5c30ffdf1ad1fe55027f6dbdfd2947c6076abd2f",
+  "baseline_identical": 4510,
+  "bytes": 474816,
+  "closed_reports": 19,
+  "directly_checked": {
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/lambda-regular.McZdHJ1t/Endpoint.vo": "f8e43b9b74f73437a282bd727974ebc91937e11a39bd3933b2e38e3ba2d1dea7",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/lambda-regular.McZdHJ1t/Forced.vo": "e1fce63118b79c5029b796de222692bd4443e0762fc3da483265b947f3fa849b",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/lambda-regular.McZdHJ1t/Kind.vo": "b0607abdd8893dc9e0aff6e67a603db8127444f0618a229aa0d57702ee01a043",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/lambda-regular.McZdHJ1t/Map.vo": "22ffce241e866285da855cd9936b541a9222ab3d8d764d05e5e1dc15b374f826",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/lambda-regular.McZdHJ1t/Price.vo": "fd5374b83a1c935291e672a8ebd87fd63014f52a20c5f194db0fe44b30502954",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/lambda-regular.McZdHJ1t/Transport.vo": "20a6603a0b0af133fe47118c69e03f94865cff144f21bab2d87ccdf85b3ed884",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/lambda-regular.McZdHJ1t/Tree.vo": "76ef2573acddf90ee272b50473d6ba0396495a3595c17b82e12ee5c252556551",
+    "/home/akuklev/pts-rk-step2.QkHy3sCq/_build/lambda-regular.McZdHJ1t/Wallet.vo": "97732407b200e0275ee30913ac294ee44682de65deb5edd0fd121c81e4eb97a9"
+  },
+  "explicit_kernel_checks": [
+    "LambdaRegular.Endpoint",
+    "LambdaRegular.Forced",
+    "LambdaRegular.Kind",
+    "LambdaRegular.Map",
+    "LambdaRegular.Price",
+    "LambdaRegular.Transport",
+    "LambdaRegular.Tree",
+    "LambdaRegular.Wallet"
+  ],
+  "final_compile_exits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "final_kernel_exit": 0,
+  "library": "LambdaRegular",
+  "loaded": 4518,
+  "origin_manifest_sha256": "963bff0a1101f7d1c35a1fa0cae4f63c12ca21500c3e75bedad4f998976636dd",
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "source_modules": 8,
+  "source_sha256": {
+    "Endpoint.v": "cb94b8d7b53ddcc400d5c7a7048960723aab8886fb41a3fc24f85ed8039d989b",
+    "Forced.v": "27ccae9180511b54910647eaa898d87280efd4524e2bf7442b7cb60a1018a715",
+    "Kind.v": "0bfcce7afcf1f89bbf22b917dfd254f40f3b1e4f769795ff918a308a83c79d6c",
+    "Map.v": "05dd50298a4d6df554de4aa18d36986550133e54a419430d89c888d295a840d9",
+    "Price.v": "18ea2c05da5a0bc5e6d8a072d8c2aadb8fa4bac9b2c6a8341a45ecfd9497e830",
+    "Transport.v": "3dd2836b5d5327afb28b5dcda371eaa4a05ec5a3b45dd2dc9794ccb3653b9f4e",
+    "Tree.v": "1970da44585a73d213c564a90e6398ac48e7f1f00fe95ff43db7eea4007f113d",
+    "Wallet.v": "a459d96201fdefc4a20cac4bfae2a2e759182a93dd8065f3706569297c239e75"
+  },
+  "uncovered": 0
+}

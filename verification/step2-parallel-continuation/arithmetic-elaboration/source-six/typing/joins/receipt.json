@@ -1,0 +1,32 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/typing-cap-join-ahmbhmb0",
+  "sources": {
+    "ManuscriptPassCertificateCost.Physical": "60098df46facca7c985196f7873c722d4af89b01c436dd288965422b1760ff93",
+    "ManuscriptPassCertificateCost.Pricing": "f4672cbba4890bb8293adddca30aab1aee39f43a847cb4a60c545ad764a70080",
+    "ManuscriptPassCertificateCost.Writes": "2c391503e5c4d72cc17a229a2813ccf990b5ba6fc0da42aae6a28446bcd3bb03",
+    "ManuscriptSourceTyping.PhysicalWrites": "839b65c5c36955e2c3b5f736ee81e951500c528b72697a4ff4cd2ae1cdfd218b",
+    "ManuscriptSourceTyping.FormationSites": "d8de959341689536b414bdab33f70e5fa850929d3d83df7111351ed0470c12fd",
+    "ManuscriptSourceTyping.Faithful": "664d0f390037365498fa7238d528fff66d12ca9c16c7522c48cb2c84cc1d018d",
+    "ManuscriptSourceSix.FormationJoin": "72332dc55d5df2ca383894e48bfdb3502e10491e665fa3c812b03a5feadfa9d6",
+    "ManuscriptSourceSix.SortClassifier": "61c413c9e961f997ab8ee8cc3c9d0b5849e3b2dd5f28658e6df3d427de27baef",
+    "SourceFormationProbe.Probe": "f84a12af79af7f6d710963fa9e3115eb3b8cc47b2a8e940edc68b8845181d493"
+  },
+  "reports": {
+    "ManuscriptPassCertificateCost.Physical": 2,
+    "ManuscriptPassCertificateCost.Pricing": 0,
+    "ManuscriptPassCertificateCost.Writes": 2,
+    "ManuscriptSourceTyping.PhysicalWrites": 1,
+    "ManuscriptSourceTyping.FormationSites": 3,
+    "ManuscriptSourceTyping.Faithful": 2,
+    "ManuscriptSourceSix.FormationJoin": 2,
+    "ManuscriptSourceSix.SortClassifier": 3,
+    "SourceFormationProbe.Probe": 2
+  },
+  "loaded": 2532,
+  "kernel_checked": 94,
+  "inputs_sha256": "8827916215be7491947ecd2b79d6c8dda4a0add2070fef610029ff633dfb1bb4",
+  "driver_sha256": "4354aa5ede1423c8582e1766e10c39762fa1a97464d3880e3d6c9558fb37a2ea",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "prior_receipt_sha256": "f4e41adff53d38a1e36830c674edfc9558cd26442cb3a171e6d43bdbef0b8324",
+  "evidence_sha256": "df4fbde5657aecb5280caceea72b90d6452e7bc48e15b57691b84d54628726a0"
+}

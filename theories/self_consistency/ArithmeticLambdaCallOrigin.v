@@ -2,7 +2,7 @@
     label together. The two component grades of this label can then be
     recovered at every occurrence of the variable in the original prefix. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticArgumentPruning
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda ArithmeticLambdaClassifierComponents
  ArithmeticRankedLookupInterfaces ArithmeticSelectedDeclarationHead ArithmeticSelectedDeclarationTransport ArithmeticTypingShiftSetup ArithmeticTypingOffsetParameters
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticLambdaCallOrigin.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda.ArithmeticWorkerBodyLabelledLambda EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation fs:=(nat->term).
@@ -34,7 +34,6 @@ Lemma input_ren X p t f:rename_formula f (input X p t)=input (ren f X)(act f p)(
 Proof. unfold input,decl;cbn [rename_formula];rewrite ArithmeticLambdaGradeDecoration.typed_ren,ArithmeticHereditaryNormalSyntax.normal_rename,sorted_rename,ArithmeticBinaryConstructors.binary_rename;reflexivity. Qed.
 Definition origin X (p:fs) t U V l h r z:=And (root (prefixes X)(Succ(p 0))(ctx p) U V (p 4)(p 5)(p 6)(p 7)(p 8)(p 9))
  (marked X (p 0)(p 1)(p 2) t (p 5)(p 7)(p 9) l h r z).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition product G X p t (I:derives G (input X p t)):derives G (ArithmeticSelectedProductRoot.input (obs X) p).
 Proof.
  pose proof (and_left _ _ _ I) as ty;pose proof (and_right _ _ _ (and_right _ _ _ ty)) as original;pose proof (and_left _ _ _ original) as cc.

@@ -2,7 +2,7 @@
     sole outstanding constructor and are called with their own strict
     source clock, normal subject, cutoff read and typed retained valuation. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticFusedPathDeclarationProductSite
  ArithmeticFusedPathDeclarationProductClock ArithmeticFusedPathDeclarationProductRanks ArithmeticFusedPathDeclarationProductSource ArithmeticFusedPathDeclarationProductChildren
  ArithmeticFusedPathDeclarationApplicationSource ArithmeticFusedSymbolicOffsetEvidence ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicVariableDepth ArithmeticFusedSymbolicTargetWindow
@@ -19,8 +19,8 @@ Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPa
 Local Abbreviation low:=ArithmeticTypingRowDescent.carrier. Local Abbreviation occ:=ArithmeticFusedPathDeclarationApplicationSource.occurrence.
 Local Abbreviation src:=ArithmeticFusedPathDeclarationProductSource.fields. Local Abbreviation op:=ArithmeticCapturedBinderRows.row.
 Local Abbreviation srt:=(unary TSort). Local Abbreviation pi:=(binary TPi). Local Abbreviation app:=(binary TApp). Local Abbreviation lam:=(binary TLam).
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
-Local Ltac take m h law:=let x:=fresh in pose proof(m _ h)as x;rewrite law in x;exact x.
+Import EAProofTactics.ProjectField.
+Local Ltac take m h law := ea_transport m h law.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
 Definition kept_later flag G J f r t (m:mv G J f)(h:H.witness flag G r t):H.witness flag J(ren f r)(rn f t).
 Proof. unfold H.witness in *;destruct flag;[take m h ArithmeticFiniteSetActions.member_rename|exact tt]. Qed.

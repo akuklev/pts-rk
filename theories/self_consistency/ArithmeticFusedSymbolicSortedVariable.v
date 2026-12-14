@@ -1,7 +1,7 @@
 (** At a variable below an arbitrary product subtree the finite path
     supplies both the lookup map and the typed operand. Thus only
     application sites remain in that subtree. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters ArithmeticParallelPassObservation ArithmeticTypedSourceTransfer
  ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetEvidence ArithmeticFusedSymbolicOffsetProductPath
  ArithmeticFusedSymbolicMappedVariable ArithmeticFusedSymbolicVariablePoints ArithmeticFusedSymbolicSortedReach ArithmeticFusedSymbolicSortedSite
@@ -15,7 +15,7 @@ Local Abbreviation target:=ArithmeticFusedSymbolicOffsetRoot.target. Local Abbre
 Local Abbreviation st:=ArithmeticFusedSymbolicSortedSite.state. Local Abbreviation result:=ArithmeticFusedSymbolicSortedSite.result. Local Abbreviation path:=ArithmeticFusedSymbolicSortedGraph.path.
 Local Abbreviation vertex:=ArithmeticFusedSymbolicSortedGraph.vertex. Local Abbreviation var:=(unary TVar). Local Abbreviation app:=(binary TApp).
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
+Import EAProofTactics.ProjectField.
 Definition at_site G Q F T A budget r p s name (ready:derives G(cfg Q F T A budget r))(incl:derives G(inc Q(target F T A)))(pay:derives G(price Q(target F T A)))
  (ss:derives G(st Q(target F T A)p s))(origin:derives G(at0 Q F r (s 1)(s 3)(s 2)(s 12)(s 4)))(lit:derives G(Eq(s 5)(var name))):
  derives G(result(target F T A)s).

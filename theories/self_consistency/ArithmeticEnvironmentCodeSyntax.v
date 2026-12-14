@@ -2,7 +2,7 @@
     table field holds the hereditary model here; Map and EnvShift have the
     identical tuple slot, and a later wrapper supplies the raw-model bridge. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticDigitSubstitution
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticCallSyntax ArithmeticCallBounds
@@ -83,9 +83,9 @@ Proof. unfold point;cbn [rename_formula];rewrite scoped_rename,listed_rename,map
 Lemma point_subst P K e E n l F f : subst_formula f (point P K e E n l F)=point (subst_parameters f P) (subst_term f K) (subst_term f e) (subst_term f E) (subst_term f n) (subst_term f l) (subst_term f F).
 Proof. unfold point;cbn [subst_formula];rewrite scoped_subst,listed_subst,mapped_subst,output_subst;reflexivity. Qed.
 Lemma at_rename P K e E f : rename_formula f (at_code P K e E)=at_code (rename_parameters f P) (rename_term f K) (rename_term f e) (rename_term f E).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma at_subst P K e E f : subst_formula f (at_code P K e E)=at_code (subst_parameters f P) (subst_term f K) (subst_term f e) (subst_term f E).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma property_inst P K e E : inst E (property P K e)=at_code P K e E.
 Proof. unfold property,inst;rewrite at_subst,parameters_inst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename P K e f : rename_formula (lift_rename f) (property P K e)=property (rename_parameters f P) (rename_term f K) (rename_term f e).

@@ -2,7 +2,7 @@
     cutoff have the same two component prices. Both come from transport
     of the literal product at the common root. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer
  ArithmeticRankedLookupInterfaces ArithmeticSourceModelWitnesses ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticDiscreteOrder ArithmeticCallBounds
  ArithmeticFusedPathDeclarationProductTransport ArithmeticFusedPathDeclarationRootProduct ArithmeticFusedPathDeclarationSourcePrefix ArithmeticFusedPathDeclarationSourceGrade ArithmeticFusedPathDeclarationSelected
@@ -24,8 +24,8 @@ Local Abbreviation seed:=ArithmeticFixedOriginInterpretation.seed. Local Abbrevi
 Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window. Local Abbreviation pt:=ArithmeticFusedSymbolicOffsetEvidence.point.
 Local Abbreviation get Q C k U:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[C;k;U]).
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let e:=constr:(and_right _ _ _ h)in field e].
+Local Ltac take m h law := ea_transport m h law.
+Import EAProofTactics.ProjectField.
 Local Opaque iterate.
 Definition target_size G Q F T A budget r C D (ready:derives G(cfg Q F T A budget r))(w:derives G(win(normal_bound Q)C D))(bc:derives G(Le C(normal_bound Q))):derives G(Le D(seed F)).
 Proof.

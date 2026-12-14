@@ -1,0 +1,158 @@
+{
+  "root": "ManuscriptShiftAllocator.Endpoint.from_rows",
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "mode": "single-job incremental direct compiler against pinned private and registered dependencies",
+  "archive_sha256": "26c17f467dbc6230e5b9e5154ba22264424a306211e3b00be73e581ef5122864",
+  "modules": [
+    {
+      "library": "ManuscriptShiftInduction",
+      "module": "Selected",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/Selected.v",
+      "source_sha256": "cbe21cd9c0242324adec1dadf04e09975defde730728c89948bc769ab62e4a72",
+      "object_sha256": "75abe128bbd0156d861c1d665ad0069534a17e278fa31cd502c10b287b19dc18",
+      "exit": 0,
+      "closed_reports": 0,
+      "start": "2026-12-02T06:01:51.632866+00:00",
+      "end": "2026-12-02T06:01:54.815992+00:00"
+    },
+    {
+      "library": "ManuscriptShiftInduction",
+      "module": "Slots",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/Slots.v",
+      "source_sha256": "97d761f6a0c6cc10dd2597814742a5f34c31e9249bff7c721d1c37c386a49ed6",
+      "object_sha256": "20d00818209d37e678e243d0defb44cacaa67945390b49445ac3d92747bbf8be",
+      "exit": 0,
+      "closed_reports": 0,
+      "start": "2026-12-02T06:02:35.485117+00:00",
+      "end": "2026-12-02T06:02:38.815467+00:00"
+    },
+    {
+      "library": "ManuscriptShiftInduction",
+      "module": "Emit",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/Emit.v",
+      "source_sha256": "0f499b0a7b62723dda81dcab07c58ff712cd53670275d0cc533eb221ad027946",
+      "object_sha256": "c32e72bdacf0fc271c3ee7253fe50246c2859238c1991083cba9e5fe856ef7fc",
+      "exit": 0,
+      "closed_reports": 0,
+      "start": "2026-12-02T06:11:12.471856+00:00",
+      "end": "2026-12-02T06:11:17.192579+00:00"
+    },
+    {
+      "library": "ManuscriptShiftInduction",
+      "module": "Replay",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/Replay.v",
+      "source_sha256": "6b84e02de0d233e3e18e0061809ae8840603bed97401c9eb614f8e2e85af32c8",
+      "object_sha256": "5125a91aae6940a70bcf6264c29bb8d54335d4334387d7a44ace12f316885e40",
+      "exit": 0,
+      "closed_reports": 0,
+      "start": "2026-12-02T06:11:39.620035+00:00",
+      "end": "2026-12-02T06:11:42.574020+00:00"
+    },
+    {
+      "library": "ManuscriptShiftInduction",
+      "module": "Walk",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/Walk.v",
+      "source_sha256": "0c980d3504c7c880ccfafbc7f7d4411294a593fda45ef53e7520ab6d70792c00",
+      "object_sha256": "f65325ffc1e6f04a8e4f4aadb553e8024493a54169136e6e354c8c78d2e21cea",
+      "exit": 0,
+      "closed_reports": 1,
+      "start": "2026-12-02T06:11:42.657580+00:00",
+      "end": "2026-12-02T06:11:49.452315+00:00"
+    },
+    {
+      "library": "ManuscriptShiftInduction",
+      "module": "Borrowed",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/Borrowed.v",
+      "source_sha256": "3ec7f1613690d742d3fb6d170deea9ed2ad36a70d908dd9107da3b8ebc1181e3",
+      "object_sha256": "289cb7410a1577ee93dd4aa01c058d4b77428ef58ea051218e6240eaea1c88a8",
+      "exit": 0,
+      "closed_reports": 1,
+      "start": "2026-12-02T06:15:39.216417+00:00",
+      "end": "2026-12-02T06:15:53.898118+00:00"
+    },
+    {
+      "library": "ManuscriptShiftInduction",
+      "module": "SiteRows",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/SiteRows.v",
+      "source_sha256": "c4f3d11dd71340c291aaa6d0eac0d5d1525c09e7378678d4d8cfbd7b43fe5c18",
+      "object_sha256": "fc65f01ad4308e4bd8dd8fe07733ac305ef6c11b353a8a364f379f96b81ea3b4",
+      "exit": 0,
+      "closed_reports": 1,
+      "start": "2026-12-02T06:17:42.124564+00:00",
+      "end": "2026-12-02T06:17:45.962533+00:00"
+    },
+    {
+      "library": "ManuscriptShiftInduction",
+      "module": "Formation",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/Formation.v",
+      "source_sha256": "b2793baa9b192bb4ba33bd6917f70adfac384c1a0d51a6ffcc52b2529d11cf99",
+      "object_sha256": "3458f69258e969370425816c78d0e929e98d905448574827af027b46a8734bfb",
+      "exit": 0,
+      "closed_reports": 1,
+      "start": "2026-12-02T06:18:59.021313+00:00",
+      "end": "2026-12-02T06:19:05.616771+00:00"
+    },
+    {
+      "library": "ManuscriptShiftInduction",
+      "module": "Banks",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/Banks.v",
+      "source_sha256": "de00c4a2c75cca1e5fe014f0eb2daef6d4a7819d8ea05bade3fce02677d1ce6e",
+      "object_sha256": "5082fdbfd59001b7325c1cd072e9f6eb7136f1b440f78a0ba4010b02c798a2ad",
+      "exit": 0,
+      "closed_reports": 1,
+      "start": "2026-12-02T06:29:17.656508+00:00",
+      "end": "2026-12-02T06:29:21.239694+00:00"
+    },
+    {
+      "library": "ManuscriptShiftAllocator",
+      "module": "Receiver",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/allocator/Receiver.v",
+      "source_sha256": "aef9315125b384f938766ebe19e846b65a1ffcf75502207fac83b29f6acd2b2d",
+      "object_sha256": "fbe28ca31c9f7543ebee1ed8e89fcadb4ed12e0ad2392ac7a737a9125dc00127",
+      "exit": 0,
+      "closed_reports": 1,
+      "start": "2026-12-02T06:55:48.835377+00:00",
+      "end": "2026-12-02T06:55:52.215338+00:00"
+    },
+    {
+      "library": "ManuscriptShiftAllocator",
+      "module": "Point",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/allocator/Point.v",
+      "source_sha256": "7f49e751d78b5fe77b1884f331ac772ebf5ef1cd3376dc5f24177a97c88c109c",
+      "object_sha256": "a607bce4990620912413e9d7e04739b5b80ff8719241cc0777a492fed2536a3b",
+      "exit": 0,
+      "closed_reports": 1,
+      "start": "2026-12-02T07:01:08.560742+00:00",
+      "end": "2026-12-02T07:01:16.321864+00:00"
+    },
+    {
+      "library": "ManuscriptShiftAllocator",
+      "module": "Source",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/allocator/Source.v",
+      "source_sha256": "ac252df16e96bc529f358c1287132386e03a96b0d21c596cfe16eaf41825e330",
+      "object_sha256": "6afaa5e67c3d49db33e442c27eded10da46b1e6558488632e2530f3fe2a6b92a",
+      "exit": 0,
+      "closed_reports": 1,
+      "start": "2026-12-02T07:21:13.107691+00:00",
+      "end": "2026-12-02T07:21:19.203386+00:00"
+    },
+    {
+      "library": "ManuscriptShiftAllocator",
+      "module": "Endpoint",
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/weak/tagged/induction/allocator/Endpoint.v",
+      "source_sha256": "5dd3ae0e46018c7f95ccf250555a5d4cd0bd253491550bf8a53137a305cc1260",
+      "object_sha256": "e8e66755b9df5d3814674d97b33574de7bbfbc9a108adbd40def8ec323f7fe0b",
+      "exit": 0,
+      "closed_reports": 1,
+      "start": "2026-12-02T07:22:04.882746+00:00",
+      "end": "2026-12-02T07:22:11.510371+00:00"
+    }
+  ],
+  "external_objects": {
+    "_build/dec2-shift-handler/Handler.vo": "db95b4255e18335430bae99349a8809b8264af888c51c56d6286de9f29ad5048",
+    "/tmp/pts-rk-dec2-synchronized-shift/ManuscriptShiftSchema/Schema.vo": "af0c56f826663f3f72911e6a61b568736708cd7a113b59fdd10e1fbaa6333855",
+    "/tmp/pts-rk-dec2-synchronized-shift/ManuscriptShiftSchema/Models.vo": "3f658436cd2288635cb8cfa7d494c9d1532826ef7d2dcde312d2d95ac2d40b8f",
+    "/tmp/pts-rk-dec2-synchronized-shift/ManuscriptShiftChoice/Binder.vo": "31f7f87fdb46cedfa3a0c499a8858aa51a389762a7f4c4b2ef2b644968362335",
+    "_build/dec2-shift-nodes/Graph.vo": "7e23d588fd0a7ce61aa04f4b2372b730aa953ba5517bf0e9f32ee973b942baae"
+  }
+}

@@ -1,0 +1,37 @@
+29 November 2026. Main 2990dd55, local paper revisions.
+Python 3.13.0, Pygments 2.19.2 (TeX Live wheel), LuaTeX 1.24.0,
+latexmk 4.88, Ghostscript 10.07.0, Rust 1.67.1, Node 20.2.0, Rocq 9.2.
+
+$ export TMPDIR=/private/tmp/hilbert-listings.5CbQ3N
+$ export TEXMFCACHE=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache TEXMFVAR=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache
+$ bash hilbert-rust/build-paper.sh rust
+Exit 0. hilbert-paper.dsijHr. 17 pages, 185205 bytes.
+Compared all three source attachments with the manuscript files before installing.
+$ bash hilbert-rust/build-paper.sh wat
+Exit 0. hilbert-paper.O5uBOG. 16 pages, 180738 bytes.
+Both source attachments match. All three memory.fill/copy occurrences are WAT instruction tokens.
+Both builds passed the missing-glyph, overfull-box, undefined-reference and hyperlink checks.
+
+$ python3 docs/direct-r-handoff/verification/hilbert-rust-2026-11-29/listing-audit.py hilbert-rust/Hilbert-PTS-rk.tex hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex
+Exit 0. Checked the printed source line numbers against all manuscript ranges,
+and the syntax ink in the rendered pixels on every listing page.
+Hilbert-PTS-rk: 31 listings, 406 visible numbered lines, 13 listing pages with 2–5 syntax colors
+Hilbert-PTS-rk-WAT: 29 listings, 369 visible numbered lines, 12 listing pages with 2–5 syntax colors
+Visual review included the two introductory identities, the Rust closure code, and the WAT bulk-memory instructions.
+$ texlua /private/tmp/hilbert-authors.JYKs6p/check-info.lua hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+Exit 0. Each PDF has the three expected author records, two ORCID links and two mailto links.
+
+$ env HILBERT_ROCQ_THEORIES=/private/tmp/hilbert-rust.mcTkc7/build/default/theories ROCQ=/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq bash hilbert-rust/check.sh
+Exit 0. One documentation example, seven tests and 396 ground subject/type comparisons passed.
+The compiled reference libraries were reused. Rocq reports the existing Interpretation_of_R loadpath remapping.
+$ (cd hilbert-rust/wasm && node verify.mjs)
+Exit 0. The two distributed binaries agreed in all 5,323 cases (622 accepted, 4,701 rejected).
+An earlier run from the repository root omitted the binary paths and exited 1 with ENOENT.
+Direct checks on native Rust and both binaries accepted I₀ U₀ U₇ at U₀ and rejected I₀ U₇ U₇.
+The two partial identities had the types returned by applying catalogue row I3 to the respective domains.
+
+$ shasum -a 256 hilbert-rust/Hilbert-PTS-rk.tex hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+d3c592cd8eadf6bb0025dfcabbe0626945197dcc23d6c8f4b8ea33f64e5145c9  hilbert-rust/Hilbert-PTS-rk.tex
+f7f1892af7c3a6e82610b2c2311b19edb7c5a9abef13f0b435f9ec639417016b  hilbert-rust/Hilbert-PTS-rk.pdf
+25b2523761f7c5e4d9fe88ad13ae030690ed7354fc304a87c3a23f8875fd06a7  hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex
+09f8893bf6f77780d2667d6fc81477bbe37a309ec7bf22e5ece06f5aefdb374d  hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf

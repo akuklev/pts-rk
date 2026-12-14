@@ -1,12 +1,16 @@
 # Internal consistency of PTS-rk — research and formalization plan
 
-## Roadmap to the internal consistency proof
+## Step 2 · Guarded consistency in EA
+
+`ManuscriptStepTwo.Endpoint.consistency` derives the manuscript’s fully relativized checker-consistency sentence in EA from the empty context. Its companion theorem `elaborate` constructs the paired source certificate at the original Bottom instance. Both statements cover arbitrary original derivation codes, including dependent product and lambda congruence with changed binder domains. [Public Rocq theorems](manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/complete/Endpoint.v) · [Roadmap and evidence](../../docs/direct-r-handoff/GOAL5-ROADMAP.md)
+
+### Earlier endpoint results
 
 Step 1 fixes the binary checker, its bounded predicate-only matrix `A(p,w)`, the sentence `C = ∀p ∀w ¬A(p,w)`, and the compiler bounds. Step 2 has **13 of 16 unconditional original source rules**. The other three, application, congruence and beta, now cover every operand of classifier grade at most one, and every non-lambda operand at any grade. The outstanding deductions concern genuine lambda operands of classifier grade at least two. `ArithmeticFusedOuterSourceHigh.derive` takes precisely those two deductions to the empty-context EA proof of `relativize D C` for the doubled-tower domain `D`. [Source endpoints](ArithmeticFusedOuterSourceOne.v) · [Remaining theorem](ArithmeticFusedOuterSourceHigh.v)
 
 At grade one the full application matrix keeps all five earlier typings on the same insertion window. A separate induction on the original raw term compares the compact replacement with one greedy pass, including reductions in annotations. The numerical bound for the selected singleton is 1,000 tower levels above the original digit. The physical observer adds at most 9,000 levels, within the original reserve of 16,384. Both original source endpoints use the actual selected tables and have closed assumption reports. [Application induction](ArithmeticFusedOuterApplication.v) · [Greedy correspondence](ArithmeticFusedOuterPassInduction.v) · [Destination budget](ArithmeticFusedContractedPriceDestination.v)
 
-The higher-grade argument must construct both the term and classifier histories and transport their endpoint typings. A newly exposed lambda spends grade. An equal-grade literal return descends through the body and codomain premises of the earlier typing. The lexicographic cost and the two stored histories have checked local transitions. The remaining work is to start, extend and bound them from every original source occurrence, and align the resulting normal forms with the prescribed greedy digits. Steps 3 and 4 then translate the EA proof through the specified H interpretation and export its annotated inhabitant to Hilbert/MM0. [Earlier typing](ArithmeticGuardedPlateauDescent.v) · [Return clock](ArithmeticGuardedReturnClock.v) · [Source history](ArithmeticGuardedSweepRemainder.v)
+Two independent proofs now target the same Step 2 sentence. The public endpoint proof carries typed term and classifier histories through the prescribed greedy passes. The manuscript proof completes the original proof nodes before running the scoped weak-head evaluator. Both now feed the same kernel-checked conditional theorem. Their exact EA conclusion suffices for a zero-margin first-order H proof at the actual PTS checker sentence. The external finite models needed for the subsequent interpretation in Robinson R are also checked. [Native PTS-to-H composition](../../docs/direct-r-handoff/verification/hw-transfer-2026-11-30/native-transfer/README.md) · [Effective finite models](../../docs/direct-r-handoff/verification/hw-transfer-2026-11-30/finite-presentation/README.md) [November reassessment](../../docs/direct-r-handoff/STEP2-REASSESSMENT.md) · [Numbered work plan](#step-2-bounded-soundness-in-elementary-arithmetic)
 
 Earlier experiments below record the hypotheses at their respective milestones.
 The numbered plan gives the remaining work.
@@ -167,91 +171,23 @@ residuals are unchanged; Step2 still has 13/16 unconditional original rules.
 
 ### Step 2. Bounded soundness in elementary arithmetic
 
-1. **Finish the outer application and export rank one.** The remembered
-   source induction is complete at the selected physical prefix. In the
-   outer sixteen-coordinate frame, product, lambda and application now produce
-   the computed observations. All five original application premises have been
-   used at their actual contexts and grades. A single substitution with an
-   argument of grade at most one now returns its subject and classifier
-   together, with normalized typing in the selected interpretation. Identify
-   these outputs with the two original rule traces, prove that the fixed
-   destination can pay their typing costs, and instantiate the two
-   positive-lambda endpoints at this grade. [Outer application](ArithmeticFusedOuterApplication.v) · [Rank-one substitution](ArithmeticFusedOuterRankOne.v)
-2. **Construct the sequence that the grade theorem consumes.** From the
-   original typing, produce the source occurrence, declaration context,
-   substitution environment, term and classifier histories for each return.
-   Use those data to build each pair of adjacent typed rows and its coded
-   stream entries. A newly exposed function spends one unit of grade. At
-   unchanged grade the original body was already a lambda. Use the original least-typing derivation for structural child
-   premises, including the classifier; no subject-size comparison justifies
-   that premise. Track the original context depth through retained binders
-   and check the operational return descent against those source premises. The existing bound counts newly exposed functions and
-   leaves the number of retained lambdas open. [Equal-grade case](ArithmeticGuardedReturnPlateau.v) · [Exact hypotheses of the chain bound](ArithmeticGuardedMixedChain.v)
-3. **Close the induction and the resource estimate together.** At symbolic
-   successor grade construct the predecessor row and its size and model
-   guards before applying the checked successor theorem. Bound the codes
-   for both histories, the hidden classifier, intermediate checker tables
-   and terminal readback in the original source allowance. The 4,781-row
-   bound covers the established non-lambda route. Repeated calls need a bound on
-   their actual composition. For each remaining product, lambda and
-   application body, obtain its typed endpoint in the prescribed destination
-   checker. Account separately for the physical worker and the typing proof
-   in each queried context, including the intermediate checker tables.
-   [Local successor theorem](ArithmeticFusedGradedReset.v) · [Original reserve](ArithmeticGuardedSourceReserve.v)
-4. **Close the literal EA theorem.** Supply unconditional proofs of
-   `ArithmeticGuardedSourceCut.remaining` and `ArithmeticGuardedBetaCases.remaining`.
-   Reuse the existing rule induction, terminal Bottom separation and cut
-   derivation. The exit is a closed `derives [] ArithmeticCutCheckerTrace.consistency`
-   for the same checker, with both outer variables and every quantifier
-   in its matrix relativized. Run fresh recursive kernel and
-   pristine-assumption checks on the final root.
-   [Rule assembly](ArithmeticSourceEndpointCut.v) · [Cut formula](ArithmeticCutCheckerTrace.v)
+The joint six-rule pass constructs the paid typing and forward subject equation at every count. It supplies both public pass services and the existing peak-lowering deduction. [Complete pass](manuscript_step2/arithmetic_pass/preservation/outer/README.md)
+
+EA elaborates the original source at the two computed tag outputs, with canonical Bottom and grade one. Applying the pass gives `derives [] ArithmeticCutCheckerTrace.consistency`, including the guard on the independent checker-trace witness. [Source elaboration and consistency](manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/complete/Endpoint.v) · [Verification and next step](../../docs/direct-r-handoff/GOAL5-ROADMAP.md)
 
 ### Step 3. Transfer to first-order H and construct the closed term
 
-1. **Check the formula interface while Step 2 is open.** Write down the
-   same predicate-only `C` and its doubled superexponential cut in the
-   transfer syntax. Check the translation of each arithmetic relation, each
-   scoped quantifier in `A`, and the finite-ordinal domain of `NAT` with its
-   partial arithmetic graphs. Prove any needed equality or implication
-   between the concrete encodings in the direction consumed by the transfer.
-   Exercise substitution and quantifier scope on a small closed deduction.
-   [Formal cut](ArithmeticCutCheckerTrace.v) · [Pakhomov, §5](https://arxiv.org/pdf/1907.00877v2#page=21)
-2. **Obtain a checkable H deduction of `NAT(C)`.** Corollary 5.3 applies
-   to the completed EA deduction of the doubled-cut sentence. For a
-   reconstruction, follow the bounded pair-sum translation, Lemma 5.2 on
-   a restricted ordinal domain, and the finite-ordinal case split. Lemma
-   5.2 uses compactness in the existence direction. Decide early how to
-   recover a finite certificate for this instance. A concrete proof checked
-   in first-order H suffices. [Pakhomov, Lemma 5.2 and Corollary 5.3](https://arxiv.org/pdf/1907.00877v2#page=22)
-3. **Realize the specified interpretation.** Include the H deduction in
-   its extension `H_<ω`. Implement the formula and deduction translations
-   for the manuscript's `J` through `R` and `WF`, with the corresponding
-   axiom realizations. The first leg includes a finite-model branch and a
-   Henkin branch. Establish compatibility if using the existing functional
-   interpretation of `R` to realize the last two legs. Compose on the actual
-   deduction and check a specific closed annotated term `c : J(NAT(C))`
-   under original PTS typing. This is the input to Step 4.
-   [Interpretation details](../../docs/direct-r-handoff/verification/combinatory-goal5-explicit-source-2026-11-13/INTERPRETATION.md) · [Target in the note](../CombinatoryLogic-rk/CombinatoryPTS-rk.tex)
+With explicit metatheoretic double-negation elimination, the verified Hw transfer gives an H proof of the actual `full_nat_translation 0 encoded_C`. For the paper’s derivability claim one applies the published interpretations to that deduction. Appendix A invokes Visser for the HFinite-to-R leg. The outstanding artifact is a closed original PTS term at the manuscript’s specific composite classifier. [Actual transfer](hw_transfer/UniformTarget/Actual.v) · [Pakhomov, §5 and Appendix A](https://arxiv.org/pdf/1907.00877v2#page=23) · [Roadmap and estimates](../../docs/direct-r-handoff/GOAL5-ROADMAP.md#remaining-work)
 
-### Step 4. Export and verify this witness
+1. **Single-sentence feasibility test completed.** The exact Hw target translates using the domain, equality and membership alone. The real hierarchy control requires its graph. A direct, checked H deduction bypasses numerical enumeration, but the tested evaluator exposed no proof line at the target. An accepted proof of the exact R instance could reopen this route. [Experiment and receipt](../../docs/direct-r-handoff/verification/step3-proof-specific/README.md)
+2. **Complete the uniform arithmetic interpretation.** The stopped branch carries this target. R proves generalization on the successor-closed cut by extending each assignment with an arbitrary admitted value. A candidate domain now passes the two-variable hierarchy axiom. The next test asks for an admitted element distinguishing arbitrary unequal set codes. [Hierarchy theorem](hw_transfer/RankCut/Hierarchy.v) Both branches must then give one fixed R translation. [Stopped target](hw_transfer/Algebraic/Actual.v) · [Generalization proof](hw_transfer/GenRule/Endpoint.v)
+3. **Construct and check the term.** Use the manuscript’s R → WT → WF⁻ → PTS interpretation or prove a transport to its classifier. The functional interpretation gives witnesses for each fixed finite-diagram classifier. Original typing separates the resulting outer quantifier from the WF⁻ binder. The multiset construction includes the domain, admission of closed expressions and one guarded W2 case. Check the final annotated `c : J(NAT(C))` in original PTS typing. [Finite-level witnesses](hw_transfer/NativeTransfer/AtFiniteLevel.v) · [Classifier test](hw_transfer/UniformInstance/Trial.v) · [Typed W2](hw_transfer/HullTest/Probe.v)
 
-1. Quote the exact annotated term and classifier from Step 3 as `M` and
-   `A`. Replay the concrete original typing derivation in MM0 to prove
-   `ptsOriginalTyped 0 M A`. The existing Rocq agreement identifies the
-   judgments on standard codes. This replay supplies the actual MM0 proof.
-   [Encoding agreement](../CombinatoryLogic-rk/MM0ArithmeticTyping.v)
-2. Apply the existing compact and reference completeness theorems to that
-   same pair of codes. Build the target-specific binary proof with MM0,
-   join its specification and verify it independently with `mm0-c`.
-   Check that the final theorem has no open proof premises or additional
-   project axioms. [MM0 theorems](../CombinatoryLogic-rk/mm0/MM0OriginalCompleteness.mm1) · [Verifier workflow](../CombinatoryLogic-rk/mm0/check-correspondence.sh)
-3. Run fresh native kernel and pristine-assumption checks and the repository
-   acceptance driver. Record the exact theorem, codes, source revisions
-   and verifier results. Streamline the note around the verified proof,
-   rebuild the PDF, and reassess the Agda presentation against that proof.
-   The final claim quantifies over the specified interpreted finite ordinals,
-   including the checker-trace witnesses. [Statement of the goal](../CombinatoryLogic-rk/CombinatoryPTS-rk.tex)
+<a id="step-4-export-and-verify-this-witness"></a>
+
+### Step 4. Verify the original typing derivation
+
+Check the closed annotated term and its classifier with the original PTS rules. Run fresh native kernel and pristine-assumption checks and the repository acceptance driver. Record the term, the literal classifier, the typing theorem and the source revisions. Both the proof code and the independent checker trace remain quantified in the consistency statement. [Statement of the goal](../CombinatoryLogic-rk/CombinatoryPTS-rk.tex)
 
 Keep the EA route primary. The direct route still needs both admission of
 arbitrary original checker inputs and internal transport of counterexamples
@@ -3030,7 +2966,7 @@ The endpoint is unchanged: an actual closed original annotated term
 explicit-judgmental-equality source `T^e`. Every checker-trace witness is
 quantified. `NAT` uses finite ordinals. A paper proof through published
 interpretations is an intermediate milestone; it does not complete the
-requested checked PTS term or its Hilbert/MM0 export.
+requested checked PTS term.
 J remains the previously specified composite, independent of C. Moving its
 implementation later does not authorize replacing that interpretation.
 The introduction's finite-fragment models and their fixed-bound reflection
@@ -3242,13 +3178,7 @@ implementations and [fresh verification](../../docs/direct-r-handoff/verificatio
    **Exit:** a closed original annotated term at the literal `J(NAT(C))`, with
    all interpretation and proof-transfer obligations discharged.
 
-4. **Export and audit.** Use the completed goal-4 correspondence and MM0
-   infrastructure for that actual term. Run fresh dependency-closure, kernel
-   and pristine-assumption checks. Streamline the note around the proof and
-   reassess its Agda presentation once the construction is stable.
-
-   **Exit:** the checked original and Hilbert/MM0 result for the exact source
-   predicate and quantified domain. A general self-interpreter is not required.
+4. **Audit the original derivation.** Check the dependency closure, the original typing judgment and the pristine assumption context for the closed term at the exact source predicate and quantified domain. [Current roadmap](../../docs/direct-r-handoff/GOAL5-ROADMAP.md#remaining-work)
 
 ### Retained direct native alternative
 
@@ -3575,7 +3505,7 @@ criterion and [resource-accepted probe termination](ResourceHeadTermination.v)
 are now proved. Their internalization, original-PTS adequacy for that resource
 checker and uniform soundness remain open. The current plan above
 supersedes that checkpoint; its final target remains the exact consistency
-inhabitant with Hilbert/MM0 verification.
+inhabitant with its original typing derivation.
 
 Earlier stages provide native source-indexed
 Analysis/Arguments graphs, actual context/comparison operations and constructive

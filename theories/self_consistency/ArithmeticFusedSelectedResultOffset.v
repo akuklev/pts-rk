@@ -2,7 +2,7 @@
     insertion at cutoff zero is lifted across the actual outer domain,
     then lifted again inside the inner product for its second component. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticSuccessorDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticSuccessorDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedOffsetPrefix ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetCarrier
  ArithmeticTypingOffsetTransport ArithmeticTypingOffsetReamount ArithmeticTypingOffsetOrigin ArithmeticRankedProductOffset ArithmeticRankedLookupInterfaces
  ArithmeticSelectedDeclarationTransport ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedPathDeclarationProductTransport ArithmeticFusedPathDeclarationRootProduct
@@ -14,7 +14,7 @@ Local Abbreviation dst F:=(ArithmeticFusedSymbolicOffsetRoot.target F Zero Zero)
 Local Abbreviation pi:=(binary TPi). Local Abbreviation xt:=(binary GExtend). Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset. Local Abbreviation ranks:=ArithmeticRankedLookupInterfaces.grades. Local Abbreviation pre:=ArithmeticTypedOffsetPrefix.state.
 Local Abbreviation seed:=ArithmeticFixedOriginInterpretation.seed. Local Abbreviation cond:=ArithmeticTypingOffsetSetup.conditions. Local Abbreviation rn:=rename_term.
-Local Ltac get h:=first [exact h|exact(and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h)in get v].
+Import EAProofTactics.ProjectGet.
 Theorem nested G F n D d E A B C U V W T a i b j (mf:derives G(cond F))(prefix:derives G(pre F n D d E))
  (room:derives G(Le d(O.amount F)))(size:derives G(Le E(seed F)))(domain:derives G(ty(src F)n D A T))
  (prior:derives G(ranks(src F)(Succ n)(xt D A)B C a i b j))(target:derives G(off F Zero d(pi A(pi B C))(pi U(pi V W)))):

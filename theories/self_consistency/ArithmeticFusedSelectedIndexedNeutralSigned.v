@@ -1,7 +1,7 @@
 (** Initial worker for a signed operand whose classifier requests are
     issued directly at its typed neutral occurrences. The original stamp
     may have either redex flag. *)
-From PTSrk.SelfConsistency Require Import ArithmeticFusedPathDeclarationVariableLaw ArithmeticFusedOccurrenceCopyHead StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticFusedSelectedIndexedSigned ArithmeticFusedPathDeclarationVariableLaw ArithmeticFusedOccurrenceCopyHead StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedStampStorage ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticProjectedRawInput ArithmeticDevelopedSignedOrigin ArithmeticFusedSelectedIndexedWorker ArithmeticFusedSelectedIndexedWorkerPrice ArithmeticFusedSelectedIndexedBooked ArithmeticFusedSelectedIndexedEndpoint
  ArithmeticFusedSelectedTypedMarkTable ArithmeticFusedSelectedTypedMarkWitness ArithmeticArgumentPruning ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticSourceModelWitnesses ArithmeticParallelPassObservation.
@@ -15,10 +15,10 @@ Local Abbreviation pair:=ArithmeticFusedSelectedIndexedWorker.pair. Local Abbrev
 Local Abbreviation sources:=ArithmeticDevelopedSignedOrigin.sources. Local Abbreviation endpoint:=ArithmeticFusedSelectedIndexedEndpoint.use.
 Definition charges G X n k C D T c u V i:=forall J f chart l h a z,mv G J f->
  rate J(ren f X)chart(pair(rn f n)(rn f k)(rn f C)(rn f D)(rn f T)(srt(rn f c))(rn f u)(rn f V)l h a z(rn f i)).
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
-Theorem at_sources G X v n k C D T c u V i d q y result (value:val G v n k u T y)
+Local Ltac take m h law := ea_transport m h law.
+Theorem at_sources_with linked G X v n k C D T c u V i d q y result (value:val G v n k u T y)
  (M:derives G(ready X))(bodyT:derives G(ty(obs X)(Succ n)C T(srt c)))(bodyN:derives G(nf(obs X)(Succ n)T))
- (argT:derives G(ty(obs X)n D u V))(rigid:derives G(Not(ArithmeticFusedOccurrenceCopyHead.shape true u)))(rates:charges G X n k C D T c u V i)(pass:derives G(frm q))(use:endpoint G X q n y d result):
+ (argT:derives G(ty(obs X)n D u V))(rigid:derives G(Not(ArithmeticFusedOccurrenceCopyHead.shape true u)))(rates:charges G X n k C D T c u V i)(pass:derives G(frm q))(use:ArithmeticFusedSelectedIndexedSigned.endpoint_at linked G X q n k C V y d result):
  sources G X v n k C D T c u V i d q y value result.
 Proof.
  intros J f chart l h a z m;cbn zeta;intros table body select operand.
@@ -27,9 +27,10 @@ Proof.
  { pose proof(m _ bodyT)as ty0;rewrite ArithmeticTypedEnvironmentSyntax.typing_rename,ArithmeticArgumentPruning.unary_rename in ty0.
    unfold actual;repeat first[exact table|exact body|exact select|exact operand|exact ty0|solve[take m M ArithmeticSelectedStampLeaves.ready_ren]|
      solve[take m argT ArithmeticTypedEnvironmentSyntax.typing_rename]|solve[take m bodyN ArithmeticHereditaryNormalSyntax.normal_rename]|apply and_intro]. }
- eapply(ArithmeticFusedSelectedIndexedBooked.acquire J Y chart r(rn f d)(rn f y)_ _(rr f q)_);
+ eapply(ArithmeticFusedSelectedIndexedBooked.acquire_at linked linked J Y chart r(rn f d)(rn f y)_ _(rr f q)_);
  [eapply ArithmeticFusedSelectedIndexedWorkerPrice.at_worker;[exact inputs|pose proof(m _ rigid)as no0;unfold Not in no0;cbn[rename_formula]in no0;rewrite ArithmeticFusedOccurrenceCopyHead.shape_ren in no0;exact no0|exact(rates J f chart l h a z m)]|
- take m pass ArithmeticParallelPassObservation.frame_rename|exact(ArithmeticFusedSelectedIndexedEndpoint.later _ _ _ _ _ _ _ _ _ m use)].
+ take m pass ArithmeticParallelPassObservation.frame_rename|pose(next:=ArithmeticFusedSelectedIndexedSigned.later linked _ _ _ _ _ _ _ _ _ _ _ _ m use);destruct linked;exact next].
 Qed.
+Definition at_sources:=at_sources_with false.
 End ArithmeticFusedSelectedIndexedNeutralSigned.
 Print Assumptions ArithmeticFusedSelectedIndexedNeutralSigned.at_sources.

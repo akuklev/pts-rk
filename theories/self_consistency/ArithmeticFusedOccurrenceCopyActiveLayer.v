@@ -2,7 +2,7 @@
     from its retained source constructor. The only constructor-specific
     source input is the true product query on the appropriate side. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedCompactRows ArithmeticRankStampShiftFrame ArithmeticRankedSubstitutionNodeData
  ArithmeticRankedOccurrenceInduction ArithmeticSelectedStampProgram ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticOffsetSubstitutionSetup
  ArithmeticOccurrenceCopyDescent ArithmeticUniformSweepBetaSource ArithmeticFusedOccurrenceCopyTreeView ArithmeticFusedOccurrenceCopyTreeLive
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyActiveLayer.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram
- ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rg:=ArithmeticOffsetSubstitutionSetup.rename_parameters.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame. Local Abbreviation shape:=ArithmeticRankedSubstitutionNodeData.shape.
 Local Abbreviation good:=ArithmeticFusedOccurrenceCopyTreeLive.good. Local Abbreviation copied:=ArithmeticFusedOccurrenceCopyActiveChildren.copied.
@@ -45,7 +45,6 @@ Record location G Q p cb P s r b v (z:fs) f x j i fl xl cap fg fh xg xh k y l g:
 Definition route G Q p (b v:bool)(z:fs) f x j i fl xl xg:Type:=
  if b then if v then back G Q p(Succ(z 1))(binary TLam f x)(bind j i fl xl)(z 1)(source(Binder true)z)(stamp(Binder true)z) else unit
  else derives G(Imp(key Q true p(Succ(z 1))f fl xg j)(key Q true p(z 1)(z 2)(z 4)xg j)).
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem kept G Q p v0 s r P cb d b v z f x j i fl xl cap fg fh xg xh k y l g
  (F:frame G p v0 s d r P)(M:derives G(cm cb))(L:location G Q p cb P s r b v z f x j i fl xl cap fg fh xg xh k y l g)
  (typed:route G Q p b v z f x j i fl xl xg):derives G(goal Q p cb P s r b v z).

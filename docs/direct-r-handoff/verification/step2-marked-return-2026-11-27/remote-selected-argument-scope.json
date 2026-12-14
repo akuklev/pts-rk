@@ -1,0 +1,293 @@
+{
+  "status": "diagnostic-errors",
+  "end": "2026-11-28T12:14:11.248487+00:00",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/selected-argument-scope-83cc93b1",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "snapshot_sha256": "83cc93b1bf25236e46a17776528589b2b0c7f9c425f24695b942f5ab9ae71f9c",
+  "archive_sha256": "0feb8f7a18709731a441b58aaa25a00280ddc606c51b8d4010a3caabc7417273",
+  "tree": {
+    "files": 6096,
+    "sha256": "2be997a20222c8ba175d0450cae06257cb1b4a6146ba3ab56581e6f5e0368215"
+  },
+  "outputs": {
+    "ArithmeticDevelopedReadTreeIdentity": {
+      "prior_object_sha256": null,
+      "input_sha256": "d5e4aba295af47754a01fcfde6cd869083d08caa32fc510f90ec211efc4e462d",
+      "object_sha256": "4c80299b435a84a6799b431979a2e7902ac6098050db6093eaeb416c638ad2bc",
+      "object_bytes": 19608,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    }
+  },
+  "errors": {
+    "ArithmeticDevelopedReadTreeApplicationSource": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeApplicationSource.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:12:23.183381+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:12:49.404936+00:00",
+      "seconds": 26.221,
+      "log_sha256": "686845712fffe338e916c7cc9f1e66659443da1302b7cbb212a895aa43ea6d76"
+    },
+    "ArithmeticDevelopedReadTreeArgument": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeArgument.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:12:49.405488+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:13:15.946824+00:00",
+      "seconds": 26.541,
+      "log_sha256": "686845712fffe338e916c7cc9f1e66659443da1302b7cbb212a895aa43ea6d76"
+    },
+    "ArithmeticDevelopedReadTreeMissedCall": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeMissedCall.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:13:15.948055+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:13:43.107220+00:00",
+      "seconds": 27.159,
+      "log_sha256": "686845712fffe338e916c7cc9f1e66659443da1302b7cbb212a895aa43ea6d76"
+    },
+    "ArithmeticDevelopedReadTreePrecedingSweep": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreePrecedingSweep.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:13:43.107901+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:14:09.722195+00:00",
+      "seconds": 26.614,
+      "log_sha256": "686845712fffe338e916c7cc9f1e66659443da1302b7cbb212a895aa43ea6d76"
+    }
+  },
+  "group_build": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "dune",
+      "build",
+      "--root",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "--build-dir",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+      "--cache=disabled",
+      "--display=short",
+      "-j",
+      "8",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeApplicationSource.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeArgument.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeMissedCall.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreePrecedingSweep.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeIdentity.vo"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+    "start": "2026-11-28T12:11:52.013081+00:00",
+    "exit": 1,
+    "end": "2026-11-28T12:12:23.182585+00:00",
+    "seconds": 31.169,
+    "log_sha256": "685f290b90d2b9008962161985b34cb5ab0c160707586dfa929d2dca3a5cb2ac"
+  },
+  "group_compiled_modules": [
+    "theories/self_consistency/ArithmeticDevelopedReadTreeIdentity"
+  ],
+  "stages": {
+    "ArithmeticDevelopedReadTreeApplicationSource": {
+      "input_sha256": "a510f0d9bd637853fa05e8ce9db730ef4973f07c846a989db40814c7242aad39",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeApplicationSource.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:12:23.183381+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:12:49.404936+00:00",
+      "seconds": 26.221,
+      "log_sha256": "686845712fffe338e916c7cc9f1e66659443da1302b7cbb212a895aa43ea6d76",
+      "diagnostic": "thDeclarationApplicationSource.observed Q M\n                   j (Succ n) E t A)))\n          state))\n  : derives G\n      (ArithmeticFusedPathDeclarationApplicationSource.observed Q M j\n         (Succ n) E t A)\ntyped :=\n  and_left G (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n    (nf M (Succ n) t)\n    (and_left G\n       (And (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n          (nf M (Succ n) t))\n       (ArithmeticTypingRowDescent.result false Q j\n          (ArithmeticGuardedPlateauDescent.ArithmeticGuardedPlateauDescent.key\n             (Succ n) E t A))\n       seen)\n  : derives G (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\nnormal :=\n  and_right G (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n    (nf M (Succ n) t)\n    (and_left G\n       (And (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n          (nf M (Succ n) t))\n       (ArithmeticTypingRowDescent.result false Q j\n          (ArithmeticGuardedPlateauDescent.ArithmeticGuardedPlateauDescent.key\n             (Succ n) E t A))\n       seen)\n  : derives G (nf M (Succ n) t)\nmm := ArithmeticFusedPathDeclarationProductRanks.normal res\n  : derives G (conditions M)\nreplacement : derives G (nf M n u)\ncut :=\n  ArithmeticFusedSymbolicVariableDepth.below G (r 0) k n\n    (and_left G (ArithmeticFusedSymbolicVariableDepth.depth (r 0) k n)\n       (And (ArithmeticFusedSymbolicOffsetEvidence.evidence Q F r n k E D u)\n          (ArithmeticFusedOperandDeclarationMaps.ArithmeticFusedOperandDeclarationMaps.maps\n             Q F r n k E D u))\n       (and_right G\n          (ArithmeticFusedSymbolicTargetWindow.ArithmeticFusedSymbolicTargetWindow.window\n             (ArithmeticFusedPathDeclarationProductWindow.ArithmeticFusedPathDeclarationProductWindow.ceiling\n                v)\n             E D)\n          (And (ArithmeticFusedSymbolicVariableDepth.depth (r 0) k n)\n             (And\n                (ArithmeticFusedSymbolicOffsetEvidence.evidence Q F r n k E D\n                   u)\n                (ArithmeticFusedOperandDeclarationMaps.ArithmeticFusedOperandDeclarationMaps.maps\n                   Q F r n k E D u)))\n          site))\n  : derives G (Le k n)\nnn :=\n  transitive G n (normal_bound Q) B\n    (ArithmeticCallBounds.forget_successor G n (normal_bound Q)\n       (ArithmeticRankStampNodes.visible G Q (Succ n) E t A 0 typed))\n    bound\n  : derives G (Le n B)\ntt0 :=\n  transitive G (nth 2 [Succ n; E; t; A] Zero) (normal_bound Q) B\n    (ArithmeticRankStampNodes.visible G Q (Succ n) E t A 2 typed) bound\n  : derives G (Le (nth 2 [Succ n; E; t; A] Zero) B)\nus :=\n  transitive G u (cap Q) (it 21 B)\n    (and_left G (Le u (cap Q))\n       (And (Le j (ArithmeticTypingRowDescent.carrier Q))\n          (ArithmeticFusedPathDeclarationApplicationSource.observed Q M j\n             (Succ n) E t A))\n       (and_right G (ArithmeticFusedOperandScene.scene Q F v r n k E D u)\n          (And (Le u (cap Q))\n             (And (Le j (ArithmeticTypingRowDescent.carrier Q))\n                (ArithmeticFusedPathDeclarationApplicationSource.observed Q M\n                   j (Succ n) E t A)))\n          state))\n    (monotone 21 G (normal_bound Q) B bound)\n  : derives G (Le u (it 21 B))\nmodels := ArithmeticTypedSourceTransfer.joint G M mm\n  : derives G (ArithmeticTypedSourceTransfer.models M)\nJ : list formula\nf : nat -> nat\nmore : mv G J f\nsu : ArithmeticProjectedRawInput.scoped J (rn f n) (rn f u)\nst : ArithmeticProjectedRawInput.scoped J (Succ (rn f n)) (rn f t)\nL : list formula\nh : nat -> nat\nraw : term\nnext : mv J L h\ndata :\n  val L (rn (fun i : nat => h (f i)) (it 21 B))\n    (rn (fun i : nat => h (f i)) n) (rn h (rn f k)) \n    (rn h (rn f u)) (rn h (rn f t)) raw\nscope_u :\n  ArithmeticProjectedRawInput.scoped L (rn (fun i : nat => h (f i)) n)\n    (rn (fun i : nat => h (f i)) u)\nThe term \"data\" has type\n \"val L (rn (fun i : nat => h (f i)) (it 21 B))\n    (rn (fun i : nat => h (f i)) n) (rn h (rn f k)) \n    (rn h (rn f u)) (rn h (rn f t)) raw\"\nwhile it is expected to have type\n \"val L (rn (fun z : nat => h (f z)) (it 21 B))\n    (rn (fun z : nat => h (f z)) n) (rn (fun z : nat => h (f z)) k)\n    (rn (fun z : nat => h (f z)) u) (rn (fun z : nat => h (f z)) t) raw\".\n\n"
+    },
+    "ArithmeticDevelopedReadTreeArgument": {
+      "input_sha256": "d5233b8b2465ab46bd94bffd63eeaf44054c22ef30d4a8b2068c35d7322e8422",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeArgument.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:12:49.405488+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:13:15.946824+00:00",
+      "seconds": 26.541,
+      "log_sha256": "686845712fffe338e916c7cc9f1e66659443da1302b7cbb212a895aa43ea6d76",
+      "diagnostic": "thDeclarationApplicationSource.observed Q M\n                   j (Succ n) E t A)))\n          state))\n  : derives G\n      (ArithmeticFusedPathDeclarationApplicationSource.observed Q M j\n         (Succ n) E t A)\ntyped :=\n  and_left G (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n    (nf M (Succ n) t)\n    (and_left G\n       (And (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n          (nf M (Succ n) t))\n       (ArithmeticTypingRowDescent.result false Q j\n          (ArithmeticGuardedPlateauDescent.ArithmeticGuardedPlateauDescent.key\n             (Succ n) E t A))\n       seen)\n  : derives G (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\nnormal :=\n  and_right G (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n    (nf M (Succ n) t)\n    (and_left G\n       (And (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n          (nf M (Succ n) t))\n       (ArithmeticTypingRowDescent.result false Q j\n          (ArithmeticGuardedPlateauDescent.ArithmeticGuardedPlateauDescent.key\n             (Succ n) E t A))\n       seen)\n  : derives G (nf M (Succ n) t)\nmm := ArithmeticFusedPathDeclarationProductRanks.normal res\n  : derives G (conditions M)\nreplacement : derives G (nf M n u)\ncut :=\n  ArithmeticFusedSymbolicVariableDepth.below G (r 0) k n\n    (and_left G (ArithmeticFusedSymbolicVariableDepth.depth (r 0) k n)\n       (And (ArithmeticFusedSymbolicOffsetEvidence.evidence Q F r n k E D u)\n          (ArithmeticFusedOperandDeclarationMaps.ArithmeticFusedOperandDeclarationMaps.maps\n             Q F r n k E D u))\n       (and_right G\n          (ArithmeticFusedSymbolicTargetWindow.ArithmeticFusedSymbolicTargetWindow.window\n             (ArithmeticFusedPathDeclarationProductWindow.ArithmeticFusedPathDeclarationProductWindow.ceiling\n                v)\n             E D)\n          (And (ArithmeticFusedSymbolicVariableDepth.depth (r 0) k n)\n             (And\n                (ArithmeticFusedSymbolicOffsetEvidence.evidence Q F r n k E D\n                   u)\n                (ArithmeticFusedOperandDeclarationMaps.ArithmeticFusedOperandDeclarationMaps.maps\n                   Q F r n k E D u)))\n          site))\n  : derives G (Le k n)\nnn :=\n  transitive G n (normal_bound Q) B\n    (ArithmeticCallBounds.forget_successor G n (normal_bound Q)\n       (ArithmeticRankStampNodes.visible G Q (Succ n) E t A 0 typed))\n    bound\n  : derives G (Le n B)\ntt0 :=\n  transitive G (nth 2 [Succ n; E; t; A] Zero) (normal_bound Q) B\n    (ArithmeticRankStampNodes.visible G Q (Succ n) E t A 2 typed) bound\n  : derives G (Le (nth 2 [Succ n; E; t; A] Zero) B)\nus :=\n  transitive G u (cap Q) (it 21 B)\n    (and_left G (Le u (cap Q))\n       (And (Le j (ArithmeticTypingRowDescent.carrier Q))\n          (ArithmeticFusedPathDeclarationApplicationSource.observed Q M j\n             (Succ n) E t A))\n       (and_right G (ArithmeticFusedOperandScene.scene Q F v r n k E D u)\n          (And (Le u (cap Q))\n             (And (Le j (ArithmeticTypingRowDescent.carrier Q))\n                (ArithmeticFusedPathDeclarationApplicationSource.observed Q M\n                   j (Succ n) E t A)))\n          state))\n    (monotone 21 G (normal_bound Q) B bound)\n  : derives G (Le u (it 21 B))\nmodels := ArithmeticTypedSourceTransfer.joint G M mm\n  : derives G (ArithmeticTypedSourceTransfer.models M)\nJ : list formula\nf : nat -> nat\nmore : mv G J f\nsu : ArithmeticProjectedRawInput.scoped J (rn f n) (rn f u)\nst : ArithmeticProjectedRawInput.scoped J (Succ (rn f n)) (rn f t)\nL : list formula\nh : nat -> nat\nraw : term\nnext : mv J L h\ndata :\n  val L (rn (fun i : nat => h (f i)) (it 21 B))\n    (rn (fun i : nat => h (f i)) n) (rn h (rn f k)) \n    (rn h (rn f u)) (rn h (rn f t)) raw\nscope_u :\n  ArithmeticProjectedRawInput.scoped L (rn (fun i : nat => h (f i)) n)\n    (rn (fun i : nat => h (f i)) u)\nThe term \"data\" has type\n \"val L (rn (fun i : nat => h (f i)) (it 21 B))\n    (rn (fun i : nat => h (f i)) n) (rn h (rn f k)) \n    (rn h (rn f u)) (rn h (rn f t)) raw\"\nwhile it is expected to have type\n \"val L (rn (fun z : nat => h (f z)) (it 21 B))\n    (rn (fun z : nat => h (f z)) n) (rn (fun z : nat => h (f z)) k)\n    (rn (fun z : nat => h (f z)) u) (rn (fun z : nat => h (f z)) t) raw\".\n\n"
+    },
+    "ArithmeticDevelopedReadTreeMissedCall": {
+      "input_sha256": "f54fc381d644ec804ec3f0edeb9700c5e6b5a9d680971035bb5a0e3a51c36e3b",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeMissedCall.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:13:15.948055+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:13:43.107220+00:00",
+      "seconds": 27.159,
+      "log_sha256": "686845712fffe338e916c7cc9f1e66659443da1302b7cbb212a895aa43ea6d76",
+      "diagnostic": "thDeclarationApplicationSource.observed Q M\n                   j (Succ n) E t A)))\n          state))\n  : derives G\n      (ArithmeticFusedPathDeclarationApplicationSource.observed Q M j\n         (Succ n) E t A)\ntyped :=\n  and_left G (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n    (nf M (Succ n) t)\n    (and_left G\n       (And (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n          (nf M (Succ n) t))\n       (ArithmeticTypingRowDescent.result false Q j\n          (ArithmeticGuardedPlateauDescent.ArithmeticGuardedPlateauDescent.key\n             (Succ n) E t A))\n       seen)\n  : derives G (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\nnormal :=\n  and_right G (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n    (nf M (Succ n) t)\n    (and_left G\n       (And (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n          (nf M (Succ n) t))\n       (ArithmeticTypingRowDescent.result false Q j\n          (ArithmeticGuardedPlateauDescent.ArithmeticGuardedPlateauDescent.key\n             (Succ n) E t A))\n       seen)\n  : derives G (nf M (Succ n) t)\nmm := ArithmeticFusedPathDeclarationProductRanks.normal res\n  : derives G (conditions M)\nreplacement : derives G (nf M n u)\ncut :=\n  ArithmeticFusedSymbolicVariableDepth.below G (r 0) k n\n    (and_left G (ArithmeticFusedSymbolicVariableDepth.depth (r 0) k n)\n       (And (ArithmeticFusedSymbolicOffsetEvidence.evidence Q F r n k E D u)\n          (ArithmeticFusedOperandDeclarationMaps.ArithmeticFusedOperandDeclarationMaps.maps\n             Q F r n k E D u))\n       (and_right G\n          (ArithmeticFusedSymbolicTargetWindow.ArithmeticFusedSymbolicTargetWindow.window\n             (ArithmeticFusedPathDeclarationProductWindow.ArithmeticFusedPathDeclarationProductWindow.ceiling\n                v)\n             E D)\n          (And (ArithmeticFusedSymbolicVariableDepth.depth (r 0) k n)\n             (And\n                (ArithmeticFusedSymbolicOffsetEvidence.evidence Q F r n k E D\n                   u)\n                (ArithmeticFusedOperandDeclarationMaps.ArithmeticFusedOperandDeclarationMaps.maps\n                   Q F r n k E D u)))\n          site))\n  : derives G (Le k n)\nnn :=\n  transitive G n (normal_bound Q) B\n    (ArithmeticCallBounds.forget_successor G n (normal_bound Q)\n       (ArithmeticRankStampNodes.visible G Q (Succ n) E t A 0 typed))\n    bound\n  : derives G (Le n B)\ntt0 :=\n  transitive G (nth 2 [Succ n; E; t; A] Zero) (normal_bound Q) B\n    (ArithmeticRankStampNodes.visible G Q (Succ n) E t A 2 typed) bound\n  : derives G (Le (nth 2 [Succ n; E; t; A] Zero) B)\nus :=\n  transitive G u (cap Q) (it 21 B)\n    (and_left G (Le u (cap Q))\n       (And (Le j (ArithmeticTypingRowDescent.carrier Q))\n          (ArithmeticFusedPathDeclarationApplicationSource.observed Q M j\n             (Succ n) E t A))\n       (and_right G (ArithmeticFusedOperandScene.scene Q F v r n k E D u)\n          (And (Le u (cap Q))\n             (And (Le j (ArithmeticTypingRowDescent.carrier Q))\n                (ArithmeticFusedPathDeclarationApplicationSource.observed Q M\n                   j (Succ n) E t A)))\n          state))\n    (monotone 21 G (normal_bound Q) B bound)\n  : derives G (Le u (it 21 B))\nmodels := ArithmeticTypedSourceTransfer.joint G M mm\n  : derives G (ArithmeticTypedSourceTransfer.models M)\nJ : list formula\nf : nat -> nat\nmore : mv G J f\nsu : ArithmeticProjectedRawInput.scoped J (rn f n) (rn f u)\nst : ArithmeticProjectedRawInput.scoped J (Succ (rn f n)) (rn f t)\nL : list formula\nh : nat -> nat\nraw : term\nnext : mv J L h\ndata :\n  val L (rn (fun i : nat => h (f i)) (it 21 B))\n    (rn (fun i : nat => h (f i)) n) (rn h (rn f k)) \n    (rn h (rn f u)) (rn h (rn f t)) raw\nscope_u :\n  ArithmeticProjectedRawInput.scoped L (rn (fun i : nat => h (f i)) n)\n    (rn (fun i : nat => h (f i)) u)\nThe term \"data\" has type\n \"val L (rn (fun i : nat => h (f i)) (it 21 B))\n    (rn (fun i : nat => h (f i)) n) (rn h (rn f k)) \n    (rn h (rn f u)) (rn h (rn f t)) raw\"\nwhile it is expected to have type\n \"val L (rn (fun z : nat => h (f z)) (it 21 B))\n    (rn (fun z : nat => h (f z)) n) (rn (fun z : nat => h (f z)) k)\n    (rn (fun z : nat => h (f z)) u) (rn (fun z : nat => h (f z)) t) raw\".\n\n"
+    },
+    "ArithmeticDevelopedReadTreePrecedingSweep": {
+      "input_sha256": "672a94079dd6afd4acb01f3b8b7fedb23de37a58070a5a812c564f6fa385d41e",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreePrecedingSweep.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:13:43.107901+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:14:09.722195+00:00",
+      "seconds": 26.614,
+      "log_sha256": "686845712fffe338e916c7cc9f1e66659443da1302b7cbb212a895aa43ea6d76",
+      "diagnostic": "thDeclarationApplicationSource.observed Q M\n                   j (Succ n) E t A)))\n          state))\n  : derives G\n      (ArithmeticFusedPathDeclarationApplicationSource.observed Q M j\n         (Succ n) E t A)\ntyped :=\n  and_left G (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n    (nf M (Succ n) t)\n    (and_left G\n       (And (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n          (nf M (Succ n) t))\n       (ArithmeticTypingRowDescent.result false Q j\n          (ArithmeticGuardedPlateauDescent.ArithmeticGuardedPlateauDescent.key\n             (Succ n) E t A))\n       seen)\n  : derives G (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\nnormal :=\n  and_right G (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n    (nf M (Succ n) t)\n    (and_left G\n       (And (ArithmeticTypedEnvironmentSyntax.typing Q (Succ n) E t A)\n          (nf M (Succ n) t))\n       (ArithmeticTypingRowDescent.result false Q j\n          (ArithmeticGuardedPlateauDescent.ArithmeticGuardedPlateauDescent.key\n             (Succ n) E t A))\n       seen)\n  : derives G (nf M (Succ n) t)\nmm := ArithmeticFusedPathDeclarationProductRanks.normal res\n  : derives G (conditions M)\nreplacement : derives G (nf M n u)\ncut :=\n  ArithmeticFusedSymbolicVariableDepth.below G (r 0) k n\n    (and_left G (ArithmeticFusedSymbolicVariableDepth.depth (r 0) k n)\n       (And (ArithmeticFusedSymbolicOffsetEvidence.evidence Q F r n k E D u)\n          (ArithmeticFusedOperandDeclarationMaps.ArithmeticFusedOperandDeclarationMaps.maps\n             Q F r n k E D u))\n       (and_right G\n          (ArithmeticFusedSymbolicTargetWindow.ArithmeticFusedSymbolicTargetWindow.window\n             (ArithmeticFusedPathDeclarationProductWindow.ArithmeticFusedPathDeclarationProductWindow.ceiling\n                v)\n             E D)\n          (And (ArithmeticFusedSymbolicVariableDepth.depth (r 0) k n)\n             (And\n                (ArithmeticFusedSymbolicOffsetEvidence.evidence Q F r n k E D\n                   u)\n                (ArithmeticFusedOperandDeclarationMaps.ArithmeticFusedOperandDeclarationMaps.maps\n                   Q F r n k E D u)))\n          site))\n  : derives G (Le k n)\nnn :=\n  transitive G n (normal_bound Q) B\n    (ArithmeticCallBounds.forget_successor G n (normal_bound Q)\n       (ArithmeticRankStampNodes.visible G Q (Succ n) E t A 0 typed))\n    bound\n  : derives G (Le n B)\ntt0 :=\n  transitive G (nth 2 [Succ n; E; t; A] Zero) (normal_bound Q) B\n    (ArithmeticRankStampNodes.visible G Q (Succ n) E t A 2 typed) bound\n  : derives G (Le (nth 2 [Succ n; E; t; A] Zero) B)\nus :=\n  transitive G u (cap Q) (it 21 B)\n    (and_left G (Le u (cap Q))\n       (And (Le j (ArithmeticTypingRowDescent.carrier Q))\n          (ArithmeticFusedPathDeclarationApplicationSource.observed Q M j\n             (Succ n) E t A))\n       (and_right G (ArithmeticFusedOperandScene.scene Q F v r n k E D u)\n          (And (Le u (cap Q))\n             (And (Le j (ArithmeticTypingRowDescent.carrier Q))\n                (ArithmeticFusedPathDeclarationApplicationSource.observed Q M\n                   j (Succ n) E t A)))\n          state))\n    (monotone 21 G (normal_bound Q) B bound)\n  : derives G (Le u (it 21 B))\nmodels := ArithmeticTypedSourceTransfer.joint G M mm\n  : derives G (ArithmeticTypedSourceTransfer.models M)\nJ : list formula\nf : nat -> nat\nmore : mv G J f\nsu : ArithmeticProjectedRawInput.scoped J (rn f n) (rn f u)\nst : ArithmeticProjectedRawInput.scoped J (Succ (rn f n)) (rn f t)\nL : list formula\nh : nat -> nat\nraw : term\nnext : mv J L h\ndata :\n  val L (rn (fun i : nat => h (f i)) (it 21 B))\n    (rn (fun i : nat => h (f i)) n) (rn h (rn f k)) \n    (rn h (rn f u)) (rn h (rn f t)) raw\nscope_u :\n  ArithmeticProjectedRawInput.scoped L (rn (fun i : nat => h (f i)) n)\n    (rn (fun i : nat => h (f i)) u)\nThe term \"data\" has type\n \"val L (rn (fun i : nat => h (f i)) (it 21 B))\n    (rn (fun i : nat => h (f i)) n) (rn h (rn f k)) \n    (rn h (rn f u)) (rn h (rn f t)) raw\"\nwhile it is expected to have type\n \"val L (rn (fun z : nat => h (f z)) (it 21 B))\n    (rn (fun z : nat => h (f z)) n) (rn (fun z : nat => h (f z)) k)\n    (rn (fun z : nat => h (f z)) u) (rn (fun z : nat => h (f z)) t) raw\".\n\n"
+    },
+    "ArithmeticDevelopedReadTreeIdentity": {
+      "input_sha256": "d5e4aba295af47754a01fcfde6cd869083d08caa32fc510f90ec211efc4e462d",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeIdentity.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:14:09.722896+00:00",
+      "exit": 0,
+      "end": "2026-11-28T12:14:11.014162+00:00",
+      "seconds": 1.291,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    }
+  },
+  "receipt_bundle_sha256": "b94a98a89c70f85edf1043384876381aaae35121193cbe4fb09eb98d8d31d54b",
+  "verified_utc": "2026-11-28T12:14:14.115053+00:00"
+}

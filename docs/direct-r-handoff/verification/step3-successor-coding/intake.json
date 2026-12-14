@@ -1,0 +1,72 @@
+{
+  "archive_members": 32,
+  "archive_readback": true,
+  "archive_sha256": "17f8774954408cd08df1c5efdacaa1496f711efcbbd5e1bd62512d1fed37be14",
+  "gate_kernel_direct": 4,
+  "gate_kernel_end": "2026-12-03T01:47:03.405583+00:00",
+  "gate_objects": 386,
+  "gate_reports": 8,
+  "hw_chunk_readback": {
+    "roots/repository/rocq/BinaryCodec.v": "3c5a5f433537fd984fd6e3d33e5cba304b646c34019548fedc9c66e0febafa70",
+    "roots/repository/rocq/EACodedSatisfactionAssignmentsSyntax.v": "3ae634d01d01fb8fbf402b4fc8188cc4082dbe172295deb7fac8aac37ae4fc23",
+    "roots/repository/rocq/EACodedSatisfactionValidityRules.v": "d1a9fd85a2c7861ff9dc5abb1f6e5d50d656296b2e8a8f1998fcc0ff8bdbe023",
+    "roots/repository/rocq/EACodedSatisfactionValiditySyntax.v": "d916f86ab947cd249ef3d874de2b71d1b7823f481dd7adfa11dcf7973eb72d06",
+    "roots/repository/rocq/EACodedSatisfactionWitnesses.v": "e90e1cc45a7d5095e9ed6cf4637752f3ddd17ac3721f39e6fe4e3e63255aff30",
+    "roots/repository/rocq/EANativeCodingSyntax.v": "b3742d64607614a440a796a1c50a70bb7d798c4f8202de937867297331382fd4",
+    "roots/repository/rocq/EAProofNativeHilbertRules.v": "9f501e7fb4bc90d3efcd591ba2135b5e61fd4a1975d1c5313c097ddfc8538330",
+    "roots/repository/rocq/EAProofPredicateHilbertRules.v": "ecd46e6d4628931ce212d7f8d02a28f7397980b13234fb653dd0a8fd5b336038",
+    "roots/repository/rocq/EAProofPredicateHilbertSyntax.v": "d01708f79c98b569d50e70bd6ef46a2aa2f16ce65ee20054dd5cb1b12da51cbc",
+    "roots/repository/rocq/HSetoidSemantics.v": "b7e06e06ca0cb31c4ca33af55b19fff0f6a94150b52d2ce99b2a65742c1cb69e",
+    "roots/repository/rocq/Hilbert.v": "f02ae497055309fcad522fa0213f41aeba06c3c75b6d1d1433f17288cc300168",
+    "roots/repository/rocq/ProofCode.v": "b64f60870b3f3c51e1773431070fc22edc2f8247987e8d2115c9aa47f9fa0a1a",
+    "roots/repository/rocq/Syntax.v": "19c96eeb7c2e53f7c5a068214deba8fdd665abd98175f92f5608011b2be81b66",
+    "roots/repository/rocq/SyntaxCodec.v": "d60d647e395f6403d62b11b9fb8f84192b0aa7977f03e7e4ac0f57dc8b2deb38",
+    "roots/repository/rocq/Theories.v": "8b6097f9a01c55edd9ff604c27418bf8f27b476ce0bc78a17fb05c82ba4a4617",
+    "roots/repository/rocq/TraceFormulas.v": "6afe1875ab2252af7a2bd5ddf79dd2b3f1c0aeaeba719fc46c9dbd0057a32efc"
+  },
+  "hw_zip_sha256": "3962fead6c47193d6292131027a06364cb5873e4b3d9f79d43a097cc19891ef0",
+  "phase": "independent preflight",
+  "predecessors": {
+    "complete": {
+      "archives": {
+        "evidence": {
+          "all_members_read_back": true,
+          "members": 38,
+          "name": "evidence.tar.gz",
+          "sha256": "588b0fc0c02dafd1c2709e655acf49d6fc44ce718281bf36eaa0e63b8da7f2b6"
+        },
+        "sources": {
+          "all_members_read_back": true,
+          "members": 30,
+          "name": "sources.tar.gz",
+          "sha256": "16d5a135fdfed3ca31efe396d2b1af683904662bf66bfbe3f6f5492bee13e4b7"
+        }
+      },
+      "objects": 446,
+      "receipt": "6157ac92ef315e2969ae62659e60e4f7a3024b31a751cef6777b8a1bf3b61aad"
+    },
+    "zero-margin": {
+      "archives": {
+        "evidence": {
+          "all_members_read_back": true,
+          "members": 259,
+          "name": "evidence.tar.gz",
+          "sha256": "7cfe0baad81ff7dc99ee52a1e39f6bed30b86ffdb4788b9b7b6f6234db77c86f"
+        },
+        "sources": {
+          "all_members_read_back": true,
+          "members": 131,
+          "name": "sources.tar.gz",
+          "sha256": "3af1a7fa6b5aba46d878ae16f339f2505ed048c947427f52f0c458d36567544e"
+        }
+      },
+      "objects": 5262,
+      "receipt": "6343d408188b400f70318e3549f5209e0e1d2264749cbfd4b91d537e5dfb3ba0"
+    }
+  },
+  "pristine": {
+    "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "libraries": 150,
+    "revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e"
+  }
+}

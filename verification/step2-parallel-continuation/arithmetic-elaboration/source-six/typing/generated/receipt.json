@@ -1,0 +1,66 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/typing-sites-izbcy8yp",
+  "sources": {
+    "ManuscriptGeneratedComparison.Conversion": "a00f7a208a74df901722fb61d49ea1f8960db9df0d8106bb649ab2a6bf8e457e",
+    "ManuscriptGeneratedComparison.SetupQuery": "228e0e88aa6046d9fdfaf1333694ea73db0750f4e05bbd671191292aef092127",
+    "ManuscriptGeneratedComparison.CommonSlot": "1cab99fbbcf3602698f27daa2fcb182979cf6a2d3df716bfdd674ffefb84628c",
+    "ManuscriptGeneratedComparison.PhysicalRead": "d90384d95d30fa4b81a8d98eef28902fd02e0da7375287e4c35ac0678340d3c1",
+    "ManuscriptGeneratedComparison.ApplicationStep": "e4a3268da7fd151160c8dd1e3ed144cf342434da1d406b67c00d6af42742615b",
+    "ManuscriptGeneratedComparison.EqualityCredit": "5c696036afd98f0cc656d1a7d1c01d26f7eb0692753ef06b7cf4d0776a3f0caf",
+    "ManuscriptGeneratedComparison.ConversionStep": "63fccf78fc0a337dba64a04be74c439540a9708cf634d9b052f03ddee4a6caef"
+  },
+  "normal_objects": {
+    "ManuscriptGeneratedComparison.Conversion": "a0b35c7ce63fb0ae238cfc77f528952a4ca3bb18cd3ab274eb9d398e190f80bc",
+    "ManuscriptGeneratedComparison.SetupQuery": "caab4cff1e8954ae359377936d2192a3b98b3519f08c59e1b4acae825f4aa232",
+    "ManuscriptGeneratedComparison.CommonSlot": "b336cc4b59a2278cc65178191d437242e93bfb190eed40d4576aa928e24b9bdb",
+    "ManuscriptGeneratedComparison.PhysicalRead": "8378759e466815637b864ab9677fa9a90384ceb484c67c7772adb5de98e76510",
+    "ManuscriptGeneratedComparison.ApplicationStep": "574b803c69b5b929a4c09ba5acf38a0fad82d8cb8afd94236f8592d931ab23ac",
+    "ManuscriptGeneratedComparison.EqualityCredit": "c04b26355bbcc6a0c45806f517725a2e1e8499af857e5cb3bfed566e1bc87d2e",
+    "ManuscriptGeneratedComparison.ConversionStep": "6bca4f45b562fa147c45467edc370e6ecaf252c37780dcc4e2673bea9b2b22a0"
+  },
+  "probes": [
+    "ManuscriptGeneratedComparison.Conversion.from_equality",
+    "ManuscriptGeneratedComparison.Conversion.from_parent",
+    "ManuscriptGeneratedComparison.Conversion.right",
+    "ManuscriptGeneratedComparison.Conversion.left",
+    "ManuscriptGeneratedComparison.SetupQuery.prepare",
+    "ManuscriptGeneratedComparison.CommonSlot.open_slot",
+    "ManuscriptGeneratedComparison.CommonSlot.read",
+    "ManuscriptGeneratedComparison.PhysicalRead.physical_child",
+    "ManuscriptGeneratedComparison.PhysicalRead.at_slot",
+    "ManuscriptGeneratedComparison.ApplicationStep.from_history",
+    "ManuscriptGeneratedComparison.EqualityCredit.at_height",
+    "ManuscriptGeneratedComparison.EqualityCredit.from_child",
+    "ManuscriptGeneratedComparison.ConversionStep.from_history"
+  ],
+  "reports": {
+    "ManuscriptGeneratedComparison.Conversion": 4,
+    "ManuscriptGeneratedComparison.SetupQuery": 1,
+    "ManuscriptGeneratedComparison.CommonSlot": 2,
+    "ManuscriptGeneratedComparison.PhysicalRead": 2,
+    "ManuscriptGeneratedComparison.ApplicationStep": 1,
+    "ManuscriptGeneratedComparison.EqualityCredit": 2,
+    "ManuscriptGeneratedComparison.ConversionStep": 1
+  },
+  "loaded": 2795,
+  "kernel_checked": 124,
+  "prior_by_digest": 2671,
+  "uncovered": 0,
+  "pristine_checked": 150,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "snapshot_sha256": "c65f589081d863777ba04c8e95e2eab82480dd8cb3ca85ff7ef35c7c916ff86c",
+  "prior_receipts": {
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/receipt.json": "48f43bafb7aad032fd4eac8666a9f9cc1e2129fce86946bcb661f181441e4896",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/children/receipt.json": "90872874a85871324ffd72faacce1cc5c63176bcf386a782fb5ab8031bc2a3c6",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/occurrences/receipt.json": "4f1e30d621299ecdbf1dfc29a58c2b88f93b4749bb0ff6704291c8f6662ed546",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/comparison/receipt.json": "1bc86fa354aea89a7d98d16785a6dc955226e75214b0550d0d6f6f1a63f24c66",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/registered/port/receipt.json": "f4e41adff53d38a1e36830c674edfc9558cd26442cb3a171e6d43bdbef0b8324",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/typing/receipt.json": "4f39bfbcf6561b441c13bd159a471ebd5d41714bc9683b85d3015d7a6689be3c",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/typing/bounds/receipt.json": "4027b94ac39b175007f3aab615210ed1cfbcefe10976132f8a02e24204d985b3",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/typing/joins/receipt.json": "38f7332efc2022e2e38bde9d8b7f003882ac7eaab1804ab07e82912d8c4d8e14",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-six/typing/stage/receipt.json": "95904a0a5a43cd61422ff59b8361f3118b122833b58ac757abed9f596448e41d"
+  },
+  "inputs_sha256": "2f24796b41af86c3e8a4cfb7d6a4f0fc36173a74c4093fb4d60ed1ddb9290b9e",
+  "driver_sha256": "d09258aa3ee1271820da0e8f08c9ec284be9aee00e7ad3a577bfe22ae2730139",
+  "evidence_sha256": "132f8bbf383caaf70307d8b6ae229926a2deca96e1489b60a365dd1792532a4a"
+}

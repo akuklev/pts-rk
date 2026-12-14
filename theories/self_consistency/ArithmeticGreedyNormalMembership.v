@@ -1,7 +1,7 @@
 (** Membership anywhere in a history with an independently fixed endpoint
     is preserved by any genuine greedy step in any other pass table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCallBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticNormalHistorySyntax ArithmeticNormalHistoryTraversal ArithmeticParallelPassObservation ArithmeticParallelPassFunctionality ArithmeticParallelHistoryInvariantSyntax ArithmeticParallelHistoryInvariant ArithmeticParallelHistoryMembership ArithmeticParallelHistorySortAgreement ArithmeticParallelNormalEndpoint ArithmeticFusedZeroFrameWitnesses ArithmeticLambdaWorkerProfile.
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCallBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticNormalHistorySyntax ArithmeticNormalHistoryTraversal ArithmeticParallelPassObservation ArithmeticParallelPassFunctionality ArithmeticParallelHistoryInvariantSyntax ArithmeticParallelHistoryInvariant ArithmeticParallelHistoryMembership ArithmeticParallelHistorySortAgreement ArithmeticParallelNormalEndpoint ArithmeticFusedZeroFrameWitnesses ArithmeticLambdaWorkerProfile.
 Module ArithmeticGreedyNormalMembership.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticBoundedDigits.ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution.ArithmeticBoundedDigitSubstitution ArithmeticParallelHistoryInvariantSyntax.ArithmeticParallelHistoryInvariantSyntax ArithmeticParallelHistoryInvariant.ArithmeticParallelHistoryInvariant ArithmeticParallelHistoryMembership.ArithmeticParallelHistoryMembership.
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame.
@@ -12,7 +12,7 @@ Definition journey p n x b l L:=ArithmeticNormalHistorySyntax.history (p 0) (p 5
 Lemma journey_rename p n x b l L f:rename_formula f (journey p n x b l L)=journey (shifted f p) (rename_term f n) (rename_term f x) (rename_term f b) (rename_term f l) (rename_term f L).
 Proof. apply ArithmeticNormalHistorySyntax.history_rename. Qed.
 Definition config p n L l b:=Config (p 0) (p 5) n L l b.
-Local Ltac carry m H law:=let h:=fresh in pose proof (m _ H) as h;rewrite law in h;exact h.
+Local Ltac carry m H law := ea_transport m H law.
 Definition nonzero G p q n x b l L i a u v (M:derives G (frm p)) (N:derives G (frm q)) (H:derives G (journey q n x b l L)) (P:derives G (pass p n u v)) (I:derives G (Le i l)) (D:derives G (digitF L (Succ (q 0)) i u)) (E:derives G (Eq i (Succ a))):derives G (occurs L (q 0) l v).
 Proof.
  pose proof (left_equality G i (Succ a) l E I) as room;pose proof (ArithmeticNormalHistoryTraversal.digit_index G L (Succ (q 0)) i (Succ a) u E D) as d.

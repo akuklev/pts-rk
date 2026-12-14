@@ -3,7 +3,7 @@
     graph is constructed at the shorter amount and all other tables are the
     same original finite observers. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions ArithmeticDomainDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions ArithmeticDomainDeductions
  ArithmeticAdditionOrder ArithmeticAdditionAssociativity ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticFiniteSetActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticOffsetLookupSyntax ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetSetup ArithmeticTypingOffsetReamount
@@ -21,7 +21,7 @@ Local Abbreviation ctx P0 n D:=(ArithmeticCheckerFacts.fact (P.scope_table P0) (
 Local Abbreviation nr:=ArithmeticHereditaryNormalSetup.rename_parameters.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition anchor P0 n D d X h:=And (ArithmeticTypingOffsetSetup.conditions P0) (And (ctx P0 n D) (And (ctx P0 (Add n d) X)
  (And (C.middle P0 D X d) (Le (Add d h) (P.amount P0))))).
 Definition value P0 J n D d X h t A u V:=And (anchor P0 n D d X h)

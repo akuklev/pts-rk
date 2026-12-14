@@ -2,7 +2,7 @@
     on the bounded term fields and original script, independently of the
     checker used to prove the intervening superdevelopment. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticReadbackFunctionSyntax
  ArithmeticReadbackRecoveryBounds ArithmeticUniformReadbackRecovery ArithmeticDevelopedReadback ArithmeticDevelopedReadbackSupply
  ArithmeticSuperdevelopment ArithmeticSuperdevelopmentBinder ArithmeticGuardedSubstitutionSweep ArithmeticParallelPassObservation ArithmeticSourceModelWitnesses
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticDevelopedReadbackFixed.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation st:=subst_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation read:=ArithmeticDevelopedReadbackSupply.reading. Local Abbreviation dst:=ArithmeticReadbackRecoveryBounds.destination.
 Local Abbreviation aux:=ArithmeticReadbackRecoveryBounds.normal. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
@@ -25,7 +25,6 @@ Proof. unfold cert,ArithmeticDevelopedReadback.result;apply bounded_ex,Arithmeti
 Definition room Q X d:=And(Le(dst X d)(syntax_bound Q))(Le(aux X d)(normal_bound Q)).
 Lemma room_ren Q X d f:rename_formula f(room Q X d)=room(rename_parameters f Q)(rn f X)(rn f d).
 Proof. unfold room;cbn [rename_formula];rewrite ArithmeticReadbackRecoveryBounds.destination_rename,ArithmeticReadbackRecoveryBounds.normal_rename;reflexivity. Qed.
-Local Ltac lift m h law:=let k:=fresh in pose proof(m _ h) as k;rewrite law in k;exact k.
 Definition rebase G P Q b n t c u X d (mp:derives G(conditions P))(mq:derives G(conditions Q))(fund:derives G(room Q X d))
  (rd:derives G(read P b n t c u))(bn:derives G(Le n X))(bt:derives G(Le t X))(bu:derives G(Le u X))(cd:derives G(Le c d)):
  derives G(cert (normal_bound Q)(normal_table Q)b n t d u).

@@ -1,0 +1,235 @@
+AppView.from_tree
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (W R d D A B f u y
+          cs : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (ArithmeticTreeCodes.ArithmeticTreeCodes.pair_term
+               (ArithmeticCheckerProgram.ArithmeticCheckerProgram.tj d D
+                  (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary
+                     StructuralCodes.TApp f u)
+                  y)
+               (ArithmeticTreeCodes.ArithmeticTreeCodes.pair_term
+                  (AppView.key d D A B f u) cs)
+             :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.tj d D
+                  (ArithmeticCheckerProgram.ArithmeticCheckerProgram.binary
+                     StructuralCodes.TApp f u)
+                  y
+                :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (AppView.fields W R d D A B f u y cs)
+Chars 54 - 78 [Check~AppView.from_tree.] 0. secs (0.u,0.s)
+Newest.at_height
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (W R V H K d D b t u y cs
+          h : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (Z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula),
+       let c := Newest.code d D b t u y cs in
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Depth.model V H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (SubjectTags.model (Storage.ceiling W) K) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (c :: Newest.claim d D t u y :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (Depth.tree V H c h) ->
+       (forall
+          (J : list
+                 ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+          (f : nat -> nat)
+          (p q : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+        CostProgram.mv G J f ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq
+             (ArithmeticCheckerProgram.ArithmeticCheckerProgram.codes
+                (p :: q :: nil))
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f cs)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f y)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f u)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f R)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f W))
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+             (q
+              :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.tj
+                   (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                      f d)
+                   (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                      f D)
+                   (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                      f y)
+                   (ArithmeticCheckerProgram.ArithmeticCheckerProgram.unary
+                      StructuralCodes.TSort
+                      (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                         f b))
+                 :: nil)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ q)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f c)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (DepthView.below
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f V)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f H)
+             q
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f h)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (TagPackets.packet
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f W)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f K)
+             q) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_formula
+             f Z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G Z
+Chars 79 - 102 [Check~Newest.at_height.] 0. secs (0.u,0.s)
+Newest.from_original
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (W R V H K d D b t u y
+          cs : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)
+         (Z : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula),
+       let c := Newest.code d D b t u y cs in
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Depth.model V H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (SubjectTags.model (Storage.ceiling W) K) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Workspace.price W) V) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (c :: Newest.claim d D t u y :: nil)) ->
+       (forall
+          (J : list
+                 ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+          (f : nat -> nat)
+          (p q : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+        CostProgram.mv G J f ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq
+             (ArithmeticCheckerProgram.ArithmeticCheckerProgram.codes
+                (p :: q :: nil))
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f cs)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Eq
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f y)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f u)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f R)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ
+                (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                   f W))
+             ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+             (q
+              :: ArithmeticCheckerProgram.ArithmeticCheckerProgram.tj
+                   (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                      f d)
+                   (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                      f D)
+                   (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                      f y)
+                   (ArithmeticCheckerProgram.ArithmeticCheckerProgram.unary
+                      StructuralCodes.TSort
+                      (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                         f b))
+                 :: nil)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ q)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f c)) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (Depth.tree
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f V)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f H)
+             q q) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (TagPackets.packet
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f W)
+             (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_term
+                f K)
+             q) ->
+        ElementaryArithmetic.ElementaryArithmetic.derives J
+          (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.rename_formula
+             f Z)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G Z
+Chars 103 - 130 [Check~Newest.from_original.] 0. secs (0.u,0.s)
+Newest.formation
+     : forall
+         (G : list
+                ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)
+         (W R V H K d D b t u y
+          cs : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),
+       let c := Newest.code d D b t u y cs in
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model W R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G (Depth.model V H) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (SubjectTags.model (Storage.ceiling W) K) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Le
+            (Workspace.price W) V) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.fact R
+            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ W)
+            ArithmeticCheckerProgram.ArithmeticCheckerProgram.Tree
+            (c :: Newest.claim d D t u y :: nil)) ->
+       ElementaryArithmetic.ElementaryArithmetic.derives G
+         (MeasuredRow.pack W R V H
+            (ArithmeticCheckerProgram.ArithmeticCheckerProgram.tj d D y
+               (ArithmeticCheckerProgram.ArithmeticCheckerProgram.unary
+                  StructuralCodes.TSort b))
+            c)
+Chars 131 - 154 [Check~Newest.formation.] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 155 - 191 [Print~Assumptions~AppView.from...] 1.123 secs (0.505u,0.071s)
+Closed under the global context
+Chars 192 - 227 [Print~Assumptions~Newest.at_he...] 1.022 secs (0.448u,0.042s)
+Closed under the global context
+Chars 228 - 267 [Print~Assumptions~Newest.from_...] 1.779 secs (0.582u,0.087s)
+Closed under the global context
+Chars 268 - 303 [Print~Assumptions~Newest.forma...] 1.477 secs (0.509u,0.153s)

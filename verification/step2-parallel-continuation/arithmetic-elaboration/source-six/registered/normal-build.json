@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "platform": "darwin",
+  "kind": "normal registered Dune build",
+  "objects": {
+    "SignedRows": {
+      "source_sha256": "530bb549523d3432b8c75a8225398b46dcf457b1067041137fbb59c9f242c7bd",
+      "object_sha256": "49657fb5b8a88b1e7f880e0bef9cf26702d125a4ad8a78ff5af56f353b730043"
+    },
+    "SignedFamily": {
+      "source_sha256": "02f1ecda1ecbd49248a7fe3a3d17a58d1ae938e8ceba5cd53c523739554c69a3",
+      "object_sha256": "2cc1bba1270f4ba7d84423e214899f48489f193896651d55de226d793097efb8"
+    },
+    "SignedSteps": {
+      "source_sha256": "cd56c6f3cb159a27f8a2fb930e73469cc9dea298de2eb555c07e0ce8f3e3936e",
+      "object_sha256": "1b304ad53ee80681a483c047ae1ab9f4144d0ccd25aba7778dfecedd707b1d75"
+    },
+    "SignedApplication": {
+      "source_sha256": "96a39472ba41fd2e25b1107efcb601d5a09fdae02ef682a0113e45f5b4db07a9",
+      "object_sha256": "d797d0d1db4a35b44998a3625a512a9d35b92acef7fca99f17f5b2c12ef6d8ad"
+    },
+    "BinderRows": {
+      "source_sha256": "8a9d6ff3d19299d57a49dd9743196b98a6cc94665649270039301c305223dbbe",
+      "object_sha256": "cc77d04aba19da01bafa073e833ce6efd68503215cd9de65be95b6d3315c680c"
+    },
+    "BinderSigned": {
+      "source_sha256": "0f87796e671d1195bd5544727e19f7bee00bd5d2fe258756aa6166782c9aff86",
+      "object_sha256": "da642582a075157c82b1a8ac472263fe0ccc712a78e754576217b3946a6fb9cc"
+    },
+    "Receiver": {
+      "source_sha256": "e7e89bb74e70f8ba31ff0ed93ed38287ed2ed3fe3bcc6fc7d0ecadf591ada91f",
+      "object_sha256": "bf4484208bf97edf48fafb0f27dbe13cee452779e70d1b2d1823e7fd1f249264"
+    },
+    "ChurchCongruence": {
+      "source_sha256": "c53a34c007fadd0886cb3021265a201d1f56c8d659f45d1d8f90e7cbd4945463",
+      "object_sha256": "a5dec59794a85061b46cecb13a33c9faa3f3723b8e49173802cf4d1ba0e07363"
+    }
+  },
+  "build_dir": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default",
+  "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedRows.vo theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/BinderSigned.vo theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ChurchCongruence.vo",
+  "start": "2026-11-30T13:11:05Z",
+  "end": "2026-11-30T13:14:55Z",
+  "exit": 0,
+  "build_log_sha256": "a26541c73ac43babf74d0154f62ed2ad279811712cc3139db14d07d4537fdb2b",
+  "archive_sha256": "5bf053c053aada8cbf5453cdd54a555807d087a71336c86d7e65552e41cbd057"
+}

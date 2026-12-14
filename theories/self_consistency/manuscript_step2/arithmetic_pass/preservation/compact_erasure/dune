@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptPassCompactErasure)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticTyping ManuscriptErasureSubstitute
+  ManuscriptFixedSubstitute ManuscriptUntaggedEquality ManuscriptPassJoins ManuscriptSourceSix))

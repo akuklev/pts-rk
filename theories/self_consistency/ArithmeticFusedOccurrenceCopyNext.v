@@ -2,7 +2,7 @@
     Both operands and the next caller grades come from that body's original
     typing. The actual replacement may still reduce during the next sweep. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCallSyntax ArithmeticCallCongruence ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves
  ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceVariableAction
@@ -16,7 +16,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyNext.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation var:=(unary TVar). Local Abbreviation app:=(binary TApp).
 Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi). Local Abbreviation env:=(binary GExtend).
 Local Abbreviation label:=ArithmeticRankedRedexProgram.app_stamp. Local Abbreviation op:=ArithmeticRankedRedexProgram.Application.
@@ -33,7 +33,6 @@ Local Abbreviation cert:=ArithmeticUniformContractumSupply.certified. Local Abbr
 Local Abbreviation body:=ArithmeticFusedOccurrenceCopySelected.body. Local Abbreviation num:=ArithmeticOccurrenceVariableAction.num.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation src:=ArithmeticSelectedLambdaComparison.source.
 Local Abbreviation typing:=ArithmeticTypedEnvironmentSyntax.typing.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let u:=constr:(and_right _ _ _ H) in field u].
 
 Definition at_input G fp e h fn x o u a (s:fs)
  (cp:derives G (move (box fp) Zero e h (app fn x)(body_mark o)u a))

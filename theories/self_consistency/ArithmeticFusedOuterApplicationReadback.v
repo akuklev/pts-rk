@@ -1,7 +1,7 @@
 (** Recover the compact classifier square from the five computed child
     points and the original read/substitute/read rows of this application. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticEquality ArithmeticCheckerProgram ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticSupportedLiftResult ArithmeticSupportedEnvironmentComparison ArithmeticFusedFuturePhysicalShift ArithmeticFusedFutureTypedBinder
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureGuardedCompletion ArithmeticFusedFutureApplicationInputs
@@ -13,13 +13,12 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries
- ArithmeticFusedOuterApplicationSelection.ArithmeticFusedOuterApplicationSelection ArithmeticFusedOuterApplicationNamed.ArithmeticFusedOuterApplicationNamed.
+ ArithmeticFusedOuterApplicationSelection.ArithmeticFusedOuterApplicationSelection ArithmeticFusedOuterApplicationNamed.ArithmeticFusedOuterApplicationNamed EAProofTactics.ProjectField.
 Import ArithmeticFusedFutureApplicationInputs.ArithmeticFusedFutureApplicationInputs (child, Domain, Range, Function, Argument, Classifier).
 Local Abbreviation pi:=(binary TPi). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation facts:=ArithmeticFusedFutureFamilyContext.facts. Local Abbreviation abs0:=ArithmeticFusedPrepaidBudgetScale.absolute.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation rr s v:=(replaced (K s) (Succ Zero) (depth v) (env v)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition args0 (p:nat->term) i:=p (match i with 0=>4|1=>5|2=>2|3=>3|4=>6|5=>9|6=>10|7=>11|_=>12 end).
 Definition selected (u:nat->term) B i:=match i with Domain=>u 0|Function=>u 1|Argument=>u 2|Classifier=>u 3|Range=>B end.
 Definition extend (p u:nat->term) H B i:=match i with 15=>u 0|16=>H|17=>B|18=>u 2|19=>u 3|_=>p i end.

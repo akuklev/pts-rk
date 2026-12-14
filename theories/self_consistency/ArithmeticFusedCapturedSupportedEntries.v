@@ -1,7 +1,7 @@
 (** All declarations of the same captured telescope reenter on a common
     destination table. Each declaration uses its original compact witnesses. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseAssignments ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetReamount ArithmeticDiscreteOrder
@@ -16,7 +16,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation one:=(Succ Zero).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation K0 s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
@@ -32,7 +32,6 @@ Local Abbreviation w1 s v e:=(ArithmeticFusedFutureGuardedWorld.Parameters (targ
 Local Abbreviation table s v e J:=(ArithmeticFusedFutureGuardedPrefixes.window (w1 s v e) J).
 Local Abbreviation dest s v e J S0 k C X F i A:=(ArithmeticSupportedEnvironmentSyntax.witness S0 (table s v e J) (K0 s)
  (L0 s) Zero k C (Succ (depth v)) X Zero (Succ (depth v)) X F i A).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 
 Record capture:=Capture { observer:parameters; source_prefix:ArithmeticTypingOffsetParameters.parameters; owner:setup; stage:frame;
  index:term; count:term; original:term; previous:term; mapped:term; insertion0:term; cutoff:term; destination:term;

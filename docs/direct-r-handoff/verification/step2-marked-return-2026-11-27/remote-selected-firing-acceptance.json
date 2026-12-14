@@ -1,0 +1,35 @@
+{
+  "local_verification_utc": "2026-11-28T11:50:04.101110+00:00",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/acceptance-selected-firing.d8971299",
+  "start": "2026-11-28T09:54:08Z",
+  "end": "2026-11-28T11:49:17Z",
+  "driver_exit": 0,
+  "snapshot_sha256": "d8971299f90670c3803b54e35f212bb5716535b970d4571c0830c54573334c03",
+  "overlay_changes": 558,
+  "roots": 743,
+  "counts": {
+    "current": {
+      "built": 4920,
+      "recursively_checked": 5155
+    },
+    "pristine": {
+      "built": 12,
+      "recursively_checked": 150
+    }
+  },
+  "closed_reports": 1160,
+  "seconds": {
+    "pristine-build": 4.536,
+    "pristine-kernel": 9.409,
+    "current-build": 4884.833,
+    "current-kernel": 2005.143
+  },
+  "footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "footer_bytes": 369,
+  "archive": {
+    "sha256": "2836c9fd5498634759cafbdf520f3ca7be431b397ca7f6f09f3989d35b8b0a24",
+    "bytes": 5846763,
+    "files": 34,
+    "driver_exit": 0
+  }
+}

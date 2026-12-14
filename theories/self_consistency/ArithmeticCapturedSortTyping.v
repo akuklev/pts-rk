@@ -2,12 +2,12 @@
     checker, both literal substitutions and readbacks identify their endpoints
     and the original sort rule retypes the result in the target context. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets ArithmeticCapturedLowerEntry
  ArithmeticFusedSpineSortResult ArithmeticTypedSourceLeafPackets ArithmeticTypingLeafValues ArithmeticTypingContext ArithmeticSortEndpointTyping ArithmeticOperationLeaves ArithmeticRigidReadback ArithmeticFusedCompactVariableOrigin ArithmeticNeutralClassifierReadback
  ArithmeticTermTowerBounds ArithmeticCallBounds ArithmeticPairDeductions ArithmeticFactTransport ArithmeticSourceBetaSort ArithmeticCapturedIntermediate ArithmeticTypedSourceTransfer ArithmeticSourceTypedEndpoint.
 Module ArithmeticCapturedSortTyping.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation srt:=(unary TSort).
 Local Abbreviation xt:=(binary GExtend).
 Local Abbreviation base:=(srt(nc 0)).
@@ -17,7 +17,6 @@ Local Abbreviation row:=ArithmeticCapturedLowerEntry.row.
 Local Abbreviation raw Q op xs:=(fact (syntax_table Q)(Succ(syntax_bound Q)) op xs).
 Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
 Local Abbreviation pair Q n a b z x h:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound Q)(syntax_table Q)(normal_bound Q)(normal_table Q) n a b z x h).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac near H:=first [get H|let a:=constr:(and_left _ _ _ H) in get a|let a:=constr:(and_right _ _ _ H) in near a].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition fixed G Q n a b z x h c (M:derives G (conditions Q))(H:derives G (pair Q n a b z x h))(E:derives G (Eq b (srt c))):derives G (Eq (srt c) z).

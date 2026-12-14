@@ -1,6 +1,6 @@
 (** One greedy sweep preserves any scoped superdevelopment edge, including its exact endpoints in finite question tables. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticDomainDeductions ArithmeticDomainSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerFacts
  ArithmeticCheckerProgram ArithmeticPositiveMonotonicity ArithmeticModelCarrier ArithmeticScopeCarrier ArithmeticScopePolynomialRecovery ArithmeticCallBounds
  ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticParallelPassBounds ArithmeticParallelPassData ArithmeticParallelPassExistence ArithmeticParallelPassModels
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticTypedSourceSuperMonotonicity.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticParallelPassBounds.ArithmeticParallelPassBounds ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticParallelPassBounds.ArithmeticParallelPassBounds ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation super:=ArithmeticSuperdevelopment.model.
 Local Abbreviation pass:=ArithmeticWorkerBodyParallelProgram.pass.
@@ -23,7 +23,6 @@ Local Abbreviation data_bound:=ArithmeticTypedSourceGreedyReplay.bound.
 Local Abbreviation sc_limit:=ArithmeticSuperdevelopmentSubstitutionScope.limit.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation extends:=ArithmeticSourceModelWitnesses.extends.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition with_image G w V C R H J T n t u X (MR:derives G (model C R (Succ C))) (MH:derives G (super V R (Succ C) H))
  (MJ:derives G (model J T (Succ J))) (K:derives G (Le (Add n t) w)) (SC:derives G (fact T (Succ J) Scope [n;t])) (E:derives G (pass V H n t u))
  (use:forall I f B F,extends G I f->derives I (model B F (Succ B))->derives I (fact F (Succ B) Scope [rename_term f n;rename_term f u])->derives I (rename_formula f X)):derives G X.

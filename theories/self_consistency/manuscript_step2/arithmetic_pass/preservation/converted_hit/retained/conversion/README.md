@@ -1,0 +1,14 @@
+# Firing at the caller classifier for all six typing rules
+
+The physical firing theorem takes a funded contraction, the two processed child typings and labels with their key bounds, and a priced forward equation on the operand. It returns one key typing the literal result subject and marks at the original caller classifier and grade. The strong version additionally takes the priced forward operator equation and returns a forward equation from the original application. Both selected keys fit the allowance attached to that application. The two closed EA sentences quantify over 53 and 56 registers respectively. `Caller.packet` installs the two children and the chosen parent together for descent. The outer pass still has to produce those children. [Physical inputs](caller/Physical.v) · [Caller and packet](caller/Caller.v) · [Closed theorems](caller/Endpoint.v)
+
+| Theorem | What its bound pays for |
+| --- | --- |
+| `Beta.root` | At arbitrary cutoff, substitution transforms the physical β row into a contraction with its actual changed annotation, body and operand. If the replacement and old contraction key have heights `r,h`, the new key is at most `Q(r+8h)`. [β construction](beta/Beta.v) |
+| `Endpoint.in_frame` in `ManuscriptConversionSigned` | All eleven equality constructors. The new signed key is at most `Q(r+16h+24)` from the heights of the erased replacement and old proof. The two endpoints are the given substitution outputs. [Signed substitution](signed/Endpoint.v) |
+| `Walk.run` | All six typing constructors at the reached cutoff. At a conversion the recursive call types the child from slot 2. The signed proof comes from slot 3. Their chosen results are the last two fields of the actual new conversion. [Typing induction](walk/Walk.v) · [Write on the same tables](entry/Join.v) |
+| `Root.from_link` | At a genuine marked link with the two paired source judgments, input heights `d,h` give a paired output key at most `Q(256d+328h+392)` and the dependent classifier cut in the same receiving model. [Root](root/Root.v) · [Initial reserve](price/Startup.v) |
+
+Here `Q(i) = 2^(2^i)`. The erasure estimate pays for the active operand under every later binder using the sum of its height and the remaining source height. At a binder the first increases by one and the second decreases by one. At conversion the constructor costs thirteen height units over the priced fields. Scratch table widths can pay for intermediate equality rows, including a transitivity midpoint. [Reserve](price/Reserve.v) · [Conversion price](price/Prices.v) · [Signed induction funding](signed/Funding.v)
+
+All 45 modules were checked directly in the frozen kernel audit. All 58 marked declarations printed closed assumptions, and the final context matched pristine upstream. [Verification receipt](../../../../../../../../docs/direct-r-handoff/verification/step2-parallel-continuation/chosen-witness-costs/retained-binder/interior-conversion/receipt.json)

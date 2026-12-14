@@ -3,7 +3,7 @@
     classifier at the destination. Prefix depth advances at its original
     anchor, so the declaration does not restart either prefix clock. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticTreeCodes ArithmeticClauseFormula ArithmeticCheckerProgram
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticTreeCodes ArithmeticClauseFormula ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticRelativeModelCarrier ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticHereditaryNormalSyntax ArithmeticHereditaryProgram ArithmeticWorkerConstructionSetup ArithmeticOffsetEnvironmentSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels
  ArithmeticSupportedLiftNumerics ArithmeticJointWorkerReserve ArithmeticJointWorkerStorage ArithmeticJointWorkerState ArithmeticSupportedEnvironmentSyntax ArithmeticJointBinderFrame
@@ -18,7 +18,7 @@ Module F:=ArithmeticFusedFutureWorldEnvironment.ArithmeticFusedFutureWorldEnviro
 Module J:=ArithmeticJointFrameSyntax.ArithmeticJointFrameSyntax.
 Module Y:=ArithmeticFusedFutureZeroImage.ArithmeticFusedFutureZeroImage.
 Local Abbreviation one:=(Succ Zero).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+Import EAProofTactics.ProjectField.
 Section Advance.
 Variables (G:list formula) (W0:W.parameters) (maps:ArithmeticOffsetEnvironmentSetup.parameters) (O H S:parameters)
  (B b i h L bound Cs Rs Ns Ct Rt Nt:term) (p q:nat->term).

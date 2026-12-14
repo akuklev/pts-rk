@@ -1,0 +1,15 @@
+{
+  "command": "bash internal-consistency/build.sh --updated",
+  "exit": 0,
+  "listings": 37,
+  "badges": 107,
+  "declarations": 96,
+  "source_attachment_verified": true,
+  "pdf_sha256": "0ca43c808b0e041457335911d023d927f294e989d7d5b3e655e231ec0de254a4",
+  "previous_updated_pdf_sha256": "26a965d85c830e85e83b172edbcd99abfe8fc710dc6e178867c679364aa09551",
+  "first_page_raster_dpi": 144,
+  "prior_updated_first_page_sha256": "f81f8a951aec8db840d99d59f5feaba93446ad1ba9a3246c1fe03e5b0368962d",
+  "updated_first_page_sha256": "f81f8a951aec8db840d99d59f5feaba93446ad1ba9a3246c1fe03e5b0368962d",
+  "original_first_page_sha256": "f81f8a951aec8db840d99d59f5feaba93446ad1ba9a3246c1fe03e5b0368962d",
+  "original_first_page_matches": true
+}

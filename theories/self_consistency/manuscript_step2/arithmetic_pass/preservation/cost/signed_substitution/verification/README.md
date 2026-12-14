@@ -1,0 +1,5 @@
+# Signed substitution verification
+
+The macOS replay freshly compiled 25 library modules and the probe with pinned Rocq 9.2 and OCaml 4.14.2. All 18 marked assumption reports closed. Recursive kernel checking covered 2,749 candidate libraries and 150 independently rebuilt pristine libraries including their dependencies. The two context summaries matched. The source-matched cache provided 2,522 project objects. [Receipt](receipt.json) · [Marked roots](Probe.v) · [Fresh compiler commands and exits](compile.json)
+
+Extract the frozen inputs into a fresh directory with the pinned toolchain active. Run `python3 worker.py` for a source-only replay, or run `python3 registered.py /absolute/repo /absolute/dune-build/default` followed by `python3 worker.py --registered` to select existing source-matched dependency objects. The evidence archive includes the stage logs, all object hashes, and the registered Dune build. [Inputs](inputs.tar.gz) · [Logs and hashes](evidence.tar.gz) · [Checksums](SHA256SUMS)

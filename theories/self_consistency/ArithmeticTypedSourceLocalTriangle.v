@@ -1,7 +1,7 @@
 (** Both sides of one triangle can come from independently chosen finite
     tables. The two incoming edges are restricted to a common local test. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticDomainDeductions ArithmeticDomainSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerFacts
  ArithmeticCheckerProgram ArithmeticPositiveMonotonicity ArithmeticModelCarrier ArithmeticScopeCarrier ArithmeticScopePolynomialRecovery ArithmeticCallBounds
  ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticParallelPassBounds ArithmeticParallelPassData ArithmeticParallelPassExistence ArithmeticParallelPassModels
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticTypedSourceLocalTriangle.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticParallelPassBounds.ArithmeticParallelPassBounds ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticParallelPassBounds.ArithmeticParallelPassBounds ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation super:=ArithmeticSuperdevelopment.model.
 Local Abbreviation pass:=ArithmeticWorkerBodyParallelProgram.pass.
@@ -24,7 +24,6 @@ Local Abbreviation data_bound:=ArithmeticTypedSourceGreedyReplay.bound.
 Local Abbreviation sc_limit:=ArithmeticSuperdevelopmentSubstitutionScope.limit.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation extends:=ArithmeticSourceModelWitnesses.extends.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition config w (p:fs) Q W A S Z B F (i:nat):=match i with
  |0=>runs w|1=>Q|2=>S|3=>Succ A|4=>W|5=>Z|14=>B|15=>F|16=>A|_=>share w p (i-6) end.
 Definition scope_room G w A B (H:derives G (Le (sc_limit (runs w) A) B)):

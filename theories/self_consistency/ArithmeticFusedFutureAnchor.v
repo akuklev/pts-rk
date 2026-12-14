@@ -2,7 +2,7 @@
     Only its literal context head enters the small lookup recovery budget.
     The bounded original checker is constructed internally. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticCallSyntax ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticModelCarrier ArithmeticOriginalModelExistence ArithmeticIndexOffset
  ArithmeticOffsetLookupSyntax ArithmeticOffsetSubstitutionSetup ArithmeticOffsetSubstitutionSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels
@@ -26,7 +26,7 @@ Local Abbreviation out:=out_bound.
 Local Abbreviation t:=out_original.
 Local Abbreviation sub:=substitutions.
 Local Abbreviation rn:=rename_term.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition floor data:=Add (mb data) (cb (mb data)).
 Lemma floor_ren data f:rn f (floor data)=floor (rn f data).
 Proof. unfold floor;cbn [rename_term];rewrite ArithmeticContextLookupModelSyntax.completion_limit_rename,!ArithmeticFusedContextRecovery.capacity_rename;reflexivity. Qed.

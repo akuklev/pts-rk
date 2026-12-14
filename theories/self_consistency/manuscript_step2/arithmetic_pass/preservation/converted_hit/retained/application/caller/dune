@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptApplicationCaller)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptArithmeticTyping
+  ManuscriptHitCommon ManuscriptReachSetup ManuscriptPricedFire ManuscriptPricedOneConversion
+  ManuscriptPricedReturn ManuscriptPricedPositive ManuscriptPricedNested ManuscriptPricedFireClosed
+  ManuscriptRetainedOperator ManuscriptRetainedOperatorFire ManuscriptRetainedOperatorRule
+  ManuscriptApplicationDomain ManuscriptApplicationSelect))

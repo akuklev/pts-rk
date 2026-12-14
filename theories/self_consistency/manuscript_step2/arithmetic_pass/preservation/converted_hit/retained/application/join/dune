@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptApplicationJoin)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptArithmeticDecoration ManuscriptPassRounds ManuscriptPassLabels ManuscriptPassCertificateCost
+  ManuscriptPassDeletedRules ManuscriptPassJoins ManuscriptOperandWeakening ManuscriptDeletionWalk
+  ManuscriptPricedJoin))

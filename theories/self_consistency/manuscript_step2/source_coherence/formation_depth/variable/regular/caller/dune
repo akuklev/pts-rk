@@ -1,0 +1,11 @@
+(rocq.theory
+ (name ManuscriptLookupCaller)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost
+  ManuscriptArithmeticDecoration ManuscriptArithmeticTyping ManuscriptPassLabels
+  ManuscriptArithmeticPass ManuscriptArithmeticElaboration ManuscriptSourceSix
+  ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationJoin
+  ManuscriptSourceDescendants ManuscriptHeightEquality ManuscriptUntaggedEquality
+  ManuscriptFormationDepth ManuscriptFormationGraph ManuscriptFundedVariable
+  ManuscriptFormationOperator ManuscriptFormationOffer ManuscriptTraceRegularity
+  ManuscriptFormationEquality ManuscriptSourceTyping ManuscriptComparisonNodes ManuscriptLookupInduction))

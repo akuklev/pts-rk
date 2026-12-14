@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptHitSiteEndpoint)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptPositiveRouting
+  ManuscriptHitCommon ManuscriptCompactHit ManuscriptHitSite ManuscriptHitPacket
+  ManuscriptConvertedHit ManuscriptHitBound ManuscriptHitEndpoint))

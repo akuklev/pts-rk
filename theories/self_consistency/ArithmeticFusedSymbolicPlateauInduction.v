@@ -2,19 +2,18 @@
     the non-lambda cases and a reconstruction from each genuine bounded
     child suffice for the supplied bounded site property at any clock. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticGuardedOperandCases ArithmeticFusedSymbolicSite ArithmeticFusedSymbolicSiteStep
  ArithmeticFusedSymbolicSiteBounds ArithmeticFusedSymbolicSiteSuccessor ArithmeticFusedSymbolicRecursiveTyping ArithmeticFusedSymbolicPlateauPredicate ArithmeticParallelPassObservation
  ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticCapturedBetaEndpoint ArithmeticDomainSyntax ArithmeticBinaryConstructors.
 Module ArithmeticFusedSymbolicPlateauInduction.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation frm:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation state:=ArithmeticFusedSymbolicSite.state.
 Local Abbreviation point:=ArithmeticFusedSymbolicSiteStep.point. Local Abbreviation step:=ArithmeticFusedSymbolicSiteStep.step.
 Local Abbreviation value:=ArithmeticFusedSymbolicPlateauPredicate.value. Local Abbreviation row:=ArithmeticFusedSymbolicPlateauPredicate.row.
 Local Abbreviation lambda:=ArithmeticTypedEnvironmentSyntax.lambda. Local Abbreviation lam:=(binary TLam).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in field a].
 Lemma value_comp A env s f g:value A (ren g (ren f env)) s=value A (ren (fun i=>g(f i))env) s.
 Proof. apply ArithmeticFusedSymbolicPlateauPredicate.value_ext;[intro j;unfold ren;apply ArithmeticEquality.rename_term_comp|reflexivity]. Qed.
 Lemma state_comp Q p q f g s:state (rename_parameters g (rename_parameters f Q))(ren g (ren f p))(ren g (ren f q))s=

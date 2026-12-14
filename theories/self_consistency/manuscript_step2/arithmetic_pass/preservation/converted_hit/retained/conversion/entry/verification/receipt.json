@@ -1,0 +1,103 @@
+{
+  "toolchain": "Rocq 9.2, isolated one-job incremental compile",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "cwd": "/Users/akuklev/air/pts-rk/_build/retained-conv-entry-dec2",
+  "units": {
+    "View": {
+      "start": "2026-12-02T00:07:11.596931+00:00",
+      "end": "2026-12-02T00:07:14.534366+00:00",
+      "exit": 0,
+      "sha256": {
+        "View.v": "24b39ee231d57e070c1d3106c5ae8d5e1943c0b7e42a255d3f485a413dc467e8",
+        "View.log": "a508c9f52d6ef32231e52e74e47306a6d65495ba20455768d913f130986bfd8e",
+        "View.vo": "88d3100f7de592deca26746843e3b0f2e3db7682bea2f31284a8b9c67c01c9b2"
+      },
+      "closed": 0
+    },
+    "Rows": {
+      "start": "2026-12-02T00:08:59.442767+00:00",
+      "end": "2026-12-02T00:09:02.203129+00:00",
+      "exit": 0,
+      "sha256": {
+        "Rows.v": "5e52900a9980adf30011839bd87b0d3d1afc2e3f67ec442f347327e9b2e75022",
+        "Rows.log": "3ee945c61b075ead5aef4085f361bc87fbae62f59223af832a3edc1babbe31ce",
+        "Rows.vo": "fed67c350539b02fbce5e7a77ca0c1ddd9717475c7f475e6218d7841353d6dac"
+      },
+      "closed": 0
+    },
+    "Facts": {
+      "start": "2026-12-02T00:10:19.750499+00:00",
+      "end": "2026-12-02T00:10:22.616357+00:00",
+      "exit": 0,
+      "sha256": {
+        "Facts.v": "4481f23d0901f85e4e33ceb048ed383d70b79bffeecbb7160cd3c1de9a343e9a",
+        "Facts.log": "bea093419351c8854e3c190cde9358fa043bc969af42f33c5c425be178661b2b",
+        "Facts.vo": "882a4be8fd37206f032dbe381f0f194f654ee906f47d1995250bbf2e70da0a0e"
+      },
+      "closed": 0
+    },
+    "Credit": {
+      "start": "2026-12-02T00:07:44.283776+00:00",
+      "end": "2026-12-02T00:07:47.791715+00:00",
+      "exit": 0,
+      "sha256": {
+        "Credit.v": "634ade22b7bb8098d2bdf7d79a28ab8a4de8cd9e3e3179d74632c8458ff49211",
+        "Credit.log": "cfb2512bc6c91aa1f75f68f1b07b4210022a28e83dc5e65b4faaf1cfeb3174c8",
+        "Credit.vo": "c7db74cd3552c2f8e57755ebc36caa7b99f3a92827b26b9f02bae1ac52e8aa03"
+      },
+      "closed": 1
+    },
+    "HiddenEntry": {
+      "start": "2026-12-02T00:08:56.043714+00:00",
+      "end": "2026-12-02T00:08:59.371026+00:00",
+      "exit": 0,
+      "sha256": {
+        "HiddenEntry.v": "a44314fc7434cf61bfef330fca3bae6c71cb40108a716444464af6c5b630f1ea",
+        "HiddenEntry.log": "98e426adfa76b45176c88966630a2f3c2a68fe12bfc6212bca53bc5ef4e9d360",
+        "HiddenEntry.vo": "f777b0760d11f3566aec17e12ea54930f4a62b7a18aa02afb845f5d65500b959"
+      },
+      "closed": 1
+    },
+    "Wires": {
+      "start": "2026-12-02T00:10:15.229004+00:00",
+      "end": "2026-12-02T00:10:19.677086+00:00",
+      "exit": 0,
+      "sha256": {
+        "Wires.v": "9883c4f1e5f95957f946cee1d5e97265a9e496ae7bd322f6720ffbb5417f236e",
+        "Wires.log": "dc5d95c46d309721c5b3f498085135fc3720a336db1bbbba70e92736d9804a2b",
+        "Wires.vo": "d410e0bf177f172e841d421a00e7a67811b3322270258af56e141329a1b1c1c0"
+      },
+      "closed": 1
+    },
+    "Entry": {
+      "start": "2026-12-02T00:10:22.692308+00:00",
+      "end": "2026-12-02T00:10:26.492201+00:00",
+      "exit": 0,
+      "sha256": {
+        "Entry.v": "36818f245ec51f454900630dcfaa3bb48a4fdd5861dd7f6f815a421d5bc6b7ac",
+        "Entry.log": "700990f28e25a6121b7806032e0cccb33fab6189e11e76349a30fed8a8010fc4",
+        "Entry.vo": "30651e139b9add02c623b840096d013b522342fd6d597fd0dd2df563b7df20d6"
+      },
+      "closed": 1
+    },
+    "Join": {
+      "start": "2026-12-02T00:10:45.489160+00:00",
+      "end": "2026-12-02T00:10:48.852118+00:00",
+      "exit": 0,
+      "sha256": {
+        "Join.v": "e2075e4e6f985701a993008a304584610bfbb15e81da0dbabd55f0746b17bdb0",
+        "Join.log": "3ea46eab8638b9aba18a6138fcab5c801977e56f87dc75f7d4cebf0e3b837b8d",
+        "Join.vo": "e7dd54936fdec3693442c8f429cccc51dee361452ef92fab39ed4fa36e8af98e"
+      },
+      "closed": 1
+    }
+  },
+  "focus": "rocq check -o -norec on all eight local objects; dependencies loaded from cache. Combined recursive/pristine acceptance separate.",
+  "dune": "e8e13f1110dd8acd3b71bee6ad9f82b30211ce7ceeeb8718c32c2e934ae51be8",
+  "archive_sha256": "82ceba54dbbf55be7bef9fcdb554c9eff219510a704f425ffac8c12c85491329",
+  "intermediate_failures": [
+    "HiddenEntry needed TypingViews.moves",
+    "Wires needed the signed Frame and ArithmeticDomainSyntax import",
+    "Join needed the qualified signed Frame"
+  ]
+}

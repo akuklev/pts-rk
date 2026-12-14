@@ -1,0 +1,57 @@
+{
+  "scope": "Focused direct check of authored modules against pinned imported objects",
+  "tool": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "object_pin": "_build/dec2-full-cut-physical-walk",
+  "kernel_exit": 0,
+  "checked": [
+    "ManuscriptPhysicalCutWalk.Ports",
+    "ManuscriptPhysicalCutWalk.Plan",
+    "ManuscriptPhysicalCutWalk.Induction",
+    "ManuscriptPhysicalCutWalk.Hit",
+    "ManuscriptPhysicalCutWalk.Survive",
+    "ManuscriptPhysicalCutWalk.Walk"
+  ],
+  "pristine_context_match": true,
+  "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "modules": {
+    "ManuscriptPhysicalCutWalk.Ports": {
+      "v": "c93e78d567589f57613dd6f530d15db4d0d63e3abfcae98da3af658fe12c045d",
+      "vo": "16b08f6b3981b7c572c354fb82818482692afa377e5337ab32e1ec01baedae14",
+      "compile_exit": 0,
+      "closed_reports": 1
+    },
+    "ManuscriptPhysicalCutWalk.Plan": {
+      "v": "6ce40a2f9827e07d4472612c4442f9c1a5bf091cc958da6c18c17681027b1dbf",
+      "vo": "e25e2c5275238e2c13d9904489c71aaa7f421a17f02d0f2d24220d9863eda1f2",
+      "compile_exit": 0,
+      "closed_reports": 0
+    },
+    "ManuscriptPhysicalCutWalk.Induction": {
+      "v": "c68d981622ac8b2c99dca9b9aa74e9bb52e7b247fe80efa2c5508dbc6607c1f7",
+      "vo": "09facee29b5fc89ed3c7f973af54869d9cd8e4cc9fd2771d4d8f656fbd034605",
+      "compile_exit": 0,
+      "closed_reports": 1
+    },
+    "ManuscriptPhysicalCutWalk.Hit": {
+      "v": "ef37515ee69588dba411fae90fd951acc8d05147b012ada1a0b937790ff92b96",
+      "vo": "9e0c72fceff3c579e4976ef8845776dcba154a54e4142f7d91fa0ec86cafe895",
+      "compile_exit": 0,
+      "closed_reports": 1
+    },
+    "ManuscriptPhysicalCutWalk.Survive": {
+      "v": "b3281003e83aac6c21f9a2871a988077b009e0fd9d0d2534542cfd6780f8fb96",
+      "vo": "05adb4d8e5012c1716eae353f5f26cf6ab822edbef235fd4cea839ef7b8b7b26",
+      "compile_exit": 0,
+      "closed_reports": 2
+    },
+    "ManuscriptPhysicalCutWalk.Walk": {
+      "v": "c6875ea4388928233e8ec1711984e64df2650f77e2b908e6d060e9b1e1a53ed1",
+      "vo": "11e14cdc51fc406d4228bf2074263a8b545c3ac16685acf54f03c322264684a2",
+      "compile_exit": 0,
+      "closed_reports": 2
+    }
+  },
+  "closed_reports": 7,
+  "commands_logs_and_sources": "direct-check.tar.gz",
+  "archive_sha256": "3b5ff100fce6dfc9f4f60a74ec45e8d2fc52a176d766718d30164b34f5b03868"
+}

@@ -2,7 +2,7 @@
     physical frame. Both the sort classifier and the replacement are chosen
     by the worker in the same bounded existential as residual validity. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticRelativeHornActions ArithmeticRelativeHornArguments
@@ -65,7 +65,7 @@ Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation world:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation point s v seed0 g:=(ArithmeticFusedResidualResult.point (local s v) (world s v) seed0 g).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
+Import EAProofTactics.ProjectField.
 Definition at_classifier G Q seed0 g n D u V B (same:derives G (Eq V B))
  (h:derives G (O.validity Q seed0 g (node Zero n D u V))) :
  derives G (O.validity Q seed0 g (node Zero n D u B)).

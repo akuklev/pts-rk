@@ -1,0 +1,557 @@
+{
+  "verified_utc": "2026-11-28T17:37:02.193275+00:00",
+  "base_commit": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "pristine_commit": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "freeze_inputs": 5998,
+  "source_tar_sha256": "0324488d473a1389aa177871399c56ecd64d2ccaf632bc93d646fb7e9df072f7",
+  "compiler_input_hashes_matched_checkout": 6057,
+  "pins": [
+    "dune                3.23.1",
+    "ocaml-base-compiler 4.14.2",
+    "rocq-core           9.2.0",
+    "rocq-equations      1.3.2+9.2",
+    "rocq-stdlib         9.1.0"
+  ],
+  "acceptance": {
+    "changed_modules": 1622,
+    "closed": 1420,
+    "counts": {
+      "current": {
+        "kernel_libraries": 5470,
+        "objects": 6058
+      },
+      "pristine": {
+        "kernel_libraries": 150,
+        "objects": 12
+      }
+    },
+    "freeze_sha256": "450375af63d0e1b0b79948d7e807b1dff205da442c3f1c37f850c7607f97e7a8",
+    "identical_footers": true,
+    "required_modules": 1855,
+    "status": "passed"
+  },
+  "coverage_sha256": "06189f306f0ec6812337d5f2ed74daffe5a0afead10c50a4670f1900cb9dd5ce",
+  "pristine_and_current_footer": "CONTEXT SUMMARY\n===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms:\n    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>\n  \n",
+  "stages": {
+    "pins": {
+      "argv": [
+        "opam",
+        "list",
+        "--installed",
+        "--short",
+        "--columns=name,version",
+        "dune",
+        "ocaml-base-compiler",
+        "rocq-core",
+        "rocq-stdlib",
+        "rocq-equations"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9",
+      "end": "2026-11-28T15:01:09.968009+00:00",
+      "exit": 0,
+      "log_sha256": "3abd04975ee47c28750d2ac6533e5afb2be545321bdc5b95d6bad205a7b939ce",
+      "seconds": 0.508899245003704,
+      "start": "2026-11-28T15:01:09.459138+00:00"
+    },
+    "rocq-version": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "rocq",
+        "--version"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9",
+      "end": "2026-11-28T15:01:09.987518+00:00",
+      "exit": 0,
+      "log_sha256": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76",
+      "seconds": 0.01905830900068395,
+      "start": "2026-11-28T15:01:09.968480+00:00"
+    },
+    "pristine-build": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/pristine",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/pristine-build",
+        "--cache=disabled",
+        "--display=short",
+        "--no-buffer",
+        "-j",
+        "24",
+        "theories/Ranks.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/pristine",
+      "end": "2026-11-28T15:01:14.982780+00:00",
+      "exit": 0,
+      "log_sha256": "ec20d0a89a9d9f5b914e9ab4205d3a562eb174af223c721c81c56393cd053b46",
+      "seconds": 4.944015630011563,
+      "start": "2026-11-28T15:01:10.038787+00:00"
+    },
+    "pristine-kernel": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "rocq",
+        "check",
+        "-o",
+        "-bytecode-compiler",
+        "yes",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/pristine-build/default/theories",
+        "PTSrk",
+        "PTSrk.Ranks"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/pristine",
+      "end": "2026-11-28T15:01:24.840081+00:00",
+      "exit": 0,
+      "log_sha256": "bd0717619b343ec3f45b8eefab3974fc26730d75b95ff4d5f1998068a2161478",
+      "seconds": 9.854640511010075,
+      "start": "2026-11-28T15:01:14.985460+00:00"
+    },
+    "library-audit": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current-build",
+        "--cache=disabled",
+        "--display=short",
+        "--no-buffer",
+        "-j",
+        "24",
+        "@theories/self_consistency/audit"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current",
+      "end": "2026-11-28T16:27:48.618823+00:00",
+      "exit": 0,
+      "log_sha256": "3d8b8cc61302fdac64d993b18468d1bf071a2fe9ef9d8f22d52f372001ff1d6d",
+      "seconds": 5183.771934411998,
+      "start": "2026-11-28T15:01:24.846908+00:00"
+    },
+    "current-build": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current-build",
+        "--cache=disabled",
+        "--display=short",
+        "--no-buffer",
+        "-j",
+        "24",
+        "theories/self_consistency/PortableStep2Audit.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current",
+      "end": "2026-11-28T17:00:23.143175+00:00",
+      "exit": 0,
+      "log_sha256": "44f65e7b37edf7560132c01914004750921f3297ebc8b0545f25f1c4330c4b7e",
+      "seconds": 1954.519917447993,
+      "start": "2026-11-28T16:27:48.623276+00:00"
+    },
+    "current-kernel": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "rocq",
+        "check",
+        "-o",
+        "-bytecode-compiler",
+        "yes",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current-build/default/theories",
+        "PTSrk",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current-build/default/theories/Interpretation_of_R",
+        "Interpretation_of_R",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current-build/default/theories/NormalizationComplexity",
+        "PTSrk.NormalizationComplexity",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current-build/default/theories/self_consistency",
+        "PTSrk.SelfConsistency",
+        "PTSrk.SelfConsistency.PortableStep2Audit"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current",
+      "end": "2026-11-28T17:36:07.238961+00:00",
+      "exit": 0,
+      "log_sha256": "d0f8c05c39d6d74a0fbe62caff1f87f8309a62c14132b7d43625b3f12a7ce3ba",
+      "seconds": 2141.958962536999,
+      "start": "2026-11-28T17:00:25.280018+00:00"
+    },
+    "focused-targets": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current-build",
+        "--cache=disabled",
+        "--display=short",
+        "--no-buffer",
+        "-j",
+        "6",
+        "theories/self_consistency/ArithmeticDevelopedCompactPackage.vo",
+        "theories/self_consistency/ArithmeticDevelopedPaidCopyClock.vo",
+        "theories/self_consistency/ArithmeticDevelopedLocatedGradeClock.vo",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeOffsetHistory.vo",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeContractumRead.vo",
+        "theories/self_consistency/ArithmeticDevelopedEnclosingCallerLink.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9/current",
+      "end": "2026-11-28T17:36:18.087082+00:00",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 1.469636192006874,
+      "start": "2026-11-28T17:36:16.617470+00:00"
+    }
+  },
+  "public_type_comparison": {
+    "checked": 19,
+    "original_argument_declarations": {
+      "at_firing": "G%_list_scope K B X Z R P R1 inside e%_function_scope mid len peak (pass p)%_function_scope d old%_bool_scope (s r)%_function_scope F v b D C z h ca i cb j L body rawBody rawType W T mark flag call frame aligned post edge previous lower%_function_scope chart node window tables deadline nn physical cod model0 copy mb mm mk body_fund cod_fund room small limit syn aux nb tb formed0 operand endpoint literal scope",
+      "at_argument": "G%_list_scope K B X Z R P R1 inside e%_function_scope mid len peak (pass p)%_function_scope d old%_bool_scope (s r)%_function_scope F v b D C z h ca i cb j rawBody rawType W T mark flag call frame aligned post edge previous lower%_function_scope chart node window tables deadline nn physical cod model0 copy mb mm mk body_fund cod_fund room small limit syn aux nb tb formed0 operand endpoint scope"
+    },
+    "authoritative_directory": "compatibility-verified",
+    "source_sha256": "1306cd7f895965617f7a73d0688a3a72adf0b4020b1441ce79984beed0d42041",
+    "log_sha256": "a01ba4804c58d2e19be2488568851048f25f252cb5a9aa6cf1c8284e68c6f73c",
+    "elapsed": 41.83,
+    "exit": 0,
+    "driver_sha256": "f20de425dba13df1fd3917a28fb6d1f98fd80d1beed684e7bbeb5f428425633f"
+  },
+  "static_surface": {
+    "original_declarations": 14189,
+    "current_declarations": 14192,
+    "changes": [
+      [
+        "ArithmeticDevelopedPaidCopyClock.v",
+        3,
+        4,
+        [
+          [
+            "at_firing",
+            "finish_copy"
+          ],
+          [
+            "at_argument",
+            "at_firing"
+          ]
+        ]
+      ]
+    ],
+    "changed_rocq_files": 1622,
+    "rocq_bytes": -121005,
+    "rocq_lines": -1335
+  },
+  "static_imports": {
+    "preexisting_modules_added": 0,
+    "max_extra_preexisting_deps": 0,
+    "outliers": [
+      [
+        "ArithmeticFusedSpineCertificate",
+        0
+      ],
+      [
+        "ArithmeticOffsetIdentityAllocation",
+        0
+      ],
+      [
+        "ArithmeticFusedFutureSibling",
+        0
+      ],
+      [
+        "ArithmeticDevelopedRegisteredLeafCallee",
+        0
+      ],
+      [
+        "ArithmeticFusedSpineMarkedFormation",
+        0
+      ]
+    ],
+    "endpoints": {
+      "ArithmeticFusedOuterSourceHigh": [
+        4089,
+        4091
+      ],
+      "ArithmeticDevelopedPaidCopyClock": [
+        4318,
+        4320
+      ],
+      "ArithmeticDevelopedLocatedGradeClock": [
+        4186,
+        4188
+      ],
+      "ArithmeticFusedZeroReplaySyntax": [
+        198,
+        199
+      ],
+      "ArithmeticWeakTargetCodeSyntax": [
+        245,
+        246
+      ]
+    }
+  },
+  "paired_pilot_compilations": {
+    "ArithmeticFusedZeroReplaySyntax": {
+      "seconds": {
+        "before": {
+          "median": 2.94,
+          "minimum": 2.272,
+          "maximum": 3.362
+        },
+        "after": {
+          "median": 3.623,
+          "minimum": 2.54,
+          "maximum": 4.066
+        }
+      },
+      "cpu_seconds": {
+        "before": {
+          "median": 1.275,
+          "minimum": 1.244,
+          "maximum": 1.514
+        },
+        "after": {
+          "median": 1.317,
+          "minimum": 1.284,
+          "maximum": 1.522
+        }
+      }
+    },
+    "ArithmeticWeakTargetCodeSyntax": {
+      "seconds": {
+        "before": {
+          "median": 2.318,
+          "minimum": 1.853,
+          "maximum": 3.437
+        },
+        "after": {
+          "median": 3.35,
+          "minimum": 2.742,
+          "maximum": 4.133
+        }
+      },
+      "cpu_seconds": {
+        "before": {
+          "median": 1.007,
+          "minimum": 0.973,
+          "maximum": 1.037
+        },
+        "after": {
+          "median": 1.0695,
+          "minimum": 1.008,
+          "maximum": 1.162
+        }
+      }
+    }
+  },
+  "mm0": {
+    "utc": "2026-11-28T15:07:39.227850+00:00",
+    "compiler_sha256": "6d26767e05ac2c6d9dcf51da9b8819c9d7c90dbe97b89845af150100b6226099",
+    "checker_sha256": "31223a676b8446c539e75ca21886bf09dc659634175815c82f9b4c66b741810c",
+    "checks": [
+      {
+        "command": [
+          "/tmp/mm1-projections.yTnEhV/mm0-c",
+          "/tmp/pts-rk-mm0-correspondence.Nsemu7/proof.mmb"
+        ],
+        "stdin": "/tmp/pts-rk-mm0-correspondence.2rKX4a/spec.mm0",
+        "binary_sha256": "4c4a1e51970151522a308169a5ca677c42f5065d2b7b2bc4933451437af83de8",
+        "spec_sha256": "aaf34ce46488643f23f99eba4db494cc1a1062ec4a87ab47d8cdff9f877c9acf",
+        "exit": 0
+      },
+      {
+        "command": [
+          "/tmp/mm1-projections.yTnEhV/mm0-c",
+          "/tmp/mm1-projections.yTnEhV/final-other.mmb"
+        ],
+        "stdin": "/tmp/mm1-projections.yTnEhV/original-other.mm0",
+        "binary_sha256": "ac69afc46a5acfdbdbf170dd4d04b00284c3ba4dc6838ab10ebb2e8207d564a5",
+        "spec_sha256": "6e85ba2cfd00940a9268eb972eaa4401bbb87c7b8d0a1b02f278a57adb8821cd",
+        "exit": 0
+      }
+    ],
+    "public_inventory_compared": [
+      "axiom 26 bb0cbc5b5b717ead8d5ab3db867efbcc2016a03268578b1ff0e81100b84b463c",
+      "def 1711 b5be093dee874cb55ee53d77c74757aed508fe1b17f5c43f3f8a19a007eed923",
+      "local def 54 998758ab4fa52c5a8dee1012edd5663e2fb47887e81e8c9bed580fe98aa27f39",
+      "local theorem 26355 7be5a0b9d0510e2be863e19ccd69a92a2a3de85b424b5eec7f61f63ef8aef16f",
+      "sort 3 b84a90c511823ff0ad7ce503fdb641999ede808e410ef126fe1c5a93432beb8a",
+      "term 12 46b1598b9f2385bac205ffefe903d4eaed57c1b6dced301c01545e1b38d82808",
+      "theorem 2993 28203b4c13e49db57e8a8dacb9e0b188e4762ecefd585da45b33526e80575cea"
+    ],
+    "compare_exit": 0,
+    "original_join": "c116d2901d0e68415ff6d6352817e086c0e8e7f12ae8b0a1c12826a737aa03f5",
+    "final_join": "c116d2901d0e68415ff6d6352817e086c0e8e7f12ae8b0a1c12826a737aa03f5",
+    "rechecked_source_files": 463,
+    "source_manifest_sha256": "401a191923fbd3e0fe23575d1a4e9faaf7a46d22dd8cb44dfffede34e7572f48"
+  },
+  "raw_worker_directory": "/home/akuklev/pts-rk-step2.QkHy3sCq/cleanup-final.IaySboz9",
+  "raw_archive": "_build/proof-cleanup/final-evidence.tar.gz",
+  "archive_sha256": "3d13fe29487fecbc3459c864fe0e4f920120a7c91522fb0775fa7e176d3fbbf6",
+  "git": {
+    "branch": "main",
+    "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+    "pre_pull_stash": "5c1afd52"
+  },
+  "handwritten_source_delta": {
+    "Rocq": {
+      "files": 1622,
+      "lines": -1335,
+      "bytes": -121005
+    },
+    "MM1": {
+      "files": 17,
+      "lines": -483,
+      "bytes": -42704
+    }
+  },
+  "earlier_snapshot": {
+    "result": {
+      "changed_modules": 1622,
+      "closed": 1420,
+      "counts": {
+        "current": {
+          "kernel_libraries": 5470,
+          "objects": 5235
+        },
+        "pristine": {
+          "kernel_libraries": 150,
+          "objects": 12
+        }
+      },
+      "freeze_sha256": "2d5116205eeaa7629eba2e78dfd5e0214dfe65a4a9b6a9f18227e3966ed51118",
+      "identical_footers": true,
+      "required_modules": 1855,
+      "status": "passed"
+    },
+    "stages": {
+      "pristine-build": {
+        "end": "2026-11-28T14:41:07.912635+00:00",
+        "exit": 0,
+        "log_sha256": "ec20d0a89a9d9f5b914e9ab4205d3a562eb174af223c721c81c56393cd053b46",
+        "seconds": 4.683089009995456,
+        "start": "2026-11-28T14:41:03.229567+00:00"
+      },
+      "pristine-kernel": {
+        "end": "2026-11-28T14:41:17.528650+00:00",
+        "exit": 0,
+        "log_sha256": "0ff7cf8ee2aa0f7fbaef632060e05068b61641d42d6bb1d947b087e40a794614",
+        "seconds": 9.613556139011052,
+        "start": "2026-11-28T14:41:07.915118+00:00"
+      },
+      "current-build": {
+        "end": "2026-11-28T16:25:59.418862+00:00",
+        "exit": 0,
+        "log_sha256": "79425ae0b302f208b47655c54fb9d2a36c41b11cad573f4f63628b5d97e1d829",
+        "seconds": 6281.883707861998,
+        "start": "2026-11-28T14:41:17.535172+00:00"
+      },
+      "current-kernel": {
+        "end": "2026-11-28T17:03:02.102566+00:00",
+        "exit": 0,
+        "log_sha256": "ee7cef66bc49be9f8ad737b0fde3f034a23e861779053534cf33ae2fd235fdcc",
+        "seconds": 2220.7193536959967,
+        "start": "2026-11-28T16:26:01.383232+00:00"
+      }
+    }
+  },
+  "mac_focused": {
+    "initial": {
+      "directory": "_build/rocq-dev-logs/run.BuvRxC",
+      "command": "opam exec -- timeout 7200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 6 theories/self_consistency/ArithmeticDevelopedCompactPackage.vo theories/self_consistency/ArithmeticDevelopedPaidCopyClock.vo theories/self_consistency/ArithmeticDevelopedLocatedGradeClock.vo theories/self_consistency/ArithmeticDevelopedReadTreeOffsetHistory.vo theories/self_consistency/ArithmeticDevelopedReadTreeContractumRead.vo theories/self_consistency/ArithmeticDevelopedEnclosingCallerLink.vo",
+      "start": "2026-11-28T14:41:11Z",
+      "end": "2026-11-28T16:41:13Z",
+      "exit": 124,
+      "seconds": 7202,
+      "log_sha256": "f92e100b622bdcd89e8522eedbf382dc47697e6846ead1ce1a7c10acb210334a"
+    },
+    "final": {
+      "directory": "_build/rocq-dev-logs/run.0VUEBD",
+      "command": "opam exec -- timeout 14400 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 6 theories/self_consistency/ArithmeticDevelopedCompactPackage.vo theories/self_consistency/ArithmeticDevelopedPaidCopyClock.vo theories/self_consistency/ArithmeticDevelopedLocatedGradeClock.vo theories/self_consistency/ArithmeticDevelopedReadTreeOffsetHistory.vo theories/self_consistency/ArithmeticDevelopedReadTreeContractumRead.vo theories/self_consistency/ArithmeticDevelopedEnclosingCallerLink.vo",
+      "start": "2026-11-28T16:41:14Z",
+      "end": "2026-11-28T17:37:24Z",
+      "exit": 130,
+      "seconds": 3370,
+      "log_sha256": "ca031adc5342db4274af734263d834afa67a86ad369093342682e7d4c472fdc7"
+    },
+    "disposition": "The Mac incremental run reached its two-hour limit. Its cache-backed retry was interrupted after Linux completed the full audit and the same six focused targets. The Mac cache retains the modules it finished."
+  },
+  "targeted_development": {
+    "run.bSOmOy": {
+      "directory": "_build/rocq-dev-logs/run.bSOmOy",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/EAProofTactics.vo",
+      "start": "2026-11-28T14:30:18Z",
+      "end": "2026-11-28T14:30:33Z",
+      "exit": 1,
+      "seconds": 15,
+      "log_sha256": "94f99ab13442a8ed4bead3f32063b93b887131f91ea41ed92ec3c8fa3be673bb"
+    },
+    "run.RAvZIL": {
+      "directory": "_build/rocq-dev-logs/run.RAvZIL",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/EAProofTactics.vo",
+      "start": "2026-11-28T14:30:48Z",
+      "end": "2026-11-28T14:31:04Z",
+      "exit": 0,
+      "seconds": 16,
+      "log_sha256": "a5ebd5e632fb94ee1a513e6408b2a9a97c96ed62d4e80a8c5d43d24bff0f6e7e"
+    },
+    "run.TA0IEJ": {
+      "directory": "_build/rocq-dev-logs/run.TA0IEJ",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 2 theories/self_consistency/EAFormulaTactics.vo theories/self_consistency/ArithmeticFusedZeroReplaySyntax.vo theories/self_consistency/ArithmeticWeakTargetCodeSyntax.vo",
+      "start": "2026-11-28T14:34:14Z",
+      "end": "2026-11-28T14:34:31Z",
+      "exit": 1,
+      "seconds": 17,
+      "log_sha256": "e8a71de1b6612d01762e91ee8b58e4ca833f46e0e17e4dccac4453dd30458df6"
+    },
+    "run.cP6yGn": {
+      "directory": "_build/rocq-dev-logs/run.cP6yGn",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 4 theories/self_consistency/ArithmeticFusedZeroReplaySyntax.vo theories/self_consistency/ArithmeticWeakTargetCodeSyntax.vo",
+      "start": "2026-11-28T14:35:57Z",
+      "end": "2026-11-28T14:36:11Z",
+      "exit": 0,
+      "seconds": 14,
+      "log_sha256": "3fe9e7f8a0ef9fd1ea0002881103763df26209cd3645c1a0946f2ae20b1de314"
+    },
+    "run.IXPpgz": {
+      "directory": "_build/rocq-dev-logs/run.IXPpgz",
+      "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving --display=short --no-buffer -j 4 theories/self_consistency/ArithmeticFusedZeroReplaySyntax.vo theories/self_consistency/ArithmeticWeakTargetCodeSyntax.vo",
+      "start": "2026-11-28T14:37:25Z",
+      "end": "2026-11-28T14:37:48Z",
+      "exit": 0,
+      "seconds": 23,
+      "log_sha256": "4aeb56827ac6e4658ad9fe2d6851a22a8254d032369f7c57f7d6fb98d8cb0a3f"
+    }
+  },
+  "actionlint": {
+    "version": "1.7.12",
+    "arguments": [
+      ".github/workflows/direct-r.yml"
+    ],
+    "exit": 0
+  },
+  "input_driver_sha256": "5b937fe6901882546b62016d366ce0cb437cb1b99da95e08c9b73411792c8202",
+  "final_worktree_audit_adapter_sha256": "9bf5a0e9b6edf7104b19c2cade05f70d11c1fd5519435b6029a17f3aa45639e1"
+}

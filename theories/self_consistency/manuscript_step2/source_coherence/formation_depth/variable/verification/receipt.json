@@ -1,0 +1,96 @@
+{
+  "targets": [
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/Endpoint.vo",
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/staged/Selected.vo"
+  ],
+  "check": "Sequential private Rocq 9.2 compilation against warm dependencies. Registered combined acceptance is separate.",
+  "declarations": [
+    "ManuscriptVariableFormation.Walk.run",
+    "ManuscriptVariableFormation.Endpoint.in_receiver",
+    "ManuscriptVariablePacket.Receiver.price",
+    "ManuscriptVariablePacket.Selected.at_variable"
+  ],
+  "units": {
+    "ManuscriptVariableFormation.Board": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/Board.v",
+      "sha256": {
+        "Board.v": "4abb63310b14bf6c7af3a0f09a9e20ab2eb594da40bebe9b8fa14c9379c988b9",
+        "Board.log": "7c2d25706a2e31d69f47816cb94c6131c222a2c7a545aab51819eee7c0870f8b",
+        "Board.vo": "a0ce1b1bac0b584f2e63f5ae8e12bed60506c346d49a7f7e7afb90c7ceff40fd"
+      },
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "ManuscriptVariableFormation.Endpoint": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/Endpoint.v",
+      "sha256": {
+        "Endpoint.v": "59bf04d393334c156405415867f71cb6ff8dc3648481b48cd7d98b28150723ae",
+        "Endpoint.log": "5d2f0c96b5897516ebe0ff8e21827d27409c20ec4e73d0fccc9055dfbc6157fd",
+        "Endpoint.vo": "6cc9c4ab7aea17770eed4be9a2980dbe1dbbe20655bd9aa0e663bc4f14dff599"
+      },
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "ManuscriptVariableFormation.Links": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/Links.v",
+      "sha256": {
+        "Links.v": "6a3661720373de9f3a6fbedafca91313db5114d2e13213ef4dc4486432d38bdf",
+        "Links.log": "1086882e59ee85975ef7f0d8b8164cc511a49a22d24a45c290d278cfee7af4d1",
+        "Links.vo": "7a72b132bdffefc4fb52f07c974b8690ec2704a6e196040c4d5b81663e8d59f4"
+      },
+      "exit": 0,
+      "closed_reports": 0
+    },
+    "ManuscriptVariableFormation.Origin": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/Origin.v",
+      "sha256": {
+        "Origin.v": "a5052aa6b85a47da857f039f8ead012daafb235989da34d772605998f5900ba3",
+        "Origin.log": "65f2546ef5635659636c85be5a9d7b566ca8f5e3eb75b9e19074c936664b34bb",
+        "Origin.vo": "6f52ce0bcae813137052684ae2ecbd2d948d908cfb5534f0155521b7b5686678"
+      },
+      "exit": 0,
+      "closed_reports": 0
+    },
+    "ManuscriptVariableFormation.Physical": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/Physical.v",
+      "sha256": {
+        "Physical.v": "0411502b25499fa3968b2b1b488ba200d8977939d0de111b1964f681cf8dc368",
+        "Physical.log": "bf4632e8fa4b530a1bb13a348b31a08e3f124710fe9486c689346cb7d1a42557",
+        "Physical.vo": "d4f282d47b167be2e5872910355d2cc3cc24f46c6e45f42251182a7144b5fd56"
+      },
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "ManuscriptVariableFormation.Walk": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/Walk.v",
+      "sha256": {
+        "Walk.v": "7465cbfd84fad4326853ab3d89b8d16bfce7cfecabd5a7c45971bcaa943babab",
+        "Walk.log": "07dee81352a5692529df2286b45d7400b62351484883e662427b499d16fa7fe5",
+        "Walk.vo": "f3e248b569b993ca528971100cc5195d1ad74aafb5802b1d3b1e85bf7816c730"
+      },
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "ManuscriptVariablePacket.Receiver": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/staged/Receiver.v",
+      "sha256": {
+        "Receiver.v": "8a303320cd412111c069eca42cf83b8b8f5694cf5e6599b1f58f90a2bcf82102",
+        "Receiver.log": "827b95ae3191ebd0b6d206e0a959a0f324f1114b2ca9c81a5f3f80b20fbfa7a6",
+        "Receiver.vo": "df726a5c353e582004b28208101b1b3e44f20259df0c5804bd6e90192d5d6827"
+      },
+      "exit": 0,
+      "closed_reports": 2
+    },
+    "ManuscriptVariablePacket.Selected": {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/variable/staged/Selected.v",
+      "sha256": {
+        "Selected.v": "c7f605b9c157670f0bd5a289ecd4a52a4d9419e7c942967f247454339f26a101",
+        "Selected.log": "981676607ebdc2d0b37f64b0105f299cf9fac3b6af2b4956e84d25ab326c438a",
+        "Selected.vo": "e5b48a83f0a32089ad42dcd1e2f988da7ef8d1983d8cfcafb04bfe01233dbfce"
+      },
+      "exit": 0,
+      "closed_reports": 1
+    }
+  },
+  "archive_sha256": "12f3d2ccc83513aa81a89d8054e8f50582d22d80c2602a0d74af2cbc9e0b34ef"
+}

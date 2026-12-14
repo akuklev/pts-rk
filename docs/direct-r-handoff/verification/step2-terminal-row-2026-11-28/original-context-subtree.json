@@ -1,0 +1,79 @@
+{
+  "base": "2990dd55",
+  "scope": "In any original typing or equality below an extended context, the code of the original declaration typing is strictly smaller than the children code. Parent context, declaration, parent depth code and actual sort numeral are recovered inside EA.",
+  "stages": {
+    "Subtree": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-context/check.sh",
+        "Subtree.v"
+      ],
+      "start": "2026-11-29T08:46:03.399750+00:00",
+      "end": "2026-11-29T08:46:04.790274+00:00",
+      "seconds": 1.39,
+      "exit": 0,
+      "log": "Subtree.log",
+      "log_sha256": "a7fb89722c4b254050f05cfd66ec93f6c9b767b91f3ca08f1c00ef9a99a2b735",
+      "source_sha256": "0bb24ef25fd54376f6cb299a74ba73061facf7f3b8303a855cbde2c55742c605",
+      "vo_sha256": "1359ae08d2ba2670c2ebedcc89dca8f0432ed03f855cc7681a1404e254bec235",
+      "closed": 1
+    },
+    "Declaration": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-context/check.sh",
+        "Declaration.v"
+      ],
+      "start": "2026-11-29T08:46:04.791447+00:00",
+      "end": "2026-11-29T08:46:06.270597+00:00",
+      "seconds": 1.48,
+      "exit": 0,
+      "log": "Declaration.log",
+      "log_sha256": "38bbfff7087501aaf2fb533bfadea84f02a80822e8a6b8a10b8d817a9a84c29a",
+      "source_sha256": "497472887a27456003e6c89cc57f4f74b41117f7092ef2bfe5a1c426a85c4052",
+      "vo_sha256": "e7e8d13d87f6d391de9f1b4060d147ce1ea096c347697677413ca70151ea5263",
+      "closed": 1
+    },
+    "Descent": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-context/check.sh",
+        "Descent.v"
+      ],
+      "start": "2026-11-29T08:46:06.271719+00:00",
+      "end": "2026-11-29T08:46:09.315325+00:00",
+      "seconds": 3.04,
+      "exit": 0,
+      "log": "Descent.log",
+      "log_sha256": "56e58e783045901ee12fe7d3b7a35a4b7352e1c21e7024f6179aff1cd1bd1998",
+      "source_sha256": "90e6c2cada452564308009630d95e969e1297be866a321d3d827d3e4233addd0",
+      "vo_sha256": "8b7bd0b85e5a2420d37c6acba37b4b6f8c5565f38c3d98f44824f6ba48209cfa",
+      "closed": 1
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-context/check.sh",
+        "kernel",
+        "-norec",
+        "OriginalContext.Subtree",
+        "-norec",
+        "OriginalContext.Declaration",
+        "-norec",
+        "OriginalContext.Descent"
+      ],
+      "start": "2026-11-29T08:46:09.315800+00:00",
+      "end": "2026-11-29T08:46:14.287380+00:00",
+      "seconds": 4.97,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "c41e895fa1e9dd746c66bda74863feebdaa345081163a22bdbb544dcf7d5d553"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "original-projected-context"
+  ],
+  "archive": "original-context-subtree.tar.gz",
+  "archive_sha256": "ac29e6b69709931acc353d8e24b4c9c3e9aaf01595d0afcc3eb4e0c597f30d0d"
+}

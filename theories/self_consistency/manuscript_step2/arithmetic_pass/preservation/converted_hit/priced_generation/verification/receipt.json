@@ -1,0 +1,153 @@
+{
+  "namespace": "ManuscriptPricedGeneration",
+  "mode": "Single-job direct compilation of each changed source against the local warm dependency closure. Combined recursive and pristine acceptance belongs to the integration run.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed_reports": 10,
+  "units": {
+    "SpinePrice": {
+      "source_sha256": "f5d96917680d7126a29f26b764063710731ae3fcf93b2f5765f9086af6ba55df",
+      "object_sha256": "34280f2094295d2cd254e6c0c6ed1c57ef325da4b263006e53d1dabd8b68632d",
+      "closed": [
+        "key"
+      ],
+      "stage": "stages/SpinePrice-1796102171005404000.json",
+      "log": "stages/SpinePrice-1796102171005404000.log",
+      "start": 1796102171.005406,
+      "end": 1796102172.545473,
+      "exit": 0
+    },
+    "Domain": {
+      "source_sha256": "3e976423a97efcb54288e15d31004bddadd712261f0cd3c7e84cba7509064dbc",
+      "object_sha256": "a6cd3004e7afc449f710096481f6e0a0356501871a22a2a3b89a1d53b5d00223",
+      "closed": [
+        "charge",
+        "write"
+      ],
+      "stage": "stages/Domain-1796102261775943000.json",
+      "log": "stages/Domain-1796102261775943000.log",
+      "start": 1796102261.775945,
+      "end": 1796102263.489599,
+      "exit": 0
+    },
+    "Result": {
+      "source_sha256": "029a62d0e02f0b8b5f9ab497b4d99b09b195d4c8fe74419068cc834710defe2b",
+      "object_sha256": "9daac1bc0918ff9777ab7ff9f8029812b372dabab2ba3a2b85288574db40fe05",
+      "closed": [
+        "read"
+      ],
+      "stage": "stages/Result-1796102567247517000.json",
+      "log": "stages/Result-1796102567247517000.log",
+      "start": 1796102567.24752,
+      "end": 1796102569.2167099,
+      "exit": 0
+    },
+    "State": {
+      "source_sha256": "f40ccea61bc590a184499e5ba464e358c33cb68ce69a4b9919c8b939ffb153ea",
+      "object_sha256": "c33c20e37ae096122afd7afcfceae6779962c301fb848765dc9e80ab9f62996a",
+      "closed": [],
+      "stage": "stages/State-1796102479807564000.json",
+      "log": "stages/State-1796102479807564000.log",
+      "start": 1796102479.8075662,
+      "end": 1796102482.6939719,
+      "exit": 0
+    },
+    "OpenFields": {
+      "source_sha256": "2ad7e2bba27b563050aa20b57c056346d997fb844bdee059127ab2e0d71045a4",
+      "object_sha256": "a3c6fcfd0151ad3e48c6934c25830095f65018d3caf43b7d57748b9f701b9167",
+      "closed": [
+        "open_rows"
+      ],
+      "stage": "stages/OpenFields-1796102507600962000.json",
+      "log": "stages/OpenFields-1796102507600962000.log",
+      "start": 1796102507.600965,
+      "end": 1796102509.1623192,
+      "exit": 0
+    },
+    "Install": {
+      "source_sha256": "975eac9bc46ef016139a49f806171b8386ef27231a45c74e30c481ebd2c6ca8a",
+      "object_sha256": "17f066d5bc97ca9fcd8904a03513833e86398422b691180f619ce3491c7957bd",
+      "closed": [
+        "write"
+      ],
+      "stage": "stages/Install-1796102569217928000.json",
+      "log": "stages/Install-1796102569217928000.log",
+      "start": 1796102569.21793,
+      "end": 1796102573.117484,
+      "exit": 0
+    },
+    "Compare": {
+      "source_sha256": "b96a9a9f1889764185af14c3244311e88b3a7df7bc27562768e262d6d85c3e9b",
+      "object_sha256": "e828145d26f2ea9e98722568f48d648923f3db4bc3daf34959ffe5a996ef89f9",
+      "closed": [
+        "products"
+      ],
+      "stage": "stages/Compare-1796102782590449000.json",
+      "log": "stages/Compare-1796102782590449000.log",
+      "start": 1796102782.590451,
+      "end": 1796102786.912318,
+      "exit": 0
+    },
+    "Generation": {
+      "source_sha256": "02f647f61d33a5b61183c16688420f21273ff21aba9af841da3dcb222deb9433",
+      "object_sha256": "18bdaa605fa9244f3dd5f56dcd63dab3ec1b1fb906f3a98b21f4cc6ed471284a",
+      "closed": [
+        "from_models"
+      ],
+      "stage": "stages/Generation-1796102818362816000.json",
+      "log": "stages/Generation-1796102818362816000.log",
+      "start": 1796102818.362818,
+      "end": 1796102823.317214,
+      "exit": 0
+    },
+    "Source": {
+      "source_sha256": "32d215c8d06d578bf22b716db91854c96d0922aede78c4a75d1fc5b88e19adc5",
+      "object_sha256": "d1077f3eea73cc5cfb0cd22b3179150f8a1b982929a67a68d688547120e7bd92",
+      "closed": [
+        "at_children",
+        "from_children"
+      ],
+      "stage": "stages/Source-1796102900010698000.json",
+      "log": "stages/Source-1796102900010698000.log",
+      "start": 1796102900.0107,
+      "end": 1796102906.637019,
+      "exit": 0
+    }
+  },
+  "earlier_errors": [
+    {
+      "unit": "Domain",
+      "exit": 1,
+      "log": "stages/Domain-1796102232013766000.log"
+    },
+    {
+      "unit": "Result",
+      "exit": 1,
+      "log": "stages/Result-1796102385149183000.log"
+    },
+    {
+      "unit": "Result",
+      "exit": 1,
+      "log": "stages/Result-1796102412175863000.log"
+    },
+    {
+      "unit": "State",
+      "exit": 1,
+      "log": "stages/State-1796102454251744000.log"
+    },
+    {
+      "unit": "Compare",
+      "exit": 1,
+      "log": "stages/Compare-1796102622965631000.log"
+    },
+    {
+      "unit": "Compare",
+      "exit": 1,
+      "log": "stages/Compare-1796102770277749000.log"
+    },
+    {
+      "unit": "Source",
+      "exit": 1,
+      "log": "stages/Source-1796102889359566000.log"
+    }
+  ]
+}

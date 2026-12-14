@@ -2,7 +2,7 @@
     Its normal environment puts each replacement output in the worker's
     existing scope model, which fits in the physical offset input. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticWorkerConstructionSetup ArithmeticFusedCapturedReturnEdge
@@ -24,7 +24,7 @@ Module Z:=ArithmeticOffsetSubstitutionWitnesses.ArithmeticOffsetSubstitutionWitn
 Local Abbreviation sc:=ArithmeticTypingOffsetOrigin.type_scope.
 Local Abbreviation run:=ArithmeticTypedEnvironmentSyntax.replaced.
 Local Abbreviation normal_env:=ArithmeticHereditaryNormalSyntax.environment.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 
 Definition at_world G P n D d I k X t
  (model:derives G (ArithmeticTypingOffsetSetup.conditions (W.core P)))

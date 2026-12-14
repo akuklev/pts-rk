@@ -2,7 +2,7 @@
     on their bodies. Compare the sequential output y with a single zero-grade
     replacement x in the extended environment of the retained original body. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryConstructors ArithmeticNumericConstructors ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticWorkerConstructionSetup ArithmeticWorkerConstructionSyntax ArithmeticIdentityReplaceSetup ArithmeticIdentityReplaceSyntax ArithmeticFusedSpineDuplicate
@@ -13,7 +13,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation range:=ArithmeticWorkerConstructionSyntax.range_bound.
 Local Abbreviation Ext:=(binary GExtend).
@@ -21,7 +21,6 @@ Local Abbreviation fresh:=(unary TVar Zero).
 Local Abbreviation raw_model N T:=(ArithmeticRawReplacementProgram.model (worker_bound N) (syntax_table N) (Succ (syntax_bound N)) T (Succ (worker_bound N))).
 Local Abbreviation original N op xs:=(ArithmeticCheckerFacts.fact (syntax_table N) (Succ (syntax_bound N)) op xs).
 Local Abbreviation worker N op xs:=(ArithmeticHereditaryFacts.fact (worker_table N) (Succ (worker_bound N)) op xs).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition slots N T n k E F u w t h v x (i:nat):=match i with
  |0=>syntax_bound N|1=>syntax_table N|2=>worker_bound N|3=>worker_table N|4=>worker_bound N|5=>T
  |8=>n|9=>Succ k|10=>Ext E u|11=>Ext F w|12=>fresh|13=>h|14=>t|15=>x|16=>v|17=>u|_=>Zero end.

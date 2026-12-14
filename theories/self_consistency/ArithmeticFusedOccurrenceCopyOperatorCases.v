@@ -2,7 +2,7 @@
     lambda is either the physical image of a previous lambda, already
     priced, or the shifted earlier argument selected at this cutoff. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticRankedRedexCases ArithmeticRankedRedexProgram ArithmeticRankedCompactRows ArithmeticUniformRankedNodes ArithmeticUniformStampObservers
  ArithmeticSelectedStampViews ArithmeticOffsetShiftEnvelopes ArithmeticOccurrenceCopyDescent ArithmeticUniformSweepBetaSource ArithmeticUniformSweepSite ArithmeticUniformSweepProvenance ArithmeticUniformSweepEffects
  ArithmeticFusedOccurrenceCopyActiveLayer ArithmeticFusedOccurrenceCopyOperatorView ArithmeticFusedOccurrenceCopyCapturedQuery ArithmeticFusedOccurrenceCopyDeadline ArithmeticFusedOccurrenceCopyChoice
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedOccurrenceCopyOperatorCases.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases.
+ ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models. Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame.
 Local Abbreviation key:=ArithmeticFusedOccurrenceCopyRequests.key. Local Abbreviation motive:=ArithmeticFusedOccurrenceCopyShiftQuery.motive. Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation view:=ArithmeticFusedOccurrenceCopyOperatorView.cell. Local Abbreviation loc:=ArithmeticFusedOccurrenceCopyActiveLayer.location.
@@ -18,7 +18,6 @@ Local Abbreviation hit:=ArithmeticFusedOccurrenceCopyChoice.picked. Local Abbrev
 Local Abbreviation lex:=ArithmeticFusedSelectedOrigins.motive. Local Abbreviation full Q:=(ArithmeticFusedOccurrenceCopyDeep.observed lex Q). Local Abbreviation call:=ArithmeticUniformSweepProvenance.call.
 Local Abbreviation site:=ArithmeticUniformSweepSite.site. Local Abbreviation guard:=ArithmeticUniformStampObservers.guard_size. Local Abbreviation limit:=ArithmeticOffsetShiftEnvelopes.limit.
 Definition fields (z:fs) cut y l g t a cap fg fh (v:bool) j:=nth j[z 1;cut;y;l;g;t;a;z 2;z 4;cap;fg;fh;z 0;z 6;first_flag(Application v)z]Zero.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let r:=constr:(and_right _ _ _ H) in get r].
 Theorem from_application G Q p cb P s r old d v z f x j i fl xl cap fg fh xg xh k y l g
  (F:frame G p old s d r P)(M:derives G(cm cb))(L:loc G(motive Q)p cb P s r false v z f x j i fl xl cap fg fh xg xh k y l g):
  view G p cb P s r old d(fields z k y l g f fl cap fg fh v).

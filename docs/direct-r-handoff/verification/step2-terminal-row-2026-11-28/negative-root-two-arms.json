@@ -1,0 +1,118 @@
+{
+  "scope": "From the relativized original negative trace, two supplied boundary arms of arbitrary lengths bounded by the actual binary length plus one yield a bounded rectangle of superdevelopment edges. Producing the arms at signed transitivity and returning strict histories remain open. Twelve fresh modules, 10 closed reports, full recursive check and pristine comparison passed.",
+  "archive": "negative-root-two-arms.tar.gz",
+  "archive_sha256": "febb42fb0b0c303e29139f49c4850f6c0d46b5a1ffe6a6b51d5b8d7b98c07912",
+  "verification": {
+    "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+    "version_exit": 0,
+    "sources": {
+      "Credit": {
+        "sha256": "6299fbd9cd71b167844200dda46e30e55c5b478ed55c82baeacb0eacf2b187ca",
+        "vo": "6b58193eac7735913a4f545509c609f002a047d9d57e37be0989b76c820ab577",
+        "compile": "run-Credit.eKHVGJ",
+        "closed": 1
+      },
+      "Construction": {
+        "sha256": "a459ea9c70ef0b7eb88be921664557bd88385a0989acca6907f2b928311c0e00",
+        "vo": "da06d6460658084c9f152d34c44b5e3a2256db3f5c7a13f32d8aa89536cd7e5e",
+        "compile": "run-Construction.UZV7rR",
+        "closed": 1
+      },
+      "Iterate": {
+        "sha256": "ef033b2420a859ab8797ffe5585c3db6a786f8d212846035c653e3dc95b92d2e",
+        "vo": "8e503bc4b920b043821e9394a14c72f4cbebdd514501e8412d0b733c5ed52847",
+        "compile": "run-Iterate.GZsG7V",
+        "closed": 1
+      },
+      "Receipt2": {
+        "sha256": "138cdeff43ab22bfda0096b66b98d1ababc1e2bf7989e306cf80b1adcdce13f6",
+        "vo": "41ed84fd47925ecc398b554308fe6ab0c694c3b283374c31ee580115bfa8dafa",
+        "compile": "run-Receipt2.9P7XLc",
+        "closed": 1
+      },
+      "Rectangle": {
+        "sha256": "5cc46b6366dae54a104358cddf95b72216bb93d70a69e7aa3b3fed11a3b7405d",
+        "vo": "9ae1347dbd8a19721a34925d951aaa41b278384ba5cc62c53729f35eb3a1820e",
+        "compile": "run-Rectangle.CXhdsF",
+        "closed": 1
+      },
+      "World": {
+        "sha256": "f2441ae867b8b9e6489dde83250514e689faa4f257c1cae616f27b68ae490bd9",
+        "vo": "90a7a3f44409ee0c4ecd9ab738331413a8642ba502ab1e8a061f86980d41f8e2",
+        "compile": "run-World.O5SVGi",
+        "closed": 1
+      },
+      "Ledger": {
+        "sha256": "170f813a1ec6d14d46709e3905a8123c137413dbb37827bcec5dca8915cefb2b",
+        "vo": "7bf64a59bceb0d2b1f10a2c1af03fc35a59f9f1c1a080b84e573ed045cf864ce",
+        "compile": "run-Ledger.nG4QcM",
+        "closed": 1
+      },
+      "Caller": {
+        "sha256": "212c8d9b3e34ca750de67874965a975925c42ec8c5d26057f82f1e28e055ea47",
+        "vo": "17237b70a4517244d31e18daa36ee4f535b212fb08d8940922ef4effadd17794",
+        "compile": "run-Caller.8BR3MU",
+        "closed": 1
+      },
+      "Install": {
+        "sha256": "55b0d64da1b5c6c355847eb01b24eda423f821573fb0d7837751880bf516759a",
+        "vo": "e005fd32117cbed51b364e663e7026f2f5412d9fc06d81f4881677e4ed176e48",
+        "compile": "run-Install.IOwSL0",
+        "closed": 1
+      },
+      "Step": {
+        "sha256": "0e6be498bc15059fb5ddef2b8daac9639097888ff028a2fe9ce0a30185319bb0",
+        "vo": "7c65cfe01c774336e3174f187de28f5ee0973ef6bf03f57cc352d58bf7940305",
+        "compile": "run-Step.Aexdpr",
+        "closed": 1
+      },
+      "Terrain": {
+        "sha256": "c6707621cd6a10429f7c3fe25d18afba58efc8dd552c7c8c0f5a310209662688",
+        "vo": "bf024faeb7b00d8d2c38b01dd5592af8dbc85a375f7524ad369297c8af3b6dff",
+        "compile": "run-Terrain.AEIaAM",
+        "closed": 0
+      },
+      "Logic2": {
+        "sha256": "1d03b5bd772de19e4fd0fec1d95b7ba9416bb3ab268e6b271aefd91070422441",
+        "vo": "8cfe4be079a9e5e83560c33835764121abdb530daabd16ea65a836ff63420084",
+        "compile": "run-Logic2.OR2aCg",
+        "closed": 0
+      }
+    },
+    "compile_and_kernel_exit_counts": {
+      "1": 17,
+      "0": 14,
+      "124": 1
+    },
+    "kernel": {
+      "run-recursive.kElqiq": {
+        "exit": 0,
+        "mode": "recursive",
+        "cmp": 0,
+        "inventory": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+      }
+    },
+    "pristine": "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/combinatory-goal5-reentry-revision-2026-11-07/acceptance/pristine-inventory.txt",
+    "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "matched_project_source_count": 2453,
+    "different_cached_source": [],
+    "missing_project_glob": [],
+    "external_library_namespaces": [
+      "Corelib",
+      "Equations",
+      "Stdlib"
+    ],
+    "prior_archives_verified": {
+      "two-cell-receipt.tar.gz": {
+        "sha256": "887b6278e61161675d275a830e575dad793556ccaeeacbaef3f72bd45cfea0e8",
+        "matched_files": 205
+      },
+      "variable-row-receipt.tar.gz": {
+        "sha256": "c32fb22cb8dd775840f2b3d08d27044e14f48782d81deb05d6a01d4c2a1fd85f",
+        "matched_files": 283
+      }
+    },
+    "included_closed_reports": 10,
+    "checked_final_modules": 12
+  }
+}

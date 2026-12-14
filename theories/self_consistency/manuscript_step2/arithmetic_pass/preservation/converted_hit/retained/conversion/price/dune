@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptConversionPrice)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticDecoration ManuscriptArithmeticTyping
+  ManuscriptPassRounds ManuscriptPassCertificateCost ManuscriptOperandWeakening ManuscriptDeletionWalk
+  ManuscriptDeletionConversion ManuscriptPricedJoin ManuscriptPricedCuts ManuscriptRetainedEntry ManuscriptRetainedPrice
+  ManuscriptRetainedRecursive ManuscriptRetainedBudget ManuscriptApplicationPrice ManuscriptPricedErasure
+  ManuscriptPricedDeletion ManuscriptReachRoot ManuscriptRetainedRoot ManuscriptRetainedGeneral ManuscriptPricedLift))

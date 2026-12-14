@@ -1,7 +1,7 @@
 (** The first edge of each source redex history is exactly an original
     substitution of its normalized argument into its normalized body. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticDomainSyntax ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticFactTransport ArithmeticTypedEnvironment ArithmeticTypedEnvironmentSyntax
  ArithmeticReadbackNodeCases ArithmeticParallelPassNodeView ArithmeticParallelPassNodeAgreement ArithmeticParallelPassObservation ArithmeticParallelPassViewSyntax
@@ -18,9 +18,8 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticParallelPassObservation.ArithmeticParallelPassObservation
  ArithmeticParallelPassViewSyntax.ArithmeticParallelPassViewSyntax ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax.
+ ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax EAProofTactics.ProjectGet.
 Local Abbreviation root:=ArithmeticWorkerBodyParallelRoot.root.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition same_value G p q n t u (M:derives G (frame p)) (N:derives G (frame q)) (F:derives G (fixed p n t))
  (O:derives G (obs q n t u)):derives G (Eq u t).
 Proof. eapply (ArithmeticParallelPassFunctionality.observed G q p n t);[exact N|exact M|exact O|apply or_left,and_intro;[exact F|apply eq_reflexivity]]. Defined.

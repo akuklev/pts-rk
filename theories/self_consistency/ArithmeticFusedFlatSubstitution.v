@@ -2,7 +2,7 @@
     A computed flat zero replacement determines the ordinary sequential
     substitution. Its normal output constructs the sequential worker row. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticHereditaryProgram ArithmeticHereditaryFacts
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticIdentityReplaceSetup ArithmeticIdentityReplaceSyntax ArithmeticWorkerConstructionSetup
  ArithmeticWorkerConstructionSyntax ArithmeticWorkerBodyZeroOutputs ArithmeticWorkerBodyZeroProjection ArithmeticFusedZeroFrameWitnesses ArithmeticFusedZeroReplaySyntax
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedFlatSubstitution.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation original:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation renI:=ArithmeticIdentityReplaceSetup.rename_parameters.
 Local Abbreviation renP:=ArithmeticWorkerConstructionSetup.rename_parameters.
@@ -21,7 +21,6 @@ Local Abbreviation rec:=ArithmeticFusedReverseSubstitution.determined.
 Local Abbreviation operand:=ArithmeticFusedReverseSubstitution.input.
 Local Abbreviation sf N n t u y:=(ArithmeticHereditaryFacts.fact (worker_table N)(Succ(worker_bound N)) SubstituteForm [Zero;Zero;n;t;u;y]).
 Local Abbreviation rn:=rename_term.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Definition retained I P N k n F t h v ds:=And (ArithmeticIdentityReplaceSyntax.normal true I (Succ k) t)
  (And (ArithmeticWorkerConstructionSyntax.shifted P (Succ Zero) t h)
  (And (Le h (ArithmeticWorkerConstructionSyntax.range_bound P))

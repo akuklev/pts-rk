@@ -1,0 +1,91 @@
+{
+  "closed_reports": {
+    "Endpoint": 2,
+    "Fields": 1,
+    "Principal": 2,
+    "Receipt": 2
+  },
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "coverage_sha256": "41992f845afdeb50816c651eeab18303917b32e53f70988cf29011fd078d5b9a",
+  "direct": [
+    "Corelib.ssr.ssrunder",
+    "ManuscriptArithmeticDecoration.TagInduction",
+    "ManuscriptArithmeticDecoration.TagInductionChildren",
+    "ManuscriptArithmeticDecoration.TagInductionRules",
+    "ManuscriptArithmeticElaboration.LeafOccurrence",
+    "ManuscriptArithmeticElaboration.PassScopes",
+    "ManuscriptHitDeletion.Endpoint",
+    "ManuscriptHitDeletion.Fields",
+    "ManuscriptHitDeletion.Principal",
+    "ManuscriptHitDeletion.Receipt",
+    "ManuscriptReachComputation.Computation",
+    "ManuscriptReachDeletion.Contract",
+    "ManuscriptReachOperand.Concrete",
+    "ManuscriptReachOperand.Root",
+    "ManuscriptReachOperand.Standalone",
+    "ManuscriptReachPacket.Packet",
+    "ManuscriptReachPacket.Rows",
+    "ManuscriptReachRaw.Cuts",
+    "ManuscriptReachRaw.Endpoint",
+    "ManuscriptReachRaw.Induction",
+    "ManuscriptReachRaw.MarkLogic",
+    "ManuscriptReachRaw.Marks",
+    "ManuscriptReachRoot.Entry",
+    "ManuscriptReachRoot.Layout",
+    "ManuscriptReachRoot.Test",
+    "ManuscriptReachSetup.Endpoint",
+    "ManuscriptReachSetup.Models",
+    "ManuscriptReachSetup.Source",
+    "ManuscriptReachSetup.Standalone",
+    "ManuscriptReachSubstitution.Dependent",
+    "ManuscriptReachSubstitution.Generated",
+    "ManuscriptReachSubstitution.Inputs",
+    "ManuscriptReachSubstitution.Output",
+    "ManuscriptReachSubstitution.Transport",
+    "SourceInduction.Assembler",
+    "SourceInduction.LiteralChildren",
+    "SourceInduction.OriginalPackets",
+    "SourceInduction.PacketRows",
+    "SourceInduction.PacketSchedule",
+    "SourceInduction.SourceLengths",
+    "Stdlib.Arith.PeanoNat"
+  ],
+  "evidence_sha256": "0c8df2749e1dea8e84b2db093f564618fb92f8f52cd45b6326a1785f48d19f9e",
+  "kernel_log_sha256": "2e0f8368822d1ccf883fe6a6ca9b640ce46b740512be54e83eaeb1afbf3f60c0",
+  "loaded": 3283,
+  "module": "ManuscriptHitDeletion.Endpoint",
+  "ocaml": "4.14.2",
+  "parents": {
+    "docs/direct-r-handoff/verification/step2-parallel-continuation/reachable-deletion/receipt.json": "1f884e06675a9225708aedd52c0914083d900ce14ef5ecb9ac19465aa710e522",
+    "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/setup/verification/receipt.json": "4a57493e38864674f08e5309cccfd744f8add3e72c99bfe44351a58a1b1a8f06"
+  },
+  "prior_matches": 3242,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_count": 150,
+  "replay": [
+    "Extract check.py and kernel.py to _build/dec1-hit-deletion under the repository root. Both scripts use the existing pinned dependency cache and module sources in the repository.",
+    "python3 _build/dec1-hit-deletion/check.py Receipt Principal Fields Endpoint",
+    "python3 _build/dec1-hit-deletion/kernel.py"
+  ],
+  "rocq": "9.2",
+  "uncovered": 0,
+  "units": {
+    "Endpoint": {
+      "object": "ecbc29b08e4a5964cf524d38f3c559f31b953c53bcfff21640e1a13b29696bcf",
+      "source": "3a2d0c7d44b32099b1d9f9557a181193cad47a07fb8b4c0c42a6dadc51326ef7"
+    },
+    "Fields": {
+      "object": "4848ea1cf9e2efd7a44df79b4928d3a3f2ff44e379a3829c88e80b532d022cc0",
+      "source": "9ce08ab9be46c5977a250b3c5ee0f209d68a699ddbaaa3ea45498b69f2db59d8"
+    },
+    "Principal": {
+      "object": "175ff9097417ac917762bbc427919e19ec66a83f5ca93ac00ce043806a814983",
+      "source": "506189b6124b787db17057b61de0a45992101f9ed4122c1bfb07caf4efe85425"
+    },
+    "Receipt": {
+      "object": "45511f9d0f9a400e76f8a5925ecea1aa539a1372519a2c55f4177acdb31b1a5a",
+      "source": "70b766e9e0e85fa9dffbcad5d7f0f08e4dfe7b9a75ea9b1607d13f0c79648eb2"
+    }
+  }
+}

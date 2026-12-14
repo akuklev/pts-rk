@@ -2,7 +2,7 @@
     Every link is recovered at the original row and checked again at the
     reduced digit width. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticDomainSyntax ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticDigitSubstitution ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution
  ArithmeticTowerSyntax ArithmeticTowerRowSyntax ArithmeticTowerRowValues ArithmeticTowerPrefixDigits ArithmeticSourceWindowBudget ArithmeticNormalHistoryTraversal
  ArithmeticFusedZeroFrameWitnesses ArithmeticCallBounds ArithmeticSourceModelWitnesses.
@@ -12,7 +12,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticTowerSyntax.ArithmeticTowerSyntax ArithmeticTowerRowSyntax.ArithmeticTowerRowSyntax ArithmeticBoundedDigits.ArithmeticBoundedDigits
  ArithmeticBoundedDigitSubstitution.ArithmeticBoundedDigitSubstitution ArithmeticTowerPrefixDigits.ArithmeticTowerPrefixDigits.
 Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac carry m H law:=let e:=fresh in pose proof (m _ H) as e;rewrite law in e;exact e.
+Local Ltac carry m H law := ea_transport m H law.
 Definition node_intro G U b v i x (B:derives G (Le x v)) (D:derives G (digitF U b i x)) (V:derives G (value U b v i x)):derives G (node U b v i).
 Proof. rewrite node_exact;apply (ex_intro _ _ x);unfold inst;cbn [subst_formula subst_term replace_zero];rewrite selected_subst,!instantiate_shift_term;
  apply and_intro;[exact B|apply and_intro;assumption]. Defined.

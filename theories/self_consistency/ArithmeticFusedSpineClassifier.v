@@ -2,7 +2,7 @@
     its low sort. The same finite frame computes its formation judgment
     without a new observer or an assumption about the caller's next use. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryProgram ArithmeticHereditaryFacts
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedEnvironment ArithmeticTypedSingleSetup ArithmeticTypedLiftSetup ArithmeticTypedSingleOperations ArithmeticTypedDestinationCarriers
@@ -32,7 +32,7 @@ Local Abbreviation limit:=ArithmeticFusedDataEnvironment.limit.
 Local Abbreviation prev:=ArithmeticFusedSpineCertificate.state.
 Local Abbreviation given:=ArithmeticFusedSpineCertificate.point.
 Local Abbreviation one:=(Succ Zero).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
+Import EAProofTactics.ProjectGet.
 Definition source_cover G O K J k C n D m L e (H:derives G (ArithmeticFusedReturnedFrameChoice.input O K J k C n D m L e)):derives G (Le (syntax_bound O)(syntax_bound J)).
 Proof. eapply ArithmeticFusedReturnedFrameChoice.choose;[exact H|].
  intros Q f mv S w Root F obs;eapply transitive;[exact (ArithmeticFusedReturnedOrigin.models F ArithmeticFusedZeroFrameLeaves.source_syntax)|get obs].

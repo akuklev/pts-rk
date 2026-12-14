@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "59e66c6c319f67a37915a241ccff7be3e29449c531661f60352a8533a92a323b",
+  "closed_reports": {
+    "Pi1Limits.GroundDegree": 2,
+    "Pi1Limits.GroundDegreeCases": 3,
+    "Pi1Limits.GroundEmitRules": 1,
+    "Pi1Limits.GroundProofAtoms": 2,
+    "Pi1Limits.GroundProofBinders": 2,
+    "Pi1Limits.GroundProofCases": 2,
+    "Pi1Limits.GroundProofCostArithmetic": 1,
+    "Pi1Limits.GroundProofCostBinders": 4,
+    "Pi1Limits.GroundProofCostCases": 2,
+    "Pi1Limits.GroundProofCostDiagram": 3,
+    "Pi1Limits.GroundProofCostMatrix": 1,
+    "Pi1Limits.GroundProofCostPolynomial": 0,
+    "Pi1Limits.GroundProofCostTerms": 2,
+    "Pi1Limits.GroundProofCostTree": 1,
+    "Pi1Limits.GroundProofDiagram": 3,
+    "Pi1Limits.GroundProofLogic": 2,
+    "Pi1Limits.GroundProofMatrix": 2,
+    "Pi1Limits.GroundProofOrder": 2,
+    "Pi1Limits.GroundProofRanks": 3,
+    "Pi1Limits.GroundProofSubstitution": 2,
+    "Pi1LimitsProbe.Resources": 1
+  },
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "direct": 24,
+  "inherited": 525,
+  "loaded": 549,
+  "marked": 41,
+  "members": 82,
+  "parent": "31394b58f63e960f8dbd835cf9a854feddb6f6cc15ca2ba07ebd0626d2e93027",
+  "pristine": 150,
+  "uncovered": 0,
+  "units": {
+    "Pi1Limits": 20,
+    "Pi1LimitsProbe": 1
+  }
+}

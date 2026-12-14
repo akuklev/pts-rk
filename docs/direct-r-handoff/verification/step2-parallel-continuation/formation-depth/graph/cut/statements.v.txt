@@ -1,0 +1,82 @@
+(* CutApplication.original *)
+Theorem original G X W R V H Q S b U0 K d D A B t u y cs g
+ (c:=code d D A B t u y cs)(a:=fixed W R V H Q S b c U0 K)
+ (sites:CutFrames.primitive X)(fund:derives G(CutCollect.available a))(room:derives G(CutFrames.reserve X a))
+ (M:derives G(model W R(Succ W)))(width:derives G(Le W b))
+ (offset:derives G(ArithmeticOffsetShiftProgram.model U0 S(Succ Q)K(Succ U0)))
+ (source:derives G(rr W R Tree[c;subject d D t u y]))
+ (operator:forall J f p,mv G J f->derives J(rr(rn f W)(rn f R)Tree[p;tj(rn f d)(rn f D)(rn f t)(pi(rn f A)(rn f B))])->
+ derives J(MeasuredRow.pack(rn f W)(rn f R)(rn f V)(rn f H)(tj(rn f d)(rn f D)(pi(rn f A)(rn f B))(U(rn f g)))p)):
+ derives G(result W Q S V H d D y c).
+
+(* CutFrames.cut *)
+Theorem cut G X W R V H Q S b cap q d D A ds u B g U0 K c h y
+ (e:=CutCodomain.window W R V H Q S b cap q d D A ds u B g U0 K)
+ (sites:primitive X)(room:derives G(reserve X e))(source:derives G(model W R(Succ W)))(fund:derives G(CutCollect.available e))(width:derives G(Le W b))
+ (offset:derives G(ArithmeticOffsetShiftProgram.model U0 S(Succ Q)K(Succ U0)))
+ (operand:derives G(fact R(Succ W)Tree[q;tj d D u A]))(family:derives G(fact R(Succ W)Tree[c;CutCodomain.old e]))
+ (measured:derives G(Depth.tree V H c h))(sub:derives G(fact R(Succ W)Substitute[Zero;u;B;y]))
+ (paid:derives G(Le(CutCodomain.root_cost q h)cap)):
+ derives G(MeasuredRow.pack Q S V H(CutCodomain.dest e y)(CutCodomain.root_cost q h)).
+
+(* CutFrames.primitive *)
+Definition primitive X:=CutWalk.adapters(CutCodomain.relation opened)(ambient X).
+
+(* CutFrames.geometry *)
+Definition geometry (e:env):=And(Eq(e 0)(e 5))
+ (And(Eq(e 10)(tj(e 12)(e 13)(e 16)(e 14)))(And(Eq(e 11)(e 9))(And(Le(e 1)(e 7))
+ (ArithmeticOffsetShiftProgram.model(e 19)(e 6)(Succ(e 5))(e 20)(Succ(e 19)))))).
+
+(* CutFrames.reserve *)
+Definition reserve (X:costs)(e:env):=RoundLogic.call (inequalities X) [e 1;e 7;e 8;e 5;e 3;e 19](fun _=>Zero).
+
+(* CutWalk.adapters *)
+Definition adapters req X:=forall G mode e v s k a ps Z,
+ derives G(subst_formula e X)->derives G(CutBranches.setup e)->derives G(CutState.ready req mode e v s)->
+ derives G(Eq(RuleGraph.label k a)(v 1))->
+ derives G(Eq(MeasuredGraft.digit(RuleGraph.label k a)(RuleGraph.key k a)ps)(v 0))->
+ derives G(RuleGraph.guard(e 1)(e 2)k a)->derives G(RuleGraph.tests k a)->
+ length ps=length(RuleGraph.kids k a)->CutPlan.source_children G e v ps(RuleGraph.kids k a)->
+ (forall J f,mv G J f->CutPlan.plan J req mode(act f e)(act f v)(rn f s) k(act f a)(map(rn f)ps)->
+ derives J(rename_formula f Z))->derives G Z.
+
+(* CutWalk.run *)
+Theorem run G req X mode e v s (bounded_req:forall b,bounded(req b))(A:adapters req X)(extra:derives G(subst_formula e X))
+ (F:derives G(CutBranches.setup e))(fit:CutRequests.fit G e v)(D:derives G(CutState.ready req mode e v s)):
+ derives G(CutState.answer e(v 3)s).
+
+(* CutPlan.plan *)
+Inductive plan G req (mode:bool)(e v:env)s k (a:env) ps:Type:=
+| Base (context_rule:k=RuleGraph.empty \/ k=RuleGraph.extend)
+ (same:derives G(Eq(v 6)(v 3)))
+| Replay (fresh:env)(t:term)(predecessor:derives G(Eq(Succ t)s))
+ (label:derives G(Eq(RuleGraph.label k fresh)(v 3)))(limits:Workspace.small G fresh(e 7))
+ (guards:derives G(RuleGraph.guard(e 5)(e 6)k fresh))(checks:derives G(RuleGraph.tests k fresh))
+ (ports:forall i j,nth_error(RuleGraph.kids k fresh)i=Some j->
+ CutBranches.port G req mode e v(at_slot ps i)(at_slot(RuleGraph.kids k a)i)j)
+| Selected (cut:mode=true)(variable:k=RuleGraph.variable)(ctx:term)
+ (view:selected_port G req e v(at_slot ps 0)(at_slot(RuleGraph.kids k a)0)ctx).
+
+(* CutCredit.donor *)
+Lemma donor G z q t h k (child:derives G(Le(Succ t)h))(base:derives G(Le k(cut z q t))):
+ derives G(Le(Succ(weak k q))(cut z q h)).
+
+(* CutBinder.descend *)
+Theorem descend G (cut:bool)e T base i v
+ (history:derives G(CutSpine.path cut e T base i(CutSpine.tip v)))
+ (fit:forall j,j<12->derives G(Le(v j)(CutSpine.word e)))
+ (old:derives G(Le(CutSpine.tip v)(CutSpine.word e)))(new:derives G(Le(CutSpine.next v)(CutSpine.word e)))
+ (n:derives G(rr e Natural[v 0;v 5]))(sn:derives G(rr e Natural[v 7;Succ(v 5)]))
+ (m:derives G(rr e Natural[v 2;v 6]))(sm:derives G(rr e Natural[v 8;Succ(v 6)]))
+ (domain:derives G(CutSpine.act_term cut e i(v 4)(v 10)(v 11)))
+ (operand:derives G(if cut then rr e Shift[Zero;v 4;v 9] else Eq(v 4)(v 9))):
+ derives G(CutSpine.path cut e(append e T i(CutSpine.next v))base(Succ i)(CutSpine.next v)).
+
+(* CutBinder.borrow *)
+Theorem borrow G e T m a s j y
+ (w:=live e T m a s)(x:=donor_base e a m)
+ (history:derives G(CutSpine.path true e T(CutSpine.cut_base e)m(CutSpine.tip a)))
+ (crossed:derives G(Le m(e 1)))(word:derives G(Le x(CutSpine.word e)))
+ (fit:forall i,i<19->derives G(Le(w i)(e 0)))
+ (action:derives G(CutFrames.syntax false e w j y)):
+ derives G(CutRequests.match_frame(CutCodomain.relation CutFrames.opened)false e(fresh_tape e x)j y(cj(a 2)(a 3))).

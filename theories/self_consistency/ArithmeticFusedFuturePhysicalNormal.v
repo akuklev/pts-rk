@@ -1,7 +1,7 @@
 (** Compact operational outputs already carry normality and identity readback in
     the original target input model, at the price prepaid before choosing it. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDiscreteOrder ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDiscreteOrder ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticCallBounds ArithmeticScopeCarrier ArithmeticNormalCallBounds ArithmeticStructuralCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinderPrefixes ArithmeticHereditaryProgram ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticWorkerConstructionSetup ArithmeticWorkerConstructionOperations ArithmeticHereditaryNaturalitySetup ArithmeticOffsetEnvironmentSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetSetup ArithmeticTypingOffsetReamount ArithmeticTypedOffsetPrefix
  ArithmeticFixedOriginInterpretation ArithmeticOffsetSubstitutionSetup ArithmeticSupportedLiftNumerics ArithmeticUniformRawReplacement ArithmeticPolynomialEnvironmentScopeRecovery ArithmeticJointEnvironment
@@ -25,7 +25,7 @@ Module Z:=ArithmeticFusedFutureLiftedBudget.ArithmeticFusedFutureLiftedBudget.
 Module U:=ArithmeticFusedFutureCurrent.ArithmeticFusedFutureCurrent.
 Module C:=ArithmeticFusedFutureComputedEntry.ArithmeticFusedFutureComputedEntry.
 Local Abbreviation one:=(Succ Zero).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Local Ltac piece H:=solve [field H].
 Module H:=ArithmeticFusedFuturePhysicalChild.ArithmeticFusedFuturePhysicalChild.
 Module A0:=ArithmeticFusedBinderAssembly.ArithmeticFusedBinderAssembly.

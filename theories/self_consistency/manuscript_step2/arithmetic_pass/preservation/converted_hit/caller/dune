@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptHitCaller)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptArithmeticPass
+  ManuscriptArithmeticTyping ManuscriptErasureScope ManuscriptErasureLifting
+  ManuscriptErasureSubstitute ManuscriptFixedSubstitute ManuscriptUntaggedErasure ManuscriptCompactGuards
+  ManuscriptProbeTelescope AgreementIntegration ManuscriptPassLabels ManuscriptPassJoins ManuscriptPositiveRouting ManuscriptHitFamilies ManuscriptOperandWeakening ManuscriptSourceSix ManuscriptHitLookup ManuscriptHitGeneration ManuscriptHitCommon
+  ManuscriptDeletionWalk ManuscriptDeletionConversion ManuscriptDeletionSeed))

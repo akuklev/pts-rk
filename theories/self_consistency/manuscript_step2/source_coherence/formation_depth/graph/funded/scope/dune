@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptCutScope)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptFormationGraph ManuscriptCutTip ManuscriptFundedDepth
+  ManuscriptArithmeticPass ManuscriptObservationCost ManuscriptPassRounds))

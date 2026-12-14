@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptRetainedOperatorSpine)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptArithmeticDecoration ManuscriptArithmeticEquations ManuscriptArithmeticTyping
+  ManuscriptPassRounds ManuscriptPassLabels ManuscriptPassPreservation ManuscriptDegreeDescent
+  ManuscriptPositiveDescent ManuscriptPrincipalLambda ManuscriptConvertedOperator ManuscriptRetainedOperator
+  ManuscriptRetainedOperatorPath))

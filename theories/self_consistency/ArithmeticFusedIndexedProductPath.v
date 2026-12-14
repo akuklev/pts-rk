@@ -1,7 +1,7 @@
 (** Project every bounded graded prefix of an actual product into its two
     dependent formation prefixes. The codomain takes the same table at Succ k. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionAssociativity
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticBoundedBlockMapping
@@ -26,7 +26,7 @@ Local Abbreviation core p:=(W.core (T.world p)). Local Abbreviation node:=Arithm
 Local Abbreviation pi:=(binary TPi). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation grd p b j:=(fact (Q.src_original (core p)) (Succ (Q.src_bound (core p))) Natural [b;j]).
 Local Abbreviation rn:=rename_term. Local Abbreviation sb:=subst_term.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
+Import EAProofTactics.ProjectField.
 Definition value p a n D b c u U:=exists_block 2 (Q.offset_bound (core p))
  (E.point (S0.lift 2 p) (up 2 a) (up 2 n) (up 2 D) (up 2 b) (up 2 c) (up 2 u) (up 2 U) (Var 1) (Var 0)).
 Lemma point_ren p a n D b c u U A B f:rename_formula f (E.point p a n D b c u U A B)=

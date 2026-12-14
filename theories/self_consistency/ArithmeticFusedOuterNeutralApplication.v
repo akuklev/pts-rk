@@ -1,7 +1,7 @@
 (** The compact worker computes a neutral parent from the two actual child
     calls. Its preallocated reset budget pays for both constructor heads. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticAdditionCancellation ArithmeticDiscreteOrder
  ArithmeticDigitBounds ArithmeticParallelPassBudget ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryProgram ArithmeticHereditaryConstructors ArithmeticHereditaryNormalSetup
@@ -20,7 +20,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation app:=(binary TApp). Local Abbreviation sort:=(unary TSort).
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation rr s v t x:=(replaced (K s) (Succ Zero) (depth v) (env v) t x).
@@ -29,7 +29,6 @@ Local Abbreviation core s:=(ArithmeticTypingOffsetParameters.src_bound (target s
 Local Abbreviation num s a i:=(fact (ArithmeticTypingOffsetParameters.src_original (target s)) (Succ (core s)) Natural [a;i]).
 Local Abbreviation value m:=(ArithmeticFusedRankOneResetReplay.value (ArithmeticFusedRankOneReplaySyntax.sibling m)).
 Local Abbreviation allowance s:=(ArithmeticFusedEnvironmentWidth.limit (bound s)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let o:=constr:(and_right _ _ _ h) in field o].
 
 Definition allowance_value G m:derives G (Le (ArithmeticFusedEnvironmentWidth.limit m) (value m)).
 Proof.

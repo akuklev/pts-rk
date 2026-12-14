@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptSignedProduct)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptFormationGraph ManuscriptFormedBinder
+  ManuscriptFullCutApplication ManuscriptAnnotatedEquality ManuscriptFinalConv ManuscriptBinderSources
+  ManuscriptFinalCompletion ManuscriptSignedBinders ManuscriptProductDriver ManuscriptSignedAnchor
+  ManuscriptAnchoredApplication ManuscriptAnnotatedHandlers ManuscriptProductShapes
+  ManuscriptProductDigit ManuscriptProductInversion ManuscriptFinalRoot ManuscriptAnnotatedRetag
+  ManuscriptLambdaTransport))

@@ -2,7 +2,7 @@
     Scopedness of the same code is recovered in the independent offset
     observer, and each original entry gives the typing at all prefixes. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallSyntax
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticNormalizedProgram ArithmeticRelativeModelCarrier ArithmeticJointEnvironment
  ArithmeticWorkerConstructionSetup ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypingOffsetParameters
@@ -22,7 +22,7 @@ Local Abbreviation env0 P T:=(J.environment (source P) (K P) T (width P) one (ar
 Local Abbreviation ctx P:=(ArithmeticCheckerFacts.fact (syntax_table (source P)) (Succ (syntax_bound (source P))) Context [arity P;domain P]).
 Local Abbreviation orig P T i A u V:=(J.value (source P) (K P) T one (arity P) (domain P) (depth P) (context P) (env P) i A u V).
 Local Abbreviation look P i A:=(lookup (source P) (domain P) i A).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+Import EAProofTactics.ProjectField.
 Definition ready P T:=And (models P) (And (conditions T) (And (Le (syntax_bound T) (Q.src_bound (prefixes P))) (Le (normal_bound T) (Q.src_bound (prefixes P))))).
 Lemma ready_ren P T f:rename_formula f (ready P T)=ready (ren f P) (rename_parameters f T).
 Proof. unfold ready;cbn [rename_formula];rewrite models_ren,conditions_rename;reflexivity. Qed.

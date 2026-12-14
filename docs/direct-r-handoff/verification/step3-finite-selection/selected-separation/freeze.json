@@ -1,0 +1,27 @@
+{
+  "registrations": {},
+  "units": {
+    "HSepAdapter.Rename": "a846889f89c99960f4455e9fda1de7ecf820835e03dbae645ef8fa682360096c",
+    "HSepAdapter.Positive": "d8c3e0dfa8175e2158e6d0c88d45f2fec8418688fbd1b5cca525009571006c3c",
+    "HSepAdapter.Spine": "4a329f83174e708abb8ebfa84e1ef7dd766735af6796a3013e8eb35c3494b281",
+    "HSepAdapter.Graph": "5da0e3e92302a4dec270ce50cb4a60036e41a6e22bddf313b03862224a58fdfd",
+    "HSepAdapter.Trace": "6ef775b30e973fa1b29808a3a94b4d8fc0a1737fd9f2752b6fcb145aaca56e8d",
+    "HSepAdapter.Named": "549868c772297a6a68b8f3a7081f857363a1e6bbccf30e0a921c2ba812e25112",
+    "HSepAdapter.Value": "5837c80dbeee100718d4482d66fe3380ac43625eb20d0c01cf8f0dc39a4c40e9",
+    "HSepAdapter.Parameters": "6cf69d56fd7a9f66990e5594af0d236b46ae837c906d7a7db68dc513f7cee01a",
+    "HSepAdapter.Body": "313aebc46f6829b05a5bd2614d340103f7ed1b8f3f3b7ca0fcb2068cd05a927d",
+    "HSepAdapter.Writer": "c39bb75d20940ce1e747a4343acad7da0127c520a05329878955063e543bdc5b",
+    "HSepAdapter.Endpoint": "79dfa2900b26f322aa3698f900437115e47ccf01a967676d07781a5806b5f416",
+    "HSepAdapter.AtGraph": "156d6bf939c82c46ba7222f8691e5859af72f5a4f0b0b57a4cfe8012bf9d9a29",
+    "ModelData.QueryColumn": "94c1ec291913960992adc3a29beb819aec2bf1b05c139fcac30434ec8e550f09",
+    "ModelData.QuerySlice": "8f524f0ba2deafcd7a12ebd5b5f771d9f4220f0294b23131b8cad006dc748682",
+    "ModelData.QuerySeparation": "c6b118882ca997b6b61d6c6fdd76392c6a9df51754b450bb73e02c5fee00065a",
+    "Algebraic.Domain": "202f18c5d559dab6e616975f3b88de21326a270c6bfe52477492edad193204d2",
+    "Algebraic.Lines": "079e1ad92e23a74150f9d1b416a9b0278bae9d1bee3df36c5f5065e4f7453d07",
+    "Algebraic.Endpoint": "875dd996dc24fff1e007776ba03fa57a472a30d1f48616915418aeeec0bcf41b",
+    "Algebraic.Separation": "4372d29bf155dcfaa71d3c323a2f8624ad3a0dd77b6c4bff68ffc64d772aff77",
+    "ModelTruth.Translate": "3464b3dfbfa090af2a99eb8d202d8ccb4505fb817fbe2574a0fa10527c1e8c13",
+    "ModelTruth.Bridge": "1bf5bc3bac94025d2de176d422d6ea29d153fc57e8cca3a534a41aca86e4613a",
+    "ModelTruth.Connectives": "fbb46fbb72d02c0b2f0f14a4926e5507acbe0b73b086e3829e0141d2a820c60d"
+  }
+}

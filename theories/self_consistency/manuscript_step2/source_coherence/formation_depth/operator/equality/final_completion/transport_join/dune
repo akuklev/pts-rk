@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptAdjacentJoin)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptAdjacentTransport ManuscriptAnnotatedRetag
+  ManuscriptArithmeticDecoration ManuscriptArithmeticPass ManuscriptChangedDomain
+  ManuscriptFormationGraph ManuscriptFormationHeight ManuscriptFullCutObserver ManuscriptMeasuredCut
+  ManuscriptMeasuredRebase ManuscriptMeasuredRoot ManuscriptObservationCost ManuscriptShiftSchema
+  ManuscriptSourceSix ManuscriptStandaloneWeak ManuscriptTransportBoard ManuscriptTransportCut))

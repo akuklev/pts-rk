@@ -2,7 +2,7 @@
     with a second lambda. Its body uses the actual shifted argument and
     successor cutoff in the underlying substitution. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticCallSyntax ArithmeticFactTransport
  ArithmeticPairDeductions ArithmeticOffsetShiftCoherenceSetup ArithmeticOffsetShiftEnvelopes ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticUniformRankedNodes ArithmeticUniformLambdaView ArithmeticUniformStampObservers
  ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceBinderAction ArithmeticSelectedStampProgram ArithmeticSelectedStampViews ArithmeticOffsetGradeRecovery
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicRetainedGrades.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation lam:=(binary TLam). Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp.
 Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models. Local Abbreviation move:=ArithmeticOccurrenceCopyDescent.move.
 Local Abbreviation row:=ArithmeticUniformStampObservers.row. Local Abbreviation models:=ArithmeticUniformStampObservers.models.
@@ -18,7 +18,6 @@ Local Abbreviation ps:=ArithmeticUniformRankedNodes.pars. Local Abbreviation lim
 Local Abbreviation guard:=ArithmeticUniformStampObservers.guard_size. Local Abbreviation part:=ArithmeticUniformLambdaView.parts.
 Local Abbreviation sel p n k t l g:=(ArithmeticSelectedStampProgram.selected (p 9)(guard p) n k t l g).
 Local Abbreviation scoped p n t:=(ArithmeticCheckerFacts.fact (p 3)(Succ(p 1)) Scope [n;t]).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in get V].
 Definition below G p q box d n x l g h shifted cap m t b i f e N u a j flag k
  (P:derives G (models p))(Q:derives G (models q))(M:derives G (cm box))
  (arg:derives G (row p d n x l g h))(scope:derives G (scoped p n x))

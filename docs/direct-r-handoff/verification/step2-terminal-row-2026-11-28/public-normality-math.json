@@ -1,0 +1,81 @@
+{
+  "archive": "public-normality-math.tar.gz",
+  "archive_sha256": "3ffad30ecc0345b960ff5f5e45c91b06a3472ea3e055b8554607ce26ac032904",
+  "audit": "Mac original PTS diagnostic and conditional public EA deductions",
+  "compiler_logical_modules": {
+    "PTSrk.SelfConsistency.ArithmeticAtomicRankedHistories": {
+      "closed": [
+        "ArithmeticAtomicRankedHistories.history",
+        "ArithmeticAtomicRankedHistories.first_is_final"
+      ],
+      "compile_log_sha256": "251dc4cee01e3d249a29a6abb70e447bd5f01385727b9ae4dbb62da0f249e6e4",
+      "object_sha256": "c451cef53693f055a182c982d308718d0f80e746eefff6cf171f60c3bcafc637",
+      "source_sha256": "595a7cc1ccd4a4b8de05f1bcbe0397c474aa7713d2c9e5d62369eb610fd5ef0a"
+    },
+    "PTSrk.SelfConsistency.ArithmeticGradedSourceReadback": {
+      "closed": [
+        "ArithmeticGradedSourceReadback.staged"
+      ],
+      "compile_log_sha256": "edcf214aeabb48c557e38200a0de95327b224a3042156da837d2a11927b91f8c",
+      "object_sha256": "f8f60902cd1d127e62e4683c59b502f0993bd1585d69e2e9ff5b1a9bae3bafcc",
+      "source_sha256": "59f4a9de65b256e8d7b0e316a31c2cd9bf1553b499d038f0194476986cd53810"
+    },
+    "PTSrk.SelfConsistency.ArithmeticRankedEndpointObservation": {
+      "closed": [
+        "ArithmeticRankedEndpointObservation.zero",
+        "ArithmeticRankedEndpointObservation.atomic"
+      ],
+      "compile_log_sha256": "db88f78d39e807ffc495a033d5d6a1e57e7a6a278773697c278ca1fca3d94bc3",
+      "object_sha256": "3904f298be22480b016b156eefa3d3773a9e3430e344fe314c64969e2783c4d1",
+      "source_sha256": "6afc2feea16cacf9e8fe11b2e0a5e70b7d7f695849d3b8242d8b6dbf41986f91"
+    },
+    "PublicNormality.Gate": {
+      "closed": [
+        "beta",
+        "application"
+      ],
+      "compile_log_sha256": "0819b582c95b41495e6f6c9088284b0e6632c21211faa4fab0c0ee9afed2702d",
+      "object_sha256": "7940da1d3eb4bbc8a81d3935406c8cf6388e85637f5cde701cf9b186d9f5d966",
+      "source_sha256": "f74a604184f2b631eb9e7fa3c8de9e00f333470dd0a7588042fe38e8a6a78af3"
+    },
+    "PublicNormality.HighGate": {
+      "closed": [
+        "paired_budget",
+        "D_wf",
+        "after_first_typing",
+        "redex_grade_both",
+        "first_and_last",
+        "deep_typed",
+        "rank_staircase",
+        "staircase_digits",
+        "paired_reachable",
+        "staircase_outer_typing"
+      ],
+      "compile_log_sha256": "f990327820c7e0de2c2185fa0c21ec662d961c689506a2b21b1afe9a2f285d04",
+      "object_sha256": "db9b05a6034ad2d4b5f12a5b4e8d9813c44145e4fd8de63c0876d6e03e359519",
+      "source_sha256": "cf5613406f98a455b619196ba1303bd63a7cf78328b5084400538fa8e5f84acc"
+    },
+    "PublicNormality.PublicSuffix": {
+      "closed": [
+        "portable"
+      ],
+      "compile_log_sha256": "87cfcb0a14392dd6b4e228f77aa32000a4c5fc18b6e6aff0e32537086012eaee",
+      "object_sha256": "617475a28a69c948cdfcb4d092526040bfd98740325e80d4f2cfe1b21691cb29",
+      "source_sha256": "12e9c4a407cfd474b8615e76223fcb3edb658f74785d424f5a98c4f2621de95c"
+    }
+  },
+  "finding": "Source stamps for the actual first pair remain open. The public observations fund recovery in the destination from a fresh ranked observer. Normality at the public deadline follows from those stamps and their pass rules.",
+  "kernel_log_sha256": "3a92bb22ead5c4e25d19fb362bf3d9cac2eba3e0c58a2b3a1d6e4ebde6d59fdc",
+  "opens": [
+    "actual bounded grade provenance at the booked first digits and preservation on their observed passes",
+    "remaining public normalized endpoint typings"
+  ],
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "public_mac_receipt_sha256": "a480fd312f2e935337052fc165825af19316b5c27fa1958b979ae24818ea26b5",
+  "source_set": {
+    "Gate.v": "f74a604184f2b631eb9e7fa3c8de9e00f333470dd0a7588042fe38e8a6a78af3",
+    "HighGate.v": "cf5613406f98a455b619196ba1303bd63a7cf78328b5084400538fa8e5f84acc",
+    "PublicSuffix.v": "12e9c4a407cfd474b8615e76223fcb3edb658f74785d424f5a98c4f2621de95c"
+  },
+  "source_set_sha256": "2b8e4772fb46de66ba80e4207f22eefed69054ddc21e6b4b56593d3c29b535ba"
+}

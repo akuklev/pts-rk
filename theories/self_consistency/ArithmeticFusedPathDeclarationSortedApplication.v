@@ -2,7 +2,7 @@
     cannot be a product or a lambda, even when its normality was only
     available in a different checker from the original typing table. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets
  ArithmeticFusedPathDeclarationApplicationSource ArithmeticRankStampGrade ArithmeticTypingLeafValues ArithmeticNaturalFunctionality ArithmeticTreeDeductions
  ArithmeticSuccessorDeductions ArithmeticMaximumFunctionality ArithmeticSortedHeadExclusion ArithmeticTypedSourceLeafPackets ArithmeticRelativeHornCases ArithmeticRelativeHornArguments
@@ -15,7 +15,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
 Module C:=ArithmeticFusedPathDeclarationApplicationSource.ArithmeticFusedPathDeclarationApplicationSource.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation rn:=rename_term. Local Abbreviation srt:=(unary TSort).
 Local Abbreviation pi:=(binary TPi). Local Abbreviation lam:=(binary TLam). Local Abbreviation xt:=(binary GExtend).
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
 Definition positive G Q n D A B c v (mq:derives G(conditions Q))(g:derives G(ArithmeticTypedSourcePackets.nat_value Q c v))
  (typed:derives G(ty Q n D(pi A B)(srt c))):derives G(Le(Succ Zero)v).

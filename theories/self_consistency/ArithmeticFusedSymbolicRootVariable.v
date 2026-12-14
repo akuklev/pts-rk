@@ -2,7 +2,7 @@
     classifier. The older-variable case reads its actual predecessor
     lookup, and the selected case reads the actual argument classifier. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedSymbolicVariableSource ArithmeticFusedSymbolicVariableTarget ArithmeticFusedSymbolicDeclarationRead ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicLambdaReturn
  ArithmeticCapturedBinderRows ArithmeticCapturedLowerEntry ArithmeticProjectedBinderWeakening ArithmeticSubstitutionVariableCases ArithmeticSelectedVariableClassifier ArithmeticShiftCancellation ArithmeticNormalReadIdentity
@@ -11,12 +11,11 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicRootVariable.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSubstitutionVariableCases.ArithmeticSubstitutionVariableCases.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSubstitutionVariableCases.ArithmeticSubstitutionVariableCases EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation xt:=(binary GExtend). Local Abbreviation var:=(unary TVar). Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation typed:=ArithmeticProjectedBinderWeakening.typed. Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
 Local Abbreviation get Q D i A:=(fact(syntax_table Q)(Succ(syntax_bound Q)) Lookup[D;i;A]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition selected G Q n D A U T raw h V (mq:derives G(conditions Q))(lk:derives G(get Q (xt D A)Zero T))(normal:derives G(norm Q n A))
  (op:derives G(row Q n Zero U T raw h V)):derives G(Eq A V).

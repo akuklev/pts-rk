@@ -1,0 +1,40 @@
+{
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "fresh_dir": "fresh-u8s50ldv",
+  "prior_receipt_sha256": "998e9886630724bd3b28d5adaf4eb4203e4a299bba384cf33093d01b7bd51c3a",
+  "prior_archive_sha256": "5e36869ba6e7a07cbba4d65525a5849569256752518eccdf36271361e3e5f6f6",
+  "prior_pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "modules": [
+    "Ground",
+    "Window",
+    "Budget",
+    "Frames",
+    "Site",
+    "Allocate",
+    "Threshold"
+  ],
+  "closed_reports": 14,
+  "checked_inputs": 2769,
+  "previously_checked_hash_matches": 2762,
+  "new_checked_inputs": 7,
+  "extra_imports": [],
+  "unchecked_inputs": 0,
+  "object_manifest_sha256": "fac3701d08e1f39960effc24b68e9de54146ca6049a1a3f422670e96b39f3cee",
+  "archive": "origin-scope-window.tar.gz",
+  "archive_sha256": "66c86833ef97cb4ea7e318ba09a3eb19d8fe53bf1771da9fada37a52e7da35a3",
+  "archive_files": 82,
+  "manifest_sha256": "c6fb73b922a086e6005f54c96a70b7d2018e371535e2e67f26ea3dd20b83a5be",
+  "timestamp": "2026-11-29T13:39:04.406554+00:00",
+  "verification": "fresh-u8s50ldv/verified.json",
+  "archive_verified_bytewise": true,
+  "depth": "2^1024",
+  "cap_bits": 4097,
+  "gap_bits": 3075,
+  "theorems": [
+    "OriginWindow.Allocate.refutes",
+    "OriginWindow.Site.whole",
+    "OriginWindow.Threshold.sharp"
+  ],
+  "result": "A genuine lambda-headed application has a normal family in its origin but its own raw Scope head at the extended depth exceeds the origin carrier. The variable branch used by Caller.formation has the additional priced product lookup."
+}

@@ -1,0 +1,203 @@
+{
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "verification": "One private pinned Rocq compiler at a time, warm dependencies. The final focus imports the separate logical libraries by their declared names.",
+  "units": [
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Action.v",
+      "source_sha256": "e599af8cfaad6500804151efbc674fbf95cbf0d41c52a0caa4ec94b3db7e17cc",
+      "kernel_object": "_build/dec2-measured-rebase/Action.vo",
+      "object_sha256": "f6bbb74ae88e9790c197f311e8965a22a267606b67d4c9cd4753e4ee35b92af5",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Action-1796229048881456000.json",
+      "log": "_build/dec2-measured-rebase/Action-1796229048881456000.log",
+      "log_sha256": "2b6f3ada06a01342073fcb03c0a60d54667ebfd318d8671dff4e02e90c343335",
+      "assumption_reports": 1,
+      "checked": "2026-12-02T16:30:52.878704+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Below.v",
+      "source_sha256": "3873d414c7494f3ad270ff9812a0c07412f2ec3adb52b807b5737bc6d58f5d4a",
+      "kernel_object": "_build/dec2-measured-rebase/Below.vo",
+      "object_sha256": "7d57fadaefbd9244492da75f4e8d2868170d9017eb7e736935804ef78ef2fadd",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Below-1796228932376085000.json",
+      "log": "_build/dec2-measured-rebase/Below-1796228932376085000.log",
+      "log_sha256": "6362f06d548b1dcbf7d7d3416ca7f0edbd85bca352d2b29ec318737be22460a4",
+      "assumption_reports": 2,
+      "checked": "2026-12-02T16:28:59.626795+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Clock.v",
+      "source_sha256": "5a2b78cf5782e1a4437fb5a1417c294912a61ed6b279ca4296f6c308ccf1d1b9",
+      "kernel_object": "_build/dec2-measured-rebase/Clock.vo",
+      "object_sha256": "7282714e56b1345d37482ed290bc96846e7d774bae5bfbc17441b899652874ce",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Clock-1796230121841027000.json",
+      "log": "_build/dec2-measured-rebase/Clock-1796230121841027000.log",
+      "log_sha256": "9d4645a5646af215b92905d6944204aac92893cf68002b2e5059cb56e98170a1",
+      "assumption_reports": 1,
+      "checked": "2026-12-02T16:48:47.496678+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Converted.v",
+      "source_sha256": "d163efe822c9940f6ce051b02c23b4d69f0f73e0775de93077bb9a297f43862a",
+      "kernel_object": "_build/dec2-measured-rebase/Converted.vo",
+      "object_sha256": "2867c3907517568aa82a16a43b8422c8cc6cab94f447bfce0a86a144dfe96f26",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Converted-1796229478118218000.json",
+      "log": "_build/dec2-measured-rebase/Converted-1796229478118218000.log",
+      "log_sha256": "b6333d75683461e45191c6d66cd1dda1596b460e24db14ebc9f327dd87f83810",
+      "assumption_reports": 1,
+      "checked": "2026-12-02T16:38:06.442529+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Cut.v",
+      "source_sha256": "f0a5cfbcdf319328cff08adff4af13c0f150ed5e8d1aa09c19c9ab480f541e0e",
+      "kernel_object": "_build/dec2-measured-rebase/Cut.vo",
+      "object_sha256": "5f4c127c4b4a846ff957e19f6f42d84aa487a35d74a6b1af7888fd42e924fcd1",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Cut-1796229540987013000.json",
+      "log": "_build/dec2-measured-rebase/Cut-1796229540987013000.log",
+      "log_sha256": "c92614a84545121ba7337d86b5bb21783730c729e3bc5b46d2f5e3f34a661076",
+      "assumption_reports": 1,
+      "checked": "2026-12-02T16:39:10.440393+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Endpoint.v",
+      "source_sha256": "02118d88349a4f187cdd22ddd76c6062d24e1addda35f7e136bed129b0fe9ab5",
+      "kernel_object": "_build/dec2-measured-rebase/Endpoint.vo",
+      "object_sha256": "49d3870d076b80f7316d072261e91f654177c9290a3dc4c51c2ab51df05043ee",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Endpoint-1796229874565322000.json",
+      "log": "_build/dec2-measured-rebase/Endpoint-1796229874565322000.log",
+      "log_sha256": "d7990b139e9cf4fedfbc9260aa1f23bbe4104fe779e8a4aac652128ec41beb13",
+      "assumption_reports": 1,
+      "checked": "2026-12-02T16:44:41.773492+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Insertion.v",
+      "source_sha256": "30f6cd3f756f2fba553856762e164c1c29ea57a4b0a1a0e2b413e46815c3c30e",
+      "kernel_object": "_build/dec2-measured-rebase/Insertion.vo",
+      "object_sha256": "7e733ee2917e9e8e4fef46d04f449a5435d05206c05d88baae10f76808c04884",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Insertion-1796229465773290000.json",
+      "log": "_build/dec2-measured-rebase/Insertion-1796229465773290000.log",
+      "log_sha256": "e9583b490b2cc4ef05e0b59e23d1bdefcc9eb2e8889bb9223e3b264241a3f8f8",
+      "assumption_reports": 3,
+      "checked": "2026-12-02T16:37:58.116418+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Price.v",
+      "source_sha256": "1cb8d2387adc42c2bd0d5a3fe98be256031ffe6891d7f769c7cb3deae5586144",
+      "kernel_object": "_build/dec2-measured-rebase/Price.vo",
+      "object_sha256": "2cecdecf260195e129599022fed84267f1c9d612d34adae567951f2d11ff4fc4",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Price-1796229651146923000.json",
+      "log": "_build/dec2-measured-rebase/Price-1796229651146923000.log",
+      "log_sha256": "799b8830118588d690866e19c84abc743f6b670f4e5ada1bb19d0c2b164ce158",
+      "assumption_reports": 1,
+      "checked": "2026-12-02T16:40:58.627409+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Public.v",
+      "source_sha256": "a2ec4236a8d2ae5b6850bc5f4eb9e240ee6241dd0f0844ccfc4f51e0bd8f576c",
+      "kernel_object": "_build/dec2-measured-rebase/Public.vo",
+      "object_sha256": "87d3535c7376d473572bc6c2866b4bb8204a49a8e62ea17b99a8c38597d46cf0",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Public-1796230242626259000.json",
+      "log": "_build/dec2-measured-rebase/Public-1796230242626259000.log",
+      "log_sha256": "06f02534dd74e0f18cf0b4a7c6540f0588dcacaa8420d8ceb6587fc173623c7b",
+      "assumption_reports": 1,
+      "checked": "2026-12-02T16:50:51.460018+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Source.v",
+      "source_sha256": "81995ceced23adcacfb88a93ac284832d97d65a38ed63bcd3d4c2d7f9db530a5",
+      "kernel_object": "_build/dec2-measured-rebase/Source.vo",
+      "object_sha256": "22b9a4a4995db688f390f87ef1bdbd3bbd3e186194af92b5f57e8221ff8a1a34",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Source-1796230458517095000.json",
+      "log": "_build/dec2-measured-rebase/Source-1796230458517095000.log",
+      "log_sha256": "781bb5bddd3b010718552027b80935cc6b7ca4a6bf4c7e1c690c0643ebf14d17",
+      "assumption_reports": 2,
+      "checked": "2026-12-02T16:54:33.272387+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Splice.v",
+      "source_sha256": "31787cd5e6359d161d312d534f770c50988c080a56bde533e5ac6ece99738618",
+      "kernel_object": "_build/dec2-measured-rebase/Splice.vo",
+      "object_sha256": "90c25174b648ecce36863642d971597c7a5ce9ed659782228e65f8b149335a78",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Splice-1796229815338389000.json",
+      "log": "_build/dec2-measured-rebase/Splice-1796229815338389000.log",
+      "log_sha256": "ad6d621fa0bd580073474a324f75b12e841dedb3d6f2c836fcccc0fc38b0c8c4",
+      "assumption_reports": 1,
+      "checked": "2026-12-02T16:43:42.640089+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/Undo.v",
+      "source_sha256": "a174954f174b633c98cfffb66d4f4b9d36f3dd5bf40efcadbf77be9a3ffaf904",
+      "kernel_object": "_build/dec2-measured-rebase/Undo.vo",
+      "object_sha256": "a3c23c6354b44357ac4f90f8aa6e5c0371645fcbe29598477b0034bf468d88d8",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Undo-1796229569570763000.json",
+      "log": "_build/dec2-measured-rebase/Undo-1796229569570763000.log",
+      "log_sha256": "596168665fd4a69d6200e7b649444617b41a5755feb0120fc2b368acd4d47e67",
+      "assumption_reports": 1,
+      "checked": "2026-12-02T16:39:31.397108+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/source/Entry.v",
+      "source_sha256": "f5075eb51f565511c5a6f0e118af4c7a43f34e7b4e00dc5376227f55db5aaed3",
+      "kernel_object": "_build/dec2-measured-rebase/ManuscriptRebaseEntry/Entry.vo",
+      "object_sha256": "5ce4d4b4127fad1b80c4031d200c5fc572661860b43b84d074e8d4c0a085f369",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Entry-1796230953361810000.json",
+      "log": "_build/dec2-measured-rebase/Entry-1796230953361810000.log",
+      "log_sha256": "69a10d8a0db4778016b076f2feba59bc83dcd30c36556336fb511a134233dfe8",
+      "assumption_reports": 3,
+      "checked": "2026-12-02T17:02:44.780784+00:00"
+    },
+    {
+      "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/verification/Focus.v.txt",
+      "source_sha256": "b498146c8f4cde919c2b2e59ad0d1f45221a010c9bd42aaf2e4a3e71d66658cb",
+      "kernel_object": "_build/dec2-measured-rebase/RebaseFocus/Focus.vo",
+      "object_sha256": "c9e2a172e3e3379de959774210e3942acce1298fa6df75699f88694b57678736",
+      "exit": 0,
+      "commands": "_build/dec2-measured-rebase/Focus-1796230964881068000.json",
+      "log": "_build/dec2-measured-rebase/Focus-1796230964881068000.log",
+      "log_sha256": "ffcd589a187db0645bcfbe6553eede253d59489d5fc0dbb5427f73dfd57aa611",
+      "assumption_reports": 9,
+      "checked": "2026-12-02T17:03:04.206510+00:00"
+    }
+  ],
+  "handoff_imports": [
+    {
+      "library": "ManuscriptChangedBinders.Change",
+      "object": "_build/dec2-changed-domain/ManuscriptChangedBinders/Change.vo",
+      "sha256": "917e40c76e0972b5569c3b2f5ee852eb868bf3844d037bfd5056a21fd7319236"
+    },
+    {
+      "library": "ManuscriptChangedBinders.Funding",
+      "object": "_build/dec2-changed-domain/ManuscriptChangedBinders/Funding.vo",
+      "sha256": "361eef75d496b52eadc582240e613399b90079ff22d9b4f33251b541df9f47b9"
+    },
+    {
+      "library": "ManuscriptChangedBinders.Images",
+      "object": "_build/dec2-changed-domain/ManuscriptChangedBinders/Images.vo",
+      "sha256": "4ee4dfbdcf59a42f6b64013bf3a4378310a769a522c50648920ac36e61cdb6db"
+    }
+  ],
+  "dune_files": {
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/dune": "2f660ddc23cdba64db3ac3e98d2001b29d93ce24cb5d2800735be2bca2d44d8c",
+    "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rebase/source/dune": "03ee342af18ba12a1bfafe298e8b78231dabacc4c2839b7ae703122352e0762e"
+  },
+  "focus_reports": 9,
+  "focus_log_sha256": "971623a5d31fc26d3a9f0ae12517431361feb572fdc31262345152f153e40684",
+  "command_archive": "commands.json.gz",
+  "command_sha256": "2934ece1ff18ca65841fd73349de70b14a3545dfbd297f8a9b9637ce906cb158",
+  "scope": "Arbitrary original typed X:T under the changed declaration. Both terminal wires unchanged by the measured transport. Physical packet assembly for rules 12 and 13 belongs to the consuming libraries.",
+  "acceptance": "Focused private compile and assumption prints only. Shared registered, cold kernel replay and pristine comparison are separate.",
+  "loadpath_correction": "An initial consumer import detected a nested private -Q binding. Entry was rebuilt with its own mapping last. The final focus imported ManuscriptRebaseEntry.Entry and ManuscriptChangedBinders.Change together.",
+  "git": "Uncommitted sources in operator/equality/rebase."
+}

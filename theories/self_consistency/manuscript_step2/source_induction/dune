@@ -1,0 +1,5 @@
+(rocq.theory
+ (name SourceInduction)
+ (package pts-rk)
+ (modules SourceLengths PacketSchedule LiteralChildren Assembler OriginalPackets PacketRows)
+ (theories Stdlib PTSrk.SelfConsistency))

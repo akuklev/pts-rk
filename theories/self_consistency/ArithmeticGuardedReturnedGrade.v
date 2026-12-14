@@ -2,7 +2,7 @@
     next generated application. Both finite rows may use different models.
     Their common observer compares the real product and its two sort grades. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedEnvironment ArithmeticTypedSourceTransfer ArithmeticTypedProductGrades ArithmeticTypedRankDescent ArithmeticCapturedSpineGrades ArithmeticCapturedLowerEntry
  ArithmeticGuardedCapturedRank ArithmeticGuardedCapturedArgument ArithmeticSourceTypedEndpoint ArithmeticFactTransport ArithmeticNeutralSpineGrade ArithmeticTermTowerBounds
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedReturnedGrade.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation row:=ArithmeticCapturedLowerEntry.row.
 Local Abbreviation price:=ArithmeticNeutralSpineGrade.priced.
 Local Abbreviation lambda:=ArithmeticTypedEnvironmentSyntax.lambda.
@@ -21,7 +21,6 @@ Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation goal:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation dst:=ArithmeticGuardedArgumentSelection.funded.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac near H:=first [get H|let a:=constr:(and_left _ _ _ H) in get a|let a:=constr:(and_right _ _ _ H) in near a].
 Local Ltac fields:=repeat first [split|apply eq_reflexivity|exact tt|assumption].
 Definition limits G P s b x h y j A t (M:derives G (conditions P))(R:derives G (row P s b x h y j))

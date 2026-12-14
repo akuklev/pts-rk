@@ -2,7 +2,7 @@
     together. Both marked children come from the very application typing
     whose decoration is copied into the generated classifier. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticArgumentPruning
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceProductTyping
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticRankStampChildren ArithmeticRankStampGrade
@@ -14,7 +14,7 @@ Module ArithmeticFusedSelectedApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation act:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation frame S1 X:=(ArithmeticSelectedDeclarationHead.inputs S1 (prefixes X)(obs X)).
@@ -24,7 +24,6 @@ Local Abbreviation owners:=ArithmeticFusedSelectedClassifier.owners. Local Abbre
 Local Abbreviation sweep:=ArithmeticUniformSweepBetaSource.frame. Local Abbreviation adv:=ArithmeticFusedSymbolicClassifierAdvance.advanced.
 Local Abbreviation app:=(binary TApp). Local Abbreviation env:=(binary GExtend). Local Abbreviation sort:=(unary TSort).
 Definition label (s:fs):=ArithmeticRankedRedexProgram.app_stamp (s 5)(s 10)(s 12).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in field V].
 Definition mark_origin G X S1 n D A fn x c a i b j o
  (M:derives G (ready X))(I:derives G (frame S1 X))(p:derives G (formed (obs X)n D A (app fn x)c a i b j))
  (source:derives G (orig X (Succ n)(env D A)fn x (sort b)o)):

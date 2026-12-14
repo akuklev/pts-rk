@@ -1,0 +1,331 @@
+{
+  "archive": "signed-operand-descent.tar.gz",
+  "archive_sha256": "efb7e865c41a608b3e6a167c4d8e4391472f39748802195d1f10a2a496316da6",
+  "closed": {
+    "Application": 3,
+    "AtSource": 2,
+    "Compile": 2,
+    "Crossing": 5,
+    "Fiber": 3,
+    "Hidden": 2,
+    "Layout": 6,
+    "Mixed": 2,
+    "Observe": 3,
+    "Operand": 5,
+    "Origin": 2,
+    "Pass": 1,
+    "Patterns": 3,
+    "Positions": 3,
+    "Rebook": 4,
+    "Return": 4,
+    "Sealed": 2,
+    "Source": 3,
+    "Spine": 3
+  },
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "input_sources": {
+    "_build/direct-cut-converted-lambda/verification.foeB2SrA/ProductEvidence.v": "faf358fffb633e30b24e7bc0c9382dfc7573bae81a54f0e44149efd90e06c420",
+    "_build/direct-cut-detour/verification.cIJrdIrj/Physical.v": "1090a46494362c6bf5c6626d0bb662c4ad129e984fc1817a11d3448bcb427ac5",
+    "_build/direct-cut-uniform-fibers/verification.6u9i4pjv/Environment.v": "3b8947eaedfb4302abeb0c0d00ce4c9cad6ba9ca4f35c44b0df05db92f8a84e8",
+    "_build/direct-cut-uniform-fibers/verification.6u9i4pjv/Regular.v": "0a7afb9ce4afa6ef4c1ef57739f5cea8173dd7b976f2150da4f605e21cc179da",
+    "_build/direct-cut-uniform-fibers/verification.6u9i4pjv/Telescope.v": "c81d1208337754e2d5de9d188b3f9eec47394b766c841ac0d856c2907d454b3d",
+    "_build/direct-cut-uniform-read/verification.LPghBxmp/pilot/Projection.v": "f21c3a36683fae398f3b06e21eae3eba3451c471124aab763092f35411bdbb22",
+    "_build/step2-cancellable-detour/fresh-vxcrnzvv/src/Circuit.v": "593a72baaad3cad325af97dab58223f01201dbb94feaabe6cb4d65ecfb0e74d1",
+    "_build/step2-cancellable-detour/fresh-vxcrnzvv/src/Instructions.v": "49722128ff41cc408c8d5dd3fe9c479b5a1c4412a12eae6e420b69ff07a6d1a4",
+    "_build/step2-cancellable-detour/fresh-vxcrnzvv/src/Nodes.v": "dbe0a3d1f31ac113281004442abcaead9519fea34e0b6627d6a151f65902cac5",
+    "_build/step2-relay-hidden-read/AtSite.v": "df06a921bc6cdb19478d3a29b99f11da11cbff7930c46a49556b47512d133095",
+    "_build/step2-relay-hidden-read/Signed.v": "3f37649653efa7e91063aa864a482dcbc78de2e6b0d0e89ec8120f499634ac28"
+  },
+  "inputs_sha256": "bf3eeba33c6888ef4958e5979204cb0a21a266612fe1cbbb1b44967708709b0d",
+  "loaded_objects": 2771,
+  "namespace": "SignedDescent",
+  "objects": {
+    "Application": "9200ca93f8dad3638f7e8a5c0b42af5082a8ef245f9f84194fd5f209be32c6e6",
+    "AtSource": "785f6cf94d07d2b1085088b1dfe6694952d156b006eafc3b6d3f6087afd0dcc0",
+    "Compile": "797e8647e51ffb110af3544af3ce58183f986bc2f55e6f9ca319b56ed1642256",
+    "Crossing": "a6ce8286ab544bfcfaf5dd164266d95a7801973dde82c18c0eb04ad7773615bb",
+    "Fiber": "3b77bec263b4ca33f33731d8aee8965976214990cfa6001df7b829ee9a766adf",
+    "Hidden": "f59d81cc8661bfd9f1a3eff474d19e0c7dad8013e07d9d698f71a14f1673dff2",
+    "Layout": "1309aa880a35897eabe20a7a622581022f892d2d59b1d32bed483b847a4d4875",
+    "Mixed": "9029da20acd0751a24b847bb2ba0a2d608e3bb2f9449e0d81211bd7f87901006",
+    "Observe": "507cb512d79d8e4d35f019480ca406aa4f06838bccc1e4723faf2504dd1414a8",
+    "Operand": "f6c918abdfcbb6292f3d19fd1adcb4064c8796c4d201caf9d5867626d3cf788d",
+    "Origin": "66d10814ec310cb9b1cc8fb754742b67ccbfd081844730602f2d6f6fb5e41029",
+    "Pass": "90454ba7c549369d13369820fbee374bd2692bfdcb6e8532cdf8dee2b6bc35b1",
+    "Patterns": "c499370249b0b7f1d6167d1e99e59de9a483d1cec5a58e227dde1a4e06b2fac4",
+    "Positions": "df5c041beddb04fc55a92d47f98a79b045b08890c8e174c8bd55e38124d3231e",
+    "Rebook": "c935c11efd2499b715857d8ba68f9c5c74463388875b7b12c816490035ac3782",
+    "Return": "d6cb537b02141bb46fdda768f4d49fee536d89bced9807cee656395153ba215e",
+    "Sealed": "1400629a1abc3b7d3e5dc6edee21e1de3e643d975e5aff78db2f282043847407",
+    "Source": "fb9d0ea230f60ad5b6284cf3178752cf9bc27d3391536fc5554dedca91e77417",
+    "Spine": "89d067e95c2d184d9275653e9a1f4bed4d4448769ee0fff1a6b20732e9cf88bd"
+  },
+  "previous_package": "05ddc5d028607ec51157a4a67034d45d2c93e37935143a01105a7a85e5de77e8",
+  "runs": {
+    "Application": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Application.v"
+      ],
+      "end": "2026-11-29T19:31:39.806445+00:00",
+      "exit": 0,
+      "log_sha256": "f58a0dd475a7b90205dbd6e06c9b77d1ab09cfc72e22bcb5491cede0e37ea77e",
+      "start": "2026-11-29T19:31:38.574471+00:00"
+    },
+    "AtSource": {
+      "args": [
+        "bash",
+        "check.sh",
+        "AtSource.v"
+      ],
+      "end": "2026-11-29T19:31:55.051243+00:00",
+      "exit": 0,
+      "log_sha256": "ec92e83d15a9e455f22c753945522ebf452496d64c7bc7e7e3887c63efefc09e",
+      "start": "2026-11-29T19:31:50.898296+00:00"
+    },
+    "Compile": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Compile.v"
+      ],
+      "end": "2026-11-29T19:31:32.510486+00:00",
+      "exit": 0,
+      "log_sha256": "413f2bcf95fb26005cf05248c4402a448f9580b1847c56ff381d144a8cb6e1d0",
+      "start": "2026-11-29T19:31:31.971227+00:00"
+    },
+    "Crossing": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Crossing.v"
+      ],
+      "end": "2026-11-29T19:31:34.988229+00:00",
+      "exit": 0,
+      "log_sha256": "ee5c397b8d7d275df26a00ce5609e072d1a28f590052379fefd132cbd0cf0ced",
+      "start": "2026-11-29T19:31:33.788300+00:00"
+    },
+    "Fiber": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Fiber.v"
+      ],
+      "end": "2026-11-29T19:31:59.119626+00:00",
+      "exit": 0,
+      "log_sha256": "527c884192ca95ae000e0e40a69e130a595aa84c380ee92efa9e106d984f862c",
+      "start": "2026-11-29T19:31:55.051906+00:00"
+    },
+    "Hidden": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Hidden.v"
+      ],
+      "end": "2026-11-29T19:31:35.728000+00:00",
+      "exit": 0,
+      "log_sha256": "171b92ff097943a6306c194e1b99561e8382d2e7596d595993960e8dbf893673",
+      "start": "2026-11-29T19:31:34.989179+00:00"
+    },
+    "Layout": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Layout.v"
+      ],
+      "end": "2026-11-29T19:31:41.210086+00:00",
+      "exit": 0,
+      "log_sha256": "e285b510ce37c413872a01b56a1af0ecc000d2c68a20c2ec47bcf8a9779335e7",
+      "start": "2026-11-29T19:31:39.806983+00:00"
+    },
+    "Mixed": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Mixed.v"
+      ],
+      "end": "2026-11-29T19:31:30.800164+00:00",
+      "exit": 0,
+      "log_sha256": "61753c298715dca2f43bf0eab360a94b5f28ae4d2649abaedeebc3a87f59ed0e",
+      "start": "2026-11-29T19:31:30.162114+00:00"
+    },
+    "Observe": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Observe.v"
+      ],
+      "end": "2026-11-29T19:31:30.161432+00:00",
+      "exit": 0,
+      "log_sha256": "fdb811b24351367d61ec4bb110fcb6252d5f5e76bf7c0763dca519a9b6ced591",
+      "start": "2026-11-29T19:31:29.307867+00:00"
+    },
+    "Operand": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Operand.v"
+      ],
+      "end": "2026-11-29T19:31:50.897234+00:00",
+      "exit": 0,
+      "log_sha256": "b50fb71757cce70fee2cad4cc86dcdbef166835ea72dd40fce2bb3b73388fd71",
+      "start": "2026-11-29T19:31:41.210745+00:00"
+    },
+    "Origin": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Origin.v"
+      ],
+      "end": "2026-11-29T19:31:31.970733+00:00",
+      "exit": 0,
+      "log_sha256": "6f42eb5282e50c5ab2501c923ea8d57dd9a81788ca98f282625fee6c46c763c9",
+      "start": "2026-11-29T19:31:31.426903+00:00"
+    },
+    "Pass": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Pass.v"
+      ],
+      "end": "2026-11-29T19:31:31.426363+00:00",
+      "exit": 0,
+      "log_sha256": "c0e35274251cb799d61dbf8afbfa1db775e02e6c6f4cb2736fc5d3b76c256fcd",
+      "start": "2026-11-29T19:31:30.800677+00:00"
+    },
+    "Patterns": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Patterns.v"
+      ],
+      "end": "2026-11-29T19:31:33.787834+00:00",
+      "exit": 0,
+      "log_sha256": "645e019afb1ed88b228fe170366ed507c600aae038ca273834b4dfae959ffb2f",
+      "start": "2026-11-29T19:31:33.259971+00:00"
+    },
+    "Positions": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Positions.v"
+      ],
+      "end": "2026-11-29T19:32:02.978817+00:00",
+      "exit": 0,
+      "log_sha256": "bfd98798ee787aa2a615159dca77af6bc09613992d26116d9f10c6216dd9b0fe",
+      "start": "2026-11-29T19:31:59.120468+00:00"
+    },
+    "Rebook": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Rebook.v"
+      ],
+      "end": "2026-11-29T19:31:38.573929+00:00",
+      "exit": 0,
+      "log_sha256": "c1006ee47fa12c10a4c416bcc8cf377765aa007b7b522775f35313222d5c85af",
+      "start": "2026-11-29T19:31:37.698332+00:00"
+    },
+    "Return": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Return.v"
+      ],
+      "end": "2026-11-29T19:31:33.259464+00:00",
+      "exit": 0,
+      "log_sha256": "1d1d931c824b2a0e32caaaeb3c38a9b8304a5d3ade5fdb49f82df1846403643f",
+      "start": "2026-11-29T19:31:32.511096+00:00"
+    },
+    "Sealed": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Sealed.v"
+      ],
+      "end": "2026-11-29T19:32:07.266853+00:00",
+      "exit": 0,
+      "log_sha256": "b7e6a9cd26c9fe930b10de1127d606efd5d71dca60e25ffa36c1aad56aff9fd0",
+      "start": "2026-11-29T19:32:02.979651+00:00"
+    },
+    "Source": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Source.v"
+      ],
+      "end": "2026-11-29T19:31:37.697783+00:00",
+      "exit": 0,
+      "log_sha256": "e711a47daad6da89496c2b05636247592594b4d0000a567fed62bc74319b4a00",
+      "start": "2026-11-29T19:31:36.784231+00:00"
+    },
+    "Spine": {
+      "args": [
+        "bash",
+        "check.sh",
+        "Spine.v"
+      ],
+      "end": "2026-11-29T19:31:36.783189+00:00",
+      "exit": 0,
+      "log_sha256": "326210fc355d317ded9261986c6988aeff46e89616e1a10ccb8fe8ad78235282",
+      "start": "2026-11-29T19:31:35.728446+00:00"
+    },
+    "kernel": {
+      "args": [
+        "bash",
+        "check.sh",
+        "kernel",
+        "SignedDescent.Observe",
+        "SignedDescent.Mixed",
+        "SignedDescent.Pass",
+        "SignedDescent.Origin",
+        "SignedDescent.Compile",
+        "SignedDescent.Return",
+        "SignedDescent.Patterns",
+        "SignedDescent.Crossing",
+        "SignedDescent.Hidden",
+        "SignedDescent.Spine",
+        "SignedDescent.Source",
+        "SignedDescent.Rebook",
+        "SignedDescent.Application",
+        "SignedDescent.Layout",
+        "SignedDescent.Operand",
+        "SignedDescent.AtSource",
+        "SignedDescent.Fiber",
+        "SignedDescent.Positions",
+        "SignedDescent.Sealed"
+      ],
+      "end": "2026-11-29T19:43:19.548581+00:00",
+      "exit": 0,
+      "log_sha256": "42ae83939fe61447ebcc75ba3d9918bacbf7169d1aafd1866df3f37d54552586",
+      "start": "2026-11-29T19:32:07.267688+00:00"
+    }
+  },
+  "sources": {
+    "Application": "78ddeba3b5082d42c661eebf904eb48f86023705bd21f8d6651dbc04049c8c32",
+    "AtSource": "32786f48d18c51dd7a79b33f6fc2abb3ed4f928b727cbae0c28d1c8835435aa7",
+    "Compile": "8732078b1e84395f5957145ef6c40a550e502ae23dedb66d0acefa130671bace",
+    "Crossing": "c6548ba93e0c506c27ead65a06862dfb646b141a09114b8281fb3b4fbb29bb53",
+    "Fiber": "631a20cf14894f38d792693c98bd90a43f1cf624e888aef4b0b1df63be4c9e63",
+    "Hidden": "5a30a8899d75aba7e393368084c46185f72857c571dbe73373c54412244f61fa",
+    "Layout": "246195a2e26804153a7961f36b4e53a9adf92d7c8cc3f93fcfe755758684db1b",
+    "Mixed": "0c4e003bbff84a4843728ba9419ceca342df53f7f178b75e2fc9e6ad02a7b3de",
+    "Observe": "796323cae7f0f8b88675330991b5be50d48fbd45d88ed99e6f97fc65f33b0967",
+    "Operand": "0de3b933c9d3c97e427bc0947ec246988f27fd967aeceea9bee98858f2e6c1bf",
+    "Origin": "0bab358203dd38212a6a6f3883597c63e403b87836e7690bc00a6be97fcf3e41",
+    "Pass": "683454a4e6d1df0c2764623d56fbb28c18283cf2073f6e5241f952b42b7ec743",
+    "Patterns": "188b3f9f1f2a8f93d50e3355e343f372369b8a4c4e858e93a99a74694b247692",
+    "Positions": "20f588ba50a95a80b2341621a16288e92fe6bf7705394df93622cb6f01e06635",
+    "Rebook": "47ec7021514436b988f0c35f4b2da545f6ddda15e52e0981f1a8eacb8de84f07",
+    "Return": "9414cc0bf7f8fe3307ccd0fbaabefd6dfd84192b650427bfbb641b3152b213bf",
+    "Sealed": "fce699f8d492fd4d1458751f913168e47056d989b0d8daf5267e47434b2b67d3",
+    "Source": "5c2940f4223e1f43f82fce3540e3bf390a84d851abe92f3cbcb4900e2d8ef9c2",
+    "Spine": "2b817e529d5ffb87f14bbec2a612436a7f15b65c4a9b00a88dae22c46605de2f"
+  },
+  "version": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ]
+}

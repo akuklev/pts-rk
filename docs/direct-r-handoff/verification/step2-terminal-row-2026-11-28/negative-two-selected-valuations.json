@@ -1,0 +1,96 @@
+{
+  "source_head": "2990dd55",
+  "scope": "At one syntactically specified Bottom branch two demands revisit the same open body and immediate supplier under different saved environments. The original witness funds both. The exact branch computes q U X X. The general number and sufficiency of visits remain open.",
+  "verification": {
+    "revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+    "matched_sources": 506,
+    "kernel_log": "log-kernel.mpICdG",
+    "recursive_exit": 0,
+    "fresh_pristine_comparison": "byte-identical",
+    "reports": {
+      "Receipt.v": {
+        "source": "1a9b7ad014775a6570d3f042e7ec275d660d13344131e7cd2d83aac81e669621",
+        "object": "4289c73c0d16803ae5c67891502b0a4bdd25ee9a778153e08c2e7a4faa20eb37",
+        "log": "log-Receipt.Sjg1VS",
+        "closed": 3
+      },
+      "Views.v": {
+        "source": "85a4324b86191a5292a68c0bfefb71d0d51feb14f0d0bbd206ad565d325c4a2b",
+        "object": "fb3364c1287448a98955931f1bf3e29a9947fe7bd0681c156dc73477a523cea5",
+        "log": "log-Views.wp6XSJ",
+        "closed": 3
+      },
+      "Ledger.v": {
+        "source": "f40fdbd0e28d3d36c9118ab85db422c4c59f582a3448c2af3164aee15803b4c1",
+        "object": "4034a02546a3b36bcae0f1e666b153c1af9477e524096d4900d09eec8203a6cf",
+        "log": "log-Ledger.AVB3Uq",
+        "closed": 2
+      },
+      "Walk.v": {
+        "source": "e9408a5db46fa15570f428cf0ffb2aa623714d5987e95d22d32c10d33850212c",
+        "object": "7aa9009284ae80eff3b946afdfc9dd1a77cd4ece365b5277b59d9d4228f95009",
+        "log": "log-Walk.4ZHIZZ",
+        "closed": 3
+      },
+      "SelectedEA.v": {
+        "source": "f018bc79f8fc23649e072bec12bd7d87200301e73589e8c921898a471874d670",
+        "object": "7b712af50173813b2a96606b26eba62919d3ddc2c5c8d7caf9bc1ab372c10acd",
+        "log": "log-SelectedEA.J2vJjj",
+        "closed": 2
+      },
+      "Control.v": {
+        "source": "518a104245ab2a9eb64d64a15fdec7e8391066426d49a9d8495adf46d9aaa4e4",
+        "object": "9ce10342e9050aa244357270196fc06f30d02cf9effe5a2cd81111a60d7cae00",
+        "log": "log-Control.EtOjgx",
+        "closed": 3
+      },
+      "Source.v": {
+        "source": "09395c744801bda3f13376f4418fcb9c116d5a96e33727ccb6ac1d2a35412d1e",
+        "object": "7cc73c8ce5687f2a3d5cbc4f2b5a54035b8766cc778e642369d68b27c0d47ca3",
+        "log": "log-Source.pXvFOI",
+        "closed": 2
+      },
+      "Payment.v": {
+        "source": "9b4066b887e3826b817ef5f0ef678c03982f03f2504d06cb6a91ec40e1e88dc4",
+        "object": "bdbfeec777ec56c9489162f715e8c2dd91d65a55b2c48efd810541b77c51e628",
+        "log": "log-Payment.1nJtVr",
+        "closed": 2
+      }
+    },
+    "earlier_exits": {
+      "log-Control.EtOjgx": 0,
+      "log-Control.NXSEGT": 1,
+      "log-Ledger.AVB3Uq": 0,
+      "log-Ledger.UJPWZ9": 1,
+      "log-Ledger.fg05Ro": 0,
+      "log-Ledger.gjWISv": 1,
+      "log-Ledger.q6OWzu": 1,
+      "log-Ledger.qTViBZ": 1,
+      "log-Payment.1nJtVr": 0,
+      "log-Payment.2X0SpS": 1,
+      "log-Payment.nWwflm": 1,
+      "log-Payment.v0eyoX": 1,
+      "log-Payment.wFZtED": 1,
+      "log-Receipt.BabeTt": 1,
+      "log-Receipt.Sjg1VS": 0,
+      "log-Receipt.leHuAj": 0,
+      "log-SelectedEA.J2vJjj": 0,
+      "log-Source.pXvFOI": 0,
+      "log-Views.JXyPZy": 0,
+      "log-Views.R3QY1W": 1,
+      "log-Views.YFbn0T": 1,
+      "log-Views.aX5ptS": 0,
+      "log-Views.bgbGEg": 0,
+      "log-Views.mIKnsq": 1,
+      "log-Views.sWXQCQ": 1,
+      "log-Views.wp6XSJ": 0,
+      "log-Walk.4ZHIZZ": 0,
+      "log-Walk.VT6RlM": 0,
+      "log-Walk.oMykCY": 0,
+      "log-kernel.lTQAam": 0,
+      "log-kernel.mpICdG": 0
+    }
+  },
+  "archive": "negative-two-selected-valuations.tar.gz",
+  "archive_sha256": "4e9fe68b68d1f3208c1e5e4b301a91ffb4d2ff16e22f4f76debe077edf692d12"
+}

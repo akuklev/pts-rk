@@ -1,6 +1,6 @@
 (** Bounded numeric-index induction for lookup through environment insertion. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
   ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticClauseFormula ArithmeticClauseRenaming
   ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks
   ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticEnvironmentInsertionProgram.
@@ -42,10 +42,10 @@ Lemma point_subst W T V I Y U i k E F u s : subst_formula s (point W T V I Y U i
 Proof. unfold point,get;cbn [subst_formula];rewrite ArithmeticEnvironmentInsertionProgram.fact_subst,fact_subst,result_subst;reflexivity. Qed.
 Lemma at_rename W T V I Y U i f : rename_formula f (at_code W T V I Y U i)=
   at_code (rename_term f W) (rename_term f T) (rename_term f V) (rename_term f I) (rename_term f Y) (rename_term f U) (rename_term f i).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst W T V I Y U i s : subst_formula s (at_code W T V I Y U i)=
   at_code (subst_term s W) (subst_term s T) (subst_term s V) (subst_term s I) (subst_term s Y) (subst_term s U) (subst_term s i).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst W T V I Y U i : inst i (property W T V I Y U)=at_code W T V I Y U i.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Definition use_at G W T V I Y U i k E F u (HP:derives G (at_code W T V I Y U i))

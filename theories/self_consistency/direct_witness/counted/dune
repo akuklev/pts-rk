@@ -1,0 +1,4 @@
+(rocq.theory
+ (name DirectCounted)
+ (package pts-rk)
+ (theories DirectSubtraction DirectSymbolic DirectLoops DirectAlgebra DirectPremise DirectWitness DirectBinder DirectBinary DirectWord PTSrk Interpretation_of_R PTSrk.SelfConsistency PTSrk.NormalizationComplexity))

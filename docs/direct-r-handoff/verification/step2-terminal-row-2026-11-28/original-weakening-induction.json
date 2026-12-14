@@ -1,0 +1,38 @@
+{
+  "scope": "EA structural induction over every original context, typing and equality derivation, 16 rules. From a checked input tree, fixed model package and certified insertion/shift, this returns a genuine output tree.",
+  "base": "2990dd55",
+  "stages": {
+    "compile": {
+      "command": [
+        "bash",
+        "check.sh",
+        "AllRules.v"
+      ],
+      "start": "2026-11-29T07:50:06.071496+00:00",
+      "end": "2026-11-29T07:50:16.619722+00:00",
+      "elapsed_s": 10.55,
+      "exit": 0,
+      "log": "entry-compile.log",
+      "log_sha256": "6f5b9a4c6ab4c4b5c95544b63ff1b721354964c5bb9c1dcdfe5ebec8251b6e63"
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "check.sh",
+        "kernel",
+        "-norec",
+        "OriginalRules.AllRules"
+      ],
+      "start": "2026-11-29T07:50:16.620797+00:00",
+      "end": "2026-11-29T07:50:30.128379+00:00",
+      "elapsed_s": 13.51,
+      "exit": 0,
+      "log": "entry-kernel.log",
+      "log_sha256": "ef865dd9da7e2a745c3ad2e7a34e5c2bdfdfc4fa4a456a1296e25c4b973b2844"
+    }
+  },
+  "closed": 3,
+  "archive": "original-weakening-induction.tar.gz",
+  "archive_sha256": "ba407e7607d0f497e0d8e98222132828ebad71efd24e1f57605ab42a24f8d676",
+  "source_sha256": "1a4b7daedabb6a230158b7373484b6c8185ca5a88820f9b2e8b8224dce71d24e"
+}

@@ -1,6 +1,6 @@
 (** Match a captured body return to the literal strict output. Agreement of
     the subject suffices. The destination typing table identifies its type. *)
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticClauseFormula ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
  ArithmeticQuantifierBlocks ArithmeticFormulaActions ArithmeticGroundHornSyntax ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax ArithmeticTypingOffsetOrigin ArithmeticTypingFunctionality
@@ -21,7 +21,7 @@ Local Abbreviation world:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation dst:=ArithmeticFusedCapturedPrefix.target.
 Local Abbreviation orig:=ArithmeticFusedCapturedSlotOriginReturn.origin.
 Local Abbreviation valid:=ArithmeticFusedResidualObservation.validity.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
+Import EAProofTactics.ProjectField.
 Lemma joint_sub L t A u V f:subst_formula f (joint L t A u V)=
  joint (F.sub f L) (subst_term f t) (subst_term f A) (subst_term f u) (subst_term f V).
 Proof. unfold joint,ArithmeticFusedFutureComputedEntry.joined,ArithmeticFusedFutureComputedEntry.anchored,

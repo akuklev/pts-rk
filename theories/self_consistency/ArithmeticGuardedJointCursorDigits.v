@@ -2,14 +2,14 @@
     application-history analysis. Their shared elapsed time gives both
     input bounds at one tower digit and leaves all remaining rounds. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticNormalHistorySyntax ArithmeticParallelPassObservation ArithmeticParallelPassBounds
  ArithmeticParallelPassData ArithmeticParallelPassExistence ArithmeticParallelPassModels ArithmeticSourceBinderLayout ArithmeticAdditionCancellation
  ArithmeticProjectedRawInput ArithmeticTowerFixedIteration ArithmeticTowerRowSyntax ArithmeticTowerSyntax ArithmeticParallelRoundResources ArithmeticTypedSourceParallelDigits
  ArithmeticGuardedJointHistoryBudget ArithmeticGuardedJointCursor.
 Module ArithmeticGuardedJointCursorDigits.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticParallelPassObservation.ArithmeticParallelPassObservation.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticParallelPassObservation.ArithmeticParallelPassObservation EAProofTactics.ProjectField EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation seg:=ArithmeticTowerSyntax.segment.
 Local Abbreviation last:=ArithmeticParallelRoundResources.last. Local Abbreviation adv:=ArithmeticTowerFixedIteration.advance.
 Local Abbreviation digit:=ArithmeticBoundedDigits.digitF. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history. Local Abbreviation cursor:=ArithmeticGuardedJointCursor.cursor.
@@ -25,7 +25,6 @@ Proof. unfold rows,last;cbn [rename_formula rename_term];rewrite !frame_rename,A
 Definition result (s:nat->term):=cursor (s 0)(s 1)(s 2)(s 3)(s 6)(s 14)(s 15)(s 16).
 Lemma result_ren s f:rename_formula f (result s)=result (ren f s).
 Proof. unfold result;rewrite ArithmeticGuardedJointCursor.cursor_ren;reflexivity. Qed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Definition at_value G p q s o d z (v:derives G (rows p q s))(r:derives G (ready (s 1)o))(f0:derives G (scope (s 1)o (s 6)(s 8)))(a0:derives G (scope (s 1)o (s 6)(s 11)))
  (eq:derives G (Eq (Add (s 14)d)(s 7)))(val:derives G (digit (s 3)(s 2)(last (s 4)d)z)):derives G (result s).
 Proof.
@@ -37,7 +36,6 @@ Proof.
  - eapply and_left;eapply (ArithmeticTypedSourceParallelDigits.digit G o q (s 0)(s 1)(s 2)(s 3)(s 6)(s 11)(s 12)(s 7)(s 13)(s 4)(s 5)(s 14)d(s 16)z);
  first [exact r|exact idx|exact val|exact eq|exact a0|field v].
 Qed.
-Local Ltac lift m e law:=let H:=fresh in pose proof (m _ e) as H;rewrite law in H;exact H.
 Definition at_elapsed G p q s o d (v:derives G (rows p q s))(r:derives G (ready (s 1)o))(f0:derives G (scope (s 1)o (s 6)(s 8)))(a0:derives G (scope (s 1)o (s 6)(s 11)))
  (eq:derives G (Eq (Add (s 14)d)(s 7))):derives G (result s).
 Proof.

@@ -1,0 +1,143 @@
+{
+  "archive_sha256": "d484c2c8120c2c0473e0668b4003ef221ee10163f7e48e693559ef763b0b882e",
+  "checked": {
+    "candidate": 2832,
+    "pristine": 150
+  },
+  "closure_sha256": "c889f69e0749cd08fdd8f967db1aee2128bdacce61f2b91b55543a00c1544c80",
+  "dependency_build": "Registered Dune objects reused, with a fresh probe and full recursive VM kernel check.",
+  "earlier_binder_receipt": {
+    "candidate": 2775,
+    "pristine": 150
+  },
+  "earlier_joint_receipt": {
+    "candidate": 2789,
+    "pristine": 150
+  },
+  "identical_context": true,
+  "kernel_reports": {
+    "candidate": "99eb8346fe2bc812abf152991a4c7ca704216b7514f2417a6b3527a9526c521a",
+    "compile": "8e4e0068e6aa71324e827dfffea7731d36842e82c04b53ca20c44a1f4fbd8897",
+    "pristine": "93a3dfea1683607de212c196c5719eb902faf7541b9ce43e809215c6034e97db"
+  },
+  "modules": {
+    "ManuscriptProbeSeed.Seed": {
+      "object_sha256": "1e02fb99366ba0cd4c54380dff272c8808a709e81fbe00e8754a4101dacf8479",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/seed/Seed.v",
+      "source_sha256": "33b8645cad30eacc2bf99253b935d153f2ce9a8b4cda2f971c6b0e7e75dc569e"
+    },
+    "ManuscriptProbeSeed.SeedAllocation": {
+      "object_sha256": "f89d496ce61a5b84bdd5fbe1511a42b587bd767e520d102f154c2677035a617a",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/seed/SeedAllocation.v",
+      "source_sha256": "d9d8bc5bc5c14972a9f49bbf9b10ebc3148eeca755372ad54297ae7ceca4a1d6"
+    },
+    "ManuscriptProbeSeed.SeedRoom": {
+      "object_sha256": "cc93c29dc695c261d0e91c37073f6e8c15f5f0907158ce2c191d60a1efcd9025",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/seed/SeedRoom.v",
+      "source_sha256": "34a2cf5757c3e7fbf4cfa9619c5a29953ad11238535f3a8398187d7d634fcef6"
+    },
+    "ManuscriptProbeSeed.SeedRows": {
+      "object_sha256": "6471d41c12e2782b81d57857b69362205b7d6a3646019570537fdfbf863b8322",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/seed/SeedRows.v",
+      "source_sha256": "79d8a7ae41cceed4adf48bbb8542b10f91f6b59110eb6912d3a1f25a893c4101"
+    },
+    "ManuscriptProbeTelescope.ClosedProbe": {
+      "object_sha256": "5cbc73d909ad15f4a9eb382c2fb152bf79a31bd1008e26b82b2726a8c55bed8f",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/telescope/ClosedProbe.v",
+      "source_sha256": "9f38e6728636cccad9d27c10c8ee018b4fd0082efe7a1f8921776fe6dc312940"
+    },
+    "ManuscriptProbeTelescope.ProbeAllocation": {
+      "object_sha256": "67c7ec495331ebc6938be70abf648c0c15652f34cb50e2c15a97dcfaa5c9f4ea",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/telescope/ProbeAllocation.v",
+      "source_sha256": "4b3a0ab72c4f23a826c85b21aa2524038903a2ef704216917b437672c4a3c117"
+    },
+    "ManuscriptProbeTelescope.ProbeSetup": {
+      "object_sha256": "89fe46a092c20457914279650a8658ef4eefc7950cc8291c8443e0491680becd",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/telescope/ProbeSetup.v",
+      "source_sha256": "574a6f255960d9a257902d5dd091cc7a4862e9591b2cb1321e9197780f607bb0"
+    },
+    "ManuscriptProbeTelescope.WeakBinder": {
+      "object_sha256": "34aa2ee382a78b4d2892abbd75a4e826983c5765f6bce6b565f31ef0269b2242",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/telescope/WeakBinder.v",
+      "source_sha256": "8c68260affb101e48b730ba8abe125bed96f16b235346295a18cd44207ae1419"
+    },
+    "ManuscriptProbeTelescope.Weakening": {
+      "object_sha256": "c64277c42b576d840444bdbc6bcc910492fc3cc1792e986b4d495df0f59eed70",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/telescope/Weakening.v",
+      "source_sha256": "5563639d1edc325bd09b2ea35fea7b1e9402930711f5fddc56305af663e47d05"
+    },
+    "ManuscriptSeedEntry.Entry": {
+      "object_sha256": "572aeacde41711fdc026c6909a0441fbcc589c83436938e60efd38079c6673f8",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/seed/entry/Entry.v",
+      "source_sha256": "7ed305cf8f6e01550acbef7e9179f7ce7c381e1167fa2b46121cdf2d1a505138"
+    },
+    "ManuscriptSeedEntry.Join": {
+      "object_sha256": "ad2bf4e1145e9b1c87917a93b057e32e3089a02cdd7e461987edaf1eee50a4d7",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/seed/entry/Join.v",
+      "source_sha256": "a565573d18b4a667319868eff387fdd549bea5dc3b613bc3e2efacebb600470a"
+    },
+    "ManuscriptSeedEntry.OpenState": {
+      "object_sha256": "9a5300745925baf9627f910a5746e4cb0ca0c58635bb4b66cde13ba1335abb40",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/seed/entry/OpenState.v",
+      "source_sha256": "69b4d853ff2701a501db919e3f8cc2997dabf8e150d7aaa83b85b887f4458608"
+    },
+    "ManuscriptSeedEntry.Slot": {
+      "object_sha256": "e4e744740a11dd5c8d89b22301f4956d4b1d169cadefa0443b26f8afd2afb3a9",
+      "source": "theories/self_consistency/manuscript_step2/probe_entry/seed/entry/Slot.v",
+      "source_sha256": "b8c256f662f62cffe16433027e631b34a72708227f1239756e22e304ed02618f"
+    }
+  },
+  "pristine_commit": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_sources": 12,
+  "probe_sha256": "766cdfce895a27d25b3af3c60cc9bacbcaae43d420db0346f195614ddb9f5547",
+  "project_pairs": 2632,
+  "project_source_comparison": {
+    "compared": 2632,
+    "differences": []
+  },
+  "registered_targets": {
+    "ProbeAllocation.vo": 0,
+    "SeedAllocation.vo": 0,
+    "Slot.vo": 0,
+    "WeakBinder.vo": 0
+  },
+  "reports": [
+    "WeakBinder.lift",
+    "ProbeSetup.prepare",
+    "ProbeSetup.heights",
+    "ProbeSetup.capacity_room",
+    "ProbeAllocation.construct",
+    "ProbeAllocation.from_typing",
+    "ProbeAllocation.use",
+    "Weakening.from_typing",
+    "ClosedProbe.construct",
+    "ClosedProbe.universal",
+    "ClosedProbe.at_receiver",
+    "SeedRoom.head",
+    "SeedRoom.at_setup",
+    "SeedRows.cap_copy",
+    "SeedRows.label_copy",
+    "SeedRows.scoped",
+    "SeedRows.capped",
+    "SeedRows.labelled",
+    "Seed.from_models",
+    "SeedAllocation.table_room",
+    "SeedAllocation.at_raw",
+    "SeedAllocation.construct",
+    "SeedAllocation.at_probe",
+    "OpenState.small",
+    "OpenState.use",
+    "OpenState.within_stage",
+    "Join.finish",
+    "Entry.at_width",
+    "Entry.construct",
+    "Entry.total_height",
+    "Slot.storage",
+    "Slot.widths",
+    "Slot.enlarge",
+    "Slot.distance",
+    "Slot.at_digit"
+  ],
+  "repository_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "status": "passed"
+}

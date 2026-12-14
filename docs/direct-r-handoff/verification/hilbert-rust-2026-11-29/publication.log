@@ -1,0 +1,48 @@
+29 November 2026. Hilbert Rust and WebAssembly editions.
+Upstream base 92e3e26ea5e4382ed596ae8bf8ca9538fe0f7f16.
+Previous PR head 976624dbcddb95eae741c05c9d82d71f7e0d903f.
+Verified Git tree 8775753610c8c5ba4009ea21936f960fbf2433c3.
+The diff against upstream contains 32 files, all under hilbert-rust/. git diff --check exited 0.
+
+A clean git archive was expanded into /private/tmp/hilbert-pr5.RNm4gi/verify.
+The following paths identify the build inputs. Run the commands in that export.
+
+audit=/private/tmp/hilbert-pr5.RNm4gi
+export TMPDIR="$audit"
+export HILBERT_ROCQ_THEORIES=/private/tmp/hilbert-rust.mcTkc7/build/default/theories
+export ROCQ=/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci/bin/rocq
+$ bash hilbert-rust/check.sh
+Exit 0. Rust 1.67.1 passed the documentation example and seven unit tests.
+Rocq 9.2.0 checked the subject and type for each of 66 schemes at six rank assignments.
+
+export HILBERT_MARKDOWN_DIR="$audit/runtime/latex"
+export TEXMFCACHE=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache TEXMFVAR=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache
+The eight Markdown runtime files come from a96529e73f31e20c97e795678aee1b252a1a7e5f.
+$ bash hilbert-rust/build-paper.sh rust
+$ bash hilbert-rust/build-paper.sh wat
+Both exited 0. The five attachments matched their source files in both the rebuilt and distributed PDFs.
+The bookmark, author, citation and listing checks in hilbert-rust/README.md exited 0.
+Rust has 18 pages, 8 linked references and 406 numbered source lines. WAT has 17 pages, 11 linked references and 369 numbered source lines.
+SHA-256 digests of the distributed PDFs
+7562c5804e0cd443851360cd7e2c2d6cd46425aa0244ac675126fa35de784f19  Hilbert-PTS-rk.pdf
+e991b960ec43d289088298c97feb555d148b6e18e05f493ee0110dfc21c6e1a9  wasm/Hilbert-PTS-rk-WAT.pdf
+
+$ env PATH="/private/tmp/hilbert-wasm.xMl1AA/package/bin:$PATH" WASM_SYSROOT=/private/tmp/hilbert-wasm.xMl1AA/rust-std-1.67.1-wasm32-unknown-unknown/rust-std-wasm32-unknown-unknown WASM_LINKER=/Users/akuklev/.rustup/toolchains/stable-x86_64-apple-darwin/lib/rustlib/x86_64-apple-darwin/bin/rust-lld bash hilbert-rust/wasm/build.sh "$audit/wasm-build"
+Exit 0. All three modules agreed on 622 accepted and 4,701 rejected inputs.
+The Rust disassembly has 9,403 lines and its binary has 27,078 bytes. The hand-written module has 267 lines and its binary has 2,362 bytes. Its flat reprint has 885 lines.
+Both binaries and all three WAT files matched the distributed versions byte for byte.
+$ node hilbert-rust/wasm/catalogue.mjs hilbert-rust/wasm/hilbert.wasm "$audit/hilbert-check.NPnAnc/HilbertExamples.v" > "$audit/WasmExamples.v"
+$ cmp "$audit/WasmExamples.v" "$audit/hilbert-check.NPnAnc/HilbertExamples.v"
+$ (cd "$audit" && "$ROCQ" compile -q -Q "$HILBERT_ROCQ_THEORIES" PTSrk -Q "$HILBERT_ROCQ_THEORIES/CombinatoryLogic-rk" PTSrk.Combinatory -Q "$HILBERT_ROCQ_THEORIES/Interpretation_of_R" Interpretation_of_R -Q "$HILBERT_ROCQ_THEORIES/NormalizationComplexity" PTSrk.NormalizationComplexity WasmExamples.v)
+All exited 0. Each of the 396 conjunctions contains a subject equation and a type equation.
+$ (cd hilbert-rust && node --wasm-max-mem-pages=2 verification/size-boundary.mjs)
+Exit 0. A 63,877-byte certificate succeeded. A 63,878-byte certificate exhausted the two-page test memory.
+
+Publication
+The initial HTTPS push waited on macOS Keychain and was terminated, exit 143. An SSH read probe returned publickey authentication failure, exit 128.
+GitHub Git Data accepted the 28 changed blobs and returned their local Git object IDs. The resulting tree matched the tested tree above.
+Commit 7541fd6e03e5963f81701c7ebee0c049b5ce7970 was published with a fast-forward ref update expecting the previous PR head, force=false.
+GitHub confirmed https://github.com/TurtlePU/pts-rk/pull/5 open for review, two commits, 32 files, upstream main, fork branch hilbert-rust-literate at that commit.
+$ git fetch --no-tags origin refs/heads/hilbert-rust-literate:refs/heads/hilbert-rust-literate refs/heads/hilbert-rust-literate:refs/remotes/origin/hilbert-rust-literate
+Exit 0. Both local refs resolve to the published commit, parent 976624dbcddb95eae741c05c9d82d71f7e0d903f.
+The upstream integration returned HTTP 403 to both the PR description update and the follow-up comment. The existing PR description links to the initial Rust edition.

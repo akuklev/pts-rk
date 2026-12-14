@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptRetainedTerminal)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptArithmeticTyping
+  ManuscriptProbeTelescope ManuscriptRetainedDomain))

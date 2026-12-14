@@ -9,36 +9,10 @@ do ((register-eqd 'mm0ACCompilation) 'mm0ACCompilationeqd);
 do ((register-eqd 'ptsLifted) 'ptsLiftedeqd);
 @_ def mm0ACBracketApplicationFrame (G A h q a b d e f x E1 B C F X B1 C1 C2: nat): wff =
  $ mm0ACContext G /\ (mm0ACTypeRepresentation G A h q /\ (mm0ACApplicationData (A : G) a b d e f x E1 /\ (mm0ACCompilation G (ptsLam A (mm0ACSubject d)) (ptsPi A (mm0ACClassifier d)) B /\ (mm0ACCompilation G (ptsLam A (mm0ACSubject e)) (ptsPi A (mm0ACClassifier e)) C /\ (mm0ACCompilation G (ptsLam A (mm0ACSubject f)) (ptsPi A (mm0ACClassifier f)) F /\ (mm0ACCompilation G (ptsLam A (mm0ACSubject x)) (ptsPi A (mm0ACClassifier x)) X /\ (ptsLifted 0 (mm0ACSubject B) B1 /\ (ptsLifted 0 (mm0ACSubject C) C1 /\ (ptsLifted 0 C1 C2))))))))) $;
-theorem acBracketContext (G A h q a b d e f x E1 B C F X B1 C1 C2: nat):
- $ mm0ACBracketApplicationFrame G A h q a b d e f x E1 B C F X B1 C1 C2 -> mm0ACContext G $ =
- 'anl;
-theorem acBracketDomain (G A h q a b d e f x E1 B C F X B1 C1 C2: nat):
- $ mm0ACBracketApplicationFrame G A h q a b d e f x E1 B C F X B1 C1 C2 -> mm0ACTypeRepresentation G A h q $ =
- '(syl anl anr);
-theorem acBracketData (G A h q a b d e f x E1 B C F X B1 C1 C2: nat):
- $ mm0ACBracketApplicationFrame G A h q a b d e f x E1 B C F X B1 C1 C2 -> mm0ACApplicationData (A : G) a b d e f x E1 $ =
- '(syl (syl anl anr) anr);
-theorem acBracketBCompilation (G A h q a b d e f x E1 B C F X B1 C1 C2: nat):
- $ mm0ACBracketApplicationFrame G A h q a b d e f x E1 B C F X B1 C1 C2 -> mm0ACCompilation G (ptsLam A (mm0ACSubject d)) (ptsPi A (mm0ACClassifier d)) B $ =
- '(syl (syl (syl anl anr) anr) anr);
-theorem acBracketCCompilation (G A h q a b d e f x E1 B C F X B1 C1 C2: nat):
- $ mm0ACBracketApplicationFrame G A h q a b d e f x E1 B C F X B1 C1 C2 -> mm0ACCompilation G (ptsLam A (mm0ACSubject e)) (ptsPi A (mm0ACClassifier e)) C $ =
- '(syl (syl (syl (syl anl anr) anr) anr) anr);
-theorem acBracketFCompilation (G A h q a b d e f x E1 B C F X B1 C1 C2: nat):
- $ mm0ACBracketApplicationFrame G A h q a b d e f x E1 B C F X B1 C1 C2 -> mm0ACCompilation G (ptsLam A (mm0ACSubject f)) (ptsPi A (mm0ACClassifier f)) F $ =
- '(syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr);
-theorem acBracketXCompilation (G A h q a b d e f x E1 B C F X B1 C1 C2: nat):
- $ mm0ACBracketApplicationFrame G A h q a b d e f x E1 B C F X B1 C1 C2 -> mm0ACCompilation G (ptsLam A (mm0ACSubject x)) (ptsPi A (mm0ACClassifier x)) X $ =
- '(syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr);
-theorem acBracketBLift (G A h q a b d e f x E1 B C F X B1 C1 C2: nat):
- $ mm0ACBracketApplicationFrame G A h q a b d e f x E1 B C F X B1 C1 C2 -> ptsLifted 0 (mm0ACSubject B) B1 $ =
- '(syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr);
-theorem acBracketCLift (G A h q a b d e f x E1 B C F X B1 C1 C2: nat):
- $ mm0ACBracketApplicationFrame G A h q a b d e f x E1 B C F X B1 C1 C2 -> ptsLifted 0 (mm0ACSubject C) C1 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr);
-theorem acBracketC2Lift (G A h q a b d e f x E1 B C F X B1 C1 C2: nat):
- $ mm0ACBracketApplicationFrame G A h q a b d e f x E1 B C F X B1 C1 C2 -> ptsLifted 0 C1 C2 $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl anr anr) anr) anr) anr) anr) anr) anr) anr);
+do (frame-projections 'mm0ACBracketApplicationFrame
+  '(acBracketContext acBracketDomain acBracketData
+    acBracketBCompilation acBracketCCompilation acBracketFCompilation acBracketXCompilation
+    acBracketBLift acBracketCLift acBracketC2Lift));
 theorem acBracketDomainScope (G A h q a b d e f x E1 B C F X B1 C1 C2: nat):
  $ mm0ACBracketApplicationFrame G A h q a b d e f x E1 B C F X B1 C1 C2 -> ptsScoped (len G) (mm0ACSubject q) $ =
  '(syl mm0ACSubjectScope @ syl anl acBracketDomain);

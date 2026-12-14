@@ -1,0 +1,53 @@
+{
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "fresh_dir": "fresh-2lsaiy5j",
+  "prior_receipt_sha256": "6162eea5bd169780ed55c7195e8dde9886153a0f76c7efcf2eb956448897a4a4",
+  "prior_archive_sha256": "866a055172bb2fd1491116ad25e077ddb78963ab5aceb261b31aa63c6bc16000",
+  "prior_pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "modules": [
+    "NativeReturn",
+    "Conversion",
+    "Discriminant",
+    "Cost",
+    "SourceCut",
+    "Universal",
+    "Strengthen",
+    "Scope",
+    "First",
+    "OriginScope",
+    "Observer",
+    "PaidEdge",
+    "Frozen",
+    "ClosedCut",
+    "ClosedEdge",
+    "Exact"
+  ],
+  "closed_reports": 29,
+  "checked_inputs": 3162,
+  "previously_checked_hash_matches": 3144,
+  "new_checked_inputs": 18,
+  "extra_imports": [
+    "/Users/akuklev/air/pts-rk/_build/step2-remote/captured-first-root.f0ZzieI3/checked/ArithmeticObservedPassScope.vo",
+    "/Users/akuklev/air/pts-rk/_build/step2-selected-original-cut/PrincipalEdge.vo"
+  ],
+  "unchecked_inputs": 0,
+  "object_manifest_sha256": "58ceb87d9edb8ceab5a65de6151e0dda7b8accd6ee3bd3363436a5571297b6b4",
+  "archive": "bare-operand-strengthening.tar.gz",
+  "archive_sha256": "5e36869ba6e7a07cbba4d65525a5849569256752518eccdf36271361e3e5f6f6",
+  "archive_files": 159,
+  "manifest_sha256": "08caaa88bb0512c52cf02cb6a2aafbccafb289f1df3d4285313573215006c9a1",
+  "timestamp": "2026-11-29T13:06:25.193641+00:00",
+  "verification": "fresh-2lsaiy5j/complete.json",
+  "archive_verified_bytewise": true,
+  "strengthening_level": 846,
+  "bare_edge_level": 894,
+  "paid_window": 1100,
+  "projected_carrier_level": 841,
+  "theorems": [
+    "BareOperand.Exact.strengthen",
+    "BareOperand.ClosedEdge.from_closed",
+    "BareOperand.NativeReturn.bare_digits"
+  ],
+  "result": "Closed payload weakening can be reversed at level 846. One changing bare edge obtains its original subject and classifier typing at level 894 of 1100, including conversions inside the payload. Iterating with the same bound for all original digits remains open."
+}

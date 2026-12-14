@@ -1,0 +1,42 @@
+{
+  "environment": [
+    "Sun Nov 29 07:43:31 UTC 2026",
+    "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2",
+    "4.14.2"
+  ],
+  "exits": {
+    "AtWeak": 0,
+    "Caller": 0,
+    "GroundEvidence": 0,
+    "Interfaces": 0,
+    "NormalCall": 0,
+    "Origin": 0,
+    "Principal": 0,
+    "ProductEvidence": 0,
+    "Spine": 0,
+    "Trace": 0,
+    "kernel": 0,
+    "support/ArithmeticTypedSourceGeneration": 0,
+    "support/NormalFormCoherence": 0
+  },
+  "fresh_closed_reports": 18,
+  "kernel_finished_utc": "2026-11-29T07:44:35Z",
+  "sources_sha256": {
+    "AtWeak.v": "ecd34497d679087c93641606caa2fb04dfe984b09190776dcd661424498b83d5",
+    "Caller.v": "580d0001c431bb9d0a3f3d9406b55b09beb58eac730e465185fa55f9c261e2c7",
+    "GroundEvidence.v": "30aa29f2b98d6b6336eb03d14963166556eb21aa2e7d6e86095b5ba3320491f5",
+    "Interfaces.v": "011c8da328d748bb1757980bf3d51fcafeda86071e214876723cbc5e0c821ac3",
+    "NormalCall.v": "4d158c32be850c6e3fed3d80298f728bcb455b38cfe61b08f70a49706e8dc23c",
+    "Origin.v": "dc8af2a9c6d9806b5d6e93e97d77169111a87ea9ee3f966a6f5dc7afa2da67c7",
+    "Principal.v": "1d505b0c6987df1e53dda17eeb3bad07876757f829befc83e2e860b72b72ca61",
+    "ProductEvidence.v": "faf358fffb633e30b24e7bc0c9382dfc7573bae81a54f0e44149efd90e06c420",
+    "Spine.v": "d691315e2a4b5daf3fbd2e329641e9140e0326c1bf527bc026ca7eea79938b76",
+    "Trace.v": "8bf808a59f9554c098a7a344c0c23126b9ad2b6c6bdd6ab93eb98a4caa32fb2a"
+  },
+  "source_manifest_sha256": "ab4c369552ea26cc83253344d3fc390a157de47f19aeb34cf523b563009f079e",
+  "scope": "Bounded EA recovery of the principal original lambda introduction, domain, codomain, three original child judgments and conversion spine from an original arbitrary coded Tree. One composed original typed equality at an arbitrary coded spine and its transport to a caller product remain separate obligations.",
+  "archive": "original-converted-lambda.tar.gz",
+  "archive_sha256": "76d128783c176e4ff4f1dcb053d2157e5eb5785b745230b0c34c7fb656bca485"
+}

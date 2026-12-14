@@ -1,0 +1,7 @@
+{"mode": "arithmetic", "radius": 31, "exit": 0, "limit": null, "wall_seconds": 0.23945387499406934, "stdout": "rows=6 build_cpu=0.000006\nrange=31 result=true total_cpu=0.000137", "stderr": ""}
+{"mode": "arithmetic", "radius": 511, "exit": 0, "limit": null, "wall_seconds": 0.01468666607979685, "stdout": "rows=6 build_cpu=0.000004\nrange=511 result=true total_cpu=0.010570", "stderr": ""}
+{"mode": "schema", "radius": 0, "exit": 0, "limit": null, "wall_seconds": 0.03040695795789361, "stdout": "rows=6 build_cpu=0.012602\nrange=0 result=true total_cpu=0.026232", "stderr": ""}
+{"mode": "schema", "radius": 1, "exit": 2, "limit": null, "wall_seconds": 0.14595045801252127, "stdout": "rows=6 build_cpu=0.012306", "stderr": "Fatal error: exception Failure(\"product exceeds benchmark integer representation\")"}
+{"mode": "screened-schema", "radius": 0, "exit": 0, "limit": null, "wall_seconds": 0.06947549991309643, "stdout": "rows=6 build_cpu=0.012256\nrange=0 result=true total_cpu=0.065237", "stderr": ""}
+{"mode": "screened-schema", "radius": 1, "exit": 0, "limit": null, "wall_seconds": 0.07004820799920708, "stdout": "rows=6 build_cpu=0.012311\nrange=1 result=true total_cpu=0.065716", "stderr": ""}
+{"mode": "screened-schema", "radius": 511, "exit": 0, "limit": null, "wall_seconds": 0.06878412503283471, "stdout": "rows=6 build_cpu=0.012686\nrange=511 result=true total_cpu=0.064627", "stderr": ""}

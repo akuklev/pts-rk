@@ -1,13 +1,13 @@
 (** Read the two signed original judgments at the physical worker's own
     coordinates. No comparison of independently chosen marks is involved. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedStampStorage ArithmeticSelectedStampProgram ArithmeticFusedSelectedTypedMarkTable ArithmeticFusedSelectedTypedMarkWitness
  ArithmeticFusedSelectedIndexedPacket ArithmeticFusedSelectedIndexedLaunch ArithmeticFusedSelectedIndexedAccepted ArithmeticFusedSelectedLive ArithmeticFusedSelectedObserver
  ArithmeticOffsetSubstitutionSetup ArithmeticDevelopedIndexedResources ArithmeticDevelopedIndexedRank ArithmeticSourceModelWitnesses ArithmeticRankStampWitness ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticFusedSelectedIndexedWorker.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rr:=ArithmeticSuperdevelopmentSubstitutionInduction.ren. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation setup:=ArithmeticDevelopedIndexedResources.fields. Local Abbreviation packet:=ArithmeticFusedSelectedObserver.packet. Local Abbreviation keep:=ArithmeticFusedSelectedLive.keep.
 Local Abbreviation pass:=ArithmeticFusedSelectedIndexedPacket.pass. Local Abbreviation report:=ArithmeticFusedSelectedIndexedLaunch.report.
@@ -26,7 +26,6 @@ Definition client (contract:forall G (X:settings)(Z:term)(P:ArithmeticOffsetSubs
  G X Z(r:fs)f s o p B mark out a result:=let z:=rn f Z in let w:=setup s(rn f(r 2))z B Zero in
  forall K k P,mv G K k->contract K(ren k(ren f X))(rn k z)P(rr k w)(rr k(pass(keep p s o)a))(rn k(rn f(r 3)))(rn k(rn f(r 7)))(rn k(rn f(r 5)))
  (rn k(s 36))(rn k mark)(rn k(s 9))(rn k(s 12))(rn k(s 33))(rn k(s 32))(rn k out)(rename_formula k result).
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem at_worker G X Z r d y W R I M J f s o p B mark out extra a result
  (S:derives G(actual X Z r))(later:mv G J f)(E:forall j,s j=rn f(slots X r d y W R I M j))(F:packet J p s o extra B mark out)
  (use:client report J X Z r f s o p B mark out a result):derives J result.

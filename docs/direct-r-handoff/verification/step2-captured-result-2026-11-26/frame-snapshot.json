@@ -1,0 +1,12 @@
+{
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "overlay": {
+    "docs/direct-r-handoff/STEP2-AUDIT-ROOTS.txt": "3276c98f63be1e2f26049354295499bc52410cb1a787e0f58b968234e6f651b9",
+    "theories/self_consistency/ArithmeticFusedSelectedGuardedFormation.v": "bbc1e46586bcf8a5a945850b08bbeead4ae0df4a4388feedf44fde85dde690d0",
+    "theories/self_consistency/ArithmeticFusedSelectedGuardedProduct.v": "0c9fcd4e77c1440740d26109fbe4dcfff0eaf9b1365f4dc2d7ae04db965cca15",
+    "theories/self_consistency/ArithmeticFusedSelectedProductFrame.v": "5d984b595650c78f5da0d3b000cdd977039089f36fa7e5bc9ebf16adc4a29760",
+    "theories/self_consistency/ArithmeticFusedSelectedResultCaptured.v": "3bb0c34b7f4db939f8533ea36683be9482f05a0d9965b3b1ccf11095df7d22de",
+    "theories/self_consistency/ArithmeticFusedSelectedResultComponents.v": "37a94e061ef74a18fa54740fd2b017b673f670fdf93436345571a9eb57a43606",
+    "theories/self_consistency/dune": "b8f9bc0d795e8ec8fae7e51ff0a25547ced1c086bec09865e3c385a6142be4a2"
+  }
+}

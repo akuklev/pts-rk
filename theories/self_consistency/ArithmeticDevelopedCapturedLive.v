@@ -2,7 +2,7 @@
     captured worker needs it. All launch data come from the two source
     premises, the actual retained path, and its original declaration. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticTypedSourceTransfer ArithmeticAuxiliaryTypingConstructors ArithmeticCallBounds ArithmeticWorkerBodyLabelledLambda
  ArithmeticTypingOffsetParameters ArithmeticSelectedStampLeaves ArithmeticSelectedStampWitness ArithmeticSelectedDeclarationHead ArithmeticSelectedDeclarations ArithmeticSelectedStampSupply
@@ -21,8 +21,8 @@ Local Abbreviation dst:=ArithmeticFusedSymbolicOffsetRoot.target. Local Abbrevia
 Local Abbreviation frm:=ArithmeticSelectedDeclarationHead.inputs. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation offer:=ArithmeticDevelopedPaidClassifier.offer. Local Abbreviation ren:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
-Local Ltac field H:=first[exact H|exact(and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H)in field v].
+Import EAProofTactics.TransportLift.
+Import EAProofTactics.ProjectField.
 Record seed G X S n k C D T c u V b i d w q:=Seed{
  marks:derives G(ready X); declaration:derives G(frm S(prefixes X)(obs X));
  classifier_normal:derives G(nf(obs X)(Succ n)T); classifier_type:derives G(ty(obs X)(Succ n)C T(srt c));

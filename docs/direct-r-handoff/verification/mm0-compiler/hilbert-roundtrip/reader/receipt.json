@@ -1,0 +1,55 @@
+{
+  "milestone": "Hilbert round trip 2: selected ground judgment",
+  "date": "2026-12-09",
+  "status": "passed",
+  "theorem": "PTSrk.MM0Compiler.Reader.Ground.read_sound",
+  "scope": "All accepted decoded certificates. End-to-end MMB tests use the pinned verifier and executable transports. Byte refinement is milestone 4.",
+  "arguments": "Fixed expanded axiom schemas, public atom, finite numbered proof calls and root, optional pin.",
+  "fresh_registered_build_exit": 0,
+  "suite_exit": 0,
+  "recursive_kernel_exit": 0,
+  "pristine_check_exit": 0,
+  "probe_and_extraction_exit": 0,
+  "library_counts": {
+    "recursive": 256,
+    "pristine": 150
+  },
+  "pristine_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "ground_vo_sha256": "630cea3bcd6778a1b8c8f5a121e15bcce97cd432e9d7bc43eb69a904fc93fe97",
+  "assumptions_closed": [
+    "replay_sound",
+    "decode_exact",
+    "read_sound",
+    "same_judgment",
+    "ReaderChecks.literal_sound"
+  ],
+  "controls": [
+    "two independent ground universe proofs",
+    "different proved universe against fixed query",
+    "MMB and specification crossed",
+    "unknown theorem name",
+    "upstream-valid extra axiom deriving a free variable",
+    "wrong root, rule id, argument sort, premise order and forward reference",
+    "permuted and extended schema table",
+    "free variable in subject and in lambda annotation",
+    "five archived native pairs and non-h root"
+  ],
+  "source_sha256": {
+    "mm0-compiler/hilbert-reader/Trace.kt": "2cb838fa8461825d5683e99009ae1131c196816632673d72acb935e5ea107c70",
+    "mm0-compiler/hilbert-reader/build.sh": "b8b037d27a9a2a785a9490bf4910949d841fd31bf177b32e2647b5f0826bfd09",
+    "mm0-compiler/hilbert-reader/read.mjs": "7ee662e5b385983f8d548afff1864c0a1ea9ac1f5196ee5fffced9bb420eb0ad",
+    "mm0-compiler/hilbert-reader/read.ml": "8ea42e0e84ee5a084575f72db2c16384581a91c6e5eef3cd0aae0b1f713a8116",
+    "mm0-compiler/tests/hilbert-roundtrip/reader.mjs": "ad336f22cf7729ae27cbacb79b007f7642edacdccb6c98f2aa912a2a3449955b",
+    "mm0-compiler/tests/hilbert-roundtrip/check-reader.sh": "0e97fbfef061959869af37140fe71a6ff862a54f6a767224effeb05c8a3f7fc5",
+    "mm0-compiler/tests/hilbert-roundtrip/ReaderChecks.v": "1b501043ddae1bd2fb7d38fcdaa18ddebfd9c30c394459c0eeed1fa62c92446a",
+    "theories/mm0_compiler/reader/Ground.v": "6c20d1a979753693b8a2dddc0a2a1ea78d6ffef898ca04a44675b7f690af7608",
+    "theories/mm0_compiler/reader/dune": "db9adf61679e82aa342cbb98b8473bfbbeb130b70478066b4d8bca343cb047aa",
+    "theories/CombinatoryLogic-rk/CombinatoryPTS-rk.mm0": "07e6954ee3f8f046ed12ee05f64a276e6e5c9e488678e791b05e2943a5a95e0b"
+  },
+  "archive_sha256": "3224273199ff364ebb3b153668bf8eca5007948e268cb7927d995bd550e974dc",
+  "members_read_back": 40,
+  "reproduce": "PTSRK_PRISTINE_THEORIES=/absolute/path/to/pristine/default/theories bash mm0-compiler/tests/hilbert-roundtrip/check-reader.sh COMPILER_BUILD",
+  "development": "Initial read_sound proof scripts and the row-numbering proof needed correction. First CLI run used the stand-alone checker module with the imported-memory worker. The final CLI uses the matching bounded module.",
+  "development_logs": "/private/tmp/ptsrk-hilbert-reader.ftBiZU",
+  "final_logs": "/private/var/folders/9k/7fld8zj96njgmc7n_4cm_fk00000gq/T/ptsrk-hilbert-readback.k08eEb"
+}

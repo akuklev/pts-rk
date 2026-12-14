@@ -1,0 +1,227 @@
+{
+  "root": "ManuscriptRetainedWalk.Walk.run",
+  "mode": "Single-job local incremental Rocq compilation and selective kernel check over cached dependencies",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "units": {
+    "Access": {
+      "exit": 0,
+      "start": "2026-12-01T19:18:46.687481+00:00",
+      "end": "2026-12-01T19:18:49.978285+00:00",
+      "log_sha256": "4f215fc092ee918ff15951b44da4021dc222567ee8b0b93228516c43cc9ffc18",
+      "source_sha256": "d7b62c7c34d5e6f8f27c89dae42741000880f0727311dcac1ff585891e42819e",
+      "object_sha256": "ebebfd0dce5019c66a0e8df8a9ef10407538b46aa6bb612ec82187251c83dc22",
+      "assumptions_closed": []
+    },
+    "Schema": {
+      "exit": 0,
+      "start": "2026-12-01T19:24:31.590476+00:00",
+      "end": "2026-12-01T19:24:35.230295+00:00",
+      "log_sha256": "174608163b9df05fa60a2135c6534f2cf30d90b2d4f4575c43ba2004e63cb5bf",
+      "source_sha256": "af38124bcf5266f294b88df076527d279f872cc0a69a1743a06d9c0bf6cff04b",
+      "object_sha256": "be913d5a8591323f56aa6503e4e0a5fd9370100b78ea5e1e53b935a5c5e0d19f",
+      "assumptions_closed": [
+        "invoke",
+        "pack"
+      ]
+    },
+    "Driver": {
+      "exit": 0,
+      "start": "2026-12-01T19:24:44.207352+00:00",
+      "end": "2026-12-01T19:24:47.835075+00:00",
+      "log_sha256": "7bc4addc8e48c727f8ed26c20043de36bf2ad4301cb2584e7c2bbd68a6f431dd",
+      "source_sha256": "bbb81a6df518f7d5f6a4ec3bc1c54035190375a8f9aff17fadb2aa54302df0d0",
+      "object_sha256": "723e6d0632a193407d513a9ca8936fb88280110ed694c322b989ddc6f9237f3c",
+      "assumptions_closed": [
+        "dispatch"
+      ]
+    },
+    "Walk": {
+      "exit": 0,
+      "start": "2026-12-01T19:25:09.142486+00:00",
+      "end": "2026-12-01T19:25:15.117206+00:00",
+      "log_sha256": "071cab1ce94e14217dc0d020d048a1319712aeceb097aa87d55b71848c2ad3e3",
+      "source_sha256": "4ea3e47aab4c9ca31409874fd7eaf82015a8cdefacd4cb4ae03d19f0132c771b",
+      "object_sha256": "63facbc1d6e90043a03480219cdf5188fc264397f820229a05aa58cf1238c16b",
+      "assumptions_closed": [
+        "retained",
+        "run"
+      ]
+    }
+  },
+  "development_failures": [
+    {
+      "exit": -15,
+      "start": "2026-12-01T19:19:43.929313+00:00",
+      "end": "2026-12-01T19:20:43.908939+00:00",
+      "log_sha256": "0bf07c7ae28cd4dc875208d3ae054e4985a566dbcbc1eca55b9b012bff526262",
+      "stage": "Schema-1796152783929246000",
+      "diagnostic": "Stopped slow formula conversion in first Schema.literal attempt."
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-01T19:20:47.165775+00:00",
+      "end": "2026-12-01T19:20:50.839945+00:00",
+      "log_sha256": "f1c70557c5f30f7edb156472ca0af87911365ac7a8c2873ba72d0175b739f163",
+      "stage": "Schema-1796152847165709000",
+      "diagnostic": "File \"./Schema.v\", line 67, characters 26-73:\nError: The reference ArithmeticFiniteSetActions.substitution_bounded"
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-01T19:21:22.950266+00:00",
+      "end": "2026-12-01T19:21:26.328438+00:00",
+      "log_sha256": "62d5b9e5e9ab3f0186e52b9eb8a039918d18af1aba591411189be8c59025c016",
+      "stage": "Schema-1796152882950201000",
+      "diagnostic": "File \"./Schema.v\", line 74, characters 59-70:\nError: In environment"
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-01T19:21:50.463634+00:00",
+      "end": "2026-12-01T19:21:53.696812+00:00",
+      "log_sha256": "f17be436b5eed2e7b37e91771942b2e04abca578408adf373a00f2ca111abc5c",
+      "stage": "Schema-1796152910463564000",
+      "diagnostic": "File \"./Schema.v\", line 100, characters 26-27:\nError: Cannot infer this placeholder of type"
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-01T19:22:13.773560+00:00",
+      "end": "2026-12-01T19:22:16.850112+00:00",
+      "log_sha256": "baaed72e232e0e5175f1d62ca1c6d883fa78637083a773b6691f54bb0e0d12ed",
+      "stage": "Schema-1796152933773488000",
+      "diagnostic": "File \"./Schema.v\", line 103, characters 49-82:\nError:"
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-01T19:22:59.437699+00:00",
+      "end": "2026-12-01T19:23:02.921375+00:00",
+      "log_sha256": "b67feca103ca96a8e2c002803490e102aa3bcac29561106b8621c902f3ef9c3b",
+      "stage": "Schema-1796152979437631000",
+      "diagnostic": "File \"./Schema.v\", line 103, characters 89-90:\nError:"
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-01T19:23:12.774845+00:00",
+      "end": "2026-12-01T19:23:16.166957+00:00",
+      "log_sha256": "15f654f2bbec00b1a6bbc8fdacf023e0ffa5bbaf4324c91a7fbcb3f6d2800b98",
+      "stage": "Schema-1796152992774783000",
+      "diagnostic": "File \"./Schema.v\", line 114, characters 24-30:\nError: The variable lt_dec was not found in the current environment."
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-01T19:23:24.507878+00:00",
+      "end": "2026-12-01T19:23:27.826480+00:00",
+      "log_sha256": "c47713b4684970665ac32095de91cc9afb9f65879b66047fc3744e6b86505868",
+      "stage": "Schema-1796153004507812000",
+      "diagnostic": "File \"./Schema.v\", line 115, characters 3-42:\nError:"
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-01T19:24:05.699221+00:00",
+      "end": "2026-12-01T19:24:09.345495+00:00",
+      "log_sha256": "639af7da6a973bc1972bfad300f99d56e067d394ded7902b91d2e150583894ad",
+      "stage": "Schema-1796153045699163000",
+      "diagnostic": "File \"./Schema.v\", line 120, characters 42-47:\nError: The reference moves was not found in the current environment."
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-01T19:24:20.455255+00:00",
+      "end": "2026-12-01T19:24:23.958721+00:00",
+      "log_sha256": "906b0d4588f439117f75b9f8a0916fce04cb5f374df68ee183f5ebd9cf924fed",
+      "stage": "Schema-1796153060454920000",
+      "diagnostic": "File \"./Schema.v\", line 133, characters 25-62:\nError: The reference ArithmeticParallelPassObservation.ren was not found"
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-01T19:24:35.232165+00:00",
+      "end": "2026-12-01T19:24:38.410095+00:00",
+      "log_sha256": "816ce7c30004f750c0b25e2122b4c85810744af76ad41f4cf50ac0648df814d1",
+      "stage": "Driver-1796153075232088000",
+      "diagnostic": "File \"./Driver.v\", line 21, characters 23-52:\nError: The reference ArithmeticCheckerProgram.Rule was not found"
+    },
+    {
+      "exit": 1,
+      "start": "2026-12-01T19:24:47.836422+00:00",
+      "end": "2026-12-01T19:24:51.140228+00:00",
+      "log_sha256": "dad1b7f15425aec9e170296a1132c32f84109cd9ec8000851138a7bdb92c96ab",
+      "stage": "Walk-1796153087836376000",
+      "diagnostic": "File \"./Walk.v\", line 39, characters 36-38:\nError: Syntax error: ',' or ')' expected after [term level 200] (in [term])."
+    }
+  ],
+  "kernel": {
+    "exit": 0,
+    "start": "2026-12-01T19:26:19.351800+00:00",
+    "end": "2026-12-01T19:26:26.501712+00:00",
+    "log_sha256": "bae6ee6db538c4be71680524bfa3d40715973488ce0820315194412e465bdd2c",
+    "checked": [
+      "Corelib.ssr.ssrunder",
+      "Stdlib.Arith.PeanoNat",
+      "ManuscriptRetainedWalk.Access",
+      "ManuscriptRetainedWalk.Schema",
+      "ManuscriptRetainedWalk.Driver",
+      "ManuscriptRetainedWalk.Walk"
+    ],
+    "previous_pristine": "_build/nov30-source-pass-scope/pristine-footer.txt",
+    "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "identical": true,
+    "initial_direct_check": {
+      "exit": 0,
+      "start": "2026-12-01T19:25:52.643195+00:00",
+      "end": "2026-12-01T19:25:59.143329+00:00",
+      "log_sha256": "eb30eb97edbd0f4569d708b57dc101486056a9deb428013841bedc00637b1047"
+    },
+    "initial_context": "The initial four-unit check loaded PeanoNat and ssrunder without checking them. The recorded context check additionally checks both standard library modules."
+  },
+  "overlay_inputs": {
+    "ManuscriptRetainedEntry": {
+      "Carry.vo": "98c3e16112f0cadfb132afaac7a60242afdc919f68ffe60190d5fd17ff3b7a39",
+      "Credit.vo": "a27e45bc4f9a619228e2ade87539f00bfd80f514eda0a6eeaaacbd3ee066bafc",
+      "Entry.vo": "225bb69195e6f99bde2af38ae8562230363f587f61671a633c9bcbcc56c56f74",
+      "Paid.vo": "638b6ecd7974a20f767226a8c33769e7d1e064a03501dd179402cbfeb3daf126",
+      "Parent.vo": "2fa34a1ca861789c0202f5bbd47aa668e226fc458f3faa4e31383d5f921edbde",
+      "Raised.vo": "57ae30b9f9b6e1c232c346da102bb5fe25812375635aacfb904d22183385fd0b",
+      "View.vo": "947185b328de2edf343bf95ea0d25c4d156c1895eea22d40d5b9c06ce7e7b666"
+    },
+    "ManuscriptRetainedRoot": {
+      "Bank.vo": "9775c4a1b188aad206d6fb51a172be53aae4a8f81a504222524011707309fac7",
+      "Chosen.vo": "ea4f0e3e8ad485841df191a7bc421e1fd9df70684a21a7a087652127f9fb213e",
+      "Coordinates.vo": "ea172826e119faab318bb5b91e5ef3d233d01e0a7f007e2d3632e8a375ef82c4",
+      "Cost.vo": "fbb10de123baa6a29d302926e5643f70af6fe70695b9eff420f61df790eda9cd",
+      "Cuts.vo": "87bdc8da458b14741657c086a4433bfe497ecbdb0bb36b284e16eef1618e48e9",
+      "Fund.vo": "e5f8205e3d0776d0f9bd1ec0254af6d6bd1ab87414cd1810547560a530d83105",
+      "Launch.vo": "ed94391b2c609840b6df93a60edc536d541f2a127fd73d752f6238e55382415d",
+      "Output.vo": "378349ed75435717e4015ee27d0255445f8476a4c8a8ad1b624d2730e1b4087c",
+      "Root.vo": "3d8f28463c374d5ca278173c05bcfb3ecc6d2f3792c82a435d2845d94239d5f8",
+      "Select.vo": "ebc843fc4fc994f446b72b3e3657f65fbba38b921399baa3b461134619569f18",
+      "Visit.vo": "7b9f2e8c6d4456b0245b5c7a9c95bcba4a84df195358f29cf0864d131ac999e6"
+    },
+    "ManuscriptRetainedSelection": {
+      "Charges.vo": "19dfc8310b1af0b51db884ff818123f879ba883a69d9f032a813592878ca9e1f",
+      "Endpoint.vo": "f2f0d883511cf67059805e51aaf68fbb1546a3d88e1e096ccc6869bee7b5a23a",
+      "Leaf.vo": "c0faed025fef1d343a7f80d6c7abd2cbae4c7d926d4494b7843a514728b862c7",
+      "Reach.vo": "f75bebc0a98885357e3cd35845db5170a01a39f306e89f468c48a9d93d44b160",
+      "Selection.vo": "1fd2f57937a5dfba91ac5ef4d0b60eda034b7beb0faf99b849c9ee7b6bcecf84"
+    },
+    "ManuscriptRetainedPrice": {
+      "Once.vo": "cce19c84fd8c727be0ffb5fbd39f9031483d88fff8ab03a90f88d05dd0c45665",
+      "Shell.vo": "027cd64239306854f4ca5bfaaa898ab1abedf56a746e4613d9b2b43fc7ead37d",
+      "Transfer.vo": "6aaf72d88b9dcd5002f502eca8b41256bfe6798b9b72bfd81a9d9e20676fb622"
+    },
+    "ManuscriptRetainedBudget": {
+      "Budget.vo": "699840d3a2103892227ed02aec2ff0eb562ee6307eea8cec4de3923dffdda0b5"
+    },
+    "ManuscriptRetainedRecursive": {
+      "Step.vo": "b415f13b88bcd0b1a41e7280799a420a54681a27b5e942863548f862fbc9cd88"
+    },
+    "ManuscriptRetainedChain": {
+      "Ascription.vo": "3380e219f48c5d21fb2750e93199fa30f3d50640f5326fe806a784aa949827f1",
+      "Header.vo": "abc45b4261e32c9b436b541f151e3c0a948c2aeae086ec9fa0b1aaca83cdf0da",
+      "Node.vo": "fa9e63b9be88b53ba818a6a2735f6ec621a1d63c0824c6bd026e71a35aaf33d0",
+      "Point.vo": "0f5dab3dad73cc4f42e769e06b63630f0127ebcce3f9af3dca9f498ff89a7847",
+      "Reached.vo": "2951a705edcc7dc1110b8a8174ec7904ce7dad2fa667640a6eeb48f500bd0e06",
+      "Spine.vo": "b8d6c5f8ac96643b71cebad426c79f832f9e88a7dff63a7f1ad47cd21235e618",
+      "Walk.vo": "4b194a162b75a2bdbdd22e2052cfd14bb8241f50d3302f77ea07e708033d3bd2"
+    }
+  },
+  "replay": "Use the same pinned cache and listed overlay objects. Place the archived check.py and kernel.py under _build/dec1-retained-walk, with extra.json under _build/hit-retained-chain. At repository root run python3 _build/dec1-retained-walk/check.py Access Schema Driver Walk then python3 _build/dec1-retained-walk/kernel.py.",
+  "archive_sha256": "b888a6ab0191ec3976e15819512b459b50d7e5f9084cda36c95c6cbd9f08168a"
+}

@@ -2,7 +2,7 @@
     the first exposed beta site. The same copy supplies both children,
     and the same lifted pass supplies the named returned function. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticScopeViews ArithmeticBinaryConstructors ArithmeticRankedRedexProgram
  ArithmeticRankedRedexCases ArithmeticRankedOccurrenceInduction ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepSite
  ArithmeticUniformSweepProvenance ArithmeticUniformSweepBetaSource ArithmeticLiftedPassInvariant ArithmeticLiftedPassEdges ArithmeticLiftedPassStorage
@@ -15,7 +15,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicSelectedSite.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation app:=(binary TApp). Local Abbreviation var:=(unary TVar). Local Abbreviation lam:=(binary TLam).
 Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models. Local Abbreviation move:=ArithmeticOccurrenceCopyDescent.move.
@@ -30,7 +30,6 @@ Local Abbreviation align:=ArithmeticUniformSweepBetaSource.align. Local Abbrevia
 Local Abbreviation raw:=ArithmeticCheckerFacts.model. Local Abbreviation offset:=ArithmeticOffsetShiftProgram.fact.
 Local Abbreviation offset_table:=ArithmeticOffsetShiftProgram.model. Local Abbreviation op:=ArithmeticRankedRedexProgram.Application.
 Local Abbreviation scoped W R n t:=(ArithmeticCheckerFacts.fact R (Succ W) Scope [n;t]).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in get V].
 Local Ltac fields:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition offset_fixed G p q n t l g h N y u a W R O Y Z k delta
  (mt:derives G (rank_model p))(old:derives G (rank p Zero n t l g h))(mq:derives G (tables q))

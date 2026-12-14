@@ -1,14 +1,14 @@
 (** A permission for later generated calls contains the two exact query
     books, their original path, and both recursively signed source rows.
     The observer valuation interprets that same certificate at later sites. *)
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDevelopedSourceChecks ArithmeticFusedPathDeclarationVariableLaw ArithmeticHereditaryNormalSetup ArithmeticFusedSelectedPathStart ArithmeticFiniteSets ArithmeticBoundedQuantifierBlocks ArithmeticCheckerFacts ArithmeticLeastModelSubstitution ArithmeticRelativeHornSyntax
  ArithmeticFusedSelectedQueryPolicy ArithmeticFusedSelectedQuery ArithmeticFusedSelectedOperandStart ArithmeticFusedSelectedQuerySource
  ArithmeticFusedSelectedIndexedFinite ArithmeticFusedSelectedIndexedQuery ArithmeticFusedSelectedIndexedTable ArithmeticFusedSelectedTypedMarkQuery
  ArithmeticFusedSelectedPath ArithmeticFusedSelectedTypedMarkTable ArithmeticFusedSelectedTypedMarkWitness ArithmeticSelectedStampWitness ArithmeticSelectedDeclarations ArithmeticRankStampWitness
  ArithmeticFusedSelectedIndexedSupply ArithmeticFusedSelectedIndexedInitialize ArithmeticUniformSweepSite.
 Module ArithmeticDevelopedSourcePolicy.
-Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions.
+Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation width:=ArithmeticFusedSelectedQuerySource.width. Local Abbreviation cap:=ArithmeticFusedSelectedQuerySource.cap.
 Local Abbreviation path X w:=(ArithmeticFusedSelectedPath.model(ArithmeticFusedSelectedPath.capacity(width X w))(w 14)).
 Local Abbreviation book:=ArithmeticFusedSelectedIndexedTable.book. Local Abbreviation aux:=ArithmeticFusedSelectedTypedMarkQuery.book.
@@ -31,14 +31,27 @@ Proof.
 Qed.
 Definition template base Q U V:=ArithmeticFusedSelectedOperandStart.put(ArithmeticFusedSelectedQuery.store base Q V)U.
 Definition permission X Z P w base Q U D V T oh th:=cond(facts X Z P w Q U D V T oh th)(template base Q U(cap X w))(bound X Z P w Q U D V T oh th).
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H)in get v].
-Theorem install G X Z P w base Q U D V T y m d oh th g h q (o:=observer base Q U(cap X w))
+Lemma collect G X Z P w base Q U D V T y m d oh th g h (o:=observer base Q U(cap X w))
  (Y:derives G(path X w))(F:derives G(ArithmeticFusedSelectedPathStart.funded X P w))(B:derives G(book X Z P w Q))(A:derives G(aux X Z w U))(I:derives G(origin X Z w o D V T y m d oh th g h))(law:derives G(ArithmeticFusedPathDeclarationVariableLaw.law X w)):
- derives G(allowed(permission X Z P w base Q U D V T oh th)o q).
-Proof. apply ArithmeticFusedSelectedQueryPolicy.install;unfold facts;apply and_intro;[exact law|];apply and_intro;[eapply and_left;eapply and_left;exact I|apply and_intro;[exact F|apply and_intro;[|]]].
+ derives G(facts X Z P w Q U D V T oh th).
+Proof. unfold facts;apply and_intro;[exact law|];apply and_intro;[eapply and_left;eapply and_left;exact I|apply and_intro;[exact F|apply and_intro;[|]]].
  - pose(mx:=and_left _ _ _ I);unfold ArithmeticDevelopedSourceChecks.models;apply and_intro;[eapply and_left;eapply and_right;exact mx|apply and_intro;[eapply and_left;eapply and_left;do 2 eapply and_right;exact mx|get I]].
  -
  apply and_intro;[exact Y|apply and_intro;[exact B|apply and_intro;[exact A|]]].
  apply and_intro;[get I|apply and_intro;get I]. Qed.
+Theorem install G X Z P w base Q U D V T y m d oh th g h q (o:=observer base Q U(cap X w))
+ (Y:derives G(path X w))(F:derives G(ArithmeticFusedSelectedPathStart.funded X P w))(B:derives G(book X Z P w Q))(A:derives G(aux X Z w U))(I:derives G(origin X Z w o D V T y m d oh th g h))(law:derives G(ArithmeticFusedPathDeclarationVariableLaw.law X w)):
+ derives G(allowed(permission X Z P w base Q U D V T oh th)o q).
+Proof. apply ArithmeticFusedSelectedQueryPolicy.install;exact(collect G X Z P w base Q U D V T y m d oh th g h Y F B A I law). Qed.
+Definition depth (w:fs):=Eq(w 0)(Succ(w 3)).
+Definition permission_for (full:bool) X Z P w base Q U D V T oh th:=
+ if full then cond(And(depth w)(facts X Z P w Q U D V T oh th))(template base Q U(cap X w))
+ (bounded_and _ _ (bounded_eq _ _)(bound X Z P w Q U D V T oh th))
+ else permission X Z P w base Q U D V T oh th.
+Theorem install_for (full:bool) G X Z P w base Q U D V T y m d oh th g h q (o:=observer base Q U(cap X w))
+ (Y:derives G(path X w))(F:derives G(ArithmeticFusedSelectedPathStart.funded X P w))(B:derives G(book X Z P w Q))(A:derives G(aux X Z w U))(I:derives G(origin X Z w o D V T y m d oh th g h))(law:derives G(ArithmeticFusedPathDeclarationVariableLaw.law X w))(size:if full then w 0=Succ(w 3) else True):
+ derives G(allowed(permission_for full X Z P w base Q U D V T oh th)o q).
+Proof. destruct full;[|exact(install G X Z P w base Q U D V T y m d oh th g h q Y F B A I law)].
+ apply ArithmeticFusedSelectedQueryPolicy.install,and_intro;[unfold depth;rewrite size;apply eq_reflexivity|exact(collect G X Z P w base Q U D V T y m d oh th g h Y F B A I law)]. Qed.
 End ArithmeticDevelopedSourcePolicy.
 Print Assumptions ArithmeticDevelopedSourcePolicy.install.

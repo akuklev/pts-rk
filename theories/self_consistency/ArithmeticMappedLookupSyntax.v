@@ -1,7 +1,7 @@
 (** Bounded lookup-transport witness and induction predicate. The target
     lookup and original value Shift are both conclusions. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticStrongInduction ArithmeticPrefixRules
  ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticClauseAssignments ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors
@@ -59,10 +59,10 @@ Lemma point_subst P Y U k E F i u s : subst_formula s (point P Y U k E F i u)=
 Proof. unfold point;cbn [subst_formula];rewrite mapped_subst,get_subst,certificate_subst;reflexivity. Qed.
 Lemma at_rename P Y U k E f : rename_formula f (at_code P Y U k E)=
  at_code (rename_parameters f P) (rename_term f Y) (rename_term f U) (rename_term f k) (rename_term f E).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma at_subst P Y U k E s : subst_formula s (at_code P Y U k E)=
  at_code (subst_parameters s P) (subst_term s Y) (subst_term s U) (subst_term s k) (subst_term s E).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma property_inst P Y U k E : inst E (property P Y U k)=at_code P Y U k E.
 Proof. unfold property,inst;rewrite at_subst,parameters_inst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename P Y U k f : rename_formula (lift_rename f) (property P Y U k)=

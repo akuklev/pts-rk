@@ -1,7 +1,7 @@
 (** One retained binder fits in the already chosen compact context model.
     Recover its lookups without nesting the exponential lookup reserve. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions
  ArithmeticAdditionOrder ArithmeticAdditionAssociativity ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticProductComparison ArithmeticNumeralDeductions ArithmeticTreeCodes ArithmeticPairDeductions
@@ -19,7 +19,7 @@ Local Abbreviation ext:=(binary StructuralCodes.GExtend).
 Local Abbreviation scope:=ArithmeticScopeCarrier.scope_limit.
 Local Abbreviation mb:=ArithmeticFusedContextRecovery.capacity.
 Module Q:=ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition swap G a b c:derives G (Eq (Add (Add a b) c) (Add (Add a c) b)).
 Proof. eapply transitivity;[apply ArithmeticAdditionAssociativity.associative|].
  eapply transitivity;[apply addition;[apply eq_reflexivity|apply ArithmeticAdditionOrder.commutative]|apply symmetry,ArithmeticAdditionAssociativity.associative]. Defined.

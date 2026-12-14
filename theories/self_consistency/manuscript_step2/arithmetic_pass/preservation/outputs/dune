@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptPassOutputs)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticTyping ManuscriptSourceSix
+  ManuscriptErasureSubstitute ManuscriptPassJoins ManuscriptPassLabels ManuscriptArithmeticPass
+  ManuscriptRoundPropagation ManuscriptArithmeticEquations ManuscriptPassPreservation))

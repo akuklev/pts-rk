@@ -1,7 +1,7 @@
 (** Recover a positive numeral whenever its literal head fits the target
     model. The source model may be arbitrarily larger. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
@@ -35,10 +35,10 @@ Lemma point_subst B R W T a n s : subst_formula s (point B R W T a n)=
 Proof. unfold point;cbn [subst_formula];rewrite !fact_subst,invoke_subst;reflexivity. Qed.
 Lemma at_rename B R W T a f : rename_formula f (at_code B R W T a)=
  at_code (rename_term f B) (rename_term f R) (rename_term f W) (rename_term f T) (rename_term f a).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst B R W T a s : subst_formula s (at_code B R W T a)=
  at_code (subst_term s B) (subst_term s R) (subst_term s W) (subst_term s T) (subst_term s a).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst B R W T a : inst a (property B R W T)=at_code B R W T a.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename B R W T f : rename_formula (lift_rename f) (property B R W T)=

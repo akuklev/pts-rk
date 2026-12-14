@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptReachFunds)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptOperandWeakening
+  ManuscriptCompactPrice ManuscriptReachPrice ManuscriptReachBinder))

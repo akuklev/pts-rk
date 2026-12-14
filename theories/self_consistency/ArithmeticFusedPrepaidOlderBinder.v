@@ -2,7 +2,7 @@
     compact worker. The physical source selects the subsequent U_0 insertion
     and both offsets of the original argument and its original classifier. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticDiscreteOrder
  ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticBinaryConstructors ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypingOffsetModels
@@ -35,7 +35,7 @@ Local Abbreviation size:=ArithmeticFusedRankOneReplaySyntax.sibling.
 Local Abbreviation rr s v t y:=(replaced (K s) one (depth v) (env v) t y).
 Local Abbreviation row O Lt k D t A:=(ArithmeticCheckerFacts.fact Lt (R.carrier O)
  (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.Typing) [k;D;t;A]).
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 
 Section Physical.
 Context (G:list formula) (s:setup) (v:frame) (w Z e g:term) (r:C.ready G s v w Z).

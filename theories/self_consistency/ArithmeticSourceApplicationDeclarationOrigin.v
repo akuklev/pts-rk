@@ -1,7 +1,7 @@
 (** The source application's raw context and the parent's image prefix fund
     every in-range declaration of the normalized parent context. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticSourceModelWitnesses ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup
  ArithmeticSourceTreeInduction ArithmeticSourceLocations ArithmeticSourceStageConstruction ArithmeticSourceStageSelection ArithmeticSourcePremiseInduction ArithmeticSourcePacketAccess
  ArithmeticTypedSourceImageContext ArithmeticTypedSourceImagePrefix ArithmeticTypedSourceVariableRank ArithmeticTypedSourceContextOrigin ArithmeticFundedDeclarationLookup
@@ -22,7 +22,7 @@ Record origin G (e:fs) mid n C D:=Origin {
  bounds:derives G (And (Le n size)(Le C size));
  room:derives G (Le (cap size)(e 0));
  image:derives G (prefix (e 0)(e 1)(at_model mid) n C D)}.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Definition lift G e mid n C D J f (m:mv G J f) (O:origin G e mid n C D):origin J (act f e)(moved f mid)(rn f n)(rn f C)(rn f D).
 Proof. destruct O as [c raw0 b paid px];eapply (Origin _ _ _ _ _ _ (rn f c));[carry m raw0 fact_rename|exact (m _ b)| |].
  - pose proof (m _ paid) as h;cbn [rename_formula] in h;rewrite ArithmeticTermTowerBounds.iterate_rename in h;exact h.

@@ -2,14 +2,14 @@
     Construct its new value and transport the original successful reading
     in the same fixed observer. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticHereditaryNormalSetup ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticParallelPassObservation ArithmeticGuardedSubstitutionSweep
  ArithmeticProjectedRawInput ArithmeticModelCarrier ArithmeticTermTowerBounds ArithmeticObservedPassScope ArithmeticDevelopedOperandRow
  ArithmeticDevelopedReadbackFixed ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticSuperdevelopmentBinder ArithmeticDomainSyntax.
 Module ArithmeticDevelopedOperandStep.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation row Q:=(ArithmeticDevelopedOperandRow.row (syntax_bound Q)(syntax_table Q)(normal_bound Q)(normal_table Q)).
 Local Abbreviation cert Q:=(ArithmeticDevelopedReadbackFixed.cert (normal_bound Q)(normal_table Q)).
@@ -18,7 +18,6 @@ Local Abbreviation subst0 Q:=(ArithmeticGuardedSubstitutionSweep.raw (syntax_bou
 Local Abbreviation room:=ArithmeticDevelopedReadbackFixed.room. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation fr:=ArithmeticParallelPassObservation.frame. Local Abbreviation actual:=ArithmeticParallelPassObservation.actual.
 Local Abbreviation rawcap:=(ArithmeticTermTowerBounds.iterate 153).
-Local Ltac lift m a law:=let h:=fresh in pose proof(m _ a) as h;rewrite law in h;exact h.
 Definition value G Q q b n B x y t z u d X (mq:derives G(conditions Q))(fund:derives G(room Q X d))(fq:derives G(fr q))
  (source:sc G (Succ n)B)(sx:sc G n x)(sy:derives G(scope Q n y))(edge:derives G(actual q n x y))
  (old:derives G(subst0 Q B x t))(new:derives G(subst0 Q B y z))(rd:derives G(cert Q b n t d u))

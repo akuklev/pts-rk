@@ -1,0 +1,95 @@
+{
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "mode": "Private single-job direct compilation. Nonrecursive kernel inspection loads existing dependencies.",
+  "library": "ManuscriptMeasuredBetaCut",
+  "private_objects": "_build/dec2-measured-beta-cut",
+  "production_target": "Endpoint.vo",
+  "consumer": "ManuscriptMeasuredBeta.Endpoint.builder via Sides.measured and Physical.at_tables",
+  "units": {
+    "ManuscriptMeasuredBetaCut.Live": {
+      "exit_code": 0,
+      "sha256": {
+        "source": "25e86da6985281f731a32f738c993043c81b7a81687d611252c7f73fa8c72284",
+        "object": "00d2cab47a564f53ae39602499271bb587152bf25739eab6bc58d715648109ae",
+        "log": "012bb0e19e497eab45c67fad235badd51955d9fb4daac02d8e229bb1d27ef17d"
+      },
+      "closed_prints": [
+        "from_cuts"
+      ]
+    },
+    "ManuscriptMeasuredBetaCut.Replay": {
+      "exit_code": 0,
+      "sha256": {
+        "source": "fefa7f7e80fef50ec55a612ec4434ca6580a9125382487e3a4fcc5d4b6642f30",
+        "object": "d8bd92c11634296a2329314b159931eaed24e4deffb20a84f23fe3d6f666507d",
+        "log": "c5cd75d775a72da094f11e81525e177d12bc143c9dd891540389c24d446ea344"
+      },
+      "closed_prints": [
+        "run"
+      ]
+    },
+    "ManuscriptMeasuredBetaCut.Physical": {
+      "exit_code": 0,
+      "sha256": {
+        "source": "720a0d89837736fc42b55cdcf8b29979715221924d68ed037c1a7a6014d1f5df",
+        "object": "edf8547e722acb6f7bf0e349bdbe2003eeb9788eec289a603439e51cb4846f77",
+        "log": "7da1b8e3c4f959724508e0fbc93da2f2de34f07841fad4053967e4ed053ee611"
+      },
+      "closed_prints": [
+        "height",
+        "at_tables"
+      ]
+    },
+    "ManuscriptMeasuredBetaCut.Endpoint": {
+      "exit_code": 0,
+      "sha256": {
+        "source": "4bf45b577ff7d609ce3714b204e8a4880d0f6edb3611b7acd3459b5d7f24e3ed",
+        "object": "3accb475d9b4783ee65bfdb733a5097b521061083dc8eccc456ca29c469f9ba0",
+        "log": "c650cb0becfce0ccb204a78bfcb2380bc150e29326809e679afb8cebc9fc49ce"
+      },
+      "closed_prints": [
+        "funded",
+        "right"
+      ]
+    },
+    "ManuscriptMeasuredBeta.Sides": {
+      "exit_code": 0,
+      "sha256": {
+        "source": "da1bb859f9bac7a0b8e3c60b23e2714de67e88739163ef1d5ee4678d342f648c",
+        "object": "b0b4fe41d32d6d9f8adf8af94941e47297f8154009125f5affebddcbf03d6a42",
+        "log": "6cc786c3489b42a23185f843bf3dfa6d41f19493baa281c371152bb22ebe7cce"
+      },
+      "closed_prints": [
+        "measured",
+        "saved"
+      ]
+    },
+    "ManuscriptMeasuredBeta.Endpoint": {
+      "exit_code": 0,
+      "sha256": {
+        "source": "f2ccdd3e99f34d812b3738290879bf1bcacf636340fdabde0a99e5190a92c895",
+        "object": "8618af3f1dc5414160503b3843ea0f8474c0508a314ae52e61a5132f9f659689",
+        "log": "6d23a0d527908429e44721d22ab976acd695493a3a823ac1b7b7490fed612b94"
+      },
+      "closed_prints": [
+        "at_rule",
+        "builder"
+      ]
+    }
+  },
+  "checked_directly": [
+    "ManuscriptMeasuredBetaCut.Replay",
+    "ManuscriptMeasuredBetaCut.Live",
+    "ManuscriptMeasuredBetaCut.Physical",
+    "ManuscriptMeasuredBeta.Sides",
+    "ManuscriptMeasuredBeta.Endpoint",
+    "ManuscriptMeasuredBetaCut.Endpoint"
+  ],
+  "pristine": "Nonrecursive upstream PTSrk.Ranks, sorted context lines identical.",
+  "source_registration_sha256": "6fff4587f58884393359141c06b477e6178d201c448459c841a887eb6d7e0be0",
+  "evidence": {
+    "file": "direct-checks.tar.gz",
+    "bytes": 225872,
+    "sha256": "abcf21e05cea6dc02df928bbd3e723a33bb48ba7b10e9b16a83f01c6fe13f8ea"
+  }
+}

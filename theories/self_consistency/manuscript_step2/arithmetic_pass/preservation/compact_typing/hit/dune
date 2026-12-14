@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptCompactHit)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptPassRounds ManuscriptRoundPropagation ManuscriptPassLabels ManuscriptFixedPass
+  ManuscriptCompactPassInput ManuscriptCompactDonor ManuscriptErasureLifting ManuscriptDeletionConversion ManuscriptDeletionInitial ManuscriptPassSize ManuscriptPositiveRouting ManuscriptOperandWeakening ManuscriptCompactEntry
+  ManuscriptDeletionAllocation ManuscriptDeletionWalk ManuscriptDeletionJoint ManuscriptCompactBinder ManuscriptProbeTelescope))

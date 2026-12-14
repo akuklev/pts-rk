@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptReachInduction)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticTyping ManuscriptPassRounds
+  ManuscriptArithmeticPass ManuscriptProbeTelescope ManuscriptPassTelescope
+  ManuscriptOperandWeakening ManuscriptDeletionWalk ManuscriptDeletionConversion ManuscriptDeletionJoint
+  ManuscriptCompactBinder ManuscriptCompactHit ManuscriptDeletionReach ManuscriptReachAbstraction
+  ManuscriptReachOperand ManuscriptReachPrice ManuscriptReachJoins ManuscriptReachBinder ManuscriptReachFunds))

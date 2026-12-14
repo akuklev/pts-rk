@@ -1,0 +1,34 @@
+{
+  "attachment_sha256": "7e3e433a64a1a1c0a155b8066b8a26202996061acaa004cbd86cd0725a297345",
+  "badges": 96,
+  "benchmark_csv_sha256": "a26cfe47964006b1edf4dea81aad7d44cedcc7c61e585718aac84b382c12ac87",
+  "build_command": "bash internal-consistency/build.sh --updated",
+  "median_ms_by_inclusive_range": {
+    "127": {
+      "original": 9.503,
+      "shared": 0.031
+    },
+    "31": {
+      "original": 0.496,
+      "shared": 0.009
+    },
+    "511": {
+      "original": 76.551,
+      "shared": 0.07
+    }
+  },
+  "original_and_updated_page1_png_144dpi_sha256": "3712010bb4422979a554ea162ac7ec928263e4ce82feaed689d863dc891a8fce",
+  "original_pdf_sha256": "a32cdf984c736c956a6c7954ba8e7ef94f3c07920479e7b690d099fc2904c082",
+  "pages": 23,
+  "pdf_sha256": "26a965d85c830e85e83b172edbcd99abfe8fc710dc6e178867c679364aa09551",
+  "proof_receipt_sha256": "fef68da9fc6e202ac60792f391175113e80adb66dc9b64d66715083a0c2cf101",
+  "source_listings": 37,
+  "source_sha256": "7d0f9ca631e0672888407adcdadc1fa4b1d01bba2db47960641371b0c88bd16c",
+  "stock_verdicts": {
+    "attached_pair": 1,
+    "wrong_query": 0,
+    "wrong_rank": 0
+  },
+  "targets": 85,
+  "witness_sha256": "90f016ab84b0bad725d3a4492552de6777fc97bc670663c70e0e1fc7f14cf6ef"
+}

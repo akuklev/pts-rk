@@ -2,7 +2,7 @@
     retained declaration. The resulting read is constructed from its
     normality, without an input script for the hidden classifier. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticFactTransport ArithmeticModelCarrier
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax
  ArithmeticTypedModelSyntax ArithmeticTypedSourceTransfer ArithmeticFusedZeroSelection ArithmeticFusedDomainQuotation ArithmeticPolynomialWorkerScope ArithmeticQuoteOutputSyntax ArithmeticTypedSourcePackets
@@ -18,7 +18,7 @@ Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModel
 Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
 Local Abbreviation raw W R k u T V:=(fact R(Succ W)Substitute[k;u;T;V]). Local Abbreviation model0 W R:=(model W R(Succ W)).
 Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset. Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum.
-Local Ltac lift m h law:=let v:=fresh in pose proof(m _ h)as v;rewrite law in v;exact v.
+Import EAProofTactics.TransportLift.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition output G n k u T V Z:=forall J f K d,mv G J f->derives J(conditions K)->
  derives J(row K(rn f n)(rn f k)(rn f u)(rn f T)(rn f V)d(rn f V))->derives J(rename_formula f Z).

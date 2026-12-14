@@ -2,7 +2,7 @@
     in the target checker. Source lookup and source typing stay in the
     physical checker, including below freshly retained binders. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceLeafPackets ArithmeticTypedSourceTransfer
  ArithmeticTypingOffsetParameters ArithmeticTypingOffsetModels ArithmeticTypingOffsetSetup ArithmeticTypingOffsetOrigin ArithmeticOffsetSubstitutionSetup
@@ -27,7 +27,7 @@ Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex. Local Abbrev
 Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset. Local Abbreviation depth:=ArithmeticFusedSymbolicVariableDepth.depth.
 Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation typed:=ArithmeticProjectedBinderWeakening.typed.
 Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf. Local Abbreviation get Q C i T:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[C;i;T]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let rest:=constr:(and_right _ _ _ h) in field rest].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 
 Theorem below G Q F T A budget r p q root D0 s D i X x h V

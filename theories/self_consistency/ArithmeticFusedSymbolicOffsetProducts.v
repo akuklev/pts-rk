@@ -2,7 +2,7 @@
     descending from the original capture. Each subtree now asks only
     for its reachable application judgments. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters ArithmeticParallelPassObservation ArithmeticFusedSymbolicProductSource ArithmeticFusedSymbolicRecursiveBinder
  ArithmeticFusedSymbolicProductSubtree ArithmeticFusedSymbolicSortedSite ArithmeticFusedSymbolicSortedGraph ArithmeticFusedSymbolicSortedLeaves ArithmeticFusedSymbolicSortedVariable
  ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetBinder ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicLambdaReturn ArithmeticTypedSourceTransfer
@@ -18,7 +18,7 @@ Local Abbreviation srt:=(unary TSort). Local Abbreviation inc:=ArithmeticTypedSo
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation app:=ArithmeticFusedSymbolicSortedVariable.application. Local Abbreviation branch:=ArithmeticFusedSymbolicProductSubtree.branches.
 Local Abbreviation first:=ArithmeticFusedSymbolicProductSubtree.first. Local Abbreviation second:=ArithmeticFusedSymbolicProductSubtree.second.
 Local Abbreviation fields:=ArithmeticFusedSymbolicProductSource.fields. Local Abbreviation kids:=ArithmeticFusedSymbolicRecursiveBinder.children.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
+Import EAProofTactics.ProjectField.
 Definition applications G Q Z p (s:nat->term)D A B:=forall J f j a av b bv c cv v L K,mv G J f->
  derives J (Eq (rn f(s 15))(Succ j))->
  derives J (fields (rename_parameters f Q)j(Succ(rn f(s 0)))(rn f(s 1))(rn f A)(rn f B)(rn f(s 5))a av b bv c cv)->

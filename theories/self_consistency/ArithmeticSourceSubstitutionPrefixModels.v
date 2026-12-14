@@ -2,7 +2,7 @@
     readbacks, the source substitution and the substitution of the normal
     children. The resulting prefix is bounded independently of its tables. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticSourceSubstitutionPrefixPoint ArithmeticSourceSubstitutionPrefix
  ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticFusedZeroFrameWitnesses ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypedSourcePackets
  ArithmeticHereditaryNormalSetup ArithmeticReadbackCommonChain ArithmeticConstructedSubstitutionSyntax ArithmeticCountedModelBounds ArithmeticStandardSubstitutionBudget
@@ -13,7 +13,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation common:=ArithmeticStandardChainSyntax.common.
 Local Abbreviation counted:=ArithmeticReadbackCommonChain.counted.
@@ -21,7 +21,6 @@ Local Abbreviation subrow:=ArithmeticSourceSubstitutionPrefixPoint.subrow.
 Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
 Local Abbreviation storage:=ArithmeticFiniteSetActions.capacity.
 Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let k:=constr:(and_right _ _ _ H) in get k].
 Definition data P (a:fs):=And (conditions P) (And (model (a 0) (a 1) (Succ(a 0))) (And (subrow (a 0) (a 1) (a 5) (a 7) (a 9))
  (And (model (a 2) (a 3) (Succ(a 2))) (And (subrow (a 2) (a 3) (a 6) (a 8) (a 10))
  (And (read P (Succ(a 4)) (a 7) (a 11) (a 8)) (read P (a 4) (a 5) (a 12) (a 6))))))).

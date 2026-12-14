@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptFaithfulBinderFunds)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticElaboration
+  ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptFormationGraph
+  ManuscriptHeightEquality ManuscriptVariableFormation ManuscriptStandaloneWeak ManuscriptWeakHorizon
+  ManuscriptLookupPhysical))

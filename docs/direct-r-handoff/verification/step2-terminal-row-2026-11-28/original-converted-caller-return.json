@@ -1,0 +1,159 @@
+{
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "logical_root": "CallerReturn",
+  "fresh": "checked-hybsb21g",
+  "order": [
+    "Expansion",
+    "Coverage",
+    "Operator",
+    "Pay",
+    "Physical",
+    "DetourCase",
+    "Resumed",
+    "Closed"
+  ],
+  "prerequisite_archive_sha256": "e5ca5691cf09a80c0804e189cd99b9eeb5935ef57e9621ddace80c508f7eff0a",
+  "prerequisite_receipt_sha256": "a272c9b3e7cdbb5233516a56d1f39160f195db1cb38110b39735d6bb0dfecaef",
+  "prerequisite_objects": {
+    "_build/direct-cut-fiber-requests/verification.6gvv4z7c/AtFamily.vo": "b9bd98e4103685e16870b69e1ae92503348ef3cd15407de455b455b6bd65fd8b",
+    "_build/direct-cut-fiber-requests/verification.6gvv4z7c/Dispatch.vo": "c2c26f5e4b7f827ced6ed88fec082a6fe3b92a9011dbc1a135aa99d8053800f6",
+    "_build/direct-cut-fiber-requests/verification.6gvv4z7c/Interfaces.vo": "278810aa785eeef9bab168a6dea746e46e92ac6cbb3c46db27f6e02c9d288294",
+    "_build/direct-cut-fiber-requests/verification.6gvv4z7c/Need.vo": "d8b0fa76f15fcf0422d450785694176ac3417d9cbe2dd95412bac1b566f81676",
+    "_build/direct-cut-fiber-requests/verification.6gvv4z7c/Observed.vo": "289cabc2a886065231a5d90cb273462528abb3c948ba3c8051cd99db60517038",
+    "_build/direct-cut-fiber-requests/verification.6gvv4z7c/Replay.vo": "346633307ec2138b7af9760e03c002cfeba21d83df2b4a5e3b8a1073c8aae1d3",
+    "_build/direct-cut-fiber-requests/verification.6gvv4z7c/Walk.vo": "2981d9d76714122750464ad5deb4751208cf17f2807502d4e5e087ce5bfd8cbd"
+  },
+  "exports": [
+    "Operator.answer",
+    "Pay.at_request",
+    "Pay.resume",
+    "Physical.unchanged",
+    "Resumed.from_codes",
+    "Resumed.resumed",
+    "Resumed.different_claim",
+    "Closed.runs",
+    "Closed.formation_at_grade"
+  ],
+  "coverage": "At the actual supplied operand, either side can be a finite sequence of typed identity or erasing beta expansions of the other. The domain and instantiated fiber are compared separately. The operator and argument enter as two original accepted proof codes. No additional proof code, join, or equality is supplied to the responder.",
+  "case": "A rule-6 application of a rule-7 operator passing through a non-product comparison midpoint. Both domain and fiber have independent positive lengths. The fiber drops the bound operand, with annotation shifted from the changed domain. Requests.Replay.one suspends and Pay.resume runs its original continuation after reopening both serialized inputs. The old classifier rejects every code issued for this equality at the caller classifier.",
+  "scope": "Original native certificates and three ground EA deductions on each standard instance. The raw comparison search uses at most nodes(target) recursive iterations in each direction, with a strictly smaller candidate at every trial. No original stage storage bound or single EA deduction on nonstandard input codes is established.",
+  "stages": [
+    {
+      "command": "CALLER_WORKDIR=/Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/checked-hybsb21g bash /Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/check.sh Expansion.v",
+      "start": "2026-11-29T10:17:08.036906+00:00",
+      "finish": "2026-11-29T10:17:08.634970+00:00",
+      "exit": 0,
+      "log": "checked-hybsb21g/Expansion.log",
+      "sha256": "95dfd9fd9329e1324ae9d3bc698ccedca1b5224398f30ee1386dff431c72deb8",
+      "closed": 1
+    },
+    {
+      "command": "CALLER_WORKDIR=/Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/checked-hybsb21g bash /Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/check.sh Coverage.v",
+      "start": "2026-11-29T10:17:08.635708+00:00",
+      "finish": "2026-11-29T10:17:09.402548+00:00",
+      "exit": 0,
+      "log": "checked-hybsb21g/Coverage.log",
+      "sha256": "549d04f75fa1ff3003643a3cab2949e9120b7523d37e248463bb76e1df1cc99f",
+      "closed": 1
+    },
+    {
+      "command": "CALLER_WORKDIR=/Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/checked-hybsb21g bash /Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/check.sh Operator.v",
+      "start": "2026-11-29T10:17:09.403510+00:00",
+      "finish": "2026-11-29T10:17:10.519395+00:00",
+      "exit": 0,
+      "log": "checked-hybsb21g/Operator.log",
+      "sha256": "6b64f1751956c2a99d2bc5099f74f78f1ec519366157b1df495dc254c6ae6fad",
+      "closed": 3
+    },
+    {
+      "command": "CALLER_WORKDIR=/Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/checked-hybsb21g bash /Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/check.sh Pay.v",
+      "start": "2026-11-29T10:17:10.520056+00:00",
+      "finish": "2026-11-29T10:17:11.407671+00:00",
+      "exit": 0,
+      "log": "checked-hybsb21g/Pay.log",
+      "sha256": "c84dfd9fc39de495917ce6f453cadf5a42d523eef05d100e3a1c7b2f150a3da0",
+      "closed": 2
+    },
+    {
+      "command": "CALLER_WORKDIR=/Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/checked-hybsb21g bash /Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/check.sh Physical.v",
+      "start": "2026-11-29T10:17:11.408375+00:00",
+      "finish": "2026-11-29T10:17:12.016416+00:00",
+      "exit": 0,
+      "log": "checked-hybsb21g/Physical.log",
+      "sha256": "3ceeb467e854908bb75d3631e3478842214cef23e572b1f16afe8f305ad359fa",
+      "closed": 1
+    },
+    {
+      "command": "CALLER_WORKDIR=/Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/checked-hybsb21g bash /Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/check.sh DetourCase.v",
+      "start": "2026-11-29T10:17:12.017047+00:00",
+      "finish": "2026-11-29T10:17:13.517159+00:00",
+      "exit": 0,
+      "log": "checked-hybsb21g/DetourCase.log",
+      "sha256": "7c338b49221e8640d99c985b1a66b1597b4b3b1efcb1469cd77f63b2ccb1be04",
+      "closed": 4
+    },
+    {
+      "command": "CALLER_WORKDIR=/Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/checked-hybsb21g bash /Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/check.sh Resumed.v",
+      "start": "2026-11-29T10:17:13.517914+00:00",
+      "finish": "2026-11-29T10:17:14.752852+00:00",
+      "exit": 0,
+      "log": "checked-hybsb21g/Resumed.log",
+      "sha256": "fb2fd5ad51e799247532f1101b5700a392efe694b5df3a2817aa33033037156a",
+      "closed": 4
+    },
+    {
+      "command": "CALLER_WORKDIR=/Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/checked-hybsb21g bash /Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/check.sh Closed.v",
+      "start": "2026-11-29T10:17:14.753530+00:00",
+      "finish": "2026-11-29T10:17:16.097598+00:00",
+      "exit": 0,
+      "log": "checked-hybsb21g/Closed.log",
+      "sha256": "789717bc81016fc2ae36e45249fddf852e32d1f5f1e29ca30670186173db8623",
+      "closed": 3
+    },
+    {
+      "command": "CALLER_WORKDIR=/Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/checked-hybsb21g bash /Users/akuklev/air/pts-rk/_build/step2-remote/converted-caller-return/check.sh kernel -norec CallerReturn.Expansion -norec CallerReturn.Coverage -norec CallerReturn.Operator -norec CallerReturn.Pay -norec CallerReturn.Physical -norec CallerReturn.DetourCase -norec CallerReturn.Resumed -norec CallerReturn.Closed",
+      "start": "2026-11-29T10:17:16.097814+00:00",
+      "finish": "2026-11-29T10:17:16.821235+00:00",
+      "exit": 0,
+      "log": "checked-hybsb21g/kernel.log",
+      "sha256": "e7d6558d1db6bc57c04eb2fe631c13f27b9de7d881e25dbd4403a7ca48d81448",
+      "closed": 0
+    }
+  ],
+  "kernel_inventory": {
+    "matches_requests": true,
+    "added": [],
+    "removed": []
+  },
+  "closed": 19,
+  "compiler": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "source_sha256": {
+    "Expansion.v": "95db41f7eeb799e824ac8375263dfe5250fb8c02994c4bdef121d4a6f619b61b",
+    "Coverage.v": "f7ac0029a73d56ea609478ee2e2993b1add91058327285140c849061edcf689c",
+    "Operator.v": "46106508be7269e59a096dc4ce7448fe1f38008d5608eb2596ab448095912f22",
+    "Pay.v": "862445eec63ad797f3bbfe0cc812ab340e063513560606145be2ef438341210c",
+    "Physical.v": "78381fb0f2b8ec7ed80d0541181cb604641d5ee143da4523a4f7bb5080d927f5",
+    "DetourCase.v": "00bff1798ef2eba5a83d94aa43a790b981b80071eaaf4465748bb3faae04be7c",
+    "Resumed.v": "91cb3b7b117a8d77fc0697ae9126b4541e615ce950f63a3ad3399d97591b2e95",
+    "Closed.v": "027edffcdcdadf5dbed7b30f62c27d821a163503ed1366e5df27f82612991847"
+  },
+  "object_sha256": {
+    "Expansion.vo": "abca359085460b0fba2d30a1b38cbba05aa8a608c2cac3e44edfeab95579b5ee",
+    "Coverage.vo": "93ce1c436ffe20b5edb6256da7e86a0f37dc60fee0c786a3489a27728fc2b59c",
+    "Operator.vo": "698999e20e0cefdc364623056596ef0dca7028807dc4a6f2cd562750bd3dd8ec",
+    "Pay.vo": "331457c39b03a701143675a1dd9ba4069774b6f6f318fc352cfbc7e61c1a9808",
+    "Physical.vo": "1e4e7b89f32ca71de201f1ab27bef021ec4448d0306ffacac2120d04c3116fc2",
+    "DetourCase.vo": "9a5eeba85905d83fd9b560a0253741e070113177ad59bb3a280000a5cdef6fa1",
+    "Resumed.vo": "ee823ff365e146e0580356e6490abe3198727521059ea0011abbfd1012b6ab48",
+    "Closed.vo": "21fd9c03a080aa9691a63a7f9628e0c1e4e4492c82409fa14eb7bd06b623f231"
+  },
+  "script_sha256": {
+    "check.sh": "67fed61e41fdf4ad438757340efccf3b6790790f2b6ff881666dd0ca538ed107",
+    "verify.py": "24ad8590a783b8fc4f63769d23dee084a7f97bc144facfe4188ef90ac922314a"
+  },
+  "archive": "original-converted-caller-return.tar.gz",
+  "archive_sha256": "06dd6ff8199eed99394895b75742e20080384468dcc1fd92b178e895f2308b4c"
+}

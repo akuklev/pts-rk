@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptTerminalSeparation)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticTerminal ManuscriptArithmeticTyping ManuscriptArithmeticTransport
+  ManuscriptCostedContext ObserverContextWalk))

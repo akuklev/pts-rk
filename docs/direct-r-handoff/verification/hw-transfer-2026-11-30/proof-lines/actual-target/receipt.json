@@ -1,0 +1,347 @@
+{
+  "status": "PASS",
+  "start": "2026-11-30T04:36:12.896536+00:00",
+  "scratch": "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept",
+  "total_wall_limit_s": 120,
+  "stage_wall_limit_s": 45,
+  "inputs": {
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/receipt.json": "7769fff6b37d42804e86c7629544af945dd6e6dc06a840459bcff158821e7c74",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/NAT0.dag.gz": "84cf1422d0c5c7fbc7c6797abeb5f8170d3185a1156485dabc4387e4bd010d7e",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/acceptance.json": "72583c97a8a9da2803cc6274aa7bc0f3a028d1bba969b2e3a0477f9988c1db16",
+    "_build/hw-nov30/proof-lines/accept/Hw/BinaryCodec.vo": "a1bb8d27a1660db742d014cadec3b2161cdb4d0b8dd1fd7ac2fc8428aff7107a",
+    "_build/hw-nov30/proof-lines/accept/Hw/Hilbert.vo": "cde49679d22f71c9d1134bc7eb9e7cc13706b332a1f4a41cde5c65029df42ddd",
+    "_build/hw-nov30/proof-lines/accept/Hw/ProofCode.vo": "fd50978c4edd423d422c6f76b0de05248dea51b4913c148cf861b5c8abf8e93e",
+    "_build/hw-nov30/proof-lines/accept/Hw/Syntax.vo": "1014acf5c3216bc388b74bc3872f007a1c29daf2de82e616ae97c06219b4d7a9",
+    "_build/hw-nov30/proof-lines/accept/Hw/SyntaxCodec.vo": "86a5550add4a9623ea15e3647c32dad26b61d9c49703f6ea8019c9d2fa7debbb",
+    "_build/hw-nov30/proof-lines/accept/Hw/Theories.vo": "8f7aec0b58bd8bfb673cdc77b0413b6a20e0559869953dffbe44cbb7baec8720",
+    "_build/hw-nov30/proof-lines/accept/ProofLines/AxiomLookup.vo": "269b9160ec636d3db7c47dafb8955a9fd6ceb6ca5b3f9a10924e76a8c4e0f325",
+    "_build/hw-nov30/proof-lines/accept/ProofLines/Examples.vo": "d55ac94968341eaba1a5b2ff1fbde49e632cc96d002faab051e2ed51de94b901",
+    "_build/hw-nov30/proof-lines/accept/ProofLines/Extract.vo": "7715496a810eff73eddfdd1e05beadf9c42fbe61f23a22bd1a721e4ef8c6688b",
+    "_build/hw-nov30/proof-lines/accept/ProofLines/FormulaTable.vo": "6abd5d45fb4b83952c9362825f42d774c9040147e2f6ed06af7051fa93092ee5",
+    "_build/hw-nov30/proof-lines/accept/ProofLines/PinnedReplay.vo": "d8442bcaa0e33c58cf8840a9e61130bea5fda4ff7723cfa7192510d83b233f1b",
+    "_build/hw-nov30/proof-lines/accept/ProofLines/Replay.vo": "2c48a6d56e60a03b8a7f7feffa07289a670e573076135695b479a71430faf2a2",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/FormulaTable.v": "42587e3573f5ba29724a0d80a4520f609b21b4186bf5243fdcaf590594d029d6",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/AxiomLookup.v": "b65eb97bfd5da3ec3b7efc8ba9f316479efd748e7d0ca8da43d5c7f8be38e9ea",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/Replay.v": "4f47330140012fe98df0ae3cbda7a2705e93e990e8cd52e247f46458ac52d586",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/PinnedReplay.v": "a93c7e04ca0fd01d78132f7664ffc6a8df4cadbe03d89a008187c3fc7706e2c3",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/actual-target/RootLanguage.v": "ec1d67612677be435eeafb191ec4904b26725582fd96752b0815f37f95514221",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/actual-target/identity.lines": "6a5504ecaae7dea4891015a6d3a28b4d585f412fdf337d730228d665e6e311d7",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/actual-target/convert.py": "307aa01ed77297cadfcd7c0dbddbca2c1fcf9dff428d3bee8616564c2f1dc49a",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/actual-target/audit_readback.py": "e097c60b5759be833c79352f49741f02c4c33b4d9b5a7eed6cbdbd4b7e641c42",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/actual-target/check.ml": "aeb27613b45357c7e3043fd615814575c5c2713766bc4af02d11c9563de676e0",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/actual-target/run.py": "36072e3fef3379c7c7c926e00b3891069a4c4c6730b948c0454f22e5d1e66680",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/Extract.v": "1e0f6a2543d733621a245baa60ad322917eaf0de40eab5a02b4cd54586de38d5",
+    "docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/lines_cli.ml": "2677d7c4bd4b7b074d0255a5a05119b76eccffce1f090316d01fb3dd8b7a07fc",
+    "_build/hw-nov30/proof-lines/accept/certificate_io.ml": "ffffeb32517a243970effb93a5926fddfc99246c08179528a825b4080675b5d2"
+  },
+  "stages": [
+    {
+      "stage": "rocq-version",
+      "command": [
+        "rocq",
+        "--version"
+      ],
+      "start": "2026-11-30T04:36:12.953562+00:00",
+      "expected": 0,
+      "exit": 0,
+      "finish": "2026-11-30T04:36:13.060775+00:00",
+      "seconds": 0.107,
+      "log_sha256": "307af1b4a460c148e60dcf08f607e77e6f93fe2e04d5a16b299aae991a5f3e76"
+    },
+    {
+      "stage": "ocaml-version",
+      "command": [
+        "ocamlopt",
+        "-version"
+      ],
+      "start": "2026-11-30T04:36:13.062282+00:00",
+      "expected": 0,
+      "exit": 0,
+      "finish": "2026-11-30T04:36:13.148776+00:00",
+      "seconds": 0.086,
+      "log_sha256": "adb2e521b42258280c3d33f0baa7a21ec82c893443fcd1b44ebda0e92af5dd2d"
+    },
+    {
+      "stage": "language",
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/accept/Hw",
+        "Hw",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/accept/ProofLines",
+        "ProofLines",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept",
+        "ActualTarget",
+        "RootLanguage.v"
+      ],
+      "start": "2026-11-30T04:36:13.151309+00:00",
+      "expected": 0,
+      "exit": 0,
+      "finish": "2026-11-30T04:36:14.101437+00:00",
+      "seconds": 0.95,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335"
+    },
+    {
+      "stage": "kernel",
+      "command": [
+        "rocq",
+        "check",
+        "-bytecode-compiler",
+        "yes",
+        "-o",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/accept/Hw",
+        "Hw",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/accept/ProofLines",
+        "ProofLines",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept",
+        "ActualTarget",
+        "ActualTarget.RootLanguage"
+      ],
+      "start": "2026-11-30T04:36:14.102287+00:00",
+      "expected": 0,
+      "exit": 0,
+      "finish": "2026-11-30T04:36:45.059103+00:00",
+      "seconds": 30.957,
+      "log_sha256": "e215cce0f9498dda8621e459004e56c6a64d1606889332ca5790660092992e44"
+    },
+    {
+      "stage": "extract",
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/accept/Hw",
+        "Hw",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/accept/ProofLines",
+        "ProofLines",
+        "-Q",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept",
+        "ActualTarget",
+        "Extract.v"
+      ],
+      "start": "2026-11-30T04:36:45.066857+00:00",
+      "expected": 0,
+      "exit": 0,
+      "finish": "2026-11-30T04:36:45.590698+00:00",
+      "seconds": 0.524,
+      "log_sha256": "509631a8e90ffa6756a9d0cdf6398a8b825fecc8e0b48aa3b925206d002e5c79"
+    },
+    {
+      "stage": "link",
+      "command": [
+        "ocamlopt",
+        "-o",
+        "actual-check",
+        "hw_checker.mli",
+        "hw_checker.ml",
+        "certificate_io.ml",
+        "lines_reader.ml",
+        "check.ml"
+      ],
+      "start": "2026-11-30T04:36:45.592296+00:00",
+      "expected": 0,
+      "exit": 0,
+      "finish": "2026-11-30T04:36:46.443392+00:00",
+      "seconds": 0.851,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "stock-link",
+      "command": [
+        "ocamlopt",
+        "-o",
+        "proof-lines",
+        "hw_checker.cmx",
+        "certificate_io.cmx",
+        "lines_cli.ml"
+      ],
+      "start": "2026-11-30T04:36:46.445008+00:00",
+      "expected": 0,
+      "exit": 0,
+      "finish": "2026-11-30T04:36:46.865570+00:00",
+      "seconds": 0.421,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "convert",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/actual-target/convert.py",
+        "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/NAT0.dag.gz",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept/NAT0.target"
+      ],
+      "start": "2026-11-30T04:36:46.866660+00:00",
+      "expected": 0,
+      "exit": 0,
+      "finish": "2026-11-30T04:36:47.827666+00:00",
+      "seconds": 0.961,
+      "log_sha256": "1b74cae252a5a1f41ac76534b6337624879c7a2649d6abdafd00372b6e214a48"
+    },
+    {
+      "stage": "inspect",
+      "command": [
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept/actual-check",
+        "inspect",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept/NAT0.target",
+        "arena.rows"
+      ],
+      "start": "2026-11-30T04:36:47.829808+00:00",
+      "expected": 0,
+      "exit": 0,
+      "finish": "2026-11-30T04:36:49.514036+00:00",
+      "seconds": 1.684,
+      "log_sha256": "d9b1384eb77bfa81f98c81af72516f38cc49b31e9bb710bed6f75cd3a2d26546"
+    },
+    {
+      "stage": "anchor",
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+        "-B",
+        "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/actual-target/audit_readback.py",
+        "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/hw-transfer-2026-11-30/sharing/translated/NAT0.dag.gz",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept/arena.rows"
+      ],
+      "start": "2026-11-30T04:36:49.516969+00:00",
+      "expected": 0,
+      "exit": 0,
+      "finish": "2026-11-30T04:36:50.934692+00:00",
+      "seconds": 1.418,
+      "log_sha256": "96af6732258082cd85436eb40359f0238f6c2708f2ac537ceed87836560f8f51"
+    },
+    {
+      "stage": "stress",
+      "command": [
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept/actual-check",
+        "stress",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept/NAT0.target",
+        "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/actual-target/identity.lines"
+      ],
+      "start": "2026-11-30T04:36:50.937633+00:00",
+      "expected": 0,
+      "exit": 0,
+      "finish": "2026-11-30T04:36:54.096342+00:00",
+      "seconds": 3.159,
+      "log_sha256": "6e512e0af5b759b9e37f701b76379f3fe7fbd5b66e8eeb1d44bc52d3f9c804a1"
+    },
+    {
+      "stage": "stock-positive",
+      "command": [
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept/proof-lines",
+        "check",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept/identity.target",
+        "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/actual-target/identity.lines"
+      ],
+      "start": "2026-11-30T04:36:54.298443+00:00",
+      "expected": 0,
+      "environment_override": {
+        "HW_CHECKER_MAX_FILE_BYTES": "7064297",
+        "HW_CHECKER_MAX_NODES": "1655627"
+      },
+      "exit": 0,
+      "finish": "2026-11-30T04:36:56.915564+00:00",
+      "seconds": 2.617,
+      "log_sha256": "e830194a5b352d1fbe72832fee3644cad59dae5e56f5820a35dd2f84093806c3"
+    },
+    {
+      "stage": "stock-negative",
+      "command": [
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept/proof-lines",
+        "check",
+        "/Users/akuklev/air/pts-rk/_build/hw-nov30/proof-lines/actual-target-accept/P-challenge.target",
+        "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/hw-transfer-2026-11-30/proof-lines/actual-target/identity.lines"
+      ],
+      "start": "2026-11-30T04:36:56.916901+00:00",
+      "expected": 1,
+      "environment_override": {
+        "HW_CHECKER_MAX_FILE_BYTES": "7064297",
+        "HW_CHECKER_MAX_NODES": "1655627"
+      },
+      "exit": 1,
+      "finish": "2026-11-30T04:36:58.251570+00:00",
+      "seconds": 1.335,
+      "log_sha256": "dde0c472ab1a4c90e3ace1f3dca777bb13d23c632238cc4edca1e43361bed417"
+    }
+  ],
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "ocaml": "4.14.2",
+  "recursive_libraries": 227,
+  "conversion": {
+    "root_id": 305756,
+    "source_rows": 305756,
+    "formula_rows": 305606,
+    "term_rows": 150,
+    "raw_bytes": 3805656,
+    "raw_sha256": "de54bdb6f84d27271444f3c966237f9505716b70e09e5ff1d0275ea22b68af33"
+  },
+  "arena": {
+    "matching_formula_rows": 305606,
+    "term_rows": 150,
+    "structural_sha256": "adc6c4a531c142d67b0487b7dcba645ab14b0a86a39c044cf36c6d4d915e61df",
+    "original_formula_wf_TH": true
+  },
+  "stress": [
+    "identity ACCEPT",
+    "same-certificate-at-P REJECT",
+    "MP-claiming-P REJECT",
+    "bare-P REJECT",
+    "proof_lines=5 proof_only_nodes=5"
+  ],
+  "outputs": {
+    "NAT0.target": {
+      "bytes": 7064268,
+      "sha256": "64941a0f10a25d1d27d35bce9cd7622653792543de8c083730ce2899715848ff"
+    },
+    "NAT0.target.gz": {
+      "bytes": 1788904,
+      "sha256": "6a919f489e29c30034e170c50163da5d2b7d6f6b38fb08770ea66f291bade22d"
+    },
+    "arena.rows": {
+      "bytes": 5831865,
+      "sha256": "d2c8c4e2f50543ae58ea9ebee38265a9126feba7c93ebe49dad505a4332f529e"
+    },
+    "identity.target": {
+      "bytes": 7064297,
+      "sha256": "91f23e28f13b24f041e7d763a563c8d06e214f7f203ab1f094c38b127d293fa0"
+    },
+    "P-challenge.target": {
+      "bytes": 7064297,
+      "sha256": "0a68beff91480dd013dbb3bafa52c1621b1c1be9c2ec02a6e93a97c4655ff389"
+    },
+    "RootLanguage.vo": {
+      "bytes": 3270,
+      "sha256": "92d70b57ef268467f30338eb77f71759811e87f33814c557793d686887e34372"
+    },
+    "hw_checker.ml": {
+      "bytes": 33707,
+      "sha256": "4c73b154d0794e4c9a1955eb1b095e1da41487ac16158b75f87748cbf3dcee59"
+    },
+    "hw_checker.mli": {
+      "bytes": 10828,
+      "sha256": "7a0c83d5aab0f715a926cf91dbbb9b56c5f54e4593cbf27171e063a3efb9f797"
+    },
+    "lines_reader.ml": {
+      "bytes": 2452,
+      "sha256": "7a27d7db9ae8e4c4558464d7b586be40ddc3d000f58a042d1d5bb494c70a4fd9"
+    },
+    "actual-check": {
+      "bytes": 1088992,
+      "sha256": "dbacaef01b2ed2f649784f77b0b430e4e563f2e796db2092b75b22c839bc5009"
+    },
+    "proof-lines": {
+      "bytes": 1161288,
+      "sha256": "a15ef61e8948a24ea9930ec3082076adfd595d8fc4a6e6fe519ed19b6cb05c2c"
+    }
+  },
+  "wall_seconds": 46.148,
+  "finish": "2026-11-30T04:36:59.044875+00:00"
+}

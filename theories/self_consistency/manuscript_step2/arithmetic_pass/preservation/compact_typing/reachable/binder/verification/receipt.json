@@ -1,0 +1,46 @@
+{
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "git_head": "2990dd552",
+  "mode": "Single-job direct compile and scoped nonrecursive VM kernel check of all five new modules and two pristine context owners",
+  "units": {
+    "Context": {
+      "source": "efaad73cdc53024749b34e7e69ee88c4c43a952aa721bb6bf3fc11c4b8dae583",
+      "object": "cceb64a4f9fd3ca3f29be4c8680d121e0c408a6cfa839da41459a3036b68b08b",
+      "command": "Context-1796097377482982000.json",
+      "closed": 2
+    },
+    "Annotation": {
+      "source": "503721475b92ab60d586d486a6dc63487d9b94da45fb3bc3c4a282b88fc8eb6f",
+      "object": "db625e0312d8dea033066e1f285eeb3b39550c1c7dd994e33544d11059adf144",
+      "command": "Annotation-1796097445402815000.json",
+      "closed": 2
+    },
+    "Inputs": {
+      "source": "de67ffe93a273e1b39e27e4895e79f2fe6b7943a41f80924ab07cb1cbf13443f",
+      "object": "ef368a9a96dd8c3e29bfbfa64cc6f311c8fd1f41b5f4e2edd59293c7edbfb90a",
+      "command": "Inputs-1796097529820278000.json",
+      "closed": 1
+    },
+    "Site": {
+      "source": "2ad188eb7203cdf37b417cb019fbfe60941ccc9a05386684b8773604f66e47f5",
+      "object": "25be7b0c0c04e48bd26445e7778dc66db6177423a8458c33842eb51de8eeab08",
+      "command": "Site-1796097658018825000.json",
+      "closed": 1
+    },
+    "Endpoint": {
+      "source": "61ca5223b83e799e20d66c198864fb263076a9c3a337efbf601283a89b306415",
+      "object": "be71c1932b2540105a28a188ccdea66d5a55e669cd39976a745840c4a93b1e4d",
+      "command": "Endpoint-1796097762641746000.json",
+      "closed": 1
+    }
+  },
+  "kernel_exit": 0,
+  "pristine_context_equal": true,
+  "reference": "_build/native-priced-main/evidence/upstream-kernel.log",
+  "archive_sha256": "ecb88485a6d1ba7a7b8658e131d835e252afa4b3e81a96ab778e861e47f33bc5",
+  "registered_endpoint": {
+    "path": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/compact_typing/reachable/binder/Endpoint.vo",
+    "sha256": "934f60d4da907ba320c43832f54d6a119fe274e6890ed7ce9db90ecdeb4d95ef",
+    "source_matches": true
+  }
+}

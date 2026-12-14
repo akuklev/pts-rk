@@ -1,7 +1,7 @@
 (** Context-code induction for normality of original Lookup in a normalized
     well-formed context. Quantified fields use the two source carriers only. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
   ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticAdditionCancellation ArithmeticDigitBounds
   ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming
   ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments
@@ -38,13 +38,11 @@ Proof. unfold point;cbn [subst_formula];rewrite !fact_subst;reflexivity. Qed.
 Lemma at_rename V B Z R T U D f : rename_formula f (at_code V B Z R T U D)=
   at_code (rename_term f V) (rename_term f B) (rename_term f Z) (rename_term f R) (rename_term f T)
     (rename_term f U) (rename_term f D).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;
-  cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst V B Z R T U D s : subst_formula s (at_code V B Z R T U D)=
   at_code (subst_term s V) (subst_term s B) (subst_term s Z) (subst_term s R) (subst_term s T)
     (subst_term s U) (subst_term s D).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;
-  cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst V B Z R T U D : inst D (property V B Z R T U)=at_code V B Z R T U D.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename V B Z R T U f : rename_formula (lift_rename f) (property V B Z R T U)=

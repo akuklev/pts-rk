@@ -1,0 +1,66 @@
+{
+  "base": "2990dd55",
+  "scope": "All 16 literal original source rules inhabit one induction for the same typed-operand frame conditional on CutPort.Request.transport, the same-checker weakening of the replacement and its selected classifier. Given that transport, AtBeta.contractum constructs the projected typing of the actual substituted term at its actual substituted classifier from the body Tree and earlier operand child. Production normalization and the unconditional transport remain open.",
+  "stages": {
+    "AllRules": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-substitution/check.sh",
+        "AllRules.v"
+      ],
+      "start": "2026-11-29T08:46:14.375643+00:00",
+      "end": "2026-11-29T08:46:19.723252+00:00",
+      "seconds": 5.35,
+      "exit": 0,
+      "log": "AllRules.log",
+      "log_sha256": "2824bd38634f0cf37c37d7b6f837a8346bb808026fcf564b347d813ec3420aa0",
+      "source_sha256": "365b384944e95c9c2dc024bb2f118ee726cabc1a01f051ef92186c7ef405e88c",
+      "vo_sha256": "95c1809d1b4affeb6faebbe5ce304d5fe3d61a0691dcf27e4eac214c51fa449b",
+      "closed": 3
+    },
+    "AtBeta": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-substitution/check.sh",
+        "AtBeta.v"
+      ],
+      "start": "2026-11-29T08:46:19.724272+00:00",
+      "end": "2026-11-29T08:46:23.611729+00:00",
+      "seconds": 3.89,
+      "exit": 0,
+      "log": "AtBeta.log",
+      "log_sha256": "5a0600f4104774b08795cf0bb2edb6c0f898ca371a63cbb64a0f336732f96b75",
+      "source_sha256": "7449f6494884f0d4b621cb73649a9139868e0fd22910215600577cbb13614295",
+      "vo_sha256": "da133222220ce5ec5405c9d02acd6fc0f16cd807ca76e44e797bdf1f68f1f154",
+      "closed": 1
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-substitution/check.sh",
+        "kernel",
+        "-norec",
+        "OriginalSubstitution.AllRules",
+        "-norec",
+        "OriginalSubstitution.AtBeta"
+      ],
+      "start": "2026-11-29T08:46:23.612244+00:00",
+      "end": "2026-11-29T08:46:28.231354+00:00",
+      "seconds": 4.62,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "a205572110047be42c8a3161c8c8f6d0da1e6d503e3d8e3bfb5d8b888a8617cf"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "original-context-subtree",
+    "original-substitution-leaf-slots",
+    "original-substitution-application-slots",
+    "original-substitution-binder-formation",
+    "original-substitution-variable-slot",
+    "original-substitution-conversion-slots"
+  ],
+  "archive": "original-substitution-induction.tar.gz",
+  "archive_sha256": "92e84f84162f20a5ab8d68b2f5be30e8ead20604795487658e7f89abf55a3999"
+}

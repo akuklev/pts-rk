@@ -1,0 +1,58 @@
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Warning:
+Cannot open /Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/CombinatoryLogic-rk
+[cannot-open-path,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/self_consistency
+was previously bound to PTSrk.self_consistency; it is remapped to
+PTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]
+Chars 224 - 262 [From~Stdlib~Require~Import~Lis...] 0.079 secs (0.037u,0.016s)
+Chars 263 - 1163 [From~PTSrk.SelfConsistency~Req...] 25.608 secs (21.095u,2.887s)
+Chars 1164 - 1206 [Module~ArithmeticFusedCopiedHi...] 0. secs (0.u,0.s)
+Chars 1207 - 1535 [Import~StructuralCodes~Element...] 0. secs (0.u,0.s)
+Chars 1536 - 1571 [#[local]~Abbreviation~rn~:=~re...] 0. secs (0.u,0.s)
+Chars 1572 - 1634 [#[local]~Abbreviation~mv~:=~Ar...] 0. secs (0.u,0.s)
+Chars 1635 - 1699 [#[local]~Abbreviation~join~:=~...] 0. secs (0.u,0.s)
+Chars 1700 - 1762 [#[local]~Abbreviation~ren~:=~A...] 0. secs (0.u,0.s)
+Chars 1763 - 1829 [#[local]~Abbreviation~frame~:=...] 0. secs (0.u,0.s)
+Chars 1830 - 1899 [#[local]~Abbreviation~pos~:=~A...] 0. secs (0.u,0.s)
+Chars 1900 - 1970 [#[local]~Abbreviation~next~:=~...] 0. secs (0.u,0.s)
+Chars 1971 - 2043 [#[local]~Abbreviation~decl~:=~...] 0. secs (0.u,0.s)
+Chars 2044 - 2113 [#[local]~Abbreviation~typed~:=...] 0. secs (0.u,0.s)
+Chars 2114 - 2177 [#[local]~Abbreviation~target~:...] 0. secs (0.u,0.s)
+Chars 2178 - 2241 [#[local]~Abbreviation~slots~:=...] 0. secs (0.u,0.s)
+Chars 2242 - 2278 [#[local]~Abbreviation~pi~:=~(b...] 0. secs (0.u,0.s)
+Chars 2279 - 2337 [#[local]~Abbreviation~sc~:=~Ar...] 0. secs (0.u,0.s)
+Chars 2338 - 2402 [#[local]~Abbreviation~sc_up~:=...] 0. secs (0.u,0.s)
+Chars 2403 - 2477 [#[local]~Abbreviation~adv~:=~A...] 0. secs (0.u,0.s)
+Chars 2478 - 2546 [#[local]~Abbreviation~path~:=~...] 0. secs (0.u,0.s)
+Chars 2547 - 2615 [#[local]~Abbreviation~caller~:...] 0. secs (0.u,0.s)
+Chars 2616 - 2685 [#[local]~Abbreviation~answer~:...] 0. secs (0.u,0.s)
+Chars 2686 - 2784 [#[local]~Abbreviation~da~c:=~~...] 0. secs (0.u,0.s)
+Chars 2785 - 2881 [#[local]~Abbreviation~db~c:=~~...] 0. secs (0.u,0.s)
+Chars 2882 - 2970 [#[local]~Ltac~~lift~m~h~law~:=...] 0. secs (0.u,0.s)
+Chars 2972 - 3750 [Theorem~at_digit~G~O~K~N~q~r~n...] 0.003 secs (0.003u,0.s)
+Chars 3751 - 3757 [Proof.] 0. secs (0.u,0.s)
+Chars 3759 - 3945 [eapply~~(ArithmeticFusedCaller...] 0. secs (0.u,0.s)
+Chars 3947 - 3992 [intros~J~f~C~cr~cd~c0~c1~m~mc~...] 0. secs (0.u,0.s)
+Chars 3994 - 4046 [pose~(nf~:=~and_left~_~_~_~(an...] 0. secs (0.u,0.s)
+Chars 4048 - 4672 [eapply~~(ArithmeticFusedMarked...] 0.001 secs (0.001u,0.s)
+Chars 4674 - 4758 [intros~J1~g~P~br~bd~more~mp~su...] 0. secs (0.u,0.s)
+Chars 4760 - 4785 [pose~(fg~:=~fun~l~=>~g~(f~l)).] 0. secs (0.u,0.s)
+Chars 4786 - 4821 [pose~(both~:=~join~_~_~_~_~_~m...] 0. secs (0.u,0.s)
+Chars 4823 - 4952 [pose~proof~(more~_~classifier)...] 0.097 secs (0.088u,0.008s)
+Chars 4954 - 5085 [pose~proof~(both~_~product)~as...] 0. secs (0.u,0.s)
+Chars 5087 - 5185 [pose~proof~(both~_~source)~as~...] 0. secs (0.u,0.s)
+Chars 5187 - 5227 [repeat~rewrite~rename_term_com...] 0. secs (0.u,0.s)
+Chars 5229 - 5826 [eapply~~(ArithmeticFusedCopied...] 0.002 secs (0.002u,0.s)
+Chars 5828 - 5916 [intros~J2~h~M~z~d~w~e~last~mm~...] 0. secs (0.u,0.s)
+Chars 5918 - 5988 [apply~(use~J2~(fun~l~=>~h~(fg~...] 0. secs (0.u,0.s)
+Chars 5990 - 6151 [unfold~ArithmeticFusedCopiedPr...] 0.003 secs (0.003u,0.s)
+Chars 6153 - 6336 [repeat~rewrite~ArithmeticBinar...] 0.012 secs (0.012u,0.s)
+Chars 6337 - 6341 [Qed.] 0.042 secs (0.038u,0.003s)
+Chars 6342 - 6381 [End~ArithmeticFusedCopiedHisto...] 0. secs (0.u,0.s)
+Closed under the global context
+Chars 6382 - 6444 [Print~Assumptions~ArithmeticFu...] 1.298 secs (1.139u,0.069s)

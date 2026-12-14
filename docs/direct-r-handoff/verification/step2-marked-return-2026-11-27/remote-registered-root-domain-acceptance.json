@@ -1,0 +1,35 @@
+{
+  "local_verification_utc": "2026-11-28T02:58:00.338534+00:00",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/acceptance-registered-root-domain.snpqFoyy",
+  "start": "2026-11-28T01:16:47Z",
+  "end": "2026-11-28T02:57:22Z",
+  "driver_exit": 0,
+  "snapshot_sha256": "b10d23cf53d0cfb66d904f013fc7a5e28ffed617f9a5b9ea707315cae7c37ec4",
+  "overlay_changes": 425,
+  "roots": 614,
+  "counts": {
+    "current": {
+      "built": 4788,
+      "recursively_checked": 5023
+    },
+    "pristine": {
+      "built": 12,
+      "recursively_checked": 150
+    }
+  },
+  "closed_reports": 911,
+  "seconds": {
+    "pristine-build": 4.286,
+    "pristine-kernel": 8.713,
+    "current-build": 4142.579,
+    "current-kernel": 1874.686
+  },
+  "footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "footer_bytes": 369,
+  "archive": {
+    "sha256": "51e5f20ffdf882c098e81f3c1c6a298554fa1a5f180f2b3242240320245b6354",
+    "bytes": 5798631,
+    "files": 34,
+    "driver_exit": 0
+  }
+}

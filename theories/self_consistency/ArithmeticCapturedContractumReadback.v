@@ -3,7 +3,7 @@
     actual substitution of the final body, with a readback to the whole
     endpoint in the stipulated destination. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticTermTowerBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticNeutralTraceReadback ArithmeticNeutralProjectionBudget ArithmeticCapturedLambdaProjection ArithmeticCapturedSquarePrice ArithmeticNeutralSquarePackages ArithmeticNeutralSquarePrice
  ArithmeticNeutralClassifierReadback ArithmeticSourceModelWitnesses ArithmeticGreedyBoundedEndpoint ArithmeticGreedyLocalPrice ArithmeticGreedyProductProjection ArithmeticTypedSourceParallelContractum
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticTypedLambdaBody ArithmeticFusedCompactVariableOrigin ArithmeticTypedEnvironmentSyntax ArithmeticSuccessorDeductions ArithmeticExponentLaws ArithmeticParallelPassViewSyntax.
 Module ArithmeticCapturedContractumReadback.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectGet.
 Local Abbreviation it:=iterate.
 Local Abbreviation lam:=(binary TLam).
 Local Abbreviation pi:=(binary TPi).
@@ -35,7 +35,6 @@ Local Abbreviation reg:=ArithmeticParallelPassBounds.region.
 Local Abbreviation contracted:=ArithmeticParallelPassViewSyntax.contracted.
 Local Abbreviation res Q n a b z:=(ArithmeticNeutralClassifierReadback.receipt (syntax_bound Q)(syntax_table Q)(normal_bound Q)(normal_table Q) n a b z).
 Local Opaque iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac grow H:=eapply transitive;[exact H|apply height_monotone;lia].
 Definition raw_in_graph G v:derives G (Le (raw v)(runs v)).
 Proof. eapply transitive;[apply ArithmeticParallelPassBounds.raw_region|exact (ArithmeticCallBounds.call_field G Context [reg v;reg v;reg v] 0)]. Defined.

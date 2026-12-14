@@ -1,0 +1,140 @@
+{
+  "status": "diagnostic-errors",
+  "end": "2026-11-28T13:38:59.556253+00:00",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/domain-grade-clock-5267e349",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "snapshot_sha256": "5267e349bd6806a8d9ed4fd2886a6762492e49fb32ff10cd33a42c601039a50e",
+  "archive_sha256": "cda2d95a56327ef3d5fd6e3b89746e04752c6a46d89ae84bf671f1caf8262b29",
+  "tree": {
+    "files": 6142,
+    "sha256": "7e8f4e0a8db076d2e5022a80d4c9b3e5a0ae02b7864d021fd95b77b9cab0d478"
+  },
+  "outputs": {
+    "ArithmeticDevelopedPhysicalOperandJoint": {
+      "prior_object_sha256": "e137e8abe89f4d3d5c5f65b5b1cefe7fe3ef3d104443b9531877ebd4917a5b6c",
+      "input_sha256": "660b2ea22e92fb8f24bfb34780cde809e22c63e9287eea36e96cad49a9f895bf",
+      "object_sha256": "a177c7df91d8348b23817bfc3a109b695e36107b23b2f317004a8c8bfb437f5f",
+      "object_bytes": 146379,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    }
+  },
+  "errors": {
+    "ArithmeticDevelopedDomainGradeClock": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedDomainGradeClock.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T13:38:27.045421+00:00",
+      "exit": 1,
+      "end": "2026-11-28T13:38:59.305225+00:00",
+      "seconds": 32.26,
+      "log_sha256": "46d12cd79439dc8d5b6cfb2a6ed47bb10a2fd9d80783de563503b192defe1bff"
+    }
+  },
+  "group_build": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "dune",
+      "build",
+      "--root",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "--build-dir",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+      "--cache=disabled",
+      "--display=short",
+      "-j",
+      "8",
+      "theories/self_consistency/ArithmeticDevelopedPhysicalOperandJoint.vo",
+      "theories/self_consistency/ArithmeticDevelopedDomainGradeClock.vo"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+    "start": "2026-11-28T13:37:10.762971+00:00",
+    "exit": 1,
+    "end": "2026-11-28T13:38:25.484141+00:00",
+    "seconds": 74.721,
+    "log_sha256": "d31519c6f5d19c149fd494a35208936f107fda5e12641574121f6a2c10b902e6"
+  },
+  "group_compiled_modules": [
+    "theories/self_consistency/ArithmeticDevelopedPhysicalOperandJoint"
+  ],
+  "stages": {
+    "ArithmeticDevelopedPhysicalOperandJoint": {
+      "input_sha256": "660b2ea22e92fb8f24bfb34780cde809e22c63e9287eea36e96cad49a9f895bf",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedPhysicalOperandJoint.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T13:38:25.484830+00:00",
+      "exit": 0,
+      "end": "2026-11-28T13:38:27.044350+00:00",
+      "seconds": 1.559,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    },
+    "ArithmeticDevelopedDomainGradeClock": {
+      "input_sha256": "e8d947d53b61ccbda815caf2f4c191f9804dcaffe02ce2ab48db00a0700b55c5",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedDomainGradeClock.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T13:38:27.045421+00:00",
+      "exit": 1,
+      "end": "2026-11-28T13:38:59.305225+00:00",
+      "seconds": 32.26,
+      "log_sha256": "46d12cd79439dc8d5b6cfb2a6ed47bb10a2fd9d80783de563503b192defe1bff",
+      "diagnostic": "File \"theories/self_consistency/dune\", lines 1-5814, characters 0-212791:\n   1 | (rocq.theory\n   2 |  (name PTSrk.SelfConsistency)\n   3 |  (package pts-rk)\n......\n5812 |    FiniteFragmentAudit FiniteDictionaryAudit ComparisonExecutionAudit Audit)\n5813 |  (theories Stdlib Equations Ltac2 PTSrk PTSrk.NormalizationComplexity\n5814 |    PTSrk.Combinatory Interpretation_of_R))\n        rocq theories/self_consistency/ArithmeticDevelopedDomainGradeClock.{glob,vo} (exit 1)\nWarning:\n/home/akuklev/pts-rk-step2.QkHy3sCq/build/default/theories/Interpretation_of_R\nwas previously bound to PTSrk.Interpretation_of_R; it is remapped to\nInterpretation_of_R [overriding-logical-loadpath,filesystem,default]\nWarning:\n/home/akuklev/pts-rk-step2.QkHy3sCq/build/default/theories/self_consistency\nwas previously bound to PTSrk.self_consistency; it is remapped to\nPTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]\nFile \"./theories/self_consistency/ArithmeticDevelopedDomainGradeClock.v\", line 40, characters 25-31:\nError: The reference binary was not found in the current environment.\n\n"
+    }
+  },
+  "receipt_bundle_sha256": "31afa6a11a293898e7967f4333efc2ea53f6ee3f82826084cd92936607725a17",
+  "verified_utc": "2026-11-28T13:39:02.501800+00:00"
+}

@@ -2,7 +2,7 @@
     Source grades supply the ORIGINAL body typing; append derives its source
     scopes in the compact observer and preserves the same finite envelopes. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCallBounds ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax ArithmeticBinaryConstructors ArithmeticFactTransport
  ArithmeticTypingOffsetParameters ArithmeticWorkerConstructionSetup ArithmeticOffsetIdentityBudget ArithmeticWorkerBodyParallelResetGrade ArithmeticTypedProductGrades
@@ -13,13 +13,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedCapturedContractionBody.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation ext:=(ArithmeticCheckerProgram.binary GExtend).
 Local Abbreviation lam:=(ArithmeticCheckerProgram.binary TLam).
 Local Abbreviation pi:=(ArithmeticCheckerProgram.binary TPi).
 Local Abbreviation val:=ArithmeticFusedRankOneReplaySyntax.sibling.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let A:=constr:(and_right _ _ _ H) in field A].
 Section Body.
 Context (G:list formula) (O:parameters) (P:ArithmeticTypingOffsetParameters.parameters) (s:setup)
  (v:ArithmeticFusedFutureFrameEntries.frame) (fn q k C E ann body B r Cod a av b bv X Z u:term)

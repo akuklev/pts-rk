@@ -1,7 +1,7 @@
 (** Residual closure of rank-one product and abstraction on the physical
     frame. Both lifted premises are queried at the same weighted source grade. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticFusedFramedPrices ArithmeticFusedPathAnnotation ArithmeticAdditionOrder ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticDiscreteOrder ArithmeticAdditionCancellation
  ArithmeticTypingOffsetParameters ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryFunctionality ArithmeticHereditaryFunctionLeaves
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureGuardedFrame ArithmeticFusedFutureGuardedBinder
@@ -15,7 +15,7 @@ Module ArithmeticFusedOuterBinderValidity.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation sort:=(unary TSort). Local Abbreviation ext:=(binary GExtend). Local Abbreviation pi:=(binary TPi). Local Abbreviation lam:=(binary TLam).
 Local Abbreviation seed:=ArithmeticFusedFramedFunding.seed. Local Abbreviation abs0:=ArithmeticFusedPrepaidBudgetScale.absolute.
 Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds. Local Abbreviation wide:=ArithmeticFusedOuterBinderPrices.width0.
@@ -27,7 +27,6 @@ Local Abbreviation rich O s v g:=(ArithmeticFusedIndexedMemoryResult.point O (so
 Local Abbreviation joined:=ArithmeticFusedFutureComputedEntry.joined. Local Abbreviation norm:=ArithmeticFusedPathAnnotation.normal.
 Local Abbreviation grade s a i:=(fact (syntax_table (classifier s)) (Succ (syntax_bound (classifier s))) Natural [a;i]).
 Local Abbreviation limit s:=(ArithmeticFusedEnvironmentWidth.limit (bound s)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 Definition ordinary G O s v g t A u V (r:derives G (rich O s v g t A u V)):derives G (strong s v t A u V).
 Proof. eapply ArithmeticFusedResidualResult.project_point;exact (and_left _ _ _ (and_left _ _ _ r)). Defined.
 Definition sorted G O s v g t a u V (started:derives G (start s v)) (r:derives G (rich O s v g t (sort a) u V)):

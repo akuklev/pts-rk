@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptSourceSix)
+ (package pts-rk)
+ (modules SignedRows SignedFamily SignedSteps SignedApplication BinderRows BinderSigned Receiver
+  ChurchCongruence SignedChildren TaggerView TaggerSplit TaggerFunction PhysicalConversion
+  SignedGraft SignedOriginal SignedReflexivity WrittenEndpoints PhysicalCongruence SignedBeta SelectedTags VariableSelection TypingGoal FormationJoin)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticDecoration ManuscriptArithmeticEquations
+  ManuscriptArithmeticPass ManuscriptArithmeticTyping ManuscriptPassPreservation AgreementIntegration
+  ManuscriptPassLabels ManuscriptArithmeticElaboration))

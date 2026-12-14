@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptSourceDescendants)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptArithmeticElaboration ManuscriptObservationCost ManuscriptFormationHeight ManuscriptFormationBounds
+  ManuscriptArithmeticDecoration ManuscriptArithmeticPass))

@@ -1,0 +1,52 @@
+{
+  "checked": 2819,
+  "closed_reports": 11,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "loaded": 2819,
+  "object_sha256": {
+    "Actual": "dd5599a2035c74118f4ddbd1c561d6ccaff9a20653ff52fba796428c04ceed0c",
+    "BinSyntax": "71a602140cd2001767741204fe076ffc01aff2f802bcb33020908c112f932ae5",
+    "Bridge": "86f8e9f3ec0fdeaf1bb8f1bc20717b26172c60d5edee8329479f249b2e3cba7b",
+    "Leaves": "274f5a6effc1b1e1855849344ba81dabe1a9c2c58b81784fb9c09efea438439b",
+    "Levels": "2b33551d5b3309538f4765e311b78516590a70a11cab2beca4e53dcea848aefc",
+    "Lower": "c50b2a58f78adcd1177356e0133512d75de15ad2b63a6aa6cc63bd2116958d77",
+    "Nodes": "22bca933984f466c9cce1ec3600bb68f47096a6bd974359ffdad206042f84587",
+    "Serial": "698df0556743a505193253a5dbc34fac372b7853138474c2c277674a73f60468",
+    "Slot": "ce1bef64d837b97bd0a3bd17b11857415806065ab374e101e31b41b6089306c4",
+    "Spend": "1f3e83f304c1ef6fb286795d12fcec72914ba9861d654f4e95568835e5ba40b7"
+  },
+  "overlay_sources": 65,
+  "pristine": "docs/direct-r-handoff/verification/step2-captured-result-2026-11-26/receiving/pristine-footer.txt",
+  "pristine_equal": true,
+  "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "project_sources": 2509,
+  "source_sha256": {
+    "Actual": "f690b97a3b17235af299ce6fd4413c577a309d0ef99c5f4d0ffab70a0e33c3a7",
+    "BinSyntax": "90f3affcaad77dccda52886f8ea39256f44b0667fc6c4704481ecd20a14f4583",
+    "Bridge": "85a790f25d5c2f3961a2fd44bdb9a70d1194fb9ae283c4263781720bbd307a1d",
+    "Leaves": "e19771cda4136e8769becac1c16f576a0344ed9942667f4d8ccae9f4536c45c3",
+    "Levels": "aae112607ffda62410a299f3895b3a87e6b06347af2c8647edd43e9016fbdb2a",
+    "Lower": "6524f346e528d2b4e7e6028173f24dd7cd3d552dabdb42685378475a2a121764",
+    "Nodes": "77adec8b1a4d2427203c57e67f528690b10f8f49262f489a75abbeb4d2799421",
+    "Serial": "5913187b69d373c81d4b5a24dfcecbebbe5f7a6004e09692ac0fefa8442479c1",
+    "Slot": "3c901328e7532da7cb3e5e77754a8fadf385ce139240d37c2a9fea86ce700089",
+    "Spend": "cd796f5d3e5e8eaee58924e7f9c690a9436b99cd946a38b690064ef852c96213"
+  },
+  "units": [
+    "SubLower.Bridge",
+    "SubLower.BinSyntax",
+    "SubLower.Serial",
+    "SubLower.Spend",
+    "SubLower.Leaves",
+    "SubLower.Levels",
+    "SubLower.Nodes",
+    "SubLower.Lower",
+    "SubLower.Slot",
+    "SubLower.Actual"
+  ],
+  "archive": "original-substitution-lowering.tar.gz",
+  "archive_sha256": "87b6d15d317b4e175074ab422b41a644cf135d31eb1b65414e3af737ba3c5ad0",
+  "replay": "python3 -u replay.py"
+}

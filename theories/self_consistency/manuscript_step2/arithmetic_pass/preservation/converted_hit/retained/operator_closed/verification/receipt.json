@@ -1,0 +1,105 @@
+{
+  "namespace": "ManuscriptRetainedOperatorClosed",
+  "mode": "Single-job direct compilation of each changed source against the local warm dependency closure. Combined recursive and pristine acceptance belongs to the integration run.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed_reports": 9,
+  "units": {
+    "Physical": {
+      "source_sha256": "5b68e006b640871dceabe35f1ce0b2dcf09d7f0f47012f610b2a5df695c14c32",
+      "object_sha256": "50b77d0845923ce920e06c3d4d30658478f270a851213a1a875a78c385fbc018",
+      "closed": [
+        "open_body",
+        "matrix",
+        "scoped"
+      ],
+      "stage": "stages/Physical-1796153662396262000.json",
+      "log": "stages/Physical-1796153662396262000.log",
+      "start": 1796153662.3962638,
+      "end": 1796153665.716758,
+      "exit": 0
+    },
+    "Endpoint": {
+      "source_sha256": "c7846faa31ae55666d07336a73ec20807076d8c7a478c382f8a471b1d0f52b7f",
+      "object_sha256": "01ef4c874e42e0c5d657ec98b07d9842997b09bc968e98f56a188e2621d39f0c",
+      "closed": [
+        "construct",
+        "universal"
+      ],
+      "stage": "stages/Endpoint-1796153665717628000.json",
+      "log": "stages/Endpoint-1796153665717628000.log",
+      "start": 1796153665.7176309,
+      "end": 1796153674.476203,
+      "exit": 0
+    },
+    "Literal": {
+      "source_sha256": "eb255661d7ace904a2e15f7acb2c1da2ce0447d898039a274db2e4f4673f1dbd",
+      "object_sha256": "d4acfb44e2c838f2b0492aa1cc1d8190a15487b9e4b299f88b73cbcf8136f494",
+      "closed": [
+        "weak_layout",
+        "strong_layout"
+      ],
+      "stage": "stages/Literal-1796153674477692000.json",
+      "log": "stages/Literal-1796153674477692000.log",
+      "start": 1796153674.477695,
+      "end": 1796153677.662592,
+      "exit": 0
+    },
+    "Ascription": {
+      "source_sha256": "cfedf7d8c8278bf6b4b352506d8286bcebbe957c1cc2f4765b4e9f772a630918",
+      "object_sha256": "d533db45f42165cf6ad7183fcf7f238c6453c40931f3453fcd4ff0e782a18680",
+      "closed": [
+        "weak",
+        "strong"
+      ],
+      "stage": "stages/Ascription-1796153677663439000.json",
+      "log": "stages/Ascription-1796153677663439000.log",
+      "start": 1796153677.663442,
+      "end": 1796153686.016072,
+      "exit": 0
+    }
+  },
+  "earlier_errors": [
+    {
+      "unit": "Endpoint",
+      "exit": 1,
+      "log": "stages/Endpoint-1796153650196841000.log"
+    }
+  ],
+  "physical_dependencies": {
+    "ManuscriptRetainedOperator.Ends": {
+      "object_sha256": "6472f9dccab990706ac150e1dbea6f494d6470d5405736e85eb7d0f13f2f8465",
+      "object": "/Users/akuklev/air/pts-rk/_build/retained-operator-dec1/Ends.vo",
+      "source_sha256": "97a7e53bbce66cb3a3b494684c5bbd392ffa2af76a891e5d027c6855146fa0a0"
+    },
+    "ManuscriptRetainedDomain.Domain": {
+      "object_sha256": "2e285bfc6b996b9285ccd27346d3eb53a9b7e78ed2570712c354bec774337d11",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/domain/Domain.vo",
+      "source_sha256": "bed078a2f150ccb82d9ed14f059e985d97ce560a5d2c37d0a4a45f611783a55a"
+    },
+    "ManuscriptPricedFireClosed.Matrix": {
+      "object_sha256": "1e56c92ae4dd795b489e5de0769a8ea49e093bbaef229e23de24b09ab3d54299",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/closed/Matrix.vo",
+      "source_sha256": "4a64a7566cff1418b785aa3a047c8afc13a92a374e5cd49dbc8dd75990d49a50"
+    },
+    "ManuscriptPricedFireClosed.Registers": {
+      "object_sha256": "ca321627b6ca8fa3b51dcaa7cb97d8d141a307bc54cfe6b1ed34631e3c791775",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/closed/Registers.vo",
+      "source_sha256": "0ece8b2de07c219a6b371e3091b0bf2cde72d41e5dd3dde0ac0c8838e59f32ed"
+    },
+    "ManuscriptPricedPositive.Guards": {
+      "object_sha256": "4ed826f54b02c966cda36af3698362a02e9aad91d0d8528c0374b107ca794665",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/positive/Guards.vo",
+      "source_sha256": "d5f26a873c8a1a654893020a8d703a3f3c731f68c2a6ec9d2906f74687e2dcdf"
+    },
+    "ManuscriptPricedNested.Signed": {
+      "object_sha256": "e0523a7ef7001fb4f4730bc8f88b01c9bb63dadbb015d4503cf5255368a50d50",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/priced_fire/body/closed/Signed.vo",
+      "source_sha256": "16db348ff0667533927e08d7b3464e9ef9bb797ce645c8a91d0a0d947521eedc"
+    },
+    "ManuscriptRetainedOperatorRule.Firing": {
+      "object_sha256": "d2dc0d25ade295f4269e015af258a57ae987c15ff420f62cb5f2f370e9de23e6",
+      "object": "/tmp/pts-rk-receiving-projections/ManuscriptRetainedOperatorRule/Firing.vo",
+      "source_sha256": "1fc56391095e3ac109427a6adc120bf2aa5b055d13b06f87b3c76bef5314b869"
+    }
+  }
+}

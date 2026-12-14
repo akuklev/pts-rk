@@ -2,7 +2,7 @@
     from a literal sort/selected variable or from a paid application read.
     The latter has a lambda operand and strictly positive domain rank. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets
  ArithmeticCapturedBinderRows ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticFusedPathDeclarationSortOrigin ArithmeticFusedPathDeclarationSortedApplication
  ArithmeticFusedPathDeclarationApplicationSource ArithmeticFusedSymbolicVariableSource ArithmeticSubstitutionVariableCases ArithmeticNaturalInjectivity ArithmeticTypedSourceLeafPackets
@@ -20,8 +20,8 @@ Local Abbreviation srt:=(unary TSort). Local Abbreviation var:=(unary TVar). Loc
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation op:=ArithmeticCapturedBinderRows.row.
 Local Abbreviation lambda:=ArithmeticTypedEnvironmentSyntax.lambda. Local Abbreviation num:=ArithmeticTypedSourcePackets.nat_value. Local Abbreviation rd:=ArithmeticTypedSourcePackets.read.
 Local Abbreviation sub Q u t x:=(fact(syntax_table Q)(Succ(syntax_bound Q))Substitute[Zero;u;t;x]).
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
+Local Ltac take m h law := ea_transport m h law.
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
 Local Ltac compose_facts:=repeat first[rewrite ArithmeticCapturedBetaEndpoint.model_comp in *|rewrite ArithmeticEquality.rename_term_comp in *].
 Definition variable G Q N n D u B a T x h g (mq:derives G(conditions Q))(mn:derives G(conditions N))(nu:derives G(nf N n u))

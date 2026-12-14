@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptQuotedBinder)
+ (package pts-rk)
+ (theories Stdlib PTSrk PTSrk.SelfConsistency ManuscriptWeakProduct ManuscriptFormedBinder
+  ManuscriptArithmeticPass ManuscriptArithmeticDecoration ManuscriptArithmeticEquations
+  ManuscriptArithmeticTyping ManuscriptSourceTyping ManuscriptSourceWrites ManuscriptFormationDepth
+  ManuscriptFormationHeight ManuscriptChosenAssignments ManuscriptSourceDecoration
+  ManuscriptWeakHead ManuscriptHeightEquality ManuscriptChosenClassifier ManuscriptPassLabels
+  ManuscriptObservationCost))

@@ -1,7 +1,7 @@
 (** An actual offset map of an identity contains only variables. The finite
     consecutive-variable table is constructed locally and then eliminated. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDomainDeductions ArithmeticDigitSubstitution ArithmeticCallBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryFacts ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticNormalEnvironmentBounds
  ArithmeticTypedEnvironmentSyntax ArithmeticFactTransport ArithmeticWorkerConstructionSetup ArithmeticOffsetEnvironmentSetup ArithmeticOffsetEnvironmentSyntax ArithmeticOffsetEnvironmentBridge
@@ -16,7 +16,7 @@ Local Abbreviation K P:=(ArithmeticWorkerConstructionSetup.source (work P)).
 Local Abbreviation out:=ArithmeticOffsetEnvironmentBridge.output.
 Local Abbreviation lb:=ArithmeticOffsetEnvironmentSetup.map_bound.
 Local Abbreviation identity P:=(ArithmeticHereditaryFacts.fact (worker_table (K P)) (Succ (worker_bound (K P))) ArithmeticHereditaryProgram.Identity [depth P;env P]).
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition limit P:=ArithmeticVariableEnvironmentProgram.query (Succ (Succ (syntax_bound (K P)))) (worker_bound (K P)).
 Definition model P V:=ArithmeticVariableEnvironmentProgram.model (limit P) (syntax_table (K P)) (Succ (syntax_bound (K P))) V (Succ (limit P)).
 Definition listed P V d F:=ArithmeticVariableEnvironmentProgram.fact V (Succ (limit P)) d F.

@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptPricedOutcome)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptRoundPropagation
+  ManuscriptArithmeticTyping ManuscriptHitCommon ManuscriptReachSetup ManuscriptPricedGeneration
+  ManuscriptPricedReturn ManuscriptPricedFire ManuscriptPricedDiagnostic))

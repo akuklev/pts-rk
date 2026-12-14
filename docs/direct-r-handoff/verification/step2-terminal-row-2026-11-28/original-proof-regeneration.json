@@ -1,0 +1,204 @@
+{
+  "base": "2990dd55",
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "scratch": "/Users/akuklev/air/pts-rk/_build/step2-original-tree",
+  "checked": {
+    "modules/ArithmeticRelativeHornClosure": {
+      "command": [
+        "bash",
+        "check.sh",
+        "modules/ArithmeticRelativeHornClosure.v"
+      ],
+      "start_utc": "2026-11-29T06:13:09.665582+00:00",
+      "end_utc": "2026-11-29T06:13:10.798755+00:00",
+      "seconds": 1.133,
+      "exit": 0,
+      "log": "ArithmeticRelativeHornClosure.accepted.log",
+      "log_sha256": "9ab1eab3335e9ff99d6eef5b6254bb0cc21591ee6a0a0e03b9fb2db1889ee96a",
+      "source_sha256": "1931f455dffb9fe4850b370b29a16d8c458e389f8c9011c738b616a5b137dc9c",
+      "object_sha256": "2e55f5be904e344fcf2f944fb2fdb18c2916ce62ef7b47a7298911c35e8a3424",
+      "closed": 1
+    },
+    "input/Projected": {
+      "command": [
+        "bash",
+        "check.sh",
+        "input/Projected.v"
+      ],
+      "start_utc": "2026-11-29T06:13:10.800085+00:00",
+      "end_utc": "2026-11-29T06:13:18.410356+00:00",
+      "seconds": 7.61,
+      "exit": 0,
+      "log": "Projected.accepted.log",
+      "log_sha256": "cd6c0bea73a7f264388da13f5e916898d5f0fc0e13eab92aef82462426ea3cb0",
+      "source_sha256": "461fe1b2812378506530cf28135441f6ba0396a8b657b1b8eb5dc3954b6c570b",
+      "object_sha256": "234fad263457b4ef7190b81fe28ee25a61c3b2800b42f676d6f96df2ad0eb886",
+      "closed": 2
+    },
+    "input/Expansion": {
+      "command": [
+        "bash",
+        "check.sh",
+        "input/Expansion.v"
+      ],
+      "start_utc": "2026-11-29T06:13:18.413190+00:00",
+      "end_utc": "2026-11-29T06:13:21.010878+00:00",
+      "seconds": 2.598,
+      "exit": 0,
+      "log": "Expansion.accepted.log",
+      "log_sha256": "7aa4e69f1147d9be58604d40a9e3792234d35167cf47636eb76cdf995f868acd",
+      "source_sha256": "7af189b1b9a8a6221e5861c15051c02d31b96c52b985c9f6255848232b451338",
+      "object_sha256": "ef3f6bd06d14b98c2d615f14662a229f53ea26167211ec323f331652c4436955",
+      "closed": 2
+    },
+    "Budget": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Budget.v"
+      ],
+      "start_utc": "2026-11-29T06:13:21.020214+00:00",
+      "end_utc": "2026-11-29T06:13:22.050647+00:00",
+      "seconds": 1.03,
+      "exit": 0,
+      "log": "Budget.accepted.log",
+      "log_sha256": "c2c56e42eb36bfcd6ee24363374a9a127a3935ce8f30049a788bc0b7d4211c60",
+      "source_sha256": "4c67240325d5eae987c4bd1b02ada3a4fa3e1255a8b97213aedc6b26547532e8",
+      "object_sha256": "deb6fcf689b16fca55715e9e0cc33afe5661453fef67493ad0d03a50e9b0541a",
+      "closed": 3
+    },
+    "Steps": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Steps.v"
+      ],
+      "start_utc": "2026-11-29T06:13:22.051289+00:00",
+      "end_utc": "2026-11-29T06:13:23.035615+00:00",
+      "seconds": 0.984,
+      "exit": 0,
+      "log": "Steps.accepted.log",
+      "log_sha256": "2db819198891008033f1f1c226f30ef7477d2e99324c13a44c418b084d481282",
+      "source_sha256": "b100ea1eaee757b974876aa1ff12d18c487b3e7359969362d8e12df70d39765c",
+      "object_sha256": "7db62184eab996d44ba8419a4f2440be22df31bbeaa7f994af86af36da51e7d8",
+      "closed": 1
+    },
+    "Plateau": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Plateau.v"
+      ],
+      "start_utc": "2026-11-29T06:13:23.036942+00:00",
+      "end_utc": "2026-11-29T06:13:24.765850+00:00",
+      "seconds": 1.729,
+      "exit": 0,
+      "log": "Plateau.accepted.log",
+      "log_sha256": "67ec40ec086291bc06fccb5ce608c7216a90030755b4ea53567761d01b26708c",
+      "source_sha256": "dc1a6e91271ad84bd76afed0d850e830cb83ca27d5bd73a9b668a4f9237754b1",
+      "object_sha256": "97099742fe79cf3a21ce697eaa8a85ffcdd268f5753805344a086cc5d905db6f",
+      "closed": 1
+    },
+    "Assemble": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Assemble.v"
+      ],
+      "start_utc": "2026-11-29T06:13:24.767728+00:00",
+      "end_utc": "2026-11-29T06:13:26.872852+00:00",
+      "seconds": 2.105,
+      "exit": 0,
+      "log": "Assemble.accepted.log",
+      "log_sha256": "8ea1a4eb01c1fbd8c3b1206ecf475a59159b28d75e1c75c1ac415c1b76d8db4a",
+      "source_sha256": "a94a51f1798649aee6422c1bf044e7ab77fe74c66d169b489cab58f627bdb736",
+      "object_sha256": "8e673c34b182f36f5422f4bf81b70a245e830a336723202fe7a33c48ca5f99d7",
+      "closed": 2
+    },
+    "Closure": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Closure.v"
+      ],
+      "start_utc": "2026-11-29T06:13:26.873873+00:00",
+      "end_utc": "2026-11-29T06:13:30.617784+00:00",
+      "seconds": 3.744,
+      "exit": 0,
+      "log": "Closure.accepted.log",
+      "log_sha256": "040f7a38699b1b03e987633dc0b85d97933007a2e051617eef5c704d1903a24a",
+      "source_sha256": "d987c06ea6e56d1151b0011752e3c380e5751e6c545dbdceb08d15abc9db21a9",
+      "object_sha256": "00c4105e39be14a31aced11e5cca8e22049091e905adcc68e20d40098b800060",
+      "closed": 1
+    },
+    "Complete": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Complete.v"
+      ],
+      "start_utc": "2026-11-29T06:13:30.618713+00:00",
+      "end_utc": "2026-11-29T06:13:32.287033+00:00",
+      "seconds": 1.668,
+      "exit": 0,
+      "log": "Complete.accepted.log",
+      "log_sha256": "030e91f97e17eb56cc252f076f44af019aace4292e77aa69db6bfa681f2c64ac",
+      "source_sha256": "da88325d4e69c651ed0188a54be15a584eeb8ccfc1545e9ab49f8c5743c9d328",
+      "object_sha256": "c2b259e8138769350c834bfd8ee5bfc0aaa08dd39183e69685bc160f54d8d001",
+      "closed": 2
+    },
+    "Price": {
+      "command": [
+        "bash",
+        "check.sh",
+        "Price.v"
+      ],
+      "start_utc": "2026-11-29T06:13:32.288105+00:00",
+      "end_utc": "2026-11-29T06:13:33.481993+00:00",
+      "seconds": 1.194,
+      "exit": 0,
+      "log": "Price.accepted.log",
+      "log_sha256": "5c1b8290852936bfa6d176c71912a221548cb2f528f559f7a4fae728a49b3398",
+      "source_sha256": "9da45151b069f80d9889f70a5d7391e1832a4ce3fd72a56a441a8979815e6654",
+      "object_sha256": "26d30137fd3d41c49f59e753a3fb0c185414f77d8d567908dc89db0f8dbff070",
+      "closed": 1
+    }
+  },
+  "kernel": {
+    "command": [
+      "bash",
+      "check.sh",
+      "kernel",
+      "-norec",
+      "PTSrk.SelfConsistency.ArithmeticRelativeHornClosure",
+      "-norec",
+      "CutTransform.Projected",
+      "-norec",
+      "CutTransform.Expansion",
+      "-norec",
+      "TreePilot.Budget",
+      "-norec",
+      "TreePilot.Steps",
+      "-norec",
+      "TreePilot.Plateau",
+      "-norec",
+      "TreePilot.Assemble",
+      "-norec",
+      "TreePilot.Closure",
+      "-norec",
+      "TreePilot.Complete",
+      "-norec",
+      "TreePilot.Price"
+    ],
+    "start_utc": "2026-11-29T06:13:33.483397+00:00",
+    "end_utc": "2026-11-29T06:13:37.741891+00:00",
+    "seconds": 4.258,
+    "exit": 0,
+    "log": "kernel.accepted.log",
+    "log_sha256": "c0fb059972342c132b5bdff928b8445d5e35fceb2f4940c7cc6d7072c334c521"
+  },
+  "closed_reports": 11,
+  "archive_sha256": "82946eec13f5814e9dcf7573624b25dc77ce3a0edfbe51e6bd04fd6ee3f71f9c",
+  "uniform_carrier_height": 48,
+  "scope": "EA regeneration of an original Tree row at every original projected label, including a bounded existential for its original checker. Charge for the numerical checker carrier is 48 exponentials above the given carrier. Projected substitution and endpoint reification are separate. Focused kernel check used cached upstream dependencies."
+}

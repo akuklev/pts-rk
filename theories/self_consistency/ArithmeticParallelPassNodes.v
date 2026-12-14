@@ -1,6 +1,6 @@
 (** Fixed leaves, both binders and every noncontracting application in one bottom-up parallel sweep. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticOffsetContextData ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticOffsetContextData ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticTreeCodes ArithmeticTreeDeductions ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticTermNodesProgram ArithmeticShiftNodesSyntax
  ArithmeticCallSyntax ArithmeticCallBounds ArithmeticBinaryConstructors ArithmeticStructuralCallBounds ArithmeticAdditionOrder ArithmeticAdditionCancellation
@@ -16,8 +16,7 @@ Import ArithmeticParallelPassBounds.ArithmeticParallelPassBounds.
 Local Notation mass:=ArithmeticWorkerBodyRankOneResult.mass.
 Local Notation literals:=ArithmeticWorkerBodyRankOneResult.ceiling.
 Local Notation output:=ArithmeticWorkerBodyRankOneResult.code.
-Import ArithmeticParallelPassData.ArithmeticParallelPassData.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
+Import ArithmeticParallelPassData.ArithmeticParallelPassData EAProofTactics.ProjectGet.
 Definition n_room G w n (N:derives G (Le n w)):derives G (Le n (region w)).
 Proof. eapply transitive;[exact N|apply source_region]. Defined.
 Definition v_room G w v (V:derives G (Le v (output w))):derives G (Le v (region w)).

@@ -1,0 +1,47 @@
+{
+  "namespace": "ManuscriptFaithfulNewest",
+  "rocq": "9.2, OCaml 4.14.2",
+  "check": "private warm single-job direct compilation",
+  "loadpath": "-Q _build/dec2-faithful-newest ManuscriptFaithfulNewest",
+  "dune_sha256": "bdc332d05fc86226c3b661149a0113853f7aed704ee9ec609e8c21c155a93d45",
+  "modules": {
+    "Prepare": {
+      "exit": 0,
+      "source_sha256": "0a31c4e36982adf07b6b7fe9fd9d13c844739ac36c8438322643aecef9191486",
+      "object_sha256": "50ed7467132671afce2170c894b8e7e182024e2fd9cfabd998ec22770a4afe27",
+      "log_sha256": "01878baa45019a9242bf2b3d124a73e2faa86f4d891cd3902923f4ad904580e6",
+      "closed_reports": 1,
+      "start": 1796199678.487585,
+      "end": 1796199682.79323
+    },
+    "Stage": {
+      "exit": 0,
+      "source_sha256": "ddb6e1cdd4a81abccdb6504f0a656b2030d339a65899a18fcce34f1da2380eb8",
+      "object_sha256": "f82d3a761e496a9b294327d7953e38cbba98ff68513d749be24e8a3e0e694b35",
+      "log_sha256": "f2a43056a12e864d82cdf3f9ff99eb5c855768510af6cebcb60473d33e2ecfa6",
+      "closed_reports": 1,
+      "start": 1796199767.808351,
+      "end": 1796199771.338748
+    },
+    "Install": {
+      "exit": 0,
+      "source_sha256": "913be2be46fa9ad45f3981d5d3ff7952e6445687db7ef828806838092dd91d90",
+      "object_sha256": "26793262506cacaa2a9fa0e23a5dbbed660a1b3f544570790d5afbeb4e93cc8a",
+      "log_sha256": "3dca1a8af012b2e19d643876f57ea2df85ae741a3b7dc647875d254fb3ebb522",
+      "closed_reports": 1,
+      "start": 1796199850.854443,
+      "end": 1796199859.617708
+    },
+    "Frame": {
+      "exit": 0,
+      "source_sha256": "8daa8aa269a2c9cfb4873dfd56c0fb8492484afa98e7814656185f38149a4830",
+      "object_sha256": "73c01427d891c7486eef0d77668a8c1fdb4e28216b38c20dbf110b96b4344c1f",
+      "log_sha256": "33892d128702c40b6bc1a94d699dc385844ba9d3fb252a4a15823180eb0b35e8",
+      "closed_reports": 4,
+      "start": 1796200265.017047,
+      "end": 1796200280.902097
+    }
+  },
+  "commands_and_logs": "direct.zip",
+  "archive_sha256": "0c2360373ca7e0f9fd19725d0e6be498f549cba91869bab9406dbc24c5f51025"
+}

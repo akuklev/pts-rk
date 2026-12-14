@@ -2,14 +2,14 @@
     subtree. Target context formation enforces the domain-first order
     of the two recursive calls. The remaining terminals must belong
     to the root's finite reachability closure. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer ArithmeticTypedHeadCases ArithmeticSourceModelWitnesses ArithmeticParallelPassObservation
  ArithmeticFusedSymbolicSortedSite ArithmeticFusedSymbolicSortedGraph ArithmeticFusedSymbolicSortedTerminals ArithmeticFusedSymbolicSortedMotive ArithmeticFusedSymbolicSortedLeaves
  ArithmeticFusedSymbolicSortedFork ArithmeticFusedSymbolicVectorClock ArithmeticFusedSymbolicProductSelection ArithmeticFusedSymbolicSiteSuccessor ArithmeticFusedSymbolicRecursiveTyping
  ArithmeticFusedSymbolicLambdaReturn ArithmeticFusedSymbolicRecursiveBinder ArithmeticTypingRowDescent.
 Module ArithmeticFusedSymbolicSortedInduction.
 Import StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation state:=ArithmeticFusedSymbolicSortedSite.state. Local Abbreviation result:=ArithmeticFusedSymbolicSortedSite.result. Local Abbreviation bound:=ArithmeticFusedSymbolicSortedSite.bound.
 Local Abbreviation path:=ArithmeticFusedSymbolicSortedGraph.path. Local Abbreviation cases:=ArithmeticFusedSymbolicSortedTerminals.cases.
@@ -17,7 +17,6 @@ Local Abbreviation template:=ArithmeticFusedSymbolicSortedMotive.template. Local
 Local Abbreviation pi:=(binary TPi). Local Abbreviation srt:=(unary TSort). Local Abbreviation cell:=ArithmeticFusedSymbolicRecursiveBinder.cell.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price.
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame. Local Abbreviation low:=ArithmeticTypingRowDescent.carrier.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Definition row Q Z p root i:=ArithmeticFusedSymbolicVectorClock.row 12 (bound Q Z p) template (env Q Z p root)i.
 Lemma row_ren Q Z p root i f:rename_formula f (row Q Z p root i)=row (rename_parameters f Q)(rename_parameters f Z)(ren f p)(rn f root)(rn f i).
 Proof. unfold row;rewrite ArithmeticFusedSymbolicVectorClock.row_ren,ArithmeticFusedSymbolicSortedSite.bound_ren;apply ArithmeticFusedSymbolicVectorClock.row_ext,ArithmeticFusedSymbolicSortedMotive.env_ren. Qed.

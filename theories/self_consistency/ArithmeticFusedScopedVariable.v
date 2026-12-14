@@ -1,7 +1,7 @@
 (** A variable and its dependent classifier survive any finite sequence
     of recovered intermediate contexts, then any terminal insertion. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
@@ -28,7 +28,7 @@ Local Abbreviation witness:=ArithmeticFusedPhysicalVariable.witness.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation sb:=subst_term.
 Local Abbreviation valid P:=(ArithmeticTypingOffsetSetup.conditions (W.core P)).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition value P n D t A:=exists_block 2 (Q.offset_bound (W.core P))
  (witness (Q.up_parameters 2 (W.core P)) (up 2 n) (up 2 D) (up 2 t) (up 2 A) (Var 1) (Var 0)).
 Lemma witness_sub P n D t A a i f:subst_formula f (witness P n D t A a i)=

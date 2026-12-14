@@ -1,6 +1,6 @@
 (** Bounded strong-induction interface for mass envelopes. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticOrderDeductions
  ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticClauseFormula ArithmeticBoundedClauseSyntax ArithmeticClauseRenaming ArithmeticLocalAssignments
  ArithmeticGroundHornSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticPrefixRules
@@ -31,9 +31,9 @@ Lemma point_subst V H s c f : subst_formula f (point V H s c)=
  point (subst_term f V) (subst_term f H) (subst_term f s) (subst_term f c).
 Proof. unfold point;cbn [subst_formula];rewrite fact_subst,holds_subst;reflexivity. Qed.
 Lemma at_rename V H s f : rename_formula f (at_mass V H s)=at_mass (rename_term f V) (rename_term f H) (rename_term f s).
-Proof. unfold at_mass;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_mass; ea_block point_rename. Qed.
 Lemma at_subst V H s f : subst_formula f (at_mass V H s)=at_mass (subst_term f V) (subst_term f H) (subst_term f s).
-Proof. unfold at_mass;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_mass; ea_block point_subst. Qed.
 Lemma property_inst V H s : inst s (property V H)=at_mass V H s.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename V H f : rename_formula (lift_rename f) (property V H)=property (rename_term f V) (rename_term f H).

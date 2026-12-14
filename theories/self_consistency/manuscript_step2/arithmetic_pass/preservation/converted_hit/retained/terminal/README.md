@@ -1,0 +1,9 @@
+# The old proof at the end of an abstraction chain
+
+`Endpoint.from_row G V H R W n D E c s T g six old outside` takes the old six-table model `TypingProgram.model V R (Succ W) H`, its accepted typing at key `c`, and `Not (Domain.good c c)`. EA obtains an old typing whose key `k` is reachable from `c` and whose outer tag is `CApplication` or `CConversion`. `Sentence.universal` universally closes this deduction over the eleven physical fields. Its matrix is bounded. [Endpoint](Endpoint.v) · [Closed sentence](Sentence.v)
+
+`Packet.read` exposes eight witnesses bounded by `V`, in the order `k,n,D,E,s,T,g,tail`. The typing assertion uses the original table `H`. The selected tail satisfies `k = unary CApplication tail` or `k = unary CConversion tail`. The other two conjuncts give `k ≤ c` and `Path.path V c k`. For any candidate finite set within `capacity (Succ V)`, if it contains `c` and contains the sixth field of each contained abstraction with fields bounded by `V`, it contains `k`. [Witness layout](Packet.v) · [Finite path](Path.v)
+
+Physical applications and conversions select their own key and use the reflexive path. A physical abstraction follows its single recursive typing row. Its slot-five key is strictly smaller, so prepending that edge pays `Succ k ≤ c`. `Shape.strict` recovers the strict bound from any returned witness and an abstraction tag at the source. `Shape.outside` excludes the terminal key from the good domain at every carrier. [Physical branches](Nodes.v) · [Strictness and exclusion](Shape.v)
+
+The deduction diagnoses an old certificate. Typing preservation and witness pricing for deletion at a general `CApplication` or `CConversion` remain separate obligations. The isolated Rocq 9.2 run compiled six modules and recorded twelve closed assumption reports against the warm dependency closure. The receipt includes hashes, commands and earlier failed attempts. [Verification receipt](verification/receipt.json)

@@ -1,6 +1,6 @@
 (** Bounded path-length induction for actual readback construction. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions
  ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCallBounds
  ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticInductionSyntax ArithmeticPrefixRules
@@ -37,10 +37,10 @@ Lemma point_subst V H M U B j n t u k v f : subst_formula f (point V H M U B j n
 Proof. unfold point;cbn [subst_formula subst_term];rewrite ArithmeticHeadPathProgram.fact_subst,!certificate_subst;reflexivity. Qed.
 Lemma at_rename V H M U B j f : rename_formula f (at_code V H M U B j)=
  at_code (rename_term f V) (rename_term f H) (rename_term f M) (rename_term f U) (rename_term f B) (rename_term f j).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst V H M U B j f : subst_formula f (at_code V H M U B j)=
  at_code (subst_term f V) (subst_term f H) (subst_term f M) (subst_term f U) (subst_term f B) (subst_term f j).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst V H M U B j : inst j (property V H M U B)=at_code V H M U B j.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename V H M U B f : rename_formula (lift_rename f) (property V H M U B)=

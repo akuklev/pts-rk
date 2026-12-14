@@ -3,7 +3,7 @@
     expressions. It consumes no typing evidence about the current expression
     in any smaller normalized table. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDiscreteOrder ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks
  ArithmeticGroundHornSyntax ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticUniversalBlocks ArithmeticLocalAssignments ArithmeticClauseRenaming ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticRelativeModelCarrier
@@ -13,7 +13,7 @@ Module ArithmeticFusedFutureTyping.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectGet.
 Local Abbreviation prefix:=ArithmeticTypedOffsetPrefix.state.
 Local Abbreviation shift:=ArithmeticTypingOffsetOrigin.shifted.
 Local Abbreviation offset:=ArithmeticTypingOffsetOrigin.offset.
@@ -28,7 +28,6 @@ Local Abbreviation substJ:=ArithmeticHereditaryNormalSetup.subst_parameters.
 Local Abbreviation upJ:=ArithmeticHereditaryNormalSetup.up_parameters.
 Local Abbreviation ns:=ArithmeticHereditaryNormalSetup.syntax_bound.
 Local Abbreviation nn:=ArithmeticHereditaryNormalSetup.normal_bound.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition possible P n D t A d E u V:=And (Le d (amount P)) (And (Le E (seed P))
  (And (prefix P n D d E) (And (offset P Zero d t u) (offset P Zero d A V)))).
 Definition point P J n D t A d E u V:=Imp (possible P n D t A d E u V) (typed J (Add n d) E u V).

@@ -1,13 +1,13 @@
 (** A generated immediate beta contraction recovers the selected function declaration, its weakening, and its strictly decreasing stamped domain rank. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedSourcePackets ArithmeticSubstitutionBinaryConstructors ArithmeticSubstitutionNodeView
  ArithmeticCapturedBinderRead ArithmeticCapturedBetaEndpoint ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticArgumentPruning
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticDomainSyntax ArithmeticCallBounds ArithmeticPairDeductions.
 From PTSrk.SelfConsistency Require Import ArithmeticScopeConstructors ArithmeticTypedEnvironmentSyntax ArithmeticTypedHeadCases ArithmeticRankedSubstitutionVariable ArithmeticCopiedLambdaOrigin ArithmeticOperationLeaves ArithmeticTreeDeductions ArithmeticNeutralTraceSteps.
 From PTSrk.SelfConsistency Require Import ArithmeticCapturedSelectedHead ArithmeticCapturedLowerEntry ArithmeticSourceBinderOffsets ArithmeticSourceLambdaGrades ArithmeticSelectedVariableClassifier.
 Module ArithmeticCapturedSelectedGrade.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation move:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation join:=ArithmeticSourceStageSelection.compose.
@@ -24,7 +24,6 @@ Local Abbreviation row:=ArithmeticCapturedLowerEntry.row.
 Local Abbreviation input:=ArithmeticSourceBinderOffsets.input.
 Local Abbreviation grades:=ArithmeticSourceLambdaGrades.evidence.
 Local Abbreviation raw Q op xs:=(fact (syntax_table Q)(Succ(syntax_bound Q)) op xs).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Definition ready G Q s b x h y j (R:derives G (row Q s b x h y j)):derives G (input Q (s 0)(s 1)(s 2)(s 3)(s 7)(s 8)).
 Proof. unfold input;apply and_intro;[get R|apply and_intro;get R]. Qed.
 Definition descend G Q s F T A body X:=forall J f name,move G J f->derives J (Eq (rn f F)(var name))->

@@ -3,7 +3,7 @@
     any target contexts. They only supply successful operations, with no
     assumed comparison or typing of their outputs. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCallBounds ArithmeticDomainDeductions ArithmeticDiscreteOrder ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticUniversalBlocks ArithmeticLocalAssignments
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryFacts ArithmeticHereditaryProgram ArithmeticHereditaryNaturalitySetup ArithmeticOffsetEnvironmentSetup ArithmeticOffsetEnvironmentSyntax
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedFutureInduction.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation kr:=ArithmeticHereditaryNaturalitySetup.rename_parameters.
 Local Abbreviation ks:=ArithmeticHereditaryNaturalitySetup.subst_parameters.
 Local Abbreviation ku:=ArithmeticHereditaryNaturalitySetup.up_parameters.
@@ -29,7 +29,6 @@ Local Abbreviation models:=ArithmeticFusedFutureNaturality.aligned.
 Local Abbreviation ub:=ArithmeticHereditaryNaturalitySetup.worker_bound.
 Local Abbreviation eb:=ArithmeticOffsetEnvironmentSetup.map_bound.
 Local Abbreviation ob P:=(ArithmeticOffsetSubstitutionSetup.source_bound (ArithmeticTypingOffsetParameters.substitutions P)).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition box K L:=Add (ub K) (eb L).
 Definition observed K L r n E t d F y:=And (mapenv L d E F) (run K r (Add n d) F t y).
 Definition at_depth K L r n E t d:=exists_block 2 (box K L) (observed (ku 2 K) (lu 2 L) (up 2 r) (up 2 n) (up 2 E) (up 2 t) (up 2 d) (Var 1) (Var 0)).

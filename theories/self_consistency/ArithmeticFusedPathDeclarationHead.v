@@ -2,7 +2,7 @@
     supplies both the target operator typing and the actual readbacks of
     its domain and codomain. The observations share one compact checker. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceLeafPackets ArithmeticTypedSourceTransfer
  ArithmeticCapturedBinderRows ArithmeticParallelPassObservation ArithmeticTypingOffsetParameters ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetRoot
  ArithmeticFusedSymbolicSiteGraph ArithmeticFusedSymbolicCapturedFrontier ArithmeticFusedPathDeclarationSquarePrice ArithmeticFusedPathDeclarationVariableChild ArithmeticFusedPathDeclarationAllocation
@@ -19,7 +19,7 @@ Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex. Local Abbrev
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation radius:=ArithmeticFusedPathDeclarationSquarePrice.radius. Local Abbreviation bp:=ArithmeticFusedPathDeclarationSquarePrice.bounds. Local Abbreviation pi:=(binary TPi).
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Record basis G Q F T A budget v r p q root s D C:=Basis {
  ready:derives G(cfg Q F T A budget r); inside:derives G(inc Q(dst F T A)); funds:derives G(radius v(dst F T A)); small:derives G(bp Q v);

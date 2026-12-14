@@ -1,7 +1,7 @@
 (** Consume the actual application IHs at the current frame and the retained
     codomain frame. Allocation is paid by the original codomain typing. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureFamilyBinder
  ArithmeticFusedFutureBinderInputs ArithmeticFusedFutureApplicationInputs ArithmeticFusedFutureFamilyInstance
@@ -14,12 +14,11 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries
  ArithmeticFusedFutureFamilyContext.ArithmeticFusedFutureFamilyContext
- ArithmeticFusedFutureApplicationInputs.ArithmeticFusedFutureApplicationInputs.
+ ArithmeticFusedFutureApplicationInputs.ArithmeticFusedFutureApplicationInputs EAProofTactics.ProjectField.
 Local Abbreviation point:=ArithmeticFusedFutureBinderExecution.point.
 Local Abbreviation result:=ArithmeticFusedFutureBinderExecution.result.
 Local Abbreviation child_setup:=ArithmeticFusedFutureBinderExecution.child.
 Local Abbreviation after:=ArithmeticFusedFutureBinderExecution.after.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Section Children.
 Variables (G:list formula) (s:setup) (v:ArithmeticFusedFutureFrameEntries.frame) (w Z:term) (p:nat->term)
  (M:context G s v w Z p).

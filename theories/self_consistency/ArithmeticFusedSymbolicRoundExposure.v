@@ -2,7 +2,7 @@
     in an actual greedy history by that many rounds. Both remaining
     component histories use the same physical pass table and suffix length. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticHeadPathProgram ArithmeticNormalizedFacts ArithmeticProjectedRawInput ArithmeticSubstitutionModelRecovery
  ArithmeticGuardedHeadStorePath ArithmeticParallelPassObservation ArithmeticObservedPassScope ArithmeticNormalHistorySyntax ArithmeticNormalHistoryNodeSyntax ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution
  ArithmeticFusedSymbolicRoundHeadStore ArithmeticFusedSymbolicRoundExposureSyntax ArithmeticFusedSymbolicRoundExposureRun ArithmeticFusedSymbolicDevelopedHead
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicRoundExposure.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticBinaryConstructors.ArithmeticBinaryConstructors.
+ ArithmeticBinaryConstructors.ArithmeticBinaryConstructors EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation pi:=(binary TPi). Local Abbreviation hp:=ArithmeticHeadPathProgram.fact.
 Local Abbreviation digit:=ArithmeticBoundedDigits.digitF. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation mod W R:=(model W R (Succ W)).
@@ -34,7 +34,6 @@ Definition box (q:nat->term) n l:=sum [n;Exp(Succ(q 0));l].
 Definition width q n l:=sum [cap(box q n l);cost q;low(box q n l);l].
 Definition paid G q n t z l L k:derives G (ArithmeticFusedSymbolicRoundExposureRun.pay (slots q n t z l L (width q n l) Zero k Zero Zero (box q n l))q).
 Proof. unfold ArithmeticFusedSymbolicRoundExposureRun.pay,slots;cbn [nth];repeat apply and_intro;first [unfold width;ArithmeticFusedZeroSelection.pick|unfold box;ArithmeticFusedZeroSelection.pick]. Qed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Theorem expose G q W R N T P H n t z l L k A B Z (mq:derives G (frame q))(mr:derives G (mod W R))(mn:derives G (norm W R N T))(mh:derives G (head N T P H))
  (st:sc G n t)(clock:derives G (Le k l))(path:derives G (hp P H n t k(pi A B)))(history:derives G (hist (q 0)(q 5)n t z l L))
  (go:forall J f,ext G J f->forall j a b,derives J (Le j (rn f l))->derives J (Le (rn f l)(Add(rn f k)j))->

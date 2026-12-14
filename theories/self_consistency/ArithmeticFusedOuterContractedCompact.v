@@ -1,7 +1,7 @@
 (** Generate the compact application row by atomic substitution in a fresh
     sufficiently large worker followed by rank-one replay at the actual source. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticEquality
  ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticBinaryConstructors
  ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal ArithmeticHereditaryConstructors
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedDestinationCarriers ArithmeticTypedModelSyntax ArithmeticModelCarrier ArithmeticNormalViews ArithmeticFusedZeroApplication
@@ -22,7 +22,7 @@ Local Abbreviation en:=ArithmeticHereditaryNormalSyntax.environment. Local Abbre
 Local Abbreviation subst0:=ArithmeticHereditaryProgram.SubstituteForm. Local Abbreviation ap:=ArithmeticHereditaryProgram.Apply.
 Local Abbreviation rep:=ArithmeticHereditaryProgram.Replace. Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
-Local Ltac field a:=first [exact a|exact (and_left _ _ _ a)|let b:=constr:(and_right _ _ _ a) in field b].
+Import EAProofTactics.ProjectField.
 Definition inputs K m k n E f u D h U:=And (RH.room K K m)
  (And (Le n m) (And (Le k m) (And (Le E m) (And (Le (app f u) m)
  (And (scoped K n k E) (And (en K n E)

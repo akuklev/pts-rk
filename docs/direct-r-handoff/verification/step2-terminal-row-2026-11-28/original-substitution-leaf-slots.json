@@ -1,0 +1,154 @@
+{
+  "base": "2990dd55",
+  "scope": "Six literal original source substitution cases in the same destination. Slots 0 and 1 recover context from the actual typed operand via projected context regularity. Slots 2, 8, 9 and 10 handle sort, reflexivity, symmetry and transitivity, including construction of the shared hidden midpoint.",
+  "stages": {
+    "LeafReplay": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-simple/check.sh",
+        "LeafReplay.v"
+      ],
+      "start": "2026-11-29T08:33:47.712056+00:00",
+      "end": "2026-11-29T08:33:54.249864+00:00",
+      "seconds": 6.54,
+      "exit": 0,
+      "log": "LeafReplay.log",
+      "log_sha256": "e735f208a7da869a6168956f31626f61b4fb221cd800a32b78d540055efd9143",
+      "source_sha256": "b85222dc5e985d8079e1bfcf5442a3fa3f05dbcdf40ba3c42f1dc8a9bab140b3",
+      "vo_sha256": "d7f374ed38dcd14419e650abeb80bab3847f6512378d3ec913c4e96242cfa062",
+      "closed": 1
+    },
+    "Equalities": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-simple/check.sh",
+        "Equalities.v"
+      ],
+      "start": "2026-11-29T08:33:54.251610+00:00",
+      "end": "2026-11-29T08:33:56.958023+00:00",
+      "seconds": 2.71,
+      "exit": 0,
+      "log": "Equalities.log",
+      "log_sha256": "0957102de8a04ee133bec15e160533fb0c42466c05f327450438fa532bf5b5aa",
+      "source_sha256": "385469d2faa4bd1792a434d4066c2eea7c65e8fe74edc74210226c85daf59502",
+      "vo_sha256": "c0a204f6326b3f0198b5ed64cd090116873193bb17412e36a824d5bc3c34a57b",
+      "closed": 0
+    },
+    "Edges": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-simple/check.sh",
+        "Edges.v"
+      ],
+      "start": "2026-11-29T08:33:56.959139+00:00",
+      "end": "2026-11-29T08:34:00.256794+00:00",
+      "seconds": 3.3,
+      "exit": 0,
+      "log": "Edges.log",
+      "log_sha256": "b2af56b6055dd63c0b597be84e30f170f2e5a3ed61cc2ce2ae9cdc74f71c47c9",
+      "source_sha256": "e246be8f67a199153f4d884325ee52060780b8ad3af1a8f39131748ace26dd33",
+      "vo_sha256": "4ff3568e07516303440fef810416cd41a88a18d9666386ddcd7b1816ef8b5672",
+      "closed": 1
+    },
+    "Joints": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-simple/check.sh",
+        "Joints.v"
+      ],
+      "start": "2026-11-29T08:34:00.258130+00:00",
+      "end": "2026-11-29T08:34:03.377200+00:00",
+      "seconds": 3.12,
+      "exit": 0,
+      "log": "Joints.log",
+      "log_sha256": "9dfa1df59fd5db4b7da5c9b0566dbfb2e28f0ad4e4834da63ea59fc9d001ca47",
+      "source_sha256": "7ad86020ba27cc6c63c152236d4fbb59cba5a7a7979c60cce2421da85e23b992",
+      "vo_sha256": "2f0ac3644ef3947da0a534faad9a5ebd25ee001494be3982127a55213afb5eaf",
+      "closed": 1
+    },
+    "EqualitySlots": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-simple/check.sh",
+        "EqualitySlots.v"
+      ],
+      "start": "2026-11-29T08:34:03.378623+00:00",
+      "end": "2026-11-29T08:34:07.758851+00:00",
+      "seconds": 4.38,
+      "exit": 0,
+      "log": "EqualitySlots.log",
+      "log_sha256": "86bf6a049bcc436054619cef9fb2a2d1b3c48734d26aa7ca60f2ab8e83443f18",
+      "source_sha256": "549abfbfc133fefa03ec37ce91496d38ba19a45aec67c5c7cbcccb9ac1205842",
+      "vo_sha256": "45e7fc817dee7bd4b18f1b0b66a1696dfe5f3f35baab5ee278f945c242b0f97c",
+      "closed": 3
+    },
+    "Sort": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-simple/check.sh",
+        "Sort.v"
+      ],
+      "start": "2026-11-29T08:34:07.760217+00:00",
+      "end": "2026-11-29T08:34:10.898384+00:00",
+      "seconds": 3.14,
+      "exit": 0,
+      "log": "Sort.log",
+      "log_sha256": "75981b6d7e47513e780ac816d68ba2dd28829d36bf73a5cbfa170a04f96051f7",
+      "source_sha256": "7d8e8d7700558f8b26ab689e92e4a79f6c9f1c8f93d08bb6f760c7aeb49f0a6b",
+      "vo_sha256": "878f9d2311e7722d3f994c3cfe3eeb1955008533b47987d46298935ccad14eea",
+      "closed": 1
+    },
+    "Context": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-simple/check.sh",
+        "Context.v"
+      ],
+      "start": "2026-11-29T08:34:10.899433+00:00",
+      "end": "2026-11-29T08:34:14.240952+00:00",
+      "seconds": 3.34,
+      "exit": 0,
+      "log": "Context.log",
+      "log_sha256": "719517be0c784c819a52aacf189acc69d75a825cde09c7ec928d723a633d7fe5",
+      "source_sha256": "007bd92209d9821d9f00abe0da2b4e08d4e166bfdbfd7b526e7a5f590e35bcf3",
+      "vo_sha256": "d7a4161538c46aec7bccbc695009de64a01bc05e1c902a1aef25d2a4a0259355",
+      "closed": 2
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-cut-simple/check.sh",
+        "kernel",
+        "-norec",
+        "CutSimple.LeafReplay",
+        "-norec",
+        "CutSimple.Equalities",
+        "-norec",
+        "CutSimple.Edges",
+        "-norec",
+        "CutSimple.Joints",
+        "-norec",
+        "CutSimple.EqualitySlots",
+        "-norec",
+        "CutSimple.Sort",
+        "-norec",
+        "CutSimple.Context"
+      ],
+      "start": "2026-11-29T08:34:14.241482+00:00",
+      "end": "2026-11-29T08:34:19.937987+00:00",
+      "seconds": 5.7,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "77495886d6151cd58f809e685045e099c8b24b2a8605a908631cf66c170f6d09"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "original-substitution-variable-slot",
+    "original-substitution-conversion-slots",
+    "original-substitution-application-slots",
+    "original-projected-context"
+  ],
+  "archive": "original-substitution-leaf-slots.tar.gz",
+  "archive_sha256": "f32212746c90477e85baeab5c2adec6bd47d3b5d7c8754a7def1084de866299e"
+}

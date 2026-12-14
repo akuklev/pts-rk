@@ -1,0 +1,170 @@
+{
+  "namespace": "ManuscriptRetainedTerminal",
+  "mode": "Single-job direct compilation of each changed source against the local warm dependency closure. Combined recursive and pristine acceptance belongs to the integration run.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed_reports": 12,
+  "units": {
+    "Path": {
+      "source_sha256": "f28cb74406481896eac5bca5ed97790ed5949a23e3d65c8f4cc5d08cdd3778a4",
+      "object_sha256": "dc385f94bd001c23dd2c8d0ec34e742ff6a6a80c313c86a95ef6e38b03b3a9fa",
+      "closed": [
+        "step"
+      ],
+      "stage": "stages/Path-1796153151401900000.json",
+      "log": "stages/Path-1796153151401900000.log",
+      "start": 1796153151.4019022,
+      "end": 1796153153.061236,
+      "exit": 0
+    },
+    "Packet": {
+      "source_sha256": "64fdb85484efc03c1b1bdf5956e717c2629431f92149a1260887f943b9c3e6da",
+      "object_sha256": "bee4d0bdf372fe7f8a4f4f368baf839ff21013f4065a2512d9498ccf2e4758f5",
+      "closed": [
+        "small",
+        "read",
+        "prepend"
+      ],
+      "stage": "stages/Packet-1796153239430031000.json",
+      "log": "stages/Packet-1796153239430031000.log",
+      "start": 1796153239.430033,
+      "end": 1796153241.148839,
+      "exit": 0
+    },
+    "Nodes": {
+      "source_sha256": "5a01f53854adf221727b4d7eeb0e841c5a4a223b016547a0534597b9dacaac34",
+      "object_sha256": "f9ac6110242ac319574ac8a449e8893c7ee9fd752fe73469e8ef33a67ac4da4f",
+      "closed": [
+        "halt",
+        "lambda"
+      ],
+      "stage": "stages/Nodes-1796153261978995000.json",
+      "log": "stages/Nodes-1796153261978995000.log",
+      "start": 1796153261.978997,
+      "end": 1796153264.017704,
+      "exit": 0
+    },
+    "Endpoint": {
+      "source_sha256": "d1108b2d48234c9ee1ae8d7e975444d253614a20c9e9195c41aaba1819a79f63",
+      "object_sha256": "539069852b8a44909ba4a753290c5d83ec45361db2bf878c1a842eb0ec3ea9d6",
+      "closed": [
+        "classify",
+        "from_row"
+      ],
+      "stage": "stages/Endpoint-1796153264018988000.json",
+      "log": "stages/Endpoint-1796153264018988000.log",
+      "start": 1796153264.018991,
+      "end": 1796153266.119051,
+      "exit": 0
+    },
+    "Shape": {
+      "source_sha256": "0a657c8b46af89cd748b7a2c9f4395e207e5fc353ec656f1eda2283e2bda8f43",
+      "object_sha256": "c49768fd66f603373fbea2321eeed869ff9737efdcd2c9d7728394eca51affd6",
+      "closed": [
+        "strict",
+        "outside"
+      ],
+      "stage": "stages/Shape-1796153292061737000.json",
+      "log": "stages/Shape-1796153292061737000.log",
+      "start": 1796153292.061739,
+      "end": 1796153294.089231,
+      "exit": 0
+    },
+    "Sentence": {
+      "source_sha256": "7321209e6c39b0a85635cd7e26708593b55f01bb80c6cd428af98a876bd61110",
+      "object_sha256": "f0490bd49e0a06433709fc69a828c8379bf49f0cacbabcf21812cd27d9ab1316",
+      "closed": [
+        "small",
+        "universal"
+      ],
+      "stage": "stages/Sentence-1796153318299531000.json",
+      "log": "stages/Sentence-1796153318299531000.log",
+      "start": 1796153318.2995331,
+      "end": 1796153319.8718772,
+      "exit": 0
+    }
+  },
+  "earlier_errors": [
+    {
+      "unit": "Path",
+      "exit": 1,
+      "log": "stages/Path-1796153065289367000.log"
+    },
+    {
+      "unit": "Path",
+      "exit": 1,
+      "log": "stages/Path-1796153081742717000.log"
+    },
+    {
+      "unit": "Path",
+      "exit": 1,
+      "log": "stages/Path-1796153095634254000.log"
+    },
+    {
+      "unit": "Path",
+      "exit": 1,
+      "log": "stages/Path-1796153137635735000.log"
+    },
+    {
+      "unit": "Packet",
+      "exit": 1,
+      "log": "stages/Packet-1796153153062276000.log"
+    },
+    {
+      "unit": "Packet",
+      "exit": 1,
+      "log": "stages/Packet-1796153189752429000.log"
+    },
+    {
+      "unit": "Packet",
+      "exit": 1,
+      "log": "stages/Packet-1796153209612008000.log"
+    },
+    {
+      "unit": "Nodes",
+      "exit": 1,
+      "log": "stages/Nodes-1796153241149665000.log"
+    }
+  ],
+  "physical_dependencies": {
+    "ManuscriptRetainedDomain.Program": {
+      "object_sha256": "9d6dcdb062ba42c39fd1652de0732370b9aee4bb86b841d02de16b0a0580358b",
+      "object": "/Users/akuklev/air/pts-rk/_build/retained-domain-dec1/Program.vo",
+      "source_sha256": "a21581adf912a2587f45a5e6b36c97f13ad78872fb7b9e2121ee9c9159ba953d"
+    },
+    "ManuscriptRetainedDomain.Domain": {
+      "object_sha256": "eba7818e310811099c8554a76f24b4f63d11052bc2178abb0b9af0987d84315b",
+      "object": "/Users/akuklev/air/pts-rk/_build/retained-domain-dec1/Domain.vo",
+      "source_sha256": "bed078a2f150ccb82d9ed14f059e985d97ce560a5d2c37d0a4a45f611783a55a"
+    },
+    "ManuscriptRetainedDomain.Construct": {
+      "object_sha256": "d6cf19da6a77628eb2327c999be53d328e0acbcc03f40e16aef436174641405e",
+      "object": "/Users/akuklev/air/pts-rk/_build/retained-domain-dec1/Construct.vo",
+      "source_sha256": "bc62756c068ae122e3ed492a91950b6d890a6414b1d33cb507aa9e42dfba0806"
+    },
+    "ManuscriptProbeTelescope.TypingInduction": {
+      "object_sha256": "c7c3bdb5e6da5c4bf0ad9e840b3471c9e26400d6461e03bbbb66dadffed22b70",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/probe_entry/telescope/TypingInduction.vo",
+      "source_sha256": "c55acd2c186ca794dd6673e6f04bb43a4936cc1b17d0d31f919cb97f23b59b37"
+    },
+    "ManuscriptArithmeticTyping.TypingProgram": {
+      "object_sha256": "86aa5f08b293da57e726df58984844c7889e7185f7a8ba8ee5c3aa88b50b8680",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_typing/TypingProgram.vo",
+      "source_sha256": "402079777e4d93b16448c88f5b0edc1b44f3c7486823f0a8b1b66e34bd608609"
+    },
+    "ManuscriptArithmeticTyping.GradeInduction": {
+      "object_sha256": "705b047e942b1012ba7a72369e477b30008195a2b12b0d072d83578f5efc3749",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_typing/GradeInduction.vo",
+      "source_sha256": "2b12dbc99e1698f93abb31b7060e4899ef2e7d09fc976383874b7a0352bccf9c"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedPathClosure": {
+      "object_sha256": "9dcd1ad9ed0f0ab6e8b1b92f45e175f5ba6b9a2ed085f15d3899035e256306a8",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/ArithmeticFusedPathClosure.vo",
+      "source_sha256": "1a914bcad04260ebd03b84d341a8432002991dcd0b76806910c1dc981efe0900"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedSymbolicVectorClock": {
+      "object_sha256": "b9bfb5feb9ee8125fe2ef790243c86c7e4d4550804d9ae7f6c5c29c05c05b366",
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/ArithmeticFusedSymbolicVectorClock.vo",
+      "source_sha256": "9871814aa50be99b538e9473169cf3bc7d9fcdb5472bce30fc76d6302a927a9c"
+    }
+  }
+}

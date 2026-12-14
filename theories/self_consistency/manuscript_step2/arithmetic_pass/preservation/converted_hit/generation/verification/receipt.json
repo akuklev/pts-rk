@@ -1,0 +1,113 @@
+{
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "git_head": "2990dd552",
+  "result": "Endpoint.visit opens an arbitrary converted flag-one operator, its retyped operand, both actual cuts, a literal operator shape and grade agreement, and a literal or signed codomain comparison. Physical.visit consumes the actual HitTyping.site with its two processed pairs.",
+  "width": "At z=(V+W)+L the raw width is it374 z, the temporary six width it410 z, final six and labels it666 z. All table codes are bounded by it682 z.",
+  "assumptions": "All ten fresh Print Assumptions reports closed, including Endpoint.visit, Physical.visit and Geometry.table_price.",
+  "scope": "Single compiler job. Nonrecursive VM kernel check of nine new modules and the two pristine context owners. Two disjoint scoped invocations.",
+  "units": {
+    "Tables": {
+      "source": "56f0a2bff65922f5725653d37b1907020359cfe1a14f57087ddf7f63ea724557",
+      "object": "3c17e98abafafba7e87be0da646b7f4e76f0e7cc4129cd74a5170bbdd83a7b25",
+      "command": "Tables-1796099430446856000.json",
+      "closed": 1
+    },
+    "Family": {
+      "source": "36f1fd783d06b58d6f2c827d38bf6a1066f1f763efda65eb0b291706163a9088",
+      "object": "a347752ff57f85f0bb1e1845b261ac1ff6771de4b1de48748483247677b10daf",
+      "command": "Family-1796099497268513000.json",
+      "closed": 1
+    },
+    "Retype": {
+      "source": "b0de6aa11c8da25cf3c4674448a5a27df9c78c5bb57566a9dd119f049aeb7f9f",
+      "object": "a3f63ea9e6e6bb0b3d787bb65b51c2687324fb50fac1bc7ff1228f28ff17062b",
+      "command": "Retype-1796099498626975000.json",
+      "closed": 1
+    },
+    "Report": {
+      "source": "91db4071dfc45f8b38fa322ebd0dbaa7fcb34098ae00e83f64e63ca5e68388d4",
+      "object": "175704e9c803d971d4910ea51131af1d6892391e125d65243be46a983454ac43",
+      "command": "Report-1796099797321281000.json",
+      "closed": 1
+    },
+    "Principal": {
+      "source": "5d5e68a9c92d635ac332ddc1a30ce7bc59aace7562c5a9c59bc2193cd51c4caf",
+      "object": "50157635c2627d81f112bc9a9db2721747a79270b375502ec9afd2f42cdb739a",
+      "command": "Principal-1796099961729064000.json",
+      "closed": 1
+    },
+    "Link": {
+      "source": "cbbec6d903f43703c2a74afe81d639440ce1ac443df6c9d461924058c3abfde6",
+      "object": "dfe85dc7191530e329f9b4cc461f33e3b599cfc85bf9268c9b85dbf7e301c13b",
+      "command": "Link-1796100007798596000.json",
+      "closed": 1
+    },
+    "Endpoint": {
+      "source": "db392bf3c708f700524cff34e63fd6314a482a33b4f68ed067b1203319b446ab",
+      "object": "fb73813e694d6851f7ebc74aa1999b981784edaa16d3da98152ce3fa6957cf8c",
+      "command": "Endpoint-1796100033909045000.json",
+      "closed": 1
+    },
+    "Physical": {
+      "source": "faaa1c50924a389df739a8988169132f7cb669e2c5616808adda7c9f5fd6fd2a",
+      "object": "16568d27d53d7fb97b81aa3a0ef9ae812504d8f0b5067a37aaac5a4d5313b20d",
+      "command": "Physical-1796100067104666000.json",
+      "closed": 1
+    },
+    "Geometry": {
+      "source": "f9e9011deab4261ee75f552f3cb73ea18beec3424e5f1d93a16304526cd1ee1a",
+      "object": "104fbbb7b5c4ab09a24b385850776abd89f4f83270b63ffbfee4381e34b1ddf0",
+      "command": "Geometry-1796100137938177000.json",
+      "closed": 2
+    }
+  },
+  "kernel_exit": 0,
+  "geometry_kernel_exit": 0,
+  "pristine_context_equal": true,
+  "reference": "_build/native-priced-main/evidence/upstream-kernel.log",
+  "dune": [
+    {
+      "run": "run.AvpBme",
+      "exit": 0
+    },
+    {
+      "run": "run.DN3etC",
+      "exit": 1
+    }
+  ],
+  "archive_sha256": "623e688cf0c5b786bd3d29c0a68f610198fc2743c58aa560296f1b0b8bb474f7",
+  "handoff": {
+    "physical": "Physical.visit accepts HitTyping.models, its positive site, and the actual two processed paired judgments.",
+    "link": "Endpoint.visit preserves the AtHit.from_link argument order through both Natural premises. Its continuation receives Tables.bank and an opened Report.result.",
+    "parameters": "Report.fields W R V H K n D E u v x y callerFamily ic jc processedOperator",
+    "witnesses": [
+      "principal domain",
+      "principal body",
+      "body marks",
+      "principal family",
+      "domain grade",
+      "codomain grade",
+      "body certificate",
+      "retyped operand certificate"
+    ],
+    "elimination": "Report.open_packet exposes both pairs, both literal physical cuts, both numerical grade equalities, Family.comparison, and the literal processed operator equality. Family.open_signed opens the two erasures and the signed tree in the same model.",
+    "scope": "Elementary receiver widths for generation in object EA. The old-key allowance of the outer pass is a separate numerical obligation."
+  },
+  "combined_registered_client": {
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/delivery/Delivery.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/budget/Height.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/subject/Subject.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/packet/Answer.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/generation/Physical.vo theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/families/Allocated.vo",
+    "exit": 0,
+    "build_log": "_build/rocq-dev-logs/run.Er3ibm/build.log",
+    "log_sha256": "48a68d78f1fc76c524531d6b1a7e40c0674bc2a200fd2d1b24a0158df98a1e86"
+  },
+  "registered_objects": {
+    "Tables": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/generation/Tables.vo",
+    "Family": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/generation/Family.vo",
+    "Retype": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/generation/Retype.vo",
+    "Report": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/generation/Report.vo",
+    "Principal": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/generation/Principal.vo",
+    "Link": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/generation/Link.vo",
+    "Endpoint": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/generation/Endpoint.vo",
+    "Physical": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/generation/Physical.vo",
+    "Geometry": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/generation/Geometry.vo"
+  }
+}

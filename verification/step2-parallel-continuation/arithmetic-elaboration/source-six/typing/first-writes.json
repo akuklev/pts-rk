@@ -1,0 +1,18 @@
+{
+  "modules": {
+    "PhysicalWrites": {
+      "closed": 1,
+      "source_sha256": "839b65c5c36955e2c3b5f736ee81e951500c528b72697a4ff4cd2ae1cdfd218b",
+      "object_sha256": "f4be36a71f02e4d4d673257cb24331197e4ca3fb63ae41e59db14cb29f6999b5",
+      "log_sha256": "30689e7a7513665a9be3c54b079bc8ba920c775846d362f6389c4d58bb91f2a5"
+    },
+    "FormationSites": {
+      "closed": 3,
+      "source_sha256": "d8de959341689536b414bdab33f70e5fa850929d3d83df7111351ed0470c12fd",
+      "object_sha256": "d10205ba44f5013e5855e0842346aec2aa422730e3dcc0903e0879210e83565b",
+      "log_sha256": "210430a00308fda82061f9421d308aea0328390aa5b5e08ed50505a6f02dc33e"
+    }
+  },
+  "archive_sha256": "55982948895c0fbbd9b9b51d0d0619e6ea1caa27c712e4e5302b8b5dec328805",
+  "kind": "direct compiler and Print Assumptions"
+}

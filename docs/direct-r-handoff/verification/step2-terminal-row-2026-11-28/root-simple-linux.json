@@ -1,0 +1,22 @@
+{
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "scope": "Independent original-root test of monomorphic erasure and the independent closed-fibre selection. Recursive kernel/pristine on both hosts. The concrete examples rule out the stated candidate predicates, and do not supply a proof of the consistency sentence.",
+  "experiment_sources": 6,
+  "project_sources_compared": 514,
+  "closed_reports": 21,
+  "source_archive": "root-simple-independent.tar.gz",
+  "source_archive_sha256": "dfa7eb9882ec4b3b521d8bd0256bc1c7a33b85b8b9df74b84345b54e2da4e42f",
+  "linux_host": "l2hab",
+  "cpus": 48,
+  "installed_memory_GiB": 251,
+  "rocq": "9.2.0",
+  "linux_exit": 0,
+  "elapsed_seconds": 228.89,
+  "max_rss_kib": 1080092,
+  "jobs": 8,
+  "start": "2026-11-29T14:32:09Z",
+  "end": "2026-11-29T14:35:58Z",
+  "archive": "root-simple-linux.tar.gz",
+  "archive_sha256": "7810fcedefde2fe7c2a6005c02dd3d77fb74ace047d2eb90db6c955a28899d6e"
+}

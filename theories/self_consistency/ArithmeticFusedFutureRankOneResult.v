@@ -2,7 +2,7 @@
     original visible price. The source typing scopes both inputs, and
     normal replacement scopes both outputs of the very same witness. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticWitnessAssignments ArithmeticLocalAssignments
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDigitBounds ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticWitnessAssignments ArithmeticLocalAssignments
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax ArithmeticJointApplicationAssembly
  ArithmeticFusedEnvironmentWidth ArithmeticFusedRankOneReplaceBound ArithmeticJointApplicationBounds ArithmeticWorkerBodyRankOneOrigin ArithmeticTypingScopes ArithmeticScopeCarrier ArithmeticNormalCallBounds.
 Module ArithmeticFusedFutureRankOneResult.
@@ -16,7 +16,7 @@ Local Abbreviation rn:=rename_term.
 Local Abbreviation sc N n t:=(fact (syntax_table N) (Succ (syntax_bound N)) Scope [n;t]).
 Local Abbreviation pair O J k C n D E t A x y:=(R.point O J (worker_bound J) (worker_table J) one k C n D E t A x y).
 Local Abbreviation outcome O J B k C n D E t A:=(R.result O J B (worker_bound J) (worker_table J) one k C n D E t A).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition ready O J m k C n E t A:=And (conditions O) (And (conditions J) (And (Le (ArithmeticScopeCarrier.scope_limit (vis O)) (syntax_bound J))
  (And (Le (ArithmeticNormalCallBounds.both_head (vis O) (vis O)) (normal_bound J)) (And (typing O k C t A) (And (scoped J n k E)
  (And (ArithmeticHereditaryNormalSyntax.environment J n E) (And (Le n m) (And (Le E m) (And (Le t m) (Le A m)))))))))).

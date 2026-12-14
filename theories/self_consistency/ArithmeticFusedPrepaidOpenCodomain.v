@@ -1,7 +1,7 @@
 (** Read the original open formation premise under its matched source and
     destination declarations, using the actual rank-zero product replay. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticFactTransport ArithmeticClauseFormula
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticArgumentPruning ArithmeticBinaryConstructors
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryFunctionality ArithmeticTypedEnvironmentSyntax
@@ -123,7 +123,7 @@ Proof. unfold inputs,grade;cbn [rename_formula];rewrite I.inputs_ren,!typing_ren
 Definition output s v X Z b:=S0.sorted (E.interpretation s) (Succ (E.depth v)) (ext (E.context v) X) Z b.
 Lemma output_ren s v X Z b g:rename_formula g (output s v X Z b)=output (E.move_setup g s) (E.move_frame g v) (rn g X) (rn g Z) (rn g b).
 Proof. unfold output;rewrite S0.sorted_ren,ArithmeticBinaryConstructors.binary_rename,E.interp_ren;reflexivity. Qed.
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
+Import EAProofTactics.ProjectField.
 Definition at_models G O PS s v q k C env f u A B a av b X Z Rs Ns p Rt Nt Wt It
  (in0:derives G (inputs O PS s v q k C env f u A B a av b X Z))
  (src:derives G (ArithmeticTypingOffsetSetup.conditions (C0.source O s v Rs Ns p)))

@@ -1,7 +1,7 @@
 (** The two sides of the literal beta equality read to the same selected
     endpoint. Only the independently observed endpoint normality is used. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticFusedZeroFrameWitnesses ArithmeticTermTowerBounds
  ArithmeticSourceSubstitutionRawReadback ArithmeticSourceSubstitutionReadbackPrice ArithmeticSourceBetaClock ArithmeticGreedyBoundedEndpoint ArithmeticConstructedStandardReadbackSyntax
  ArithmeticBetaPrefix ArithmeticTypedSourceApplicationReadback ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourcePackets
@@ -10,7 +10,7 @@ Module ArithmeticSourceBetaRawClock.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation sx:=ArithmeticConstructedStandardReadbackSyntax.syntax_bound.
 Local Abbreviation nx:=ArithmeticConstructedStandardReadbackSyntax.normal_bound.
 Local Abbreviation package:=ArithmeticConstructedStandardReadbackSyntax.package.
@@ -21,8 +21,7 @@ Local Abbreviation ready:=ArithmeticParallelPassBounds.ready.
 Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
 Local Abbreviation readable:=ArithmeticTypedSourceApplicationReadback.readable.
 Local Abbreviation redex:=ArithmeticBetaPrefix.redex.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Definition both Z (a:nat->term) A u:=And (readable Z (a 4) (redex A (a 7)(a 5)) u) (readable Z (a 4) (a 9) u).
 Lemma both_ren Z a A u f:rename_formula f (both Z a A u)=both (rename_parameters f Z)(ren f a)(rename_term f A)(rename_term f u).
 Proof. unfold both;cbn [rename_formula];rewrite !ArithmeticTypedSourceApplicationReadback.readable_rename,ArithmeticBetaPrefix.redex_rename;reflexivity. Qed.

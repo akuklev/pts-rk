@@ -2,7 +2,7 @@
     identity. This fact can be read at any prepared physical window. *)
 From Stdlib Require Import Lists.List Lia.
 From PTSrk.SelfConsistency Require Import
- ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+ EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticUniversalBlocks ArithmeticLocalAssignments
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup
@@ -22,14 +22,13 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K0:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation shape:=ArithmeticWorkerBodyParallelHead.variable.
 Local Abbreviation off:=ArithmeticTypingOffsetParameters.up_parameters.
 Local Abbreviation pr:=ArithmeticTypingOffsetParameters.rename_parameters.
 Local Abbreviation sb:=subst_term.
 Local Abbreviation rn:=rename_term.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 
 Definition variables K E:=alls 2 (worker_bound K) (Imp (get (up_parameters 2 K) (up 2 E) (Var 1) (Var 0)) (shape (Var 0))).
 Lemma variables_ren K E f:rename_formula f (variables K E)=variables (rename_parameters f K) (rn f E).

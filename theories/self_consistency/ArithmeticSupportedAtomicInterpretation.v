@@ -2,7 +2,7 @@
     the destination typing interpretation. No larger source observer or
     source-prefix classifier interpretation is required. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseAssignments
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticCallSyntax ArithmeticStructuralCallBounds
  ArithmeticCheckerProgram ArithmeticNormalizedProgram ArithmeticRelativeModelCarrier ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticJointEnvironment
@@ -19,7 +19,7 @@ Local Abbreviation tr:=ArithmeticTypingOffsetParameters.rename_parameters.
 Local Abbreviation tu:=ArithmeticTypingOffsetParameters.up_parameters.
 Local Abbreviation cap:=ArithmeticTypingOffsetParameters.out_aux_bound.
 Local Abbreviation typing_limit:=ArithmeticSupportedEnvironmentFrame.typing_limit.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition frame Q J L n D d l F:=And (ArithmeticFusedFutureTyping.interpretation Q J)
  (And (Le d (ArithmeticTypingOffsetParameters.amount Q)) (And (Eq l (Add n d))
  (And (ArithmeticTypedOffsetPrefix.state Q n D d F) (And (Le F (ArithmeticFixedOriginInterpretation.seed Q))

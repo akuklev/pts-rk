@@ -1,0 +1,99 @@
+{
+  "namespace": "ManuscriptCutContext",
+  "mode": "Private single-job incremental",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/context",
+  "dune_sha256": "8c33b4057a70b568c5ce56a0b5542c475c2e5d538917b9e3ef1211e472c7d538",
+  "private_build": "_build/dec2-cut-context",
+  "units": {
+    "Price": {
+      "exit": 0,
+      "start": "2026-12-02T01:42:56.782702+00:00",
+      "end": "2026-12-02T01:42:58.637070+00:00",
+      "closed": [
+        "extend",
+        "cut"
+      ],
+      "sha256": {
+        "Price.v": "99be7b3c2712c15da13037524f18ad65220edb8ac73e513e0d7934a41e23cea3",
+        "Price.log": "02b44a7825458e26aa495cde6cacac3723f309f34757b58b58fcae8582a1a695",
+        "Price.vo": "a8140ef9bc2f57dc272e9cd25366c23e2ecebd5dd9c86e37aad50b2396e6f896"
+      }
+    },
+    "State": {
+      "exit": 0,
+      "start": "2026-12-02T01:43:49.744050+00:00",
+      "end": "2026-12-02T01:44:00.157963+00:00",
+      "closed": [
+        "read"
+      ],
+      "sha256": {
+        "State.v": "f66420ae85cfcdf82f45d1809a84de5e1927d9e9ef5cbf85daed8e6b6eb124d8",
+        "State.log": "73b138310722969f6e60a1c10e2e374d2269e37b624b9cdf42df81f7985b7ce3",
+        "State.vo": "af79af2d63055f2479c0f87fa18d5aed5ad1562869b7e2987b1c92404d4c2845"
+      }
+    },
+    "Step": {
+      "exit": 0,
+      "start": "2026-12-02T01:45:02.487702+00:00",
+      "end": "2026-12-02T01:45:06.726948+00:00",
+      "closed": [
+        "line"
+      ],
+      "sha256": {
+        "Step.v": "c86a2422d165cf01f2247a04dde0efcd35854148bcca3608f4ef2478046b4836",
+        "Step.log": "c923d52d74024a6ee9b1c9ff5a4b7d52533489324c717da022102d4c65311176",
+        "Step.vo": "e4ecae99cbe03cad907079c935ba3827bed7bd9683bfb384f6abc56c1f099990"
+      }
+    },
+    "Path": {
+      "exit": 0,
+      "start": "2026-12-02T01:45:40.231523+00:00",
+      "end": "2026-12-02T01:45:44.125020+00:00",
+      "closed": [
+        "from_path"
+      ],
+      "sha256": {
+        "Path.v": "31dbd330d1861a73ef3d7e9d6441fe8c2a299201561fbf849436c58a37b549dc",
+        "Path.log": "1b102a1a027acedb06289003cd5c6b9aa636fbabd85425f818709013e468cdcc",
+        "Path.vo": "6be37eb2cecb350b1672067b4f500929d01bd3b56a84e7086a1bf8d32b9402a9"
+      }
+    },
+    "Context": {
+      "exit": 0,
+      "start": "2026-12-02T01:46:55.225012+00:00",
+      "end": "2026-12-02T01:46:59.467491+00:00",
+      "closed": [
+        "from_frame",
+        "from_child"
+      ],
+      "sha256": {
+        "Context.v": "78d17f96f7377f897e0613678e0ca286d1b225132243106cb1854b01c1328f3c",
+        "Context.log": "3b42a2346a06ee593dbb169cf3de2bf834f6191dffe69e228a8a00a83ac67483",
+        "Context.vo": "e363f0338c29e47058bc6faa65b7a86132f6b8f01d461292003f2973bd5c4d90"
+      }
+    },
+    "Schedule": {
+      "exit": 0,
+      "start": "2026-12-02T01:47:30.281598+00:00",
+      "end": "2026-12-02T01:47:33.727893+00:00",
+      "closed": [
+        "canonical"
+      ],
+      "sha256": {
+        "Schedule.v": "ddb3ef3acb2d7018989fc5caee9cc3e0ea710409396b30e93d51a855a0fbfa43",
+        "Schedule.log": "44ecb55fa1575fc2041b5f2d7b3cda1826a9ec54b84f8a5e61821df683d8deda",
+        "Schedule.vo": "2f0d8c553545617c14dda97a20dd3fad56e86b2c7542790c7ba489d0978557b2"
+      }
+    }
+  },
+  "archive": {
+    "incremental.tar.gz": "8d6e71670f04186326a97d49b35fb5219ff73c96e49e66267adc6f7a2615faef"
+  },
+  "evaluation": {
+    "offset_expression_height": 79,
+    "context_reserve_levels": 418
+  },
+  "scope": "Eight closed reports across six modules. Shared build and pristine audit are separate.",
+  "development_fix": "Added the direct ArithmeticCallBounds import to Step before recompiling."
+}

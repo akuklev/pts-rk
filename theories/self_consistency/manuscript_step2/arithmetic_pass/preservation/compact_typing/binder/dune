@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptCompactBinder)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptPassRounds ManuscriptPassPreservation ManuscriptPassLabels ManuscriptPassCertificateCost
+  ManuscriptRoundPropagation ManuscriptOperandWeakening ManuscriptOperandWalk ManuscriptCompactPrice
+  ManuscriptCompactEntry ManuscriptCompactGuards ManuscriptPassTelescope ManuscriptPassVariableDeletion ManuscriptDeletionWalk ManuscriptProbeTelescope ManuscriptDeletionJoint))

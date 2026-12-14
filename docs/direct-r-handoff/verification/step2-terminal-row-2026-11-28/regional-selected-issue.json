@@ -1,0 +1,121 @@
+{
+  "recorded_utc": "2026-11-29T05:34:59.139351+00:00",
+  "production_source": "theories/self_consistency/ArithmeticDevelopedRegionalSelectedIssue.v",
+  "source_sha256": "c664e21a714397a3e5bf84e5a5a556dd96a2461a178d06f7fe4cf5324f58354e",
+  "vo_sha256": "dc4f2c473f2d6191ba337cb2f840606e72e4a7c499cb3b3841ae00b5ebccc3d3",
+  "toolchain": [
+    "Rocq 9.2",
+    "OCaml 4.14.2"
+  ],
+  "overlay": {
+    "cwd": "_build/step2-remote/regional-selected-issue-independent/pinned",
+    "base": "_build/step2-remote/kernel-first-return-ufv6c0gc",
+    "verified_shared_base_vo_inodes": 4887,
+    "focused_source_dependencies": {
+      "ArithmeticDevelopedRegionalChildQuery": {
+        "source_sha256": "0662948c2e9d6a7dd564d160c3eb9f97d84fb5b95a111440a1d2726410512a5f",
+        "vo_sha256": "018740c2fbb1d2561768f1a0d70508bd73a6fea15023a013449621aac7e3d1eb"
+      },
+      "ArithmeticDevelopedSelectedVariable": {
+        "source_sha256": "ae80202a7e746f0bcce4b6bedc78bc6a66255ba55fc0bae18c27723c8f66742c",
+        "vo_sha256": "4f8a6e1926b037167a32f43976c84d74ac445d966eb6b78f666521ee9885e38d"
+      },
+      "ArithmeticDevelopedRegisteredSubject": {
+        "source_sha256": "9fc3ff70b0e9a035fc6b9e0e34835566e6c320d189dee004f038154cfe59e1d7",
+        "vo_sha256": "4ac26f15f968f36294ac8751443b78c4392de5e7a49ee1f46dc6f35b162b6afa"
+      }
+    }
+  },
+  "drivers_sha256": {
+    "check.sh": "a8ac7e81b4a37ba0add4277427fae05ad02ee028b6e0d33032909ce725dc226c",
+    "focused-check.sh": "99dc0b5c6ef8148676c96a3134fb4b480f663f1d3a2f26a827f100afc8a97d83",
+    "run.py": "4f492e87a27eab771a8c29e190233aed3af71fc603b16d65ad3e64d2c33ec5dd",
+    "SelectedIssueAssumptions.v": "5a3f216ad2d012ca815c3fc0c5c095c75bc405c49fdecce2cf39b6b6bace5a64"
+  },
+  "compile": {
+    "command": [
+      "bash",
+      "check.sh",
+      "ArithmeticDevelopedRegionalSelectedIssue.v"
+    ],
+    "log": "ArithmeticDevelopedRegionalSelectedIssue-16.log",
+    "start": "2026-11-29T05:33:23.389154+00:00",
+    "source_sha256": "c664e21a714397a3e5bf84e5a5a556dd96a2461a178d06f7fe4cf5324f58354e",
+    "exit": 0,
+    "end": "2026-11-29T05:33:34.355356+00:00",
+    "seconds": 10.965,
+    "log_sha256": "d57abb6585f8e5ef2337730e9e036c8ce2715262d95d2295ed005703b511aeb1",
+    "vo_sha256": "dc4f2c473f2d6191ba337cb2f840606e72e4a7c499cb3b3841ae00b5ebccc3d3"
+  },
+  "kernel": {
+    "command": [
+      "bash",
+      "focused-check.sh"
+    ],
+    "log": "kernel-1.log",
+    "start": "2026-11-29T05:33:44.426727+00:00",
+    "exit": 0,
+    "end": "2026-11-29T05:33:56.103589+00:00",
+    "seconds": 11.677,
+    "log_sha256": "81c3d473052cb8400b72158783c2ec0ed813bcf34367b90e52ff497eb3ccdc71"
+  },
+  "print_assumptions": {
+    "run": {
+      "command": [
+        "bash",
+        "check.sh",
+        "SelectedIssueAssumptions.v"
+      ],
+      "log": "SelectedIssueAssumptions-1.log",
+      "start": "2026-11-29T05:33:44.426560+00:00",
+      "source_sha256": "5a3f216ad2d012ca815c3fc0c5c095c75bc405c49fdecce2cf39b6b6bace5a64",
+      "exit": 0,
+      "end": "2026-11-29T05:34:12.475391+00:00",
+      "seconds": 28.049,
+      "log_sha256": "da67e5f5cf984defcd19eb0c8228350a4e6c56d3b9db0b7ce1bcd088755327aa",
+      "vo_sha256": "87f5c66e742781d632935d2ac2f24250fe8cbb394e607e8808004a7de11d1e33"
+    },
+    "reports": {
+      "ArithmeticDevelopedRegionalChildQuery.selected_at_firing": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.before_lambda": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.at_right": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.excludes_root": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.signed_fee": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.whole_prefix_issues": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.signed_source": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.booking": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.booked_read": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.bookings": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.booked_issues": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.signed_at_issue": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.selector_type": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.registered_at_issue": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.application_at": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.issued_application": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.registered_issues": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.signed_issues": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.literal_pair_unique": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.matrix_cell": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.coincident_key": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.issued_key": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.requested_readings": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.required_readings": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.gate_exact": "Closed under the global context",
+      "ArithmeticDevelopedRegionalSelectedIssue.gate_pair_unique": "Closed under the global context"
+    }
+  },
+  "focus": "rocq compile -time and rocq check -o -bytecode-compiler yes -norec for the new module; driver files contain complete logical paths. Kernel ambient context summary is in the kernel log.",
+  "all_private_runs": "pinned/runs.jsonl",
+  "statements": {
+    "registered_issues": "For every bounded query needing a reply, decode its actual issuing point. A registered original application, copied-parent offset prefix, original operator typing and returned-body lambda typing at one product suffice. A literal input additionally has an actual typed mark at the original domain and its current stamp. Both proper child registrations and their prices are derived.",
+    "signed_issues": "Whole signed-parent offset histories have zero fee. For mixed proper-right histories the signed observer, packet and copied row supply the child source. Its two prices are bounded and a strict argument booking matches each decoded issuer in original depth/context/subject and returned term/stamp.",
+    "gate_exact": "At a selected real site with literal input or an independently bounded indexed right source, issues is equivalent to physical readings of the strict argument result at all actually requested bounded pairs on lambda returns with nonzero fee.",
+    "coincident_key": "A genuine second indexed matrix sharing exactly the physical start depth, copied term and full mark of a first point may borrow its path to any neutral endpoint. Its two original formation prices become an ordinary parent key.",
+    "gate_pair_unique": "If issues holds at the selected site, two genuine bounded prices reaching its fee-nonzero lambda return agree componentwise. The second row may provide a separate route or just a chart matrix at the first physical start.",
+    "literal_pair_unique": "Two product-typed lambda rows at the same original literal term and full mark agree at both prices even in distinct binder contexts and at different depths.",
+    "excludes_root": "The grade-zero signed root application cannot itself supply an indexed product issue in that original depth and context.",
+    "open": "No concrete authorized chart containing two different price pairs at a shared copied application reaching a selected nonzero-fee lambda return was established. General issuance without a placement or an independent reading argument remains open."
+  },
+  "disposition": "Preserved as a diagnostic. Production pricing has no unconditional caller for the remaining placement premise.",
+  "archive_sha256": "8f2abfb393715b7741827faaf48bf7ad5a7f55945f669e4622f25e7cb01eb7a0"
+}

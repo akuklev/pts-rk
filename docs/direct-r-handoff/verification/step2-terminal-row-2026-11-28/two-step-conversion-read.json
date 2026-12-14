@@ -1,0 +1,30 @@
+{
+  "stages": {
+    "Rule.5": 0,
+    "Read.8": 0,
+    "Root.2": 0,
+    "Forest.1": 0,
+    "Trans.2": 0,
+    "Finish.3": 0,
+    "Selected.1": 0,
+    "Universal.1": 0,
+    "Double.2": 0,
+    "Test.1": 0,
+    "Family.1": 0,
+    "NativeAudit.1": 0,
+    "Reject.1": 1,
+    "public-kernel": 0,
+    "kernel": 143,
+    "native-core": 0,
+    "family-recursive": 0,
+    "pristine-recursive": 0,
+    "ea-recursive": 124,
+    "native-recursive": 124
+  },
+  "source_manifest_sha256": "cfe99b9b8fb64a58b9c30ece5477f58358f6efb237eb58e252c0c45d01ab904b",
+  "base": "2990dd55",
+  "scope": "An actual original conversion with one or two forward head-beta equalities yields a read in the destination. The typed arbitrary nested-identity family rules out a fixed read prefix. Focused public kernel and native/pristine recursions succeeded. The Rule and Double recursions timed out, and the broad kernel run was stopped.",
+  "scratch": "_build/terminal-equality.uQcVgjg1",
+  "archive": "two-step-conversion-read.tar.gz",
+  "archive_sha256": "d8265d08445b5b39c7e81b706606e3b0618190b0383efc95d92af8fae89c94b8"
+}

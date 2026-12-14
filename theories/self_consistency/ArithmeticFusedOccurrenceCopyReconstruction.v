@@ -2,7 +2,7 @@
     remaining source interface consists solely of matched query
     transports, including the actual earlier operand at selected leaves. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticRankedOccurrenceInduction ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedSubstitutionNodeData ArithmeticRankStampShiftFrame
  ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepProvenance ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta
  ArithmeticOffsetSubstitutionSetup ArithmeticLiftedPassEdges ArithmeticOccurrenceCopyDescent ArithmeticFusedOccurrenceCopyDeep ArithmeticFusedOccurrenceCopyChoice
@@ -14,7 +14,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyReconstruction.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticRankedOccurrenceInduction ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram
- ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation rg:=ArithmeticOffsetSubstitutionSetup.rename_parameters.
 Local Abbreviation shape:=ArithmeticRankedSubstitutionNodeData.shape. Local Abbreviation cb0:=ArithmeticFusedOccurrenceCopyBetaEdge.tables.
@@ -28,7 +28,6 @@ Local Abbreviation policy:=ArithmeticFusedOccurrenceCopyActiveRoutes.live. Local
 Local Abbreviation site:=ArithmeticFusedOccurrenceCopyActiveRoutes.site. Local Abbreviation goal:=ArithmeticFusedOccurrenceCopyActiveLayer.goal.
 Local Abbreviation old_rule:=ArithmeticFusedOccurrenceCopyMatch.old_rule. Local Abbreviation copied:=ArithmeticFusedOccurrenceCopyActiveChildren.copied.
 Local Abbreviation worker:=ArithmeticUniformSweepBetaSource.worker. Local Abbreviation cert:=ArithmeticUniformContractumSupply.certified.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition at_selected G Q A p cb P s r v0 d b v z w
  (F:frame G p v0 s d r P)(V:derives G(call(observed A Q)p d v0 s r))(M:derives G(cm cb))(rules:maps G Q p cb P s r)
  (top:derives G(current p b v z))(kids:data G(shape b v)(pars p)z)(hit:derives G(picked cb(w 8)(w 0)))

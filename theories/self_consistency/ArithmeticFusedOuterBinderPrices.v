@@ -1,7 +1,7 @@
 (** Use the same funded semantic seed at rank one and rank zero. Physical
     output bounds and the initial successor depth fit the frozen width. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticAdditionOrder ArithmeticSuccessorDeductions ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureGuardedFrame ArithmeticFusedFutureGuardedWorld
  ArithmeticFusedFutureGuardedCompletion ArithmeticFusedFuturePhysicalAssembly ArithmeticFusedPhysicalPrices ArithmeticFusedFutureWindow
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOuterBinderPrices.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation x0:=ArithmeticFusedCapturedNumerics.carrier. Local Abbreviation seed:=ArithmeticFusedFramedFunding.seed.
 Definition width0 s:=ArithmeticFusedFramedFunding.width0 (x0 s).
 Definition price0 s:=ArithmeticFusedFramedFunding.price0 (x0 s).
@@ -22,7 +22,6 @@ Definition world s v:=ArithmeticFusedFramedTerminalProduct.at_price (ArithmeticF
 Local Abbreviation code:=ArithmeticWorkerBodyRankOneResult.code. Local Abbreviation absolute:=ArithmeticFusedPrepaidBudgetScale.absolute.
 Local Abbreviation grade s a i:=(fact (ArithmeticTypingOffsetParameters.src_original (target s))
  (Succ (ArithmeticTypingOffsetParameters.src_bound (target s))) Natural [a;i]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 Section Funds.
 Context (G:list formula) (s:setup) (v:frame) (w Z:term) (ready:ArithmeticFusedFutureFamilyContext.ready G s v w Z).
 Let old:=ArithmeticFusedFutureFamilyContext.facts ready ArithmeticFusedFutureFamilyContext.Started.

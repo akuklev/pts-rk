@@ -1,7 +1,7 @@
 (** A remembered origin can use any smaller physical prefix and its own
     insertion table. All captured source witnesses remain the same. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticClauseFormula ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticQuantifierBlocks
  ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetReamount ArithmeticSupportedEnvironmentReamount
  ArithmeticFusedClosureEnvironment ArithmeticFusedCapturedMemory ArithmeticFusedCapturedSlotOriginReturn ArithmeticFusedCapturedSlots
@@ -12,7 +12,7 @@ Module ArithmeticFusedFramedRetarget.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation at0:=ArithmeticTypingOffsetReamount.at_amount.
 Local Abbreviation offset:=ArithmeticTypingOffsetParameters.up_parameters.
 Local Abbreviation world:=ArithmeticFusedFutureGuardedWorld.Parameters.
@@ -25,7 +25,6 @@ Local Abbreviation narrow:=ArithmeticFusedFutureWindow.narrow.
 Local Abbreviation joint:=ArithmeticFusedFutureComputedEntry.joined.
 Local Abbreviation point:=ArithmeticFusedIndexedMemoryResult.point.
 Local Abbreviation rn:=rename_term.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Definition environment G O P Q K m q k C n D E e I (within:derives G (Le e (ArithmeticTypingOffsetParameters.amount Q)))
  (old:derives G (env0 O P Q K m q k C n D E)):derives G (env0 O P (at0 Q e I) K m q k C n D E).
 Proof.

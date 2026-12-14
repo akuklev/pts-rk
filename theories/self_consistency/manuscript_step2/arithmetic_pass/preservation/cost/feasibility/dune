@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptProjectionFeasibility)
+ (package pts-rk)
+ (theories Stdlib Equations PTSrk PTSrk.SelfConsistency ManuscriptWeakHead AgreementIntegration ManuscriptArithmeticTyping ManuscriptPassCertificateCost ManuscriptProjectionCost))

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-12T22:50:09.779487+00:00",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "scope": "Frozen dependency closure of ExplicitPTS.Audit for both sequential bounds, independent record decision, connected PRAM framing, parent, erasure, rank and name subroutines, open judgment relocation and scope, numeric source descriptors, request-controller costs, physical path-step verification, and finite net program generation. The two end-to-end parallel bounds are open in this snapshot.",
+  "stages": {
+    "archive": 0,
+    "assumptions": 0,
+    "versions": 0,
+    "kernel": 0,
+    "coverage": 0,
+    "build": 0,
+    "unpack": 0,
+    "upstream-kernel": 0,
+    "upstream-build": 0
+  },
+  "source_modules": 239,
+  "public_reports": 140,
+  "kernel_libraries": 451,
+  "pristine_libraries": 150,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pdf_checked_links": 52,
+  "pdf_pages": 16,
+  "manuscript_artifacts": {
+    "Explicit-PTS-rk.tex": "0aa1f9a21e195e0bca72162d0ff195f7e5e0053aed8e96925a5f614b45b699b0",
+    "Explicit-PTS-rk.pdf": "8e9523f1096bee2301402debe585ce4d272b51cf94982ebbb078d29bc2044455",
+    "rocq.html": "5e988bfa85eb14b80f582acda61d5ac1e225b59e95f9c46305eeac2c20e245b1"
+  },
+  "archive_sha256": "286a682432794991e8250006830c99926105b40fafbe1bbb48492ba9a29cb4ee",
+  "archive_members": 313
+}

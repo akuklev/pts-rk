@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptStepTwo)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptSourceCoherence ManuscriptFormationHeight
+  ManuscriptFormationJoin ManuscriptFormationDepth ManuscriptFormationOperator ManuscriptFormationEquality
+  ManuscriptFinalRoot ManuscriptAnnotatedRetag ManuscriptFinalCompletion ManuscriptFinalRemaining
+  ManuscriptSignedBinders ManuscriptProductShapes ManuscriptLambdaTransport ManuscriptProductDriver
+  ManuscriptProductDigit ManuscriptProductInversion ManuscriptSignedProduct ManuscriptTransportService
+  ManuscriptOuterPass))

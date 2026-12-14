@@ -1,7 +1,7 @@
 (** One direct-offset family keeps the original replacement and classifier
     typed and normal throughout a bounded prefix of normalized binders. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticProjectedBinderWeakening
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup
  ArithmeticTypingOffsetModels ArithmeticTypingOffsetCarrier ArithmeticTypingOffset ArithmeticTypingOffsetHeads ArithmeticTypingOffsetWitnesses ArithmeticTypingOffsetReamount
@@ -15,7 +15,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
-Import ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+Import ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticSelectedDeclarationTransport.source.
 Local Abbreviation dst F:=(HereditaryNormalParameters (out_bound F)(out_aux_bound F) Zero Zero (out_original F)(out_aux F) Zero Zero).
 Local Abbreviation typed:=ArithmeticProjectedBinderWeakening.typed.
@@ -36,7 +36,6 @@ Local Abbreviation rawb:=ArithmeticOffsetSubstitutionSetup.raw_source_bound.
 Local Abbreviation co:=ArithmeticOffsetSubstitutionSetup.coherence.
 Local Abbreviation tx:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition origin P n D x A g gv:=And (typed (src P) n D x A) (And (typed (src P) n D A (srt g)) (raw (src P) Natural [g;gv])).
 Definition value P n D x A d E u V:=And (pre P n D d E) (And (off P Zero d x u)(off P Zero d A V)).
 Definition judgments P n E u V g:=And (typed (dst P) n E u V) (typed (dst P) n E V (srt g)).

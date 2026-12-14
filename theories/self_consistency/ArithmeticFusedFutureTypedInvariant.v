@@ -2,7 +2,7 @@
     It covers that frame and its actual typed prefixes, while keeping the
     classifier fixed. It does not quantify over arbitrary environments. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
  ArithmeticUniversalBlocks ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticDiscreteOrder
  ArithmeticTypingOffsetParameters ArithmeticTypedOffsetPrefix ArithmeticFusedEnvironmentWidth ArithmeticFixedOriginInterpretation ArithmeticOffsetEnvironmentCoherenceSyntax ArithmeticOffsetEnvironmentBridge
@@ -12,14 +12,13 @@ Module ArithmeticFusedFutureTypedInvariant.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
- ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticFusedFutureWorldEnvironment.ArithmeticFusedFutureWorldEnvironment.
+ ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticFusedFutureWorldEnvironment.ArithmeticFusedFutureWorldEnvironment EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation box:=ArithmeticFusedFutureSupportedPrior.box.
 Local Abbreviation base:=ArithmeticFusedFutureSupportedPrior.base.
 Local Abbreviation next:=ArithmeticFusedFutureSupportedPrior.in_world.
 Local Abbreviation world P d X:=(ArithmeticFusedFutureSibling.world (prefixes P) (depth P) (context P) d X).
 Local Abbreviation obs P d F:=(ArithmeticOffsetEnvironmentBridge.output (maps P) d (depth P) (arity P) (env P) F).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Definition leaves P I B t A:=alls 1 I (base (lift 1 P)(up 1 I)(up 1 B)(up 1 t)(up 1 A)(Var 0)).
 Definition shifts P I B t A:=alls 3 (box P I) (next (lift 3 P)(up 3 I)(up 3 B)(up 3 t)(up 3 A)(Var 2)(Var 1)(Var 0)).
 Definition spec P I B t A:=And (leaves P I B t A)(shifts P I B t A).

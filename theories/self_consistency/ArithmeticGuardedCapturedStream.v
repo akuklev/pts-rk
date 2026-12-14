@@ -3,7 +3,7 @@
     actual argument, result and computed classifier, and the finite
     source model chosen by the application. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticEquality ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticCapturedLowerEntry ArithmeticCapturedLiteralEntry ArithmeticCapturedIntermediate
  ArithmeticCapturedSourceApplication ArithmeticCapturedDependentApplication ArithmeticGuardedReturnOccurrence ArithmeticGuardedMixedChain ArithmeticGuardedMixedCharge
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedCapturedStream.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation link:=ArithmeticGuardedMixedChain.link. Local Abbreviation count:=ArithmeticGuardedMixedCharge.count.
 Local Abbreviation slots:=ArithmeticCapturedLiteralEntry.slots. Local Abbreviation row:=ArithmeticCapturedLowerEntry.row.
@@ -36,7 +36,6 @@ Proof.
  intros C g move. pose proof (go C (fun i=>g(f i)) (ArithmeticSourceStageSelection.compose _ _ _ _ _ m move)) as pr.
  repeat rewrite ArithmeticEquality.rename_term_comp;rewrite ArithmeticDomainSyntax.rename_formula_comp;exact pr.
 Defined.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h) in field a].
 Section Rows.
 Context (G:list formula) (P Q Z:parameters) (s:nat->term) (oldbody raw h classifier d k v arg u z aa bb ca av cb bv b x1 h1 y1 d1 ann t:term).
 Let next:=slots (s 0)(s 1) arg aa bb u z ca av cb bv.

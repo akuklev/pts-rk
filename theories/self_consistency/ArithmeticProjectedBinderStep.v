@@ -1,7 +1,7 @@
 (** The arithmetic room for another actual binder follows from the
     joint source-and-target syntax measure carried by the traversal. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTermTowerBounds ArithmeticCallBounds ArithmeticBinderContextRoom ArithmeticFusedSpineLength
  ArithmeticProjectedContextDescent ArithmeticBinaryConstructors ArithmeticProjectedBinderBudget ArithmeticProjectedBinderOffsets ArithmeticProjectedBinderWeakening
  ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters ArithmeticSourceModelWitnesses ArithmeticParallelPassBounds ArithmeticTypingOffsetOrigin.
@@ -9,7 +9,7 @@ Module ArithmeticProjectedBinderStep.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticTermTowerBounds.ArithmeticTermTowerBounds
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectGet.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ren:=ArithmeticTypingOffsetParameters.rename_parameters.
@@ -29,7 +29,6 @@ Local Abbreviation judgments:=ArithmeticProjectedBinderOffsets.judgments.
 Local Abbreviation shift0:=ArithmeticTypingOffsetOrigin.shifted.
 Local Abbreviation fact0 P op xs:=(fact (syntax_table P)(Succ(syntax_bound P)) op xs).
 Local Opaque iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition room G v n root j parent child C E A U (N:derives G (Le n v)) (R:derives G (Le root (iterate 305 v)))
  (P:derives G (state v root j parent C E)) (B:derives G (Le U parent))
  (S:derives G (state v root (Succ j) child (extend C A)(extend E U))):

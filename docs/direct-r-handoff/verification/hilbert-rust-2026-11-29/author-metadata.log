@@ -1,0 +1,26 @@
+29 November 2026. Local main at 2990dd55. LuaTeX 1.24.0, latexmk 4.88.
+Source for the human author records: latex/PTS-rk.tex, lines 3–13.
+
+$ export TMPDIR=/private/tmp/hilbert-authors.JYKs6p
+$ export TEXMFCACHE=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache TEXMFVAR=/private/tmp/pts-hilbert-paper.zkxEKD/tex-cache
+$ bash hilbert-rust/build-paper.sh rust
+Exit 0. 16 pages, 139457 bytes. All 3 source attachments match.
+$ bash hilbert-rust/build-paper.sh wat
+Exit 0. 15 pages, 125855 bytes. Both source attachments match.
+$ python3 hilbert-rust/tangle.py --check
+Exit 0. 127 lines of Rust, 116 lines of axiom data, 163 lines of tests.
+$ python3 hilbert-rust/tangle.py --paper hilbert-rust/wasm/Hilbert-PTS-rk-WAT.tex --check
+Exit 0. 267 lines of WAT, 102 lines of tests.
+
+$ texlua /private/tmp/hilbert-authors.JYKs6p/check-info.lua hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+Exit 0. Exact decoded PDF Author field in each file:
+Alexander Kuklev · https://orcid.org/0009-0004-1019-4205 · a@kuklev.com · Radboud Univ. Nijmegen, Department of Software Science
+Pavel Sokolov · https://orcid.org/0009-0001-6922-2870 · ppsokolov@hse.ru · HSE University, Laboratory of Theoretical Computer Science
+GPT6 · OpenAI
+Both title pages contain links to the listed ORCIDs and both mailto addresses.
+Ghostscript title-page renders show three separate byline rows. The text on all
+31 pages matches the inspected covers and listings from the preceding build.
+
+$ shasum -a 256 hilbert-rust/Hilbert-PTS-rk.pdf hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf
+87349cbd1ecebb1edb4e07912e11551595e4eaede913f38325d7fbd9c46f4a20  hilbert-rust/Hilbert-PTS-rk.pdf
+43731b94a5e1b0918e2d19764c4e97b145e12a4f918dbe24aa25c405ec08f9b5  hilbert-rust/wasm/Hilbert-PTS-rk-WAT.pdf

@@ -1,0 +1,88 @@
+{
+  "endpoint": "ManuscriptFundedWeakLookup.Endpoint.at_tip",
+  "check": "Single-job private rocq compile and transitive Print Assumptions. Incremental shared dependencies.",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "registered_dune_checked": false,
+  "units": {
+    "State": {
+      "final_command_record": "State-4.json",
+      "closed_reports": 1,
+      "source_sha256": "23c80548c550b0c2719257302946ac08f383da6b7a96ca1de19dadccb793dab8",
+      "object_sha256": "86c7a653a3fdbc7454b664fc1b0d274eb0f634e9a2552b16f043e046e362e8e4",
+      "attempts": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "Funds": {
+      "final_command_record": "Funds-2.json",
+      "closed_reports": 0,
+      "source_sha256": "eb786a4669f07abaf25a677085ff31a6eec067dde4e86bd0ba8709492bc6cea2",
+      "object_sha256": "e5f07973c3c15a2930f6088855eba755fc81b17b5ad70bf08dd6543f2a3f727b",
+      "attempts": [
+        1,
+        0
+      ]
+    },
+    "Extensions": {
+      "final_command_record": "Extensions-2.json",
+      "closed_reports": 2,
+      "source_sha256": "258589ed61dea1a39c4a8e0475e1a9f8b96841a52f83c3f4001047a743c6c32d",
+      "object_sha256": "1755669b4a01bc1cec67213479341c2bb5da2a66a39ca533566aa866868fd54a",
+      "attempts": [
+        1,
+        0
+      ]
+    },
+    "Walk": {
+      "final_command_record": "Walk-3.json",
+      "closed_reports": 1,
+      "source_sha256": "62f70b2faf4abb15a641808ca19e4b729cc6b22d387065142fe17677a72b3422",
+      "object_sha256": "ab12fb033284bad9e690699b158406ec0cc539645057fae1f9a5438836b433b2",
+      "attempts": [
+        1,
+        1,
+        0
+      ]
+    },
+    "Scratch": {
+      "final_command_record": "Scratch-4.json",
+      "closed_reports": 1,
+      "source_sha256": "760b22dd4895b6447a39e38a35a6b138a8e7da1edc6b1b8396b7c15e24d1ef4c",
+      "object_sha256": "8b12cefe77e3cdd9f2a3958d4c255235eba649bd869218a06235588335f33879",
+      "attempts": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "Survivor": {
+      "final_command_record": "Survivor-2.json",
+      "closed_reports": 1,
+      "source_sha256": "9f39cbcb7c687f2e5d781288a9fbc9736f4a70d1a789e2c894a69f14c0460461",
+      "object_sha256": "6408e193d9c942ae16bf4fdc0aaf893049d83e3b934e3361af1ae2179fab23f0",
+      "attempts": [
+        1,
+        0
+      ]
+    },
+    "Endpoint": {
+      "final_command_record": "Endpoint-1.json",
+      "closed_reports": 1,
+      "source_sha256": "262cfd83eecdd39a190943353364d6f05390dc92882bc18993587daf1a4e9a2f",
+      "object_sha256": "801cc29d4b06541a6273826c1aec6892cc7fcca85fa9773e19cd8e2849e6a772",
+      "attempts": [
+        0
+      ]
+    }
+  },
+  "closed_reports": 7,
+  "archive_sha256": "269c5deff92ad2be2d84442fe3341b8548849d64aa3eda5f7020b9fbd18864a1",
+  "dune_sha256": "3f5d05ff00cd4236971692765574dad35de9ba62fe4ab3cc746e0f5c5a6981a0",
+  "private_loadpath": "-Q _build/dec2-weak-lookup-private ManuscriptFundedWeakLookup",
+  "dependency_loadpath": "-Q _build/dec2-funded-lookup ManuscriptFundedLookup",
+  "completed": "2026-12-02T03:13:23.037354+00:00"
+}

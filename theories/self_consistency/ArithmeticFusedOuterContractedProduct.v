@@ -1,6 +1,6 @@
 (** Recover the rank of the returned product at the physical function row. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedFutureWindow ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureApplicationInputs ArithmeticFusedFutureApplicationOutputs ArithmeticFusedFutureFamilyBinder
  ArithmeticFusedOuterApplicationFamily ArithmeticFusedOuterApplicationSelection ArithmeticFusedOuterApplicationNamed ArithmeticFusedOuterApplicationChildren
@@ -21,7 +21,7 @@ Local Abbreviation grd:=ArithmeticFusedBinderAssembly.grade.
 Module Fam:=ArithmeticFusedOuterApplicationFamily.ArithmeticFusedOuterApplicationFamily.
 Module Back:=ArithmeticFusedOuterApplicationReadback.ArithmeticFusedOuterApplicationReadback.
 Module Act:=ArithmeticFusedMemoryActivation.ArithmeticFusedMemoryActivation.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
+Import EAProofTactics.ProjectField.
 Definition carry G J i X u V q H B VB (mv:ArithmeticFusedZeroFrameWitnesses.move G J i) (b:named G X u V q H B VB):
  named J (move i X)(pm i u)(pm i V)(pm i q)(rn i H)(rn i B)(rn i VB).
 Proof.

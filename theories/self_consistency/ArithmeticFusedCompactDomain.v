@@ -2,7 +2,7 @@
     When a larger observer has already classified that domain, functionality
     identifies both the sort label and its numeral in the compact observer. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticDomainDeductions ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticArgumentPruning
@@ -14,7 +14,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation Pi:=(binary TPi).
 Local Abbreviation Lam:=(binary TLam).
 Local Abbreviation Sort:=(unary TSort).
@@ -25,7 +25,6 @@ Lemma grade_ren K n D X a j g:rename_formula g (grade K n D X a j)=grade (rename
 Proof. unfold grade;cbn [rename_formula];rewrite typing_rename,ArithmeticArgumentPruning.unary_rename,ArithmeticCheckerFacts.fact_rename;reflexivity. Qed.
 Lemma inclusion_ren K Q g:rename_formula g (inclusion K Q)=inclusion (rename_parameters g K) (rename_parameters g Q).
 Proof. unfold inclusion;cbn [rename_formula];rewrite !conditions_rename;reflexivity. Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition align G K Q n D X a j z v (M:derives G (inclusion K Q)) (T:derives G (grade K n D X z v))
  (U:derives G (grade Q n D X a j)):derives G (grade K n D X a j).
 Proof.

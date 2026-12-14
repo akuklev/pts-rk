@@ -1,0 +1,166 @@
+{
+  "archived_9_0_1_conservation_vo_sha256": "554cdc0af83731efae4d4265e71b6b1e51c6e4cd7971577534006e5dfccd41b6",
+  "changed_hw": {
+    "Hw.HNativeAdditionBase": {
+      "compiled": "b70c038e7238db22929c84d6cdf26ff2d4ea056d8f17cdb3507c920bc421b5b4",
+      "original": "495ec0f677c78d47ba26ffed6b3f40ec37c47e46a72bbcdd3f0b7e9bc31fae60",
+      "proofs": [
+        "hna_good_template_denote",
+        "hna_forward_compatible"
+      ]
+    },
+    "Hw.HNativeAdditionLaws": {
+      "compiled": "d92529fe48bd0e06a94ad3f8c0e7b8cd2080372670bda65be677a3d95eea9612",
+      "original": "ae4a0fbd3320355a1b959b5fda12f576ae0a007bea33d41928a2df35fd11992d",
+      "proofs": [
+        "hna_spec_reconstruct"
+      ]
+    },
+    "Hw.HNativeAdditionSyntax": {
+      "compiled": "0cd20c613e5793c1f79f43e61bcbab549ef767c69cf25c4a519e969df2150b21",
+      "original": "218b006666b3f70bb712507f5da5716da50c49ac56c434654f5eef425ca59f79",
+      "proofs": [
+        "hna_functional_template_denote",
+        "hna_recursion_template_denote"
+      ]
+    },
+    "Hw.HNativeArithmeticSyntax": {
+      "compiled": "cb8fa2e966a84d61a0f3990249db17c55858f2a5ea20554e2851b89f7e13f9d6",
+      "original": "59f74c15dec4d9281aaa9dfefaa97d0b54f2b0bd834e517d456e8e1c7fc226e2",
+      "proofs": [
+        "hnas_iter_rec_denote"
+      ]
+    },
+    "Hw.HNativeArithmeticWindows": {
+      "compiled": "cfbb5d4c53900409e76c3f8ec5bc78018bb5587f464e0a6906ad13f32a41593e",
+      "original": "99d4f24a86a2b978c86ff68db66f513b9eafa416522b89ba9596afb15e35dcea",
+      "proofs": [
+        "hnw_exp_rebase"
+      ]
+    },
+    "Hw.HNativeBoundedGraphs": {
+      "compiled": "16f1708a1349bf327c14f03ad67ee3c12ba9649f186baffbb1ca44637eafe465",
+      "original": "5dbec154217193593abdec9017c3d58a0d0f0c5660b45a1d254f6df6d47ce44b",
+      "proofs": [
+        "hnb_no_junk_template_denote"
+      ]
+    },
+    "Hw.HNativeFullNatSyntax": {
+      "compiled": "d0d0a2d4b2f19d4ab7dced62e64b0ece5b54397d9cfe893f99b5efea6895233b",
+      "original": "e8decdffb108f27c363eaa9597d3aab06689e3086b9d3303a1aa8302e2ea9c56",
+      "proofs": [
+        "hns_rec_apply3_denote",
+        "hns_rec_apply2_denote",
+        "hns_eval4_fixed_denote"
+      ]
+    },
+    "Hw.HNativeHierarchy": {
+      "compiled": "df3a8928451b4a33992f0a5105ca68c9e1f6777652dde2abee321199a3d0f870",
+      "original": "a071e1bbbd7337450d132a575e211ebdf79d4b814f077212cee149c28b806d2b",
+      "proofs": [
+        "hn_regularity_denote"
+      ]
+    },
+    "Hw.HNativeIteration": {
+      "compiled": "6ec2d4c2a885c15aa46b9157e0b9631c40c4c6da7b90f936547def0c510cdc90",
+      "original": "5d69e3ea0ccaf5e86657312b673cc425f125e91b9cdbc8ef384f934e60f7e6fc",
+      "proofs": [
+        "hni_agreement_denote",
+        "hni_inclusion_denote"
+      ]
+    },
+    "Hw.HNativeIterationInduction": {
+      "compiled": "c3b466a248c5c4ee157f9ab94ac75832caec502d28bbdb38f879d89d27def73d",
+      "original": "11d665b0bc33ad5ce62406bc981ae284fd05d415bef16186c45273a55c0beffd",
+      "proofs": [
+        "hni_row_denote",
+        "hni_bounded_recovery"
+      ]
+    },
+    "Hw.HNativePositiveRecursion": {
+      "compiled": "26e3b3ee9270eac004b97c99e4450a17188ee85eaab97907607d753ecb7874d6",
+      "original": "0d4391691309b87bc8c6ed130533c01cfc1c8504599b7cbadc11ff7cb893798e",
+      "proofs": [
+        "hnp_good_denote"
+      ]
+    },
+    "Hw.HSetSemantics": {
+      "compiled": "714e9fb66fe5265f70491238f142a6a5047621825b613d762edb3748251d8f4a",
+      "original": "443f4e87f8f7e18efe8c7663a5b231219372849e6aaa695bb2cf37354054e4ca",
+      "proofs": [
+        "h_graph_functional_template_denote",
+        "h_add_recursion_template_denote"
+      ]
+    },
+    "Hw.HSetoidCardinalRelations": {
+      "compiled": "557c07d5f2a86bf68aeba5c68214a595e950df4a9b10f52bc58bbc20e2979a6a",
+      "original": "9de1a67b8005a347f2c8fd3c1c1fb498d0c6046454c1056ba89ef749d70ce2c0",
+      "proofs": [
+        "hcs_functional_template_denote",
+        "hcs_injective_template_denote"
+      ]
+    },
+    "Hw.HSetoidFiniteSets": {
+      "compiled": "805d2182a20463eaf8f592eac075a12c877d1d741178488fbda46748c2a3b059",
+      "original": "cd4320b374b4dfd857dc0936b10962f798f3eff872b2b017a64f96b72bbfed64",
+      "proofs": [
+        "hcs_finite_template_denote"
+      ]
+    }
+  },
+  "closed_claim_count": 8,
+  "closed_claims": {
+    "Bridge.Step2Certificate": [
+      "step2_certificate",
+      "step2_code_checked"
+    ],
+    "Hw.CertifiedForwardTranslation": [
+      "ea_h_double_superexp_conservation",
+      "translate_ea_2s_total",
+      "translate_ea_2s_sound"
+    ],
+    "Hw.ForwardTranslationTests": [
+      "forward_demo_full_nat_checked",
+      "forward_demo_2s_translates"
+    ],
+    "NativeTransfer.PTSTransfer": [
+      "transfer_step2"
+    ]
+  },
+  "compiler": "rocq-core.9.2.0",
+  "dune": "3.23.1",
+  "libraries_checked": 561,
+  "ocaml": "4.14.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "pristine_context": "===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms:\n    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>",
+  "pristine_context_matches": true,
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "proof_patch_sha256": "61aea2ff2ad68ec868ddbbfff13c1cbb61adddffc643a5850b5bac37d25f8e07",
+  "root_modules": [
+    "Hw.CertifiedForwardTranslation",
+    "Hw.ForwardTranslationTests",
+    "NativeTransfer.PTSTransfer"
+  ],
+  "stage_counts": {
+    "Bridge": 5,
+    "FOL": 6,
+    "Hw": 195,
+    "NTCompat": 1,
+    "NativeTransfer": 1,
+    "PTSHw": 9,
+    "PTSrk": 12,
+    "PTSrk.NormalizationComplexity": 4,
+    "PTSrk.SelfConsistency": 79,
+    "Undecidability": 38
+  },
+  "staged_manifest_sha256": "4674568099295eeb33e14257fefd95e579faad8da289513e1e3c5c97bdd26105",
+  "staged_modules": 350,
+  "staged_objects": 350,
+  "stdlib": "rocq-stdlib.9.1.0",
+  "unchanged_roots": {
+    "Bridge.Step2Certificate": "4e4cc1a72b5b1d2f697c3233c44fbca72902e24e647f5ece9613ea0e4c288835",
+    "Hw.CertifiedForwardTranslation": "ebccfc14574692a3661fb5e3eef7329e6a976d2ff1433921509f622a436af116",
+    "Hw.ForwardTranslationTests": "984efb3d01201b1a91c417da0cb07cb870d1eac85d16764918f36af1bd782aa4",
+    "NativeTransfer.PTSTransfer": "cdc517c19ab6aba3539d0c3ca80e42bf1e2e467618627e4054bde57b31a1b4f4"
+  }
+}

@@ -1,14 +1,14 @@
 (** A literal beta endpoint with a nonlambda or grade-zero operand, for an
     arbitrary body and both of the source rule's actual terminal digits. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticCheckerProgram ArithmeticPairDeductions ArithmeticCallBounds
  ArithmeticGuardedPriceTemplate ArithmeticGuardedArgumentPrice ArithmeticGuardedSourceReserve ArithmeticGuardedArgumentEndpoint ArithmeticGuardedArgumentSelection ArithmeticGuardedArgumentWorker
  ArithmeticSourceModelWitnesses ArithmeticSourceBetaSelection ArithmeticSourceBetaLeafCases ArithmeticSourceBetaCommonRoom ArithmeticSourceLocations ArithmeticSourceTypedEndpoint ArithmeticTypedModelSyntax ArithmeticTermTowerBounds
  ArithmeticSourceStageUse ArithmeticSourceBinderTrip ArithmeticTypedSourceBetaFrame ArithmeticTypedSourceImageBinders ArithmeticTypedSourceImages ArithmeticTypedSourceParallelContractum.
 Module ArithmeticGuardedSourceArgument.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation ti:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation nm:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda.
@@ -20,7 +20,6 @@ Local Abbreviation endpt:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation obs:=ArithmeticSourceBetaLeafCases.observations.
 Local Abbreviation fields:=ArithmeticGuardedPriceTemplate.fields.
 Local Abbreviation sz:=ArithmeticGuardedArgumentSelection.size.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Local Ltac near H:=first [get H|let z:=constr:(and_left _ _ _ H) in get z|let z:=constr:(and_right _ _ _ H) in near z].
 Definition term_bound G P n t (F:derives G (nm P n t)):derives G (Le t (normal_bound P)).
 Proof. apply ArithmeticDiscreteOrder.reflects;exact (ArithmeticCheckerFacts.field_bound G (normal_table P)(Succ(normal_bound P))(ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.Normal) [n;t] 1 F). Qed.

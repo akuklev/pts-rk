@@ -2,7 +2,7 @@
     the parent's recorded annotation and the child's actual classifier.
     Thus fresh variables can have any classifier. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSyntax
  ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetEvidence ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicFreshClassifier ArithmeticFusedSymbolicLambdaReturn
  ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicVariableDepth ArithmeticCapturedBinderRows ArithmeticSelectedDeclarationTransport ArithmeticTypedSourceTransfer
@@ -20,7 +20,7 @@ Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes. Local Abbreviati
 Local Abbreviation rad:=ArithmeticFusedSymbolicTargetWindow.radius. Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price.
 Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation xt:=(binary GExtend).
 Local Abbreviation get Q C k T:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[C;k;T]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let hh:=constr:(and_right _ _ _ h) in field hh].
+Import EAProofTactics.ProjectField.
 Definition source_model G Q F T A budget r (ready:derives G(cfg Q F T A budget r)):derives G(inc Q (src F)).
 Proof.
  pose (alloc:=and_left _ _ _ (and_right _ _ _ (and_right _ _ _ ready))). pose (m:=and_left _ _ _ alloc).

@@ -1,17 +1,16 @@
 (** Compare the actual first subject pass with the simultaneous operand
     passes at the same row, using the shorter induction result. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFactTransport ArithmeticSourceModelWitnesses ArithmeticFusedZeroFrameWitnesses ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticCheckerFacts
  ArithmeticParallelPassObservation ArithmeticNormalHistorySyntax ArithmeticLambdaWorkerProfile ArithmeticProjectedRawInput ArithmeticGuardedSweepRemainder
  ArithmeticGuardedJointTail ArithmeticGuardedJointHistorySyntax ArithmeticGuardedJointHistoryFrames.
 Module ArithmeticGuardedJointHistoryReturn.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticParallelPassObservation.ArithmeticParallelPassObservation
- ArithmeticGuardedJointHistorySyntax.ArithmeticGuardedJointHistorySyntax ArithmeticGuardedJointHistoryFrames.ArithmeticGuardedJointHistoryFrames.
+ ArithmeticGuardedJointHistorySyntax.ArithmeticGuardedJointHistorySyntax ArithmeticGuardedJointHistoryFrames.ArithmeticGuardedJointHistoryFrames EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history.
 Local Abbreviation prefix:=ArithmeticLambdaWorkerProfile.prefix. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Definition finish G N p i b a t u L c x w z H y K {ordinary}(v:observed G N p ordinary)(old:derives G (level p i))
  (d:derives G (data p (Succ i)b a t u L))(e:derives G (data p i c x w z H))
  (eb:derives G (actual (observer Body p)(Succ(p 0))b c))(ea:derives G (actual (observer Argument p)(p 0)a x))

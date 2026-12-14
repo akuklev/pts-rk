@@ -2,7 +2,7 @@
     common observer which can read the supplied worker. This construction
     uses their depths and normal syntax and is independent of their grades. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallSyntax ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticHereditaryFacts ArithmeticHereditaryProgram ArithmeticHereditaryConstructors ArithmeticTypedDestinationCarriers ArithmeticTypedSourceTransfer ArithmeticNormalizedProgram
  ArithmeticVariableListBounds ArithmeticElementaryIdentityExport ArithmeticGuardedArgumentCarriers ArithmeticScopeCarrier ArithmeticSubstitutionModelRecovery
@@ -11,14 +11,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticGuardedSweepSingleton.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation work:=ArithmeticFusedOuterPassSingleFrame.work. Local Abbreviation seed:=ArithmeticFusedOuterPassSingleFrame.seed.
 Local Abbreviation ext:=(binary GExtend). Local Abbreviation sum:=ArithmeticFusedZeroSelection.sum. Local Abbreviation size:=ArithmeticSubstitutionModelRecovery.size.
 Local Abbreviation sc:=ArithmeticScopeCarrier.scope_limit. Local Abbreviation qry:=ArithmeticHereditaryProgram.query. Local Abbreviation cap:=ArithmeticVariableListBounds.limit.
 Local Abbreviation model:=ArithmeticTypedModelSyntax.instance. Local Abbreviation idop:=ArithmeticHereditaryProgram.Identity.
 Local Abbreviation scopeop:=ArithmeticHereditaryProgram.EnvScope. Local Abbreviation pushop:=ArithmeticHereditaryProgram.Push.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
 Definition cost K D n I U:=sum [syntax_bound K;normal_bound K;worker_bound K;syntax_bound D;worker_bound D;size (normal_bound K);sc (normal_bound K);
  qry pushop [Zero;n;U;ext I U];qry scopeop [n;Succ n;ext I U]].
 Lemma cost_ren K D n I U f:rn f (cost K D n I U)=cost (rename_parameters f K)(rename_parameters f D)(rn f n)(rn f I)(rn f U).

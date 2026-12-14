@@ -1,7 +1,7 @@
 (** Quantitative local replay data for one optional superdevelopment.  The
     separate superdevelopment table can accept several results at one input. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticDomainDeductions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula
  ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticCallSyntax ArithmeticCallBounds ArithmeticCallArguments ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticParallelPassInduction ArithmeticParallelPassBounds ArithmeticParallelPassData ArithmeticParallelPassNodes ArithmeticParallelPassBudget ArithmeticSuperdevelopment ArithmeticWorkerBodyParallelProgram
@@ -14,13 +14,12 @@ Module ArithmeticTypedSourceSuperReplayData.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticParallelPassBounds.ArithmeticParallelPassBounds ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticParallelPassData.ArithmeticParallelPassData ArithmeticParallelPassNodes.ArithmeticParallelPassNodes.
+ ArithmeticParallelPassBounds.ArithmeticParallelPassBounds ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticParallelPassData.ArithmeticParallelPassData ArithmeticParallelPassNodes.ArithmeticParallelPassNodes EAProofTactics.ProjectGet.
 Local Abbreviation code:=ArithmeticWorkerBodyRankOneResult.code.
 Local Abbreviation ceiling:=ArithmeticWorkerBodyRankOneResult.ceiling.
 Local Abbreviation reach:=ArithmeticWorkerBodyParallelProgram.pass.
 Local Abbreviation super:=ArithmeticSuperdevelopment.model.
 Local Abbreviation fs:=(nat->term).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition input w (p:fs) n t:=And (Le (Add n t) w) (scope w p n t).
 Definition value w (p:fs) Z n t v:=And (reach (runs w) Z n t v)
  (And (Le v (code w)) (And (scope w p n v) (And (support w p v) (count w p (weight w t) v)))).

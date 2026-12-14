@@ -1,0 +1,90 @@
+{
+  "archive_readback": true,
+  "closed": 10,
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "coverage_sha256": "e29f559ad512c63ec5f2898a51746a832ee966585cfc532316c48e2e183db04a",
+  "direct": [
+    "Corelib.ssr.ssrunder",
+    "FaithfulSpecimen.Binder",
+    "FaithfulSpecimen.Larger",
+    "FaithfulSpecimen.LookupLiteral",
+    "FaithfulSpecimen.Vacuity",
+    "FiniteSoundness.DemandNumerals",
+    "FiniteSoundness.DemandStage",
+    "ManuscriptArithmeticDecoration.OriginalRows",
+    "ManuscriptFormationDepth.Quoted",
+    "ManuscriptFormationDepth.Transform",
+    "ManuscriptQuotedBinder.Reference",
+    "ManuscriptSourceDecoration.Coherence",
+    "ManuscriptSourceDecoration.Elaboration",
+    "ManuscriptSourceDecoration.Formation",
+    "ManuscriptSourceDecoration.Regular",
+    "ManuscriptSourceDecoration.SourceCut",
+    "ManuscriptSourceDecoration.SourceEquations",
+    "ManuscriptSourceDecoration.SourcePass",
+    "ManuscriptSourceDecoration.Substitution",
+    "ManuscriptSourceDecoration.TaggedEquality",
+    "ManuscriptWeakHead.ActiveLabels",
+    "ManuscriptWeakHead.DegreePass",
+    "ManuscriptWeakHead.HereditaryEvaluation",
+    "ManuscriptWeakHead.OriginalEndpoint",
+    "ManuscriptWeakHead.PassBounds",
+    "ManuscriptWeakHead.PassMachine",
+    "ManuscriptWeakHead.ScopedEvaluation",
+    "ManuscriptWeakProduct.Formation",
+    "ManuscriptWeakProduct.Typed",
+    "Stdlib.Arith.PeanoNat",
+    "Stdlib.Logic.ConstructiveEpsilon"
+  ],
+  "evidence_archive_sha256": "68df55df62cb4605703dbbccb5953d46426fdf670493eafccfbeec71c73d2267",
+  "inputs": {
+    "Binder": {
+      "command": "Binder1",
+      "object": "35482cfdf749644f58548597fc35c227db03ef188a166eeb6386e1c8593350e9",
+      "reports": 5,
+      "source": "4951d661f0c90389bd8274edf4faadfff779cc2ac4a846cc1bb8380735205d74"
+    },
+    "Larger": {
+      "command": "Larger3",
+      "object": "d8841ef690a4eb763ee65aa3ed3c03c2c2734a7f6c1a45c03383efef67bd7c9c",
+      "reports": 2,
+      "source": "af619bae7e1644d91280323e9dd5013e0d5e17b073e7649c4c583e8749843562"
+    },
+    "LookupLiteral": {
+      "command": "LookupLiteral2",
+      "object": "ca536ebd1396407019ef7943b7a6c61092220a13a9d64f4c13a110a7e824a327",
+      "reports": 1,
+      "source": "fab73baec1036da7919dba256482352e4780df6739ea7265b90fa184c2149e84"
+    },
+    "Vacuity": {
+      "command": "Vacuity2",
+      "object": "a2a84fe7c5ce08da94ece48ceb0eccfbaa9c6ee13bf7ec1d4fd7aa0248c05dd2",
+      "reports": 2,
+      "source": "c9660676f1aa24e8b03c137437ce6bd1abe916d396076f3485c59e70cf317692"
+    }
+  },
+  "kernel_end": "2026-12-02T08:41:25.301776+00:00",
+  "loaded": 2884,
+  "parents": {
+    "full-shift": {
+      "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "evidence": "5de8c255e197c788ee427d7407f0e4a966f9ef82302bc5d5ff01213f3adf0d2d",
+      "objects": 3685,
+      "receipt": "8ccb65f05ef41975da8836392a34baf37c522a737aec7a894d863e8601d5fdf6"
+    }
+  },
+  "prior_only": 2853,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_count": 150,
+  "uncovered": 0,
+  "weekly": {
+    "cap": 19,
+    "latest": [
+      "2026-12-02T08:39:22.026Z",
+      10.0
+    ],
+    "peak": 11.0,
+    "start": 9
+  }
+}

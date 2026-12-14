@@ -1,0 +1,44 @@
+{
+  "closed": [
+    "ErasureStorage.sort_paid",
+    "ErasureStorage.pi_paid",
+    "ChurchScope.tuple_row",
+    "Services.shift",
+    "Product.product",
+    "Erasure.from_rows",
+    "Total.construct",
+    "Total.fixed_height",
+    "Total.universal"
+  ],
+  "end": "2026-11-30T13:57:54.787251+00:00",
+  "exit": 0,
+  "manifest_sha256": "0eb579a96b8d0a329b36579440d138f9c8b3e2f412d87d936e3d0f4c42504ed1",
+  "objects": {
+    "ManuscriptUntaggedErasure/ChurchScope.vo": "d2ffc99138dc692f587c633b8c2900c173541a2913cee84e102cf0f85b8ab0d4",
+    "ManuscriptUntaggedErasure/Erasure.vo": "2bff1b5f5a7b5ba73c53c65cdcd3243ac07098fe7e3ca34741ffb400dcbb13c7",
+    "ManuscriptUntaggedErasure/ErasureStorage.vo": "5e838d75f9fcb2d6612e8b5fcaf36290410b45babbf00cae9bfac57acd362f13",
+    "ManuscriptUntaggedErasure/Join.vo": "f2c67cd8beac4c10630ab9df01be04a6da44e1b71dfb2467bf3dd97b586adb82",
+    "ManuscriptUntaggedErasure/Leaves.vo": "23369aa998b091cda4cdf4bda2d9aab2102b7e736fb1272a8a20ba913a764895",
+    "ManuscriptUntaggedErasure/Nodes.vo": "5d3dba44a8886e2b623762d5ecd4ba5cee1edb93d14b050fc4acf294b902a560",
+    "ManuscriptUntaggedErasure/Product.vo": "646c78d2320c17a8e1ea6fc8bfc30fda0bf93893330085e63e15e9703c32ffe1",
+    "ManuscriptUntaggedErasure/Services.vo": "4010ac0b5f5d04f56f581ee322af13acf9fd03296229e9175b9e61418619a88d",
+    "ManuscriptUntaggedErasure/Total.vo": "5f9d07769778dd037cbbad400417a859ab4b978556aea345bdd7149798370a33",
+    "ManuscriptUntaggedErasure/Window.vo": "23a1df1f3d2988f77852253108beef45dfa6ebebedda7897ea95ec6e4c34ea12"
+  },
+  "probe_log_sha256": "2c4d528f574ba98dc890226509169e729be38fa96712097f5df9b6373176cd9b",
+  "sources": {
+    "ManuscriptUntaggedErasure/ChurchScope.v": "abd788aaf8e1a303b6e9a8af2a0cee2a9c265c3f2b621b1fb5238282b14bb1d1",
+    "ManuscriptUntaggedErasure/Erasure.v": "f3d98b1e8969e38c151b9e82bd8c2ea7f970180a81732ef9929d8aaff9f2f690",
+    "ManuscriptUntaggedErasure/ErasureStorage.v": "014914f8251dc375f319af019912f7e8bef5220d0a14c1398989703f70e59e5f",
+    "ManuscriptUntaggedErasure/Join.v": "125ccfb19333d7e70961064c800e1b5aa59749bd7167f015ecf67f098426d71e",
+    "ManuscriptUntaggedErasure/Leaves.v": "f4c51bb6dd37967b5683d753bdebed7204301a8e44fc1ce9e4a42e4bdce16256",
+    "ManuscriptUntaggedErasure/Nodes.v": "c0a0e68d3fcf9d6739992fb89e1567745035f195c6025352cf3b72303742261e",
+    "ManuscriptUntaggedErasure/Product.v": "0ca02e2e6a3a4b17fc695df66a5e1fe0ed6ae2ff8270ad18ccf44f8fcc0bb827",
+    "ManuscriptUntaggedErasure/Services.v": "6219a258b6cd88e85a6db8045e3bd35dba3a5b0a169d5acff2d104894027111f",
+    "ManuscriptUntaggedErasure/Total.v": "a65650dc9960ebf669e2e0ee82d55c2e37a809b42e721a85c94ef91fb2471c5f",
+    "ManuscriptUntaggedErasure/Window.v": "d65d3b75cb128275b03199f0f6f8f51edbe4e059c38f276dbb8e1ebfed8358b0"
+  },
+  "stage": "fresh compilation and marked Print Assumptions",
+  "start": "2026-11-30T13:51:42.085906+00:00",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+}

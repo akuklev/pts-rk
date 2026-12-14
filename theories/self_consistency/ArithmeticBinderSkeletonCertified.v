@@ -1,6 +1,6 @@
 (** The finite grammar is constructed in EA and eliminated at the earlier worker. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticPairDeductions StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ArithmeticPairDeductions StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticFormulaActions
  ArithmeticTreeCodes ArithmeticTreeDeductions ArithmeticCheckerProgram ArithmeticHornProofs ArithmeticClauseFormula ArithmeticClauseInvariant
  ArithmeticHornInstanceSyntax ArithmeticGroundHornSyntax ArithmeticBoundedHornOperator ArithmeticHornOperatorActions ArithmeticHornClosureLaws
@@ -17,7 +17,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticGroundHornSyntax.ArithmeticGroundHornSyntax ArithmeticBoundedHornOperator.ArithmeticBoundedHornOperator
  ArithmeticHornCases.ArithmeticHornCases ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
  ArithmeticFiniteComprehension.ArithmeticFiniteComprehension ArithmeticFiniteSetActions.ArithmeticFiniteSetActions ArithmeticBinaryConstructors.ArithmeticBinaryConstructors.
-Import ArithmeticBinderSkeletonGrammar.ArithmeticBinderSkeletonGrammar ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+Import ArithmeticBinderSkeletonGrammar.ArithmeticBinderSkeletonGrammar ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Definition pure W t:=BAll (capacity (Succ (width W))) (Imp (model (shift_term W) (Var 0)) (member (Var 0) (shift_term t))).
 Lemma model_subst W X f:subst_formula f (model W X)=model (subst_term f W) (subst_term f X).
 Proof. unfold model,width;rewrite ArithmeticLeastModelSubstitution.least_subst,ArithmeticHornModelSubstitution.original_operator_subst,!ArithmeticOffsetContextData.binary_subst;reflexivity. Qed.
@@ -32,7 +32,6 @@ Definition binder G W lam a b (H:derives G (Le (binary (binder_tag lam) a b) (wi
 Proof. pose proof (renaming _ _ Datatypes.S H) as H1;pose proof (renaming _ _ Datatypes.S A) as A1;rewrite pure_rename in A1;pose proof (renaming _ _ Datatypes.S B) as B1;rewrite pure_rename in B1.
  apply all_intro,imp_intro,imp_intro;replace (shift_term (binary (binder_tag lam) a b)) with (binary (binder_tag lam) (shift_term a) (shift_term b)) by (symmetry;apply binary_rename);apply (binder_member _ (shift_term W) _ lam);[apply here|eapply at_table;[do 2 apply under;exact A1|apply under,here|apply here]|eapply at_table;[do 2 apply under;exact B1|apply under,here|apply here]|do 2 apply under;cbn [rename_formula] in H1;unfold width in H1;rewrite !binary_rename in H1;exact H1].
 Defined.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Theorem earlier G S N p (H:derives G (ArithmeticPositiveBinderReplay.request S N p)) (E:derives G (ArithmeticHereditaryNormalSyntax.environment S (p 1) (p 3)))
  (K:derives G (pure (worker_bound S) (p 4))):derives G (ArithmeticTypedEnvironmentSyntax.replaced N (p 6) (p 1) (p 3) (p 4) (p 5)).
 Proof.

@@ -2,7 +2,7 @@
     small model chosen from its depth and code. Its original model carrier
     therefore drops out of the price of readback. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticRawNormalRecovery
  ArithmeticPolynomialWorkerScope ArithmeticFusedDomainQuotation ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedModelSyntax
  ArithmeticSourceModelWitnesses ArithmeticGreedyResidualEndpoint ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCallSyntax ArithmeticStructuralCallBounds
@@ -20,7 +20,7 @@ Local Abbreviation scope_cap:=ArithmeticPolynomialWorkerScope.capacity.
 Local Abbreviation model:=ArithmeticTypedModelSyntax.instance.
 Local Abbreviation prefix:=ArithmeticLambdaWorkerProfile.prefix.
 Local Abbreviation result:=ArithmeticGreedyResidualEndpoint.result.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Definition seed n u:=Add (scope_cap (Add n u)) (small (Add n u)).
 Definition price P q n u r:=ArithmeticGreedyResidualEndpoint.price P q (model (seed n u) Zero Zero Zero Zero) n r.
 Lemma seed_ren n u f:rename_term f (seed n u)=seed (rename_term f n) (rename_term f u).

@@ -1,7 +1,7 @@
 (** Replay the exact original computed-head substitution using local scope,
    substitution and size tables. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality
  ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticDomainDeductions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula
  ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticCallSyntax ArithmeticCallBounds ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticParallelPassInduction ArithmeticParallelPassBounds ArithmeticParallelPassData ArithmeticParallelPassNodes ArithmeticParallelPassBeta ArithmeticParallelPassBudget ArithmeticSuperdevelopment ArithmeticWorkerBodyParallelProgram
@@ -14,9 +14,8 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticParallelPassBounds.ArithmeticParallelPassBounds ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticParallelPassData.ArithmeticParallelPassData
- ArithmeticTypedSourceSuperReplayData.ArithmeticTypedSourceSuperReplayData ArithmeticParallelPassNodes.ArithmeticParallelPassNodes.
+ ArithmeticTypedSourceSuperReplayData.ArithmeticTypedSourceSuperReplayData ArithmeticParallelPassNodes.ArithmeticParallelPassNodes EAProofTactics.ProjectGet.
 Local Abbreviation sb R B u t v:=(fact R (Succ B) Substitute [Zero;u;t;v]).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition same G C R W S u t v z (M:derives G (model C R (Succ C))) (N:derives G (model W S (Succ W))) (A:derives G (sb R C u t v)) (B:derives G (sb S W u t z)):derives G (Eq v z).
 Proof.
  pose proof (renaming _ _ Datatypes.S M) as mm;rewrite model_rename in mm.

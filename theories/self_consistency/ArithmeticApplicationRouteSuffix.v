@@ -1,9 +1,9 @@
 (** Once a root beta has been witnessed, extend its suffix with any actual
     action while keeping the original contraction and exact word factorization. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Arith.Compare_dec Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRoutes ArithmeticOccurrenceWordSuffix ArithmeticApplicationRouteSplitSyntax ArithmeticApplicationRouteSplitSetup ArithmeticLiftedPassProgram ArithmeticSuperdevelopmentSubstitutionInduction.
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticOccurrenceRouteSteps ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceRoutes ArithmeticOccurrenceWordSuffix ArithmeticApplicationRouteSplitSyntax ArithmeticApplicationRouteSplitSetup ArithmeticLiftedPassProgram ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticApplicationRouteSuffix.
-Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticApplicationRouteSplitSyntax.ArithmeticApplicationRouteSplitSyntax.
+Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticApplicationRouteSplitSyntax.ArithmeticApplicationRouteSplitSyntax EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation live:=ArithmeticOccurrenceRouteLive.live.
@@ -14,7 +14,6 @@ Local Abbreviation append:=ArithmeticOccurrenceRoutes.append.
 Local Abbreviation moves:=ArithmeticOccurrenceCopyDescent.move.
 Local Abbreviation box:=ArithmeticOccurrenceRouteSteps.copy_tables.
 Local Abbreviation pass:=ArithmeticLiftedPassProgram.fact.
-Local Ltac get A:=first [exact A|exact (and_left _ _ _ A)|let x:=constr:(and_right _ _ _ A) in get x].
 Definition update (s:fs) d w (i:nat):=match i with 20=>d|21=>w|_=>s i end.
 Definition pack_suffix G p d w n u a s len word (B:forall i,i<20->derives G (Le(s i)(p 0)))(P:derives G (prefix p s))(E:derives G (matches (width(p 12))(Succ(s 18))(s 19) len word d w))(L:derives G (Le len d))(T:derives G (live p (p 12) len word (s 0)(s 12)(s 13)n u a)):derives G (output p d w n u a).
 Proof.

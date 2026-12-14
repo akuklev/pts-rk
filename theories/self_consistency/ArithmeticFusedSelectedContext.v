@@ -2,7 +2,7 @@
     selected occurrence advance together under a binder. The raw argument
     is the offset of the preceding actual operand by this same cutoff. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticSuccessorDeductions ArithmeticDigitBounds ArithmeticFactTransport ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationTransport ArithmeticSelectedStampStorage ArithmeticSelectedStampProgram
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSelectedContext.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation O:=ArithmeticTypingOffsetParameters.parameters.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rr:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation F:=prefixes. Local Abbreviation pre:=ArithmeticTypedOffsetPrefix.state. Local Abbreviation cond:=ArithmeticOffsetSubstitutionSetup.conditions.
@@ -23,7 +23,6 @@ Local Abbreviation raw:=ArithmeticCheckerFacts.fact. Local Abbreviation val:=Ari
 Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sorted:=ArithmeticWorkerBodyLabelledLambda.sorted.
 Local Abbreviation xt:=(binary GExtend). Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready. Local Abbreviation box:=ArithmeticFusedSelectedQuerySource.box.
 Local Abbreviation sel:=ArithmeticSelectedStampStorage.sel. Local Abbreviation move:=ArithmeticOccurrenceCopyDescent.move.
-Local Ltac field H:=first[exact H|exact(and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in field q].
 Definition state X P (w:fs) N E k n x:=And(Eq N(Add(w 0)k))(And(Eq n(Add(w 3)k))
  (And(pre(F X)(w 0)(w 1)k E)(off P k(w 5)x))).
 Definition position X P w N E k n x t l u b:=And(state X P w N E k n x)

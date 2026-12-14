@@ -1,0 +1,35 @@
+{
+  "local_verification_utc": "2026-11-28T01:13:37.329491+00:00",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/acceptance-caller-prefix.9na3yEsl",
+  "start": "2026-11-27T23:33:36Z",
+  "end": "2026-11-28T01:13:08Z",
+  "driver_exit": 0,
+  "snapshot_sha256": "30e8adf3d24c1e06b8604ee7af74d0bb64c663561fbbc9ebcbaac00220b97a3e",
+  "overlay_changes": 389,
+  "roots": 580,
+  "counts": {
+    "current": {
+      "built": 4752,
+      "recursively_checked": 4987
+    },
+    "pristine": {
+      "built": 12,
+      "recursively_checked": 150
+    }
+  },
+  "closed_reports": 867,
+  "seconds": {
+    "pristine-build": 4.326,
+    "pristine-kernel": 8.751,
+    "current-build": 4075.987,
+    "current-kernel": 1878.237
+  },
+  "footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "footer_bytes": 369,
+  "archive": {
+    "sha256": "17ec1cd3d02b049a3506da54510097c8602cd1bb894d4d593a1485f4f6189cd6",
+    "bytes": 5783032,
+    "files": 34,
+    "driver_exit": 0
+  }
+}

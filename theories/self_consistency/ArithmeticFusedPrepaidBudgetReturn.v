@@ -1,7 +1,7 @@
 (** Observe the body computed by a captured call before forgetting its
     subject and classifier replacements.  The outgoing lambda origin and
     the residual observation refer to the same pair of output codes. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters
@@ -33,7 +33,7 @@ Definition answer O J0 p PS QS e m q tick high g cap k C n D E t A b r:=exists_b
    (ArithmeticTypingOffsetParameters.up_parameters 2 PS) (ArithmeticTypingOffsetParameters.up_parameters 2 QS)
    (up 2 e) (up 2 m) (up 2 q) (up 2 tick) (up 2 high) (up 2 g) (up 2 k) (up 2 C) (up 2 n)
    (up 2 D) (up 2 E) (up 2 t) (up 2 A) (up 2 b) (up 2 r) (Var 1) (Var 0)).
-Local Ltac field h:=first [exact h | exact (and_left _ _ _ h) | let t:=constr:(and_right _ _ _ h) in field t].
+Import EAProofTactics.ProjectField.
 
 Definition observe G O J0 p PS QS e m q tick high g k C n D E t A b r y V
  (norm_bound:ArithmeticHereditaryNormalSetup.normal_bound J0=ArithmeticHereditaryNormalSetup.normal_bound (J p))

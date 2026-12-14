@@ -1,0 +1,184 @@
+[
+  {
+    "folder": "pres",
+    "namespace": "ManuscriptPassPreservation",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/EquationStorage.v",
+    "name": "EquationStorage",
+    "sha256": "4154816b4c4bc24881afba12cd19365cbdd1f657460939bf3010ac4cbbad2176"
+  },
+  {
+    "folder": "labels",
+    "namespace": "ManuscriptPassLabels",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/labels/CertificateLabels.v",
+    "name": "CertificateLabels",
+    "sha256": "b80494679cb43a06f775413850fd0038475f96736f32e79d58c56493a3124dc6"
+  },
+  {
+    "folder": "equations",
+    "namespace": "ManuscriptArithmeticEquations",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_equations/AgreementScope.v",
+    "name": "AgreementScope",
+    "sha256": "7d7b1cc6b4c33f50b682b14d69572b46b689ad1f15987a355dc3e10c91052700"
+  },
+  {
+    "folder": "typing",
+    "namespace": "ManuscriptArithmeticTyping",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_typing/ErasureFunctionViews.v",
+    "name": "ErasureFunctionViews",
+    "sha256": "a601f176a8469f49bebae2ab989d5fa0ce5b21163f83368400b5cac85f609efa"
+  },
+  {
+    "folder": "typing",
+    "namespace": "ManuscriptArithmeticTyping",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_typing/ErasureFunctionRows.v",
+    "name": "ErasureFunctionRows",
+    "sha256": "7a33cd917b4cc2e0786abd68dc064c664dfa235b7fdc83cf7c7bb71100fcfebd"
+  },
+  {
+    "folder": "typing",
+    "namespace": "ManuscriptArithmeticTyping",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_typing/ErasureFunctionCompare.v",
+    "name": "ErasureFunctionCompare",
+    "sha256": "cdc06f32391a65e84925bf8d451aa199215d3362a46150eb20340c594dfc72dc"
+  },
+  {
+    "folder": "typing",
+    "namespace": "ManuscriptArithmeticTyping",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_typing/ErasureFunction.v",
+    "name": "ErasureFunction",
+    "sha256": "3a4af7ca1c2743b6b21fb7602852802a560c1bba09678e774b221725ff60a0e8"
+  },
+  {
+    "folder": "agreement",
+    "namespace": "AgreementIntegration",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_equations/integration/AgreementSignedCases.v",
+    "name": "AgreementSignedCases",
+    "sha256": "33583d755fe972550a1d57e0b1d1e1b5757b4c8520852a115483d62480514bec"
+  },
+  {
+    "folder": "agreement",
+    "namespace": "AgreementIntegration",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_equations/integration/AgreementSignedInduction.v",
+    "name": "AgreementSignedInduction",
+    "sha256": "708d29f7a3635db9b21a5652b25bd5611da77141d9177723a4b7d3eefd237977"
+  },
+  {
+    "folder": "agreement",
+    "namespace": "AgreementIntegration",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_equations/integration/AgreementSelectorStep.v",
+    "name": "AgreementSelectorStep",
+    "sha256": "85dab517be133a97596754271de9a8db4201971441eb505bbc8d3eb25f44794a"
+  },
+  {
+    "folder": "agreement",
+    "namespace": "AgreementIntegration",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_equations/integration/AgreementApplicationBudget.v",
+    "name": "AgreementApplicationBudget",
+    "sha256": "3562f1e7f853e6330e969207f3eeb4c3f20e08f91233f6d077b1b02b392231a2"
+  },
+  {
+    "folder": "agreement",
+    "namespace": "AgreementIntegration",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_equations/integration/AgreementApplicationResult.v",
+    "name": "AgreementApplicationResult",
+    "sha256": "256710acf07b74e4a1ad234962a512faaee468d54a4577f5d8fae6f39f9f0e7c"
+  },
+  {
+    "folder": "agreement",
+    "namespace": "AgreementIntegration",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_equations/integration/AgreementApplicationStorage.v",
+    "name": "AgreementApplicationStorage",
+    "sha256": "9cb965834f19e7f8e3313cda4d2d19a6123b46ca32a882d182f0caca84e7ff19"
+  },
+  {
+    "folder": "agreement",
+    "namespace": "AgreementIntegration",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_equations/integration/AgreementApplication.v",
+    "name": "AgreementApplication",
+    "sha256": "ceb2e99935e2daf4ac7b75ac259d47ff708d24570513bde7d26602bd6681c3db"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedRows.v",
+    "name": "SignedRows",
+    "sha256": "1bde3dfd0a361859737ab91769f531d5a07de517a8b69ccc96cbc7db764a1e90"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedFamily.v",
+    "name": "SignedFamily",
+    "sha256": "edd2a76f99c611596a90a7d8a7a9d7641e6be5ecaa638375dc96dc9850594c75"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/PhysicalConversion.v",
+    "name": "PhysicalConversion",
+    "sha256": "92f03ba3ed229937977ccf07465edd0753f7263a7a7da83844da162fdcb177dc"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedSteps.v",
+    "name": "SignedSteps",
+    "sha256": "08638556647c6b4a452e4f33b707d57ed29abeef19fa060df7015454091a67ec"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedChildren.v",
+    "name": "SignedChildren",
+    "sha256": "5c6f60466f985befd3090fb43a75204ea92ed02b280889477b1aadbb4a063da2"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedGraft.v",
+    "name": "SignedGraft",
+    "sha256": "b60b836c25e5e22a19c1d33c7129f8a3e3c14d49f2d459cef4b63ff97bb7e341"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedOriginal.v",
+    "name": "SignedOriginal",
+    "sha256": "090748e350104950ece3dedbb7989242847e553eefbb3edc4ea4d31b5449f47f"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedMidpoint.v",
+    "name": "SignedMidpoint",
+    "sha256": "26e56714dc231eba4e7af7dd766eb6f7eabb0e50088745c64697c466fb858e26"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedReflexivity.v",
+    "name": "SignedReflexivity",
+    "sha256": "6b5112d6b9f176636750239b04d8a4023c4fb65049a36b40a789b77cb56ca1c9"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedApplication.v",
+    "name": "SignedApplication",
+    "sha256": "a8002f272d3b86445434a320a4c7c48fd6b5b6e3cc13bcd997cad0f91b0f1b87"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/BinderRows.v",
+    "name": "BinderRows",
+    "sha256": "a599d2e345ca1818137806716df897492c0dbfc9c01cd540767766c709e1bfae"
+  },
+  {
+    "folder": "ours",
+    "namespace": "ManuscriptSourceSix",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/BinderSigned.v",
+    "name": "BinderSigned",
+    "sha256": "0f87796e671d1195bd5544727e19f7bee00bd5d2fe258756aa6166782c9aff86"
+  }
+]

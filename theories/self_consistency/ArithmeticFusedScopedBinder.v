@@ -2,7 +2,7 @@
     scope and all child lookups are derived in the existing observers. The
     annotation's typing remains the strict recursive source premise. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticSuccessorDeductions
  ArithmeticFactTransport ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticTypedEnvironmentSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels
@@ -24,7 +24,7 @@ Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset.
 Local Abbreviation nf P n A:=(fact (Q.src_aux P) (Succ (Q.src_bound P))
  (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.Normal) [n;A]).
 Local Abbreviation ctx P n D:=(fact (Q.scope_table P) (Succ (Q.scope_bound P)) Context [n;D]).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition declaration G P data n D d I k X A V size (m:derives G (ArithmeticTypingOffsetSetup.conditions (W.core P)))
  (world:derives G (W.world P d I n D k X))
  (parent:derives G (ArithmeticFusedLookupRecovery.input (W.core P) data (Add n d) X))

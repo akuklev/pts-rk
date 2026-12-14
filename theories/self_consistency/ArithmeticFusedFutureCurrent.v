@@ -3,7 +3,7 @@
     zero further insertions the actual prefix supplies context, code and
     well-formedness, and the original zero lookup map supplies identity. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinderPrefixes
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinderPrefixes
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticJointEnvironment ArithmeticWorkerConstructionSetup ArithmeticTypedOffsetPrefix ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypingOffsetInsertion ArithmeticOffsetPrefixLookup ArithmeticTypingOffsetReamount
  ArithmeticFixedOriginInterpretation ArithmeticFusedFutureWorldEnvironment ArithmeticFusedFutureSibling ArithmeticFusedFutureTyping ArithmeticFusedFutureFrameAnchor ArithmeticFusedTerminalEnvironment ArithmeticHereditaryNormalSyntax.
 Module ArithmeticFusedFutureCurrent.
@@ -18,7 +18,7 @@ Module R:=ArithmeticTypingOffsetReamount.ArithmeticTypingOffsetReamount.
 Local Abbreviation one:=(Succ Zero).
 Local Abbreviation ck F0:=(ArithmeticWorkerConstructionSetup.source (F.construction F0)).
 Local Abbreviation world:=ArithmeticFusedFutureSibling.world.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition zero_world G Q e I k C d n X (m:derives G (ArithmeticTypingOffsetSetup.conditions Q)) (st:derives G (ArithmeticTypedOffsetPrefix.state Q k C d X))
  (eq:derives G (Eq n (Add k d))) (size:derives G (Le X (ArithmeticFixedOriginInterpretation.seed Q))):
  derives G (world (R.at_amount Q e I) n X Zero X).

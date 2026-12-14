@@ -1,0 +1,25 @@
+{
+  "archive": "both-changing-lean.tar.gz",
+  "archive_sha256": "7394e1d65a667063aff1de82490580386f479a680c867803d6a4b070ba3ae22d",
+  "archive_bytes": 687570,
+  "files": 207,
+  "manifest_sha256": "d19bcdd001ce7b288b4aae361e682fad8abe2963bc7b9ac19f51be8e2c30725e",
+  "mac_compiles": 6,
+  "mac_kernel_checks": 2,
+  "linux_compiles": 23,
+  "linux_kernel_checks": 1,
+  "all_final_exits": 0,
+  "closed_reports_per_platform": 11,
+  "loaded": 3230,
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "library": "BothChanging.Literal.fixed",
+  "sources": {
+    "Changes": "0f41f5d59b75417894fc95430ce46ff30816446f49e19ede30ce83cc69bd22f1",
+    "Erase": "4d70cf8d15736cadd94e20a08e0783321a2f6c2c3e6e2e009cbdf26c2998c11a",
+    "Inputs": "04485278b9f86688941db7dc2086264b6b62f415d7312cbe8b1cac64a7ae2248",
+    "Literal": "bd9c700d79ca97c6b5a77e7cd5ba578a5ee1e9f15d869159be8e1ecf783ef3a6",
+    "Room": "4bcc6280f146d0d700293a140cfc0b76a0e6b1f82b4165a353ef9a8724757c4b",
+    "Sort": "aab7bf3e794cd1362c49e84ab19bd574fbc64f10f8da5bf254a7ca8be5f490dd"
+  }
+}

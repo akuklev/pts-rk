@@ -2,7 +2,7 @@
     application rules. For a lambda the tested term is its body. For a
     neutral head it is the dependent codomain. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTermTowerBounds ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedSourceTransfer ArithmeticTypedModelSyntax ArithmeticTypedSourceApplicationCases ArithmeticTypedSourceImages ArithmeticTypedSourceProductTyping ArithmeticTypedSourceParallelEntries
  ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticTypedLambdaBody ArithmeticSourceBetaSort ArithmeticSourceBetaSelectedVariable ArithmeticSourceBetaDirectWindow
@@ -12,7 +12,7 @@ Module ArithmeticSourceApplicationLeafCases.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation sort:=(unary TSort).
 Local Abbreviation var:=(unary TVar).
@@ -28,7 +28,6 @@ Local Abbreviation target:=ArithmeticSourceApplicationSelection.target.
 Local Abbreviation basis:=ArithmeticSourceApplicationSelection.basis.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation share:=ArithmeticTypedSourceParallelContractum.shared.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Opaque iterate.
 Definition shape variable P t a:=if variable:bool then And (Eq t (var a))(fact (syntax_table P)(Succ(syntax_bound P)) Natural [a;Zero]) else Eq t (sort a).
 Theorem from_children G variable P Q (p w:fs) mode v q L K u z a (MP:derives G (conditions P)) (MQ:derives G (conditions Q))

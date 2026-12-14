@@ -1,0 +1,57 @@
+{
+  "whole": {
+    "name": "hw-formalization-whole-development.zip",
+    "bytes": 1638387259,
+    "sha256": "3962fead6c47193d6292131027a06364cb5873e4b3d9f79d43a097cc19891ef0"
+  },
+  "standalone": {
+    "name": "hw-universal-transfer-verification.zip",
+    "bytes": 135314967,
+    "sha256": "471e0966fe7d83127f82c2fd15543a35d1a2bd863439c3a38757e33a475cd3e0"
+  },
+  "whole_manifest_sha256": "9ba1c59df4531ffa3aeea8a5f1f59d014ce7485c0227dd4d934ecb5d6a46123b",
+  "files": 251,
+  "logical_bytes": 576451087,
+  "matching_upstream_vendor_index_pins": 11,
+  "whole_file_index_sha256": "e5bc2bde4c664ba84700304982966fca15cd7b578cb4f05e4a953c8d6096ffb0",
+  "whole_handover_sha256": "9eb275b31095d5685f291ca33581582e62f646f4b7e38f6dc8188db7a7bfcddb",
+  "key_members": {
+    "BUNDLE_MANIFEST.json": {
+      "bytes": 94784,
+      "sha256": "7b76445ab7c354b7957109e257a7994d6bb6fc3fddad4d6f19e3726fd630b451"
+    },
+    "certificate/final.mmb": {
+      "bytes": 569204640,
+      "sha256": "88beb11b90d0a22530b07dab18bedbd430e5e9ae5dd8955e9e2d26aaa800e611"
+    },
+    "contracts/final.fixed.mm0": {
+      "bytes": 3683472,
+      "sha256": "7d55e0bdd3522cad93aa4b67b396791da563ea43a6cb25037fc35d31c9bd0a8e"
+    },
+    "verify_portable_bundle_v2.py": {
+      "bytes": 8823,
+      "sha256": "9bb246e3fce3955dcc14d6300f2107c09579abbf431cdd4948164a703d98e713"
+    },
+    "verification_common_v2.py": {
+      "bytes": 10613,
+      "sha256": "f2b2b77c15a60da0ad1681acf803460620c62cf87055a7ff54f91b3e2528cc58"
+    },
+    "controls/control-recipes.json": {
+      "bytes": 177740,
+      "sha256": "21b4a0401da7a7947be53eb90c6493cdd118f93758c473a210e5d0a123522285"
+    },
+    "expectations/expectations.json": {
+      "bytes": 247369,
+      "sha256": "52d7001850bc8f71abf9bead4192a7c7c2682818dc1b2c31daa3ad1be3e2fd2a"
+    },
+    "expectations/verifier/build-receipt.json": {
+      "bytes": 4465,
+      "sha256": "7e7e8cb6b7b06931c65ad9e490de679dcf606124683da3a279d386f4e6d383ce"
+    },
+    "provenance/final-independent-audit.json": {
+      "bytes": 26557,
+      "sha256": "bd43b48e12e1deab12e484feb98b290c752d47926f43d6e202aa2a22ed425a4a"
+    }
+  },
+  "status": "EXACT_PROFILE_BYTES_AND_PATHS"
+}

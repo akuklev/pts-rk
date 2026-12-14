@@ -1,7 +1,7 @@
 (** Both typed histories for a universe body, for every admitted replay
     length. Retyping uses the argument's genuine parent context. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticTermTowerBounds ArithmeticCheckerProgram ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup
  ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourcePackets ArithmeticTypedSourceImages ArithmeticTypedSourceImageBinders ArithmeticTypedSourceBetaFrame
  ArithmeticTypedSourceTransfer ArithmeticSourceTypedEndpoint ArithmeticSourceBetaSelection ArithmeticSourceBinderTrip ArithmeticSourceBinderPass ArithmeticSourceLocations ArithmeticSourceBetaChildren
@@ -12,7 +12,7 @@ Module ArithmeticSourceBetaSort.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation srt:=(unary TSort).
 Local Abbreviation zero_sort:=(srt(nc 0)).
 Local Abbreviation ext:=(binary GExtend).
@@ -24,7 +24,6 @@ Local Abbreviation next:=ArithmeticTypedSourceParallelContractum.next.
 Local Abbreviation result:=ArithmeticSourceTypedEndpoint.typed.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Ltac fields:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Definition pinned G P q n t a x L r u (M:derives G (conditions P)) (F:derives G (frame q)) (E:derives G (Eq t (srt a))) (N:derives G (norm P n (srt a)))
  (H:derives G (next q n t x L r u)):derives G (Eq u (srt a)).
 Proof.

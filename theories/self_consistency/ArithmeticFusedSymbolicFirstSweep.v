@@ -2,7 +2,7 @@
     literal sweep. The continuation starts at that sweep's raw and stamp
     outputs, inside the same finite route table and budget. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticOccurrenceRoutes
  ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticOccurrenceRouteObservers ArithmeticOccurrenceRouteInduction ArithmeticOccurrenceRouteAlternatives
  ArithmeticLiftedPassProgram ArithmeticRankedOccurrenceInduction ArithmeticRetainedRouteSyntax ArithmeticSourceModelWitnesses ArithmeticFirstApplicationReturn
@@ -10,12 +10,11 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedSymbolicFirstSweep.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation st:=subst_term.
 Local Abbreviation step:=ArithmeticLiftedPassProgram.fact. Local Abbreviation live:=ArithmeticOccurrenceRouteLive.live.
 Local Abbreviation tri:=ArithmeticOccurrenceRouteLive.triple. Local Abbreviation funds:=ArithmeticOccurrenceRouteLive.funds.
 Local Abbreviation mk:=ArithmeticRankedOccurrenceInduction.Motive. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in get q].
 Definition payment (p:fs):=funds p (p 12)(p 13).
 Local Definition first_part (x:formula):=match x with And F _=>F|_=>Bot end.
 Lemma paid_ren p f:rename_formula f (payment p)=payment (ren f p).

@@ -1,7 +1,7 @@
 (** Prepare the weighted source induction at the actual elapsed frame.
     Its single bound includes the whole insertion table domain. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticHereditaryNormalSetup
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureFamilyInstance
  ArithmeticFusedFutureFamilySetup ArithmeticFusedFutureFamilyBinder ArithmeticFusedFutureLiftedBudget
@@ -10,12 +10,11 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedOuterSetup.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation coords:=ArithmeticFusedFutureFamilyInstance.coordinates.
 Local Abbreviation ready:=ArithmeticFusedFutureFamilyContext.ready.
 Local Abbreviation configured:=ArithmeticFusedFutureFamilySetup.configured.
 Local Abbreviation facts:=ArithmeticFusedFutureFamilyContext.facts.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let c:=constr:(and_right _ _ _ H) in field c].
 Definition box s v w:=Add (ArithmeticFusedZeroSelection.sum
  [ArithmeticFusedFutureFamilyContext.helpers s;ArithmeticFusedFutureFamilyContext.data s;duration s;
   ArithmeticFusedFutureLiftedBudget.width w (duration s);ArithmeticFusedFutureTypedBinder.reserve s;

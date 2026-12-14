@@ -1,0 +1,36 @@
+{
+  "scope": "standalone proofs and their coded/native test under the stated booking and firing premises",
+  "checks": {
+    "RetainedTwoPass": {
+      "source": "c81a402a630299fcd1dc2321e022c80b1160f77e444ee697201536c0da588929",
+      "vo": "826a462e92f9f35c20c35f974462293d0174c883f5addc7f11d5e76e25dbe998",
+      "compile_log": "726e37eeea01dd5e975a43771fbc0bda7f492ad691410f2189a6697e5341ba83",
+      "closed": 4
+    },
+    "RetainedDelayedIssuer": {
+      "source": "c53136b7e1788fb20cbd470996ba0a3bfae929f4fd962bca895b53da70ef64bd",
+      "vo": "fa27ba17a1483686dca7864852a54b1b16d8a88dcc6dd504787917466dd4f302",
+      "compile_log": "bbf93ff723630e94fdbac417892dbe4370caedb9ab4ba371d876ef56d9323a0c",
+      "closed": 2
+    },
+    "DelayedBookings": {
+      "source": "c619d4b063f9c0bab1cc18fd6397f96f4c05e2e641d04f671b923edbc70efcad",
+      "vo": "5c18739bb52567f257b8ab4d769101feb6b24df5637d84958ebd9c466aeec254",
+      "compile_log": "9d19837732041b5a5362243ff4105e4ad3a59d6fe6fd697e4c14934074eb7340",
+      "closed": 1
+    }
+  },
+  "kernel": [
+    {
+      "folder": "delayed-final",
+      "kernel_exit": 0,
+      "start": "2026-11-29T02:56:37.717443+00:00",
+      "end": "2026-11-29T03:02:02.057359+00:00",
+      "driver": "price-example-kernel.sh",
+      "sha256": "704d6711bae5e043d95183afc07d1b66b8b72215f57d1176e18ae9fe6829974a",
+      "checked": []
+    }
+  ],
+  "archive": "two-pass-delay.tar.gz",
+  "archive_sha256": "045a4bc4763911ac2b17b2756a3a7bd7e365d2e2478487f16d2d6c59b05ea945"
+}

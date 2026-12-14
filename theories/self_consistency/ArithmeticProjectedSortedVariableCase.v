@@ -1,5 +1,5 @@
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedModelSyntax ArithmeticTypingOffsetParameters ArithmeticProjectedBinderWeakening ArithmeticProjectedBinderBudget ArithmeticProjectedBinderOffsets
  ArithmeticOffsetOutputObserver ArithmeticProductEndpointTyping ArithmeticSelectedCodomainLeaves ArithmeticSortEndpointTyping ArithmeticFactTransport
@@ -11,7 +11,7 @@ Module ArithmeticProjectedSortedVariableCase.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds
- ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+ ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectGet.
 Local Abbreviation alloc:=ArithmeticProjectedBinderBudget.allocation.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ren:=ArithmeticTypingOffsetParameters.rename_parameters.
@@ -34,10 +34,9 @@ Local Ltac fields:=repeat first [split|exact tt|apply eq_reflexivity|assumption]
 Local Abbreviation var:=(unary TVar).
 Local Abbreviation wb:=ArithmeticParallelPassBounds.raw.
 Local Abbreviation rad v:=(iterate 475 v).
-Local Ltac mv m H rw:=let k:=fresh in pose proof (m _ H) as k;rewrite rw in k;exact k.
+Local Ltac mv m H rw := ea_transport m H rw.
 Local Abbreviation map0 P F:=(ArithmeticSortedLookupMap.mapped (syntax_bound P)(syntax_table P)(out_bound F)(out_original F)).
 Local Abbreviation grp xs:=(fold_right And (Eq Zero Zero) xs).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Lemma grp_ren xs f:rename_formula f (grp xs)=grp (map (rename_formula f) xs).
 Proof. induction xs as [|a xs IH];cbn [fold_right map rename_formula];[reflexivity|rewrite IH;reflexivity]. Qed.
 Local Opaque conditions ArithmeticProjectedBinderBudget.allocation ArithmeticSortedLookupMap.mapped ArithmeticProjectedBinderWeakening.typed ArithmeticTypedEnvironmentSyntax.typing ArithmeticLambdaWorkerProfile.prefix ArithmeticParallelPassObservation.frame model fact.

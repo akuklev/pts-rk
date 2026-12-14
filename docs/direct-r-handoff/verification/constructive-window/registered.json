@@ -1,0 +1,7 @@
+{
+  "end": "2026-12-05T23:06:10Z",
+  "elapsed-seconds": "62",
+  "start": "2026-12-05T23:05:08Z",
+  "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/direct_witness/constructive_window/Endpoint.vo",
+  "exit": "0"
+}

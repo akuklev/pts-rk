@@ -1,0 +1,32 @@
+{
+  "checked_outside_prior": [
+    "AtomicProduct.Access",
+    "AtomicProduct.Leaf",
+    "AtomicProduct.Step",
+    "AtomicProduct.View",
+    "LocalLookup.ReverseNode"
+  ],
+  "checked_roots": [
+    "LocalLookup.ReverseNode",
+    "AtomicProduct.View",
+    "AtomicProduct.Step",
+    "AtomicProduct.Access",
+    "AtomicProduct.Leaf"
+  ],
+  "closed_reports": 11,
+  "context": "\n===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms:\n    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>\n  \n",
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "fresh_sources": 5,
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "in_prior": 3147,
+  "inputs": 3152,
+  "prior": "docs/direct-r-handoff/verification/step2-terminal-row-2026-11-28/saved-endpoint-history.json",
+  "prior_archive_sha256": "b0cddd2564afe6b57d57c2aa2e8f713e3fe1f48782bb3dba5f1b19159b817b4b",
+  "prior_sha256": "b991958d3f0b8aa930ad96d48dd42a10abe394aa746966ea1654a6e4c6a2fb49",
+  "private_sources": 4,
+  "uncovered": 0,
+  "archive": "atomic-product-step.tar.gz",
+  "archive_sha256": "bc0e7423c240957b4c6f5e57e60cfd9f479e6e5f32e0d231f1f850b6964a6e67",
+  "scope": "Complete elimination of non-application atomic operator cases at a product. The genuine application exposes both actual children."
+}

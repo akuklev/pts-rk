@@ -1,7 +1,7 @@
 (** Compare arbitrary finite direct-offset observations of the same scoped
     source. The two observers need no predetermined ordering. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions ArithmeticDomainDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions ArithmeticDomainDeductions
  ArithmeticFormulaActions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticCallBounds ArithmeticPrefixRules ArithmeticPositiveMonotonicity ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticModelCarrier
  ArithmeticRelativeModelCarrier ArithmeticFactTransport ArithmeticOffsetShiftProgram ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypingOffsetOrigin
  ArithmeticTypingOffsetOperations ArithmeticOffsetSubstitutionSetup ArithmeticOffsetSubstitutionSyntax ArithmeticOffsetSubstitutionWitnesses ArithmeticOffsetScopedFunctionality.
@@ -17,7 +17,7 @@ Local Abbreviation sc:=ArithmeticTypingOffsetOrigin.type_scope.
 Local Abbreviation off Q n t u:=(ArithmeticTypingOffsetOrigin.offset Q Zero n t u).
 Local Abbreviation wf:=ArithmeticTypingOffsetSetup.conditions.
 Local Abbreviation b:=P.offset_bound.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+Import EAProofTactics.ProjectField.
 Definition extend G P0 Q d t v (M:derives G (wf P0)) (N:derives G (wf Q)) (B:derives G (Le (b P0) (b Q))) (V:derives G (off P0 d t v)):derives G (off Q d t v).
 Proof.
  pose proof (ArithmeticSuccessorDeductions.successor_monotone _ _ _ B) as ss.

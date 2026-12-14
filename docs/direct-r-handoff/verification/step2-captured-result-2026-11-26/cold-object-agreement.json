@@ -1,0 +1,145 @@
+{
+  "receiving_map_sha256": "691e95fac2a8d8b9f6bd7035571942a1aea84fb5746ec62eedd6d20760d5b3b1",
+  "final_map_sha256": "eb656d155e1c4b1f29e963fab2bc52d32a9f242b387d20c28d60ca3ca7bb9862",
+  "cold_dune_build": "/Users/akuklev/air/pts-rk/_build/step2-receiving-guarded-audit/current-build/default",
+  "checked_reused_objects": 4367,
+  "identical_sources_and_objects": 4360,
+  "missing": [],
+  "different": [
+    "theories/self_consistency/ArithmeticAuxiliaryTypingConstructors.v",
+    "theories/self_consistency/ArithmeticContextLookupTotalNodes.v",
+    "theories/self_consistency/ArithmeticFusedOuterRootPriceStart.v",
+    "theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionHeight.v",
+    "theories/self_consistency/ArithmeticTypingOffsetTableBounds.v",
+    "theories/self_consistency/ArithmeticWorkerWorkTransport.v",
+    "theories/self_consistency/ArithmeticWorkerWorkUnary.v"
+  ],
+  "segment_comparison": {
+    "theories/self_consistency/ArithmeticAuxiliaryTypingConstructors.v": {
+      "source_identical": true,
+      "changed_segments": [
+        "vmlibrary"
+      ],
+      "receiving": {
+        "summary": "536fa60a0d8a64b277756faf8d738d0959f6904b05c12f1aeff9b30def7d1964",
+        "library": "f4b9eb39e6557230d06c83ac0dc3b5e92efaef728240c766b1cd195043e95e41",
+        "opaques": "7d9987004357ed80e937a5b09a312f6baec5ecd4370ad4b84205e1a0fce98e50",
+        "vmlibrary": "9dfe51886ff763a68d4aea4e790a2293a4f71957d0ca0eba67895165dc45eb04"
+      },
+      "cold": {
+        "summary": "536fa60a0d8a64b277756faf8d738d0959f6904b05c12f1aeff9b30def7d1964",
+        "library": "f4b9eb39e6557230d06c83ac0dc3b5e92efaef728240c766b1cd195043e95e41",
+        "opaques": "7d9987004357ed80e937a5b09a312f6baec5ecd4370ad4b84205e1a0fce98e50",
+        "vmlibrary": "1fda7a69eadd47b697511bcfcd97d459195296e055207be0b4e3e8267bbea8ad"
+      }
+    },
+    "theories/self_consistency/ArithmeticContextLookupTotalNodes.v": {
+      "source_identical": true,
+      "changed_segments": [
+        "vmlibrary"
+      ],
+      "receiving": {
+        "summary": "6053b7e69627827901ab8a5eec649694b9819fa2543e6294d122056638f90b93",
+        "library": "25d1c0be1c4a512cd2270f761376c51170052a07ed4268a939c4efb1e413cdff",
+        "opaques": "7d9987004357ed80e937a5b09a312f6baec5ecd4370ad4b84205e1a0fce98e50",
+        "vmlibrary": "907acaa1866e135e11b95c41ada79e0605f5288476d943f7a11e15adbb9fbfbf"
+      },
+      "cold": {
+        "summary": "6053b7e69627827901ab8a5eec649694b9819fa2543e6294d122056638f90b93",
+        "library": "25d1c0be1c4a512cd2270f761376c51170052a07ed4268a939c4efb1e413cdff",
+        "opaques": "7d9987004357ed80e937a5b09a312f6baec5ecd4370ad4b84205e1a0fce98e50",
+        "vmlibrary": "b9707331b286cd0edc5d88a1d0df675a4701fe31bba8b7b693bc62eac99eddd9"
+      }
+    },
+    "theories/self_consistency/ArithmeticFusedOuterRootPriceStart.v": {
+      "source_identical": true,
+      "changed_segments": [
+        "vmlibrary"
+      ],
+      "receiving": {
+        "summary": "3eb35064487d6e24240b23b32f850614eb2f4e1350c0f0646a6034864f8cf786",
+        "library": "c0454cc8a7bb0ebccf84182384f5c32290b0f827000470635f3039f95a26907d",
+        "opaques": "7d9987004357ed80e937a5b09a312f6baec5ecd4370ad4b84205e1a0fce98e50",
+        "vmlibrary": "7be11c211f6090019109d1048304fcd08b0503c5566b42434d03a00320757642"
+      },
+      "cold": {
+        "summary": "3eb35064487d6e24240b23b32f850614eb2f4e1350c0f0646a6034864f8cf786",
+        "library": "c0454cc8a7bb0ebccf84182384f5c32290b0f827000470635f3039f95a26907d",
+        "opaques": "7d9987004357ed80e937a5b09a312f6baec5ecd4370ad4b84205e1a0fce98e50",
+        "vmlibrary": "436ef27e159023868f6dd2ef67fa932813d3bd2537fe2c9d5300c4351f23cd05"
+      }
+    },
+    "theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionHeight.v": {
+      "source_identical": true,
+      "changed_segments": [
+        "vmlibrary"
+      ],
+      "receiving": {
+        "summary": "c458e92cfa137f9552a95a0c6a45712bd0694b4e74f0774674efa21d28a57b8d",
+        "library": "635fd7cb3bc1fc26f47be0f4cfdf7f4f6781bc32e9ea2a2786830300716c0175",
+        "opaques": "ec7e19eb6e174333103414a5fb012fd535c1e80c2e65e6e3c41044fdaa3a65c5",
+        "vmlibrary": "62d51cc65028e969044d274cf9fd8d91a128f595a0a7243d95723b4795f251f7"
+      },
+      "cold": {
+        "summary": "c458e92cfa137f9552a95a0c6a45712bd0694b4e74f0774674efa21d28a57b8d",
+        "library": "635fd7cb3bc1fc26f47be0f4cfdf7f4f6781bc32e9ea2a2786830300716c0175",
+        "opaques": "ec7e19eb6e174333103414a5fb012fd535c1e80c2e65e6e3c41044fdaa3a65c5",
+        "vmlibrary": "4ba5f0da9179a55bea5b6bc3fcdced3e2238dadbcb503f160d7b019aacaf65ed"
+      }
+    },
+    "theories/self_consistency/ArithmeticTypingOffsetTableBounds.v": {
+      "source_identical": true,
+      "changed_segments": [
+        "vmlibrary"
+      ],
+      "receiving": {
+        "summary": "73e6ed37b0eab8590b9d91f1a5bbc4ce0f4b7d7f25f6e354b1bd554e8efb79c3",
+        "library": "f94ed6eec10da5796579768bad53b175b23b5b7ae285e160763a3fcd4bf3f37d",
+        "opaques": "c283319f03b062b76b88b3b0188208a178f0fddb11d0d82926f6481753b643c9",
+        "vmlibrary": "575c5687b1e0ec90389c23365c2f6a27d200e67f6968d64c329fbea0b532b835"
+      },
+      "cold": {
+        "summary": "73e6ed37b0eab8590b9d91f1a5bbc4ce0f4b7d7f25f6e354b1bd554e8efb79c3",
+        "library": "f94ed6eec10da5796579768bad53b175b23b5b7ae285e160763a3fcd4bf3f37d",
+        "opaques": "c283319f03b062b76b88b3b0188208a178f0fddb11d0d82926f6481753b643c9",
+        "vmlibrary": "4a0544f9031eda8cade62c7976359641f70e9e2292d4ba27f3b7a115afc29858"
+      }
+    },
+    "theories/self_consistency/ArithmeticWorkerWorkTransport.v": {
+      "source_identical": true,
+      "changed_segments": [
+        "vmlibrary"
+      ],
+      "receiving": {
+        "summary": "86c050c0dc0b4c5fed31e220219335ef13e1f5e790c344cca1753baa6c7c61d2",
+        "library": "513c907a51b5f1acb432876353d927757e1e7e5e83538fba6cf2ac6875c4d5ee",
+        "opaques": "7d9987004357ed80e937a5b09a312f6baec5ecd4370ad4b84205e1a0fce98e50",
+        "vmlibrary": "e5107ccd70dc45607ddbf44e6362e07d4d7ecdb83340a7bc5cc1cb8a1409b26c"
+      },
+      "cold": {
+        "summary": "86c050c0dc0b4c5fed31e220219335ef13e1f5e790c344cca1753baa6c7c61d2",
+        "library": "513c907a51b5f1acb432876353d927757e1e7e5e83538fba6cf2ac6875c4d5ee",
+        "opaques": "7d9987004357ed80e937a5b09a312f6baec5ecd4370ad4b84205e1a0fce98e50",
+        "vmlibrary": "ece61656248eac5af8783d12db0fe4ef0570950c895dc7fa22f1130ee68caacc"
+      }
+    },
+    "theories/self_consistency/ArithmeticWorkerWorkUnary.v": {
+      "source_identical": true,
+      "changed_segments": [
+        "vmlibrary"
+      ],
+      "receiving": {
+        "summary": "8b6e11eda3b536c77a3fe6067134e56312ef2071abe10098c463dbb3203ac637",
+        "library": "b49fa16a37b72c702dcb9311be4027a9d94071ce0e01e68cff331964c4d75a79",
+        "opaques": "7d9987004357ed80e937a5b09a312f6baec5ecd4370ad4b84205e1a0fce98e50",
+        "vmlibrary": "31ab947071619e2edcd6c517850ae08a7015c8a998d04e63f0d3003bb80f92d7"
+      },
+      "cold": {
+        "summary": "8b6e11eda3b536c77a3fe6067134e56312ef2071abe10098c463dbb3203ac637",
+        "library": "b49fa16a37b72c702dcb9311be4027a9d94071ce0e01e68cff331964c4d75a79",
+        "opaques": "7d9987004357ed80e937a5b09a312f6baec5ecd4370ad4b84205e1a0fce98e50",
+        "vmlibrary": "1a626aa00bfb0dd4458e759b99bc2539a22438d7804acf68b719e954f66e3c2b"
+      }
+    }
+  }
+}

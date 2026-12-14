@@ -1,7 +1,7 @@
 (** Append an original contextual suffix to an already counted Standard
     prefix. The prefix's source and the suffix's first term may differ. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticDomainDeductions ArithmeticInductionSyntax ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticGreedyStandardAdvance ArithmeticGreedyStandardCount ArithmeticGreedyStandardHistorySyntax ArithmeticGreedyStandardHistoryStep
  ArithmeticOriginalStepProgram ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalHistorySyntax ArithmeticParallelHistoryInvariantSyntax ArithmeticParallelHistoryInvariant
@@ -17,7 +17,7 @@ Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation cap:=ArithmeticGreedyStandardCount.count.
 Local Abbreviation step:=ArithmeticGreedyStandardHistoryStep.step.
 Local Abbreviation path:=ArithmeticNormalHistorySyntax.history.
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Record resources G (p:nat->term):Type:=Budget {
  core:ArithmeticGreedyStandardAdvance.frame G p (p 13) (p 14);
  original:derives G (model (p 8) (p 9) (Succ(p 8)));

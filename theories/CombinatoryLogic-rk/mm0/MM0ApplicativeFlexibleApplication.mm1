@@ -8,36 +8,10 @@ do ((register-eqd 'mm0ACClassifier) 'mm0ACClassifiereqd);
 do ((register-eqd 'mm0ACSubject) 'mm0ACSubjecteqd);
 @_ def mm0ACFlexibleInputs (G a b d e f x D B: nat): wff =
  $ mm0ACFormed G d /\ (mm0ACFormed G e /\ (mm0ACFormed G f /\ (mm0ACFormed G x /\ (ptsEquivalentAt (len G) (mm0ACClassifier d) (ptsU a) /\ (ptsEquivalentAt (len G) (mm0ACSubject d) D /\ (ptsEquivalentAt (len G) (mm0ACClassifier e) (ptsPi D (ptsU b)) /\ (ptsEquivalentAt (len G) (mm0ACClassifier f) (ptsPi D B) /\ (ptsEquivalentAt (len G) (mm0ACClassifier x) D /\ (ptsEquivalentAt (len G) (mm0ACSubject e) (ptsLam D B)))))))))) $;
-theorem acFlexDForm (G a b d e f x D B: nat):
- $ mm0ACFlexibleInputs G a b d e f x D B -> mm0ACFormed G d $ =
- 'anl;
-theorem acFlexEForm (G a b d e f x D B: nat):
- $ mm0ACFlexibleInputs G a b d e f x D B -> mm0ACFormed G e $ =
- '(syl anl anr);
-theorem acFlexFForm (G a b d e f x D B: nat):
- $ mm0ACFlexibleInputs G a b d e f x D B -> mm0ACFormed G f $ =
- '(syl (syl anl anr) anr);
-theorem acFlexXForm (G a b d e f x D B: nat):
- $ mm0ACFlexibleInputs G a b d e f x D B -> mm0ACFormed G x $ =
- '(syl (syl (syl anl anr) anr) anr);
-theorem acFlexDClass (G a b d e f x D B: nat):
- $ mm0ACFlexibleInputs G a b d e f x D B -> ptsEquivalentAt (len G) (mm0ACClassifier d) (ptsU a) $ =
- '(syl (syl (syl (syl anl anr) anr) anr) anr);
-theorem acFlexDomain (G a b d e f x D B: nat):
- $ mm0ACFlexibleInputs G a b d e f x D B -> ptsEquivalentAt (len G) (mm0ACSubject d) D $ =
- '(syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr);
-theorem acFlexEClass (G a b d e f x D B: nat):
- $ mm0ACFlexibleInputs G a b d e f x D B -> ptsEquivalentAt (len G) (mm0ACClassifier e) (ptsPi D (ptsU b)) $ =
- '(syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr);
-theorem acFlexFClass (G a b d e f x D B: nat):
- $ mm0ACFlexibleInputs G a b d e f x D B -> ptsEquivalentAt (len G) (mm0ACClassifier f) (ptsPi D B) $ =
- '(syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr);
-theorem acFlexXClass (G a b d e f x D B: nat):
- $ mm0ACFlexibleInputs G a b d e f x D B -> ptsEquivalentAt (len G) (mm0ACClassifier x) D $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr);
-theorem acFlexFamily (G a b d e f x D B: nat):
- $ mm0ACFlexibleInputs G a b d e f x D B -> ptsEquivalentAt (len G) (mm0ACSubject e) (ptsLam D B) $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl id anr) anr) anr) anr) anr) anr) anr) anr) anr);
+do (frame-projections 'mm0ACFlexibleInputs
+  '(acFlexDForm acFlexEForm acFlexFForm acFlexXForm
+    acFlexDClass acFlexDomain
+    acFlexEClass acFlexFClass acFlexXClass acFlexFamily));
 theorem acFlexBodyScope (G a b d e f x D B: nat):
  $ mm0ACFlexibleInputs G a b d e f x D B -> ptsScoped (suc (len G)) B $ =
  '(syl anr @ syl (bi1i ptsScopedLamExact) @ syl anr @ syl ptsEquivalentAtScoped acFlexFamily);

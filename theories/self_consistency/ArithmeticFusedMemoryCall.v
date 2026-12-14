@@ -2,7 +2,7 @@
     witnesses, and execute its rank-zero body in that observer. The answer
     carries destination typing and the origin needed if it returns a lambda. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticBoundedClauseSyntax
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup
@@ -34,7 +34,7 @@ Local Abbreviation move:=ArithmeticFusedZeroFrameWitnesses.move.
 Local Abbreviation cap:=ArithmeticFusedCapturedNumerics.width.
 Local Abbreviation point O s v fn X Y q k B E0 t T:=(C.origin_point O (K s) (source s) (dst s v)
  (bound s) (tick v) (depth v) (context v) fn (pi X Y) q k B E0 t T).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let r:=constr:(and_right _ _ _ h) in field r].
+Import EAProofTactics.ProjectField.
 
 Definition returned O K0 J P Q0 m tick0 n D parent r y V:=And (ArithmeticTypedEnvironmentSyntax.typing J n D y V)
  (And (ArithmeticTypedEnvironmentSyntax.classified J r n D V) (C.selective O K0 P Q0 m tick0 n D parent y V)).

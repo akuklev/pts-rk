@@ -1,0 +1,154 @@
+{
+  "closed_names": [
+    "ArithmeticDevelopedPaidCopyClock.at_argument",
+    "ArithmeticDevelopedDomainGradeCases.classifier",
+    "ArithmeticDevelopedNeutralClassifierRead.observed"
+  ],
+  "local_verification_utc": "2026-11-28T13:56:02.856671+00:00",
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/any-endpoint-copy-d46311ac",
+  "snapshot_sha256": "d46311ac25125785d1526b9e749224dd2ef342e61fdc2411384f5eefbcf9caf3",
+  "archive_sha256": "97ec6dcdfe0e8e08eea72478fcae2169b495ec80e112bab9add96085081432b2",
+  "tree": {
+    "files": 6146,
+    "sha256": "590c89305a63530ed3b2f574fa31715aa19c67a445193585433262b75cf83e38"
+  },
+  "targets": {
+    "ArithmeticDevelopedPaidCopyClock": {
+      "exit": 0,
+      "seconds": null,
+      "rocq_actions": 1,
+      "target_action": "compiled",
+      "input_sha256": "999ec71bbfd6c7d8c7379a77763d84891c6ff0502928b9863dfc8d3d2e1ea2cb",
+      "object_sha256": "4829027f548d6b37a642bf36c5cba3826493aa14f91636610a7b517ba2919e97",
+      "object_bytes": 46776,
+      "closed": [
+        "ArithmeticDevelopedPaidCopyClock.at_argument"
+      ]
+    },
+    "ArithmeticDevelopedDomainGradeCases": {
+      "exit": 0,
+      "seconds": null,
+      "rocq_actions": 1,
+      "target_action": "compiled",
+      "input_sha256": "2ad289ea08d29c1fd18d21b0dc4b66692448e505959d110e5dd2573aabb24b99",
+      "object_sha256": "910803a4f30c13d886e8076bc0246b593373c398c4f9e2577512f4ed3454c291",
+      "object_bytes": 15111,
+      "closed": [
+        "ArithmeticDevelopedDomainGradeCases.classifier"
+      ]
+    },
+    "ArithmeticDevelopedNeutralClassifierRead": {
+      "exit": 0,
+      "seconds": null,
+      "rocq_actions": 0,
+      "target_action": "cache",
+      "input_sha256": "60b8e15df1e85b646d6c22f942796eface45857f239d83992e624275d8d824d5",
+      "object_sha256": "e56f85598f99330522c44e5c297ea1ff0dce5efdeaf8e08d780a2bcbb3b5d564",
+      "object_bytes": 19230,
+      "closed": [
+        "ArithmeticDevelopedNeutralClassifierRead.observed"
+      ]
+    }
+  },
+  "group_build": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "dune",
+      "build",
+      "--root",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "--build-dir",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+      "--cache=disabled",
+      "--display=short",
+      "-j",
+      "8",
+      "theories/self_consistency/ArithmeticDevelopedPaidCopyClock.vo",
+      "theories/self_consistency/ArithmeticDevelopedDomainGradeCases.vo",
+      "theories/self_consistency/ArithmeticDevelopedNeutralClassifierRead.vo"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+    "start": "2026-11-28T13:54:01.995059+00:00",
+    "exit": 0,
+    "end": "2026-11-28T13:55:17.667871+00:00",
+    "seconds": 75.673,
+    "log_sha256": "e9a4f065cff0575b892104f51e3003e98514aecb6e47796d95666252c426829b"
+  },
+  "group_compiled_modules": [
+    "theories/self_consistency/ArithmeticDevelopedDomainGradeCases",
+    "theories/self_consistency/ArithmeticDevelopedPaidCopyClock"
+  ],
+  "closed_report_stage": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+      "compile",
+      "-q",
+      "-w",
+      "-deprecated-native-compiler-option",
+      "-w",
+      "-native-compiler-disabled",
+      "-native-compiler",
+      "ondemand",
+      "-boot",
+      "-R",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/theories",
+      "Corelib",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/user-contrib/Stdlib",
+      "Stdlib",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/user-contrib/Equations",
+      "Equations",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/user-contrib/Ltac2",
+      "Ltac2",
+      "-Q",
+      "theories",
+      "PTSrk",
+      "-Q",
+      "theories/NormalizationComplexity",
+      "PTSrk.NormalizationComplexity",
+      "-Q",
+      "theories/Interpretation_of_R",
+      "Interpretation_of_R",
+      "-Q",
+      "theories/CombinatoryLogic-rk",
+      "PTSrk.Combinatory",
+      "-R",
+      "theories/self_consistency",
+      "PTSrk.SelfConsistency",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/any-endpoint-copy-d46311ac/FrozenTargetReports.v"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/build/default",
+    "start": "2026-11-28T13:55:18.471963+00:00",
+    "exit": 0,
+    "end": "2026-11-28T13:55:55.403554+00:00",
+    "seconds": 36.931,
+    "log_sha256": "5b41658b6170918e460563d02fa7811b116c55fa23310a25e043bb31510e1483"
+  },
+  "receipt_bundle_sha256": "3d68c8bdaaff346596239353d66a07cfed5ff37f1a657593ded856d773b3f630",
+  "project_import_closure": {
+    "roots": {
+      "PTSrk.SelfConsistency.ArithmeticDevelopedPaidCopyClock": 4345,
+      "PTSrk.SelfConsistency.ArithmeticDevelopedDomainGradeCases": 4344,
+      "PTSrk.SelfConsistency.ArithmeticDevelopedNeutralClassifierRead": 4279
+    },
+    "union": 4345,
+    "external_libraries": 14,
+    "closure_sha256": "22a2fa799fa517112e4ac5bd08ec14e7a1493ffd911051c68baf309c6d335f31"
+  }
+}

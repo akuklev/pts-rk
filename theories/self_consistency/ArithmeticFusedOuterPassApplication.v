@@ -1,7 +1,7 @@
 (** Agreement for the application constructor follows from the two strict
     operand rows and the actual rank-one hereditary application. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal
  ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticTypedEnvironmentSyntax ArithmeticRawReplacementProgram ArithmeticWorkerBodyZeroSyntax
  ArithmeticParallelPassObservation ArithmeticParallelPassNodeAgreement ArithmeticParallelPassNodeView ArithmeticParallelPassEffect ArithmeticParallelPassViewSyntax
@@ -9,11 +9,10 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOuterPassApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedOuterPassSyntax.ArithmeticFusedOuterPassSyntax.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticFusedOuterPassSyntax.ArithmeticFusedOuterPassSyntax EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation app:=(binary TApp). Local Abbreviation one:=(Succ Zero).
 Local Abbreviation ready:=ArithmeticFusedOuterPassViews.ready.
 Local Abbreviation ap S n f u v:=(ArithmeticHereditaryFacts.fact (worker_table (checker S)) (Succ (worker_bound (checker S))) ArithmeticHereditaryProgram.Apply [one;n;f;u;v]).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let s:=constr:(and_right _ _ _ h) in field s].
 Definition roots S n E f u:=And (ready S) (And (earlier S (app f u)) (env S n E)).
 Lemma roots_ren S n E f u h:rename_formula h (roots S n E f u)=roots (ren h S) (rn h n) (rn h E) (rn h f) (rn h u).
 Proof. unfold roots,env;cbn [rename_formula];rewrite ArithmeticFusedOuterPassViews.ready_ren,earlier_ren,ArithmeticBinaryConstructors.binary_rename,

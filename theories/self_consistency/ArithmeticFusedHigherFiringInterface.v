@@ -1,7 +1,7 @@
 (** The developed hidden callee head and the caller's funded product
     interface belong to the same selected application and substitution. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticFactTransport ArithmeticFusedSymbolicReadProduct
  ArithmeticFusedSymbolicReadPath ArithmeticFusedSymbolicResidualProduct ArithmeticFusedSymbolicDevelopedHead ArithmeticFusedSymbolicFiringProduct
  ArithmeticFusedSymbolicClassifierHead ArithmeticFusedSymbolicClassifierAdvance ArithmeticGuardedHeadStorePath ArithmeticStandardChainSyntax ArithmeticStandardProgram
@@ -14,7 +14,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedHigherFiringInterface.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectField EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation product:=ArithmeticFusedSymbolicReadProduct.product. Local Abbreviation exposed:=ArithmeticFusedSymbolicResidualProduct.exposed.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation lam:=(binary TLam). Local Abbreviation var:=(unary TVar). Local Abbreviation app:=(binary TApp).
@@ -26,8 +26,6 @@ Local Abbreviation fire:=ArithmeticFusedSymbolicSelectedFire.joined. Local Abbre
 Local Abbreviation parts:=ArithmeticNormalizedApplicationOrigin.parts. Local Abbreviation branches:=ArithmeticProductResidualHistories.branches.
 Local Abbreviation interface:=ArithmeticGreedyBetaInterfaces.interface.
 Local Ltac fields:=repeat first [split|apply eq_reflexivity|exact tt|assumption].
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let k:=constr:(and_right _ _ _ H) in field k].
-Local Ltac lift m h law:=let a:=fresh in pose proof (m _ h) as a;rewrite law in a;exact a.
 Definition pin G n L X t A B d old terminal dom cod shift (eq:derives G (Eq L X))
  (p:product G n L t A B d old terminal dom cod shift):product G n X t A B d old terminal dom cod shift.
 Proof.

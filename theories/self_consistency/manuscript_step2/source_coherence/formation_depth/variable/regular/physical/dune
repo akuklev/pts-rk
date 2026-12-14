@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptLookupPhysical)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass
+  ManuscriptSourceCoherence ManuscriptFormationHeight ManuscriptFormationDepth ManuscriptFormationGraph ManuscriptStandaloneWeak))

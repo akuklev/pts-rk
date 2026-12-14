@@ -1,0 +1,123 @@
+{
+  "target": "ManuscriptWholeRoot.Caller.from_rules",
+  "premises": [
+    "Wide.at_rule Classifier.joint RuleGraph.product_eq",
+    "Wide.at_rule Classifier.joint RuleGraph.lambda_eq",
+    "Writer.at_occurrence"
+  ],
+  "conclusion": "TraceEndpoint.elaborates",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "method": "Two private, sequential compilations of these four modules in different output directories using the supplied compiled dependencies.",
+  "commands": {
+    "driver_sha256": "7f576ef01b6e9e55074512de433c6fc1943ee41947acce49e86364fb5658178e",
+    "initial_directory": "_build/dec2-whole-root",
+    "independent_directory": "_build/dec2-whole-root-replay.gloYzsoQ",
+    "order": [
+      "Writer",
+      "Readback",
+      "Payload",
+      "Caller"
+    ],
+    "argv_manifest": "Each compilation directory contains the full invocation and output hashes in <unit>.json."
+  },
+  "dune_sha256": "9c7672a80344bf7280a6ce798ca3e0d0a107104df444954c11fb7aecb6c920f7",
+  "dependencies": {
+    "/tmp/pts-rk-dec2-source-assembly/ManuscriptWholeSourceWalk/Occurrence.v": "5c06d95009fd96b30c3f1b6d19ffb5438af5f971861a7bed3525ad06d8b23d12",
+    "/tmp/pts-rk-dec2-source-assembly/ManuscriptWholeSourceWalk/Occurrence.vo": "2e1d6ca227c12a4e0679529e968dafb7e520dd82b0d3caf86767841ed8fb68c4",
+    "/tmp/pts-rk-dec2-source-assembly/ManuscriptBinderBudget/Wide.v": "6f3078d007dc1756933953113fd3f4ff3fd1cc1fcf28af0557657ad7c77e8260",
+    "/tmp/pts-rk-dec2-source-assembly/ManuscriptBinderBudget/Wide.vo": "03250a7781e78ac5e93a48b0852f9e496b334e172b7f8ac95da8ca95e5fb7bca"
+  },
+  "initial": {
+    "Writer": {
+      "start": "2026-12-02T16:38:59.934311+00:00",
+      "end": "2026-12-02T16:39:03.914827+00:00",
+      "exit": 0,
+      "sha256": {
+        "Writer.v": "5563825b6d75f1b6155c6b426538e11374f5e7975715dc4b55c9749636d25d0d",
+        "Writer.log": "62041e388e8a0b848f81383e601ee7ebd69022a5251293950a972816ac779d0d",
+        "Writer.vo": "42203e8d21e7f1826c261be1c5fa31d4ae8b97b08a278b870f31922542551f23"
+      },
+      "closed_reports": 0
+    },
+    "Readback": {
+      "start": "2026-12-02T16:43:25.438952+00:00",
+      "end": "2026-12-02T16:43:31.405334+00:00",
+      "exit": 0,
+      "sha256": {
+        "Readback.v": "5f22acee80c4159e4172850026e67cb4a1e4770668691ce9c74e3423e764c3a9",
+        "Readback.log": "66388d05145f59c0e632c3c9741e3303731127a0b76927d78ea08b20a91ba391",
+        "Readback.vo": "4d23649e222344ec2c476c5f978563ac0d1bc9f43d8b78fa6663ef55b758e244"
+      },
+      "closed_reports": 1
+    },
+    "Payload": {
+      "start": "2026-12-02T16:45:30.500750+00:00",
+      "end": "2026-12-02T16:45:33.975110+00:00",
+      "exit": 0,
+      "sha256": {
+        "Payload.v": "924ccc705dc374564241c41a3f0431a8d95c357506c8c84aa47b5b0757834193",
+        "Payload.log": "3c36f509cb58c6f6141cd95db4a84ea1d9aa6031ba11b7d93005f7c16465535b",
+        "Payload.vo": "0f6fb07419cb22488d9eb5d4595ecc57c018b7fec76cac1ae91074ffa818aa5a"
+      },
+      "closed_reports": 1
+    },
+    "Caller": {
+      "start": "2026-12-02T16:47:43.215132+00:00",
+      "end": "2026-12-02T16:47:54.498110+00:00",
+      "exit": 0,
+      "sha256": {
+        "Caller.v": "f503f7f114b59566a72ce0562d1d9da14522399a00726fcdaa6401da9d564799",
+        "Caller.log": "e51a1ba8ab00555d6249d5fcd8b71e7f7fa4245896dcf204c736c9de07b11be4",
+        "Caller.vo": "4dd22155f9c468c8c19ab90206ce37c5f028c2e12a1338c017806be06acf4c8b"
+      },
+      "closed_reports": 2
+    }
+  },
+  "independent": {
+    "Writer": {
+      "start": "2026-12-02T16:48:13.534141+00:00",
+      "end": "2026-12-02T16:48:18.716962+00:00",
+      "exit": 0,
+      "sha256": {
+        "Writer.v": "5563825b6d75f1b6155c6b426538e11374f5e7975715dc4b55c9749636d25d0d",
+        "Writer.log": "9b2588d0b99640c3bbfab8e8499ecba7d4b5c4c67faaf626d4b6a7eef2f0ace6",
+        "Writer.vo": "42203e8d21e7f1826c261be1c5fa31d4ae8b97b08a278b870f31922542551f23"
+      },
+      "closed_reports": 0
+    },
+    "Readback": {
+      "start": "2026-12-02T16:48:18.862464+00:00",
+      "end": "2026-12-02T16:48:26.450209+00:00",
+      "exit": 0,
+      "sha256": {
+        "Readback.v": "5f22acee80c4159e4172850026e67cb4a1e4770668691ce9c74e3423e764c3a9",
+        "Readback.log": "caaf18c4ef5431e1ce9d5471b92a9f0c5a83b0276f084eeb3ab54f486ecb86af",
+        "Readback.vo": "4d23649e222344ec2c476c5f978563ac0d1bc9f43d8b78fa6663ef55b758e244"
+      },
+      "closed_reports": 1
+    },
+    "Payload": {
+      "start": "2026-12-02T16:48:26.578218+00:00",
+      "end": "2026-12-02T16:48:32.245848+00:00",
+      "exit": 0,
+      "sha256": {
+        "Payload.v": "924ccc705dc374564241c41a3f0431a8d95c357506c8c84aa47b5b0757834193",
+        "Payload.log": "fbc814fe137a7419693728a345bbeb0709e426755d9824ee13c33d0eef1f9072",
+        "Payload.vo": "0f6fb07419cb22488d9eb5d4595ecc57c018b7fec76cac1ae91074ffa818aa5a"
+      },
+      "closed_reports": 1
+    },
+    "Caller": {
+      "start": "2026-12-02T16:48:32.393213+00:00",
+      "end": "2026-12-02T16:48:46.709585+00:00",
+      "exit": 0,
+      "sha256": {
+        "Caller.v": "f503f7f114b59566a72ce0562d1d9da14522399a00726fcdaa6401da9d564799",
+        "Caller.log": "82dd275af592b1d5d168a07d030fa0614112f5ddec7a5fc446f0a948b5245c2a",
+        "Caller.vo": "4dd22155f9c468c8c19ab90206ce37c5f028c2e12a1338c017806be06acf4c8b"
+      },
+      "closed_reports": 2
+    }
+  },
+  "identical_object_digests": true
+}

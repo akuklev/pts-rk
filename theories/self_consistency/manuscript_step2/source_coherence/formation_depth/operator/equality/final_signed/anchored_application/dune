@@ -1,0 +1,10 @@
+(rocq.theory
+ (name ManuscriptAnchoredApplication)
+ (package pts-rk)
+ (theories Stdlib PTSrk PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticElaboration
+  ManuscriptArithmeticDecoration ManuscriptSourceCoherence ManuscriptBottomFormation ManuscriptFormationHeight
+  ManuscriptFormationDepth ManuscriptMeasuredBottom ManuscriptSourceSix ManuscriptFormationGraph
+  ManuscriptSourceExit ManuscriptFormationOperator ManuscriptFormationJoin ManuscriptSourceTyping
+  ManuscriptFormedBinder ManuscriptFullCutApplication ManuscriptTaggedProduct ManuscriptSourceDescendants
+  ManuscriptFormationEquality ManuscriptWholePair ManuscriptFinalConv ManuscriptAnnotatedEquality
+  ManuscriptAnnotatedHandlers ManuscriptSignedApplication ManuscriptSignedAnchor))

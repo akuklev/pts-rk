@@ -1,6 +1,6 @@
 (** A bounded range invariant for the literal counted head-path relation. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAFormulaTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticDigitSubstitution
  ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
@@ -31,10 +31,10 @@ Lemma point_subst V H N j n t u f : subst_formula f (point V H N j n t u)=
 Proof. unfold point;cbn [subst_formula];rewrite ArithmeticHeadPathProgram.fact_subst;reflexivity. Qed.
 Lemma at_rename V H N j f : rename_formula f (at_code V H N j)=
  at_code (rename_term f V) (rename_term f H) (rename_term f N) (rename_term f j).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_rename. Qed.
 Lemma at_subst V H N j f : subst_formula f (at_code V H N j)=
  at_code (subst_term f V) (subst_term f H) (subst_term f N) (subst_term f j).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block point_subst. Qed.
 Lemma property_inst V H N j : inst j (property V H N)=at_code V H N j.
 Proof. unfold property,inst;rewrite at_subst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename V H N f : rename_formula (lift_rename f) (property V H N)=

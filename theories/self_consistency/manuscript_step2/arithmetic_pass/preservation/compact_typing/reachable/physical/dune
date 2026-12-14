@@ -1,0 +1,8 @@
+(rocq.theory
+ (name ManuscriptReachPhysical)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptPassRounds ManuscriptPassLabels ManuscriptPassCertificateCost ManuscriptRoundPropagation
+  ManuscriptOperandWalk ManuscriptOperandWeakening ManuscriptPassTelescope ManuscriptDeletionWalk
+  ManuscriptDeletionAllocation ManuscriptCompactHit ManuscriptPositiveRouting ManuscriptReachRoot
+  ManuscriptReachSetup ManuscriptReachOperand ManuscriptReachPrice ManuscriptReachPrincipal ManuscriptReachDeletion))

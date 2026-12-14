@@ -1,0 +1,153 @@
+{
+  "checked": 3217,
+  "closed_reports": 27,
+  "dependencies_with_sources": 2982,
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "kernel_exit": 0,
+  "kernel_flags": [
+    "-o",
+    "-bytecode-compiler",
+    "yes"
+  ],
+  "kernel_log_sha256": "e5d3530ab84f62886c46950eccd7d90dbe1cca60b34eac57afbc4b8c57cec63c",
+  "kernel_s": 863.829,
+  "loaded": 3217,
+  "pristine_equal": true,
+  "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "private_source_sha256": {
+    "ParallelDigit.Accepted": "d4a32d62653f843ebd2b30f51916816b0617d2a53cb755f8a79f94692ecf7db5",
+    "ParallelDigit.Caller": "7cb9cb3192cf7391a11e69307e8f8161d07c77a55863ef570cf8ecbbfee5f1c7",
+    "ParallelDigit.Digit": "2fd7ab6ed4d4ddfc21e42337ffde51f12a5726b67bf05c91cf5a8cbd81e34ffc",
+    "ParallelDigit.Follow": "e9591d68b8a4dcb326abb470845d80e2c0804786fdd628d576d8f708af72ebe3",
+    "ParallelDigit.Funds": "432eba4ffcd788e8f25ab3f162740aa638a7e1e3b2fa8a8f539341ab050a9914",
+    "ParallelDigit.IdSweep": "deffb2e65f521f0c8ac045fcad74a08f0d48e23de021b5c5c00faa863b446982",
+    "ParallelDigit.Identity": "251d4da82889f94bb6020430cc493431d61a3dbbd65024581b174f0a6143d42f",
+    "ParallelDigit.Intro": "690ce0d27cc5725287e25f2c8a3fbd889824e98203e876d1d2084d290f23b67d",
+    "ParallelDigit.IntroRows": "50721b8935e3a3726747eade78ef1c0667d81c07de96c98fed1a5b6a8324201c",
+    "ParallelDigit.Price": "5efd7db05f8a2bf62912cff698cb3f4a3acd06c8bb56fd562fa5e46852f34795",
+    "ParallelDigit.PublicCase": "d40bf887ea6c40a98d3795dda8dd748872dd64e3f0446dcf0221ec4a8d93f7e9",
+    "ParallelDigit.PublicGuard": "f4a3b892984a65894eb743eeff55916718e158ac330f97754821e1f2f7646506",
+    "ParallelDigit.Raw": "4fe99ba2f1cbf4f2ddcb0d7d8212a963688aa074abb5ac45b63adcb2fc8cbe5c",
+    "ParallelDigit.Rows": "8fa1fbaae0534dcb2d9013d7ab7e84eba2a3940bbe92c770c4c49f411383606f",
+    "ParallelDigit.SingleCase": "c8b4a3f47355101a661ec6bfcc70a8af47e47f5b5302dd489f7cc35ccdf1e200",
+    "ParallelDigit.Spine": "f26f19aed05e8fff96e9475ceead69ec0a0e1032feb8f331fb0c050509bf155f",
+    "ParallelDigit.Sweep": "90356ee214a61b6a2c486199bd8be5b1022e40708634bf79a5edb1a98cd65a5f",
+    "ParallelDigit.TopRaw": "06198b64d882869d198d2a6ce849d55597a1a45f644c82b4540575f8ad1b4dba",
+    "ParallelDigit.TopRows": "37bc409702eac582a8160ae947fde18f4a2fabe80635dfe7e8ae2d1d9fc8fcd4",
+    "ParallelDigit.Witness": "6defb91b64c126003fb15ecd30e9a7757a178477050d7c530dd47fb34ccfe584"
+  },
+  "roots": [
+    "ParallelDigit.Caller",
+    "ParallelDigit.Follow",
+    "ParallelDigit.Witness",
+    "ParallelDigit.PublicCase",
+    "ParallelDigit.Accepted",
+    "ParallelDigit.SingleCase"
+  ],
+  "source_assumption_reports": {
+    "Accepted": 1,
+    "Caller": 1,
+    "Digit": 2,
+    "Follow": 2,
+    "Funds": 0,
+    "IdSweep": 1,
+    "Identity": 1,
+    "Intro": 1,
+    "IntroRows": 2,
+    "Price": 1,
+    "PublicCase": 1,
+    "PublicGuard": 1,
+    "Raw": 1,
+    "Rows": 5,
+    "SingleCase": 1,
+    "Spine": 1,
+    "Sweep": 1,
+    "TopRaw": 1,
+    "TopRows": 2,
+    "Witness": 1
+  },
+  "units": [
+    "ParallelDigit.Spine",
+    "ParallelDigit.Price",
+    "ParallelDigit.Rows",
+    "ParallelDigit.Funds",
+    "ParallelDigit.Raw",
+    "ParallelDigit.Digit",
+    "ParallelDigit.Sweep",
+    "ParallelDigit.Witness",
+    "ParallelDigit.Caller",
+    "ParallelDigit.TopRaw",
+    "ParallelDigit.TopRows",
+    "ParallelDigit.IdSweep",
+    "ParallelDigit.Identity",
+    "ParallelDigit.Follow",
+    "ParallelDigit.PublicGuard",
+    "ParallelDigit.PublicCase",
+    "ParallelDigit.IntroRows",
+    "ParallelDigit.Intro",
+    "ParallelDigit.Accepted",
+    "ParallelDigit.SingleCase"
+  ],
+  "version": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "archive": "original-parallel-digit.tar.gz",
+  "archive_sha256": "e6b13454dafca80e01f89ea5c3c031a6aa578f3160e0c6335e69b8016dd02934",
+  "caller_interface": {
+    "closed_reports": 1,
+    "compile_exit": 0,
+    "dependency_inventory_mode": "nonrecursive check of Port after compilation",
+    "loaded_for_interface": 4525,
+    "port_sha256": "68ab19818e0b5e37ff4d892af8d1dbe053a571adfd226c303d970f517629e07a",
+    "stages": [
+      {
+        "elapsed_s": 42.049,
+        "exit": 0,
+        "unit": "PassScope"
+      },
+      {
+        "elapsed_s": 43.143,
+        "exit": 0,
+        "unit": "PassFields"
+      },
+      {
+        "elapsed_s": 4.944,
+        "exit": 0,
+        "unit": "PassContext"
+      },
+      {
+        "elapsed_s": 6.096,
+        "exit": 0,
+        "unit": "PassCast"
+      },
+      {
+        "elapsed_s": 3.163,
+        "exit": 0,
+        "unit": "PassOne"
+      },
+      {
+        "elapsed_s": 43.53,
+        "exit": 0,
+        "unit": "PassUnary"
+      },
+      {
+        "elapsed_s": 3.952,
+        "exit": 0,
+        "unit": "PassGrade"
+      },
+      {
+        "elapsed_s": 36.537,
+        "exit": 0,
+        "unit": "PassSingle"
+      },
+      {
+        "elapsed_s": 84.297,
+        "exit": 0,
+        "unit": "Port"
+      }
+    ],
+    "supplementary_sources": 1316
+  }
+}

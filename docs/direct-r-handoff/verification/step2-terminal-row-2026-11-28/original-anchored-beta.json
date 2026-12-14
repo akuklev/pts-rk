@@ -1,0 +1,447 @@
+{
+  "base": "2990dd55",
+  "scope": "At an original beta inference the actual four earlier children and checker guards give one bounded original checker containing both a proof of contractum typing and a proof of classifier formation at the original recorded grade. The earlier operand is transported across an arbitrary suffix by structural induction inside a fixed checker. Returning.from_original_tree takes an actual physical original beta node. Returning.paid_selected bounds storage at the two public selected ceilings for that same node. Entry from normalized source hypotheses, preservation through a whole history, and terminal reification remain open.",
+  "stages": {
+    "Port": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Port.v"
+      ],
+      "start": "2026-11-29T09:32:14.861337+00:00",
+      "end": "2026-11-29T09:32:17.954112+00:00",
+      "seconds": 3.09,
+      "exit": 0,
+      "log": "Port.log",
+      "log_sha256": "809dc96fd92489fb6239a55925192fe75347ca6296382620679cbd6c9a14fdb9",
+      "source_sha256": "de0b519b154848801bfc2b37eb86a5476ac894df89277475493a8cb76f6af915",
+      "vo_sha256": "75251c5853faed32e3a0de9e592e043d9af1ee36a29cd948e6ec4218ed69c591",
+      "closed": 0
+    },
+    "Packet": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Packet.v"
+      ],
+      "start": "2026-11-29T09:32:17.955620+00:00",
+      "end": "2026-11-29T09:32:20.838563+00:00",
+      "seconds": 2.88,
+      "exit": 0,
+      "log": "Packet.log",
+      "log_sha256": "82d9e41edc7badfcfd75ee9dd32730222b1458c1eec3fe037610e8ff15b9ea7b",
+      "source_sha256": "bf97d111965305af76dc8cc2dd682278a0de3030d76149f61ec88b0a14dfe842",
+      "vo_sha256": "712ace939537621e933f4ed1dee980f08af53e92757afc0bdc8d4501369e4657",
+      "closed": 0
+    },
+    "Cut": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Cut.v"
+      ],
+      "start": "2026-11-29T09:32:20.839656+00:00",
+      "end": "2026-11-29T09:32:25.434385+00:00",
+      "seconds": 4.59,
+      "exit": 0,
+      "log": "Cut.log",
+      "log_sha256": "983738d81ec0b56adc280a09c5042382c0a998eed92fbd305ace277554e8cdf2",
+      "source_sha256": "9314a90de26aec9193094c5c8b5e55abae94c83a179f2c74f1c3dd471dd42e58",
+      "vo_sha256": "12f70cbac584acdf2c546d03815d3ca97cbb82bc3504d65dfd51101b65694265",
+      "closed": 1
+    },
+    "At": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "At.v"
+      ],
+      "start": "2026-11-29T09:32:25.435986+00:00",
+      "end": "2026-11-29T09:32:29.035818+00:00",
+      "seconds": 3.6,
+      "exit": 0,
+      "log": "At.log",
+      "log_sha256": "8b0014ba662131639869d13031db3de2dfbe3e104c76f31d612754c1f4293df6",
+      "source_sha256": "0596cb96e1389ddb2b429f9cf2d20cd0e80be085123569b580428cb1acaf0adb",
+      "vo_sha256": "13a207ec1b90e1055a688ebd9fea76dec5b820b071e43cbdf5da83c238802d4f",
+      "closed": 1
+    },
+    "Open": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Open.v"
+      ],
+      "start": "2026-11-29T09:32:29.037182+00:00",
+      "end": "2026-11-29T09:32:32.537771+00:00",
+      "seconds": 3.5,
+      "exit": 0,
+      "log": "Open.log",
+      "log_sha256": "3496f400f076df5f6a0b2f88cdeed3db729076ff8cd3e9e87c80d810e3564af8",
+      "source_sha256": "7b86e2703d4d61c07953302a5be839cd4dc6f95dd78e31a09091c0b91dfadbd8",
+      "vo_sha256": "c04b588db37af90a7ee076928bdc500549d4d19da72ea875a5ee3d29409ea7f1",
+      "closed": 1
+    },
+    "Slot": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Slot.v"
+      ],
+      "start": "2026-11-29T09:32:32.539063+00:00",
+      "end": "2026-11-29T09:32:36.583849+00:00",
+      "seconds": 4.04,
+      "exit": 0,
+      "log": "Slot.log",
+      "log_sha256": "d1b295fe1abb1c22933ab8c2d7c9f8754cd3695bfc6e276a768313273183d46c",
+      "source_sha256": "a9ada09ce7924569dac1e4cec43a404058fcb91186b49336fc3745f49e3683fd",
+      "vo_sha256": "92918deddffc9e1728e2ae59abe54cf684c0eb0ca79e1f2b79589d3721e294e2",
+      "closed": 1
+    },
+    "Context": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Context.v"
+      ],
+      "start": "2026-11-29T09:32:36.585373+00:00",
+      "end": "2026-11-29T09:32:40.346047+00:00",
+      "seconds": 3.76,
+      "exit": 0,
+      "log": "Context.log",
+      "log_sha256": "0da2e6bec784adb204b7f1e105e1bc60219a78e0935de3ef83481ae28be27c37",
+      "source_sha256": "62d09703c17a791952e528355ceb45bfeb5d529001035f869963b269586bb15f",
+      "vo_sha256": "2b0a295c74f972609684141f76ed923d0adae9fa533371961046e05375196de1",
+      "closed": 2
+    },
+    "Names": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Names.v"
+      ],
+      "start": "2026-11-29T09:32:40.347841+00:00",
+      "end": "2026-11-29T09:32:44.242792+00:00",
+      "seconds": 3.89,
+      "exit": 0,
+      "log": "Names.log",
+      "log_sha256": "c3e91174a887da02ce59509f908c889290f731e6c5376553d2f359b2be810bc5",
+      "source_sha256": "934d85a072c8f32f6ba084e3040677c8e147ab85e84e59c13503764a9eebf3dd",
+      "vo_sha256": "3847c409b20767c241ab0e95f545d92aa4bbbbf5c6b5ac9a032ade93bf4490c3",
+      "closed": 1
+    },
+    "Route": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Route.v"
+      ],
+      "start": "2026-11-29T09:32:44.244521+00:00",
+      "end": "2026-11-29T09:32:48.041157+00:00",
+      "seconds": 3.8,
+      "exit": 0,
+      "log": "Route.log",
+      "log_sha256": "162b1acfc4c10b2890c46f5958f9b9b07a39aeb4642f092a79597d247b6e185e",
+      "source_sha256": "711728e6663868bbcc526a8170a0716a97097b5b8f31320fd2a01f4746f3d1df",
+      "vo_sha256": "99631e6f6cf8dde1ded16b412a53782e371bdfa6a7d8af2c329cd08cf5b734fa",
+      "closed": 2
+    },
+    "Induction": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Induction.v"
+      ],
+      "start": "2026-11-29T09:32:48.042266+00:00",
+      "end": "2026-11-29T09:32:54.438220+00:00",
+      "seconds": 6.4,
+      "exit": 0,
+      "log": "Induction.log",
+      "log_sha256": "e1120731bcc54d8ff68bf74214acb231db813da06b9bdb21831f888e26e7d772",
+      "source_sha256": "77cd709ece27f96c3a5c1f4ced7329a47c71abac6783736763b8b38913139497",
+      "vo_sha256": "ce29744facba101b5d572db75633c62fa42a6c9e39d5297d63e52189f21a9103",
+      "closed": 3
+    },
+    "AtBeta": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "AtBeta.v"
+      ],
+      "start": "2026-11-29T09:32:54.439992+00:00",
+      "end": "2026-11-29T09:32:58.346465+00:00",
+      "seconds": 3.91,
+      "exit": 0,
+      "log": "AtBeta.log",
+      "log_sha256": "ec5eee9f28a44785cd4360ed72960bead0b0ab0a06770666e027bc3ec66d735d",
+      "source_sha256": "d41908cf1bf48a79284310c8aad22350d0898da091115a310c95802be9434580",
+      "vo_sha256": "b74c345143c735ab7e48564a3e5159d6a77d11b076b1d4fb85a392a27e3414e7",
+      "closed": 1
+    },
+    "BetaRows": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "BetaRows.v"
+      ],
+      "start": "2026-11-29T09:32:58.347741+00:00",
+      "end": "2026-11-29T09:33:02.388721+00:00",
+      "seconds": 4.04,
+      "exit": 0,
+      "log": "BetaRows.log",
+      "log_sha256": "340d42c27854436e41073193b29f5ee057ab618404a2b9e546e212d851cc08d5",
+      "source_sha256": "bd533c72c36a471bccf67498f383ae8f25a7614a0b35fafd80c9c3fdf8ae001f",
+      "vo_sha256": "1e8dada57f0c84c07cafbf4718d842b0e6142972c3a2cc0c1d7376df9989986a",
+      "closed": 1
+    },
+    "Origin": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Origin.v"
+      ],
+      "start": "2026-11-29T09:33:02.389885+00:00",
+      "end": "2026-11-29T09:33:05.296190+00:00",
+      "seconds": 2.91,
+      "exit": 0,
+      "log": "Origin.log",
+      "log_sha256": "1eed63848d9f85f34e0f761d1f5cab14909805dd5eb312329ab47e04a311beef",
+      "source_sha256": "a584959e56e7e75c4c0c49591aa9afb49ada92fc5c231ef772d687b0c1912d4a",
+      "vo_sha256": "2f4ed48c1f182354798d50d2307b986613827d800d3da45af5cd78db610772c1",
+      "closed": 2
+    },
+    "Start": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Start.v"
+      ],
+      "start": "2026-11-29T09:33:05.297215+00:00",
+      "end": "2026-11-29T09:33:08.661697+00:00",
+      "seconds": 3.36,
+      "exit": 0,
+      "log": "Start.log",
+      "log_sha256": "96a51ba5d94037db5034bc6ec02cda858ddab929b49ae7db5ed44b7f402eae29",
+      "source_sha256": "3f698270afe264d1dda6770dcbfbd6a326f61006670500581b6311afb795decf",
+      "vo_sha256": "e5d9b0b99593f70ff135242280090e396f2d19a159b94b60ba5299bef13c85ad",
+      "closed": 1
+    },
+    "Block": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Block.v"
+      ],
+      "start": "2026-11-29T09:33:08.663204+00:00",
+      "end": "2026-11-29T09:33:11.688186+00:00",
+      "seconds": 3.02,
+      "exit": 0,
+      "log": "Block.log",
+      "log_sha256": "214ac86511ee5fa3a7fe0be60028229388240e9300ba7367669c4250ca0328e9",
+      "source_sha256": "dc24ceb363f1d632ceb42a9e174d9783fdb2f0dc14f03d41f247688c84c8be03",
+      "vo_sha256": "7fb4fd47334320c39c8986dffb77e8c318d9259fdaaac608d769b5d75ccc6bc2",
+      "closed": 0
+    },
+    "Offer": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Offer.v"
+      ],
+      "start": "2026-11-29T09:33:11.689885+00:00",
+      "end": "2026-11-29T09:33:15.486641+00:00",
+      "seconds": 3.8,
+      "exit": 0,
+      "log": "Offer.log",
+      "log_sha256": "00f7cdf2caaeacd3489fc7b871d875d4cd130aa05830766bf480677a34808ccf",
+      "source_sha256": "28d63c2acfd335203f7e09c2705c6b1af8694b24b41f8e0adc4be4270344a16d",
+      "vo_sha256": "a9c551ac097fd8902023c191cbcd4811c25536a1d208957f7b4fc24c0c04a538",
+      "closed": 1
+    },
+    "Advance": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Advance.v"
+      ],
+      "start": "2026-11-29T09:33:15.487914+00:00",
+      "end": "2026-11-29T09:33:19.275843+00:00",
+      "seconds": 3.79,
+      "exit": 0,
+      "log": "Advance.log",
+      "log_sha256": "97436f9ee72e2ad8ec6c97f53542bd36cff2867970dbf4151ea804a28b530e2b",
+      "source_sha256": "04509276ce7a5a145b268bd862f7793a12b4eff725625dd52e58d2ece1152fe7",
+      "vo_sha256": "b273059eeb1282e34d45e53d49f6da3714e4efb972587d6dd8169a2d40455e80",
+      "closed": 1
+    },
+    "Joined": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Joined.v"
+      ],
+      "start": "2026-11-29T09:33:19.277030+00:00",
+      "end": "2026-11-29T09:33:24.628791+00:00",
+      "seconds": 5.35,
+      "exit": 0,
+      "log": "Joined.log",
+      "log_sha256": "8068f9d16e1b14e82eee440cdf7d58326ea6c627433f447f5999b55e97392f21",
+      "source_sha256": "ee88e9ba82b28c9ef9fb359f8ad8806d758377cef43d9440a4441cea4a4cdd38",
+      "vo_sha256": "2247143b1de225595a84cd633dae2cd1c749dcea47422c3ee02ffc14a6c6c6fd",
+      "closed": 2
+    },
+    "PhysicalInstance": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "PhysicalInstance.v"
+      ],
+      "start": "2026-11-29T09:33:24.630279+00:00",
+      "end": "2026-11-29T09:33:41.413599+00:00",
+      "seconds": 16.78,
+      "exit": 0,
+      "log": "PhysicalInstance.log",
+      "log_sha256": "53239323cf57d67a7c57f8461f56fff6710feea556a0020c21ac91edf4924679",
+      "source_sha256": "5ac5b35b21e92f8961efcbe86eecf6721bde992d723b8408263f4bb12b38be99",
+      "vo_sha256": "620373ecf38cd7e1045af15f2c1fef6e38496e30fa59cd1b9ef9dc3866cef606",
+      "closed": 1
+    },
+    "Rule": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Rule.v"
+      ],
+      "start": "2026-11-29T09:33:41.415682+00:00",
+      "end": "2026-11-29T09:34:11.876683+00:00",
+      "seconds": 30.46,
+      "exit": 0,
+      "log": "Rule.log",
+      "log_sha256": "f88ea9df3a642b23c28ea8ea08ff5f4de73dae66abe478c0a5279cfe72fb3814",
+      "source_sha256": "d3e81ad3212c0b3423e843353744523ad79e7a4d8bd567452f05e0464550db1f",
+      "vo_sha256": "7336d8b66e7af5067c7782e4dc204aea3a86a21839eab1ea94c5c2db372e1957",
+      "closed": 1
+    },
+    "Tree": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Tree.v"
+      ],
+      "start": "2026-11-29T09:34:11.878173+00:00",
+      "end": "2026-11-29T09:34:17.284060+00:00",
+      "seconds": 5.41,
+      "exit": 0,
+      "log": "Tree.log",
+      "log_sha256": "46b3ec350014ce6e1a5808e86ad300ca324d512f59fd38179f80d186f6121bb2",
+      "source_sha256": "b396f4e8e78a71db0f5440e97ec42637af252700d5cf9d554da75ad9d488e018",
+      "vo_sha256": "2749c3f1511cc48e8153a5aeed4c614ad411c620c51832c320a87f7fcae9c99c",
+      "closed": 2
+    },
+    "Selected": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Selected.v"
+      ],
+      "start": "2026-11-29T09:34:17.285514+00:00",
+      "end": "2026-11-29T09:34:30.110327+00:00",
+      "seconds": 12.82,
+      "exit": 0,
+      "log": "Selected.log",
+      "log_sha256": "4a034579322aea378ab5701120466061be38fb8fdefc1c7bd187d7067966376a",
+      "source_sha256": "ea071c366f1e87a109560160a7031bb3305f18968baefdec11837bb12898c423",
+      "vo_sha256": "e27f39e6cf31f0115f13506181a459e8c6ecab361f7e37a8695743094a8ef0c5",
+      "closed": 3
+    },
+    "Returning": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "Returning.v"
+      ],
+      "start": "2026-11-29T09:34:30.111977+00:00",
+      "end": "2026-11-29T09:34:38.192551+00:00",
+      "seconds": 8.08,
+      "exit": 0,
+      "log": "Returning.log",
+      "log_sha256": "18f2bccfb0bdf8b435275e11dd3da0225eb691f5c1ac8a9e8c7d426c3bc2c5b2",
+      "source_sha256": "c9a73e79428b31eda9b9bcb3354ce9eec20d6508dc53a46d852fc30927efef11",
+      "vo_sha256": "08a0806ef2b2dbf3b6cc7f26c363024ecee92339324e1017b6c47d0c200f6405",
+      "closed": 4
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-anchored-cut/check.sh",
+        "kernel",
+        "-norec",
+        "AnchoredCut.Port",
+        "-norec",
+        "AnchoredCut.Packet",
+        "-norec",
+        "AnchoredCut.Cut",
+        "-norec",
+        "AnchoredCut.At",
+        "-norec",
+        "AnchoredCut.Open",
+        "-norec",
+        "AnchoredCut.Slot",
+        "-norec",
+        "AnchoredCut.Context",
+        "-norec",
+        "AnchoredCut.Names",
+        "-norec",
+        "AnchoredCut.Route",
+        "-norec",
+        "AnchoredCut.Induction",
+        "-norec",
+        "AnchoredCut.AtBeta",
+        "-norec",
+        "AnchoredCut.BetaRows",
+        "-norec",
+        "AnchoredCut.Origin",
+        "-norec",
+        "AnchoredCut.Start",
+        "-norec",
+        "AnchoredCut.Block",
+        "-norec",
+        "AnchoredCut.Offer",
+        "-norec",
+        "AnchoredCut.Advance",
+        "-norec",
+        "AnchoredCut.Joined",
+        "-norec",
+        "AnchoredCut.PhysicalInstance",
+        "-norec",
+        "AnchoredCut.Rule",
+        "-norec",
+        "AnchoredCut.Tree",
+        "-norec",
+        "AnchoredCut.Selected",
+        "-norec",
+        "AnchoredCut.Returning"
+      ],
+      "start": "2026-11-29T09:34:38.193274+00:00",
+      "end": "2026-11-29T09:35:02.662121+00:00",
+      "seconds": 24.47,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "d9169c2328a1d64587cb4c25c47db796eef703f0d914d3ed49736263647c44ec"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "original-physical-beta",
+    "original-beta-contractum-trees",
+    "original-cut-allocation",
+    "original-block-shift-operand",
+    "original-block-shift-applications",
+    "original-offset-binders",
+    "original-fixed-block-frame",
+    "original-completed-offset",
+    "original-block-variable"
+  ],
+  "archive": "original-anchored-beta.tar.gz",
+  "archive_sha256": "2bb93a122a01ee041adb33623a8b8b1d62ce11c9deaeefa6050b6160f6c54229"
+}

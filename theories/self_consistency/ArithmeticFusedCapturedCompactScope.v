@@ -1,7 +1,7 @@
 (** Recover destination scope in the original compact worker. The finite
     recovery table is chosen at the price of the three actual fields. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticClauseFormula
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryProgram
  ArithmeticHereditaryFacts ArithmeticHereditaryCarrier ArithmeticTypedEnvironmentSyntax
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedCapturedCompactScope.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation src:=ArithmeticCheckerFacts.model.
 Local Abbreviation hm:=ArithmeticHereditaryFacts.model.
 Local Abbreviation hf:=ArithmeticHereditaryFacts.fact.
@@ -23,7 +23,6 @@ Local Abbreviation budget:=ArithmeticFusedAtomicAppendBudget.budget.
 Local Abbreviation scoped:=ArithmeticTypedEnvironmentSyntax.scoped.
 Local Abbreviation stored:=ArithmeticFusedClosureBudget.stored.
 Local Abbreviation val:=ArithmeticFusedRankOneReplaySyntax.sibling.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
 
 Definition inside G K b Y B R V U n k F (models:derives G (ArithmeticFusedClosureShiftModels.models K b Y))
  (mr:derives G (src B R (Succ B))) (mu:derives G (hm V R (Succ B) U (Succ V)))

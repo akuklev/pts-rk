@@ -1,0 +1,36 @@
+{
+  "budget": {
+    "cap_weekly_points": 20,
+    "scope": "account-wide, displayed precision",
+    "start": [
+      "2026-12-03T19:33:38.812Z",
+      1
+    ],
+    "last": [
+      "2026-12-03T20:31:53.376Z",
+      2
+    ],
+    "reset_unix": 1796889896
+  },
+  "arithmetic_receipt": "3c3fa6c82f48c8b39d6c227f638c67233de3fd0325be2559a3991bdc822af9c3",
+  "target_receipt": "ba84f389b679be19bfc47d7936989dc2902600443f034d53124795438a475852",
+  "target_predecessors": {
+    "step3-proof-specific": {
+      "receipt": "915c4bd0627dbecaeecaba347df14e6569ec71931eb4f03159d3a19060467d7d",
+      "archive": "9c0148331b66070fdd999012a58bac3b9dc4c9b2b75d64de5bcee2dc9d2c6221"
+    },
+    "step3-rank-fragment": {
+      "receipt": "3c3fa6c82f48c8b39d6c227f638c67233de3fd0325be2559a3991bdc822af9c3",
+      "archive": "318df2e440b84eb33f8a03f6d8dc8cfb45f10380aca016ac45f0b24591dd52ad"
+    }
+  },
+  "reproduction": {
+    "modules.py": "fad540987c8c20ebe808274914110b35d30fe110a21e271ec7aa04e19ed79ff4",
+    "verify.py": "cb3e703417add3d20a5962a21240cfb784efc337240a83a48292180fb4c6f337",
+    "verify_target.py": "fcdb64a7caa2697e2dbca198ff8432940bd62eb7b9d31a87b35c5ca5d9c258ee"
+  },
+  "development": {
+    "members_read_back": 272,
+    "sha256": "9eb6fe1ebf500002f9b80e00144e1a5c75080056245e597f2968ee2d36239676"
+  }
+}

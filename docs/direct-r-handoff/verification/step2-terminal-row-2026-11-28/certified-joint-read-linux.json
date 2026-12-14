@@ -1,0 +1,755 @@
+{
+  "additional_requested_roots": [
+    "NestedCert.Bundle",
+    "NestedCert.Cases",
+    "NestedCert.Leaves",
+    "NestedCert.Point",
+    "NestedCert.Price",
+    "NestedCert.Seed",
+    "NestedCert.Simultaneous"
+  ],
+  "all_requested_roots_checked": true,
+  "arch": "x86_64",
+  "archive": "certified-joint-read-linux.tar.gz",
+  "archive_sha256": "553c164a75ba29622d6e541c4f0b13885b4ecc61c0f5be04312e6493c8e78991",
+  "cached_provider_counts": {
+    "nov29-joint-read.KhANzMh5/final": 3209,
+    "nov29-operator-spine.0DGGGKdO/final": 2
+  },
+  "compiled": 19,
+  "compiled_units": {
+    "CertifiedJoint.Application": {
+      "closed": 3,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/CertifiedJoint/Application.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/CertifiedJoint.Application",
+      "end": "2026-11-29T17:09:33.276186+00:00",
+      "exit": 0,
+      "log_sha256": "e70ed2b02bbb05140ba7ad843b0286e87e58d01206b3dd29392066a9b0b9e012",
+      "object_sha256": "df345d8185d817aa159cfba610f430fc012dada9f3df72efe07d9b4706317983",
+      "seconds": 5.052,
+      "source_sha256": "33905303d57c5425bb08c8980acede001670cbcfd32e98221956a8312210737e",
+      "start": "2026-11-29T17:09:28.224629+00:00"
+    },
+    "CertifiedJoint.Interface": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/CertifiedJoint/Interface.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/CertifiedJoint.Interface",
+      "end": "2026-11-29T17:09:28.224109+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "e451270d67dba60eab341fe1aeaa78d856b58a2782b088341f9e4a2cd6d1a229",
+      "seconds": 3.4,
+      "source_sha256": "077770f515c0efc97729a5a11f1d9f23cbddff116b5aab54f08fffccb1470f88",
+      "start": "2026-11-29T17:09:24.823789+00:00"
+    },
+    "LocalLookup.CertifiedInduction": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/LocalLookup/CertifiedInduction.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/LocalLookup.CertifiedInduction",
+      "end": "2026-11-29T17:09:20.673450+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "68b035b193b24c215b61e6f923b3edb3f8e01dd3854c8beba7e2afe6dd8086cf",
+      "seconds": 3.389,
+      "source_sha256": "3f47da0aff8d7cec69c1d2d245c338b807033e3dc0d8758a80558e580df08654",
+      "start": "2026-11-29T17:09:17.284626+00:00"
+    },
+    "LocalLookup.CertifiedInput": {
+      "closed": 0,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/LocalLookup/CertifiedInput.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/LocalLookup.CertifiedInput",
+      "end": "2026-11-29T17:09:17.284069+00:00",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object_sha256": "cff660bd6e0608af00486f6cde3d63376ae04ad516bddafde38124151a25fd1b",
+      "seconds": 3.122,
+      "source_sha256": "9c858a75dbe12133b832f17636cbd0a6f642abf4658e5c726a7270511ed84d6a",
+      "start": "2026-11-29T17:09:14.161711+00:00"
+    },
+    "LocalLookup.CertifiedRead": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/LocalLookup/CertifiedRead.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/LocalLookup.CertifiedRead",
+      "end": "2026-11-29T17:09:37.907093+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "b9cad93b38447d8ed21f1825001fba18dfc2914bba34919cd731e3a749526784",
+      "seconds": 4.63,
+      "source_sha256": "d1cd96c16f0053658ac840b051254cd258430b32fa6119b3bdbfb4b89466cb0f",
+      "start": "2026-11-29T17:09:33.276813+00:00"
+    },
+    "LocalLookup.ReadContinuation": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/LocalLookup/ReadContinuation.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/LocalLookup.ReadContinuation",
+      "end": "2026-11-29T17:09:24.823200+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "495bd28acfe49adfdeb863df2af4e4a95aac0de40e53288ee480e524dc8ff020",
+      "seconds": 4.149,
+      "source_sha256": "7c4e0f998193eb7ddcfcaf08e3c4c51d51d44ae4474a7d4271967f6adcdd2741",
+      "start": "2026-11-29T17:09:20.674207+00:00"
+    },
+    "LocalLookup.RetainedInduction": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/LocalLookup/RetainedInduction.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/LocalLookup.RetainedInduction",
+      "end": "2026-11-29T17:09:14.161156+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "b8d4fa1cc774dd4853ab309f68b98cf49eb3e74eeac7ba9a5ab8dbdd2e93e0ea",
+      "seconds": 3.417,
+      "source_sha256": "6aa4d32faf71452aaee32bc24d52e834ca56f10b37b3c8dee8a89a3c19416076",
+      "start": "2026-11-29T17:09:10.744398+00:00"
+    },
+    "NestedCert.Access": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/NestedCert/Access.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/NestedCert.Access",
+      "end": "2026-11-29T17:09:02.440271+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "353fb90663b73a4aeefa8f0ad85b2eae59d6babd95b0586eb266e654b5fe19a5",
+      "seconds": 5.302,
+      "source_sha256": "14e73b6b1a3abcb4fff1e09b56ba84a89ff04d8beb0cbfd02dc3814b56c77071",
+      "start": "2026-11-29T17:08:57.138348+00:00"
+    },
+    "NestedCert.Bundle": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/NestedCert/Bundle.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/NestedCert.Bundle",
+      "end": "2026-11-29T17:08:39.402291+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "e634f25f8168dbbc786a7e100aff879daccf13597e73b069888888bfc64ba7d0",
+      "seconds": 3.31,
+      "source_sha256": "044f018745fcdf41c61eacfee49da200fc20779e3e83e49a4a7a6b03e986eeeb",
+      "start": "2026-11-29T17:08:36.092641+00:00"
+    },
+    "NestedCert.Cases": {
+      "closed": 3,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/NestedCert/Cases.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/NestedCert.Cases",
+      "end": "2026-11-29T17:08:52.546274+00:00",
+      "exit": 0,
+      "log_sha256": "e70ed2b02bbb05140ba7ad843b0286e87e58d01206b3dd29392066a9b0b9e012",
+      "object_sha256": "7e9ad9ea91e05ffc7a39f4db5835926db9f8431cca3a9021980d482e4007ccb6",
+      "seconds": 8.897,
+      "source_sha256": "91dd026d22c0e983bcd77053f9a618a24c95d6a81ef596121f081bededcf7ae3",
+      "start": "2026-11-29T17:08:43.649087+00:00"
+    },
+    "NestedCert.Descent": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/NestedCert/Descent.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/NestedCert.Descent",
+      "end": "2026-11-29T17:09:06.337261+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "7d0ec49ad34f82026e51fb67437fee6bd775c283efef797ed8be30c6dbb3e0b4",
+      "seconds": 3.896,
+      "source_sha256": "1a90d4631451b17cfbfdbf67e0ade75333a3e73768253f96efa44e3f43e7ee02",
+      "start": "2026-11-29T17:09:02.440789+00:00"
+    },
+    "NestedCert.Leaves": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/NestedCert/Leaves.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/NestedCert.Leaves",
+      "end": "2026-11-29T17:08:43.648397+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "28e26df33b9ba689ea6e55187a2fece88d11df139153ad291f4b8e6dff9306f2",
+      "seconds": 4.246,
+      "source_sha256": "bdb280d850ca84f229e7342d518ae7bf57252ba3cdc7446f919543ddc9d47495",
+      "start": "2026-11-29T17:08:39.402868+00:00"
+    },
+    "NestedCert.Memo": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/NestedCert/Memo.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/NestedCert.Memo",
+      "end": "2026-11-29T17:08:15.823851+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "71d7764a3f35037f4c9467c16e4463b2a06b357bf511d1e6ea57dc0316a7ac7f",
+      "seconds": 3.861,
+      "source_sha256": "1fcfe94b0d586329e7e256ad00703849bc6fa2d5091a1a576918181e3cc0d1af",
+      "start": "2026-11-29T17:08:11.962426+00:00"
+    },
+    "NestedCert.Point": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/NestedCert/Point.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/NestedCert.Point",
+      "end": "2026-11-29T17:08:36.092127+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "96fbdf0004741fb6f620996499b098c041238422f0b3fcd6d65d957113ad5d81",
+      "seconds": 4.229,
+      "source_sha256": "9345d83a9b869577e7bcae647366da7b911bf8465bd6165567754372dc62e003",
+      "start": "2026-11-29T17:08:31.863210+00:00"
+    },
+    "NestedCert.Price": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/NestedCert/Price.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/NestedCert.Price",
+      "end": "2026-11-29T17:09:10.743850+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "83d42710fde90a4c07d69dd9b911cf314a1ece503b4567b5ebbd7f0cdc01ac5e",
+      "seconds": 4.406,
+      "source_sha256": "fa5901ff29dc9212c1fbb50c361f3e1644f06e9465243e063a8f94cee7542f86",
+      "start": "2026-11-29T17:09:06.337784+00:00"
+    },
+    "NestedCert.Rows": {
+      "closed": 4,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/NestedCert/Rows.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/NestedCert.Rows",
+      "end": "2026-11-29T17:08:27.634490+00:00",
+      "exit": 0,
+      "log_sha256": "9bba335e4fbeebb6ca42cfe898422b70364a0a5740f29ffc5dfb35fdcac3df9c",
+      "object_sha256": "82679971a28470b910a17491d00551076dc1e0ec8aad1d1e121fefd1962adb86",
+      "seconds": 5.698,
+      "source_sha256": "ef9febc0610849bb542b2cfd8a9d4bed98b3d386ab70bf9497a1f254d4654e41",
+      "start": "2026-11-29T17:08:21.936276+00:00"
+    },
+    "NestedCert.Seed": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/NestedCert/Seed.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/NestedCert.Seed",
+      "end": "2026-11-29T17:08:31.862607+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "af9ed784ef3c571709d3b2dd3d908a9c80f7d69d0ed813417acca3ebbce1499b",
+      "seconds": 4.228,
+      "source_sha256": "5fb1a2831e82ef539cb5ee068f94c61d3807d8ababd02eeeca208c060ac6095a",
+      "start": "2026-11-29T17:08:27.635067+00:00"
+    },
+    "NestedCert.Simultaneous": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/NestedCert/Simultaneous.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/NestedCert.Simultaneous",
+      "end": "2026-11-29T17:08:57.137719+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "28b243c1fdc5508a90d13ee71ec780f62649af14a4cfd4859c04de8706a1cf41",
+      "seconds": 4.591,
+      "source_sha256": "b478d633fa0ff28915e8b6b57badb7674a348fc06826579e33ebcd1053ee2d25",
+      "start": "2026-11-29T17:08:52.546842+00:00"
+    },
+    "NestedCert.Table": {
+      "closed": 3,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/src/NestedCert/Table.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-certified-read.DIsVlJ0I/final/run/compile/NestedCert.Table",
+      "end": "2026-11-29T17:08:21.935688+00:00",
+      "exit": 0,
+      "log_sha256": "e70ed2b02bbb05140ba7ad843b0286e87e58d01206b3dd29392066a9b0b9e012",
+      "object_sha256": "aa887760157de2b5cce89fcaeff2fe3bd894230dc69e8810ac4a9cc1480c328b",
+      "seconds": 6.111,
+      "source_sha256": "b730e0f157b143538be87f495f70dca3fd81c86d301dbf068f4e685e4deaa582",
+      "start": "2026-11-29T17:08:15.824380+00:00"
+    }
+  },
+  "compiler_manifest_sha256": "eae780856b879770c327395d9575f1f4ba447b91377ef2b2dd3cca05762f827f",
+  "covered_by_prior_only": 3126,
+  "direct_imports": 69957,
+  "end": "2026-11-29T17:09:58.300645+00:00",
+  "endpoint_closure_libraries": 3221,
+  "endpoint_types_sha256": "ce40a2f7b2850ba8324a9b68a195285a33bd700e7867e31c8154fe4dc9e94046",
+  "endpoints": [
+    "CertifiedJoint.Application.at_data",
+    "CertifiedJoint.Application.at_node",
+    "CertifiedJoint.Application.joint",
+    "CertifiedJoint.Interface.history",
+    "LocalLookup.CertifiedInduction.direct",
+    "LocalLookup.CertifiedRead.advance",
+    "LocalLookup.CertifiedRead.compare",
+    "LocalLookup.ReadContinuation.certified",
+    "LocalLookup.ReadContinuation.weak",
+    "LocalLookup.RetainedInduction.direct",
+    "NestedCert.Access.visit",
+    "NestedCert.Access.normal_children",
+    "NestedCert.Bundle.schema",
+    "NestedCert.Cases.child",
+    "NestedCert.Cases.application",
+    "NestedCert.Cases.critical",
+    "NestedCert.Descent.certificate",
+    "NestedCert.Descent.twice",
+    "NestedCert.Leaves.leaf_instance",
+    "NestedCert.Memo.record",
+    "NestedCert.Memo.use",
+    "NestedCert.Point.record",
+    "NestedCert.Point.saved",
+    "NestedCert.Price.cost",
+    "NestedCert.Price.at_stage",
+    "NestedCert.Rows.app_row",
+    "NestedCert.Rows.operator_child",
+    "NestedCert.Rows.result_child",
+    "NestedCert.Rows.good",
+    "NestedCert.Seed.nonapp",
+    "NestedCert.Simultaneous.at_typing",
+    "NestedCert.Simultaneous.simultaneous",
+    "NestedCert.Table.allocate",
+    "NestedCert.Table.unfold_row",
+    "NestedCert.Table.enter"
+  ],
+  "evidence_archive_sha256": "553c164a75ba29622d6e541c4f0b13885b4ecc61c0f5be04312e6493c8e78991",
+  "exact_declarations": {
+    "CertifiedRead.advance": ": forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)\n         (p : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)\n         (R : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),\n       Stage.ready G (OperatorInput.frame p) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G\n         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model (p 14) R\n            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (p 14))) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (Projected.Projected.model (p 14) R (p 15)) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (Table.model (OperatorInput.frame p) (p 16)) ->\n       CertifiedRead.remaining G p R -> CertifiedInduction.advance G p",
+    "CertifiedRead.compare": ": forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)\n         (p : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term)\n         (R : ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term) (mode : bool)\n         (z : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),\n       Stage.ready G (OperatorInput.frame p) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G\n         (ArithmeticCheckerFacts.ArithmeticCheckerFacts.model (p 14) R\n            (ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.Succ (p 14))) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (Projected.Projected.model (p 14) R (p 15)) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (Table.model (OperatorInput.frame p) (p 16)) ->\n       CertifiedRead.remaining G p R ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (CertifiedInput.input mode p z) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (JointInput.result p z)",
+    "ReadContinuation.certified": ": forall (G : list ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.formula)\n         (p z : nat -> ElementaryArithmeticSyntax.ElementaryArithmeticSyntax.term),\n       CertifiedInduction.smaller G p (z 0) ->\n       ElementaryArithmetic.ElementaryArithmetic.derives G (CertifiedInput.bit p z) ->\n       ReadContinuation.continuation G p z"
+  },
+  "fresh_receipt_reports": 35,
+  "host": "l2hab",
+  "inherited_receipt_reports": 0,
+  "joined_references": {
+    "CertifiedJoint.Application": [
+      "CertifiedJoint.Interface.history",
+      "NestedCert.Access.visit",
+      "JointApp.Inputs.operator_input",
+      "JointApp.Inputs.operand_input"
+    ],
+    "CertifiedJoint.Interface": [
+      "NestedCert.Descent.certificate"
+    ],
+    "LocalLookup.CertifiedInduction": [
+      "LocalLookup.RetainedInduction.direct"
+    ],
+    "LocalLookup.CertifiedRead": [
+      "LocalLookup.CertifiedInduction.direct",
+      "LocalLookup.CertifiedRead.advance",
+      "LocalLookup.ReadContinuation.certified",
+      "LocalLookup.ReadContinuation.atom_wrapper",
+      "LocalLookup.ReadContinuation.weak",
+      "CertifiedJoint.Application.joint"
+    ]
+  },
+  "kernel_checked": 104,
+  "kernel_manifest_sha256": "fa5e39083f5de63190c89b96afd3347a84d9f7be4d352299ec42b5c6793840ac",
+  "kernel_seconds": 16.413,
+  "loaded": 3230,
+  "mac_archive_sha256": "0adb21dbaaeb3519f359d8d648043979c012be82ecaa37e4849920961b1cc1d7",
+  "mac_graph_sha256": "05ce8763f7785cbf9bedc8bbadebe33c93aa770543af9d6047913fa95fa3c307",
+  "mac_receipt_sha256": "04ade18101b8ec85beaa29830233ae8e4970d9b2893b901ef8b1bde6f0cee9d9",
+  "native_compile_order": [
+    "NestedCert.Memo",
+    "NestedCert.Table",
+    "NestedCert.Rows",
+    "NestedCert.Seed",
+    "NestedCert.Point",
+    "NestedCert.Bundle",
+    "NestedCert.Leaves",
+    "NestedCert.Cases",
+    "NestedCert.Simultaneous",
+    "NestedCert.Access",
+    "NestedCert.Descent",
+    "NestedCert.Price",
+    "LocalLookup.RetainedInduction",
+    "LocalLookup.CertifiedInput",
+    "LocalLookup.CertifiedInduction",
+    "LocalLookup.ReadContinuation",
+    "CertifiedJoint.Interface",
+    "CertifiedJoint.Application",
+    "LocalLookup.CertifiedRead"
+  ],
+  "native_kernel_manifest_member": "run/evidence/kernel-manifest.json",
+  "native_type_log_member": "run/logs/endpoint-types.log",
+  "original_mac_kernel_log_sha256": "72d45e71da217c429a4ba611f17ce71a8277bc9c80d86e78ee58e00b0e1c0bbf",
+  "parent_receipt_sha256": "2105ce6ae6e8e306e44b5a35dce1a0cf88be2e44f222c7511a1d1952d9e39619",
+  "phase": "final",
+  "preflight_seconds": 2.23,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pristine_log_sha256": "32b615323d3e3a6e9f279b8c9ffd028c2208bec49d6c8015cda4502ea0e49130",
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "project_head_at_intake": "2990dd552",
+  "providers": {
+    "nov29-joint-read.KhANzMh5/final": {
+      "archive_sha256": "c4b5c34f0dbfecb77cf0df5336d463de7862c61ec8e72dc7ddc40ca9b918e3fa",
+      "kernel_manifest_sha256": "1c1ae018b59ee46e9d2fe9d319f26de9b9e173dc62071679be3134d0bc7e99d6",
+      "source_manifest_sha256": "fc46835a86db9cd189be777c7589de043be0d61eb4d6b529e48e82820261cff7"
+    },
+    "nov29-operator-spine.0DGGGKdO/final": {
+      "archive_sha256": "79ee836a09e425dd25fba2d893ad33ad8d53de192dbcd1fed2275cc711ffbc4c",
+      "kernel_manifest_sha256": "2207bef2d34993ba6a68f7b31332e76b56fec0577c19b65b6533c3b1b449d817",
+      "source_manifest_sha256": "a8f09159c0290b9f46f3b48cfab5dd54224d80f7e683dd1335a20bbac13011aa"
+    }
+  },
+  "public_snapshot_reconciliation": {
+    "byte_identical_nonroots": 3211,
+    "independent_graph_sha256": "5ea5287d3d84ac93b8efbab36e23f4fbc774e5734fdc83a4694bba3b8dc1dd07",
+    "public_archive_sha256": "0adb21dbaaeb3519f359d8d648043979c012be82ecaa37e4849920961b1cc1d7",
+    "public_receipt_sha256": "04ade18101b8ec85beaa29830233ae8e4970d9b2893b901ef8b1bde6f0cee9d9",
+    "roots": {
+      "CertifiedJoint.Application": {
+        "glob_sha256": "4c863682a99f05e39a589732dd4273b7782d9c3f58b706c99d26ba21161894b9",
+        "independent_object_sha256": "7c13e029390570826b35c4b405de6d2f07bf11f21e83daa5068cfdbb53dbd23c",
+        "public_object_sha256": "81696a880140eb7b361908d303db1e96e4da3a2ce722ac3df0cd76451697ea5e",
+        "source_sha256": "33905303d57c5425bb08c8980acede001670cbcfd32e98221956a8312210737e"
+      },
+      "CertifiedJoint.Interface": {
+        "glob_sha256": "ed49e0e0afd365d70f083d1e2da19a8349b33157660f472a35c9457fe3340f9d",
+        "independent_object_sha256": "e0bfc2ea250654f0fa3148f0d03aab5e00be463b40571238f3a26d9c722a345a",
+        "public_object_sha256": "3e0d980b4d9576cc7e2d79aaca05ec7290bbd7849c586986dd7dafd4ef53f83a",
+        "source_sha256": "077770f515c0efc97729a5a11f1d9f23cbddff116b5aab54f08fffccb1470f88"
+      },
+      "LocalLookup.CertifiedInduction": {
+        "glob_sha256": "043f08dd267d0c405d2bcc2aa69a83d934cd914b0fdec49874c5cb75d0857d26",
+        "independent_object_sha256": "384ed880231b2f9757d1df1072482996e9eed4dc54c2e2c9ce91fe89d202bf91",
+        "public_object_sha256": "c5f7cc4e8d27b58a5ac023a04a0cc725287c06c14b51f96fbf0c1d4dcf5893e3",
+        "source_sha256": "3f47da0aff8d7cec69c1d2d245c338b807033e3dc0d8758a80558e580df08654"
+      },
+      "LocalLookup.CertifiedInput": {
+        "glob_sha256": "74562ab8f7457799ff97ae54e48884fe5e858ecb83514aa572eefcc259971781",
+        "independent_object_sha256": "05a8f9f2225399092e32cb39e67d5b0be35cae79cea507e5676ba9198e4fc85d",
+        "public_object_sha256": "3e136f88e85a4c873960c7df2b22def4e1faaafea8236e92059cfd438f332a80",
+        "source_sha256": "9c858a75dbe12133b832f17636cbd0a6f642abf4658e5c726a7270511ed84d6a"
+      },
+      "LocalLookup.CertifiedRead": {
+        "glob_sha256": "c98f995c2d95752cf7a0f415b91dcf428475d3a46941d9c45f14fd3cd337b1a0",
+        "independent_object_sha256": "81fec52df18c75713d7da9784f80582fbbd486289f528f3df4fc0ccdb3ccef60",
+        "public_object_sha256": "1fa177d1442e093851cc85dbe56d348b138fd0875897c9b5f4628450b78b8e0f",
+        "source_sha256": "d1cd96c16f0053658ac840b051254cd258430b32fa6119b3bdbfb4b89466cb0f"
+      },
+      "LocalLookup.ReadContinuation": {
+        "glob_sha256": "b511bac103eac126caa9c9139cd04fb7db9a5f61590c7d73eabdafb70104a5ec",
+        "independent_object_sha256": "be5e5a5c2acbe608ed1faba0f12fadc89f8bcfe04c8a4e905495b02c05ce5e94",
+        "public_object_sha256": "d5a56db9ac11aae9d298c8468db8b77ea317736145bcea802934c5be158678d6",
+        "source_sha256": "7c4e0f998193eb7ddcfcaf08e3c4c51d51d44ae4474a7d4271967f6adcdd2741"
+      },
+      "LocalLookup.RetainedInduction": {
+        "glob_sha256": "541badf951d05b83fbf0a9d1b74ec8f13830838e792010644ebbb757f0987e22",
+        "independent_object_sha256": "ab391128a6a696e1799cf9b9ac67e1c9e02216aaa73ea2b8f9ccde5ff769c5ac",
+        "public_object_sha256": "79c69c1848f53ffeb690060230734b9533b050ef33338b89cea338dba828e3a9",
+        "source_sha256": "6aa4d32faf71452aaee32bc24d52e834ca56f10b37b3c8dee8a89a3c19416076"
+      },
+      "NestedCert.Access": {
+        "glob_sha256": "9fd3bf4f60e74edae438b667be05492322e982443e23338786d1a74f2d09738d",
+        "independent_object_sha256": "5c9d3e79a702f1caf803ba1a05195579ba046b4e1fba28627a4f76f44024443f",
+        "public_object_sha256": "fbba09cf16a57022a64c96d0d0015348708c498524832423f46553951eadb8ee",
+        "source_sha256": "14e73b6b1a3abcb4fff1e09b56ba84a89ff04d8beb0cbfd02dc3814b56c77071"
+      },
+      "NestedCert.Bundle": {
+        "glob_sha256": "613033731caadfc05bc812e6b582e00c53c572dc3b6f74069f19883947427a2a",
+        "independent_object_sha256": "3538faf6106bda15c2f07e5bae16165fc3013f96e6abee5b35c0440564a60e2d",
+        "public_object_sha256": "1fd6aaa5cb9fd8ac8b463c5fdefd50730795dcb101cc335cb0a38cffae362366",
+        "source_sha256": "044f018745fcdf41c61eacfee49da200fc20779e3e83e49a4a7a6b03e986eeeb"
+      },
+      "NestedCert.Cases": {
+        "glob_sha256": "3efc93d400a19e9bdcfbe02d0b135f52ffe5b24807b5d0ef61eae8b399c357f4",
+        "independent_object_sha256": "5c799523488822cdcef800497070a5ab9c506a61f4a6ebf7a92ebe14815885b8",
+        "public_object_sha256": "0c46b82a8d76972123e9254ab01f9b9f3262be1d82bbfb4a5d36f06f556d0bde",
+        "source_sha256": "91dd026d22c0e983bcd77053f9a618a24c95d6a81ef596121f081bededcf7ae3"
+      },
+      "NestedCert.Descent": {
+        "glob_sha256": "d2d4e47875d1b6bde9a688d90105b99750a1bc2700df1a1f71244049faf0ae05",
+        "independent_object_sha256": "49eb68a3753ff2b872170cb192eeef0a005c6a4348058f22224192ae63df2d99",
+        "public_object_sha256": "f650470d57211aa469f60b131bfe447cb4e6846b39c2d2d27380fe7e7050b2bf",
+        "source_sha256": "1a90d4631451b17cfbfdbf67e0ade75333a3e73768253f96efa44e3f43e7ee02"
+      },
+      "NestedCert.Leaves": {
+        "glob_sha256": "2f4a052661bfa8b58cce8272230331da92c04b552150dc19bc5485c6d68140ed",
+        "independent_object_sha256": "97dc81467e79dfc8e52607c75f012b4f5b509b5b0bc5942315217b3f30fb4106",
+        "public_object_sha256": "d8b4ef69a3d4364b44bbc11c0bfa7b8913612f81a4679a25837d0cf0d82781cb",
+        "source_sha256": "bdb280d850ca84f229e7342d518ae7bf57252ba3cdc7446f919543ddc9d47495"
+      },
+      "NestedCert.Memo": {
+        "glob_sha256": "1486b76c6ddb63d7fed924a64c2f51b7e61de7ef068b9ba3361dbf1544562faf",
+        "independent_object_sha256": "aa872a7a245efb9caab1497fe00595d79d77c30fa8c47aaa60caa33923e6e36b",
+        "public_object_sha256": "bf7f1238da7a6d8f14b1f774c3f310e5a7544a3a825282a30899a566d179b826",
+        "source_sha256": "1fcfe94b0d586329e7e256ad00703849bc6fa2d5091a1a576918181e3cc0d1af"
+      },
+      "NestedCert.Point": {
+        "glob_sha256": "ec62712fe38ca0e15715d5b74e668a04c249ee86eff2273118bed86c1c8f2691",
+        "independent_object_sha256": "69685c5b1320aa1dc8b2053a7ac4a5d0537e2249211968aaf38f5bec09dc09fb",
+        "public_object_sha256": "8598c739b408b9f3fb487803925e0a3db9da4a93dc650b08afb519ea31d156c6",
+        "source_sha256": "9345d83a9b869577e7bcae647366da7b911bf8465bd6165567754372dc62e003"
+      },
+      "NestedCert.Price": {
+        "glob_sha256": "f550aaa221368de69d08260c64c8595a2585d11fc239ef740bf062bf2b85c21b",
+        "independent_object_sha256": "55f970f132909cfc46f837fac1abb9c20a413fbf80f38fa2bdd1157bb079b2d5",
+        "public_object_sha256": "97ae7b89f3d8145f61888b7b58102da9b4574518c0efb171e05f244ffa5758d6",
+        "source_sha256": "fa5901ff29dc9212c1fbb50c361f3e1644f06e9465243e063a8f94cee7542f86"
+      },
+      "NestedCert.Rows": {
+        "glob_sha256": "cf4ebbd31e2ecee1b230fef186265bcee16eaa0dad04a3053393025f33996447",
+        "independent_object_sha256": "b3834a74e0cabad5e7275e031dd7bce301e20dd4fd01894762e9b1357df6fc7f",
+        "public_object_sha256": "3e42e956509e7e05936aa27c46a2103d907e9dfcb25fe9b087ec9e15e567fe3a",
+        "source_sha256": "ef9febc0610849bb542b2cfd8a9d4bed98b3d386ab70bf9497a1f254d4654e41"
+      },
+      "NestedCert.Seed": {
+        "glob_sha256": "2c01582f9be1e7a3c15d92c430ebccbba49cf13223f9443f771a53563669e246",
+        "independent_object_sha256": "66078d59d0f632dc55cbde37d3d434f9abe40b1ef149d0c6f2eb9d1801672c14",
+        "public_object_sha256": "3d907a9f54da393bf73298a624b0af7b810c93a44fee44aad864508ab7b3a3a0",
+        "source_sha256": "5fb1a2831e82ef539cb5ee068f94c61d3807d8ababd02eeeca208c060ac6095a"
+      },
+      "NestedCert.Simultaneous": {
+        "glob_sha256": "b2a994c9b6b4b6a76503a10148a67a3b8a161f983860d28d0adaafe929e89e61",
+        "independent_object_sha256": "4a5943aa5a3b0acb0e19f461f7069376360a5affaeb5d3f7133d60240b530230",
+        "public_object_sha256": "bb30a4e3c61cbf664a80bf909034f683381d0345306c16045ac5a120d45e367b",
+        "source_sha256": "b478d633fa0ff28915e8b6b57badb7674a348fc06826579e33ebcd1053ee2d25"
+      },
+      "NestedCert.Table": {
+        "glob_sha256": "ba8174e03dbb3b098149c0b896399da6a1cec0e28456449fcc4d00f42c7a11be",
+        "independent_object_sha256": "12f05b6dbd5acd1aad07718729a79a0febbe729c99ff65a3f91335d842538e7d",
+        "public_object_sha256": "3f9d4b1499b04c873a2548aa54b71fd93eafe7bfb0d8bfac3fed889bbbf8ba31",
+        "source_sha256": "b730e0f157b143538be87f495f70dca3fd81c86d301dbf068f4e685e4deaa582"
+      }
+    }
+  },
+  "reused": 3211,
+  "root_source_sha256": {
+    "CertifiedJoint.Application": "33905303d57c5425bb08c8980acede001670cbcfd32e98221956a8312210737e",
+    "CertifiedJoint.Interface": "077770f515c0efc97729a5a11f1d9f23cbddff116b5aab54f08fffccb1470f88",
+    "LocalLookup.CertifiedInduction": "3f47da0aff8d7cec69c1d2d245c338b807033e3dc0d8758a80558e580df08654",
+    "LocalLookup.CertifiedInput": "9c858a75dbe12133b832f17636cbd0a6f642abf4658e5c726a7270511ed84d6a",
+    "LocalLookup.CertifiedRead": "d1cd96c16f0053658ac840b051254cd258430b32fa6119b3bdbfb4b89466cb0f",
+    "LocalLookup.ReadContinuation": "7c4e0f998193eb7ddcfcaf08e3c4c51d51d44ae4474a7d4271967f6adcdd2741",
+    "LocalLookup.RetainedInduction": "6aa4d32faf71452aaee32bc24d52e834ca56f10b37b3c8dee8a89a3c19416076",
+    "NestedCert.Access": "14e73b6b1a3abcb4fff1e09b56ba84a89ff04d8beb0cbfd02dc3814b56c77071",
+    "NestedCert.Bundle": "044f018745fcdf41c61eacfee49da200fc20779e3e83e49a4a7a6b03e986eeeb",
+    "NestedCert.Cases": "91dd026d22c0e983bcd77053f9a618a24c95d6a81ef596121f081bededcf7ae3",
+    "NestedCert.Descent": "1a90d4631451b17cfbfdbf67e0ade75333a3e73768253f96efa44e3f43e7ee02",
+    "NestedCert.Leaves": "bdb280d850ca84f229e7342d518ae7bf57252ba3cdc7446f919543ddc9d47495",
+    "NestedCert.Memo": "1fcfe94b0d586329e7e256ad00703849bc6fa2d5091a1a576918181e3cc0d1af",
+    "NestedCert.Point": "9345d83a9b869577e7bcae647366da7b911bf8465bd6165567754372dc62e003",
+    "NestedCert.Price": "fa5901ff29dc9212c1fbb50c361f3e1644f06e9465243e063a8f94cee7542f86",
+    "NestedCert.Rows": "ef9febc0610849bb542b2cfd8a9d4bed98b3d386ab70bf9497a1f254d4654e41",
+    "NestedCert.Seed": "5fb1a2831e82ef539cb5ee068f94c61d3807d8ababd02eeeca208c060ac6095a",
+    "NestedCert.Simultaneous": "b478d633fa0ff28915e8b6b57badb7674a348fc06826579e33ebcd1053ee2d25",
+    "NestedCert.Table": "b730e0f157b143538be87f495f70dca3fd81c86d301dbf068f4e685e4deaa582"
+  },
+  "roots": [
+    "CertifiedJoint.Application",
+    "CertifiedJoint.Interface",
+    "LocalLookup.CertifiedInduction",
+    "LocalLookup.CertifiedInput",
+    "LocalLookup.CertifiedRead",
+    "LocalLookup.ReadContinuation",
+    "LocalLookup.RetainedInduction",
+    "NestedCert.Access",
+    "NestedCert.Bundle",
+    "NestedCert.Cases",
+    "NestedCert.Descent",
+    "NestedCert.Leaves",
+    "NestedCert.Memo",
+    "NestedCert.Point",
+    "NestedCert.Price",
+    "NestedCert.Rows",
+    "NestedCert.Seed",
+    "NestedCert.Simultaneous",
+    "NestedCert.Table"
+  ],
+  "scope": "ReadContinuation.certified constructs the continuation from the smaller certified induction hypothesis and endpoint bit. CertifiedJoint.Application uses Access.visit and Interface.history for both actual children. The residual reduces to the lambda clause and signed weak cases for ReadN, and to the product clause for ReadA. The comparison requires readiness, ordinary/projected models, a model for the certified table, the residual and the certified input. The normalized-typing entry NestedCert.Simultaneous.at_typing retains Point.cut.",
+  "seconds": 108.569,
+  "source_archive_member": "sources.tar.gz",
+  "source_manifest_sha256": "d57dae8bc97c1ca7d7459057d1c17c448219bb15863f6f664826020cbd16cb0f",
+  "source_order": [
+    "NestedCert.Memo",
+    "NestedCert.Table",
+    "NestedCert.Rows",
+    "NestedCert.Seed",
+    "NestedCert.Point",
+    "NestedCert.Bundle",
+    "NestedCert.Leaves",
+    "NestedCert.Cases",
+    "NestedCert.Simultaneous",
+    "NestedCert.Access",
+    "NestedCert.Descent",
+    "NestedCert.Price",
+    "LocalLookup.RetainedInduction",
+    "LocalLookup.CertifiedInput",
+    "LocalLookup.CertifiedInduction",
+    "LocalLookup.ReadContinuation",
+    "CertifiedJoint.Interface",
+    "CertifiedJoint.Application",
+    "LocalLookup.CertifiedRead"
+  ],
+  "source_receipt": "certified-joint-read.json",
+  "sources_archive_sha256": "5b315e6d35ec70ed58049534ebb5b2c11bcbb8a81d5748d39cb5d388ef8fa9f2",
+  "start": "2026-11-29T17:08:09.731743+00:00",
+  "supplement_receipt_sha256": "cdc890877fa6efbab04a96271c1ee4b31a7fce9ab748a0233f8f579bffcbd6fc",
+  "support_reports": 0,
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "type_assertions_sha256": "a8b8b5143fe1c79bee90d10ff8fd79ca334e8e167cd059ec370692b47aaeaf66",
+  "uncovered": 0,
+  "verified_local": "2026-11-29T17:10:16.390817+00:00",
+  "warm_seconds": 85.945
+}

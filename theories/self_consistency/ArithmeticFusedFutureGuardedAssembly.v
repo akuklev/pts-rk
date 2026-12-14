@@ -1,7 +1,7 @@
 (** Use the actual retained child frame to type the computed product and
     lambda at all guarded worlds.  The child's future range is unchanged. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions
  ArithmeticArgumentPruning ArithmeticBinaryConstructors
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup
@@ -18,7 +18,7 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation modal:=ArithmeticFusedFutureGuardedBinder.parameters.
 Local Abbreviation strong s v:=(ArithmeticFusedFutureGuardedResult.point (local s v) (worlds s v)).
@@ -26,7 +26,6 @@ Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation srcb:=ArithmeticTypingOffsetParameters.src_bound.
 Local Abbreviation sort g:=(unary TSort g).
 Local Abbreviation grade s g i:=(fact (syntax_table (classifier s)) (Succ (syntax_bound (classifier s))) Natural [g;i]).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Lemma original_ren s op xs f:rename_formula f (fact (ArithmeticTypingOffsetParameters.src_original (target s))
  (Succ (srcb (target s))) op xs)=fact (ArithmeticTypingOffsetParameters.src_original (target (move_setup f s)))
  (Succ (srcb (target (move_setup f s)))) op (map (rename_term f) xs).

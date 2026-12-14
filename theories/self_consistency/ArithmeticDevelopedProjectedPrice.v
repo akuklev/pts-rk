@@ -15,7 +15,7 @@ Local Abbreviation it:=iterate. Local Abbreviation sh:=ArithmeticTypedSourcePara
 Local Abbreviation pay:=ArithmeticNeutralSquarePrice.paid. Local Abbreviation tiny:=ArithmeticGreedyBoundedEndpoint.seed.
 Local Ltac grow a:=eapply transitive;[exact a|apply height_monotone;lia].
 Local Opaque iterate.
-Theorem fee G v p n y len z H (trace:derives G(tr(dst v)p n y len z H)):derives G(pay(bill(sh(dst v)p)n z len v)(it 850 v)).
+Theorem bill_bound G v p n y len z H (trace:derives G(tr(dst v)p n y len z H)):derives G(Le(bill(sh(dst v)p)n z len v)(it 717 v)).
 Proof.
  pose(end0:=and_right _ _ _ trace).
  pose(nn:=transitive _ _ _ _ (ArithmeticAdditionCancellation.extend_right G n z)end0).
@@ -31,6 +31,11 @@ Proof.
   - grow gr. - grow raw. - grow forms. - apply reflexive.
   - grow(and_left _ _ _ cc). - grow(and_right _ _ _ cc).
   - unfold dst in nn;grow nn. - grow length. - destruct i;apply zero. }
+ exact b.
+Qed.
+Theorem fee G v p n y len z H (trace:derives G(tr(dst v)p n y len z H)):derives G(pay(bill(sh(dst v)p)n z len v)(it 850 v)).
+Proof.
+ pose(b:=bill_bound _ _ _ _ _ _ _ _ trace).
  apply and_intro.
  - eapply transitive with(t:=it(58+717)v);[rewrite iterate_add;exact(ArithmeticFusedZeroBinderPrice.one _ _ ArithmeticConstructedStandardReadbackSyntax.syntax_bound_subst ArithmeticGreedyLocalPrice.syntax_height _ _ _ b)|apply height_monotone;lia].
  - eapply transitive with(t:=it(132+717)v);[rewrite iterate_add;exact(ArithmeticFusedZeroBinderPrice.one _ _ ArithmeticConstructedStandardReadbackSyntax.normal_bound_subst ArithmeticGreedyLocalPrice.normal_height _ _ _ b)|apply height_monotone;lia].

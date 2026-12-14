@@ -1,7 +1,7 @@
 (** At a captured application consume the two actual graded operand
     witnesses. The original closure and all of its body grade witnesses
     are obtained by opening the function's selective origin. *)
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticEquality ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticOffsetIdentityBudget
  ArithmeticFusedZeroSelection ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext
@@ -24,7 +24,7 @@ Local Abbreviation one:=(Succ Zero).
 Local Abbreviation sort:=(ArithmeticCheckerProgram.unary StructuralCodes.TSort).
 Local Abbreviation ext:=(ArithmeticCheckerProgram.binary StructuralCodes.GExtend).
 Local Abbreviation MR:=ArithmeticFusedMemoryResult.point.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
+Import EAProofTactics.ProjectField.
 Local Lemma local_inst L t:ArithmeticFusedMemoryResult.E.sub (replace_zero t)
    (ArithmeticFusedMemoryResult.E.ren Datatypes.S L)=L.
 Proof.

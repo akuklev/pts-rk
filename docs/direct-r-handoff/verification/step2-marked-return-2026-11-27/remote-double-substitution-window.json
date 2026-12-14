@@ -1,0 +1,228 @@
+{
+  "status": "diagnostic-errors",
+  "end": "2026-11-28T12:23:12.902224+00:00",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/double-substitution-window-243ef649",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "snapshot_sha256": "243ef6495bea47c9af0d5110d0a80735dbbd57dc5a480a09032cb4e2d9b73556",
+  "archive_sha256": "2a722faf3a54c1b4711e4b91ecb3d6a0edfc13e330217588c3f86b16650962c3",
+  "tree": {
+    "files": 6099,
+    "sha256": "28857557d803c0342a60ff84497c638c2587fdaf4f35358023afd3e83341af19"
+  },
+  "outputs": {
+    "ArithmeticDevelopedReadTreeContractumStart": {
+      "prior_object_sha256": null,
+      "input_sha256": "c72a9e63919cf57c5a3c73c6a0016ad1f7cf7a79aa5ffb17993b0f8ca511912c",
+      "object_sha256": "0c42bdcecffee465ea4bd7123236df3c6ee93864f71bbf163ae54cc7a9e24947",
+      "object_bytes": 16897,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    },
+    "ArithmeticDevelopedRawValueBound": {
+      "prior_object_sha256": null,
+      "input_sha256": "855ba79c7aeeaacff2f87c1db90d610be5c52ebbbdf98853dc05450bac980db1",
+      "object_sha256": "4e57d6cf70a271024d86e4ae12d76dda40cba0e8b3d9365e5151ff4dbbe4a647",
+      "object_bytes": 17026,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    }
+  },
+  "errors": {
+    "ArithmeticDevelopedReadTreeIdentityCall": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeIdentityCall.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:22:07.231151+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:22:38.891303+00:00",
+      "seconds": 31.66,
+      "log_sha256": "24f0c51cc515f2b138e8117f72a0f7543159ae4e7e6bc1eedad3cf1498749385"
+    },
+    "ArithmeticDevelopedReadTreePrecedingSweep": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreePrecedingSweep.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:22:41.395818+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:23:12.651261+00:00",
+      "seconds": 31.255,
+      "log_sha256": "24f0c51cc515f2b138e8117f72a0f7543159ae4e7e6bc1eedad3cf1498749385"
+    }
+  },
+  "group_build": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "dune",
+      "build",
+      "--root",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "--build-dir",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+      "--cache=disabled",
+      "--display=short",
+      "-j",
+      "8",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeIdentityCall.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeContractumStart.vo",
+      "theories/self_consistency/ArithmeticDevelopedRawValueBound.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreePrecedingSweep.vo"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+    "start": "2026-11-28T12:21:00.803508+00:00",
+    "exit": 1,
+    "end": "2026-11-28T12:22:07.229979+00:00",
+    "seconds": 66.426,
+    "log_sha256": "9d2cf735fde0e6ec010a7a31f9f661b5478f709b27019c0ddd423331177251b8"
+  },
+  "group_compiled_modules": [
+    "theories/self_consistency/ArithmeticDevelopedRawValueBound",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeContractumStart",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeOffsetHistory"
+  ],
+  "stages": {
+    "ArithmeticDevelopedReadTreeIdentityCall": {
+      "input_sha256": "bc58de532945ad9e31c1f4d10889e5d75e499b27bd3426306695822099fb7861",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeIdentityCall.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:22:07.231151+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:22:38.891303+00:00",
+      "seconds": 31.66,
+      "log_sha256": "24f0c51cc515f2b138e8117f72a0f7543159ae4e7e6bc1eedad3cf1498749385",
+      "diagnostic": "File \"theories/self_consistency/dune\", lines 1-5771, characters 0-210887:\n   1 | (rocq.theory\n   2 |  (name PTSrk.SelfConsistency)\n   3 |  (package pts-rk)\n......\n5769 |    FiniteFragmentAudit FiniteDictionaryAudit ComparisonExecutionAudit Audit)\n5770 |  (theories Stdlib Equations Ltac2 PTSrk PTSrk.NormalizationComplexity\n5771 |    PTSrk.Combinatory Interpretation_of_R))\n        rocq theories/self_consistency/ArithmeticDevelopedReadTreeTypingHistory.{glob,vo} (exit 1)\nWarning:\n/home/akuklev/pts-rk-step2.QkHy3sCq/build/default/theories/Interpretation_of_R\nwas previously bound to PTSrk.Interpretation_of_R; it is remapped to\nInterpretation_of_R [overriding-logical-loadpath,filesystem,default]\nWarning:\n/home/akuklev/pts-rk-step2.QkHy3sCq/build/default/theories/self_consistency\nwas previously bound to PTSrk.self_consistency; it is remapped to\nPTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]\nFile \"./theories/self_consistency/ArithmeticDevelopedReadTreeTypingHistory.v\", line 50, characters 1-89:\nError: The first term has type\n\"ArithmeticProjectedRawInput.scoped L (rn h (Succ (rn f n))) (rn h (rn f t))\"\nwhile the second term has incompatible type \"Type\".\n\n"
+    },
+    "ArithmeticDevelopedReadTreeContractumStart": {
+      "input_sha256": "c72a9e63919cf57c5a3c73c6a0016ad1f7cf7a79aa5ffb17993b0f8ca511912c",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreeContractumStart.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:22:38.892259+00:00",
+      "exit": 0,
+      "end": "2026-11-28T12:22:40.161606+00:00",
+      "seconds": 1.269,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    },
+    "ArithmeticDevelopedRawValueBound": {
+      "input_sha256": "855ba79c7aeeaacff2f87c1db90d610be5c52ebbbdf98853dc05450bac980db1",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedRawValueBound.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:22:40.162449+00:00",
+      "exit": 0,
+      "end": "2026-11-28T12:22:41.394878+00:00",
+      "seconds": 1.232,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    },
+    "ArithmeticDevelopedReadTreePrecedingSweep": {
+      "input_sha256": "672a94079dd6afd4acb01f3b8b7fedb23de37a58070a5a812c564f6fa385d41e",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedReadTreePrecedingSweep.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T12:22:41.395818+00:00",
+      "exit": 1,
+      "end": "2026-11-28T12:23:12.651261+00:00",
+      "seconds": 31.255,
+      "log_sha256": "24f0c51cc515f2b138e8117f72a0f7543159ae4e7e6bc1eedad3cf1498749385",
+      "diagnostic": "File \"theories/self_consistency/dune\", lines 1-5771, characters 0-210887:\n   1 | (rocq.theory\n   2 |  (name PTSrk.SelfConsistency)\n   3 |  (package pts-rk)\n......\n5769 |    FiniteFragmentAudit FiniteDictionaryAudit ComparisonExecutionAudit Audit)\n5770 |  (theories Stdlib Equations Ltac2 PTSrk PTSrk.NormalizationComplexity\n5771 |    PTSrk.Combinatory Interpretation_of_R))\n        rocq theories/self_consistency/ArithmeticDevelopedReadTreeTypingHistory.{glob,vo} (exit 1)\nWarning:\n/home/akuklev/pts-rk-step2.QkHy3sCq/build/default/theories/Interpretation_of_R\nwas previously bound to PTSrk.Interpretation_of_R; it is remapped to\nInterpretation_of_R [overriding-logical-loadpath,filesystem,default]\nWarning:\n/home/akuklev/pts-rk-step2.QkHy3sCq/build/default/theories/self_consistency\nwas previously bound to PTSrk.self_consistency; it is remapped to\nPTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]\nFile \"./theories/self_consistency/ArithmeticDevelopedReadTreeTypingHistory.v\", line 50, characters 1-89:\nError: The first term has type\n\"ArithmeticProjectedRawInput.scoped L (rn h (Succ (rn f n))) (rn h (rn f t))\"\nwhile the second term has incompatible type \"Type\".\n\n"
+    }
+  },
+  "receipt_bundle_sha256": "57b65c04ad8055e16197aa915eb49c49a4102df8de75807a9030ee288431eee1",
+  "verified_utc": "2026-11-28T12:23:15.881499+00:00"
+}

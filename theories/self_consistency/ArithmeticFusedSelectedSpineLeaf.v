@@ -2,7 +2,7 @@
     is a genuine context variable. The typing rule supplies its numeric
     index and the lookup of the exact product used by the enclosing call. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallBounds
  ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticTreeDeductions ArithmeticFactTransport ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedHeadCases ArithmeticTypedSourceFunctionHeads ArithmeticNormalInversion ArithmeticFusedZeroHead
@@ -16,14 +16,13 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticBinaryConstructors.ArithmeticBinaryConstructors
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation var:=(unary TVar). Local Abbreviation pi:=(binary TPi). Local Abbreviation app:=(binary TApp).
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation point:=ArithmeticPrefixVariableSyntax.point.
 Local Abbreviation leaf P n D t T:=(ArithmeticPrefixVariableSyntax.entry (syntax_bound P)(syntax_table P)(normal_bound P)n D t T).
 Local Abbreviation orig:=ArithmeticOriginalApplicationOccurrences.origin. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation fact:=ArithmeticCheckerFacts.fact. Local Abbreviation branch:=ArithmeticFusedSelectedSpineView.branch.
 Local Ltac fields:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in field V].
 Definition variable G P n D t name T (M:derives G(conditions P))(E:derives G(Eq t(var name)))(H:derives G(typing P n D t T)):
  derives G(leaf P n D t T).
 Proof.

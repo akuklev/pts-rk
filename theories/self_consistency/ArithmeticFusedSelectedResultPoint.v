@@ -2,7 +2,7 @@
     in the original and replacement contexts. The reached worker supplies
     both offset prefixes and the common original formation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedSourceTransfer ArithmeticRankedLookupInterfaces ArithmeticFactTransport ArithmeticLookupFunctionality
  ArithmeticFusedSymbolicVariableDepth ArithmeticFusedSymbolicOffsetEvidence ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedPathDeclarationSelectedProduct ArithmeticFusedPathDeclarationHead
  ArithmeticFusedPathDeclarationAllocation ArithmeticFusedPathDeclarationLookupProvider ArithmeticTypingOffsetParameters ArithmeticTypingOffsetOrigin ArithmeticFusedSelectedResultComparison ArithmeticCallBounds
@@ -19,7 +19,7 @@ Local Abbreviation ranks:=ArithmeticRankedLookupInterfaces.grades. Local Abbrevi
 Local Abbreviation get Q C k U:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[C;k;U]). Local Abbreviation wide:=ArithmeticFusedPathDeclarationAllocation.wide.
 Local Abbreviation pt:=ArithmeticFusedSymbolicOffsetEvidence.point.
 Local Ltac eqs:=repeat first[split|apply eq_reflexivity|assumption|exact tt].
-Local Ltac lift m h law:=let z:=fresh in pose proof(m _ h)as z;rewrite law in z;exact z.
+Import EAProofTactics.TransportLift.
 Definition at_inputs G F n0 D0 k n C D Z Y A B E U V W g gv P0 Q0 a x b y c i d j
  (in0:P.inputs G F n0 D0 k n C D Z Y A(pi B E)g gv)(left:derives G(get(dst F)C k(pi U(pi V W))))
  (mp:derives G(models P0))(mq:derives G(models Q0))(one:derives G(ranks P0(Succ(Succ n))(xt C U)V W a x b y))

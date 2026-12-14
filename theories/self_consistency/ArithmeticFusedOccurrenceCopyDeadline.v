@@ -2,7 +2,7 @@
     observer. The remaining beta reconstruction refers to its two strict
     output children only when its body was not the selected variable. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedSubstitutionNodeData
  ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepWitness ArithmeticUniformSweepSite ArithmeticUniformSweepInduction ArithmeticUniformSweepProvenance ArithmeticUniformSweepStructural
  ArithmeticUniformSweepBetaSource ArithmeticUniformSweepBeta ArithmeticUniformContractumSupply ArithmeticUniformHistoryStamp ArithmeticUniformHistoryNormal ArithmeticNormalHistorySyntax
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedOccurrenceCopyDeadline.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram
- ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation lexical:=ArithmeticFusedSelectedOrigins.motive. Local Abbreviation full Q:=(ArithmeticFusedOccurrenceCopyDeep.observed lexical Q).
 Local Abbreviation core Q:=(ArithmeticFusedOccurrenceCopyMotive.linked(ArithmeticFusedOccurrenceCopyDeep.nested lexical Q)Q).
@@ -40,7 +40,6 @@ Record reconstruction Q P:=Reconstruction {
  derives G(ArithmeticUniformSweepProvenance.call_edges q v s r)->derives G(call(full Q)p d v s r)->frame G p v s d r L->
  derives G(cert(worker p s r d)C a h)->derives G(post p s r d a h)->sources G Q p d s r C a h
 }.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition under_frame G p v s d r L A (F:frame G p v s d r L):frame(A::G)p v s d r L.
 Proof. destruct F;constructor;apply under;assumption. Defined.
 Definition at_copy G Q p q d v s r L C a h (S:site G(full Q)p q d(Application v)s(r 9))

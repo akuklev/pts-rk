@@ -2,7 +2,7 @@
     prefix come from the captured declaration at that cutoff. This bounded
     formula only refers to the original assigned mark. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax
  ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticUniversalBlocks ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves
  ArithmeticFusedSelectedTypedMark ArithmeticFusedSelectedTypedMarkRules ArithmeticTypedOffsetPrefix ArithmeticRankedLookupInterfaces ArithmeticWorkerBodyLabelledLambda
@@ -46,9 +46,9 @@ Lemma law_bounded X w:bounded(law X w).
 Proof. apply ArithmeticBoundedQuantifierBlocks.alls_bounded;unfold point,input,grades,ArithmeticWorkerBodyLabelledLambda.sorted;repeat first[
  apply ArithmeticBoundedQuantifierBlocks.exists_bounded|apply ArithmeticFusedOccurrenceCopyInterface.reading_bounded|apply ArithmeticTypedOffsetPrefix.state_bounded|
  apply ArithmeticCheckerFacts.fact_bounded|constructor]. Qed.
-Local Ltac parts H:=first[exact H|exact(and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H)in parts z].
+Local Ltac parts H := ea_project H.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law0:=let e:=fresh in pose proof(m _ h)as e;rewrite law0 in e;exact e.
+Local Ltac take m h law0 := ea_transport m h law0.
 Definition at_input G X w s D A B g a i b j (M:derives G(ready X))(start:derives G(Eq(w 0)(Succ(w 3))))
  (root:derives G(receipt(obs X)(w 3)(w 4)(w 1)D A B g))(paid:derives G(grades(obs X)(w 3)D A B a i b j))(old:derives G(read0(src X)(w 3)(w 5)(w 6)i j))
  (local:derives G(input X w s)):derives G(read0(src X)(w 3)(w 5)(w 6)(s 7)(s 9)).

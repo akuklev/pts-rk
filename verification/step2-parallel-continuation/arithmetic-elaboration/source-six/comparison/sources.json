@@ -1,0 +1,44 @@
+[
+  {
+    "name": "SelectedGrades",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SelectedGrades.v",
+    "namespace": "ManuscriptSourceSix",
+    "folder": "ours",
+    "sha256": "a54d13137e43826bbc9261e40f1ec53046c843f0b02e367c81bcf74e2656b100"
+  },
+  {
+    "name": "ProductComparison",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ProductComparison.v",
+    "namespace": "ManuscriptSourceSix",
+    "folder": "ours",
+    "sha256": "4f8ffd177f539a368d190fa4725c33a26d3ac0cc1b648514899a9251a1eee5f8"
+  },
+  {
+    "name": "ApplicationHeadPacket",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ApplicationHeadPacket.v",
+    "namespace": "ManuscriptSourceSix",
+    "folder": "ours",
+    "sha256": "8352beb256cf0c19210653dbbd76f251bc3ecb87f3f176a8a79266af914c9442"
+  },
+  {
+    "name": "ApplicationHead",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ApplicationHead.v",
+    "namespace": "ManuscriptSourceSix",
+    "folder": "ours",
+    "sha256": "f607b7565abfd4488bf5dced23ebe2e3839d0ebb391b6af448e52390b68c71f5"
+  },
+  {
+    "name": "ApplicationView",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ApplicationView.v",
+    "namespace": "ManuscriptSourceSix",
+    "folder": "ours",
+    "sha256": "4e679bd6c4085c3a039801d6177dff1a079fa60beb88be38188123bb39731e6b"
+  },
+  {
+    "name": "ApplicationParts",
+    "source": "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/ApplicationParts.v",
+    "namespace": "ManuscriptSourceSix",
+    "folder": "ours",
+    "sha256": "3fa73be31aafaaab2601febb7f4d06a5fc9b889c049848a61bf33671b209e299"
+  }
+]

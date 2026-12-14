@@ -1,14 +1,14 @@
 (** Three independently recovered readbacks feed the dependent application
     square. Intermediate tables and scripts are opened in EA. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticClauseFormula ArithmeticSourceModelWitnesses ArithmeticNeutralClassifierReadback ArithmeticConstructedStandardReadbackSyntax ArithmeticReadbackCommonChain
  ArithmeticElementarySubstitutionReadbackSyntax ArithmeticUniformSubstitutionReadback ArithmeticTermTowerBounds.
 Module ArithmeticNeutralSquarePackages.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks.
+ ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Definition act f (p:fs) i:=rn f (p i).
@@ -43,8 +43,7 @@ Proof.
  eapply ArithmeticBoundedQuantifierBlocks.eliminate;[|exact H];unfold raise.
  match goal with |-derives (?A::?K) _=>exact (go _ (fun i=>3+i)(Var 2)(Var 1)(Var 0)(ArithmeticSourceModelWitnesses.under_block 3 G (ArithmeticConstructedStandardReadbackSyntax.storage B) A) (here K A)) end.
 Qed.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
-Local Ltac take m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac take m H law := ea_transport m H law.
 Definition from_points G p bR bN bh aR aN ah zR zN zh (S:derives G (source p))
  (B:derives G (pt (p 0)(Succ(p 9))(p 10)(p 11) bR bN bh)) (A:derives G (pt (p 1)(p 9)(p 12)(p 13) aR aN ah)) (Z:derives G (pt (p 2)(p 9)(p 14)(p 15) zR zN zh)):derives G (result p).
 Proof.

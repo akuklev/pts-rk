@@ -1,7 +1,7 @@
 (** The lower worker used by a positive captured suffix is obtained from
     the typed literal argument and its source body at domain grade at most one. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticNormalizedProgram ArithmeticTypedSourceTransfer
  ArithmeticHereditaryProgram ArithmeticFusedOuterSourceSelect ArithmeticSourceBinderOffsets ArithmeticFusedHigherRankTwoReturn ArithmeticFusedHigherReturnCost
  ArithmeticFusedHigherReturnValue ArithmeticFusedHigherJointCapture ArithmeticProjectedRawInput ArithmeticParallelPassObservation ArithmeticFusedZeroFrameWitnesses
@@ -9,13 +9,12 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedHigherJointTyped.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticParallelPassObservation.ArithmeticParallelPassObservation.
+ ArithmeticParallelPassObservation.ArithmeticParallelPassObservation EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
 Local Abbreviation mv:=ArithmeticFusedZeroFrameWitnesses.move. Local Abbreviation one:=(Succ Zero). Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation capture:=ArithmeticFusedHigherJointCapture.capture. Local Abbreviation room:=ArithmeticFusedHigherReturnCost.room.
 Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input. Local Abbreviation work:=ArithmeticFusedOuterSourceSelect.work.
 Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Local Ltac moved m h name rule:=pose proof (m _ h) as name;rewrite rule in name.
 Definition returned (p:nat->term) t i:=match i with 16=>t|_=>p i end.
 Definition result G N p q s v D A C c B (mn:derives G (conditions N))(run:derives G (capture p q s v))

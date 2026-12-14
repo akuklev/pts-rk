@@ -1,0 +1,26 @@
+{
+  "archive_sha256": "ef43ef327b3cde9a4f3777d4471528f422f4458afd4f933de97ce98d2aea44a1",
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "members": 92,
+  "pristine": 150,
+  "tracks": {
+    "DirectDiagramGoals": {
+      "direct": 20,
+      "inherited": 2522,
+      "loaded": 2542,
+      "outer_sha256": "d41bc682a24842258e65eff62b6fcb62be9c6c8f17a3464ab559dbcacc97ce3c",
+      "parent_sha256": "fef68da9fc6e202ac60792f391175113e80adb66dc9b64d66715083a0c2cf101",
+      "reports": 24,
+      "uncovered": 0
+    },
+    "EqualityPatterns": {
+      "direct": 22,
+      "inherited": 793,
+      "loaded": 815,
+      "outer_sha256": "d41bc682a24842258e65eff62b6fcb62be9c6c8f17a3464ab559dbcacc97ce3c",
+      "parent_sha256": "fef68da9fc6e202ac60792f391175113e80adb66dc9b64d66715083a0c2cf101",
+      "reports": 32,
+      "uncovered": 0
+    }
+  }
+}

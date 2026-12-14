@@ -1,13 +1,13 @@
 (** The scope premises for raw substitution interchange follow from the
     smaller original typing rows in the already funded destination checker. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticTermTowerBounds ArithmeticFusedZeroBinderPrice ArithmeticScopeCarrier ArithmeticAuxiliaryScope ArithmeticAuxiliaryTypingConstructors ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticNormalizedProgram ArithmeticProjectedRawInput ArithmeticNeutralDependentSquare
  ArithmeticNeutralCommonSubstitutions ArithmeticTypedSourceParallelEntries.
 Module ArithmeticNeutralScopeInputs.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped.
@@ -32,7 +32,6 @@ Proof. exists (syntax_bound Q),(syntax_table Q);split;[exact (original_model _ _
  eapply (ArithmeticAuxiliaryScope.normal_scope G true);[eapply and_left;exact B|exact (original_model _ _ M)|exact (original_model _ _ N)|exact (normal_model _ _ M)|exact T|].
  eapply transitive;[apply ArithmeticScopeCarrier.field_limit;[exact (ArithmeticTypedSourceParallelEntries.field _ _ _ _ 0 T)|exact (ArithmeticTypedSourceParallelEntries.field _ _ _ _ 1 T)]|eapply and_right;exact B].
 Defined.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Definition collect G P Q v q p D E A C (F:derives G (ArithmeticNeutralDependentSquare.facts P Q v q p))
  (B:derives G (ty P (Succ(Succ(p 0))) E (p 10) C))(T:derives G (ty P (Succ(p 0)) D (p 9) A))(X:derives G (nf P (p 0)(p 1)))
  (i:row G v Substitute [Zero;p 9;p 10;p 2])(s:row G v Shift [Zero;p 1;p 14])(b:row G v Substitute [Succ Zero;p 14;p 10;p 13]):

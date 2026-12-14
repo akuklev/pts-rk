@@ -2,7 +2,7 @@
     of retained copies and sweeps. Each copy consumes the actual rank row
     and lexical guard at its input and the ordinary post row at its result. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallSyntax ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedOccurrenceInduction ArithmeticUniformRankedNodes
  ArithmeticUniformStampObservers ArithmeticUniformLambdaView ArithmeticSourceModelWitnesses ArithmeticSelectedStampProgram
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyTransport.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation lam:=(binary TLam).
 Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp. Local Abbreviation rk:=ArithmeticUniformStampObservers.rank_size.
 Local Abbreviation models:=ArithmeticUniformStampObservers.models. Local Abbreviation row:=ArithmeticUniformStampObservers.row.
@@ -22,7 +22,6 @@ Local Abbreviation guard:=ArithmeticUniformStampObservers.guard_size. Local Abbr
 Local Abbreviation scope p n x:=(ArithmeticCheckerFacts.fact (p 3)(Succ(p 1)) Scope [n;x]).
 Local Abbreviation side:=ArithmeticFusedOccurrenceCopySweepCode.side. Local Abbreviation reading:=ArithmeticFusedOccurrenceCopyInterface.reading.
 Local Abbreviation lang:=ArithmeticFusedOccurrenceCopyInterface.language. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Local Ltac fields:=repeat first[split|apply eq_reflexivity|exact tt|assumption].
 Definition destination G p d n t l g h A b Z (P:derives G(models p))(R:derives G(row p d n t l g h))(E:derives G(Eq t(lam A b)))
  (go:forall K f i j,ext G K f->derives K(reading (pars(ren f p))(rn f n)(rn f t)(rn f l)i j)->derives K(rename_formula f Z)):derives G Z.

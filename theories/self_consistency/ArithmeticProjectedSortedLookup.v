@@ -1,5 +1,5 @@
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticTermTowerBounds ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedModelSyntax ArithmeticTypingOffsetParameters ArithmeticProjectedBinderWeakening ArithmeticProjectedBinderBudget ArithmeticProjectedBinderOffsets
  ArithmeticOffsetOutputObserver ArithmeticProductEndpointTyping ArithmeticSelectedCodomainLeaves ArithmeticSortEndpointTyping ArithmeticFactTransport
@@ -12,7 +12,7 @@ Module ArithmeticProjectedSortedLookup.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds
- ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+ ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectGet.
 Local Abbreviation alloc:=ArithmeticProjectedBinderBudget.allocation.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ren:=ArithmeticTypingOffsetParameters.rename_parameters.
@@ -36,7 +36,6 @@ Local Abbreviation data:=ArithmeticProjectedBinderBudget.data.
 Local Abbreviation prefx:=ArithmeticTypedOffsetPrefix.state.
 Local Abbreviation sub:=ArithmeticTypingOffsetParameters.substitutions.
 Local Abbreviation map0 P F:=(ArithmeticSortedLookupMap.mapped (syntax_bound P)(syntax_table P)(out_bound F)(out_original F)).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition smaller G F v B (M:derives G (alloc F v)) (B0:derives G (Le B v)):derives G (Le B (out_bound F)).
 Proof. eapply transitive;[exact B0|eapply transitive;[apply (increasing 942)|eapply and_left;exact (ArithmeticOffsetOutputObserver.space _ _ _ M)]]. Qed.
 Definition initial G F v P D A (M:derives G (alloc F v)) (MP:derives G (conditions P)) (B:derives G (Le (syntax_bound P) v)):

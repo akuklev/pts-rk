@@ -1,9 +1,9 @@
 (** Record the genuine contraction, its source caller, both returned operands,
     and a length-zero suffix at the exact output of the contracted pass. *)
 From Stdlib Require Import Lists.List Arith.Compare_dec Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticOccurrenceRouteInduction ArithmeticOccurrenceWordSuffix ArithmeticRetainedRouteSyntax ArithmeticApplicationRouteSplitSetup ArithmeticApplicationRouteSplitSyntax ArithmeticApplicationRouteSuffix ArithmeticFirstApplicationReturn ArithmeticLiftedPassProgram ArithmeticLiftedPassConstructors ArithmeticLiftedPassCases.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticOccurrenceRouteInduction ArithmeticOccurrenceWordSuffix ArithmeticRetainedRouteSyntax ArithmeticApplicationRouteSplitSetup ArithmeticApplicationRouteSplitSyntax ArithmeticApplicationRouteSuffix ArithmeticFirstApplicationReturn ArithmeticLiftedPassProgram ArithmeticLiftedPassConstructors ArithmeticLiftedPassCases.
 Module ArithmeticApplicationRootEvent.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticApplicationRouteSplitSyntax.ArithmeticApplicationRouteSplitSyntax.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticApplicationRouteSplitSyntax.ArithmeticApplicationRouteSplitSyntax EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation app:=(binary TApp).
 Local Abbreviation lam:=(binary TLam).
@@ -17,7 +17,6 @@ Local Abbreviation live:=ArithmeticOccurrenceRouteLive.live.
 Local Abbreviation beta:=ArithmeticLiftedPassProgram.Beta.
 Local Abbreviation graph:=ArithmeticLiftedPassProgram.fact.
 Local Abbreviation obs:=ArithmeticLiftedPassCases.observations.
-Local Ltac get A:=first [exact A|exact (and_left _ _ _ A)|let x:=constr:(and_right _ _ _ A) in get x].
 Definition with_time (s:fs) t w i:=match i with 18=>t|19=>w|_=>s i end.
 Theorem record G p d w n u a s (M:derives G (seed p))(B:forall i,i<18->derives G (Le(s i)(p 7)))
  (N:derives G (Eq (s 0)n))(U:derives G (Eq (s 12)u))(A:derives G (Eq (s 13)a))(F:derives G (obs (pass p) beta s))

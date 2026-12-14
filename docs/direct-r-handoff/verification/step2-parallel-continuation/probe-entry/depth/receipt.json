@@ -1,0 +1,51 @@
+{
+  "checked": {
+    "candidate": 489,
+    "pristine": 150
+  },
+  "evidence_sha256": "408d84d4bc859544abbf4fb285cac4eeada242af1e700aed9332aa373e6ae2cc",
+  "identical_context": true,
+  "input_sha256": "c446a34a932cca4700ce7429d4909d4b1b5aaef7e6ec957c28365f6714f2c227",
+  "objects": {
+    "ManuscriptProbeDepth.DepthCalls": "/Users/akuklev/air/pts-rk/_build/probe-depth.FiTjqR4X/final/build/default/ManuscriptProbeDepth/DepthCalls.vo",
+    "ManuscriptProbeDepth.DepthEndpoint": "/Users/akuklev/air/pts-rk/_build/probe-depth.FiTjqR4X/final/build/default/ManuscriptProbeDepth/DepthEndpoint.vo",
+    "ManuscriptProbeDepth.DepthInduction": "/Users/akuklev/air/pts-rk/_build/probe-depth.FiTjqR4X/final/build/default/ManuscriptProbeDepth/DepthInduction.vo",
+    "ManuscriptProbeDepth.DepthInstall": "/Users/akuklev/air/pts-rk/_build/probe-depth.FiTjqR4X/final/build/default/ManuscriptProbeDepth/DepthInstall.vo",
+    "ManuscriptProbeDepth.DepthRoom": "/Users/akuklev/air/pts-rk/_build/probe-depth.FiTjqR4X/final/build/default/ManuscriptProbeDepth/DepthRoom.vo",
+    "ManuscriptProbeDepth.DepthView": "/Users/akuklev/air/pts-rk/_build/probe-depth.FiTjqR4X/final/build/default/ManuscriptProbeDepth/DepthView.vo",
+    "ManuscriptProbeDepth.DomainScope": "/Users/akuklev/air/pts-rk/_build/probe-depth.FiTjqR4X/final/build/default/ManuscriptProbeDepth/DomainScope.vo",
+    "ManuscriptProbeDepth.ScopeNodes": "/Users/akuklev/air/pts-rk/_build/probe-depth.FiTjqR4X/final/build/default/ManuscriptProbeDepth/ScopeNodes.vo"
+  },
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "registered_targets": {
+    "DepthEndpoint.vo": 0,
+    "DomainScope.vo": 0
+  },
+  "registration_sha256": {
+    "ManuscriptProbeDepth": "9ba8fd0d2573b78fe31e05ea5245441882b13be303a2d2ff5522cf7d42af57e4"
+  },
+  "reports": [
+    "DepthCalls.children",
+    "DepthEndpoint.code",
+    "DepthEndpoint.step",
+    "DepthEndpoint.signed",
+    "DepthInduction.run",
+    "DepthInstall.replay",
+    "DepthRoom.scope",
+    "DepthView.inspect",
+    "DomainScope.scope",
+    "DomainScope.binary",
+    "DomainScope.code",
+    "ScopeNodes.write"
+  ],
+  "revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "source_count": 289,
+  "status": "passed",
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

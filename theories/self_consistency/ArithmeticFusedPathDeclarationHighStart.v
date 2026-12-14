@@ -2,7 +2,7 @@
     the exact two prices at every physically retained binder. A hidden
     classifier is initialized on the actual marked copy. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticSelectedStampWitness
  ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticSelectedDeclarations ArithmeticTypingShiftSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetOperations ArithmeticTypingOffsetOrigin
  ArithmeticOffsetShiftNodeView ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks
@@ -24,7 +24,7 @@ Local Abbreviation typed:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbrevi
 Local Abbreviation frame S X:=(ArithmeticSelectedDeclarationHead.inputs S(prefixes X)(obs X)). Local Abbreviation budget:=ArithmeticFusedPathDeclarationSquarePrice.bounds.
 Local Abbreviation val:=ArithmeticProjectedRawInput.value. Local Abbreviation sc:=ArithmeticProjectedRawInput.scoped. Local Abbreviation pass:=ArithmeticParallelPassObservation.frame. Local Abbreviation act:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
+Local Ltac take m h law := ea_transport m h law.
 Definition retained G Q F T A price r n k C D u V U body Z (setup:derives G(cfg Q F T A price r))(point:derives G(pt Q F r n k C D u V))(origin:derives G(Eq(r 2)(lam U body)))
  (go:forall J f a t,mv G J f->derives J(Eq(rn f u)(lam a t))->derives J(rename_formula f Z)):derives G Z.
 Proof.

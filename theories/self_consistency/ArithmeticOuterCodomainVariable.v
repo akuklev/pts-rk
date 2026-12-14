@@ -2,7 +2,7 @@
     its accepted lookup in the extended context identifies the predecessor's
     actual declaration in the parent, without a supplementary source lookup. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticHornCases ArithmeticLookupCases ArithmeticCallArguments ArithmeticFormulaActions ArithmeticArgumentPruning
  ArithmeticFactTransport ArithmeticSourceModelWitnesses ArithmeticTermTowerBounds ArithmeticAuxiliaryTypingConstructors ArithmeticSelectedVariableClassifier ArithmeticSelectedCodomainLeaves
@@ -25,7 +25,7 @@ Local Abbreviation rn:=rename_term.
 Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Opaque iterate.
 Local Ltac fields:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac carry m H law:=let z:=fresh in pose proof (m _ H) as z;rewrite law in z;exact z.
+Local Ltac carry m H law := ea_transport m H law.
 Definition lookup_sort G W R D A i b (M:derives G (model W R (Succ W))) (L:derives G (fact R (Succ W) Lookup [ext D A;Succ i;srt b])):
  derives G (fact R (Succ W) Lookup [D;i;srt b]).
 Proof.

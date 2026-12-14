@@ -2,7 +2,7 @@
     replacement of both the captured body and its type. Compare the two
     actual worker computations in their already allocated naturality model. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder
  ArithmeticAdditionCancellation ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticFactTransport ArithmeticModelCarrier ArithmeticWorkerConstructionSetup ArithmeticWorkerConstructionOperations
@@ -17,7 +17,7 @@ Module ArithmeticFusedCapturedReturnEdge.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation C:=ArithmeticWorkerConstructionSetup.parameters.
 Local Abbreviation compact:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation tr:=ArithmeticWorkerConstructionSetup.transport.
@@ -30,7 +30,6 @@ Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation map_at:=ArithmeticHereditaryNaturalitySetup.mapped.
 Local Abbreviation env_nf:=ArithmeticHereditaryNormalSyntax.environment.
 Local Abbreviation answer:=ArithmeticFusedCapturedMemory.answer_point.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let v:=constr:(and_right _ _ _ h) in field v].
 
 Section Frame.
 Context (G:list formula) (s:setup) (v:frame)

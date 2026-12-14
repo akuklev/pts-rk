@@ -2,7 +2,7 @@
     result. The input is the ordinary raw substitution selected by the
     source sweep, at any number of remaining rounds. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedSourcePackets ArithmeticTypedSourceLeafPackets ArithmeticTypedSourceLambda ArithmeticTypedSourceSingletonReadback
  ArithmeticTypedSourceSubstituteReadback ArithmeticTypedSourceTransfer ArithmeticTypedSourceApplicationReadback
@@ -14,7 +14,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicSweepReadback.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ext:=(binary GExtend). Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation op:=ArithmeticParallelPassViewSyntax.contracted. Local Abbreviation work:=ArithmeticTypedSourceSingletonReadback.worker.
@@ -40,7 +40,6 @@ Definition seed K r n I U t out:=And (raw K Scope [Succ n;t])(And (raw K Scope [
 Lemma seed_ren K r n I U t out f:rename_formula f (seed K r n I U t out)=seed (rename_parameters f K)(rn f r)(rn f n)(rn f I)(rn f U)(rn f t)(rn f out).
 Proof. unfold seed,raw,work;cbn [rename_formula];rewrite !fact_rename,!ArithmeticHereditaryFacts.fact_rename,ArithmeticTypedSourceLambda.fits_rename,
  ArithmeticTypedSourceSubstituteReadback.heads_rename,ArithmeticTypedEnvironmentSyntax.replaced_rename,ArithmeticBinaryConstructors.binary_rename;reflexivity. Qed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let s:=constr:(and_right _ _ _ h) in field s].
 Definition read G K Q r n I U t out x d c (mk:derives G (conditions K))(mq:derives G (conditions Q))
  (fund:derives G (covers K Q))(sq:derives G (Le (syntax_bound K)(syntax_bound Q)))(s:derives G (seed K r n I U t out))
  (rq:derives G (raw K Substitute [Zero;U;t;x])) (arg:derives G (read0 K n U d U))(body:derives G (read0 K (Succ n)t c t)):

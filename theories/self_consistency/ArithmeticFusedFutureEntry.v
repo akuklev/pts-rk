@@ -1,7 +1,7 @@
 (** The two visible anchors are stored with a bounded witness. The auxiliary
     Typing component is exactly the output table of the given prefix model. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticBoundedClauseSyntax
  ArithmeticGroundHornSyntax ArithmeticWitnessAssignments ArithmeticLocalAssignments ArithmeticCheckerProgram ArithmeticNormalizedProgram ArithmeticNormalizedFacts
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetSetup
@@ -10,7 +10,7 @@ Module ArithmeticFusedFutureEntry.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+ ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectGet.
 Local Abbreviation future:=ArithmeticFusedFutureTyping.all_prefixes.
 Local Abbreviation support:=ArithmeticFusedFutureTyping.support.
 Local Abbreviation scope:=ArithmeticTypingOffsetOrigin.type_scope.
@@ -18,7 +18,6 @@ Local Abbreviation shift:=ArithmeticTypingOffsetOrigin.shifted.
 Local Abbreviation ready:=ArithmeticTypingOffsetSetup.conditions.
 Local Abbreviation prefix:=ArithmeticTypedOffsetPrefix.state.
 Local Abbreviation typed:=ArithmeticTypedEnvironmentSyntax.typing.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 (** Only the syntax and normalized projections are used from this view. *)
 Definition readout P:=ArithmeticHereditaryNormalSetup.HereditaryNormalParameters (out_bound P) (out_aux_bound P) Zero Zero (out_original P) (out_aux P) Zero Zero.
 Definition point P m D d u V t A:=support P (readout P) m D t A d u V.

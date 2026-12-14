@@ -1,0 +1,98 @@
+{
+  "namespace": "ManuscriptFundedReplay",
+  "mode": "Private single-job incremental",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "source": "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/replay",
+  "dune_sha256": "eed39f3c02689219a790a00925d10471b10bd98dd554b8d87d3d47aa76d485fd",
+  "private_build": "_build/dec2-funded-replay",
+  "units": {
+    "Inputs": {
+      "exit": 0,
+      "start": "2026-12-02T02:09:31.148046+00:00",
+      "end": "2026-12-02T02:09:34.293963+00:00",
+      "closed": [
+        "small",
+        "read"
+      ],
+      "sha256": {
+        "Inputs.v": "93f5fcb58a1122207e7bbe6aa575f9a882c242521b64dac25717450c75040591",
+        "Inputs.log": "64bff49ea36c8ad20d347fb713c8fd7a72924c83a5e212ab08f3a61a7f186e29",
+        "Inputs.vo": "c807bf36414a6c5cccab014c23875279e1c4fe2e4163407fe3f1ea95cdbeb59c"
+      }
+    },
+    "Rules": {
+      "exit": 0,
+      "start": "2026-12-02T02:09:34.370814+00:00",
+      "end": "2026-12-02T02:09:37.322827+00:00",
+      "closed": [
+        "recovered"
+      ],
+      "sha256": {
+        "Rules.v": "a60b581db0309423ab8992105236d15f962161a818fe94b0e45c752847750541",
+        "Rules.log": "f8c17981e1fb2b0ac1ce1e283adef70e8154d6f7ed1810e06975150045604199",
+        "Rules.vo": "fccfebb5ccb514fcc13f8dc8838d76c2c298738bb8459d632000a9267d60a900"
+      }
+    },
+    "Dispatch": {
+      "exit": 0,
+      "start": "2026-12-02T02:09:37.397291+00:00",
+      "end": "2026-12-02T02:09:43.127686+00:00",
+      "closed": [
+        "adapters"
+      ],
+      "sha256": {
+        "Dispatch.v": "74b467c0d3b54fdec4821caef73707c56660b68047cd68a247f848ce6413e96c",
+        "Dispatch.log": "722a62e762273385ddeee3ff11f9b24d5eb6e75ef26875e1f2d92efdcb6cbb40",
+        "Dispatch.vo": "19de6e4abfbcbf056c3d84d5c823a9f8341150da19e3c10181a851add88aea05"
+      }
+    },
+    "Replay": {
+      "exit": 0,
+      "start": "2026-12-02T02:09:43.221585+00:00",
+      "end": "2026-12-02T02:09:51.140364+00:00",
+      "closed": [
+        "bounded_ambient",
+        "from_data",
+        "from_application"
+      ],
+      "sha256": {
+        "Replay.v": "a7ee997fa7d03a33d2fd6ef0766f0aed817fd4a1d73be7c934d38d6e54fcb1e9",
+        "Replay.log": "4f675c34a89ba998add822ca8f8b827b429ffa9c4826233a1f6107c4a6984fd9",
+        "Replay.vo": "d4c125a29fc7676602a386894ee9a3b0c57c8a15eb715cf2bae8e28314acd28a"
+      }
+    },
+    "Scheduled": {
+      "exit": 0,
+      "start": "2026-12-02T02:09:51.225801+00:00",
+      "end": "2026-12-02T02:09:56.959646+00:00",
+      "closed": [
+        "from_application"
+      ],
+      "sha256": {
+        "Scheduled.v": "ea3e56e03db931a0b5a320afac349fad1e363e078deeb71f3b677995238e9e9c",
+        "Scheduled.log": "e1591aed137778deef92d6ed796e7ca39b6529974a7449d78679757986c6729b",
+        "Scheduled.vo": "c3ad78a31390bf965eba85198a82ef67baef629ef35dcf4241a6fee2fbddb5e0"
+      }
+    }
+  },
+  "dependencies": {
+    "ManuscriptFundedSource.Endpoint": {
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/completion/Endpoint.vo",
+      "sha256": "f9ee32ebbecb4e4bb980f550784668a91a9bc6afdd3da635770a9301e971516a"
+    },
+    "ManuscriptFundedBoard.Board": {
+      "object": "/Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/source_coherence/formation_depth/graph/funded/board/Board.vo",
+      "sha256": "68ab32ab7aaed87293f86274c5e167475b64640308e7b52a2dcbc710861b8e33"
+    }
+  },
+  "preliminary_failures": [
+    "Dispatch-missing-loadpath",
+    "Replay-section-context",
+    "Replay-overlay-mismatch"
+  ],
+  "archive": {
+    "incremental.tar.gz": "40a15904802156a5bd83b575bf7a1c6bf663b10e323f4af82a068f99902c763d"
+  },
+  "remaining": "Source adapters at every native rank except 6 and 11. The scheduled endpoint uses measured height c; the explicit-receiver endpoint accepts arbitrary measured h.",
+  "scope": "Standalone incremental checks for five modules. Candidate/pristine acceptance and the separate operator consumer are outside this receipt."
+}

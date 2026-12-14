@@ -2,7 +2,7 @@
     abstraction consists of literal lambdas and terms with a zero redex
     budget. A zero redex budget permits arbitrary type grades. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticDomainSyntax
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticCallSyntax ArithmeticClauseFormula ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticBoundedClauseSyntax ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticWitnessAssignments
  ArithmeticRankedCompactRows ArithmeticRankedRedexCases ArithmeticRankedRedexProgram ArithmeticUniformStampObservers ArithmeticUniformSweepActions ArithmeticUniformRankedNodes ArithmeticScopeCarrier
  ArithmeticFusedOccurrenceCopyHead ArithmeticFusedOccurrenceCopyOffsetEdge ArithmeticLiftedPassStorage ArithmeticLiftedPassConstructors ArithmeticLiftedPassRows ArithmeticLiftedPassInvariant
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticDevelopedNormalClass.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticGroundHornSyntax.ArithmeticGroundHornSyntax ArithmeticLocalAssignments.ArithmeticLocalAssignments ArithmeticBoundedClauseSyntax.ArithmeticBoundedClauseSyntax
- ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation st:=subst_term. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation cap:=ArithmeticDevelopedNormalObserver.carrier. Local Abbreviation shape:=ArithmeticFusedOccurrenceCopyHead.shape.
 Local Abbreviation mark:=ArithmeticRankedRedexProgram.fact. Local Abbreviation bank:=ArithmeticDevelopedNormalObserver.observer.
@@ -44,7 +44,6 @@ Proof.
  unfold inst in cast,cast0,cast1;rewrite !normal_sub in cast,cast0,cast1;cbn [subst_term]in cast,cast0,cast1;rewrite !instantiate_shift_term in cast,cast0,cast1;exact(cast1(cast0(cast R))).
 Defined.
 Local Abbreviation ready:=ArithmeticLiftedPassStorage.ready. Local Abbreviation swept:=ArithmeticLiftedPassRows.edge.
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
 Definition fixed G p q R Z Y U T n t l m u a (b:bank G p R Z Y U T)(M:derives G(ready p q))(E:derives G(swept p m t l u a))(N:derives G(normal(cap p)Z n t l)):derives G(And(Eq u t)(Eq a l)).
 Proof.
  eapply(open_normal G(cap p)Z n t l _ N);intros J f g h mv before.

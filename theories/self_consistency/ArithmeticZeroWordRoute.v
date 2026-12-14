@@ -1,9 +1,9 @@
 (** A word with only sweep digits fixes the raw code and the complete stamp
     of any original zero-cap rank row. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticDigitBounds ArithmeticCheckerFacts ArithmeticHornModelSubstitution ArithmeticLeastModelSubstitution ArithmeticRelativeHornSyntax ArithmeticBoundedHornOperator ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticZeroCapPassIdentity ArithmeticLiftedPassProgram ArithmeticLiftedPassConstructors ArithmeticLiftedPassAgreementEffects ArithmeticStampCopyProgram ArithmeticOccurrenceRouteInduction ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticSingletonActionWord ArithmeticRetainedRouteSyntax ArithmeticRankedOccurrenceInduction ArithmeticFactTransport ArithmeticSuperdevelopmentSubstitutionInduction.
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions ArithmeticDigitBounds ArithmeticCheckerFacts ArithmeticHornModelSubstitution ArithmeticLeastModelSubstitution ArithmeticRelativeHornSyntax ArithmeticBoundedHornOperator ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticZeroCapPassIdentity ArithmeticLiftedPassProgram ArithmeticLiftedPassConstructors ArithmeticLiftedPassAgreementEffects ArithmeticStampCopyProgram ArithmeticOccurrenceRouteInduction ArithmeticOccurrenceRoutes ArithmeticOccurrenceRouteBudget ArithmeticOccurrenceRouteLive ArithmeticSingletonActionWord ArithmeticRetainedRouteSyntax ArithmeticRankedOccurrenceInduction ArithmeticFactTransport ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticZeroWordRoute.
-Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
@@ -15,7 +15,6 @@ Local Abbreviation code:=ArithmeticOccurrenceRoutes.code.
 Local Abbreviation width:=ArithmeticOccurrenceRouteBudget.width.
 Local Abbreviation ind:=ArithmeticRankedOccurrenceInduction.Motive.
 Local Abbreviation head:=ArithmeticOccurrenceRouteInduction.head.
-Local Ltac get A:=first [exact A|exact (and_left _ _ _ A)|let B:=constr:(and_right _ _ _ A) in get B].
 Definition rank (p:fs) i:=p(17+i).
 Definition seed (p:fs):=And (valid(pass p))(And (model_at(rank p))(entry(rank p) Zero (p 14)(p 15)(p 16)(p 21)(p 22))).
 Definition fixed (p:fs) n u a:=And (Eq n(p 14))(And(Eq u(p 15))(Eq a(p 16))).

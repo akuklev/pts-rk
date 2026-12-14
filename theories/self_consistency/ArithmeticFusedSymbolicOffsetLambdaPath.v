@@ -1,18 +1,17 @@
 (** Every reachable retained lambda preserves the original operand
     weakening and sorted lookup map at its own physical target context. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetTemplate
  ArithmeticFusedSymbolicOffsetBinder ArithmeticFusedSymbolicPathInvariant ArithmeticFusedSymbolicPathPrices ArithmeticFusedSymbolicSiteGraph ArithmeticFusedSymbolicSiteStep
  ArithmeticFusedSymbolicSite ArithmeticFusedSymbolicTargetWindow ArithmeticParallelPassObservation ArithmeticCapturedBinderRead ArithmeticFusedSymbolicRecursiveBinder.
 Module ArithmeticFusedSymbolicOffsetLambdaPath.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbreviation at0:=ArithmeticFusedSymbolicOffsetSite.site. Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation st:=ArithmeticFusedSymbolicSite.state. Local Abbreviation edge:=ArithmeticFusedSymbolicSiteStep.point. Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path.
 Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex. Local Abbreviation slots:=ArithmeticFusedSymbolicPathPrices.slots.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
 Definition hop G Q F T A budget r p q s D a v (ready:derives G(cfg Q F T A budget r))(fr:derives G(frame p))
  (old:derives G(st Q p q s))(step:derives G(edge Q p q s a v))(start:derives G(at0 Q F r (s 0)(s 2)(s 1)D(s 3))):
  derives G(at0 Q F r (v 0)(v 2)(v 1)(ext D(v 17))(v 3)).

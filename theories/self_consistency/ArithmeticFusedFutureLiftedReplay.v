@@ -2,7 +2,7 @@
     compact worker. Both lookup and rank-one replacement return the same
     witnesses. The required capacities depend only on visible inputs. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionCancellation ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticDiscreteOrder
  ArithmeticLookupScope ArithmeticScopeCarrier ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticJointApplicationBounds ArithmeticHereditaryNormalOperations ArithmeticHereditaryProgram ArithmeticLiftedEnvironmentSyntax ArithmeticSupportedLiftResult ArithmeticJointEnvironment ArithmeticFusedRankOneEnvironmentReplay ArithmeticFusedRankOneReplaySyntax ArithmeticFusedRankOneReentry ArithmeticFusedZeroBinderBudget.
@@ -17,7 +17,7 @@ Local Abbreviation ctx O k C:=(ArithmeticCheckerFacts.fact (syntax_table O) (Suc
 Local Abbreviation scope O k A:=(ArithmeticCheckerFacts.fact (syntax_table O) (Succ (syntax_bound O)) ArithmeticCheckerProgram.Scope [k;A]).
 Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.environment.
 Local Abbreviation rn:=rename_term.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition input O N K m k C n Z:=And (R.room N K m) (And (conditions O) (And (ctx O k C)
  (And (Le (ArithmeticScopeCarrier.scope_limit (syntax_bound O)) (syntax_bound N)) (And (Le (syntax_bound O) m)
  (And (Le n m) (And (Le k m) (And (Le Z m) (And (scoped N n k Z) (normal N n Z))))))))).

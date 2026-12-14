@@ -1,0 +1,140 @@
+{
+  "status": "diagnostic-errors",
+  "end": "2026-11-28T13:53:54.702607+00:00",
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/all-argument-shapes-13392a64",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "snapshot_sha256": "13392a64805e1259d49e2ba80d4b5b652718e89bf0bc246c1e6dbb88cea31b8a",
+  "archive_sha256": "837f7d0ffa765950184e7f6e953075211a3f68415dcb4695c4f06c9cb2930b54",
+  "tree": {
+    "files": 6146,
+    "sha256": "9a6ab783b74f7abcfdd69bb4aef6e88f376c9b227d814153041ca6f5aec519a2"
+  },
+  "outputs": {
+    "ArithmeticDevelopedNeutralClassifierRead": {
+      "prior_object_sha256": null,
+      "input_sha256": "60b8e15df1e85b646d6c22f942796eface45857f239d83992e624275d8d824d5",
+      "object_sha256": "e56f85598f99330522c44e5c297ea1ff0dce5efdeaf8e08d780a2bcbb3b5d564",
+      "object_bytes": 19230,
+      "compiled_modules": [],
+      "closed_messages_in_build": 0
+    }
+  },
+  "errors": {
+    "ArithmeticDevelopedDomainGradeCases": {
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedDomainGradeCases.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T13:53:22.234424+00:00",
+      "exit": 1,
+      "end": "2026-11-28T13:53:53.007164+00:00",
+      "seconds": 30.773,
+      "log_sha256": "2eb2ca6cc7b9115f643f8982732f74ebf34cebe6d5c7b3f82417e2fcbd2af313"
+    }
+  },
+  "group_build": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "dune",
+      "build",
+      "--root",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "--build-dir",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+      "--cache=disabled",
+      "--display=short",
+      "-j",
+      "8",
+      "theories/self_consistency/ArithmeticDevelopedDomainGradeCases.vo",
+      "theories/self_consistency/ArithmeticDevelopedNeutralClassifierRead.vo"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+    "start": "2026-11-28T13:52:17.879227+00:00",
+    "exit": 1,
+    "end": "2026-11-28T13:53:22.233648+00:00",
+    "seconds": 64.354,
+    "log_sha256": "fc10e762c6ebf050c873d54476625666667bee3ad7bcf442849c9d5227cc6248"
+  },
+  "group_compiled_modules": [
+    "theories/self_consistency/ArithmeticDevelopedNeutralClassifierRead"
+  ],
+  "stages": {
+    "ArithmeticDevelopedDomainGradeCases": {
+      "input_sha256": "64ca5bc69c2fbd9aaf567407ab0b8eadc75b05cf5da523875a2480c4a3dac50e",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedDomainGradeCases.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T13:53:22.234424+00:00",
+      "exit": 1,
+      "end": "2026-11-28T13:53:53.007164+00:00",
+      "seconds": 30.773,
+      "log_sha256": "2eb2ca6cc7b9115f643f8982732f74ebf34cebe6d5c7b3f82417e2fcbd2af313",
+      "diagnostic": "File \"theories/self_consistency/dune\", lines 1-5818, characters 0-212954:\n   1 | (rocq.theory\n   2 |  (name PTSrk.SelfConsistency)\n   3 |  (package pts-rk)\n......\n5816 |    FiniteFragmentAudit FiniteDictionaryAudit ComparisonExecutionAudit Audit)\n5817 |  (theories Stdlib Equations Ltac2 PTSrk PTSrk.NormalizationComplexity\n5818 |    PTSrk.Combinatory Interpretation_of_R))\n        rocq theories/self_consistency/ArithmeticDevelopedDomainGradeCases.{glob,vo} (exit 1)\nWarning:\n/home/akuklev/pts-rk-step2.QkHy3sCq/build/default/theories/Interpretation_of_R\nwas previously bound to PTSrk.Interpretation_of_R; it is remapped to\nInterpretation_of_R [overriding-logical-loadpath,filesystem,default]\nWarning:\n/home/akuklev/pts-rk-step2.QkHy3sCq/build/default/theories/self_consistency\nwas previously bound to PTSrk.self_consistency; it is remapped to\nPTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]\nFile \"./theories/self_consistency/ArithmeticDevelopedDomainGradeCases.v\", line 64, characters 3-176:\nError: No such goal. Focus next goal with bullet -.\n\n"
+    },
+    "ArithmeticDevelopedNeutralClassifierRead": {
+      "input_sha256": "60b8e15df1e85b646d6c22f942796eface45857f239d83992e624275d8d824d5",
+      "argv": [
+        "opam",
+        "exec",
+        "--",
+        "dune",
+        "build",
+        "--root",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+        "--build-dir",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+        "--cache=disabled",
+        "--display=short",
+        "-j",
+        "8",
+        "theories/self_consistency/ArithmeticDevelopedNeutralClassifierRead.vo"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "start": "2026-11-28T13:53:53.007895+00:00",
+      "exit": 0,
+      "end": "2026-11-28T13:53:54.452308+00:00",
+      "seconds": 1.444,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiled_in_group": true
+    }
+  },
+  "receipt_bundle_sha256": "51c1054e72c9b3e0d5e3ee6b64a74cfc0d464253ed2da709cb7f2d82d4efa250",
+  "verified_utc": "2026-11-28T13:53:57.415911+00:00"
+}

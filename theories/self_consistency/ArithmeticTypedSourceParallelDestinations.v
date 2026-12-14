@@ -1,7 +1,7 @@
 (** Original application and beta source reserves bound every selected body
     or codomain history digit directly by the actual destination model seed. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticDomainSyntax
  ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticNormalizedFacts ArithmeticNormalizedProgram
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticSourceLocations ArithmeticSourceStageConstruction ArithmeticSourceModelWitnesses
@@ -16,7 +16,7 @@ Module ArithmeticTypedSourceParallelDestinations.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticEquality.ArithmeticEquality ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticBoundedDigits.ArithmeticBoundedDigits ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax
- ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticParallelPassBounds.ArithmeticParallelPassBounds ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticSourceLocations.ArithmeticSourceLocations ArithmeticParallelPassBounds.ArithmeticParallelPassBounds ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectGet.
 Local Abbreviation last:=ArithmeticParallelRoundResources.last.
 Local Abbreviation root:=ArithmeticWorkerBodyParallelRoot.root.
 Local Abbreviation scope:=ArithmeticParallelPassData.scope.
@@ -26,7 +26,6 @@ Local Abbreviation annotation:=ArithmeticTypedSourceParallelEntries.annotation.
 Local Abbreviation subject:=ArithmeticTypedSourceParallelEntries.subject.
 Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation fs:=(nat->term).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition chosen (s:bool) (t C:term):=if s then C else t.
 Definition root_scope G P M p n a t x (Y:derives G (ready M p)) (M0:derives G (conditions P))
  (S:derives G (Le (syntax_bound P) M)) (BM:derives G (Le (normal_bound P) M))

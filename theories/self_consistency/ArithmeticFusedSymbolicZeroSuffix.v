@@ -1,7 +1,7 @@
 (** A zero action word contains only lifted sweeps. If its starting
     decoration has cap zero, all its sweeps preserve the original pair. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticSuccessorDeductions
  ArithmeticDigitBounds ArithmeticFactTransport ArithmeticBoundedQuantifierBlocks ArithmeticCheckerFacts
  ArithmeticRankedOccurrenceInduction ArithmeticRankedRedexProgram ArithmeticRankedRedexCases
@@ -11,14 +11,13 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedSymbolicZeroSuffix.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
- ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs := (nat -> term).
 Local Abbreviation obs := ArithmeticRetainedRouteSyntax.pass.
 Local Abbreviation row := ArithmeticFusedSymbolicZeroSweepSyntax.row.
 Local Abbreviation same := ArithmeticFusedSymbolicZeroSweepSyntax.same.
 Local Abbreviation motive := ArithmeticRankedOccurrenceInduction.motive.
 Local Abbreviation mk := ArithmeticRankedOccurrenceInduction.Motive.
-Local Ltac get H := first [exact H | exact (and_left _ _ _ H) | let T := constr:(and_right _ _ _ H) in get T].
 Definition observer (p:fs) i := p (match i with 4 => 7 | 5 => 6 | _ => 0 end).
 Definition premise (p:fs) := row (observer p) Zero (p 15) (p 16).
 Definition setup : motive.

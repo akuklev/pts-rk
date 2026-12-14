@@ -1,0 +1,31 @@
+{
+  "registrations": {},
+  "units": {
+    "Algebraic.Complete": "39c9c1c3f38842d8fd37c96448840208c8efeb1cd26bff85cc73bcdc50f84139",
+    "Algebraic.Prefix": "4d6c1b92bdcfbb1cab3b6f5753e27384aaf39d9def81669982ce0eff830a9694",
+    "Algebraic.Families": "a723a8cd4b78913c9fe87e94ba3f4334dec3b1bf59a4f3017887f582fc8ab304",
+    "Algebraic.Numerals": "9cd3cdee9bee79798acfdbbd72f49abb31da5349bfb58195f04c674321f532a8",
+    "LogicalReplay.Finite": "9e0abf27ab2985fca8625942de51a7fde7b11265ecad3687577ec951eccf26d1",
+    "LogicalReplay.Assignment": "5a127305b973bf504b45d15c40a83d30368976d9f28d0477c64a0357ad716fe0",
+    "LogicalReplay.Meaning": "3862b28a06fd87c8dcd886f6ad8d6453b554e4213ba931f20d4d12734f367020",
+    "LogicalReplay.Standard": "0bbbe525772e7b9855f7a5dd8f576b9e25a8ec09b6392840f22bc4b05bfff7c3",
+    "LogicalReplay.Logical": "f876bef897dc2ab5057cbfdc6df2493b663db7a538b32c0d6addb8eac5b9291e",
+    "LogicalReplay.Propositions": "a85eb59e756ba8f495cbc7d22f0f390244ba0257c49b2899cf7fa6132d65c888",
+    "LogicalReplay.Dispatch": "6ef7a2a6833edf80c5ccdc6cc766b093f53130c0e79fa7f7dceed7b1618d91c5",
+    "LogicalReplay.Axioms": "ca412e4c676e4cb88fa96403035f41bbc9ab1b8d2408c1b52049fdfbcab13bd9",
+    "EqualityLines.Values": "a0e0db91a8ae46268d92ce4ed276a1274738b8d5d25b257d2fb553f2a5ac8a19",
+    "EqualityLines.At": "9839351c5cea0c2e46c50f80039f11af7967f74539b36ffc2365f53eedc3ae77",
+    "EqualityLines.Rules": "dc3c900c8355abde6c70722100ef897e754113453f428bafcf9e6a4935b5a694",
+    "EqualityLines.Endpoint": "eb5f5c36a4af7556c697035dd4a2ab7a55a0195033911c1e9c215e67ef25173d",
+    "LineInstantiate.Frame": "9a2677b9ff172dd9a1a0947ae28931d4e4b3bfbc9d9d77ad0632fcf099dd1543",
+    "LineInstantiate.Atomic": "79f3610efe2d663a450cf4914d632185cb974b726b8dcdbee8c4b8a67b0494d9",
+    "LineInstantiate.Formula": "b8445c05e49b7076ca42589464b72a74068b18a90c8ecbd54f2181958ed9f1fe",
+    "LineInstantiate.Unused": "f3f3f3db88bba914d9f8a6032943c9dd88ec46adae88bb70a96d65e1c15538f7",
+    "LineInstantiate.Endpoint": "cd7ae70e64fd45fa47d2959ee48359b7456aa71622c8824d512c5d7fef08975b",
+    "TermInstances.Paths": "2eea0d78ed78771c27e52c7c48de60731eb8d8fd081524c8f92edba8646fe956",
+    "TermInstances.Atoms": "64aa5ed41b633d5e1491b475948fc2fffdd1eb6e8308b0aee4a0a33de308e6f2",
+    "TermInstances.Tags": "9d968a2f3326135edafdf6411a5004e03070e4cf10e4640e3dd230c948f78f36",
+    "TermInstances.Universal": "8a98fc0b4c4a75753e5589d586ecc94aea8a28c69182d865f5cd08648a916f73",
+    "TermInstances.Endpoint": "8c6cc0f6509cb1f4a3750bdf4af459b9b94f87d6aae3ad60020179b4a4b42e14"
+  }
+}

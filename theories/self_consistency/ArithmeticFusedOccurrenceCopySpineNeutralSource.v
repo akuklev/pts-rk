@@ -2,7 +2,7 @@
     has a genuine variable head. This conclusion permits arbitrary
     redexes in any application argument after a later substitution. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticTypedHeadCases
  ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceFunctionHeads ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves
  ArithmeticFusedOccurrenceCopySpinePrefix ArithmeticFusedOccurrenceCopySpineDeclaration ArithmeticFusedOccurrenceCopySpineClosed ArithmeticFusedOccurrenceCopySpineGenerated
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopySpineNeutralSource.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation st:=subst_term. Local Abbreviation app:=(binary TApp). Local Abbreviation pi:=(binary TPi).
 Local Abbreviation prefix:=ArithmeticFusedOccurrenceCopySpinePrefix.prefix. Local Abbreviation inert:=ArithmeticFusedOccurrenceCopySpineClosed.inert. Local Abbreviation found:=ArithmeticFusedOccurrenceCopySpineDeclaration.found.
 Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready. Local Abbreviation row:=ArithmeticFusedSelectedTypedMark.row. Local Abbreviation model:=ArithmeticFusedSelectedTypedMarkTable.model.
@@ -32,7 +32,6 @@ Theorem from_declaration G X n D B t(V:derives G(Le t B))(L:derives G(found X n 
 Proof. eapply ArithmeticFusedOccurrenceCopySpineDeclaration.open_found;[exact L|];intros K g v T mv pt;rewrite ArithmeticFusedOccurrenceCopySpineClosed.inert_ren.
  pose(b:=and_left _ _ _ pt);eapply extended;[exact b|exact(mv _ V)|eapply and_left;eapply and_right;exact pt|eapply seed;[exact b|eapply and_right;eapply and_right;exact pt]].
 Qed.
-Local Ltac field H:=first[exact H|exact(and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in field V].
 Theorem typing G X Z n D t T l(M:derives G(model X Z))(R:derives G(row X Z n D t T l)):derives G(ty(obs X)n D t T).
 Proof.
  eapply ArithmeticFusedSelectedTypedMarkView.invert;[exact M|exact R|];intros K g r s mv en ed et eT el h kids;rewrite ArithmeticTypedEnvironmentSyntax.typing_rename.

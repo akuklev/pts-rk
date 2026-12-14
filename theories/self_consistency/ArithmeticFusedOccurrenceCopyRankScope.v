@@ -2,7 +2,7 @@
     sized from its rank carrier. The leaf scope comes from the genuine
     rank derivation and both nonleaf annotations are reconstructed. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticScopeCarrier ArithmeticScopeConstructors ArithmeticModelCarrier
  ArithmeticBinaryConstructors ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedOccurrenceInduction ArithmeticRankedCompactRows
  ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
@@ -10,7 +10,7 @@ Module ArithmeticFusedOccurrenceCopyRankScope.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation fs:=(nat->term). Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation models:=ArithmeticUniformStampObservers.models.
 Local Abbreviation raw:=ArithmeticCheckerFacts.fact. Local Abbreviation model0:=ArithmeticCheckerFacts.model. Local Abbreviation lim:=ArithmeticScopeCarrier.scope_limit.
@@ -21,7 +21,6 @@ Definition motive:=ArithmeticRankedOccurrenceInduction.Motive scope
  (fun e z d n t l g h E=>ltac:(unfold scope;repeat rewrite E;reflexivity))
  (fun e d n t l g h f=>ltac:(unfold scope;rewrite ArithmeticCheckerFacts.fact_rename;reflexivity))
  (fun e d n t l g h f=>ltac:(unfold scope;rewrite ArithmeticCheckerFacts.fact_subst;reflexivity)).
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem collect G p W R d n t l g h (M:derives G(models p))(B:derives G(model0 W R(Succ W)))
  (oldcap:derives G(Le(p 1)W))(newcap:derives G(Le(lim(rank p))W))(D:derives G(entry(pars p)d n t l g h)):
  derives G(raw R(Succ W)Scope[n;t]).

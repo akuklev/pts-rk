@@ -1,0 +1,380 @@
+{
+  "base": "2990dd55",
+  "toolchain": "Rocq 9.2, OCaml 4.14.2",
+  "scratch_path": "/Users/akuklev/air/pts-rk/_build/terminal-reify.pJPkyF",
+  "scope": "Four actual EA endpoint fields at a fixed grade-two return. 26 closed assumption reports, two focused checks passed. Recursive native/pristine match. The recursive table audit timed out at 360 seconds.",
+  "archive_sha256": "97c80ba750a99aaab513c7e68e62fd0d97a5663f2a4679bf30b55a158af8057d",
+  "checks": {
+    "environment": "Rocq 9.2 / OCaml 4.14.2",
+    "tests": {
+      "Neutral": {
+        "command": "bash check.sh Neutral",
+        "current_source_sha256": "ddfcf2c17e916d8374d060eda29671b36219ce4ef3f914757cf4f04150fffe0f",
+        "runs": [
+          {
+            "exit": 1,
+            "log": "Neutral.1.log",
+            "source": "Neutral.1.source",
+            "sha256": "e5006241eed347a82a5c62db044e61ab1b9c67c1f60fb13645282e209f1ccd0b",
+            "closed": 0
+          },
+          {
+            "exit": 1,
+            "log": "Neutral.2.log",
+            "source": "Neutral.2.source",
+            "sha256": "e9002eed3fce76723681ab6627be9c3643ede3112b84e76757f0e7782f7c8a29",
+            "closed": 0
+          },
+          {
+            "exit": 0,
+            "log": "Neutral.3.log",
+            "source": "Neutral.3.source",
+            "sha256": "ddfcf2c17e916d8374d060eda29671b36219ce4ef3f914757cf4f04150fffe0f",
+            "closed": 4
+          }
+        ]
+      },
+      "Ground": {
+        "command": "bash check.sh Ground",
+        "current_source_sha256": "aff1fcd06706cedf97bdb41ef4d0a9ac033ee573f39655d54da94a28da4e58c9",
+        "runs": [
+          {
+            "exit": 1,
+            "log": "Ground.1.log",
+            "source": "Ground.1.source",
+            "sha256": "02561eab08a5267d2d13477fad9db7fae54ddf0cd168f556e7a5665bebb8a3e9",
+            "closed": 0
+          },
+          {
+            "exit": 1,
+            "log": "Ground.2.log",
+            "source": "Ground.2.source",
+            "sha256": "61e3fa656b0769d338331867a52566b289b0ee389bec94fe9d297a5ab1fac736",
+            "closed": 0
+          },
+          {
+            "exit": 1,
+            "log": "Ground.3.log",
+            "source": "Ground.3.source",
+            "sha256": "ca2b68f2f58d376701684edf7ed384e95188747d736771ef70905ae4efaa6bf1",
+            "closed": 0
+          },
+          {
+            "exit": 0,
+            "log": "Ground.4.log",
+            "source": "Ground.4.source",
+            "sha256": "aff1fcd06706cedf97bdb41ef4d0a9ac033ee573f39655d54da94a28da4e58c9",
+            "closed": 1
+          }
+        ]
+      },
+      "Table": {
+        "command": "bash check.sh Table",
+        "current_source_sha256": "89f8b3dea93f49b0ec62afe6c102ac0a19ce7823d0f71ad70d4446ad4c76e45e",
+        "runs": [
+          {
+            "exit": 1,
+            "log": "Table.1.log",
+            "source": "Table.1.source",
+            "sha256": "1515402bc3e76b33431b5b26961f6b5cee563791854b6d3fa9b345eab995236b",
+            "closed": 0
+          },
+          {
+            "exit": 1,
+            "log": "Table.2.log",
+            "source": "Table.2.source",
+            "sha256": "1515402bc3e76b33431b5b26961f6b5cee563791854b6d3fa9b345eab995236b",
+            "closed": 0
+          },
+          {
+            "exit": 0,
+            "log": "Table.3.log",
+            "source": "Table.3.source",
+            "sha256": "89f8b3dea93f49b0ec62afe6c102ac0a19ce7823d0f71ad70d4446ad4c76e45e",
+            "closed": 2
+          }
+        ]
+      },
+      "Tight": {
+        "command": "bash check.sh Tight",
+        "current_source_sha256": "09caedb3db2f1e3b1d36b93fa0d6e3fae5f562659c04e318752c9f18d6220139",
+        "runs": [
+          {
+            "exit": 0,
+            "log": "Tight.1.log",
+            "source": "Tight.1.source",
+            "sha256": "09caedb3db2f1e3b1d36b93fa0d6e3fae5f562659c04e318752c9f18d6220139",
+            "closed": 2
+          }
+        ]
+      },
+      "Selected": {
+        "command": "bash check.sh Selected",
+        "current_source_sha256": "66ea704137db78ee17bba530f95308ff7fe25259d3cd2535515d13faaa31f91c",
+        "runs": [
+          {
+            "exit": 0,
+            "log": "Selected.1.log",
+            "source": "Selected.1.source",
+            "sha256": "66ea704137db78ee17bba530f95308ff7fe25259d3cd2535515d13faaa31f91c",
+            "closed": 1
+          }
+        ]
+      },
+      "Origin": {
+        "command": "bash check.sh Origin",
+        "current_source_sha256": "5d6ecbabf6231ee67b64940eb64129467b2b354b9e63a96c3ddc66480ca8b6b5",
+        "runs": [
+          {
+            "exit": 1,
+            "log": "Origin.1.log",
+            "source": "Origin.1.source",
+            "sha256": "1ac7ef8def04cd715f0ef82adb8e1c5b222c2eeec4dfe75370e9480e3793231b",
+            "closed": 0
+          },
+          {
+            "exit": 0,
+            "log": "Origin.2.log",
+            "source": "Origin.2.source",
+            "sha256": "5d6ecbabf6231ee67b64940eb64129467b2b354b9e63a96c3ddc66480ca8b6b5",
+            "closed": 3
+          }
+        ]
+      },
+      "Projection": {
+        "command": "bash check.sh Projection",
+        "current_source_sha256": "04fc09a8f07c6cf6ca6ca1c8d52804f8343cc83fa887b86d169f30ac0b1d359f",
+        "runs": [
+          {
+            "exit": 0,
+            "log": "Projection.1.log",
+            "source": "Projection.1.source",
+            "sha256": "04fc09a8f07c6cf6ca6ca1c8d52804f8343cc83fa887b86d169f30ac0b1d359f",
+            "closed": 2
+          }
+        ]
+      },
+      "BetaRead": {
+        "command": "bash check.sh BetaRead",
+        "current_source_sha256": "a9b9e7dc523d45046ff66c3bed4866d727349598a8e56476cb6514a7379c138b",
+        "runs": [
+          {
+            "exit": 1,
+            "log": "BetaRead.1.log",
+            "source": "BetaRead.1.source",
+            "sha256": "725a3c967eb245c1453a179463f80d84adfb245adcc31ce73a621c03f69314a6",
+            "closed": 0
+          },
+          {
+            "exit": 1,
+            "log": "BetaRead.2.log",
+            "source": "BetaRead.2.source",
+            "sha256": "b95d14091ec4dc03ee02ec56722f988ec249ae7e267c4972f90ca680d1dd3562",
+            "closed": 0
+          },
+          {
+            "exit": 0,
+            "log": "BetaRead.3.log",
+            "source": "BetaRead.3.source",
+            "sha256": "a9b9e7dc523d45046ff66c3bed4866d727349598a8e56476cb6514a7379c138b",
+            "closed": 1
+          }
+        ]
+      },
+      "AppSort": {
+        "command": "bash check.sh AppSort",
+        "current_source_sha256": "b0f748de7175acf49b3eb30a202041def48194b65e76e3029655650e727b784d",
+        "runs": [
+          {
+            "exit": 1,
+            "log": "AppSort.1.log",
+            "source": "AppSort.1.source",
+            "sha256": "5731def46dd07a86a31ff0f56dd68add97113ecbb926c5ab7321b56658c908cc",
+            "closed": 0
+          },
+          {
+            "exit": 1,
+            "log": "AppSort.2.log",
+            "source": "AppSort.2.source",
+            "sha256": "cf5b66a1765140e17935ca0665b407894a265d61dc0c465ed83cdeb266bd2f49",
+            "closed": 0
+          },
+          {
+            "exit": 1,
+            "log": "AppSort.3.log",
+            "source": "AppSort.3.source",
+            "sha256": "b4eeffb419de96e8121c7ccfce57b3cf610f2b5991b8a04e1efb5343c7df2083",
+            "closed": 0
+          },
+          {
+            "exit": 1,
+            "log": "AppSort.4.log",
+            "source": "AppSort.4.source",
+            "sha256": "0a33c65c4f479774d5da12b6e63ea59fc621b81599cca0ea4609e4c0160fe0b5",
+            "closed": 0
+          },
+          {
+            "exit": 0,
+            "log": "AppSort.5.log",
+            "source": "AppSort.5.source",
+            "sha256": "b0f748de7175acf49b3eb30a202041def48194b65e76e3029655650e727b784d",
+            "closed": 1
+          }
+        ]
+      },
+      "Principal": {
+        "command": "bash check.sh Principal",
+        "current_source_sha256": "211a85ed8577eeaced79b9f7ed93baf2aefa0568f420ff5f29b996807a53a775",
+        "runs": [
+          {
+            "exit": 1,
+            "log": "Principal.1.log",
+            "source": "Principal.1.source",
+            "sha256": "398b011bafda52f5b18a99f1e2225e4956859c2e95f8b183f87b2b363d427b9e",
+            "closed": 0
+          },
+          {
+            "exit": 0,
+            "log": "Principal.2.log",
+            "source": "Principal.2.source",
+            "sha256": "211a85ed8577eeaced79b9f7ed93baf2aefa0568f420ff5f29b996807a53a775",
+            "closed": 1
+          }
+        ]
+      },
+      "Bridge": {
+        "command": "bash check.sh Bridge",
+        "current_source_sha256": "b451f12fbfde1bec7abdc2815dc7b495e794fdfc99c00e13a0ee919f98afabb8",
+        "runs": [
+          {
+            "exit": 0,
+            "log": "Bridge.1.log",
+            "source": "Bridge.1.source",
+            "sha256": "b451f12fbfde1bec7abdc2815dc7b495e794fdfc99c00e13a0ee919f98afabb8",
+            "closed": 4
+          }
+        ]
+      },
+      "Numbers": {
+        "command": "bash check.sh Numbers",
+        "current_source_sha256": "3a7505839a18eafe66670889dee4bd58ea2f203f164d73f85fa0ee36d78fb1a4",
+        "runs": [
+          {
+            "exit": 1,
+            "log": "Numbers.1.log",
+            "source": "Numbers.1.source",
+            "sha256": "97bf94d3e30c1381530974f93f5bda6368434772b2cb1a0fdf536b1a7f1ae72d",
+            "closed": 0
+          },
+          {
+            "exit": 139,
+            "log": "Numbers.2.log",
+            "source": "Numbers.2.source",
+            "sha256": "b456294a1d5877daca961cde2c6f6ef8dbd4f301ee5c1c851a5594364f3ec439",
+            "closed": 0
+          },
+          {
+            "exit": 0,
+            "log": "Numbers.3.log",
+            "source": "Numbers.3.source",
+            "sha256": "3a7505839a18eafe66670889dee4bd58ea2f203f164d73f85fa0ee36d78fb1a4",
+            "closed": 0
+          }
+        ]
+      },
+      "History": {
+        "command": "bash check.sh History",
+        "current_source_sha256": "28524f810682ff418a18de48f47bc698ddbee9cd77ca0b600b149c3f17cec215",
+        "runs": [
+          {
+            "exit": 1,
+            "log": "History.1.log",
+            "source": "History.1.source",
+            "sha256": "6f11c8ad2878ee3ba7f3c67d71f326005b7e3f5c1377fdaa6973f20c5bbb63d1",
+            "closed": 0
+          },
+          {
+            "exit": 1,
+            "log": "History.2.log",
+            "source": "History.2.source",
+            "sha256": "5447862bca90ce9e54c01c2d231ff2180f98afd345aaec52a254001af441deee",
+            "closed": 0
+          },
+          {
+            "exit": 0,
+            "log": "History.3.log",
+            "source": "History.3.source",
+            "sha256": "28524f810682ff418a18de48f47bc698ddbee9cd77ca0b600b149c3f17cec215",
+            "closed": 1
+          }
+        ]
+      },
+      "Whole": {
+        "command": "bash check.sh Whole",
+        "current_source_sha256": "5689bb4e5a721b9ca08391485850f31f9bd25acde21d57f479b702393b9f82ee",
+        "runs": [
+          {
+            "exit": 1,
+            "log": "Whole.1.log",
+            "source": "Whole.1.source",
+            "sha256": "d4b4b7c3a8fa9c9b5e43cc47d58c709857918c7521e4c5ff6268b5495c712886",
+            "closed": 0
+          },
+          {
+            "exit": 0,
+            "log": "Whole.2.log",
+            "source": "Whole.2.source",
+            "sha256": "5689bb4e5a721b9ca08391485850f31f9bd25acde21d57f479b702393b9f82ee",
+            "closed": 3
+          }
+        ]
+      },
+      "Reject": {
+        "command": "bash check.sh Reject",
+        "current_source_sha256": "9b333a3df2b7cf7d1dba47b60dac1d883bec3e645633e639b19ebfcdca0920ae",
+        "runs": [
+          {
+            "exit": 1,
+            "log": "Reject.1.log",
+            "source": "Reject.1.source",
+            "sha256": "9b333a3df2b7cf7d1dba47b60dac1d883bec3e645633e639b19ebfcdca0920ae",
+            "closed": 0
+          }
+        ]
+      }
+    },
+    "checks": {
+      "kernel": {
+        "exit": 0,
+        "command": "bash check.sh kernel TerminalProbe.Neutral TerminalProbe.Ground TerminalProbe.Table TerminalProbe.Selected TerminalProbe.Origin TerminalProbe.BetaRead TerminalProbe.AppSort TerminalProbe.Principal TerminalProbe.Bridge TerminalProbe.Numbers TerminalProbe.Projection TerminalProbe.Tight",
+        "log": "kernel.log"
+      },
+      "pristine-recursive": {
+        "exit": 0,
+        "command": "bash pristine.sh pristine",
+        "log": "pristine-recursive.log"
+      },
+      "neutral-recursive": {
+        "exit": 0,
+        "command": "bash audit.sh TerminalProbe.Neutral neutral-recursive",
+        "log": "neutral-recursive.log"
+      },
+      "table-recursive": {
+        "exit": 124,
+        "command": "bash audit.sh TerminalProbe.Table table-recursive",
+        "log": "table-recursive.log"
+      },
+      "history-kernel": {
+        "exit": 0,
+        "command": "bash check-history.sh kernel TerminalProbe.History TerminalProbe.Whole",
+        "log": "history-kernel.log"
+      }
+    },
+    "native_inventory_matches_fresh_pristine": true,
+    "notes": [
+      "Table recursive dependency recheck timed out at 360 seconds. Focused kernel checks use -norec and the pinned bytecode backend.",
+      "Reject is the deliberate negative control. Numbers initial full unary evaluation was interrupted (exit 1). A direct list-length measurement then exited 139. The successful measurement uses binary arithmetic and a proved length identity.",
+      "The previously completed native audit was also rerun and returned 0. Its two new output files were moved into this scratch directory as auxiliary-native-audit.*. The earlier results were preserved."
+    ]
+  }
+}

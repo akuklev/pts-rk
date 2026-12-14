@@ -2,13 +2,13 @@
     shift cancels the actual classifier substitution. The readback of the
     shifted-back variable is rigid. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedSourcePackets ArithmeticCapturedLowerEntry ArithmeticTypingContext ArithmeticTypedSourceLeafPackets ArithmeticRigidReadback ArithmeticNeutralClassifierReadback ArithmeticNormalReadIdentity ArithmeticShiftCancellation
  ArithmeticSelectedVariableClassifier ArithmeticRetainedVariableLookup ArithmeticSubstitutionVariableValues ArithmeticVariableEndpointTyping ArithmeticTermTowerBounds ArithmeticCallBounds ArithmeticFactTransport
  ArithmeticFusedCompactVariableOrigin ArithmeticParallelPassObservation ArithmeticSourceModelWitnesses ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticCapturedIdentityTyping ArithmeticCapturedIntermediate.
 Module ArithmeticCapturedVariableTyping.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation var:=(unary TVar).
@@ -20,10 +20,9 @@ Local Abbreviation row:=ArithmeticCapturedLowerEntry.row.
 Local Abbreviation raw Q op xs:=(fact (syntax_table Q)(Succ(syntax_bound Q)) op xs).
 Local Abbreviation pair Q n a b z x h:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound Q)(syntax_table Q)(normal_bound Q)(normal_table Q) n a b z x h).
 Local Opaque ArithmeticTermTowerBounds.iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac near H:=first [get H|let a:=constr:(and_left _ _ _ H) in get a|let a:=constr:(and_right _ _ _ H) in near a].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac carry m H law:=let c:=fresh in pose proof (m _ H) as c;rewrite law in c;exact c.
+Local Ltac carry m H law := ea_transport m H law.
 Definition variable G Q s b x h y j a (R:derives G (row Q s b x h y j))(E:derives G (Eq b (var a))):derives G (ty Q (Succ(s 0))(xt(s 1)(s 3))(var a)(s 4)).
 Proof. eapply ArithmeticFactTransport.transport;[|exact (and_left _ _ _ (and_left _ _ _ (and_right _ _ _ (and_right _ _ _ R))))];eqs. Defined.
 Definition zero G Q s b x h y j a (M:derives G (conditions Q))(R:derives G (row Q s b x h y j))(E:derives G (Eq b (var a)))(N:derives G (raw Q Natural [a;Zero])):

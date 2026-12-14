@@ -1,0 +1,8 @@
+(rocq.theory
+ (name AgreementIntegration)
+ (package pts-rk)
+ (theories Stdlib PTSrk PTSrk.SelfConsistency ManuscriptWeakHead ManuscriptSourceDecoration
+  ManuscriptArithmeticDecoration ManuscriptElaborationCost ManuscriptArithmeticEquations
+  ManuscriptArithmeticTyping ManuscriptArithmeticPass ManuscriptPassPreservation
+  ManuscriptObservationCost ManuscriptProbeDepth ManuscriptSortSeparation ManuscriptSignedShift
+  BinderConstruction ManuscriptErasureScope))

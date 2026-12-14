@@ -2,7 +2,7 @@
     produced auxiliary history begins at the same ordinary substitution;
     greedy lockstep identifies the two endpoints. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticSubstitutionCrossModel
  ArithmeticNormalHistorySyntax ArithmeticLambdaWorkerProfile ArithmeticCapturedArgumentEndpoint ArithmeticParallelPassObservation ArithmeticGuardedSubstitutionSweep
  ArithmeticGuardedJointHistorySyntax ArithmeticGuardedJointHistoryFrames ArithmeticGuardedJointHistorySupply ArithmeticGuardedJointHistories ArithmeticGuardedJointHistoryFunding.
@@ -10,10 +10,9 @@ Module ArithmeticGuardedJointHistoryAgreement.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticParallelPassObservation.ArithmeticParallelPassObservation
  ArithmeticGuardedJointHistorySyntax.ArithmeticGuardedJointHistorySyntax ArithmeticGuardedJointHistoryFrames.ArithmeticGuardedJointHistoryFrames
- ArithmeticGuardedJointHistorySupply.ArithmeticGuardedJointHistorySupply ArithmeticGuardedJointHistoryFunding.ArithmeticGuardedJointHistoryFunding.
+ ArithmeticGuardedJointHistorySupply.ArithmeticGuardedJointHistorySupply ArithmeticGuardedJointHistoryFunding.ArithmeticGuardedJointHistoryFunding EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation model:=ArithmeticCheckerFacts.model. Local Abbreviation raw:=ArithmeticGuardedSubstitutionSweep.raw.
 Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history. Local Abbreviation pre:=ArithmeticLambdaWorkerProfile.prefix.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
 Definition from_level G N p h M B T q j w o W R t u {ordinary}(v:ArithmeticGuardedJointHistoryFrames.observed G N p ordinary)(win:window G p h M B T q j w)
  (row:derives G (level p (p 1)))(op:derives G (frame o))(rm:derives G (model W R (Succ W)))(sub:derives G (raw W R (p 17)(p 18)t))(H:derives G (pre (o 0)(o 5)(p 0)t u (p 1))):derives G (Eq u (p 10)).
 Proof.

@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptOuterNested)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptPassRounds ManuscriptArithmeticTyping
+  ManuscriptPositiveRouting ManuscriptHitSite ManuscriptPassCertificateCost
+  ManuscriptPricedFire ManuscriptPricedReturn ManuscriptConversionCaller ManuscriptHitCommon
+  ManuscriptOperandWeakening ManuscriptOuterRetained ManuscriptOuterSubject))

@@ -2,7 +2,7 @@
     substitution/readback. Choose enough space for the two normal quotations
     and for transporting both accepted workers to a common table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedSingleSetup ArithmeticTypedLiftSetup ArithmeticIdentityReplaceSetup ArithmeticIdentityReplaceSyntax ArithmeticHereditaryCarrier
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOuterComparison.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation src:=ArithmeticTypedSingleSetup.source. Local Abbreviation idp:=ArithmeticTypedSingleSetup.identity.
 Local Abbreviation NF:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation rep:=ArithmeticTypedEnvironmentSyntax.replaced.
@@ -23,7 +23,6 @@ Local Abbreviation heads:=ArithmeticTypedSourceSingletonReadback.heads.
 Local Abbreviation rhs P n U t u x h:=(ArithmeticNeutralClassifierReadback.pair (syntax_bound P) (syntax_table P) (normal_bound P) (normal_table P) n U t u x h).
 Local Abbreviation fits:=ArithmeticTypedSourceLeafPackets.fits.
 Local Abbreviation inst0:=ArithmeticTypedModelSyntax.instance.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let r:=constr:(and_right _ _ _ H) in field r].
 Definition demand H K n I U t u x h v:=And (ArithmeticTypedSingleSetup.conditions H) (And (conditions K)
  (And (id (idp H) n I) (And (NF (src H) n U) (And (NF (src H) (Succ n) t)
  (And (rep K (Succ Zero) n (ext I U) t v) (rhs (src H) n U t u x h)))))).

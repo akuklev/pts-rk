@@ -1,0 +1,27 @@
+{
+  "base": null,
+  "checked": {
+    "candidate": 2006,
+    "pristine": 150
+  },
+  "closed": [
+    "Shell.build",
+    "Constructors.signed",
+    "Constructors.typing",
+    "Constructors.selected",
+    "Funding.descend",
+    "Funding.hit_space",
+    "Funding.table"
+  ],
+  "compiled": 4,
+  "fresh_pristine": 12,
+  "host": "localhost",
+  "identical_context": true,
+  "inputs_sha256": "9dcb98ca79d8d0663f74d4ce952cb25cdbd4fc26af50a94652b5d4b7a6ecf90a",
+  "objects_sha256": "37b4b861e88aa1549602c486cacdb763beb6d5afdb3673f50687de1a77816b09",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "reused_objects": 1803,
+  "source_modules": 1807,
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "worker_sha256": "52fd2b6f147af29493939fa0158e6df047d2f2b1fbbe7ff3ec95d1c75953ea49"
+}

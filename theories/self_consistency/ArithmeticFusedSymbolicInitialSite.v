@@ -2,7 +2,7 @@
     bounded source window chooses the original application, both child
     stamps, and the complete substitution/copy used at the swept site. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticTypedOffsetPrefix ArithmeticTypingOffsetParameters
  ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticSelectedStampPrefixSupply ArithmeticLambdaCallOrigin
  ArithmeticOriginalLambdaArgument ArithmeticFreshProductGrades ArithmeticInitialApplicationCopy ArithmeticFirstMarkedApplication ArithmeticOccurrenceCopyCarrier
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicInitialSite.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation var:=(unary TVar). Local Abbreviation lam:=(binary TLam).
 Local Abbreviation pi:=(binary TPi). Local Abbreviation app:=(binary TApp). Local Abbreviation env:=(binary GExtend).
@@ -25,7 +25,6 @@ Local Abbreviation first:=ArithmeticInitialApplicationCopy.first. Local Abbrevia
 Local Abbreviation deco:=ArithmeticLiftedPassInvariant.decorate. Local Abbreviation beta:=ArithmeticUniformSweepBetaSource.frame.
 Local Abbreviation observed:=ArithmeticUniformSweepProvenance.call. Local Abbreviation align:=ArithmeticUniformSweepBetaSource.align.
 Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in get V].
 Definition context G O n D E E' (eq:derives G (Eq E E'))(H:derives G (prefix O n D Zero E)):derives G (prefix O n D Zero E').
 Proof.
  pose (m:=eq_subst G E E' (prefix (ArithmeticTypingOffsetParameters.rename_parameters S O)(shift_term n)(shift_term D) Zero (Var 0))).

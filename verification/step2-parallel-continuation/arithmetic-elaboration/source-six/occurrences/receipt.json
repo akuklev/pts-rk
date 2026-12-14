@@ -1,0 +1,38 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/source-six-occurrences-za_d_myg",
+  "platform": "darwin",
+  "sources": {
+    "ManuscriptSourceSix.Receiver": "52e3c5f4f63f3200822f62d9fb03732000bdade2ee0281e3fec016ab946df305",
+    "ManuscriptSourceSix.WrittenEndpoints": "6d5e080411e7a17e84545d779ccee71fee6ba062a13fb27b36cf174b4489a9af",
+    "ManuscriptSourceSix.PhysicalCongruence": "e25061700368ab88d183bc372f2630fcdbe3af75414392a4b0860f690b3b8e93",
+    "ManuscriptSourceSix.ChurchCongruence": "82951f95934b198260ae6d04914f1a6ca0f8f6f054dd8bdeb7b61de9604c6083",
+    "ManuscriptSourceSix.SignedBeta": "417ac6d31131ee07dbe34c1541c1802f4a633796070304d0458810584fa866e0"
+  },
+  "compile_reports": {
+    "ManuscriptSourceSix.Receiver": 3,
+    "ManuscriptSourceSix.WrittenEndpoints": 4,
+    "ManuscriptSourceSix.PhysicalCongruence": 2,
+    "ManuscriptSourceSix.ChurchCongruence": 1,
+    "ManuscriptSourceSix.SignedBeta": 2
+  },
+  "loadpath_sha256": "755f4118b6618f61fdf2479c445a17a08a32ea4c4bef2f500f389f850179dcb9",
+  "probes": [
+    "Receiver.includes",
+    "Receiver.application_answers",
+    "WrittenEndpoints.dummy_scope",
+    "WrittenEndpoints.applications",
+    "WrittenEndpoints.lambdas",
+    "PhysicalCongruence.tag13",
+    "PhysicalCongruence.tag14",
+    "ChurchCongruence.product_fields",
+    "SignedBeta.redex",
+    "SignedBeta.selected"
+  ],
+  "fully_checked": 2273,
+  "pristine_checked": 150,
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "5a7d36e8b118bc5b94810f8b96f73b33c6eef3316cd17f48679069981754a9a1",
+  "driver_sha256": "6d52de0589452970cf7fb80395b3997be6179dd91f0749a27e4ac8c47d12b2b2",
+  "evidence_sha256": "b1e6ba891720e9d68272834c041752fac110d3c738641e9ac95a7b4c879af3ff"
+}

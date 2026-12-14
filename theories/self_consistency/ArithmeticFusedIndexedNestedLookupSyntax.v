@@ -1,6 +1,6 @@
 (** Query the compared environment lists at a fixed index of the compact worker. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ArithmeticCallBounds ArithmeticFusedIndexedNestedSetup ArithmeticDigitBounds ArithmeticAdditionCancellation StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAFormulaTactics EAProofTactics ArithmeticCallBounds ArithmeticFusedIndexedNestedSetup ArithmeticDigitBounds ArithmeticAdditionCancellation StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticStrongInduction ArithmeticPrefixRules
  ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticClauseAssignments ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors
@@ -38,9 +38,9 @@ Proof. unfold fields,get,single;cbn [subst_formula];rewrite A.rel_sub,!Arithmeti
 Lemma point_subst P i d u E F x h y f:subst_formula f (point P i d u E F x h y)=point (A.subst_parameters f P) (subst_term f i) (subst_term f d) (subst_term f u) (subst_term f E) (subst_term f F) (subst_term f x) (subst_term f h) (subst_term f y).
 Proof. unfold point;cbn [subst_formula];rewrite fields_sub;reflexivity. Qed.
 Lemma at_rename P E f : rename_formula f (at_code P E)=at_code (A.rename_parameters f P) (rename_term f E).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,A.up_parameters_rename,up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_rename, A.up_parameters_rename). Qed.
 Lemma at_subst P E s : subst_formula s (at_code P E)=at_code (A.subst_parameters s P) (subst_term s E).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,A.up_parameters_subst,lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_subst, A.up_parameters_subst). Qed.
 Lemma property_inst P E : inst E (property P)=at_code P E.
 Proof. unfold property,inst;rewrite at_subst,A.parameters_inst;reflexivity. Qed.
 
@@ -49,7 +49,7 @@ Proof.
  unfold property;rewrite at_subst;cbn [subst_term next_subst];f_equal.
  unfold A.rename_parameters,A.subst_parameters;rewrite A.action_comp;apply A.action_ext;intro x;apply next_shift.
 Qed.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
+Import EAProofTactics.ProjectField.
 Definition use_at G P i d u E F x h y (prior:derives G (at_code P i)) (g:derives G (fields P i d u E F x h y)):
  derives G (Eq y x).
 Proof.

@@ -1,7 +1,7 @@
 (** A neutral source application needs only the sorted codomain after
     substitution. Its formation suffices even when the codomain is empty. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticBinaryConstructors ArithmeticArgumentPruning
  ArithmeticGuardedArgumentWorker ArithmeticGuardedArgumentEndpoint ArithmeticGuardedArgumentSelection ArithmeticGuardedSubstitutionSort ArithmeticGuardedArgumentCarriers
  ArithmeticSourceBinderOffsets ArithmeticTypedSingleModelLimits ArithmeticSingleModelSelection ArithmeticTypedSingleSetup ArithmeticTypedLiftSetup ArithmeticParallelPassObservation
@@ -9,7 +9,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticOuterCodomainVariable ArithmeticSelectedCodomainLeaves ArithmeticFactTransport.
 Module ArithmeticGuardedCodomain.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation arg:=ArithmeticSourceBinderOffsets.input.
 Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda.
@@ -24,7 +24,6 @@ Local Abbreviation fund:=ArithmeticGuardedArgumentSelection.funded.
 Local Abbreviation sz:=ArithmeticGuardedArgumentSelection.size.
 Local Abbreviation xt:=(binary GExtend).
 Local Abbreviation srt:=(unary TSort).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
 Local Ltac near H:=first [get H|let a:=constr:(and_left _ _ _ H) in get a|let a:=constr:(and_right _ _ _ H) in near a].
 Local Ltac fields:=repeat first [split|apply eq_reflexivity|exact tt|assumption].
 Definition input P n D A U a av C c:=And (arg P n D U A a av)(And (Imp (lam U)(Le av Zero))(tn P (Succ n)(xt D A) C (srt c))).

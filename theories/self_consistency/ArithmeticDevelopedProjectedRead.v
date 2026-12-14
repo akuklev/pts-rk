@@ -1,7 +1,7 @@
 (** A projected hidden classifier produces its original ReadN package
     from the occurrence invariant on the exact physical history. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainSyntax ArithmeticSourceStageSelection ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticSourceLocations ArithmeticProjectedSweepWindow ArithmeticProjectedSweepTerms
  ArithmeticParallelPassBounds ArithmeticTypedSourceParallelContractum ArithmeticParallelPassObservation ArithmeticProjectedRawInput ArithmeticProjectedNestedHistories
  ArithmeticProjectedNormalSweeps ArithmeticDevelopedProjectedHistory ArithmeticDevelopedProjectedPrice ArithmeticDevelopedCompactPackage ArithmeticCapturedBinderRows ArithmeticCapturedBetaEndpoint ArithmeticDevelopedEndpoint ArithmeticTermTowerBounds ArithmeticNeutralTraceReadback
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
  ArithmeticFusedOccurrenceCopyTreeLive ArithmeticFusedOccurrenceCopyDeep ArithmeticFusedOccurrenceCopySweep ArithmeticLiftedPassInvariant ArithmeticFusedOccurrenceCopyHereditary.
 Module ArithmeticDevelopedProjectedRead.
 Import ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation src:=ArithmeticProjectedSweepWindow.source. Local Abbreviation dst:=ArithmeticProjectedSweepWindow.end_value. Local Abbreviation paid:=ArithmeticProjectedSweepWindow.paid.
 Local Abbreviation ready:=ArithmeticParallelPassBounds.ready. Local Abbreviation act:=ArithmeticParallelPassBounds.acted. Local Abbreviation sh:=ArithmeticTypedSourceParallelContractum.shared.
@@ -19,7 +19,6 @@ Local Abbreviation pkg:=ArithmeticConstructedStandardReadbackSyntax.package. Loc
 Local Abbreviation active:=ArithmeticFusedSelectedQueryStart.active. Local Abbreviation stamp:=ArithmeticFusedSelectedLive.exact_stamp. Local Abbreviation allowed:=ArithmeticUniformSweepSite.allowed.
 Local Abbreviation good:=ArithmeticFusedOccurrenceCopyTreeLive.good. Local Abbreviation clocked:=ArithmeticFusedOccurrenceCopyPolicy.observed.
 Local Abbreviation booked:=ArithmeticLiftedPassStorage.ready. Local Abbreviation rules:=ArithmeticUniformSweepProvenance.rules.
-Local Ltac lift m H law:=let a:=fresh in pose proof(m _ H)as a;rewrite law in a;exact a.
 Definition offer G v n y z X:=forall J f bill,mv G J f->derives J(pkg bill(rn f n)(rn f y)(rn f z))->derives J(pay bill(it 850(rn f v)))->derives J(rename_formula f X).
 Theorem at_source G Q P e mid len v pass p n k u t y z H cap l g h X (ctrl:=sh(dst v)pass)
  (w:paid G e mid len v)(tables:derives G(ready(dst v)pass))(nn:derives G(Le n(src mid)))(value:val G(src mid)n k u t y)(tr:derives G(trace(dst v)pass n y len z H))

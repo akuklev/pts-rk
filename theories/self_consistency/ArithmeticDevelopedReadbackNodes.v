@@ -1,7 +1,7 @@
 (** Structural cases of script transport. A developed atomic operator still
     has an atomic reading, which excludes the beta arm of a superdevelopment. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFactTransport ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticReadbackConstructors
  ArithmeticReadbackNodeCases ArithmeticNormalizedInversion ArithmeticStructuralCallBounds ArithmeticBinaryConstructors
@@ -18,7 +18,7 @@ Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPa
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation step:=ArithmeticFusedSymbolicHeadStore.step.
 Local Abbreviation kind:=ArithmeticReadbackNodeCases.normal. Local Abbreviation first:=ArithmeticReadbackNodeCases.first_normal.
 Local Abbreviation cert:=ArithmeticReadbackNodeCases.certificate_tag.
-Local Ltac moved m M law:=let h:=fresh in pose proof (m _ M) as h;rewrite law in h;exact h.
+Local Ltac moved m M law := ea_transport m M law.
 Local Ltac node_ren:=repeat first [rewrite binary_rename|rewrite next_rename].
 Local Ltac node_ren_h H:=repeat first [rewrite binary_rename in H|rewrite next_rename in H].
 Definition binary_mono G t a b c d (L:derives G(Le c a))(R:derives G(Le d b)):

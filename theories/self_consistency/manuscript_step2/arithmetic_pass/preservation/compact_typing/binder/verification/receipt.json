@@ -1,0 +1,92 @@
+{
+  "mode": "One compiler job, local registered dependencies, scoped nonrecursive VM kernel check of all seven new modules and the two upstream context owners",
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "git_head": "2990dd552",
+  "units": {
+    "Charge": {
+      "source": "cddf34d40e5632b66e28eba51068fd017635249d175796721630f850b1e74c33",
+      "object": "038f0d7cd5752b508f36f2dc582f28c3e0ec48ccd5692cd8f874e17da31b61de",
+      "command": "Charge-1796095739628621000.json",
+      "closed": 3,
+      "exit": 0
+    },
+    "Private": {
+      "source": "3e5cbfb83d680ca7e8e956851c99dd40edbe29ac9fd9d78a927ff038e278eb48",
+      "object": "f3fc8d571085e2a18b9deb6539da0ab56e6df519d6486f9da51f39cdf3ebfd96",
+      "command": "Private-1796095742130553000.json",
+      "closed": 2,
+      "exit": 0
+    },
+    "Return": {
+      "source": "84faf6eebe87ba6375bdaa79a343bc3de02f032ae666f12518c3438fbfdebe20",
+      "object": "3a28a30ddf578952d5164cbcecd47b1063851dbfae305d44fcc22fd69cb9ecbe",
+      "command": "Return-1796095771710841000.json",
+      "closed": 1,
+      "exit": 0
+    },
+    "Lambda": {
+      "source": "be88aac1fef98288ba9eeac298629a5259865fc475e30bcba58bdf42af702fa6",
+      "object": "7ac31a759724bc908799d97134d6303b03238f0dba2bac6f44d4a12a725f9607",
+      "command": "Lambda-1796095824335913000.json",
+      "closed": 1,
+      "exit": 0
+    },
+    "AtSlot": {
+      "source": "7784d4f23eb376d5a912714ef4a8a7cc5b67c3c73770ed78e28eb9f3f3a76d81",
+      "object": "fdd45d73a2ec0dc2ec2dacc968e6102664c4fb1ec4f67a244aada24489ad723f",
+      "command": "AtSlot-1796096014129869000.json",
+      "closed": 3,
+      "exit": 0
+    },
+    "Branch": {
+      "source": "cae76a4727af8c968952411766e653533e9fead31bb1f03e58387333e3ad25e8",
+      "object": "0d14c8c926707120942b6e6c1b745a226136dd0b318964fb2829384dbf948ba9",
+      "command": "Branch-1796096130953026000.json",
+      "closed": 2,
+      "exit": 0
+    },
+    "Direct": {
+      "source": "c1d2067b9791b566b1888dda2ca59d5524ce03d921798c945875030115919b8c",
+      "object": "6b7baea1825549e63fc3aad6bde6f26c7d5749906272cc4a5fe751682b2387c2",
+      "command": "Direct-1796096078296423000.json",
+      "closed": 2,
+      "exit": 0
+    }
+  },
+  "assumption_reports": 14,
+  "registered": {
+    "exit": 0,
+    "elapsed_seconds": 49,
+    "log_sha256": "1a6b0a30d3ec22656048193300520550167b947061cb3f0050eae42fe1f383a0"
+  },
+  "kernel": {
+    "exit": 0,
+    "direct": [
+      "Corelib.ssr.ssrunder",
+      "Stdlib.Arith.PeanoNat",
+      "ManuscriptCompactBinder.Private",
+      "ManuscriptCompactBinder.Charge",
+      "ManuscriptCompactBinder.Return",
+      "ManuscriptCompactBinder.Lambda",
+      "ManuscriptCompactBinder.AtSlot",
+      "ManuscriptCompactBinder.Direct",
+      "ManuscriptCompactBinder.Branch"
+    ],
+    "pristine_log": "_build/native-priced-main/evidence/upstream-kernel.log",
+    "pristine_sha256": "c212847fc878736ff8335f924a492038049d7478c7fb0553349be54b564abdb1",
+    "identical_footer": true,
+    "footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "full_recursive_replay": false
+  },
+  "development_failures": {
+    "Charge-1796095587568896000.json": 1,
+    "Private-1796095494003712000.json": 1,
+    "Return-1796095708703285000.json": 1,
+    "Return-1796095746647148000.json": 1
+  },
+  "evidence": {
+    "path": "local-evidence.tar.gz",
+    "sha256": "125b697936e70edd8dc12e39d191528b6c72e040cb3e549e6a294a9b8987d87c",
+    "archive_readback": true
+  }
+}

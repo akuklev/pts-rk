@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptFixedPass)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptPassSize ManuscriptObservationCost))

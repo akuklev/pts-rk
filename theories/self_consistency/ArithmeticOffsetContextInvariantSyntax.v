@@ -1,6 +1,6 @@
 (** One bounded invariant for cutoff, target code and original lookup map. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOffsetContextParameters ArithmeticOffsetContextData.
+From PTSrk.SelfConsistency Require Import EAFormulaTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticPrefixRules ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOffsetContextParameters ArithmeticOffsetContextData.
 Module ArithmeticOffsetContextInvariantSyntax.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticInductionSyntax.ArithmeticInductionSyntax ArithmeticPrefixRules.ArithmeticPrefixRules ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticClauseRenaming.ArithmeticClauseRenaming ArithmeticBoundedClauseSyntax.ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax.ArithmeticGroundHornSyntax ArithmeticLocalAssignments.ArithmeticLocalAssignments ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks.ArithmeticUniversalBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticOffsetContextParameters.ArithmeticOffsetContextParameters ArithmeticOffsetContextData.ArithmeticOffsetContextData.
 Definition result P D n k E:=And (Le k n) (And (code P E) (And (mapped P D E k) (enclosed P D E))).
@@ -19,13 +19,13 @@ Proof. unfold result;cbn [rename_formula];rewrite code_rename,mapped_rename,encl
 Lemma point_rename P I D n k E f : rename_formula f (point P I D n k E)=point (rename_parameters f P) (rename_term f I) (rename_term f D) (rename_term f n) (rename_term f k) (rename_term f E).
 Proof. unfold point;cbn [rename_formula];rewrite insertion_rename,result_rename;reflexivity. Qed.
 Lemma at_rename P I D f : rename_formula f (at_code P I D)=at_code (rename_parameters f P) (rename_term f I) (rename_term f D).
-Proof. unfold at_code;rewrite all_block_rename,point_rename,up_parameters_rename,!up_rename;cbn [rename_term lift_many lift_rename];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_rename, up_parameters_rename). Qed.
 Lemma result_subst P D n k E f : subst_formula f (result P D n k E)=result (subst_parameters f P) (subst_term f D) (subst_term f n) (subst_term f k) (subst_term f E).
 Proof. unfold result;cbn [subst_formula];rewrite code_subst,mapped_subst,enclosed_subst;reflexivity. Qed.
 Lemma point_subst P I D n k E f : subst_formula f (point P I D n k E)=point (subst_parameters f P) (subst_term f I) (subst_term f D) (subst_term f n) (subst_term f k) (subst_term f E).
 Proof. unfold point;cbn [subst_formula];rewrite insertion_subst,result_subst;reflexivity. Qed.
 Lemma at_subst P I D f : subst_formula f (at_code P I D)=at_code (subst_parameters f P) (subst_term f I) (subst_term f D).
-Proof. unfold at_code;rewrite ArithmeticUniversalBlocks.block_subst,point_subst,up_parameters_subst,!lifted_up;cbn [subst_term lifts lift_subst];reflexivity. Qed.
+Proof. unfold at_code; ea_block_with ltac:(rewrite point_subst, up_parameters_subst). Qed.
 Lemma property_inst P I D : inst D (property P I)=at_code P I D.
 Proof. unfold property,inst;rewrite at_subst,parameters_inst,!instantiate_shift_term;reflexivity. Qed.
 Lemma property_rename P I f : rename_formula (lift_rename f) (property P I)=property (rename_parameters f P) (rename_term f I).

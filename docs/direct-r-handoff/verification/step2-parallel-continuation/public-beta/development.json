@@ -1,0 +1,127 @@
+{
+  "worker_cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/public-beta.n06UgpTk",
+  "failed_compilations": [
+    {
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/base",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/generations/build.v3p5xq0v/lib",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/public-beta.n06UgpTk/src",
+        "",
+        "src/PublicBeta/ObservedBody.v"
+      ],
+      "exit": 1,
+      "diagnostic": "The variable acted was not found in the current environment.",
+      "fix": "Imported the original source-premise induction names."
+    },
+    {
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/base",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/generations/build.v3p5xq0v/lib",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/public-beta.n06UgpTk/src",
+        "",
+        "src/PublicBeta/ObservedBody.v"
+      ],
+      "exit": 1,
+      "diagnostic": "The reference Complete.cover was not found in the current environment.",
+      "fix": "Used Forest.cover."
+    },
+    {
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/base",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/generations/build.v3p5xq0v/lib",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/public-beta.n06UgpTk/src",
+        "",
+        "src/PublicBeta/Adjacent.v"
+      ],
+      "exit": 1,
+      "diagnostic": "Syntax error: [name] expected after '('.",
+      "fix": "Renamed the raw model proof source_model."
+    },
+    {
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/base",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/generations/build.v3p5xq0v/lib",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/public-beta.n06UgpTk/src",
+        "",
+        "src/PublicBeta/Adjacent.v"
+      ],
+      "exit": 1,
+      "diagnostic": "Syntax error: [term level 0] expected after 'raw'.",
+      "fix": "Renamed the local guard projection raw_rows."
+    },
+    {
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/base",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/generations/build.v3p5xq0v/lib",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-principal-pass.9cq6mko_/src",
+        "",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/public-beta.n06UgpTk/src",
+        "",
+        "src/PublicBeta/FourRows.v"
+      ],
+      "exit": 1,
+      "diagnostic": "Seed.start resolved to a different imported theorem.",
+      "fix": "Qualified RetainedCut.Seed.start."
+    }
+  ],
+  "final_successful_dev_modules": [
+    "PublicBeta.ObservedBody",
+    "PublicBeta.Adjacent",
+    "PublicBeta.FourRows",
+    "PublicBeta.Stored",
+    "PublicBeta.Site"
+  ]
+}

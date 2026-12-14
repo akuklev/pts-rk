@@ -1,0 +1,116 @@
+"""Check the staged manuscript and registered direct libraries on their own loadpaths."""
+import argparse
+import importlib.util
+import json
+import os
+import re
+import shutil
+import tarfile
+import tempfile
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+repo = here.parents[3]
+spec = importlib.util.spec_from_file_location("audit", here.parent /
+    "step2-parallel-continuation/compact-typing/audit.py")
+audit = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(audit)
+cli = argparse.ArgumentParser(description=__doc__)
+cli.add_argument("manuscript", type=Path, help="accepted finite-reflection build directory")
+cli.add_argument("registered", type=Path, help="direct Dune build/default")
+cli.add_argument("--pristine-from", type=Path, help="fresh pristine run for this acceptance")
+args = cli.parse_args()
+work = Path(tempfile.mkdtemp(dir=repo/"_build", prefix="cut-transfer-accept."))
+print(work, flush=True)
+fresh = args.pristine_from.resolve() if args.pristine_from else work/"upstream"
+if not args.pristine_from:
+    fresh.mkdir()
+    audit.pristine(repo, fresh)
+manifest = json.loads((fresh/"pristine.json").read_text())
+context = (fresh/"pristine-context.txt").read_bytes()
+assert manifest["revision"] == audit.PRISTINE and manifest["libraries"] == 150
+assert manifest["context_sha256"] == audit.digest(fresh/"pristine-context.txt")
+prefix = args.manuscript.resolve()
+assert audit.digest(prefix/"receipt.json") == audit.digest(here.parent/"finite-reflection/receipt.json")
+argv = json.loads((prefix/"FiniteReflection.Use.json").read_text())["argv"]
+rocq = argv[0]
+os.environ["OCAMLPATH"] = str(Path(rocq).parents[1]/"lib")
+base = repo/"theories/self_consistency"
+summary = {}
+files = []
+for namespace, parent, sources, units in [
+    ("CutTransfer", "finite-reflection", base/"hw_transfer/CutTransfer",
+     ["Prefix", "Transfer", "Ground", "Examples"]),
+    ("DirectCutReading", "direct-window", base/"direct_witness/cut_reading", ["Reading", "SearchCost"])
+]:
+    previous = here.parent/parent
+    receipt = json.loads((previous/"receipt.json").read_text())
+    assert receipt["uncovered"] == 0 and receipt["context"] == manifest["context_sha256"]
+    assert audit.digest(previous/"evidence.tar.gz") == receipt["archive_sha256"]
+    with tarfile.open(previous/"evidence.tar.gz") as arc:
+        old = json.load(arc.extractfile("coverage.json"))
+    assert len(old) == receipt["loaded"]
+    known = {v["object"] for v in old.values()} | set(manifest["objects"].values())
+    dest = work/namespace
+    dest.mkdir()
+    if namespace == "CutTransfer":
+        flags = argv[3:-1]
+    else:
+        flags = audit.flags(audit.namespaces(repo, args.registered.resolve()))
+    flags = list(map(str, flags)) + ["-Q", str(dest), namespace]
+    maps = {Path(flags[i+1]):flags[i+2] for i in range(0,len(flags),3)}
+    roots = {"Stdlib.Arith.PeanoNat", "Corelib.ssr.ssrunder"}
+    reports = 0
+    inputs = [sources/(unit+".v") for unit in units]
+    if namespace == "CutTransfer":
+        inputs.append(here/"Statements.v")
+    for src in inputs:
+        target = dest/src.name
+        shutil.copyfile(src, target)
+        module = namespace+"."+src.stem
+        log = audit.run(work, module, [rocq,"compile","-q","-w","-overriding-logical-loadpath",
+                                      *flags,target], repo)
+        marked = len(re.findall(r"^Print Assumptions ", src.read_text(), re.M))
+        assert marked and log.read_text().count("Closed under the global context") == marked
+        reports += marked
+        roots.add(module)
+        files.append(target)
+    for attempt in range(3):
+        log = audit.run(work,namespace+".kernel"+str(attempt),[rocq,"check","-bytecode-compiler","yes",
+            "-o",*flags,*(s for r in sorted(roots) for s in ("-norec",r))],repo)
+        checked, objects, footer = audit.parse_kernel(log)
+        assert roots <= checked and footer == context
+        coverage = {audit.full_name(p,maps):dict(path=str(p),object=audit.digest(p)) for p in objects}
+        assert len(coverage) == len(objects)
+        missing = {n for n,v in coverage.items() if n not in checked and v["object"] not in known}
+        if not missing:
+            break
+        roots.update(missing)
+    else:
+        raise RuntimeError(missing)
+    for n,v in coverage.items():
+        v["verification"] = "direct" if n in checked else "inherited-sha256"
+    audit.write(work/(namespace+".coverage.json"),coverage)
+    summary[namespace] = dict(reports=reports, loaded=len(objects),direct=len(checked),
+        inherited=len(objects)-len(checked),uncovered=0,parent_sha256=audit.digest(previous/"receipt.json"))
+files.extend(sorted(work.glob("*.log")))
+files.extend(sorted(work.glob("*.json")))
+files.extend(sorted(fresh.glob("*.log")))
+files.extend(sorted(fresh.glob("*.json")))
+files.extend([fresh/"pristine-context.txt",Path(__file__).resolve()])
+archive = work/"evidence.tar.gz"
+def member(path):
+    if path == Path(__file__).resolve():
+        return "verify.py"
+    if path.is_relative_to(fresh):
+        return "pristine/"+path.name
+    return str(path.relative_to(work))
+with tarfile.open(archive,"w:gz") as arc:
+    for p in files:
+        arc.add(p,arcname=member(p))
+with tarfile.open(archive) as arc:
+    for p in files:
+        assert arc.extractfile(member(p)).read() == p.read_bytes()
+audit.write(work/"receipt.json",dict(tracks=summary,pristine=150,context=manifest["context_sha256"],
+    archive_sha256=audit.digest(archive),members=len(files)))
+print((work/"receipt.json").read_text())

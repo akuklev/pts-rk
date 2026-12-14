@@ -1,0 +1,74 @@
+{
+  "status": "passed direct serial compilation",
+  "scope": "six new modules over local compiled dependencies",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "modules": {
+    "Grade": {
+      "source_sha256": "5c2ca7450c0a5284ce5a435202bbf0589f541da57537aa6c54b415e0cf870f4a",
+      "object_sha256": "67ccc2895145192a89a2727dccbb63be67624e0e07792798f02f6f01ab83f216",
+      "command_record": "checks/Grade-1796095141483086000.json",
+      "exit": 0,
+      "closed": 1
+    },
+    "Nodes": {
+      "source_sha256": "8fa09d9bd8a5c93e0bf5a746e9e47eb3b938cd06ced92f5b0acb855a0d932604",
+      "object_sha256": "863a3f3aabc1b833d33a41e360745ec74cca36d90b2e5c55d0e2e0b25382832a",
+      "command_record": "checks/Nodes-1796095031633355000.json",
+      "exit": 0,
+      "closed": 1
+    },
+    "Recovery": {
+      "source_sha256": "901882721b94f5ce878d7341f8146a3d9f40cc9ce6839f57fdafbb5ff1906637",
+      "object_sha256": "16f1dddab7a77cbf5dac2d770e092c049687c037b90be4fd3137fa496aa889fa",
+      "command_record": "checks/Recovery-1796095139793503000.json",
+      "exit": 0,
+      "closed": 2
+    },
+    "State": {
+      "source_sha256": "a2e4ebd519d0201d0a5e83a05d40018ae6b2d6ba00bf027522d8d89c978a68f1",
+      "object_sha256": "1f907e0095a90d09c34c52f0649011ced807e1a44a6fdc0e5f853fb218aee091",
+      "command_record": "checks/State-1796094990467332000.json",
+      "exit": 0,
+      "closed": 0
+    },
+    "Support": {
+      "source_sha256": "5d3f7f61ff32de75e433fcced6e65b707361fb96cbfa518036d78e360f9bfd4e",
+      "object_sha256": "6e6fdc9010a900ca83404af14c2e57634926e0295bbeb8f0fcd584617750e692",
+      "command_record": "checks/Support-1796094894118521000.json",
+      "exit": 0,
+      "closed": 3
+    },
+    "Walk": {
+      "source_sha256": "e08a96157ad7975b9a0944564f13e548c15403df5466a52b22ff388d418a418e",
+      "object_sha256": "f024d75c152b69adccd1bd10091b7def442e56bc07dc6506d2c3e7608e4d3976",
+      "command_record": "checks/Walk-1796095137918186000.json",
+      "exit": 0,
+      "closed": 1
+    }
+  },
+  "closed_reports": 8,
+  "prior_failed_attempts": [
+    {
+      "stage": "Recovery-1796095125114480000",
+      "exit": 1
+    },
+    {
+      "stage": "State-1796094947922427000",
+      "exit": 1
+    },
+    {
+      "stage": "State-1796094972657689000",
+      "exit": 1
+    },
+    {
+      "stage": "Walk-1796095081556499000",
+      "exit": 1
+    },
+    {
+      "stage": "Walk-1796095095486810000",
+      "exit": 1
+    }
+  ],
+  "archive": "local-checks.tar.gz",
+  "archive_sha256": "48516cc620bcb62f3210bd25c9b9b0242ae4dbef18e221c9eb84c03506b6f127"
+}

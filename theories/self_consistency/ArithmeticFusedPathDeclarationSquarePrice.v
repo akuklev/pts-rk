@@ -2,7 +2,7 @@
     of its three readbacks may come from an independent pair of checker
     tables. No hereditary or environment tables are needed for them. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticNormalizedFacts ArithmeticTypedSourcePackets ArithmeticTermTowerBounds
  ArithmeticFusedPathDeclarationSquare ArithmeticNeutralClassifierReadback ArithmeticReadbackCommonChain ArithmeticElementarySubstitutionReadbackSyntax
  ArithmeticSubstitutionInterchangeConstruction ArithmeticSubstitutionInterchangeModelBounds ArithmeticNeutralInterchangeSquare ArithmeticSourceModelWitnesses
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
 Module ArithmeticFusedPathDeclarationSquarePrice.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation res Z:=(ArithmeticNeutralClassifierReadback.receipt(syntax_bound Z)(syntax_table Z)(normal_bound Z)(normal_table Z)).
 Local Abbreviation raw W R op xs:=(fact R(Succ W)op xs). Local Abbreviation orig W R:=(model W R(Succ W)).
 Local Abbreviation plan:=ArithmeticFusedPathDeclarationSquare.plan. Local Abbreviation cap:=ArithmeticFusedPathDeclarationSquare.capacity.
@@ -20,9 +20,8 @@ Local Abbreviation base P:=(ArithmeticReadbackCommonChain.limit(syntax_bound P)(
 Local Abbreviation sq:=ArithmeticSubstitutionSquareCapacity.limit. Local Abbreviation pack:=ArithmeticConstructedStandardReadbackSyntax.package.
 Local Abbreviation sx:=ArithmeticConstructedStandardReadbackSyntax.syntax_bound. Local Abbreviation nx:=ArithmeticConstructedStandardReadbackSyntax.normal_bound.
 Local Abbreviation paid:=ArithmeticNeutralSquarePrice.paid. Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
 Local Ltac grow_base h:=eapply transitive;[exact h|apply increasing].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate out ArithmeticSubstitutionSquareCapacity.limit ArithmeticReadbackCommonChain.limit.
 Definition bounds P v:=And(Le(syntax_bound P)v)(Le(normal_bound P)v).
 Lemma bounds_ren P v f:rename_formula f(bounds P v)=bounds(rename_parameters f P)(rn f v).

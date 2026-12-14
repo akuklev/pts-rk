@@ -1,0 +1,104 @@
+{
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "git_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "logical_name": "ManuscriptCutScope",
+  "isolated_object_path": "/Users/akuklev/air/pts-rk/_build/dec2-cut-scope-registered",
+  "units": {
+    "Banks": {
+      "start": "2026-12-02T01:53:14.003217+00:00",
+      "end": "2026-12-02T01:53:16.900706+00:00",
+      "exit": 0,
+      "sha256": {
+        "Banks.v": "063170b1bc005602244ec1231b4fb7da0ed9f3ed232b7c3957322fbfeadb03b0",
+        "Banks.log": "fd229559b4c3820ea593845cb1937fdb8cf37854c091cbad29d8525d7580b731",
+        "Banks.vo": "c2e6dd681c561f664c4a6ffc2df1716212021d29197aeb7dc1bc877eaab6e06e"
+      },
+      "closed": 1
+    },
+    "Board": {
+      "start": "2026-12-02T01:52:17.416390+00:00",
+      "end": "2026-12-02T01:53:08.922701+00:00",
+      "exit": 0,
+      "sha256": {
+        "Board.v": "022e92f67451f2ec468caaeb1f9335bfa45792b783d505ebd2985f14c9a51149",
+        "Board.log": "d730f8bcc349bd0581a614d300d3cb8958b4f35d18247fa5399db341224925b7",
+        "Board.vo": "56d3f48d563f793bd04212cb999c297f86ff6072b5acf29d1fed25eb01780145"
+      },
+      "closed": 2
+    },
+    "Endpoint": {
+      "start": "2026-12-02T01:53:43.604875+00:00",
+      "end": "2026-12-02T01:53:47.272213+00:00",
+      "exit": 0,
+      "sha256": {
+        "Endpoint.v": "87919a36139f8f25b2b3ab428c9ce78ee7f79bd01e48f0d58dd42bb55a34eef4",
+        "Endpoint.log": "148a99240b2977ee5fa2e19eebae2cf4307110fe113fbb51473da8950986c727",
+        "Endpoint.vo": "cd43f6ce6d25a0e202a4e72e1b7082a08261dd7f64981c66040ba61620d3a9c6"
+      },
+      "closed": 1
+    },
+    "Hidden": {
+      "start": "2026-12-02T01:53:19.767419+00:00",
+      "end": "2026-12-02T01:53:23.283607+00:00",
+      "exit": 0,
+      "sha256": {
+        "Hidden.v": "67a11b6849e20651060c376a71140a93f3abdc2aa3f3ef9f83b4490b585568ac",
+        "Hidden.log": "01f4bf89800d8b385cd5af41792f15debf6ac955a321b7f028b87dbaa674bcb6",
+        "Hidden.vo": "e4ba507653c026f6ae290abdeedc79626199e9c0de2f26c836c4e24773e6c3c2"
+      },
+      "closed": 1
+    },
+    "Prefix": {
+      "start": "2026-12-02T01:53:47.353071+00:00",
+      "end": "2026-12-02T01:53:51.459938+00:00",
+      "exit": 0,
+      "sha256": {
+        "Prefix.v": "603292aa1664507179d216098dd34988c0532c40fd7ed7433d36f7b4aaad1309",
+        "Prefix.log": "9a972b0002a8fb43ac160900ff414b45938162a9bb457e65285dc0b11fffcf54",
+        "Prefix.vo": "1b215a8cab8b7d52e810e5d0dbe4cb4b6ffd52951ec51648e1da3dbcf1820425"
+      },
+      "closed": 1
+    },
+    "Reserve": {
+      "start": "2026-12-02T01:58:22.000688+00:00",
+      "end": "2026-12-02T01:58:24.990723+00:00",
+      "exit": 0,
+      "sha256": {
+        "Reserve.v": "00151c5217f9981d9782e9476917ce87ceaa8d61a4b243c609e76ce7fb3dadc9",
+        "Reserve.log": "dd32c9a632004e1a96a77c0a6c5343b97d793416f075a26ef558dc3699dc79e2",
+        "Reserve.vo": "7f9da2e78f2b85587194a845c1ac5bd2f50ab9cca8e8ed857c51ae2486a31af8"
+      },
+      "closed": 1
+    },
+    "Rows": {
+      "start": "2026-12-02T01:53:16.983200+00:00",
+      "end": "2026-12-02T01:53:19.686467+00:00",
+      "exit": 0,
+      "sha256": {
+        "Rows.v": "f8950afc23e7349a1a1124a1512616e4aab8f5be2c94c43b239bef533b28dc30",
+        "Rows.log": "c6c28556a2753918c0e9803288f5e42db5bace66bea9b5f394fd8b2977e8fdec",
+        "Rows.vo": "3afa2c6b50b5cc91d21be8c459f7bed3cb73adb1e647d082bada430478a69718"
+      },
+      "closed": 0
+    },
+    "Tip": {
+      "start": "2026-12-02T01:53:09.007905+00:00",
+      "end": "2026-12-02T01:53:13.918636+00:00",
+      "exit": 0,
+      "sha256": {
+        "Tip.v": "a49fe96432a4f1bed044778581cab74100489154ede8f3c235eae983a6e51f6d",
+        "Tip.log": "1e1f6bfc3891c51691495bece9370fea3d0655c513890f8da8622020de87794b",
+        "Tip.vo": "1181fbd1c893941b0b2a7df633b43b4093c0247b6f5420790b66fbd0154a4e3a"
+      },
+      "closed": 2
+    }
+  },
+  "archive_sha256": "46c5949959f30443381bdfe2a07d8f6c066cf5e273119061c91168a245e1bb9b",
+  "dune_sha256": "b264143952b6a5b1980d4d6157c697164f89b0b86328835d23f8803af2e7176c",
+  "kernel": "rocq check -o -norec on all listed units plus Corelib.ssr.ssrunder and Stdlib.Arith.PeanoNat",
+  "pristine_context_match": true,
+  "pristine_kernel": "/Users/akuklev/air/pts-rk/_build/funded-source-accept.MHYZCMIw/pristine-kernel.log",
+  "pristine_kernel_sha256": "40d1889b53bb176cbb8dc2df94f924206cb3317ef61cd4ec5a998e7ce9145439",
+  "scope": "Incremental focused check; whole-graph recursive acceptance is owned by the joint run.",
+  "recovery": "First consumer used an older TipState fingerprint. Recompiled this library in a separate private directory against the registered CutTip on which funded Depth depends. A slow direct conversion on the stage count was interrupted; Reserve proves the schedule inequality compositionally."
+}

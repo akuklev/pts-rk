@@ -1,0 +1,107 @@
+{
+  "anchor_only": [],
+  "archive": "pass-origin-branches-linux.tar.gz",
+  "archive_sha256": "f1c0227ecbd00c61f4f604cb32d39734ebe9815054c0ae020effc7bdee09ec7e",
+  "base_inventory_sha256": "0973f230550c04a5b0fb952f1b86727612fb73ba2e66db8cbbb6a386e269115e",
+  "baseline_manifest_sha256": "60915f621d32055863a3c3bcbc05f5e385cd711a98a6c7bd3fad791c6718e0ba",
+  "baseline_receipt_sha256": "80faf44d0d72b4049397a93be9201907ef7fe950ed18f2ed004d74560be7e322",
+  "contents_sha256": "36682e97cd5c9964e171a3dafe732d0c08bf94778927cd5d9d1e9ba44c0de677",
+  "declarations_log_sha256": "81fc131947fdcb3969f594e1329cfb5ff6527aa9d31b62a02e29f8d670165b0c",
+  "different_native_objects": [
+    "LocalLookup.PassBranches",
+    "LocalLookup.PassOrigin"
+  ],
+  "direct_imports": 101911,
+  "directory": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-pass.tXWo3ekb/public-origin-branches.cqrdyq16",
+  "elapsed_seconds": 141.522,
+  "end": "2026-11-29T19:58:59.273850+00:00",
+  "fresh": [
+    "LocalLookup.PassBranches",
+    "LocalLookup.PassOrigin"
+  ],
+  "fresh_reports": 4,
+  "generation": "build.v3p5xq0v",
+  "inherited": 4839,
+  "kernels": {
+    "author": {
+      "checked": 87,
+      "log_sha256": "4d76c9c8a1df3a1b6414d46211399d738c7ab5bed6af0b24d2ce9f1db27e245e",
+      "manifest_sha256": "963bff0a1101f7d1c35a1fa0cae4f63c12ca21500c3e75bedad4f998976636dd",
+      "seconds": 23.394
+    },
+    "rebuilt": {
+      "checked": 87,
+      "log_sha256": "b93aed55b7c2ad71507bc4fe87e417955e993ad2fb8e1e509bcdb82e4d6b36a0",
+      "manifest_sha256": "1f719988420e54450b0e70bace62956450d805536adb5c1b6ef8a5c84bc5a2fc",
+      "seconds": 23.189
+    }
+  },
+  "launcher_sha256": null,
+  "lineage_sha256": "1b7f14d0bde27742343ee1d08bb2d4440c66227d5bf37b9e1a1f4641d043b2ee",
+  "loaded": 4841,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "reports": [
+    "LocalLookup.PassBranches.application",
+    "LocalLookup.PassBranches.derive",
+    "LocalLookup.PassOrigin.inspect",
+    "LocalLookup.PassOrigin.original"
+  ],
+  "root_intersection": 3149,
+  "root_reports": [
+    "LocalLookup.PassOrigin.inspect",
+    "LocalLookup.PassOrigin.original",
+    "LocalLookup.PassBranches.application",
+    "LocalLookup.PassBranches.derive"
+  ],
+  "roots": [
+    "LocalLookup.PassOrigin",
+    "LocalLookup.PassBranches"
+  ],
+  "source_build_seconds": 46.547,
+  "sources": {
+    "LocalLookup.PassBranches": "d1828f564d5e70ecf7f93113dcef79ed57cd96886ffc126ee35d9462d92fbdca",
+    "LocalLookup.PassOrigin": "1e9ad0bb7bb1effa8fce796f3c4f1b83786a4871997e6b1b9968efa85356f529"
+  },
+  "sources_archive": "pass-origin-branches-linux-sources.tar.gz",
+  "sources_archive_sha256": "f97279fef330fdcc07bd9c5e8d32f17656d53e7ad272b5623d84dfa14368a100",
+  "sources_sha256": "12390399da6134019fd1cccefad361c35927c0b47b5758b5bacd5eb33c98d8df",
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "tracks_manifest_sha256": "0758b9261a1a87322a91cbb814893c5c072d16ded4db776a01416468f5d6a902",
+  "tracks_receipt_sha256": "d656bae3f0103fbf2e2f3f7dc0bcbc2270ba3257ac03f7a5194ddfc94b0c3149",
+  "uncovered": 0,
+  "unions": {
+    "LocalLookup.PassBranches": 4840,
+    "LocalLookup.PassOrigin": 3150
+  },
+  "unions_sha256": "5584c74d8e6099ea5fbf1b0919369cabf284466963bb52dabd8fdf7cd3842370",
+  "unique_union": 4841
+}

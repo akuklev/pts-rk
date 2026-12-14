@@ -2,7 +2,7 @@
     map. Well-formedness of the extended target supplies well-formedness of
     its parent, which unlocks the parent operand and its earlier lookups. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticTypedSourceLeafPackets ArithmeticTypingOffsetParameters ArithmeticFusedSymbolicOffsetRoot
@@ -14,7 +14,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedPathDeclarationStep.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax
  ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation Oren:=ArithmeticTypingOffsetParameters.rename_parameters.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren.
 Local Abbreviation ext:=(binary GExtend). Local Abbreviation dst:=ArithmeticFusedSymbolicOffsetRoot.target.
@@ -23,7 +23,6 @@ Local Abbreviation site:=ArithmeticFusedSymbolicOffsetSite.site. Local Abbreviat
 Local Abbreviation fields:=ArithmeticFusedSymbolicOffsetSite.fields. Local Abbreviation mapped:=ArithmeticFusedSymbolicDeclarationMap.mapped.
 Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation st:=ArithmeticFusedSymbolicSite.state.
 Local Abbreviation edge:=ArithmeticFusedSymbolicSiteStep.point. Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let rest:=constr:(and_right _ _ _ h) in field rest].
 
 Definition guarded Q F n j C D u:=Imp (wf (dst F Zero Zero)n D)(mapped Q F n j u C D).
 Lemma guarded_ren Q F n j C D u f:

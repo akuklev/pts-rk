@@ -1,7 +1,7 @@
 (** Preserve every supported captured row under an actual target-only
     environment shift and rebase it at the actual next typed prefix. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticFormulaActions ArithmeticClauseAssignments ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticHereditaryProgram ArithmeticHereditaryFacts
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup
@@ -15,7 +15,7 @@ Module ArithmeticFusedClosureShift.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
- ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation K:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation budget:=ArithmeticFusedAtomicAppendBudget.budget.
 Local Abbreviation ext:=(ArithmeticCheckerProgram.binary GExtend).
@@ -44,7 +44,6 @@ Lemma witness_ren S Q T m k C n D A F h I i B f:rename_formula f (witness S Q T 
  (rename_term f F) (rename_term f h) (rename_term f I) (rename_term f i) (rename_term f B).
 Proof. unfold witness;rewrite ArithmeticSupportedEnvironmentSyntax.witness_rename,ArithmeticTypingOffsetReamount.at_amount_rename,
  ArithmeticFusedAtomicAppendBudget.budget_ren,!ArithmeticBinaryConstructors.binary_rename;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let A:=constr:(and_right _ _ _ H) in field A].
 Section Row.
 Context (G:list formula) (O:parameters) (W:ArithmeticWorkerConstructionSetup.parameters)
  (L:ArithmeticOffsetEnvironmentSetup.parameters) (J:parameters) (S Q:ArithmeticTypingOffsetParameters.parameters)

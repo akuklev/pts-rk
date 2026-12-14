@@ -3,7 +3,7 @@
     components, even when the operator and the substituted term are lambdas
     or applications in their respective original contexts. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticBinaryConstructors ArithmeticTypedSourceTransfer
  ArithmeticSourceLocations ArithmeticSourceStageConstruction ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticProjectedSweepWindow
  ArithmeticParallelPassBounds ArithmeticProjectedSweepTerms ArithmeticProjectedNormalSweeps ArithmeticTypedSourceParallelContractum ArithmeticTermTowerBounds
@@ -19,8 +19,8 @@ Local Abbreviation dst:=ArithmeticProjectedSweepWindow.end_value. Local Abbrevia
 Local Abbreviation ready:=ArithmeticParallelPassBounds.ready. Local Abbreviation act:=ArithmeticParallelPassBounds.acted.
 Local Abbreviation trace:=ArithmeticProjectedSweepTerms.result. Local Abbreviation target:=ArithmeticFusedSymbolicOffsetRoot.target. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation pi:=(binary TPi). Local Abbreviation source:=ArithmeticFusedPathDeclarationApplicationSource.fields. Local Abbreviation offer:=ArithmeticDevelopedCapturedHistory.offer.
-Local Ltac lift m H law:=let z:=fresh in pose proof(m _ H)as z;rewrite law in z;exact z.
-Local Ltac field H:=first[exact H|exact(and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H)in field a].
+Import EAProofTactics.TransportLift.
+Import EAProofTactics.ProjectField.
 Definition carry G mid v pass n k u T d len X J f (m:mv G J f)(go:offer G mid v pass n k u T d len X):
  offer J(moved f mid)(rn f v)(act f pass)(rn f n)(rn f k)(rn f u)(rn f T)(rn f d)(rn f len)(rename_formula f X).
 Proof.

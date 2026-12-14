@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptArithmeticEquations)
+ (package pts-rk)
+ (theories Stdlib PTSrk PTSrk.SelfConsistency))

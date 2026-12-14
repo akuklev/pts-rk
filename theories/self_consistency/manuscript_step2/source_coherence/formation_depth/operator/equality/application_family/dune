@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptEqualityFamily)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptArithmeticPass ManuscriptArithmeticDecoration
+  ManuscriptSourceCoherence ManuscriptFormationDepth ManuscriptFormationHeight ManuscriptFormationGraph
+  ManuscriptFormationOperator ManuscriptFullCutFunding ManuscriptFormationEquality ManuscriptMeasuredCongruence
+  ManuscriptMeasuredRules))

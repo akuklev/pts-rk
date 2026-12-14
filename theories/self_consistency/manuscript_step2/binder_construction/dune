@@ -1,0 +1,5 @@
+(rocq.theory
+ (name BinderConstruction)
+ (package pts-rk)
+ (modules Index AdjacentSyntax AdjacentLeaves AdjacentNodes Adjacent Recover)
+ (theories Stdlib PTSrk.SelfConsistency))

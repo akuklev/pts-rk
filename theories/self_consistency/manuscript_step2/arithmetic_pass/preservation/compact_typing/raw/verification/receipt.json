@@ -1,0 +1,42 @@
+{
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "mode": "focused kernel check over existing Dune dependency objects",
+  "direct": [
+    "Corelib.ssr.ssrunder",
+    "Stdlib.Arith.PeanoNat",
+    "ManuscriptCompactRaw.Bank",
+    "ManuscriptCompactRaw.Numbers",
+    "ManuscriptCompactRaw.Typed",
+    "ManuscriptCompactRaw.Guard"
+  ],
+  "closed_reports": {
+    "Bank": 1,
+    "Numbers": 2,
+    "Typed": 2,
+    "Guard": 1
+  },
+  "source_sha256": {
+    "Bank": "c25b6f7a32326ee4206e63e62a2caed631f1bcf58eb856446e9fbf60e9bd87d5",
+    "Numbers": "424024fc7b963d2c9e1ba8d8d878732fc998344fe6f05183766f1c4608d90cd0",
+    "Typed": "3974bff0cca2f844215d3cab02231c6f6153c5b3fcfed65455868dc112f54bdf",
+    "Guard": "ebe77105d6a357a7b1138212e832b85fe7e9df114811e4cfe89395abf030a877"
+  },
+  "object_sha256": {
+    "Bank": "e07f8060af7733ece2d381c271d73b2fe2594b83fe839470c667df69f26bb348",
+    "Numbers": "0d939cd7056e0725974853337a09b13cbf7153b3cb8a2e96ba28f29f6705076b",
+    "Typed": "cf61e2cc432af3e8e72bdd72a9dbf75aa64c5414ffc7b8517035dd76859f6fd7",
+    "Guard": "0ce307953083f93581b4c20b10cbd2d8b28469fe0fdc601555b1d59729188ca5"
+  },
+  "pristine": "/Users/akuklev/air/pts-rk/_build/native-priced-main/evidence/upstream-kernel.log",
+  "pristine_sha256": "c212847fc878736ff8335f924a492038049d7478c7fb0553349be54b564abdb1",
+  "same_context": true,
+  "kernel_log_sha256": "05aa4c31288885ecc08ad8b16622ed774828492b12b94a044b5c525268529499",
+  "exit": {
+    "version": 0,
+    "Bank": 0,
+    "Numbers": 0,
+    "Typed": 0,
+    "Guard": 0,
+    "kernel": 0
+  }
+}

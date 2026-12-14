@@ -3,7 +3,7 @@
     than premises of the append. Numerical and actual argument guards stay
     explicit for instantiation in the physical family. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticCallBounds ArithmeticDiscreteOrder
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticBinaryConstructors ArithmeticStandardBetaBounds ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
@@ -25,7 +25,7 @@ Local Abbreviation pr:=ArithmeticTypingOffsetParameters.rename_parameters.
 Local Abbreviation wr:=ArithmeticWorkerConstructionSetup.rename_parameters.
 Local Abbreviation lr:=ArithmeticOffsetEnvironmentSetup.rename_parameters.
 Local Abbreviation current:=ArithmeticOffsetIdentityEnvironment.current.
-Local Ltac getH H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in getH R].
+Local Ltac getH H := ea_project H.
 Definition controls O W L P J N m n C A d D u V:=And
  (ArithmeticSupportedAtomicInterpretation.frame P J m (Add n d) D Zero (Add n d) D)
  (And (ArithmeticFusedSpineExtension.support W N m)

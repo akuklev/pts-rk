@@ -2,7 +2,7 @@
     An atomic computed sibling needs earlier scope and two simultaneous
     shifts. Its auxiliary typing may live only in the final prefix table. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionOrder ArithmeticAdditionCancellation ArithmeticExponentLaws ArithmeticDigitBounds ArithmeticCallBounds ArithmeticPairEnvelope
  ArithmeticNumericEnvelopes ArithmeticTreeCodes ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticRelativeModelCarrier
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypedModelSyntax ArithmeticTypedDestinationCarriers
@@ -16,7 +16,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
  ArithmeticFusedZeroFrameSyntax.ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameBounds.ArithmeticFusedZeroFrameBounds
- ArithmeticFusedZeroFrameLeaves.ArithmeticFusedZeroFrameLeaves ArithmeticFusedZeroFrameProvider.ArithmeticFusedZeroFrameProvider.
+ ArithmeticFusedZeroFrameLeaves.ArithmeticFusedZeroFrameLeaves ArithmeticFusedZeroFrameProvider.ArithmeticFusedZeroFrameProvider EAProofTactics.ProjectGet.
 Local Abbreviation fields:=ArithmeticFusedZeroInitialFrame.fields.
 Local Abbreviation log_start:=ArithmeticFusedZeroInitialFrame.log_start.
 Local Abbreviation future:=ArithmeticFusedFutureTyping.all_prefixes.
@@ -24,7 +24,6 @@ Local Abbreviation readout:=ArithmeticFusedFutureEntry.readout.
 Local Abbreviation scope:=ArithmeticTypingOffsetOrigin.type_scope.
 Local Abbreviation supported:=ArithmeticSupportedEnvironmentSyntax.environment.
 Local Abbreviation joined:=ArithmeticSupportedEnvironmentSyntax.witness.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition computed_entry G P Q K m C n D E i A u V L (M:derives G (ArithmeticTypingOffsetSetup.conditions Q))
  (B:derives G (Le L (ArithmeticTypingOffsetParameters.src_bound Q))) (BU:derives G (Le u L)) (BV:derives G (Le V L))
  (SU:derives G (scope Q n u)) (SV:derives G (scope Q n V))

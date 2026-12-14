@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptErasureLifting)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticDecoration
+  ManuscriptArithmeticTyping ManuscriptArithmeticEquations ManuscriptPassRounds ManuscriptObservationCost
+  ManuscriptUntaggedErasure ManuscriptProbeDepth ManuscriptErasureShift ManuscriptSignedShift ManuscriptErasureScope))

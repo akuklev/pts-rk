@@ -2,7 +2,7 @@
     their original application to the application of their two outputs.
     All counts use the same four independently constructed finite tables. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticTermTowerBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticTypedSourcePackets
  ArithmeticBinaryConstructors ArithmeticCallSyntax ArithmeticBoundedQuantifierBlocks ArithmeticQuantifierBlocks ArithmeticClauseFormula ArithmeticReadbackCommonChain ArithmeticUniformSubstitutionReadback
  ArithmeticSourceSubstitutionReadbackPrice ArithmeticSourceSubstitutionPrefixModels ArithmeticStandardProgram ArithmeticStandardConstructors ArithmeticScopeConstructors ArithmeticHeadPathProgram ArithmeticStandardChainSyntax
@@ -11,7 +11,7 @@ Module ArithmeticSourceApplicationPrefix.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks.
+ ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation app:=(binary TApp).
 Local Abbreviation read:=ArithmeticTypedSourcePackets.read.
@@ -33,7 +33,6 @@ Lemma height:ArithmeticTermTowerBounds.height (cost (Var 0)(Var 1)(Var 2)(Var 3)
 Definition enough G n f x i j F X K (BN:forall k,derives G (Le (nth k [n;f;x;i;j;F;X] Zero) K)):
  derives G (Le (cost n f x i j F X) (iterate 256 K)).
 Proof. pose proof (expression_bound (cost (Var 0)(Var 1)(Var 2)(Var 3)(Var 4)(Var 5)(Var 6)) G _ K BN) as b;rewrite cost_sub in b;eapply transitive;[exact b|apply height_monotone;exact height]. Defined.
-Local Ltac field pf:=first [exact pf|exact (and_left _ _ _ pf)|let z:=constr:(and_right _ _ _ pf) in field z].
 Definition in_chain G P n f d F x g X R N H S i j (CM:derives G (common (site P) R N H S)) (df:derives G (read P n f d F)) (dx:derives G (read P n x g X))
  (SF:derives G (fact R (Succ(site P)) Scope [n;f])) (SX:derives G (fact R (Succ(site P)) Scope [n;x]))
  (I:derives G (Le i d)) (J:derives G (Le j g)) (CF:derives G (std (site P) S n f i F)) (CX:derives G (std (site P) S n x j X)):

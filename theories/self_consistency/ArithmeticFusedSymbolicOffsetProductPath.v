@@ -1,18 +1,17 @@
 (** The same telescope invariant travels through every nested product
     domain and codomain. Only the codomain adds a declaration. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypingOffsetParameters ArithmeticFusedSymbolicOffsetSite
  ArithmeticFusedSymbolicOffsetTemplate ArithmeticFusedSymbolicOffsetBinder ArithmeticFusedSymbolicSortedSite ArithmeticFusedSymbolicSortedGraph ArithmeticFusedSymbolicSortedEdge
  ArithmeticFusedSymbolicSortedPathInvariant ArithmeticFusedSymbolicSortedLeaves ArithmeticParallelPassObservation ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticCapturedBinderRead.
 Module ArithmeticFusedSymbolicOffsetProductPath.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation ren:=ArithmeticParallelPassObservation.ren. Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
 Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbreviation at0:=ArithmeticFusedSymbolicOffsetSite.site. Local Abbreviation ext:=(binary GExtend). Local Abbreviation srt:=(unary TSort).
 Local Abbreviation st:=ArithmeticFusedSymbolicSortedSite.state. Local Abbreviation edge:=ArithmeticFusedSymbolicSortedEdge.link. Local Abbreviation path:=ArithmeticFusedSymbolicSortedGraph.path.
 Local Abbreviation vertex:=ArithmeticFusedSymbolicSortedGraph.vertex.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
 Definition hop G Q F T A budget r Z p side s v a b (ready:derives G(cfg Q F T A budget r))(fr:derives G(frame p))
  (old:derives G(st Q Z p s))(child:derives G(st Q Z p v))(step:derives G(edge side Q s v a b))
  (start:derives G(at0 Q F r (s 1)(s 3)(s 2)(s 12)(s 4))):derives G(at0 Q F r (v 1)(v 3)(v 2)(v 12)(v 4)).

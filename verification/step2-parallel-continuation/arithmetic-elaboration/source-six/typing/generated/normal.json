@@ -1,0 +1,15 @@
+{
+  "log": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/lookup-direct/normal-1796058085299657000.log",
+  "sha256": "04ee440c1d2e7ab858b747680b1d6fd4315865b8361e24fd315c86aef4e434a9",
+  "exit": 0,
+  "targets": [
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/generated/Conversion.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/generated/SetupQuery.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/generated/CommonSlot.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/generated/PhysicalRead.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/generated/ApplicationStep.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/generated/EqualityCredit.vo",
+    "theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/typing/generated/ConversionStep.vo"
+  ],
+  "jobs": 1
+}

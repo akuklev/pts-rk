@@ -1,0 +1,84 @@
+{
+  "library": "ManuscriptLookupExtension",
+  "final_target": "Endpoint.rule_extend",
+  "integration_target": "Extension.from_child",
+  "rocq": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "scope": "Single-job incremental private compilation against the nov30 receiving cache and pinned peer objects. Joint fresh kernel and pristine comparison are separate.",
+  "units": {
+    "Receiver": {
+      "source_sha256": "c376548a7f327fc332a4c0dfe32b49d60d7b885ca674b35d8ba78dc779566750",
+      "object_sha256": "b298b13f60bdc79e9ab7070c0c5ac68876783b9babec099f92ed004f9ce3c898",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "Step": {
+      "source_sha256": "cc13cc48e0979fb74ba6c03a10f89570cf11aff727ce44363df5cad469d49c61",
+      "object_sha256": "08271527643ff055c422157b75f0fd2a7f198a3bde1df6b63ce7b6e4d4f39ad8",
+      "exit": 0,
+      "closed_reports": 2
+    },
+    "Extension": {
+      "source_sha256": "7c5573fef4fc6c0ce753a8605019b180050c096d9d32d80ee71ac385c0d6fe7e",
+      "object_sha256": "d9834f59c1e32bf570c6701cc33cfa7f61e62a3fc16436573f107e59baec1e2c",
+      "exit": 0,
+      "closed_reports": 1
+    },
+    "Endpoint": {
+      "source_sha256": "f5c6960e448603c6fe39755782d50e2b5b4194590738279c6861f9cd1878aa0e",
+      "object_sha256": "8b0db4f756aa8c698a44b99ee8aa00da76aacf27222af0dcc52f0f4c739e7240",
+      "exit": 0,
+      "closed_reports": 2
+    }
+  },
+  "loadpath": "-Q _build/dec2-lookup-extension ManuscriptLookupExtension",
+  "direct_peer_inputs": {
+    "ManuscriptLookupPhysical": {
+      "Physical": {
+        "vo": "e91ccfc6c1ec27b03fa86e28d3672fe1d65361db277e82b117ae8d8fa9598d01",
+        "v": "328c2cc8de7f0d1e7a17c7dcdbea7ade40f38f8bf3eec5bcd92dcdcb26e7b15c"
+      },
+      "Cases": {
+        "vo": "c519f26ee1966289815684b8e950dfeef47e2c42f850c2eb1927db264bcf084f",
+        "v": "46f051051253bde37a4e76201fc2fdda7a39c1aeb59c78717bb4404edb0da610"
+      }
+    },
+    "ManuscriptLookupPublish": {
+      "Publish": {
+        "vo": "97098cda717320f0fa5ba311e9716a4a6470a20064bffe53772f82e537ab1db5",
+        "v": "520e75cfe01d8a109f810d413cce2520fdd453b2161e9ac66f3fac1e14745b30"
+      },
+      "Cost": {
+        "vo": "8e86540f70803ca5c9211cb7d32bc4630e9a0b3f1426b085df303410e0e782a8",
+        "v": "1c46b3f259ea43ffb6104d23a24559634fc4a1bb5b34943fae353ae65f20ebe8"
+      },
+      "Repack": {
+        "vo": "6082553e96fd581510037abdf8ad652a1a83675926da7bdc01be576b0922c9ae",
+        "v": "fdff2139a2aa5e4a3d8b245ad2ab661ae852ce9f134a5581664453d44b7efdab"
+      }
+    },
+    "ManuscriptLookupPrice": {
+      "Schedule": {
+        "vo": "a94a282aada47d54435a9f097e94fa910b62a6388e6dd1747819d594d4bb6198",
+        "v": "8cc11c7556f54d29bdac03eb8544418faf6b0b0512fedf6695a34c10493e51b8"
+      },
+      "AtLookup": {
+        "vo": "badfcf53972c387a2c81b73268016c8eeb5370dffc930301b0bcd938fdef6b0f",
+        "v": "f8d5f48fc7e340eacd17ce83100fc4c852d2fcd476cc3417d430a90fcb534541"
+      }
+    }
+  },
+  "schedule_levels": 3108,
+  "physical_children": [
+    "original declaration formation"
+  ],
+  "height_bound": "Add (Succ declaration_height) chosen_height <= physical parent key, using slot zero for both bounds",
+  "development_failures_corrected": [
+    "Receiver: ambiguous Packet.read, missing ArithmeticDomainSyntax import and partially normalized composite renamings",
+    "Step: rebuilt the source record at Lookup.at_sort to match the required dependent index",
+    "Extension: explicitly supplied the composite move and normalized its terms",
+    "Endpoint: derived equality-to-order from right_equality and reflexivity"
+  ],
+  "unresolved": "Complete source induction, original rule-3 consumer and combined acceptance belong to the joint integration.",
+  "archive_sha256": "c3e8b072e09cacace1740e15b4e10c3a2eadd131a67327616cf8343bfe6ca33a",
+  "dune_sha256": "33676f39f718694a5832e91f6239c0977bdde54eb1bfc66ac7125551abeace25"
+}

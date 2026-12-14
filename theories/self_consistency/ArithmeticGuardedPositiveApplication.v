@@ -1,18 +1,16 @@
 (** A positive source history either ends with a neutral operator or has
     a genuine beta firing at an actual digit in all three source tables. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticNormalHistorySyntax ArithmeticBoundedDigits ArithmeticParallelPassObservation ArithmeticTypedEnvironmentSyntax
  ArithmeticSourceModelWitnesses ArithmeticApplicationHistoryCases ArithmeticGuardedApplicationLast ArithmeticGuardedUnfiredApplication.
 Module ArithmeticGuardedPositiveApplication.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticParallelPassObservation.ArithmeticParallelPassObservation
- ArithmeticGuardedUnfiredApplication.ArithmeticGuardedUnfiredApplication.
+ ArithmeticGuardedUnfiredApplication.ArithmeticGuardedUnfiredApplication EAProofTactics.ProjectField EAProofTactics.TransportLift.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation hist:=ArithmeticNormalHistorySyntax.history.
 Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda. Local Abbreviation app:=(binary TApp). Local Abbreviation one:=(Succ Zero).
 Local Abbreviation final:=ArithmeticGuardedApplicationLast.edge.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let x:=constr:(and_right _ _ _ h) in field x].
-Local Ltac lift m e law:=let H:=fresh in pose proof (m _ e) as H;rewrite law in H;exact H.
 Definition right G p q s v w b (h:derives G (data p q s v))(no:forbidden G p q s v)
  (ew:derives G (final p (v 0)(v 2)w(v 8)))(eb:derives G (final q (v 0)(v 3)b(v 9))):derives G (Not(lam(v 9))).
 Proof. eapply (ArithmeticGuardedApplicationLast.open_last G s (v 0)(v 7)(v 10)(v 1)(v 4));[field h|field h|].

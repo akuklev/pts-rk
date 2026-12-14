@@ -1,5 +1,5 @@
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder
  ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks
  ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticLocalAssignments ArithmeticClauseAssignments ArithmeticGroundHornSyntax ArithmeticBoundedClauseSyntax ArithmeticSourceModelWitnesses
  ArithmeticFactTransport ArithmeticSelectedVariableClassifier ArithmeticSelectedCodomainLeaves ArithmeticOuterCodomainVariable ArithmeticModelCarrier ArithmeticBinaryConstructors ArithmeticArgumentPruning
@@ -9,7 +9,7 @@ Module ArithmeticSortedLookupExtension.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
- ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticUniversalBlocks.ArithmeticUniversalBlocks.
+ ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticUniversalBlocks.ArithmeticUniversalBlocks EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation srt:=(unary TSort).
@@ -23,8 +23,7 @@ Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
 Local Abbreviation box B E:=(Add B E).
 Local Abbreviation ask E i c:=(invoke Lookup [E;i;srt c]).
 Local Abbreviation copy c:=(invoke Shift [Zero;srt c;srt c]).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let a:=constr:(and_right _ _ _ H) in get a].
-Local Ltac take m H law:=let k:=fresh in pose proof (m _ H) as k;rewrite law in k;exact k.
+Local Ltac take m H law := ea_transport m H law.
 Definition price G B E i c (I:derives G (Le i B))(C:derives G (Le c B)):
  derives G (And (Le (ask E i c)(it 256 (box B E)))(Le (copy c)(it 256 (box B E)))).
 Proof.

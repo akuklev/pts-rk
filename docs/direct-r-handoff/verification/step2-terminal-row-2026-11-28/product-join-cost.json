@@ -1,0 +1,187 @@
+{
+  "sources": {
+    "Syntax.v": "dc57e61742344962ba291d9546b4b7b1a6f393eea672aa5bcc1f48960426b0b3",
+    "Colours.v": "15801343ac6679d3208a15f2a247065d4bb5a1a73926646808a9a610372fc776",
+    "Signed.v": "6df1b94c8c8ed8c560e17859829f482f5395e8135f646677c0e21f18b33454b9",
+    "Common.v": "78505b85360ed0373d336b2b7236ffac6f21b90d8915bec6a0670739aa11ac27",
+    "Price.v": "7cbbf499bbb138d4ff6714083ebb2d63e7d9ef003c962b8fcfeafa45fff587f6",
+    "Book.v": "c07a75d51a4dac09ef0a34bd9908b6cd7c785f8eae5877ad83b2577085b0bdef",
+    "Window.v": "62fb29053cd5d315bb966876f79f78a7c19bb27f3b473df51c77a82b6d7ecff1",
+    "Transport.v": "1f846704e581ca7027b5df3bfe1fa0851bf87afadfb8a1610679ccb539dc498c",
+    "Payment.v": "e33041c7f3a1b20c8a6ad3b39cf0331bc2e467cf4c90e249a01a0b720275a011",
+    "Measured.v": "cce66cfe8da1f79b8592b7d9d22082967413d1848d9f1d72ab983c994bdcaf3e",
+    "check.sh": "572fb44815082317f4bb40495db84ec2741f4c51e26f112f50eef98a7a47fe19",
+    "verify.py": "30627d53b02ec0100df44f4ed4b99e35cca74c39f02e887a1921837ac7097bd3"
+  },
+  "objects": {
+    "Syntax.vo": "15e72b3df2e91c01adbeccf3b5b2112a4a14692062790062375d84a4dc0de0f6",
+    "Colours.vo": "5e405098ef3410dd6cb6934e2199a362c10611a06b05257952371cad837447c6",
+    "Signed.vo": "0e1d85f58764a11310d61f0d814605545a9479e12195fff727dfd69b36bf0c46",
+    "Common.vo": "0f1b61ca70e9d69629660be2f06b2f0cebed5a2e2d73758af22e252996291544",
+    "Price.vo": "c11c98cdd04a128a655d62bba80d71570f25cf09608b6484cd477ac83f55f5cc",
+    "Book.vo": "d65c717d08cbc6601621337a3400bd80ca0915c92a4d3bec89c6ed14bd7d35d0",
+    "Window.vo": "e002ec5be8bc4dd1625def371dc21edc1f532822f9c2bee270e99bcc2994b4d1",
+    "Transport.vo": "6b152aed51a904fd3d9b6dbe92272af6aa00c5ca35e9bd750fcbb5008b1a6c3f",
+    "Payment.vo": "f8acd05e1e4764c71d344b152f9e75f116ca9ef918e3e71b727ee7e2db993d61",
+    "Measured.vo": "70a5e7eaa28407da78e3b51e483163e94b97a9600f28b063dda2444ab1590088"
+  },
+  "inputs": {
+    "_build/cut-transform.WTGPY7N8/OriginalCut.v": "e1242e6407e1bb389c88e178b6e0ff724212a4a22fb06a9412d70d09c53dda62",
+    "_build/cut-transform.WTGPY7N8/OriginalCut.vo": "b9f705081a844a7365d1a58659cb6ac4c4e2907148a1db16247bcab8a7c17599",
+    "_build/cut-transform.WTGPY7N8/CheckedCut.v": "1069d14bb57880c8e990fe5065aa654bf544eae6b28155895c8c9db8aa3353e2",
+    "_build/cut-transform.WTGPY7N8/CheckedCut.vo": "f0e3f925f94ea4e16a76503e4a537dfec5a2114c2762eb3fadda5e6d9c50fb71",
+    "_build/cut-transform.WTGPY7N8/NumeralCut.v": "ba0bc08494868928d424fec5e8e2c8875eaf1ef971c435e919a8984683f84cea",
+    "_build/cut-transform.WTGPY7N8/NumeralCut.vo": "40ae79c3e549d84394ec71d08bf52bba12d5b9ed17e9ad7b9c61846338990687",
+    "_build/rocq-dev-step2-receiving/default/theories/DefEq.v": "80459d96e7be2c6a5dc0351b9803675c2552b6e538b358ae99bf4a2334cd1396",
+    "_build/rocq-dev-step2-receiving/default/theories/DefEq.vo": "04ae059bead4c221b6a28957cd46b6a4b3bc40f35f679d396a7dda42fcf70e0d",
+    "_build/rocq-dev-step2-receiving/default/theories/Reduction.v": "9f813abfd29d97fe6894624dc6e2481f957e2ccfd98386f8d0bdf81496dde8c3",
+    "_build/rocq-dev-step2-receiving/default/theories/Reduction.vo": "e828d72c2bc1718672ac97eccc939c797d0855bfff4ea9770a0ce5c995f041e0",
+    "_build/rocq-dev-step2-receiving/default/theories/Confluence.v": "460767c0c4dad97a106fe776c888bacf1c4ac2702ab7fa246d41f0979af2225c",
+    "_build/rocq-dev-step2-receiving/default/theories/Confluence.vo": "f2b86d4504bb0215b5fb50b4cce8806d063588280b9915203732c1087b6bc7c3",
+    "_build/rocq-dev-step2-receiving/default/theories/Inversions.v": "90cdb6d63c8308cd1d32b3dc76015dd5c867b7ff602e443b40220d0ce6818171",
+    "_build/rocq-dev-step2-receiving/default/theories/Inversions.vo": "b9e365705e14b3b1417b85fb21f9bcc04deccdbc8c570d2b65f83eca53d0b596",
+    "_build/rocq-dev-step2-receiving/default/theories/Preservation.v": "f9f26bd8c81622ec0bc1d585f58ad1ed4843e8943ed03768f3f6ce61ec1f29d1",
+    "_build/rocq-dev-step2-receiving/default/theories/Preservation.vo": "4d3d4a06d84f8b90eaf38e29fabf89d5554a4e9d9d608124355694336bb0c6f7",
+    "_build/rocq-dev-step2-receiving/default/theories/Ranks.v": "5c51280c9a88bd3a18a222ce2fc50140744580acea19b0c4287d863c25476dd0",
+    "_build/rocq-dev-step2-receiving/default/theories/Ranks.vo": "22c12481ddfa6eb552fc9bd4c9d9bf7ee9584b6c7a443a788f02becae11cb548",
+    "theories/self_consistency/ExplicitProofChecker.v": "aaf16722617abe2502882c0f332deee26dce6ba1ca9f708fb0ff6f2f638d8e3e",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/ExplicitProofChecker.vo": "290dd0a202408f2d9f21d5539e613dbabc599f427dd7b322a578c056e8abed8e",
+    "theories/self_consistency/ExplicitJudgments.v": "d74ee3f752c4398df7da6d5cf4ffed99bdf6c56394e5ab107ed422926028be9a",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/ExplicitJudgments.vo": "681e25f7d706137a70baf8bdd8dc7ba67329558dbe69340b7d91e95eaa4668d0",
+    "theories/self_consistency/ArithmeticTreeCodes.v": "04894f95d66a059ed07f0f87487789cdf4b649522618bf2adc1177dc0fbd54c0",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/ArithmeticTreeCodes.vo": "ae6ad21aa9dbab720d07ffda6f708c95a9709f2f52808b976c92459e5bc173cb",
+    "theories/self_consistency/StructuralCodes.v": "4b3e63d9a75d599d0f2a91ee495a8c4c1989193059b9dac4c56bd5f8a1ab399c",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/StructuralCodes.vo": "13608b80f6c32f251a2399472875408e353db9a85eb5db697043db3bc7c46ace",
+    "theories/self_consistency/ArithmeticCheckerProgram.v": "8ff975d35b0b14cca3189b665bb8f255aefb9a5dd36a270d38df30ac42660c2a",
+    "_build/step2-remote/captured-first-root.f0ZzieI3/checked/ArithmeticCheckerProgram.vo": "f4ce2cbb74969370d05aeca9a87a4a5630ddba2e6a04e771be98487eb23b09cd"
+  },
+  "stages": [
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/checked-mtszy990 bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh Syntax.v",
+      "start": "2026-11-29T14:36:32.174815+00:00",
+      "end": "2026-11-29T14:36:32.903879+00:00",
+      "exit": 0,
+      "log": "checked-mtszy990/Syntax.log",
+      "sha256": "d879fdba5c5cf6ff9ab3da6efd148d3f0d13f1de8d5a1cdd23bac294135144c5",
+      "closed": 0
+    },
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/checked-mtszy990 bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh Colours.v",
+      "start": "2026-11-29T14:36:32.904355+00:00",
+      "end": "2026-11-29T14:36:33.772996+00:00",
+      "exit": 0,
+      "log": "checked-mtszy990/Colours.log",
+      "sha256": "4fc23a407983160a7350dfeca5cda8707c08f13dbb038ca98067c925d04fb8c8",
+      "closed": 1
+    },
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/checked-mtszy990 bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh Signed.v",
+      "start": "2026-11-29T14:36:33.773556+00:00",
+      "end": "2026-11-29T14:36:35.414128+00:00",
+      "exit": 0,
+      "log": "checked-mtszy990/Signed.log",
+      "sha256": "110da1e059819b6319d4d3cdf642e967f215ea42a421c4a1dada7ac803e55362",
+      "closed": 3
+    },
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/checked-mtszy990 bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh Common.v",
+      "start": "2026-11-29T14:36:35.414867+00:00",
+      "end": "2026-11-29T14:36:37.212475+00:00",
+      "exit": 0,
+      "log": "checked-mtszy990/Common.log",
+      "sha256": "46218b010961717b695b735b31ae3f8fbb56e95da45e2d40e21381d138a0c167",
+      "closed": 5
+    },
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/checked-mtszy990 bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh Price.v",
+      "start": "2026-11-29T14:36:37.213016+00:00",
+      "end": "2026-11-29T14:36:38.791480+00:00",
+      "exit": 0,
+      "log": "checked-mtszy990/Price.log",
+      "sha256": "83bc8710393148196b66d930ed0fe47c2022743b6a23d3b6a2c408282e2ecd2a",
+      "closed": 3
+    },
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/checked-mtszy990 bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh Book.v",
+      "start": "2026-11-29T14:36:38.792375+00:00",
+      "end": "2026-11-29T14:36:39.714763+00:00",
+      "exit": 0,
+      "log": "checked-mtszy990/Book.log",
+      "sha256": "aeee67f706c6fe5c82a4b986f5b7457bf74135db0731c778d9f4d05eda30ed9b",
+      "closed": 1
+    },
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/checked-mtszy990 bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh Window.v",
+      "start": "2026-11-29T14:36:39.715318+00:00",
+      "end": "2026-11-29T14:36:41.199220+00:00",
+      "exit": 0,
+      "log": "checked-mtszy990/Window.log",
+      "sha256": "686efde410255c300a56ba7b1f98818786009c1d98b13db4cb76ade018c969e5",
+      "closed": 4
+    },
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/checked-mtszy990 bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh Transport.v",
+      "start": "2026-11-29T14:36:41.199671+00:00",
+      "end": "2026-11-29T14:36:42.503957+00:00",
+      "exit": 0,
+      "log": "checked-mtszy990/Transport.log",
+      "sha256": "1b5a1a3795f1553f883f4fbfd070e8faa2446c7d3aa3a19d1607bec2fc8cca20",
+      "closed": 2
+    },
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/checked-mtszy990 bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh Payment.v",
+      "start": "2026-11-29T14:36:42.504507+00:00",
+      "end": "2026-11-29T14:36:44.601522+00:00",
+      "exit": 0,
+      "log": "checked-mtszy990/Payment.log",
+      "sha256": "6a94fffaf3f5d53e26f6f15d33c1790bbfd94e8b7a86214b78a3a6ad09cf9b3b",
+      "closed": 2
+    },
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/checked-mtszy990 bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh Measured.v",
+      "start": "2026-11-29T14:36:44.602250+00:00",
+      "end": "2026-11-29T14:40:51.152305+00:00",
+      "exit": 0,
+      "log": "checked-mtszy990/Measured.log",
+      "sha256": "80ab2034095a3369ad92c00bbdb4a4d2b3d858ddfded88a121a52eabea2685be",
+      "closed": 2
+    },
+    {
+      "command": "PRODUCT_JOIN_BUILD=/Users/akuklev/air/pts-rk/_build/step2-product-join-cost/checked-mtszy990 bash /Users/akuklev/air/pts-rk/_build/step2-product-join-cost/check.sh kernel -norec ProductJoin.Syntax -norec ProductJoin.Colours -norec ProductJoin.Signed -norec ProductJoin.Common -norec ProductJoin.Price -norec ProductJoin.Book -norec ProductJoin.Window -norec ProductJoin.Transport -norec ProductJoin.Payment -norec ProductJoin.Measured",
+      "start": "2026-11-29T14:40:51.154077+00:00",
+      "end": "2026-11-29T14:42:29.416508+00:00",
+      "exit": 0,
+      "log": "checked-mtszy990/kernel.log",
+      "sha256": "77a9fb5be39df18ff5748ec69875ee9deae63ae25e63e8937ecd98c1260ae280",
+      "closed": 0
+    }
+  ],
+  "fresh": "checked-mtszy990",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "compiler": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "kernel_roots": [
+    "ProductJoin.Syntax",
+    "ProductJoin.Colours",
+    "ProductJoin.Signed",
+    "ProductJoin.Common",
+    "ProductJoin.Price",
+    "ProductJoin.Book",
+    "ProductJoin.Window",
+    "ProductJoin.Transport",
+    "ProductJoin.Payment",
+    "ProductJoin.Measured"
+  ],
+  "dependencies": "cached pinned objects; ten fresh modules with focused kernel replay",
+  "assumption_baseline": "_build/step2-remote/erasing-spine-gates/fresh-ykd9t_oy/kernel.log",
+  "baseline_sha256": "7fe9edb71135ac8e52b49a0c9dab5cd4a2047a94bcbf65d3571ea6a74ab6fbd6",
+  "added_kernel_assumptions": [],
+  "closed": 23,
+  "result": "For arbitrary accepted product equality Transport.from_tree and at_argument recover aligned native grades, transported families in the left context and convertible substituted classifiers. At k=9 a signed proof through two nonproduct intermediates has physical code pair height 304. Its literal original Tree query is strictly below every common domain or product reduct. The sole product reduct has 1027 syntax nodes. For this family one exponent of the physical left product code suffices for the reduct term.",
+  "arithmetic": "Signed.walk_tree provides a closed arithmetic trace deduction for each native index. Measured.counterexample includes the ground arithmetic deduction on the same measured proof, through the original checker.",
+  "scope": "No bound on the full trace, bounded least projection, or the typed component equality certificates at the original W. The lower bound concerns choosing an explicit common reduct. It does not refute signed decomposition or the 1100-row budget.",
+  "archive": "product-join-cost.tar.gz",
+  "archive_sha256": "c786923116315b9c02640f176ba4619d4799370b15170248876b9d4bcb71adc9"
+}

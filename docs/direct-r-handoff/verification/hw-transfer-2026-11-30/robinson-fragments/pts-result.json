@@ -1,0 +1,111 @@
+{
+  "archive_sha256": "f36a7519f9dd7b6f0561dc97864a3c26ce532a36d22e921e21909e7f5c8f4aea",
+  "checked": {
+    "candidate": 287,
+    "upstream": 283
+  },
+  "checked_object": "/private/tmp/r-pts.0zTXf4/acceptance/build/default/Robinson/FinitePTS.vo",
+  "checked_object_sha256": "746f22e22c414eac27c920680dbba7ee3cc099779c40b333eb23b25ce24a9207",
+  "context_matches_upstream": true,
+  "effective_deduction_module_sha256": "41d96e8e8d40248b53a6fdc0eb0fac08472710514e50064b62e48c79bb8e0191",
+  "inputs_sha256": "eb381fd288a5c629493924ca66e1b67e2b8b870e7ff68c3f90831ff90a720da7",
+  "pristine": {
+    "byte_matched": [
+      "AbstractRewriting.v",
+      "Confluence.v",
+      "Congruence.v",
+      "Context.v",
+      "DefEq.v",
+      "Inversions.v",
+      "Preservation.v",
+      "Ranks.v",
+      "Reduction.v",
+      "SN.v",
+      "Syntax.v",
+      "Typing.v"
+    ],
+    "checked_libraries": 150,
+    "commit": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+    "context_matches_candidate": true,
+    "footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4"
+  },
+  "reports": [
+    "flat_cases",
+    "list_cases",
+    "bound_cases",
+    "bound_instance",
+    "above_bound",
+    "numeral_order",
+    "compile_subst",
+    "diagram_report",
+    "fixed_level_diagram",
+    "fragment_deductions",
+    "theorem_deductions",
+    "truth_witness",
+    "refutation_witness",
+    "accepted_axiom_witness",
+    "base_theorem_witness",
+    "base_packet_witness",
+    "base_code_witness",
+    "finite_packet_witness"
+  ],
+  "revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "sources": {
+    "FiniteFold.v": "5812e70a154b80240870d79b8416f4e223cfaa470b28bcfa37932d80f5e2c429",
+    "FinitePTS.v": "af310a87080e2facdc7239b33ed7e12ea724bbac7288aa41e308c674d8105077",
+    "ModelDiagram.v": "4f8c7c857536a3608021a022736ae65d5c87913ff77229ec3918ad9875026507"
+  },
+  "staged_source_root": "/private/tmp/r-pts.0zTXf4/acceptance/src",
+  "stages": {
+    "candidate": {
+      "end": "2026-11-30T04:39:04.390336+00:00",
+      "exit": 0,
+      "seconds": 46.769589541014284,
+      "start": "2026-11-30T04:38:17.620645+00:00"
+    },
+    "compile": {
+      "end": "2026-11-30T04:37:32.089610+00:00",
+      "exit": 0,
+      "seconds": 250.75260424998123,
+      "start": "2026-11-30T04:33:21.336090+00:00"
+    },
+    "pristine-kernel": {
+      "end": "2026-11-30T04:39:14.761225+00:00",
+      "exit": 0,
+      "seconds": 7.031168916029856,
+      "start": "2026-11-30T04:39:07.730072+00:00"
+    },
+    "pristine-tree": {
+      "end": "2026-11-30T04:39:07.727432+00:00",
+      "exit": 0,
+      "seconds": 0.021618292026687413,
+      "start": "2026-11-30T04:39:07.705830+00:00"
+    },
+    "revision": {
+      "end": "2026-11-30T04:33:20.559436+00:00",
+      "exit": 0,
+      "seconds": 0.022213333984836936,
+      "start": "2026-11-30T04:33:20.537241+00:00"
+    },
+    "upstream": {
+      "end": "2026-11-30T04:38:17.592067+00:00",
+      "exit": 0,
+      "seconds": 45.50124070898164,
+      "start": "2026-11-30T04:37:32.090711+00:00"
+    },
+    "versions": {
+      "end": "2026-11-30T04:33:20.536299+00:00",
+      "exit": 0,
+      "seconds": 0.3535883749718778,
+      "start": "2026-11-30T04:33:20.182739+00:00"
+    }
+  },
+  "status": "passed",
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

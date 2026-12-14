@@ -1,0 +1,287 @@
+{
+  "fresh": "checked-c21m_n14",
+  "version": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "sources": {
+    "Capability.v": "3be97bac61228af395e3da7e9f0a1066e8b6dd41511883278cc26e801b758f75",
+    "Observation.v": "f6f2d85a566f62f147bbff4ef57c592d9b7f5749598c400bac7a0a1f20da86b1",
+    "Interface.v": "2c80b4c64f80d42799b80904a738d67e59e88ae762f61180a908ad0b9514848c",
+    "Application.v": "664bb2be7b40320822dd2783abfd9e61cad540f83f195c34f0e2d0b7a89da9c7",
+    "Read.v": "ec32529d1a53c417c26a8bfd5a3385b0397d0b44fc4e6a7354e509d3fd430bc5",
+    "Dispatch.v": "19662531b2f8a438a816d52132729161457d4dc4e0d92ac1ee61bf4daebecf0d"
+  },
+  "loaded_source": {
+    "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/signed-origin-work/CertifiedRead.v": "d1cd96c16f0053658ac840b051254cd258430b32fa6119b3bdbfb4b89466cb0f"
+  },
+  "baselines": {
+    "certified-joint-read": "0adb21dbaaeb3519f359d8d648043979c012be82ecaa37e4849920961b1cc1d7",
+    "joint-read-descent": "bbeda68914669541b1084cbfef7e9fa83956f89125e2ace769f2837719f8d249",
+    "certified-joint-application-inputs": "419831f39cfff2d52e87451ae361c23c066183301c54ecb4e16f6fcda1f2ac71"
+  },
+  "scripts": {
+    "check.sh": "1a8beda703b3d11fd2071dee3cbf9e4856cb796e9387afbcad1b7e5ae0f96e7f",
+    "adapt.py": "604ce8df2b8ad6f2b9e6f0544fd22d05d2996e6834e12bce7cd08081f3841b6c",
+    "replay.py": "c7167fea9651c666e31fbc6461d48f62556312185c86a56b7e42d9d9ac217838"
+  },
+  "stages": {
+    "paths": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-app.AawYAEYa/check.sh",
+        "paths"
+      ],
+      "start": "2026-11-29T17:20:28.225083+00:00",
+      "end": "2026-11-29T17:20:28.251416+00:00",
+      "exit": 0,
+      "sha256": "9c680f3cb5387ce8fad426459a14ebef2bdf58946f3f40deb5cac26848457f0f"
+    },
+    "Capability": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-app.AawYAEYa/check.sh",
+        "Capability.v"
+      ],
+      "start": "2026-11-29T17:20:28.252537+00:00",
+      "end": "2026-11-29T17:20:33.290216+00:00",
+      "exit": 0,
+      "sha256": "44f2c144a26f2d904b67486c6a18cedecaa6d4f032a07441899f3dbea52a4aa9"
+    },
+    "Observation": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-app.AawYAEYa/check.sh",
+        "Observation.v"
+      ],
+      "start": "2026-11-29T17:20:33.292007+00:00",
+      "end": "2026-11-29T17:20:42.718806+00:00",
+      "exit": 0,
+      "sha256": "515e4bbbd89394ec8459ce40c3c73103ae63930fb72b50f7995f856ec9f02038"
+    },
+    "Interface": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-app.AawYAEYa/check.sh",
+        "Interface.v"
+      ],
+      "start": "2026-11-29T17:20:42.723111+00:00",
+      "end": "2026-11-29T17:20:46.592621+00:00",
+      "exit": 0,
+      "sha256": "9f11fc723a746ca55d21f111b87b0c223e66a14857efb26c6e835a618c17f694"
+    },
+    "Application": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-app.AawYAEYa/check.sh",
+        "Application.v"
+      ],
+      "start": "2026-11-29T17:20:46.593925+00:00",
+      "end": "2026-11-29T17:20:52.934078+00:00",
+      "exit": 0,
+      "sha256": "242d568ce7afc117ef24e73800cbb6a331e9be1c783c5943ac25fd3cda47e886"
+    },
+    "Read": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-app.AawYAEYa/check.sh",
+        "Read.v"
+      ],
+      "start": "2026-11-29T17:20:52.936576+00:00",
+      "end": "2026-11-29T17:20:59.970152+00:00",
+      "exit": 0,
+      "sha256": "47b452bb5dd48b6611a886a0d4d655ba26121b2b71bc289bbb272aea6de7f0de"
+    },
+    "Dispatch": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-app.AawYAEYa/check.sh",
+        "Dispatch.v"
+      ],
+      "start": "2026-11-29T17:20:59.972256+00:00",
+      "end": "2026-11-29T17:21:04.672712+00:00",
+      "exit": 0,
+      "sha256": "717e6d01dec752d215dcf166049da01681d6e1f384f5820b9944af41bb0a0b79"
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-app.AawYAEYa/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "BinderApp.Capability",
+        "-norec",
+        "BinderApp.Observation",
+        "-norec",
+        "BinderApp.Interface",
+        "-norec",
+        "BinderApp.Application",
+        "-norec",
+        "BinderApp.Read",
+        "-norec",
+        "BinderApp.Dispatch"
+      ],
+      "start": "2026-11-29T17:21:04.673981+00:00",
+      "end": "2026-11-29T17:21:17.211768+00:00",
+      "exit": 0,
+      "sha256": "11a0c7688efc69e74f2f2d49f3e8891318bfe92f496661a0ea70165d0716ad85"
+    },
+    "supplement-1": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-binder-app.AawYAEYa/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "BinderRead.Rule",
+        "-norec",
+        "CertifiedJoint.Application",
+        "-norec",
+        "CertifiedJoint.Interface",
+        "-norec",
+        "JointBinder.BinderMark",
+        "-norec",
+        "JointBinder.BinderTable",
+        "-norec",
+        "JointBinder.CertifiedEnd",
+        "-norec",
+        "JointBinder.CertifiedStep",
+        "-norec",
+        "JointBinder.Children",
+        "-norec",
+        "JointBinder.Contexts",
+        "-norec",
+        "JointBinder.Exposed",
+        "-norec",
+        "JointBinder.JointBinders",
+        "-norec",
+        "JointBinder.LambdaRule",
+        "-norec",
+        "JointBinder.MarkedRows",
+        "-norec",
+        "JointBinder.Normalized",
+        "-norec",
+        "JointBinder.Origin",
+        "-norec",
+        "JointBinder.ReplayNodes",
+        "-norec",
+        "JointBinder.Residual",
+        "-norec",
+        "LocalLookup.BinderOrigin",
+        "-norec",
+        "LocalLookup.FixedFunction",
+        "-norec",
+        "LocalLookup.JointEdges",
+        "-norec",
+        "LocalLookup.JointRead",
+        "-norec",
+        "LocalLookup.JointWeak",
+        "-norec",
+        "LocalLookup.ReadContinuation",
+        "-norec",
+        "LocalLookup.ReadEdges",
+        "-norec",
+        "LocalLookup.SavedClosure",
+        "-norec",
+        "NestedCert.Bundle",
+        "-norec",
+        "NestedCert.Price",
+        "-norec",
+        "NestedCert.Seed",
+        "-norec",
+        "ProjectedWeak.Beta",
+        "-norec",
+        "ProjectedWeak.Cases",
+        "-norec",
+        "ProjectedWeak.Clock",
+        "-norec",
+        "ProjectedWeak.Dispatch",
+        "-norec",
+        "ProjectedWeak.Interface",
+        "-norec",
+        "ProjectedWeak.Run",
+        "-norec",
+        "SameChecker.Application",
+        "-norec",
+        "SameChecker.Rule6",
+        "-norec",
+        "WeakCast.WeakApplication"
+      ],
+      "start": "2026-11-29T17:21:17.597163+00:00",
+      "end": "2026-11-29T17:21:41.435125+00:00",
+      "exit": 0,
+      "sha256": "411886c210dd49cbf29efadb8604d76ac2517885f438bc952887923e9b0d5b0b"
+    }
+  },
+  "closed": {
+    "Capability": 2,
+    "Observation": 1,
+    "Interface": 2,
+    "Application": 5,
+    "Read": 2,
+    "Dispatch": 2
+  },
+  "total_objects": 3246,
+  "roots": [
+    "BinderApp.Capability",
+    "BinderApp.Observation",
+    "BinderApp.Interface",
+    "BinderApp.Application",
+    "BinderApp.Read",
+    "BinderApp.Dispatch"
+  ],
+  "checked_outside_prior": [
+    "BinderApp.Application",
+    "BinderApp.Capability",
+    "BinderApp.Dispatch",
+    "BinderApp.Interface",
+    "BinderApp.Observation",
+    "BinderApp.Read",
+    "BinderRead.Rule",
+    "CertifiedJoint.Application",
+    "CertifiedJoint.Interface",
+    "JointBinder.BinderMark",
+    "JointBinder.BinderTable",
+    "JointBinder.CertifiedEnd",
+    "JointBinder.CertifiedStep",
+    "JointBinder.Children",
+    "JointBinder.Contexts",
+    "JointBinder.Exposed",
+    "JointBinder.JointBinders",
+    "JointBinder.LambdaRule",
+    "JointBinder.MarkedRows",
+    "JointBinder.Normalized",
+    "JointBinder.Origin",
+    "JointBinder.ReplayNodes",
+    "JointBinder.Residual",
+    "LocalLookup.BinderOrigin",
+    "LocalLookup.FixedFunction",
+    "LocalLookup.JointEdges",
+    "LocalLookup.JointRead",
+    "LocalLookup.JointWeak",
+    "LocalLookup.ReadContinuation",
+    "LocalLookup.ReadEdges",
+    "LocalLookup.SavedClosure",
+    "NestedCert.Bundle",
+    "NestedCert.Price",
+    "NestedCert.Seed",
+    "ProjectedWeak.Beta",
+    "ProjectedWeak.Cases",
+    "ProjectedWeak.Clock",
+    "ProjectedWeak.Dispatch",
+    "ProjectedWeak.Interface",
+    "ProjectedWeak.Run",
+    "SameChecker.Application",
+    "SameChecker.Rule6",
+    "WeakCast.WeakApplication"
+  ],
+  "uncovered": 0,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "0ba4f7fdddafbdbe23601e799f31a1582de98f39a333c8e0d612dd7ba8497ed2",
+  "archive": "binder-application-dispatch.tar.gz",
+  "archive_sha256": "738572cbe4e5056509bd4b1aa1c33e87a179211def4624b963addb4bf3a6030a",
+  "receipt_source": "_build/step2-binder-app.AawYAEYa/verified.json"
+}

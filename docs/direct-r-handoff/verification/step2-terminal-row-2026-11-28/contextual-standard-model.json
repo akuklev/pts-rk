@@ -1,0 +1,129 @@
+{
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "version_exit": 0,
+  "sources": {
+    "Boundary.v": {
+      "sha256": "a9833d6b97ea61f1cab0d6578cd04977c7091985414f8e2f5363bda85ccdcef3",
+      "vo": "e4f005c5782ab3adc5757f749e7f8c28b745ea9ce45df382615cef24b5d0c421",
+      "compile": "run-Boundary.n1o4CG",
+      "closed_reports": 2
+    },
+    "DependencyReport.v": {
+      "sha256": "ad21f7d5509c7e67ca9044c8f8104aca6bce726a2450996112c7de5f5d17f874",
+      "vo": "352b44e1eed13d690fca2d3e8395753803e563ab97f4e03579a7a20387de0c47",
+      "compile": "run-DependencyReport.CNsLNY",
+      "closed_reports": 0
+    },
+    "Fundamental.v": {
+      "sha256": "ca55479327d6210c691ecbcaa61ac024665c4ee22dade79ae9338686f20cdf86",
+      "vo": "597e0db3eb6542a76c089ac3765dc2b744a5eacba5915dd419a918a1041f822f",
+      "compile": "run-Fundamental.1ow90d",
+      "closed_reports": 2
+    },
+    "Heads.v": {
+      "sha256": "a03cd0794d88092e6b9e69deb0bbcd4eb846fa973bc147e251d72e5073872ea1",
+      "vo": "955596288b84d2b48df5f11f036a78f31329b324e682eff7b10b9066b0cfaeaa",
+      "compile": "run-Heads.WI3nWz",
+      "closed_reports": 3
+    },
+    "Observation.v": {
+      "sha256": "7899c2f2f11a619e25a3703088958773bae682137e923c8b34cd8495593774eb",
+      "vo": "61bd676d70d89c925348b266794b1ff685aae2a0a45df9db03dcafa0710d8133",
+      "compile": "run-Observation.FRJBHS",
+      "closed_reports": 0
+    },
+    "Predecessor.v": {
+      "sha256": "82f49e50fce67b7c183335768fb7a5ab5dff4702811f9117ee304fc6962fce31",
+      "vo": "b4ac1710234e88a7abeebf851280255d3e5556bb31e7e9cf30980fad8d2d9818",
+      "compile": "run-Predecessor.liLfEU",
+      "closed_reports": 3
+    },
+    "Replay.v": {
+      "sha256": "ec1159c7d7d1098ba91d2c8d412d677b136f8f4134b52fcb2ba69a1e53ef6410",
+      "vo": "984fdaf71d568ae2394e03c31999899577e366a5ca0604d388702a5f03fd46e7",
+      "compile": "run-Replay.auDKwh",
+      "closed_reports": 1
+    },
+    "Rows.v": {
+      "sha256": "b430ef45b4e625a36b0ea069d4510953754b5ff1393095bc9a15edec6b2feb49",
+      "vo": "92e730d6272389f959de29bba396a705e9f273f7b60b04208dbab2996efe8197",
+      "compile": "run-Rows.0CKDm9",
+      "closed_reports": 4
+    },
+    "RuleCost.v": {
+      "sha256": "b747509a8fd1b1c2f9757840ee1daf81ec5665ca392a03888fac55997a556f81",
+      "vo": "c1ea54bd99a63f303921fa113ad5161a06fe0622a423a84e6a427decffe4f60d",
+      "compile": "run-RuleCost.FwOQQC",
+      "closed_reports": 5
+    },
+    "Spines.v": {
+      "sha256": "0a617df416eb42596a6412599114e746b5bc31353154bf09579fe972bf1ad44c",
+      "vo": "a4a3d2e0fb31820c445c460af5294597b94a8b4f9a5f9e840a1b725d34cb7e9e",
+      "compile": "run-Spines.Bs6Gcd",
+      "closed_reports": 3
+    },
+    "StandardCut.v": {
+      "sha256": "5053533382623990802d8dfe957609648e90940019b0ab3989c1a4e6ed204580",
+      "vo": "3aedefe89368a8d21912a12539a1c224e8071ef72adacb2acb7e6650abe8258c",
+      "compile": "run-StandardCut.qPGaeX",
+      "closed_reports": 1
+    },
+    "Trace.v": {
+      "sha256": "8adcc090a9dfe362abc5d9670c5754bd6ae66287cc2c7f3ab74b618a6cff18ef",
+      "vo": "8ee2749f4e2ef9cbb8405eb6b8863be80d4d8731248ca8b1285259cbe5ef9eeb",
+      "compile": "run-Trace.gyGn4q",
+      "closed_reports": 3
+    },
+    "foundation/ArithmeticTowerMeaning.v": {
+      "sha256": "fe32f054aae78301306210fa2178c108193f22227031665dce0784c0453808fe",
+      "vo": "e59ef0bf111abf32772001ab2f6d8db3046769e1711a2416c240c55dc158af98",
+      "compile": "run-ArithmeticTowerMeaning.m8Qy2t",
+      "closed_reports": 3
+    },
+    "foundation/ArithmeticTowerPacking.v": {
+      "sha256": "71c22f90a0d0e42c6f56677b90aaad9f2fcd95d9048e171b8844b140669aebac",
+      "vo": "37945137918068b72c307846d1ea0018625b8c71540fdd62c74fc561c5ca3597",
+      "compile": "run-ArithmeticTowerPacking.vjzBGD",
+      "closed_reports": 3
+    }
+  },
+  "cache_source_comparisons": {
+    "Syntax": true,
+    "Context": true,
+    "Reduction": true,
+    "DefEq": true,
+    "Typing": true,
+    "Ranks": true,
+    "Preservation": true,
+    "Inversions": true,
+    "NormalizationComplexity/Morphisms": true,
+    "Interpretation_of_R/DirectREval": true,
+    "self_consistency/ArithmeticCutCheckerTrace": true,
+    "self_consistency/ArithmeticCheckerArithmetization": true,
+    "self_consistency/ArithmeticCheckerInversion": true,
+    "self_consistency/ArithmeticCheckerProgram": true,
+    "self_consistency/ArithmeticProgramTrace": true,
+    "self_consistency/ArithmeticCheckerRules": true,
+    "self_consistency/ArithmeticCheckerSoundness": true,
+    "self_consistency/ArithmeticCheckerStructure": true,
+    "self_consistency/ExplicitRuleCodes": true,
+    "self_consistency/ExplicitProofChecker": true,
+    "self_consistency/ProofBinaryCodec": true,
+    "self_consistency/ExplicitBinaryProofs": true,
+    "self_consistency/ExplicitJudgments": true,
+    "self_consistency/StandardReductionForward": true,
+    "self_consistency/ArithmeticDoubleTowerDomain": true,
+    "self_consistency/ElementaryArithmetic": true
+  },
+  "pristine": "../../docs/direct-r-handoff/verification/combinatory-goal5-reentry-revision-2026-11-07/acceptance/pristine-inventory.txt",
+  "pristine_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "final_vm_run": "run-recursive.bxVVwg",
+  "compile_check_exits": {
+    "1": 16,
+    "0": 18,
+    "139": 2
+  },
+  "closed_reports_for_final_sources": 33,
+  "archive": "contextual-standard-model.tar.gz",
+  "archive_sha256": "c61907ef9e2a06965eb3072ad30721e246d227047f1fb88edeff444ddd91c76f"
+}

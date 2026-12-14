@@ -1,7 +1,7 @@
 (** Actual target-only shifts preserve captured scope, normality and atomic
     images in the SAME compact worker, using a constructed smaller table. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
@@ -16,7 +16,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticDomainDeductions.ArithmeticDomainDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation D:=ArithmeticFusedClosureShiftPrice.seed.
 Local Abbreviation cost:=ArithmeticFusedClosureShiftPrice.cost.
 Local Abbreviation shifted K E F:=(ArithmeticHereditaryFacts.fact (worker_table K) (Succ (worker_bound K)) ArithmeticHereditaryProgram.EnvShift [E;F]).
@@ -31,7 +31,6 @@ Proof. unfold data;cbn [rename_formula];rewrite ArithmeticTypedEnvironmentSyntax
 Lemma inputs_ren K b X n k E F f:rename_formula f (inputs K b X n k E F)=inputs (rename_parameters f K)
  (rename_term f b) (rename_term f X) (rename_term f n) (rename_term f k) (rename_term f E) (rename_term f F).
 Proof. unfold inputs;cbn [rename_formula];rewrite ArithmeticFusedClosureShiftModels.models_ren,data_ren;reflexivity. Qed.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let A:=constr:(and_right _ _ _ H) in field A].
 Local Ltac charge H:=eapply transitive;[|exact H];unfold cost;ArithmeticFusedZeroSelection.pick.
 Definition scope_at G K b X n k E F Y (M:derives G (ArithmeticFusedClosureShiftModels.models K b X))
  (SH:derives G (shifted K E F)) (SY:derives G (shifted K E Y))

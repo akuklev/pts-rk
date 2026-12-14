@@ -2,7 +2,7 @@
     fixed compact worker throughout a rank-one physical binder traversal.
     Its price is chosen before the prefix and the successive worker tables. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCallBounds ArithmeticScopeCarrier ArithmeticScopePolynomialRecovery ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedDestinationCarriers ArithmeticHereditaryProgram ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypedEnvironmentSyntax ArithmeticWorkerConstructionSetup ArithmeticFusedZeroSelection ArithmeticFusedZeroBinderBudget ArithmeticFusedRankOneReplaySyntax
  ArithmeticFusedFutureCompactChoice ArithmeticFusedFutureMapChoice ArithmeticFusedFutureLiftedReplay ArithmeticSupportedLiftInstances ArithmeticSupportedLiftResult ArithmeticJointWorkerHelpers
@@ -20,7 +20,7 @@ Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.environment.
 Local Abbreviation scoped:=ArithmeticTypedEnvironmentSyntax.scoped.
 Local Abbreviation sh:=ArithmeticSupportedLiftResult.shifted.
 Local Abbreviation nn N l c a:=(ArithmeticSupportedLiftInstances.output N l c a).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+Import EAProofTactics.ProjectField.
 Definition width w h:=B.data w h.
 Definition m w h:=M.visible (width w h) h.
 Definition carries K N:=And (Le (syntax_bound K) (syntax_bound N)) (Le (worker_bound K) (worker_bound N)).

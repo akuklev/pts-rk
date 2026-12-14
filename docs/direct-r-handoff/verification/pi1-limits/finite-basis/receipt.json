@@ -1,0 +1,37 @@
+{
+  "archive_sha256": "604a1ffe36853ebea6ba6724390a230b687c48c7f15d8677614370470ab306b4",
+  "closed_reports": {
+    "Pi1Limits.TransferBasis": 3,
+    "Pi1LimitsProbe.Basis": 6
+  },
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "direct": 4,
+  "fresh_kernel": {
+    "checked": [
+      "Corelib.ssr.ssrunder",
+      "Pi1Limits.TransferBasis",
+      "Stdlib.Arith.PeanoNat"
+    ],
+    "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "direct": 3,
+    "inherited": 1027,
+    "kernel": "fresh.kernel0.log",
+    "loaded": 1030,
+    "uncovered": 0
+  },
+  "fresh_object_sha256": "c80b148ff105efcbf43df2311648bc84c430db3d80da87f825fb5e10de375a75",
+  "inherited": 1027,
+  "issued_object_sha256": "826e7bdd09790f8782fd12d9eb3909f51c9964af93907a799f1ba2dfbd32548b",
+  "loaded": 1031,
+  "marked": 9,
+  "members": 37,
+  "parent": "31c06dbbc07c7588f29ff54501589a55e6e2e2e2ae3f6712184c6ccb9cb2d42a",
+  "pristine": 150,
+  "source_sha256": "6fb9cc61660d87eb1ee7a31fc5469377d23793473d7986ec8c7ac15d70e47423",
+  "sources_sha256": "39477cdecd2fe9411a7a76cb29e3b48bd3cda3a48eb73b43d65c8c629c190d04",
+  "uncovered": 0,
+  "units": {
+    "Pi1Limits": 1,
+    "Pi1LimitsProbe": 1
+  }
+}

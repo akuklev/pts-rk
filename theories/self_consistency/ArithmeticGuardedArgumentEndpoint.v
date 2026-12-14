@@ -1,14 +1,14 @@
 (** The subject and classifier of a guarded substitution follow the two
     actual source histories. Normality of either terminal digit is derived. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerFacts ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticFactTransport
  ArithmeticGuardedArgumentWorker ArithmeticFusedWorkerStep ArithmeticParallelNormalEndpoint ArithmeticSourceTypedEndpoint ArithmeticTypedSourceParallelContractum
  ArithmeticParallelPassObservation ArithmeticSourceModelWitnesses ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticWorkerBodyZeroOutputs
  ArithmeticFusedRankOneBeta ArithmeticTypedSingleSetup ArithmeticFormulaActions ArithmeticDomainSyntax ArithmeticGuardedSubstitutionSort ArithmeticGuardedArgumentCarriers ArithmeticTypedLiftSetup ArithmeticTypedSourceTransfer ArithmeticNormalizedProgram.
 Module ArithmeticGuardedArgumentEndpoint.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation frm:=ArithmeticParallelPassObservation.frame.
@@ -27,7 +27,6 @@ Local Abbreviation target:=ArithmeticTypedSingleSetup.target.
 Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda.
 Local Abbreviation xt:=(binary GExtend).
 Local Abbreviation room:=ArithmeticFusedRankOneBeta.room.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let u:=constr:(and_right _ _ _ H) in get u].
 Local Ltac eqs:=repeat first [split|apply eq_reflexivity|assumption|exact tt].
 Definition paid N q d n D A t C U c b1 b2:=And (conditions N)(And (frm q)
  (And (data N d n t U)(And (data N d n C U)

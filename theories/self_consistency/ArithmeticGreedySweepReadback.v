@@ -2,7 +2,7 @@
     constructs a literal ReadN certificate of its input in elementary
     arithmetic. The sweep count is an argument to a fixed elementary bound. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticClauseFormula
  ArithmeticGreedyWalkWitness ArithmeticGreedySweepHistorySyntax ArithmeticGreedySweepHistory ArithmeticGreedyStandardReadback ArithmeticGreedyStandardCount
  ArithmeticAffineIterationEnvelope ArithmeticTermTowerBounds ArithmeticCommonStandardChain ArithmeticFiniteSetActions ArithmeticConstructedStandardReadbackSyntax
@@ -21,7 +21,7 @@ Local Abbreviation traced:=ArithmeticNormalHistorySyntax.history.
 Local Abbreviation norm:=ArithmeticNormalizedFacts.fact.
 Local Abbreviation normal_model:=ArithmeticNormalizedFacts.model.
 Local Abbreviation frame:=ArithmeticParallelPassObservation.frame.
-Local Ltac carry m H law:=let x:=fresh in pose proof (m _ H) as x;rewrite law in x;exact x.
+Local Ltac carry m H law := ea_transport m H law.
 Definition read_bound G W V N n t l j (H:derives G (Le l j)):derives G (Le (read_budget W V N n t l) (read_budget W V N n t j)).
 Proof. unfold read_budget,ArithmeticGreedyStandardReadback.data;do 4 apply ArithmeticAdditionOrder.right_monotone;apply ArithmeticTermTowerBounds.monotone;
  do 2 apply ArithmeticAdditionOrder.right_monotone;apply ArithmeticAffineIterationEnvelope.monotone;exact H. Defined.

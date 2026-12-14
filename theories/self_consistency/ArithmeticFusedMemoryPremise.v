@@ -1,7 +1,7 @@
 (** Strict function and argument calls at one physical application frame.
     Both calls use actual rows of the preceding literal table. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticCheckerProgram
  ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticRelativeHornActions ArithmeticRelativeHornArguments
  ArithmeticHereditaryNormalSetup ArithmeticNormalViews ArithmeticBinaryConstructors ArithmeticNormalAtomicView
@@ -103,7 +103,7 @@ Local Abbreviation next_family O s v w Z e seed0 g:=(MF.Family
  (ArithmeticFusedGradedFamily.Family (S0.window (App.family s v w Z) e) seed0 g) O).
 Local Abbreviation on_frame O s v seed0 g:=(ArithmeticFusedMemoryResult.result O (source s) (tick v) (local s v)
  (worlds s v) (ArithmeticFusedEnvironmentWidth.limit (bound s)) seed0 g).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in field K].
+Import EAProofTactics.ProjectField.
 Lemma next_ren O s v w Z e seed0 g f : MF.ren f (next_family O s v w Z e seed0 g)=
  next_family (rename_parameters f O) (move_setup f s) (move_frame f v) (rn f w) (rn f Z) (rn f e) (rn f seed0) (rn f g).
 Proof.

@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptMeasuredBottom)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptProbeEntry ManuscriptBottomFormation ManuscriptArithmeticDecoration
+  ManuscriptArithmeticPass ManuscriptObservationCost ManuscriptSourceCoherence ManuscriptFormationHeight
+  ManuscriptUntaggedErasure ManuscriptUntaggedEquality ManuscriptHeightEquality ManuscriptPassSize))

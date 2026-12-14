@@ -2,7 +2,7 @@
     The induction follows both proper subterms even when the operator
     itself is an application. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDomainSyntax ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticFactTransport ArithmeticBinaryConstructors
  ArithmeticCheckerProgram ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticSelectedStampLeaves
  ArithmeticSelectedStampWitness ArithmeticSelectedDeclarationHead ArithmeticTypingShiftSetup ArithmeticOriginalApplicationOccurrences ArithmeticFusedZeroHead
@@ -14,13 +14,12 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness ArithmeticFusedSelectedSpineSyntax.ArithmeticFusedSelectedSpineSyntax EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation app:=(binary TApp).
 Local Abbreviation model:=ArithmeticFusedSelectedSpineTable.model. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
 Local Abbreviation frame S1 X:=(ArithmeticSelectedDeclarationHead.inputs S1 (prefixes X)(obs X)).
 Local Abbreviation choice:=ArithmeticFusedSelectedSpineChoice.choice. Local Abbreviation available:=ArithmeticFusedSelectedSpineChoice.available.
 Local Abbreviation prior:=ArithmeticFusedSelectedSpineInduction.prior. Local Abbreviation input:=ArithmeticFusedSelectedSpineInduction.input.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in field v].
 Definition available_equal G X Z t u T (E:derives G(Eq t u))(H:derives G(available X Z t T)):derives G(available X Z u T).
 Proof.
  pose proof (eq_subst G t u (available (ren S X)(shift_term Z)(Var 0)(shift_term T)) E) as v.

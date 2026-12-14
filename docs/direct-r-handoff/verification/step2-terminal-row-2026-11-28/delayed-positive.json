@@ -1,0 +1,1501 @@
+{
+  "checks": {
+    "DelayedBookedRegion": {
+      "closed": 7,
+      "command": [
+        "bash",
+        "check.sh",
+        "DelayedBookedRegion.v"
+      ],
+      "direct_self_consistency_dependencies": {
+        "ArithmeticArgumentPruning": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticArgumentPruning.v",
+          "source_sha256": "3ad0d38d605b81cdfd192617422a89210a523425379caba6c215537aa42fb7ef",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticArgumentPruning.vo",
+          "vo_sha256": "d6e602caf647b290c83736c41a81029f299beaf9c9e6b32ad2f92bcfc79aafa9"
+        },
+        "ArithmeticBinaryConstructors": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBinaryConstructors.v",
+          "source_sha256": "bb03b6695342905bbe8f3089432cf327f96068cfbd9fc7d5646cba8be2cfad3a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBinaryConstructors.vo",
+          "vo_sha256": "f7233db38c67fddab61e2b5975129854dd5b4cc3c78d2d1675829a4891977a81"
+        },
+        "ArithmeticCallCongruence": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallCongruence.v",
+          "source_sha256": "459c8bb7480104f3303fdab6dc9322c9ee3d1888c2dd8d20388e2789f71e669a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallCongruence.vo",
+          "vo_sha256": "3d69ceb5c094bc726af2cf23698b283d26a2c34080004237ca34f09f08145978"
+        },
+        "ArithmeticCallSyntax": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallSyntax.v",
+          "source_sha256": "c9d85584282642d0fd8ca213ca98d10a90573343ddf857e0aa6510817c71480d",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallSyntax.vo",
+          "vo_sha256": "eeb059c2783890d3bc39899063eed7d857d7314978759608a713f6b8d33f1a88"
+        },
+        "ArithmeticCheckerFacts": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerFacts.v",
+          "source_sha256": "bd6ae4e0266ba13d6d517d0e4877b422632cbbdc8ee844d34212c33b45412fac",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerFacts.vo",
+          "vo_sha256": "c87813bf066fab3abb405798c38c9c5bff0ff60dbdf322bc2615d1849eec2ce9"
+        },
+        "ArithmeticCheckerProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerProgram.v",
+          "source_sha256": "8ff975d35b0b14cca3189b665bb8f255aefb9a5dd36a270d38df30ac42660c2a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerProgram.vo",
+          "vo_sha256": "f4ce2cbb74969370d05aeca9a87a4a5630ddba2e6a04e771be98487eb23b09cd"
+        },
+        "ArithmeticDevelopedObservedNode": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedObservedNode.v",
+          "source_sha256": "c95dde3f0a86ea22b769fec7a6db28f857fc821720782a9efa2ee0dbdc973eb2",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedObservedNode.vo",
+          "vo_sha256": "164ccdd373cd88672cd6ab57f32ea4941cad4964460973d69e19d3f72704e4cd"
+        },
+        "ArithmeticDevelopedOffsetInduction": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedOffsetInduction.v",
+          "source_sha256": "7cdfc4394f609a44249aae0edffdc544e152dc52c522fa3ecdf4c2141d2b0cd5",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedOffsetInduction.vo",
+          "vo_sha256": "9d403bacbc73a908208fd9e626f7698db9f51088d6ac874554052c8cf2826f78"
+        },
+        "ArithmeticDevelopedPriceRegion": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/ArithmeticDevelopedPriceRegion.v",
+          "source_sha256": "5c5e9a9481c5c7befae34fef4ac09b9ffe6f5a5006405b3450461fdb084a75ee",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/ArithmeticDevelopedPriceRegion.vo",
+          "vo_sha256": "f610f21ce982eca397f41e0c606e9461daf83706798e27638fe461b2a20f4078"
+        },
+        "ArithmeticDevelopedQueryPath": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedQueryPath.v",
+          "source_sha256": "2b1ba830020dfeccd247b139296efa3d8e9b6b1510fe20853a48bde9bff3331f",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedQueryPath.vo",
+          "vo_sha256": "ce70b47ae2227623e6da2384349f2c99ab8fa787f0605dc1f63332da5fffa497"
+        },
+        "ArithmeticEquality": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticEquality.v",
+          "source_sha256": "061dd8514593948577d91a9ce38c0c0b6628be485eeb0a7a1b79cddb25fdafa1",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticEquality.vo",
+          "vo_sha256": "8aa1b6d9e77cb3bfcef0ba530528de937e2c85208c2a9f240e07d88f7ae6060e"
+        },
+        "ArithmeticFactTransport": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFactTransport.v",
+          "source_sha256": "a2a1c87fc50ae851e0f527e98ba5ababad98c9a53b7fa53b2da25d22ba6d15da",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFactTransport.vo",
+          "vo_sha256": "ca2ad06596a20cde2f1db3a9afbbb6a27c516d5a6361192f8b2d8c855f33a0cc"
+        },
+        "ArithmeticFusedHigherSelectedBody": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/ArithmeticFusedHigherSelectedBody.v",
+          "source_sha256": "59e7ee72028d454079168bb6de8ea6613d0b9517c57857cb1cff0c9b1d2b9779",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/ArithmeticFusedHigherSelectedBody.vo",
+          "vo_sha256": "a333440b4f1e1d9d77d8c79f2f663842ebb29c37b84612b9dd5e3896a90c4200"
+        },
+        "ArithmeticFusedOccurrenceCopyBetaEdge": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyBetaEdge.v",
+          "source_sha256": "c587b5fa2085870cce2d033e74a22f44acd948a317b844ecc886ad1d405e948f",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyBetaEdge.vo",
+          "vo_sha256": "7f0d98f9cd2fbee08c8fb1620ebb8e696bca5f4d07a4c49cc0e9ef23266b6b69"
+        },
+        "ArithmeticFusedOccurrenceCopyRequests": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyRequests.v",
+          "source_sha256": "c5922c930e2fcf5a8f5c1d784601293e9cdda5d7d3b51b1fae81361f5cfde856",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyRequests.vo",
+          "vo_sha256": "6a84b62a22d8b00286ada58ca076bbf7d948780557c86f9360a48f73bcc16327"
+        },
+        "ArithmeticFusedOccurrenceCopyShiftQuery": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyShiftQuery.v",
+          "source_sha256": "e6d2cb89f8504bba019482aec7849f1bbb4ad28c21afa93b43060d40abbc0ddb",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyShiftQuery.vo",
+          "vo_sha256": "cde5e9345278995f7f93d8a6fe43dfe77c1a57cf5bed5bf7a5d4bb8c9ac54ac8"
+        },
+        "ArithmeticFusedOccurrenceCopyTree": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyTree.v",
+          "source_sha256": "d9339c207561cde6b2c754920089446df77beb2cfc71e59f9b02987c6978a6ef",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyTree.vo",
+          "vo_sha256": "a8ff843a24044b05923ba8317e155068c879950384de146eb5bc272cd71d6d2e"
+        },
+        "ArithmeticHornModelSubstitution": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticHornModelSubstitution.v",
+          "source_sha256": "b6e199c726240334a443071a240e60e6eee49074b527e3eb7c918791d142fbe4",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticHornModelSubstitution.vo",
+          "vo_sha256": "24a1dbfa703dc6e6a0719c452cd21ae17e440d5776d85688650faf7b7d47acb8"
+        },
+        "ArithmeticLiftedPassCases": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassCases.v",
+          "source_sha256": "58a20a4e6d33045e2dc71d86b8acfd0ec35783f9a8743c5ed2bf41d2e1f9a720",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassCases.vo",
+          "vo_sha256": "4a01edb80180d81f54b12c9a5ccdc83c4a270e51a6119d607c2242a39e230779"
+        },
+        "ArithmeticLiftedPassConstructors": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassConstructors.v",
+          "source_sha256": "b9a65cef7387a0d7f679a9354a4903e96cb6312294a5f674995206e53d9ad3ab",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassConstructors.vo",
+          "vo_sha256": "6e101805d3368a8d31fe8196438cbc6ae46321f6962ae96e99a69dee16f9d8e7"
+        },
+        "ArithmeticLiftedPassEdges": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassEdges.v",
+          "source_sha256": "868bf7eadbdcee8eda9ddcee5f75f970baf040954337b317165339faaacde2ac",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassEdges.vo",
+          "vo_sha256": "093ba795739038a1d87853ef2adeb0de03e13b3904a99ffb0a110795d2dfb65c"
+        },
+        "ArithmeticLiftedPassInvariant": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassInvariant.v",
+          "source_sha256": "1d2b0e180745b51d5be9c8d39659f491dc7d4caead27e8ce35af47710f3c3a5e",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassInvariant.vo",
+          "vo_sha256": "c5ae1eaee87f42f09c833232e96591d73084f08d8da7ab39fe6e63c9f7893c24"
+        },
+        "ArithmeticLiftedPassProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassProgram.v",
+          "source_sha256": "3d901d80583d4425522cdbfc31f5e24cec49ff86566fab347393ee8ae4f9d25c",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassProgram.vo",
+          "vo_sha256": "73371397f3e2bc70bd18b70ff73e84b1d80e1613de2adc02dc391b4e0d775147"
+        },
+        "ArithmeticLiftedPassRows": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassRows.v",
+          "source_sha256": "eddfbe25034c267eed53294eea2010f9e86affb9b536e916b16d11b3c9fdc345",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassRows.vo",
+          "vo_sha256": "c084216aed36c06da6113f02b56d7f4697494be171987250b4fb1f3bd7309553"
+        },
+        "ArithmeticLiftedPassStorage": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassStorage.v",
+          "source_sha256": "6ea5e25e0491a2673ebb7bedf5c2f4a87a51bd66bd9c89850ec0737209a20531",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassStorage.vo",
+          "vo_sha256": "9b950861e38762234be601dad090c486127ebdb311ac4fb00c60fc2162e7119b"
+        },
+        "ArithmeticLogicalDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLogicalDeductions.v",
+          "source_sha256": "c481f7928116ade3ea4cb046e8f953add469e1e9179b4144485192e324d37d34",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLogicalDeductions.vo",
+          "vo_sha256": "368717ca6a440b2877c440286699a6cf886c8bf45ec9edd876de0dac5bcc2386"
+        },
+        "ArithmeticOccurrenceCopyDescent": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOccurrenceCopyDescent.v",
+          "source_sha256": "89139cf4e056f83ad021f8362766df071e535b43387509a73cb308505490be5e",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOccurrenceCopyDescent.vo",
+          "vo_sha256": "6c0201485bbf44dff45035c9837e22d8175abef8221a258f69257bed545d076c"
+        },
+        "ArithmeticPairDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticPairDeductions.v",
+          "source_sha256": "b73ea1a14a56bf9f44b2eebab26cbed6bc6ce4c33a401fdb1fe74b19dad30783",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticPairDeductions.vo",
+          "vo_sha256": "0666efa1fbf3812175ba28e73425553bec5d4a989d8bad3d7b72e1b455ec0ac6"
+        },
+        "ArithmeticRankedCompactRows": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedCompactRows.v",
+          "source_sha256": "414d52127e13f1f4094000868a44235af60a5c228433e6f7a7b675a7a9a28415",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedCompactRows.vo",
+          "vo_sha256": "cd1e5a632358cea996ccb296cba4b36b42f0a0d493a723dae783e9ec38e6e4a4"
+        },
+        "ArithmeticRankedOccurrenceInduction": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedOccurrenceInduction.v",
+          "source_sha256": "0878a11b3cfa6c62de65346a6712290823b80af0aba61c1f2a80c318b0043cb7",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedOccurrenceInduction.vo",
+          "vo_sha256": "854fd6c3815d1625e5af5e5fbdec7844cd6d8b7756284b29e4a65d33078eae28"
+        },
+        "ArithmeticRankedRedexCases": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexCases.v",
+          "source_sha256": "6b514d3dc4d8a8f845bb7528e144b0e818d230681b3406f44dc9fcb183c26f60",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexCases.vo",
+          "vo_sha256": "212e4fe20ef49b61162c324c8fb7f7eec8a0b7aa24e451622132a2c3fdcbff4f"
+        },
+        "ArithmeticRankedRedexProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexProgram.v",
+          "source_sha256": "38d1bc9e8deca954e9b053359ab0e4b1bb4f35f277895adb2823a42ec868f3b2",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexProgram.vo",
+          "vo_sha256": "6c3b4c101d86e8216598c17394cb41cd76200794d3d77fb16a1a7fb671827944"
+        },
+        "ArithmeticSourceModelWitnesses": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceModelWitnesses.v",
+          "source_sha256": "a3648d4c2d728937632b7d0f8f57a023c960681b10ef6e87741c0328d6c340e2",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceModelWitnesses.vo",
+          "vo_sha256": "067c61f49e7013aab141c2a71be6c0f8bfd1a82c2a5fce91d6fd836c087d60ec"
+        },
+        "ArithmeticStampCopyProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyProgram.v",
+          "source_sha256": "1d6a3fecbb7b5c0e8cb8d17b0dd483ab6a58ed8827bf756d169d6187754c42f1",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyProgram.vo",
+          "vo_sha256": "6039a3ffc19cd6d91a46b77839e7fe5bda21b50acd979bc223e9a84221e97ce4"
+        },
+        "ArithmeticStampCopyViews": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyViews.v",
+          "source_sha256": "c38cd448a333e48d83e4854f9b6d866a4167f3e0e464580d70143e725e8a8b0b",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyViews.vo",
+          "vo_sha256": "581da8b6ed96cf7ee79956019aade263f6cb98d6e78a144c8d5937184011d469"
+        },
+        "ArithmeticSuperdevelopmentSubstitutionBeta": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionBeta.v",
+          "source_sha256": "e4651382bf263ca890a3cb3db93bfd037d2e03a601d8ae8adf7716222c6fc6ef",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionBeta.vo",
+          "vo_sha256": "6c2612f409a054562535c6d68de3cfd05fccbf633b652604995567bce06ac6ed"
+        },
+        "ArithmeticSuperdevelopmentSubstitutionInduction": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionInduction.v",
+          "source_sha256": "0062b4d2262ec10629833696e3ad4e8f8a73ed8cd21fbbe30f49d58cd5993ec9",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionInduction.vo",
+          "vo_sha256": "89a6b55494a3f2b3247cd2973e8f026b6f4dd827bcb5dbcd3d0d98009cc906ad"
+        },
+        "ArithmeticTreeCodes": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeCodes.v",
+          "source_sha256": "04894f95d66a059ed07f0f87487789cdf4b649522618bf2adc1177dc0fbd54c0",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeCodes.vo",
+          "vo_sha256": "ae6ad21aa9dbab720d07ffda6f708c95a9709f2f52808b976c92459e5bc173cb"
+        },
+        "ArithmeticTreeDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeDeductions.v",
+          "source_sha256": "f987d5ca1ac052bf9bbd62b8e5c646ae88d6ab759be1a9e02f7fb111b1524c45",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeDeductions.vo",
+          "vo_sha256": "002dcb22989c9afb69ebbac9b9c9503d985b44a4c4c91fdf348e856a54a8086b"
+        },
+        "ArithmeticUniformContractumSupply": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformContractumSupply.v",
+          "source_sha256": "2ea21f6f16bb6b87afc2394bbf335c068f0e6bbf32b724bf9cf9443fca81f636",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformContractumSupply.vo",
+          "vo_sha256": "f67e7294e5c4146be87adc7b604e29c3ee691e312cefad6faa6e0ba74dfb62f7"
+        },
+        "ArithmeticUniformLambdaView": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformLambdaView.v",
+          "source_sha256": "38c9d0ad320c77aeeea5bb2e040ce8f9c75885d2fffa8af679b38ac50564ee9f",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformLambdaView.vo",
+          "vo_sha256": "c67cf395f98681c0e2b9f62630803267a8690913e2af18849cb445b673804587"
+        },
+        "ArithmeticUniformRankedNodes": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformRankedNodes.v",
+          "source_sha256": "edd527faa55e0fab4212cbbdbe7434da32f2d053fcebd3c67bf1bc5a19e4aa54",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformRankedNodes.vo",
+          "vo_sha256": "c1b1e6d8b798ee1973c9308b327cf3629adca04663a565764dfde1597528ed21"
+        },
+        "ArithmeticUniformStampObservers": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformStampObservers.v",
+          "source_sha256": "06dce3ad10205fdc8910ab816029698608b2f8cae78d6d75b27dad32a8c61eee",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformStampObservers.vo",
+          "vo_sha256": "285d208148f9198e65dc393bca45580fb9ac5d8cac3054222bc71cbafd62bcd3"
+        },
+        "ArithmeticUniformSweepBetaSource": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepBetaSource.v",
+          "source_sha256": "38a9e0a0faeb61b7c3733673756715e040d4a10993e3f7018266915191c4451c",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepBetaSource.vo",
+          "vo_sha256": "7e2d51923d3c70278c9df32ec5d60ef44946565409331977feb74ae3238fc460"
+        },
+        "ArithmeticUniformSweepProvenance": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepProvenance.v",
+          "source_sha256": "f5e9f5afdf8b52946c515edd2d3fbf2dfba3302291f3036c00d58cdd70207f6f",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepProvenance.vo",
+          "vo_sha256": "c48126dc2243a46b76dcdedf538d0f88f3ccbec97dfa1d765688c6cb209fa5af"
+        },
+        "ArithmeticUniformSweepSite": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepSite.v",
+          "source_sha256": "dbcaad63c7f75459e3429a1ed25c514743193cb61a623f3c4ed063083cdd6c2c",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformSweepSite.vo",
+          "vo_sha256": "86d72540959b1b10276959ba133d83d6c92cadbb3877690ad2d503097016f263"
+        },
+        "DelayedClosedTree": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedClosedTree.v",
+          "source_sha256": "db0b88ee7016821e4a993ac9134f2c90301ce875d2a9375daf0e9c965d428ed7",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedClosedTree.vo",
+          "vo_sha256": "f9b757c5698b4f00e956a0d432739639fc4fc2ec0bbb06ead9c1edc1ff87d96a"
+        },
+        "DelayedMiddlePass": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedMiddlePass.v",
+          "source_sha256": "735973e945817ecb6cd57a1a0c1941b83968ff83959fe90f91084ff1e530e6ce",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedMiddlePass.vo",
+          "vo_sha256": "3d62e95077d6536249ba720b2d477ea535738eafda903095acebe2263656a5db"
+        },
+        "DelayedPhysicalPass": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedPhysicalPass.v",
+          "source_sha256": "c3aea88e5e7191204fdec0c050b317f669714932df637ed8eadf85cb0cc74555",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedPhysicalPass.vo",
+          "vo_sha256": "b90fd81f1d0f48f78bd177a5e73559983b4bfefb0223b56ca92d238814dbfefd"
+        },
+        "DelayedRegionalOffer": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedRegionalOffer.v",
+          "source_sha256": "da3fa69b17e6e40b430cdb73200a2b392db0a6505048ad4b2c6a85538b6c934b",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedRegionalOffer.vo",
+          "vo_sha256": "263f2c475b84db64fd79098048b9bc0d3d61ff6ff83c8fbde1bc011a92db474d"
+        },
+        "ElementaryArithmetic": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmetic.v",
+          "source_sha256": "5104792f53f4954f36b29d05a53b6972d4d463a774a0a70564e269da6fbd34e7",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmetic.vo",
+          "vo_sha256": "24f06398cac0fb4a9f4cfc47791121baed773f4f19c173ee0fa61b3d0d5ae171"
+        },
+        "ElementaryArithmeticSyntax": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmeticSyntax.v",
+          "source_sha256": "7ced95ffe6247bacd06d23c9440d655c52bea9d89187b68a7d512b125efe81e9",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmeticSyntax.vo",
+          "vo_sha256": "821cb853c3722a2b445b1da4e7ccef025c38f8de84209ef04a46d9a85a8d80c4"
+        },
+        "RetainedTwoPass": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/RetainedTwoPass.v",
+          "source_sha256": "c81a402a630299fcd1dc2321e022c80b1160f77e444ee697201536c0da588929",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/RetainedTwoPass.vo",
+          "vo_sha256": "826a462e92f9f35c20c35f974462293d0174c883f5addc7f11d5e76e25dbe998"
+        },
+        "StructuralCodes": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/StructuralCodes.v",
+          "source_sha256": "4b3e63d9a75d599d0f2a91ee495a8c4c1989193059b9dac4c56bd5f8a1ab399c",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/StructuralCodes.vo",
+          "vo_sha256": "13608b80f6c32f251a2399472875408e353db9a85eb5db697043db3bc7c46ace"
+        },
+        "WorkerBodyLabelledDescent": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/WorkerBodyLabelledDescent.v",
+          "source_sha256": "be2ac2034c894147f10764da8f7564b6a7e7dc119b52b5f6df15723537e900a8",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/WorkerBodyLabelledDescent.vo",
+          "vo_sha256": "d1023dc100eaea6853079500c0ff3210d8be57facd4bc267ba3afc740c7ece6e"
+        }
+      },
+      "end_utc": "2026-11-29T03:00:18.110845+00:00",
+      "exit_code": 0,
+      "log": "DelayedBookedRegion.verified.log",
+      "log_sha256": "0da80c4e136c1cf9414b38616950ca102e28b07919aefc7b76ecda3cd8e9eb6b",
+      "module": "PTSrk.SelfConsistency.DelayedBookedRegion",
+      "print_assumptions": [
+        "DelayedBookedRegion.coordinates",
+        "DelayedBookedRegion.booking_copy",
+        "DelayedBookedRegion.first_pass",
+        "DelayedBookedRegion.second_pass",
+        "DelayedBookedRegion.at_site",
+        "DelayedBookedRegion.at_first_certificate",
+        "DelayedBookedRegion.at_booking"
+      ],
+      "source": "DelayedBookedRegion.v",
+      "source_lines": 174,
+      "source_sha256": "c81a6a63dd40887dfda96c8d3ee8b30fcf47ade68aa7aa9ba545a53179a4f6fd",
+      "start_utc": "2026-11-29T03:00:04.681606+00:00",
+      "versions": [
+        "The Rocq Prover, version 9.2",
+        "compiled with OCaml 4.14.2"
+      ],
+      "vo_sha256": "0e33525e71665df05d6841775db8236ed92945041136954571f45210c1b4fba9",
+      "wall_seconds": 13.428
+    },
+    "DelayedClosedTree": {
+      "closed": 2,
+      "command": [
+        "bash",
+        "check.sh",
+        "DelayedClosedTree.v"
+      ],
+      "direct_self_consistency_dependencies": {
+        "ArithmeticArgumentPruning": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticArgumentPruning.v",
+          "source_sha256": "3ad0d38d605b81cdfd192617422a89210a523425379caba6c215537aa42fb7ef",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticArgumentPruning.vo",
+          "vo_sha256": "d6e602caf647b290c83736c41a81029f299beaf9c9e6b32ad2f92bcfc79aafa9"
+        },
+        "ArithmeticBinaryConstructors": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBinaryConstructors.v",
+          "source_sha256": "bb03b6695342905bbe8f3089432cf327f96068cfbd9fc7d5646cba8be2cfad3a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBinaryConstructors.vo",
+          "vo_sha256": "f7233db38c67fddab61e2b5975129854dd5b4cc3c78d2d1675829a4891977a81"
+        },
+        "ArithmeticBoundedQuantifierBlocks": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBoundedQuantifierBlocks.v",
+          "source_sha256": "31434a92dd83f6c6ece8659d218f6ff41e66777514a994d3b24a152e8d95a61a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBoundedQuantifierBlocks.vo",
+          "vo_sha256": "1ae2051c6be2bf12657157b3ae425bfdd6c8297f16b3b7fef48165ca8b6ab77f"
+        },
+        "ArithmeticCallCongruence": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallCongruence.v",
+          "source_sha256": "459c8bb7480104f3303fdab6dc9322c9ee3d1888c2dd8d20388e2789f71e669a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallCongruence.vo",
+          "vo_sha256": "3d69ceb5c094bc726af2cf23698b283d26a2c34080004237ca34f09f08145978"
+        },
+        "ArithmeticCallSyntax": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallSyntax.v",
+          "source_sha256": "c9d85584282642d0fd8ca213ca98d10a90573343ddf857e0aa6510817c71480d",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallSyntax.vo",
+          "vo_sha256": "eeb059c2783890d3bc39899063eed7d857d7314978759608a713f6b8d33f1a88"
+        },
+        "ArithmeticCheckerFacts": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerFacts.v",
+          "source_sha256": "bd6ae4e0266ba13d6d517d0e4877b422632cbbdc8ee844d34212c33b45412fac",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerFacts.vo",
+          "vo_sha256": "c87813bf066fab3abb405798c38c9c5bff0ff60dbdf322bc2615d1849eec2ce9"
+        },
+        "ArithmeticCheckerProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerProgram.v",
+          "source_sha256": "8ff975d35b0b14cca3189b665bb8f255aefb9a5dd36a270d38df30ac42660c2a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerProgram.vo",
+          "vo_sha256": "f4ce2cbb74969370d05aeca9a87a4a5630ddba2e6a04e771be98487eb23b09cd"
+        },
+        "ArithmeticClauseFormula": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticClauseFormula.v",
+          "source_sha256": "784f9ec056fdeae45c101d49921f7a80c82ea911996a828a9f81b394ffe78fdd",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticClauseFormula.vo",
+          "vo_sha256": "2c39b655c3dd608b1bcede4772f2d592e0f8aa4fc104573090c4fbe9be0974e8"
+        },
+        "ArithmeticDiscreteOrder": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDiscreteOrder.v",
+          "source_sha256": "b7e60f81c3a37763a33b43169a45e83b166d47dbc223ca72389cc23af24b4ba3",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDiscreteOrder.vo",
+          "vo_sha256": "2ba13b4e38ca1c84e5d17c555b8f075489ebcd3efa6114c306f69e27ede8d9f0"
+        },
+        "ArithmeticEquality": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticEquality.v",
+          "source_sha256": "061dd8514593948577d91a9ce38c0c0b6628be485eeb0a7a1b79cddb25fdafa1",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticEquality.vo",
+          "vo_sha256": "8aa1b6d9e77cb3bfcef0ba530528de937e2c85208c2a9f240e07d88f7ae6060e"
+        },
+        "ArithmeticFactTransport": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFactTransport.v",
+          "source_sha256": "a2a1c87fc50ae851e0f527e98ba5ababad98c9a53b7fa53b2da25d22ba6d15da",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFactTransport.vo",
+          "vo_sha256": "ca2ad06596a20cde2f1db3a9afbbb6a27c516d5a6361192f8b2d8c855f33a0cc"
+        },
+        "ArithmeticFusedHigherSelectedBody": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/ArithmeticFusedHigherSelectedBody.v",
+          "source_sha256": "59e7ee72028d454079168bb6de8ea6613d0b9517c57857cb1cff0c9b1d2b9779",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/ArithmeticFusedHigherSelectedBody.vo",
+          "vo_sha256": "a333440b4f1e1d9d77d8c79f2f663842ebb29c37b84612b9dd5e3896a90c4200"
+        },
+        "ArithmeticLogicalDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLogicalDeductions.v",
+          "source_sha256": "c481f7928116ade3ea4cb046e8f953add469e1e9179b4144485192e324d37d34",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLogicalDeductions.vo",
+          "vo_sha256": "368717ca6a440b2877c440286699a6cf886c8bf45ec9edd876de0dac5bcc2386"
+        },
+        "ArithmeticNaturalInjectivity": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticNaturalInjectivity.v",
+          "source_sha256": "a247c48a9077bf79c73dc62121c417773dccf0af1344fd09e85810df0d58fa2d",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticNaturalInjectivity.vo",
+          "vo_sha256": "fc4a85a3f88ee8aeab12db33957308868f7bace981ea131408f6a802aefd88ec"
+        },
+        "ArithmeticOffsetShiftCases": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOffsetShiftCases.v",
+          "source_sha256": "90de241d14d1fe0861533faf1b40cd488769ed656db6f1ec3906f08bd4d2d1ce",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOffsetShiftCases.vo",
+          "vo_sha256": "c44e5e0b6ba5b45e824d6470ba8f2b529f0623e5970ff8e8038e2dc947961e86"
+        },
+        "ArithmeticOffsetShiftCoherenceOperations": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOffsetShiftCoherenceOperations.v",
+          "source_sha256": "b53dafb3711caea64ebd1cd9e43d73cddac0b51aa1605bec3411d9408c493de1",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOffsetShiftCoherenceOperations.vo",
+          "vo_sha256": "9ec8ed75def151458f656df921f81fbadf394f1e73d81cecf5123ae8c7be413e"
+        },
+        "ArithmeticOffsetShiftNodeView": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOffsetShiftNodeView.v",
+          "source_sha256": "931607f2e27d4ebf35da5ca8a58dd10629a3f75c71beacdfc6a16e53862754f7",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOffsetShiftNodeView.vo",
+          "vo_sha256": "65377f90a996143fca1067af0e42a1594fc6f20e4d0d5d2491226fe8969b4434"
+        },
+        "ArithmeticOffsetShiftProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOffsetShiftProgram.v",
+          "source_sha256": "5c593199cdd8f0f9b1e0438de689420b6100fb2882df2499349809046b3e127e",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOffsetShiftProgram.vo",
+          "vo_sha256": "fde49b1f6d8a286ba86ed3d5b1cd699a764640de88c648fb37f4b1e009d9007a"
+        },
+        "ArithmeticOperationLeaves": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOperationLeaves.v",
+          "source_sha256": "331c5fe5b87705eee45400eeacba54d2d98981007cbb6260085c908e72c399bf",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOperationLeaves.vo",
+          "vo_sha256": "16cb9808a1c0632e03fa4b26ec221878a741a5e16566150ed85a0ed1047b0298"
+        },
+        "ArithmeticOrderDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOrderDeductions.v",
+          "source_sha256": "82609080e96c2192069acf13282bcf69fc7db7fbc0a821d40dd7a2f875e036bc",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOrderDeductions.vo",
+          "vo_sha256": "d8e6f6a19c7ff6826661fc41ac68abdebe0587a0c79bc23a2ad1c12f77ade999"
+        },
+        "ArithmeticPairDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticPairDeductions.v",
+          "source_sha256": "b73ea1a14a56bf9f44b2eebab26cbed6bc6ce4c33a401fdb1fe74b19dad30783",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticPairDeductions.vo",
+          "vo_sha256": "0666efa1fbf3812175ba28e73425553bec5d4a989d8bad3d7b72e1b455ec0ac6"
+        },
+        "ArithmeticQuantifierBlocks": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticQuantifierBlocks.v",
+          "source_sha256": "223d37fcb64e17f20d905124533f52673dbe7bac3ae960c2babb05502e11bbe9",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticQuantifierBlocks.vo",
+          "vo_sha256": "eaaa4a71a0bb9b407fd718cc9dc3cc4214d85c2a3a57d2480b44e55188708ff5"
+        },
+        "ArithmeticRankedRedexProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexProgram.v",
+          "source_sha256": "38d1bc9e8deca954e9b053359ab0e4b1bb4f35f277895adb2823a42ec868f3b2",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexProgram.vo",
+          "vo_sha256": "6c3b4c101d86e8216598c17394cb41cd76200794d3d77fb16a1a7fb671827944"
+        },
+        "ArithmeticRankedSubstitutionVariable": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedSubstitutionVariable.v",
+          "source_sha256": "03a08d4d040bc33079a92345987cd0b4fc96edd6a0bbb35d53419445aec98d85",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedSubstitutionVariable.vo",
+          "vo_sha256": "4873371c7caf5236c8abe50574726bab7deb49a55048c9e702340a5bd2b16397"
+        },
+        "ArithmeticRelativeHornArguments": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRelativeHornArguments.v",
+          "source_sha256": "359f7155aff8b5c1b5f01dd7bc874d675f353bd03d83a879474e22793c9ccba1",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRelativeHornArguments.vo",
+          "vo_sha256": "f481bc7c2aeb8354c748ba18312de8eb4df468c515841554165e5044b7d0d9b1"
+        },
+        "ArithmeticRelativeHornCases": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRelativeHornCases.v",
+          "source_sha256": "d0714dc6a8a4f005117748b1d8da7db7b90f4f6be9f0fa05fc0341d7710a004c",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRelativeHornCases.vo",
+          "vo_sha256": "b1280054b4af72ba0f7ddb6ab2a7dcc601d58663505b2d9010cd520cdb14e1f6"
+        },
+        "ArithmeticSourceModelWitnesses": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceModelWitnesses.v",
+          "source_sha256": "a3648d4c2d728937632b7d0f8f57a023c960681b10ef6e87741c0328d6c340e2",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceModelWitnesses.vo",
+          "vo_sha256": "067c61f49e7013aab141c2a71be6c0f8bfd1a82c2a5fce91d6fd836c087d60ec"
+        },
+        "ArithmeticStampCopyCases": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyCases.v",
+          "source_sha256": "fb40865405a4a5aa3c445cd9858bd171cb47c4249c004bd7a90cf23c7882df91",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyCases.vo",
+          "vo_sha256": "f8a0195339b0f6bf10889396d6ea8db3fbb03f13cd9367087fcfb6289ebb1bf0"
+        },
+        "ArithmeticStampCopyProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyProgram.v",
+          "source_sha256": "1d6a3fecbb7b5c0e8cb8d17b0dd483ab6a58ed8827bf756d169d6187754c42f1",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyProgram.vo",
+          "vo_sha256": "6039a3ffc19cd6d91a46b77839e7fe5bda21b50acd979bc223e9a84221e97ce4"
+        },
+        "ArithmeticStampCopyViews": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyViews.v",
+          "source_sha256": "c38cd448a333e48d83e4854f9b6d866a4167f3e0e464580d70143e725e8a8b0b",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyViews.vo",
+          "vo_sha256": "581da8b6ed96cf7ee79956019aade263f6cb98d6e78a144c8d5937184011d469"
+        },
+        "ArithmeticSuccessorDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuccessorDeductions.v",
+          "source_sha256": "5722b2cba776749bb3030dab68afc46c1e6d124f7b3bc8193ab36fd76ec40fcd",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuccessorDeductions.vo",
+          "vo_sha256": "29d4dba8c224b89e670ac61310c7158e42da2b902dcb18e60becb160c10c6c2d"
+        },
+        "ArithmeticSuperdevelopmentSubstitutionBeta": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionBeta.v",
+          "source_sha256": "e4651382bf263ca890a3cb3db93bfd037d2e03a601d8ae8adf7716222c6fc6ef",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionBeta.vo",
+          "vo_sha256": "6c2612f409a054562535c6d68de3cfd05fccbf633b652604995567bce06ac6ed"
+        },
+        "ArithmeticTreeCodes": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeCodes.v",
+          "source_sha256": "04894f95d66a059ed07f0f87487789cdf4b649522618bf2adc1177dc0fbd54c0",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeCodes.vo",
+          "vo_sha256": "ae6ad21aa9dbab720d07ffda6f708c95a9709f2f52808b976c92459e5bc173cb"
+        },
+        "ArithmeticTreeDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeDeductions.v",
+          "source_sha256": "f987d5ca1ac052bf9bbd62b8e5c646ae88d6ab759be1a9e02f7fb111b1524c45",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeDeductions.vo",
+          "vo_sha256": "002dcb22989c9afb69ebbac9b9c9503d985b44a4c4c91fdf348e856a54a8086b"
+        },
+        "DelayedPhysicalPass": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedPhysicalPass.v",
+          "source_sha256": "c3aea88e5e7191204fdec0c050b317f669714932df637ed8eadf85cb0cc74555",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedPhysicalPass.vo",
+          "vo_sha256": "b90fd81f1d0f48f78bd177a5e73559983b4bfefb0223b56ca92d238814dbfefd"
+        },
+        "ElementaryArithmetic": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmetic.v",
+          "source_sha256": "5104792f53f4954f36b29d05a53b6972d4d463a774a0a70564e269da6fbd34e7",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmetic.vo",
+          "vo_sha256": "24f06398cac0fb4a9f4cfc47791121baed773f4f19c173ee0fa61b3d0d5ae171"
+        },
+        "ElementaryArithmeticSyntax": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmeticSyntax.v",
+          "source_sha256": "7ced95ffe6247bacd06d23c9440d655c52bea9d89187b68a7d512b125efe81e9",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmeticSyntax.vo",
+          "vo_sha256": "821cb853c3722a2b445b1da4e7ccef025c38f8de84209ef04a46d9a85a8d80c4"
+        },
+        "RetainedTwoPass": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/RetainedTwoPass.v",
+          "source_sha256": "c81a402a630299fcd1dc2321e022c80b1160f77e444ee697201536c0da588929",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/RetainedTwoPass.vo",
+          "vo_sha256": "826a462e92f9f35c20c35f974462293d0174c883f5addc7f11d5e76e25dbe998"
+        },
+        "StructuralCodes": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/StructuralCodes.v",
+          "source_sha256": "4b3e63d9a75d599d0f2a91ee495a8c4c1989193059b9dac4c56bd5f8a1ab399c",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/StructuralCodes.vo",
+          "vo_sha256": "13608b80f6c32f251a2399472875408e353db9a85eb5db697043db3bc7c46ace"
+        },
+        "WorkerBodyLabelledDescent": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/WorkerBodyLabelledDescent.v",
+          "source_sha256": "be2ac2034c894147f10764da8f7564b6a7e7dc119b52b5f6df15723537e900a8",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/WorkerBodyLabelledDescent.vo",
+          "vo_sha256": "d1023dc100eaea6853079500c0ff3210d8be57facd4bc267ba3afc740c7ece6e"
+        }
+      },
+      "end_utc": "2026-11-29T02:59:43.261621+00:00",
+      "exit_code": 0,
+      "log": "DelayedClosedTree.verified.log",
+      "log_sha256": "9494e9fcb9d3d31a895a8b5ab0f5061004b3aaffbb1d79b550631eb8d1816d7e",
+      "module": "PTSrk.SelfConsistency.DelayedClosedTree",
+      "print_assumptions": [
+        "DelayedClosedTree.middle_closed",
+        "DelayedClosedTree.last_closed"
+      ],
+      "source": "DelayedClosedTree.v",
+      "source_lines": 124,
+      "source_sha256": "db0b88ee7016821e4a993ac9134f2c90301ce875d2a9375daf0e9c965d428ed7",
+      "start_utc": "2026-11-29T02:59:33.587891+00:00",
+      "versions": [
+        "The Rocq Prover, version 9.2",
+        "compiled with OCaml 4.14.2"
+      ],
+      "vo_sha256": "f9b757c5698b4f00e956a0d432739639fc4fc2ec0bbb06ead9c1edc1ff87d96a",
+      "wall_seconds": 9.673
+    },
+    "DelayedMiddlePass": {
+      "closed": 2,
+      "command": [
+        "bash",
+        "check.sh",
+        "DelayedMiddlePass.v"
+      ],
+      "direct_self_consistency_dependencies": {
+        "ArithmeticBinaryConstructors": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBinaryConstructors.v",
+          "source_sha256": "bb03b6695342905bbe8f3089432cf327f96068cfbd9fc7d5646cba8be2cfad3a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBinaryConstructors.vo",
+          "vo_sha256": "f7233db38c67fddab61e2b5975129854dd5b4cc3c78d2d1675829a4891977a81"
+        },
+        "ArithmeticCallCongruence": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallCongruence.v",
+          "source_sha256": "459c8bb7480104f3303fdab6dc9322c9ee3d1888c2dd8d20388e2789f71e669a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallCongruence.vo",
+          "vo_sha256": "3d69ceb5c094bc726af2cf23698b283d26a2c34080004237ca34f09f08145978"
+        },
+        "ArithmeticCallSyntax": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallSyntax.v",
+          "source_sha256": "c9d85584282642d0fd8ca213ca98d10a90573343ddf857e0aa6510817c71480d",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallSyntax.vo",
+          "vo_sha256": "eeb059c2783890d3bc39899063eed7d857d7314978759608a713f6b8d33f1a88"
+        },
+        "ArithmeticCheckerFacts": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerFacts.v",
+          "source_sha256": "bd6ae4e0266ba13d6d517d0e4877b422632cbbdc8ee844d34212c33b45412fac",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerFacts.vo",
+          "vo_sha256": "c87813bf066fab3abb405798c38c9c5bff0ff60dbdf322bc2615d1849eec2ce9"
+        },
+        "ArithmeticCheckerProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerProgram.v",
+          "source_sha256": "8ff975d35b0b14cca3189b665bb8f255aefb9a5dd36a270d38df30ac42660c2a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerProgram.vo",
+          "vo_sha256": "f4ce2cbb74969370d05aeca9a87a4a5630ddba2e6a04e771be98487eb23b09cd"
+        },
+        "ArithmeticEquality": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticEquality.v",
+          "source_sha256": "061dd8514593948577d91a9ce38c0c0b6628be485eeb0a7a1b79cddb25fdafa1",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticEquality.vo",
+          "vo_sha256": "8aa1b6d9e77cb3bfcef0ba530528de937e2c85208c2a9f240e07d88f7ae6060e"
+        },
+        "ArithmeticFusedHigherSelectedBody": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/ArithmeticFusedHigherSelectedBody.v",
+          "source_sha256": "59e7ee72028d454079168bb6de8ea6613d0b9517c57857cb1cff0c9b1d2b9779",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/ArithmeticFusedHigherSelectedBody.vo",
+          "vo_sha256": "a333440b4f1e1d9d77d8c79f2f663842ebb29c37b84612b9dd5e3896a90c4200"
+        },
+        "ArithmeticLogicalDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLogicalDeductions.v",
+          "source_sha256": "c481f7928116ade3ea4cb046e8f953add469e1e9179b4144485192e324d37d34",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLogicalDeductions.vo",
+          "vo_sha256": "368717ca6a440b2877c440286699a6cf886c8bf45ec9edd876de0dac5bcc2386"
+        },
+        "ArithmeticRankedRedexProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexProgram.v",
+          "source_sha256": "38d1bc9e8deca954e9b053359ab0e4b1bb4f35f277895adb2823a42ec868f3b2",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexProgram.vo",
+          "vo_sha256": "6c3b4c101d86e8216598c17394cb41cd76200794d3d77fb16a1a7fb671827944"
+        },
+        "ArithmeticStampCopyProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyProgram.v",
+          "source_sha256": "1d6a3fecbb7b5c0e8cb8d17b0dd483ab6a58ed8827bf756d169d6187754c42f1",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyProgram.vo",
+          "vo_sha256": "6039a3ffc19cd6d91a46b77839e7fe5bda21b50acd979bc223e9a84221e97ce4"
+        },
+        "ArithmeticStampCopyViews": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyViews.v",
+          "source_sha256": "c38cd448a333e48d83e4854f9b6d866a4167f3e0e464580d70143e725e8a8b0b",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyViews.vo",
+          "vo_sha256": "581da8b6ed96cf7ee79956019aade263f6cb98d6e78a144c8d5937184011d469"
+        },
+        "ArithmeticSuperdevelopmentSubstitutionBeta": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionBeta.v",
+          "source_sha256": "e4651382bf263ca890a3cb3db93bfd037d2e03a601d8ae8adf7716222c6fc6ef",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionBeta.vo",
+          "vo_sha256": "6c2612f409a054562535c6d68de3cfd05fccbf633b652604995567bce06ac6ed"
+        },
+        "ArithmeticTreeCodes": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeCodes.v",
+          "source_sha256": "04894f95d66a059ed07f0f87487789cdf4b649522618bf2adc1177dc0fbd54c0",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeCodes.vo",
+          "vo_sha256": "ae6ad21aa9dbab720d07ffda6f708c95a9709f2f52808b976c92459e5bc173cb"
+        },
+        "DelayedClosedTree": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedClosedTree.v",
+          "source_sha256": "db0b88ee7016821e4a993ac9134f2c90301ce875d2a9375daf0e9c965d428ed7",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedClosedTree.vo",
+          "vo_sha256": "f9b757c5698b4f00e956a0d432739639fc4fc2ec0bbb06ead9c1edc1ff87d96a"
+        },
+        "DelayedPhysicalPass": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedPhysicalPass.v",
+          "source_sha256": "c3aea88e5e7191204fdec0c050b317f669714932df637ed8eadf85cb0cc74555",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedPhysicalPass.vo",
+          "vo_sha256": "b90fd81f1d0f48f78bd177a5e73559983b4bfefb0223b56ca92d238814dbfefd"
+        },
+        "ElementaryArithmetic": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmetic.v",
+          "source_sha256": "5104792f53f4954f36b29d05a53b6972d4d463a774a0a70564e269da6fbd34e7",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmetic.vo",
+          "vo_sha256": "24f06398cac0fb4a9f4cfc47791121baed773f4f19c173ee0fa61b3d0d5ae171"
+        },
+        "ElementaryArithmeticSyntax": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmeticSyntax.v",
+          "source_sha256": "7ced95ffe6247bacd06d23c9440d655c52bea9d89187b68a7d512b125efe81e9",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmeticSyntax.vo",
+          "vo_sha256": "821cb853c3722a2b445b1da4e7ccef025c38f8de84209ef04a46d9a85a8d80c4"
+        },
+        "RetainedTwoPass": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/RetainedTwoPass.v",
+          "source_sha256": "c81a402a630299fcd1dc2321e022c80b1160f77e444ee697201536c0da588929",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/RetainedTwoPass.vo",
+          "vo_sha256": "826a462e92f9f35c20c35f974462293d0174c883f5addc7f11d5e76e25dbe998"
+        },
+        "StructuralCodes": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/StructuralCodes.v",
+          "source_sha256": "4b3e63d9a75d599d0f2a91ee495a8c4c1989193059b9dac4c56bd5f8a1ab399c",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/StructuralCodes.vo",
+          "vo_sha256": "13608b80f6c32f251a2399472875408e353db9a85eb5db697043db3bc7c46ace"
+        },
+        "WorkerBodyLabelledDescent": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/WorkerBodyLabelledDescent.v",
+          "source_sha256": "be2ac2034c894147f10764da8f7564b6a7e7dc119b52b5f6df15723537e900a8",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/WorkerBodyLabelledDescent.vo",
+          "vo_sha256": "d1023dc100eaea6853079500c0ff3210d8be57facd4bc267ba3afc740c7ece6e"
+        }
+      },
+      "end_utc": "2026-11-29T02:59:52.918471+00:00",
+      "exit_code": 0,
+      "log": "DelayedMiddlePass.verified.log",
+      "log_sha256": "a00d65fe6e0aa2aecbeece8a2248aff48fa47745e9136df5896d661243a9103b",
+      "module": "PTSrk.SelfConsistency.DelayedMiddlePass",
+      "print_assumptions": [
+        "DelayedMiddlePass.apply_selected",
+        "DelayedMiddlePass.middle_pass"
+      ],
+      "source": "DelayedMiddlePass.v",
+      "source_lines": 45,
+      "source_sha256": "735973e945817ecb6cd57a1a0c1941b83968ff83959fe90f91084ff1e530e6ce",
+      "start_utc": "2026-11-29T02:59:43.312994+00:00",
+      "versions": [
+        "The Rocq Prover, version 9.2",
+        "compiled with OCaml 4.14.2"
+      ],
+      "vo_sha256": "3d62e95077d6536249ba720b2d477ea535738eafda903095acebe2263656a5db",
+      "wall_seconds": 9.605
+    },
+    "DelayedPhysicalPass": {
+      "closed": 1,
+      "command": [
+        "bash",
+        "check.sh",
+        "DelayedPhysicalPass.v"
+      ],
+      "direct_self_consistency_dependencies": {
+        "ArithmeticArgumentPruning": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticArgumentPruning.v",
+          "source_sha256": "3ad0d38d605b81cdfd192617422a89210a523425379caba6c215537aa42fb7ef",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticArgumentPruning.vo",
+          "vo_sha256": "d6e602caf647b290c83736c41a81029f299beaf9c9e6b32ad2f92bcfc79aafa9"
+        },
+        "ArithmeticBinaryConstructors": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBinaryConstructors.v",
+          "source_sha256": "bb03b6695342905bbe8f3089432cf327f96068cfbd9fc7d5646cba8be2cfad3a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticBinaryConstructors.vo",
+          "vo_sha256": "f7233db38c67fddab61e2b5975129854dd5b4cc3c78d2d1675829a4891977a81"
+        },
+        "ArithmeticCallCongruence": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallCongruence.v",
+          "source_sha256": "459c8bb7480104f3303fdab6dc9322c9ee3d1888c2dd8d20388e2789f71e669a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallCongruence.vo",
+          "vo_sha256": "3d69ceb5c094bc726af2cf23698b283d26a2c34080004237ca34f09f08145978"
+        },
+        "ArithmeticCallSyntax": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallSyntax.v",
+          "source_sha256": "c9d85584282642d0fd8ca213ca98d10a90573343ddf857e0aa6510817c71480d",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCallSyntax.vo",
+          "vo_sha256": "eeb059c2783890d3bc39899063eed7d857d7314978759608a713f6b8d33f1a88"
+        },
+        "ArithmeticCheckerFacts": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerFacts.v",
+          "source_sha256": "bd6ae4e0266ba13d6d517d0e4877b422632cbbdc8ee844d34212c33b45412fac",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerFacts.vo",
+          "vo_sha256": "c87813bf066fab3abb405798c38c9c5bff0ff60dbdf322bc2615d1849eec2ce9"
+        },
+        "ArithmeticCheckerProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerProgram.v",
+          "source_sha256": "8ff975d35b0b14cca3189b665bb8f255aefb9a5dd36a270d38df30ac42660c2a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerProgram.vo",
+          "vo_sha256": "f4ce2cbb74969370d05aeca9a87a4a5630ddba2e6a04e771be98487eb23b09cd"
+        },
+        "ArithmeticEquality": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticEquality.v",
+          "source_sha256": "061dd8514593948577d91a9ce38c0c0b6628be485eeb0a7a1b79cddb25fdafa1",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticEquality.vo",
+          "vo_sha256": "8aa1b6d9e77cb3bfcef0ba530528de937e2c85208c2a9f240e07d88f7ae6060e"
+        },
+        "ArithmeticFactTransport": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFactTransport.v",
+          "source_sha256": "a2a1c87fc50ae851e0f527e98ba5ababad98c9a53b7fa53b2da25d22ba6d15da",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFactTransport.vo",
+          "vo_sha256": "ca2ad06596a20cde2f1db3a9afbbb6a27c516d5a6361192f8b2d8c855f33a0cc"
+        },
+        "ArithmeticFusedHigherSelectedBody": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/ArithmeticFusedHigherSelectedBody.v",
+          "source_sha256": "59e7ee72028d454079168bb6de8ea6613d0b9517c57857cb1cff0c9b1d2b9779",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/ArithmeticFusedHigherSelectedBody.vo",
+          "vo_sha256": "a333440b4f1e1d9d77d8c79f2f663842ebb29c37b84612b9dd5e3896a90c4200"
+        },
+        "ArithmeticLiftedPassCases": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassCases.v",
+          "source_sha256": "58a20a4e6d33045e2dc71d86b8acfd0ec35783f9a8743c5ed2bf41d2e1f9a720",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassCases.vo",
+          "vo_sha256": "4a01edb80180d81f54b12c9a5ccdc83c4a270e51a6119d607c2242a39e230779"
+        },
+        "ArithmeticLiftedPassConstructors": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassConstructors.v",
+          "source_sha256": "b9a65cef7387a0d7f679a9354a4903e96cb6312294a5f674995206e53d9ad3ab",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassConstructors.vo",
+          "vo_sha256": "6e101805d3368a8d31fe8196438cbc6ae46321f6962ae96e99a69dee16f9d8e7"
+        },
+        "ArithmeticLiftedPassProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassProgram.v",
+          "source_sha256": "3d901d80583d4425522cdbfc31f5e24cec49ff86566fab347393ee8ae4f9d25c",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassProgram.vo",
+          "vo_sha256": "73371397f3e2bc70bd18b70ff73e84b1d80e1613de2adc02dc391b4e0d775147"
+        },
+        "ArithmeticLiftedPassRows": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassRows.v",
+          "source_sha256": "eddfbe25034c267eed53294eea2010f9e86affb9b536e916b16d11b3c9fdc345",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassRows.vo",
+          "vo_sha256": "c084216aed36c06da6113f02b56d7f4697494be171987250b4fb1f3bd7309553"
+        },
+        "ArithmeticLiftedPassStorage": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassStorage.v",
+          "source_sha256": "6ea5e25e0491a2673ebb7bedf5c2f4a87a51bd66bd9c89850ec0737209a20531",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassStorage.vo",
+          "vo_sha256": "9b950861e38762234be601dad090c486127ebdb311ac4fb00c60fc2162e7119b"
+        },
+        "ArithmeticLogicalDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLogicalDeductions.v",
+          "source_sha256": "c481f7928116ade3ea4cb046e8f953add469e1e9179b4144485192e324d37d34",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLogicalDeductions.vo",
+          "vo_sha256": "368717ca6a440b2877c440286699a6cf886c8bf45ec9edd876de0dac5bcc2386"
+        },
+        "ArithmeticNaturalInjectivity": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticNaturalInjectivity.v",
+          "source_sha256": "a247c48a9077bf79c73dc62121c417773dccf0af1344fd09e85810df0d58fa2d",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticNaturalInjectivity.vo",
+          "vo_sha256": "fc4a85a3f88ee8aeab12db33957308868f7bace981ea131408f6a802aefd88ec"
+        },
+        "ArithmeticOperationLeaves": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOperationLeaves.v",
+          "source_sha256": "331c5fe5b87705eee45400eeacba54d2d98981007cbb6260085c908e72c399bf",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOperationLeaves.vo",
+          "vo_sha256": "16cb9808a1c0632e03fa4b26ec221878a741a5e16566150ed85a0ed1047b0298"
+        },
+        "ArithmeticPairDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticPairDeductions.v",
+          "source_sha256": "b73ea1a14a56bf9f44b2eebab26cbed6bc6ce4c33a401fdb1fe74b19dad30783",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticPairDeductions.vo",
+          "vo_sha256": "0666efa1fbf3812175ba28e73425553bec5d4a989d8bad3d7b72e1b455ec0ac6"
+        },
+        "ArithmeticRankedRedexProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexProgram.v",
+          "source_sha256": "38d1bc9e8deca954e9b053359ab0e4b1bb4f35f277895adb2823a42ec868f3b2",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexProgram.vo",
+          "vo_sha256": "6c3b4c101d86e8216598c17394cb41cd76200794d3d77fb16a1a7fb671827944"
+        },
+        "ArithmeticRankedSubstitutionVariable": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedSubstitutionVariable.v",
+          "source_sha256": "03a08d4d040bc33079a92345987cd0b4fc96edd6a0bbb35d53419445aec98d85",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedSubstitutionVariable.vo",
+          "vo_sha256": "4873371c7caf5236c8abe50574726bab7deb49a55048c9e702340a5bd2b16397"
+        },
+        "ArithmeticSelectedStampProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSelectedStampProgram.v",
+          "source_sha256": "7b5571e6de753e900801c1bb4c265f76d0eec9a10659f554585187b5728531b6",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSelectedStampProgram.vo",
+          "vo_sha256": "c39f9a3cab89849fae58ca2be88ec68cec97777d329b24f2f862f67d0e62c856"
+        },
+        "ArithmeticSourceModelWitnesses": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceModelWitnesses.v",
+          "source_sha256": "a3648d4c2d728937632b7d0f8f57a023c960681b10ef6e87741c0328d6c340e2",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceModelWitnesses.vo",
+          "vo_sha256": "067c61f49e7013aab141c2a71be6c0f8bfd1a82c2a5fce91d6fd836c087d60ec"
+        },
+        "ArithmeticStampCopyCases": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyCases.v",
+          "source_sha256": "fb40865405a4a5aa3c445cd9858bd171cb47c4249c004bd7a90cf23c7882df91",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyCases.vo",
+          "vo_sha256": "f8a0195339b0f6bf10889396d6ea8db3fbb03f13cd9367087fcfb6289ebb1bf0"
+        },
+        "ArithmeticStampCopyProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyProgram.v",
+          "source_sha256": "1d6a3fecbb7b5c0e8cb8d17b0dd483ab6a58ed8827bf756d169d6187754c42f1",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyProgram.vo",
+          "vo_sha256": "6039a3ffc19cd6d91a46b77839e7fe5bda21b50acd979bc223e9a84221e97ce4"
+        },
+        "ArithmeticStampCopyViews": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyViews.v",
+          "source_sha256": "c38cd448a333e48d83e4854f9b6d866a4167f3e0e464580d70143e725e8a8b0b",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticStampCopyViews.vo",
+          "vo_sha256": "581da8b6ed96cf7ee79956019aade263f6cb98d6e78a144c8d5937184011d469"
+        },
+        "ArithmeticSubstitutionVariableGuards": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSubstitutionVariableGuards.v",
+          "source_sha256": "a44d69bf9e708db45deb4d14f017233f7f194e98bf38f26609be37a104fc852e",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSubstitutionVariableGuards.vo",
+          "vo_sha256": "ec0bbde09a5990b3714e21219e26810ba80c6a2010a8b9e11e73773a33345a48"
+        },
+        "ArithmeticSuperdevelopmentSubstitutionBeta": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionBeta.v",
+          "source_sha256": "e4651382bf263ca890a3cb3db93bfd037d2e03a601d8ae8adf7716222c6fc6ef",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionBeta.vo",
+          "vo_sha256": "6c2612f409a054562535c6d68de3cfd05fccbf633b652604995567bce06ac6ed"
+        },
+        "ArithmeticSuperdevelopmentSubstitutionInduction": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionInduction.v",
+          "source_sha256": "0062b4d2262ec10629833696e3ad4e8f8a73ed8cd21fbbe30f49d58cd5993ec9",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionInduction.vo",
+          "vo_sha256": "89a6b55494a3f2b3247cd2973e8f026b6f4dd827bcb5dbcd3d0d98009cc906ad"
+        },
+        "ArithmeticTreeCodes": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeCodes.v",
+          "source_sha256": "04894f95d66a059ed07f0f87487789cdf4b649522618bf2adc1177dc0fbd54c0",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeCodes.vo",
+          "vo_sha256": "ae6ad21aa9dbab720d07ffda6f708c95a9709f2f52808b976c92459e5bc173cb"
+        },
+        "ArithmeticTreeDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeDeductions.v",
+          "source_sha256": "f987d5ca1ac052bf9bbd62b8e5c646ae88d6ab759be1a9e02f7fb111b1524c45",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeDeductions.vo",
+          "vo_sha256": "002dcb22989c9afb69ebbac9b9c9503d985b44a4c4c91fdf348e856a54a8086b"
+        },
+        "ArithmeticWorkerBodyParallelProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticWorkerBodyParallelProgram.v",
+          "source_sha256": "192fe97ce9d21d7ac9acbf3e9b7a89f31846fce86d3935bf05f7237b193084ae",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticWorkerBodyParallelProgram.vo",
+          "vo_sha256": "9d589e5693d28c0d9b130cdf70ca901b3f020f63de132aa26bc8c2cd467c3e2b"
+        },
+        "ElementaryArithmetic": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmetic.v",
+          "source_sha256": "5104792f53f4954f36b29d05a53b6972d4d463a774a0a70564e269da6fbd34e7",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmetic.vo",
+          "vo_sha256": "24f06398cac0fb4a9f4cfc47791121baed773f4f19c173ee0fa61b3d0d5ae171"
+        },
+        "ElementaryArithmeticSyntax": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmeticSyntax.v",
+          "source_sha256": "7ced95ffe6247bacd06d23c9440d655c52bea9d89187b68a7d512b125efe81e9",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmeticSyntax.vo",
+          "vo_sha256": "821cb853c3722a2b445b1da4e7ccef025c38f8de84209ef04a46d9a85a8d80c4"
+        },
+        "RetainedTwoPass": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/RetainedTwoPass.v",
+          "source_sha256": "c81a402a630299fcd1dc2321e022c80b1160f77e444ee697201536c0da588929",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/RetainedTwoPass.vo",
+          "vo_sha256": "826a462e92f9f35c20c35f974462293d0174c883f5addc7f11d5e76e25dbe998"
+        },
+        "StructuralCodes": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/StructuralCodes.v",
+          "source_sha256": "4b3e63d9a75d599d0f2a91ee495a8c4c1989193059b9dac4c56bd5f8a1ab399c",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/StructuralCodes.vo",
+          "vo_sha256": "13608b80f6c32f251a2399472875408e353db9a85eb5db697043db3bc7c46ace"
+        },
+        "WorkerBodyLabelledDescent": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/WorkerBodyLabelledDescent.v",
+          "source_sha256": "be2ac2034c894147f10764da8f7564b6a7e7dc119b52b5f6df15723537e900a8",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/WorkerBodyLabelledDescent.vo",
+          "vo_sha256": "d1023dc100eaea6853079500c0ff3210d8be57facd4bc267ba3afc740c7ece6e"
+        },
+        "WorkerBodyRankInequalityObstruction": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/WorkerBodyRankInequalityObstruction.v",
+          "source_sha256": "b873bd5c6e5264392bb516c4c6566cb21ccfc651e7336839f38b614db73f102c",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/WorkerBodyRankInequalityObstruction.vo",
+          "vo_sha256": "679694661d766212e2e0c3eb224ee1a5238e39196301b3e0e75a9ee2ea7ab36f"
+        }
+      },
+      "end_utc": "2026-11-29T02:59:33.512258+00:00",
+      "exit_code": 0,
+      "log": "DelayedPhysicalPass.verified.log",
+      "log_sha256": "f45120cbdd8c148e3986f3f9a0b94f8062f30d5673916a1bf7205c9f1a6aa633",
+      "module": "PTSrk.SelfConsistency.DelayedPhysicalPass",
+      "print_assumptions": [
+        "DelayedPhysicalPass.last_pass"
+      ],
+      "source": "DelayedPhysicalPass.v",
+      "source_lines": 121,
+      "source_sha256": "c3aea88e5e7191204fdec0c050b317f669714932df637ed8eadf85cb0cc74555",
+      "start_utc": "2026-11-29T02:59:25.120094+00:00",
+      "versions": [
+        "The Rocq Prover, version 9.2",
+        "compiled with OCaml 4.14.2"
+      ],
+      "vo_sha256": "b90fd81f1d0f48f78bd177a5e73559983b4bfefb0223b56ca92d238814dbfefd",
+      "wall_seconds": 8.392
+    },
+    "DelayedRegionalOffer": {
+      "closed": 6,
+      "command": [
+        "bash",
+        "check.sh",
+        "DelayedRegionalOffer.v"
+      ],
+      "direct_self_consistency_dependencies": {
+        "ArithmeticCheckerFacts": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerFacts.v",
+          "source_sha256": "bd6ae4e0266ba13d6d517d0e4877b422632cbbdc8ee844d34212c33b45412fac",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerFacts.vo",
+          "vo_sha256": "c87813bf066fab3abb405798c38c9c5bff0ff60dbdf322bc2615d1849eec2ce9"
+        },
+        "ArithmeticCheckerProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerProgram.v",
+          "source_sha256": "8ff975d35b0b14cca3189b665bb8f255aefb9a5dd36a270d38df30ac42660c2a",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticCheckerProgram.vo",
+          "vo_sha256": "f4ce2cbb74969370d05aeca9a87a4a5630ddba2e6a04e771be98487eb23b09cd"
+        },
+        "ArithmeticDevelopedNextPassBinder": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/ArithmeticDevelopedNextPassBinder.v",
+          "source_sha256": "a5486f98465a64d604d5b1fb622a18f0d41b156480d4350ab603456431539735",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/ArithmeticDevelopedNextPassBinder.vo",
+          "vo_sha256": "798b96683f6c8c0effd1ca26926e52195f122f16d22ff0843adc51a8c1b67311"
+        },
+        "ArithmeticDevelopedNextPassPrice": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/ArithmeticDevelopedNextPassPrice.v",
+          "source_sha256": "70cd1bf4818c1a2b5cd52c4b342b1a0f0f925258fca4c0520eb7471ca5f9a3c6",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/ArithmeticDevelopedNextPassPrice.vo",
+          "vo_sha256": "24e91ca907b05d18aabe83c9c7378b043811e5855985bff98df101196dad5b12"
+        },
+        "ArithmeticDevelopedNormalObserver": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedNormalObserver.v",
+          "source_sha256": "9c66dc9ddafd9e4d99ba9010f7811f62325eb017f62d3dd09b93308a7937fc9d",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedNormalObserver.vo",
+          "vo_sha256": "98e4e4287bf806c24f17883a9ac57997405affc816eda4b6dc22fe43bff5f507"
+        },
+        "ArithmeticDevelopedNormalSupply": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedNormalSupply.v",
+          "source_sha256": "d477cd33a9e4c7c319c390b9d1e15dda55e0b986ae0c63f03dc0292e69d73713",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedNormalSupply.vo",
+          "vo_sha256": "3f101bf807fdf0600eca65a4b486a96944382b053143669bce4fb0c56038b3ea"
+        },
+        "ArithmeticDevelopedObservedNode": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedObservedNode.v",
+          "source_sha256": "c95dde3f0a86ea22b769fec7a6db28f857fc821720782a9efa2ee0dbdc973eb2",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedObservedNode.vo",
+          "vo_sha256": "164ccdd373cd88672cd6ab57f32ea4941cad4964460973d69e19d3f72704e4cd"
+        },
+        "ArithmeticDevelopedOffsetInduction": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedOffsetInduction.v",
+          "source_sha256": "7cdfc4394f609a44249aae0edffdc544e152dc52c522fa3ecdf4c2141d2b0cd5",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedOffsetInduction.vo",
+          "vo_sha256": "9d403bacbc73a908208fd9e626f7698db9f51088d6ac874554052c8cf2826f78"
+        },
+        "ArithmeticDevelopedOffsetPrefix": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedOffsetPrefix.v",
+          "source_sha256": "f6fb93fdfd71aac359ac34fce66497cb7b7908c5674b3e529aab77d555b10379",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedOffsetPrefix.vo",
+          "vo_sha256": "608286d0f62326da6b8b9ba27ae6c3d61b23c196f9b6405bdaa4ef2211a8d560"
+        },
+        "ArithmeticDevelopedPathInvariant": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedPathInvariant.v",
+          "source_sha256": "4bcd895842e9e5e6b48bfa87228924a7daf9807fbdd6bf06f59fef54afe67df5",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedPathInvariant.vo",
+          "vo_sha256": "5548090ce20c70e33416458ab7042dceda1317b1405e2a6196471677579300a9"
+        },
+        "ArithmeticDevelopedPriceRegion": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/ArithmeticDevelopedPriceRegion.v",
+          "source_sha256": "5c5e9a9481c5c7befae34fef4ac09b9ffe6f5a5006405b3450461fdb084a75ee",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/ArithmeticDevelopedPriceRegion.vo",
+          "vo_sha256": "f610f21ce982eca397f41e0c606e9461daf83706798e27638fe461b2a20f4078"
+        },
+        "ArithmeticDevelopedQueryPath": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedQueryPath.v",
+          "source_sha256": "2b1ba830020dfeccd247b139296efa3d8e9b6b1510fe20853a48bde9bff3331f",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedQueryPath.vo",
+          "vo_sha256": "ce70b47ae2227623e6da2384349f2c99ab8fa787f0605dc1f63332da5fffa497"
+        },
+        "ArithmeticDevelopedRigidReturn": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedRigidReturn.v",
+          "source_sha256": "2a25f6550502ce86151d765c69fd689a4e6df4f6217da75ae7e21dedbf88527d",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticDevelopedRigidReturn.vo",
+          "vo_sha256": "2719e286ae846344eb443ddbcba078f77001af13e4f4bd0707a227253ba9e1c6"
+        },
+        "ArithmeticEquality": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticEquality.v",
+          "source_sha256": "061dd8514593948577d91a9ce38c0c0b6628be485eeb0a7a1b79cddb25fdafa1",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticEquality.vo",
+          "vo_sha256": "8aa1b6d9e77cb3bfcef0ba530528de937e2c85208c2a9f240e07d88f7ae6060e"
+        },
+        "ArithmeticFactTransport": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFactTransport.v",
+          "source_sha256": "a2a1c87fc50ae851e0f527e98ba5ababad98c9a53b7fa53b2da25d22ba6d15da",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFactTransport.vo",
+          "vo_sha256": "ca2ad06596a20cde2f1db3a9afbbb6a27c516d5a6361192f8b2d8c855f33a0cc"
+        },
+        "ArithmeticFusedOccurrenceCopyOffsetEdge": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyOffsetEdge.v",
+          "source_sha256": "a0f95eb0023e5255e66cfa8a933f92c1299dc67ced9ed2c53776097b375584a4",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyOffsetEdge.vo",
+          "vo_sha256": "00a64babdc228bf0a08ff5187802140f126c31aa163c7fe221f8084e9ac60754"
+        },
+        "ArithmeticFusedOccurrenceCopyRequests": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyRequests.v",
+          "source_sha256": "c5922c930e2fcf5a8f5c1d784601293e9cdda5d7d3b51b1fae81361f5cfde856",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyRequests.vo",
+          "vo_sha256": "6a84b62a22d8b00286ada58ca076bbf7d948780557c86f9360a48f73bcc16327"
+        },
+        "ArithmeticFusedOccurrenceCopyShiftQuery": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyShiftQuery.v",
+          "source_sha256": "e6d2cb89f8504bba019482aec7849f1bbb4ad28c21afa93b43060d40abbc0ddb",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyShiftQuery.vo",
+          "vo_sha256": "cde5e9345278995f7f93d8a6fe43dfe77c1a57cf5bed5bf7a5d4bb8c9ac54ac8"
+        },
+        "ArithmeticFusedOccurrenceCopyTree": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyTree.v",
+          "source_sha256": "d9339c207561cde6b2c754920089446df77beb2cfc71e59f9b02987c6978a6ef",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticFusedOccurrenceCopyTree.vo",
+          "vo_sha256": "a8ff843a24044b05923ba8317e155068c879950384de146eb5bc272cd71d6d2e"
+        },
+        "ArithmeticLiftedPassConstructors": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassConstructors.v",
+          "source_sha256": "b9a65cef7387a0d7f679a9354a4903e96cb6312294a5f674995206e53d9ad3ab",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassConstructors.vo",
+          "vo_sha256": "6e101805d3368a8d31fe8196438cbc6ae46321f6962ae96e99a69dee16f9d8e7"
+        },
+        "ArithmeticLiftedPassRows": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassRows.v",
+          "source_sha256": "eddfbe25034c267eed53294eea2010f9e86affb9b536e916b16d11b3c9fdc345",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassRows.vo",
+          "vo_sha256": "c084216aed36c06da6113f02b56d7f4697494be171987250b4fb1f3bd7309553"
+        },
+        "ArithmeticLiftedPassStorage": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassStorage.v",
+          "source_sha256": "6ea5e25e0491a2673ebb7bedf5c2f4a87a51bd66bd9c89850ec0737209a20531",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLiftedPassStorage.vo",
+          "vo_sha256": "9b950861e38762234be601dad090c486127ebdb311ac4fb00c60fc2162e7119b"
+        },
+        "ArithmeticLogicalDeductions": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLogicalDeductions.v",
+          "source_sha256": "c481f7928116ade3ea4cb046e8f953add469e1e9179b4144485192e324d37d34",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticLogicalDeductions.vo",
+          "vo_sha256": "368717ca6a440b2877c440286699a6cf886c8bf45ec9edd876de0dac5bcc2386"
+        },
+        "ArithmeticOffsetShiftProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOffsetShiftProgram.v",
+          "source_sha256": "5c593199cdd8f0f9b1e0438de689420b6100fb2882df2499349809046b3e127e",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticOffsetShiftProgram.vo",
+          "vo_sha256": "fde49b1f6d8a286ba86ed3d5b1cd699a764640de88c648fb37f4b1e009d9007a"
+        },
+        "ArithmeticRankedOccurrenceInduction": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedOccurrenceInduction.v",
+          "source_sha256": "0878a11b3cfa6c62de65346a6712290823b80af0aba61c1f2a80c318b0043cb7",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedOccurrenceInduction.vo",
+          "vo_sha256": "854fd6c3815d1625e5af5e5fbdec7844cd6d8b7756284b29e4a65d33078eae28"
+        },
+        "ArithmeticRankedRedexCases": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexCases.v",
+          "source_sha256": "6b514d3dc4d8a8f845bb7528e144b0e818d230681b3406f44dc9fcb183c26f60",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexCases.vo",
+          "vo_sha256": "212e4fe20ef49b61162c324c8fb7f7eec8a0b7aa24e451622132a2c3fdcbff4f"
+        },
+        "ArithmeticRankedRedexProgram": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexProgram.v",
+          "source_sha256": "38d1bc9e8deca954e9b053359ab0e4b1bb4f35f277895adb2823a42ec868f3b2",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticRankedRedexProgram.vo",
+          "vo_sha256": "6c3b4c101d86e8216598c17394cb41cd76200794d3d77fb16a1a7fb671827944"
+        },
+        "ArithmeticSourceModelWitnesses": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceModelWitnesses.v",
+          "source_sha256": "a3648d4c2d728937632b7d0f8f57a023c960681b10ef6e87741c0328d6c340e2",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSourceModelWitnesses.vo",
+          "vo_sha256": "067c61f49e7013aab141c2a71be6c0f8bfd1a82c2a5fce91d6fd836c087d60ec"
+        },
+        "ArithmeticSuperdevelopmentSubstitutionInduction": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionInduction.v",
+          "source_sha256": "0062b4d2262ec10629833696e3ad4e8f8a73ed8cd21fbbe30f49d58cd5993ec9",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticSuperdevelopmentSubstitutionInduction.vo",
+          "vo_sha256": "89a6b55494a3f2b3247cd2973e8f026b6f4dd827bcb5dbcd3d0d98009cc906ad"
+        },
+        "ArithmeticTreeCodes": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeCodes.v",
+          "source_sha256": "04894f95d66a059ed07f0f87487789cdf4b649522618bf2adc1177dc0fbd54c0",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticTreeCodes.vo",
+          "vo_sha256": "ae6ad21aa9dbab720d07ffda6f708c95a9709f2f52808b976c92459e5bc173cb"
+        },
+        "ArithmeticUniformRankedNodes": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformRankedNodes.v",
+          "source_sha256": "edd527faa55e0fab4212cbbdbe7434da32f2d053fcebd3c67bf1bc5a19e4aa54",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformRankedNodes.vo",
+          "vo_sha256": "c1b1e6d8b798ee1973c9308b327cf3629adca04663a565764dfde1597528ed21"
+        },
+        "ArithmeticUniformStampObservers": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformStampObservers.v",
+          "source_sha256": "06dce3ad10205fdc8910ab816029698608b2f8cae78d6d75b27dad32a8c61eee",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ArithmeticUniformStampObservers.vo",
+          "vo_sha256": "285d208148f9198e65dc393bca45580fb9ac5d8cac3054222bc71cbafd62bcd3"
+        },
+        "DelayedClosedTree": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedClosedTree.v",
+          "source_sha256": "db0b88ee7016821e4a993ac9134f2c90301ce875d2a9375daf0e9c965d428ed7",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedClosedTree.vo",
+          "vo_sha256": "f9b757c5698b4f00e956a0d432739639fc4fc2ec0bbb06ead9c1edc1ff87d96a"
+        },
+        "DelayedMiddlePass": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedMiddlePass.v",
+          "source_sha256": "735973e945817ecb6cd57a1a0c1941b83968ff83959fe90f91084ff1e530e6ce",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedMiddlePass.vo",
+          "vo_sha256": "3d62e95077d6536249ba720b2d477ea535738eafda903095acebe2263656a5db"
+        },
+        "DelayedPhysicalPass": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedPhysicalPass.v",
+          "source_sha256": "c3aea88e5e7191204fdec0c050b317f669714932df637ed8eadf85cb0cc74555",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive/DelayedPhysicalPass.vo",
+          "vo_sha256": "b90fd81f1d0f48f78bd177a5e73559983b4bfefb0223b56ca92d238814dbfefd"
+        },
+        "ElementaryArithmetic": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmetic.v",
+          "source_sha256": "5104792f53f4954f36b29d05a53b6972d4d463a774a0a70564e269da6fbd34e7",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmetic.vo",
+          "vo_sha256": "24f06398cac0fb4a9f4cfc47791121baed773f4f19c173ee0fa61b3d0d5ae171"
+        },
+        "ElementaryArithmeticSyntax": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmeticSyntax.v",
+          "source_sha256": "7ced95ffe6247bacd06d23c9440d655c52bea9d89187b68a7d512b125efe81e9",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/ElementaryArithmeticSyntax.vo",
+          "vo_sha256": "821cb853c3722a2b445b1da4e7ccef025c38f8de84209ef04a46d9a85a8d80c4"
+        },
+        "RetainedTwoPass": {
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/RetainedTwoPass.v",
+          "source_sha256": "c81a402a630299fcd1dc2321e022c80b1160f77e444ee697201536c0da588929",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/RetainedTwoPass.vo",
+          "vo_sha256": "826a462e92f9f35c20c35f974462293d0174c883f5addc7f11d5e76e25dbe998"
+        },
+        "StructuralCodes": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/StructuralCodes.v",
+          "source_sha256": "4b3e63d9a75d599d0f2a91ee495a8c4c1989193059b9dac4c56bd5f8a1ab399c",
+          "vo": "/Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency/StructuralCodes.vo",
+          "vo_sha256": "13608b80f6c32f251a2399472875408e353db9a85eb5db697043db3bc7c46ace"
+        },
+        "WorkerBodyLabelledDescent": {
+          "production_source_matches": true,
+          "source": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/WorkerBodyLabelledDescent.v",
+          "source_sha256": "be2ac2034c894147f10764da8f7564b6a7e7dc119b52b5f6df15723537e900a8",
+          "vo": "/Users/akuklev/air/pts-rk/_build/step2-remote/delayed-current/WorkerBodyLabelledDescent.vo",
+          "vo_sha256": "d1023dc100eaea6853079500c0ff3210d8be57facd4bc267ba3afc740c7ece6e"
+        }
+      },
+      "end_utc": "2026-11-29T03:00:04.633068+00:00",
+      "exit_code": 0,
+      "log": "DelayedRegionalOffer.verified.log",
+      "log_sha256": "757f651ece297114486e5b72e60932fd79e16d229b5394a4a68cb8eec71e0a8c",
+      "module": "PTSrk.SelfConsistency.DelayedRegionalOffer",
+      "print_assumptions": [
+        "DelayedRegionalOffer.prefix",
+        "DelayedRegionalOffer.at_observed",
+        "DelayedRegionalOffer.last_next",
+        "DelayedRegionalOffer.last_offer",
+        "DelayedRegionalOffer.middle_next",
+        "DelayedRegionalOffer.middle_offer"
+      ],
+      "source": "DelayedRegionalOffer.v",
+      "source_lines": 109,
+      "source_sha256": "da3fa69b17e6e40b430cdb73200a2b392db0a6505048ad4b2c6a85538b6c934b",
+      "start_utc": "2026-11-29T02:59:52.938258+00:00",
+      "versions": [
+        "The Rocq Prover, version 9.2",
+        "compiled with OCaml 4.14.2"
+      ],
+      "vo_sha256": "263f2c475b84db64fd79098048b9bc0d3d61ff6ff83c8fbde1bc011a92db474d",
+      "wall_seconds": 11.694
+    }
+  },
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/retained-region-positive",
+  "driver": "check.sh",
+  "driver_sha256": "7a8ecf29bc9f91ff599c96252f0372c6ac484eefb515ee1c08eeb51654555a6e",
+  "policy": "ArithmeticDevelopedPriceRegion.policy Q for both offers",
+  "reproduce": [
+    "python3",
+    "verify.py",
+    "DelayedPhysicalPass",
+    "DelayedClosedTree",
+    "DelayedMiddlePass",
+    "DelayedRegionalOffer",
+    "DelayedBookedRegion"
+  ],
+  "scope": "EA deduction for specified marked booking/certificate, with placement in the next actual caller",
+  "verifier_sha256": "1553ed2c76f1470bf6a978cd32cc931e90439033997fd0156efa1dcda164bdcf"
+}

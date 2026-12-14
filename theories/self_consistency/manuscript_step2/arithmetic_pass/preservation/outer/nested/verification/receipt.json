@@ -1,0 +1,63 @@
+{
+  "namespace": "ManuscriptOuterNested",
+  "mode": "Private single-job incremental check using compiled receiver dependencies",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/nested",
+  "dune_sha256": "4418b38f631b2e1c8739ff29add8497d89f15e3ca6d36084fc4698446c7d17d9",
+  "private_build": "_build/dec2-outer-nested",
+  "units": {
+    "Attach": {
+      "exit": 0,
+      "start": "2026-12-02T00:38:37.203426+00:00",
+      "end": "2026-12-02T00:38:43.681172+00:00",
+      "closed": "run",
+      "sha256": {
+        "Attach.v": "93df135949a830c068bd119a18a5ec8b3a2aeabcb07c571990aaa11dece223bf",
+        "Attach.log": "eb304cc1665a9236e850c41247e8aef9f85237a8725a91da5c918cb67800f0c4",
+        "Attach.vo": "7a742428c8b7b8597c452a2514d1868fbde79862d98c36eb249104e403cd3d35"
+      }
+    },
+    "Nested": {
+      "exit": 0,
+      "start": "2026-12-02T00:39:19.624256+00:00",
+      "end": "2026-12-02T00:39:26.487751+00:00",
+      "closed": "from_site",
+      "sha256": {
+        "Nested.v": "43d9730000694fe19df20630dddc9babb7cca772f5d5e90ae10752bccbd23f77",
+        "Nested.log": "c64c5ec711c252f5dc50a8a1c656e7c469e10844f67dce26c37347a47459672a",
+        "Nested.vo": "21bfd16048bb26b0e3ae17e77f1f466f2ff20928a8aa84f4c6b2e284448b7315"
+      }
+    }
+  },
+  "dependencies": {
+    "ManuscriptOuterRetained.Endpoint": {
+      "object": "_build/dec2-outer-retained/Endpoint.vo",
+      "object_sha256": "ab43ae529daf9cc82c86a73771eae311dbff790b5696c82ee8af783304f8b139",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/retained/Endpoint.v",
+      "source_sha256": "514e854a6d6e19357915a0131c45320c266336161aa4c553e92c542452857935"
+    },
+    "ManuscriptOuterSubject.Endpoint": {
+      "object": "_build/dec2-outer-subject/Endpoint.vo",
+      "object_sha256": "b2d6e5347ec658819425a209acce99e689a63882533a5ec93677f32d629a5b01",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/subject/Endpoint.v",
+      "source_sha256": "b8381e96413eb948e5c2fd5f5185250ecc0b432316796fb8c318f857a79e706f"
+    },
+    "ManuscriptOuterFamily.Family": {
+      "object": "_build/dec2-outer-family/Family.vo",
+      "object_sha256": "2cf9a4920476673179cf97cd8ae9a9ca614d177ac9025cf4ceb16647c10881b4",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/outer/family/Family.v",
+      "source_sha256": "8e32a2e32c5db48eba8cd596bf79554bb3d215a1fd7ccbdea9e25f2f4439386f"
+    },
+    "ManuscriptConversionCaller.Caller": {
+      "object": "_build/nov30-source-pass-scope/build/default/theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/conversion/caller/Caller.vo",
+      "object_sha256": "88b466595eaa658fade75502664a8cca690f9a067ee17f07a16f6f22a7895d2e",
+      "source": "theories/self_consistency/manuscript_step2/arithmetic_pass/preservation/converted_hit/retained/conversion/caller/Caller.v",
+      "source_sha256": "a6e590b372329c8f196de8b5e1684f6ea82d6bc49442caacef759e5846b83917"
+    }
+  },
+  "archive": {
+    "incremental.tar.gz": "c2f528f04a0f8830d2080a32a04dbef2e766ca2672e4e313bbdd8b8a55173b19"
+  },
+  "development_fix": "Corrected a tactic alternative separator in Attach.run before its successful compile.",
+  "scope": "Two closed Print Assumptions reports. Candidate/pristine acceptance is separate."
+}

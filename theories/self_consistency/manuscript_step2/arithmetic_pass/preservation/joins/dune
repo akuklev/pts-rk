@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptPassJoins)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptArithmeticDecoration ManuscriptPassLabels ManuscriptSourceSix))

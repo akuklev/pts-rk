@@ -1,6 +1,6 @@
 (** Recover the shifted replacement rank in a fresh observer chosen at
     the original source. The destination rank checker is independent. *)
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticSelectedStampWitness ArithmeticSelectedStampStorage ArithmeticSelectedStampProgram ArithmeticSelectedStampLeaves ArithmeticFusedSelectedTypedMarkTable ArithmeticRankedRedexProgram ArithmeticRankedRedexCases
  ArithmeticRankedOccurrenceInduction ArithmeticRankedOffsetSupply ArithmeticRankStampShiftSupply ArithmeticOffsetGradeRecovery ArithmeticUniformRankedNodes
  ArithmeticUniformStampObservers ArithmeticOccurrenceCopyDescent ArithmeticFusedSelectedIndexedPath ArithmeticFusedSelectedPathStart ArithmeticFusedSelectedPathSite
@@ -27,7 +27,7 @@ Proof.
  destruct S as [mx gr phy paid cp path0 book size aux off0 prev tree root0 ask].
  constructor;first[assumption|exact(and_left _ _ _ mx)|exact(and_left _ _ _ (and_right _ _ _ mx))|exact(and_left _ _ _ (and_left _ _ _ (and_right _ _ _ (and_right _ _ _ mx))))|exact(and_left _ _ _ (and_right _ _ _ phy))].
 Qed.
-Local Ltac liftone m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Local Ltac liftone m h law := ea_transport m h law.
 Definition lift G X Z P w p v B h0 K f(m:mv G K f)(S:basis G X Z P w p v B h0):
  basis K(ren f X)(rn f Z)(rp f P)(rr f w)(rr f p)(rr f v)(rn f B)(rn f h0).
 Proof.

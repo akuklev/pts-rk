@@ -1,0 +1,98 @@
+{
+  "benchmarks": {
+    "bounded": {
+      "kernel": {
+        "elapsed_seconds": 70.28508102800015,
+        "end": "2026-11-29T14:53:53.731726+00:00",
+        "exit": 0,
+        "start": "2026-11-29T14:52:43.446634+00:00"
+      },
+      "pipeline": {
+        "exit": 0,
+        "peak_rss_kib": 652184,
+        "wall": "2:34.49"
+      },
+      "warm": {
+        "Action": {
+          "elapsed_seconds": 1.5375550080000266,
+          "end": "2026-11-29T14:52:39.846699+00:00",
+          "exit": 0,
+          "start": "2026-11-29T14:52:38.309134+00:00"
+        },
+        "Budget": {
+          "elapsed_seconds": 2.259433306999881,
+          "end": "2026-11-29T14:52:43.446204+00:00",
+          "exit": 0,
+          "start": "2026-11-29T14:52:41.186762+00:00"
+        },
+        "Witness": {
+          "elapsed_seconds": 1.3390006450001692,
+          "end": "2026-11-29T14:52:41.186228+00:00",
+          "exit": 0,
+          "start": "2026-11-29T14:52:39.847219+00:00"
+        }
+      },
+      "warm_total_seconds": 5.135988960000077
+    },
+    "open-neutral": {
+      "kernel": {
+        "elapsed_seconds": 36.96161316100006,
+        "end": "2026-11-29T14:47:44.747198+00:00",
+        "exit": 0,
+        "start": "2026-11-29T14:47:07.785576+00:00"
+      },
+      "pipeline": {
+        "exit": 0,
+        "peak_rss_kib": 508364,
+        "wall": "0:51.71"
+      },
+      "warm": {
+        "Action": {
+          "elapsed_seconds": 1.4821213729999272,
+          "end": "2026-11-29T14:47:06.382507+00:00",
+          "exit": 0,
+          "start": "2026-11-29T14:47:04.900377+00:00"
+        },
+        "Witness": {
+          "elapsed_seconds": 1.4021250289999898,
+          "end": "2026-11-29T14:47:07.785136+00:00",
+          "exit": 0,
+          "start": "2026-11-29T14:47:06.383001+00:00"
+        }
+      },
+      "warm_total_seconds": 2.884246401999917
+    }
+  },
+  "cold": {
+    "exit": 0,
+    "peak_rss_kib": 1080092,
+    "wall": "3:48.89"
+  },
+  "cold_units": 541,
+  "context_summary": "===============\n\n* Theory: Set is predicative\n  \n* Theory: Rewrite rules are not allowed\n  \n* Axioms:\n    Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep\n  \n* Constants/Inductives relying on type-in-type: <none>\n  \n* Constants/Inductives relying on unsafe (co)fixpoints: <none>\n  \n* Inductives whose positivity is assumed: <none>",
+  "contexts_equal": true,
+  "fresh_closed_print_assumptions": {
+    "Action": 7,
+    "Budget": 8,
+    "Witness": 7
+  },
+  "independent_warm_sample_seconds": {
+    "Action": 1.6363269569999375,
+    "Budget": 2.4034128230000533,
+    "Witness": 1.5678405650000968
+  },
+  "linux_host": "l2hab",
+  "original_checkout": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "pristine_checkout": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "remote_directory": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-independent-open-probe.YcPu6lkJ",
+  "source_and_evidence_archives_sha256": {
+    "budget-input.tar.gz": "7fb1f5c2f0ef5423461e7fae2dbdcd1ff02a36c3a83fe41bf5f6b69e2577ca37",
+    "linux-budget-raw.tar.gz": "fd3b0ddc179a40a463e09e3ed49825541e2afb16c1b328efce5b0ea7c36e633d",
+    "linux-raw.tar.gz": "6042ebebaaf717c0c7c2c13f33722b69b1be4b234fa4f72d9a8b6049c8c15f62",
+    "open-input-v2.tar.gz": "5d488d9ffc28ffe8b803f49deabe53250e2e9359564e4eebf0c03d9034ecc4ea",
+    "open-input.tar.gz": "4fc7204099cec342e8e0dbfbbc4f2024bf3be4c20367f7602ad945d947fab471",
+    "six-module-source-evidence.tar.gz": "dfa7eb9882ec4b3b521d8bd0256bc1c7a33b85b8b9df74b84345b54e2da4e42f"
+  },
+  "archive": "open-neutral-linux-evidence.tar.gz",
+  "archive_sha256": "d9c245d0ef40d052575d6bb64d02e398b0d43bcaf56c712139b70419c15ff784"
+}

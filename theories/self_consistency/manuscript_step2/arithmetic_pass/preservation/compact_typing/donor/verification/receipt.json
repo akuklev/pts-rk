@@ -1,0 +1,54 @@
+{
+  "scope": "Single-job local compilation against existing dependency objects. The archive contains the full arguments and logs for each checked unit.",
+  "compiler": "Rocq 9.2, OCaml 4.14.2",
+  "directory": "/Users/akuklev/air/pts-rk/_build/compact-donor",
+  "dune_sha256": "af6c3568f3973f015495ffd5944f8a2379caf3822ec2445a7382f9439495d1d1",
+  "records": [
+    {
+      "unit": "Processed",
+      "exit": 0,
+      "source_sha256": "a574787bbb406fb8b42dc42e87816b9367d77c3c585dcd985f99f5fa0e696f82",
+      "object_sha256": "01c93d34a7ec44542432fb46324d61b21c552b10ba95d42a4219db279f21966c",
+      "log_sha256": "571bb4d3de8b2bae088d86d3eaf5368dc0101491191c78f67f56f67012071354",
+      "print_assumptions_closed": [
+        "from_hit"
+      ],
+      "start_utc": "2026-12-01T03:21:22.174191+00:00",
+      "end_utc": "2026-12-01T03:21:25.839176+00:00"
+    },
+    {
+      "unit": "WirePrice",
+      "exit": 0,
+      "source_sha256": "ba8920b443f3d463205d8dbda2af4068f7126a4ce28a0243fe905ae2f52504f3",
+      "object_sha256": "99e382ff85de52d44c0e97639e280c90bc36c42fda9d9f704ff73ccec196dc8f",
+      "log_sha256": "e87d98c1b79fbb1759c195a25dc7a60ca763857e5cfdfdf2c1f5dc752ce15b6e",
+      "print_assumptions_closed": [
+        "priced"
+      ],
+      "start_utc": "2026-12-01T03:23:53.034157+00:00",
+      "end_utc": "2026-12-01T03:23:55.937247+00:00"
+    },
+    {
+      "unit": "PassOperand",
+      "exit": 0,
+      "source_sha256": "d05cfea14f1c85d17e53cfedd43902eb5fbc6c8b73242b41f36627a2fbc5ef66",
+      "object_sha256": "1861d8ca86380675734179f808c4f1ce9270f13033d5167fa2cefdedb9defe76",
+      "log_sha256": "169d5cff788313fcbd41e2d57327096d9d6d57dcb308147e2e626779d5f5dba9",
+      "print_assumptions_closed": [
+        "from_pass"
+      ],
+      "start_utc": "2026-12-01T03:24:35.677785+00:00",
+      "end_utc": "2026-12-01T03:24:39.065331+00:00"
+    }
+  ],
+  "archive": "local-checks.tar.gz",
+  "archive_sha256": "541ea7e5189fc5af639371cab20f273320ca94bdd299aff06be82538977f5ca6",
+  "pass_estimate": {
+    "Wires.v": "e5b78ec69184151d6c0a7c54997e2745b4c06fc46d83faeaf440a9ceabdfda9e",
+    "Wires.vo": "9d59bd1cababd213ffe61a609d5d4781cc57722cfb04e06cf4fdc773b8af79fc"
+  },
+  "development_retries": [
+    "field_price needed the literal argument list before eq_refl at the Substitute field; the final source supplies it.",
+    "WirePrice needed an explicit ArithmeticNumericEnvelopes import; the final source includes it."
+  ]
+}

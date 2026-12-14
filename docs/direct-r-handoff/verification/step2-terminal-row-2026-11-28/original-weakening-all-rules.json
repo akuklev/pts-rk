@@ -1,0 +1,211 @@
+{
+  "base": "2990dd55",
+  "scope": "Original EA proof-tree induction at all 16 original rules. Actual well-formed extension tree supplies the initial projected label. Fixed auxiliary models, requested insertion, and shift graphs give a checked original output tree, for context, typing, and equality. Neither high-grade source normalization gate follows from this theorem alone.",
+  "stages": {
+    "EqualLaunch": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "EqualLaunch.v"
+      ],
+      "start": "2026-11-29T07:48:19.909100+00:00",
+      "end": "2026-11-29T07:48:27.131993+00:00",
+      "seconds": 7.22,
+      "exit": 0,
+      "log": "EqualLaunch.log",
+      "log_sha256": "5509c3858b9671217631d3a368acad344ac0d3dc200f198a8e81d02e7007a8aa",
+      "source_sha256": "87a4414520bd8f80d35afd9db1d21cdcb9616c027a3636cf216256c3701b5fe8",
+      "vo_sha256": "201338b63f6713d56c7233364df02fd7bbb32f75442db2a6a67395e7c2c8699a",
+      "closed": 1
+    },
+    "BetaOrigin": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "BetaOrigin.v"
+      ],
+      "start": "2026-11-29T07:48:27.138580+00:00",
+      "end": "2026-11-29T07:48:36.061910+00:00",
+      "seconds": 8.92,
+      "exit": 0,
+      "log": "BetaOrigin.log",
+      "log_sha256": "89a2a1c7c2daaabc6a95ff29e8cfec680d3328f6a278c7df1e5590338d527a90",
+      "source_sha256": "236d566e6b088848ab2571469bb9153abaed972fd8a22a7181fd8a583911f998",
+      "vo_sha256": "51a342fe089f1c4e9c5b601ea5aeb5fa9800d40750508a4a62d2075d4a65e22c",
+      "closed": 1
+    },
+    "BetaReplay": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "BetaReplay.v"
+      ],
+      "start": "2026-11-29T07:48:36.068020+00:00",
+      "end": "2026-11-29T07:49:44.068168+00:00",
+      "seconds": 68.0,
+      "exit": 0,
+      "log": "BetaReplay.log",
+      "log_sha256": "effcb6292f0cb12f826ffca4929cef56b0e1f6d80f4224ff04ab55baed7fb242",
+      "source_sha256": "f64414356320e38958ced1942124ab38a338fed4beab51f3f24db651a0070a9b",
+      "vo_sha256": "6e851635f9997d3258dc12bb61b229398b68b0640bf6a25818c361ad53237939",
+      "closed": 1
+    },
+    "BetaFinish": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "BetaFinish.v"
+      ],
+      "start": "2026-11-29T07:49:44.078677+00:00",
+      "end": "2026-11-29T07:49:54.490228+00:00",
+      "seconds": 10.41,
+      "exit": 0,
+      "log": "BetaFinish.log",
+      "log_sha256": "bf6d07491aecd52d708ff772b7f3539b06e9e29ebd4d2ab80def62b35319215e",
+      "source_sha256": "319898cc24818c2263de028d3e92b0e22116f87166083674409ed2ede70afe89",
+      "vo_sha256": "870dae98e2f47e370e92e312a4dd0fe67872f6da8d7026cc609e831576f0dea0",
+      "closed": 1
+    },
+    "BetaCase": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "BetaCase.v"
+      ],
+      "start": "2026-11-29T07:49:54.499343+00:00",
+      "end": "2026-11-29T07:49:58.603870+00:00",
+      "seconds": 4.1,
+      "exit": 0,
+      "log": "BetaCase.log",
+      "log_sha256": "0fabc30735cac863573f860a324d95daaf5a74d8ea980a1ca4f59a9c30686d05",
+      "source_sha256": "446d654b0bb45fef6ad451af770e315e8f16120d6d5f23d24aaaecac8588e7b4",
+      "vo_sha256": "f47d3cf24e746ea6b397fc8665523c6bad1836f7f3682b8f5b13b29b48d7f834",
+      "closed": 1
+    },
+    "SimpleReplay": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "SimpleReplay.v"
+      ],
+      "start": "2026-11-29T07:49:58.605547+00:00",
+      "end": "2026-11-29T07:52:53.821696+00:00",
+      "seconds": 175.21,
+      "exit": 0,
+      "log": "SimpleReplay.log",
+      "log_sha256": "b00d420956ffe2235e163ed4e2f8416d62134d544e49e9cd616ce42be173bad8",
+      "source_sha256": "72f4b9560db34055dccd71a58a22f08a963c5f25b888423542950f627a6cbaf2",
+      "vo_sha256": "dff8ca4a2623b9e50664fd665eb741d49dacf6319e24fa5baa1223353651f810",
+      "closed": 1
+    },
+    "LeafCases": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "LeafCases.v"
+      ],
+      "start": "2026-11-29T07:52:53.833273+00:00",
+      "end": "2026-11-29T07:53:02.703002+00:00",
+      "seconds": 8.87,
+      "exit": 0,
+      "log": "LeafCases.log",
+      "log_sha256": "6e476aa1289ed79759fd59d0fd28b8dae64c922c03acc0227637193d87326dc3",
+      "source_sha256": "f4f5a98fbe2416179757c7653316740068235196506151e1b98635a0dd916ba1",
+      "vo_sha256": "e0fcc6727506acf1b16e62920cbaf97e0f4aab9570f5e2eb93610780bfa535c0",
+      "closed": 3
+    },
+    "Converted": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "Converted.v"
+      ],
+      "start": "2026-11-29T07:53:02.706415+00:00",
+      "end": "2026-11-29T07:53:10.874804+00:00",
+      "seconds": 8.17,
+      "exit": 0,
+      "log": "Converted.log",
+      "log_sha256": "9cfffad7ab6804eaa1c57c4a4109916db670b590c7d70f499c2595cd9d0d7f35",
+      "source_sha256": "adde3a7b2c735152cb0e5383144331aba51410d8cbc7278c408ab49741a4ee16",
+      "vo_sha256": "c1c3b8ea72f4c8c22b3fa427f51254c811eea47cc98003120a65af501432c2c0",
+      "closed": 1
+    },
+    "ConversionCases": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "ConversionCases.v"
+      ],
+      "start": "2026-11-29T07:53:10.883065+00:00",
+      "end": "2026-11-29T07:53:17.719501+00:00",
+      "seconds": 6.84,
+      "exit": 0,
+      "log": "ConversionCases.log",
+      "log_sha256": "333972a73ad780afb0d202b1936d5d202f71340daa6e8cb92eaa486f3c2b8229",
+      "source_sha256": "64e6a5397f2992f7bec63bff11c68f5e465814b332ca68cb2ebdf5eedd6e1bfa",
+      "vo_sha256": "89dd517ffa2d2b667562f8e013c4d837bd9cb35cde6fc1eea6c643169f839266",
+      "closed": 2
+    },
+    "AllRules": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "AllRules.v"
+      ],
+      "start": "2026-11-29T07:53:17.721844+00:00",
+      "end": "2026-11-29T07:53:25.755768+00:00",
+      "seconds": 8.03,
+      "exit": 0,
+      "log": "AllRules.log",
+      "log_sha256": "6ef86dd973041f09979aebeb428e3b3e05662215a772db22141a8cd29fad37ae",
+      "source_sha256": "1a4b7daedabb6a230158b7373484b6c8185ca5a88820f9b2e8b8224dce71d24e",
+      "vo_sha256": "3c5786bccac7fd7714cd58c6eb557034bd53c5eef17dfaa5ba8ec79771218bf8",
+      "closed": 3
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-rules/check.sh",
+        "kernel",
+        "-norec",
+        "OriginalRules.EqualLaunch",
+        "-norec",
+        "OriginalRules.BetaOrigin",
+        "-norec",
+        "OriginalRules.BetaReplay",
+        "-norec",
+        "OriginalRules.BetaFinish",
+        "-norec",
+        "OriginalRules.BetaCase",
+        "-norec",
+        "OriginalRules.SimpleReplay",
+        "-norec",
+        "OriginalRules.LeafCases",
+        "-norec",
+        "OriginalRules.Converted",
+        "-norec",
+        "OriginalRules.ConversionCases",
+        "-norec",
+        "OriginalRules.AllRules"
+      ],
+      "start": "2026-11-29T07:53:25.757681+00:00",
+      "end": "2026-11-29T07:54:07.799337+00:00",
+      "seconds": 42.04,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "7d8f0be772637db733e5fef3529a95e289e0115b4a4ad2d02000fc4a820feee2"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "original-proof-regeneration",
+    "original-weakening",
+    "original-weakening-transitivity",
+    "original-weakening-application",
+    "original-weakening-binders",
+    "original-weakening-binder-equality",
+    "original-weakening-rule-branches"
+  ],
+  "archive": "original-weakening-all-rules.tar.gz",
+  "archive_sha256": "3e8552473eb886694cafb2974d540a42b08e6f11aeac5aba4c6f1872f4fa4cc5"
+}

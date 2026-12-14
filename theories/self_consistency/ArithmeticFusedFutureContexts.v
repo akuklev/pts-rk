@@ -2,7 +2,7 @@
     declaration U0 at each step. Context codes are bounded by a single
     elementary expression in the starting context and the maximum depth. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionOrder ArithmeticDigitBounds ArithmeticAdditionCancellation ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticDigitSubstitution ArithmeticClauseFormula
  ArithmeticCallSyntax ArithmeticCallBounds ArithmeticStructuralCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticScopeConstructors
  ArithmeticNumericConstructors ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticNormalConstructors ArithmeticTypedSortRule ArithmeticNumericEnvelopes ArithmeticEnvironmentCodeBudget
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedFutureContexts.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
- ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters.
+ ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticTypingOffsetParameters.ArithmeticTypingOffsetParameters EAProofTactics.ProjectGet.
 Local Abbreviation h:=amount.
 Local Abbreviation seed:=ArithmeticFixedOriginInterpretation.seed.
 Local Abbreviation sort0:=(unary TSort Zero).
@@ -21,7 +21,6 @@ Local Abbreviation ready:=ArithmeticTypingOffsetSetup.conditions.
 Local Abbreviation wf P n D:=(ArithmeticCheckerFacts.fact (src_aux P) (Succ (src_bound P)) (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.Wf) [n;D]).
 Local Abbreviation call:=ArithmeticNormalizedProgram.query.
 Local Abbreviation inhabited:=ArithmeticFusedFuturePopulation.context_at.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition width D:=ArithmeticNumericEnvelopes.ambient (Add D sort0).
 Definition length D d X:=ArithmeticEnvironmentCodeBudget.result Zero Zero (width D) d X.
 Definition ceiling D h:=Exp (ArithmeticRawExponentBudget.exponent Zero (width D) (Add Zero h)).

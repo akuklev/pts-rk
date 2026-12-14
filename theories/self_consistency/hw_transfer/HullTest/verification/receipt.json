@@ -1,0 +1,82 @@
+{
+  "archive": "evidence.tar.gz",
+  "archive_members": 86,
+  "archive_readback": true,
+  "archive_sha256": "24901e5bbe260091f5aa3ecd5c7effbc0833c1b9d58b7a5d1bd2251d61f1a1ba",
+  "checks": {
+    "candidate": {
+      "context": "candidate/context.txt",
+      "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "inventory": "candidate/objects.json",
+      "inventory_sha256": "4931b1416b34bdd979f7b3b5a160b5d31ff55ec83ffa068f10b227a85a35faeb",
+      "log": "logs/candidate-kernel.log",
+      "log_sha256": "34207086ab5b414b16284e0c0451b7cf12d33d419ff25c66a1836fa30b64bf2a",
+      "recursive_libraries": 219,
+      "root": "HullTest.Probe",
+      "stage": "candidate-kernel"
+    },
+    "pristine": {
+      "context": "pristine/context.txt",
+      "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+      "inventory": "pristine/objects.json",
+      "inventory_sha256": "3e1bea323c65e265ed2dd5846fa331a3f02c7b4b076811ab06a2f875ba28bc75",
+      "log": "logs/pristine-kernel.log",
+      "log_sha256": "f2f6d32aff0c9a298ff2d04a45c792f27c2d7b5ea46a9b40fff724feaf697a8f",
+      "recursive_libraries": 150,
+      "root": "PTSrk.Ranks",
+      "stage": "pristine-kernel"
+    }
+  },
+  "closed_reports": 9,
+  "earlier_attempts": [
+    {
+      "cause": "Unqualified native imports require -R for PTSrk. Replayed both closures from source after correcting the load path.",
+      "exit": 1,
+      "log": "_build/step3-hull-verified/logs/pristine-PTSrk.Congruence.log",
+      "stage": "pristine-PTSrk.Congruence"
+    }
+  ],
+  "fresh_output": "_build/step3-hull-fresh",
+  "opam_package_metadata": {
+    "ocaml-base-compiler.4.14.2": "672f2d680b0b6db203076548c5eef6a62f01a71c01af37db345ee47ebf43f89b",
+    "rocq-core.9.2.0": "0866af70de9554ef58c62df4ab2bb2378772922679875c976e936459ac82fadf",
+    "rocq-equations.1.3.2+9.2": "a74929196658869e23def58469fd378cddd724d100b860952f1dd1c797c7424b",
+    "rocq-stdlib.9.1.0": "2b570c690af7eb6e5aca968932194840ab38a897742fc0fd19e4a7b9dfd3d15c"
+  },
+  "paths_relative_to": "the extracted evidence archive or fresh_output",
+  "pristine_context_matches": true,
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "probe": "HullTest.Probe.witness_at_W2",
+  "probe_source": "candidate/HullTest/Probe.v",
+  "replay": "replay.py",
+  "replay_sha256": "e143c8a9ccf15b72ae899ac7e12946ae1af15a3ce403ab34e952f5eb82ce56ed",
+  "reports": {
+    "HullTest.Endpoint": [
+      "HullTest.Endpoint.forward_typed",
+      "HullTest.Endpoint.guarded_w2",
+      "HullTest.Endpoint.proper_child_typed",
+      "HullTest.Endpoint.child_distinct"
+    ],
+    "HullTest.Probe": [
+      "HullTest.Probe.witness_at_W2"
+    ],
+    "HullTest.Reconstruction": [
+      "HullTest.Reconstruction.choose_typed"
+    ],
+    "HullTest.Singleton": [
+      "HullTest.Singleton.reverse_typed",
+      "HullTest.Singleton.target_admitted"
+    ],
+    "HullTest.Table": [
+      "HullTest.Table.observe_typed"
+    ]
+  },
+  "rocq_ocaml": "9.2 4.14.2",
+  "source_directory": "theories/self_consistency/hw_transfer/HullTest",
+  "sources": "sources.json",
+  "sources_sha256": "f5e4151ae7d4c6aad404f858c8083890da0138805b759361c109382b444337eb",
+  "stages": "stages.json",
+  "stages_sha256": "e69d4deb8278852cd5d5d9204d320decac22152ed8bf68a25535b4cc1cc893da",
+  "theorem": "HullTest.Endpoint.guarded_w2",
+  "witness": "HullTest.Endpoint.witness"
+}

@@ -2,7 +2,7 @@
     classifier in the fixed destination checker. Its two hidden ranks
     and their maximum are obtained from the original formation rows. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticDiscreteOrder ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedSourceTransfer ArithmeticTypedEnvironmentSyntax ArithmeticAuxiliaryTypingConstructors ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticPairSquaring
  ArithmeticTypedVariable ArithmeticTypedSourceProductGrade ArithmeticTypedSourceProductTyping ArithmeticDevelopedClassifierNormal ArithmeticFusedPathDeclarationSquarePrice ArithmeticProductEndpointTyping
@@ -11,7 +11,7 @@ Module ArithmeticDevelopedClassifiedProduct.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticDiscreteOrder.ArithmeticDiscreteOrder
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticTermTowerBounds.ArithmeticTermTowerBounds.
+ ArithmeticTermTowerBounds.ArithmeticTermTowerBounds EAProofTactics.TransportLift.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation rn:=rename_term. Local Abbreviation it:=iterate.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation pi:=(binary TPi).
 Local Abbreviation srt:=(unary TSort). Local Abbreviation xt:=(binary GExtend). Local Abbreviation small:=ArithmeticFusedPathDeclarationSquarePrice.bounds.
@@ -27,7 +27,6 @@ Proof. unfold ceil,ArithmeticPairSquaring.square;cbn [subst_term];rewrite Arithm
 Definition head x:=ArithmeticNumericEnvelopes.head_limit(Succ x).
 Lemma head_sub x f:subst_term f(head x)=head(subst_term f x).
 Proof. unfold head;rewrite ArithmeticNumericEnvelopes.head_limit_subst;reflexivity. Qed.
-Local Ltac lift m H law:=let a:=fresh in pose proof(m _ H)as a;rewrite law in a;exact a.
 Local Ltac base H:=eapply transitive;[exact H|apply increasing].
 Definition offer G Z n C U B X:=forall J f c,mv G J f->derives J(ty(rename_parameters f Z)(rn f n)(rn f C)(pi(rn f U)(rn f B))(srt c))->derives J(rename_formula f X).
 Theorem formed G Q Z v n C t U B a av b bv X (mq:derives G(conditions Q))(mz:derives G(conditions Z))(inside:derives G(incl Q Z))

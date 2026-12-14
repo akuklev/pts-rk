@@ -1,6 +1,6 @@
 (** Observe an open codomain at the ordinary insertion lifted on its own table. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionCancellation
  ArithmeticDigitBounds ArithmeticDiscreteOrder ArithmeticCallSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticContextConstructors ArithmeticTypingOffsetModels ArithmeticTypingOffsetCarrier ArithmeticTypingOffsetOrigin
@@ -33,7 +33,7 @@ Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
-Local Ltac field h:=first[exact h|exact (and_left _ _ _ h)|let t:=constr:(and_right _ _ _ h) in field t].
+Import EAProofTactics.ProjectField.
 Module T0:=ArithmeticFusedPrepaidTerminalLift.ArithmeticFusedPrepaidTerminalLift.
 Module X:=ArithmeticFusedIndexedRows.ArithmeticFusedIndexedRows.
 Module U:=ArithmeticFusedIndexedRowsUse.ArithmeticFusedIndexedRowsUse.

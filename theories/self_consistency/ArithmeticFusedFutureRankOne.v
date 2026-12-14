@@ -2,7 +2,7 @@
     rank-one operations into the compact comparison observer. Original
     source typing supplies subject/classifier scope in the large table. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticAdditionOrder ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticNormalCallBounds ArithmeticScopeCarrier ArithmeticTypingScopes
  ArithmeticHereditaryProgram ArithmeticHereditaryFacts ArithmeticHereditaryCarrier ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
@@ -13,7 +13,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedFutureRankOne.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
- ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation kr:=ArithmeticHereditaryNaturalitySetup.rename_parameters.
 Local Abbreviation ku:=ArithmeticHereditaryNaturalitySetup.up_parameters.
 Local Abbreviation kw:=ArithmeticHereditaryNaturalitySetup.worker_bound.
@@ -42,7 +42,6 @@ Local Abbreviation interp:=ArithmeticFusedFutureTyping.interpretation.
 Local Abbreviation wf:=ArithmeticFusedWorkerRow.wf.
 Local Abbreviation op:=ArithmeticHereditaryProgram.query.
 Local Abbreviation aux:=ArithmeticNormalizedProgram.query.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition replay K W J m n k F t A:=And (kwf K) (And (inputs J W m) (And (Le (syntax_bound W) (ks K)) (And (Le (worker_bound W) (kw K))
  (And (Le n m) (And (Le k m) (And (Le F m) (And (Le t m) (And (Le A m) (And (scope J k t) (scope J k A)))))))))).
 Lemma replay_ren K W J m n k F t A g:rename_formula g (replay K W J m n k F t A)=replay (kr g K) (rename_parameters g W) (rename_parameters g J) (rename_term g m) (rename_term g n)

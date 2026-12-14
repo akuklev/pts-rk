@@ -1,0 +1,9 @@
+(rocq.theory
+ (name ManuscriptSourceTypingCases)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptObservationCost ManuscriptArithmeticDecoration
+  ManuscriptArithmeticPass ManuscriptSourceCoherence ManuscriptFormationDepth ManuscriptFormationHeight
+  ManuscriptPassRounds ManuscriptFormationGraph ManuscriptFormationOperator ManuscriptFormationOffer
+  ManuscriptRoundPropagation ManuscriptStandaloneWeak ManuscriptFormationJoin ManuscriptTraceRegularity
+  ManuscriptFormationEquality ManuscriptFormationPairs ManuscriptSourceDescendants ManuscriptMeasuredRules
+  ManuscriptMeasuredBinder ManuscriptShiftInduction))

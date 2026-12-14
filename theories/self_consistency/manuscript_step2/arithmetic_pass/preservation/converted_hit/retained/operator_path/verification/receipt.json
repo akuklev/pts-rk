@@ -1,0 +1,21 @@
+{
+  "mode": "Local one-job direct Rocq compilation with existing dependency objects",
+  "compiler": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "project_head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "dune_sha256": "cd1e4852c45f0ac15343540fd4a20c247b4e94c88171b07a44547b6935e67232",
+  "objects": {
+    "Pinned": {
+      "source": "8b19bdfc40ecd0c954f60557c417e57e74800e0a5709bc1b9116499a9c3165fc",
+      "object": "23b3fdff6c364c38ebea0f341847969b42284d70f857898d0317f7955cc8bab6",
+      "closed_reports": 3,
+      "exit": 0
+    },
+    "Extension": {
+      "source": "7044f4d3c527cee058eb81395c8963e03ac7863c958330a38f24c8ecf6f3c47a",
+      "object": "3abe462b83f320f69321da6e55f78d93981c4ef6e73480ea58cf29fdeeda8771",
+      "closed_reports": 2,
+      "exit": 0
+    }
+  },
+  "archive_sha256": "2ef336e7f2013e7a5271117f24bf48095dba267008cfb7e857f886b5836c48df"
+}

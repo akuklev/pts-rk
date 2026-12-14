@@ -2,7 +2,7 @@
     The caller's two grades are recovered from the original guarded
     copy, including when its operand is the selected variable. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness
  ArithmeticSelectedStampStorage ArithmeticSelectedStampLeaves ArithmeticSelectedStampProgram ArithmeticSelectedStampViews ArithmeticSelectedLambdaComparison
  ArithmeticRankedOccurrenceInduction ArithmeticRankedRedexCases ArithmeticRankedRedexProgram ArithmeticUniformRankedNodes ArithmeticUniformSweepSite ArithmeticUniformStampObservers
@@ -12,7 +12,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSelectedQuerySite.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation app:=(binary TApp). Local Abbreviation stamp:=ArithmeticRankedRedexProgram.app_stamp.
 Local Abbreviation label:=ArithmeticFusedSelectedApplication.label. Local Abbreviation orig:=ArithmeticOriginalApplicationOccurrences.origin.
 Local Abbreviation row:=ArithmeticFusedSelectedSpineSyntax.row. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready.
@@ -23,7 +23,6 @@ Local Abbreviation model:=ArithmeticRankedRedexCases.model_at. Local Abbreviatio
 Local Abbreviation src:=ArithmeticSelectedLambdaComparison.source. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation site:=ArithmeticUniformSweepSite.site. Local Abbreviation app_rule:=ArithmeticRankedRedexProgram.Application.
 Local Abbreviation Q:=ArithmeticFusedSelectedQuery.motive. Local Abbreviation key:=ArithmeticFusedOccurrenceCopyRequests.key.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in field V].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition fields fn x T o (s:fs) (k:nat):=match k with 17=>s 2|18=>s 3|19=>s 4|20=>s 5|21=>s 10|_=>ArithmeticFusedSelectedSpineRows.cells fn x T o k end.
 Section AtSite.

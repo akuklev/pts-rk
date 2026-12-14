@@ -3,7 +3,7 @@
     declaration through functionality. The existing sorted declaration map
     then gives the precise original grade. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedPathDeclarationVariableChild ArithmeticFusedPathDeclarationHead ArithmeticFusedPathDeclarationSortRanks ArithmeticFusedPathDeclarationSquarePrice
  ArithmeticFusedSymbolicVariableSource ArithmeticFusedSymbolicVariableTarget ArithmeticFusedSymbolicMappedVariable ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicOffsetSite
@@ -26,9 +26,9 @@ Local Abbreviation bp:=ArithmeticFusedPathDeclarationSquarePrice.bounds. Local A
 Local Abbreviation get Q D i X:=(fact(syntax_table Q)(Succ(syntax_bound Q))Lookup[D;i;X]). Local Abbreviation var:=(unary TVar). Local Abbreviation srt:=(unary TSort).
 Local Abbreviation map0 Q Z:=(ArithmeticSortedLookupMap.mapped(syntax_bound Q)(syntax_table Q)(syntax_bound Z)(syntax_table Z)).
 Local Abbreviation typed:=ArithmeticProjectedBinderWeakening.typed. Local Abbreviation index:=ArithmeticFusedSymbolicVariableSource.index.
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Local Ltac take m h law := ea_transport m h law.
 Local Opaque iterate.
 Definition lookup G Q Z n C a X i (mq:derives G(conditions Q))(mz:derives G(conditions Z))(incl:derives G(inc Q Z))
  (old:derives G(ty Q n C(var a)X))(target:derives G(num Z a i)):derives G(get Q C i X).

@@ -2,7 +2,7 @@
     Its old and new bodies have the same grade by descent to the actual
     child substitution, including the independently shifted operand. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticOffsetSubstitutionSetup ArithmeticOffsetShiftProgram ArithmeticOffsetShiftEnvelopes
  ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedCompactRows ArithmeticRankedOccurrenceInduction ArithmeticUniformRankedNodes
  ArithmeticUniformStampObservers ArithmeticUniformSweepFamily ArithmeticUniformSweepBeta ArithmeticUniformSweepBetaSource ArithmeticSelectedStampProgram ArithmeticSelectedStampViews
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
  ArithmeticFusedOccurrenceCopyNodes ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticFusedOccurrenceCopyActiveBinder.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation fs:=(nat->term). Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars.
 Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation guard:=ArithmeticUniformStampObservers.guard_size.
 Local Abbreviation ent:=ArithmeticRankedRedexCases.entry. Local Abbreviation raw:=ArithmeticCheckerFacts.fact. Local Abbreviation ready:=ArithmeticUniformSweepFamily.ready.
@@ -21,7 +21,6 @@ Local Abbreviation limit:=ArithmeticOffsetShiftEnvelopes.limit. Local Abbreviati
 Local Abbreviation action:=ArithmeticFusedOccurrenceCopyOperand.action. Local Abbreviation moves:=ArithmeticOccurrenceCopyDescent.move. Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models.
 Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame. Local Abbreviation rg:=ArithmeticOffsetSubstitutionSetup.rename_parameters.
 Local Abbreviation good:=ArithmeticFusedOccurrenceCopyTreeLive.good. Local Abbreviation backward:=ArithmeticFusedOccurrenceCopyNodes.backward. Local Abbreviation answers:=ArithmeticFusedOccurrenceCopyMotive.answers.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Lemma offset_ren p cb P n0 x lab price k n y l g f:
  rename_formula f(action(settings 6 p cb(extras P n0 x lab price))k n y l g Zero)=
  action(settings 6(ren f p)(ren f cb)(extras(rg f P)(rn f n0)(rn f x)(rn f lab)(rn f price)))(rn f k)(rn f n)(rn f y)(rn f l)(rn f g)Zero.

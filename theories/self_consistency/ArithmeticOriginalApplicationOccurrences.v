@@ -2,9 +2,9 @@
     The two source stamps, the product components and their grades all belong
     to this same typing in the specified declaration context. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticCallSyntax ArithmeticRankedRedexProgram ArithmeticRankedOccurrenceInduction ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypingShiftSetup ArithmeticMaximumFunctionality ArithmeticNormalizedApplicationOrigin ArithmeticApplicationGradeDecoration ArithmeticFusedZeroHead ArithmeticRankedLookupInterfaces ArithmeticWorkerBodyLabelledLambda ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticDomainSyntax ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticBinaryConstructors ArithmeticCallSyntax ArithmeticRankedRedexProgram ArithmeticRankedOccurrenceInduction ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticTypingShiftSetup ArithmeticMaximumFunctionality ArithmeticNormalizedApplicationOrigin ArithmeticApplicationGradeDecoration ArithmeticFusedZeroHead ArithmeticRankedLookupInterfaces ArithmeticWorkerBodyLabelledLambda ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedDeclarationHead ArithmeticSourceModelWitnesses ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticOriginalApplicationOccurrences.
-Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
@@ -18,7 +18,6 @@ Local Abbreviation typed:=ArithmeticApplicationGradeDecoration.typed.
 Local Abbreviation marked:=ArithmeticApplicationGradeDecoration.marked.
 Local Abbreviation parts:=ArithmeticNormalizedApplicationOrigin.parts.
 Local Abbreviation view:=ArithmeticMaximumFunctionality.view.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in get V].
 Definition origin X n D f x T (s:fs):=And (typed X n D f x T (s 0)(s 1)(s 2)(s 3)(s 4)(s 5))
  (And (parts (obs X) n D f x T (s 0)(s 1)(s 2)(s 3)(s 4)(s 5)(s 6)(s 7)(s 8))
  (marked X n D f x (s 3)(s 5)(s 9)(s 10)(s 11)(s 12)(s 13))).

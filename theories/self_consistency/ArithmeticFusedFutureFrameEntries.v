@@ -2,7 +2,7 @@
     A stored environment is queried in the source classifier's preselected
     table. Its newly constructed witnesses are re-bounded before re-entry. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSetup ArithmeticWorkerConstructionSetup ArithmeticOffsetEnvironmentSetup ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup ArithmeticTypingOffsetReamount ArithmeticJointFrameSyntax
  ArithmeticSupportedEnvironmentSyntax ArithmeticFusedFutureBinderChoice ArithmeticFusedFutureBinderActions ArithmeticFusedFutureCommonObserver ArithmeticFusedFutureSourceObserver ArithmeticFusedFutureFrameEntry ArithmeticFusedFutureLiftedReplay ArithmeticFusedFutureWorldEnvironment ArithmeticFusedEnvironmentWidth.
 Module ArithmeticFusedFutureFrameEntries.
@@ -20,7 +20,7 @@ Module M:=ArithmeticOffsetEnvironmentSetup.ArithmeticOffsetEnvironmentSetup.
 Local Abbreviation rn:=rename_term.
 Local Abbreviation one:=(Succ Zero).
 Local Abbreviation wf T C n D:=(fact T (Succ C) (ArithmeticNormalizedProgram.slot ArithmeticNormalizedProgram.Wf) [n;D]).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Record setup:=Setup {origin:parameters;physical:parameters;worker:W.parameters;maps:M.parameters;tables:B.tables;
  src_graph:term; src_normal:term; src_worker:term; src_entries:term; src_maps:nat->term;
  original_ctx:term; original_target:term; width:term; bound:term; price:term; duration:term}.

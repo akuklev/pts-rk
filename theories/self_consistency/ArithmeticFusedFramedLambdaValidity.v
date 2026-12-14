@@ -2,7 +2,7 @@
     codomain premises. The body and classifier use the same extended
     context at each reached vertex, including the final observation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder
  ArithmeticAdditionCancellation ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticLocalAssignments ArithmeticCheckerProgram
@@ -19,7 +19,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation ext:=(binary StructuralCodes.GExtend).
 Local Abbreviation lam:=(binary StructuralCodes.TLam).
 Local Abbreviation pi:=(binary StructuralCodes.TPi).
@@ -40,7 +40,6 @@ Local Abbreviation ctx p n D:=(fact (ArithmeticTypingOffsetParameters.scope_tabl
 Local Abbreviation normal_state p:= (ArithmeticFusedPathAnnotation.state (ArithmeticFusedFutureGuardedWorld.core (world p)) (ArithmeticFusedJointPathLambda.width0 p)
  (ArithmeticFusedJointPathLambda.nodes p) (ArithmeticFusedJointPathLambda.nt p)
  (ArithmeticFusedJointPathLambda.supp p) (ArithmeticFusedJointPathLambda.st p)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let h':=constr:(and_right _ _ _ h) in field h'].
 
 Import ArithmeticFusedJointPathAbstraction.ArithmeticFusedJointPathAbstraction.
 Local Abbreviation childctx h:=(ext (domain0 h) (declaration h)).

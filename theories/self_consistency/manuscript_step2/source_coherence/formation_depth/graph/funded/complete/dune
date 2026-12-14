@@ -1,0 +1,6 @@
+(rocq.theory
+ (name ManuscriptOriginalReplay)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptObservationCost ManuscriptFormationGraph
+  ManuscriptFundedSource ManuscriptFundedReplay ManuscriptFundedStructural ManuscriptFundedBinders
+  ManuscriptFundedAppEquality ManuscriptFundedVariable ManuscriptFundedChange))

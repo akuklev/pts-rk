@@ -1,0 +1,19 @@
+# Pricing the signed conversion at a processed operator
+
+The original application can pay for a retyped operand that contains a signed projection, and still retain the full numerical allowance for structural substitution on the processed body. This statement concerns the standard interpretation of the original polynomial encoding. The two old application certificate slots are `p` for the operator and `q` for the operand. Write `Q(h) = 2^(2^h)` and `w(p) = (B+9)(p+1)`. The application code includes its actual six preceding fields. [Retyped.numbered and substitution_headroom](Retyped.v) · [Interpretation of Composition.ticket](SelectorBills.v)
+
+Each field projection applies the selector to the incoming checked equality and joins its two local endpoint reductions with the same association as `Prices.chain`. The application graft adds wrappers at the reflexivity and reduction leaves. It keeps internal symmetry and transitivity nodes. For sides of physical pair depth at most 12, the result costs at most 19 levels of pair depth above the largest of the input and two local proofs. All four Church selectors and the fresh variable meet 12. Moving a signed proof under a binder adds at most one level, including the binary index increment at every variable. After `k` such operations, the excess over the largest input or endpoint proof depth is at most `19k`. [Graft, shift and chain theorems](Projection.v) · [Physical encoding](PhysicalDepth.v)
+
+For a full product of depth `h`, the exact six-β selector certificate in `SelectorKey.key` has number at most `Q(64(1+h)+260)`. The proof accounts for both encoded grades, both erased fields and both shifted fields. On arbitrary completely tagged syntax, Church erasure has pair depth at most `32(1+h)`. The transfer to an individual checked equation uses equality of its physical number with the literal selector key. [Product register and selector prices](SelectorBills.v) · [Church erasure](ErasureDepth.v)
+
+The enclosing certificate calculation has the following inputs.
+
+- The processed operand certificate fits `Q(w(q))`. The caller and principal domain codes fit `Q(w(p))`.
+- The initial signed proof and all local endpoint reductions have pair depth at most `64(1+w(p))+260`. The literal selector result above supplies the endpoint bound whenever the full product depth is at most `w(p)`. For codomain opening, the chain also needs the local opening reductions.
+- At most `3(p+1)` field applications and signed moves are charged to this application. One codomain projection can use a selector, a move and a fresh-variable application.
+
+Under those premises, the actual code `CConversion[C;A;arg;ESym(e)]` fits `Q(d)`, where `d = 3 + 2(6 + max(w(q), 64(1+w(p))+260+19k))`. The old application pays `d + 8w(p)`. Thus the numerical conclusion of `Nested.accepted` fits the same application ticket when its structural rewrite and payload premises are supplied. [Conversion and substitution prices](Retyped.v)
+
+For fixed `B,q`, `operand_only_fails` gives a counterexample to charging this projection algorithm solely to the operand while varying the operator without a size bound. Inserting pairs of symmetries keeps both endpoints and forces the physical projection certificate above `Q(w(q))`. The example gives a lower bound for the specified algorithm. A budget that already grows with the operator can pay more, and the same judgment can have a smaller certificate. [Counterexample](Projection.v)
+
+The remaining pass obligation is to construct the corresponding operations on arbitrary object-EA rows, relate their number to the old physical proof, and produce the typed substitution and final classifier conversion. The numerical result alone supplies neither these rows nor the bound on the number of operations in that construction. Five modules compiled incrementally, one at a time. [Local receipt](verification/receipt.json)

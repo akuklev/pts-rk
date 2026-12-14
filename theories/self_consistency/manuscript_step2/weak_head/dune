@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptWeakHead)
+ (package pts-rk)
+ (theories Stdlib Equations PTSrk PTSrk.NormalizationComplexity Interpretation_of_R PTSrk.SelfConsistency
+           PTSrk.FiniteObservations))

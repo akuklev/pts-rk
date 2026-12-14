@@ -1,0 +1,90 @@
+{
+  "checked": {
+    "candidate": 2512,
+    "upstream": 150
+  },
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "evidence_sha256": "2608e155b04d154d576bbadb657b24529db6cadd18a5507d360dcab1eed90b31",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "project_modules": 2311,
+  "registered_sha256": "80c31b97169c8677e35608505fa91b217207c68d5c289b7b46cdfb75e03bdd14",
+  "reports": [
+    "ManuscriptErasureSubstitute.Induction.walk",
+    "ManuscriptFixedSubstitute.Provider.start",
+    "ManuscriptFixedSubstitute.Provider.provider",
+    "ManuscriptFixedSubstitute.Prices.geometry",
+    "ManuscriptFixedSubstitute.Prices.source_slot",
+    "ManuscriptFixedSubstitute.Allocate.with_tables",
+    "ManuscriptFixedSubstitute.Endpoint.in_tables",
+    "ManuscriptFixedSubstitute.Endpoint.construct",
+    "ManuscriptSubstituteSourceDonor.OriginalProvider.provider",
+    "ManuscriptErasedCutAgreement.Agreement.agrees",
+    "ManuscriptErasedCutAgreement.Agreement.beta",
+    "ManuscriptErasedCutAgreement.Agreement.at_digit",
+    "ManuscriptErasedCutAgreement.Agreement.from_frame"
+  ],
+  "roots": [
+    "ManuscriptErasureSubstitute.Induction",
+    "ManuscriptFixedSubstitute.Provider",
+    "ManuscriptFixedSubstitute.Prices",
+    "ManuscriptFixedSubstitute.Allocate",
+    "ManuscriptFixedSubstitute.Endpoint",
+    "ManuscriptSubstituteSourceDonor.OriginalProvider",
+    "ManuscriptErasedCutAgreement.Agreement"
+  ],
+  "source_inventory": "b289eae6cab44e3df0c80448a65d446ec23e026756e2dc7c00de9d3423002870",
+  "sources_sha256": "aec6a2b9d222433d3f96d068a7976baadcd222ddc33c27892433591c0e81d0f8",
+  "stages": {
+    "candidate-build": {
+      "end": "2026-11-30T16:39:37.298938+00:00",
+      "exit": 0,
+      "log_sha256": "23d90054549be7be7823b8fc75b2317ed7dfee0613f40805a760a63f36ae15dd",
+      "seconds": 4270.840400375018,
+      "start": "2026-11-30T15:28:26.427778+00:00"
+    },
+    "candidate-kernel": {
+      "end": "2026-11-30T16:45:34.854576+00:00",
+      "exit": 0,
+      "log_sha256": "8299d2e0dd7372fc3060594c25562f8fc21c02be8ae90754bc768c2444c6067e",
+      "seconds": 346.10311191604706,
+      "start": "2026-11-30T16:39:48.749662+00:00"
+    },
+    "reports": {
+      "end": "2026-11-30T16:39:48.723520+00:00",
+      "exit": 0,
+      "log_sha256": "8d1e6d1ed92258bf48aff814b6816417f50be6229a8e3985fe7472d0f36f9e2f",
+      "seconds": 11.394703749974724,
+      "start": "2026-11-30T16:39:37.328797+00:00"
+    },
+    "upstream-build": {
+      "end": "2026-11-30T15:28:07.567052+00:00",
+      "exit": 0,
+      "log_sha256": "6d21774107a647ee7f45e3eb997349dfbe9a9fbf40b7cf895da51fde063f9e0c",
+      "seconds": 7.61226191703463,
+      "start": "2026-11-30T15:27:59.954948+00:00"
+    },
+    "upstream-kernel": {
+      "end": "2026-11-30T15:28:26.403971+00:00",
+      "exit": 0,
+      "log_sha256": "6f76b8b66e56d0e640a16be198078d4b5f1965587055a44d92530ec0bb727b51",
+      "seconds": 18.83381520799594,
+      "start": "2026-11-30T15:28:07.570088+00:00"
+    },
+    "versions": {
+      "end": "2026-11-30T15:27:59.954358+00:00",
+      "exit": 0,
+      "log_sha256": "3abd04975ee47c28750d2ac6533e5afb2be545321bdc5b95d6bad205a7b939ce",
+      "seconds": 0.5689686249825172,
+      "start": "2026-11-30T15:27:59.385426+00:00"
+    }
+  },
+  "version": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

@@ -1,7 +1,7 @@
 (** The existing physical frame pays the depth and code price of both
     retained computed witnesses, before any terminal insertion is queried. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder ArithmeticAdditionAssociativity
  ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticDiscreteOrder ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticHereditaryProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
@@ -33,7 +33,7 @@ Local Abbreviation fact:=ArithmeticCheckerFacts.fact.
 Definition prefix_bound s:=ArithmeticFusedFutureObserverChoice.context_head (width s) (duration s)
  (ArithmeticFusedFutureBinderChoice.data (worker s) (original_ctx s) (original_target s) (duration s)).
 Definition scope_bound s:=invoke Scope [allowance s;allowance s].
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Section Physical.
 Variables (G:list formula) (s:setup) (v:frame) (w Z:term) (ready:R.ready G s v w Z).
 Let started:=R.facts ready R.Started.

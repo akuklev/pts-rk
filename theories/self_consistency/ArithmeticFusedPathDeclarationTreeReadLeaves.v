@@ -2,7 +2,7 @@
     substitution clauses on a variable. A variable operand keeps every
     variable leaf a variable after the observed read. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticCapturedBinderRows ArithmeticBinderSkeletonGrammar ArithmeticBinderSkeletonSyntax
  ArithmeticFiniteComprehension ArithmeticFiniteSetActions ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticSubstitutionVariableCases
  ArithmeticClauseArguments ArithmeticSourceModelWitnesses ArithmeticHornCases ArithmeticHornPruning ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticHornProofs
@@ -17,7 +17,7 @@ Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviatio
 Local Abbreviation mem:=ArithmeticFiniteComprehension.member. Local Abbreviation var:=(unary TVar). Local Abbreviation tag:=A.leaf_tag.
 Local Abbreviation binder:=ArithmeticCapturedBinderRead.binder. Local Abbreviation rd:=ArithmeticTypedSourcePackets.read. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac take m h law:=let e:=fresh in pose proof(m _ h)as e;rewrite law in e;exact e.
+Local Ltac take m h law := ea_transport m h law.
 Definition capacity G W:derives G(Le W(A.width W)).
 Proof. apply ArithmeticCallBounds.forget_successor,ArithmeticBinaryConstructors.first_bound. Qed.
 Definition cases G W X t Z (m:derives G(A.model W X))(size:derives G(Le t W))(member:derives G(mem X t))

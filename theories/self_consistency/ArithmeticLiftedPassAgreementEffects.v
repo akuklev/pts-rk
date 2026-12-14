@@ -1,7 +1,7 @@
 (** If two passes actually produce the same lambda and argument, their two
     independent raw substitutions and decoration copies agree. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticOriginalModelExistence ArithmeticModelCarrier ArithmeticSubstitutionFunctionality ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticStampCopyProgram ArithmeticStampCopyAgreementSyntax ArithmeticStampCopyAgreementRows ArithmeticStampCopyUnranked ArithmeticLiftedPassProgram ArithmeticLiftedPassConstructors ArithmeticLiftedPassComparisonSyntax ArithmeticSuperdevelopmentSubstitutionInduction.
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticOriginalModelExistence ArithmeticModelCarrier ArithmeticSubstitutionFunctionality ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticStampCopyProgram ArithmeticStampCopyAgreementSyntax ArithmeticStampCopyAgreementRows ArithmeticStampCopyUnranked ArithmeticLiftedPassProgram ArithmeticLiftedPassConstructors ArithmeticLiftedPassComparisonSyntax ArithmeticSuperdevelopmentSubstitutionInduction.
 Module ArithmeticLiftedPassAgreementEffects.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction ArithmeticLiftedPassConstructors.ArithmeticLiftedPassConstructors ArithmeticLiftedPassComparisonSyntax.ArithmeticLiftedPassComparisonSyntax.
 Local Abbreviation fs:=(nat->term).
@@ -11,7 +11,7 @@ Lemma valid_ren p f:rename_formula f (valid p)=valid (ren f p).
 Proof. unfold valid,tables;cbn [rename_formula];rewrite ArithmeticCheckerFacts.model_rename,ArithmeticStampCopyProgram.model_rename,ArithmeticLiftedPassProgram.model_ren;reflexivity. Qed.
 Lemma observers_ren p f:rename_formula f (observers p)=observers (ren f p).
 Proof. unfold observers;cbn [rename_formula];rewrite !valid_ren;reflexivity. Qed.
-Local Ltac extract H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in extract v].
+Local Ltac extract H := ea_project H.
 Definition raw G W R V T u b v w (M:derives G (ArithmeticCheckerFacts.model W R (Succ W)))(N:derives G (ArithmeticCheckerFacts.model V T (Succ V)))
  (A:derives G (ArithmeticCheckerFacts.fact R (Succ W) Substitute [Zero;u;b;v]))(B:derives G (ArithmeticCheckerFacts.fact T (Succ V) Substitute [Zero;u;b;w])):derives G (Eq v w).
 Proof.

@@ -1,0 +1,98 @@
+[
+  {
+    "stage": 1,
+    "log": "_build/rocq-dev-logs/run.Br4IdJ",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_sort/Sort.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_walk/Main.vo",
+    "start": "2026-12-02T19:16:13Z",
+    "end": "2026-12-02T19:17:07Z",
+    "exit": "0"
+  },
+  {
+    "stage": 2,
+    "log": "_build/rocq-dev-logs/run.QMtx3V",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 3 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_child/strong/Ports.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/strong/Strong.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_conv/Ports.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_sort/ChildUniverse.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/Query.vo",
+    "start": "2026-12-02T19:25:52Z",
+    "end": "2026-12-02T19:28:35Z",
+    "exit": "1"
+  },
+  {
+    "stage": 3,
+    "log": "_build/rocq-dev-logs/run.T57v1f",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 4 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_child/strong/Ports.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/strong/Strong.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_conv/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_sort/ChildUniverse.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/Query.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_app/Endpoint.vo theories/self_consistency/manuscript_step2/arithmetic_elaboration/source_six/SignedBeta.vo",
+    "start": "2026-12-02T19:29:17Z",
+    "end": "2026-12-02T19:33:55Z",
+    "exit": "0"
+  },
+  {
+    "stage": 4,
+    "log": "_build/rocq-dev-logs/run.UihZmS",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 4 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/Client.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/logical_handlers/Slot.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_beta/Cut.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_binder/LambdaWrite.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_binder/Pi.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Binder.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Product.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Lambda.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Retag.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/application/Join.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/refl/Walk.vo",
+    "start": "2026-12-02T19:37:20Z",
+    "end": "2026-12-02T19:40:08Z",
+    "exit": "1"
+  },
+  {
+    "stage": 5,
+    "log": "_build/rocq-dev-logs/run.0svYDq",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 4 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/Client.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/logical_handlers/Slot.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_beta/Cut.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_binder/LambdaWrite.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_binder/Pi.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Binder.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Product.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Lambda.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Retag.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/application/Join.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/refl/Endpoint.vo",
+    "start": "2026-12-02T19:38:17Z",
+    "end": "2026-12-02T19:38:17Z",
+    "exit": "1"
+  },
+  {
+    "stage": 6,
+    "log": "_build/rocq-dev-logs/run.iA2B9m",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 6 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/Leaves.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_beta/Cut.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_binder/LambdaWrite.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_binder/Pi.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Binder.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Product.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Lambda.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Retag.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/application/Join.vo",
+    "start": "2026-12-02T19:40:51Z",
+    "end": "2026-12-02T19:43:04Z",
+    "exit": "1"
+  },
+  {
+    "stage": 7,
+    "log": "_build/rocq-dev-logs/run.ppSluq",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 6 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_beta/Selected.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_beta/AtPorts.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_beta/Cut.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Binder.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Product.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Lambda.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Retag.vo",
+    "start": "2026-12-02T19:44:04Z",
+    "end": "2026-12-02T19:46:55Z",
+    "exit": "0"
+  },
+  {
+    "stage": 8,
+    "log": "_build/rocq-dev-logs/run.IrbeGF",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 6 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/Three.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/midpoint/Midpoint.vo",
+    "start": "2026-12-02T19:47:30Z",
+    "end": "2026-12-02T19:49:30Z",
+    "exit": "0"
+  },
+  {
+    "stage": 9,
+    "log": "_build/rocq-dev-logs/run.bYNxW1",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 6 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/anchor/ClientAt.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_signed/midpoint/Endpoint.vo",
+    "start": "2026-12-02T19:50:30Z",
+    "end": "2026-12-02T19:51:19Z",
+    "exit": "0"
+  },
+  {
+    "stage": 10,
+    "log": "_build/rocq-dev-logs/run.NsGwcA",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 8 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/changed/Endpoint.vo",
+    "start": "2026-12-02T19:52:50Z",
+    "end": "2026-12-02T19:56:21Z",
+    "exit": "0"
+  },
+  {
+    "stage": 11,
+    "log": "_build/rocq-dev-logs/run.u6Phhr",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 6 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Cut.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_root/annotated/Lift.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/changed/Endpoint.vo",
+    "start": "2026-12-02T19:57:03Z",
+    "end": "2026-12-02T19:58:12Z",
+    "exit": "0"
+  },
+  {
+    "stage": 12,
+    "log": "_build/rocq-dev-logs/run.wwSMte",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 4 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/cancellation/Observed.vo",
+    "start": "2026-12-02T19:58:59Z",
+    "end": "2026-12-02T19:59:35Z",
+    "exit": "0"
+  }
+]

@@ -6,45 +6,10 @@ import "MM0ApplicativeSubjectScope.mm1";
 import "MM0ApplicativeIdentityRepresentation.mm1";
 @_ def mm0ACApplicationRepresentationInputs (G a b d e f x D B F X T: nat): wff =
  $ mm0ACFormed G d /\ (mm0ACFormed G e /\ (mm0ACFormed G f /\ (mm0ACFormed G x /\ (ptsEquivalentAt (len G) (mm0ACClassifier d) (ptsU a) /\ (ptsPath (mm0ACSubject d) D /\ (ptsEquivalentAt (len G) (mm0ACClassifier e) (ptsPi D (ptsU b)) /\ (ptsEquivalentAt (len G) (mm0ACClassifier f) (ptsPi D B) /\ (ptsEquivalentAt (len G) (mm0ACClassifier x) D /\ (ptsPath (mm0ACSubject e) (ptsLam D B) /\ (ptsPath (mm0ACSubject f) F /\ (ptsPath (mm0ACSubject x) X /\ (ptsSubstituted 0 X B T)))))))))))) $;
-theorem acRepAppDForm (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> mm0ACFormed G d $ =
- 'anl;
-theorem acRepAppEForm (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> mm0ACFormed G e $ =
- '(syl anl anr);
-theorem acRepAppFForm (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> mm0ACFormed G f $ =
- '(syl (syl anl anr) anr);
-theorem acRepAppXForm (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> mm0ACFormed G x $ =
- '(syl (syl (syl anl anr) anr) anr);
-theorem acRepAppDClass (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> ptsEquivalentAt (len G) (mm0ACClassifier d) (ptsU a) $ =
- '(syl (syl (syl (syl anl anr) anr) anr) anr);
-theorem acRepAppDomain (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> ptsPath (mm0ACSubject d) D $ =
- '(syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr);
-theorem acRepAppEClass (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> ptsEquivalentAt (len G) (mm0ACClassifier e) (ptsPi D (ptsU b)) $ =
- '(syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr);
-theorem acRepAppFClass (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> ptsEquivalentAt (len G) (mm0ACClassifier f) (ptsPi D B) $ =
- '(syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr);
-theorem acRepAppXClass (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> ptsEquivalentAt (len G) (mm0ACClassifier x) D $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr);
-theorem acRepAppFamily (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> ptsPath (mm0ACSubject e) (ptsLam D B) $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr);
-theorem acRepAppFunction (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> ptsPath (mm0ACSubject f) F $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-theorem acRepAppArgument (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> ptsPath (mm0ACSubject x) X $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl anl anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
-theorem acRepAppSubstitution (G a b d e f x D B F X T: nat):
- $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> ptsSubstituted 0 X B T $ =
- '(syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl (syl id anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr) anr);
+do (frame-projections 'mm0ACApplicationRepresentationInputs
+  '(acRepAppDForm acRepAppEForm acRepAppFForm acRepAppXForm
+    acRepAppDClass acRepAppDomain acRepAppEClass acRepAppFClass acRepAppXClass
+    acRepAppFamily acRepAppFunction acRepAppArgument acRepAppSubstitution));
 theorem acRepAppDomainEq (G a b d e f x D B F X T: nat):
  $ mm0ACApplicationRepresentationInputs G a b d e f x D B F X T -> ptsEquivalentAt (len G) (mm0ACSubject d) D $ =
  '(sylc ptsPathOriginalEquality (syl mm0ACSubjectScope acRepAppDForm) acRepAppDomain);

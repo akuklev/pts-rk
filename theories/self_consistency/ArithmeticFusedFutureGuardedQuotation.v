@@ -2,7 +2,7 @@
     in the already selected low observer.  Only numerical quotation reserves
     and the actual compact environment are required. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticNormalizedModelExistence
  ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormal ArithmeticTypedEnvironmentSyntax
@@ -17,7 +17,7 @@ Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax Eleme
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries.
+ ArithmeticFusedFutureFrameEntries.ArithmeticFusedFutureFrameEntries EAProofTactics.ProjectField.
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
 Local Abbreviation normal:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation small:=ArithmeticFusedDomainQuotation.small.
@@ -27,7 +27,6 @@ Local Abbreviation srcr:=ArithmeticTypingOffsetParameters.src_original.
 Local Abbreviation srct:=ArithmeticTypingOffsetParameters.src_aux.
 Local Abbreviation valid:=ArithmeticTypingOffsetSetup.conditions.
 Local Abbreviation allowance s:=(ArithmeticFusedEnvironmentWidth.limit (bound s)).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
 Definition resources N P D:=And (conditions N) (And (valid P)
  (And (Le (ArithmeticPolynomialWorkerScope.capacity D) (srcb P)) (Le (cap D) (srcb P)))).
 Lemma resources_ren N P D f:rename_formula f (resources N P D)=

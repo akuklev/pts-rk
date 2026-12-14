@@ -1,0 +1,90 @@
+{
+  "archive_sha256": "db4dba1f84fa7b12f1cddf1fb7d4368eea7480b7e9935044b3eefceaf946592d",
+  "constructive_libraries": 430,
+  "context": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "direct": 11,
+  "independent_reports": 10,
+  "inherited": 421,
+  "loaded": 432,
+  "members": 89,
+  "predecessor": "d09b948db18f3944b868348ae600f8c3dfc8c614bdbf994a354144bc04c615eb",
+  "pristine": 150,
+  "reports": 21,
+  "uncovered": 0,
+  "units": 9,
+  "wasm_sha256": "0b19b43869c9b05a19ece24aeb709cdc6428989a1f46bcb71dd4c9aee1411b83",
+  "wire": {
+    "bound-zero-reader": {
+      "bytes": 2013,
+      "check_ms": 1,
+      "classifier": 418,
+      "memory_bytes": 65536,
+      "result": 1,
+      "sha256": "832ff788f35c59901f191c6e054025fce19ebe7d0ef738ec588d27ae134f88e0",
+      "subject": 1595
+    },
+    "changed-positive": {
+      "bytes": 94170,
+      "check_ms": 3,
+      "classifier": 13559,
+      "memory_bytes": 2490368,
+      "result": 1,
+      "sha256": "e2eae9b58e5d37939f054f8b9884aad6aa4284b3821c13640dd0e6ea576b43d9",
+      "subject": 80611
+    },
+    "changed-update": {
+      "bytes": 344390,
+      "check_ms": 35,
+      "classifier": 13218,
+      "memory_bytes": 28246016,
+      "result": 0,
+      "sha256": "334afd15a630eae11d3921ab2c4b4e96a454976deb2b2b54b7217fc5d32cacfc",
+      "subject": 331172
+    },
+    "classifier": {
+      "bytes": 15793893,
+      "check_ms": 7117,
+      "classifier": 3,
+      "memory_bytes": 519766016,
+      "result": 1,
+      "sha256": "1374970f2de65df626c45812e6e0197b9d8e0e75eddf9913b8ba9447f6259b06",
+      "subject": 15793890
+    },
+    "classifier-wrong-rank": {
+      "bytes": 15793893,
+      "check_ms": 7409,
+      "classifier": 3,
+      "memory_bytes": 519766016,
+      "result": 0,
+      "sha256": "9ae5be02cae7b5800d9750db37e32817d494d3884c9344d08d1a0db31e9882d9",
+      "subject": 15793890
+    },
+    "fork-to-tip": {
+      "bytes": 347526,
+      "check_ms": 36,
+      "classifier": 15610,
+      "memory_bytes": 28704768,
+      "result": 1,
+      "sha256": "39dc5903f7118a2e189829024c8ce1ef73c049e672ff1d457427878eac3ba4c7",
+      "subject": 331916
+    },
+    "over-bound": {
+      "bytes": 3276,
+      "check_ms": 1,
+      "classifier": 3268,
+      "memory_bytes": 131072,
+      "result": 0,
+      "sha256": "60583f4ec75e0f754ccee92b0c4d7ad7fb211e813e3f59e7fe8caa670ff5ba0e",
+      "subject": 8
+    },
+    "tip-to-fork": {
+      "bytes": 346782,
+      "check_ms": 36,
+      "classifier": 15610,
+      "memory_bytes": 28311552,
+      "result": 1,
+      "sha256": "9adee2747f973785ea6d2d2f9292c529cd977bdfebcc8c3f9a03678e2352ecc7",
+      "subject": 331172
+    }
+  }
+}

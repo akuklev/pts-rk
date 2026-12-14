@@ -1,0 +1,371 @@
+{
+  "head": "2990dd55",
+  "source": "saved-endpoint-history.json",
+  "prior_archive_sha256": "b0cddd2564afe6b57d57c2aa2e8f713e3fe1f48782bb3dba5f1b19159b817b4b",
+  "total_objects": 3236,
+  "new_kernel_checked": 34,
+  "supplement": [
+    "LocalLookup.AbsentSubject",
+    "LocalLookup.SignedRoute",
+    "PTSrk.SelfConsistency.ArithmeticFusedPathClosure",
+    "PTSrk.SelfConsistency.ArithmeticFusedScopedPaths",
+    "PTSrk.SelfConsistency.ArithmeticFusedLookupRecovery",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureAnchor",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureRebase",
+    "PTSrk.SelfConsistency.ArithmeticFusedFuturePrefixComposition",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureOffsetComposition",
+    "PTSrk.SelfConsistency.ArithmeticFusedLookupIndex",
+    "PTSrk.SelfConsistency.ArithmeticFusedInsertionPaths",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureGuardedWorld",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionEnvelope",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionBinder",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertions",
+    "LocalLookup.BinderFields",
+    "LocalLookup.LiteralIntroduction",
+    "LocalLookup.OriginalIntroduction"
+  ],
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "closed_reports": 22,
+  "stages": {
+    "VectorDescent": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/vector/VectorDescent.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:43:45.613311+00:00",
+      "end": "2026-11-29T16:43:47.382527+00:00",
+      "seconds": 1.77,
+      "log_sha256": "cf6651fae3774a3ad4f204c2b251d81e37603a37e3c0119b04f453c5a8c903c0",
+      "closed": 2,
+      "source_sha256": "cd94cbabada75e4c83276e99ab06058f915f9af8d2d9898328a9985715fc596f",
+      "object_sha256": "30858bb5e22d99ae5ab9d080dbf77c5ce844b68500451b240124819e33476cd4"
+    },
+    "Route": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/paid/Route.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:43:47.384149+00:00",
+      "end": "2026-11-29T16:43:51.220861+00:00",
+      "seconds": 3.84,
+      "log_sha256": "174f067685a0e4012710188614ca1e9919286fd924ba85d3dd73ccf93f27c037",
+      "closed": 1,
+      "source_sha256": "16e73c6c4512e7676e89cbff312844a954970aa457d775032558005c2c140d03",
+      "object_sha256": "7b7dc39d97b7a39e3c0b1ccfc0e472e0369c9582a8ad5da55d72e518abf558ec"
+    },
+    "Absent": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/paid/Absent.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:43:51.222813+00:00",
+      "end": "2026-11-29T16:43:54.765149+00:00",
+      "seconds": 3.54,
+      "log_sha256": "0816a1b94de8a7ced0d32733f2e85c0cc6d1a6939e2b374b7ecfe9605b2794af",
+      "closed": 1,
+      "source_sha256": "273ef01dfab0373cb68dd62268ea76c9ed4656d0a1761331d2b4870a99ffbb04",
+      "object_sha256": "0413b2c6c49860d3ca74178cbf07b0e835e4d795c72ef5e8ded4f4e4fdebc261"
+    },
+    "Origin": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/paid/Origin.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:43:54.767566+00:00",
+      "end": "2026-11-29T16:43:58.982732+00:00",
+      "seconds": 4.22,
+      "log_sha256": "add02da06c3a7fae69fc2de1b5940d8d2d23ae2035c1f2d610f4507b59a49518",
+      "closed": 1,
+      "source_sha256": "d070b1f260406207bec9a5a9d483c1a2e3806a62e68f4b9aed560602b6e349c5",
+      "object_sha256": "90cea8ebebb91ff5dd7bb10747bb74ec3b213ef66490e9a45f07fb0c314671e9"
+    },
+    "Node": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/paid/Node.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:43:58.985099+00:00",
+      "end": "2026-11-29T16:44:04.102104+00:00",
+      "seconds": 5.12,
+      "log_sha256": "0c950245e6dda750091460dc5fb05be1e49326d7424954de0df0077e8d0ea558",
+      "closed": 1,
+      "source_sha256": "71c5dc437e045d1ee8a33d54637ca5ee0f6cadb2fbf2d5129e05ebdc86512532",
+      "object_sha256": "995bbed7866f86b9a95e48b89c85e1047423ff4b29f72b1be391c69332c4e69d"
+    },
+    "PaidApplication": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/PaidApplication.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:44:04.104047+00:00",
+      "end": "2026-11-29T16:44:11.742448+00:00",
+      "seconds": 7.64,
+      "log_sha256": "19497d12ec32e90ccd05a012cd8707c860d821a7791a520128ce6cae4a507eff",
+      "closed": 1,
+      "source_sha256": "520c21e14537701dad136581a2f659d1004cdb4dc286d88853fa36205363b3eb",
+      "object_sha256": "71014e964d65cefd4e5fd790949ffed7a2d3dee9c969e1db87d2bcb057e891fb"
+    },
+    "ReverseNode": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/ReverseNode.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:44:11.744396+00:00",
+      "end": "2026-11-29T16:44:16.279892+00:00",
+      "seconds": 4.54,
+      "log_sha256": "6a7db00a571fbdaae6a52591ac81f82592598a8b1f02f8725ec52d59d1afe5c9",
+      "closed": 1,
+      "source_sha256": "bdb5eb152209697991cedb393d69bce490c6d2d3d476d5c2aff81098ed224954",
+      "object_sha256": "795da19f11d1e1dafd935406cdbb4ddee744592612068f48fc3c90d21db460a7"
+    },
+    "OperatorInput": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/OperatorInput.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:44:16.282390+00:00",
+      "end": "2026-11-29T16:44:21.070467+00:00",
+      "seconds": 4.79,
+      "log_sha256": "9636d113e3d1af0b6ce5cffe672d4881dbb077abb855d8f9d9b8badf506e01d2",
+      "closed": 1,
+      "source_sha256": "c39aa98814d90749fc466953a4174c31b01675761ce45d5889f730b22c4b33fa",
+      "object_sha256": "1c6cf7da5d9b995c4fc215952cc76e3df773082e7cdab2d8587ca419ff20f8e9"
+    },
+    "OperatorDescent": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/OperatorDescent.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:44:21.072352+00:00",
+      "end": "2026-11-29T16:44:26.423175+00:00",
+      "seconds": 5.35,
+      "log_sha256": "9d1d2f8e4ce44854177eb93e37796c448b01c5cbdd6f056e3a6b803826298c65",
+      "closed": 1,
+      "source_sha256": "31a4389c9c52b6a03e2b3227274bf49ff7f61b0c3d41e1e88b371a5a6e824612",
+      "object_sha256": "c50ea0dc260489f38b73b320b5285a5f575e9457c98486129890761307562ce0"
+    },
+    "View": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/atomic/View.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:44:26.425193+00:00",
+      "end": "2026-11-29T16:44:41.765680+00:00",
+      "seconds": 15.34,
+      "log_sha256": "83c051792e179306b0c7ec2ca6ac055d76b2ed114d6be8ac0ad48649626a7271",
+      "closed": 1,
+      "source_sha256": "f858c76961b62d84d787b0813fabcded45143c9dc8f0a054fb5bdeec98dad70a",
+      "object_sha256": "ec7ce8ceaece761eed563c243376777d42b344f8174f068b0d909ce3b8abb110"
+    },
+    "Step": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/atomic/Step.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:44:41.773822+00:00",
+      "end": "2026-11-29T16:44:52.521045+00:00",
+      "seconds": 10.75,
+      "log_sha256": "c4376934db886c52990c239cd51a5117bde4809c91cdcdeadbf094968b17b053",
+      "closed": 4,
+      "source_sha256": "db319d5398590f1bc0b0610749e374a417abca8f1073202f733136407cc8d4f5",
+      "object_sha256": "96cca34d6e17ad5be915a4be3eb3590f1b71f8666277f0a7eb113b8c237f8e98"
+    },
+    "OperatorRule": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/OperatorRule.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:44:52.522958+00:00",
+      "end": "2026-11-29T16:44:55.791539+00:00",
+      "seconds": 3.27,
+      "log_sha256": "2f41215e805d7f256925aa73e37ccbd2aafaa285c1e904848b628cfcdbaf6724",
+      "closed": 1,
+      "source_sha256": "345014b52f3bb481339789d3e97c98d35baaa4cd721c3993bee5da0e791dda43",
+      "object_sha256": "66cb2b9d33ff31dc48e165ecf80ec1717d7e0a5851b94e4b8a762b0278fa7498"
+    },
+    "OperatorSpine": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/OperatorSpine.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:44:55.792713+00:00",
+      "end": "2026-11-29T16:44:59.517148+00:00",
+      "seconds": 3.72,
+      "log_sha256": "e777e8a342227ee1f65dbd636f940a5b03b50bb198e39dcb0ce84500279c6ccf",
+      "closed": 2,
+      "source_sha256": "9ba510287f6df766675581e9b27e26f5f1951e8ad47d2e8a7f35e1a37945ef28",
+      "object_sha256": "64cdec40896a6a3c29a3003e0ffe72f654ee8e1ab11438cb045a07f66f1ce106"
+    },
+    "OperatorRoot": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/OperatorRoot.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:44:59.518319+00:00",
+      "end": "2026-11-29T16:45:03.241963+00:00",
+      "seconds": 3.72,
+      "log_sha256": "c81c06f8502bab0c4e19abb7bb00113c0c1319d5f8b3b227da573de04ad921a1",
+      "closed": 1,
+      "source_sha256": "3107cd00714cafa140f351f45858e3683bc6bb66356f4d8ae36e47e4ee66b5fc",
+      "object_sha256": "ff7ebdae8b8ab14ddd61862a00871b9851f92a4afd25fb4bfc9f997fd7be4b19"
+    },
+    "OperatorActual": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/OperatorActual.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:45:03.243213+00:00",
+      "end": "2026-11-29T16:45:07.099646+00:00",
+      "seconds": 3.86,
+      "log_sha256": "d539a8b654a91b57be2f2c5d9106c79074259dbe6b7a7db7373176d0d40f59a1",
+      "closed": 1,
+      "source_sha256": "9c646d201152f1d391a4b82e7fd1fb208e3b7803d072faef95208447b9af95f2",
+      "object_sha256": "12e486aee936c8bca28f6d6055491234b3c4012f5978eb6e168574ffb7c77744"
+    },
+    "OperatorGoal": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/neutral-spine-t2euj8fz/OperatorGoal.v"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:45:07.101617+00:00",
+      "end": "2026-11-29T16:45:12.435819+00:00",
+      "seconds": 5.33,
+      "log_sha256": "28bd827f55f75ac8851448d1efa56a015f3dbb63a9e10d1e90c0cad05d867416",
+      "closed": 2,
+      "source_sha256": "3351973c9091a748d36cb3103c723976f0eea4c07b32b0dbc7b9244c71aef5a5",
+      "object_sha256": "17b031780e8dfd21802a16b159b297fd01094484df6dc26414cca803928af236"
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "BinderRead.VectorDescent",
+        "-norec",
+        "PaidRoute.Route",
+        "-norec",
+        "PaidRoute.Absent",
+        "-norec",
+        "PaidRoute.Origin",
+        "-norec",
+        "PaidRoute.Node",
+        "-norec",
+        "LocalLookup.PaidApplication",
+        "-norec",
+        "LocalLookup.ReverseNode",
+        "-norec",
+        "LocalLookup.OperatorInput",
+        "-norec",
+        "LocalLookup.OperatorDescent",
+        "-norec",
+        "AtomicProduct.View",
+        "-norec",
+        "AtomicProduct.Step",
+        "-norec",
+        "LocalLookup.OperatorRule",
+        "-norec",
+        "LocalLookup.OperatorSpine",
+        "-norec",
+        "LocalLookup.OperatorRoot",
+        "-norec",
+        "LocalLookup.OperatorActual",
+        "-norec",
+        "LocalLookup.OperatorGoal"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:45:12.436739+00:00",
+      "end": "2026-11-29T16:45:25.692850+00:00",
+      "seconds": 13.26,
+      "log_sha256": "e4f014510c9a696c221b9d5a41a4b71157a5b853de5d974615a64223289a3752"
+    },
+    "additional-kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-local-lookup-normal/check-spine.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "LocalLookup.AbsentSubject",
+        "-norec",
+        "LocalLookup.SignedRoute",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedPathClosure",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedScopedPaths",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedLookupRecovery",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureAnchor",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureRebase",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFuturePrefixComposition",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureOffsetComposition",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedLookupIndex",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedInsertionPaths",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureGuardedWorld",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionEnvelope",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionBinder",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertions",
+        "-norec",
+        "LocalLookup.BinderFields",
+        "-norec",
+        "LocalLookup.LiteralIntroduction",
+        "-norec",
+        "LocalLookup.OriginalIntroduction"
+      ],
+      "exit": 0,
+      "start": "2026-11-29T16:45:26.163635+00:00",
+      "end": "2026-11-29T16:46:03.905519+00:00",
+      "seconds": 37.74,
+      "log_sha256": "d011f07c2a6cdf572a50a8a5c07a4af1d17e6f173318360a190f313babdaaa0f"
+    }
+  },
+  "archive": "neutral-operator-spine.tar.gz",
+  "archive_sha256": "62db9bb231d733040872c85e9ebfc03bce9ec08c446ff093c24441c93ac340e9",
+  "scope": "Bounded object-EA induction over the original neutral operator spine returns the selected comparison at its actual normalized product. The real original typing of each raw function and operand is recovered at its own classifier. All frames share the same working and selected checkers. OperatorGoal.recover integrates the induction in the actual universe read. The remaining neutral obligations are the selected argument comparisons and the saved history of each actual normalized operator. Product, weak beta, and public endpoints remain open."
+}

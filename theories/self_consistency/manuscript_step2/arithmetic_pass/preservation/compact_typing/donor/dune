@@ -1,0 +1,7 @@
+(rocq.theory
+ (name ManuscriptCompactDonor)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticPass ManuscriptArithmeticTyping
+  ManuscriptSignedSubstitution ManuscriptPassRounds ManuscriptPassCertificateCost
+  ManuscriptPassLabels ManuscriptErasureLifting ManuscriptDeletionConversion
+  ManuscriptDeletionSeed ManuscriptDeletionInitial ManuscriptCompactPassInput ManuscriptPositiveRouting))

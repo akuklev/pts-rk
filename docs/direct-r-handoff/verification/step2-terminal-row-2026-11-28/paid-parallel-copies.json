@@ -1,0 +1,135 @@
+{
+  "head": "2990dd55",
+  "scope": "For a positive object EA copy count bounded by v, the actual observed parallel sweep changes both h s and p s. The fixed typed telescope at level 531 supplies the source, EA constructs all seven observer tables and returns both original proofs in a complete checker at level 719. Arbitrary successive changes still need a bound.",
+  "verification": {
+    "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+    "modules": [
+      "Bank",
+      "Pass",
+      "Word",
+      "Fold",
+      "Pattern",
+      "Pair",
+      "Endpoint",
+      "Generate",
+      "Sealed",
+      "Discriminate",
+      "Run",
+      "Result",
+      "Window",
+      "Native",
+      "Heights",
+      "Autonomous",
+      "Returned"
+    ],
+    "closed_reports": 27,
+    "recursive_libraries": 3135,
+    "supplementary_inputs": 3135,
+    "supplementary_new": [
+      "/Users/akuklev/air/pts-rk/_build/step2-amortized-copies/fresh-oshvtvpw/src/Autonomous.vo",
+      "/Users/akuklev/air/pts-rk/_build/step2-amortized-copies/fresh-oshvtvpw/src/Returned.vo"
+    ],
+    "checked_object_union": 3137,
+    "unchecked_objects": 0,
+    "original_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+    "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+    "fresh_dir": "fresh-oshvtvpw",
+    "stages": {
+      "Autonomous": {
+        "command": [
+          "bash",
+          "/Users/akuklev/air/pts-rk/_build/step2-amortized-copies/check.sh",
+          "Autonomous.v"
+        ],
+        "start": "2026-11-29T11:43:30.593561+00:00",
+        "finish": "2026-11-29T11:43:51.795067+00:00",
+        "seconds": 21.198,
+        "exit": 0,
+        "log": "logs/Autonomous.log",
+        "log_sha256": "87fe9e6d2dc2bc1adeba874aa35abb949723005216ddf793f231e1e7b058f568",
+        "source_sha256": "b4b69b969439b05153fb7f08536d0330baf9a0ec7f77a8bf5dbdf7488b88f5e5",
+        "vo_sha256": "2d54708fd205decbd730acefd2deb11706947b13f73bb200b1979cd98269d037",
+        "closed_reports": 2
+      },
+      "Returned": {
+        "command": [
+          "bash",
+          "/Users/akuklev/air/pts-rk/_build/step2-amortized-copies/check.sh",
+          "Returned.v"
+        ],
+        "start": "2026-11-29T11:43:51.801538+00:00",
+        "finish": "2026-11-29T11:44:05.268693+00:00",
+        "seconds": 13.467,
+        "exit": 0,
+        "log": "logs/Returned.log",
+        "log_sha256": "8a65e0f862810c9efcfa50578437ec5ba86bccd00c4440724bf73ea197f819e1",
+        "source_sha256": "f3f44938b2a5330de6d2d5f94136efe3ef0532612f565da138114a2974ac768b",
+        "vo_sha256": "0b5cd1d43183e33512d6c5cd499104886862fc2d70591c2cdd20a90f93fc38ee",
+        "closed_reports": 2
+      },
+      "supplementary-kernel": {
+        "command": [
+          "bash",
+          "/Users/akuklev/air/pts-rk/_build/step2-amortized-copies/check.sh",
+          "kernel",
+          "Stdlib.Arith.PeanoNat",
+          "Corelib.ssr.ssrunder",
+          "-norec",
+          "Copies.Autonomous",
+          "-norec",
+          "Copies.Returned"
+        ],
+        "start": "2026-11-29T11:44:05.271004+00:00",
+        "finish": "2026-11-29T11:44:42.412577+00:00",
+        "seconds": 37.142,
+        "exit": 0,
+        "log": "logs/supplementary-kernel.log",
+        "log_sha256": "7da91cddba969351c2011043a3b0ad3a78937776df3f20788dfd7a235c01b406"
+      }
+    },
+    "recursive_receipt_sha256": "e378040517bacccfbb634102610cd3dafacefd2573de776412cf096f34cecbbc",
+    "complete_manifest_sha256": "45fd411c06323d804a9d9abeee616a46fa328b69aa271c8f9b2ffe2c37dcb121",
+    "finished": "2026-11-29T12:08:12.542423+00:00",
+    "parent": "SelectedOriginal.Edges, SelectedOriginal.Funded, independent original checker and greedy pass libraries",
+    "theorem": "Copies.Returned.paid_copies",
+    "cost": {
+      "initial": 531,
+      "bank": 666,
+      "final": 719,
+      "allowance": 1100,
+      "margin": 381,
+      "source_word": 536,
+      "physical_radius": 510,
+      "all_seven_physical_tables": 514
+    },
+    "scope": "Object-indexed copied dependent redexes in one actual greedy sweep at depth three",
+    "development_notes": [
+      "bank.01.log records an initial Rocq syntax error; the wrapper did not retain the compiler status.",
+      "Initial verification setup could not launch opam on PATH. The final driver reads the pinned switch-state."
+    ],
+    "archive": "amortized-copies.tar.gz",
+    "archive_sha256": "5352d11d34c55c38ef4bfde2168827470118d2babba7f87ec0296b27ee834bf8",
+    "archive_bytes": 1506390,
+    "verified_sources": {
+      "Bank": "6c39ce3dbc9128b294c0692757cba0ab687eae859fb2a956daa3a267b2944583",
+      "Pass": "13a2c742073ab28f6b7ff58313b64ed2bb00457d8612d153287a7c6d98e86db4",
+      "Word": "a55426b200150b09d0b453059644b31ea1a091e20b9943c6836abdb4e35ce8ed",
+      "Fold": "5e3abc54a681cf5fae4cc082c6e6a78433b24f0d9456d42bbde1e4d7dfce42a6",
+      "Pattern": "1698ea4ffbba90261b4fb34c35c7f690585f260369af4b0b388c208467200eb4",
+      "Pair": "d48dd52a33304bb3a7679a5b518df64a7a4247b97f29de08f02e1d6c1fa312e5",
+      "Endpoint": "2a54d35fa6e8b2385dc2052886fda3cee2be67e3c4f54df274b9d77f53661d37",
+      "Generate": "bc3f16d37d0a75fec291358a99ef2f6b995d7e76b1563f196a4eab307d1c061f",
+      "Sealed": "d7421070321e7910e2e2310c0a4d4eebae3dc91ff86a8746018252a99268bab7",
+      "Discriminate": "0d67978b3226c9d32ec3fae799ea8a434970a73600c69b2131632b6d4e03754f",
+      "Run": "e034dc8b9f15fa3c87a8daaac70332577b124db533485ba3e208f76773921ce8",
+      "Result": "3e8235b94c0e623833346500e00dc285bd9921c4aff69794b7b407a8df481ba9",
+      "Window": "c8a8bdd0cdc4b1fefd5bfd2825c6c5b5c4888fd0039a2312d29f2c4f46ec3cd7",
+      "Native": "d53f0651a33c8f3a8b11e2ef081a9241eeb2a5a2e02f1c731367266a5ae3d982",
+      "Heights": "069b92eae1e9f74908fe65445ca29249a1baa5dbee2d271a280353fc27fa1d19",
+      "Autonomous": "b4b69b969439b05153fb7f08536d0330baf9a0ec7f77a8bf5dbdf7488b88f5e5",
+      "Returned": "f3f44938b2a5330de6d2d5f94136efe3ef0532612f565da138114a2974ac768b"
+    }
+  },
+  "archive": "paid-parallel-copies.tar.gz",
+  "archive_sha256": "5352d11d34c55c38ef4bfde2168827470118d2babba7f87ec0296b27ee834bf8"
+}

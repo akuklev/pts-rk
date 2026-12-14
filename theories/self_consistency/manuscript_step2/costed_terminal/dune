@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptCostedTerminal)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency PTSrk.FiniteObservations ManuscriptObservationCost
+  ManuscriptArithmeticEquations ManuscriptArithmeticTyping ManuscriptArithmeticTerminal ManuscriptArithmeticTransport))

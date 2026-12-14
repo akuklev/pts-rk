@@ -1,0 +1,4 @@
+(rocq.theory
+ (name ManuscriptFormationStages)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency SourceInduction ManuscriptFundedBoard))

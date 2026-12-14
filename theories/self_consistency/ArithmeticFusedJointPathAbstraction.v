@@ -2,7 +2,7 @@
     codomain premises. The body and classifier use the same extended
     context at each reached vertex, including the final observation. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionOrder
  ArithmeticAdditionCancellation ArithmeticSuccessorDeductions ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticLocalAssignments ArithmeticCheckerProgram
@@ -45,7 +45,7 @@ Local Abbreviation ctx p n D:=(fact (Q.scope_table (W.core (world p))) (Succ (Q.
 Local Abbreviation normal_state p:= (A.state (W.core (world p)) (ArithmeticFusedJointPathLambda.width0 p)
  (ArithmeticFusedJointPathLambda.nodes p) (ArithmeticFusedJointPathLambda.nt p)
  (ArithmeticFusedJointPathLambda.supp p) (ArithmeticFusedJointPathLambda.st p)).
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let h':=constr:(and_right _ _ _ h) in field h'].
+Import EAProofTactics.ProjectField.
 
 Definition payload p pc base D b t B i j:=And (ArithmeticFusedJointPathLambda.resources p i)
  (And (ArithmeticFusedJointPathClassifier.resources pc j)

@@ -2,7 +2,7 @@
     fields are ORIGINAL source data and the captured environment; observers
     and clocks stay fixed. Every witness bound follows from the actual return. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticFormulaActions
  ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticPairDeductions ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax
  ArithmeticBoundedBlockMapping ArithmeticLocalAssignments ArithmeticWitnessAssignments ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypingOffsetParameters
@@ -12,7 +12,7 @@ Module ArithmeticFusedCapturedMemory.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Definition box O J m:=ArithmeticFusedZeroSelection.sum [m;ArithmeticFusedAtomicAppendBudget.budget m;normal_bound O;normal_bound J].
 Lemma box_ren O J m f:rename_term f (box O J m)=box (rename_parameters f O) (rename_parameters f J) (rename_term f m).
 Proof. unfold box;cbn [ArithmeticFusedZeroSelection.sum fold_right rename_term];rewrite ArithmeticFusedAtomicAppendBudget.budget_ren;reflexivity. Qed.
@@ -164,7 +164,6 @@ Proof.
  unfold inst in E;rewrite !origin_sub,!parameters_inst,!ArithmeticTypingOffsetParameters.parameters_inst,!ArithmeticEquality.instantiate_shift_term in E;
  cbn [subst_term replace_zero] in E;exact (E EQ H).
 Defined.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let A:=constr:(and_right _ _ _ H) in field A].
 Definition origin_intro G O K P Q m tick n D u V q k C E t B
  (H:derives G (origin_point O K P Q m tick n D u V q k C E t B)):
  derives G (origin O K P Q m tick n D u V).

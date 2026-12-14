@@ -2,7 +2,7 @@
     product constructor at its actual output. Numeric maxima always come
     from the same original product firing. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer
  ArithmeticCapturedBinderRows ArithmeticFusedPathDeclarationProductSite ArithmeticFusedPathDeclarationProductSource ArithmeticFusedPathDeclarationProductWindow
  ArithmeticFusedPathDeclarationVariableRank ArithmeticFusedPathDeclarationSortRanks ArithmeticFusedPathDeclarationSquarePrice ArithmeticFusedSymbolicOffsetRoot
@@ -20,8 +20,8 @@ Local Abbreviation cfg:=ArithmeticFusedSymbolicOffsetSite.config. Local Abbrevia
 Local Abbreviation bp:=ArithmeticFusedPathDeclarationSquarePrice.bounds. Local Abbreviation fund:=ArithmeticFusedPathDeclarationSquarePrice.radius. Local Abbreviation ceil:=ArithmeticFusedPathDeclarationProductWindow.ceiling.
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf. Local Abbreviation op:=ArithmeticCapturedBinderRows.row.
 Local Abbreviation src:=ArithmeticFusedPathDeclarationProductSource.fields. Local Abbreviation srt:=(unary TSort). Local Abbreviation var:=(unary TVar). Local Abbreviation ext:=(binary GExtend). Local Abbreviation pi:=(binary TPi).
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
-Local Ltac take m h law:=let a:=fresh in pose proof(m _ h)as a;rewrite law in a;exact a.
+Import EAProofTactics.ProjectField.
+Local Ltac take m h law := ea_transport m h law.
 Local Ltac eqs:=repeat first[split|exact tt|apply eq_reflexivity|assumption].
 Local Opaque iterate.
 Record resources G Q K N F T A budget v r:=Resources {

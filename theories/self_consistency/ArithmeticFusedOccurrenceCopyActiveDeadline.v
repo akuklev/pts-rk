@@ -2,7 +2,7 @@
     tree from the active copy. The binary edge separately asks for the
     preceding operand or retained callee body at the original caller. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticRankedRedexProgram ArithmeticUniformStampObservers ArithmeticUniformRankedNodes ArithmeticUniformSweepWitness
  ArithmeticUniformSweepSite ArithmeticUniformSweepBetaSource ArithmeticUniformSweepProvenance ArithmeticUniformContractumSupply ArithmeticUniformSweepBeta
  ArithmeticFusedSelectedOrigins ArithmeticFusedSelectedOriginRules ArithmeticFusedOccurrenceCopyBetaEdge ArithmeticFusedOccurrenceCopyUniform
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryA
  ArithmeticFusedOccurrenceCopyActiveSite ArithmeticFusedOccurrenceCopyOperand ArithmeticFusedOccurrenceCopyTreeLive.
 Module ArithmeticFusedOccurrenceCopyActiveDeadline.
 Import ListNotations ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
- ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram.
+ ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram EAProofTactics.ProjectGet.
 Local Abbreviation lexical:=ArithmeticFusedSelectedOrigins.motive. Local Abbreviation observed:=ArithmeticFusedOccurrenceCopyDeep.observed.
 Local Abbreviation step:=ArithmeticUniformSweepWitness.transition. Local Abbreviation core Q:=(ArithmeticFusedOccurrenceCopyMotive.linked(ArithmeticFusedOccurrenceCopyDeep.nested lexical Q)Q).
 Local Abbreviation body:=ArithmeticFusedOccurrenceCopyActive.motive. Local Abbreviation operand:=ArithmeticFusedOccurrenceCopyOperand.motive.
@@ -22,7 +22,6 @@ Local Abbreviation cert:=ArithmeticUniformContractumSupply.certified. Local Abbr
 Local Abbreviation good:=ArithmeticFusedOccurrenceCopyTreeLive.good. Local Abbreviation routes:=ArithmeticFusedOccurrenceCopyBetaEdge.routes.
 Definition fields p s r L d C:=slots(table p s r d C)(ArithmeticFusedOccurrenceCopyOperand.extras L(s 1)(r 6)(r 7)(s 7)).
 Definition coverage G Q p s r L d C:=ArithmeticFusedOccurrenceCopyInduction.coverage G Q(body Q operand 10)10 p(fields p s r L d C).
-Local Ltac get H:=first[exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem contractum G Q A p q d v s r L C a h (S:site G(observed A Q)p q d(op v)s(r 9))
  (V:derives G(call(observed A Q)p d v s r))(F:frame G p v s d r L)
  (cp:derives G(cert(worker p s r d)C a h))(N:derives G(post p s r d a h))

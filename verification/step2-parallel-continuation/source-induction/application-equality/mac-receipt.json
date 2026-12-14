@@ -1,0 +1,39 @@
+{
+  "loaded": 4596,
+  "checked": 107,
+  "reports": {
+    "ApplicationEqualityRows": 1,
+    "ApplicationEqualityTransport": 2,
+    "ApplicationEquality": 2,
+    "Probe": 2
+  },
+  "supplemental": [
+    "CancelDetour.Circuit",
+    "CancelDetour.Instructions",
+    "LocalLookup.PassAppTransport",
+    "LocalLookup.PassCast",
+    "LocalLookup.PassFamilyDiagram",
+    "LocalLookup.PassFamilyFire",
+    "LocalLookup.PassFamilyGuards",
+    "LocalLookup.PassFamilyInputs",
+    "LocalLookup.PassFormedApp",
+    "LocalLookup.PassInstance",
+    "LocalLookup.PassOne",
+    "LocalLookup.PassProductApp",
+    "LocalLookup.PassResultScope",
+    "LocalLookup.PassValueScope",
+    "SubApplication.Application",
+    "SubApplication.Caller",
+    "SubApplication.Public",
+    "SubApplication.Slack"
+  ],
+  "uncovered": 0,
+  "prior_manifest_sha256": {
+    "source-induction": "e6b6ba8f7456b82799870b6d236e0bf35790b34fb3d567509a5ebd273e783c76",
+    "certified-public-root": "ba09442cd8c6c6fbb01f28fec0232be0d81ab283bb7ace554eb28cf68f5d623f",
+    "parallel-digit/verified/inputs.json": "cef6b7f425289f4336c73e2ca92bfacfe59e74d13ce15ec917dae6e0df6c6989"
+  },
+  "same_pristine_footer": true,
+  "coverage_sha256": "43fe33fd2ad0aa1fb656d9eff77b61a8073f61f7c8a0efd7ab8751d3ce3a688d",
+  "directory": "/Users/akuklev/air/pts-rk/_build/app-equality.xZh8fYzb/accept-cg4agvy7"
+}

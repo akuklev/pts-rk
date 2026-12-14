@@ -1,0 +1,92 @@
+[
+  {
+    "run": "run.LLDdK1",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_induction/ApplicationEqualityTransport.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/Joint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/full_substitution/caller/Caller.vo",
+    "start": "2026-12-02T15:02:49Z",
+    "end": "2026-12-02T15:02:51Z",
+    "exit": 1,
+    "log_sha256": "260dd8ea84d1e531a0cefa9c83bc38e8797f817cebcb7f464593497b4510d45d",
+    "first_error": "Error: Don't know how to build"
+  },
+  {
+    "run": "run.P3vCFZ",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/Joint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/full_substitution/caller/Caller.vo",
+    "start": "2026-12-02T15:05:22Z",
+    "end": "2026-12-02T15:05:25Z",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "first_error": null
+  },
+  {
+    "run": "run.kRRSep",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Logical.vo",
+    "start": "2026-12-02T15:16:48Z",
+    "end": "2026-12-02T15:17:19Z",
+    "exit": 1,
+    "log_sha256": "78fbcb1ac742978b4573bb5db97efa7a6176b838cc67b6ff8175714cac7d5070",
+    "first_error": "Error: Cannot load ManuscriptFormationHeight.Depth: no physical path bound to"
+  },
+  {
+    "run": "run.EwHvpG",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Logical.vo",
+    "start": "2026-12-02T15:18:33Z",
+    "end": "2026-12-02T15:19:06Z",
+    "exit": 0,
+    "log_sha256": "66000bb881e9e4201e466e74c38520d32f9c910085b46200e50eb0de7314aaaf",
+    "first_error": null
+  },
+  {
+    "run": "run.r5SZAt",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Classifier.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Logical.vo",
+    "start": "2026-12-02T15:21:34Z",
+    "end": "2026-12-02T15:23:02Z",
+    "exit": 0,
+    "log_sha256": "8fcfdc02c7bd3cb15169e80ceb9422e91e1729b471786815862b2c3f15f90c81",
+    "first_error": null
+  },
+  {
+    "run": "run.BKMD4T",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Ticket.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta/Classified.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/conversion/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Propagation.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Projection.vo",
+    "start": "2026-12-02T15:33:18Z",
+    "end": "2026-12-02T15:35:00Z",
+    "exit": 1,
+    "log_sha256": "1e65ccec29d79461a34d081e9fcc6bb881a5f1437d053f357264e50ef7f7cbcb",
+    "first_error": "Error: Dependency cycle between:"
+  },
+  {
+    "run": "run.v49rUb",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/caller/Nested.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta/Classified.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/conversion/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Propagation.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Projection.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Ticket.vo",
+    "start": "2026-12-02T15:34:46Z",
+    "end": "2026-12-02T15:34:46Z",
+    "exit": 1,
+    "log_sha256": "a7a7beaba59fac566eaef45a64f84a6bc890bda29fde34c35a86629d298f96e2",
+    "first_error": "Error: Another Dune instance is currently running. Aborting..."
+  },
+  {
+    "run": "run.juzr1u",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/caller/Nested.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta/Classified.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/conversion/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Propagation.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Projection.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Ticket.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder_transport/Endpoint.vo",
+    "start": "2026-12-02T15:35:37Z",
+    "end": "2026-12-02T15:36:56Z",
+    "exit": 1,
+    "log_sha256": "de11e88c7d46efc750a8bdb1ff1572ba1948e2e214fe91010865b282b009bc24",
+    "first_error": "Error: Cannot load ManuscriptSourceDescendants.Binary:"
+  },
+  {
+    "run": "run.4XaYVe",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/caller/Nested.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/caller/FromParts.vo",
+    "start": "2026-12-02T15:37:23Z",
+    "end": "2026-12-02T15:37:53Z",
+    "exit": 1,
+    "log_sha256": "fa14df24e5b1c53259d477205caa51bb76398eda5885d7edf7b4a7a9bb7addbe",
+    "first_error": "Error: Syntax error: [ident] expected after [identref] (in [syntax_command])."
+  },
+  {
+    "run": "run.AA4hBq",
+    "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 2 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Bank.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Board.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Children.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Input.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Join.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Projection.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Rows.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application/Selected.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Guards.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Install.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Physical.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Plan.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Seed.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Ticket.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/application_family/Walk.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta/Classified.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta/Redex.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta/Rows.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta/Sides.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta_cut/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta_cut/Live.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta_cut/Physical.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/beta_cut/Replay.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder_transport/Bank.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder_transport/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder_transport/Forest.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder_transport/Graft.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder_transport/Lambda.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder_transport/Node.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder_transport/Products.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder_transport/Projection.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder_transport/Select.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder_transport/SortProduct.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/binder_transport/SortSide.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/caller/Assembly.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/caller/FromParts.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/caller/Nested.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/caller/Projecting.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/conversion/Endpoint.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/conversion/Publish.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/conversion/Rows.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/conversion/Write.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Classifier.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Generic.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Logical.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Physical.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Ports.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Propagation.vo theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/rules/Stronger.vo",
+    "start": "2026-12-02T15:41:22Z",
+    "end": "2026-12-02T15:41:59Z",
+    "exit": 0,
+    "log_sha256": "ff98bf0883f0367fb88f7b6ace28cbb40acebb7e91cadfeb7c3036646a777305",
+    "first_error": null
+  }
+]

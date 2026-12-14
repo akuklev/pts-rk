@@ -1,0 +1,79 @@
+{
+  "archive_readback": true,
+  "archived_source_count": 15,
+  "closed": [
+    "ManuscriptFinalRemaining.Endpoint.consistency_from_binders"
+  ],
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "coverage_sha256": "1d2ea157a432f18d5f51c3f641b7d46ad4b4cf3cb3f6e3dc558e29a9655a9713",
+  "direct": 17,
+  "evidence_archive_sha256": "e74da02dd7fe239f1bd95138652c6ac7a964483e7245a731138604a3dde43799",
+  "focus": 1,
+  "focus_roots": [
+    "ManuscriptFinalRemaining.Endpoint"
+  ],
+  "freeze_sha256": "955c9e4c087d897ab9b4c98d17e3c9ce894eabb7f65f4bbfd7b710dc14990252",
+  "loaded": 4723,
+  "normal": {
+    "exit": 0,
+    "extra": [],
+    "manifest": 1,
+    "not_explicit": [],
+    "requested": 1,
+    "runs": [
+      {
+        "command": "opam exec -- timeout 1200 dune build --root /Users/akuklev/air/pts-rk --build-dir /Users/akuklev/air/pts-rk/_build/nov30-source-pass-scope/build --display=short --no-buffer -j 8 theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/changed/Endpoint.vo",
+        "elapsed_seconds": 211,
+        "end": "2026-12-02T19:56:21Z",
+        "errors": [],
+        "exit": 0,
+        "log_sha256": "fd6ae3b93a123f7acc2daf74322c4179f2c4132fd4133b9ce47bec2a755a78ac",
+        "requested": [
+          "theories/self_consistency/manuscript_step2/source_coherence/formation_depth/operator/equality/final_completion/changed/Endpoint.vo"
+        ],
+        "run": "run.NsGwcA",
+        "start": "2026-12-02T19:52:50Z"
+      }
+    ]
+  },
+  "parents": {
+    "/Users/akuklev/air/pts-rk/docs/direct-r-handoff/verification/step2-parallel-continuation/paired-writer/signed": "b1000efaa9396c8af8761a8385fa50238156dde185ec27d00d2db6dcf2dc2ec9"
+  },
+  "previous_receipt_sha256": "b1000efaa9396c8af8761a8385fa50238156dde185ec27d00d2db6dcf2dc2ec9",
+  "prior_only": 4706,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_count": 150,
+  "probes": {
+    "Surface-probe": {
+      "closed": 1,
+      "job": "Surface-1",
+      "log": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "source": "6e19dde8f748213679b1b5ab2afc0d6824579742216fd49665b2453daa05a40e"
+    }
+  },
+  "project_source_count": 4522,
+  "registered": 1,
+  "registrations": 1,
+  "reports": 1,
+  "source_archive_sha256": "8f4bc12791eb732e27a7bef7e2ebf303c6bbf5a2e99a107abe49593a4fcb8668",
+  "specimens": {},
+  "target_sha256": "fa70be84d75b386a89b58b978989270c08be00f2ff17df9c9088eb2ff80b5a15",
+  "uncovered": 0,
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  },
+  "weekly": {
+    "cap": 40,
+    "latest": [
+      "2026-12-02T19:57:09.098Z",
+      39.0
+    ],
+    "peak": 39.0,
+    "start": 30
+  }
+}

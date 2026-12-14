@@ -1,7 +1,7 @@
 (** The annotation and binder body advance at the same actual insertion,
     using the same shifted declaration in the typing and child context. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticTypingOffsetParameters ArithmeticTypingOffsetOrigin
  ArithmeticFusedFutureFrameEntries ArithmeticFusedFutureFamilyContext ArithmeticFusedFutureWindow
@@ -25,7 +25,7 @@ Local Abbreviation ext:=(binary StructuralCodes.GExtend).
 Local Abbreviation sort:=(unary StructuralCodes.TSort).
 Local Abbreviation node:=ArithmeticFusedInsertionPaths.node.
 Local Abbreviation off:=ArithmeticTypingOffsetOrigin.offset.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let J:=constr:(and_right _ _ _ H) in field J].
+Import EAProofTactics.ProjectField.
 
 Section Physical.
 Variables (G:list formula) (s:setup) (v:frame) (w Z:term)

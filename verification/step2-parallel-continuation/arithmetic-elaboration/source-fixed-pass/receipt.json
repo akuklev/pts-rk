@@ -1,0 +1,25 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/source-fixed-pass-iugwq3zr",
+  "platform": "darwin",
+  "source_sha256": "a7c9242722e24c92735e1c9742b40cfdd2be0deb3a43c2d3c3ab1d7cd5db13f8",
+  "compile_reports": 5,
+  "loadpath_sha256": "55c2ce57f36ff267f7897a4b395bd2d5867a7c271726d349203ebd237d18bff5",
+  "probes": [
+    "run_wires",
+    "run_depth",
+    "run_graph",
+    "run_table",
+    "from_packet",
+    "from_original",
+    "from_query",
+    "matrix",
+    "closed"
+  ],
+  "fully_checked": 2027,
+  "pristine_checked": 150,
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "933658a4fcff709b822f3867d1a7872c17cff86ba0766fba7c5e782ec61b8f63",
+  "driver_sha256": "d4384497d52aca9ea402b95df54b0cbe09a2fb33466174759c34911c83dc0a4a",
+  "evidence_sha256": "86fdf451beded6667210bfd10c13dfa9fc7ed485a395505f37edf811ad62c987"
+}

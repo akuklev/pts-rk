@@ -2,7 +2,7 @@
     real offset valuation in the destination context. Product descent
     keeps the same three checkers, original clock and context window. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticCapturedBinderRows ArithmeticFusedPathDeclarationApplicationSource ArithmeticFusedPathDeclarationProductWindow ArithmeticFusedPathDeclarationSquarePrice
  ArithmeticFusedSymbolicOffsetEvidence ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicVariableDepth ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicOffsetTemplate
@@ -25,7 +25,7 @@ Local Abbreviation pt:=ArithmeticFusedSymbolicOffsetEvidence.point. Local Abbrev
 Local Abbreviation val:=ArithmeticFusedSymbolicVectorClock.value. Local Abbreviation assign:=ArithmeticFusedSymbolicVectorClock.assignment.
 Local Abbreviation up:=ArithmeticClauseFormula.up. Local Abbreviation orig:=ArithmeticFusedSymbolicOffsetTemplate.original. Local Abbreviation off:=ArithmeticFusedSymbolicOffsetTemplate.offset.
 Local Abbreviation bp:=ArithmeticFusedPathDeclarationSquarePrice.bounds.
-Local Ltac field h:=first[exact h|exact(and_left _ _ _ h)|let a:=constr:(and_right _ _ _ h)in field a].
+Import EAProofTactics.ProjectField.
 Local Opaque iterate.
 Definition slots j n C k u t c x h z D V (i:nat):=nth i[j;n;C;k;u;t;c;x;h;z;D;V]Zero.
 Definition state Q K N F v (r s:nat->term):=And(Le(s 0)(low Q))(And(occ Q(s 0)(Succ(s 1))(s 2)(s 5)(srt(s 6)))

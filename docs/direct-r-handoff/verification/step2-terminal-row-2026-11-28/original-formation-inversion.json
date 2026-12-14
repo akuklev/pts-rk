@@ -1,0 +1,25 @@
+{
+  "scope": "Uniform inversion at an original projected formation label including an original conversion boundary. Bounded destination read for its proper equality child remains open.",
+  "exits": {
+    "Frontier.20": 0,
+    "Forced.3": 0,
+    "Instance.1": 0,
+    "Link.3": 0,
+    "Sibling.1": 0,
+    "Reject.2": 1,
+    "kernel": 0,
+    "native-recursive": 0,
+    "pristine-recursive": 0,
+    "ea-recursive": 124
+  },
+  "source_sha256": {
+    "Forced.v": "af83643ebed022ff129f8cb731599398e9995e93cca9e8bfd31dd25153a7ca1b",
+    "Link.v": "2924882496f057d8324ac522bcef980bcc40869f217fa66ce4ef4354dc00ff9f",
+    "Instance.v": "9df76ccada013353fce91f6454e3aeffccf518a573fb1d580464af44b18d071f",
+    "Frontier.v": "e9d768c14687925e7ce4534fef67b0e0876df99b33bb67aa4c3e1894e967225f",
+    "Reject.v": "064d912e2999ced1c811e4683ed9071f9f15da14d4d94a950d00785c528048f8",
+    "Sibling.v": "6fcc6f7f80db8aea0c060a3fd678c256a8bd02bdd4c42764dfae10e005ccbd5f"
+  },
+  "archive": "original-formation-inversion.tar.gz",
+  "archive_sha256": "c2b7e3e6cee217895f562eeedefb10609c0437aecaa577a3197a403b1d6ffec6"
+}

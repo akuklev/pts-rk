@@ -2,7 +2,7 @@
     actual closure. Reconstruct the old lookup at the same index, then use
     the worker's ordinary map to compare its value with the new lookup. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryProgram
  ArithmeticHereditaryFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedShiftLambda
@@ -30,7 +30,7 @@ Local Abbreviation bnd:=ArithmeticFusedAtomicAppendBudget.budget.
 Local Abbreviation get:=ArithmeticTypedEnvironmentSyntax.get.
 Local Abbreviation scoped:=ArithmeticTypedEnvironmentSyntax.scoped.
 Local Abbreviation lam:=ArithmeticTypedEnvironmentSyntax.lambda.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let v:=constr:(and_right _ _ _ H) in field v].
+Import EAProofTactics.ProjectField.
 
 Definition two G W c k E F i x y (m:derives G (C.conditions W)) (map0:derives G (T.mapped (tr W) c E F))
  (before:derives G (S.images (K W) k E)) (bound:derives G (Le (Succ i) k))

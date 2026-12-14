@@ -3,7 +3,7 @@
     condition lets path induction recover the parent declaration from
     the child's own well-formedness. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceLeafPackets ArithmeticTypedSourcePackets ArithmeticTypingOffsetParameters ArithmeticProjectedBinderOffsets ArithmeticProjectedBinderBudget
  ArithmeticProjectedBinderWeakening ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicOffsetEvidence ArithmeticFusedSymbolicOffsetMove ArithmeticFusedSymbolicOffsetDeclaration
@@ -20,7 +20,7 @@ Local Abbreviation src:=ArithmeticProjectedBinderOffsets.origin. Local Abbreviat
 Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation ev:=ArithmeticFusedSymbolicOffsetEvidence.evidence. Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf.
 Local Abbreviation dep:=ArithmeticFusedSymbolicVariableDepth.depth. Local Abbreviation win:=ArithmeticFusedSymbolicTargetWindow.window. Local Abbreviation rad:=ArithmeticFusedSymbolicTargetWindow.radius.
 Local Abbreviation width:=ArithmeticProjectedBinderBudget.depth. Local Abbreviation data:=ArithmeticProjectedBinderBudget.data.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let pp:=constr:(and_right _ _ _ h) in field pp].
+Import EAProofTactics.ProjectField.
 Definition config Q F T A v (r:nat->term):=And (conditions Q)(And (conditions(target F T A))(And (alloc F v)
  (And (Le (syntax_bound Q)v)(And (Le (normal_bound Q)v)(src F (r 0)(r 1)(r 2)(r 3)(r 7)(r 8)))))).
 Lemma config_ren Q F T A v r f:rename_formula f(config Q F T A v r)=config (rename_parameters f Q)(O.rename_parameters f F)(rn f T)(rn f A)(rn f v)(ren f r).

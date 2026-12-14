@@ -1,0 +1,50 @@
+{
+  "base": "2990dd55",
+  "toolchain": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-remote/issued-child",
+  "compile": {
+    "ArithmeticDevelopedRegionalChildQuery": {
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedRegionalChildQuery.v"
+      ],
+      "utc_start": "2026-11-29T05:01:17.588119+00:00",
+      "utc_end": "2026-11-29T05:02:09.178282+00:00",
+      "seconds": 51.59,
+      "exit": 0,
+      "log_sha256": "eaf75476d2cca35b678d1a2bcd9973c9a2a424f5421b3d5933a60015e270d3dd",
+      "source_sha256": "0662948c2e9d6a7dd564d160c3eb9f97d84fb5b95a111440a1d2726410512a5f",
+      "object_sha256": "018740c2fbb1d2561768f1a0d70508bd73a6fea15023a013449621aac7e3d1eb",
+      "closed": 9
+    },
+    "ArithmeticDevelopedIssuedChild": {
+      "command": [
+        "bash",
+        "check.sh",
+        "ArithmeticDevelopedIssuedChild.v"
+      ],
+      "utc_start": "2026-11-29T05:02:09.186183+00:00",
+      "utc_end": "2026-11-29T05:02:27.586365+00:00",
+      "seconds": 18.4,
+      "exit": 0,
+      "log_sha256": "5b34a8a250bb4872f56b98cac133eb5e33a008847467ba48b16562942620530a",
+      "source_sha256": "a8f8ce96b0616e5ac08dc1508463a8e4f26a7e745ddfa20658d3bd866eed9869",
+      "object_sha256": "4f735e4a2006cdc90561cc556526c31044df6b02931f5d00e354d3517e626f79",
+      "closed": 3
+    }
+  },
+  "kernel": {
+    "command": [
+      "bash",
+      "kernel.sh"
+    ],
+    "utc_start": "2026-11-29T05:02:27.591835+00:00",
+    "utc_end": "2026-11-29T05:02:39.061981+00:00",
+    "seconds": 11.47,
+    "exit": 0,
+    "log_sha256": "9da2e3429424995859fe7d73b8104302f1266a444d04d0f15b662723784d783c"
+  },
+  "archive_sha256": "ae5d21cef283e1d648d6b29c783ea85337a6d51fa15e85f78da5ca39c752b75a",
+  "scope": "Fresh source compilation, assumption reports, and a focused kernel check of the listed roots."
+}

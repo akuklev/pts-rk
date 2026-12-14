@@ -3,7 +3,7 @@
     insertion. Rank-zero downward replay returns the result to the observer
     that already holds the old environment. This works for nonidentity images. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticOrderDeductions ArithmeticDomainDeductions ArithmeticFormulaActions ArithmeticAdditionCancellation ArithmeticCallBounds ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticModelCarrier ArithmeticHereditaryProgram ArithmeticHereditaryFacts
  ArithmeticHereditaryCarrier ArithmeticHereditaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticHereditaryNormalOperations
@@ -17,12 +17,11 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticDomainDeductions.ArithmeticDomainDeductions ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryProgram.ArithmeticHereditaryProgram
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax EAProofTactics.ProjectGet.
 Local Abbreviation src:=ArithmeticWorkerConstructionSetup.source.
 Local Abbreviation aux:=ArithmeticWorkerConstructionSetup.transport.
 Local Abbreviation csize P:= (ArithmeticHereditaryNaturalitySetup.completion_bound (aux P)).
 Local Abbreviation Ext:=(binary GExtend).
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let K:=constr:(and_right _ _ _ H) in get K].
 Definition temporary G P r n k E u t v s (M:derives G (ArithmeticWorkerConstructionSetup.conditions P))
  (old:derives G (replaced (src P) r n E t v)) (SE:derives G (scoped (src P) n (Succ k) (Ext E u)))
  (SH:derives G (ArithmeticWorkerConstructionSyntax.shifted P Zero t s)) (BS:derives G (Le s (ArithmeticWorkerConstructionSyntax.range_bound P))):

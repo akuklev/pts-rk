@@ -1,0 +1,83 @@
+{
+  "article": "internal-consistency/internal-consistency_upd.tex",
+  "source_sha256": "a208fc4843e83552f872db0ab66d218d3d9a52e5506e199d8849fb71bd971ce0",
+  "pdf_sha256": "936ed8c39180ddd0279b78c9d1780137662d9697475fed254ed1f48edd072d14",
+  "build_command": "bash internal-consistency/build.sh --updated",
+  "exit": 0,
+  "build_directory": "/tmp/pts-rk-internal-paper.Ua0xjw",
+  "latexmk": "4.88",
+  "LuaHBTeX": "1.24.0",
+  "pages": 17,
+  "verbatim_extracts": 33,
+  "pdf_badges": 77,
+  "badge_targets": 76,
+  "source_attachment_read_back": true,
+  "layout": {
+    "page_1": "Theorem 1 and AI-Use Disclosure",
+    "page_2": "Theorem 2",
+    "missing_characters": 0,
+    "overfull_boxes": 0
+  },
+  "ascription": {
+    "source": "DirectStatement.v",
+    "argv_from": "direct/evidence.tar.gz!DirectConstructiveWindow.DirectStatement.json",
+    "replacement_last_argument": "fresh scratch copy of DirectStatement.v",
+    "compiler": "Rocq 9.2",
+    "exit": 0,
+    "closed_reports": 4,
+    "log": "direct-paper-ascription.log.gz",
+    "log_sha256": "6ff79bf03a2dcdd73b16bb312e16c6e1f175722003bc7c15411acc0cc051fad5",
+    "baseline": "direct/receipt.json"
+  },
+  "wasm": {
+    "assembler": "WABT 1.0.39",
+    "module_bytes": 1635,
+    "module_sha256": "0b19b43869c9b05a19ece24aeb709cdc6428989a1f46bcb71dd4c9aee1411b83",
+    "harness": "docs/direct-r-handoff/verification/direct-binary/check.mjs",
+    "inputs": "direct-window/evidence.tar.gz",
+    "results": {
+      "witness.bin": 1,
+      "formation.bin": 1,
+      "wrong-query.bin": 0
+    },
+    "exit": 0
+  },
+  "editorial_revision": {
+    "source_sha256": "f391830bedadeef7ef9a68c44eafeb2fd1ba2287aab5518bded7f62c8e5d82e1",
+    "pdf_sha256": "807d38f8419dfb297990724b5de11ca3cb47a87a2f59150894f9cff36191cb4e",
+    "build_directory": "/tmp/pts-rk-internal-paper.P6OQKC",
+    "command": "bash internal-consistency/build.sh --updated",
+    "exit": 0,
+    "pages": 18,
+    "verbatim_extracts": 34,
+    "pdf_badges": 82,
+    "badge_targets": 81,
+    "source_attachment_read_back": true,
+    "page_one": [
+      "Theorem 1 (Internal consistency)",
+      "checker timing",
+      "GPT6.2 Astra disclosure"
+    ],
+    "page_two": "Theorem 2 and Corollary 1 (Direct transfer for logic-free ERA)",
+    "overfull_boxes": 0,
+    "missing_characters": 0,
+    "timing": {
+      "version": "v20.2.0",
+      "cpu": "Apple M1 Pro",
+      "runs": 101,
+      "warmup": 20,
+      "median_ms": 0.040917,
+      "q1_ms": 0.0405,
+      "q3_ms": 0.042125,
+      "harness": "docs/direct-r-handoff/verification/direct-window/time-check.mjs",
+      "module_sha256": "0b19b43869c9b05a19ece24aeb709cdc6428989a1f46bcb71dd4c9aee1411b83",
+      "input_sha256": "90f016ab84b0bad725d3a4492552de6777fc97bc670663c70e0e1fc7f14cf6ef",
+      "repeat_median_ms": 0.053458
+    },
+    "equational_sources": {
+      "theories/CombinatoryLogic-rk/HornInternalSoundness.v": "0b67d831a800ad44a49cf4b309a1248ccbb964a08c8a729522890a4e83718634",
+      "theories/CombinatoryLogic-rk/HornProofEncoding.v": "194f5cd7cace20a0c662418c781735fce4158a4e076f6e06499a91556deb5cb6",
+      "theories/self_consistency/hw_transfer/Pi1Reflection/Equations.v": "b7967eae79e94b16964b585429702a54686f1c9e46674583f996b4f011e41eb9"
+    }
+  }
+}

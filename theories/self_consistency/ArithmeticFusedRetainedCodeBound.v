@@ -2,7 +2,7 @@
     Structural mass and sort payloads are carried through the actual shift;
     the final depth is charged to the same prepaid width. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticDomainDeductions
  ArithmeticFormulaActions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCallSyntax
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticModelCarrier ArithmeticOffsetSubstitutionSetup
@@ -30,7 +30,7 @@ Local Abbreviation code:=B.code.
 Local Abbreviation code_rename:=B.code_rename.
 Local Abbreviation count_lists:=B.count_lists.
 Local Abbreviation lists_rename:=B.lists_rename.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let Z:=constr:(and_right _ _ _ H) in field Z].
+Import EAProofTactics.ProjectField.
 Definition nodes P S W w:=Add (B.nodes S W w) (ArithmeticTermNodesProgram.query (cb P) (B.mass w)).
 Definition supports P W w:=Add (B.supports W w) (ArithmeticWorkerBodySortSupport.query (B.ceiling w) (cb P)).
 Lemma nodes_rename P S W w f:rename_term f (nodes P S W w)=nodes (Q.rename_parameters f P) (rename_term f S) (rename_term f W) (rename_term f w).

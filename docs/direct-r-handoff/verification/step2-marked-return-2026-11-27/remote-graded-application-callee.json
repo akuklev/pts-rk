@@ -1,0 +1,192 @@
+{
+  "closed_names": [
+    "ArithmeticDevelopedReadTreeApplicationCallee.at_lambda",
+    "ArithmeticDevelopedReadTreeOperatorTyping.operator",
+    "ArithmeticDevelopedReadTreeOperatorTyping.operand",
+    "ArithmeticDevelopedReadTreeOperatorProduct.at_grades",
+    "ArithmeticDevelopedReadTreeGradedApplication.at_original",
+    "ArithmeticDevelopedReadTreeFiringLambda.at_product"
+  ],
+  "local_verification_utc": "2026-11-28T13:01:56.739822+00:00",
+  "base": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "pins": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-prover": "meta.1",
+    "rocq-stdlib": "9.1.0"
+  },
+  "remote": "/home/akuklev/pts-rk-step2.QkHy3sCq/graded-application-callee-405b6aaf",
+  "snapshot_sha256": "405b6aafb4f9c3b13c1ccd40e3cd1a90fab1e7d8cdaf9e0fe821044a56f1bd10",
+  "archive_sha256": "4d20e0682953c90243354be2e7fe917f8dc8f7d50d607ea3c5b8d63180f4fcf3",
+  "tree": {
+    "files": 6111,
+    "sha256": "f075a92443b37426fbfcbcd8f4bf71b5dba17681ce0c4807829c71f0d090d90d"
+  },
+  "targets": {
+    "ArithmeticDevelopedReadTreeApplicationCallee": {
+      "exit": 0,
+      "seconds": null,
+      "rocq_actions": 1,
+      "target_action": "compiled",
+      "input_sha256": "e3011ba9e09b2a6a067e10aed1dc8a8d0c5b78132497e6959e7b8791be2cf561",
+      "object_sha256": "9ce2042dfeb43db1cfb3779087d769d5889b2f2c24dcf898f294af65f0d8ea67",
+      "object_bytes": 17692,
+      "closed": [
+        "ArithmeticDevelopedReadTreeApplicationCallee.at_lambda"
+      ]
+    },
+    "ArithmeticDevelopedReadTreeOperatorTyping": {
+      "exit": 0,
+      "seconds": null,
+      "rocq_actions": 1,
+      "target_action": "compiled",
+      "input_sha256": "afe76e0003cfa42cb766bc1749b6c952a29c7cdd5b16840057f660e1dac48f49",
+      "object_sha256": "17c813bc64cac828527925f46e8e4f1310b67f801c46473ef7bbdca57d47b664",
+      "object_bytes": 30114,
+      "closed": [
+        "ArithmeticDevelopedReadTreeOperatorTyping.operator",
+        "ArithmeticDevelopedReadTreeOperatorTyping.operand"
+      ]
+    },
+    "ArithmeticDevelopedReadTreeOperatorProduct": {
+      "exit": 0,
+      "seconds": null,
+      "rocq_actions": 1,
+      "target_action": "compiled",
+      "input_sha256": "61c4b951418a309f7f506f9ce7b8ce270de2e9468c0f9a0b6270ab4ed519fcdf",
+      "object_sha256": "5af1c3e159a9cf41b5b432eda2d8d444f7184d5bb3725738716f36e8edac50ce",
+      "object_bytes": 22665,
+      "closed": [
+        "ArithmeticDevelopedReadTreeOperatorProduct.at_grades"
+      ]
+    },
+    "ArithmeticDevelopedReadTreeGradedApplication": {
+      "exit": 0,
+      "seconds": null,
+      "rocq_actions": 1,
+      "target_action": "compiled",
+      "input_sha256": "b7bf07b328a66f5fc22ab693705312f62ef633b3712dc8e80a11048e5918e47a",
+      "object_sha256": "7c1e6fa92b17215fcf94bc81b4a550c795ef3328ed318d3a693427efedb1ec6e",
+      "object_bytes": 20716,
+      "closed": [
+        "ArithmeticDevelopedReadTreeGradedApplication.at_original"
+      ]
+    },
+    "ArithmeticDevelopedReadTreeFiringLambda": {
+      "exit": 0,
+      "seconds": null,
+      "rocq_actions": 1,
+      "target_action": "compiled",
+      "input_sha256": "ddbda03f3bcab2ef37002ca891ac2a7e99eeac0caedb45efb5cb5da9cce9a93f",
+      "object_sha256": "1d4c8c3e882197338c8c82e8a3f4e436bc2397913f82a11724f7e0f14922d096",
+      "object_bytes": 30250,
+      "closed": [
+        "ArithmeticDevelopedReadTreeFiringLambda.at_product"
+      ]
+    }
+  },
+  "group_build": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "dune",
+      "build",
+      "--root",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+      "--build-dir",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/build",
+      "--cache=disabled",
+      "--display=short",
+      "-j",
+      "8",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeApplicationCallee.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeOperatorTyping.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeOperatorProduct.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeGradedApplication.vo",
+      "theories/self_consistency/ArithmeticDevelopedReadTreeFiringLambda.vo"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/src",
+    "start": "2026-11-28T12:58:49.802366+00:00",
+    "exit": 0,
+    "end": "2026-11-28T13:01:07.517023+00:00",
+    "seconds": 137.715,
+    "log_sha256": "9532b4786056997bcb893038a08da370c7508ab63cdb4e8b3c78e661e81887f6"
+  },
+  "group_compiled_modules": [
+    "theories/self_consistency/ArithmeticDevelopedSelectedParentRows",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeGradedApplication",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeOperatorProduct",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeOperatorTyping",
+    "theories/self_consistency/ArithmeticDevelopedSelectedFiringRows",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeApplicationCallee",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeFiringTyping",
+    "theories/self_consistency/ArithmeticDevelopedReadTreeFiringLambda"
+  ],
+  "closed_report_stage": {
+    "argv": [
+      "opam",
+      "exec",
+      "--",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+      "compile",
+      "-q",
+      "-w",
+      "-deprecated-native-compiler-option",
+      "-w",
+      "-native-compiler-disabled",
+      "-native-compiler",
+      "ondemand",
+      "-boot",
+      "-R",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/theories",
+      "Corelib",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/user-contrib/Stdlib",
+      "Stdlib",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/user-contrib/Equations",
+      "Equations",
+      "-Q",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/lib/coq/user-contrib/Ltac2",
+      "Ltac2",
+      "-Q",
+      "theories",
+      "PTSrk",
+      "-Q",
+      "theories/NormalizationComplexity",
+      "PTSrk.NormalizationComplexity",
+      "-Q",
+      "theories/Interpretation_of_R",
+      "Interpretation_of_R",
+      "-Q",
+      "theories/CombinatoryLogic-rk",
+      "PTSrk.Combinatory",
+      "-R",
+      "theories/self_consistency",
+      "PTSrk.SelfConsistency",
+      "/home/akuklev/pts-rk-step2.QkHy3sCq/graded-application-callee-405b6aaf/FrozenTargetReports.v"
+    ],
+    "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/build/default",
+    "start": "2026-11-28T13:01:08.396150+00:00",
+    "exit": 0,
+    "end": "2026-11-28T13:01:46.316268+00:00",
+    "seconds": 37.92,
+    "log_sha256": "41d3db3c554d3f9616e353fc7d1542732b0d5459b185af1fefdc6003246cf82f"
+  },
+  "receipt_bundle_sha256": "fb3a434d2ad94074ba8adce72d2ea44a0bf6a3b63075840c6303dfc50b1edefe",
+  "project_import_closure": {
+    "roots": {
+      "PTSrk.SelfConsistency.ArithmeticDevelopedReadTreeApplicationCallee": 4458,
+      "PTSrk.SelfConsistency.ArithmeticDevelopedReadTreeOperatorTyping": 4084,
+      "PTSrk.SelfConsistency.ArithmeticDevelopedReadTreeOperatorProduct": 4454,
+      "PTSrk.SelfConsistency.ArithmeticDevelopedReadTreeGradedApplication": 4149,
+      "PTSrk.SelfConsistency.ArithmeticDevelopedReadTreeFiringLambda": 4519
+    },
+    "union": 4543,
+    "external_libraries": 14,
+    "closure_sha256": "56f1563adc16ae498728912add10dbf08059f8d7a5e236f38ec17f8b833ecb40"
+  }
+}

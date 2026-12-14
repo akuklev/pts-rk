@@ -1,0 +1,347 @@
+{
+  "fresh": "checked-nzq60zeh",
+  "stages": [
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "Memo.v"
+      ],
+      "start": "2026-11-29T16:50:03.341625+00:00",
+      "end": "2026-11-29T16:50:07.014259+00:00",
+      "exit": 0,
+      "log": "Memo.log",
+      "sha256": "b729de093848ab7c2835b1e81f76285a0b2565984d27a10b495ef8bab68ef834"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "Table.v"
+      ],
+      "start": "2026-11-29T16:50:07.015006+00:00",
+      "end": "2026-11-29T16:50:12.278662+00:00",
+      "exit": 0,
+      "log": "Table.log",
+      "sha256": "a4e588b3809b27f4e618924d9499b8bd14fe823850b54607a9f5cbd901d00675"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "Rows.v"
+      ],
+      "start": "2026-11-29T16:50:12.279311+00:00",
+      "end": "2026-11-29T16:50:17.372160+00:00",
+      "exit": 0,
+      "log": "Rows.log",
+      "sha256": "7ac1ba2bc3ad2b1742164349fe24fef5d3abb7ccf788921ee1dd8e0ff5f8704c"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "Seed.v"
+      ],
+      "start": "2026-11-29T16:50:17.372939+00:00",
+      "end": "2026-11-29T16:50:20.775145+00:00",
+      "exit": 0,
+      "log": "Seed.log",
+      "sha256": "34d54d146ac3fae8acab063c50c41e64466518a9b8fe907f3a5f59e217b90387"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "Point.v"
+      ],
+      "start": "2026-11-29T16:50:20.775864+00:00",
+      "end": "2026-11-29T16:50:24.266400+00:00",
+      "exit": 0,
+      "log": "Point.log",
+      "sha256": "071d33c2d4fc402fa10132801d5dd93d49926e6f6cf28165eb95223fb1adaefe"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "Bundle.v"
+      ],
+      "start": "2026-11-29T16:50:24.267297+00:00",
+      "end": "2026-11-29T16:50:27.166361+00:00",
+      "exit": 0,
+      "log": "Bundle.log",
+      "sha256": "5d883965b98e2de186231b77cc05596b999e181199e3f9c13ef7a50bf3663e11"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "Leaves.v"
+      ],
+      "start": "2026-11-29T16:50:27.167234+00:00",
+      "end": "2026-11-29T16:50:30.782684+00:00",
+      "exit": 0,
+      "log": "Leaves.log",
+      "sha256": "9e133ebbdda9da171fd78f77c9c5b4d1e76d2cc5ec47b7eaecb034fab252fa6e"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "Cases.v"
+      ],
+      "start": "2026-11-29T16:50:30.783754+00:00",
+      "end": "2026-11-29T16:50:38.178756+00:00",
+      "exit": 0,
+      "log": "Cases.log",
+      "sha256": "9759a553a3a47fce4da3770d8394961ef446be1405e574a4600684617d0a2d34"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "Simultaneous.v"
+      ],
+      "start": "2026-11-29T16:50:38.179784+00:00",
+      "end": "2026-11-29T16:50:42.195507+00:00",
+      "exit": 0,
+      "log": "Simultaneous.log",
+      "sha256": "d1b82f9b0406af6ed88a4bf021d927eb6691c521e9b4da780b9ec0ecdf786a0e"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "Access.v"
+      ],
+      "start": "2026-11-29T16:50:42.196476+00:00",
+      "end": "2026-11-29T16:50:46.627122+00:00",
+      "exit": 0,
+      "log": "Access.log",
+      "sha256": "1281d87e257bb9d95dc0857d3cc50c1edbd1295f7eaf6a41bcd3393a64ae8f03"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "Descent.v"
+      ],
+      "start": "2026-11-29T16:50:46.628057+00:00",
+      "end": "2026-11-29T16:50:50.013258+00:00",
+      "exit": 0,
+      "log": "Descent.log",
+      "sha256": "ab2a4353052461c5fe584ea9484c3f837d7b66e7c19027091d352d767e6dfc9d"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "Price.v"
+      ],
+      "start": "2026-11-29T16:50:50.014334+00:00",
+      "end": "2026-11-29T16:50:53.671042+00:00",
+      "exit": 0,
+      "log": "Price.log",
+      "sha256": "945e752365850979a08655137d875dcd4293907c1a1219a4841122fa12994f70"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "NestedCert.Memo",
+        "-norec",
+        "NestedCert.Table",
+        "-norec",
+        "NestedCert.Rows",
+        "-norec",
+        "NestedCert.Seed",
+        "-norec",
+        "NestedCert.Point",
+        "-norec",
+        "NestedCert.Bundle",
+        "-norec",
+        "NestedCert.Leaves",
+        "-norec",
+        "NestedCert.Cases",
+        "-norec",
+        "NestedCert.Simultaneous",
+        "-norec",
+        "NestedCert.Access",
+        "-norec",
+        "NestedCert.Descent",
+        "-norec",
+        "NestedCert.Price"
+      ],
+      "start": "2026-11-29T16:50:53.671708+00:00",
+      "end": "2026-11-29T16:51:07.945699+00:00",
+      "exit": 0,
+      "log": "kernel.log",
+      "sha256": "099f655370bdadacc2ad70f64901914cf0f77536872ea59843d282ac58d78ccb"
+    },
+    {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-nested-certified.JhVeJpXw/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "NestedCert.Memo",
+        "-norec",
+        "NestedCert.Table",
+        "-norec",
+        "NestedCert.Rows",
+        "-norec",
+        "NestedCert.Seed",
+        "-norec",
+        "NestedCert.Point",
+        "-norec",
+        "NestedCert.Bundle",
+        "-norec",
+        "NestedCert.Leaves",
+        "-norec",
+        "NestedCert.Cases",
+        "-norec",
+        "NestedCert.Simultaneous",
+        "-norec",
+        "NestedCert.Access",
+        "-norec",
+        "NestedCert.Descent",
+        "-norec",
+        "NestedCert.Price",
+        "-norec",
+        "EqualityEdge.Budget",
+        "-norec",
+        "EqualityEdge.Edge",
+        "-norec",
+        "EqualityEdge.Guards",
+        "-norec",
+        "LocalLookup.CastFunds",
+        "-norec",
+        "LocalLookup.NormalDescent",
+        "-norec",
+        "LocalLookup.PinnedJoin",
+        "-norec",
+        "LocalLookup.ProjectedFold",
+        "-norec",
+        "LocalLookup.ProjectionRows",
+        "-norec",
+        "LocalLookup.ReadFields",
+        "-norec",
+        "LocalLookup.ReadTurns",
+        "-norec",
+        "LocalLookup.SavedApplication",
+        "-norec",
+        "LocalLookup.SavedClosure",
+        "-norec",
+        "LocalLookup.SavedCritical",
+        "-norec",
+        "LocalLookup.SavedHistory",
+        "-norec",
+        "LocalLookup.SavedPacket",
+        "-norec",
+        "LocalLookup.SavedSite",
+        "-norec",
+        "LocalLookup.SiteCast",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticBoundedBlockElimination",
+        "-norec",
+        "PTSrk.SelfConsistency.ArithmeticNormalizedApplicationOrigin"
+      ],
+      "start": "2026-11-29T16:51:08.774700+00:00",
+      "end": "2026-11-29T16:51:33.765584+00:00",
+      "exit": 0,
+      "log": "complete-kernel.log",
+      "sha256": "620577b9ed702fafd31791ea84e86a4b722e404ce37d80d14094e1cf1e8f2938"
+    }
+  ],
+  "kernel_roots": [
+    "NestedCert.Memo",
+    "NestedCert.Table",
+    "NestedCert.Rows",
+    "NestedCert.Seed",
+    "NestedCert.Point",
+    "NestedCert.Bundle",
+    "NestedCert.Leaves",
+    "NestedCert.Cases",
+    "NestedCert.Simultaneous",
+    "NestedCert.Access",
+    "NestedCert.Descent",
+    "NestedCert.Price"
+  ],
+  "version": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "closed": {
+    "Memo": 2,
+    "Table": 3,
+    "Rows": 4,
+    "Seed": 1,
+    "Point": 2,
+    "Bundle": 1,
+    "Leaves": 1,
+    "Cases": 3,
+    "Simultaneous": 2,
+    "Access": 2,
+    "Descent": 2,
+    "Price": 2
+  },
+  "total_objects": 3155,
+  "fresh_objects": 12,
+  "explicitly_checked_live": {
+    "EqualityEdge.Budget": "76acd444ecda554df3ad0a71001b960ceb2dc703002a004536f1c3a2810209c3",
+    "EqualityEdge.Edge": "c017a4eeb934e47d76b57c4fbb9947103809e80aa2fdbc4e0da743dddddcd7c3",
+    "EqualityEdge.Guards": "cbb32410727cbb67006e93f984d2040e700e0edd4f14bfd4a14a17a8232e0430",
+    "LocalLookup.CastFunds": "ce914f36e2d67f5a95ff76f6030a8400b5251145d675cc0394eed44493fd2513",
+    "LocalLookup.NormalDescent": "c6a5a1fb6ce07e9c469dcc804c81ab973ea08aa10b36955ad982de9d26141f62",
+    "LocalLookup.PinnedJoin": "d4063b32c560eac83a71ab6d361a2c223351761b7f026b309bc698b7ce3ff989",
+    "LocalLookup.ProjectedFold": "c86d7a6006e3a3682e2e6ac51c8e4d05f3d077f879ba8a37534f688dce3be18e",
+    "LocalLookup.ProjectionRows": "5f58c9ba4fbb60e455e79556a09a70f695717d6a11d41b96e080483959a9e323",
+    "LocalLookup.ReadFields": "85199d4a793aec89c5187dad94b97cefeedc32543f63db29b1d52cebd641e705",
+    "LocalLookup.ReadTurns": "dd757787c776620ccb595c145dc913351afbadfdd53139dd2dc7103aa5a47463",
+    "LocalLookup.SavedApplication": "d299d9d008fbe54b801b183da6fe2bf901301d0c79dc1cae71378f46260b3fa8",
+    "LocalLookup.SavedClosure": "ff5e215ef33c3a2cbc0ba709af549864d6cced05b712be332966ebd62977f6a6",
+    "LocalLookup.SavedCritical": "982a1e0a3d37dccf805945ac01184ed664f01869bd82de11eb33a715480fcbe8",
+    "LocalLookup.SavedHistory": "5ac8529ff1647b36fb16f44a095d1df26600eeac2896f457114ac078eff525d4",
+    "LocalLookup.SavedPacket": "6e953eb4362e2042cf8a70e574324fcd900a84b9ee1ac46968284aebfa6abe62",
+    "LocalLookup.SavedSite": "e1fa8a74c3752c365a550e8eb2875c17c325ad43104f8553b9fd516cd875bdb6",
+    "LocalLookup.SiteCast": "3ca75d26e092e21f4c4713203dd21b175746944ab2cb65007874d7d7d2dc4e39",
+    "PTSrk.SelfConsistency.ArithmeticBoundedBlockElimination": "10b4d6d1059c4fdd3c09f6631ab3fdbde9870f9855b20e7cbd948c9a8fb87fb2",
+    "PTSrk.SelfConsistency.ArithmeticNormalizedApplicationOrigin": "5329368314120d41244b2b0a537641a6da737286ed24d2d632db733ec3a972f5"
+  },
+  "uncovered": 0,
+  "object_manifest_sha256": "dd5d3e8dc48035bbcc126d72932dff74032bfafd166555f410b7c6104618659f",
+  "signed_baseline": "signed-projected-binders.tar.gz",
+  "signed_baseline_sha256": "02633b2b758a1183749d6a3ce813ea41a77321dd1ee5a08136596795e7a36e69",
+  "baseline_archive": "application-read-residual.tar.gz",
+  "baseline_archive_sha256": "e945f1e4660cf375b05738f9e044e56518fe3895e10ca2cb68135e4664688de4",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "sources": {
+    "Memo.v": "1fcfe94b0d586329e7e256ad00703849bc6fa2d5091a1a576918181e3cc0d1af",
+    "Table.v": "b730e0f157b143538be87f495f70dca3fd81c86d301dbf068f4e685e4deaa582",
+    "Rows.v": "ef9febc0610849bb542b2cfd8a9d4bed98b3d386ab70bf9497a1f254d4654e41",
+    "Seed.v": "5fb1a2831e82ef539cb5ee068f94c61d3807d8ababd02eeeca208c060ac6095a",
+    "Point.v": "9345d83a9b869577e7bcae647366da7b911bf8465bd6165567754372dc62e003",
+    "Bundle.v": "044f018745fcdf41c61eacfee49da200fc20779e3e83e49a4a7a6b03e986eeeb",
+    "Leaves.v": "bdb280d850ca84f229e7342d518ae7bf57252ba3cdc7446f919543ddc9d47495",
+    "Cases.v": "91dd026d22c0e983bcd77053f9a618a24c95d6a81ef596121f081bededcf7ae3",
+    "Simultaneous.v": "b478d633fa0ff28915e8b6b57badb7674a348fc06826579e33ebcd1053ee2d25",
+    "Access.v": "14e73b6b1a3abcb4fff1e09b56ba84a89ff04d8beb0cbfd02dc3814b56c77071",
+    "Descent.v": "1a90d4631451b17cfbfdbf67e0ade75333a3e73768253f96efa44e3f43e7ee02",
+    "Price.v": "fa5901ff29dc9212c1fbb50c361f3e1644f06e9465243e063a8f94cee7542f86"
+  },
+  "scripts": {
+    "replay.py": "8aaa19a34da07d9efe69f502b7667eb7392cf305e374ac3421fe5c5e9069a468",
+    "check.sh": "2825acee782cf0e0c48aa34618170c466da4fa48d564bafd6fd72a522b8de331"
+  },
+  "live_driver_sha256": "663137b64b790280cab481114ea99f46ca8344d7f5165ad41854130f9f00cc25",
+  "signed_driver_sha256": "18593cb33728ad2f64ce0d9ea61ced18b72724a7553ac58de1045b807cc21c32",
+  "archive": "nested-certified.tar.gz",
+  "archive_sha256": "2250e4c4f2c96cbd2e00787ec7bfdac2a1e55172cb3d4e66f13f0cd18827fbc5"
+}

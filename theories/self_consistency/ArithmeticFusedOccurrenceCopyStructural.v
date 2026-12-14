@@ -2,7 +2,7 @@
     incoming unary source facts. No further typing assumption is used
     for the recursive graph edge of a leaf, product, lambda or application. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticTreeCodes ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticTreeDeductions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks
  ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankStampShiftFrame ArithmeticRankedSubstitutionNodeData ArithmeticUniformStampObservers
  ArithmeticUniformRankedNodes ArithmeticUniformSweepNodeFrame ArithmeticUniformSweepStructural ArithmeticUniformSweepSite
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyStructural.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation shape:=ArithmeticFusedOccurrenceCopyHead.shape.
 Local Abbreviation kind:=ArithmeticFusedOccurrenceCopyHead.kind. Local Abbreviation requested:=ArithmeticFusedOccurrenceCopyRoot.requested.
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation shape0:=ArithmeticRankedSubstitutionNodeData.shape.
@@ -20,7 +20,6 @@ Local Abbreviation site:=ArithmeticUniformSweepSite.site. Local Abbreviation fra
 Local Abbreviation deco:=ArithmeticFusedOccurrenceCopyMotive.decorated. Local Abbreviation responds:=ArithmeticFusedOccurrenceCopyRequests.responds.
 Local Abbreviation answers:=ArithmeticFusedOccurrenceCopyMotive.answers. Local Abbreviation local:=ArithmeticFusedOccurrenceCopyMotive.local.
 Local Abbreviation number:=ArithmeticTreeCodes.tag_number. Local Abbreviation one:=(Succ Zero).
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition different G b tag x (ne:number tag<>number(kind b)):derives G(Not(shape b (unary tag x))).
 Proof.
  apply imp_intro;eapply ArithmeticBoundedQuantifierBlocks.eliminate;[|apply here].

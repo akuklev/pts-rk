@@ -1,0 +1,553 @@
+{
+  "arch": "x86_64",
+  "archive": "signed-projected-binders-linux.tar.gz",
+  "archive_sha256": "7f16350307a7bb63f3be81f9ea4c5ce81bdbe93de90a7161e1b8ce35588420ff",
+  "checked_endpoints": {
+    "kernel_checked": [
+      "SignedRoute.step",
+      "SignedRoute.path",
+      "SignedRoute.small",
+      "SignedRoute.advance",
+      "BinderOrigin.product",
+      "BinderOrigin.lambda",
+      "PrincipalRead.application",
+      "IdentityReturn.typed",
+      "ResidualBeta.substitution",
+      "ResidualBeta.shrinking"
+    ],
+    "query_seconds": 3.274,
+    "query_sha256": "40a37997d790b6c097250cb4596eba0e61d1f50c7a29577bc54ef7daf0a033b0",
+    "result_sha256": "0cddb9b62359ba13d57e44fcadd6543cbf8335fef8d24227d8cfe05494525437"
+  },
+  "compiled": 22,
+  "compiled_units": {
+    "LocalLookup.AbsentSubject": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/LocalLookup/AbsentSubject.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/LocalLookup.AbsentSubject",
+      "end": "2026-11-29T16:01:57.585298+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "9e54ec8cb884553e8e150ad464f63afa4bab5466f61bbd5bd0adea89e8736d29",
+      "seconds": 3.534,
+      "source_sha256": "de0f907c7a55b47fb47fe743960852fb88e37aab476253d03101f65902c90666",
+      "start": "2026-11-29T16:01:54.050868+00:00"
+    },
+    "LocalLookup.BinderFields": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/LocalLookup/BinderFields.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/LocalLookup.BinderFields",
+      "end": "2026-11-29T16:03:00.913747+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "761441ac07091571b770ea9b3e9eae08acd5f7cb702a487e5dcd5aedc04317da",
+      "seconds": 81.889,
+      "source_sha256": "7b135529d8e6d5793debbe855f3554939b2dfa35b8227da6779076f260d6f0fe",
+      "start": "2026-11-29T16:01:39.024274+00:00"
+    },
+    "LocalLookup.BinderOrigin": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/LocalLookup/BinderOrigin.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/LocalLookup.BinderOrigin",
+      "end": "2026-11-29T16:03:08.403813+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "ea65b22699199990668088154d5b5dfa8f5a71ebc3ed9ccedc9a4a763ddf50f8",
+      "seconds": 7.489,
+      "source_sha256": "03be5ab0ab3500ffb5a2ca9455ec5fef03de1d14a2878340dcf68ab61157f39c",
+      "start": "2026-11-29T16:03:00.914992+00:00"
+    },
+    "LocalLookup.IdentityReturn": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/LocalLookup/IdentityReturn.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/LocalLookup.IdentityReturn",
+      "end": "2026-11-29T16:01:42.772233+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "b9b75f677eb522914424bdf7795d1c1438e9b0db9b080aa920e85b3b0fc05af2",
+      "seconds": 3.748,
+      "source_sha256": "e71c9c1648ddbf7bd9ad274fe8d763676941cae7f46989e1035669806748961f",
+      "start": "2026-11-29T16:01:39.024213+00:00"
+    },
+    "LocalLookup.LiteralIntroduction": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/LocalLookup/LiteralIntroduction.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/LocalLookup.LiteralIntroduction",
+      "end": "2026-11-29T16:02:04.878205+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "3c420e884fa3468804309341672dd9c4a604ae6ddb9ab4c78ee49e98ff35fca0",
+      "seconds": 3.673,
+      "source_sha256": "23b44ec096f2fc860133fe6a73116c00306d51924811365e07d66d5a725e251d",
+      "start": "2026-11-29T16:02:01.205487+00:00"
+    },
+    "LocalLookup.OriginalIntroduction": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/LocalLookup/OriginalIntroduction.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/LocalLookup.OriginalIntroduction",
+      "end": "2026-11-29T16:02:01.204694+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "ad86ff57dc178b241141115479d1f05346fb5586e667aac8e7d0cd6001417864",
+      "seconds": 3.619,
+      "source_sha256": "8b1fb68c99126115d8e36e07a2a9b7758c57811c96f7b20b6b9d11606d817f31",
+      "start": "2026-11-29T16:01:57.586081+00:00"
+    },
+    "LocalLookup.PrincipalRead": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/LocalLookup/PrincipalRead.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/LocalLookup.PrincipalRead",
+      "end": "2026-11-29T16:03:12.108869+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "4f8720253c14a7c7091bf46a59631811bdd39fe4c940e4673f27679b71b9e46f",
+      "seconds": 3.704,
+      "source_sha256": "0218a852b71602605cce4a17707026bb45d9beb63356a86effe5563b3e22c5df",
+      "start": "2026-11-29T16:03:08.404683+00:00"
+    },
+    "LocalLookup.ResidualBeta": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/LocalLookup/ResidualBeta.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/LocalLookup.ResidualBeta",
+      "end": "2026-11-29T16:03:13.209806+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "c80752b03bd44402d2ac416d95e56ab21f7adc4806017594670862a44c9596ac",
+      "seconds": 4.805,
+      "source_sha256": "8c50ff08b28db67051be3417cefc20a5986efcdfb2f0b720c3893461855b984c",
+      "start": "2026-11-29T16:03:08.404836+00:00"
+    },
+    "LocalLookup.SignedRoute": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/LocalLookup/SignedRoute.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/LocalLookup.SignedRoute",
+      "end": "2026-11-29T16:01:54.048858+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "aa590ee6ba64552e36c4817e1e47e1b7f638f70a6cd6e70d896b24e2c33d10d1",
+      "seconds": 3.537,
+      "source_sha256": "0b2b4a8209f9661d95eb79c6dd2ffd87c1ec7d06d964d8f480cace4c5df43281",
+      "start": "2026-11-29T16:01:50.511579+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureAnchor": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedFutureAnchor.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedFutureAnchor",
+      "end": "2026-11-29T16:01:44.718594+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "3106090a186195fcb8adf6b3c4f51e7f5cf0c26fbacb1f9ef5fb1fd288421ff0",
+      "seconds": 1.615,
+      "source_sha256": "56e7ca0487349f3e7ad52f75069a9c60bef2f19a14e5a291356652711cad7551",
+      "start": "2026-11-29T16:01:43.103740+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureGuardedWorld": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedFutureGuardedWorld.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedFutureGuardedWorld",
+      "end": "2026-11-29T16:01:44.387105+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "05983103ce81dcc4258f26de8432949246bded565df6328224441d96fd078691",
+      "seconds": 1.958,
+      "source_sha256": "e426ebc678444182c75f53485554a214e479829455f332f7397302febda3cbae",
+      "start": "2026-11-29T16:01:42.428830+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionBinder": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedFutureInsertionBinder.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionBinder",
+      "end": "2026-11-29T16:01:42.427958+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "b8f63e85e893394dabd3dac5bdfd0f9c0dfd9f20c53663cca76c4d76b625f976",
+      "seconds": 1.643,
+      "source_sha256": "0ef38cf85ded070c94a6de108cb93126a6efbbec229457f623a1fdc32cb7a928",
+      "start": "2026-11-29T16:01:40.785226+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionEnvelope": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedFutureInsertionEnvelope.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionEnvelope",
+      "end": "2026-11-29T16:01:39.936358+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "fc051fb86b4e30aff5ea043dc6435ce50b6ce2efffe60995d5d2c810ef3ba479",
+      "seconds": 0.911,
+      "source_sha256": "94617cd458b7fe3a5b48f31b44d50aa63b699b659d76b13cad4fa38191b4db87",
+      "start": "2026-11-29T16:01:39.025771+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertions": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedFutureInsertions.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedFutureInsertions",
+      "end": "2026-11-29T16:01:40.784115+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "ed41e183f5c7e5c39b056fb4eca9ca4629f381146426ad6f7906a6a260f2027e",
+      "seconds": 1.759,
+      "source_sha256": "84a91d20c2380d635d813d874f792f3e4f6e4422e2ceddb781832f2090f63c7a",
+      "start": "2026-11-29T16:01:39.025514+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureOffsetComposition": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedFutureOffsetComposition.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedFutureOffsetComposition",
+      "end": "2026-11-29T16:01:40.378314+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "5c8f9afebb5a241494f1e5acf29616b12f42954071b7a58f00e3998c6814f3ee",
+      "seconds": 1.352,
+      "source_sha256": "1a5d2fc04e97e7c41b72556421d912ecd7ffdeab5f81b8bf8eae2f2e87472c3c",
+      "start": "2026-11-29T16:01:39.026175+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedFuturePrefixComposition": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedFuturePrefixComposition.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedFuturePrefixComposition",
+      "end": "2026-11-29T16:01:41.527933+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "89d5bf42561b1bb1bf37f4240a914a11dc882697aa9f7b3d4b65c56dfdef329c",
+      "seconds": 1.149,
+      "source_sha256": "c731bfbf8e60047da8d0baf1f98df6a76c55922131346c57565face75b7dbe62",
+      "start": "2026-11-29T16:01:40.379372+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureRebase": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedFutureRebase.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedFutureRebase",
+      "end": "2026-11-29T16:01:43.102827+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "bf16d9df96440705c03cac1c7ed12317647c021aa2fd063006b8afdbb38f2ca8",
+      "seconds": 1.574,
+      "source_sha256": "af7afe268498922cfc0d3016280b56b4d899f7bcfc48d92fae85d45385291c27",
+      "start": "2026-11-29T16:01:41.529058+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedInsertionPaths": {
+      "closed": 5,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedInsertionPaths.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedInsertionPaths",
+      "end": "2026-11-29T16:01:47.003732+00:00",
+      "exit": 0,
+      "log_sha256": "87696c04fea9fc5d85183a5c6b8c26d7ef7026cd2285f9c336d37ad7c4114cd2",
+      "object_sha256": "e13848324fe01f1ee74a3ef1c3f1e75b20e6de34d8a9d0ee1ac36ad9948435a4",
+      "seconds": 2.617,
+      "source_sha256": "913a92daca74c111f873e92a2ef546dc852f6072b47ae1b9e487eb4aa60b88ff",
+      "start": "2026-11-29T16:01:44.388055+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedLookupIndex": {
+      "closed": 1,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedLookupIndex.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedLookupIndex",
+      "end": "2026-11-29T16:01:39.920119+00:00",
+      "exit": 0,
+      "log_sha256": "188ff29b8a0705f491438ebf47623e533fe60658944f3f1f58e1f9b5badb1bcf",
+      "object_sha256": "bfefd4fcbd1e4ec0923a3548bdbbd0b71261923489b5a8f3ef3c5f73f270687f",
+      "seconds": 0.896,
+      "source_sha256": "b24c7fff52719b9edfd691898ee1cdd43e084206f13a1fbebc77b3dcc6b283ab",
+      "start": "2026-11-29T16:01:39.024474+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedLookupRecovery": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedLookupRecovery.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedLookupRecovery",
+      "end": "2026-11-29T16:01:46.604756+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "76b995c2d1b27d518746745135f775405c4965eabb1547789d160c6129f479c7",
+      "seconds": 1.885,
+      "source_sha256": "c021631dab5754b943149cf4d9e260000fd418d3c94a8cf529c7d69e881c05f8",
+      "start": "2026-11-29T16:01:44.719366+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedPathClosure": {
+      "closed": 2,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedPathClosure.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedPathClosure",
+      "end": "2026-11-29T16:01:50.510562+00:00",
+      "exit": 0,
+      "log_sha256": "e48860f73316a42d574e923cda848bcb6d474abd18fef10499e88630d5a78335",
+      "object_sha256": "45fad779d735eb95c3c7185d4b84a149468908d60ac82747938145cf1bf6c64d",
+      "seconds": 1.061,
+      "source_sha256": "1a914bcad04260ebd03b84d341a8432002991dcd0b76806910c1dc981efe0900",
+      "start": "2026-11-29T16:01:49.449534+00:00"
+    },
+    "PTSrk.SelfConsistency.ArithmeticFusedScopedPaths": {
+      "closed": 5,
+      "command": [
+        "rocq",
+        "compile",
+        "-q",
+        "-Q",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src",
+        "",
+        "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/src/PTSrk/SelfConsistency/ArithmeticFusedScopedPaths.v"
+      ],
+      "cwd": "/home/akuklev/pts-rk-step2.QkHy3sCq/nov29-signed-binders.MvNwwJ1I/run/compile/PTSrk.SelfConsistency.ArithmeticFusedScopedPaths",
+      "end": "2026-11-29T16:01:49.448635+00:00",
+      "exit": 0,
+      "log_sha256": "87696c04fea9fc5d85183a5c6b8c26d7ef7026cd2285f9c336d37ad7c4114cd2",
+      "object_sha256": "24740e2ffbe447180de7ffd890759dc49ceafe1092032ddf743acc1fd1da8bf1",
+      "seconds": 2.442,
+      "source_sha256": "cbd0a94030fd34d8013fe3832e9e812da9392058019e6d0361f16cbd9cd55480",
+      "start": "2026-11-29T16:01:47.006451+00:00"
+    }
+  },
+  "compiler_manifest_sha256": "9211a51901ebf490b7cc9b01286315897d9b9b32a01c8a67fe21dc5fccb242bd",
+  "covered_by_prior_only": 3070,
+  "direct_imports": 69521,
+  "end": "2026-11-29T16:04:04.864040+00:00",
+  "evidence_archive_sha256": "7f16350307a7bb63f3be81f9ea4c5ce81bdbe93de90a7161e1b8ce35588420ff",
+  "fresh_receipt_reports": 12,
+  "fresh_receipt_roots": 9,
+  "fresh_support_modules": 13,
+  "fresh_units": {
+    "LocalLookup.AbsentSubject": "fresh receipt root",
+    "LocalLookup.BinderFields": "fresh receipt root",
+    "LocalLookup.BinderOrigin": "fresh receipt root",
+    "LocalLookup.IdentityReturn": "fresh receipt root",
+    "LocalLookup.LiteralIntroduction": "fresh receipt root",
+    "LocalLookup.OriginalIntroduction": "fresh receipt root",
+    "LocalLookup.PrincipalRead": "fresh receipt root",
+    "LocalLookup.ResidualBeta": "fresh receipt root",
+    "LocalLookup.SignedRoute": "fresh receipt root",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureAnchor": "supplemental dependency",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureGuardedWorld": "supplemental dependency",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionBinder": "supplemental dependency",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertionEnvelope": "supplemental dependency",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureInsertions": "supplemental dependency",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureOffsetComposition": "supplemental dependency",
+    "PTSrk.SelfConsistency.ArithmeticFusedFuturePrefixComposition": "supplemental dependency",
+    "PTSrk.SelfConsistency.ArithmeticFusedFutureRebase": "supplemental dependency",
+    "PTSrk.SelfConsistency.ArithmeticFusedInsertionPaths": "supplemental dependency",
+    "PTSrk.SelfConsistency.ArithmeticFusedLookupIndex": "supplemental dependency",
+    "PTSrk.SelfConsistency.ArithmeticFusedLookupRecovery": "supplemental dependency",
+    "PTSrk.SelfConsistency.ArithmeticFusedPathClosure": "supplemental dependency",
+    "PTSrk.SelfConsistency.ArithmeticFusedScopedPaths": "supplemental dependency"
+  },
+  "head": "2990dd55",
+  "host": "l2hab",
+  "inherited_receipt_reports": 0,
+  "kernel_checked": 107,
+  "kernel_exit": 0,
+  "kernel_manifest_sha256": "a6b906f143b890bfb3bbc3f364687d918003f404a10dce6f7e9c0bb08c6e50b8",
+  "kernel_seconds": 47.64,
+  "loaded": 3177,
+  "mac_archive_sha256": "02633b2b758a1183749d6a3ce813ea41a77321dd1ee5a08136596795e7a36e69",
+  "mac_receipt_sha256": "4196280af95897c9fa4ae12224fafc744fed2d94b9a495e99202ba6d97ecb28a",
+  "preflight_seconds": 2.494,
+  "prior_evidence_sha256": "d4367752ed0cfb6db531cd33fdc3a3a8d0da63988a7913ec2ba0d609e11d922d",
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "pristine_revision": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "receipt_reports": 12,
+  "reused": 3155,
+  "scope": "Original projected binder generation recovers principal and child typings, actual depth and grade guards and a bounded signed path from the principal classifier to the caller classifier. Each edge is a projected original equality at its own universe. PrincipalRead.application recovers both products, the operand, application substitution and body in the actual projected beta case. IdentityReturn.typed derives successor typing when the lambda returns its operand and the actual classifier is its domain or the family is its weakening. ResidualBeta.shrinking integrates both results at the active fixed-table caller. Transport at a general product path, small-table equality and growing intermediate typing remain open.",
+  "seconds": 148.335,
+  "source_manifest_sha256": "6b6b55b2442eb1099c8bd2918507060480150f97521a92512dac0897a5b9815f",
+  "sources_archive_sha256": "35b55aaa412227bb3967e46187f7ede697261041a2ec3e40f6ec68384ff4bc52",
+  "start": "2026-11-29T16:01:36.528943+00:00",
+  "supplement_reports": 27,
+  "toolchain": {
+    "architecture": "x86_64",
+    "executables": {
+      "dune": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/dune",
+        "sha256": "414f2e5531f2a1b9ff59dc77210aa11711519b9242213e3521354a22e640d9a0",
+        "version": "3.23.1"
+      },
+      "ocamlopt": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/ocamlopt.opt",
+        "sha256": "7b78ddc195dad831505ea43752764d9fcfd1735b9d86eb73a71701a5a5990207",
+        "version": "4.14.2"
+      },
+      "rocq": {
+        "binary": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2/bin/rocq",
+        "sha256": "3fbe8c86b040239b22b32f356b0372577452e2cd809efd7aea49d00fdd80fa27",
+        "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2"
+      }
+    },
+    "host": "l2hab",
+    "pins": {
+      "dune": "3.23.1",
+      "ocaml-base-compiler": "4.14.2",
+      "rocq-core": "9.2.0",
+      "rocq-equations": "1.3.2+9.2",
+      "rocq-prover": "meta.1",
+      "rocq-stdlib": "9.1.0"
+    },
+    "switch": "/home/akuklev/pts-rk-step2.QkHy3sCq/opamroot/step2"
+  },
+  "toolchain_sha256": "c65d1825d73e2b71c47496fbd8e0e4100f4650142703f0aa6fbb4c047edf726a",
+  "uncovered": 0,
+  "verified_local": "2026-11-29T16:04:30.012838+00:00",
+  "warm_seconds": 94.187
+}

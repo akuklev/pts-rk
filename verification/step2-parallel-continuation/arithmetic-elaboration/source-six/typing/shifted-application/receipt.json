@@ -1,0 +1,35 @@
+{
+  "work": "/Users/akuklev/air/pts-rk/_build/manuscript-arithmetic-elaboration/shifted-application",
+  "version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+  "closed": {
+    "Cut": 2,
+    "Write": 3,
+    "Product": 2
+  },
+  "loaded": 3328,
+  "prior_matching": 3320,
+  "selected_product_objects": {
+    "ManuscriptAssignmentWeakening.Graft": "ef8795109dbe098c77a0a5a365c36e8751b8b6c0940a1852b546da928f392b3c",
+    "ManuscriptAssignmentWeakening.Constructor": "9c8de368ae015fd8275f3c1c4fcea7686975a9c3b32abfd73390ca2bc2902301",
+    "ManuscriptAssignmentWeakening.ShiftNodes": "887cd427883c243d627bdcc8e21ca1106b246cf16bda6c93c3d784b43f2a3577",
+    "ManuscriptAssignmentWeakening.SelectedProduct": "d3577d663e2bc3c4e6d256751f49e8ae07438f9349e30faa185a454c341e94e6",
+    "ManuscriptSourceAssignments.ProductTags": "cd427d53cf27972cf9d07eae0881970e10e12a4f6e29d83e4b65441a9ced2849"
+  },
+  "directly_checked": {
+    "ManuscriptShiftedApplication.Cut": "5bc226e5ab4914c7f67ec7fe62bad8fee73ff6c082e20f0c81817706c50276bb",
+    "ManuscriptShiftedApplication.Write": "0697c654c960f071bb0053f8d13653529f316c6e851d76bc6c7f31d1506ce649",
+    "ManuscriptShiftedApplication.Product": "3db82650e92da1f028a98157eeee910a60b313b86be75ad9531f0fbd94c89f50"
+  },
+  "kernel_checked": 88,
+  "uncovered": 0,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "source_sha256": {
+    "Cut": "80f5fb5920230e19c4c07cecc6f5ffeb7bd8cbf6b7e63664dd29360dda804cb2",
+    "Write": "a1f1e3fe8034216c316635892c354a40792be971499067874a878ed13e32d7b5",
+    "Product": "38ec489a6139acca8bb26bbd49ce514f22d68d0bdbfb550376e3c28ea85935cc"
+  },
+  "application_receipt_sha256": "729f7f777302ddbb3f992306aaf633d6dde72a9c2296781ed5e69684d722080e",
+  "selected_product_receipt_sha256": "dc37a1a0513f177807f268219ad4ae738c5bf60bfe44a51e24133b2b58a885ba",
+  "signatures_sha256": "de2f262f54bbad79116b84173af02df1f1e842b6c048916d905c8ee2e0a58473",
+  "archive_sha256": "20aeb5bc4923f145a56f9ab22add5c68b22e07056b68ee4fbf60ad0b2a2c7ad1"
+}

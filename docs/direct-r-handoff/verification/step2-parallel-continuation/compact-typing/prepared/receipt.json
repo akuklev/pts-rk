@@ -1,0 +1,53 @@
+{
+  "archived_source_count": 7,
+  "closed": [
+    "ManuscriptDeletionAllocation.Endpoint.allocate",
+    "ManuscriptDeletionAllocation.Schedule.services",
+    "ManuscriptDeletionAllocation.Schedule.fees",
+    "ManuscriptDeletionAllocation.Schedule.widths",
+    "ManuscriptDeletionAllocation.Tables.allocate",
+    "ManuscriptCompactHit.Joint.at_models",
+    "ManuscriptCompactHit.Prepared.from_window",
+    "ManuscriptCompactHit.Prepared.run",
+    "ManuscriptCompactHit.Shared.at_hit"
+  ],
+  "context_matches": true,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "coverage_sha256": "14cd3bb5d9b03cb5b3202e8bf45a9519aa23a43e9ad6dd1c623a6b707f268181",
+  "direct": 9,
+  "evidence_archive_sha256": "34a75b5657f771449a51296a7ce98c68413f980572b1fb30b4d68694dbc92986",
+  "focus": 6,
+  "focus_roots": [
+    "ManuscriptCompactHit.Joint",
+    "ManuscriptCompactHit.Prepared",
+    "ManuscriptCompactHit.Shared",
+    "ManuscriptDeletionAllocation.Endpoint",
+    "ManuscriptDeletionAllocation.Schedule",
+    "ManuscriptDeletionAllocation.Tables"
+  ],
+  "freeze_sha256": "67b871afb033c8cdf15a436c6edfe6b2170c0cc5476059a85f9931614bd1e2d5",
+  "loaded": 3199,
+  "parents": {
+    "docs/direct-r-handoff/verification/step2-parallel-continuation/descendant-formation/macos-evidence.tar.gz": "47fbb61c0788f8bb38896de363d5bd6f7f50eeee417c6cce7f95327b941fb813",
+    "docs/direct-r-handoff/verification/step2-parallel-continuation/descendant-formation/sources.tar.gz": "4ad71e134c585881db66e0e60c2f878730324d9b05f45f343f83bf8075e74b0c",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-pass/erasure-substitution/registered.tar.gz": "80c31b97169c8677e35608505fa91b217207c68d5c289b7b46cdfb75e03bdd14",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-pass/product-fields.tar.gz": "ae4a29923eca00432dabcafb5ae66dadf14ab0468b1a610ff69ddff1525668d3",
+    "verification/step2-parallel-continuation/arithmetic-elaboration/source-pass/registered-product-fields.tar.gz": "fbd2b7c79b8f18446a9c042bd1bd1604ca4ffffa5f97c2f2d08612f361c80fcc"
+  },
+  "previous_receipt_sha256": "8abacc1e66bf0f748cab37f2dcb5d7f2f2c1c41452faa918bde92686c33019f4",
+  "prior_only": 3190,
+  "pristine": "723cf2ec61c737ae82ba33d2e7db44f650122b0e",
+  "pristine_count": 150,
+  "project_source_count": 2998,
+  "reports": 9,
+  "source_archive_sha256": "dd0442b97f90478cafdf7fc0f33d25a01c893ed48fd91665078391039f304dce",
+  "target_sha256": "f4512746a47dc244b970a5be9d02c0747f385182bf8b428f5498a7a3c4cbc06e",
+  "uncovered": 0,
+  "versions": {
+    "dune": "3.23.1",
+    "ocaml-base-compiler": "4.14.2",
+    "rocq-core": "9.2.0",
+    "rocq-equations": "1.3.2+9.2",
+    "rocq-stdlib": "9.1.0"
+  }
+}

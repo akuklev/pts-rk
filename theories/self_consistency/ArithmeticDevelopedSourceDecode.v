@@ -40,5 +40,14 @@ Proof.
  change(derives G(And(Eq(p 29)(st f Q))(And(Eq(p 30)(st f(cap X w)))(And(Eq(p 31)(st f U))(subst_formula f(facts X Z P w Q U D V T oh th))))))in A.
  rewrite facts_sub,cap_sub in A;exact A.
 Qed.
+Theorem depth_at_site G X Z P w base Q U D V T oh th p q
+ (R:derives G(allowed(ArithmeticDevelopedSourcePolicy.permission_for true X Z P w base Q U D V T oh th)p q)):
+ derives G(And(ArithmeticDevelopedSourcePolicy.depth(ss(rho p)w))(allowed(permit X Z P w base Q U D V T oh th)p q)).
+Proof.
+ pose(cert:=ArithmeticFusedSelectedQueryPolicy.recover G _ _ _ p q R).
+ pose(pkg:=and_right _ _ _ (and_right _ _ _ (and_right _ _ _ cert))).
+ apply and_intro;[exact(and_left _ _ _ pkg)|apply and_intro;[exact(and_left _ _ _ cert)|apply and_intro;[exact(and_left _ _ _ (and_right _ _ _ cert))|apply and_intro;[exact(and_left _ _ _ (and_right _ _ _ (and_right _ _ _ cert)))|exact(and_right _ _ _ pkg)]]]].
+Qed.
 End ArithmeticDevelopedSourceDecode.
 Print Assumptions ArithmeticDevelopedSourceDecode.at_site.
+Print Assumptions ArithmeticDevelopedSourceDecode.depth_at_site.

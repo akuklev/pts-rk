@@ -1,0 +1,101 @@
+{
+  "started": "2026-11-29T06:54:47.598036+00:00",
+  "host": "Darwin arm64",
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "input_manifest_sha256": "9edae3a9665e40db659e19bc79bf3df7270a36894e38295413d6b2f19d26a12b",
+  "suite": "/Users/akuklev/.local/share/pts-rk-ci/opam/pts-rk-ci",
+  "versions": {
+    "rocq --version": "The Rocq Prover, version 9.2\ncompiled with OCaml 4.14.2",
+    "ocamlc -version": "4.14.2",
+    "dune --version": "3.23.1",
+    "switch_packages": [
+      "rocq-core.9.2.0",
+      "rocq-equations.1.3.2+9.2",
+      "rocq-prover.meta.1",
+      "rocq-stdlib.9.1.0"
+    ]
+  },
+  "directory": "/Users/akuklev/air/pts-rk/_build/step2-remote/original-weakening-extension/verified-6f3crmvq",
+  "stages": {
+    "ExtendRule": {
+      "command": "+ exec rocq compile -q -time -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening OriginalWeakening -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/input CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening/rules CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-weakening-extension/verified-6f3crmvq/src WeakeningExtension ExtendRule.v",
+      "start": "2026-11-29T06:54:48.091389+00:00",
+      "end": "2026-11-29T06:55:10.783704+00:00",
+      "elapsed_s": 22.692,
+      "exit": 0,
+      "log": "ExtendRule.log",
+      "sha256": "2165a9330802b7991b8c63a6cb27ee78bb694f6e1f76ed58fff84d15d6aba955"
+    },
+    "Extension": {
+      "command": "+ exec rocq compile -q -time -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening OriginalWeakening -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/input CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening/rules CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-weakening-extension/verified-6f3crmvq/src WeakeningExtension Extension.v",
+      "start": "2026-11-29T06:55:10.790503+00:00",
+      "end": "2026-11-29T06:55:36.615304+00:00",
+      "elapsed_s": 25.825,
+      "exit": 0,
+      "log": "Extension.log",
+      "sha256": "ab10f8e1a12a2fbe77d12bd3cfb292a3272be042813217b974b3b278bce93c56"
+    },
+    "CheckedExtension": {
+      "command": "+ exec rocq compile -q -time -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening OriginalWeakening -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/input CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening/rules CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-weakening-extension/verified-6f3crmvq/src WeakeningExtension CheckedExtension.v",
+      "start": "2026-11-29T06:55:36.621139+00:00",
+      "end": "2026-11-29T06:55:57.717928+00:00",
+      "elapsed_s": 21.097,
+      "exit": 0,
+      "log": "CheckedExtension.log",
+      "sha256": "c98d997f053c9e094e35721255248dc99d2ad883f57713f75d0f373d6ca28050"
+    },
+    "kernel": {
+      "command": "+ exec rocq check -o -bytecode-compiler yes -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening OriginalWeakening -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/input CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening/rules CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-weakening-extension/verified-6f3crmvq/src WeakeningExtension -norec WeakeningExtension.ExtendRule -norec WeakeningExtension.Extension -norec WeakeningExtension.CheckedExtension",
+      "start": "2026-11-29T06:55:57.724115+00:00",
+      "end": "2026-11-29T06:56:06.991988+00:00",
+      "elapsed_s": 9.268,
+      "exit": 0,
+      "log": "kernel.log",
+      "sha256": "07e7c951d7e2772474170fca47c0e5966e95baee16b7874481127eedc20420a9"
+    },
+    "recursive": {
+      "command": "+ exec rocq check -o -bytecode-compiler yes -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories PTSrk -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/Interpretation_of_R Interpretation_of_R -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/CombinatoryLogic-rk PTSrk.Combinatory -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/NormalizationComplexity PTSrk.NormalizationComplexity -Q /Users/akuklev/air/pts-rk/_build/rocq-dev-step2-receiving/default/theories/self_consistency PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/direct-cut.PK1oBVUt DirectCut -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree TreePilot -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening OriginalWeakening -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening/modules PTSrk.SelfConsistency -Q /Users/akuklev/air/pts-rk/_build/step2-original-tree/input CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-original-weakening/rules CutTransform -Q /Users/akuklev/air/pts-rk/_build/step2-remote/original-weakening-extension/verified-6f3crmvq/src WeakeningExtension -silent WeakeningExtension.ExtendRule WeakeningExtension.Extension WeakeningExtension.CheckedExtension",
+      "start": "2026-11-29T06:56:06.993463+00:00",
+      "end": "2026-11-29T07:38:33.244661+00:00",
+      "elapsed_s": 2546.233,
+      "exit": 0,
+      "log": "recursive.log",
+      "sha256": "3ea1f21df98b50ef66802e223f876d514fec22020ace681553710d6e259b3b22"
+    }
+  },
+  "modules": {
+    "ExtendRule": {
+      "source_sha256": "3edb74fe8402692ff5fa230b75589149f2f409056ec923deab3e71b6f222765f",
+      "vo_sha256": "dd249eed82c0bac9cf0f122d6a1429cea7207cd1a1c4063183b793e25db36455",
+      "closed": [
+        "replay",
+        "sort_shift",
+        "lifted"
+      ]
+    },
+    "Extension": {
+      "source_sha256": "da65e13bc0921f25745137d32ce636df1ff16630e76a74ffe3327d725c41be9e",
+      "vo_sha256": "8904c216769c6cf2b051021a136ebffe44692b15556429c90a4a17587d3a207c",
+      "closed": [
+        "at_extension"
+      ]
+    },
+    "CheckedExtension": {
+      "source_sha256": "b6d43fe3fa9898877127f0a72405013e59014d4226eb582cd6c0cae9e5531e0a",
+      "vo_sha256": "582e6707f211f8e57d70d9d547ccec64f740be7b1c5fbdddfeae4828c22f3820",
+      "closed": [
+        "from_checked",
+        "length_code"
+      ]
+    }
+  },
+  "scope": "Original rule_extend only.",
+  "pristine_footer": {
+    "path": "_build/terminal-reify.pJPkyF/pristine-recursive.log",
+    "sha256": "f8d07a2a39d7c3c4a4377cbad3efadbff50cd7db9877aa8f210562d5c86aa489",
+    "identical": true
+  },
+  "finished": "2026-11-29T07:38:33.298529+00:00",
+  "archive": "original-weakening-extension.tar.gz",
+  "archive_sha256": "bb2297afe4e2f5645a709625648bed1732a449a0f84c53d7ca0ec7c41154f947"
+}

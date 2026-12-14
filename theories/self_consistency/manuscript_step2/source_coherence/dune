@@ -1,0 +1,5 @@
+(rocq.theory
+ (name ManuscriptSourceCoherence)
+ (package pts-rk)
+ (theories Stdlib PTSrk.SelfConsistency ManuscriptArithmeticTyping ManuscriptArithmeticPass
+  ManuscriptArithmeticDecoration ManuscriptObservationCost))

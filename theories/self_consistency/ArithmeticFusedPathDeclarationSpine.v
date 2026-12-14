@@ -3,7 +3,7 @@
     cutoff of a reached site. Its domain and codomain grades are read
     from the particular application occurrence. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceTransfer ArithmeticSelectedVariableClassifier ArithmeticTypingOffsetParameters
  ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicVariableDepth ArithmeticFusedSymbolicSiteGraph
@@ -29,7 +29,7 @@ Local Abbreviation grade:=ArithmeticNeutralSpineGrade.priced. Local Abbreviation
 Local Abbreviation cash:=ArithmeticFusedSymbolicRecursiveTyping.source. Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal.
 Local Abbreviation non t:=(Not(ArithmeticTypedEnvironmentSyntax.lambda t)). Local Abbreviation ret:=ArithmeticCapturedInnerReadCases.result.
 Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
-Local Ltac field h:=first [exact h|exact (and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h) in field z].
+Import EAProofTactics.ProjectField.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition slots n C k u r (i:nat):=nth i[Succ n;C;k;u;r;n]Zero.
 Definition selected G Q F T A budget r p q root D0 s D (ready:derives G(cfg Q F T A budget r))(root_depth:derives G(dep(r 0)(root 2)(root 0)))

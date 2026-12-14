@@ -1,7 +1,7 @@
 (** Recover ORIGINAL lambda rank bounds from the actual classified target
     product. The smaller original observer needs no whole-classifier sort. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticFormulaActions ArithmeticClauseFormula ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticClauseAssignments ArithmeticCheckerFacts
  ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticTypedEnvironmentSyntax ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedProductGrades ArithmeticFusedReturnedProduct ArithmeticFusedReturnedOrigin ArithmeticFusedLambdaComponents ArithmeticWorkerBodyParallelResetGrade
@@ -11,13 +11,12 @@ Module ArithmeticFusedLambdaRankRecovery.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticFormulaActions.ArithmeticFormulaActions
  ArithmeticClauseFormula.ArithmeticClauseFormula ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup EAProofTactics.ProjectField.
 Local Abbreviation lam:=(ArithmeticCheckerProgram.binary TLam).
 Local Abbreviation pi:=(ArithmeticCheckerProgram.binary TPi).
 Local Abbreviation ext:=(ArithmeticCheckerProgram.binary GExtend).
 Local Abbreviation grades:=ArithmeticFusedReturnedProduct.grades.
 Local Abbreviation bounds:=ArithmeticTypedProductGrades.bounds.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let A:=constr:(and_right _ _ _ H) in field A].
 Definition target_bounds G J n D X Z a av b bv r (MJ:derives G (conditions J))
  (NX:derives G (ArithmeticHereditaryNormalSyntax.normal J n X))
  (GR:derives G (grades J n D X Z a av b bv))

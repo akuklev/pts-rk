@@ -1,6 +1,6 @@
 (** Graded observation of the same computed leaf witnesses in a physical frame. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticCallArguments ArithmeticLogicalDeductions ArithmeticEquality ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticDigitBounds
  ArithmeticAdditionCancellation ArithmeticArgumentPruning ArithmeticFactTransport ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts
@@ -31,7 +31,7 @@ Local Abbreviation worlds:=ArithmeticFusedFutureGuardedFrame.worlds.
 Local Abbreviation joined:=ArithmeticFusedFutureComputedEntry.joined.
 Local Abbreviation sort a:=(unary TSort a).
 Local Abbreviation K s:=(ArithmeticWorkerConstructionSetup.source (worker s)).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let R:=constr:(and_right _ _ _ H) in field R].
+Import EAProofTactics.ProjectField.
 
 Definition scoped_closed G P U (c:derives G (Raw.closed P U)):derives G (Scoped.closed P U).
 Proof.

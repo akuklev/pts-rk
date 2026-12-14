@@ -2,7 +2,7 @@
     supplies both the actual substitution of its classifier and a read
     to normal form. No operator/classifier reading is an input. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticCapturedBinderRows
  ArithmeticTypedSourceLeafPackets ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticDevelopedDeclarationRead
  ArithmeticDevelopedDeclarationLookup ArithmeticDevelopedDeclarationIndex ArithmeticDevelopedDeclarationMethods ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetEvidence ArithmeticFusedSymbolicOffsetLambdaPath
@@ -22,8 +22,8 @@ Local Abbreviation age:=ArithmeticFusedSymbolicVariableDepth.depth. Local Abbrev
 Local Abbreviation sel:=ArithmeticFusedPathDeclarationSelected.tracked. Local Abbreviation older:=ArithmeticFusedPathDeclarationOlderMap.tracked.
 Local Abbreviation site:=ArithmeticFusedSymbolicOffsetSite.site. Local Abbreviation path:=ArithmeticFusedSymbolicSiteGraph.path. Local Abbreviation vertex:=ArithmeticFusedSymbolicSiteGraph.vertex.
 Local Abbreviation methods:=ArithmeticDevelopedDeclarationMethods.methods.
-Local Ltac field h:=first [exact h|exact(and_left _ _ _ h)|let z:=constr:(and_right _ _ _ h)in field z].
-Local Ltac lift m h law:=let v:=fresh in pose proof(m _ h)as v;rewrite law in v;exact v.
+Import EAProofTactics.ProjectField.
+Import EAProofTactics.TransportLift.
 Definition later G n k u X Z J f (go:out G n k u X Z)(m:mv G J f):out J(rn f n)(rn f k)(rn f u)(rn f X)(rename_formula f Z).
 Proof. intros K g P x d V more mp rd;rewrite ArithmeticDomainSyntax.rename_formula_comp;repeat rewrite rename_term_comp in rd;exact(go _ _ P x d V(join _ _ _ _ _ m more)mp rd). Qed.
 Definition at_maps G Q F T A H T1 A1 budget r n k C D u V i X Z (ready:derives G(cfg Q F T A budget r))(dt:derives G(age(r 0)k n))

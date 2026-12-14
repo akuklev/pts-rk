@@ -3,7 +3,7 @@
     argument. The next body application's selected variable and both grades
     are recovered from its original declaration. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality
  ArithmeticLogicalDeductions ArithmeticCheckerProgram ArithmeticArgumentPruning ArithmeticBinaryConstructors ArithmeticCallSyntax ArithmeticFactTransport
  ArithmeticRankedRedexProgram ArithmeticRankedOccurrenceInduction ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticRankStampWitness
  ArithmeticLambdaCallOrigin ArithmeticFreshProductGrades ArithmeticFusedSymbolicOriginalCoordinates ArithmeticFusedSymbolicSelectedSite
@@ -16,7 +16,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyNested.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term.
 Local Abbreviation rs:=ArithmeticSuperdevelopmentSubstitutionInduction.ren. Local Abbreviation ext:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation app:=(binary TApp). Local Abbreviation lam:=(binary TLam). Local Abbreviation var:=(unary TVar).
@@ -32,7 +32,6 @@ Local Abbreviation deco:=ArithmeticLiftedPassInvariant.decorate. Local Abbreviat
 Local Abbreviation call:=ArithmeticUniformSweepProvenance.call. Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame.
 Local Abbreviation body:=ArithmeticFusedOccurrenceCopySelected.body. Local Abbreviation align:=ArithmeticUniformSweepBetaSource.align.
 Local Abbreviation ret:=ArithmeticApplicationOccurrenceReturn.returned. Local Abbreviation post:=ArithmeticUniformSweepBeta.post.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let u:=constr:(and_right _ _ _ H) in field u].
 Lemma body_ren X fp z n D ann t C j tag flag prev a lab f:
  rename_formula f (body X fp z n D ann t C j tag flag prev a lab)=
  body (ren f X)(rs f fp)(rn f z)(rn f n)(rn f D)(rn f ann)(rn f t)(rn f C)(rn f j)(rn f tag)(rn f flag)(rs f prev)(rs f a)(rn f lab).

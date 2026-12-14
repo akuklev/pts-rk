@@ -2,7 +2,7 @@
     reconstruct the offer on any other actual application whose operator
     has that query. Each operation checks the full operand rank entry. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCallSyntax ArithmeticBinaryConstructors ArithmeticPairDeductions ArithmeticRankedRedexProgram ArithmeticRankedRedexCases
  ArithmeticRankedOccurrenceInduction ArithmeticRankedCompactRows ArithmeticUniformRankedNodes ArithmeticUniformStampObservers ArithmeticUniformSweepSite
  ArithmeticFusedOccurrenceCopyOffers ArithmeticFusedOccurrenceCopyHead ArithmeticFusedOccurrenceCopyRequests ArithmeticFusedOccurrenceCopyApplicationView
@@ -10,13 +10,12 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedOccurrenceCopyPrices.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation rn:=rename_term. Local Abbreviation app:=(binary TApp). Local Abbreviation stamp:=ArithmeticRankedRedexProgram.app_stamp. Local Abbreviation op:=ArithmeticRankedRedexProgram.Application.
 Local Abbreviation site:=ArithmeticUniformSweepSite.site. Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation ent:=ArithmeticRankedRedexCases.entry.
 Local Abbreviation offers:=ArithmeticFusedOccurrenceCopyOffers.offers. Local Abbreviation cell:=ArithmeticFusedOccurrenceCopyOffers.cell.
 Local Abbreviation args:=ArithmeticFusedOccurrenceCopyOffers.args. Local Abbreviation language:=ArithmeticFusedOccurrenceCopyOffers.language.
 Local Abbreviation rank:=ArithmeticUniformStampObservers.rank_size. Local Abbreviation key:=ArithmeticFusedOccurrenceCopyRequests.key.
-Local Ltac get H:=first[exact H|exact(and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Theorem read_entry G Q p n x y a b i j d h (M:derives G(ArithmeticRankedRedexCases.model_at(pars p)))
  (right:derives G(ent(pars p)d n y b i h))(O:derives G(offers Q p n(app x y)(stamp j a b))):
  derives G(key Q true p n x a i j).

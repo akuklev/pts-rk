@@ -1,7 +1,7 @@
 (** The literal beta and application selections each initialize one fixed
     offset family at the argument and its actual normalized classifier. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourceTransfer
  ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypingOffsetParameters ArithmeticSelectedDeclarationTransport ArithmeticTypedEnvironmentSyntax
  ArithmeticTermTowerBounds ArithmeticProjectedBinderOffsets ArithmeticProjectedBinderBudget ArithmeticProjectedBinderHeight ArithmeticProjectedBinderWeakening
@@ -13,7 +13,7 @@ Module ArithmeticSourceBinderOffsets.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation ti:=ArithmeticNormalizedProgram.Typing.
 Local Abbreviation nf:=ArithmeticNormalizedProgram.Normal.
 Local Abbreviation it:=ArithmeticTermTowerBounds.iterate.
@@ -32,7 +32,6 @@ Local Abbreviation val:=ArithmeticProjectedBinderOffsets.value.
 Local Abbreviation orig:=ArithmeticProjectedBinderOffsets.origin.
 Local Abbreviation beta_obs:=ArithmeticSourceBetaLeafCases.observations.
 Local Abbreviation app_obs:=ArithmeticSourceApplicationObservations.observations.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Definition input P n D x A g gv:=And (typed P n D x A) (And (typed P n D A (srt g))(raw P Natural [g;gv])).
 Lemma input_ren P n D x A g gv f:rename_formula f (input P n D x A g gv)=input (rename_parameters f P)(rn f n)(rn f D)(rn f x)(rn f A)(rn f g)(rn f gv).
 Proof. unfold input;cbn [rename_formula];rewrite !ArithmeticProjectedBinderWeakening.typed_ren,ArithmeticArgumentPruning.unary_rename,fact_rename;reflexivity. Qed.

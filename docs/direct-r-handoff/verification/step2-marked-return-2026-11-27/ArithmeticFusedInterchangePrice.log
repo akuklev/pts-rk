@@ -1,0 +1,32 @@
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/Interpretation_of_R
+was previously bound to PTSrk.Interpretation_of_R; it is remapped to
+Interpretation_of_R [overriding-logical-loadpath,filesystem,default]
+Warning:
+Cannot open /Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/CombinatoryLogic-rk
+[cannot-open-path,filesystem,default]
+Warning:
+/Users/akuklev/air/pts-rk/_build/step2-receiving-frame-final/checked-build/default/theories/self_consistency
+was previously bound to PTSrk.self_consistency; it is remapped to
+PTSrk.SelfConsistency [overriding-logical-loadpath,filesystem,default]
+Chars 210 - 248 [From~Stdlib~Require~Import~Lis...] 0.045 secs (0.035u,0.008s)
+Chars 249 - 281 [From~Ltac2~Require~Import~Ltac2.] 0.01 secs (0.007u,0.002s)
+Chars 282 - 661 [From~PTSrk.SelfConsistency~Req...] 10.339 secs (3.266u,2.247s)
+Chars 662 - 701 [Module~ArithmeticFusedIntercha...] 0. secs (0.u,0.s)
+Chars 702 - 974 [Import~ElementaryArithmeticSyn...] 0. secs (0.u,0.s)
+Chars 975 - 996 [#[local]~Opaque~iterate.] 0. secs (0.u,0.s)
+Chars 997 - 1163 [Definition~prefix_cost~P~hb~ha...] 0.001 secs (0.u,0.s)
+Chars 1164 - 1294 [Definition~cost~n~y~i~z~j~:=~~...] 0. secs (0.u,0.s)
+Chars 1295 - 1548 [Lemma~prefix~G~v~P~hb~ha~~~(bs...] 0.032 secs (0.021u,0.005s)
+Chars 1549 - 1555 [Proof.] 0. secs (0.u,0.s)
+Chars 1557 - 1856 [ArithmeticFusedOuterRootPriceA...] 1.953 secs (0.822u,0.596s)
+Chars 1857 - 1861 [Qed.] 0.988 secs (0.527u,0.348s)
+Chars 1862 - 2121 [Lemma~counted~G~v~n~y~i~z~j~(n...] 0.038 secs (0.021u,0.015s)
+Chars 2122 - 2128 [Proof.] 0. secs (0.u,0.s)
+Chars 2130 - 2435 [ArithmeticFusedOuterRootPriceA...] 0.606 secs (0.398u,0.166s)
+Chars 2436 - 2440 [Qed.] 1.622 secs (0.872u,0.44s)
+Chars 2441 - 2477 [End~ArithmeticFusedInterchange...] 0.001 secs (0.u,0.s)
+Closed under the global context
+Chars 2478 - 2535 [Print~Assumptions~ArithmeticFu...] 0.648 secs (0.365u,0.199s)
+Closed under the global context
+Chars 2536 - 2594 [Print~Assumptions~ArithmeticFu...] 0.295 secs (0.193u,0.07s)

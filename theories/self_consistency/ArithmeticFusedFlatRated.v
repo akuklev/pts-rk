@@ -2,7 +2,7 @@
     original product formation. Both the grade and the eventual worker
     answers are bounded witnesses in the same arithmetic derivation. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax ArithmeticTypedReplacementSyntax
  ArithmeticFormulaActions ArithmeticQuantifierBlocks ArithmeticClauseFormula ArithmeticBoundedQuantifierBlocks ArithmeticBoundedBlockMapping ArithmeticBoundedClauseSyntax ArithmeticBinaryConstructors
  ArithmeticFusedFlatGrades ArithmeticFusedFlatPair ArithmeticFusedFlatFuture ArithmeticFusedFlatHistory ArithmeticFusedFlatOrigin ArithmeticFusedFlatCall ArithmeticFusedFlatNext
@@ -12,7 +12,7 @@ Module ArithmeticFusedFlatRated.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticClauseFormula.ArithmeticClauseFormula
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax
- ArithmeticFusedZeroFrameSyntax.ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameProvider.ArithmeticFusedZeroFrameProvider.
+ ArithmeticFusedZeroFrameSyntax.ArithmeticFusedZeroFrameSyntax ArithmeticFusedZeroFrameProvider.ArithmeticFusedZeroFrameProvider EAProofTactics.ProjectGet.
 Local Abbreviation ext:=(binary GExtend).
 Local Abbreviation pi:=(binary TPi).
 Local Abbreviation mvf:=ArithmeticFusedFlatPair.move.
@@ -27,7 +27,6 @@ Local Abbreviation actual:=ArithmeticFusedFlatGrades.actual.
 Local Abbreviation grd:=ArithmeticFusedFlatGrades.result.
 Local Abbreviation src:=ArithmeticFusedFlatCall.source.
 Local Abbreviation rn:=rename_term.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let T:=constr:(and_right _ _ _ H) in get T].
 Lemma ans_ren F N f x V g:rename_formula g (ans F N f x V)=ans (rename_family g F)(rename_parameters g N)(mvf g f)(rn g x)(rn g V).
 Proof. unfold ans;cbn [rename_formula];rewrite ArithmeticTypedReplacementSyntax.point_rename,ArithmeticFusedFlatPair.sequential_ren,ArithmeticBinaryConstructors.binary_rename;reflexivity. Qed.
 Lemma flat_ren F N f g:rename_formula g (flat F N f)=flat (rename_family g F)(rename_parameters g N)(mvf g f).

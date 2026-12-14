@@ -1,0 +1,104 @@
+{
+  "base": "2990dd55",
+  "scope": "Conditional on the fixed-checker operand shift Request.transport, the guards and physical four-child list of the original beta rule produce the original typing of its contractum and the original formation of the substituted classifier at its recorded sort. BetaTrees.beta_trees allocates one checker and both genuine trees. It derives the substitution of the unchanged sort, the extended context, and the earlier operand from that instance. This is the immediate contractum. The terminal normalized rows after the prescribed sweeps are open.",
+  "stages": {
+    "AllRules": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-substitution/check.sh",
+        "AllRules.v"
+      ],
+      "start": "2026-11-29T08:57:31.521567+00:00",
+      "end": "2026-11-29T08:57:38.973104+00:00",
+      "seconds": 7.45,
+      "exit": 0,
+      "log": "AllRules.log",
+      "log_sha256": "f39a524f850617c1cdcf7efe51627399082fbf457254080882d69cd6d15ba880",
+      "source_sha256": "365b384944e95c9c2dc024bb2f118ee726cabc1a01f051ef92186c7ef405e88c",
+      "vo_sha256": "95c1809d1b4affeb6faebbe5ce304d5fe3d61a0691dcf27e4eac214c51fa449b",
+      "closed": 3
+    },
+    "AtBeta": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-substitution/check.sh",
+        "AtBeta.v"
+      ],
+      "start": "2026-11-29T08:57:38.974872+00:00",
+      "end": "2026-11-29T08:57:44.274581+00:00",
+      "seconds": 5.3,
+      "exit": 0,
+      "log": "AtBeta.log",
+      "log_sha256": "27d2a35979103464403e4ba5e53d3d1bb3b41b5b81d55430925b03085f75a050",
+      "source_sha256": "7449f6494884f0d4b621cb73649a9139868e0fd22910215600577cbb13614295",
+      "vo_sha256": "da133222220ce5ec5405c9d02acd6fc0f16cd807ca76e44e797bdf1f68f1f154",
+      "closed": 1
+    },
+    "BetaRows": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-substitution/check.sh",
+        "BetaRows.v"
+      ],
+      "start": "2026-11-29T08:57:44.276159+00:00",
+      "end": "2026-11-29T08:57:48.686935+00:00",
+      "seconds": 4.41,
+      "exit": 0,
+      "log": "BetaRows.log",
+      "log_sha256": "0d345a046089c9c9d34da07496a4ee7edd24636b44492d1bcb2b0af95bde2ce7",
+      "source_sha256": "d46836ef14c3dc1c9230d1ed8577d41132cc1c46259b86a75f3bdc9bd21aca15",
+      "vo_sha256": "384431b5af807c36dd1622d8c1af07a751c59b9e853ac5e5d0015554b881b4a0",
+      "closed": 1
+    },
+    "BetaTrees": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-substitution/check.sh",
+        "BetaTrees.v"
+      ],
+      "start": "2026-11-29T08:57:48.688581+00:00",
+      "end": "2026-11-29T08:57:57.589967+00:00",
+      "seconds": 8.9,
+      "exit": 0,
+      "log": "BetaTrees.log",
+      "log_sha256": "63ceb51d24273b3f2df087d709bebd0b5bb365b1cce07d4872f6dc1801214079",
+      "source_sha256": "89477158bd24c10f388ec906d3bfa3692accfc9d307ef250a7e8e562d20923ac",
+      "vo_sha256": "74d0d31ce2363ccf2fe51e11da1dfb81d91e0aca3bca16f99841e311996dc237",
+      "closed": 1
+    },
+    "kernel": {
+      "command": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-original-substitution/check.sh",
+        "kernel",
+        "-norec",
+        "OriginalSubstitution.AllRules",
+        "-norec",
+        "OriginalSubstitution.AtBeta",
+        "-norec",
+        "OriginalSubstitution.BetaRows",
+        "-norec",
+        "OriginalSubstitution.BetaTrees"
+      ],
+      "start": "2026-11-29T08:57:57.590816+00:00",
+      "end": "2026-11-29T08:58:05.300805+00:00",
+      "seconds": 7.71,
+      "exit": 0,
+      "log": "kernel.log",
+      "log_sha256": "db6a913c6bfb4bd5107447e0682dceaea77a7e36f19d08973afd60134060ffbf"
+    }
+  },
+  "toolchain": "Rocq 9.2.0",
+  "prerequisites": [
+    "original-substitution-induction",
+    "original-tree-regeneration",
+    "original-context-subtree",
+    "original-substitution-leaf-slots",
+    "original-substitution-application-slots",
+    "original-substitution-binder-formation",
+    "original-substitution-variable-slot",
+    "original-substitution-conversion-slots"
+  ],
+  "archive": "original-beta-contractum-trees.tar.gz",
+  "archive_sha256": "24b16b30d05f5932c76fe9cd4127830c1ae53aa6e144994958568d5b06079c55"
+}

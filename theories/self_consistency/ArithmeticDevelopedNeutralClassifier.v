@@ -2,7 +2,7 @@
     arbitrary hidden classifier and its lifted replacement. A non-lambda
     replacement suffices for a fixed, diagonally read classifier at that site. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedSourcePackets ArithmeticTypedSourceTransfer
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedSourceLeafPackets ArithmeticProjectedClassifierHistory ArithmeticAuxiliaryTypingConstructors ArithmeticCallBounds ArithmeticCapturedBinderRows
  ArithmeticSourceModelWitnesses ArithmeticSourceStageSelection ArithmeticDomainSyntax ArithmeticFusedSymbolicOffsetSite ArithmeticFusedSymbolicOffsetRoot ArithmeticFusedSymbolicOffsetEvidence
@@ -18,7 +18,7 @@ Local Abbreviation nf:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviati
 Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing. Local Abbreviation row:=ArithmeticCapturedBinderRows.row. Local Abbreviation pi:=(binary TPi).
 Local Abbreviation out:=ArithmeticDevelopedNeutralRows.output. Local Abbreviation dst:=ArithmeticFusedSymbolicOffsetRoot.target.
 Local Abbreviation site:=ArithmeticFusedSymbolicOffsetSite.site. Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf.
-Local Ltac lift m H law:=let v:=fresh in pose proof(m _ H)as v;rewrite law in v;exact v.
+Import EAProofTactics.TransportLift.
 Local Ltac fee m H:=let v:=fresh in pose proof(m _ H)as v;cbn [rename_formula]in v;rewrite ArithmeticTermTowerBounds.iterate_rename in v;exact v.
 Local Ltac nlam m H:=let v:=fresh in pose proof(m _ H)as v;unfold Not in v;cbn [rename_formula]in v;rewrite ArithmeticTypedEnvironmentSyntax.lambda_rename in v;exact v.
 Definition from_typing G K Q P v n k D u t T y x F (mk:derives G(conditions K))(mq:derives G(conditions Q))(mp:derives G(conditions P))

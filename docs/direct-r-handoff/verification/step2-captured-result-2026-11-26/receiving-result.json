@@ -1,0 +1,16 @@
+{
+  "closed_reports": 231,
+  "counts": {
+    "current": {
+      "built": 4368,
+      "recursively_checked": 4603
+    },
+    "pristine": {
+      "built": 12,
+      "recursively_checked": 150
+    }
+  },
+  "recursive_footer_identical": true,
+  "revision": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "status": "passed"
+}

@@ -1,0 +1,55 @@
+{
+  "scope": {
+    "targets": {
+      "AnchoredCut.Returning": {
+        "closed": 4,
+        "libraries": 3021,
+        "edges": 67546,
+        "libraries_sha256": "600fa0c3e468e2eecef35e08ea303867c8c90c5a5e1e2e92896c6794ea070581",
+        "original_vo_sha256": "08a0806ef2b2dbf3b6cc7f26c363024ecee92339324e1017b6c47d0c200f6405",
+        "scratch": 230
+      },
+      "NormalEntry.Entry": {
+        "closed": 3,
+        "libraries": 2858,
+        "edges": 64543,
+        "libraries_sha256": "09aad63eab5315f8846d3c7846abc2399f2a5566cab721afaf6902c23138dac5",
+        "original_vo_sha256": "a308afb865bef7272cffe84871a72b3e4e898d26599f8b1ab1de81bba2f00ecb",
+        "scratch": 156
+      }
+    },
+    "shared_libraries": 2838,
+    "union_libraries": 3041,
+    "union_edges": 67680,
+    "scratch": 250,
+    "repository": 2556,
+    "toolchain": 235
+  },
+  "fresh_scratch_compiles": 250,
+  "compile_exit_counts": {
+    "0": 250
+  },
+  "closed_reports": 345,
+  "root_reports": {
+    "AnchoredCut.Returning": 4,
+    "NormalEntry.Entry": 3
+  },
+  "byte_identical_opaque_segments": 250,
+  "recursive_kernel": {
+    "start": "2026-11-29T10:20:53.918064+00:00",
+    "end": "2026-11-29T10:30:18.339331+00:00",
+    "exit": 0,
+    "log_sha256": "d5b532444e3f046f8fc62643797cf14b0f3618e89c0770b81cd4356474ffe973"
+  },
+  "total_checked": 3041,
+  "libraries_admitted": 0,
+  "pristine_footer_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inspector_exit": 0,
+  "import_graph_exit": 0,
+  "scratch_bundle_sha256": "dce0333a773946c7243cd56007e0ec1e990203ce571c9686ff38b8d1d16aafcb",
+  "official_bundle_sha256": "8c5e7d8643303d9a53ed9128c390a99856cf0e8f12a823e1f20a266158cdf238",
+  "dune_plan_six_exit": 0,
+  "dune_cold_ArithmeticRelativeHornClosure_exit": 0,
+  "negative_modified_Entry_source_exit": 1,
+  "original_returning_archive_sha256": "94b979e5b95c3b9aa05b3f0f08bbfbf140fb9b7d58ed460bfa633f9e5b64f4a2"
+}

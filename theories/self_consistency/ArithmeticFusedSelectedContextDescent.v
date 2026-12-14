@@ -2,7 +2,7 @@
     In a binder body, the original declaration extends the actual context
     and the physical replacement is the shift obtained by inverting that copy. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax ArithmeticWorkerBodyLabelledLambda
  ArithmeticBinaryConstructors ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticSelectedStampStorage ArithmeticSelectedStampProgram ArithmeticSelectedStampViews
  ArithmeticOccurrenceApplicationImages ArithmeticOccurrenceCopyDescent ArithmeticOccurrenceBinderAction ArithmeticFusedOccurrenceCopyBinderParts ArithmeticRankedRedexProgram
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSelectedContextDescent.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup
- ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation rr:=ArithmeticSuperdevelopmentSubstitutionInduction.ren.
 Local Abbreviation pos:=ArithmeticFusedSelectedContext.position. Local Abbreviation state:=ArithmeticFusedSelectedContext.state.
 Local Abbreviation loc:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation ready:=ArithmeticSelectedStampLeaves.ready. Local Abbreviation box:=ArithmeticFusedSelectedQuerySource.box.
@@ -20,7 +20,6 @@ Local Abbreviation tag:=ArithmeticSelectedStampViews.btag. Local Abbreviation xt
 Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation sorted:=ArithmeticWorkerBodyLabelledLambda.sorted.
 Local Abbreviation cond:=ArithmeticOffsetSubstitutionSetup.conditions. Local Abbreviation base:=ArithmeticOffsetSubstitutionSetup.source_bound.
 Local Abbreviation src:=ArithmeticOffsetSubstitutionSetup.source_table. Local Abbreviation rp:=ArithmeticOffsetSubstitutionSetup.rename_parameters.
-Local Ltac field H:=first[exact H|exact(and_left _ _ _ H)|let q:=constr:(and_right _ _ _ H) in field q].
 Definition separated X P w N E b k n x t l u m:=And(state X P w N E b n x)
  (And(sel(obs X)(selections X)N k t l(w 7))(ArithmeticOccurrenceCopyDescent.move(box w)k x(w 6)t l u m)).
 Theorem application_at G X P w N E b0 k n x f a j l r y m z (M:derives G(ready X))(B:derives G(cm(box w)))

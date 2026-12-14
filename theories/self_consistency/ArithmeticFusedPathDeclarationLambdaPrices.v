@@ -1,7 +1,7 @@
 (** A preselected physical lambda answers the whole indexed source
     policy with the reading on the same mark used to make the copy. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness ArithmeticSelectedStampLeaves ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedPathDeclarationSelectedQuery ArithmeticFusedPathDeclarationProductReceipt ArithmeticFusedSelectedIndexedBasis ArithmeticFusedSelectedQuerySource
  ArithmeticOccurrenceCopyDescent ArithmeticFusedOccurrenceCopyInterface ArithmeticSelectedLambdaComparison ArithmeticRankedLookupInterfaces ArithmeticUniformStampObservers
@@ -15,7 +15,7 @@ Local Abbreviation recipe:=ArithmeticFusedPathDeclarationProductReceipt.receipt.
 Local Abbreviation cm:=ArithmeticOccurrenceCopyDescent.models. Local Abbreviation box:=ArithmeticFusedSelectedQuerySource.box. Local Abbreviation mods:=ArithmeticUniformStampObservers.models.
 Local Abbreviation grade:=ArithmeticRankedLookupInterfaces.grades. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation reading:=ArithmeticFusedOccurrenceCopyInterface.reading. Local Abbreviation src:=ArithmeticSelectedLambdaComparison.source.
-Local Ltac take m h law:=let v:=fresh in pose proof(m _ h)as v;rewrite law in v;exact v.
+Local Ltac take m h law := ea_transport m h law.
 Theorem prices G X P w p D V A t B g ca i cb j hf
  (mx:derives G(ready X))(cb0:derives G(cm(box w)))(mp:derives G(mods p))(room:derives G(Le(ArithmeticRankStampWitness.carrier(obs X))(p 1)))
  (start:derives G(Eq(w 0)(Succ(w 3))))(root:derives G(recipe(obs X)(w 3)(w 4)(w 1)D A B g))(typed:derives G(ty(obs X)(w 3)D(w 5)V))

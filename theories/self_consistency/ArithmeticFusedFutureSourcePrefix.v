@@ -2,7 +2,7 @@
     checker. The two offset graphs need no ordering. The current original
     source judgment pays for recovery of its lookup and well-formedness. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticOrderDeductions ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticDiscreteOrder ArithmeticCallBounds ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticModelCarrier ArithmeticFormulaActions ArithmeticClauseFormula
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticFactTransport ArithmeticNormalizedProgram ArithmeticIndexOffset ArithmeticOffsetSubstitutionSetup
  ArithmeticOffsetLookupSyntax ArithmeticTypingOffsetParameters ArithmeticTypingOffsetOrigin ArithmeticTypingOffsetSetup ArithmeticTypingOffsetModels ArithmeticTypedOffsetPrefix ArithmeticContextLookupModelSyntax ArithmeticContextLookupRecovery
@@ -25,7 +25,7 @@ Local Abbreviation sub:=Q.substitutions.
 Local Abbreviation ob P:=(ArithmeticOffsetSubstitutionSetup.source_bound (sub P)).
 Local Abbreviation wf:=ArithmeticTypingOffsetSetup.conditions.
 Local Abbreviation rn:=rename_term.
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
+Import EAProofTactics.ProjectField.
 Definition start P V n D d X B R:=And (wf P) (And (wf V) (And (Le (scw V) (scw P))
  (And (Le d (ob P)) (And (Le d (ob V)) (And (ctx (scw V) (sct V) n D) (And (ArithmeticTypedOffsetPrefix.state P n D d X)
  (And (model B R (Succ B)) (And (ctx B R (Add n d) X) (Le (ArithmeticContextLookupModelSyntax.completion_limit B) (out V)))))))))).

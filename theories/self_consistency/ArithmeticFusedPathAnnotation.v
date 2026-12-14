@@ -1,7 +1,7 @@
 (** Reprice an annotation at the destination of an actual offset, using
     the same node count and sort support bounds at every edge. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import ElementaryArithmeticSyntax ElementaryArithmetic
+From PTSrk.SelfConsistency Require Import EAProofTactics ElementaryArithmeticSyntax ElementaryArithmetic
  ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticAdditionCancellation ArithmeticDigitBounds ArithmeticCheckerProgram ArithmeticCheckerFacts
  ArithmeticNormalizedProgram ArithmeticTypingOffsetParameters ArithmeticTypingOffsetSetup
  ArithmeticTypingOffsetModels ArithmeticTypingOffsetCarrier ArithmeticTypingOffsetOrigin
@@ -37,7 +37,7 @@ Definition models P w N H V T:=And (ArithmeticTermNodesProgram.model N H)
  (And (ArithmeticWorkerBodySortSupport.model V T)
       (Le (ArithmeticWorkerBodySortSupport.query (B.ceiling w) (cb P)) V))).
 Definition state P w N H V T n t:=And (normal P n t) (And (shape w N H V T t) (Le t (B.code w))).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let J:=constr:(and_right _ _ _ H) in field J].
+Import EAProofTactics.ProjectField.
 
 Lemma state_ren P w N H V T n t f : rename_formula f (state P w N H V T n t) =
  state (Q.rename_parameters f P) (rename_term f w) (rename_term f N) (rename_term f H)

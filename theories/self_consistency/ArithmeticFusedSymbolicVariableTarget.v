@@ -2,7 +2,7 @@
     its target lookup is known. At the selected cutoff the physical ReadN
     row identifies its output with the typed normal replacement itself. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions ArithmeticOrderDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticNormalizedProgram ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticFusedCompactVariableOrigin ArithmeticFusedSymbolicVariableSource ArithmeticFusedSymbolicTargetWindow ArithmeticFusedSymbolicLambdaReturn
  ArithmeticCapturedBinderRows ArithmeticSubstitutionVariableCases ArithmeticVariableEndpointTyping ArithmeticTypedSourceTransfer ArithmeticTypedSourceLeafPackets ArithmeticTypedSourcePackets
@@ -10,14 +10,13 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSymbolicVariableTarget.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSubstitutionVariableCases.ArithmeticSubstitutionVariableCases.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSubstitutionVariableCases.ArithmeticSubstitutionVariableCases EAProofTactics.ProjectField.
 Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends. Local Abbreviation radius:=ArithmeticFusedSymbolicTargetWindow.radius.
 Local Abbreviation num:=ArithmeticTypedSourcePackets.nat_value. Local Abbreviation get Q D n T:=(fact (syntax_table Q)(Succ(syntax_bound Q))Lookup [D;n;T]).
 Local Abbreviation typed:=ArithmeticFusedCompactVariableOrigin.typed. Local Abbreviation ty:=ArithmeticTypedEnvironmentSyntax.typing.
 Local Abbreviation norm:=ArithmeticHereditaryNormalSyntax.normal. Local Abbreviation wf:=ArithmeticTypedSourceLeafPackets.wf. Local Abbreviation row:=ArithmeticCapturedBinderRows.row.
 Local Abbreviation facts:=ArithmeticFusedSymbolicVariableSource.facts. Local Abbreviation price:=ArithmeticFusedSymbolicLambdaReturn.price. Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Abbreviation read:=ArithmeticTypedSourcePackets.read. Local Abbreviation var:=(unary TVar).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let p:=constr:(and_right _ _ _ H) in field p].
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
 Definition copy G Q Z n D name i V z (mz:derives G (conditions Z))(incl:derives G (inc Q Z))(pay:derives G (price Q Z))
  (n0:derives G (Le n(radius(normal_bound Q))))(d0:derives G (Le D(radius(normal_bound Q))))(v0:derives G (Le V(radius(normal_bound Q))))

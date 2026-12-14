@@ -2,7 +2,7 @@
     Typing at the tested head comes from the lambda body's generation rule,
     or from the dependent product's codomain premise for a neutral head. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticLogicalDeductions ArithmeticOrderDeductions ArithmeticFormulaActions
  ArithmeticCheckerProgram ArithmeticBinaryConstructors ArithmeticArgumentPruning ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax ArithmeticTypedEnvironmentSyntax
  ArithmeticSourcePremiseInduction ArithmeticSourceLocations ArithmeticSourceApplicationSelection ArithmeticSourceNeutralEndpoint ArithmeticSelectedCodomainLeaves
  ArithmeticSourceTypedEndpoint ArithmeticSourceApplicationDeclarationOrigin ArithmeticOuterCodomainVariable ArithmeticSelectedSourceHistories ArithmeticBoundedDigits ArithmeticBoundedDigitSubstitution
@@ -13,7 +13,7 @@ Module ArithmeticSourceApplicationObservations.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticLogicalDeductions.ArithmeticLogicalDeductions
  ArithmeticOrderDeductions.ArithmeticOrderDeductions ArithmeticFormulaActions.ArithmeticFormulaActions ArithmeticCheckerProgram.ArithmeticCheckerProgram
  ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax.ArithmeticHereditaryNormalSyntax
- ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations.
+ ArithmeticTypedEnvironmentSyntax.ArithmeticTypedEnvironmentSyntax ArithmeticTermTowerBounds.ArithmeticTermTowerBounds ArithmeticSourceLocations.ArithmeticSourceLocations EAProofTactics.ProjectGet.
 Local Abbreviation fs:=(nat->term).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation act:=ArithmeticSourcePremiseInduction.acted.
@@ -31,7 +31,6 @@ Local Abbreviation digitF:=ArithmeticBoundedDigits.digitF.
 Local Abbreviation final:=ArithmeticTypedSourceLocalSweeps.final.
 Local Abbreviation inc:=ArithmeticTypedSourceTransfer.includes.
 Local Opaque iterate.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let z:=constr:(and_right _ _ _ H) in get z].
 Record observations G b e mid stop r d h C (p w:fs) s mode v q L K u z:=Obs {
  source:basis G b e mid stop r d h C p s;
  children:derives G (data (at_model mid) p mode w);

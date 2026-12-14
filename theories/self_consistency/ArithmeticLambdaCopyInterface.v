@@ -1,7 +1,7 @@
 (** Compare the pre- and post-substitution interfaces of a lambda. Both
     observations can use independently allocated rank and copy graphs. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticFactTransport ArithmeticTreeDeductions ArithmeticPairDeductions ArithmeticBinaryConstructors ArithmeticCallSyntax
  ArithmeticCheckerFacts ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticRankedOccurrenceInduction ArithmeticRankedSubstitutionFrame
  ArithmeticRankedSubstitutionSyntax ArithmeticRankedSubstitutionRequest ArithmeticRankedGradeFunctionality ArithmeticStampCopyStorage ArithmeticStampCopyProgram
@@ -10,7 +10,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticLambdaCopyInterface.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic ArithmeticEquality.ArithmeticEquality
  ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticBinaryConstructors.ArithmeticBinaryConstructors
- ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction.
+ ArithmeticRankedRedexProgram.ArithmeticRankedRedexProgram ArithmeticRankedRedexCases.ArithmeticRankedRedexCases ArithmeticSuperdevelopmentSubstitutionInduction.ArithmeticSuperdevelopmentSubstitutionInduction EAProofTactics.ProjectGet.
 Local Abbreviation lam:=(binary TLam).
 Local Abbreviation rn:=rename_term.
 Local Abbreviation bind:=binder_stamp.
@@ -24,7 +24,6 @@ Local Abbreviation tables:=ArithmeticStampCopyStorage.tables.
 Local Abbreviation copied:=ArithmeticStampCopyProgram.copied.
 Local Abbreviation cm:=ArithmeticStampCopyProgram.model.
 Local Abbreviation raw:=ArithmeticCheckerFacts.model.
-Local Ltac get H:=first [exact H|exact (and_left _ _ _ H)|let t:=constr:(and_right _ _ _ H) in get t].
 Definition original G p q s d m A t label v al bl ag bg dom ah bh (M:derives G (model_at p))(Q:derives G (models q))
  (H:derives G (view q d m A t label v al bl ag bg dom ah bh))(B:right G (Binder true) p s)
  (E:derives G (Eq (source (Binder true) s)(lam A t)))(L:derives G (Eq (stamp (Binder true) s) label)):derives G (And (Eq dom (s 10))(Eq bg (s 7))).

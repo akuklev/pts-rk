@@ -2,7 +2,7 @@
     term is a literal lambda. The same chosen stamp is consumed by the
     real right-child pass, even if the body changes during that pass. *)
 From Stdlib Require Import Lists.List.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors ArithmeticHereditaryNormalSetup ArithmeticHereditaryNormalSyntax
  ArithmeticTypedEnvironmentSyntax ArithmeticTypedLambdaBody ArithmeticFusedZeroHead ArithmeticRankedRedexProgram ArithmeticRankedRedexCases ArithmeticUniformRankedNodes
  ArithmeticLambdaGradeDecoration ArithmeticLambdaClassifierComponents ArithmeticTypedSourceProductTyping ArithmeticSelectedStampLeaves ArithmeticSelectedStampWitness
@@ -11,7 +11,7 @@ From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSy
 Module ArithmeticFusedSelectedQueryOperand.
 Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithmeticSyntax ElementaryArithmetic.ElementaryArithmetic
  ArithmeticEquality.ArithmeticEquality ArithmeticLogicalDeductions.ArithmeticLogicalDeductions ArithmeticCheckerProgram.ArithmeticCheckerProgram
- ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness.
+ ArithmeticHereditaryNormalSetup.ArithmeticHereditaryNormalSetup ArithmeticSelectedStampWitness.ArithmeticSelectedStampWitness EAProofTactics.ProjectField.
 Local Abbreviation fs:=(nat->term). Local Abbreviation rn:=rename_term. Local Abbreviation mv:=ArithmeticSourceModelWitnesses.extends.
 Local Abbreviation app:=(binary TApp). Local Abbreviation lam:=(binary TLam). Local Abbreviation pi:=(binary TPi).
 Local Abbreviation label:=ArithmeticLambdaGradeDecoration.marked. Local Abbreviation bind:=ArithmeticRankedRedexProgram.binder_stamp.
@@ -22,7 +22,6 @@ Local Abbreviation read:=ArithmeticFusedOccurrenceCopyInterface.reading. Local A
 Local Abbreviation pars:=ArithmeticUniformRankedNodes.pars. Local Abbreviation known:=ArithmeticUniformSweepProvenance.call.
 Local Abbreviation observed:=ArithmeticFusedOccurrenceCopySweep.decorated. Local Abbreviation frame:=ArithmeticUniformSweepBetaSource.frame.
 Local Ltac eqs:=repeat first [split|exact tt|apply eq_reflexivity|assumption].
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let V:=constr:(and_right _ _ _ H) in field V].
 Theorem seed G X S1 n D ann body A B c cv a i b j result (M:derives G(ready X))(F:derives G(fr S1 X))
  (N:derives G(norm(obs X)n(lam ann body)))(T:derives G(typed(obs X)n D (lam ann body)(pi A B)))
  (N0:derives G(num(obs X)c cv))(Q:derives G(comp(obs X)n D A B cv a i b j))

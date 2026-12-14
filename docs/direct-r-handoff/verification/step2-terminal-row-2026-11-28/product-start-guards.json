@@ -1,0 +1,710 @@
+{
+  "head": "2990dd5527a4f6fad99f72a3fceb97a96f1209bd",
+  "compiler": [
+    "The Rocq Prover, version 9.2",
+    "compiled with OCaml 4.14.2"
+  ],
+  "build": "checked-9j0qmbxo",
+  "env": {
+    "PRODUCT_ARM_BUILD": "/Users/akuklev/air/pts-rk/_build/step2-read-start-guard/checked-9j0qmbxo/ProductArm",
+    "PRODUCT_ARM_LIB": "/Users/akuklev/air/pts-rk/_build/step2-read-start-guard/checked-9j0qmbxo/ProductArm",
+    "START_GUARD_BUILD": "/Users/akuklev/air/pts-rk/_build/step2-read-start-guard/checked-9j0qmbxo/StartGuard"
+  },
+  "sources": {
+    "ProductArm/PaidRow.v": {
+      "sha256": "274fc7c949e18e45d1f2e9e7eaad398002beeaec6a9cda69b1d8d9f868de3ec9",
+      "lines": 66,
+      "bytes": 6333
+    },
+    "ProductArm/Descent.v": {
+      "sha256": "4ebf94f3942a167045b849445b881970c3e7fc93ebe7c1bd212dc2cba2bf1ce8",
+      "lines": 55,
+      "bytes": 4196
+    },
+    "ProductArm/Node.v": {
+      "sha256": "b2c05ff322264fcff576dc7cf43d24b8a509f90c10a4692ab055025c73d30793",
+      "lines": 77,
+      "bytes": 5922
+    },
+    "ProductArm/Origin.v": {
+      "sha256": "3b33bbc43a4592ff9b182e1abdf90844200409187125a4c1a2a9dc883c215075",
+      "lines": 84,
+      "bytes": 6757
+    },
+    "ProductArm/Terminal.v": {
+      "sha256": "453b56ffd720ab1cda0d0dff615c92b9c1c82f76b46d3f01cebaa24132207073",
+      "lines": 84,
+      "bytes": 6751
+    },
+    "ProductArm/Head.v": {
+      "sha256": "5dff41a4f2f50536860eebee8b0c527cdc079e2dac499bcf01d4cca85676fce1",
+      "lines": 92,
+      "bytes": 6901
+    },
+    "ProductArm/Join.v": {
+      "sha256": "f80c7c75f0810b529af4e478723f5bb87a2611369d2ce5dd421ad7b4a1df3cfe",
+      "lines": 37,
+      "bytes": 3131
+    },
+    "ProductArm/Setup.v": {
+      "sha256": "7bb2162e235e4df520cd487e8c4719dc568d085b8842d4c6da2cd160ebaa797a",
+      "lines": 54,
+      "bytes": 4436
+    },
+    "ProductArm/Packet.v": {
+      "sha256": "263e868c548a5236b12f64e6f7d7167d3abf3d9a79dfec22fb8030175ee863a8",
+      "lines": 50,
+      "bytes": 2715
+    },
+    "ProductArm/Atom.v": {
+      "sha256": "5d47152db423f614a50c766496e3f102b4ac6cebd0afe2db2a6a537191b43f39",
+      "lines": 85,
+      "bytes": 6985
+    },
+    "ProductArm/Turns.v": {
+      "sha256": "ccbeec11e59dde43640d9ac7eeeee7d3cb615d1a50e50a95818b47b953509093",
+      "lines": 53,
+      "bytes": 4258
+    },
+    "ProductArm/Combined.v": {
+      "sha256": "54048e009eedab0b8bfa82ab06aa0fde1373ab1c015d817ac7d54ce559ab815a",
+      "lines": 68,
+      "bytes": 5107
+    },
+    "StartGuard/OriginFrame.v": {
+      "sha256": "88d25b10c1b1502e9db992455d786c262a5d8dadb7948baf1e5bbd38e6662e53",
+      "lines": 67,
+      "bytes": 4966
+    },
+    "StartGuard/Guard.v": {
+      "sha256": "9bb26e62362dc0347e963c7d3608fdc25d4faf6d35464f2e22cb45be0a40cf54",
+      "lines": 114,
+      "bytes": 8616
+    },
+    "StartGuard/Funds.v": {
+      "sha256": "0e06ac1ff633f643e87338d62bc61a717c7479d06efa48a9b082fd55fce4492c",
+      "lines": 28,
+      "bytes": 1780
+    },
+    "StartGuard/Shortcuts.v": {
+      "sha256": "b3fbc15c5fd554ccc5ecce066d91b06dbd39118e88647bd51efd45eec4acf2c0",
+      "lines": 95,
+      "bytes": 7014
+    },
+    "StartGuard/LowProduct.v": {
+      "sha256": "05554b4be9b98f2ef8e982a8d53d9c6b2a5bbc4549b4cfe7bcd1e9b525705757",
+      "lines": 122,
+      "bytes": 8313
+    },
+    "StartGuard/Offer.v": {
+      "sha256": "9514c5a9d2e2907aa12d15ae9129b1c6c2ee508ab934681badf7157b8b73816f",
+      "lines": 54,
+      "bytes": 3623
+    },
+    "StartGuard/Caller.v": {
+      "sha256": "9e3ede15034fce8c41c96fedd75c82f841d63ec4d157ec69b4f30b01c65ccf0d",
+      "lines": 41,
+      "bytes": 2945
+    }
+  },
+  "stages": {
+    "ProductArm.PaidRow": {
+      "start": "2026-11-29T16:02:29.583664+00:00",
+      "end": "2026-11-29T16:02:32.814409+00:00",
+      "seconds": 3.231,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-product-arm/check.sh",
+        "PaidRow.v"
+      ],
+      "exit": 0,
+      "log_sha256": "1244fc4cddbdfc2b3fe66a571940fc222324b45efdc24e02189864b6df8734b1",
+      "closed": 2,
+      "object_sha256": "f19cffaff5d98ed77e61d6ab2c3a048d9e379d8e6a9d537eb1d9f82d4c078473"
+    },
+    "ProductArm.Descent": {
+      "start": "2026-11-29T16:02:32.815732+00:00",
+      "end": "2026-11-29T16:02:36.084224+00:00",
+      "seconds": 3.268,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-product-arm/check.sh",
+        "Descent.v"
+      ],
+      "exit": 0,
+      "log_sha256": "44fe749fc37d6c051a2c0ac5801876ab6bc50a6a48b2685fda443bb293133fad",
+      "closed": 1,
+      "object_sha256": "3e3a239554883bab55d8b8fa23780187e3646a3ab10357d85e1fdb53d6a36662"
+    },
+    "ProductArm.Node": {
+      "start": "2026-11-29T16:02:36.085374+00:00",
+      "end": "2026-11-29T16:02:39.077035+00:00",
+      "seconds": 2.992,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-product-arm/check.sh",
+        "Node.v"
+      ],
+      "exit": 0,
+      "log_sha256": "8d2663602a0007d9ead0b2c2f3bf61761638dacc4de14bc065493fed130ed0d2",
+      "closed": 2,
+      "object_sha256": "7c91b2f9f911c8a06699f33226717cb9892778ae6952e4218e17d3bbd3eb96e6"
+    },
+    "ProductArm.Origin": {
+      "start": "2026-11-29T16:02:39.078082+00:00",
+      "end": "2026-11-29T16:02:42.445928+00:00",
+      "seconds": 3.368,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-product-arm/check.sh",
+        "Origin.v"
+      ],
+      "exit": 0,
+      "log_sha256": "de6dd9ee1b25e2b6b50d626d79ed3cc9d654680110590fbdfaf4de6f72b637b6",
+      "closed": 1,
+      "object_sha256": "57e8a7deebdab7e5e3da136191ff5b29df835ce8f56ae8f19385d4cbfe09e39c"
+    },
+    "ProductArm.Terminal": {
+      "start": "2026-11-29T16:02:42.447045+00:00",
+      "end": "2026-11-29T16:02:47.126368+00:00",
+      "seconds": 4.679,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-product-arm/check.sh",
+        "Terminal.v"
+      ],
+      "exit": 0,
+      "log_sha256": "8111e9899e7bc6dc1c1168a970a33b86a816a9439cf560c29c663b917fdec490",
+      "closed": 2,
+      "object_sha256": "a5388a3e3b8037086c25feecaa7fca59a5fa67648cfce4841a42eaaeeb496b51"
+    },
+    "ProductArm.Head": {
+      "start": "2026-11-29T16:02:47.127343+00:00",
+      "end": "2026-11-29T16:02:51.064724+00:00",
+      "seconds": 3.937,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-product-arm/check.sh",
+        "Head.v"
+      ],
+      "exit": 0,
+      "log_sha256": "d37b72bdb7e2093e3ff1d6215338898aa870adb353225936283a40420c694a57",
+      "closed": 3,
+      "object_sha256": "88de417237101025362a2205ce89e6527c307307072d2e95c1d83b0312e9fd5e"
+    },
+    "ProductArm.Join": {
+      "start": "2026-11-29T16:02:51.065825+00:00",
+      "end": "2026-11-29T16:02:54.135968+00:00",
+      "seconds": 3.07,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-product-arm/check.sh",
+        "Join.v"
+      ],
+      "exit": 0,
+      "log_sha256": "13fe5b6ae49645909a9e4444754179bcd657d08204eeb2554f9e1d78118c66ec",
+      "closed": 1,
+      "object_sha256": "300b41978c743b91b44358072b4ce837374d1197608786f20d536aec8a3d482e"
+    },
+    "ProductArm.Setup": {
+      "start": "2026-11-29T16:02:54.136877+00:00",
+      "end": "2026-11-29T16:02:57.454185+00:00",
+      "seconds": 3.317,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-product-arm/check.sh",
+        "Setup.v"
+      ],
+      "exit": 0,
+      "log_sha256": "7884c3a04adc8ba9676cd9c32e2ff43b9cb18c2df566742bbb122febc5841d7c",
+      "closed": 1,
+      "object_sha256": "63bfab0e85a02b0771efb81603aab5119ac7618227cdca2b5cb4d188899a8ef0"
+    },
+    "ProductArm.Packet": {
+      "start": "2026-11-29T16:02:57.455186+00:00",
+      "end": "2026-11-29T16:03:00.919717+00:00",
+      "seconds": 3.465,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-product-arm/check.sh",
+        "Packet.v"
+      ],
+      "exit": 0,
+      "log_sha256": "52a320a509527cfbf48ece4c26b59cc67428dcb0be0241bc216dec2775d5e66d",
+      "closed": 2,
+      "object_sha256": "c86bd6f32b15b2498e03fba70e1a654f5819c33cf648a8ea8f46fb446e2a91c3"
+    },
+    "ProductArm.Atom": {
+      "start": "2026-11-29T16:03:00.920561+00:00",
+      "end": "2026-11-29T16:03:05.713034+00:00",
+      "seconds": 4.792,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-product-arm/check.sh",
+        "Atom.v"
+      ],
+      "exit": 0,
+      "log_sha256": "8113dec42551ead7e6e6c3e15732d4d292fc4108c6b2ff9ac19f118fcc3dbe5c",
+      "closed": 3,
+      "object_sha256": "5738c2047abea7c50a1e8509c76eb12391f330d0a69e2410f094d93893f14ec0"
+    },
+    "ProductArm.Turns": {
+      "start": "2026-11-29T16:03:05.714044+00:00",
+      "end": "2026-11-29T16:03:08.931828+00:00",
+      "seconds": 3.218,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-product-arm/check.sh",
+        "Turns.v"
+      ],
+      "exit": 0,
+      "log_sha256": "0f0448ec30097cf100b7b8b66bd32e71c44249621834f52f112588530822acd5",
+      "closed": 1,
+      "object_sha256": "4d57d080805ea93ba5730952008424fe38bd604b265d03751f66ceba9e5b954e"
+    },
+    "ProductArm.Combined": {
+      "start": "2026-11-29T16:03:08.932832+00:00",
+      "end": "2026-11-29T16:03:15.730382+00:00",
+      "seconds": 6.798,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-product-arm/check.sh",
+        "Combined.v"
+      ],
+      "exit": 0,
+      "log_sha256": "8a630a9a10e9637a308cc3a352324283b07cccec8ff8b54244fa24672f7fd124",
+      "closed": 3,
+      "object_sha256": "1b345b86634b91ba148233b4579b2a095835059d4b67575712d39051c3715457"
+    },
+    "StartGuard.OriginFrame": {
+      "start": "2026-11-29T16:03:15.731594+00:00",
+      "end": "2026-11-29T16:03:19.800946+00:00",
+      "seconds": 4.069,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-start-guard/check.sh",
+        "OriginFrame.v"
+      ],
+      "exit": 0,
+      "log_sha256": "3321663016fd9603ac6877a157ddb4c7e4fac25fc76059a6db34a15e41b30cf2",
+      "closed": 4,
+      "object_sha256": "e9a38ce86a155fb128e1fef1af5d16074e9e4c20bba1ae2ec12abc578146856a"
+    },
+    "StartGuard.Guard": {
+      "start": "2026-11-29T16:03:19.801832+00:00",
+      "end": "2026-11-29T16:03:23.250883+00:00",
+      "seconds": 3.449,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-start-guard/check.sh",
+        "Guard.v"
+      ],
+      "exit": 0,
+      "log_sha256": "aafac674f3db692486193918637889d7263845dc2c9d7092c1470060f2c34a58",
+      "closed": 2,
+      "object_sha256": "236af09ea8a063427fbfc29afe219a94dcaeca65d3fdfcaf8219ea1923fa1887"
+    },
+    "StartGuard.Funds": {
+      "start": "2026-11-29T16:03:23.251809+00:00",
+      "end": "2026-11-29T16:03:26.393330+00:00",
+      "seconds": 3.142,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-start-guard/check.sh",
+        "Funds.v"
+      ],
+      "exit": 0,
+      "log_sha256": "bf3ac9c4299cd774ae22ec8df2aed3d4d97e37beb55243f532dbb6a7ddb5f878",
+      "closed": 2,
+      "object_sha256": "227948c04512e92c8172d5faeac07dfac4f5bd8b495610bdde50c48fea73628b"
+    },
+    "StartGuard.Shortcuts": {
+      "start": "2026-11-29T16:03:26.394101+00:00",
+      "end": "2026-11-29T16:03:31.085550+00:00",
+      "seconds": 4.691,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-start-guard/check.sh",
+        "Shortcuts.v"
+      ],
+      "exit": 0,
+      "log_sha256": "7e0df44b4e01bb229941f88079f759406a9853199a1986c3af74b7fcf3cf620b",
+      "closed": 4,
+      "object_sha256": "7222a7f3c9bc27aff20a522f6c62392873cd487780d4d6dcf2fce783b7ce34a7"
+    },
+    "StartGuard.LowProduct": {
+      "start": "2026-11-29T16:03:31.086352+00:00",
+      "end": "2026-11-29T16:03:36.454925+00:00",
+      "seconds": 5.369,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-start-guard/check.sh",
+        "LowProduct.v"
+      ],
+      "exit": 0,
+      "log_sha256": "adaf313926cf7f51c9a6cd778ed425f49bb1997ede0ad6552bfe676fc5c6a9b9",
+      "closed": 5,
+      "object_sha256": "f0924cc47588efeedb426f4e67c0127df09e815fcaff3d0a29d0766008db2add"
+    },
+    "StartGuard.Offer": {
+      "start": "2026-11-29T16:03:36.456143+00:00",
+      "end": "2026-11-29T16:03:40.174729+00:00",
+      "seconds": 3.719,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-start-guard/check.sh",
+        "Offer.v"
+      ],
+      "exit": 0,
+      "log_sha256": "ed4d74811e8310154d1fc370466b0e46fe3a01344ef704651482479a6200a0f5",
+      "closed": 2,
+      "object_sha256": "52beca2ceaf806cc52e3843bd3360ff7de0545d517b1e71213b70df024bd5ebf"
+    },
+    "StartGuard.Caller": {
+      "start": "2026-11-29T16:03:40.175596+00:00",
+      "end": "2026-11-29T16:03:44.922826+00:00",
+      "seconds": 4.747,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-start-guard/check.sh",
+        "Caller.v"
+      ],
+      "exit": 0,
+      "log_sha256": "e531541493f4ab45bd406cb1881c35130102c1cc9f6429c63e7a898ccadbd773",
+      "closed": 2,
+      "object_sha256": "062aeeae865fe797f02c2ff718de68ea9eab423fc263550c4d33d805326445e9"
+    },
+    "kernel": {
+      "start": "2026-11-29T16:03:44.950679+00:00",
+      "end": "2026-11-29T16:03:56.424553+00:00",
+      "seconds": 11.474,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-start-guard/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "ProductArm.PaidRow",
+        "-norec",
+        "ProductArm.Descent",
+        "-norec",
+        "ProductArm.Node",
+        "-norec",
+        "ProductArm.Origin",
+        "-norec",
+        "ProductArm.Terminal",
+        "-norec",
+        "ProductArm.Head",
+        "-norec",
+        "ProductArm.Join",
+        "-norec",
+        "ProductArm.Setup",
+        "-norec",
+        "ProductArm.Packet",
+        "-norec",
+        "ProductArm.Atom",
+        "-norec",
+        "ProductArm.Turns",
+        "-norec",
+        "ProductArm.Combined",
+        "-norec",
+        "StartGuard.OriginFrame",
+        "-norec",
+        "StartGuard.Guard",
+        "-norec",
+        "StartGuard.Funds",
+        "-norec",
+        "StartGuard.Shortcuts",
+        "-norec",
+        "StartGuard.LowProduct",
+        "-norec",
+        "StartGuard.Offer",
+        "-norec",
+        "StartGuard.Caller"
+      ],
+      "exit": 0,
+      "log_sha256": "b8b500d96ea36a81a5a3a3675c7cf6f50c1ef7c7fe06434239a1edab6ee6c02c",
+      "closed": 0
+    },
+    "supplement": {
+      "start": "2026-11-29T16:03:56.885926+00:00",
+      "end": "2026-11-29T16:04:47.876656+00:00",
+      "seconds": 50.99,
+      "args": [
+        "bash",
+        "/Users/akuklev/air/pts-rk/_build/step2-read-start-guard/check.sh",
+        "kernel",
+        "Stdlib.Arith.PeanoNat",
+        "Corelib.ssr.ssrunder",
+        "-norec",
+        "BinderRead.Access",
+        "-norec",
+        "BinderRead.BothCaller",
+        "-norec",
+        "BinderRead.BothLeaves",
+        "-norec",
+        "BinderRead.Demand",
+        "-norec",
+        "BinderRead.Endpoint",
+        "-norec",
+        "BinderRead.Fiber",
+        "-norec",
+        "BinderRead.FrameInduction",
+        "-norec",
+        "BinderRead.Joint",
+        "-norec",
+        "BinderRead.Leaf",
+        "-norec",
+        "BinderRead.LocalChain",
+        "-norec",
+        "BinderRead.Marked",
+        "-norec",
+        "BinderRead.Oriented",
+        "-norec",
+        "BinderRead.Payment",
+        "-norec",
+        "BinderRead.Reflexive",
+        "-norec",
+        "BinderRead.Rule",
+        "-norec",
+        "BinderRead.Transport",
+        "-norec",
+        "BinderRead.TwoChildren",
+        "-norec",
+        "BinderRead.VectorDescent",
+        "-norec",
+        "CutReplay.HeadCosts",
+        "-norec",
+        "EqualityEdge.Budget",
+        "-norec",
+        "EqualityEdge.Edge",
+        "-norec",
+        "EqualityEdge.Guards",
+        "-norec",
+        "LocalLookup.AbsentSubject",
+        "-norec",
+        "LocalLookup.AtCaller",
+        "-norec",
+        "LocalLookup.BetaBase",
+        "-norec",
+        "LocalLookup.BinderFields",
+        "-norec",
+        "LocalLookup.BinderOrigin",
+        "-norec",
+        "LocalLookup.CallerEdge",
+        "-norec",
+        "LocalLookup.CastFunds",
+        "-norec",
+        "LocalLookup.CastProjection",
+        "-norec",
+        "LocalLookup.FixedStart",
+        "-norec",
+        "LocalLookup.FunctionCase",
+        "-norec",
+        "LocalLookup.LeftChild",
+        "-norec",
+        "LocalLookup.LeftRule",
+        "-norec",
+        "LocalLookup.LeftWindow",
+        "-norec",
+        "LocalLookup.LiteralIntroduction",
+        "-norec",
+        "LocalLookup.NormalDescent",
+        "-norec",
+        "LocalLookup.OriginalIntroduction",
+        "-norec",
+        "LocalLookup.PairedEdge",
+        "-norec",
+        "LocalLookup.PinnedJoin",
+        "-norec",
+        "LocalLookup.ProjectedFold",
+        "-norec",
+        "LocalLookup.ProjectedSubject",
+        "-norec",
+        "LocalLookup.ProjectionRows",
+        "-norec",
+        "LocalLookup.ReadFields",
+        "-norec",
+        "LocalLookup.ReadTerminal",
+        "-norec",
+        "LocalLookup.ReadTurns",
+        "-norec",
+        "LocalLookup.SiteCast",
+        "-norec",
+        "LocalLookup.SubjectFunction",
+        "-norec",
+        "LocalLookup.SubjectLeft",
+        "-norec",
+        "LocalLookup.SubjectPredicate",
+        "-norec",
+        "LocalLookup.SubjectStep",
+        "-norec",
+        "SameChecker.Conversion",
+        "-norec",
+        "SortPath.CallerRead",
+        "-norec",
+        "SortPath.OriginalStep",
+        "-norec",
+        "SortPath.PathSyntax",
+        "-norec",
+        "SortPath.ReadInduction",
+        "-norec",
+        "TypedSubject.Fire",
+        "-norec",
+        "TypedSubject.Price",
+        "-norec",
+        "TypedSubject.Transport",
+        "-norec",
+        "TypedSubject.TypedDescent",
+        "-norec",
+        "TypedSubject.TypedReplay",
+        "-norec",
+        "WeakCast.WeakApplication",
+        "-norec",
+        "WeakScript.Children",
+        "-norec",
+        "WeakScript.Clock",
+        "-norec",
+        "WeakScript.Dispatch",
+        "-norec",
+        "WeakScript.Run",
+        "-norec",
+        "WeakTypedScript.Application",
+        "-norec",
+        "WeakTypedScript.Children",
+        "-norec",
+        "WeakTypedScript.Clock",
+        "-norec",
+        "WeakTypedScript.Dispatch",
+        "-norec",
+        "WeakTypedScript.Funding",
+        "-norec",
+        "WeakTypedScript.Run"
+      ],
+      "exit": 0,
+      "log_sha256": "df01467186ef0e1a2d4a4614f2bad0771c0c527e01e30c7e51cc40ae9d22686e",
+      "closed": 0
+    }
+  },
+  "closed": 43,
+  "prior": {
+    "structural-product-reads-closure": {
+      "manifest": "44280bb83f8cb252902afe8371ba70fdf2ad5acbe522a990d7cc49243537a9ac",
+      "archive_sha256": "67a03d7a31f4a0104b0418dd1269eb228a146ce5451dc0199213ab41e7c30061",
+      "objects": 3019
+    },
+    "application-read-residual": {
+      "manifest": "fc0b06fc941731616f24597ca90645c0bffa913af3fa865cd94e5b5dab35ea74",
+      "archive_sha256": "e945f1e4660cf375b05738f9e044e56518fe3895e10ca2cb68135e4664688de4",
+      "objects": 3188
+    },
+    "original-projected-introductions": {
+      "manifest": "a264c78ab9ff303e3d40661268158d26d8351c252c6d650066a73faec42d43ea",
+      "archive_sha256": "a9f2047cc941be4410a690decbbafde60a0257be45355ff423b853271d3ea8f9",
+      "objects": 3059
+    }
+  },
+  "roots": [
+    "ProductArm.PaidRow",
+    "ProductArm.Descent",
+    "ProductArm.Node",
+    "ProductArm.Origin",
+    "ProductArm.Terminal",
+    "ProductArm.Head",
+    "ProductArm.Join",
+    "ProductArm.Setup",
+    "ProductArm.Packet",
+    "ProductArm.Atom",
+    "ProductArm.Turns",
+    "ProductArm.Combined",
+    "StartGuard.OriginFrame",
+    "StartGuard.Guard",
+    "StartGuard.Funds",
+    "StartGuard.Shortcuts",
+    "StartGuard.LowProduct",
+    "StartGuard.Offer",
+    "StartGuard.Caller"
+  ],
+  "additional": [
+    "BinderRead.Access",
+    "BinderRead.BothCaller",
+    "BinderRead.BothLeaves",
+    "BinderRead.Demand",
+    "BinderRead.Endpoint",
+    "BinderRead.Fiber",
+    "BinderRead.FrameInduction",
+    "BinderRead.Joint",
+    "BinderRead.Leaf",
+    "BinderRead.LocalChain",
+    "BinderRead.Marked",
+    "BinderRead.Oriented",
+    "BinderRead.Payment",
+    "BinderRead.Reflexive",
+    "BinderRead.Rule",
+    "BinderRead.Transport",
+    "BinderRead.TwoChildren",
+    "BinderRead.VectorDescent",
+    "CutReplay.HeadCosts",
+    "EqualityEdge.Budget",
+    "EqualityEdge.Edge",
+    "EqualityEdge.Guards",
+    "LocalLookup.AbsentSubject",
+    "LocalLookup.AtCaller",
+    "LocalLookup.BetaBase",
+    "LocalLookup.BinderFields",
+    "LocalLookup.BinderOrigin",
+    "LocalLookup.CallerEdge",
+    "LocalLookup.CastFunds",
+    "LocalLookup.CastProjection",
+    "LocalLookup.FixedStart",
+    "LocalLookup.FunctionCase",
+    "LocalLookup.LeftChild",
+    "LocalLookup.LeftRule",
+    "LocalLookup.LeftWindow",
+    "LocalLookup.LiteralIntroduction",
+    "LocalLookup.NormalDescent",
+    "LocalLookup.OriginalIntroduction",
+    "LocalLookup.PairedEdge",
+    "LocalLookup.PinnedJoin",
+    "LocalLookup.ProjectedFold",
+    "LocalLookup.ProjectedSubject",
+    "LocalLookup.ProjectionRows",
+    "LocalLookup.ReadFields",
+    "LocalLookup.ReadTerminal",
+    "LocalLookup.ReadTurns",
+    "LocalLookup.SiteCast",
+    "LocalLookup.SubjectFunction",
+    "LocalLookup.SubjectLeft",
+    "LocalLookup.SubjectPredicate",
+    "LocalLookup.SubjectStep",
+    "SameChecker.Conversion",
+    "SortPath.CallerRead",
+    "SortPath.OriginalStep",
+    "SortPath.PathSyntax",
+    "SortPath.ReadInduction",
+    "TypedSubject.Fire",
+    "TypedSubject.Price",
+    "TypedSubject.Transport",
+    "TypedSubject.TypedDescent",
+    "TypedSubject.TypedReplay",
+    "WeakCast.WeakApplication",
+    "WeakScript.Children",
+    "WeakScript.Clock",
+    "WeakScript.Dispatch",
+    "WeakScript.Run",
+    "WeakTypedScript.Application",
+    "WeakTypedScript.Children",
+    "WeakTypedScript.Clock",
+    "WeakTypedScript.Dispatch",
+    "WeakTypedScript.Funding",
+    "WeakTypedScript.Run"
+  ],
+  "loaded": 3244,
+  "uncovered": 0,
+  "context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
+  "inputs_sha256": "a99b625b37944df69a76f05f9e67aa25071f749c0872e6ef58ff87f5fc1b5dc7",
+  "result": "Caller.selected consumes the original principal and both child origins at a real site. General child starts still require grade identification and a declaration change for the raw family. LowProduct.at_one and at_dominant discharge both starts at an opened introduction with arbitrary domain and rigid sort or variable family, with the stated observed maxima. Funds.factory bounds the physical carrier by 526 levels and each table by 531.",
+  "archive": "product-start-guards.tar.gz",
+  "archive_sha256": "dd7304c6b657a4f600be394594748f1511db4276a14d2115dc6249911794ec69"
+}

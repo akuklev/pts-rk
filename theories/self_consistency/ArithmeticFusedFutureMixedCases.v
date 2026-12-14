@@ -1,6 +1,6 @@
 (** The three actual offset graphs agree on every annotated constructor. *)
 From Stdlib Require Import Lists.List Lia.
-From PTSrk.SelfConsistency Require Import StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
+From PTSrk.SelfConsistency Require Import EAProofTactics StructuralCodes ElementaryArithmeticSyntax ElementaryArithmetic ArithmeticEquality ArithmeticLogicalDeductions
  ArithmeticDomainDeductions ArithmeticOrderDeductions ArithmeticDiscreteOrder ArithmeticFormulaActions ArithmeticInductionSyntax ArithmeticStrongInduction ArithmeticPrefixRules
  ArithmeticClauseFormula ArithmeticClauseRenaming ArithmeticClauseAssignments ArithmeticBoundedClauseSyntax ArithmeticGroundHornSyntax ArithmeticLocalAssignments
  ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks ArithmeticCheckerProgram ArithmeticCheckerFacts ArithmeticFactTransport ArithmeticBinaryConstructors
@@ -15,13 +15,12 @@ Import ListNotations StructuralCodes ElementaryArithmeticSyntax.ElementaryArithm
  ArithmeticQuantifierBlocks.ArithmeticQuantifierBlocks ArithmeticBoundedQuantifierBlocks.ArithmeticBoundedQuantifierBlocks ArithmeticUniversalBlocks.ArithmeticUniversalBlocks
  ArithmeticCheckerProgram.ArithmeticCheckerProgram ArithmeticCheckerFacts.ArithmeticCheckerFacts ArithmeticFactTransport.ArithmeticFactTransport ArithmeticBinaryConstructors.ArithmeticBinaryConstructors
  ArithmeticRelativeHornSyntax.ArithmeticRelativeHornSyntax ArithmeticRelativeHornCases.ArithmeticRelativeHornCases ArithmeticRelativeHornArguments.ArithmeticRelativeHornArguments
- ArithmeticOffsetShiftCoherenceSetup.ArithmeticOffsetShiftCoherenceSetup ArithmeticArgumentPruning.ArithmeticArgumentPruning ArithmeticOffsetShiftCoherenceSyntax.ArithmeticOffsetShiftCoherenceSyntax ArithmeticOffsetShiftCoherenceOperations.ArithmeticOffsetShiftCoherenceOperations ArithmeticOffsetShiftCoherenceSteps.ArithmeticOffsetShiftCoherenceSteps ArithmeticFusedFutureMixedSyntax.ArithmeticFusedFutureMixedSyntax ArithmeticTreeCodes.ArithmeticTreeCodes ArithmeticCallCongruence.ArithmeticCallCongruence.
+ ArithmeticOffsetShiftCoherenceSetup.ArithmeticOffsetShiftCoherenceSetup ArithmeticArgumentPruning.ArithmeticArgumentPruning ArithmeticOffsetShiftCoherenceSyntax.ArithmeticOffsetShiftCoherenceSyntax ArithmeticOffsetShiftCoherenceOperations.ArithmeticOffsetShiftCoherenceOperations ArithmeticOffsetShiftCoherenceSteps.ArithmeticOffsetShiftCoherenceSteps ArithmeticFusedFutureMixedSyntax.ArithmeticFusedFutureMixedSyntax ArithmeticTreeCodes.ArithmeticTreeCodes ArithmeticCallCongruence.ArithmeticCallCongruence EAProofTactics.ProjectField.
 
 Local Abbreviation sc P n t:=(fact (syntax_table P) (Succ (offset_bound P)) Scope [n;t]).
 Local Abbreviation num P a i:=(fact (syntax_table P) (Succ (offset_bound P)) Natural [a;i]).
 Local Abbreviation ix:=ArithmeticIndexOffset.offset.
 Local Abbreviation vvar a:=(unary TVar a).
-Local Ltac field H:=first [exact H|exact (and_left _ _ _ H)|let X:=constr:(and_right _ _ _ H) in field X].
 Definition subject G P k d t u v (eq:derives G (Eq t u)) (sh:derives G (renamed P k d t v)):derives G (renamed P k d u v).
 Proof. eapply transport;[|exact sh];split;[apply eq_reflexivity|split;[apply eq_reflexivity|split;[exact eq|split;[apply eq_reflexivity|exact tt]]]]. Defined.
 Definition index G i k d e a b c z (ik:derives G (Le i k)) (kd:derives G (Le k (Add i d)))

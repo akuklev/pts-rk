@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "opam",
+    "exec",
+    "--",
+    "rocq",
+    "check",
+    "-o",
+    "-bytecode-compiler",
+    "yes",
+    "-Q",
+    "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/pristine-build/default/theories",
+    "PTSrk",
+    "PTSrk.Ranks"
+  ],
+  "cwd": "/Users/akuklev/air/pts-rk/_build/step2-funded-selected-receiving-cold/pristine-sources",
+  "end": "2026-11-27T10:54:09.693876+00:00",
+  "exit": 0,
+  "log_sha256": "6727be5e836e72766927b772be2f2284912fc5aaaaef901e6ebcfd0dee33b9ef",
+  "seconds": 6.779118917009328,
+  "start": "2026-11-27T10:54:02.914770+00:00"
+}

@@ -1,0 +1,27 @@
+# Strict peak descent along the physical pass
+
+The receiving theorem has type `HitTyping.service (RoundBudget.funding Var) -> Actions.lower_peak`. It applies to every recorded edge at degree `Succ k` and derives a cap with the original external head bound and peak `k` on the actual output subject and marks. The proof uses one bounded course-of-values induction on the **earlier bank's physical six-rule certificate**. Its conversion case follows the stored child certificate with the same pass, subject, and marks. Lambda descent uses the extended type and grade telescopes from the introduction. [Tape specialization](routing/Accepted.v) · [Induction](routing/Walk.v)
+
+## The positive application case
+
+On a principal application the induction reads both literal child proof numbers and their marks. It follows the two child `Tree` rows and retains head bound `Succ k` for the processed operator. The root decision comes from the actual `Children` row. If the root flag is zero, the unchanged application is rebuilt after `Rehead.after_stay` lowers its operator head. This works when either child has contracted. If the root flag is one, `Fire.descend` uses the three local paired typing judgments and the application’s original maximum row. Zero total count uses `ZeroCount.lower`. [Application routing](routing/Application.v) · [Flag dispatch](routing/Finish.v) · [Firing deduction](Fire.v)
+
+At a hit, the mark on the processed lambda decodes to its typing grade through arbitrarily many conversions. Since the original application has an actual `Maximum [Succ i; j; rank]` row and the hit tests `rank = Succ k`, the operand's grade is at most `k` and the contractum's grade is at most `Succ k`. These inequalities pay for the two changes of head bound. [Converted head grade](HeadGrade.v) · [Typed head bounds](TypedCap.v)
+
+The two actual `Substitute` rows, one on each wire, preserve the peak across the body. The bounded induction on its source code handles arbitrary cutoffs and repeated or erased occurrences. Under a binder the original row supplies two `Shift` rows on the replacements. The shift theorem constructs both required operand caps in the same receiver. `Nodes.ready` requires `k ≤ W` and `Workspace.price W ≤ V`; the tape’s fixed widths imply both. [Raw transport](Transport.v) · [Bounded operation induction](Operation.v) · [Receiver funding](routing/RoundBudget.v)
+
+## Interface for the typed pass
+
+`HitTyping.site` retains the earlier paired principal application, both paired children, all four original arithmetic premises, the physical parent and child pass rows, and the physical flag-one link. In the callback, `a` is the register environment of the original `TypingProgram.elim_app` instruction. The receiving witness block contains three certificate numbers and a contractum classifier, all bounded by its typing width. `HitTyping.put` packs the three paired outputs at grades `rank`, `i`, and `j`. The output classifier may be the one produced by substituting the processed operand. [Callback and packet](routing/HitTyping.v) · [Input and physical models](routing/Settings.v)
+
+The outstanding mathematical input is a proof of `HitTyping.service (RoundBudget.funding Var)` from typed pass preservation. This is also the point where the caller constructs and prices the actual three output certificates. The peak router imposes no recursive cap obligation on that service. Whole-edge typed preservation separately needs the classifier of the original result. The descent and routing libraries are registered in their own directories. Downstream libraries using `Accepted.lower` should depend on `ManuscriptPositiveRouting`.
+
+## Recovering the body under conversions
+
+`ManuscriptPrincipalLambda.Body.extract` takes the paired certificate for a literal lambda with its physical lambda label at an arbitrary classifier. It follows the six-rule conversion premises down to the introduction. The bounded packet gives a literal child proof `p`, its classifier `B`, and the numerical grades `i,j`. The child is paired at depth `Succ n` in the telescopes extended with the actual annotation `A` and its grade `i`. Its subject and marks are the two original lambda bodies. Three original rows certify the grade codes and their maximum, and `Succ p ≤ c` pays for using the body as a strictly smaller proof. All four fields fit the input typing width. Consumers can open this packet with `Body.open_packet`. [Body inversion](principal/Body.v)
+
+`ConversionSize.composed` bounds a transitivity code formed at one written conversion by that conversion's physical certificate, provided the preceding equality code fits the child. The proof of `Body.extract` only requires the two incoming models and their paired row. [Conversion size](principal/ConversionSize.v)
+
+## Verification
+
+The Mac replay checked 2,051 libraries recursively against 150 in pristine upstream. All 18 marked declarations were closed, including `Accepted.lower`, `Fire.descend`, and `Body.extract`. The full kernel contexts matched byte for byte. Of the 1,851 project modules in the candidate, 31 were compiled for this check and 1,820 reused hash-matched source and object pairs from the earlier Mac acceptance. The archive includes the frozen sources, module inventory, compile and kernel logs, and commands. The cold replay script stages all three libraries from source. [Mac receipt](verification/receipt.json) · [Evidence archive](verification/mac-acceptance.tar.gz) · [Cold replay](verification/replay.py)

@@ -1,0 +1,45 @@
+{
+  "status": "ARCHIVE_JOINED_AND_VERIFIED",
+  "output": "/Users/akuklev/air/pts-rk/_build/hw-nov30/hw.zip",
+  "parts_directory": "/Users/akuklev/Downloads",
+  "archive_file_name": "hw-formalization-whole-development.zip",
+  "archive_bytes": 1638387259,
+  "archive_sha256": "3962fead6c47193d6292131027a06364cb5873e4b3d9f79d43a097cc19891ef0",
+  "manifest_sha256": "192397691c4ba16179086ec8d119facd0468dd56884122826452347f836732e8",
+  "verified_parts": [
+    {
+      "index": 1,
+      "file_name": "hw-formalization-whole-development.zip.part-001",
+      "offset": 0,
+      "bytes": 419430400,
+      "sha256": "888ff84b6b303f676f91253cd7b485f2c15c80607677f951b3cda87e9c10331a"
+    },
+    {
+      "index": 2,
+      "file_name": "hw-formalization-whole-development.zip.part-002",
+      "offset": 419430400,
+      "bytes": 419430400,
+      "sha256": "4cf5d8b303ae8023a8455f85aca14818209d593ffb259e20c2da32dbb4062da9"
+    },
+    {
+      "index": 3,
+      "file_name": "hw-formalization-whole-development.zip.part-003",
+      "offset": 838860800,
+      "bytes": 419430400,
+      "sha256": "5bbcce91bdd5f1957a1f41bfa7df407520f8aeb4b8694e7cb59a04eb3f65f3b2"
+    },
+    {
+      "index": 4,
+      "file_name": "hw-formalization-whole-development.zip.part-004",
+      "offset": 1258291200,
+      "bytes": 380096059,
+      "sha256": "19e93d041faf84a20af2672f0e22fd4b1963b54e901852038d306be46d9a781c"
+    }
+  ],
+  "created_output": true,
+  "existing_output_replaced": false,
+  "read_buffer_bytes": 1048576,
+  "network_used": false,
+  "extraction_or_proof_execution_performed": false,
+  "seconds": 3.512352167046629
+}
