@@ -19,6 +19,8 @@ bash cumulative/check.sh
 bash cumulative/build-paper.sh
 ```
 
+Repository CI builds `theories/Cumulative/FullAudit.vo`. Its imports cover all 26 project modules. The standalone check above also replays the kernel checks and runs the prototype tests.
+
 [Low](../theories/Cumulative/Low.v) proves reflection of closed inhabitation at ranks zero and one for both weaker systems. [RankTest](../theories/Cumulative/RankTest.v) detects individual sort axioms by closed original rank-two statements. The generalized theorem `Compare.inclusion` quantifies over two sort specifications including every ground axiom. [Spectrum](../theories/Cumulative/Spectrum.v) proves coverage and realization of the classifier families up to β. [Rounds](../theories/Cumulative/Rounds.v) and [Scan](../theories/Cumulative/Scan.v) verify termination, typing, reduction, normality and operation bounds for the original costed functions. `FullAudit.numerical_reflection` states the equivalence of **existence** of a realizer in PTScrk⁺ and PTSrk, for every ordinary Church input rank i and output rank j with i ≤ j.
 
 The [analysis](ALGORITHMS.md) gives a mathematical decision procedure. The complete typing complexity argument, the external simply typed lower bound, refinement of the Python checker and the proposed explicit certificate adaptation are outside the costed Rocq proof. The main paper's model is applied under its original hypotheses. No conclusion about a new internal consistency certificate is drawn from the syntactic proof of emptiness.
