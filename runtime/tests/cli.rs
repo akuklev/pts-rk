@@ -23,6 +23,8 @@ fn command_line_formats_and_errors() {
     for (command, input) in [
         ("check", b"wrong title".as_slice()),
         ("check-small", b"wrong title"),
+        ("check-combined", b"wrong title"),
+        ("check-combined-bits", b"0x10"),
         ("check-bits", b"0x10"),
     ] {
         let out = run(&[command], input);
@@ -44,8 +46,21 @@ fn serial_rejection_has_a_distinct_exit_status() {
 }
 
 #[test]
+fn combined_bits_accepts_the_empty_file_and_rejects_trailing_data() {
+    let accepted = run(&["check-combined-bits"], b"000111 000000 100000 000000\n");
+    assert!(accepted.status.success());
+    assert_eq!(accepted.stdout, b"accept\n");
+    assert!(String::from_utf8_lossy(&accepted.stderr).contains("7202 interactions, 5665 rounds"));
+
+    let rejected = run(&["check-combined-bits"], b"000111 000000 100000 000000 1\n");
+    assert_eq!(rejected.status.code(), Some(1));
+    assert_eq!(rejected.stdout, b"reject\n");
+    assert!(String::from_utf8_lossy(&rejected.stderr).contains("121 interactions, 121 rounds"));
+}
+
+#[test]
 fn check_universe_judgment() {
-    for name in ["check", "check-small"] {
+    for name in ["check", "check-small", "check-combined"] {
         let out = run(
             &[name],
             b"Explicit PTSrk Proof Certificate v7\n\x01\0\0\x08\0\0",
@@ -57,7 +72,7 @@ fn check_universe_judgment() {
 
 #[test]
 fn reject_changed_universe_classifier() {
-    for name in ["check", "check-small"] {
+    for name in ["check", "check-small", "check-combined"] {
         let out = run(
             &[name],
             b"Explicit PTSrk Proof Certificate v7\n\x01\0\0\x08\0\x01",
@@ -75,6 +90,8 @@ fn help_and_usage_errors() {
     for name in [
         "check",
         "check-small",
+        "check-combined",
+        "check-combined-bits",
         "convert",
         "check-bits",
         "check-tree-bits",

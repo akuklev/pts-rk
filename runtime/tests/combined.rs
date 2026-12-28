@@ -1,0 +1,128 @@
+mod fixtures;
+
+use fixtures::{cast_file, rocq_example, xpr_file};
+use pts_rk_runtime::{serial::SerialMachine, xpr7};
+use std::sync::LazyLock;
+
+static REFERENCE: LazyLock<SerialMachine> =
+    LazyLock::new(|| SerialMachine::from_compact_table().unwrap());
+static COMBINED: LazyLock<SerialMachine> =
+    LazyLock::new(|| SerialMachine::from_combined_table().unwrap());
+
+fn compare(bits: &[bool]) -> bool {
+    let expected = REFERENCE.check_small(bits).unwrap().0;
+    assert_eq!(COMBINED.check_small(bits).unwrap().0, expected);
+    expected
+}
+
+fn write_word(bits: &mut [bool], width: usize, index: usize, value: usize) {
+    for j in 0..width {
+        bits[index * width + j] = value & (1 << j) != 0;
+    }
+}
+
+#[test]
+fn empty_and_trailing() {
+    for (name, counts) in [("empty_file", (7202, 5665)), ("trailing_bit", (121, 121))] {
+        let (bits, expected) = rocq_example(name);
+        let (verdict, stats) = COMBINED.check_small(&bits).unwrap();
+        assert_eq!(verdict, expected);
+        assert_eq!((stats.total_interactions, stats.rounds), counts);
+        assert_eq!(COMBINED.check(&bits).unwrap(), (verdict, stats));
+    }
+}
+
+#[test]
+#[ignore = "differential checks over the raw bit interface, use release mode"]
+fn dispatch_prefix_and_scope() {
+    let one = xpr7::to_bits(&xpr_file(&[1, 0, 0, 8, 0, 0])).unwrap();
+    assert_eq!(one.len(), 160);
+    for position in [0, 4] {
+        for tag in 0..64 {
+            let mut bits = one.clone();
+            write_word(&mut bits, 10, position, tag);
+            assert_eq!(compare(&bits), bits == one);
+        }
+    }
+    // A match on the low bits must preserve the invalid upper bits.
+    for high in 0..256 {
+        let mut bits = one.clone();
+        write_word(&mut bits, 10, 0, 57 + 64 * (high & 15));
+        write_word(&mut bits, 10, 4, 56 + 64 * (high >> 4));
+        assert_eq!(compare(&bits), high == 0);
+    }
+    for end in 0..one.len() {
+        assert!(!compare(&one[..end]));
+    }
+    let doubled = [one.as_slice(), one.as_slice()].concat();
+    for end in one.len() + 1..=doubled.len() {
+        assert!(!compare(&doubled[..end]));
+    }
+    for rank in [0, 1] {
+        let bits = xpr7::to_bits(&xpr_file(&[1, 0, 0, 8, 0, rank])).unwrap();
+        assert_eq!(compare(&bits), rank == 0);
+        for i in 0..bits.len() {
+            let mut variant = bits.clone();
+            variant[i] = !variant[i];
+            compare(&variant);
+        }
+    }
+    for body in [
+        &[1, 5, 0, 8, 0, 0][..],
+        &[1, 0, 0, 7, 0, 8, 0, 0],
+        &[1, 0, 0, 8, 5, 0],
+        &[2, 0, 0, 8, 0, 0, 5, 0, 8, 0, 0],
+        &[2, 0, 0, 8, 0, 0, 5, 0, 8, 0, 1],
+    ] {
+        compare(&xpr7::to_bits(&xpr_file(body)).unwrap());
+    }
+}
+
+#[test]
+#[ignore = "large sample of repeated digits, use release mode"]
+fn ranks_and_file_lengths() {
+    for size in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 16, 17, 31, 32] {
+        let mut body = vec![size];
+        for i in 0..size {
+            body.extend_from_slice(&[0, i % 9, 8, 0, 0]);
+        }
+        assert!(compare(&xpr7::to_bits(&xpr_file(&body)).unwrap()));
+        if size != 0 {
+            *body.last_mut().unwrap() = 1;
+            assert!(!compare(&xpr7::to_bits(&xpr_file(&body)).unwrap()));
+        }
+    }
+    for rank in [0, 1, 2, 3, 7, 15, 16, 31, 32, 63, 64, 127, 128, 255, 256, 511, 512, 1023] {
+        let mut bits = xpr7::to_bits(&xpr_file(&[1, 0, 0, 8, 0, 0])).unwrap();
+        write_word(&mut bits, 10, 9, rank);
+        assert!(compare(&bits));
+        write_word(&mut bits, 10, 13, 1);
+        assert!(!compare(&bits));
+    }
+}
+
+#[test]
+#[ignore = "large graphs, use release mode"]
+fn shared_calls_and_casts() {
+    for mark in [0, 1] {
+        let (bits, expected) = rocq_example(["nested_use", "changed_rank"][mark as usize]);
+        let cast = xpr7::to_bits(&cast_file(mark)).unwrap();
+        for (stream, accept) in [(bits, expected), (cast, mark == 0)] {
+            let (verdict, stats) = COMBINED.check_small(&stream).unwrap();
+            assert_eq!(verdict, accept);
+            assert_eq!(COMBINED.check(&stream).unwrap(), (verdict, stats));
+        }
+    }
+}
+
+#[test]
+#[ignore = "full consistency certificate, use release mode"]
+fn consistency_and_altered_rank() {
+    let mut bits = xpr7::to_bits(include_bytes!("../../explicit/examples/consistency.xpr")).unwrap();
+    assert_eq!(bits.len(), 731_880);
+    let (accept, stats) = COMBINED.check_small(&bits).unwrap();
+    assert!(accept);
+    assert_eq!((stats.total_interactions, stats.rounds), (36_476_267, 32_167_176));
+    write_word(&mut bits, 30, 4 * 6097 + 1, 2);
+    assert!(!COMBINED.check_small(&bits).unwrap().0);
+}

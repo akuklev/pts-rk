@@ -20,6 +20,10 @@ enum Cli {
     Check(Input),
     /// Check an XPR7 certificate with the compact machine using a smaller port representation.
     CheckSmall(Input),
+    /// Check an XPR7 certificate with the experimental combined rule table.
+    CheckCombined(Input),
+    /// Check ASCII bits with the experimental combined rule table.
+    CheckCombinedBits(Input),
     /// Write an XPR7 certificate as head-first ASCII bits.
     Convert(Input),
     /// Check ASCII bits with the compact machine.
@@ -60,12 +64,20 @@ impl Input {
 }
 
 fn run(command: Cli) -> Result<ExitCode> {
-    let small = matches!(&command, Cli::CheckSmall(_));
+    let small = matches!(
+        &command,
+        Cli::CheckSmall(_) | Cli::CheckCombined(_) | Cli::CheckCombinedBits(_)
+    );
     let (bits, machine) = match command {
         Cli::Check(input) | Cli::CheckSmall(input) => (
             xpr7::to_bits(&input.read()?)?,
             SerialMachine::from_compact_table()?,
         ),
+        Cli::CheckCombined(input) => (
+            xpr7::to_bits(&input.read()?)?,
+            SerialMachine::from_combined_table()?,
+        ),
+        Cli::CheckCombinedBits(input) => (input.bits()?, SerialMachine::from_combined_table()?),
         Cli::CheckBits(input) => (input.bits()?, SerialMachine::from_compact_table()?),
         Cli::CheckTreeBits(input) => (input.bits()?, SerialMachine::from_tree_table()?),
         Cli::Convert(input) => {

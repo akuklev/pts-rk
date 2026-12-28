@@ -23,6 +23,11 @@ impl SerialMachine {
         Self::from_gzip(&include_bytes!("../../inet/generated/compact_machine.json.gz")[..])
     }
 
+    /// Experimental combined machine for the same compact serial input.
+    pub fn from_combined_table() -> Result<Self> {
+        Self::from_gzip(&include_bytes!("../../inet/generated/combined_machine.json.gz")[..])
+    }
+
     pub fn from_tree_table() -> Result<Self> {
         Self::from_gzip(&include_bytes!("../../inet/generated/tree_machine.json.gz")[..])
     }

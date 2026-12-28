@@ -6,6 +6,8 @@ use std::{sync::LazyLock, time::Instant};
 
 static COMPACT_MACHINE: LazyLock<SerialMachine> =
     LazyLock::new(|| SerialMachine::from_compact_table().unwrap());
+static COMBINED_MACHINE: LazyLock<SerialMachine> =
+    LazyLock::new(|| SerialMachine::from_combined_table().unwrap());
 static TREE_MACHINE: LazyLock<SerialMachine> =
     LazyLock::new(|| SerialMachine::from_tree_table().unwrap());
 
@@ -38,7 +40,7 @@ fn short_streams() {
     for n in 0..=8 {
         for i in 0..(1 << n) {
             let bits: Vec<_> = (0..n).map(|k| (i & (1 << k)) != 0).collect();
-            for machine in [&COMPACT_MACHINE, &TREE_MACHINE] {
+            for machine in [&COMPACT_MACHINE, &TREE_MACHINE, &COMBINED_MACHINE] {
                 assert!(!machine.check(&bits).unwrap().0);
             }
         }

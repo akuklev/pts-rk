@@ -93,6 +93,6 @@ def check(path):
 if __name__ == "__main__":
     table_dir = Path(__file__).with_name("generated")
     for filename in sys.argv[1:] or [
-        table_dir / f"{name}_machine.json.gz" for name in ("compact", "tree")
+        table_dir / f"{name}_machine.json.gz" for name in ("compact", "tree", "combined")
     ]:
         check(Path(filename))
