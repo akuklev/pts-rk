@@ -19,9 +19,7 @@ Proof.
 Lemma lift {X A D:Set}(i:X->label)(f:A->term label D)(a:X->bool)(t:X->X->option(graph@{Set Set Set Set} X nat)):
  (forall s,pos(i s)=a s)->(forall p n g,t p n=Some g->table(i p)(i n)=Some(place i g))->
  forall g u d b,RadixBackendWire.path a t g d b u->RadixBackendWire.path pos table(graft i f g)d b(graft i f u).
-Proof. intros Z Rows g u d b Run;induction Run as[g|g mid v n w h Hit Run IH].
- - constructor.
- - eapply RadixBackendWire.step;[|exact IH];destruct Hit;apply RadixBackendWire.firing;eapply RadixScatterNextOpen.graft_hit;eassumption. Qed.
+Proof. intros Pol Rules g u d b Run; eapply RadixBackendWire.install; eassumption. Qed.
 Definition raw mode(t:NetWords.tree):=graft data(fun _:unit=>c RadixOperandWidth.Begin[var tt])(@RadixBackendRelocate.bank unit mode t(var tt)).
 Definition reject:=@equation label unit(node e[])(var tt).
 Definition pooldata s:=RadixPoolHost.fromA(RadixArgumentHost.Core(RadixOperandTokenFlow.data s)).

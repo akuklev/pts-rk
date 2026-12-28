@@ -29,8 +29,7 @@ Definition launched {A:Set} f vs pin ww(fg rg orig saved:term lab A):=
 Lemma transfer {S X Y:Set}(j:S->lab)(sub:X->term lab Y)(sp:S->bool)(rules:S->S->option(graph S nat)):
  (forall s,pos(j s)=sp s)->(forall p n h,rules p n=Some h->table(j p)(j n)=Some(place j h))->
  forall g d v h,RadixBackendWire.path sp rules g d v h->wire(graft j sub g)d v(graft j sub h).
-Proof. intros Pol Hit g d v h P;induction P;[constructor|];eapply RadixBackendWire.step;[|exact IHP];destruct H;apply RadixBackendWire.firing;
- exact(@RadixScatterNextOpen.graft_hit _ _ j sp (@pos b) rules (@table b) Pol Hit X Y sub _ _ _ H). Qed.
+Proof. intros Pol Rules g d v h Run; eapply RadixBackendWire.install; eassumption. Qed.
 Definition image_ {S X Y:Set}(j:S->lab)(sub:X->term lab Y)(t:term S X):=sub_term sub(rename j t).
 Lemma word_image {S X Y:Set}(i:RadixPorts.symbol->S)(j:S->lab)(sub:X->term lab Y)bs:
  image_ j sub(rename i(RadixPorts.bits bs))=rename(fun s=>j(i s))(RadixPorts.bits bs).

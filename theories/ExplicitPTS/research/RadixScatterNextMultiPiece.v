@@ -83,6 +83,7 @@ Proof.
    (lower(triple f(tag_field(keywidth f)(seg_write f c(group p)d))))(upper(triple f(tag_field(keywidth f)(seg_write f c(group p)d))))(source(triple f(tag_field(keywidth f)(seg_write f c(group p)d)))))=
    RadixLevelGather.bits f(match alias v 0(offset p)w with Some a=>Original(Nat.min a c)|None=>Window(fallback_id p)(fallback_block p)end)).
    rewrite T,triple_contents,encoded_address by assumption;cbn [lower upper source].
+   rewrite selected_address by lia.
    rewrite in_range by(first[assumption|pose proof(Nat.le_min_r (source d)c);lia]).
    rewrite(proj2(Nat.leb_le (lower d)(offset p))ltac:(lia));cbn [andb];rewrite saturated.
    destruct(Nat.leb_spec(offset p+w)(upper d))as [E|Cross].
@@ -92,7 +93,7 @@ Proof.
      destruct(Cand e K Start)as [M P];specialize(Max _ M P);destruct(@source_fits f vs (group p) v e Fit V K)as [_[Le _]].
      pose proof(proj1(@parsed f false(group p)(lower e)(contents f c e)G Le))as AE;fold(seg_write f c(group p)e)in AE;rewrite A,AE in Max;unfold numeric in Max.
      assert(d=e)by(eapply(@covering_unique v 0 e d(offset p));eauto;lia);subst;lia.
- - unfold alu_row;rewrite encoded_address by assumption;rewrite RadixScatterNextAffine.address_value;cbn [andb].
+ - unfold alu_row;rewrite encoded_address by assumption;rewrite RadixScatterNextAffine.shift_correct by discriminate;rewrite RadixScatterNextAffine.address_value;cbn [andb].
    destruct(alias v 0(offset p)w)as[a|]eqn:F;[|reflexivity]. apply(@alias_interval v 0(offset p)w a ltac:(lia)W)in F as[e[K[[Start End]Val]]].
    destruct(Cand e K Start)as [M P];exfalso;exact(proj1 Missing eq_refl _ M P).
 Qed.

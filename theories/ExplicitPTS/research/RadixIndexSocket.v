@@ -7,7 +7,8 @@ Set Universe Polymorphism.
 Inductive cmd:Set:=Resources|Advance|Ledger|First|Second|Converted|Begin|Shelf|Return|Indexed|Next.
 Inductive label:Set:=K(s:RadixResolvePorts.label)|C(s:cmd).
 Definition pos k:=match k with K s=>RadixResolvePorts.pos s|C Resources|C Ledger|C Shelf|C Indexed=>true|_=>false end.
-Definition aux k:=match k with K s=>RadixResolvePorts.aux s|C Resources=>14|C Advance|C Next=>0|C Ledger|C Shelf=>13|C First|C Return=>1|C Second=>2|C Converted|C Begin=>3|C Indexed=>5 end.
+Definition aux k:=match k with K s=>RadixResolvePorts.aux s|C Resources|C Ledger|C Shelf=>12
+ |C Advance|C First|C Return=>2|C Second=>3|C Converted|C Begin=>4|C Indexed=>6|C Next=>0 end.
 Definition c {A:Set}s(xs:list(term label A)):=node(C s)xs.
 Definition res s:=K s.
 Definition choice s:=K(RadixResolvePorts.Old(RadixChoiceLookup.Old s)).
@@ -15,18 +16,20 @@ Definition cc {A:Set}s(xs:list(term label A)):=node(choice(RadixChoicePorts.C s)
 Definition rc {A:Set}s(xs:list(term label A)):=node(K(RadixResolvePorts.C s))xs.
 Definition v:=@var label nat.
 Definition empty {A:Set}:term label A:=node(choice(RadixChoicePorts.Mem(RadixRAMTrie.New RadixRAMTrie.Nil)))[].
+(** Keep the saved store on the continuation until the directory is ready.
+    The ledger and shelf each hold twelve fields. *)
 Definition own p n:option(graph label nat):=match p,n with
- |Resources,Advance=>Some(equation(v 7)(cc(RadixChoicePorts.Advance false)[c First[c Ledger[v 0;v 1;v 2;v 3;v 4;v 5;v 6;v 8;v 9;v 10;v 11;v 12;v 13]]]))
- |Ledger,Begin=>Some(equation(v 5)(cc RadixChoicePorts.Owners[v 13;v 14;empty;empty;c Return[c Shelf[v 0;v 1;v 2;v 3;v 4;v 6;v 7;v 8;v 9;v 10;v 11;v 12;v 15]]]))
+ |Resources,Advance=>Some(equation(v 7)(cc(RadixChoicePorts.Advance false)[c First[c Ledger[v 0;v 1;v 2;v 3;v 4;v 5;v 6;v 8;v 9;v 10;v 11;v 12];v 13]]))
+ |Ledger,Begin=>Some(equation(v 5)(cc RadixChoicePorts.Owners[v 12;v 13;empty;empty;c Return[c Shelf[v 0;v 1;v 2;v 3;v 4;v 6;v 7;v 8;v 9;v 10;v 11;v 14];v 15]]))
  |_,_=>None end.
 Definition more p n:option(graph label nat):=match p,n with
  |RadixResolvePorts.Old(RadixChoiceLookup.Old(RadixChoicePorts.C RadixChoicePorts.Twins)),First=>
-   Some(equation(v 0)(cc(RadixChoicePorts.Advance false)[c Second[v 1;v 2]]))
+   Some(equation(v 0)(cc(RadixChoicePorts.Advance false)[c Second[v 1;v 2;v 3]]))
  |RadixResolvePorts.Old(RadixChoiceLookup.Old(RadixChoicePorts.C RadixChoicePorts.Twins)),Second=>
-   Some(equation(v 1)(rc RadixResolvePorts.Cast[c Converted[v 0;v 2;v 3]]))
- |RadixResolvePorts.C RadixResolvePorts.Casted,Converted=>Some(equation(v 3)(c Begin[v 1;v 0;v 2]))
+   Some(equation(v 1)(rc RadixResolvePorts.Cast[c Converted[v 0;v 2;v 3;v 4]]))
+ |RadixResolvePorts.C RadixResolvePorts.Casted,Converted=>Some(equation(v 3)(c Begin[v 1;v 0;v 2;v 4]))
  |RadixResolvePorts.Old(RadixChoiceLookup.Old(RadixChoicePorts.C RadixChoicePorts.Done)),Return=>
-   Some(equation(c Indexed[v 0;v 1;v 2;v 3;v 4])(c Next[]))
+   Some(equation(c Indexed[v 0;v 1;v 2;v 3;v 4;v 5])(c Next[]))
  |_,_=>None end.
 Definition table(p n:label):=match p,n with K x,K y=>option_map(place K)(RadixResolvePorts.table x y)|K x,C n=>more x n|C p,C n=>own p n|_,_=>None end.
 Lemma original p n:table(K p)(K n)=option_map(place K)(RadixResolvePorts.table p n). Proof. reflexivity. Qed.

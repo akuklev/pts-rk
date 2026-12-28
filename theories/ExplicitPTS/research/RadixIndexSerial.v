@@ -24,7 +24,7 @@ Proof. destruct d;try destruct k;reflexivity. Qed.
 Lemma open_resources(prog pkg Fw rw orig dirs ix zero cap tokens marker lo hi saved:wire):
  RadixBackendWire.path pos table(equation(node(i(RadixScatterNextMaster.Ctl RadixScatterNextMaster.Compiled))[prog;pkg])
  (node(j(@RadixMasterFeed.C b RadixMasterFeed.Run))[Fw;rw;orig;node(j(@RadixMasterFeed.C b RadixMasterFeed.Held))[dirs;ix;zero;cap;tokens;marker;lo;hi;saved]]))2 2
- (equation(RadixIndexWiring.c socket RadixIndexSocket.Resources[prog;pkg;Fw;rw;orig;dirs;ix;zero;cap;tokens;marker;lo;hi;saved])(RadixIndexWiring.c socket RadixIndexSocket.Advance[])).
+ (equation(RadixIndexWiring.c socket RadixIndexSocket.Resources[prog;pkg;Fw;rw;orig;dirs;ix;zero;cap;tokens;marker;lo])(RadixIndexWiring.c socket RadixIndexSocket.Advance[hi;saved])).
 Proof. eapply RadixBackendWire.step with(v:=1)(w:=1);[apply RadixBackendWire.firing;reflexivity|apply RadixBackendWire.one,RadixBackendWire.firing;reflexivity]. Qed.
 Theorem attached q lib m rs rr bank:let w:=NetBits.width(S b)q in let k:=S(S(S w))in let f:=S(S k)in let os:=RadixOperands.file_operands lib in
  RadixBackendWire.path pos table(@RadixMasterCompile.compiled T b j i q lib m rs rr bank)2 2

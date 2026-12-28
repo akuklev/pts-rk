@@ -15,12 +15,12 @@ Definition mword bs:=rename choice(@RadixChoiceWords.mw A bs).
 Definition store t:=rename choice(@RadixChoiceWords.store A t).
 Definition dirs f xs:=rename choice(@RadixChoiceBuild.owners A f xs).
 Definition input data f xs:=equation(c Resources[program data;package data;coordinate data;rank_bits data;original_size data;dirs f xs;token_count data;field f 0;
- capacity data;tokens data;marker data;low data;high data;saved data])(c Advance[]).
+ capacity data;tokens data;marker data;low data])(c Advance[high data;saved data]).
 Definition ledger data f xs:=c Ledger[program data;package data;coordinate data;rank_bits data;original_size data;dirs f xs;token_count data;
- capacity data;tokens data;marker data;low data;high data;saved data].
+ capacity data;tokens data;marker data;low data;high data].
 Definition shelf data f:=c Shelf[program data;package data;coordinate data;rank_bits data;original_size data;token_count data;
- capacity data;tokens data;marker data;low data;high data;saved data;mword(digits f 0)].
-Definition indexed data f xs:=let db:=RadixChoicePresence.db f xs in equation(c Indexed[field f(length xs);field f(RadixChoiceBuild.mass xs);store(fst db);store(snd db);shelf data f])(c Next[]).
+ capacity data;tokens data;marker data;low data;high data;mword(digits f 0)].
+Definition indexed data f xs:=let db:=RadixChoicePresence.db f xs in equation(c Indexed[field f(length xs);field f(RadixChoiceBuild.mass xs);store(fst db);store(snd db);shelf data f;saved data])(c Next[]).
 Lemma choice_table p n:table(choice p)(choice n)=option_map(place choice)(RadixChoicePorts.table p n).
 Proof. lazymatch goal with |- _ = ?rhs=>change(option_map(place K)(option_map(place RadixResolvePorts.Old)(option_map(place RadixChoiceLookup.Old)(RadixChoicePorts.table p n)))=rhs)end;
  destruct(RadixChoicePorts.table p n);[cbn[option_map];rewrite !place_twice|];reflexivity. Qed.
@@ -45,8 +45,8 @@ Proof. pose proof(@RadixResolveWords.cast A(digits f 0)(var hole))as P;rewrite d
 Theorem build data f xs:Forall(RadixChoiceBuild.width_ok f)xs->length xs<2^f->RadixChoiceBuild.mass xs<2^f->1<2^f->
  exists d, run(input data f xs)d d(indexed data f xs) /\RadixChoiceIndex.valid f(RadixChoicePresence.db f xs) /\
  d<=(16*f+20)*RadixChoiceBuild.mass xs+(5*f+13)*length xs+6*f+10.
-Proof. intros W I J F;set(led:=ledger data f xs);set(g:=mword(digits f 0));set(sf:=shelf data f);set(cont:=c Return[sf]).
- pose proof(@zero f(c First[led])F)as Z1;pose proof(@zero f(c Second[g;led])F)as Z2;pose proof(cast_zero f(c Converted[field f 0;g;led]))as Z3.
+Proof. intros W I J F;set(led:=ledger data f xs);set(g:=mword(digits f 0));set(sf:=shelf data f);set(cont:=c Return[sf;saved data]).
+ pose proof(@zero f(c First[led;saved data])F)as Z1;pose proof(@zero f(c Second[g;led;saved data])F)as Z2;pose proof(cast_zero f(c Converted[field f 0;g;led;saved data]))as Z3.
  destruct(@RadixChoiceBuild.build A f xs W 0 0 RadixChoicePresence.empty(var hole)I J(RadixChoicePresence.empty_valid f))as[d[P[V D]]].
  plug cont P G;exists(1+((1+2*f)+(1+((1+2*f)+(1+((1+2*f)+(1+(1+(d+1))))))))).
  split;[step1;eapply RadixBackendWire.link;[exact Z1|];step1;eapply RadixBackendWire.link;[exact Z2|];step1;eapply RadixBackendWire.link;[exact Z3|];step1;step1;eapply RadixBackendWire.link;[exact G|fire]|split;[exact V|lia]]. Qed.

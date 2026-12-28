@@ -14,8 +14,7 @@ Proof. intro E;assert(P:RadixPoolSerial.rules c(RadixPoolSerial.Core p)(RadixPoo
 Lemma lift_raw c g d v h:RadixBackendWire.path RadixPoolWidth.pos RadixPoolWidth.table g d v h->
  RadixBackendWire.path pos(table c)(@place _ _ raw unit g)d v(place raw h).
 Proof. intro P;assert(H:RadixBackendWire.path pos(table c)(graft raw(@var label unit)g)d v(graft raw(@var label unit)h)).
- { induction P;[constructor|];eapply RadixBackendWire.step;[|exact IHP];destruct H;apply RadixBackendWire.firing;
- exact(@RadixScatterNextOpen.graft_hit _ _ raw RadixPoolWidth.pos pos RadixPoolWidth.table(table c)(fun _=>eq_refl)(@rawhit c) unit unit (@var label unit) _ _ _ H). }
+ { exact (@RadixBackendWire.install _ _ raw RadixPoolWidth.pos pos RadixPoolWidth.table (table c) (fun _=>eq_refl) (@rawhit c) _ _ (@var label unit) _ _ _ _ P). }
  unfold graft in H;now rewrite !graph_id in H. Qed.
 Definition input t:=place raw(RadixPoolRaw.raw false t).
 Definition reject:=place raw RadixPoolRaw.reject.

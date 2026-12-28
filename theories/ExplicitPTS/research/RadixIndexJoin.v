@@ -23,7 +23,7 @@ Definition from t:=match local t with RadixIndexSocket.K s=>resolve s|RadixIndex
 Hypotheses (reflected:forall s,see(resolve s)=view s)(res_seen:see resources=Some Resources)(adv_seen:see advance=Some Advance)
 (exact_tag:forall s k,see s=Some k->from k=s).
 Hypotheses(rp:forall s,ps(resolve s)=RadixResolvePorts.pos s)(ra:forall s,ar(resolve s)=RadixResolvePorts.aux s)
-(pres:ps resources=true)(ares:ar resources=14)(padv:ps advance=false)(aadv:ar advance=0).
+(pres:ps resources=true)(ares:ar resources=12)(padv:ps advance=false)(aadv:ar advance=2).
 Inductive label:Set:=Old(s:S)|New(s:RadixIndexSocket.cmd).
 Definition pos k:=match k with Old s=>ps s|New c=>RadixIndexSocket.pos(RadixIndexSocket.C c)end.
 Definition aux k:=match k with Old s=>ar s|New c=>RadixIndexSocket.aux(RadixIndexSocket.C c)end.

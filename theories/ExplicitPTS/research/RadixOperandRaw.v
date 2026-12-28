@@ -18,11 +18,7 @@ Qed.
 Lemma lift {X A D:Set}(i:X->label)(f:A->term label D)(a:X->bool)(t:X->X->option(graph@{Set Set Set Set} X nat)):
  (forall s,pos(i s)=a s)->(forall p n g,t p n=Some g->table(i p)(i n)=Some(place i g))->
  forall g u d b,RadixBackendWire.path a t g d b u->RadixBackendWire.path pos table(graft i f g)d b(graft i f u).
-Proof. intros Z Rows g u d b Run;induction Run as[g|g mid v n w h Hit Run IH].
- - apply RadixBackendWire.idle.
- - eapply RadixBackendWire.step;[|exact IH];destruct Hit as[l r rhs X0];apply RadixBackendWire.firing.
-   exact(@RadixScatterNextOpen.graft_hit _ _ i a pos t table Z Rows A D f _ _ _ X0).
-Qed.
+Proof. intros Pol Rules g u d b Run; eapply RadixBackendWire.install; eassumption. Qed.
 Definition raw(t:NetWords.tree):=graft data(fun _:unit=>c Begin[var tt])(@Rel.bank unit false t(var tt)).
 Definition reject:=equation(node e[])(@var label unit tt).
 Definition bits_bound w ws:Forall(fun x:list bool=>length x=w)ws->Forall(fun x=>x<2^w)(map number ws).

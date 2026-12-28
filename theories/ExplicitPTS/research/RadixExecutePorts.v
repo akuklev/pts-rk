@@ -35,7 +35,7 @@ Definition native s:=master(RadixScatterNextMaster.native s).
 Definition raw s:=source(@RadixMasterFeed.Front b (row s)).
 Definition seed s:=match s with RadixSeedFeed.From a=>source(@RadixMasterFeed.Front b (token a))|RadixSeedFeed.Gauge bit=>source(@RadixMasterFeed.Front b (gauge bit))|RadixSeedFeed.Pack a=>master(in_pack a)|RadixSeedFeed.C c=>Seed c|RadixSeedFeed.Boot=>native(RadixLevelHost.Init RadixGatherSeedPorts.Boot)end.
 Definition pos k:=match k with Old s=>RadixMasterPorts.pos s|Seed c=>RadixSeedFeed.positive(RadixSeedFeed.C c)|Resources=>true|_=>false end.
-Definition aux k:=match k with Old s=>RadixMasterPorts.aux s|Seed c=>RadixSeedFeed.arity(RadixSeedFeed.C c)|Open=>5|Resources=>14|Advance=>0 end.
+Definition aux k:=match k with Old s=>RadixMasterPorts.aux s|Seed c=>RadixSeedFeed.arity(RadixSeedFeed.C c)|Open=>5|Resources=>12|Advance=>2 end.
 Lemma seed_pol s:pos(seed s)=RadixSeedFeed.positive s.
 Proof. destruct s as[a|v|s|c|];[destruct a;reflexivity|destruct v;reflexivity|apply pack_pol|reflexivity|reflexivity]. Qed.
 Lemma seed_aux s:aux(seed s)=RadixSeedFeed.arity s.
@@ -48,7 +48,11 @@ Definition v:=@var label nat.
     The second contraction opens the nine fields retained by the serial
     reader. The next control can then select its first operand. *)
 Definition collect:graph label nat:=equation(v 5)(node Open[v 0;v 1;v 2;v 3;v 4]).
-Definition unpack:graph label nat:=equation(node Resources[v 9;v 10;v 11;v 12;v 13;v 0;v 1;v 2;v 3;v 4;v 5;v 6;v 7;v 8])(node Advance[]).
+(** The two ready agents share the fourteen wires in their original order.
+    Unpacking the last two on Advance costs no additional contraction. *)
+Definition unpack:graph label nat:=equation
+ (node Resources[v 9;v 10;v 11;v 12;v 13;v 0;v 1;v 2;v 3;v 4;v 5;v 6])
+ (node Advance[v 7;v 8]).
 Definition splice (p n:RadixMasterPorts.label b):=match n,p with @RadixMasterPorts.Source _ (@RadixMasterFeed.C _ RadixMasterFeed.Run),@RadixMasterPorts.Native _ (RadixScatterNextMaster.Ctl RadixScatterNextMaster.Compiled)=>Some collect|_,_=>None end.
 Definition decoded x:=match x with
  |Old(@RadixMasterPorts.Source _ (@RadixMasterFeed.Front _ y))=>source_view y

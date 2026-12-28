@@ -13,17 +13,17 @@ Fixpoint evaluate_out p (use clip:bool)(sum acc:bytes):bytes:=match p with
  |Tag b=>(if use then false else b)::acc
  |HighBit b tl=>evaluate_out tl use clip sum((negb use && b)::acc)
  |LowBit cap b tl=>evaluate_out tl use clip (List.tl sum)(choose use clip cap b(hd false sum)::acc) end.
-Definition evaluate ok cs p f acc := let '(g,bs):=RadixScatterNextAffine.advance cs f in
- evaluate_out p (usable ok g)(clipped g)(rev bs++acc)[].
+Definition evaluate ok cs p f acc := let '(g,bs):=shift_scan ok cs f in
+ evaluate_out p (shift_use ok g)(shift_clip g)(rev bs++acc)[].
 Definition value x:=evaluate(valid x)(columns x)(ending x)zero [].
 Fixpoint mapped(t:rope row):answer:=match t with Leaf x=>Leaf(value x)|Fork l r=>Fork(mapped l)(mapped r)end.
 
 Inductive request:Set:=
  | Start(t:rope row)|Select(t:rope row)|SkipKey(x:row)|ReadFlag(x:row)
  | Loop(ok:bool)(cs:list column)(p:final_code)(f:flags)(acc:bytes)
- | Low(ok:bool)(c:column)(cs:list column)(p:final_code)(f:flags)(acc:bytes)
- | High(ok:bool)(c:column)(cs:list column)(p:final_code)(f:flags)(acc:bytes)
- | Source(ok:bool)(c:column)(cs:list column)(p:final_code)(f:flags)(acc:bytes)
+ | Upper(ok:bool)(c:column)(cs:list column)(p:final_code)(f:flags)(acc:bytes)
+ | Delta(ok:bool)(c:column)(cs:list column)(p:final_code)(f:flags)(acc:bytes)
+ | Sign(ok:bool)(c:column)(cs:list column)(p:final_code)(f:flags)(acc:bytes)
  | Close(use clip:bool)(p:final_code)(sum:bytes)
  | Out(use clip:bool)(p:final_code)(sum acc:bytes)
  | OutputBit(use clip cap fallback:bool)(p:final_code)(sum acc:bytes)
@@ -33,11 +33,11 @@ Definition act(q:request):action request unit answer:=match q with
  |Start t=>Again(Select t)|Select(Leaf x)=>Again(SkipKey x)
  |Select(Fork l r)=>ForkJobs tt(Start l)(Start r)
  |SkipKey x=>Again(ReadFlag x)|ReadFlag x=>Again(Loop(valid x)(columns x)(ending x)zero [])
- |Loop ok [] p f acc=>Again(Close(usable ok f)(clipped f)p acc)
- |Loop ok(c::cs)p f acc=>Again(Low ok c cs p f acc)
- |Low ok c cs p f acc=>Again(High ok c cs p f acc)
- |High ok c cs p f acc=>Again(Source ok c cs p f acc)
- |Source ok c cs p f acc=>let '(g,b):=update c f in Again(Loop ok cs p g(b::acc))
+ |Loop ok [] p f acc=>Again(Close(shift_use ok f)(shift_clip f)p acc)
+ |Loop ok(c::cs)p f acc=>Again(Upper ok c cs p f acc)
+ |Upper ok c cs p f acc=>Again(Delta ok c cs p f acc)
+ |Delta ok c cs p f acc=>Again(Sign ok c cs p f acc)
+ |Sign ok c cs p f acc=>let '(g,b):=shift_step ok c f in Again(Loop ok cs p g(b::acc))
  |Close use clip p sum=>Again(Out use clip p sum [])
  |Out use _ (Tag b) sum acc=>Again(Drop(if use then false else b)sum acc)
  |Out use clip(HighBit b tl)sum acc=>Again(Out use clip tl sum ((negb use && b)::acc))
@@ -52,15 +52,15 @@ Lemma out_go p use clip :forall bs acc,finishes act merge(Job(Out use clip p bs 
 Proof. induction p;intros;cbn [evaluate_out steps];[eapply again_run;[reflexivity|apply drop_go]|eapply again_run;[reflexivity|apply IHp]|].
  do 2(eapply again_run;[reflexivity|]);destruct bs;apply IHp. Qed.
 Lemma loop_go cs ok p f acc:
- let '(g,bits):=RadixScatterNextAffine.advance cs f in
+ let '(g,bits):=shift_scan ok cs f in
  let n:=4*length cs+2+steps p (length bits+length acc) in
  finishes act merge(Job(Loop ok cs p f acc)) n n (Leaf(evaluate ok cs p f acc)).
 Proof.
  revert f acc;induction cs as [|c cs IH];intros f acc.
- - cbn [RadixScatterNextAffine.advance length Nat.mul Nat.add evaluate rev List.app]. do 2(eapply again_run;[reflexivity|]);apply out_go.
- - destruct(update c f)as [g b]eqn:E;specialize(IH g(b::acc));cbn [RadixScatterNextAffine.advance];rewrite E;
-   destruct(RadixScatterNextAffine.advance cs g)as [s rest]eqn:R.
-   unfold evaluate;cbn [RadixScatterNextAffine.advance];rewrite E,R;cbn [rev length];
+ - cbn [shift_scan length Nat.mul Nat.add evaluate rev List.app]. do 2(eapply again_run;[reflexivity|]);apply out_go.
+ - destruct(shift_step ok c f)as [g b]eqn:E;specialize(IH g(b::acc));cbn [shift_scan];rewrite E;
+   destruct(shift_scan ok cs g)as [s rest]eqn:R.
+   unfold evaluate;cbn [shift_scan];rewrite E,R;cbn [rev length];
    unfold evaluate in IH;rewrite R in IH;rewrite <-app_assoc;cbn [List.app].
    replace (4*S(length cs)+2+steps p(S(length rest)+length acc))with
      (S(S(S(S(4*length cs+2+steps p(length rest+length(b::acc)))))))by(cbn [length];replace(S(length rest)+length acc) with (length rest+S(length acc)) by lia;lia).
@@ -80,7 +80,7 @@ Proof.
  induction t as [x|l L r R];intro H.
  - pose proof(proj1(Forall_forall _ _)H x ltac:(now left))as [N [hi [sel [tag[P [A B]]]]]].
    pose proof(loop_go(columns x)(valid x)(ending x)zero [])as Run.
-   pose proof(advance_width(columns x)zero)as W;destruct(RadixScatterNextAffine.advance(columns x)zero)as [g bs];
+   pose proof(shift_width (valid x)(columns x)zero)as W;destruct(shift_scan (valid x)(columns x)zero)as [g bs];
    cbn [snd length]in Run,W;rewrite Nat.add_0_r,W,N in Run.
    assert(Sz:steps(ending x)f=3*f+2).
    { rewrite P;unfold script;rewrite high_steps,<-B,low_steps;lia. }
@@ -91,8 +91,8 @@ Proof.
 Qed.
 
 Inductive cmd:Set:= DirLeaf|DirFork|DigitJob(p:fixed_bits)|EndDigits|Top(b:bool)|Value(c b:bool)|Head(b:bool)|Done
- |Begin|JoinNode|JoinLeaf|Skip|Flag|Tick(ok:bool)(f:flags)|GetLow(ok:bool)(p:fixed_bits)(f:flags)
- |GetHigh(ok:bool)(p:fixed_bits)(l:bool)(f:flags)|GetSource(ok:bool)(p:fixed_bits)(l h:bool)(f:flags)
+ |Begin|JoinNode|JoinLeaf|Skip|Flag|Tick(ok:bool)(f:flags)|GetUpper(ok:bool)(p:fixed_bits)(f:flags)
+ |GetDelta(ok:bool)(p:fixed_bits)(h:bool)(f:flags)|GetSign(ok u k c:bool)
  |Finish(use clip:bool)|Produce(use clip:bool)|Choose(use clip cap b:bool)|Discard(tag:bool)|First|Second.
 Inductive symbol:Set:=Sort(s:RadixPorts.symbol)|Cmd(s:cmd).
 Definition positive s:=match s with Sort a=>RadixPorts.positive a|Cmd DirLeaf|Cmd DirFork|Cmd(DigitJob _)|Cmd EndDigits
@@ -113,12 +113,14 @@ Definition table(p n:symbol):option(graph symbol nat):=match p,n with
  |Cmd DirLeaf,Cmd JoinLeaf=>Some(equation(v 1)(bus Skip[v 2;v 0;v 3]))
  |Sort RadixPorts.EndKey,Cmd Skip=>Some(equation(v 0)(bus Flag[v 1;v 2]))
  |Sort(RadixPorts.Digit ok),Cmd Flag=>Some(equation(v 1)(bus(Tick ok zero)[v 0;z;v 2]))
- |Cmd(DigitJob p),Cmd(Tick ok f)=>Some(equation(v 1)(bus(GetLow ok p f)[v 0;v 2;v 3]))
- |Sort(RadixPorts.Digit l),Cmd(GetLow ok p f)=>Some(equation(v 0)(bus(GetHigh ok p l f)[v 1;v 2;v 3]))
- |Sort(RadixPorts.Digit h),Cmd(GetHigh ok p l f)=>Some(equation(v 0)(bus(GetSource ok p l h f)[v 1;v 2;v 3]))
- |Sort(RadixPorts.Digit s),Cmd(GetSource ok p l h f)=>
-   let '(g,b):=update(p,Stored l h s)f in Some(equation(v 1)(bus(Tick ok g)[v 0;bit b(v 2);v 3]))
- |Cmd EndDigits,Cmd(Tick ok f)=>Some(equation(v 1)(bus(Finish(usable ok f)(clipped f))[v 0;v 2;v 3]))
+ |Cmd(DigitJob p),Cmd(Tick ok f)=>Some(equation(v 1)(bus(GetUpper ok p f)[v 0;v 2;v 3]))
+ |Sort(RadixPorts.Digit h),Cmd(GetUpper ok p f)=>Some(equation(v 0)(bus(GetDelta ok p h f)[v 1;v 2;v 3]))
+ |Sort(RadixPorts.Digit d),Cmd(GetDelta ok p h f)=>
+   Some(equation(v 0)(bus(GetSign ok (upper_flag p h f) (sum_carry p d f) (clip_flag p d f))
+     [v 1;bit (ok && sum_digit p d f)(v 2);v 3]))
+ |Sort(RadixPorts.Digit b),Cmd(GetSign ok u k c)=>
+   Some(equation(v 1)(bus(Tick ok (Flags b u k c))[v 0;v 2;v 3]))
+ |Cmd EndDigits,Cmd(Tick ok f)=>Some(equation(v 1)(bus(Finish(shift_use ok f)(shift_clip f))[v 0;v 2;v 3]))
  |Sort RadixPorts.EndKey,Cmd(Finish use clip)=>Some(equation(v 0)(bus(Produce use clip)[v 1;z;v 2]))
  |Cmd(Top b),Cmd(Produce use clip)=>Some(equation(v 0)(bus(Produce use clip)[v 1;bit(negb use && b)(v 2);v 3]))
  |Cmd(Value c b),Cmd(Produce use clip)=>Some(equation(v 1)(bus(Choose use clip c b)[v 0;v 2;v 3]))
@@ -157,19 +159,25 @@ Fixpoint restored(t:answer):lit:=match t with Leaf a=>Atom(Sort RadixPorts.Singl
  |Fork l r=>Atom(Sort RadixPorts.Branch)[restored l;restored r]end.
 Definition look q:=match q with
  |Start t=>raw t|Select t=>directory t|SkipKey _=>word []|ReadFlag x=>word(payload x)
- |Loop _ cs p _ _=>program cs p|Low _ c cs _ _ _=>word(interleave(c::cs))
- |High _ (_,d) cs _ _ _=>word(hi d::src d::interleave cs)
- |Source _ (_,d) cs _ _ _=>word(src d::interleave cs)
+ |Loop _ cs p _ _=>program cs p|Upper _ c cs _ f _=>word(woven_columns (c::cs) (lower_borrow f))
+ |Delta _ (_,d) cs _ f _=>
+   let b:=subb (src d) (lo d) (lower_borrow f) in
+   word(diff (src d) (lo d) (lower_borrow f)::b::woven_columns cs b)
+ |Sign _ (_,d) cs _ f _=>
+   let b:=subb (src d) (lo d) (lower_borrow f) in word(b::woven_columns cs b)
  |Close _ _ _ _=>word []|Out _ _ p _ _=>final_program p|OutputBit _ _ _ _ _ sum _|Drop _ sum _=>word sum end.
 Definition handle q:=match q with
  |Start t=>Form(Cmd Begin)[directory t]
  |Select(Leaf x)=>Form(Cmd JoinLeaf)[word [];word(payload x)]|Select(Fork l r)=>Form(Cmd JoinNode)[raw l;raw r]
  |SkipKey x=>Form(Cmd Skip)[word(payload x);program(columns x)(ending x)]
  |ReadFlag x=>Form(Cmd Flag)[program(columns x)(ending x)]
- |Loop ok cs _ f a=>Form(Cmd(Tick ok f))[word(interleave cs);word a]
- |Low ok (st,d) cs p f a=>Form(Cmd(GetLow ok st f))[program cs p;word a]
- |High ok (st,d) cs p f a=>Form(Cmd(GetHigh ok st (lo d) f))[program cs p;word a]
- |Source ok (st,d) cs p f a=>Form(Cmd(GetSource ok st(lo d)(hi d)f))[program cs p;word a]
+ |Loop ok cs _ f a=>Form(Cmd(Tick ok f))[word(woven_columns cs (lower_borrow f));word a]
+ |Upper ok (st,d) cs p f a=>Form(Cmd(GetUpper ok st f))[program cs p;word a]
+ |Delta ok (st,d) cs p f a=>Form(Cmd(GetDelta ok st (hi d) f))[program cs p;word a]
+ |Sign ok (st,d) cs p f a=>
+   let delta:=diff (src d) (lo d) (lower_borrow f) in
+   Form(Cmd(GetSign ok (upper_flag st (hi d) f) (sum_carry st delta f) (clip_flag st delta f)))
+     [program cs p;word((ok && sum_digit st delta f)::a)]
  |Close u c p a=>Form(Cmd(Finish u c))[final_program p;word a]
  |Out u c _ s a=>Form(Cmd(Produce u c))[word s;word a]
  |OutputBit u c cap b p _ a=>Form(Cmd(Choose u c cap b))[final_program p;word a]

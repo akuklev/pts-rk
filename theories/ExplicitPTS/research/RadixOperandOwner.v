@@ -1,41 +1,51 @@
 From Stdlib Require Import Arith.PeanoNat Lists.List Bool.Bool Lia.
-From PTSrk.ExplicitPTS Require Import NetAdd NetVector RAMPortGraph RAMPortTrace RAMPortInjection RAMPortRuleIntegrity NetNativeRules NetPortNative CompactRecords.
-From PTSrk.ExplicitPTS.research Require Import RadixOperandForest RadixOperandScalar.
+From PTSrk.ExplicitPTS Require Import NetAdd NetVector RAMPortGraph RAMPortAlgebra RAMPortTrace RAMPortInjection RAMPortRuleIntegrity NetNativeRules NetPortNative CompactRecords.
+From PTSrk.ExplicitPTS.research Require Import RadixOperandForest RadixOperandScalar RadixReturnSlots.
 From PTSrk.ExplicitPTS.research Require RadixOperandPorts RadixBackendWire RadixOperandTokenSafe.
 Import ListNotations.
 Set Implicit Arguments.
 Set Universe Polymorphism.
 Module P:=RadixOperandPorts. Module W:=RadixBackendWire. Module Bounds:=RadixOperandTokenSafe.
 Inductive cmd:Set:=Assign|Tick(carry:bool)|Digits|Back(b c:bool)|Begin(s:R.small)(d:T.degree)|Done
- |Frame(s:R.small)(d i:T.degree)|Owned(s:R.small)(d:T.degree).
+ |ONext|OLast|Owned(s:R.small)(d:T.degree).
 Inductive symbol:Set:=Keep(k:P.symbol)|C(c:cmd).
 Definition pos k:=match k with Keep s=>P.pos s|C Digits|C Done|C(Owned _ _)=>true|_=>false end.
 Definition aux k:=match k with Keep s=>P.aux s|C(Tick _)|C(Back _ _)=>1|C(Begin _ d)|C(Owned _ d)=>2+T.width d
- |C(Frame _ d _)=>S(S(T.width d))|_=>2 end.
+ |C ONext|C OLast=>3|_=>2 end.
 Definition ctl {A:Set} k(xs:list(term symbol A)):=node(C k)xs.
 Definition v:=@var symbol nat.
 Definition next i:=match i with T.Zero=>T.One|T.One=>T.Two|T.Two=>T.Three|_=>T.Four end.
-Definition kids {A:Set} s d i (owner arg:term symbol A)(ready todo:list(term symbol A))(counter o:term symbol A):graph symbol A:=
- match todo with []=>equation(ctl Done[ctl(Owned s d)(owner::arg::ready);counter])o
- |t::rest=>equation t(ctl Assign[counter;ctl(Frame s d i)(owner::arg::ready++rest++[o])])end.
-Definition resumed s d i:graph symbol nat:=let count:=T.width i in let k:=T.width d in
- let ready:=map v(seq 4 count)++[v 0]in let todo:=map v(seq(4+count)(k-S count))in
- kids s d (next i)(v 2)(v 3)ready todo(v 1)(v(k+3)).
+(** The first child takes the innermost wire. When its result arrives
+    forwarding fills that slot of the suspended parent in the same round. *)
+Fixpoint frames {A:Set} (rest holes:list(term symbol A))(parent o:term symbol A) :=
+ match rest,holes with
+ | t::ts,h::hs => ctl ONext [h;t;frames ts hs parent o]
+ | [],[h] => ctl OLast [h;parent;o]
+ | _,_ => o
+ end.
+Definition kids {A:Set} s d (owner arg:term symbol A)(todo:list(term symbol A))(counter o:term symbol A):graph symbol A:=
+ match todo with
+ | [] => equation(ctl Done[ctl(Owned s d)[owner;arg];counter])o
+ | t::rest => slots (S(length rest)) (fun B lift holes =>
+     let parent:=ctl(Owned s d)(lift owner::lift arg::holes) in
+     equation(lift t)(ctl Assign[lift counter;frames (map lift rest) holes parent (lift o)]))
+ end.
 Definition table(p n:symbol):option(graph symbol nat):= match p,n with
  |Keep(P.Syn s d),C Assign=>let k:=T.width d in
  Some(equation(v(S k))(ctl(Tick true)[ctl(Begin s d)(v 0::map v(seq 1 k)++[v(2+k)])]))
  |Keep(P.Bit b),C(Tick c)=>Some(equation(v 0)(ctl(Tick(c&&b))[ctl(Back b(xorb b c))[v 1]]))
  |Keep P.End,C(Tick _)=>Some(equation(ctl Digits[node(Keep P.End)[];node(Keep P.End)[]])(v 0))
  |C Digits,C(Back x y)=>Some(equation(ctl Digits[node(Keep(P.Bit x))[v 0];node(Keep(P.Bit y))[v 1]])(v 2))
- |C Digits,C(Begin s d)=>Some(kids s d T.Zero(v 0)(v 2)[](map v(seq 3(T.width d)))(v 1)(v(3+T.width d)))
- |C Done,C(Frame s d i)=>if T.width i <? T.width d then Some(resumed s d i)else None
+ |C Digits,C(Begin s d)=>Some(kids s d (v 0)(v 2)(map v(seq 3(T.width d)))(v 1)(v(3+T.width d)))
+ |C Done,C ONext=>Some(beside(equation(v 2)(v 0))(equation(v 3)(ctl Assign[v 1;v 4])))
+ |C Done,C OLast=>Some(beside(equation(v 2)(v 0))(equation(ctl Done[v 3;v 1])(v 4)))
  |_,_=>None end.
 Definition checked p n:=match table p n with None=>true|Some g=>
- pos p &&negb(pos n)&&conserved(free_names g)(seq 0(aux p+aux n))&&bound_ok g&&graph_arity aux g&&(size g<=?4)end.
+ pos p &&negb(pos n)&&conserved(free_names g)(seq 0(aux p+aux n))&&bound_ok g&&graph_arity aux g&&(size g<=?6)end.
 Lemma all_rows p n:checked p n=true.
 Proof. destruct p as [p|p],n as [n|n];destruct p,n;try reflexivity;
  repeat match goal with d:T.degree|-_=>destruct d end;reflexivity. Qed.
-Theorem signature:rules_well_formed pos aux table 4.
+Theorem signature:rules_well_formed pos aux table 6.
 Proof. intros p n g E;pose proof(all_rows p n)as H;unfold checked in H;rewrite E,!andb_true_iff,negb_true_iff,Nat.leb_le in H.
  destruct H as [[[[[P0 N] F] B] A] L];repeat split;auto using conservation,internal_ok. Qed.
 Definition bytes {A:Set} bs:term symbol A:=rename Keep(P.word bs).
@@ -69,7 +79,7 @@ Definition degree x:=match x with N0 _ _=>T.Zero|N1 _ _ _=>T.One|N2 _ _ _ _=>T.T
 Definition children {A:Set} x:=map (@source A)(RadixOperandForest.kids x).
 Lemma enter {A:Set} w i x(o:term symbol A):i<2^w->
  W.path pos table(begin w i x o)(here w)(here w)
- (kids(tagid x)(degree x) T.Zero(bytes(digits w i))(bytes(arg x))[](children x)(bytes(digits w(S i)))o).
+ (kids(tagid x)(degree x)(bytes(digits w i))(bytes(arg x))(children x)(bytes(digits w(S i)))o).
 Proof. intro Small;unfold here;set(k:=ctl(Begin(tagid x)(degree x))(bytes(arg x)::children x++[o])).
  eapply W.step with(u:=equation(bytes(digits w i))(ctl(Tick true)[k]));[destruct x;apply W.firing;reflexivity|].
  pose proof(@tick A(digits w i)true k)as R;unfold timing in R;rewrite digits_length,digits_number in R by assumption;
@@ -77,27 +87,70 @@ Proof. intro Small;unfold here;set(k:=ctl(Begin(tagid x)(degree x))(bytes(arg x)
  eapply W.link;[exact R|destruct x;apply W.one,W.firing;reflexivity].
 Qed.
 Lemma positive x:0<Bounds.nodes x. Proof. destruct x;unfold Bounds.nodes;cbn [logical CompactRecords.nodes];lia. Qed.
+
+(** Source and result trees contain no free names. Substituting for one
+    destination cannot affect any completed sibling or pending child. *)
+Lemma sub_bytes {A B:Set}(f:A->term symbol B) bs : sub_term f (bytes bs)=bytes bs.
+Proof. induction bs;[reflexivity|]. unfold bytes in *;cbn [P.word rename sub_term map];now rewrite IHbs. Qed.
+Lemma sub_source {A B:Set}(f:A->term symbol B) x : sub_term f (source x)=source x.
+Proof. induction x;unfold source in *;cbn [P.tree rename sub_term map];
+ rewrite ?IHx,?IHx1,?IHx2,?IHx3,?IHx4;try reflexivity;
+ f_equal; f_equal;apply sub_bytes. Qed.
+Lemma sub_owned {A B:Set}(f:A->term symbol B) w i x : sub_term f (owned w i x)=owned w i x.
+Proof. revert i;induction x;intro i;cbn [owned row ctl sub_term map];now rewrite !sub_bytes,?IHx,?IHx1,?IHx2,?IHx3,?IHx4. Qed.
+Lemma raised_bytes {A:Set} bs : raise (@bytes A bs)=bytes bs. Proof. apply sub_bytes. Qed.
+Lemma raised_source {A:Set} x : raise (@source A x)=source x. Proof. apply sub_source. Qed.
+Lemma raised_owned {A:Set} w i x : raise (@owned A w i x)=owned w i x. Proof. apply sub_owned. Qed.
+Lemma no_bytes {A:Set} bs : names (@bytes A bs)=[].
+Proof. unfold bytes;induction bs;cbn [P.word rename names map flat_map];[reflexivity|now rewrite IHbs]. Qed.
+Lemma no_source {A:Set} x : names (@source A x)=[].
+Proof. unfold source;induction x;cbn [P.tree rename names map flat_map];
+ rewrite ?IHx,?IHx1,?IHx2,?IHx3,?IHx4; fold (@bytes A v0);now rewrite no_bytes. Qed.
+Lemma no_owned {A:Set} w i x : names (@owned A w i x)=[].
+Proof. revert i;induction x;intro i;cbn [owned row ctl names flat_map];now rewrite !no_bytes,?IHx,?IHx1,?IHx2,?IHx3,?IHx4. Qed.
+Lemma forward_child {A:Set} w i x(g:graph symbol(option A))(h:graph symbol A):
+ occurrences(free_names g)=1 ->
+ equivalent (sub_graph (lower (owned w i x)) g) h ->
+ equivalent (fresh (beside (equation (var None) (owned w i x)) g)) h.
+Proof.
+ intros U E;rewrite <-(@raised_owned A w i x);eapply across;[apply forward,U|exact E].
+Qed.
+
+Local Ltac fill_slot :=
+ cbn [sub_graph sub_term ctl v map load nth List.app];eapply forward_child;
+ [cbn [free_names names flat_map ctl];rewrite ?no_source,?no_bytes,?no_owned,?none_app,?wires_raised,?none_raised;reflexivity
+ |cbn [sub_graph sub_term lower ctl map];rewrite ?sub_bytes,?sub_source,?sub_owned,?lowered;apply same].
+(** Run the child under all pending bindings. At the return only the
+    innermost wire is forwarded, leaving the others around the next call. *)
+Local Ltac number_child IH :=
+ eapply W.link;
+ [repeat apply W.bind_path;apply IH;unfold Bounds.nodes;lia
+ |first [apply W.one|eapply W.step]];
+ [repeat lazymatch goal with
+ | |- W.hit _ _ (fresh (fresh _)) _ _ => apply W.bind_hit end;
+ eapply W.finish_hit;[apply W.bind_hit,W.firing;reflexivity|fill_slot]|..].
 Theorem number_source {A:Set} w x:forall i(o:term symbol A),i+Bounds.nodes x<=2^w->
  W.path pos table(begin w i x o)(fee w x)(fee w x)(completed w i x o).
 Proof.
- induction x;intros i o Limit.
+ revert A;induction x;intros A i o Limit.
  all:cbn [fee];eapply W.link;[apply enter;unfold Bounds.nodes in Limit;cbn [logical CompactRecords.nodes]in Limit;lia|].
  all:unfold completed;cbn [owned];unfold Bounds.nodes at 1 in Limit;cbn [logical CompactRecords.nodes]in Limit.
+ all:cbn [kids tagid degree children arg RadixOperandForest.kids slots frames List.app map length];rewrite ?raised_source,?raised_bytes.
  - replace(i+Bounds.nodes(N0 s v0))with(S i)by(unfold Bounds.nodes;cbn;lia);constructor.
  - replace(i+Bounds.nodes(N1 s v0 x))with(S i+Bounds.nodes x)by(unfold Bounds.nodes;cbn;lia).
-   eapply W.link;[apply IHx;unfold Bounds.nodes;lia|apply W.one,W.firing;reflexivity].
+   number_child IHx.
  - replace(i+Bounds.nodes(N2 s v0 x1 x2))with(S i+Bounds.nodes x1+Bounds.nodes x2)by(unfold Bounds.nodes;cbn;lia).
-   eapply W.link;[apply IHx1;unfold Bounds.nodes;lia|]. eapply W.step;[apply W.firing;reflexivity|].
-   eapply W.link;[apply IHx2;unfold Bounds.nodes;lia|apply W.one,W.firing;reflexivity].
+   number_child IHx1.
+   number_child IHx2.
  - replace(i+Bounds.nodes(N3 s v0 x1 x2 x3))with(S i+Bounds.nodes x1+Bounds.nodes x2+Bounds.nodes x3)by(unfold Bounds.nodes;cbn;lia).
-   eapply W.link;[apply IHx1;unfold Bounds.nodes;lia|]. eapply W.step;[apply W.firing;reflexivity|].
-   eapply W.link;[apply IHx2;unfold Bounds.nodes;lia|]. eapply W.step;[apply W.firing;reflexivity|].
-   eapply W.link;[apply IHx3;unfold Bounds.nodes;lia|apply W.one,W.firing;reflexivity].
+   number_child IHx1.
+   number_child IHx2.
+   number_child IHx3.
  - replace(i+Bounds.nodes(N4 s v0 x1 x2 x3 x4))with(S i+Bounds.nodes x1+Bounds.nodes x2+Bounds.nodes x3+Bounds.nodes x4)by(unfold Bounds.nodes;cbn;lia).
-   eapply W.link;[apply IHx1;unfold Bounds.nodes;lia|]. eapply W.step;[apply W.firing;reflexivity|].
-   eapply W.link;[apply IHx2;unfold Bounds.nodes;lia|]. eapply W.step;[apply W.firing;reflexivity|].
-   eapply W.link;[apply IHx3;unfold Bounds.nodes;lia|]. eapply W.step;[apply W.firing;reflexivity|].
-   eapply W.link;[apply IHx4;unfold Bounds.nodes;lia|apply W.one,W.firing;reflexivity].
+   number_child IHx1.
+   number_child IHx2.
+   number_child IHx3.
+   number_child IHx4.
 Qed.
 Lemma cost w x:fee w x+1=(2*w+4)*Bounds.nodes x.
 Proof. induction x;unfold Bounds.nodes in *;cbn [logical CompactRecords.nodes fee]in *;unfold here;rewrite ?Nat.mul_succ_r,?Nat.mul_1_r,!Nat.mul_add_distr_l||idtac;repeat rewrite Nat.mul_add_distr_l;lia. Qed.

@@ -30,6 +30,28 @@ Lemma plugged_size {S A:Set} (d:term S A)xs(r:graph S nat):
  Permutation(free_names r)(seq 0(length xs))->size(sub_graph(load d xs)r)=size r+total(map agents xs).
 Proof. intro P;rewrite graph_size;unfold mass;f_equal;etransitivity;[eapply order,Permutation_map,P|].
  rewrite <-map_map,NetPortDiscipline.lookup;reflexivity. Qed.
+(** A linear wire hides no storage. Forwarding it removes its single
+    occurrence and inserts the attached term exactly once. *)
+Lemma wire_mass {S A:Set} (t:term S A) xs :
+ mass (lower t) xs = occurrences xs * agents t.
+Proof.
+ induction xs as [|[a|]xs IH];[reflexivity|exact IH|].
+ change (agents t + mass (lower t) xs = agents t + occurrences xs * agents t).
+ now rewrite IH.
+Qed.
+Lemma raised_size {S A:Set} (t:term S A) : agents (raise t) = agents t.
+Proof.
+ unfold raise; rewrite term_size.
+ assert (Z:forall xs:list A, mass (fun a=>@var S (option A) (Some a)) xs = 0)
+   by (intro xs; induction xs; [reflexivity|exact IHxs]).
+ now rewrite Z,Nat.add_0_r.
+Qed.
+Lemma equivalent_size {S A:Set} (g h:graph@{Set Set Set Set} S A) :
+ equivalent g h -> size g = size h.
+Proof.
+ induction 1; cbn [size]; try lia.
+ rewrite raised_size, graph_size, wire_mass,H; cbn [agents]; lia.
+Qed.
 Section Machine.
 Context {T:Set}(p:T->bool)(a:T->nat)(table:T->T->option(graph@{Set Set Set Set} T nat))(cap:nat)
  (valid:rules_well_formed p a table cap).
@@ -40,7 +62,24 @@ Theorem step_size {A:Set} x y(g:graph T A):encounter p table x y=Some g->legal a
 Proof. destruct x as[x|s xs],y as[y|t ys];try discriminate;intros E [_ Shape];cbn [graph_arity term_arity]in Shape;rewrite !andb_true_iff,!Nat.eqb_eq in Shape;destruct Shape as[[X AX][Y AY]];cbn [encounter]in E;destruct(p s),(p t);try discriminate.
  - destruct(table s t)as[r|]eqn:R;try discriminate;injection E as <-;cbn [size];eapply node_size;eauto.
  - destruct(table t s)as[r|]eqn:R;try discriminate;injection E as <-;cbn [size];rewrite Nat.add_comm with(n:=agents(node s xs));eapply node_size;eauto. Qed.
+Lemma scan_size {A:Set} (g z:graph T A) w :
+ scan p table g w z -> legal a g -> size z <= size g + cap*w.
+Proof.
+ induction 1; intros OK; cbn [size]; try lia.
+ - pose proof (step_size H OK) as B. cbn [size] in B; lia.
+ - destruct OK as [[Bx By] Shape]; cbn [graph_arity] in Shape.
+   apply andb_true_iff in Shape as [Ax Ay].
+   specialize (IHscan1 (conj Bx Ax)); specialize (IHscan2 (conj By Ay)); nia.
+ - destruct OK as [[B _] A0]; apply IHscan; split; assumption.
+Qed.
 Theorem wire_size {A:Set}(g z:graph T A)n w:RadixBackendWire.path p table g n w z->legal a g->size z<=size g+cap*w.
-Proof. induction 1;intros OK;[lia|];destruct H;pose proof(step_size H OK)as Size;pose proof(@NetPortDiscipline.paired T p a table cap valid _ _ _ _ H OK)as[_ Shape];specialize(IHpath Shape);nia. Qed.
+Proof.
+ induction 1; intros OK; [lia|].
+ destruct (RadixBackendWire.single H) as [_ [_ [r [M E]]]].
+ pose proof (scan_size M OK) as Size.
+ pose proof (@NetPortDiscipline.scanned T p a table cap valid _ _ _ _ M OK) as [_ Shape].
+ apply (proj1 (@reconfigured T A a r u E)) in Shape. specialize (IHpath Shape).
+ rewrite (equivalent_size E) in Size. nia.
+Qed.
 End Machine.
 Print Assumptions wire_size.

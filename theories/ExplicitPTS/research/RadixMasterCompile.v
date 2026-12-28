@@ -31,8 +31,12 @@ Proof. intros w f os;unfold RadixMasterSocket.launch,RadixMasterHeader.launched,
  rewrite !D;reflexivity. Qed.
 Lemma lift g h d v:RadixBackendWire.path (@RadixMasterFeed.pos b)(@RadixMasterFeed.table b)g d v h->
  RAMPortTrace.path pos rules(@place _ _ j unit g)d v(place j h).
-Proof. intro P;induction P;[constructor|];eapply RAMPortTrace.step;[|exact IHP];destruct H;apply RAMPortTrace.firing.
- exact(@RadixScatterNextOpen.relabel_hit _ _ j (@RadixMasterFeed.pos b) pos (@RadixMasterFeed.table b)rules fp fh unit _ _ _ H). Qed.
+Proof.
+ intro Run; apply RadixBackendWire.physical.
+ pose proof (@RadixBackendWire.install _ _ j (@RadixMasterFeed.pos b) pos
+   (@RadixMasterFeed.table b) rules fp fh unit unit (@var T unit) _ _ _ _ Run) as H.
+ unfold graft in H;now rewrite !graph_id in H.
+Qed.
 Definition legal ws(g:graph T unit):=let q:=length ws in let f:=5+NetBits.width(S b)q in
  if RadixBackendScope.accepted false ws then exists lib m rs rr ids bank,
  CompactRecords.parse(records(map number ws))=Some lib /\scoped_file lib=true /\

@@ -50,7 +50,7 @@ Definition alabel:list (I.label):=
 Lemma alabel_all k:In k alabel. Proof. destruct k;unfold alabel;select. Qed.
 #[local] Hint Resolve alabel_all : enumeration.
 Definition copying:list (D.cmd):=
- [D.Clone;D.Pair]++([D.BitBack] @ bits)++([D.Frame] @ R.smalls @ degrees @ degrees).
+ [D.Clone;D.Pair]++([D.BitBack] @ bits)++[D.CNext;D.CLast].
 Lemma copying_all k:In k copying. Proof. destruct k;unfold copying;select. Qed.
 #[local] Hint Resolve copying_all : enumeration.
 Definition adapters:list (Q.adapter):=
@@ -98,7 +98,7 @@ Definition inputs:list (H.label):=
 Lemma inputs_all k:In k inputs. Proof. destruct k;unfold inputs;select. Qed.
 #[local] Hint Resolve inputs_all : enumeration.
 Definition owner:list (O.cmd):=
- [O.Assign;O.Digits;O.Done]++([O.Tick] @ bits)++([O.Back] @ bits @ bits)++([O.Begin] @ R.smalls @ degrees)++([O.Frame] @ R.smalls @ degrees @ degrees)++([O.Owned] @ R.smalls @ degrees).
+ [O.Assign;O.Digits;O.Done]++([O.Tick] @ bits)++([O.Back] @ bits @ bits)++([O.Begin] @ R.smalls @ degrees)++[O.ONext;O.OLast]++([O.Owned] @ R.smalls @ degrees).
 Lemma owner_all k:In k owner. Proof. destruct k;unfold owner;select. Qed.
 #[local] Hint Resolve owner_all : enumeration.
 Definition roles:list (A.role):=

@@ -22,7 +22,7 @@ Proof. intro Good;destruct(@RadixPositiveErase.retire T gc pos aux table 10(fun 
  unfold heap;rewrite <-EQ;apply L,Trace. Qed.
 Ltac fire:=cbn [sub_graph sub_term rename map app load nth];apply RadixBackendWire.one,RadixBackendWire.firing;cbn [encounter s c RadixPositiveErase.ran RadixPositiveErase.opterm gc H.gc];
  rewrite !pol;cbn[H.pos RadixPositiveErase.polarity];erewrite hit by reflexivity;
- cbn [place sub_graph sub_term rename H.dispatch H.activate H.retire H.collect H.stack H.gates H.s H.c H.v H.gc
+ cbn [place sub_graph sub_term rename H.dispatch H.activate H.pending H.retire H.collect H.stack H.gates H.s H.c H.v H.gc
  RadixPositiveErase.batch RadixPositiveErase.queue RadixPositiveErase.ran RadixPositiveErase.opterm gc s c map seq fold_right app load nth];reflexivity.
 Ltac step1:=eapply RadixBackendWire.link;[fire|].
 Definition stack o:=fold_right(fun g t=>s(H.Gate g)[t])o H.gates.
@@ -61,12 +61,24 @@ Proof. intros q mem o ordinary h W R Content Safe;set(post:=c H.AfterMove[ordina
  destruct(@move w ws t post W R Content)as[d[G D]];pose proof(@drain mem wake Safe)as Clean.
  exists(1+(1+(2*heap mem+(1+(d+1)))));split;[|lia]. step1;step1;eapply RadixBackendWire.link;[exact Clean|];eapply RadixBackendWire.link;[apply wake_bank|];eapply RadixBackendWire.link;[exact G|apply ready_bank]. Qed.
 End Live.
+Lemma drain_rotated xs ys o : clean (xs ++ ys) ->
+ run (RadixPositiveErase.batch gc (ys ++ xs) o) (2*heap (xs ++ ys))
+     (2*heap (xs ++ ys)) (RadixPositiveErase.ran gc o).
+Proof.
+ assert (Heap : forall a b, heap (a ++ b) = heap a + heap b).
+ { intros a b; unfold heap. induction a; cbn [app map fold_right]; lia. }
+ replace (heap (xs ++ ys)) with (heap (ys ++ xs)) by (rewrite !Heap; lia).
+ intros Safe; apply drain. unfold clean in *. rewrite forallb_app in *.
+ now rewrite andb_comm.
+Qed.
 Theorem finish jobs balanced raw sources heads synth aliases positions count pool origin slots env height marks payload past front saved:
  let ordinary:=s H.Ordinary[synth;aliases;positions]in let private_:=s H.Private[raw;sources;heads;ordinary;count;pool;origin;slots]in let carry:=s H.Carry[private_;env;height;marks;payload]in let outer:=s H.Finish[past;front;saved]in
  let mem:=[raw;sources;heads;count;pool;origin;slots;balanced;env;height;marks;payload;synth;aliases;positions]in clean mem->
  run(equation(s H.Emitted[jobs;balanced;carry])outer)(5+2*heap mem)(5+2*heap mem)(equation(s H.Jobs[jobs])outer).
 Proof. intros ordinary private_ carry outer mem Safe;replace(5+2*heap mem)with(1+(1+(1+(1+(2*heap mem+1)))))by lia;unfold carry,private_,ordinary,outer;step1;step1;step1;step1;
- eapply RadixBackendWire.link;[apply(@drain mem _ Safe)|apply publish]. Qed.
+ eapply RadixBackendWire.link;[apply(@drain_rotated
+ [raw;sources;heads;count;pool;origin;slots;balanced;env;height;marks;payload]
+ [synth;aliases;positions] _ Safe)|apply publish]. Qed.
 End Run.
 Print Assumptions launch.
 Print Assumptions finish.

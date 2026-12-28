@@ -12,8 +12,8 @@ Inductive cmd:Set:=Nil|IDs|Ranges|TokenEnd|TokenBit(b:bool)|TokenNil|Tokens|Empt
 Inductive label:Set:=K(s:M.label)|C(s:cmd).
 Definition pos k:=match k with K s=>M.pos s|C Nil|C IDs|C Ranges|C TokenEnd|C(TokenBit _)|C TokenNil|C Tokens|C Empty|C Open|C Owners|C Row|C Bounds|C EndRows|C Done|C ID|C List_|C Finished=>true|_=>false end.
 Definition aux k:=match k with K s=>M.aux s|C Nil|C TokenEnd|C TokenNil|C Empty|C EndRows|C Done=>0|C IDs|C Tokens|C Bounds|C Unreverse=>2
- |C Ranges|C Open|C Row=>3|C Owners=>4|C Walk=>8|C SeenRange|C Receive|C Discarded=>9|C SeenToken=>11|C DiscardToken|C Switch=>10
- |C Add|C Insert=>12|C OpenNew=>14|C NoRanges=>7|C NoWords=>6|C Emit|C Finished=>5|_=>1 end.
+ |C Ranges|C Open|C Row=>3|C Owners=>4|C Walk=>8|C SeenRange|C Receive|C Discarded=>9|C SeenToken=>11|C DiscardToken=>10|C Switch=>9
+ |C Add|C Insert|C OpenNew=>12|C NoRanges=>7|C NoWords=>6|C Emit|C Finished=>5|_=>1 end.
 Definition c {U:Set} s(xs:list(term label U)):=node(C s)xs.
 Definition k {U:Set} s(xs:list(term label U)):=node(K s)xs.
 Definition v:=@var label nat.
@@ -32,15 +32,18 @@ Definition table(p n:label):option(graph label nat):=match n,p with
  |C Trim,C(TokenBit _)=>Some(equation(v 0)(c Trim[v 1]))
  |C Discarded,C Done=>Some(walk(v 2)(v 3)(v 4)(v 0)(v 1)(v 5)(v 6)(v 7)(v 8))
  |C Receive,K(M.C(M.Result M.Inside))=>Some(equation(v 4)(c Translate[c Add[v 0;v 1;v 2;v 3;v 5;v 6;v 7;v 8;v 9;v 10;v 11;v 12]]))
- |C Receive,K(M.C(M.Result M.Owner))=>Some(equation(v 6)(c Translate[c OpenNew[v 0;v 1;v 2;v 3;v 4;v 5;v 7;v 8;v 9;v 10;v 11;v 12;v 13;v 14]]))
+ (* The bounds and accumulated tokens are known before translating the ID. *)
+ |C Receive,K(M.C(M.Result M.Owner))=>Some(equation(v 6)(c Translate[
+    c OpenNew[v 0;v 1;c Bounds[v 2;v 3];v 4;v 5;v 7;v 8;c Tokens[v 9;v 13];v 10;v 11;v 12;v 14]]))
  |C Translate,K M.End=>Some(equation(c ID[k M.LocalEnd[]])(v 0))
  |C Translate,K(M.Bit b)=>Some(equation(v 0)(c Translate[c(Back b)[v 1]]))
  |C(Back b),C ID=>Some(equation(c ID[k(M.LocalBit b)[v 0]])(v 1))
  |C Add,C ID=>Some(equation(v 9)(c Insert[v 0;v 3;v 4;v 1;v 2;v 5;v 6;v 7;v 8;v 10;v 11;v 12]))
  |C Insert,C Open=>Some(walk(v 8)(v 9)(v 11)(v 6)(v 7)(c Open[v 0;v 1;row(v 3)(v 4)(v 5)(v 2)])(v 12)(c Tokens[v 10;v 13])(v 14))
- |C OpenNew,C ID=>Some(equation(v 11)(c Switch[c Open[v 5;v 6;row(v 0)(v 3)(v 4)(c EndRows[])];v 7;v 8;v 9;v 10;v 1;v 2;v 12;v 13;v 14]))
- |C Switch,C Empty=>Some(walk(v 1)(v 2)(v 4)(v 5)(v 6)(v 0)(v 7)(c Tokens[v 3;v 8])(v 9))
- |C Switch,C Open=>Some(walk(v 4)(v 5)(v 7)(v 8)(v 9)(v 3)(c Owners[v 0;v 1;v 2;v 10])(c Tokens[v 6;v 11])(v 12))
+ |C OpenNew,C ID=>Some(equation(v 10)(c Switch[
+    c Open[v 4;v 5;c Row[v 0;v 3;c EndRows[]]];v 6;v 7;v 8;v 9;v 1;v 2;v 11;v 12]))
+ |C Switch,C Empty=>Some(walk(v 1)(v 2)(v 4)(v 5)(v 6)(v 0)(v 7)(v 3)(v 8))
+ |C Switch,C Open=>Some(walk(v 4)(v 5)(v 7)(v 8)(v 9)(v 3)(c Owners[v 0;v 1;v 2;v 10])(v 6)(v 11))
  |C Walk,C Nil=>Some(equation(v 0)(c NoRanges[v 1;v 2;v 3;v 4;v 5;v 6;v 7]))
  |C NoRanges,C Nil=>Some(equation(v 0)(c NoWords[v 1;v 2;v 3;v 4;v 5;v 6]))
  |C NoWords,C TokenNil=>Some(equation(v 4)(c Unreverse[c TokenNil[];c Emit[v 0;v 1;v 2;v 3;v 5]]))

@@ -1,5 +1,5 @@
 From Stdlib Require Import Lists.List Arith.PeanoNat Bool.Bool Lia.
-From PTSrk.ExplicitPTS Require Import RAMPortGraph RAMPortAlgebra RAMPortInjection RAMPortFusion.
+From PTSrk.ExplicitPTS Require Import RAMPortGraph RAMPortAlgebra RAMPortInjection RAMPortFusion PRAMFiniteAlphabet.
 From PTSrk.ExplicitPTS.research Require Import RadixPartitionRefinement.
 Import ListNotations.
 Set Implicit Arguments.
@@ -68,7 +68,7 @@ Definition raw_row :=
   let neg := partners true in let pos := partners false in
   fun x => flat_map (entry x) (if pol x then neg else pos).
 Definition adjacency := (L -> list (L * graph@{Set Set Set Set} L nat))%type.
-(** Cache each sparse row once for all refinement passes. *)
+(** The initial split and the vector index share the same sparse rows. *)
 Definition row := memo eqL xs raw_row.
 Lemma row_eq x : row x = raw_row x.
 Proof. apply memo_eq. Qed.
@@ -76,41 +76,163 @@ Definition paint (f : L -> L) (e : L * graph@{Set Set Set Set} L nat) := (fst e,
 Definition key (r : adjacency) f x := (f x, map (paint f) (r x)).
 Definition step (r : adjacency) (f : L -> L) :=
   classify eqL (pair_eq eqL (list_eq_dec (pair_eq eqL (graph_eq Nat.eq_dec)))) xs (key r f).
+(** Compare the entire row once, then retain only the ordered occurrences
+    of output labels.  The first colour fixes partners, wires, constructors
+    and list boundaries.  Subsequent splits cannot forget any of them. *)
+Definition slots (es : list (L * graph@{Set Set Set Set} L nat)) :=
+  flat_map (fun e => graph_symbols (snd e)) es.
+
+Section Recolour.
+Variables (a f : L -> L).
+
+(** Equality of the old shapes tells us how many entries to consume.
+    Quantifying over the suffix lets the argument compose across forks. *)
+Lemma term_fill {X : Set} (t : term L X) : forall u l r,
+  rename a t = rename a u ->
+  map f (term_symbols t) ++ l = map f (term_symbols u) ++ r ->
+  rename f t = rename f u /\ l = r.
+Proof.
+  induction t as [j|s children H] using terms; intros [i|b ys] l r E D; cbn in *; try discriminate.
+  - now injection E as ->.
+  - injection E as _ K; injection D as F D.
+    enough (M : map (rename f) children = map (rename f) ys /\ l = r) by intuition congruence.
+    clear F; revert ys K D.
+    induction H as [|x ts IH _ Tail]; intros [|y ys] K D; cbn in *; try discriminate.
+    + auto.
+    + injection K as K1 K2. rewrite !map_app, <- !app_assoc in D.
+      destruct (IH _ _ _ K1 D) as [P Q].
+      destruct (Tail _ K2 Q); split; congruence.
+Qed.
+
+Lemma graph_fill {X : Set} (g : graph L X) : forall h l r,
+  place a g = place a h ->
+  map f (graph_symbols g) ++ l = map f (graph_symbols h) ++ r ->
+  place f g = place f h /\ l = r.
+Proof.
+  induction g; intros h l0 r0; rewrite <- (rebuild_view h).
+  all: destruct (view h) as [[[[]|[x y]]|[u v]]|b]; cbn; intros E D;
+    apply (f_equal view) in E; cbn in E; try discriminate.
+  - auto.
+  - injection E as E1 E2. rewrite !map_app, <- !app_assoc in D.
+    destruct (term_fill _ _ _ _ E1 D) as [P Q].
+    destruct (term_fill _ _ _ _ E2 Q); split; congruence.
+  - injection E as E1 E2. rewrite !map_app, <- !app_assoc in D.
+    destruct (IHg1 _ _ _ E1 D) as [P Q].
+    destruct (IHg2 _ _ _ E2 Q); split; congruence.
+  - injection E as E. destruct (IHg _ _ _ E D); split; congruence.
+Qed.
+
+Lemma row_fill es ds :
+  map (paint a) es = map (paint a) ds ->
+  map f (slots es) = map f (slots ds) ->
+  map (paint f) es = map (paint f) ds.
+Proof.
+  unfold slots, paint; revert ds.
+  induction es as [|[p g] es IH]; intros [|[q h] ds] E D; cbn in *; try discriminate.
+  - reflexivity.
+  - injection E as -> G T0. rewrite !map_app in D.
+    destruct (graph_fill _ _ _ _ G D) as [P Q]. now rewrite P, (IH ds T0 Q).
+Qed.
+End Recolour.
+
+Lemma row_slots f es : slots (map (paint f) es) = map f (slots es).
+Proof.
+  assert (T0 : forall (X : Set) (t : term L X),
+      term_symbols (rename f t) = map f (term_symbols t)).
+  { intros X t; induction t using terms; cbn; [reflexivity|].
+    f_equal; induction H; cbn; [reflexivity|now rewrite map_app,H,IHForall]. }
+  assert (G : forall (X : Set) (g : graph L X),
+      graph_symbols (place f g) = map f (graph_symbols g)).
+  { intros X g; induction g; cbn; now rewrite ?map_app, ?T0, ?IHg1, ?IHg2, ?IHg. }
+  induction es as [|[p g] es IH]; cbn [slots flat_map map paint snd]; [reflexivity|].
+  unfold slots in *; cbn; now rewrite G, IH, map_app.
+Qed.
+
+(** The closure returned here retains just lists of symbols. In particular
+    the default case does not keep the original table alive. *)
+Definition vectors (r : adjacency) :=
+  let lookup := index eqL (map (fun x => (x, slots (r x))) xs) in
+  fun x => match lookup x with Some v => v | None => [] end.
+Lemma vectors_eq r x : vectors r x = slots (r x).
+Proof.
+  unfold vectors.
+  assert (I : In (x,slots (r x)) (map (fun y => (y,slots (r y))) xs))
+    by (apply in_map_iff; exists x; auto).
+  destruct (present eqL _ _ _ I) as [v E]; rewrite E.
+  apply found in E; apply in_map_iff in E as [y [H _]]; congruence.
+Qed.
+
+Definition vector_key (v : L -> list L) (f : L -> L) x := (f x, map f (v x)).
+Definition split_by_labels (v : L -> list L) (f : L -> L) :=
+  classify eqL (pair_eq eqL (list_eq_dec eqL)) xs (vector_key v f).
+Definition seed := step row initial.
+Definition next := split_by_labels (vectors row).
+(** Bind the adjacency once, before the two projections, so extracted
+    code never has to build the sparse rule table twice. *)
 Definition minimize :=
-  refine eqL xs (step row) (S (length xs)) initial.
+  let rows := row in
+  let first := step rows initial in
+  let labels := vectors rows in
+  refine eqL xs (split_by_labels labels) (S (length xs)) first.
 
 Lemma starts x : observe (initial x) = observe x.
 Proof. apply class_key. Qed.
-Lemma pass f x : key row f (step row f x) = key row f x.
+Lemma seed_key x : key row initial (seed x) = key row initial x.
 Proof. apply class_key. Qed.
-Lemma finer f x : f (step row f x) = f x.
+Lemma seed_fixed x : seed (seed x) = seed x.
+Proof. unfold seed, step; apply (class_eq eqL _ xs all), seed_key. Qed.
+Lemma pass f x :
+  vector_key (vectors row) f (next f x) = vector_key (vectors row) f x.
+Proof. apply class_key. Qed.
+Lemma finer f x : f (next f x) = f x.
 Proof. exact (f_equal fst (pass f x)). Qed.
-Lemma canonical f x : step row f (step row f x) = step row f x.
-Proof. unfold step at 1 3; apply (class_eq eqL _ xs all); apply pass. Qed.
+Lemma canonical f x : next f (next f x) = next f x.
+Proof. unfold next, split_by_labels; apply (class_eq eqL _ xs all), pass. Qed.
+
+(** For every partition refining the first one, the cheap pass and a full
+    graph pass separate exactly the same pairs. *)
+Theorem vector_pass_exact f (H : forall x, seed (f x) = seed x) x y :
+  next f x = next f y <-> step row f x = step row f y.
+Proof.
+  unfold next, split_by_labels, step.
+  rewrite !(class_eq eqL _ xs all).
+  unfold key, vector_key; rewrite !vectors_eq.
+  split; intro E; injection E as F D; f_equal; [exact F| |exact F|].
+  - apply (row_fill initial f); [|exact D].
+    assert (K : seed x = seed y) by now rewrite <- (H x), <- (H y), F.
+    pose proof (seed_key x) as Q; rewrite K, seed_key in Q.
+    exact (f_equal snd (eq_sym Q)).
+  - now rewrite <- !row_slots, D.
+Qed.
 
 Lemma keeps (P : (L -> L) -> Prop) :
-  (forall f, P f -> P (step row f)) -> P initial -> P minimize.
-Proof. intros H I; exact (invariant eqL xs (step row) P H _ _ I). Qed.
+  (forall f, P f -> P (next f)) -> P seed -> P minimize.
+Proof. intros H I; exact (invariant eqL xs next P H _ _ I). Qed.
 Lemma idem x : minimize (minimize x) = minimize x.
 Proof.
   revert x; apply (keeps (fun f => forall x, f (f x) = f x)).
   - intros f _; apply canonical.
-  - intro x; unfold initial; apply (class_eq eqL _ xs all); apply starts.
+  - apply seed_fixed.
+Qed.
+Lemma refines_seed x : seed (minimize x) = seed x.
+Proof.
+  revert x; apply (keeps (fun f => forall x, seed (f x) = seed x)).
+  - intros f H x; rewrite <- (H (next f x)), finer; apply H.
+  - apply seed_fixed.
 Qed.
 Lemma interface x : observe (minimize x) = observe x.
 Proof.
   revert x; apply (keeps (fun f => forall x, observe (f x) = observe x)).
-  - intros f H x; rewrite <- (H (step row f x)), finer; apply H.
-  - apply starts.
+  - intros f H x; rewrite <- (H (next f x)), finer; apply H.
+  - intro x; rewrite <- (starts (seed x)).
+    transitivity (observe (initial x)); [apply f_equal; exact (f_equal fst (seed_key x))|apply starts].
 Qed.
 Lemma stable x : map (paint minimize) (row x) = map (paint minimize) (row (minimize x)).
 Proof.
-  assert (E : step row minimize x = step row minimize (minimize x)).
-  { apply (fixed eqL xs all (step row) finer canonical (S (length xs)) initial).
-    - lia.
-    - intro y; unfold initial; apply (class_eq eqL _ xs all); apply starts. }
-  pose proof (pass minimize x) as H; rewrite E, pass in H.
-  exact (f_equal snd (eq_sym H)).
+  assert (E : next minimize x = next minimize (minimize x)).
+  { apply (fixed eqL xs all next finer canonical (S (length xs)) seed); [lia|apply seed_fixed]. }
+  apply (vector_pass_exact _ refines_seed) in E.
+  unfold step in E; rewrite (class_eq eqL _ xs all) in E; exact (f_equal snd E).
 Qed.
 
 Lemma polar x : pol (minimize x) = pol x.
@@ -215,11 +337,15 @@ Qed.
 Theorem coarsest x : minimize (q x) = minimize x.
 Proof.
   revert x; apply (keeps (fun f => forall x, f (q x) = f x)).
-  - intros f F x; unfold step; apply (class_eq eqL _ xs all).
-    unfold key; rewrite F, (same_row f F); reflexivity.
-  - intro x; unfold initial; apply (class_eq eqL _ xs all), O.
+  - intros f F x; unfold next, split_by_labels; apply (class_eq eqL _ xs all).
+    unfold vector_key; now rewrite F, !vectors_eq, <- !row_slots, (same_row f F).
+  - assert (H : forall x, initial (q x) = initial x)
+      by (intro x; unfold initial; apply (class_eq eqL _ xs all), O).
+    intro x; unfold seed, step; apply (class_eq eqL _ xs all).
+    unfold key; now rewrite H, (same_row initial H).
 Qed.
 End Optimal.
 End Minimize.
+Print Assumptions vector_pass_exact.
 Print Assumptions uniform.
 Print Assumptions coarsest.

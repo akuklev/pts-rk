@@ -77,9 +77,5 @@ Qed.
 Lemma transfer {X A B:Set}(i:X->label)(f:A->term label B)(a:X->bool)(t:X->X->option(graph@{Set Set Set Set} X nat)):
  (forall s,pos(i s)=a s)->(forall p n g,t p n=Some g->table(i p)(i n)=Some(place i g))->
  forall g u d b,W.path a t g d b u->W.path pos table(graft i f g)d b(graft i f u).
-Proof. intros Z Rows g u d b Run;induction Run as[g|g mid v n w h Hit Run IH].
- - apply W.idle.
- - eapply W.step;[|exact IH];destruct Hit as[l r rhs X0];apply W.firing.
-   exact(@RadixScatterNextOpen.graft_hit _ _ i a pos t table Z Rows A B f _ _ _ X0).
-Qed.
+Proof. intros Pol Rules g u d b Run; eapply RadixBackendWire.install; eassumption. Qed.
 Print Assumptions signature.

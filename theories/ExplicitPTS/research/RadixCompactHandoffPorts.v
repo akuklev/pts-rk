@@ -19,7 +19,7 @@ Definition aux k:=match k with
  |Existing Context|Fresh Wake=>6|Existing Continue|Existing Enter|Fresh OpenPrivate=>7
  |Existing Visit|Existing Returned|Existing NativeReady|Existing(Gate _)|Existing Jobs=>1
  |Existing Carry|Fresh AfterMove=>5|Existing Private|Fresh Unseal=>8
- |Fresh OpenCarry=>3|Fresh OpenOrdinary=>14|Fresh Publish=>2
+ |Fresh OpenCarry=>3|Fresh OpenOrdinary=>1|Fresh Publish=>2
  |GC s=>RadixPositiveErase.arity s|_=>0 end.
 Definition s {A:Set} k(xs:list(term label A)):=node(Existing k)xs.
 Definition c {A:Set} k(xs:list(term label A)):=node(Fresh k)xs.
@@ -33,10 +33,11 @@ Definition dispatch:=collect[v 0;v 1;v 6;v 7;v 8]
  (c Wake[v 2;s Ordinary[v 3;v 4;v 5];v 11;v 9;v 10;s Finish[v 12;v 13;v 14]]).
 Definition activate:=equation(s NativeReady[v 0])
  (stack(s Enter[v 1;v 2;v 3;v 4;s JobNil[];s WordNil[];v 5])).
-(** Each remaining private lookup table is positive. Open its negative
-    three-port Ordinary wrapper before giving the tables to the eraser. *)
-Definition retire:=collect[v 0;v 1;v 2;v 3;v 4;v 5;v 6;v 7;v 8;v 9;v 10;v 11;v 14;v 15;v 16]
- (c Publish[v 12;v 13]).
+(** Queue the twelve exposed tables immediately. The one wire of OpenOrdinary
+    holds this queue while we obtain the remaining three tables. *)
+Definition pending:=RadixPositiveErase.queue gc
+ [v 0;v 1;v 2;v 4;v 5;v 6;v 7;v 9;v 10;v 11;v 12;v 13](c Publish[v 8;v 14]).
+Definition retire:=collect[v 1;v 2;v 3](v 0).
 Definition table x y:option(graph label nat):=match x,y with
  |Existing Ready,Existing Context=>Some(equation(c Unseal(map v(seq 0 8)))(v 8))
  |Fresh Unseal,Existing Continue=>Some dispatch
@@ -44,7 +45,7 @@ Definition table x y:option(graph label nat):=match x,y with
  |Existing Returned,Fresh AfterMove=>Some activate
  |Existing Emitted,Existing Finish=>Some(equation(v 2)(c OpenCarry[v 0;v 1;s Finish[v 3;v 4;v 5]]))
  |Existing Carry,Fresh OpenCarry=>Some(equation(v 0)(c OpenPrivate[v 5;v 6;v 1;v 2;v 3;v 4;v 7]))
- |Existing Private,Fresh OpenPrivate=>Some(equation(c OpenOrdinary[v 0;v 1;v 2;v 4;v 5;v 6;v 7;v 9;v 10;v 11;v 12;v 13;v 8;v 14])(v 3))
+ |Existing Private,Fresh OpenPrivate=>Some(equation(c OpenOrdinary[pending])(v 3))
  |Fresh OpenOrdinary,Existing Ordinary=>Some retire
  |GC RadixPositiveErase.Done,Fresh Publish=>Some(equation(s Jobs[v 0])(v 1))
  |_,_=>None end.

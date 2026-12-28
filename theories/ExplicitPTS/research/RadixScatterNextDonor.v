@@ -13,13 +13,13 @@ Proof. unfold order;destruct(Nat.compare_spec a b),s,c;cbn [Nat.b2n Bool.eqb];fi
 Lemma min_digit s c a b:Nat.min(Nat.b2n s+2*a)(Nat.b2n c+2*b)=Nat.b2n(clip(a?=b)s c)+2*Nat.min a b.
 Proof. unfold clip;destruct(Nat.compare_spec a b),s,c;cbn [Nat.b2n andb];lia. Qed.
 Inductive cmd:Set:=Clip|Cap(s:bool)|EndCap|Restore(s c:bool)|Clipped(rel:Datatypes.comparison)|StartZip
- |Zip|High(l:bool)|Source(l h:bool)|LastHigh|LastSource|SaveLow(l:bool)|Zipped
- |StartGroup|Group|Put(g:bool)|Groups|StartGlue|Glue|Prepend(l:bool)|Glued|Finish|Donor.
+ |Zip(b:bool)|High(b l:bool)|Source(b l h:bool)|LastHigh|LastSource|SaveLow(l:bool)
+ |Group|Put(g:bool)|Groups|Glue|Prepend(l:bool)|Glued|Finish|Donor.
 Inductive symbol:Set:=Sort(s:RadixPorts.symbol)|Cmd(c:cmd).
-Definition positive s:=match s with Sort a=>RadixPorts.positive a|Cmd(Clipped _)|Cmd Zipped|Cmd Groups|Cmd Glued|Cmd Donor=>true|_=>false end.
-Definition arity s:=match s with Sort a=>RadixPorts.aux a|Cmd Clip|Cmd(Cap _)|Cmd(Clipped _)|Cmd Zipped|Cmd Group|Cmd Glue=>2
- |Cmd StartZip|Cmd Zip|Cmd(High _)|Cmd(Source _ _)|Cmd Finish=>4|Cmd LastHigh|Cmd Groups|Cmd StartGroup|Cmd StartGlue|Cmd Donor=>3
- |Cmd LastSource=>2|_=>1 end.
+Definition positive s:=match s with Sort a=>RadixPorts.positive a|Cmd(Clipped _)|Cmd Groups|Cmd Glued|Cmd Donor=>true|_=>false end.
+Definition arity s:=match s with Sort a=>RadixPorts.aux a|Cmd Clip|Cmd(Cap _)|Cmd(Clipped _)|Cmd Group|Cmd Glue|Cmd Groups|Cmd Finish|Cmd Donor=>2
+ |Cmd StartZip|Cmd LastHigh=>4|Cmd(Zip _)|Cmd(High _ _)|Cmd(Source _ _ _)=>5
+ |Cmd LastSource=>3|_=>1 end.
 Definition v:=@var symbol nat.
 Definition bus {A:Set} c(ws:list(term symbol A)):=node(Cmd c)ws.
 Definition z {A:Set}:term symbol A:=node(Sort RadixPorts.EndKey)[].
@@ -32,23 +32,23 @@ Definition table(p n:symbol):option(graph symbol nat):= match p,n with
  |Sort(RadixPorts.Digit c),Cmd(Cap s)=>Some(equation(v 1)(bus Clip[v 0;bus(Restore s c)[v 2]]))
  |Sort RadixPorts.EndKey,Cmd EndCap=>Some(equation(bus(Clipped Eq)[z;z])(v 0))
  |Cmd(Clipped rel),Cmd(Restore s c)=>Some(equation(bus(Clipped(order rel s c))[bit c(v 0);bit(clip rel s c)(v 1)])(v 2))
- |Cmd(Clipped _),Cmd StartZip=>Some(equation(v 2)(bus Zip[v 3;v 1;z;bus StartGroup[v 4;v 0;v 5]]))
- |Sort(RadixPorts.Digit l),Cmd Zip=>Some(equation(v 1)(bus(High l)[v 0;v 2;v 3;v 4]))
- |Sort RadixPorts.EndKey,Cmd Zip=>Some(equation(v 0)(bus LastHigh[v 1;v 2;v 3]))
- |Sort(RadixPorts.Digit h),Cmd(High l)=>Some(equation(v 2)(bus(Source l h)[v 1;v 0;v 3;v 4]))
- |Sort RadixPorts.EndKey,Cmd LastHigh=>Some(equation(v 0)(bus LastSource[v 1;v 2]))
- |Sort(RadixPorts.Digit s),Cmd(Source l h)=>Some(equation(v 1)(bus Zip[v 2;v 0;bit s(bit h(bit l(v 3)));bus(SaveLow l)[v 4]]))
- |Sort RadixPorts.EndKey,Cmd LastSource=>Some(equation(bus Zipped[z;v 0])(v 1))
- |Cmd Zipped,Cmd(SaveLow l)=>Some(equation(bus Zipped[bit l(v 0);v 1])(v 2))
- |Cmd Zipped,Cmd StartGroup=>Some(equation(v 2)(bus Group[v 1;bus StartGlue[v 0;v 3;v 4]]))
+ |Cmd(Clipped _),Cmd StartZip=>Some(equation(v 2)(bus(Zip false)[v 3;v 1;z;v 4;bus Finish[v 0;v 5]]))
+ |Sort(RadixPorts.Digit l),Cmd(Zip b)=>Some(equation(v 1)(bus(High b l)[v 0;v 2;v 3;v 4;v 5]))
+ |Sort RadixPorts.EndKey,Cmd(Zip _)=>Some(equation(v 0)(bus LastHigh[v 1;v 2;v 3;v 4]))
+ |Sort(RadixPorts.Digit h),Cmd(High b l)=>Some(equation(v 2)(bus(Source b l h)[v 1;v 0;v 3;v 4;v 5]))
+ |Sort RadixPorts.EndKey,Cmd LastHigh=>Some(equation(v 0)(bus LastSource[v 1;v 2;v 3]))
+ |Sort(RadixPorts.Digit s),Cmd(Source b l h)=>
+   let d:=RadixScatterNextAffine.diff s l b in let sign:=RadixScatterNextAffine.subb s l b in
+   Some(equation(v 1)(bus(Zip sign)[v 2;v 0;bit sign(bit d(bit h(v 3)));v 4;bus(SaveLow l)[v 5]]))
+ |Sort RadixPorts.EndKey,Cmd LastSource=>Some(equation(v 1)(bus Group[v 0;v 2]))
+ |Cmd Groups,Cmd(SaveLow l)=>Some(equation(bus Groups[bit l(v 0);v 1])(v 2))
  |Sort(RadixPorts.Digit g),Cmd Group=>Some(equation(v 0)(bus Group[v 1;bus(Put g)[v 2]]))
- |Sort RadixPorts.EndKey,Cmd Group=>Some(equation(bus Groups[z;z;v 0])(v 1))
- |Cmd Groups,Cmd(Put g)=>Some(equation(bus Groups[bit g(v 0);bit g(v 1);bit g(v 2)])(v 3))
- |Cmd Groups,Cmd StartGlue=>Some(equation(v 3)(bus Glue[v 1;bus Finish[v 0;v 4;bit true(bit false(v 2));v 5]]))
+ |Sort RadixPorts.EndKey,Cmd Group=>Some(equation(bus Groups[z;v 0])(v 1))
+ |Cmd Groups,Cmd(Put g)=>Some(equation(bus Groups[bit g(v 0);bit g(v 1)])(v 2))
+ |Cmd Groups,Cmd Finish=>Some(equation(bus Donor[v 2;single(bit false(v 0))(bit true(bit false(v 1)))])(v 3))
  |Sort(RadixPorts.Digit l),Cmd Glue=>Some(equation(v 0)(bus Glue[v 1;bus(Prepend l)[v 2]]))
  |Sort RadixPorts.EndKey,Cmd Glue=>Some(equation(bus Glued[v 0])(v 1))
  |Cmd Glued,Cmd(Prepend l)=>Some(equation(bus Glued[bit l(v 0)])(v 1))
- |Cmd Glued,Cmd Finish=>Some(equation(bus Donor[v 1;v 2;single(bit false(v 0))(v 3)])(v 4))
  |_,_=>None end.
 Definition checked p n:=match table p n with None=>true|Some g=>positive p && negb(positive n) && conserved(free_names g)(seq 0(arity p+arity n)) && bound_ok g && graph_arity arity g && (size g<=?6)end.
 Lemma all_rules p n:checked p n=true.
@@ -68,20 +68,35 @@ Proof. induction src as[|s src IH];intros[|c cap]o Len;try discriminate.
    rewrite RadixOperandScalar.digits_bit;replace(3*S(length src)+2)with(S(S((3*length src+2)+1)))by lia.
    do 2(eapply RadixScatterNextLinearTrace.fire;[reflexivity|]);eapply RadixScatterNextLinearTrace.join;[apply (IH cap(bus(Restore s c)[o]));cbn[length]in Len;lia|apply RadixScatterNextLinearTrace.once;reflexivity].
 Qed.
-Fixpoint serial_columns(ls hs ss:bytes):bytes:=match ls,hs,ss with l::ls,h::hs,s::ss=>l::h::s::serial_columns ls hs ss|_,_,_=>[]end.
-Definition zipstart {A:Set} ls hs ss acc(o:term symbol A):=equation(word ls)(bus Zip[word hs;word ss;word acc;o]).
-Lemma columns {A:Set} ls:forall hs ss acc(o:term symbol A),length ls=length hs->length ls=length ss->
- line(zipstart ls hs ss acc o)(4*length ls+3)(equation(bus Zipped[word ls;word(rev(serial_columns ls hs ss)++acc)])o).
-Proof. induction ls as[|l ls IH];intros[|h hs][|s ss]acc o H S;try discriminate.
- - do 3(eapply RadixScatterNextLinearTrace.fire;[reflexivity|]);constructor.
- - cbn [length serial_columns rev];rewrite <-!app_assoc. replace(4*Datatypes.S(length ls)+3)with(Datatypes.S(Datatypes.S(Datatypes.S((4*length ls+3)+1))))by lia.
-   do 3(eapply RadixScatterNextLinearTrace.fire;[reflexivity|]);eapply RadixScatterNextLinearTrace.join;[apply(IH hs ss(s::h::l::acc)(bus(SaveLow l)[o]));cbn[length]in *;lia|apply RadixScatterNextLinearTrace.once;reflexivity].
-Qed.
+(** The borrow from the clamped source minus the piece start
+    advances with the existing three reads of a donor column. *)
+Fixpoint zip_bits b (ls hs ss:bytes):bytes:=
+ match ls,hs,ss with
+ |l::ls,h::hs,s::ss=>
+   let sign:=RadixScatterNextAffine.subb s l b in
+   h::RadixScatterNextAffine.diff s l b::sign::zip_bits sign ls hs ss
+ |_,_,_=>[]end.
+Definition serial_columns := zip_bits false.
 Lemma on_group {A:Set} gs:forall vs(o:term symbol A),line(equation(word gs)(bus Group[word vs;o]))(2*length gs+1)
- (equation(bus Groups[word gs;word gs;word(gs++vs)])o).
+ (equation(bus Groups[word gs;word(gs++vs)])o).
 Proof. induction gs as[|g gs IH];intros;[apply RadixScatterNextLinearTrace.once;reflexivity|].
  cbn [length];replace(2*S(length gs)+1)with(S((2*length gs+1)+1))by lia.
  eapply RadixScatterNextLinearTrace.fire;[reflexivity|];eapply RadixScatterNextLinearTrace.join;[apply(IH vs(bus(Put g)[o]))|apply RadixScatterNextLinearTrace.once;reflexivity]. Qed.
+(** While reading the interval, save each low bit exactly once.
+    At the end, [Group] supplies both the suffix of the key and the
+    prefix of the payload. Unwinding [SaveLow] completes the key. *)
+Definition zipstart {A:Set} b ls hs ss acc gs(o:term symbol A):=equation(word ls)(bus(Zip b)[word hs;word ss;word acc;word gs;o]).
+Lemma columns {A:Set} ls:forall b hs ss acc gs(o:term symbol A),length ls=length hs->length ls=length ss->
+ line(zipstart b ls hs ss acc gs o)(4*length ls+3+(2*length gs+1))
+   (equation(bus Groups[word(ls++gs);word(gs++(rev(zip_bits b ls hs ss)++acc))])o).
+Proof. induction ls as[|l ls IH];intros b [|h hs][|s ss]acc gs o H S;try discriminate.
+ - do 3(eapply RadixScatterNextLinearTrace.fire;[reflexivity|]);apply on_group.
+ - cbn [length zip_bits rev];rewrite <-!app_assoc.
+   replace(4*Datatypes.S(length ls)+3+(2*length gs+1))with(Datatypes.S(Datatypes.S(Datatypes.S((4*length ls+3+(2*length gs+1))+1))))by lia.
+   set(sign:=RadixScatterNextAffine.subb s l b). set(delta:=RadixScatterNextAffine.diff s l b).
+   do 3(eapply RadixScatterNextLinearTrace.fire;[reflexivity|]);eapply RadixScatterNextLinearTrace.join;
+   [apply(IH sign hs ss(sign::delta::h::acc)gs(bus(SaveLow l)[o]));cbn[length]in *;lia|apply RadixScatterNextLinearTrace.once;reflexivity].
+Qed.
 Lemma glue {A:Set} ls:forall gs(o:term symbol A),line(equation(word ls)(bus Glue[word gs;o]))(2*length ls+1)
  (equation(bus Glued[word(ls++gs)])o).
 Proof. induction ls as[|l ls IH];intros;[apply RadixScatterNextLinearTrace.once;reflexivity|].
@@ -91,25 +106,26 @@ Definition input {A:Set} f g c d(o:term symbol A):=equation(word(digits f(source
  bus StartZip[word(digits f(lower d));word(digits f(upper d));word(digits f g);o]]).
 Definition value_bits f c d:=serial_columns(digits f(lower d))(digits f(upper d))(digits f(Nat.min(source d)c)).
 Definition pair f g c d:cursor bytes:=(false::digits f(lower d)++digits f g,true::false::digits f g++rev(value_bits f c d)).
-Definition receipt {A:Set} bs cap (x:cursor bytes)(o:term symbol A):=equation(bus Donor[word bs;word cap;single(word(fst x))(word(snd x))])o.
+Definition receipt {A:Set} cap (x:cursor bytes)(o:term symbol A):=equation(bus Donor[word cap;single(word(fst x))(word(snd x))])o.
 Theorem emit {A:Set} f g c d(o:term symbol A):c<2^f->source d<2^f->
- line(input f g c d o)(11*f+11)(receipt(digits f g)(digits f c)(pair f g c d)o).
+ line(input f g c d o)(9*f+8)(receipt(digits f c)(pair f g c d)o).
 Proof. intros C S.
  set(ls:=digits f(lower d));set(hs:=digits f(upper d));set(gs:=digits f g);set(cs:=digits f c);set(ss:=digits f(Nat.min(source d)c)).
- set(vs:=rev(serial_columns ls hs ss));set(pay:=@bit A true(bit false(word(gs++vs)))).
- set(close:=bus Finish[word gs;word cs;pay;o]). set(gather:=bus StartGlue[word ls;word cs;o]).
- set(next:=bus StartGroup[word gs;word cs;o]). set(start:=bus StartZip[word ls;word hs;word gs;o]).
+ set(next:=bus Finish[word cs;o]). set(start:=bus StartZip[word ls;word hs;word gs;o]).
  pose proof(@clipping A(digits f(source d))cs start ltac:(unfold cs;now rewrite !digits_length))as ClipIt;unfold cs in ClipIt;rewrite !digits_length,!digits_number in ClipIt by assumption;fold cs ss in ClipIt.
- pose proof(@columns A ls hs ss [] next ltac:(unfold ls,hs;now rewrite !digits_length)ltac:(unfold ls,ss;now rewrite !digits_length))as Z;rewrite app_nil_r in Z;fold vs in Z.
- pose proof(@on_group A gs vs gather)as G;pose proof(@glue A ls gs close)as K.
- assert(L:length ls=f)by(apply digits_length);assert(W:length gs=f)by(apply digits_length);rewrite L in Z,K;rewrite W in G.
- replace(11*f+11)with((3*f+2)+Datatypes.S((4*f+3)+Datatypes.S((2*f+1)+Datatypes.S((2*f+1)+1))))by lia.
+ pose proof(@columns A ls false hs ss [] gs next ltac:(unfold ls,hs;now rewrite !digits_length)ltac:(unfold ls,ss;now rewrite !digits_length))as Z;rewrite app_nil_r in Z.
+ assert(L:length ls=f)by(apply digits_length);assert(W:length gs=f)by(apply digits_length);rewrite L,W in Z.
+ replace(9*f+8)with((3*f+2)+Datatypes.S((4*f+3+(2*f+1))+1))by lia.
  eapply RadixScatterNextLinearTrace.join;[exact ClipIt|]. eapply RadixScatterNextLinearTrace.fire;[reflexivity|].
- eapply RadixScatterNextLinearTrace.join;[exact Z|]. eapply RadixScatterNextLinearTrace.fire;[reflexivity|].
- eapply RadixScatterNextLinearTrace.join;[exact G|]. eapply RadixScatterNextLinearTrace.fire;[reflexivity|].
- eapply RadixScatterNextLinearTrace.join;[exact K|]. apply RadixScatterNextLinearTrace.once;reflexivity. Qed.
+ eapply RadixScatterNextLinearTrace.join;[exact Z|]. apply RadixScatterNextLinearTrace.once;reflexivity. Qed.
 Lemma serialized f:forall l h s,serial_columns(digits f l)(digits f h)(digits f s)=RadixScatterNextAffine.interleave(fields f 0 0 0 l h s).
-Proof. induction f;intros;[reflexivity|cbn [digits fields serial_columns RadixScatterNextAffine.interleave flat_map snd RadixScatterNextAffine.lo RadixScatterNextAffine.hi RadixScatterNextAffine.src List.app];now rewrite IHf]. Qed.
+Proof.
+ unfold serial_columns,RadixScatterNextAffine.interleave. generalize false.
+ induction f;intros;[reflexivity|].
+ cbn [digits fields zip_bits RadixScatterNextAffine.woven_columns
+      RadixScatterNextAffine.lo RadixScatterNextAffine.hi RadixScatterNextAffine.src].
+ now rewrite IHf.
+Qed.
 Lemma packet_bytes f tag g p tail:
  RadixLookup.key(keywidth f)(packet f tag g p tail)=tag::digits f p++digits f g /\
  group_cmp f(packet f tag g p tail)=digits f g.

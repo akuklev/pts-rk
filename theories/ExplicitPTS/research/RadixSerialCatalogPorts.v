@@ -51,5 +51,4 @@ Proof. intros p n h E;destruct p as[p|p],n as[n|n];unfold table in E.
  all:destruct(supplement_valid _ _ E)as[L[R[T[B[A M]]]]];repeat split;try assumption;lia. Qed.
 Lemma backend {A B:Set} c (sub:A->term label B)g d v h:RadixBackendWire.path RadixAtlasPorts.pos RadixAtlasPorts.table g d v h->
  RadixBackendWire.path pos(table c)(graft inst sub g)d v(graft inst sub h).
-Proof. intro Run;induction Run;[constructor|];eapply RadixBackendWire.step;[|exact IHRun];destruct H;apply RadixBackendWire.firing;
- exact(@RadixScatterNextOpen.graft_hit _ _ inst RadixAtlasPorts.pos pos RadixAtlasPorts.table(table c)polarity (@backhit c) A B sub _ _ _ H). Qed.
+Proof. apply RadixBackendWire.install;[exact polarity|exact (@backhit c)]. Qed.

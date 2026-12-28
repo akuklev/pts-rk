@@ -67,8 +67,7 @@ Proof. intros f ts Cap Valid Names;set(xs:=R.rows f rs ts);destruct(@aligned f m
 Qed.
 Lemma front {A:Set} g d v h:W.path H.pos H.table g d v h->W.path pos table(@place _ _ Old A g)d v(place Old h).
 Proof. intro Run;assert(Go:W.path pos table(graft Old(@var label A)g)d v(graft Old(@var label A)h)).
- { induction Run as[g|g u v n w h Hit Path IH];[apply W.idle|]. eapply W.step;[|exact IH];destruct Hit as[x y rhs E];apply W.firing;
- exact(@RadixScatterNextOpen.graft_hit _ _ Old H.pos pos H.table table(fun _=>eq_refl)front_hit A A (@var label A) _ _ _ E). }
+ { exact (@W.install _ _ Old H.pos pos H.table table (fun _=>eq_refl) front_hit _ _ (@var label A) _ _ _ _ Run). }
  unfold graft in Go;now rewrite !graph_id in Go. Qed.
 Theorem joint {A:Set} w src mode pt lib(h bank o:term J.J.label A):RadixBackendSyntax.represents pt(CompactRecords.library_node lib)->
  RadixBackendSyntax.width_ok src pt->scoped_file lib=true->src<w->2<=w->2*L.lib_size lib<=2^w->

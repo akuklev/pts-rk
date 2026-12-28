@@ -115,7 +115,6 @@ Proof.
  - rewrite Nat.min_r;[reflexivity|pose proof(static_bound ceiling cs);lia].
  - destruct(Nat.ltb_spec(num_static ceiling cs)(number s));cbn [orb];[rewrite Nat.min_r by lia|rewrite Nat.min_l by lia];cbn [andb orb];f_equal;destruct(Nat.leb_spec(number s)(num_static ceiling cs));cbn [negb];lia.
 Qed.
-Definition interleave cs:=flat_map(fun c:column=>[lo(snd c);hi(snd c);src(snd c)])cs.
 Definition output_bits ok (g:flags) fallback_tag (top:bytes)(selectors:list(bool*bool))(revsum:bytes):bytes:=
  let use:=usable ok g in let cap:=clipped g in
  (if use then false else fallback_tag)::
@@ -125,3 +124,144 @@ Definition output_bits ok (g:flags) fallback_tag (top:bytes)(selectors:list(bool
 Lemma advance_width cs f:length(snd(advance cs f))=length cs.
 Proof. pose proof(digits_correct cs f)as S;destruct(advance cs f);apply S. Qed.
 Print Assumptions address_value.
+
+(** Write a displacement once per piece. The third wire bit in each
+    column is the outgoing borrow. At the end it is the sign of src-lo.
+    The extra bits occupy the same slots as the old three donor words. *)
+Fixpoint woven_columns (cs:list column) b:bytes :=
+  match cs with
+  | [] => []
+  | (_,d)::tl =>
+    let sign := subb (src d) (lo d) b in
+    hi d :: diff (src d) (lo d) b :: sign :: woven_columns tl sign
+  end.
+Definition interleave cs := woven_columns cs false.
+
+(** The reader only needs upper bound, displacement digit and sign.
+    The four flags now hold the latest sign, upper borrow, carry and
+    clip borrow. The first is also the borrow into the next column of
+    the logical write. A miss emits zeros since the sum is discarded. *)
+Definition upper_flag p h f := subb h (limit p) (upper_borrow f).
+Definition sum_digit p delta f := diff (position p) delta (overflow f).
+Definition sum_carry p delta f := plusc (position p) delta (overflow f).
+Definition clip_flag p delta f := subb (ceiling p) (sum_digit p delta f) (clip_borrow f).
+Definition shift_step (ok:bool) (x:column) f :=
+  let '(p,d) := x in
+  let delta := diff (src d) (lo d) (lower_borrow f) in
+  (Flags (subb (src d) (lo d) (lower_borrow f)) (upper_flag p (hi d) f)
+         (sum_carry p delta f) (clip_flag p delta f),
+   ok && sum_digit p delta f).
+Fixpoint shift_scan ok cs f : flags*bytes :=
+  match cs with
+  | [] => (f,[])
+  | c::tl => let '(g,b) := shift_step ok c f in
+             let '(last,rest) := shift_scan ok tl g in (last,b::rest)
+  end.
+Definition shift_use ok g := ok && negb (upper_borrow g).
+Definition shift_clip g := (overflow g && negb (lower_borrow g)) || clip_borrow g.
+Definition shift_address ok cs := let '(g,s) := shift_scan ok cs zero in
+  if shift_use ok g then Some(if shift_clip g then num_static ceiling cs else number s)
+  else None.
+Lemma shift_width ok cs : forall f, length(snd(shift_scan ok cs f))=length cs.
+Proof.
+  induction cs as [|c tl IH];intro f;[reflexivity|].
+  cbn [shift_scan]. destruct (shift_step ok c f) as [g b].
+  specialize (IH g). destruct (shift_scan ok tl g). cbn [length snd] in *. now f_equal.
+Qed.
+
+Lemma shift_digits cs : forall f,
+  let '(last,s) := shift_scan true cs f in
+  let ds := diffs srcbit lobit cs (lower_borrow f) in
+  lower_borrow last = borrows srcbit lobit cs (lower_borrow f) /\
+  upper_borrow last = borrows hibit endbit cs (upper_borrow f) /\
+  number s + 2^length cs * Nat.b2n (overflow last) =
+    num_static position cs + number ds + Nat.b2n (overflow f) /\
+  clip_borrow last = borrows (@fst bool bool) (@snd bool bool)
+    (combine (stat ceiling cs) s) (clip_borrow f).
+Proof.
+  induction cs as [|[p d] cs IH];intro f.
+  - cbn [shift_scan borrows diffs num_static stat map number length Nat.pow combine].
+    repeat split;try lia.
+  - set (g:=fst (shift_step true (p,d) f)).
+    set (delta:=diff (src d) (lo d) (lower_borrow f)).
+    set (b:=sum_digit p delta f).
+    specialize (IH g). cbn [shift_scan].
+    change (shift_step true (p,d) f) with (g,b).
+    destruct (shift_scan true cs g) as [z s] eqn:Run.
+    cbn beta iota; rewrite Run. destruct IH as (L & H & A & C).
+    split;[exact L|]. split;[exact H|]. split;[|exact C].
+    unfold num_static,stat in *.
+    cbn [diffs srcbit lobit fst snd map number length].
+    rewrite Nat.pow_succ_r'.
+    pose proof (RadixRankBits.adder (position p) delta (overflow f)) as Add.
+    change (Nat.b2n (position p)+Nat.b2n delta+Nat.b2n(overflow f) =
+      Nat.b2n b+2*Nat.b2n(overflow g)) in Add.
+    change (Nat.b2n b+2*number s+2*2^length cs*Nat.b2n(overflow z) =
+       Nat.b2n(position p)+2*number(map (fun c=>position(fst c)) cs)+
+       (Nat.b2n delta+2*number(diffs srcbit lobit cs (lower_borrow g)))+Nat.b2n(overflow f)).
+    lia.
+Qed.
+
+Lemma both_projections (xs ys:bytes):length xs=length ys ->
+  map fst (combine xs ys)=xs /\ map snd (combine xs ys)=ys.
+Proof.
+  induction xs as [|x xs IH] in ys |- *; destruct ys as [|y ys];intro E;try discriminate.
+  - split;reflexivity.
+  - destruct (IH ys ltac:(now injection E)) as [X Y].
+    cbn [map combine fst snd];now rewrite X,Y.
+Qed.
+Lemma clip_less xs ys : length xs = length ys ->
+  borrows (@fst bool bool) (@snd bool bool) (combine xs ys) false =
+  (number xs <? number ys).
+Proof.
+  intro E. set (cs := combine xs ys).
+  destruct (@minus_word _ (@fst bool bool) (@snd bool bool) cs false) as [W L].
+  destruct (both_projections xs ys E) as [fstcs sndcs]. fold cs in fstcs,sndcs.
+  rewrite fstcs,sndcs in W. cbn [Nat.b2n] in W;rewrite Nat.add_0_r in W.
+  pose proof(word_range xs)as X. pose proof(word_range ys)as Y.
+  pose proof(word_range(diffs (@fst bool bool)(@snd bool bool)cs false))as D.
+  rewrite L in D.
+  assert (length cs = length xs) by (unfold cs;rewrite length_combine,E,Nat.min_id;reflexivity).
+  eapply (@borrow_less _ _ _ (2^length cs) _);[rewrite H;exact X|rewrite H,E;exact Y|exact D|exact W].
+Qed.
+
+(** Sorted lookup supplies the lower test. With [d] the displacement
+    digit string and [b] its final borrow, the write establishes
+       d + lo = src + 2^f b.
+    The read adds p, producing s + 2^f k = p + d. Hence [k] without [b]
+    requires clipping while a simultaneous [k] and [b] cancel. *)
+Theorem shift_correct ok cs :
+ (ok=true -> num_donor lo cs <= num_static position cs) ->
+ shift_address ok cs = address ok cs.
+Proof.
+  intro Pred. rewrite address_value. unfold shift_address.
+  destruct ok.
+  2: { destruct (shift_scan false cs zero);reflexivity. }
+  specialize (Pred eq_refl).
+  pose proof(shift_digits cs zero) as Q.
+  pose proof(shift_width true cs zero) as W.
+  destruct (shift_scan true cs zero) as [g s].
+  destruct Q as (L & H & A & C).
+  cbn [snd] in W.
+  cbn [zero lower_borrow upper_borrow overflow clip_borrow Nat.b2n] in L,H,A,C.
+  destruct (@minus_word _ srcbit lobit cs false) as [Low LL].
+  destruct (@minus_word _ hibit endbit cs false) as [High HL].
+  change (number(diffs srcbit lobit cs false)+num_donor lo cs+0=num_donor src cs+
+           2^length cs*Nat.b2n(borrows srcbit lobit cs false)) in Low.
+  change (number(diffs hibit endbit cs false)+num_static limit cs+0=num_donor hi cs+
+           2^length cs*Nat.b2n(borrows hibit endbit cs false)) in High.
+  rewrite <-L in Low;rewrite <-H in High;rewrite !Nat.add_0_r in Low,High,A.
+  pose proof(word_range(diffs hibit endbit cs false)) as DH;rewrite HL in DH.
+  pose proof(@borrow_less _ _ _ _ _ (donor_bound hi cs)(static_bound limit cs) DH High) as HB.
+  rewrite clip_less in C by (unfold stat;now rewrite length_map,W).
+  change (clip_borrow g = (num_static ceiling cs <? number s)) in C.
+  unfold shift_use,shift_clip.
+  rewrite (proj2 (Nat.leb_le _ _) Pred),HB,C,Nat.ltb_antisym,Bool.negb_involutive.
+  cbn [andb].
+  destruct (num_static limit cs <=? num_donor hi cs);[|reflexivity].
+  pose proof (word_range s) as Fits;rewrite W in Fits.
+  pose proof (static_bound ceiling cs) as Cap.
+  destruct (overflow g),(lower_borrow g);cbn [negb andb orb Nat.b2n] in *;
+    destruct (Nat.ltb_spec (num_static ceiling cs) (number s)); f_equal; lia.
+Qed.
+Print Assumptions shift_correct.

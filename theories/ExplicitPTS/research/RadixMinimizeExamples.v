@@ -43,3 +43,22 @@ Example preserve_wiring : route Left <> route Right.
 Proof. vm_compute; discriminate. Qed.
 Example preserve_arity : route Broken <> route Later.
 Proof. vm_compute; discriminate. Qed.
+
+(** Empty vectors cannot distinguish these rows. The initial graph
+    comparison must retain both rule presence and partner identity. *)
+Definition erase_only p n : option (graph@{Set Set Set Set} label nat) :=
+  match p, n with
+  | Left, Read | Right, Again => Some empty
+  | _, _ => None
+  end.
+Definition erasers := minimize eq_label labels pos (fun _ => 0) erase_only [Yes; No].
+Example distinct_empty_rows :
+  erasers Left <> erasers Right /\ erasers Left <> erasers Broken.
+Proof. vm_compute; split; discriminate. Qed.
+
+(** The running example has a real second split. The first pass does
+    not yet distinguish the two targets Left and Broken. *)
+Example delayed_split :
+  seed eq_label labels pos (fun _ => 0) rules [Yes; No] Later = Left /\
+  colour Later <> colour Left.
+Proof. vm_compute; split; [reflexivity|discriminate]. Qed.

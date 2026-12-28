@@ -50,8 +50,7 @@ Proof. intro f;set(first:=field w t);set(a:=c First[old w ts;dir;recs;args;o]).
 Qed.
 Lemma place_front {A:Set} g d v h:W.path J.pos J.table g d v h->W.path pos table(@place _ _ Input A g)d v(place Input h).
 Proof. intro Run;assert(G:W.path pos table(graft Input(@var label A)g)d v(graft Input(@var label A)h)).
- { induction Run as[g|g u v n w h Hit Path IH];[constructor|];eapply W.step;[|exact IH];destruct Hit as[x y rhs E];apply W.firing;
-   exact(@RadixScatterNextOpen.graft_hit _ _ Input J.pos pos J.table table(fun _=>eq_refl)input_hit A A (@var label A) _ _ _ E). }
+ { exact (@W.install _ _ Input J.pos pos J.table table (fun _=>eq_refl) input_hit _ _ (@var label A) _ _ _ _ Run). }
  unfold graft in G;now rewrite !RAMPortAlgebra.graph_id in G. Qed.
 Lemma word_ground {A D:Set}(f:A->term label D)bs:sub_term f(rename Calc(@V.word A bs))=dst bs.
 Proof. induction bs;[reflexivity|change(k(V.P.Bit a)[sub_term f(rename Calc(V.word bs))]=k(V.P.Bit a)[dst bs]);now rewrite IHbs]. Qed.

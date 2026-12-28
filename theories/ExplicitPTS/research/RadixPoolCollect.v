@@ -36,7 +36,7 @@ Lemma inherited p n:table(K p)(K n)=option_map(place K)(O.table p n). Proof. ref
 Theorem signature:rules_well_formed pos aux table 8.
 Proof. intros[p|p][n|n]g E.
  - rewrite inherited in E;destruct(O.table p n)as[z|]eqn:R;try discriminate;injection E as <-;
-   destruct(@embedded _ _ K O.pos pos O.aux aux O.table 4 p n z(fun _=>eq_refl)(fun _=>eq_refl)O.signature R)as[L[R'[F[B[A M]]]]];repeat split;try assumption;lia.
+   destruct(@embedded _ _ K O.pos pos O.aux aux O.table 6 p n z(fun _=>eq_refl)(fun _=>eq_refl)O.signature R)as[L[R'[F[B[A M]]]]];repeat split;try assumption;lia.
  - pose proof(local(K p)(C n))as H;cbn [checked]in H;rewrite E,!andb_true_iff,negb_true_iff,Nat.leb_le in H;
    destruct H as[[[[[L N] F] B] A] Z];repeat split;auto using conservation,internal_ok.
  - destruct n;discriminate.

@@ -35,9 +35,9 @@ Definition word bs:=rename choice(@RadixChoiceWords.mw unit bs).
 Definition store_ t:=rename choice(@RadixChoiceWords.store unit t).
 Definition dirs f xs:=rename choice(@RadixChoiceBuild.owners unit f xs).
 Definition arg(data:retained)n:=nth n data(var tt).
-Definition input data f xs:=let z:=arg data in equation(c RadixIndexSocket.Resources[z 0;z 1;z 2;z 3;z 4;dirs f xs;z 5;field f 0;z 6;z 7;z 8;z 9;z 10;z 11])(c RadixIndexSocket.Advance[]).
-Definition shelf data f:=let z:=arg data in c RadixIndexSocket.Shelf[z 0;z 1;z 2;z 3;z 4;z 5;z 6;z 7;z 8;z 9;z 10;z 11;word(digits f 0)].
-Definition result data f xs:=let db:=RadixChoicePresence.db f xs in equation(c RadixIndexSocket.Indexed[field f(length xs);field f(RadixChoiceBuild.mass xs);store_(fst db);store_(snd db);shelf data f])(c RadixIndexSocket.Next[]).
+Definition input data f xs:=let z:=arg data in equation(c RadixIndexSocket.Resources[z 0;z 1;z 2;z 3;z 4;dirs f xs;z 5;field f 0;z 6;z 7;z 8;z 9])(c RadixIndexSocket.Advance[z 10;z 11]).
+Definition shelf data f:=let z:=arg data in c RadixIndexSocket.Shelf[z 0;z 1;z 2;z 3;z 4;z 5;z 6;z 7;z 8;z 9;z 10;word(digits f 0)].
+Definition result data f xs:=let db:=RadixChoicePresence.db f xs in equation(c RadixIndexSocket.Indexed[field f(length xs);field f(RadixChoiceBuild.mass xs);store_(fst db);store_(snd db);shelf data f;arg data 11])(c RadixIndexSocket.Next[]).
 Theorem build data f xs:Forall(RadixChoiceBuild.width_ok f)xs->length xs<2^f->RadixChoiceBuild.mass xs<2^f->1<2^f->exists d,
  RadixBackendWire.path pos rules(input data f xs)d d(result data f xs) /\RadixChoiceIndex.valid f(RadixChoicePresence.db f xs) /\
  d<=(16*f+20)*RadixChoiceBuild.mass xs+(5*f+13)*length xs+6*f+10.

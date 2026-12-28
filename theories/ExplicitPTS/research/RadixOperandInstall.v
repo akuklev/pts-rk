@@ -38,10 +38,7 @@ Proof. intros [p|p][n|n]g E;try exact(select_ok _ _ E).
  apply(@embedded _ _ Old B.pos positive B.aux arity B.table 12 p n _ (fun _=>eq_refl)(fun _=>eq_refl)B.signature T0). Qed.
 Lemma transfer {A B0:Set}(f:A->term label B0) x d c y:W.path P.pos P.table x d c y->
  W.path positive table(graft from f x)d c(graft from f y).
-Proof. induction 1;[constructor|]. eapply W.step;[|exact IHpath]. destruct H as [l r rhs E0].
- change (W.hit positive table(equation(sub_term f(rename from l))(sub_term f(rename from r)))1(graft from f rhs)).
- apply W.firing;apply(@RadixScatterNextOpen.graft_hit _ _ from P.pos positive P.table table polar used A B0 f _ _ _ E0).
-Qed.
+Proof. apply W.install;[exact polar|exact used]. Qed.
 Lemma on_word {A:Set} bs:rename from(@P.word A bs)=rename syntax(T.word bs).
 Proof. induction bs;[reflexivity|];change(@node label A (from(Bit a))[rename from(P.word bs)]=node(syntax(T.hd(Digit a)))[rename syntax(T.word bs)]);now rewrite IHbs. Qed.
 Lemma on_syntax {A:Set} x:rename from(@P.tree A x)=rename syntax(drawing x).

@@ -13,7 +13,8 @@ Local Abbreviation i:=(@master b).
 Local Abbreviation k:=(@native b).
 Local Abbreviation p:=(@pos b).
 Local Abbreviation table_:=(@table b).
-Definition resource {A:Set}(prog pkg Fw rw orig:term sym A)(fields:list(term sym A)):=equation(node(Resources b)([prog;pkg;Fw;rw;orig]++fields))(node(Advance b)[]).
+Definition resource {A:Set}(prog pkg Fw rw orig:term sym A)(fields:list(term sym A)):=
+ equation(node(Resources b)([prog;pkg;Fw;rw;orig]++firstn 7 fields))(node(Advance b)(skipn 7 fields)).
 Lemma opening_wire {A:Set}(prog pkg Fw rw orig dirs ix zero cap tokens marker lo hi saved:term sym A):RadixBackendWire.path p table_
  (equation(node(i(RadixScatterNextMaster.Ctl RadixScatterNextMaster.Compiled))[prog;pkg])(node(j(@RadixMasterFeed.C b RadixMasterFeed.Run))[Fw;rw;orig;node(j(@RadixMasterFeed.C b RadixMasterFeed.Held))[dirs;ix;zero;cap;tokens;marker;lo;hi;saved]])) 2 2
  (resource prog pkg Fw rw orig[dirs;ix;zero;cap;tokens;marker;lo;hi;saved]).

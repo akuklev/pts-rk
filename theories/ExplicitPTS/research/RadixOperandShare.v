@@ -30,14 +30,14 @@ Lemma polar s:pos(from s)=D.pos s. Proof. destruct s;[apply I.polar|reflexivity]
 Lemma arity s:aux(from s)=D.aux s. Proof. destruct s;[apply I.ports|reflexivity]. Qed.
 Lemma hit p n g:D.table p n=Some g->table(from p)(from n)=Some(place from g).
 Proof. destruct p as [p|p],n as [n|n];try discriminate;try (destruct p,n;discriminate);destruct p,n;try discriminate;
- unfold table,selected,from,view;rewrite ?I.reflected;intro H;cbn [D.table] in H;try (injection H as <-;reflexivity);try (rewrite H;reflexivity). cbn [D.table];rewrite H;reflexivity. Qed.
+ unfold table,selected,from,view;rewrite ?I.reflected;intro H;cbn [D.table] in H;try (injection H as <-;reflexivity);try (rewrite H;reflexivity). Qed.
 Lemma embedded_old p n:table(Old p)(Old n)=option_map(place Old)(I.table p n).
 Proof. destruct p as [p|p];[destruct p;try destruct c|];reflexivity. Qed.
 Definition valid p n g:=pos p=true /\pos n=false /\Permutation.Permutation(free_names g)(seq 0(aux p+aux n)) /\bound_linear g /\graph_arity aux g=true /\size g<=12.
 Lemma selected_ok p n g:selected p n=Some g->valid p n g.
 Proof. unfold selected;destruct(view p)eqn:X,(view n)eqn:Y;try discriminate;destruct(D.table s s0)eqn:Z;try discriminate.
  intro E;injection E as <-;rewrite <-(faithful _ X),<-(faithful _ Y).
- destruct(@embedded _ _ from D.pos pos D.aux aux D.table 4 _ _ _ polar arity D.signature Z)as [U [N [W0 [D0 [A H]]]]];unfold valid;repeat split;try assumption;lia. Qed.
+ destruct(@embedded _ _ from D.pos pos D.aux aux D.table 8 _ _ _ polar arity D.signature Z)as [U [N [W0 [D0 [A H]]]]];unfold valid;repeat split;try assumption;lia. Qed.
 Definition checked p n:=match table p n with None=>true|Some g=>
  pos p &&negb(pos n)&&NetNativeRules.conserved(free_names g)(seq 0(aux p+aux n))&&NetPortNative.bound_ok g&&graph_arity aux g&&(size g<=?12)end.
 Lemma checked_valid p n g:checked p n=true->table p n=Some g->valid p n g.
@@ -65,8 +65,7 @@ Lemma copy_path {A:Set} x(o:term label A):W.path pos table(equation(rename synta
 Proof.
  set(f:=fun _:unit=>o);pose proof(@D.copy unit x(var tt))as X.
  assert(G:forall (x u:graph D.symbol unit)d w,W.path D.pos D.table x d w u->W.path pos table(graft from f x)d w(graft from f u)).
- { intros g u d w E;induction E;[constructor|]. eapply W.step;[|exact IHE];destruct H as [l r rhs E0].
-   apply W.firing;apply(@RadixScatterNextOpen.graft_hit _ _ from D.pos pos D.table table polar hit unit A f _ _ _ E0). }
+ { intros g u d w E;exact (@W.install _ _ from D.pos pos D.table table polar hit _ _ f _ _ _ _ E). }
  pose proof(G _ _ _ _ X)as Path;unfold D.cloning,D.outcome,D.pair,D.c,graft,place,sub_graph in Path;
  cbn [rename sub_term map] in Path;rewrite !graft_tree in Path;exact Path.
 Qed.

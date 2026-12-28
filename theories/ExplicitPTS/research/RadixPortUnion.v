@@ -43,6 +43,5 @@ End Overlay.
 Lemma grafted {A B X Y:Set}(i:A->B)(f:X->term B Y)(pa:A->bool)(pb:B->bool)(ta:A->A->option(graph@{Set Set Set Set} A nat))(tb:B->B->option(graph@{Set Set Set Set} B nat)):
  (forall s,pb(i s)=pa s)->(forall p n h,ta p n=Some h->tb(i p)(i n)=Some(place i h))->forall g d v h,
  RadixBackendWire.path pa ta g d v h->RadixBackendWire.path pb tb(graft i f g)d v(graft i f h).
-Proof. intros Pol Rules g d v h P;induction P;[constructor|];eapply RadixBackendWire.step;[|exact IHP];destruct H;apply RadixBackendWire.firing;
- exact(@RadixScatterNextOpen.graft_hit _ _ i pa pb ta tb Pol Rules X Y f _ _ _ H). Qed.
+Proof. intros Pol Rules g d v h Run; eapply RadixBackendWire.install; eassumption. Qed.
 Print Assumptions signature.

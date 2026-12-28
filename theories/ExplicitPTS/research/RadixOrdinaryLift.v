@@ -13,5 +13,4 @@ Lemma active {S D U V:Set}(j:S->D)(f:U->term D V)(ps:S->bool)(pd:D->bool)
  (s:S->S->option(graph@{Set Set Set Set} S nat))(d:D->D->option(graph@{Set Set Set Set} D nat)):
  (forall z,pd(j z)=ps z)->(forall p n g,s p n=Some g->d(j p)(j n)=Some(place j g))->
  forall g l w h,RadixBackendWire.path ps s g l w h->RadixBackendWire.path pd d(graft j f g)l w(graft j f h).
-Proof. intros Pol H g l w h R;induction R;[constructor|];eapply RadixBackendWire.step;[|exact IHR];destruct H0 as[x y rhs E];apply RadixBackendWire.firing;
- exact(@RadixScatterNextOpen.graft_hit _ _ j ps pd s d Pol H U V f _ _ _ E). Qed.
+Proof. intros Pol Rules g l w h Run; eapply RadixBackendWire.install; eassumption. Qed.

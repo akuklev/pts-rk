@@ -1,7 +1,9 @@
-From Stdlib Require Import Arith.PeanoNat Lists.List.
+From Stdlib Require Import Arith.PeanoNat Lists.List NArith.BinNat.
 From PTSrk.ExplicitPTS Require Import NetAdd NetBits RAMPortGraph RAMPortTrace PRAMPortSignature
   RAMPortInjection PRAMFiniteAlphabet.
-From PTSrk.ExplicitPTS.research Require RadixFiniteCatalog RadixMinimize RadixQuotient.
+From PTSrk.ExplicitPTS.research Require RadixFiniteCatalog RadixMinimize RadixQuotient
+  RadixGenerate RadixRestriction RadixPacking RadixLivePath RadixPackingPlan
+  RadixDispatch RadixDispatchPlan.
 From PTSrk.ExplicitPTS.research Require RadixCompactSerialVerdict RadixCompactAlphabet
   RadixRAMTreeVerdict RadixRAMTreeAlphabet.
 Set Implicit Arguments.
@@ -97,7 +99,11 @@ Definition public (M : machine) :=
 
 (** Bundle the catalog with the checker so extraction can share one
     partition between the rule function, the endpoints and enumeration. *)
-Record compilation := Compiled { net : machine; alphabet : list (symbol net) }.
+Record compilation := Compiled {
+  net : machine;
+  alphabet : list (symbol net);
+  decide : forall x y : symbol net, {x=y} + {x<>y}
+}.
 Section Compile.
 Variable M : machine.
 Variable A : RadixFiniteCatalog.alphabet (symbol M).
@@ -116,7 +122,8 @@ Definition build (f : symbol M -> symbol M) (I : forall x, f (f x) = f x) :=
       (@RadixQuotient.table _ f I T)
       (fun bs => place encode (input M bs))
       (fun z => place encode (output M z)))
-    (@RadixQuotient.catalog _ eqL f I xs).
+    (@RadixQuotient.catalog _ eqL f I xs)
+    (@RadixRestriction.compare _ eqL f).
 
 Definition representative := RadixMinimize.minimize eqL xs pol ar T (public M).
 Lemma fixed x : representative (representative x) = representative x.
@@ -174,33 +181,328 @@ Proof.
 Qed.
 End Compile.
 
+(** Compile the generated alphabet with the same minimizer. Compiling
+    after restriction permits further identifications, since a partner
+    absent from the closed alphabet can no longer distinguish two rows. *)
+Definition valid (M : machine) B :=
+  rules_well_formed (polarity M) (arity M) (rules M) B.
+Definition implements (M : machine) (result : compilation) B :=
+  (forall s, In s (alphabet result)) /\
+  valid (net result) B /\ (terminal M -> terminal (net result)) /\
+  forall bs d w z, trace M bs d w z -> trace (net result) bs d w z.
+
+Section OnSupport.
+Variable M : machine.
+Variable eqL : forall x y : symbol M, {x=y} + {x<>y}.
+Variable xs : list (symbol M).
+Variable f : symbol M -> symbol M.
+Hypotheses (I : forall x, f (f x) = f x) (R : forall x, In (f x) xs).
+Local Abbreviation code := (@RadixQuotient.encode _ f I).
+Definition restricted :=
+  @Machine (RadixQuotient.state f)
+    (@RadixQuotient.positive _ f (polarity M))
+    (@RadixQuotient.degree _ f (arity M))
+    (@RadixQuotient.table _ f I (rules M))
+    (fun bs => place code (input M bs)) (fun z => place code (output M z)).
+Definition on_support :=
+  @compile restricted (@RadixRestriction.alphabet _ eqL xs f I R).
+
+Hypotheses (F : forall x, In x xs -> f x = x)
+  (C : RadixGenerate.closed (rules M) xs) (P : incl (public M) xs)
+  (E : forall bs, incl (graph_symbols (input M bs)) (public M)).
+Lemma restricted_answers : terminal M -> terminal restricted.
+Proof.
+  intros [mark [H D]].
+  assert (K : forall z, f (mark z) = mark z).
+  { intro z; apply F, P; unfold public; apply in_or_app; right; apply in_or_app; right.
+    apply in_or_app; destruct z; [left|right]; rewrite (proj1 (H _)); now left. }
+  exists (fun z => code (mark z)); split.
+  - intro z; destruct (H z) as [G [U A]].
+    change (place code (output M z) = equation (node (code (mark z)) nil) (var tt) /\
+            polarity M (f (mark z)) = true /\ arity M (f (mark z)) = 0).
+    rewrite G,K; auto.
+  - intro J; apply (f_equal (@RadixQuotient.decode _ f)) in J.
+    change (f (mark true) = f (mark false)) in J; now rewrite !K in J.
+Qed.
+Lemma on_support_ok B : valid M B -> implements M on_support B.
+Proof.
+  intro W.
+  assert (V : valid restricted B) by
+    exact (@RadixRestriction.signature _ xs f I F R _ _ _ C B W).
+  split; [apply listed|]; split; [apply finite, V|]; split.
+  - intro A; apply answers, restricted_answers, A.
+  - intros bs d w z Run; eapply preserve; [exact V|].
+    exact (@RadixRestriction.path _ xs f I F (polarity M) (rules M) C _
+      (input M bs) (output M z) d w (incl_tran (E bs) P) Run).
+Qed.
+End OnSupport.
+
+Section Generate.
+Variable M : machine.
+Variable eqL : forall x y : symbol M, {x=y} + {x<>y}.
+Hypotheses (polar : forall p n g, rules M p n = Some g ->
+  polarity M p = true /\ polarity M n = false)
+  (bounded : exists xs : list (symbol M), forall x, In x xs).
+Definition discovered := RadixGenerate.generate eqL (polarity M) (rules M) polar bounded (public M).
+Lemma discovery : RadixGenerate.least (rules M) (public M) discovered.
+Proof. apply RadixGenerate.generated. Qed.
+
+Variable fallback : symbol M.
+Hypothesis pinned : In fallback (public M).
+Lemma present : In fallback discovered.
+Proof. apply (proj1 (proj2 discovery)), pinned. Qed.
+
+(** Pass the generated list and the index as values, so the extracted
+    rule function can share them across all calls. *)
+Definition specialize :=
+  let xs := discovered in
+  @on_support M eqL xs (RadixRestriction.project eqL xs fallback)
+    (@RadixRestriction.project_fixed _ eqL xs fallback present)
+    (@RadixRestriction.project_range _ eqL xs fallback present).
+
+Theorem specialize_ok B : valid M B ->
+  (forall bs, incl (graph_symbols (input M bs)) (public M)) ->
+  implements M specialize B.
+Proof.
+  intros W E; apply on_support_ok; auto using RadixRestriction.project_inside.
+  - exact (proj1 (proj2 (proj2 discovery))).
+  - exact (proj1 (proj2 discovery)).
+Qed.
+End Generate.
+
+(** A partial table may acquire entries on pairs that never occur on
+    paths to a single answer. Check all defined cells before installing
+    the image. A failed check leaves the previous compilation intact. *)
+Section Pack.
+Variable c : compilation.
+Local Abbreviation M := (net c).
+Local Abbreviation eqL := (decide c).
+Local Abbreviation xs := (alphabet c).
+Variable f : symbol M -> symbol M.
+Hypothesis I : forall x, f (f x) = f x.
+Local Abbreviation code := (@RadixQuotient.encode _ f I).
+Local Abbreviation pol := (@RadixQuotient.positive _ f (polarity M)).
+Local Abbreviation check := (@RadixPacking.check _ eqL xs (polarity M) (arity M)
+  (rules M) (public M) f I).
+Definition install :=
+  match check with
+  | None => c
+  | Some U =>
+      @Compiled
+        (@Machine (RadixQuotient.state f) pol (@RadixQuotient.degree _ f (arity M)) U
+          (fun bs => place code (input M bs)) (fun z => place code (output M z)))
+        (@RadixQuotient.catalog _ eqL f I xs)
+        (@RadixRestriction.compare _ eqL f)
+  end.
+
+Lemma install_ok B (cover : forall x, In x xs) (W : valid M B) (single : terminal M) :
+  implements M install B.
+Proof.
+  unfold install; destruct check as [U|] eqn:H.
+  - destruct (@RadixPacking.checked _ eqL xs (polarity M) (arity M) (rules M)
+      (public M) f I cover B W U H) as [P [_ [K [D V]]]].
+    split; [apply RadixQuotient.complete, cover|]; split; [exact V|]; split.
+    + exact (@restricted_answers M (public M) f I K (incl_refl _)).
+    + intros bs d w z Run.
+      change (RAMPortTrace.path pol U (place code (input M bs)) d w (place code (output M z))).
+      destruct single as [mark [A _]].
+      unfold trace in Run; rewrite (proj1 (A z)) in Run |- *.
+      exact (@RadixLivePath.live_path _ _ (polarity M) (rules M) code pol U P D _ _ _ _ Run).
+  - split; [exact cover|]; split; [exact W|]; split; auto.
+Qed.
+End Pack.
+
+Definition pack (c : compilation) (cover : forall s, In s (alphabet c)) (proposal : list N) :=
+  if Nat.eqb (length proposal) (length (alphabet c))
+  then @install c (RadixPacking.grouping (decide c) (alphabet c) proposal)
+         (@RadixPacking.fixed _ (decide c) (alphabet c) cover proposal)
+  else c.
+
+Theorem packed_ok M c (cover : forall s, In s (alphabet c)) B
+    (ok : implements M c B) (single : terminal M) proposal :
+  implements M (@pack c cover proposal) B.
+Proof.
+  unfold pack; destruct (Nat.eqb _ _); [|exact ok].
+  destruct ok as [_ [W [A R]]].
+  destruct (@install_ok c _ (@RadixPacking.fixed _ (decide c) (alphabet c) cover proposal)
+    B cover W (A single)) as [L [V [K D]]].
+  split; [exact L|]; split; [exact V|]; split; [auto|].
+  intros bs d w z Run; apply D, R, Run.
+Qed.
+Print Assumptions packed_ok.
+
+(** Recode the packed machine once. A failed polarity or rule comparison
+    returns the whole incoming machine, including its original endpoints. *)
+Section Dispatch.
+Variable c : compilation.
+Local Abbreviation M := (net c).
+Local Abbreviation xs := (alphabet c).
+Variable a : RadixDispatch.numbering (symbol M).
+Local Abbreviation code := (RadixDispatch.encode a).
+Local Abbreviation prepare := (RadixDispatch.prepare a xs (polarity M) (rules M)).
+Definition indexed offsets :=
+  match prepare offsets with
+  | None => c
+  | Some (pos,lookup) =>
+      @Compiled
+        (@Machine (RadixDispatch.key a) pos (@RadixDispatch.degree _ a (arity M)) lookup
+          (fun bs => place code (input M bs)) (fun z => place code (output M z)))
+        (RadixDispatch.codes a xs) (@RadixDispatch.compare _ a)
+  end.
+
+Lemma indexed_ok source B (ok : implements source c B) offsets :
+  implements source (indexed offsets) B.
+Proof.
+  unfold indexed; destruct (prepare offsets) as [[pos lookup]|] eqn:H; [|exact ok].
+  destruct ok as [L [W [A R]]].
+  split; [exact (@RadixDispatch.complete _ a xs L)|]; split.
+  - exact (@RadixDispatch.signature _ a xs _ _ _ B W L _ _ _ H).
+  - split.
+    + intro S; destruct (A S) as [mark [G D]].
+      exists (fun z => code (mark z)); split.
+      * intro z; destruct (G z) as [E [P Z]].
+        change (place code (output M z) = equation (node (code (mark z)) nil) (var tt) /\
+                pos (code (mark z)) = true /\ @RadixDispatch.degree _ a (arity M) (code (mark z)) = 0).
+        rewrite E, (@RadixDispatch.signs _ a xs _ _ _ B W L _ _ _ H), RadixDispatch.ports; auto.
+      * intro E; apply D; apply (f_equal (@RadixDispatch.decode _ a)) in E.
+        now rewrite !RadixDispatch.inverse in E.
+    + intros bs d w z Run.
+      exact (@RadixDispatch.path _ a xs _ _ _ B W L _ _ _ H _ _ _ d w (R bs d w z Run)).
+Qed.
+End Dispatch.
+
+Definition dispatch (c : compilation) (cover : forall s, In s (alphabet c))
+    (order offsets : list N) :=
+  if Nat.eqb (length order) (length (alphabet c)) then
+    match alphabet c with
+    | nil => c
+    | d :: _ => @indexed c (@RadixDispatch.arrange _ (decide c) _ cover d order) offsets
+    end
+  else c.
+
+Theorem dispatch_ok M c (cover : forall s, In s (alphabet c)) B
+    (ok : implements M c B) order offsets :
+  implements M (@dispatch c cover order offsets) B.
+Proof.
+  unfold dispatch; destruct (Nat.eqb _ _); [|exact ok].
+  destruct (alphabet c); [exact ok|apply indexed_ok, ok].
+Qed.
+Print Assumptions dispatch_ok.
+
 Definition catalog (tree : bool) b :
   RadixFiniteCatalog.alphabet (symbol (source_checker tree b)).
 Proof.
   destruct tree; [exact RadixRAMTreeAlphabet.inv_tree_endpoint|exact (RadixCompactAlphabet.compact b)].
 Defined.
-Definition compiled tree b := @compile (source_checker tree b) (catalog tree b).
+(** The tree endpoint retains its existing compilation. Only the compact
+    checker needs to specialize the large shared source alphabet. *)
+Definition compact_eq b := @RadixFiniteCatalog.compare _ (RadixCompactAlphabet.compact b).
+Lemma compact_polar b p n g : rules (compact_machine b) p n = Some g ->
+  polarity (compact_machine b) p = true /\ polarity (compact_machine b) n = false.
+Proof.
+  intro E; destruct (source_finite_signature false b) as [_ [B W]].
+  destruct (W _ _ _ E) as [P [N _]]; auto.
+Qed.
+Lemma compact_finite b : exists xs : list (symbol (compact_machine b)), forall x, In x xs.
+Proof.
+  exists (@RadixFiniteCatalog.labels _ (RadixCompactAlphabet.compact b)).
+  exact (@RadixCompactAlphabet.covers_compact b).
+Defined.
+Definition fallback b :=
+  @RadixCompactMachine.back b
+    (@RadixCompactRelease.final b (@RadixFinalPorts.native b
+      (RadixLevelHost.Verdict (RadixVerdictPorts.Answer false)))).
+Lemma fallback_public b : In (fallback b) (public (compact_machine b)).
+Proof.
+  unfold public; apply in_or_app; right; apply in_or_app; right; apply in_or_app; right.
+  change (In (fallback b) (fallback b :: nil)); now left.
+Qed.
+
+Theorem compact_public b bs :
+  incl (graph_symbols (input (compact_machine b) bs)) (public (compact_machine b)).
+Proof.
+  assert (D : forall d, exists s, forall tail, exists t r,
+    input (compact_machine b) tail = equation t r /\
+    input (compact_machine b) (d::tail) = equation (node s (t::nil)) r).
+  { intro d; eexists; intro tail; eexists; eexists; split; reflexivity. }
+  intros x H; apply (@RadixRestriction.serial_public _ (input (compact_machine b)) D bs) in H.
+  unfold public; apply in_app_iff in H as [H|H]; apply in_or_app;
+    [now left|right; apply in_or_app; now left].
+Qed.
+
+Definition compact_symbols b := @discovered (compact_machine b) (@compact_eq b)
+  (@compact_polar b) (compact_finite b).
+Theorem compact_closure b :
+  RadixGenerate.least (rules (compact_machine b)) (public (compact_machine b)) (compact_symbols b).
+Proof. apply discovery. Qed.
+
+Definition initial_compilation (tree : bool) b :=
+  if tree then @compile (tree_machine (S b)) (catalog true b)
+  else @specialize (compact_machine b) (@compact_eq b) (@compact_polar b) (compact_finite b)
+         (fallback b) (fallback_public b).
+Lemma initial_ok tree b B : valid (source_checker tree b) B ->
+  implements (source_checker tree b) (initial_compilation tree b) B.
+Proof.
+  intro W; destruct tree.
+  - split; [apply listed|]; split; [apply finite, W|]; split; [apply answers|].
+    intros bs d w z; exact (@preserve _ (catalog true b) B bs d w z W).
+  - apply specialize_ok; [exact W|apply compact_public].
+Qed.
+
+Lemma compact_listed b : forall s, In s (alphabet (initial_compilation false b)).
+Proof.
+  destruct (source_finite_signature false b) as [_ [B W]].
+  exact (proj1 (@initial_ok false b B W)).
+Qed.
+
+(** Keep the proposal abstract while checking coverage. Otherwise kernel
+    conversion can start to evaluate the entire finite catalog. *)
+Lemma packed_listed b proposal : forall s, In s (alphabet
+    (@pack (initial_compilation false b) (@compact_listed b) proposal)).
+Proof.
+  destruct (source_finite_signature false b) as [_ [B W]].
+  exact (proj1 (@packed_ok _ _ (@compact_listed b) B (@initial_ok false b B W)
+      (@source_single_output false b) proposal)).
+Qed.
+
+Definition compiled (tree : bool) b :=
+  if tree then initial_compilation true b
+  else @dispatch _ (@packed_listed b RadixPackingPlan.proposal)
+         RadixDispatchPlan.order RadixDispatchPlan.offsets.
 Definition checker tree b := net (compiled tree b).
 Definition checker_labels tree b := alphabet (compiled tree b).
+
+Lemma compiled_ok tree b B : valid (source_checker tree b) B ->
+  implements (source_checker tree b) (compiled tree b) B.
+Proof.
+  intro W; destruct tree.
+  - exact (@initial_ok true b B W).
+  - exact (@dispatch_ok _ _ (@packed_listed b RadixPackingPlan.proposal) B
+      (@packed_ok _ _ (@compact_listed b) B (@initial_ok false b B W)
+        (@source_single_output false b) RadixPackingPlan.proposal)
+      RadixDispatchPlan.order RadixDispatchPlan.offsets).
+Qed.
 
 Theorem finite_signature tree b : let M := checker tree b in
   (exists labels : list (symbol M), forall s, In s labels) /\
   exists bound, rules_well_formed (polarity M) (arity M) (rules M) bound.
 Proof.
-  split.
-  - exists (checker_labels tree b); apply listed.
-  - destruct (source_finite_signature tree b) as [_ [B W]].
-    exists B; apply finite, W.
+  destruct (source_finite_signature tree b) as [_ [B W]].
+  destruct (@compiled_ok tree b B W) as [L [V _]].
+  split; [exists (checker_labels tree b); exact L | exists B; exact V].
 Qed.
 
 Theorem single_output tree b : terminal (checker tree b).
-Proof. apply answers, source_single_output. Qed.
+Proof.
+  destruct (source_finite_signature tree b) as [_ [B W]].
+  destruct (@compiled_ok tree b B W) as [_ [_ [A _]]]; apply A, source_single_output.
+Qed.
 
 Theorem same_trace tree b bs d w z :
   trace (source_checker tree b) bs d w z -> trace (checker tree b) bs d w z.
 Proof.
   destruct (source_finite_signature tree b) as [_ [B W]].
-  exact (@preserve _ (catalog tree b) B bs d w z W).
+  destruct (@compiled_ok tree b B W) as [_ [_ [_ P]]]; apply P.
 Qed.
 
 Theorem serial_verification tree b : 2 <= S b ->
@@ -216,6 +518,8 @@ Proof.
   exists z, d, w; split; [now apply same_trace|exact Bounds].
 Qed.
 Print Assumptions coarsest.
+Print Assumptions compact_public.
+Print Assumptions compact_closure.
 Print Assumptions finite_signature.
 Print Assumptions single_output.
 Print Assumptions same_trace.

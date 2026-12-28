@@ -22,7 +22,7 @@ Record source:=Source{program:wire;package:wire;coordinate:wire;rank_bits:wire;o
  origin_db:wire;origin_rows:wire;position_db:wire;flags:wire;interner:wire;roots:wire;zero:wire;bounds:wire;count:wire;marks:wire;bank:wire;pool:wire;assoc:wire;out:wire}.
 Definition saved d:=s RadixParkPorts.Saved[pool d;assoc d;out d].
 Definition stored d:=s RadixParkPorts.Stored[origin_db d;origin_rows d;position_db d;flags d;interner d;roots d;zero d;bounds d;count d;s RadixParkPorts.Park[marks d;bank d;saved d]].
-Definition socket d bs owner total left right gauge:=equation(s RadixParkPorts.Indexed[owner;total;left;right;s RadixParkPorts.Shelf[program d;package d;coordinate d;rank_bits d;original d;extent d;capacity d;tokens d;s RadixParkPorts.Row[key bs;marker_bounds d;row_end d];low d;high d;stored d;gauge]])(s RadixParkPorts.Next[]).
+Definition socket d bs owner total left right gauge:=equation(s RadixParkPorts.Indexed[owner;total;left;right;s RadixParkPorts.Shelf[program d;package d;coordinate d;rank_bits d;original d;extent d;capacity d;tokens d;s RadixParkPorts.Row[key bs;marker_bounds d;row_end d];low d;high d;gauge];stored d])(s RadixParkPorts.Next[]).
 Definition front d:=c RadixParkPorts.Front[program d;coordinate d;rank_bits d;tokens d].
 Definition first d owner total:=pair(package d)(pair(original d)(pair(extent d)(pair(capacity d)(pair(low d)(pair(high d)(pair owner total)))))).
 Definition archive d owner total:=pair(origin_rows d)(pair(flags d)(pair(interner d)(pair(roots d)(pair(zero d)(pair(bounds d)(pair(count d)(pair(marker_bounds d)(pair(row_end d)(first d owner total))))))))).

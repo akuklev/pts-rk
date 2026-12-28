@@ -24,9 +24,15 @@ Lemma static_columns f :forall p e c l h s,
 Proof. induction f;intros;cbn [fields map fst];[reflexivity|f_equal;apply IHf]. Qed.
 Lemma donor_columns f :forall p e c l h s,
  interleave(fields f p e c l h s)=interleave(fields f 0 0 0 l h s).
-Proof. induction f;intros;cbn [fields interleave flat_map snd lo hi src List.app];[reflexivity|now rewrite IHf]. Qed.
+Proof.
+ unfold interleave. generalize false. induction f;intros;cbn [fields woven_columns snd lo hi src];
+ [reflexivity|now rewrite IHf].
+Qed.
 Lemma interleave_width f :forall p e c l h s,length(interleave(fields f p e c l h s))=3*f.
-Proof. induction f;intros;cbn [fields interleave flat_map List.app length];[reflexivity|rewrite IHf;lia]. Qed.
+Proof.
+ unfold interleave. generalize false. induction f;intros;cbn [fields woven_columns length];
+ [reflexivity|rewrite IHf;lia].
+Qed.
 Lemma all_zero f:interleave(fields f 0 0 0 0 0 0)=repeat false (3*f).
 Proof. induction f;[reflexivity|change(false::false::false::interleave(fields f 0 0 0 0 0 0)=repeat false (3*S f));rewrite IHf;replace(3*S f)with(S(S(S(3*f))))by lia;reflexivity]. Qed.
 Lemma reverse_high bs p :forall use clip sums acc,
@@ -50,16 +56,16 @@ Lemma digits_canon f bs :length bs=f->digits f(number bs)=bs.
 Proof. intro L;apply binary_injective;[rewrite digits_length;lia|rewrite digits_number;[reflexivity|rewrite <-L;apply word_range]]. Qed.
 Theorem encoded_address f p e c id block ok l h s:c<2^f->
  value(component f p e c id block ok l h s)=RadixLevelGather.bits f
- (match RadixScatterNextAffine.address ok (fields f p e c l h s)with Some a=>Original a|None=>Window id block end).
+ (match shift_address ok (fields f p e c l h s)with Some a=>Original a|None=>Window id block end).
 Proof.
  intro C;set(cs:=fields f p e c l h s).
  destruct(projections f p e c l h s)as(P&E&Cap&L&H&S&N);fold cs in P,E,Cap,L,H,S,N.
- unfold component,value,evaluate,fallback,script;cbn [valid columns ending];fold cs;unfold RadixScatterNextAffine.address.
- pose proof(advance_width cs zero)as Len;destruct(advance cs zero)as [g bs];cbn [snd]in Len;rewrite N in Len.
+ unfold component,value,evaluate,fallback,script;cbn [valid columns ending];fold cs;unfold shift_address.
+ pose proof(shift_width ok cs zero)as Len;destruct(shift_scan ok cs zero)as [g bs];cbn [snd]in Len;rewrite N in Len.
  rewrite app_nil_r,reverse_high,app_nil_r,masked,length_rev,digits_length.
  rewrite reverse_low by(now rewrite !length_rev,?digits_length,?Len).
  unfold num_static;rewrite Cap,digits_number by assumption.
- destruct(usable ok g), (clipped g);cbn [RadixLevelGather.bits];rewrite ?rev_involutive,?rev_repeat,?digits_canon,?zero_digits by assumption;reflexivity.
+ destruct(shift_use ok g), (shift_clip g);cbn [RadixLevelGather.bits];rewrite ?rev_involutive,?rev_repeat,?digits_canon,?zero_digits by assumption;reflexivity.
 Qed.
 
 Definition triple f (bs:bytes):=Segment (scalar_of f bs)(scalar_of f(skipn f bs))
@@ -96,6 +102,17 @@ Lemma in_range f p e c l h s ok:p<2^f->e<2^f->c<2^f->l<2^f->h<2^f->s<2^f->
 Proof. intros;rewrite address_value;unfold num_static,num_donor;
  destruct(projections f p e c l h s)as(P&E&C&L&H'&S&N);now rewrite P,E,C,L,H',S,!digits_number by assumption.
 Qed.
+(** The predecessor invariant is used only on a hit. It is the
+    justification for omitting a fresh lower-endpoint comparison. *)
+Lemma selected_address f p e c l h s : p<2^f -> l<2^f -> l<=p ->
+ shift_address true (fields f p e c l h s) =
+ RadixScatterNextAffine.address true (fields f p e c l h s).
+Proof.
+ intros P L Bound. apply shift_correct. intro _valid.
+ unfold num_static,num_donor.
+ destruct(projections f p e c l h s) as (A & _ & _ & B & _).
+ now rewrite A,B,!digits_number by assumption.
+Qed.
 Theorem resolve_value f n c v ps i id block w:
  RadixScatterNextResolve.valid f c v ->block*w+w<2^f->0<w->
  let p:=block*w in let selected:=selector f(rows f n c v ps)(RadixScatterNextResolve.query f n i p)in
@@ -119,12 +136,13 @@ Proof.
    change (value(component f p(p+w)c id block true (lower(triple f(tag_field f(RadixScatterNextResolve.write f c d))))
        (upper(triple f(tag_field f(RadixScatterNextResolve.write f c d)))) (source(triple f(tag_field f(RadixScatterNextResolve.write f c d)))))=RadixLevelGather.bits f(match alias v 0 p w with Some a=>Original(Nat.min a c)|None=>Window id block end)).
    rewrite Field,triple_contents,encoded_address by assumption;cbn [lower upper source].
+   rewrite selected_address by assumption.
    rewrite in_range by(first [assumption|unfold p;assumption|pose proof(Nat.le_min_r (source d)c);lia]).
    rewrite(proj2(Nat.leb_le _ _) LE);cbn [andb];rewrite saturated.
    unfold maps_at in Orig;rewrite Orig;destruct(alias v 0 p w);reflexivity.
  - change(None=option_map(fun a=>Nat.min a c)(alias v 0 p w))in Orig.
    change(value(component f p(p+w)c id block false 0 0 0)=RadixLevelGather.bits f(match alias v 0 p w with Some a=>Original(Nat.min a c)|None=>Window id block end)).
-   rewrite encoded_address by assumption;rewrite address_value;cbn [andb]. destruct(alias v 0 p w);[discriminate|reflexivity].
+   rewrite encoded_address by assumption;rewrite shift_correct by discriminate;rewrite address_value;cbn [andb]. destruct(alias v 0 p w);[discriminate|reflexivity].
 Qed.
 Print Assumptions resolve_value.
 
@@ -140,3 +158,16 @@ Lemma woven_sizes f n c v ps:Forall (size_ok 0(3*f)(fun _=>[])(woven f))(rows f 
 Proof. apply Forall_forall;intros x _;split;[reflexivity|intros _;unfold woven;apply interleave_width]. Qed.
 Print Assumptions reply_wire.
 Print Assumptions piece_program.
+
+(** In four bits, source 3 minus start 8 has low word 11 and a
+    borrow. Adding 12 gives low word 7 and a carry, so the two
+    corrections cancel. A positive overflowing sum clips to the cap.
+    A right endpoint outside the piece selects the fallback address. *)
+Example displacement_examples :
+  interleave (fields 4 12 13 14 8 15 3) =
+    [true;true;false; true;true;false; true;false;false; true;true;true] /\
+  value (component 4 12 13 14 2 3 true 8 15 3) = RadixLevelGather.bits 4 (Original 7) /\
+  value (component 4 12 13 14 2 3 true 4 15 13) = RadixLevelGather.bits 4 (Original 14) /\
+  value (component 4 12 14 14 2 3 true 8 13 3) = RadixLevelGather.bits 4 (Window 2 3).
+Proof. repeat split;reflexivity. Qed.
+Print Assumptions displacement_examples.

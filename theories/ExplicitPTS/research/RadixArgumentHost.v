@@ -104,7 +104,7 @@ Proof. intros p n g;change(table p n=Some g->valid p n g);destruct n as[n|n|n|n|
  - destruct p as[p|p|p|p|p];try discriminate;cbn [table];destruct(H.table p n)eqn:Z;intro E.
    + injection E as <-;exact(@embedded _ _ Core H.pos pos H.aux aux H.table 12 _ _ _ (fun _=>eq_refl)(fun _=>eq_refl)H.signature Z).
    + destruct(handed _ _ E)as [m [-> ->]];eapply checked_valid;[reflexivity|exact E].
- - apply(@gate_ok _ fromO viewO O.pos O.aux O.table 4 oinv opol oaux O.signature ltac:(lia)).
+ - apply(@gate_ok _ fromO viewO O.pos O.aux O.table 6 oinv opol oaux O.signature ltac:(lia)).
  - apply(@gate_ok _ fromA viewA A.pos A.aux A.table 9 ainv apol aaux A.signature ltac:(lia)).
  - apply(@gate_ok _ fromR viewR R.pos R.aux R.table 7 rinv rpol raux R.signature ltac:(lia)).
  - destruct n;try solve[destruct p;try discriminate;destruct s;try discriminate;apply checked_valid;reflexivity].
@@ -114,8 +114,5 @@ Qed.
 Lemma transfer {S U V:Set}(j:S->label)(f:U->term label V)(a:S->bool)(t:S->S->option(graph@{Set Set Set Set} S nat)):
  (forall s,pos(j s)=a s)->(forall p n g,t p n=Some g->table(j p)(j n)=Some(place j g))->
  forall g u d b,W.path a t g d b u->W.path pos table(graft j f g)d b(graft j f u).
-Proof. intros Pos Rules g u d b X;induction X as [g|g u v d b h Hit Tail IH].
- - apply W.idle.
- - eapply W.step;[|exact IH];destruct Hit as [l r rhs E0].
- apply W.firing;apply(@RadixScatterNextOpen.graft_hit _ _ j a pos t table Pos Rules U V f _ _ _ E0). Qed.
+Proof. intros Pol Rules g u d b Run; eapply RadixBackendWire.install; eassumption. Qed.
 Print Assumptions signature.
