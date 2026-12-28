@@ -87,8 +87,8 @@
         "checked_badges": 64
       },
       "intnet-checker-exposition": {
-        "source_sha256": "564c3dfe17428a787ae31b9318ee34293dd41f4202fdbe2ba1ff1ac7097cf012",
-        "pdf_sha256": "258b265c83a8c827aec740cbf85b68d4a21800c95438c327c305228774888d5f",
+        "source_sha256": "f06d008db0042e3588fcb27529f8a795ed1999ca0b768cdb031edcc78d64d370",
+        "pdf_sha256": "897f9def8590eb53b1feb0c9c74051ef80549e00fb1221b11b738ceb868bd56e",
         "checked_badges": 72
       }
     },

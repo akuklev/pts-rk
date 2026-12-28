@@ -212,7 +212,7 @@ $$
  \text{consistency}&731\,880&69\,386\,717&334\,574\,427&\text{accept}
 \end{array}
 $$
-The %href{examples/consistency.xpr}{consistency certificate} occupies $9\,289$ bytes in XPR7. Conversion gives $6\,099$ records, hence $24\,396$ words of $30$ bits. The runtime simulates each parallel round by processing its enabled pairs in sequence. One standalone run took $200$ seconds on an Apple M1 Pro, excluding conversion and table loading.
+The %href{examples/consistency.xpr}{consistency certificate} occupies $9\,289$ bytes in XPR7. Conversion gives $6\,099$ records, hence $24\,396$ words of $30$ bits. One run of that Rust implementation took $200$ seconds on an Apple M1 Pro, excluding conversion and table loading. Section <#runtime> compares two ways of storing the same net.
 
 # Keeping agents small {#arity}
 
@@ -284,6 +284,28 @@ $$
 Place columns with the most rules first. Give each the first offset that puts all its rules in free slots. The compiler compares all $88\,500$ cells with the merged table, including gaps%nobreakspace{}%RocqLink{RadixDispatch.exact_lookup}. A mismatch keeps the previous checker%nobreakspace{}%RocqLink{RadixPhysicalVerification.dispatch_ok}.
 
 The index uses $590$ two-byte offsets and $10\,053$ four-byte slots, or $41\,392$ bytes. A rectangle with two bytes per cell would take $177\,000$ bytes. Both counts exclude the shared graphs. Compilation preserves verdict, rounds and interactions on every stream%nobreakspace{}%RocqLink{RadixPhysicalVerification.same_trace}.
+
+%newpage{}
+
+# Two ways to run the same interaction net {#runtime}
+
+How long do the $69\,386\,717$ rounds in Section <#cost> take on one core? The %href{https://github.com/akuklev/pts-rk/tree/dab40366514e16c3d8409b23c05d2deb42ac9717/runtime}{Rust runtime} offers two commands. Both read the entire certificate, construct the same chain of bits and apply the same table of $8\,761$ rules. A single thread processes all pairs enabled at the start of a round. Pairs formed during that round wait for the next one.
+
+**What is smaller?** The command %texttt{check} stores a record for each agent and each port. An agent lists its ports. A port records its owner and the other end of its wire. The command %texttt{check-small} stores an agent of arity $r$ in $r+1$ consecutive $32$-bit words. The first holds the symbol and the others give the far ends of the auxiliary wires. For instance, a bit on the input chain occupies two words, one for its value and one pointing to the next agent.
+
+When two principal ports meet, %texttt{check-small} uses their symbols to index a square array of rule numbers. It queues the pair with its rule for the next round. Once the rule has reconnected the wires, each block is free for another agent of the same arity.
+
+One bit of a port address distinguishes a principal from an auxiliary port. The remaining $31$ bits bound the address space. Exhaustion gives an execution error, never a proof rejection.
+
+**The consistency proof.** We ran both commands on an AMD Ryzen Threadripper PRO 3975WX under Linux, using a release build with Rust 1.94.0. Both accepted the $731\,880$ bits in exactly $334\,574\,427$ interactions.
+$$
+\begin{array}{l|r r r}
+ \text{command}&\text{runs}&\text{wall time (s)}&\text{peak memory (MiB)}\\ \hline
+ \texttt{check}&1&311.67&1\,441\\
+ \texttt{check-small}&3&19.96&116
+\end{array}
+$$
+Wall time includes reading the file, conversion, table loading and reduction. It excludes compilation. The three times for %texttt{check-small} were $19.88$, $20.08$ and $19.96$ seconds. We report the median time and the maximum resident set size for each command. On this input the compact representation gave a $15.6$-fold speedup with the same rounds and work. The Rocq proofs cover the interaction net. The timings and memory figures are measurements of these two Rust implementations.
 
 %bibliographystyle{plainnat}
 
