@@ -9,7 +9,7 @@ import sys
 here = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("stem", nargs="?", default="Explicit_PTSrk",
-                    choices=("Explicit_PTSrk", "Explicit-PTS-rk-extended"))
+                    choices=("Explicit_PTSrk", "Explicit-PTS-rk-extended", "intnet-checker-exposition"))
 stem = parser.parse_args().stem
 source = (here / (stem + ".tex")).read_text(encoding="utf-8")
 head, body = source.split("\n:::Abstract", 1)
@@ -26,11 +26,13 @@ def meta(key):
     return re.search("^" + key + ": (.*)$", head, re.M)[1]
 
 people = re.findall(r"^- (.+):\n    orcid: (.+)\n    email: (.+)\n    affiliation:\n    - (.+)", head, re.M)
-assert people
+assert people or stem == "intnet-checker-exposition"
 out = [head.splitlines()[0], pre, r"\title{" + meta("title") + "}",
        r"\date{" + meta("date") + "}", r"\subjclass[2020]{" + meta("msc2020") + "}",
        r"\hypersetup{pdfauthor={" + ", ".join(p[0] for p in people) + "}}",
        r"\renewcommand\Authsep{\protect\\}\renewcommand\Authand{\protect\\}\renewcommand\Authands{\protect\\}\affilsep=.3\affilsep"]
+if not people:
+    out.append(r"\author[ ]{" + meta("author") + "}")
 for i, (name, orcid, email, _) in enumerate(people, 1):
     out.append(r"\author[ ]{%s\raisebox{-0.45ex}{\scriptsize\orcidlink{%s}}\kern-0.4em\textsuperscript{%s} ‹\protect\href{mailto:%s}{\protect\nolinkurl{%s}}›}" % (name,orcid,i,email,email))
 for i, (_,_,_,affiliation) in enumerate(people, 1):
@@ -73,6 +75,8 @@ out.append(r"\end{document}")
 build = here / "_build"
 if stem == "Explicit-PTS-rk-extended":
     build = build / "extended"
+elif stem == "intnet-checker-exposition":
+    build = build / "exposition"
 build.mkdir(parents=True, exist_ok=True)
 (build / "tex").mkdir(exist_ok=True)
 for asset in ("disclosure.tex", "rocq-badge.pdf"):

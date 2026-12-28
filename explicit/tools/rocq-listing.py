@@ -10,7 +10,7 @@ research = sorted((src / "research").glob("*.v"))
 for path in research:
     local_reports = re.findall(r"^Print Assumptions (\w+)\.$", path.read_text(), re.M)
     audit.update(f"{path.stem}.{name}" for name in local_reports)
-declaration = re.compile(r"^(?:Inductive|Record|Fixpoint|Definition|Lemma|Theorem|Corollary) (\w+)")
+declaration = re.compile(r"^(?:Inductive|Record|Fixpoint|Definition|Lemma|Theorem|Corollary|Example) (\w+)")
 anchors = set()
 sections = []
 sources = sorted(src.glob("*.v")) + research
@@ -32,7 +32,7 @@ for path in sources:
 link = re.compile(r"[\\%]RocqLink\{(\w+\.\w+)\}")
 claim = re.compile(r"^:::(?:Definition|Proposition|Lemma|Theorem|Corollary)\b.*$", re.M)
 headings = {}
-for stem in ("Explicit-PTS-rk-extended", "Explicit_PTSrk"):
+for stem in ("Explicit-PTS-rk-extended", "Explicit_PTSrk", "intnet-checker-exposition"):
     manuscript = (paper / f"{stem}.tex").read_text(encoding="utf-8")
     links = set(link.findall(manuscript))
     missing = links - (anchors & audit)
@@ -52,7 +52,8 @@ html = """<!doctype html>
 <style>body{max-width:90ch;margin:2em auto;padding:0 1em;color:#20242a}
 pre{overflow:auto;line-height:1.45}a{color:#1f4e79}span:target{background:#ffefb0}</style>
 <h1>Explicit PTS-rk</h1><p>Rocq declarations linked from the
-<a href="Explicit_PTSrk.pdf">main manuscript</a> and the
-<a href="Explicit-PTS-rk-extended.pdf">extended manuscript</a>. Each filename opens the source in the checkout.</p>
+<a href="Explicit_PTSrk.pdf">main manuscript</a>, the
+<a href="Explicit-PTS-rk-extended.pdf">extended manuscript</a> and the
+<a href="intnet-checker-exposition.pdf">interaction net exposition</a>. Each filename opens the source in the checkout.</p>
 """ + "\n".join(sections) + "\n</html>\n"
 (paper / "rocq.html").write_text(html)

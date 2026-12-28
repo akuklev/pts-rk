@@ -6,6 +6,10 @@ This subproject contains the 12 December 2026 research note on PTS-rk certificat
 
 The main paper gives the sequential word-RAM bound and the linear parallel time bound for a serial bit stream on an interaction net and a CREW PRAM. The [MM0 translator](https://github.com/akuklev/pts-rk/blob/f7ec78ab059b29f18bfaba18fcb83f3222dd98d3/mm0-compiler/explicit/release-proof.md) bounds the size of the certificate and of its longest statement linearly in the corresponding MM0 sizes. The **[extended version](Explicit-PTS-rk-extended.pdf)** also treats standalone tree certificates, a polylogarithmic-span PRAM algorithm, two word-input interfaces for interaction nets, and the signal-propagation layout. [Extended source](Explicit-PTS-rk-extended.tex)
 
+The [interaction net exposition](intnet-checker-exposition.pdf) follows a nested call from the serial input to the verdict. The [worked lookup](intnet-checker-exposition.pdf#page=4) shows how the checker prepares two requests together and translates a position from a view to the original string. [Preparing the two requests for one parent](intnet-checker-exposition.pdf#page=5) takes over 31% fewer rounds and interactions when the row index fits in an address field. [Three changes to the wiring](intnet-checker-exposition.pdf#page=6) reduce the maximum auxiliary arity from 16 to 12. At multiplier two the [compiled table](intnet-checker-exposition.pdf#page=8) has 740 symbols and 8,761 rules. Its [index](../theories/ExplicitPTS/verification/radix-work.md#finding-a-rule-by-adding-an-offset) takes 41,392 bytes, excluding shared graphs and symbol conversion. [LaTeX.md source](intnet-checker-exposition.tex)
+
+The interaction net [accepted the internal consistency certificate](intnet-checker-exposition.pdf#page=6) in 69,386,717 parallel rounds with 334,574,427 interactions. The 9,289-byte XPR7 file supplies 731,880 bits after conversion to indexed records. See the [runtime, inputs and measured counts](../theories/ExplicitPTS/verification/radix-work.md#running-the-internal-consistency-certificate).
+
 ## Build and verify
 
 From the repository root, run the following command. The Markdown parser and style files are included, so the build works offline once the dependencies below are installed.
@@ -14,7 +18,7 @@ From the repository root, run the following command. The Markdown parser and sty
 make -C explicit verify
 ```
 
-This runs the example checks, rebuilds the main PDF, checks its final LaTeX log, and checks the Rocq links in both editions. The commands below run from the `explicit/` directory.
+This runs the example checks, rebuilds the main paper and exposition, checks their final LaTeX logs, and checks the Rocq links in all three PDFs. The commands below run from the `explicit/` directory.
 
 | Task | Command | Dependencies |
 |---|---|---|
@@ -22,6 +26,7 @@ This runs the example checks, rebuilds the main PDF, checks its final LaTeX log,
 | Run algorithm checks only | `make test` or `python3 check_examples.py` | Python 3, standard library only |
 | Parse the source and build the PDF | `make pdf` | Python 3, Bash, Make and TeX Live |
 | Rebuild the extended edition from its preserved source | `make pdf-extended` | Same as `make pdf` |
+| Rebuild the interaction net exposition | `make pdf-exposition` | Same as `make pdf` |
 | Inspect the final typesetting log | Open `_build/Explicit_PTSrk.log` | A completed build |
 
 The Make targets use XeLaTeX, BibTeX, texlua and kpsewhich. A full TeX Live distribution with Latin Modern, the AMS classes, natbib, orcidlink and the packages listed in [the preamble](tex/preamble.tex) is sufficient. On minimal Debian images with TeX Live installed but missing generated indexes or formats, the wrapper tries a private temporary XeLaTeX format and font maps. It does not install software or change system settings. See `_build/setup.log` if that step fails.

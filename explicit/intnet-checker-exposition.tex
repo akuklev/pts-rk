@@ -1,0 +1,290 @@
+\def\AstraDisclosureText{GPT-6. Astra drafted this companion to Explicit PTS-rk and developed the proofs for label refinement, private return wires and generation of the rule table.}
+\documentclass[preamble=tex/preamble.tex]{markdown}
+title: How an interaction net checks a proof
+author: A companion to Explicit PTS-rk
+msc2020: 03B38, 03D15, 68N18
+date: December 28, 2026
+
+:::Abstract
+A short citation can refer to a long type. How can an interaction net check many such citations in the time it takes to read the proof? We follow a nested application from the input bits to a Boolean answer. The key is to name shared pieces of syntax, then bring requests for the same piece together by sorting. We also show how a compiler turns the checker into a finite table of local rules.
+:::
+
+# What has to be checked? {#example}
+
+A proof file is a sequence of statements with their proofs. The checker reads the file from one end and returns one bit for the entire file.
+
+A new proof can cite an earlier statement by number and supply an argument. The statement has the form $Π(x:A).B$, meaning that an argument $v$ of type $A$ gives a result of type $B[v/x]$. We write $A→B$ when $B$ does not depend on $x$. To see why the distinction matters, consider two identity functions.
+
+Let $U=𝒰₀$ and $J=U→U$. Suppose the file begins with
+$$
+\begin{aligned}
+ c_0 &= λ(X:U).\,λ(x:X).\,x  &&: Π(X:U).\,X→X,\\
+ c_1 &= λ(f:J).\,f           &&: J→J.
+\end{aligned}
+$$
+The first function takes a type $X$ and returns the identity on $X$. The second takes a function from $U$ to $U$ and returns it unchanged.
+
+The third entry claims $c_1\,(c_0\,U):J$. In %PTSrk{}, $U$ has type $U$, so $c_0$ accepts $U$. Looking up both statements%nobreakspace{}%RocqLink{TheoremFile.checked_file} leaves one comparison.
+$$
+ \underbrace{(X→X)[U/X]}_{\text{inner result}}
+ \quad\mathrel{≡}\quad
+ \underbrace{U→U}_{\text{outer domain}}
+$$
+Here $≡$ means identical syntax with indices for bound variables. Both sides are $U→U$, so the outer call has type $J$. Change the claim to $U→𝒰₁$. The inner comparison still succeeds, but the result fails to match the claim. Rocq computes both verdicts from the bits%nobreakspace{}%RocqLink{RadixExamples.full_nested_good}%nobreakspace{}%RocqLink{RadixExamples.full_nested_bad}. Each badge links to a formal declaration.
+
+**Where the work hides.** Neither arrow occurs in the proof $\uses(1,\uses(0,U))$. Imagine replacing $X→X$ by a type with a thousand occurrences of $X$. Each citation still names the statement with a single number. Expanding the type separately for every comparison could take far more work than reading the file.
+
+A certificate carries extra information to justify typing steps. **Erasure** removes this information. For example, an annotated application keeps the function and argument and drops the supplied types. A conversion keeps the term and drops the conversion proof%nobreakspace{}%RocqLink{Judgment.erasure_lifting}.
+
+The checker records the two type addresses, a name for the erased argument $U$ and a bit saying whether it is closed%nobreakspace{}%RocqLink{RadixCompactSharedJob.execute}. It answers all such questions together by reducing substitution to string equality and string equality to lookups.
+
+# From one wire to many comparisons {#input}
+
+An interaction net %citep{lafont} is a graph of **agents** joined by wires. Each agent has one principal port. Its symbol fixes its polarity and its **arity**, the number of auxiliary ports. Agents interact only when their principal ports meet. A rule for a pair of opposite polarities $a⋈b$ replaces that pair with a small graph and reconnects each exposed wire exactly once.
+
+For example, picture a reader facing the first bit of a chain. A rule sees the reader state and that bit. It can leave a copy behind and send the new reader to the next bit. The wire to the rest of the chain is already there. No rule needs to inspect the length of the chain.
+
+**Rounds and work.** A **round** contracts all pairs enabled at its start. Those pairs are disjoint because each agent has just one principal port. **Work** counts every interaction, including copying and erasure. If two independent chains take three and five successive interactions to read, together they take five rounds and eight interactions. A rule joining the answers adds one to both counts. The first answer waits on a wire until the second arrives.
+
+**Finding the words.** The checker sees one end of a chain of $n$ bits followed by an end marker. For a fixed multiplier $b≥2$, an encoding of $q$ words uses
+$$
+ \ell=⌈\log_2(q+2)⌉,\qquad w=b\ell\ \text{bits per word},\qquad n=qw .
+$$
+The width depends on the number of words, which is still unknown. The reader saves the bits and counts down to each possible end. At $b=2$ the first few positive possibilities are
+$$
+\begin{array}{c|rrrr}
+ q&1&2&3&4\\ \hline
+ w&4&4&6&6\\
+ n&4&8&18&24
+\end{array}
+$$
+An end at bit nine therefore forces rejection. An end at bit eighteen allows the checker to group the bits into three words. It pairs neighbours to build a balanced tree%nobreakspace{}%RocqLink{NetBits.serial_bit_bank}%nobreakspace{}%RocqLink{NetBits.serial_bit_reject}. A possible length alone says nothing about whether the words form a proof.
+
+**Finding the syntax.** Four words give the operation, a numeric argument, the first record past the subtree and a reserved zero%nobreakspace{}%RocqLink{RecordCodec.record_roundtrip}. Children follow their parent in consecutive intervals. If a binary node starts at record $i$ and both children are leaves, their starts are $i+1$ and $i+2$, and the parent ends just before $i+3$.
+
+The checker verifies these boundaries, scope and backward references. It checks the typing rules and the marked β-steps supplied for conversions to a common term. For our inner call it must compare the result of substitution with a type in an earlier statement. Both types now occupy known intervals.
+
+# Substitution without copying {#views}
+
+Suppose the inner call applies a function of type $Π(x:A).B$ to an argument with erasure $v$. The outer call expects a closed type $T$. To test $B[v/x]≡T$, mark the places for $v$ with $\diamond$. Under $d$ intervening binders, mark index $d$, keep smaller indices and decrease larger ones by one. Call the resulting pattern $P$.
+
+For example, the body $X→X$ is a product. In its domain $X$ has index $0$. In the codomain the product binder intervenes, so the second $X$ has index $1$. Both indices get marked. An occurrence of the product variable in the codomain would keep index $0$.
+
+With no marks, compare $P$ with $T$. Otherwise $v$ must be closed, since any free local variable in $v$ would survive in the result%nobreakspace{}%RocqLink{ClosedTarget.first_occurrence}. Erasure supplies the closedness bit%nobreakspace{}%RocqLink{RadixAddressed.file_arguments_exact}.
+
+For closed $v$, replace every literal copy of $v$ in $S$ by $\diamond$ to obtain the **view** $C_v(S)$. Then%nobreakspace{}%RocqLink{AdaptiveMarker.closed_argument_views}
+$$
+ B[v/x]≡T \quad⇔\quad C_v(P)≡C_v(T).
+$$
+A closed term keeps its indices under binders. Fill the marks in $P$, then contract every copy of $v$. Each inserted copy contracts back to a mark. A larger subtree containing it cannot equal $v$. This gives $C_v(P)$. Conversely, filling all marks in equal views recovers equal terms.
+
+Why contract on both sides? Both $X→X$ and $X→U$ become $U→U$. Their patterns are $\diamond→\diamond$ and $\diamond→U$. Contracting the literal $U$ makes both match the view of $U→U$.
+
+**Storing the views.** In prefix order a subtree occupies one interval. Read backwards so children have names before their parent. A binary trie assigns an exact name from the constructor, payload and child names%nobreakspace{}%RocqLink{RadixOperandClasses.classes}.
+
+Equal subtrees cannot nest. A group of $a$ equal roots therefore gives $a$ marks and at most $a+1$ untouched intervals%nobreakspace{}%RocqLink{OccurrenceViews.occurrence_pieces_exact}. Store each interval by start and length. Every root belongs to one group and all absent arguments share the unchanged view. Even with padding this takes at most six pieces per token%nobreakspace{}%RocqLink{RadixCatalog.atlas_piece_budget}.
+
+# Naming a block across a cut {#names}
+
+One untouched interval can still span a million tokens. Name a block by the ordered pair of names of its halves %citep{kmr}. Sort the pairs and assign a new integer at each change. Starting with exact token names, induction gives equal names precisely for equal strings of each length%nobreakspace{}%RocqLink{RadixGroups.radix_pair_rank_exact}.
+
+In the original strings, name blocks of lengths $1,2,4,\ldots$ at **every** start where they fit. Six tokens are covered by the first four and last four. The largest fitting power of two exceeds half the length, so the length and two names suffice%nobreakspace{}%RocqLink{BlockNames.two_blocks_exact}.
+
+Pad views to a common power of two and keep their true lengths. Here a block need only start at a multiple of its width. In Section <#example> an arrow is a product with an unused binder. Write $\square$ for padding. Both views get the name $(3,c)$.
+$$
+\begin{array}{c|cccc}
+1 & Π & \diamond & \diamond & \square\\
+2 & \multicolumn{2}{c}{a=(Π,\diamond)} &
+    \multicolumn{2}{c}{b'=(\diamond,\square)}\\
+4 & \multicolumn{4}{c}{c=(a,b')}
+\end{array}
+$$
+Consider a view made of a long prefix of the original, one mark and a long suffix. Rebuilding the whole view just to name its root would undo the saving from using intervals. Instead, follow the two cuts on either side of the mark.
+
+A block inside an untouched piece already has a name. Pure padding has a common name too. At each width a cut between pieces lies strictly inside at most one aligned block. Generate those blocks, remove duplicates%nobreakspace{}%RocqLink{SparseSeams.dyadic_crossing_count} and rank their pairs together with the original blocks and padding.
+
+**Finding the halves.** Take a cut at $13$ and width $2^3$. Clear the low three bits of $13$ to get the start $8$. The stride $4$ gives the halves $[8,12)$ and $[12,16)$%nobreakspace{}%RocqLink{RadixScatterNextGeometry.coordinates}.
+
+At width $2^k$ the stride $2^{k-1}$ has a single one. Read low bit first. Clear position bits through that one, then copy the rest. In five bits the stride $00100$ gives the mask $11100$%nobreakspace{}%RocqLink{RadixScatterNextGeoPorts.mask_stride}. One bit records whether the one has passed.
+
+# Preparing two requests together {#sort}
+
+A half inside one piece can borrow the name of the corresponding block in the original string. A half crossing a cut needs the name computed in the view at the preceding width. Which case applies? We can ask about both halves before we know the answer%nobreakspace{}%RocqLink{RadixScatterNextMultiPiece.site_row}.
+
+**The key.** A write describes a piece and a request locates a block. Group $0$ denotes the original string. View $i$ has group $i+1$. In view $2$, a write for $[12,13)$ and a request for $[12,16)$ have these keys, low bit first%nobreakspace{}%RocqLink{RadixScatterNextSavings.two_keys}
+$$
+\begin{array}{c|c|c|c}
+ &\text{tag}&\text{position }12&\text{group }3\\ \hline
+ \text{write}&0&00110&11000\\
+ \text{request}&1&00110&11000
+\end{array}
+$$
+Sorting by the low bit first puts a write before a request at the same address. A scan can then carry the most recent write to every request on its right. We will check its group and its upper endpoint before using it.
+
+**The shared calculation.** Our two halves need the same group, and the end of one is the beginning of the other. The parent prepares both requests in one sequence of local steps. Let $f$ be the width of an address field and $h$ the width of a row number in the batch.
+
+**Find the endpoints.** Read the stride and cut. Return both words along with the three endpoints $8,12,16$. Each column takes two interactions to read and one to write on return. Including the two end markers this costs $3f+2$%nobreakspace{}%RocqLink{RadixScatterNextGeoPorts.coordinates}.
+
+**Prepare the alternatives.** Read the view identifier, position and address cap. Form the group and start both instructions for interpreting replies%nobreakspace{}%RocqLink{RadixScatterNextProbe.base_pass}. The parent has block number $1$. Shifting its bits and inserting a zero or one gives child numbers $2$ and $3$ in the view%nobreakspace{}%RocqLink{RadixScatterNextProbe.high_pass}.
+
+**Set the return addresses.** Save the parent's address. Copy its row number for the two replies and increment the counter. Row $j$ uses return addresses $2j$ and $2j+1$. Use the group both in the keys and to check the replies%nobreakspace{}%RocqLink{RadixScatterNextProbe.group_pass}.
+
+**Finish the keys.** Read the three endpoints and the cap together. The middle word supplies two fields. On return, prepend the two starts to the two keys and finish both instructions%nobreakspace{}%RocqLink{RadixScatterNextProbe.fixed_pass}.
+
+For example, the right start $00110$ returns last bit first. Prepending its bits turns $11000$ into $011000$, then $1011000$, and eventually $00110\,11000$. Putting the tag in front completes the request. The write builds its key in the same order%nobreakspace{}%RocqLink{RadixScatterNextDonor.emit}.
+
+# Sorting and answering the requests {#replies}
+
+**One bit at a time.** Each leaf of an ordered binary tree holds a key and payload. Split by the next bit. A fork asks both children to split, then joins left zeros to right zeros and left ones to right ones. An empty input forwards its partner. At the root put zeros before ones. The payload travels by its root wire.
+
+Subscripts track the records. The numbers show the original keys.
+$$
+\begin{array}{c|ccccc}
+ \text{input}&2_a&1_b&0_c&2_d&3_e\\
+ 2^0&2_a&0_c&2_d&1_b&3_e\\
+ 2^1&0_c&1_b&2_a&2_d&3_e
+\end{array}
+$$
+The record $2_a$ stays ahead of $2_d$. After $j$ passes the records are sorted by their low $j$ bits. Keeping that order within each group proves the induction step%nobreakspace{}%RocqLink{RadixOrder.cursor_sort_correct}.
+
+**Finding the last write in parallel.** In an upward pass each fork remembers the last write in its left subtree and reports the last write from either side, preferring the right. On the way down it sends the incoming value to the left. To the right it sends the saved left value, or the incoming value if the left subtree had no write%nobreakspace{}%RocqLink{RadixScan.scan_contents}. Thus a write can reach a whole subtree of requests in time proportional to the height. The checker does this for each bit of the reply%nobreakspace{}%RocqLink{RadixWordScan.verified_word_scan}.
+
+**Two kinds of lookup.** For exact addresses, check equality. If $4$ stores $u$ and $7$ stores $v$, requests for $7,4,7$ receive $v,u,v$ after restoring their order. A request for $5$ must reject the value from $4$. Every copied bit counts%nobreakspace{}%RocqLink{RadixGatherPorts.verified_bank}.
+
+For pieces we want the last start $L$ at or before the requested position $P$. Sorting by tag, then position, then group gives precisely that candidate when the group matches. Let the piece occupy $[L,H)$ and the request $[P,E)$. If the scan found no write, the group differs or $E>H$, use the block in the view%nobreakspace{}%RocqLink{RadixScatterNextMultiPiece.resolve_group}. Our piece ends at $13$, so the request for $[12,16)$ uses block $3$ of view $2$.
+
+**When a piece fits.** Suppose instead that $[8,15)$ in a view comes from an interval starting at $3$ in the original. A request for $[12,13)$ fits. The offset is $12-8=4$, so the checker looks up position $3+4=7$ in the original.
+
+In general let $S$ be the source start capped at $C$, the largest source address the lookup needs. The answer is
+$$
+ \min(C,S+(P-L))=\min(C,P+(S-L)).
+$$
+The second form lets the write compute the displacement $S-L$ once for all requests to this piece. Each of its $f$ columns holds one bit of $H$, one subtraction bit and the outgoing borrow. This fits the same $3f$ bits as the three original words%nobreakspace{}%RocqLink{RadixScatterNextAffine.shift_correct}.
+
+In four bits, $3-8$ leaves $11$ and a borrow. Adding $12$ gives $23$, or $7$ with a carry. The carry cancels the borrow. Here are all four columns in the order the checker reads them%nobreakspace{}%RocqLink{RadixScatterNextAffineRows.displacement_examples}.
+$$
+\begin{array}{c|rrrr}
+ \text{weight}&1&2&4&8\\ \hline
+ H=15&1&1&1&1\\
+ \text{displacement}&1&1&0&1\\
+ \text{borrow out}&0&0&0&1\\ \hline
+ P=12&0&0&1&1\\
+ \text{sum}&1&1&1&0
+\end{array}
+$$
+Since $P≥L$, a final borrow always has a carry to cancel it. A carry without a borrow means genuine overflow. Then the checker returns $C$, as it also does if the low word alone exceeds $C$. For instance, with $L=4$, $S=13$ and $C=14$, the same request starts at $13+8=21$ before capping and gives address $14$.
+
+# The cost of the verdict {#cost}
+
+**One parent.** The following counts are exact for the sequence in Section <#sort>. Each step enables the next, so the two counts agree%nobreakspace{}%RocqLink{RadixScatterNextEmit.parent_row}.
+$$
+\begin{array}{l|r}
+ \text{operation}&\text{rounds and interactions}\\ \hline
+ \text{find the endpoints}&3f+2\\
+ \text{start both instructions and shift the block}&(4f+3)+(2f+1)\\
+ \text{save the address, count and attach group}&(2f+1)+(2h+1)+(2f+1)\\
+ \text{build the keys and finish both instructions}&5f+5\\
+ \text{connect the stages}&6\\ \hline
+ \text{total}&18f+2h+20
+\end{array}
+$$
+The previous checker prepared the children separately in $27f+2h+33$. For $h≤f$ the saving exceeds $31$ percent%nobreakspace{}%RocqLink{RadixScatterNextSavings.parent_saving}. At $f=5$ and $h=3$ this takes $116$ interactions instead of $174$. A batch with $p$ parents saves $(9f+13)p$ interactions and as many rounds in preparation%nobreakspace{}%RocqLink{RadixScatterNextSavings.paired_batch}. The cost of the writes is unchanged. The percentage concerns this one part of a check.
+
+**The whole file.** A tree with $K>0$ leaves has $K-1$ forks. Each leaf and fork does bounded work per bit pass. A payload travels by its root wire. Splitting preserves the height bound and joining adds at most one level%nobreakspace{}%RocqLink{RadixPartition.pass_map_height}. At height $h$ a pass takes $O(h+1)$ rounds. Sorting on $O(\ell)$ bits costs $O((K+1)\ell)$ interactions%nobreakspace{}%RocqLink{RadixPortSort.verified_sort}, as does a scan spending $O(\ell)$ per fork.
+
+At each width a token starts at most one window and a cut adds at most one crossing block. Each of $O(\ell)$ levels needs a fixed number of sorts and scans on $O(q+1)$ records. Batch requests across levels by including the level in the address%nobreakspace{}%RocqLink{RadixWork.stacked_sort_work}. Sorting and scanning all $O((q+1)\ell)$ stored records costs as much as building them, $O((q+1)\ell^2)$ interactions.
+
+Across $O(\ell^2)$ bit passes the height grows by at most $O(\ell^2)$. The resulting $O(\ell^4)$ rounds fit in $O(n+1)$ at admissible lengths%nobreakspace{}%RocqLink{RadixWork.sequence_rounds_bound}. Reading, framing and issuing typing checks take linear time%nobreakspace{}%RocqLink{RadixCompactIssued.execute}. An impossible length costs only the scan and cleanup.
+
+Our two views have name $(3,c)$ and the outer result $J$ matches the claim. The checker combines all tests, erases its data and leaves one Boolean%nobreakspace{}%RocqLink{RadixPhysicalVerification.single_output}. Since $q\ell^2=n\ell/b$ and $\ell=O(\log(n+2))$, every stream costs at most%nobreakspace{}%RocqLink{RadixPhysicalVerification.serial_verification}
+$$
+ O(n+1)\ \text{rounds},\qquad
+ O((n+1)\log(n+2))\ \text{interactions}.
+$$
+Appending one bit to an accepted stream gives an impossible length. Acceptance therefore requires reaching the end. Only one new bit is accessible per round, so this takes linear time%nobreakspace{}%RocqLink{PRAMInteraction.head_only_lower_bound}. The work bound is tight for this naming schedule since even identical declarations occupy separate windows at every level%nobreakspace{}%RocqLink{RadixSharp.accepted_family_work}.
+
+**A proof checked from bits.** The %href{https://github.com/akuklev/pts-rk/tree/21fba5cdc4277440820608ffa76810db84073aab/runtime}{Rust runtime} ran the compiled interaction net at $b=2$. The first two inputs are the claims in Section <#example>. The last is the published internal consistency proof %citep{internal}.
+$$
+\begin{array}{l|r r r l}
+ \text{input}&\text{bits}&\text{rounds}&\text{interactions}&\text{verdict}\\ \hline
+ c_1\,(c_0\,U):J&2\,496&526\,185&1\,797\,382&\text{accept}\\
+ c_1\,(c_0\,U):U→𝒰₁&2\,496&529\,698&1\,798\,061&\text{reject}\\
+ \text{consistency}&731\,880&69\,386\,717&334\,574\,427&\text{accept}
+\end{array}
+$$
+The %href{examples/consistency.xpr}{consistency certificate} occupies $9\,289$ bytes in XPR7. Conversion gives $6\,099$ records, hence $24\,396$ words of $30$ bits. The runtime simulates each parallel round by processing its enabled pairs in sequence. One standalone run took $200$ seconds on an Apple M1 Pro, excluding conversion and table loading.
+
+# Keeping agents small {#arity}
+
+Arity measures how many wires one agent must hold at once. The replacement for a pair of arities $r$ and $s$ has $r+s$ external connections to make. Where can the checker put a wire it will need only later?
+
+**Divide the inputs.** A step starting the index needs fourteen connections. Give twelve to the agent holding the resources. Give the upper bound and the saved store to its partner. The first step uses one of the twelve and takes in the bound. The store travels along the return path to the step that needs it%nobreakspace{}%RocqLink{RadixIndexSocket.signature}%nobreakspace{}%RocqLink{RadixIndexSerial.connected}.
+
+**Build a result early.** When opening a row, the checker has both endpoints of its interval. It also has a token and the tail of a list. Form the pair of endpoints and the list cell before translating the identifier. The waiting agent then holds two roots in place of four separate inputs%nobreakspace{}%RocqLink{RadixSliceRows.signature}.
+
+**Leave a queue.** At cleanup, twelve tables are ready for erasure while three more are still packed together. Link the twelve into a queue ending in the instruction to publish the jobs. One wire holds this queue. When the remaining three tables become available, put them at its front. Erasing all fifteen costs the same in either order%nobreakspace{}%RocqLink{RadixCompactHandoffRun.finish}.
+
+These changes reduce maximum arity from sixteen to twelve with no extra interactions. Each agent also has its principal port.
+
+# How the checker finds a rule {#generate}
+
+Before reading any bits the compiler tabulates replacements%nobreakspace{}%RocqLink{RadixPhysicalVerification.finite_signature}. Positive symbols name rows and negative symbols name columns.
+
+**Which symbols are needed?** The empty input, $01$ and both answers contain every public symbol%nobreakspace{}%RocqLink{RadixPhysicalVerification.compact_public}. Add the symbols in each replacement, trying new symbols against old partners too%nobreakspace{}%RocqLink{RadixGenerateExamples.batches}. This gives the least set containing the interface and closed under replacements%nobreakspace{}%RocqLink{RadixPhysicalVerification.compact_closure}. Every round stays inside it%nobreakspace{}%RocqLink{RadixClosedPath.path}.
+
+To copy $J$, allocate both product nodes on entry and wire each field to its two destinations. One rule connects both results and starts the next field. Another returns the finished copies. Two similar rules handle numbering. These four replace $3\,200$ that recorded constructor and position%nobreakspace{}%RocqLink{RadixReturnCosts.return_catalogs}.
+
+Copying $a$ agents takes $2a-1$ rounds and as many interactions%nobreakspace{}%RocqLink{RadixReturnCosts.copy_exact}. Numbering $r$ nodes from $i$ takes $(2w+4)r-1$ of each if $i+r≤2^w$%nobreakspace{}%RocqLink{RadixReturnCosts.numbering_exact}. Both create as many agents as before, with at most six extra agents live per suspended copy and four per suspended numbering step%nobreakspace{}%RocqLink{RadixReturnCosts.total_emitted}%nobreakspace{}%RocqLink{RadixReturnCosts.suspended_node}.
+
+**Sharing names.** Take seven private symbols with no auxiliary ports. Entry $j$ emits $j$ disjoint copies of $F=A⋈r$. Thus $0$ erases a pair. A dash means no rule.
+$$
+\begin{array}{c|cccc}
+ &r&s&t&u\\ \hline
+ A &0&1&\text{--}&\text{--}\\
+ A'&0&1&\text{--}&\text{--}\\
+ B &\text{--}&\text{--}&2&3
+\end{array}
+$$
+Preserving every cell lets us merge only $A$ and $A'$. Keep public symbols separate and group the others by polarity and arity. Split on differences in partners, wiring or output groups. Once partners and wiring agree, compare just the old group and the list of output groups%nobreakspace{}%RocqLink{RadixMinimize.vector_pass_exact}. Each split increases the group count, so refinement stops%nobreakspace{}%RocqLink{RadixPartitionRefinement.fixed}. It preserves every rule and dash%nobreakspace{}%RocqLink{RadixMinimize.uniform} with the fewest names%nobreakspace{}%RocqLink{RadixMinimize.coarsest}, even for stuck runs%nobreakspace{}%RocqLink{RadixQuotient.path}.
+
+**Which gaps can we fill?** If $B⋈r$ occurred, its principal ports would stay connected forever. Yet every check ends with one Boolean, even on rejection. We can safely add this rule. Here is why the argument survives rewiring.
+
+Colour wires backwards from the answer. A colour is $(s,s)$ for one symbol or $(p,n)$ for a rule. Positive principals match the first component and negative ones the second. Undo a round. Pairs that fired supply their own colours. Skipped equations keep theirs. A forwarded wire inherits the colour of its remaining occurrence. Opposite principals have different symbols, so their colour witnesses a rule. No skipped pair gains an interaction%nobreakspace{}%RocqLink{RadixLivePath.live_path}.
+
+Merge all rows and four output sizes require four columns, hence five names. Keep $B$ separate and we can merge $r$ with $t$ and $s$ with $u$. That costs four names. The cell for $B$ and $\{r,t\}$ emits two copies of $F$ even if the representative is $r$. The compiler checks every rule, polarity, arity and the public interface%nobreakspace{}%RocqLink{RadixPacking.checked}. Failure keeps the old table%nobreakspace{}%RocqLink{RadixPhysicalVerification.packed_ok}.
+
+**Finding a rule.** Return to the displayed table before merging. Number the rows $0,1,2$ and give columns $r,s,t,u$ offsets $0,2,2,3$. Add the row number to the column offset. Store the column name with each entry.
+$$
+\begin{array}{c|cccccc}
+ \text{slot}&0&1&2&3&4&5\\ \hline
+ \text{owner}&r&r&s&s&t&u\\
+ \text{entry}&0&0&1&1&2&3
+\end{array}
+$$
+Both $A⋈s$ and $B⋈r$ reach slot $2$. Its owner is $s$, so $A⋈s$ emits one copy of $F$ and $B⋈r$ has no rule. At slot $0$, owned by $r$, $A⋈r$ erases%nobreakspace{}%RocqLink{RadixDispatchExamples.shared_slot}.
+
+**The checker at multiplier two.** Starting with eight public symbols gives the counts below. Each rule describes one pair. Several pairs can share a graph.
+$$
+\begin{array}{l|r r|r r}
+ &\text{positive}&\text{negative}&\text{symbols}&\text{rules}\\ \hline
+ \text{closed under replacements}&3\,241&12\,359&15\,600&125\,096\\
+ \text{after strict refinement}&1\,098&3\,396&4\,494&11\,735\\
+ \text{after merging}&150&590&740&8\,761
+\end{array}
+$$
+All $740$ symbols fit in ten bits each. Only three require twelve auxiliary ports. Of the $4\,477$ distinct replacement graphs, the largest contains fifteen agents. If we keep the wiring and output arities but erase the symbol names, the replacements have $903$ distinct patterns. The previous checker had $896$ symbols, $9\,255$ rules and $899$ patterns. The distribution below counts symbols by their auxiliary ports.
+$$
+\begin{array}{c|rrrrrrrrrrrrr}
+ \text{arity}&0&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+ \text{positive}&7&45&30&29&10&14&2&4&4&1&2&1&1\\
+ \text{negative}&2&76&119&80&112&52&53&58&25&5&5&1&2
+\end{array}
+$$
+
+Place columns with the most rules first. Give each the first offset that puts all its rules in free slots. The compiler compares all $88\,500$ cells with the merged table, including gaps%nobreakspace{}%RocqLink{RadixDispatch.exact_lookup}. A mismatch keeps the previous checker%nobreakspace{}%RocqLink{RadixPhysicalVerification.dispatch_ok}.
+
+The index uses $590$ two-byte offsets and $10\,053$ four-byte slots, or $41\,392$ bytes. A rectangle with two bytes per cell would take $177\,000$ bytes. Both counts exclude the shared graphs. Compilation preserves verdict, rounds and interactions on every stream%nobreakspace{}%RocqLink{RadixPhysicalVerification.same_trace}.
+
+%bibliographystyle{plainnat}
+
+%bibliography{bibliography}

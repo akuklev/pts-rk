@@ -1,8 +1,10 @@
 {
-  "source_commit": "504d14c7e2722e90f8091c617767b75f1746b37f",
-  "scope": "End-to-end serial interaction nets for compact theorem files and standalone tree certificates, the fixed radix schedule, and the existing explicit PTS checker proofs.",
+  "source_commit": "78ab197ed7d8a19c3b54b760cbb78fbac72d69ad",
+  "audit_kernel_commit": "c8d597b4550b254ecf08ff2bbae1b4b3363a1c66",
+  "publication_base": "c6db8ca0b0376c201cf0135a1cd91827ec1434b8",
+  "scope": "All .v files under theories/ExplicitPTS. The audit ran with these sources in a working tree based on the audit kernel commit. The publication branch retains the surrounding kernel from explicit. The source manifest was compared byte for byte with the audited inputs.",
   "pristine_commit": "92e3e26ea5e4382ed596ae8bf8ca9538fe0f7f16",
-  "command": "DIRECT_R_JOBS=1 make -C explicit rocq",
+  "command": "DIRECT_R_JOBS=1 bash explicit/tools/check-rocq.sh",
   "jobs": 1,
   "toolchain": {
     "dune": "3.23.1",
@@ -11,86 +13,85 @@
     "rocq-equations": "1.3.2+9.2",
     "rocq-stdlib": "9.1.0"
   },
-  "proof_modules": 1092,
-  "research_modules": 563,
-  "named_closed_assumption_reports": 1172,
-  "recursive_libraries": 1310,
+  "proof_modules": 1111,
+  "research_modules": 582,
+  "named_closed_assumption_reports": 1208,
+  "recursive_libraries": 1332,
   "pristine_libraries": 150,
   "assumptions_match_pristine": true,
   "raw_context_sha256": "59fe9e287a60ff4a7ba46d7baeea10ed964344aa7a3739de7fb85ff8cabaf1f4",
   "context_file_sha256": "4dceb6b62102c5905b8a9368e2c26b35322634c792cbba4bd9f7c7770fffdffa",
-  "source_manifest_sha256": "1592ac1c7b19e42b6b429a3599ab4988f5301e6590a4e78bf39141caf7740942",
+  "source_manifest_sha256": "266fc7d6964df479337efddc0a56db2edb5ab97c6217d17105ea758ecccf44ef",
   "stages": {
     "versions": {
-      "started_utc": "2026-12-14T05:18:11Z",
-      "ended_utc": "2026-12-14T05:18:12Z",
+      "started_utc": "2026-12-28T17:39:28Z",
+      "ended_utc": "2026-12-28T17:39:28Z",
       "exit": 0
     },
     "archive": {
-      "started_utc": "2026-12-14T05:18:12Z",
-      "ended_utc": "2026-12-14T05:18:12Z",
+      "started_utc": "2026-12-28T17:39:28Z",
+      "ended_utc": "2026-12-28T17:39:28Z",
       "exit": 0
     },
     "unpack": {
-      "started_utc": "2026-12-14T05:18:12Z",
-      "ended_utc": "2026-12-14T05:18:12Z",
+      "started_utc": "2026-12-28T17:39:28Z",
+      "ended_utc": "2026-12-28T17:39:28Z",
       "exit": 0
     },
     "upstream-build": {
-      "started_utc": "2026-12-14T05:18:12Z",
-      "ended_utc": "2026-12-14T05:18:19Z",
+      "started_utc": "2026-12-28T17:39:28Z",
+      "ended_utc": "2026-12-28T17:39:35Z",
       "exit": 0
     },
     "upstream-kernel": {
-      "started_utc": "2026-12-14T05:18:19Z",
-      "ended_utc": "2026-12-14T05:18:26Z",
+      "started_utc": "2026-12-28T17:39:35Z",
+      "ended_utc": "2026-12-28T17:39:42Z",
       "exit": 0
     },
     "build": {
-      "started_utc": "2026-12-14T05:18:26Z",
-      "ended_utc": "2026-12-14T06:51:36Z",
+      "started_utc": "2026-12-28T17:39:42Z",
+      "ended_utc": "2026-12-28T19:33:05Z",
       "exit": 0
     },
     "kernel": {
-      "started_utc": "2026-12-14T06:51:36Z",
-      "ended_utc": "2026-12-14T07:03:52Z",
+      "started_utc": "2026-12-28T19:33:05Z",
+      "ended_utc": "2026-12-28T19:56:50Z",
       "exit": 0
     },
     "assumptions": {
-      "started_utc": "2026-12-14T07:03:52Z",
-      "ended_utc": "2026-12-14T07:03:53Z",
+      "started_utc": "2026-12-28T19:56:50Z",
+      "ended_utc": "2026-12-28T19:56:50Z",
       "exit": 0
     },
     "coverage": {
-      "started_utc": "2026-12-14T07:03:53Z",
-      "ended_utc": "2026-12-14T07:04:12Z",
+      "started_utc": "2026-12-28T19:56:50Z",
+      "ended_utc": "2026-12-28T19:57:13Z",
       "exit": 0
     }
   },
   "paper": {
     "commands": [
-      "make -j1 -C explicit pdf-extended",
-      "make -j1 -C explicit verify"
+      "make -j1 -C explicit verify",
+      "for stem in Explicit_PTSrk Explicit-PTS-rk-extended intnet-checker-exposition; do (cd explicit && texlua tools/check-rocq-links.lua \"$stem.pdf\" \"$stem.tex\"); done"
     ],
     "exit": 0,
     "editions": {
-      "Explicit-PTS-rk": {
-        "source_sha256": "19445351a7e5beccc50242f98c87acc9b0d853a3806cf82bf55429a68c74bc57",
-        "pdf_sha256": "61d7c3a3c302e7ed1b3bd6e352200a9f4a7d9fcaeea417761fc84d65703b2163",
-        "checked_badges": 56,
-        "formal_headings": 9
+      "Explicit_PTSrk": {
+        "source_sha256": "3b1a6c49913aab019ee75d8bdcaf46499a159cc38dc4a212b28d598abb003b1a",
+        "pdf_sha256": "f84773a00ce0725dba1f07bd978c8a8aac60eb36a2f05eacf20e7263d5a71726",
+        "checked_badges": 56
       },
       "Explicit-PTS-rk-extended": {
         "source_sha256": "1ee76f0612f5c93e48e0541478754186cb2aa3bcabb44fc10c3132fdec78cb7f",
         "pdf_sha256": "5c5f35caf008694d037352de72e90de6e4f790491e9872b365f9daef44d7fee8",
-        "checked_badges": 64,
-        "formal_headings": 11
+        "checked_badges": 64
+      },
+      "intnet-checker-exposition": {
+        "source_sha256": "564c3dfe17428a787ae31b9318ee34293dd41f4202fdbe2ba1ff1ac7097cf012",
+        "pdf_sha256": "258b265c83a8c827aec740cbf85b68d4a21800c95438c327c305228774888d5f",
+        "checked_badges": 72
       }
     },
-    "rocq_html_sha256": "968a9fc80ae110c0200db3022f3be1bfc9f648794618ad630d7a3b2a0e10f435",
-    "extended_edition_footnote": {
-      "main_pdf_page": 1,
-      "target": "Explicit-PTS-rk-extended.pdf"
-    }
+    "rocq_html_sha256": "67c8db3bf52e88af0d46f0e7269122f9e10e4a268f5b67d4d0ae3bbc3003a27e"
   }
 }

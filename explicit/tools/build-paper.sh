@@ -6,6 +6,7 @@ stem="${2:-Explicit_PTSrk}"
 case "$stem" in
     Explicit_PTSrk) build=_build ;;
     Explicit-PTS-rk-extended) build=_build/extended ;;
+    intnet-checker-exposition) build=_build/exposition ;;
     *) echo "Unknown manuscript: $stem" >&2; exit 2 ;;
 esac
 for tool in "$python_bin" texlua xelatex bibtex kpsewhich; do

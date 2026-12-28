@@ -1,8 +1,9 @@
 PYTHON ?= python3
-.PHONY: verify test pdf pdf-extended check-extended
+.PHONY: verify test pdf pdf-extended check-extended pdf-exposition
 
 verify: test pdf
 	$(MAKE) check-extended
+	$(MAKE) pdf-exposition
 
 test:
 	$(PYTHON) check_examples.py
@@ -12,6 +13,9 @@ pdf:
 
 pdf-extended:
 	bash tools/build-paper.sh "$(PYTHON)" Explicit-PTS-rk-extended
+
+pdf-exposition:
+	bash tools/build-paper.sh "$(PYTHON)" intnet-checker-exposition
 
 check-extended:
 	texlua check_source.lua Explicit-PTS-rk-extended.tex
