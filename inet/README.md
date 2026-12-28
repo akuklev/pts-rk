@@ -7,7 +7,7 @@ for one sequent with a context. Only the compact checker has an XPR7 converter.
 
 | Machine | Symbols | Rules | Maximum arity |
 | --- | ---: | ---: | ---: |
-| [Compact](generated/compact_machine.json.gz) | 11,605 | 31,350 | 17 |
+| [Compact](generated/compact_machine.json.gz) | 740 | 8,761 | 12 |
 | [Tree](generated/tree_machine.json.gz) | 4,455 | 13,002 | 12 |
 
 ## Run a check
@@ -30,6 +30,7 @@ printf '000111000000100000000000\n' | "$checker" check-bits
 ```
 
 - `check` converts an [XPR7 certificate](../explicit/FORMAT.md) and runs the compact net.
+- `check-small` runs the same XPR7 check using a compact in-memory representation of ports.
 - `convert` prints the compact serial stream as ASCII bits.
 - `check-bits` and `check-tree-bits` take ASCII bits in stream order and ignore whitespace.
 
@@ -49,18 +50,18 @@ start. Newly formed pairs wait for the next round.
 | --- | --- | --- | ---: | ---: | ---: |
 | Compact | Empty file | Accept | 24 | 8,953 | 7,881 |
 | Compact | Extra trailing bit | Reject | 25 | 122 | 122 |
-| Compact | Nested use | Accept | 2,496 | 1,852,396 | 540,780 |
-| Compact | Changed rank | Reject | 2,496 | 1,853,075 | 544,293 |
-| Compact | Cast | Accept | 1,624 | 289,168 | 240,550 |
-| Compact | Changed redex mark | Reject | 1,624 | 288,030 | 239,412 |
+| Compact | Nested use | Accept | 2,496 | 1,797,382 | 526,185 |
+| Compact | Changed rank | Reject | 2,496 | 1,798,061 | 529,698 |
+| Compact | Cast | Accept | 1,624 | 287,133 | 238,515 |
+| Compact | Changed redex mark | Reject | 1,624 | 285,995 | 237,377 |
 | Tree | 𝒰₀ ∶ 𝒰₀ | Accept | 160 | 18,816 | 18,816 |
 | Tree | 𝒰₀ ∶ 𝒰₁ | Reject | 160 | 18,998 | 18,998 |
 
 The compact machine accepted [consistency.xpr](../explicit/examples/consistency.xpr)
-(9,289 bytes, 731,880 serial bits) in 345,084,335 interactions and
-70,674,157 rounds. One release run on an Apple M5 Max took 112.521 s
-inside `SerialMachine::check`, about 3.07 million interactions per second.
-Peak process RSS was 2.37 GiB. A separate table build ran concurrently.
+(9,289 bytes, 731,880 serial bits) in **334,574,427 interactions and
+69,386,717 rounds**. The [companion](../explicit/intnet-checker-exposition.pdf#page=6)
+gives the measurements and [verification notes](../theories/ExplicitPTS/verification/radix-work.md)
+describe the relationship between the checked table and the runtime.
 
 ## Regenerate the tables
 
@@ -70,7 +71,7 @@ environment with Rocq, its standard library and Equations. Tested with
 Rocq 9.2, rocq-stdlib 9.1, Equations 1.3.2 and OCaml 4.14.2 on macOS.
 
 ```sh
-JOBS=8 ./inet/build.sh
+JOBS=1 ./inet/build.sh
 git diff --exit-code -- inet/generated
 ```
 
@@ -84,6 +85,9 @@ its alphabet. The argument `1` selects a word-width multiplier of 2.
 provides OCaml indexes. [row_cache.ml](row_cache.ml) evaluates independent
 rows in worker processes, then reads them in catalog order. The Rocq code
 computes the rows, refines the partition and selects representatives.
+For the compact checker it also discovers the symbols reachable by closure
+from the serial interface, checks the proposed grouping and verifies the
+dispatch index. The exported JSON lists the resulting rules explicitly.
 [dump.ml](dump.ml) assigns IDs and enumerates every defined interaction.
 [pack.py](pack.py) resolves local wire names and emits the graphs.
 [Examples.v](Examples.v) checks the reference decisions for the four

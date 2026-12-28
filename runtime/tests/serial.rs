@@ -66,13 +66,13 @@ fn universe() {
 #[test]
 #[ignore = "large graph, use release mode"]
 fn nested_use() {
-    assert_eq!(fixture("nested_use"), (1_852_396, 540_780));
+    assert_eq!(fixture("nested_use"), (1_797_382, 526_185));
 }
 
 #[test]
 #[ignore = "large graph, use release mode"]
 fn changed_rank() {
-    assert_eq!(fixture("changed_rank"), (1_853_075, 544_293));
+    assert_eq!(fixture("changed_rank"), (1_798_061, 529_698));
 }
 
 #[test]
@@ -88,7 +88,7 @@ fn cast() {
         );
         assert_eq!(
             counts,
-            [(289_168, 240_550), (288_030, 239_412)][mark as usize]
+            [(287_133, 238_515), (285_995, 237_377)][mark as usize]
         );
     }
 }

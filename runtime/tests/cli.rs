@@ -22,6 +22,7 @@ fn command_line_formats_and_errors() {
     assert_eq!(out.stdout, b"000111000000100000000000\n");
     for (command, input) in [
         ("check", b"wrong title".as_slice()),
+        ("check-small", b"wrong title"),
         ("check-bits", b"0x10"),
     ] {
         let out = run(&[command], input);
@@ -44,22 +45,26 @@ fn serial_rejection_has_a_distinct_exit_status() {
 
 #[test]
 fn check_universe_judgment() {
-    let out = run(
-        &["check"],
-        b"Explicit PTSrk Proof Certificate v7\n\x01\0\0\x08\0\0",
-    );
-    assert!(out.status.success());
-    assert_eq!(out.stdout, b"accept\n");
+    for name in ["check", "check-small"] {
+        let out = run(
+            &[name],
+            b"Explicit PTSrk Proof Certificate v7\n\x01\0\0\x08\0\0",
+        );
+        assert!(out.status.success());
+        assert_eq!(out.stdout, b"accept\n");
+    }
 }
 
 #[test]
 fn reject_changed_universe_classifier() {
-    let out = run(
-        &["check"],
-        b"Explicit PTSrk Proof Certificate v7\n\x01\0\0\x08\0\x01",
-    );
-    assert_eq!(out.status.code(), Some(1));
-    assert_eq!(out.stdout, b"reject\n");
+    for name in ["check", "check-small"] {
+        let out = run(
+            &[name],
+            b"Explicit PTSrk Proof Certificate v7\n\x01\0\0\x08\0\x01",
+        );
+        assert_eq!(out.status.code(), Some(1));
+        assert_eq!(out.stdout, b"reject\n");
+    }
 }
 
 #[test]
@@ -67,7 +72,13 @@ fn help_and_usage_errors() {
     let help = run(&["--help"], b"");
     assert!(help.status.success());
     let commands = String::from_utf8(help.stdout).unwrap();
-    for name in ["check", "convert", "check-bits", "check-tree-bits"] {
+    for name in [
+        "check",
+        "check-small",
+        "convert",
+        "check-bits",
+        "check-tree-bits",
+    ] {
         assert!(commands.contains(name));
         let help = run(&[name, "--help"], b"");
         assert!(help.status.success());

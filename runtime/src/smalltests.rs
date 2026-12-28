@@ -1,0 +1,154 @@
+use super::*;
+use crate::{xpr7, GraphTemplate, InteractionNet};
+
+fn compare(machine: &SerialMachine, bits: &[bool], accept: bool) -> Result<()> {
+    let rules = Rules::compile(&machine.system)?;
+    let mut net = Net::input(machine, &rules, bits)?;
+    let mut reference = InteractionNet::for_system(&machine.system);
+    let root = reference.add_root();
+    let end = reference.add_agent(machine.end);
+    let mut head = reference.agents[end].principal_port;
+    for &bit in bits.iter().rev() {
+        let digit = reference.add_agent(machine.digits[bit as usize]);
+        reference.connect(reference.agents[digit].auxiliary_ports[0], head);
+        head = reference.agents[digit].principal_port;
+    }
+    reference.instantiate(&machine.controller, |_, i| Some([root, head][i]));
+
+    let mut stats = SerialStats::default();
+    loop {
+        assert_eq!(net.agents, reference.agents.len());
+        assert_eq!(net.ports + 1, reference.ports.len());
+        assert_eq!(net.next.len(), reference.next_pairs.len());
+        for (pair, source) in net.next.iter().zip(&reference.next_pairs) {
+            assert_eq!(
+                net.words[pair.left as usize] as usize,
+                reference.agents[source.left_agent].symbol.0
+            );
+            assert_eq!(
+                net.words[pair.right as usize] as usize,
+                reference.agents[source.right_agent].symbol.0
+            );
+        }
+        let count = net.round(&rules)?;
+        assert_eq!(count, reference.reduce_round());
+        if count == 0 {
+            break;
+        }
+        stats.rounds += 1;
+        stats.total_interactions += count;
+    }
+    let verdict = machine.check_small(bits)?;
+    assert_eq!(verdict, (accept, stats));
+    assert_eq!(verdict, machine.check(bits)?);
+    Ok(())
+}
+
+#[test]
+fn matching_serial_traces() -> Result<()> {
+    let machine = SerialMachine::from_compact_table()?;
+    compare(&machine, &[], false)?;
+    for (body, accept) in [
+        (&[0][..], true),
+        (&[1, 0, 0, 8, 0, 0][..], true),
+        (&[1, 0, 0, 8, 0, 1][..], false),
+    ] {
+        let bytes = [b"Explicit PTSrk Proof Certificate v7\n", body].concat();
+        let mut bits = xpr7::to_bits(&bytes)?;
+        compare(&machine, &bits, accept)?;
+        bits.push(false);
+        compare(&machine, &bits, false)?;
+    }
+    Ok(())
+}
+
+fn matchings(slots: &[usize]) -> Vec<Vec<(usize, usize)>> {
+    if slots.is_empty() {
+        return vec![vec![]];
+    }
+    let mut all = vec![];
+    for &j in &slots[1..] {
+        let others: Vec<_> = slots[1..].iter().copied().filter(|&x| x != j).collect();
+        for mut rest in matchings(&others) {
+            rest.push((slots[0], j));
+            all.push(rest);
+        }
+    }
+    all
+}
+
+#[test]
+fn all_splices() -> Result<()> {
+    // All ways to connect six initial auxiliary ports and two principal
+    // endpoints. A splice can meet its own peer, close a loop through other
+    // slots or forward a principal to a new pair.
+    use TemplatePort::BoundarySlot as Slot;
+    let inputs = matchings(&[0, 1, 2, 3, 4, 5, 6, 7]);
+    for split in 0..=6 {
+        for end in matchings(&[0, 1, 2, 3, 4, 5]) {
+            let mut s = InteractionSystem::default();
+            let x = s.add_symbol(split);
+            let y = s.add_symbol(6 - split);
+            let p = s.add_symbol(0);
+            let q = s.add_symbol(0);
+            s.add_rule(
+                x,
+                y,
+                GraphTemplate {
+                    agents: vec![],
+                    wires: end.iter().map(|&(i, j)| [Slot(i), Slot(j)]).collect(),
+                },
+            )
+            .unwrap();
+            s.add_rule(p, q, GraphTemplate::default()).unwrap();
+            let rules = Rules::compile(&s)?;
+            let mut net = Net {
+                words: vec![ROOT],
+                ..Net::default()
+            };
+            for start in &inputs {
+                let mut reference = InteractionNet::for_system(&s);
+                let mut full_ports = vec![];
+                let mut small_ports = vec![];
+                let mut roots = vec![];
+                let mut bases = vec![];
+                for sym in [x, y, p, q] {
+                    let agent = reference.add_agent(sym);
+                    roots.push(reference.agents[agent].principal_port);
+                    full_ports.extend_from_slice(&reference.agents[agent].auxiliary_ports);
+                    let n = s.arities[sym.0];
+                    let id = net.allocate(sym.0 as u32, n)?;
+                    bases.push(id | PRINCIPAL);
+                    small_ports.extend((1..=n).map(|k| id + k as u32));
+                }
+                full_ports.extend_from_slice(&roots[2..]);
+                small_ports.extend_from_slice(&bases[2..]);
+                for &(i, j) in start {
+                    reference.connect(full_ports[i], full_ports[j]);
+                    net.connect(&rules, small_ports[i], small_ports[j])?;
+                }
+                reference.connect(roots[1], roots[0]);
+                net.connect(&rules, bases[1], bases[0])?;
+                for _ in 0..3 {
+                    assert_eq!(net.round(&rules)?, reference.reduce_round());
+                    assert_eq!(net.agents, reference.agents.len());
+                    assert_eq!(net.ports, reference.ports.len());
+                }
+                assert_eq!(net.agents, 0);
+            }
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn rejects_unsupported_tables() {
+    let mut wide = InteractionSystem::default();
+    wide.add_symbol(MAX_ARITY + 1);
+    assert!(Rules::compile(&wide).is_err());
+    let mut same = InteractionSystem::default();
+    let nullary = same.add_symbol(0);
+    same.add_rule(nullary, nullary, GraphTemplate::default())
+        .unwrap();
+    assert!(Rules::compile(&same).is_err());
+}
