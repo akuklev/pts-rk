@@ -1,13 +1,17 @@
 # Explicit PTS-rk interaction nets
 
-The [Rust runtime](../runtime/src/serial.rs) embeds two complete rule tables
-generated from the [local Rocq checkers](../theories/ExplicitPTS/research/RadixPhysicalVerification.v).
-Use **compact** for a file of theorems with global references and **tree**
-for one sequent with a context. Only the compact checker has an XPR7 converter.
+The [Rust runtime](../runtime/src/serial.rs) embeds three interaction nets.
+The [Rocq development](../theories/ExplicitPTS/research/RadixPhysicalVerification.v)
+supplies the **compact** checker for files of theorems with global references
+and the **tree** checker for one sequent with a context. The experimental
+[combined checker](combined/README.md) uses the compact file format and
+chooses between two paths inside the interaction net. Both file checkers
+use the same XPR7 converter.
 
 | Machine | Symbols | Rules | Maximum arity |
 | --- | ---: | ---: | ---: |
 | [Compact](generated/compact_machine.json.gz) | 740 | 8,761 | 12 |
+| [Combined](generated/combined_machine.json.gz) | 786 | 9,992 | 12 |
 | [Tree](generated/tree_machine.json.gz) | 4,455 | 13,002 | 12 |
 
 ## Run a check
@@ -19,7 +23,8 @@ tables, so the build works without Rocq or OCaml.
 cargo build --release --locked --manifest-path runtime/Cargo.toml
 checker=runtime/target/release/pts-rk-runtime
 printf 'Explicit PTSrk Proof Certificate v7\n\0' | "$checker" check
-"$checker" check explicit/examples/consistency.xpr
+"$checker" check-small explicit/examples/consistency.xpr
+"$checker" check-combined explicit/examples/consistency.xpr
 ```
 
 The first example encodes an empty theorem file. Its 24-bit serial form
@@ -31,8 +36,9 @@ printf '000111000000100000000000\n' | "$checker" check-bits
 
 - `check` converts an [XPR7 certificate](../explicit/FORMAT.md) and runs the compact net.
 - `check-small` runs the same XPR7 check using a compact in-memory representation of ports.
+- `check-combined` uses the same port representation and the combined rule table.
 - `convert` prints the compact serial stream as ASCII bits.
-- `check-bits` and `check-tree-bits` take ASCII bits in stream order and ignore whitespace.
+- `check-bits`, `check-combined-bits` and `check-tree-bits` take ASCII bits in stream order and ignore whitespace.
 
 Each command reads a file or standard input. A check prints `accept` or
 `reject` on stdout and statistics on stderr. The exit code is 0 for
@@ -57,21 +63,23 @@ start. Newly formed pairs wait for the next round.
 | Tree | 𝒰₀ ∶ 𝒰₀ | Accept | 160 | 18,816 | 18,816 |
 | Tree | 𝒰₀ ∶ 𝒰₁ | Reject | 160 | 18,998 | 18,998 |
 
-The compact machine accepted [consistency.xpr](../explicit/examples/consistency.xpr)
-(9,289 bytes, 731,880 serial bits) in **334,574,427 interactions and
-69,386,717 rounds**. The [companion](../explicit/intnet-checker-exposition.pdf#page=6)
-gives the measurements and [verification notes](../theories/ExplicitPTS/verification/radix-work.md)
-describe the relationship between the checked table and the runtime.
+Both file checkers accepted [consistency.xpr](../explicit/examples/consistency.xpr)
+(9,289 bytes, 731,880 serial bits). The compact machine took 334,574,427
+interactions and 69,386,717 rounds. The combined machine took 36,476,267
+interactions and 32,167,176 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=7)
+compares both cases with a library of shared statements. The
+[benchmark record](measurements.md) includes all five paired trials per host.
 
 ## Regenerate the tables
 
-The generator uses the current checkout, including local edits under
+The extractor for the compact and tree tables uses the current checkout, including local edits under
 `theories/`. It needs Bash, GNU Make, Python 3, gzip, tar and an OCaml
 environment with Rocq, its standard library and Equations. Tested with
 Rocq 9.2, rocq-stdlib 9.1, Equations 1.3.2 and OCaml 4.14.2 on macOS.
 
 ```sh
 JOBS=1 ./inet/build.sh
+python3 inet/combined/build.py
 git diff --exit-code -- inet/generated
 ```
 
@@ -93,23 +101,35 @@ dispatch index. The exported JSON lists the resulting rules explicitly.
 [Examples.v](Examples.v) checks the reference decisions for the four
 [compact examples](generated/compact-examples.json).
 
+The [combined generator](combined/README.md) then uses Python 3.10 or
+later to join the two paths, validate the grouping and specialize short
+paths. It uses a checked-in intermediate compact export. See the linked
+instructions for regenerating that input.
+
 ## Verify a checkout
 
 ```sh
 python3 inet/verify.py
-cargo test --release --locked --manifest-path runtime/Cargo.toml -- --include-ignored
+python3 inet/combined/build.py --check --search
+cargo test --release --locked --manifest-path runtime/Cargo.toml -- --include-ignored --test-threads=1
 ```
 
 The Python check validates the serial interfaces, rule counts, pair order,
 symbol references and wiring. Each port and boundary slot must occur exactly
-once. The Rust tests cover both machines, all streams through eight bits,
+once. The Rust tests cover all three machines, all streams through eight bits,
 the Rocq examples, universe judgments and casts with a changed redex mark.
 
 The [Rocq theorem](../theories/ExplicitPTS/research/RadixPhysicalVerification.v)
 `same_trace` preserves the verdict, rounds and work of a source trace under
 state minimization. For an input of n bits, `serial_verification` gives
-linear parallel depth for both machines, O(n log n) work for compact
+linear parallel depth for the two original machines, O(n log n) work for compact
 and O(n) work for tree. The Rust evaluator executes each round on one thread.
+
+For the combined checker Rocq proves that the [switch](../theories/ExplicitPTS/research/RadixSingleton.v)
+preserves the Boolean decision on every input and gives [costs for synchronized erasure](../theories/ExplicitPTS/research/RadixEraseCosts.v).
+The [finite checks](combined/README.md#specialization-and-proof-boundary)
+include a local replay of all 9,992 rules. An end-to-end Rocq proof for the
+combined table remains open.
 
 The generator builds dependencies with `-vos`, which skips opaque proof
 bodies. Full proof checking is a separate Rocq build. The theorem concerns

@@ -20,7 +20,7 @@ The [exact cost theorems](../research/RadixReturnCosts.v) give \(2a-1\) rounds a
 
 ## Preparing two child requests together
 
-A cut at 13 in a block of width 8 gives halves \([8,12)\) and \([12,16)\). In view 2, the group is 3. The [write](../research/RadixScatterNextDonor.v) for the piece from 12 to 13 and the [request](../research/RadixScatterNextProbe.v) for the right half start at the same address. In wire order their keys are `0 00110 11000` and `1 00110 11000`. The [worked example](../../../explicit/intnet-checker-exposition.pdf#page=4) follows the second request to its fallback in the view because the write ends before 16.
+A cut at 13 in a block of width 8 gives halves \([8,12)\) and \([12,16)\). In view 2, the group is 3. The [write](../research/RadixScatterNextDonor.v) for the piece from 12 to 13 and the [request](../research/RadixScatterNextProbe.v) for the right half start at the same address. In wire order their keys are `0 00110 11000` and `1 00110 11000`. The [worked example](../../../explicit/intnet-checker-exposition.pdf#page=5) follows the second request to its fallback in the view because the write ends before 16.
 
 For width \(2^k\), where \(0<k\le f\), the stride \(2^{k-1}\) has one set bit. The [coordinate reader](../research/RadixScatterNextGeoPorts.v) clears the low position bits up to and including that bit, then copies the rest. The proof `mask_stride` includes \(k=1\) and \(k=f\). Reading the stride and position and returning five digits at each column takes \(3f+2\) rounds and as many interactions. Each return supplies one bit each of stride, position, start, middle and end.
 
@@ -66,7 +66,7 @@ In [RadixPhysicalVerification](../research/RadixPhysicalVerification.v), `pack` 
 
 ### Measured table sizes
 
-The [comparison](../../../explicit/intnet-checker-exposition.pdf#page=8) uses multiplier 2, corresponding to Rocq parameter 1. Starting with eight public symbols, the generator discovers 3,241 positive and 12,359 negative symbols and tests 40,055,519 pairs. Strict refinement leaves 1,098 positive and 3,396 negative symbols. The grouping check visits their 3,728,808 pairs once.
+The comparison uses multiplier 2, corresponding to Rocq parameter 1. Starting with eight public symbols, the generator discovers 3,241 positive and 12,359 negative symbols and tests 40,055,519 pairs. Strict refinement leaves 1,098 positive and 3,396 negative symbols. The grouping check visits their 3,728,808 pairs once.
 
 | Metric | Separate requests | Paired requests |
 | --- | ---: | ---: |
@@ -113,7 +113,7 @@ These figures count the index payload alone. They exclude graphs, symbol convers
 
 ### Running the internal consistency certificate
 
-The [worked checks](../../../explicit/intnet-checker-exposition.pdf#page=6) use the Rust [runtime at 21fba5cdc](https://github.com/akuklev/pts-rk/tree/21fba5cdc4277440820608ffa76810db84073aab/runtime) with the table above. That revision expects external tables at compile time. The local driver opens a gzip file at run time and uses the original XPR7 reader, serial input constructor, reduction engine and counters. The runtime validates each replacement and requires the final net to contain just one verdict attached to the output.
+The original measurements use the Rust [runtime at 21fba5cdc](https://github.com/akuklev/pts-rk/tree/21fba5cdc4277440820608ffa76810db84073aab/runtime) with the table above. That revision expects external tables at compile time. The local driver opens a gzip file at run time and uses the original XPR7 reader, serial input constructor, reduction engine and counters. The runtime validates each replacement and requires the final net to contain just one verdict attached to the output.
 
 | Input | Serial bits | Parallel rounds | Interactions | Verdict |
 | --- | ---: | ---: | ---: | --- |
@@ -124,6 +124,10 @@ The [worked checks](../../../explicit/intnet-checker-exposition.pdf#page=6) use 
 The first two files are the nested examples in [the conversion tests](https://github.com/akuklev/pts-rk/blob/21fba5cdc4277440820608ffa76810db84073aab/runtime/tests/xpr7.rs). The third has 9,289 bytes in XPR7. The converter emits 6,099 records including the library nodes. Each record has four words of 30 bits. The SHA-256 of the `convert` output including the final newline is `113f8067368ddf15a9943e43b23492a2ede529f9c7de986fb936a9808e350a34`.
 
 The input to the runtime is an export of the dispatched machine in `pts-rk-inet-v1` format. Positive auxiliary ports precede negative ports on the rule boundary. The controller exposes the output and the stream head. The uncompressed table used for the measurement has SHA-256 `20a387db2b5803667a256e0724ad4ae7909c100fa320af96e28333ba28a983f9`. An independent export from the strict cells, grouping and code order gave identical bytes. The [checked-in table](../../../inet/generated/compact_machine.json.gz) uses the upstream serializer and its own numbering of the same symbols. Its uncompressed SHA-256 is `32694919727311bccc28ad48bca0cb1509d36806fa3049c2149b728e5d0fa2b5`. The table includes graph wiring and uses a different representation from the OCaml index. Both `check` and `check-small` in the [Rust runtime](../../../runtime/README.md) use this table. Both reproduced the verdict and the exact round and interaction counts for the consistency certificate. The measured counts come from the Rust engine. Rocq verifies the serial interaction net and the preservation of its trace through compilation. The exporter, byte converter, runtime and elapsed time are outside that proof.
+
+### Combined checker
+
+The [new measurements](../../../inet/measurements.md) use the same compact storage for both tables. The combined checker selects a direct path for one closed declaration, synchronizes erasure and specializes short unary paths. Rocq verifies [equality of serial decisions](../research/RadixSingleton.v) and [the erasure cost recurrence](../research/RadixEraseCosts.v). The [checks on the generated rules](../../../inet/combined/README.md) are separate. The following asymptotic result concerns the original checker.
 
 ## Cost of the checker
 
