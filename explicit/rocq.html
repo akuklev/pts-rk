@@ -42490,6 +42490,266 @@ Qed.
 
 Print Assumptions stacked_sort_work.
 Print Assumptions serial_sort_work.</pre>
+<h2 id="DeferredBank"><a href="../theories/ExplicitPTS/research/DeferredBank.v">DeferredBank.v</a></h2>
+<pre>From Stdlib Require Import Arith.PeanoNat Lists.List Bool Lia.
+From PTSrk.ExplicitPTS Require Import NetWords NetBits NetAdd NetBitVerdict Serial.
+From PTSrk.ExplicitPTS.research Require Import RadixSerial RadixSingleton AdaptiveWidth.
+Import ListNotations.
+
+(** The reader visits words from the end of the stream. Its current
+    bank consists of complete words followed by low halves with open
+    tails. Once the first nonzero high half appears, all later arrivals
+    stay complete. The open suffix is filled just once, at the end. *)
+<span id="DeferredBank.bank">Record bank := store { complete : list (list bool); pending : list (list bool) }.</span>
+
+<span id="DeferredBank.put">Definition put e w b :=</span>
+  match complete b with
+  | [] =&gt; if fits e w
+          then store [] (firstn e w :: pending b)
+          else store [w] (pending b)
+  | _ =&gt; store (w :: complete b) (pending b)
+  end.
+
+<span id="DeferredBank.scan">Definition scan e ws := fold_right (put e) (store [] []) ws.</span>
+
+<span id="DeferredBank.close">Definition close (tail : list bool) b :=</span>
+  complete b ++ map (fun low =&gt; low ++ tail) (pending b).
+
+<span id="DeferredBank.high_zeros">Lemma high_zeros bs : forallb negb bs = true -&gt; bs = repeat false (length bs).</span>
+Proof.
+  induction bs as [|[|] tl IH]; cbn; [reflexivity|discriminate|].
+  intro H. f_equal. exact (IH H).
+Qed.
+
+<span id="DeferredBank.restore_word">Lemma restore_word e w :</span>
+  length w = 2*e -&gt; fits e w = true -&gt;
+  firstn e w ++ repeat false e = w.
+Proof.
+  intros L F. unfold fits in F. pose proof (high_zeros _ F) as H.
+  rewrite length_skipn, L in H. replace (2*e-e) with e in H by lia.
+  rewrite &lt;- H. apply firstn_skipn.
+Qed.
+
+(** Even if a high one arrives at the last possible moment, extending
+    the open suffix by precisely e zeros recovers the original bank. *)
+<span id="DeferredBank.restore">Theorem restore e ws :</span>
+  Forall (fun w : list bool =&gt; length w = 2*e) ws -&gt;
+  close (repeat false e) (scan e ws) = ws.
+Proof.
+  unfold scan. induction 1 as [|w ws L _ IH]; [reflexivity|].
+  cbn [fold_right]. destruct (fold_right _ _ ws) as [[|h t] ps];
+    cbn [put complete pending close app] in *.
+  - destruct (fits e w) eqn:F; cbn [close complete pending app map].
+    + rewrite (restore_word _ _ L F), IH. reflexivity.
+    + now rewrite IH.
+  - exact (f_equal (cons w) IH).
+Qed.
+
+<span id="DeferredBank.selection">Theorem selection e ws :</span>
+  match complete (scan e ws) with
+  | [] =&gt; forallb (fits e) ws = true /\ close (extra e) (scan e ws) = map (shorten e) ws
+  | _ =&gt; forallb (fits e) ws = false
+  end.
+Proof.
+  unfold scan. induction ws as [|w ws IH]; [split; reflexivity|].
+  cbn [fold_right]. destruct (fold_right _ _ ws) as [[|h t] ps];
+    cbn [put complete pending close app forallb map] in *.
+  - destruct IH as [F C]. rewrite F, andb_true_r.
+    destruct (fits e w); cbn [complete close pending app map].
+    + split; [reflexivity|]. now rewrite C.
+    + reflexivity.
+  - now rewrite IH, andb_false_r.
+Qed.
+
+<span id="DeferredBank.finish">Definition finish e b :=</span>
+  match complete b with
+  | [] =&gt; (1, close (extra e) b)
+  | _ =&gt; (2, close (repeat false e) b)
+  end.
+
+<span id="DeferredBank.exact_bank">Theorem exact_bank e ws :</span>
+  Forall (fun w : list bool =&gt; length w = 2*e) ws -&gt;
+  finish e (scan e ws) =
+    if forallb (fits e) ws then (1,map (shorten e) ws) else (2,ws).
+Proof.
+  intro W. pose proof (selection e ws) as S.
+  unfold finish. destruct (complete (scan e ws)).
+  - destruct S as [F C]. now rewrite F, C.
+  - now rewrite S, (restore _ _ W).
+Qed.
+
+<span id="DeferredBank.read_bank">Definition read_bank ws :=</span>
+  let e := NetBits.exponent (length ws) in
+  let &#x27;(c,out) := finish e (scan e ws) in judge c out.
+
+<span id="DeferredBank.serial">Definition serial input :=</span>
+  match front 2 input with
+  | Pack (Answer t) =&gt; read_bank (flat_map RadixSingleton.word (NetWords.words t))
+  | _ =&gt; false
+  end.
+
+<span id="DeferredBank.decode">Lemma decode ws k :</span>
+  flat_map RadixSingleton.word (map NetBits.stream ws ++ repeat Blank k) = ws.
+Proof.
+  rewrite flat_map_app.
+  assert (B : flat_map RadixSingleton.word (repeat Blank k) = [])
+    by (induction k; cbn; auto).
+  rewrite B, app_nil_r. induction ws as [|w ws IH]; [reflexivity|].
+  cbn [map flat_map]. rewrite IH. destruct w; cbn; [reflexivity|].
+  now rewrite field_stream.
+Qed.
+
+<span id="DeferredBank.serial_agrees">Theorem serial_agrees input : serial input = adaptive_serial input.</span>
+Proof.
+  unfold serial, adaptive_serial.
+  destruct (bracket 2 (length input) ltac:(lia)) as [q [L U]].
+  destruct (Nat.eq_dec (length input) (bits 2 q)) as [E|Bad].
+  - set (ws := chunks q (width 2 q) input).
+    destruct (@chunk_spec q (width 2 q) input E) as [In [Count W]].
+    fold ws in In, Count, W.
+    assert (Size : Forall (fun w : list bool =&gt; length w = width 2 (length ws)) ws)
+      by now rewrite Count.
+    destruct (@serial_bit_bank 2 ws ltac:(lia) Size) as [d [t [Run [_ [Data Bound]]]]].
+    rewrite &lt;- In, (@front_done 2 (concat ws) d (Pack (Answer t)) Run) by (try reflexivity; lia).
+    rewrite Data, decode. unfold read_bank, adaptive. cbv zeta.
+    rewrite (exact_bank _ _ Size). now destruct (forallb _ ws).
+  - assert (Impossible : forall j, length input &lt;&gt; bits 2 j).
+    { intros j. destruct (Nat.le_gt_cases j q).
+      - pose proof (monotone_bits 2 j q H). lia.
+      - pose proof (monotone_bits 2 (S q) j H). lia. }
+    destruct (serial_bit_reject 2 input ltac:(lia) Impossible) as [d [Run Bound]].
+    rewrite (@front_done 2 input d Rejected Run) by (try reflexivity; lia). reflexivity.
+Qed.
+
+<span id="DeferredBank.accepts">Theorem accepts input :</span>
+  serial input = true &lt;-&gt;
+  exists ws, concat ws = input /\
+    Forall (fun w : list bool =&gt; length w = width 2 (length ws)) ws /\
+    accepts_words false (map number ws).
+Proof. rewrite serial_agrees. apply AdaptiveWidth.serial_exact. Qed.
+
+Print Assumptions restore.
+Print Assumptions selection.
+Print Assumptions exact_bank.
+Print Assumptions serial_agrees.
+Print Assumptions accepts.</pre>
+<h2 id="DirectJoin"><a href="../theories/ExplicitPTS/research/DirectJoin.v">DirectJoin.v</a></h2>
+<pre>From Stdlib Require Import Arith.PeanoNat Lia.
+Set Implicit Arguments.
+
+(** A binary traversal returns a value to a socket. A routed packet
+    also carries a wire. Its first bit selects polarity (false on the
+    left), its second bit records one of the parent&#x27;s routing bits. *)
+Section Direct.
+Context {A B W : Type}.
+Variable visit : A -&gt; B.
+Variable merge : B -&gt; B -&gt; B.
+
+<span id="DirectJoin.tree">Inductive tree :=</span>
+| leaf (x : A)
+| fork (l r : tree).
+
+<span id="DirectJoin.fold">Fixpoint fold (t : tree) : B :=</span>
+  match t with
+  | leaf x =&gt; visit x
+  | fork l r =&gt; merge (fold l) (fold r)
+  end.
+
+<span id="DirectJoin.route">Inductive route :=</span>
+| root
+| via (positive code : bool) (wire : W).
+
+<span id="DirectJoin.packet">Record packet := pack { path : route; payload : B }.</span>
+
+(** Ordinary results and positive packets can meet a left packet.
+    Only the two child packets are available to the join. The first
+    carried wire selects the outgoing socket, the second is forwarded.
+    The local contact between the children has no external name. *)
+<span id="DirectJoin.meet">Definition meet (l r : packet) : option (W * packet) :=</span>
+  match path l, path r with
+  | via false false k, root =&gt;
+      Some (k, pack root (merge (payload l) (payload r)))
+  | via false a k, via true b u =&gt;
+      Some (k, pack (via a b u) (merge (payload l) (payload r)))
+  | _, _ =&gt; None
+  end.
+
+<span id="DirectJoin.split">Definition split (q : route) (k : W) :=</span>
+  match q with
+  | root =&gt; (via false false k, root)
+  | via a b u =&gt; (via false a k, via true b u)
+  end.
+
+(** [local] names each fresh contact abstractly. Both children
+    deliver to that contact. No decision depends on its name. *)
+Variable local : tree -&gt; W.
+<span id="DirectJoin.run">Fixpoint run (t : tree) (q : route) (k : W) : option (W * packet) :=</span>
+  match t with
+  | leaf x =&gt; Some (k, pack q (visit x))
+  | fork l r =&gt;
+      let &#x27;(a,b) := split q k in
+      match run l a (local t), run r b (local t) with
+      | Some (_,x), Some (_,y) =&gt; meet x y
+      | _, _ =&gt; None
+      end
+  end.
+
+<span id="DirectJoin.delivery">Theorem delivery t q k : run t q k = Some (k,pack q (fold t)).</span>
+Proof.
+  revert q k. induction t as [x | l IL r IR]; intros q k.
+  - reflexivity.
+  - destruct q as [|[] [] u]; cbn [run split]; rewrite IL, IR; reflexivity.
+Qed.
+
+(** Work and completion time inside one traversal. Both children
+    begin after the fork. The staged join first consumes the left
+    reply, then the right. The direct join needs just their contact.
+    Leaf costs include local processing and may depend on the input. *)
+Variable leaf_work leaf_time : A -&gt; nat.
+<span id="DirectJoin.forks">Fixpoint forks (t : tree) : nat :=</span>
+  match t with leaf _ =&gt; 0 | fork l r =&gt; S (forks l + forks r) end.
+<span id="DirectJoin.work">Fixpoint work (direct : bool) (t : tree) : nat :=</span>
+  match t with
+  | leaf x =&gt; leaf_work x
+  | fork l r =&gt; S (work direct l + work direct r + (if direct then 1 else 2))
+  end.
+<span id="DirectJoin.rounds">Fixpoint rounds (direct : bool) (t : tree) : nat :=</span>
+  match t with
+  | leaf x =&gt; leaf_time x
+  | fork l r =&gt;
+      let a := rounds direct l in
+      let b := rounds direct r in
+      S (S (Nat.max (if direct then a else S a) b))
+  end.
+
+<span id="DirectJoin.visits">Fixpoint visits (t : tree) : nat :=</span>
+  match t with leaf x =&gt; leaf_work x | fork l r =&gt; visits l + visits r end.
+<span id="DirectJoin.longest">Fixpoint longest (t : tree) : nat :=</span>
+  match t with
+  | leaf x =&gt; leaf_time x
+  | fork l r =&gt; 2 + Nat.max (longest l) (longest r)
+  end.
+
+(** One descent and one contact per fork. The time along each path
+    includes those two steps and the cost of the leaf at its end. *)
+<span id="DirectJoin.direct_cost">Theorem direct_cost t :</span>
+  work true t = visits t + 2 * forks t /\ rounds true t = longest t.
+Proof.
+  induction t as [x | l [Wl Dl] r [Wr Dr]].
+  - cbn [work rounds visits forks longest]. lia.
+  - cbn [work rounds visits forks longest]. rewrite Wl, Wr, Dl, Dr. lia.
+Qed.
+
+<span id="DirectJoin.savings">Theorem savings t : work true t + forks t = work false t.</span>
+Proof. induction t; cbn [work forks]; lia. Qed.
+
+<span id="DirectJoin.no_extra_rounds">Theorem no_extra_rounds t : rounds true t &lt;= rounds false t.</span>
+Proof. induction t; cbn [rounds]; lia. Qed.
+End Direct.
+Print Assumptions delivery.
+Print Assumptions direct_cost.
+Print Assumptions savings.
+Print Assumptions no_extra_rounds.</pre>
 <h2 id="OccurrenceViews"><a href="../theories/ExplicitPTS/research/OccurrenceViews.v">OccurrenceViews.v</a></h2>
 <pre>From Stdlib Require Import Arith.PeanoNat Lists.List Lia.
 From PTSrk.ExplicitPTS Require Import ClosedTarget Intervals.
