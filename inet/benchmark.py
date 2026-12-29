@@ -1,4 +1,4 @@
-"""Run five paired checks per certificate. Timings cover whole processes."""
+"""Run five checks per certificate, optionally paired with check-small. Timings cover whole processes."""
 import argparse
 import hashlib
 import re
@@ -11,8 +11,8 @@ PROOF = Path(__file__).resolve().parents[1] / "explicit/examples/consistency.xpr
 MODES = ("check-small", "check-combined")
 # Expected (stream bits, interactions, rounds) for each machine.
 EXPECTED = {
-    "consistency": ((731880, 334574427, 69386717), (731880, 36476267, 32167176)),
-    "shared": ((16000, 17057182, 3296164), (16000, 16281941, 2323583)),
+    "consistency": ((731880, 334574427, 69386717), (731880, 23101382, 20261744)),
+    "shared": ((16000, 17057182, 3296164), (16000, 14186120, 1757915)),
 }
 
 
@@ -39,34 +39,51 @@ def invoke(exe, mode, data, expected, accept=True):
     return wall
 
 
-def compare(exe, name, data):
+def measure(exe, name, data, paired):
     print(name, "XPR7 SHA-256", hashlib.sha256(data).hexdigest())
     times = [[], []]
     for i in range(5):
-        for j in ((0, 1) if i % 2 == 0 else (1, 0)):
+        order = (0, 1) if i % 2 == 0 else (1, 0)
+        for j in (order if paired else (1,)):
             elapsed = invoke(exe, MODES[j], data, EXPECTED[name][j])
             times[j].append(elapsed)
             print(name, i + 1, MODES[j], *EXPECTED[name][j], f"{elapsed:.6f}", flush=True)
-    old, new = map(statistics.median, times)
-    print(f"{name} median seconds {old:.6f} {new:.6f} speedup {old/new:.4f}", flush=True)
+    new = statistics.median(times[1])
+    if paired:
+        old = statistics.median(times[0])
+        print(f"{name} median seconds {old:.6f} {new:.6f} speedup {old/new:.4f}", flush=True)
+    else:
+        print(f"{name} median seconds {new:.6f}", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("executable", type=Path)
-    exe = str(parser.parse_args().executable.resolve())
+    parser.add_argument("--paired", action="store_true", help="also time the compact checker")
+    args = parser.parse_args()
+    exe = str(args.executable.resolve())
     proof = PROOF.read_bytes()
     serial = subprocess.check_output([exe, "convert"], input=proof)
     if hashlib.sha256(serial).hexdigest() != (
         "113f8067368ddf15a9943e43b23492a2ede529f9c7de986fb936a9808e350a34"
     ):
         raise RuntimeError("Unexpected serial stream")
-    compare(exe, "consistency", proof)
+    measure(exe, "consistency", proof, args.paired)
     shared = shared_file()
-    compare(exe, "shared", shared)
-    for mode in MODES:
+    measure(exe, "shared", shared, args.paired)
+    for mode in (MODES if args.paired else MODES[1:]):
         invoke(exe, mode, shared[:-1] + b"\x01", None, accept=False)
-    print("Both machines rejected the altered shared target.")
+    print("Rejected the altered shared target.")
+
+    # Append a universe at rank 2,048. Its high bit forces all 812 words
+    # to retain the full width. This is a count check outside the timings.
+    header = b"Explicit PTSrk Proof Certificate v7\n"
+    if not shared.startswith(header + bytes([26])):
+        raise RuntimeError("Unexpected shared file header")
+    wide = header + bytes([27]) + shared[len(header) + 1:] + bytes([0, 0x90, 0, 8, 0, 0])
+    counts = (16240, 14305573, 2137990)
+    invoke(exe, "check-combined", wide, counts)
+    print("Accepted the full-width control", *counts)
 
 
 if __name__ == "__main__":

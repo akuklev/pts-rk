@@ -93,6 +93,30 @@ def synchronize(table, erase, done, pending):
         rule["wires"] = edges
 
 
+def emitter(tags, rules):
+    """Encode an equation of nested terms as a replacement graph."""
+    def emit(a, b, first, second):
+        # Integers are boundary slots. A tuple is a symbol followed by its children.
+        assert (a, b) not in rules and tags[a]["positive"] and not tags[b]["positive"]
+        agents, edges = [], []
+
+        def root(term):
+            if isinstance(term, int):
+                return [-1, term]
+            symbol, *children = term
+            assert len(children) == tags[symbol]["arity"]
+            index = len(agents)
+            agents.append(symbol)
+            for port, child in enumerate(children, 1):
+                edges.append([[index, port], root(child)])
+            return [index, 0]
+
+        edges.append([root(first), root(second)])
+        rules[a, b] = dict(pair=[a, b], agents=agents, wires=edges)
+
+    return emit
+
+
 def dispatch(compact, tree):
     """Splice a fixed prefix inspection into the grouped-word reader."""
     tags = compact["symbols"]
@@ -125,24 +149,7 @@ def dispatch(compact, tree):
         agents = [mapping[i] for i in rule["agents"]]
         rules[pair] = dict(pair=list(pair), agents=agents, wires=rule["wires"])
 
-    def emit(a, b, first, second):
-        # Integers are boundary slots. A tuple is a symbol followed by its children.
-        assert (a, b) not in rules and tags[a]["positive"] and not tags[b]["positive"]
-        agents, edges = [], []
-
-        def root(term):
-            if isinstance(term, int):
-                return [-1, term]
-            symbol, *children = term
-            assert len(children) == tags[symbol]["arity"]
-            index = len(agents)
-            agents.append(symbol)
-            for port, child in enumerate(children, 1):
-                edges.append([[index, port], root(child)])
-            return [index, 0]
-
-        edges.append([root(first), root(second)])
-        rules[a, b] = dict(pair=[a, b], agents=agents, wires=edges)
+    emit = emitter(tags, rules)
 
     def prefix(rest, value, count=6):
         for i in reversed(range(count)):

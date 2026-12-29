@@ -152,3 +152,42 @@ fn rejects_unsupported_tables() {
         .unwrap();
     assert!(Rules::compile(&same).is_err());
 }
+
+#[test]
+fn moved_slot_can_point_back_into_the_pair() -> Result<()> {
+    // The first fast path replaces two unary agents with one, forwarding
+    // both exterior connections. Here the two auxiliary slots are already
+    // joined. The result must be a loop on the surviving unary agent.
+    use TemplatePort::{AuxiliaryPort, BoundarySlot, PrincipalPort};
+    let mut system = InteractionSystem::default();
+    let x = system.add_symbol(1);
+    let y = system.add_symbol(1);
+    system
+        .add_rule(
+            x,
+            y,
+            GraphTemplate {
+                agents: vec![x],
+                wires: vec![
+                    [AuxiliaryPort(0, 0), BoundarySlot(1)],
+                    [BoundarySlot(0), PrincipalPort(0)],
+                ],
+            },
+        )
+        .unwrap();
+    let rules = Rules::compile(&system)?;
+    assert_ne!(rules.plans[0].0 as u8, 0);
+    let mut net = Net {
+        words: vec![ROOT],
+        ..Net::default()
+    };
+    let left = net.allocate(x.0 as u32, 1)?;
+    let right = net.allocate(y.0 as u32, 1)?;
+    net.connect(&rules, left + 1, right + 1)?;
+    net.connect(&rules, left | PRINCIPAL, right | PRINCIPAL)?;
+    assert_eq!(net.round(&rules)?, 1);
+    assert_eq!((net.agents, net.ports, net.next.len()), (1, 2, 0));
+    let loops = (1..net.words.len()).filter(|&i| net.words[i] == PRINCIPAL | (i as u32 - 1));
+    assert_eq!(loops.count(), 1);
+    Ok(())
+}

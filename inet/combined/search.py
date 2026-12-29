@@ -1,4 +1,4 @@
-"""Optional deterministic search for a quotient of the two serial checkers.
+"""Deterministic searches for compatible groups of symbols.
 
 The search proposes an assignment of symbols. The build independently checks
 every rule after applying that assignment, including collisions.
@@ -207,6 +207,19 @@ def search(table, origins, boundary):
             groups.frozen = {groups.find(i) for i in COPY_AND_RETURN}
         groups.sweep(first_sign, threshold)
         groups.sweep(not first_sign, threshold)
-    roots = [groups.find(i) for i in range(len(labels))]
+    return dense_classes(groups)
+
+
+def regroup(table):
+    """Reuse labels freed by pruning or specialized for disjoint partner sets."""
+    groups = _Partition(*_index(table))
+    for threshold in (2, 1, 0, 0):
+        groups.sweep(True, threshold)
+        groups.sweep(False, threshold)
+    return dense_classes(groups)
+
+
+def dense_classes(groups):
+    roots = [groups.find(i) for i in range(len(groups.labels))]
     dense = {root: i for i, root in enumerate(sorted(set(roots)))}
     return [dense[root] for root in roots]

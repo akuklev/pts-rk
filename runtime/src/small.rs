@@ -12,6 +12,8 @@ use crate::{
 };
 use anyhow::{ensure, Context, Result};
 
+mod dispatch;
+
 const PRINCIPAL: u32 = 1 << 31;
 const ROOT: u32 = 0;
 const MAX_ARITY: usize = 12;
@@ -23,6 +25,59 @@ struct Pair {
     left: u32,
     right: u32,
     rule: u16,
+}
+
+impl Pair {
+    // Moved wires ending on either input require the general splice algorithm.
+    // The high bit of a principal endpoint keeps it outside both ranges.
+    #[inline(always)]
+    fn contains(self, peer: u32, left_arity: u32, right_arity: u32) -> bool {
+        peer.wrapping_sub(self.left) <= left_arity || peer.wrapping_sub(self.right) <= right_arity
+    }
+}
+
+// One byte selects a wiring pattern. Each of the next three 12-bit fields
+// supplies a replacement symbol. Pattern zero means general splicing.
+#[derive(Clone, Copy)]
+struct Plan(u64);
+
+impl Plan {
+    fn compile(a: usize, b: usize, agents: &[(u32, u8)], graph: &crate::GraphTemplate) -> Self {
+        // Encode an undirected wire as two sorted bytes. Boundary slots are
+        // 0..23. Each output gets a disjoint block of 32 consecutive ports.
+        fn encode(port: TemplatePort) -> u8 {
+            match port {
+                TemplatePort::BoundarySlot(k) => k as u8,
+                TemplatePort::PrincipalPort(i) => ((i + 1) * 32) as u8,
+                TemplatePort::AuxiliaryPort(i, j) => ((i + 1) * 32 + j + 1) as u8,
+            }
+        }
+
+        const _: () = assert!(MAX_ARITY * 2 <= 32 && MAX_SYMBOLS <= 4096);
+        if agents.len() > 3 {
+            return Self(0);
+        }
+        let mut arities = [0; 3];
+        let mut data = 0u64;
+        for (i, &(symbol, arity)) in agents.iter().enumerate() {
+            arities[i] = arity;
+            data |= u64::from(symbol) << (8 + 12 * i);
+        }
+        let mut wires = [0u16; (2 * MAX_ARITY + 3 * (MAX_ARITY + 1)) / 2];
+        let edges = &mut wires[..graph.wires.len()];
+        for (edge, wire) in edges.iter_mut().zip(&graph.wires) {
+            let [x, y] = wire.map(encode);
+            *edge = u16::from_be_bytes([x.min(y), x.max(y)]);
+        }
+        edges.sort_unstable();
+        let kind = dispatch::identify(a, b, &arities[..agents.len()], edges);
+        Self(data | u64::from(kind))
+    }
+
+    #[inline(always)]
+    fn symbol(self, i: usize) -> u32 {
+        ((self.0 >> (8 + 12 * i)) & 4095) as u32
+    }
 }
 
 // A template endpoint is relative to an agent. The first two bases belong
@@ -60,6 +115,7 @@ struct Rules {
     // Zero denotes an absent rule. All other entries index the rules from one.
     index: Vec<u16>,
     table: Vec<Rule>,
+    plans: Vec<Plan>,
 }
 
 fn reserved<T>(count: usize) -> Result<Vec<T>> {
@@ -70,6 +126,17 @@ fn reserved<T>(count: usize) -> Result<Vec<T>> {
 }
 
 impl Rules {
+    #[inline(always)]
+    fn active_pair(&self, x: u32, i: u32, y: u32, j: u32) -> Option<Pair> {
+        let (left, right, row, column) = if i < j { (x, y, i, j) } else { (y, x, j, i) };
+        let code = self.index[row as usize * self.width + column as usize];
+        Some(Pair {
+            left,
+            right,
+            rule: code.checked_sub(1)?,
+        })
+    }
+
     fn compile(system: &InteractionSystem) -> Result<Self> {
         let width = system.arities.len();
         ensure!(
@@ -85,6 +152,7 @@ impl Rules {
             "small checker supports auxiliary arities up to {MAX_ARITY}"
         );
 
+        let mut plans = reserved(system.rules.len())?;
         let mut table = reserved(system.rules.len())?;
         let mut index = reserved(width * width)?;
         index.resize(width * width, 0);
@@ -109,6 +177,7 @@ impl Rules {
             for wire in &graph.wires {
                 wires.push(wire.map(|port| Endpoint::compile(port, left_arity)));
             }
+            plans.push(Plan::compile(left_arity, right_arity, &agents, graph));
             table.push(Rule {
                 left_arity,
                 right_arity,
@@ -121,6 +190,7 @@ impl Rules {
             width,
             index,
             table,
+            plans,
         })
     }
 }
@@ -139,6 +209,7 @@ struct Net {
 }
 
 impl Net {
+    #[inline(always)]
     fn allocate(&mut self, symbol: u32, arity: usize) -> Result<u32> {
         let base = self.free[arity];
         let base = if base == 0 {
@@ -170,33 +241,53 @@ impl Net {
         self.ports -= arity + 1;
     }
 
-    fn connect(&mut self, rules: &Rules, a: u32, b: u32) -> Result<()> {
-        if a & b & PRINCIPAL == 0 {
-            if a & PRINCIPAL == 0 {
-                self.words[a as usize] = b;
-            }
-            if b & PRINCIPAL == 0 {
-                self.words[b as usize] = a;
-            }
-            return Ok(());
+    #[inline(always)]
+    fn link_aux(&mut self, port: u32, peer: u32) {
+        self.words[port as usize] = peer;
+        if peer & PRINCIPAL == 0 {
+            self.words[peer as usize] = port;
         }
-        let x = a ^ PRINCIPAL;
-        let y = b ^ PRINCIPAL;
-        let i = self.words[x as usize] as usize;
-        let j = self.words[y as usize] as usize;
-        let (left, right, row, column) = if i < j { (x, y, i, j) } else { (y, x, j, i) };
-        let code = rules.index[row * rules.width + column];
-        if code != 0 {
-            self.next
-                .try_reserve(1)
-                .context("cannot grow active pair queue")?;
-            self.next.push(Pair {
-                left,
-                right,
-                rule: code - 1,
-            });
+    }
+
+    #[inline(always)]
+    fn connect(&mut self, rules: &Rules, a: u32, b: u32) -> Result<()> {
+        if a & PRINCIPAL == 0 {
+            self.link_aux(a, b);
+        } else if b & PRINCIPAL == 0 {
+            self.link_aux(b, a);
+        } else {
+            let x = a ^ PRINCIPAL;
+            let y = b ^ PRINCIPAL;
+            let i = self.words[x as usize];
+            let j = self.words[y as usize];
+            if let Some(pair) = rules.active_pair(x, i, y, j) {
+                self.next
+                    .try_reserve(1)
+                    .context("cannot grow active pair queue")?;
+                self.next.push(pair);
+            }
         }
         Ok(())
+    }
+
+    // Only one wire can form a new active pair here. If the current pair
+    // occupies its round alone, pass that successor straight to the next
+    // iteration. Otherwise enqueue it with the other pairs for that round.
+    #[inline(always)]
+    fn successor(
+        &mut self,
+        rules: &Rules,
+        single: bool,
+        peer: u32,
+        head: u32,
+        symbol: u32,
+    ) -> Result<Option<Pair>> {
+        if single && peer & PRINCIPAL != 0 {
+            let other = peer ^ PRINCIPAL;
+            return Ok(rules.active_pair(other, self.words[other as usize], head, symbol));
+        }
+        self.connect(rules, peer, head | PRINCIPAL)?;
+        Ok(None)
     }
 
     fn contract(&mut self, rules: &Rules, pair: Pair) -> Result<()> {
@@ -233,11 +324,28 @@ impl Net {
         Ok(())
     }
 
+    // A wide round invokes this once per pair. A singleton round may
+    // continue through successive singleton rounds, counting each one.
+    #[inline(never)]
+    fn step(&mut self, rules: &Rules, mut pair: Pair, single: bool) -> Result<usize> {
+        let mut steps = 0usize;
+        loop {
+            steps = steps.checked_add(1).context("interaction count overflow")?;
+            if let Some(next) = self.apply(rules, pair, single)? {
+                pair = next;
+            } else if single && self.next.len() == 1 {
+                pair = self.next.pop().unwrap();
+            } else {
+                return Ok(steps);
+            }
+        }
+    }
+
     fn round(&mut self, rules: &Rules) -> Result<usize> {
         std::mem::swap(&mut self.current, &mut self.next);
         let count = self.current.len();
         for i in 0..count {
-            self.contract(rules, self.current[i])?;
+            self.step(rules, self.current[i], false)?;
         }
         self.current.clear();
         Ok(count)
@@ -288,17 +396,20 @@ impl SerialMachine {
         let rules = Rules::compile(&self.system)?;
         let mut net = Net::input(self, &rules, bits)?;
         let mut stats = SerialStats::default();
-        loop {
-            let count = net.round(&rules)?;
-            if count == 0 {
-                break;
-            }
+        while !net.next.is_empty() {
+            let (count, rounds) = if net.next.len() == 1 {
+                let pair = net.next.pop().unwrap();
+                let steps = net.step(&rules, pair, true)?;
+                (steps, steps)
+            } else {
+                (net.round(&rules)?, 1)
+            };
             stats.total_interactions = stats
                 .total_interactions
                 .checked_add(count)
                 .context("interaction count overflow")?;
             // Every counted round includes at least one interaction.
-            stats.rounds += 1;
+            stats.rounds += rounds;
         }
         let result = net.words[ROOT as usize];
         ensure!(

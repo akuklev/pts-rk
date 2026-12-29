@@ -23,7 +23,7 @@ fn write_word(bits: &mut [bool], width: usize, index: usize, value: usize) {
 
 #[test]
 fn empty_and_trailing() {
-    for (name, counts) in [("empty_file", (7202, 5665)), ("trailing_bit", (121, 121))] {
+    for (name, counts) in [("empty_file", (6562, 5105)), ("trailing_bit", (121, 121))] {
         let (bits, expected) = rocq_example(name);
         let (verdict, stats) = COMBINED.check_small(&bits).unwrap();
         assert_eq!(verdict, expected);
@@ -122,7 +122,36 @@ fn consistency_and_altered_rank() {
     assert_eq!(bits.len(), 731_880);
     let (accept, stats) = COMBINED.check_small(&bits).unwrap();
     assert!(accept);
-    assert_eq!((stats.total_interactions, stats.rounds), (36_476_267, 32_167_176));
+    assert_eq!((stats.total_interactions, stats.rounds), (23_101_382, 20_261_744));
     write_word(&mut bits, 30, 4 * 6097 + 1, 2);
     assert!(!COMBINED.check_small(&bits).unwrap().0);
+}
+
+#[test]
+fn adaptive_width_boundaries() {
+    // Three entries use 40 words (half-width 6, padded to 7). Five use
+    // 64 words (half-width 7). A single rank in the upper half switches
+    // the entire bank to its full width, including all earlier entries.
+    for (count, half, narrow, wide) in [
+        (3, 6, (48_078, 36_705), (56_650, 43_932)),
+        (5, 7, (72_044, 54_697), (93_520, 71_888)),
+    ] {
+        let mut body = vec![count];
+        for _ in 0..count {
+            body.extend_from_slice(&[0, 0, 8, 0, 0]);
+        }
+        let source = xpr7::to_bits(&xpr_file(&body)).unwrap();
+        let words = 4 * (1 + 3 * count as usize);
+        let width = 2 * half;
+        assert_eq!(source.len(), words * width);
+        for (rank, counts) in [((1 << half) - 1, narrow), (1 << half, wide)] {
+            let mut bits = source.clone();
+            write_word(&mut bits, width, words - 7, rank);
+            let (verdict, stats) = COMBINED.check_small(&bits).unwrap();
+            assert!(verdict);
+            assert_eq!((stats.total_interactions, stats.rounds), counts);
+            write_word(&mut bits, width, words - 3, 1);
+            assert!(!COMBINED.check_small(&bits).unwrap().0);
+        }
+    }
 }
