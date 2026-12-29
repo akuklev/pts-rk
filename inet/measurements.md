@@ -29,9 +29,9 @@ led to rejection.
 
 | Input | Serial bits | Internal bits per word | Rounds | Interactions |
 | --- | ---: | ---: | ---: | ---: |
-| Consistency | 731,880 | 15 | 10,944,160 | 16,761,519 |
-| Shared calls | 16,000 | 11 | 1,177,131 | 8,152,036 |
-| Full-width control | 16,240 | 20 | 1,394,984 | 8,455,910 |
+| Consistency | 731,880 | 15 | 11,076,624 | 16,895,536 |
+| Shared calls | 16,000 | 11 | 1,204,828 | 8,276,403 |
+| Full-width control | 16,240 | 20 | 1,431,055 | 8,582,450 |
 
 ## Apple M1 Pro, macOS
 
@@ -40,8 +40,8 @@ The malformed and full-width controls run outside the timed series.
 
 | Input | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Median |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Consistency | 0.216677 | 0.201441 | 0.194401 | 0.201215 | 0.201058 | 0.201215 |
-| Shared calls | 0.125021 | 0.121790 | 0.123975 | 0.115942 | 0.116305 | 0.121790 |
+| Consistency | 0.249534 | 0.197941 | 0.202343 | 0.200356 | 0.205110 | 0.202343 |
+| Shared calls | 0.117202 | 0.117295 | 0.135912 | 0.190360 | 0.150969 | 0.135912 |
 
 The `--memory` option starts five additional processes per input. On macOS,
 `wait4` supplies the peak resident set of each child in bytes. Each peak
@@ -50,9 +50,9 @@ The benchmark also supports Linux, where it converts KiB to bytes.
 
 | Input | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Median MiB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Consistency | 16,908,288 | 16,875,520 | 17,006,592 | 17,334,272 | 16,924,672 | 16.14 |
-| Shared calls | 13,238,272 | 13,352,960 | 13,352,960 | 13,254,656 | 13,271,040 | 12.66 |
-| Full-width control | 13,320,192 | 13,434,880 | 13,303,808 | 13,320,192 | 13,336,576 | 12.70 |
+| Consistency | 16,760,832 | 16,678,912 | 16,711,680 | 16,908,288 | 16,924,672 | 15.98 |
+| Shared calls | 13,320,192 | 13,221,888 | 13,254,656 | 13,320,192 | 13,238,272 | 12.64 |
+| Full-width control | 13,352,960 | 13,336,576 | 13,434,880 | 13,336,576 | 13,434,880 | 12.73 |
 
 The benchmark checks the serial stream digest of the consistency proof and
 the exact verdict, rounds and work of each successful run. Use `--paired`
