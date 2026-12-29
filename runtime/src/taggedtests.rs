@@ -22,7 +22,7 @@ fn compare(machine: &SerialMachine, bits: &[bool], accept: bool) -> Result<()> {
         for (pair, source) in net.next.iter().zip(&reference.next_pairs) {
             let i = reference.agents[source.left_agent].symbol.0;
             let j = reference.agents[source.right_agent].symbol.0;
-            assert_eq!(rules.index[(i << 10) | j], pair.rule + 1);
+            assert_eq!(rules.index[i * rules.width + j], pair.rule + 1);
         }
         let count = net.round(&rules)?;
         assert_eq!(count, reference.reduce_round());
@@ -170,7 +170,7 @@ fn moved_slot_can_point_back_into_the_pair() -> Result<()> {
         )
         .unwrap();
     let rules = Rules::compile(&system)?;
-    assert_ne!((rules.index[(x.0 << 10) | y.0] - 1) as u8, 0);
+    assert_ne!((rules.index[x.0 * rules.width + y.0] - 1) as u8, 0);
     let mut net = Net {
         words: vec![ROOT; 2],
         ..Net::default()
@@ -225,7 +225,10 @@ fn long_replacements_preserve_every_symbol_and_wire() -> Result<()> {
         };
         system.add_rule(x, y, graph).unwrap();
         let rules = Rules::compile(&system)?;
-        assert_eq!((rules.index[(x.0 << 10) | y.0] - 1) as u8 != 0, specialized);
+        assert_eq!(
+            (rules.index[x.0 * rules.width + y.0] - 1) as u8 != 0,
+            specialized
+        );
 
         let mut net = Net {
             words: vec![ROOT; 6],
@@ -378,7 +381,7 @@ fn direct_splice_preserves_reused_auxiliaries() -> Result<()> {
             )
             .unwrap();
         let rules = Rules::compile(&system)?;
-        assert_ne!((rules.index[(x.0 << 10) | y.0] - 1) as u8, 0);
+        assert_ne!((rules.index[x.0 * rules.width + y.0] - 1) as u8, 0);
         let mut net = Net {
             words: vec![ROOT; 5],
             ..Net::default()
@@ -406,6 +409,71 @@ fn direct_splice_preserves_reused_auxiliaries() -> Result<()> {
             assert_eq!(net.words[peer], port);
             assert_eq!(net.words[port as usize], peer as u32);
         }
+    }
+    Ok(())
+}
+
+#[test]
+fn packed_interface_and_all_rules_match_json() -> Result<()> {
+    let source = SerialMachine::from_gzip(
+        &include_bytes!("../../inet/generated/combined_machine.json.gz")[..],
+    )?;
+    let restored = SerialMachine::from_combined_table()?;
+    let (header, compiled) = SerialMachine::packed(true)?;
+    let compiled = compiled.unwrap();
+    for m in [&restored, &header] {
+        assert_eq!(m.digits, source.digits);
+        assert_eq!(m.end, source.end);
+        assert_eq!(m.accept, source.accept);
+        assert_eq!(m.reject, source.reject);
+        assert_eq!(m.controller.agents, source.controller.agents);
+        assert_eq!(m.controller.wires, source.controller.wires);
+        assert_eq!(m.system.arities, source.system.arities);
+    }
+    assert!(header.system.rules.is_empty());
+    assert_eq!(source.system.rules.len(), restored.system.rules.len());
+    assert_eq!(source.system.rules.len(), compiled.table.len());
+    let reference = Rules::compile(&source.system)?;
+    assert_eq!(compiled.index.len(), source.system.arities.len().pow(2));
+    for (a, b) in reference.index.iter().zip(&compiled.index) {
+        assert_eq!(*a == 0, *b == 0);
+    }
+    for (&(x, y), graph) in &source.system.rules {
+        let copy = &restored.system.rules[&(x, y)];
+        assert_eq!(graph.agents, copy.agents);
+        assert_eq!(graph.wires, copy.wires);
+        let i = x.0 * compiled.width + y.0;
+        let j = y.0 * compiled.width + x.0;
+        let a = reference.index[i] - 1;
+        let b = compiled.index[i] - 1;
+        assert_eq!(compiled.index[i], compiled.index[j]);
+        assert_eq!(a & ((1 << 48) - 1), b & ((1 << 48) - 1));
+        let p = &reference.table[(a >> 48) as usize];
+        let q = &compiled.table[(b >> 48) as usize];
+        assert_eq!((p.left_arity, p.right_arity), (q.left_arity, q.right_arity));
+        assert_eq!(p.agents, q.agents);
+        assert_eq!(p.wires.len(), q.wires.len());
+        for (u, v) in p.wires.iter().flatten().zip(q.wires.iter().flatten()) {
+            assert_eq!((u.base, u.offset), (v.base, v.offset));
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn packed_capacity_fallback_matches_direct_and_reference() -> Result<()> {
+    let source = SerialMachine::from_gzip(
+        &include_bytes!("../../inet/generated/combined_machine.json.gz")[..],
+    )?;
+    let mut bits = xpr7::to_bits(b"Explicit PTSrk Proof Certificate v7\n\0")?;
+    let checker = CombinedChecker::load()?;
+    for accepted in [true, false] {
+        let reference = source.check(&bits)?;
+        assert_eq!(reference.0, accepted);
+        assert_eq!(SerialMachine::check_combined(&bits)?, reference);
+        assert_eq!(checker.check(&bits)?, reference);
+        assert_eq!(checker.check_with_limit(&bits, 0)?, reference);
+        bits.push(true);
     }
     Ok(())
 }

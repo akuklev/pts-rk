@@ -1,6 +1,9 @@
-use anyhow::{Context, Result, bail};
+use anyhow::{bail, Context, Result};
 use clap::{Args, Parser};
-use pts_rk_runtime::{serial::SerialMachine, xpr7};
+use pts_rk_runtime::{
+    serial::{CombinedChecker, SerialMachine},
+    xpr7,
+};
 use std::{
     fs,
     io::{self, Read, Write},
@@ -64,20 +67,14 @@ impl Input {
 }
 
 fn run(command: Cli) -> Result<ExitCode> {
-    let small = matches!(
-        &command,
-        Cli::CheckSmall(_) | Cli::CheckCombined(_) | Cli::CheckCombinedBits(_)
-    );
+    let small = matches!(&command, Cli::CheckSmall(_));
     let (bits, machine) = match command {
         Cli::Check(input) | Cli::CheckSmall(input) => (
             xpr7::to_bits(&input.read()?)?,
             SerialMachine::from_compact_table()?,
         ),
-        Cli::CheckCombined(input) => (
-            xpr7::to_bits(&input.read()?)?,
-            SerialMachine::from_combined_table()?,
-        ),
-        Cli::CheckCombinedBits(input) => (input.bits()?, SerialMachine::from_combined_table()?),
+        Cli::CheckCombined(input) => return launch_combined(&xpr7::to_bits(&input.read()?)?),
+        Cli::CheckCombinedBits(input) => return launch_combined(&input.bits()?),
         Cli::CheckBits(input) => (input.bits()?, SerialMachine::from_compact_table()?),
         Cli::CheckTreeBits(input) => (input.bits()?, SerialMachine::from_tree_table()?),
         Cli::Convert(input) => {
@@ -94,9 +91,25 @@ fn run(command: Cli) -> Result<ExitCode> {
     } else {
         machine.check(&bits)?
     };
+    report(start, bits.len(), accept, stats)
+}
+
+fn launch_combined(bits: &[bool]) -> Result<ExitCode> {
+    let checker = CombinedChecker::load()?;
+    let start = Instant::now();
+    let (ok, stats) = checker.check(bits)?;
+    report(start, bits.len(), ok, stats)
+}
+
+fn report(
+    start: Instant,
+    count: usize,
+    accept: bool,
+    stats: pts_rk_runtime::serial::SerialStats,
+) -> Result<ExitCode> {
     eprintln!(
         "{} bits, {} interactions, {} rounds, {:.3?} elapsed",
-        bits.len(),
+        count,
         stats.total_interactions,
         stats.rounds,
         start.elapsed()

@@ -27,6 +27,30 @@ four buckets using two key bits at a time. If only one bit remains,
 the pass uses two buckets. Replies from sibling subtrees join directly.
 To supply serial bits, use `check-bits` or `check-combined-bits`.
 
+## Loading the combined checker
+
+[Cargo's build script](build.rs) reads the [combined JSON table](../inet/generated/combined_machine.json.gz)
+and generates the embedded image under Cargo's output directory. It tracks
+the table and the [shared format limits](src/tagged/limits.rs). Building the
+runtime needs no separate packing step.
+
+The gzip stream contains a header with the serial interface and symbol
+arities, followed by 9,998 rules. Input labels are stored in increasing
+order, with the boundary ports permuted accordingly. Each wire endpoint
+uses one byte. Codes 0 through 23 refer to input slots. Port k of output
+agent i has code 24 + 13i + k, with port zero principal.
+
+`CombinedChecker::load()` decompresses the image, validates each rule
+and compiles it before releasing its temporary graph. The resulting
+checker can be reused. Each `check(bits)` starts with a fresh graph.
+`SerialMachine::check_combined(bits)` loads the checker for a single call.
+`SerialMachine::from_combined_table()` reconstructs the full table for
+inspection and for the standard backend when the tagged arena fills.
+
+The combined commands start their internal timer after input conversion and
+table loading, just before graph construction. The [benchmark](../inet/benchmark.py)
+times each entire process.
+
 ## How the interpreter stores a wire
 
 The [tagged interpreter](src/tagged.rs) uses one 32-bit word per auxiliary
@@ -36,15 +60,19 @@ symbol and a 21-bit arena address. A nullary agent needs no arena space.
 
 Joining two principals schedules a pair when their symbols have a rule.
 A lookup in either order gives the same 64-bit descriptor. It records
-the rule index, a wiring pattern and up to three output symbols. Each
-symbol has one row of 1,024 entries. The interpreter reads any additional
-output symbols from the rule.
+the rule index, a wiring pattern and up to three output symbols. The index
+has one row and one column per symbol. The combined checker has 609
+symbols, so this array takes 609 × 609 × 8 = 2,967,048 bytes. The
+interpreter reads any additional output symbols from the rule.
 
-For more than 1,024 symbols or an input too large for the tagged arena,
-both commands use the [standard interpreter](src/small.rs). It stores
-one extra word per agent for its symbol. If the tagged arena fills during
-reduction, the checker retries on the original bits with this interpreter.
-Only the completed reduction contributes to the reported counts.
+The embedded image supports up to 1,024 symbols. For an input too
+large for the tagged arena, the combined checker reconstructs the table
+for the [standard interpreter](src/small.rs), which stores one extra
+word per agent for its symbol. If the arena fills during reduction,
+the checker retries on the original bits. Only the completed reduction
+contributes to the reported counts. For a table supplied separately,
+`SerialMachine::check_small` also selects the standard interpreter
+when there are more than 1,024 symbols.
 
 ## Dispatch and tests
 
@@ -63,9 +91,12 @@ round with several pairs it only takes pairs from the current queue. A
 new pair waits for the next round. A sequence of rounds with one pair
 each can run directly, counting each interaction and each round.
 
-Verify both generated dispatchers and run the complete suite, including
-the proof and a version with an altered rank. Omit `--check` to regenerate
-both dispatchers.
+The tests compare every packed rule against the JSON table, including
+the interface, both input orders, compiled descriptors and all missing
+rules. They also force the capacity fallback on accepted and rejected
+streams. Verify both generated dispatchers and run the complete suite,
+including the proof and a version with an altered rank. Omit `--check`
+to regenerate both dispatchers.
 
 ```sh
 python3 runtime/generate_dispatch.py --check

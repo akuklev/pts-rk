@@ -1,5 +1,6 @@
+pub use crate::tagged::CombinedChecker;
 use crate::{GraphTemplate, InteractionNet, InteractionSystem, SymbolId};
-use anyhow::{Context, Result, ensure};
+use anyhow::{ensure, Context, Result};
 use flate2::read::GzDecoder;
 use std::io::Read;
 
@@ -21,11 +22,6 @@ pub struct SerialMachine {
 impl SerialMachine {
     pub fn from_compact_table() -> Result<Self> {
         Self::from_gzip(&include_bytes!("../../inet/generated/compact_machine.json.gz")[..])
-    }
-
-    /// Experimental combined machine for the same compact serial input.
-    pub fn from_combined_table() -> Result<Self> {
-        Self::from_gzip(&include_bytes!("../../inet/generated/combined_machine.json.gz")[..])
     }
 
     pub fn from_tree_table() -> Result<Self> {

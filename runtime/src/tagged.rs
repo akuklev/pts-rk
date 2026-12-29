@@ -12,6 +12,8 @@ use crate::{
 use anyhow::{ensure, Context, Result};
 
 mod dispatch;
+mod limits;
+use limits::*;
 
 #[derive(Debug)]
 struct Capacity;
@@ -38,10 +40,6 @@ fn principal(base: u32, symbol: u32) -> u32 {
 fn label(edge: u32) -> u32 {
     (edge ^ PRINCIPAL) >> BITS
 }
-
-const MAX_ARITY: usize = 12;
-const MAX_REPLACEMENT: usize = 15;
-const MAX_SYMBOLS: usize = 1024;
 
 #[derive(Clone, Copy)]
 struct Pair {
@@ -148,6 +146,7 @@ struct Rules {
     // with a 16-bit table offset above the 48-bit plan. Both symbol orders
     // have the same entry so lookup need not wait for pair orientation.
     index: Vec<u64>,
+    width: usize,
     table: Vec<Rule>,
 }
 
@@ -162,7 +161,7 @@ impl Rules {
     #[inline(always)]
     fn active_pair(&self, x: u32, i: u32, y: u32, j: u32) -> Option<Pair> {
         let (left, right) = if i < j { (x, y) } else { (y, x) };
-        let code = self.index[((i as usize) << 10) | (j as usize)];
+        let code = self.index[i as usize * self.width + j as usize];
         Some(Pair {
             left,
             right,
@@ -171,7 +170,7 @@ impl Rules {
     }
 
     fn compile(system: &InteractionSystem) -> Result<Self> {
-        let width = MAX_SYMBOLS;
+        let width = system.arities.len();
         ensure!(
             system.arities.len() <= MAX_SYMBOLS,
             "small checker supports at most {MAX_SYMBOLS} symbols"
@@ -185,45 +184,62 @@ impl Rules {
             "small checker supports auxiliary arities up to {MAX_ARITY}"
         );
 
-        let mut table = reserved(system.rules.len())?;
-        // Only valid symbols can occur on the high part of a lookup.
-        // Keep the 10-bit stride and omit every unused trailing row.
-        let cells = width * system.arities.len();
+        let table = reserved(system.rules.len())?;
+        // The two labels are bounded by the actual alphabet size.
+        let cells = width * width;
         let mut index = reserved(cells)?;
         index.resize(cells, 0);
+        let mut rules = Self {
+            index,
+            table,
+            width,
+        };
         for (&(left, right), graph) in &system.rules {
-            // The general scheduler breaks same-symbol ties by allocation ID.
-            // Distinct symbols make this order independent of arena recycling.
-            ensure!(
-                left < right,
-                "small checker requires distinct symbols in each active pair"
-            );
-            ensure!(
-                graph.agents.len() <= MAX_REPLACEMENT,
-                "small checker supports at most {MAX_REPLACEMENT} agents in a replacement"
-            );
-            let left_arity = system.arities[left.0];
-            let right_arity = system.arities[right.0];
-            let mut agents = reserved(graph.agents.len())?;
-            for sym in &graph.agents {
-                agents.push((sym.0 as u32, system.arities[sym.0] as u8));
-            }
-            let mut wires = reserved(graph.wires.len())?;
-            for wire in &graph.wires {
-                wires.push(wire.map(|port| Endpoint::compile(port, left_arity, &agents)));
-            }
-            let plan = Plan::compile(left_arity, right_arity, &agents, graph);
-            table.push(Rule {
-                left_arity,
-                right_arity,
-                agents,
-                wires,
-            });
-            let descriptor = ((table.len() as u64 - 1) << 48) + plan.0 + 1;
-            index[right.0 * width + left.0] = descriptor;
-            index[left.0 * width + right.0] = descriptor;
+            rules.insert(system, left, right, graph)?;
         }
-        Ok(Self { index, table })
+        Ok(rules)
+    }
+
+    fn insert(
+        &mut self,
+        system: &InteractionSystem,
+        left: crate::SymbolId,
+        right: crate::SymbolId,
+        graph: &crate::GraphTemplate,
+    ) -> Result<()> {
+        let width = self.width;
+        ensure!(self.index[right.0 * width + left.0] == 0, "duplicate rule");
+        // The general scheduler breaks same-symbol ties by allocation ID.
+        // Distinct symbols make this order independent of arena recycling.
+        ensure!(
+            left < right,
+            "small checker requires distinct symbols in each active pair"
+        );
+        ensure!(
+            graph.agents.len() <= MAX_REPLACEMENT,
+            "small checker supports at most {MAX_REPLACEMENT} agents in a replacement"
+        );
+        let left_arity = system.arities[left.0];
+        let right_arity = system.arities[right.0];
+        let mut agents = reserved(graph.agents.len())?;
+        for sym in &graph.agents {
+            agents.push((sym.0 as u32, system.arities[sym.0] as u8));
+        }
+        let mut wires = reserved(graph.wires.len())?;
+        for wire in &graph.wires {
+            wires.push(wire.map(|port| Endpoint::compile(port, left_arity, &agents)));
+        }
+        let plan = Plan::compile(left_arity, right_arity, &agents, graph);
+        self.table.push(Rule {
+            left_arity,
+            right_arity,
+            agents,
+            wires,
+        });
+        let descriptor = ((self.table.len() as u64 - 1) << 48) + plan.0 + 1;
+        self.index[right.0 * width + left.0] = descriptor;
+        self.index[left.0 * width + right.0] = descriptor;
+        Ok(())
     }
 }
 
@@ -468,15 +484,19 @@ impl SerialMachine {
 
     fn check_dense(&self, bits: &[bool]) -> Result<(bool, SerialStats)> {
         let rules = Rules::compile(&self.system)?;
-        let mut net = Net::input(self, &rules, bits)?;
+        self.checked_with(bits, &rules)
+    }
+
+    fn checked_with(&self, bits: &[bool], rules: &Rules) -> Result<(bool, SerialStats)> {
+        let mut net = Net::input(self, rules, bits)?;
         let mut stats = SerialStats::default();
         while !net.next.is_empty() {
             let (count, rounds) = if net.next.len() == 1 {
                 let pair = net.next.pop().unwrap();
-                let steps = net.step(&rules, pair, true)?;
+                let steps = net.step(rules, pair, true)?;
                 (steps, steps)
             } else {
-                (net.round(&rules)?, 1)
+                (net.round(rules)?, 1)
             };
             stats.total_interactions = stats
                 .total_interactions
@@ -506,3 +526,122 @@ impl SerialMachine {
 #[cfg(test)]
 #[path = "taggedtests.rs"]
 mod taggedtests;
+
+impl SerialMachine {
+    // The compressed image starts with the JSON interface followed by
+    // normalized rules. A boundary slot fits in 0..24. Remaining endpoints
+    // occupy blocks of thirteen ports, one per output agent. Validate each
+    // graph before emitting its descriptor, then release the template.
+    fn packed(fast: bool) -> Result<(Self, Option<Rules>)> {
+        use crate::{GraphTemplate, SymbolId};
+        use std::io::Read;
+        use TemplatePort::*;
+        let mut bytes = vec![];
+        flate2::read::GzDecoder::new(
+            &include_bytes!(concat!(env!("OUT_DIR"), "/combined.pack.gz"))[..],
+        )
+        .read_to_end(&mut bytes)?;
+        let mut data = bytes.as_slice();
+        fn word(data: &mut &[u8]) -> Result<usize> {
+            let mut k = [0; 2];
+            data.read_exact(&mut k)?;
+            Ok(u16::from_le_bytes(k) as usize)
+        }
+        fn port(k: u8) -> TemplatePort {
+            let i = k as usize;
+            if i < BOUNDARY {
+                return BoundarySlot(i);
+            }
+            let agent = (i - BOUNDARY) / STRIDE;
+            match (i - BOUNDARY) % STRIDE {
+                0 => PrincipalPort(agent),
+                n => AuxiliaryPort(agent, n - 1),
+            }
+        }
+        let length = word(&mut data)?;
+        let count = word(&mut data)?;
+        let mut machine = Self::from_json(data.split_off(..length).context("short header")?)?;
+        let system = &mut machine.system;
+        ensure!(
+            system.rules.is_empty(),
+            "expected an interface without rules"
+        );
+        let mut compiled = fast.then(|| Rules::compile(system)).transpose()?;
+        if let Some(ref mut rules) = compiled {
+            rules.table.try_reserve_exact(count)?;
+        }
+        for _ in 0..count {
+            let left = SymbolId(word(&mut data)?);
+            let right = SymbolId(word(&mut data)?);
+            let mut sizes = [0; 2];
+            data.read_exact(&mut sizes)?;
+            let mut graph = GraphTemplate::default();
+            for _ in 0..sizes[0] {
+                graph.agents.push(SymbolId(word(&mut data)?));
+            }
+            for _ in 0..sizes[1] {
+                let mut wire = [0; 2];
+                data.read_exact(&mut wire)?;
+                graph.wires.push(wire.map(port));
+            }
+            if let Some(ref mut rules) = compiled {
+                let a = system.arity(left).map_err(anyhow::Error::msg)?;
+                let b = system.arity(right).map_err(anyhow::Error::msg)?;
+                system
+                    .validate_graph(&graph, a + b)
+                    .map_err(anyhow::Error::msg)?;
+                rules.insert(system, left, right, &graph)?;
+            } else {
+                system
+                    .add_rule(left, right, graph)
+                    .map_err(anyhow::Error::msg)?;
+            }
+        }
+        ensure!(data.is_empty(), "trailing rule data");
+        Ok((machine, compiled))
+    }
+
+    /// Recover the full combined system for ordinary reduction or inspection.
+    pub fn from_combined_table() -> Result<Self> {
+        Ok(Self::packed(false)?.0)
+    }
+
+    /// Load the embedded combined checker and reduce one serial input.
+    pub fn check_combined(bits: &[bool]) -> Result<(bool, SerialStats)> {
+        CombinedChecker::load()?.check(bits)
+    }
+}
+
+/// A reusable combined checker. Only the serial interface and compiled
+/// rules stay live. Each call to [Self::check] allocates its own graph.
+pub struct CombinedChecker {
+    header: SerialMachine,
+    rules: Rules,
+}
+
+impl CombinedChecker {
+    /// Validate and compile the packed table one rule at a time.
+    pub fn load() -> Result<Self> {
+        let (header, rules) = SerialMachine::packed(true)?;
+        Ok(Self {
+            header,
+            rules: rules.context("missing compiled table")?,
+        })
+    }
+
+    /// Check the serial stream. An oversized graph can restart on the
+    /// standard backend using the original input and reconstructed table.
+    pub fn check(&self, bits: &[bool]) -> Result<(bool, SerialStats)> {
+        self.check_with_limit(bits, MASK as usize - 3)
+    }
+
+    fn check_with_limit(&self, bits: &[bool], limit: usize) -> Result<(bool, SerialStats)> {
+        if bits.len() <= limit {
+            match self.header.checked_with(bits, &self.rules) {
+                Err(e) if e.is::<Capacity>() => (),
+                result => return result,
+            }
+        }
+        SerialMachine::from_combined_table()?.check_standard(bits)
+    }
+}

@@ -13,6 +13,17 @@ def check(path):
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "rt") as stream:
         data = json.load(stream)
+    check_table(data)
+    tags, rules = data["symbols"], data["rules"]
+    print(
+        f"{path}: {len(tags)} symbols, {len(rules)} rules, "
+        f"max arity {max(t['arity'] for t in tags)}, "
+        f"max RHS agents {max(len(rule['agents']) for rule in rules)}"
+    )
+
+
+def check_table(data):
+    """Validate an explicit table, including an in-memory expansion."""
     require(data["format"] == "pts-rk-inet-v1", "unknown schema")
     require(data["width_multiplier"] == 2, "unexpected word width multiplier")
     tags = data["symbols"]
@@ -82,11 +93,6 @@ def check(path):
         data["output"]["accept"]["agents"]
         != data["output"]["reject"]["agents"],
         "identical answers",
-    )
-    print(
-        f"{path}: {len(tags)} symbols, {len(rules)} rules, "
-        f"max arity {max(t['arity'] for t in tags)}, "
-        f"max RHS agents {max(len(rule['agents']) for rule in rules)}"
     )
 
 

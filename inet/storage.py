@@ -3,10 +3,19 @@
 import argparse
 from collections import defaultdict
 import gzip
-from itertools import product
+from itertools import islice, product
 import json
 from pathlib import Path
 import struct
+import sys
+import zlib
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+if __package__:
+    from .verify import check_table
+else:
+    from verify import check_table
 
 EXPLICIT = "pts-rk-inet-v1"
 PACKED = "pts-rk-product-v1"
@@ -72,6 +81,12 @@ def unpack(packed):
     rules = []
     for wires, blocks in packed["patterns"]:
         for xs, ys, slots in blocks:
+            if not xs or not ys or len(rules) + len(xs) * len(ys) > packed["rule_count"]:
+                raise ValueError("invalid product dimensions")
+            for slot in slots:
+                if isinstance(slot, list):
+                    if not slot or slot[0] not in (0, 1) or len(slot) != 1 + len((xs, ys)[slot[0]]):
+                        raise ValueError("invalid output selector")
             for i, x in enumerate(xs):
                 for j, y in enumerate(ys):
                     agents = [v if isinstance(v, int) else v[1 + (i, j)[v[0]]] for v in slots]
@@ -84,6 +99,138 @@ def unpack(packed):
     result["rules"] = sorted(rules, key=lambda rule: rule["pair"])
     result["rule_count"] = result.pop("rule_count")
     return result
+
+
+COLUMNS = "pts-rk-product-columns-v1"
+# Boundary slots first, then 15 replacement agents with ports 0 through 12.
+PORTS = [[-1, p] for p in range(24)] + [list(divmod(i, 13)) for i in range(15 * 13)]
+PORT_CODE = {tuple(port): i for i, port in enumerate(PORTS)}
+
+
+def pack_columns(packed):
+    """Compress product rules by keeping fields of like kind together."""
+    columns = [[] for _ in range(10)]
+    edges, graph, blocks, nx, ny, nz, flags, left, right, labels = columns
+    for wires, rectangles in packed["patterns"]:
+        edges.append(len(wires))
+        for wire in wires:
+            for endpoint in wire:
+                port = tuple(endpoint)
+                if port not in PORT_CODE:
+                    raise ValueError(f"unencodable endpoint {port}")
+                graph.append(PORT_CODE[port])
+        blocks.append(len(rectangles))
+        for xs, ys, slots in rectangles:
+            nx.append(len(xs))
+            ny.append(len(ys))
+            nz.append(len(slots))
+            left.extend(xs)
+            right.extend(ys)
+            for slot in slots:
+                if isinstance(slot, int):
+                    flags.append(0)
+                    labels.append(slot)
+                else:
+                    flags.append(slot[0] + 1)
+                    labels.extend(slot[1:])
+
+    header = {k: v for k, v in packed.items() if k != "patterns"}
+    header["format"] = COLUMNS
+    body = bytearray(json.dumps(header, separators=(",", ":")).encode() + b"\n")
+    for i, column in enumerate(columns):
+        body.extend(struct.pack("<I", len(column)))
+        if i < 7:
+            body.extend(bytes(column))
+        else:
+            body.extend(v & 255 for v in column)
+            body.extend(v >> 8 for v in column)
+    return gzip.compress(body, compresslevel=9, mtime=0)
+
+
+def read_columns(data):
+    """Read ten counted columns. The three label columns have two byte planes."""
+    offset = 0
+    for i in range(10):
+        if len(data) - offset < 4:
+            raise ValueError("missing column length")
+        count, = struct.unpack_from("<I", data, offset)
+        offset += 4
+        end = offset + count * (1 if i < 7 else 2)
+        if end > len(data):
+            raise ValueError("truncated column")
+        values = data[offset:offset + count]
+        if i >= 7:
+            high = data[offset + count:end]
+            values = [a + 256 * b for a, b in zip(values, high)]
+        yield iter(values)
+        offset = end
+    if offset != len(data):
+        raise ValueError("trailing column data")
+
+
+def take(column, n):
+    result = list(islice(column, n))
+    if len(result) != n:
+        raise ValueError("missing column values")
+    return result
+
+
+def unpack_columns(header, data):
+    """Read a decompressed column file and recover ordinary product blocks."""
+    columns = list(read_columns(data))
+    edges, graph, blocks, nx, ny, nz, flags, left, right, labels = columns
+    patterns = []
+    try:
+        for n in edges:
+            wires = [[PORTS[next(graph)], PORTS[next(graph)]] for _ in range(n)]
+            rectangles = []
+            count = next(blocks)
+            if not count:
+                raise ValueError("empty product template")
+            for _ in range(count):
+                xs = take(left, next(nx))
+                ys = take(right, next(ny))
+                slots = []
+                outputs = next(nz)
+                if outputs > 15:
+                    raise ValueError("too many replacement agents")
+                for _ in range(outputs):
+                    flag = next(flags)
+                    if flag == 0:
+                        slots.append(next(labels))
+                    elif flag in (1, 2):
+                        length = len(xs) if flag == 1 else len(ys)
+                        slots.append([flag - 1, *take(labels, length)])
+                    else:
+                        raise ValueError("bad output selector")
+                rectangles.append([xs, ys, slots])
+            patterns.append([wires, rectangles])
+    except (StopIteration, IndexError) as error:
+        raise ValueError("truncated or invalid product columns") from error
+    if any(next(column, None) is not None for column in columns):
+        raise ValueError("unused column values")
+    return dict(header, format=PACKED, patterns=patterns)
+
+
+def decode(payload):
+    """Read explicit JSON, product JSON or a product header with binary columns."""
+    plain = gzip.decompress(payload)
+    header, separator, body = plain.partition(b"\n")
+    if separator and COLUMNS.encode() in header:
+        packed = json.loads(header)
+        if packed["format"] != COLUMNS or "patterns" in packed or "rules" in packed:
+            raise ValueError("invalid column header")
+        if not 0 < packed["rule_count"] <= 65535 or len(packed["symbols"]) > 65536:
+            raise ValueError("invalid column dimensions")
+        if any(not 0 <= t["arity"] <= 12 for t in packed["symbols"]):
+            raise ValueError("unsupported column arity")
+        return unpack(unpack_columns(packed, body))
+    table = json.loads(plain)
+    if table["format"] == PACKED:
+        return unpack(table)
+    if table["format"] != EXPLICIT:
+        raise ValueError("unknown table format")
+    return table
 
 
 # (column, 0) for a positive symbol, (number of columns + mask ID, base)
@@ -124,6 +271,60 @@ def make_index(table):
     width = (n + 7) // 8
     bitmaps = b"".join(mask.to_bytes(width, "little") for mask in pool)
     return directory + bitmaps
+
+
+def stripe_shape(table, data):
+    """The directory determines how many rows of five-byte pieces follow."""
+    size = len(table["symbols"])
+    columns = sum(tag["positive"] for tag in table["symbols"])
+    base = ENTRY.size * size
+    if (columns + 7) // 8 != 25 or len(data) < base:
+        raise ValueError("striped directory requires 25-byte bitmaps")
+    count = max(k for k, _ in ENTRY.iter_unpack(data[:base])) + 1 - columns
+    if not 0 < count <= size - columns:
+        raise ValueError("invalid number of bitmap IDs")
+    return base, count
+
+
+def pack_stripes(table, index):
+    base, count = stripe_shape(table, index)
+    if len(index) != base + count * 25:
+        raise ValueError("invalid bitmap length")
+    data = bytearray(index[:base])
+    for start in range(base, base + 25, 5):
+        pool = {}
+        ids = bytearray()
+        for i in range(start, len(index), 25):
+            piece = bytes(index[i:i + 5])
+            ids.append(pool.setdefault(piece, len(pool)))
+        data.append(len(pool) - 1)
+        data.extend(b"".join(pool))
+        data.extend(ids)
+    return bytes(data)
+
+
+def unpack_stripes(table, data):
+    pos, count = stripe_shape(table, data)
+    directory = data[:pos]
+    masks = [bytearray() for _ in range(count)]
+    for _ in range(5):
+        if pos == len(data):
+            raise ValueError("missing stripe")
+        length = data[pos] + 1
+        pos += 1
+        if pos + 5 * length + count > len(data):
+            raise ValueError("truncated stripe")
+        pool = data[pos:pos + 5 * length]
+        pos += 5 * length
+        for row, mask in enumerate(masks):
+            ident = data[pos + row]
+            if ident >= length:
+                raise ValueError("invalid stripe ID")
+            mask.extend(pool[5 * ident:5 * (ident + 1)])
+        pos += count
+    if pos != len(data):
+        raise ValueError("trailing stripe data")
+    return directory + b"".join(masks)
 
 
 def verify_index(table, data):
@@ -170,39 +371,64 @@ def compress(obj):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=SOURCE, help="ordinary or packed .json.gz")
+    parser.add_argument("--source", type=Path, default=SOURCE, help="ordinary or packed table")
     parser.add_argument("--pack", type=Path, help="write packed .json.gz")
+    parser.add_argument("--columns", type=Path, help="write columnar products .bin.gz")
     parser.add_argument("--unpack", type=Path, help="write ordinary .json.gz")
     parser.add_argument("--index", type=Path, help="write the binary lookup index")
+    parser.add_argument("--stripes", type=Path, help="write the striped lookup index")
+    parser.add_argument("--check-stripes", type=Path, help="check a striped file against the source")
     args = parser.parse_args()
-    paths = [p.resolve() for p in (args.source, args.pack, args.unpack, args.index) if p]
+    paths = [p.resolve() for p in vars(args).values() if p]
     if len(set(paths)) != len(paths):
         parser.error("use distinct paths for the source and each output")
 
-    with gzip.open(args.source) as stream:
-        table = json.load(stream)
-    if table["format"] == PACKED:
-        table = unpack(table)
-    elif table["format"] != EXPLICIT:
-        parser.error("unknown table format")
+    try:
+        table = decode(args.source.read_bytes())
+        check_table(table)
+        packed = pack(table)
+        payload = compress(packed)
+        restored = decode(payload)
+        if restored != table:
+            raise ValueError("expanded table differs from source")
+        patterns = packed["patterns"]
+        groups = sum(len(blocks) for _, blocks in patterns)
+        print(f"{len(patterns):,} wiring templates, {groups:,} product rules, {len(payload):,} gzip bytes")
+        print(f"Restored all {len(table['rules']):,} rules in order")
 
-    packed = pack(table)
-    payload = compress(packed)
-    restored = unpack(json.loads(gzip.decompress(payload)))
-    if restored != table:
-        raise ValueError("expanded table differs from source")
-    patterns = packed["patterns"]
-    groups = sum(len(blocks) for _, blocks in patterns)
-    print(f"{len(patterns):,} wiring templates, {groups:,} product rules, {len(payload):,} gzip bytes")
-    print(f"Restored all {len(table['rules']):,} rules in order")
-    index = make_index(restored)
-    verify_index(table, index)
-    if args.pack:
-        args.pack.write_bytes(payload)
-    if args.unpack:
-        args.unpack.write_bytes(compress(restored))
-    if args.index:
-        args.index.write_bytes(index)
+        # Keep the original file options usable on other table dimensions.
+        outputs = []
+        if args.pack:
+            outputs.append((args.pack, payload))
+        if args.columns or args.source == SOURCE:
+            columns = pack_columns(packed)
+            if decode(columns) != table:
+                raise ValueError("columnar expansion differs from source")
+            print(f"{len(columns):,} columnar gzip bytes")
+            if args.columns:
+                outputs.append((args.columns, columns))
+
+        index = make_index(restored)
+        if args.stripes or args.check_stripes or args.source == SOURCE:
+            stripes = pack_stripes(table, index)
+            if unpack_stripes(table, stripes) != index:
+                raise ValueError("striped expansion differs from index")
+            if args.check_stripes:
+                actual = unpack_stripes(table, args.check_stripes.read_bytes())
+                if actual != index:
+                    raise ValueError("striped file does not describe the supplied table")
+            print(f"{len(stripes):,} striped index bytes")
+            if args.stripes:
+                outputs.append((args.stripes, stripes))
+        verify_index(table, index)
+        if args.index:
+            outputs.append((args.index, index))
+        if args.unpack:
+            outputs.append((args.unpack, compress(restored)))
+        for path, data in outputs:
+            path.write_bytes(data)
+    except (ValueError, KeyError, TypeError, IndexError, OSError, EOFError, zlib.error) as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":
