@@ -4,7 +4,7 @@ from array import array
 from collections import deque
 
 
-def site_pairs(table, candidates):
+def site_pairs(table, candidates, *, boundary_masks=None):
     """Propagate principals from both sides of each possible interaction.
 
     Treat each position in a replacement as a site, shared across invocations
@@ -119,4 +119,9 @@ def site_pairs(table, candidates):
             visit(target[i], seen[x])
             i = link[i]
     print(f"Site analysis retained {len(boundaries)} of {len(rules)} candidate pairs")
+    if boundary_masks is not None:
+        # Keep the sending side of each boundary port, in original port order.
+        for pair, base in boundaries.items():
+            size = sum(arity[i] for i in pair)
+            boundary_masks[pair] = tuple(seen[base + 2*k] for k in range(size))
     return set(boundaries)

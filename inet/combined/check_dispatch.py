@@ -136,3 +136,28 @@ def check_dispatch(source, target, classes, triples, paths):
     assert (direct, routed, len(expanded)) == (7033, 3802, 287)
     assert direct + routed + len(expanded) == len(source["rules"])
     print("Classifier reactions (direct, coded, expanded)", direct, routed, len(expanded))
+    return observed
+
+
+def unused_pairs(classified, hosts, active, classes):
+    """Project site analysis through the independently recovered classifier.
+
+    Each active source pair uses either a direct interaction or a classifier
+    followed by the corresponding coded interaction. For a packed triple
+    the first output of the classifier is the code of its leading digit.
+    Compute the difference after sharing, since distinct pairs can coincide.
+    """
+    rules = {tuple(row["pair"]): row for row in classified["rules"]}
+    live = set()
+    for p, n in active:
+        if n in hosts:
+            first = (p, hosts[n])
+            live.add(first)
+            p = rules[first]["agents"][0]
+        live.add((p, n))
+    assert live <= rules.keys()
+
+    def project(pairs):
+        return {(classes[p], classes[n]) for p, n in pairs}
+
+    return project(rules) - project(live)

@@ -20,13 +20,15 @@ python3 inet/combined/build.py
 ```
 
 All three commands validate the inputs, check both symbol maps, exercise
-the reader, compare lookup and traversal graphs, and replay every
-specialized rule. They also check the wiring of the eight-port rules
-and the three entry reactions.
+the reader, compare lookup results and replay every specialized rule.
+They also check the wiring of the eight-port rules, the three entry
+reactions, the parallel word traversal and the final numbering of
+the interaction net.
+
 The comparison uses the complete uncompressed JSON. Filename and
 timestamp fields in gzip headers can vary. The generator refuses to run
 with Python assertions disabled. The expected JSON SHA-256 is
-`fbff4652cbcdbdeb16b55da5566a884c4ca27852b3253086a7b7ce5778b437d5`.
+`76e471eb27c50b7374ef51890d7ff625682f0c5a1441581ccfcef8fb10c40d0a`.
 
 | Stage | Symbols | Rules |
 |---|---:|---:|
@@ -49,9 +51,15 @@ with Python assertions disabled. The expected JSON SHA-256 is
 | Grouped labels | 604 | 9,822 |
 | Field carriers and split replacements | 607 | 9,980 |
 | Initial controller specialized on the first input agent | 608 | 9,983 |
+| Split replacements with more than 19 wires | 609 | 9,999 |
+| Removal of projected classifier pairs by allocation site | 609 | 9,959 |
+| Parallel traversal, concatenation and erasure with private controls | 620 | 9,997 |
+| Control sharing and final numbering | 609 | 9,997 |
 
-The final table has maximum auxiliary arity eight. A replacement has
-at most eight agents and 23 wires.
+The final table has maximum auxiliary arity eight. Each interaction
+creates at most eight agents with at most 26 auxiliary ports and
+33 ports in all. A replacement has at most 19 wires. The symbol numbers
+below refer to the indicated construction stages, before final numbering.
 
 ## Inputs and grouping
 
@@ -318,6 +326,88 @@ agent remains and uses that result directly. This handles a stream of
 zero bits. An encoded empty library begins with a bit and therefore
 enters through a digit rule.
 
+### Limiting the wiring of a replacement
+
+[wiring.py](wiring.py) splits the 35 replacements with more than 19 wires.
+A cut leaves the external boundary on the first side. Suppose the two
+sides contain *a* and *b* internal wires and *k* wires cross the cut.
+The first interaction needs *a* + *k* + 1 wires, including the wire
+joining the two new principals. The second needs *b* + *k*. Both
+counts must fit the limit, and neither interaction can create more
+than eight agents.
+
+For example, the replacement for `46/297` has 23 wires. Keep three agents
+and defer five. Five wires stay on the first side, ten on the second and
+eight cross. Two agents with four auxiliaries each carry those crossings.
+The first step uses 14 wires and the second uses 18.
+
+Eleven cuts use six existing rules to build their deferred graphs.
+The remaining cuts share 16 rules for one new positive symbol with
+distinct negative partners. For each cut the generator contracts the
+new pair and compares the resulting graph with the unsplit replacement,
+keeping every external slot fixed.
+
+The generator also repeats the allocation site analysis on the 11,122
+pairs entering classification. It retains 11,074. To project those
+pairs through a classifier, include the interaction with its wrapper
+and the interaction between the code and the control. For a packed
+triple, use the code for the exposed first digit. After grouping, 40
+physical pairs lie outside this projection and can be dropped.
+
+### Parallel word traversal
+
+[traverse.py](traverse.py) starts scanning a leaf before its predecessor
+has returned. The first leaf starts in a known state. At every other
+leaf the preceding answer selects one of six states. All six start with
+the same word scan, so the leaf can scan its digits or recognize padding
+while it waits. Only the continuation needs the selected state.
+
+At a fork, the left child's answer becomes the request to the right
+child. The data in that answer goes to a constructor that will join
+both children's results in order. To limit the number of simultaneous
+scans, the controller delays the right child on the path to the first
+leaf and at the first two fork levels of each right subtree opened
+from that path. Below those levels both children can start together.
+
+For example, consider a subtree below the delayed levels whose leaves
+are *a*, *b*, *c* and *d* in order. The scan of *d* may finish before
+that of *c*. The answer from *b* selects the continuation for *c*.
+Only when *c* returns can *d* apply its own continuation.
+
+**Concatenation.** At `17/426` and `17/427` the two producers build
+words with open tails. The first tail leads to the second word and
+the second tail to the suffix. A consumer can read the exposed prefix
+while both producers run. A packed triple of zeros emits three ordinary
+zero cells in the spelling required by the continuation.
+
+**Erasure.** At `16/418` the left subtree is erased before the right
+one starts. If the left child is itself a fork, its two children start
+erasing together. A join waits for both replies. The two erasers
+continue with control 418.
+
+[check_traversal.py](check_traversal.py) checks the three tree entry
+paths before label sharing. It computes the possible scan replies for
+both digit alphabets (41 and 34 symbols) and checks that all six
+continuations return an admissible answer. Open-graph comparisons
+cover 38 leaf cases, 1,014 small fork cases and 338 concatenations.
+To exercise forks below both delayed levels, the generator also
+compares 448 traversals and 224 erasures across all ordered tree
+shapes with five or six leaves.
+
+These checks use private symbols for the eleven new controls.
+Each then takes a nonpublic negative label of the right arity whose
+positive partners are disjoint from those of the new control.
+
+### Final numbering
+
+[ordering.py](ordering.py) reads [ordering.json](ordering.json), applies
+a permutation of the 609 symbols and reorders the replacement agents
+in 85 rules. The numbering favors layouts supported by the runtime.
+The consistency proof and two library examples supply frequencies
+that guide only the choice of numbering. The verifier checks a
+bijection on symbols and compares all 9,997 labelled replacement graphs,
+including disconnected components, with each boundary position fixed.
+
 ### Proof boundary
 
 Rocq proves [the source machine theorems](../../theories/ExplicitPTS/research/RadixPhysicalVerification.v),
@@ -341,8 +431,10 @@ recovery of every field after moving eight slots to a carrier. It also
 proves that both sides of the cut fit when there are at most sixteen
 crossings, and that joining the numbered ends restores the wire list up
 to orientation and permutation.
-Connecting the physical rules to these models
-remains open. This includes the entry conditions for lookup, the word
-and trie traversals, cleanup, workspace sizing, reachability after
-pruning and grouping, the simulation of cuts during concurrent
-reductions and the final schedule.
+
+Connecting the physical rules to these models remains open. This
+includes the entry conditions for lookup, word and trie traversals,
+cleanup, workspace sizing, reachability after pruning and grouping,
+and the simulation of cuts during concurrent reductions. The proof
+must also establish that early scans, concatenation and erasure give
+the expected results. A bound for the combined schedule is still needed.

@@ -18,7 +18,7 @@ TABLES = HERE.parent / "generated"
 OUTPUT = TABLES / "combined_machine.json.gz"
 
 from adaptive import optimize
-from check_dispatch import check_dispatch
+from check_dispatch import check_dispatch, unused_pairs
 from check_fanout import check_fanout
 from check_joins import check_joins
 from check_narrow import check_narrow
@@ -42,6 +42,10 @@ from unary import blocks, specialize
 
 sys.path.insert(0, str(HERE.parent))
 from verify import check
+from check_traversal import ingress, responses, tests
+from ordering import order
+from traverse import assign, traverse
+from wiring import factor, replay_all
 
 
 def load(path):
@@ -83,7 +87,8 @@ def build(args):
     pairs = possible_pairs(union)
     keep = {(classes[x], classes[y]) for x, y in pairs}
     assert (len(pairs), len(keep)) == (16881, 9226)
-    sites = site_pairs(union, pairs)
+    boundary_masks = {}
+    sites = site_pairs(union, pairs, boundary_masks=boundary_masks)
     cut = keep - {(classes[x], classes[y]) for x, y in sites}
     assert (len(sites), len(cut)) == (15994, 342)
     del initial, pairs, sites
@@ -129,7 +134,8 @@ def build(args):
     # The relay keeps generation order. Validate a sorted view.
     check_stage(dict(trimmed, rules=sorted(trimmed["rules"], key=lambda r: r["pair"])), "relay")
     check_entries(union, classes, grouped, trimmed)
-    del union, grouped
+    original_classes = classes
+    del grouped
 
     buffered = passes(trimmed)
     assert (len(buffered["symbols"]), len(buffered["rules"])) == (1146, 10788)
@@ -150,27 +156,48 @@ def build(args):
     classified = classify(partition)
     assert (len(classified["symbols"]), len(classified["rules"])) == (1254, 10028)
     check_stage(classified, "classified")
-    check_dispatch(partition, classified, GROUPS, TRIPLES, paths)
+    hosts = check_dispatch(partition, classified, GROUPS, TRIPLES, paths)
+    active = site_pairs(partition, possible_pairs(partition))
+    assert len(active) == 11074
     classes = regroup(classified)
     assert all(classes.count(classes[i]) == 1 for i in interface(classified))
     grouped = rename(classified, dict(enumerate(classes)), classified["rules"])
     assert (len(grouped["symbols"]), len(grouped["rules"])) == (604, 9822)
     check_stage(grouped, "grouped")
-    del partition, classified
+    unused = unused_pairs(classified, hosts, active, classes)
+    assert len(unused) == 40
+    ingress(union, [classes[i] for i in original_classes], boundary_masks)
+    del partition, classified, union, boundary_masks
 
     narrow = lower(grouped)
     check_stage(narrow, "narrow")
     check_narrow(grouped, narrow)
-    result = enter(narrow)
-    assert (len(result["symbols"]), len(result["rules"])) == (608, 9983)
+    entered = enter(narrow)
+    assert (len(entered["symbols"]), len(entered["rules"])) == (608, 9983)
+    assert hashlib.sha256(serialize(entered)).hexdigest() == (
+        "fbff4652cbcdbdeb16b55da5566a884c4ca27852b3253086a7b7ce5778b437d5"
+    )
+    wired = factor(entered, unused)
+    assert len(replay_all(entered, wired)) == 35
+    rows = [r for r in wired["rules"] if tuple(r["pair"]) not in unused]
+    assert len(rows) == 9959
+    source = dict(wired, rules=rows, rule_count=len(rows))
+    check_stage(source, "bounded")
+    parallel = traverse(source)
+    responses(parallel)
+    tests(source, parallel)
+    shared = assign(parallel)
+    check_stage(shared, "parallel")
+    result = order(shared)
+    assert (len(result["symbols"]), len(result["rules"])) == (609, 9997)
     assert max(t["arity"] for t in result["symbols"]) == 8
     assert max(len(r["agents"]) for r in result["rules"]) == 8
-    assert max(len(r["wires"]) for r in result["rules"]) == 23
+    assert max(len(r["wires"]) for r in result["rules"]) == 19
     assert all(list(r) == ["pair", "agents", "wires"] for r in result["rules"])
     payload = serialize(result)
     digest = hashlib.sha256(payload).hexdigest()
     print("Combined table JSON SHA-256", digest)
-    assert digest == "fbff4652cbcdbdeb16b55da5566a884c4ca27852b3253086a7b7ce5778b437d5"
+    assert digest == "76e471eb27c50b7374ef51890d7ff625682f0c5a1441581ccfcef8fb10c40d0a"
     return payload
 
 

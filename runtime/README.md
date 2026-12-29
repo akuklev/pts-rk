@@ -15,13 +15,20 @@ print `accept` and exit with code 0.
 | Command | Interaction net | Rounds | Interactions |
 | --- | --- | ---: | ---: |
 | `check-small` | Compact | 69,386,717 | 334,574,427 |
-| `check-combined` | Combined | 11,076,624 | 16,895,536 |
+| `check-combined` | Combined | 9,221,397 | 16,612,739 |
 
 `check-small` uses the rules of `check` with a compact representation of
 ports. The experimental `check-combined` reads one bit at a time, groups
 consecutive bits in pairs and builds words with open tails. A consumer
 can start reading the first bit of a copy while the producer appends the
 rest. The interaction net keeps full words if any upper half contains a one.
+
+In the [parallel word traversal](../inet/combined/README.md#parallel-word-traversal),
+each leaf can scan its word while it waits for the preceding answer.
+That answer selects which continuation to apply to the scan result.
+A fork joins the two results in order. The network also streams
+concatenations and overlaps the erasure of sibling subtrees.
+
 For several declarations a stable radix pass groups the requests into
 four buckets using two key bits at a time. If only one bit remains,
 the pass uses two buckets. Replies from sibling subtrees join directly.
@@ -35,7 +42,7 @@ the table and the [shared format limits](src/tagged/limits.rs). Building the
 runtime needs no separate packing step.
 
 The gzip stream contains a header with the serial interface and symbol
-arities, followed by 1,956 wirings for 9,983 rules. The two input labels
+arities, followed by 1,765 wirings for 9,997 rules. The two input labels
 are stored in increasing order, with the boundary ports permuted accordingly.
 Each wire endpoint uses one byte. Codes 0 through 23 refer to input slots. Port k of output
 agent i has code 24 + 13i + k, with port zero principal.
@@ -49,7 +56,7 @@ byte 2(jn + i) of that group's label block.
 `CombinedChecker::load()` validates the first graph of each group. Later
 rows must have the same total number of input auxiliaries and the same
 arity at every replacement position. This preserves the set of ports.
-The split between the two inputs varies in 159 groups, so each row is
+The split between the two inputs varies in 149 groups, so each row is
 compiled separately. The resulting checker can be reused. Each
 `check(bits)` starts with a fresh graph.
 `SerialMachine::check_combined(bits)` loads the checker for a single call.
@@ -70,8 +77,8 @@ symbol and a 21-bit arena address. A nullary agent needs no arena space.
 Joining two principals schedules a pair when their symbols have a rule.
 A lookup in either order gives the same 64-bit descriptor. It records
 the rule index, a wiring pattern and up to three output symbols. The index
-has one row and one column per symbol. The combined checker has 608
-symbols, so this array takes 608 × 608 × 8 = 2,957,312 bytes. The
+has one row and one column per symbol. The combined checker has 609
+symbols, so this array takes 609 × 609 × 8 = 2,967,048 bytes. The
 interpreter reads any additional output symbols from the rule.
 
 The embedded image supports up to 1,024 symbols. For an input too

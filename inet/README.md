@@ -11,7 +11,7 @@ use the same XPR7 converter.
 | Machine | Symbols | Rules | Maximum arity |
 | --- | ---: | ---: | ---: |
 | [Compact](generated/compact_machine.json.gz) | 740 | 8,761 | 12 |
-| [Combined](generated/combined_machine.json.gz) | 608 | 9,983 | 8 |
+| [Combined](generated/combined_machine.json.gz) | 609 | 9,997 | 8 |
 | [Tree](generated/tree_machine.json.gz) | 4,455 | 13,002 | 12 |
 
 ## Run a check
@@ -68,10 +68,10 @@ start. Newly formed pairs wait for the next round.
 
 Both file checkers accepted [consistency.xpr](../explicit/examples/consistency.xpr)
 (9,289 bytes, 731,880 serial bits). The compact machine took 334,574,427
-interactions and 69,386,717 rounds. The combined machine took 16,895,536
-interactions and 11,076,624 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=12)
-reports the combined checker’s results for this proof and a library of shared statements. The
-[benchmark record](measurements.md) includes the five individual timings for each file.
+interactions and 69,386,717 rounds. The combined machine took 16,612,739
+interactions and 9,221,397 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf)
+explains how the interaction net checks this proof and a library of
+shared statements. See the [benchmark record](measurements.md) for timings.
 
 ## Regenerate the tables
 
@@ -106,8 +106,9 @@ dispatch index. The exported JSON lists the resulting rules explicitly.
 
 The [combined generator](combined/README.md) then uses Python 3.10 or
 later to join the two paths, validate the grouping and specialize short
-paths. It uses a checked-in intermediate compact export. See the linked
-instructions for regenerating that input.
+paths. It also checks the parallel traversal and the final numbering
+of the rules. It uses a checked-in intermediate compact export. See the
+linked instructions for regenerating that input.
 
 ## Verify a checkout
 
@@ -148,8 +149,13 @@ verify 125 join responses, compare 500 lookup trees, test 2,888 open graphs
 and replay 10,157 and 11,122 rules at successive stages of digit packing.
 The generator checks all 11,122 classifier cases. It compares 9,822 open
 graphs with their implementations in one to three interactions and checks
-the three ways to start the reader. Each symbol has at most eight auxiliary
-ports, and each replacement has at most eight agents.
+the three ways to start the reader. The [parallel traversal](combined/README.md#parallel-word-traversal)
+starts scanning a word while it waits for the preceding answer to select
+its continuation. The generator compares 38 leaf cases, 1,014 small fork
+cases and 338 concatenations on open graphs. On larger trees it compares
+448 traversals and 224 erasures. It checks all 9,997 rules under the
+final numbering. Each symbol has at most eight auxiliary ports.
+Each replacement has at most eight agents and 19 wires.
 [EightPorts](../theories/ExplicitPTS/research/EightPorts.v) proves that the
 field permutation and the numbered cut preserve the boundary connections.
 An end-to-end Rocq proof for the physical combined table remains open.

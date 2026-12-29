@@ -57,7 +57,7 @@ class StorageTests(unittest.TestCase):
         width = (sum(t["positive"] for t in self.table["symbols"]) + 7) // 8
         self.assertEqual(width, 24)
         masks = [bytes(self.index[i:i + width]) for i in range(start, len(self.index), width)]
-        self.assertEqual(len(masks), 309)
+        self.assertEqual(len(masks), 315)
         best = [(0, ())]
         for end in range(1, width + 1):
             choices = []
@@ -68,8 +68,8 @@ class StorageTests(unittest.TestCase):
                     size = 1 + length * len(pieces) + len(masks)
                     choices.append((cost + size, widths + (length,)))
             best.append(min(choices))
-        self.assertEqual(best[-1], (4154, storage.WIDTHS))
-        self.assertEqual(len(self.stripes), 4732)
+        self.assertEqual(best[-1], (4219, storage.WIDTHS))
+        self.assertEqual(len(self.stripes), 4797)
 
     @staticmethod
     def small_table(columns):
@@ -89,19 +89,27 @@ class StorageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "supplied table"):
             storage.check_stripes(table, index, changed)
 
+    def test_final_bitmap_bit(self):
+        # The last stripe contains one dictionary entry and two references.
+        # Its high bit is padding at 191 columns and a real column at 192.
+        for columns, error in ((191, "padding"), (192, "supplied table")):
+            table = self.small_table(columns)
+            index = storage.make_index(table)
+            stripes = bytearray(storage.pack_stripes(table, index))
+            stripes[-3] |= 0x80
+            with self.assertRaisesRegex(ValueError, error):
+                storage.check_stripes(table, index, stripes)
+
     def test_bad_stripe(self):
         # The first 256 of 417 bitmap IDs occupy a byte, the rest two bytes.
         start = 256 + 2 * 161
         first = start + 1 + storage.WIDTHS[0] * (self.stripes[start] + 1)
-        last = start
-        for width in storage.WIDTHS[:-1]:
-            last += 1 + width * (self.stripes[last] + 1) + 309
         for data in (self.stripes[:start - 1], self.stripes[:start],
                      self.stripes[:-1], self.stripes + bytes(1)):
             with self.assertRaises(ValueError):
                 storage.unpack_stripes(self.table, data)
         for offset, error in ((0, "bitmap IDs"), (257, "bitmap IDs"),
-                              (first, "stripe ID"), (last + storage.WIDTHS[-1], "padding")):
+                              (first, "stripe ID")):
             invalid = bytearray(self.stripes)
             invalid[offset] = 255
             with self.assertRaisesRegex(ValueError, error):
