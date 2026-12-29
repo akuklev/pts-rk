@@ -529,19 +529,24 @@ mod taggedtests;
 
 impl SerialMachine {
     // The compressed image starts with the JSON interface followed by
-    // normalized rules. A boundary slot fits in 0..24. Remaining endpoints
+    // normalized wiring groups. A boundary slot fits in 0..24. Remaining endpoints
     // occupy blocks of thirteen ports, one per output agent. Validate each
-    // graph before emitting its descriptor, then release the template.
+    // shape once and check that all labelings fit the shape.
     fn packed(fast: bool) -> Result<(Self, Option<Rules>)> {
-        use crate::{GraphTemplate, SymbolId};
         use std::io::Read;
-        use TemplatePort::*;
         let mut bytes = vec![];
         flate2::read::GzDecoder::new(
             &include_bytes!(concat!(env!("OUT_DIR"), "/combined.pack.gz"))[..],
         )
         .read_to_end(&mut bytes)?;
-        let mut data = bytes.as_slice();
+        Self::read_image(&bytes, fast)
+    }
+
+    fn read_image(mut data: &[u8], fast: bool) -> Result<(Self, Option<Rules>)> {
+        use crate::{GraphTemplate, SymbolId};
+        use std::io::Read;
+        use TemplatePort::*;
+
         fn word(data: &mut &[u8]) -> Result<usize> {
             let mut k = [0; 2];
             data.read_exact(&mut k)?;
@@ -570,33 +575,85 @@ impl SerialMachine {
         if let Some(ref mut rules) = compiled {
             rules.table.try_reserve_exact(count)?;
         }
-        for _ in 0..count {
-            let left = SymbolId(word(&mut data)?);
-            let right = SymbolId(word(&mut data)?);
-            let mut sizes = [0; 2];
-            data.read_exact(&mut sizes)?;
+        // Wires and labels occupy separate regions. One group shares
+        // a list of endpoints. Each label position has its own column.
+        let mut length = [0; 4];
+        data.read_exact(&mut length)?;
+        let mut shapes = data
+            .split_off(..u32::from_le_bytes(length) as usize)
+            .context("short wiring list")?;
+        let mut remaining = count;
+        while remaining != 0 {
+            let n = word(&mut shapes)?;
+            ensure!(n > 0 && n <= remaining, "invalid group length");
+            remaining -= n;
+            let mut size = [0; 2];
+            shapes.read_exact(&mut size)?;
+            let agents = size[0] as usize;
+            ensure!(agents <= MAX_REPLACEMENT, "oversized replacement");
             let mut graph = GraphTemplate::default();
-            for _ in 0..sizes[0] {
-                graph.agents.push(SymbolId(word(&mut data)?));
-            }
-            for _ in 0..sizes[1] {
+            for _ in 0..size[1] {
                 let mut wire = [0; 2];
-                data.read_exact(&mut wire)?;
+                shapes.read_exact(&mut wire)?;
                 graph.wires.push(wire.map(port));
             }
-            if let Some(ref mut rules) = compiled {
-                let a = system.arity(left).map_err(anyhow::Error::msg)?;
-                let b = system.arity(right).map_err(anyhow::Error::msg)?;
-                system
-                    .validate_graph(&graph, a + b)
-                    .map_err(anyhow::Error::msg)?;
-                rules.insert(system, left, right, &graph)?;
-            } else {
-                system
-                    .add_rule(left, right, graph)
-                    .map_err(anyhow::Error::msg)?;
+            let columns = data
+                .split_off(..2 * n * (agents + 2))
+                .context("short label matrix")?;
+            // The first row validates every endpoint. Another labeling
+            // has the identical set of ports exactly when the boundary
+            // length and all output arities match. Input arities may
+            // split that boundary differently; insert compiles each split.
+            let mut arities = [0; MAX_REPLACEMENT];
+            let mut boundary = 0;
+            for row in 0..n {
+                let symbol = |column: usize| -> Result<SymbolId> {
+                    let i = 2 * (column * n + row);
+                    let x = u16::from_le_bytes([columns[i], columns[i + 1]]) as usize;
+                    ensure!(x < system.arities.len(), "invalid symbol");
+                    Ok(SymbolId(x))
+                };
+                let left = symbol(0)?;
+                let right = symbol(1)?;
+                let width = system.arities[left.0] + system.arities[right.0];
+                if row == 0 {
+                    boundary = width;
+                }
+                ensure!(width == boundary, "inconsistent boundary");
+                graph.agents.clear();
+                for (i, arity) in arities[..agents].iter_mut().enumerate() {
+                    let x = symbol(i + 2)?;
+                    if row == 0 {
+                        *arity = system.arities[x.0];
+                    }
+                    ensure!(
+                        *arity == system.arities[x.0],
+                        "inconsistent replacement arity"
+                    );
+                    graph.agents.push(x);
+                }
+                if let Some(ref mut rules) = compiled {
+                    if row == 0 {
+                        system
+                            .validate_graph(&graph, boundary)
+                            .map_err(anyhow::Error::msg)?;
+                    }
+                    rules.insert(system, left, right, &graph)?;
+                } else {
+                    system
+                        .add_rule(
+                            left,
+                            right,
+                            GraphTemplate {
+                                agents: graph.agents.clone(),
+                                wires: graph.wires.clone(),
+                            },
+                        )
+                        .map_err(anyhow::Error::msg)?;
+                }
             }
         }
+        ensure!(shapes.is_empty(), "trailing wiring data");
         ensure!(data.is_empty(), "trailing rule data");
         Ok((machine, compiled))
     }
@@ -620,7 +677,7 @@ pub struct CombinedChecker {
 }
 
 impl CombinedChecker {
-    /// Validate and compile the packed table one rule at a time.
+    /// Validate and compile the packed table one wiring group at a time.
     pub fn load() -> Result<Self> {
         let (header, rules) = SerialMachine::packed(true)?;
         Ok(Self {

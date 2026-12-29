@@ -51,13 +51,61 @@ class StorageTests(unittest.TestCase):
                     storage.decode(gzip.compress(header + b"\n" + changed))
             offset += count
 
-    def test_bad_stripe(self):
+    def test_stripe_layout(self):
+        # Find the cheapest split of every prefix under one-byte dictionary IDs.
         start = storage.ENTRY.size * len(self.table["symbols"])
-        first = start + 1 + 5 * (self.stripes[start] + 1)
-        invalid = self.stripes[:first] + bytes([255]) + self.stripes[first+1:]
-        for data in (self.stripes[:-1], self.stripes + bytes(1), invalid):
+        masks = [bytes(self.index[i:i + 25]) for i in range(start, len(self.index), 25)]
+        best = [(0, ())]
+        for end in range(1, 26):
+            choices = []
+            for begin, (cost, widths) in enumerate(best):
+                pieces = {mask[begin:end] for mask in masks}
+                if len(pieces) <= 256:
+                    width = end - begin
+                    size = 1 + width * len(pieces) + len(masks)
+                    choices.append((cost + size, widths + (width,)))
+            best.append(min(choices))
+        self.assertEqual(best[-1], (3975, storage.WIDTHS))
+        self.assertEqual(len(self.stripes), 4551)
+
+    def test_short_directory(self):
+        # Interleave the polarities and share a bitmap between rows 0 and 2.
+        signs = [False, True, False, True, False] + [True] * 191
+        table = dict(symbols=[dict(positive=s) for s in signs],
+                     rules=[dict(pair=[1, 0]), dict(pair=[3, 2]), dict(pair=[1, 4])])
+        index = storage.make_index(table)
+        stripes = storage.pack_stripes(table, index)
+        self.assertEqual(stripes[:3], bytes([0, 1, 0]))
+        self.assertEqual(storage.unpack_stripes(table, stripes), index)
+        # A reference to a different existing bitmap is valid syntax only.
+        changed = bytes([0, 1, 1]) + stripes[3:]
+        with self.assertRaisesRegex(ValueError, "supplied table"):
+            storage.check_stripes(table, index, changed)
+
+    def test_bad_stripe(self):
+        # The first 256 of 416 bitmap IDs occupy a byte, the rest two bytes.
+        start = 256 + 2 * 160
+        first = start + 1 + storage.WIDTHS[0] * (self.stripes[start] + 1)
+        last = start
+        for width in storage.WIDTHS[:-1]:
+            last += 1 + width * (self.stripes[last] + 1) + 300
+        for data in (self.stripes[:start - 1], self.stripes[:start],
+                     self.stripes[:-1], self.stripes + bytes(1)):
             with self.assertRaises(ValueError):
                 storage.unpack_stripes(self.table, data)
+        for offset, error in ((0, "bitmap IDs"), (257, "bitmap IDs"),
+                              (first, "stripe ID"), (last + 2, "padding")):
+            invalid = bytearray(self.stripes)
+            invalid[offset] = 255
+            with self.assertRaisesRegex(ValueError, error):
+                storage.unpack_stripes(self.table, invalid)
+
+    def test_full_directory_compatibility(self):
+        start = storage.ENTRY.size * len(self.table["symbols"])
+        legacy = self.index[:start] + storage.pack_masks(self.index[start:], struct.Struct("5s" * 5))
+        storage.check_stripes(self.table, self.index, legacy)
+        with self.assertRaises(ValueError):
+            storage.check_stripes(self.table, self.index, legacy[:-1])
 
 
 if __name__ == "__main__":

@@ -35,14 +35,24 @@ the table and the [shared format limits](src/tagged/limits.rs). Building the
 runtime needs no separate packing step.
 
 The gzip stream contains a header with the serial interface and symbol
-arities, followed by 9,998 rules. Input labels are stored in increasing
-order, with the boundary ports permuted accordingly. Each wire endpoint
+arities, followed by 1,878 wirings for 9,998 rules. The two input labels
+are stored in increasing order, with the boundary ports permuted accordingly.
+Each wire endpoint
 uses one byte. Codes 0 through 23 refer to input slots. Port k of output
 agent i has code 24 + 13i + k, with port zero principal.
 
-`CombinedChecker::load()` decompresses the image, validates each rule
-and compiles it before releasing its temporary graph. The resulting
-checker can be reused. Each `check(bits)` starts with a fresh graph.
+The wiring section gives the group size, replacement count, wire count and
+ordered endpoint pairs for each group. The label section stores each
+group by columns. The inputs come first, then one column per replacement
+agent. In a group of n rules the label in row i and column j starts at
+byte 2(jn + i) of that group's label block.
+
+`CombinedChecker::load()` validates the first graph of each group. Later
+rows must have the same total number of input auxiliaries and the same
+arity at every replacement position. This preserves the set of ports.
+The split between the two inputs varies in 157 groups, so each row is
+compiled separately. The resulting checker can be reused. Each
+`check(bits)` starts with a fresh graph.
 `SerialMachine::check_combined(bits)` loads the checker for a single call.
 `SerialMachine::from_combined_table()` reconstructs the full table for
 inspection and for the standard backend when the tagged arena fills.

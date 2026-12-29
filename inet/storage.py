@@ -3,7 +3,7 @@
 import argparse
 from collections import defaultdict
 import gzip
-from itertools import islice, product
+from itertools import accumulate, islice, product
 import json
 from pathlib import Path
 import struct
@@ -273,58 +273,104 @@ def make_index(table):
     return directory + bitmaps
 
 
-def stripe_shape(table, data):
-    """The directory determines how many rows of five-byte pieces follow."""
-    size = len(table["symbols"])
-    columns = sum(tag["positive"] for tag in table["symbols"])
-    base = ENTRY.size * size
-    if (columns + 7) // 8 != 25 or len(data) < base:
-        raise ValueError("striped directory requires 25-byte bitmaps")
-    count = max(k for k, _ in ENTRY.iter_unpack(data[:base])) + 1 - columns
-    if not 0 < count <= size - columns:
-        raise ValueError("invalid number of bitmap IDs")
-    return base, count
+# Fixed for the combined table. test_storage.py reproduces the minimum-cost split.
+WIDTHS = (3, 3, 2, 3, 6, 4, 2, 2)
+LAYOUT = struct.Struct("".join(f"{w}s" for w in WIDTHS))
 
 
-def pack_stripes(table, index):
-    base, count = stripe_shape(table, index)
-    if len(index) != base + count * 25:
-        raise ValueError("invalid bitmap length")
-    data = bytearray(index[:base])
-    for start in range(base, base + 25, 5):
+def stripe_shape(table):
+    signs = [symbol["positive"] for symbol in table["symbols"]]
+    n = sum(signs)
+    if (n + 7) // 8 != LAYOUT.size or not n < len(signs) <= 65536:
+        raise ValueError("striped index requires negative rows and 25-byte bitmaps")
+    return signs, n
+
+
+def pack_masks(masks, layout):
+    data = bytearray()
+    for stripe in zip(*layout.iter_unpack(masks)):
         pool = {}
-        ids = bytearray()
-        for i in range(start, len(index), 25):
-            piece = bytes(index[i:i + 5])
-            ids.append(pool.setdefault(piece, len(pool)))
+        ids = bytes(pool.setdefault(piece, len(pool)) for piece in stripe)
         data.append(len(pool) - 1)
         data.extend(b"".join(pool))
         data.extend(ids)
+    return data
+
+
+def pack_stripes(table, index):
+    """Keep only the bitmap IDs of negative symbols. Store the bitmaps by stripe."""
+    signs, n = stripe_shape(table)
+    start = len(signs) * ENTRY.size
+    if len(index) < start:
+        raise ValueError("truncated directory")
+    ids = [key - n for key, _ in ENTRY.iter_unpack(index[:start]) if key >= n]
+    if len(ids) != len(signs) - n or len(index) != start + (max(ids) + 1) * LAYOUT.size:
+        raise ValueError("invalid bitmap directory or length")
+    # IDs follow first occurrence, so the first 256 rows each need one byte.
+    data = bytearray(ids[:256])
+    rest = ids[256:]
+    data.extend(struct.pack(f"<{len(rest)}H", *rest))
+    data.extend(pack_masks(index[start:], LAYOUT))
     return bytes(data)
 
 
 def unpack_stripes(table, data):
-    pos, count = stripe_shape(table, data)
-    directory = data[:pos]
-    masks = [bytearray() for _ in range(count)]
-    for _ in range(5):
+    signs, n = stripe_shape(table)
+    rows = len(signs) - n
+    first = min(rows, 256)
+    pos = 2 * rows - first
+    if len(data) < pos:
+        raise ValueError("truncated bitmap directory")
+    ids = [*data[:first], *struct.unpack(f"<{rows - first}H", data[first:pos])]
+    count = 0
+    for ident in ids:
+        if ident > count:
+            raise ValueError("bitmap IDs out of order")
+        if ident == count:
+            count += 1
+
+    stripes = []
+    for width in WIDTHS:
         if pos == len(data):
             raise ValueError("missing stripe")
-        length = data[pos] + 1
-        pos += 1
-        if pos + 5 * length + count > len(data):
+        end = pos + 1 + width * (data[pos] + 1)
+        if end + count > len(data):
             raise ValueError("truncated stripe")
-        pool = data[pos:pos + 5 * length]
-        pos += 5 * length
-        for row, mask in enumerate(masks):
-            ident = data[pos + row]
-            if ident >= length:
-                raise ValueError("invalid stripe ID")
-            mask.extend(pool[5 * ident:5 * (ident + 1)])
-        pos += count
+        pool = [data[i:i + width] for i in range(pos + 1, end, width)]
+        stripes.append(map(pool.__getitem__, data[end:end + count]))
+        pos = end + count
     if pos != len(data):
         raise ValueError("trailing stripe data")
+    try:
+        masks = list(map(b"".join, zip(*stripes)))
+    except IndexError as error:
+        raise ValueError("invalid stripe ID") from error
+
+    # Offsets count all preceding rows, including repetitions of a bitmap.
+    bits = [int.from_bytes(mask, "little") for mask in masks]
+    if max(bits).bit_length() > n:
+        raise ValueError("nonzero bitmap padding")
+    sizes = [mask.bit_count() for mask in bits]
+    bases = list(accumulate(map(sizes.__getitem__, ids), initial=0))
+    if bases[-1] >= 65536:
+        raise ValueError("too many rules for the index")
+    positive = (ENTRY.pack(i, 0) for i in range(n))
+    negative = (ENTRY.pack(n + i, b) for i, b in zip(ids, bases))
+    directory = b"".join(next(positive if sign else negative) for sign in signs)
     return directory + b"".join(masks)
+
+
+def check_stripes(table, index, data):
+    """Verify a supplied file against the index computed from the rules."""
+    start = ENTRY.size * len(table["symbols"])
+    # The original unversioned file carried the full directory. Recognize it
+    # only by an exact match to the canonical encoding of this table.
+    if data.startswith(index[:start]):
+        legacy = index[:start] + pack_masks(index[start:], struct.Struct("5s" * 5))
+        if data == legacy:
+            return
+    if unpack_stripes(table, data) != index:
+        raise ValueError("striped file does not describe the supplied table")
 
 
 def verify_index(table, data):
@@ -414,9 +460,7 @@ def main():
             if unpack_stripes(table, stripes) != index:
                 raise ValueError("striped expansion differs from index")
             if args.check_stripes:
-                actual = unpack_stripes(table, args.check_stripes.read_bytes())
-                if actual != index:
-                    raise ValueError("striped file does not describe the supplied table")
+                check_stripes(table, index, args.check_stripes.read_bytes())
             print(f"{len(stripes):,} striped index bytes")
             if args.stripes:
                 outputs.append((args.stripes, stripes))

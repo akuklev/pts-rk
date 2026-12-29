@@ -18,8 +18,9 @@ use the same XPR7 converter.
 
 Run these commands from the repository root. Cargo uses the checked-in
 tables, so the build works without Rocq or OCaml. The [build script](../runtime/build.rs)
-packs the combined rules for the executable. The loader validates and compiles
-one rule at a time. Both orders of a pair address the same replacement.
+packs the combined rules for the executable. The loader validates one wiring
+per group and compiles each labeling separately. Both orders of a pair
+address the same replacement.
 
 ```sh
 cargo build --release --locked --manifest-path runtime/Cargo.toml
@@ -149,9 +150,10 @@ All 11,122 classifier cases are checked. An end-to-end Rocq proof
 for the physical combined table remains open.
 
 [RuleImage](../theories/ExplicitPTS/research/RuleImage.v) verifies the byte
-encoding, boundary ordering and index arithmetic. The [optional storage
-tool](storage.md) also packs products by columns, encodes the lookup masks in
-five-byte pieces and verifies every ordered pair of symbols.
+encoding, boundary ordering, column offsets, validity of shared wiring and
+index arithmetic. The [optional storage tool](storage.md) also packs products
+by columns, splits the lookup masks into eight stripes of varying widths
+and verifies every ordered pair of symbols.
 
 The generator builds dependencies with `-vos`, which skips opaque proof
 bodies. Full proof checking is a separate Rocq build. The theorem concerns

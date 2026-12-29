@@ -1,6 +1,6 @@
 //! Produce the embedded combined table from the canonical interaction graph.
-//! The header preserves the serial interface. Each normalized rule stores
-//! two labels, two counts, its output labels and pairs of one-byte endpoints.
+//! The header preserves the serial interface. Each wiring group stores
+//! its endpoint pairs once. Label columns supply the inputs and outputs.
 #![forbid(unsafe_code)]
 
 use flate2::{read::GzDecoder, write::GzEncoder, Compression};
@@ -56,19 +56,20 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     image.extend(u16::try_from(header.len())?.to_le_bytes());
     image.extend(u16::try_from(table.rule_count)?.to_le_bytes());
     image.extend(header);
+    // Group normalized wires first. Labels form a separate, transposed matrix.
+    let mut groups = std::collections::BTreeMap::<Vec<u8>, Vec<Vec<u16>>>::new();
     for rule in table.rules {
         let [x, y] = rule.pair;
         assert_ne!(x, y);
         let a = table.symbols[usize::from(x)].arity;
         let b = table.symbols[usize::from(y)].arity;
         assert!(rule.agents.len() <= MAX_REPLACEMENT);
-        image.extend(x.min(y).to_le_bytes());
-        image.extend(x.max(y).to_le_bytes());
-        image.push(u8::try_from(rule.agents.len())?);
-        image.push(u8::try_from(rule.wires.len())?);
-        for agent in &rule.agents {
-            image.extend(agent.to_le_bytes());
-        }
+        let mut labels = vec![x.min(y), x.max(y)];
+        labels.extend(&rule.agents);
+        let mut shape = vec![
+            u8::try_from(rule.agents.len())?,
+            u8::try_from(rule.wires.len())?,
+        ];
         for (i, k) in rule.wires.into_iter().flatten() {
             let code = if i == -1 {
                 // Match InteractionSystem::add_rule when swapping the inputs.
@@ -85,9 +86,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 assert!(k <= table.symbols[usize::from(rule.agents[i])].arity);
                 BOUNDARY + i * STRIDE + k
             };
-            image.push(u8::try_from(code)?);
+            shape.push(u8::try_from(code)?);
+        }
+        groups.entry(shape).or_default().push(labels);
+    }
+    let base = image.len();
+    image.extend(0u32.to_le_bytes());
+    let mut columns = Vec::new();
+    for (shape, rows) in groups {
+        image.extend(u16::try_from(rows.len())?.to_le_bytes());
+        image.extend(shape);
+        for col in 0..rows[0].len() {
+            for row in &rows {
+                columns.extend(row[col].to_le_bytes());
+            }
         }
     }
+    let length = u32::try_from(image.len() - base - 4)?;
+    image[base..base + 4].copy_from_slice(&length.to_le_bytes());
+    image.extend(columns);
     let path = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("combined.pack.gz");
     let mut gzip = GzEncoder::new(File::create(path)?, Compression::best());
     gzip.write_all(&image)?;

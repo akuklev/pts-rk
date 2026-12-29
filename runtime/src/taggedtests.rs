@@ -477,3 +477,37 @@ fn packed_capacity_fallback_matches_direct_and_reference() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn shared_wiring_allows_a_different_split_but_requires_the_same_ports() -> Result<()> {
+    // Symbols 1 and 2 have one auxiliary. The others have none.
+    let header = br#"{
+        "format":"pts-rk-inet-v1","rules":[],
+        "symbols":[{"arity":0},{"arity":1},{"arity":1},{"arity":0},{"arity":0}],
+        "input":{"digits":[1,2],"end":0,
+                 "controller":{"agents":[],"wires":[[[-1,0],[-1,1]]]}},
+        "output":{"accept":{"agents":[3],"wires":[[[-1,0],[0,0]]]},
+                  "reject":{"agents":[4],"wires":[[[-1,0],[0,0]]]}}
+    }"#;
+    let mut image = (header.len() as u16).to_le_bytes().to_vec();
+    image.extend(2u16.to_le_bytes());
+    image.extend(header);
+    image.extend(6u32.to_le_bytes());
+    // Two rows, one replacement, one wire from the boundary to its principal.
+    image.extend([2, 0, 1, 1, 0, BOUNDARY as u8]);
+    let offset = image.len();
+    // In the first row the right input provides the slot, in the second the left.
+    for id in [0u16, 1, 2, 3, 3, 4] {
+        image.extend(id.to_le_bytes());
+    }
+    for fast in [false, true] {
+        SerialMachine::read_image(&image, fast)?;
+        for (index, bad) in [(1, 0), (5, 1), (5, 5)] {
+            let mut changed = image.clone();
+            changed[offset + 2 * index] = bad;
+            assert!(SerialMachine::read_image(&changed, fast).is_err());
+        }
+        assert!(SerialMachine::read_image(&image[..image.len() - 1], fast).is_err());
+    }
+    Ok(())
+}

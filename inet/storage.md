@@ -36,7 +36,7 @@ source table. Use distinct paths for the source, striped input and outputs.
 | Product rules | 2,981 |
 | Concrete rules after expansion | 9,998 |
 | Column file, gzip level 9 on Python 3.13 | 47,014 bytes |
-| Striped lookup file | 7,021 bytes |
+| Striped lookup file | 4,551 bytes |
 | Ordered symbol pairs checked | 370,881 |
 
 ## Product rules
@@ -90,12 +90,35 @@ The directory takes 2,436 bytes. In the expanded index the bitmaps follow
 in ID order, each stored in 25 bytes with column zero at the low bit of
 the first byte.
 
-The striped file keeps the directory and divides each bitmap into five
-pieces of five bytes. Each position gets a dictionary of distinct pieces.
-The first dictionary has 154 entries, the second 198, the third 28, the
-fourth 69 and the fifth 167. Each stripe stores a one-byte count minus one,
-its dictionary and a one-byte reference for each of the 300 bitmaps.
-Concatenating the five selected pieces recovers a complete bitmap.
+### Storing the directory in 576 bytes
+
+The striped file stores only the bitmap ID of each negative symbol.
+The table gives each symbol's polarity, so counting earlier positive
+symbols recovers a column number. The offset of a negative row is the
+sum of the counts of set bits in all earlier negative rows. A bitmap
+shared by multiple rows contributes once for each occurrence.
+
+Assign bitmap IDs from zero in order of first use. The first 256 rows
+can only refer to IDs from 0 to 255. Store those IDs in one byte each
+and the remaining 160 in two bytes each, least significant byte first.
+One plus the largest ID gives the number of distinct bitmaps.
+
+### Storing the bitmaps in 3,975 bytes
+
+Split each bitmap into eight consecutive pieces of lengths 3, 3, 2, 3,
+6, 4, 2 and 2 bytes. Each position gets a dictionary of the distinct
+pieces in order of first occurrence. Each stripe stores a one-byte count
+minus one, its dictionary and a one-byte reference for each of the 300
+bitmaps. Concatenating the eight selected pieces recovers a bitmap.
+
+The layout is fixed for this table. The [layout test](test_storage.py)
+reproduces it by finding the smallest file for each prefix of the 25
+bytes. Suppose the last stripe has width w and contains d distinct
+pieces across the 300 bitmaps. If d is at most 256, add 1 + wd + 300
+bytes to the best cost for the preceding prefix. Start with zero bytes
+for the empty prefix and take the minimum over all eligible widths.
+
+### Looking up a pair
 
 A pair of equal polarity has no rule. Otherwise test the positive column
 in the negative row's bitmap. An unset bit means the rule is absent.
