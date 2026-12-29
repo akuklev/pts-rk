@@ -22,12 +22,12 @@ python3 inet/verify.py "$out/table.json.gz"
 
 | Quantity | Combined table |
 | --- | ---: |
-| Wiring templates | 1,263 |
-| Product rules | 1,882 |
-| Concrete rules after expansion | 9,994 |
-| Packed JSON, gzip level 9 on Python 3.13 | 48,418 bytes |
-| Binary lookup index | 16,160 bytes |
-| Ordered symbol pairs checked | 577,600 |
+| Wiring templates | 1,455 |
+| Product rules | 2,276 |
+| Concrete rules after expansion | 9,921 |
+| Packed JSON, gzip level 9 on Python 3.13 | 56,552 bytes |
+| Binary lookup index | 9,852 bytes |
+| Ordered symbol pairs checked | 603,729 |
 
 The two formats are independent. The Rust runtime still reads the ordinary
 table. The sizes above describe stored bytes and exclude any runtime costs.
@@ -51,15 +51,22 @@ symbol in that list.
 
 ## Lookup index
 
-The first 760 little-endian 16-bit integers map the original symbols to
-150 positive IDs followed by 610 negative IDs. The next 610 rows each
-occupy three little-endian 64-bit words. From the least significant bit
-upwards, each row contains a 150-bit membership mask, a 14-bit offset,
-a 7-bit count of the first 64 mask bits set and an 8-bit count of the
-first 128 mask bits set. The remaining bits are zero.
+The 187 positive symbols are columns. Each negative symbol has a bitmap
+whose set bits identify the columns with a rule. The 590 negative symbols
+use just 281 distinct bitmaps. Two rows can share a bitmap even if all
+their replacements differ.
 
-Same-polarity pairs and unset bits have no rule. For a present pair, add
-the offset, the count for the preceding words and the population count
-below the bit in its own word. The result is a zero-based ordinal in the
-list of rules sorted by negative input and then positive input. Reversing
-the two inputs gives the same lookup result.
+For each of the 777 symbols, the directory stores two little-endian 16-bit
+integers. A positive entry holds its column and zero. A negative entry
+holds 187 plus its bitmap ID and the number of rules in preceding negative
+rows. Columns and rows follow symbol ID order within each polarity.
+The directory takes 3,108 bytes. The bitmaps follow in ID order, each
+stored in 24 bytes with column zero at the low bit of the first byte.
+They occupy 6,744 bytes.
+
+A pair of equal polarity has no rule. Otherwise test the positive column
+in the negative row's bitmap. An unset bit means the rule is absent.
+For a set bit, count the set bits in lower-numbered columns and add
+the row's offset. The result is a zero-based ordinal in the list of rules
+sorted by negative input and then positive input. Reversing the inputs
+gives the same result.

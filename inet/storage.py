@@ -86,54 +86,71 @@ def unpack(packed):
     return result
 
 
+# (column, 0) for a positive symbol, (number of columns + mask ID, base)
+# for a negative symbol. The bitmaps follow the directory in mask ID order.
+ENTRY = struct.Struct("<HH")
+
+
 def make_index(table):
     symbols = table["symbols"]
     pos = [i for i, t in enumerate(symbols) if t["positive"]]
     neg = [i for i, t in enumerate(symbols) if not t["positive"]]
     n = len(pos)
-    if not 128 <= n <= 163 or len(symbols) > 65536 or len(table["rules"]) >= 2**14:
-        raise ValueError("table dimensions do not fit the three-word index format")
-    names = {symbol: i for i, symbol in enumerate(pos + neg)}
-    out = bytearray(struct.pack(f"<{len(symbols)}H", *(names[i] for i in range(len(symbols)))))
+    if not n or len(symbols) > 65536 or len(table["rules"]) >= 65536:
+        raise ValueError("table dimensions do not fit the index format")
+    columns = {symbol: i for i, symbol in enumerate(pos)}
     masks = defaultdict(int)
     for rule in table["rules"]:
         x, y = rule["pair"]
-        if not symbols[x]["positive"] or symbols[y]["positive"]:
+        if x not in columns or not 0 <= y < len(symbols) or y in columns:
             raise ValueError(f"incorrect input polarities for pair {(x, y)}")
-        masks[y] |= 1 << names[x]
+        masks[y] |= 1 << columns[x]
 
+    directory = bytearray(ENTRY.size * len(symbols))
+    for symbol, column in columns.items():
+        ENTRY.pack_into(directory, symbol * ENTRY.size, column, 0)
+
+    # Equal domains use the same bitmap, even if all their rules differ.
+    pool = {}
     base = 0
     for y in neg:
         mask = masks[y]
-        first = (mask & ((1 << 64) - 1)).bit_count()
-        second = (mask & ((1 << 128) - 1)).bit_count()
-        # Metadata above the mask holds a 14-bit offset and two prefix counts.
-        meta = base | (first << 14) | (second << 21)
-        out.extend((mask | (meta << n)).to_bytes(24, "little"))
+        mask_id = pool.setdefault(mask, len(pool))
+        ENTRY.pack_into(directory, y * ENTRY.size, n + mask_id, base)
         base += mask.bit_count()
-    return out
+    if base != len(table["rules"]):
+        raise ValueError("duplicate rule pair")
+
+    width = (n + 7) // 8
+    bitmaps = b"".join(mask.to_bytes(width, "little") for mask in pool)
+    return directory + bitmaps
 
 
 def verify_index(table, data):
     """Read the serialized bytes back and compare to an independent rule map."""
     size = len(table["symbols"])
     n = sum(t["positive"] for t in table["symbols"])
-    names = struct.unpack_from(f"<{size}H", data)
-    rows = list(struct.iter_unpack("<QQQ", data[2 * size:]))
+    start = ENTRY.size * size
+    width = (n + 7) // 8
+    if not width or len(data) < start or (len(data) - start) % width:
+        raise ValueError("invalid index length")
+    directory = list(ENTRY.iter_unpack(data[:start]))
+    masks = [
+        int.from_bytes(data[i:i + width], "little")
+        for i in range(start, len(data), width)
+    ]
+    if any(key >= n + len(masks) for key, _ in directory):
+        raise ValueError("invalid mask ID")
 
     def lookup(x, y):
-        i, j = sorted((names[x], names[y]))
-        if i >= n or j < n:
+        (column, _), (row, base) = sorted((directory[x], directory[y]))
+        if column >= n or row < n:
             return None
-        row = rows[j - n]
-        block, bit = divmod(i, 64)
-        word = row[block]
-        if not (word >> bit) & 1:
+        mask = masks[row - n]
+        bit = 1 << column
+        if not mask & bit:
             return None
-        meta = row[2] >> (n - 128)
-        base = meta & 16383
-        prefix = (0, (meta >> 14) & 127, (meta >> 21) & 255)[block]
-        return base + prefix + (word & ((1 << bit) - 1)).bit_count()
+        return base + (mask & (bit - 1)).bit_count()
 
     # Ordinals refer to rules sorted by negative and then positive symbol.
     pairs = sorted(tuple(rule["pair"][::-1]) for rule in table["rules"])
@@ -143,7 +160,8 @@ def verify_index(table, data):
     for x, y in product(range(size), repeat=2):
         if lookup(x, y) != expected.get((x, y)):
             raise ValueError(f"incorrect rule index for pair {(x, y)}")
-    print(f"Verified {size**2:,} ordered pairs including missing rules. Index bytes {len(data):,}")
+    print(f"Verified {size**2:,} ordered pairs including missing rules")
+    print(f"{len(masks):,} distinct masks, {len(data):,} index bytes")
 
 
 def compress(obj):
