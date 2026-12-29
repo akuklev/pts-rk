@@ -57736,6 +57736,117 @@ Proof. intros Good Align Safe Bound Cap Sz xs e views;set(kont:=c After[tail;atl
  - step1;eapply RadixBackendWire.link;[exact Run|];step1;step1;step1;step1;eapply RadixBackendWire.link;[apply append|fire].
  - apply charge,C0. Qed.
 Print Assumptions one.</pre>
+<h2 id="RadixFour"><a href="../theories/ExplicitPTS/research/RadixFour.v">RadixFour.v</a></h2>
+<pre>From Stdlib Require Import Arith.PeanoNat Lists.List Sorting.Permutation Sorting.Sorted.
+From PTSrk.ExplicitPTS.research Require Import RadixPartition RadixOrder.
+Set Implicit Arguments.
+
+(** The root receives four optional subtrees in numeric order.
+    A missing subtree needs no port in the packet. *)
+Section Four.
+Context {A : Type}.
+Local Abbreviation row := (list bool * A)%type.
+Local Abbreviation tree := (option (rope row)).
+Local Abbreviation half := (tree * tree)%type.
+
+<span id="RadixFour.combine_halves">Definition combine_halves (l r : half) : half :=</span>
+  (append (fst l) (fst r), append (snd l) (snd r)).
+
+<span id="RadixFour.separate">Definition separate (t : tree) : half :=</span>
+  match t with Some s =&gt; split_map pop_bit s | None =&gt; (None,None) end.
+
+<span id="RadixFour.separate_append">Lemma separate_append (l r : tree) :</span>
+  separate (append l r) = combine_halves (separate l) (separate r).
+Proof.
+  destruct l as [l|], r as [r|]; cbn [separate append split_map];
+    unfold combine_halves;
+    repeat match goal with
+    | |- context [split_map pop_bit ?s] =&gt; destruct (split_map pop_bit s) as [[|] [|]]
+    end; reflexivity.
+Qed.
+
+(** Consume the two low bits once per leaf. The first pair holds
+    buckets 0 and 1, the second holds buckets 2 and 3. *)
+<span id="RadixFour.buckets">Fixpoint buckets (t : rope row) : half * half :=</span>
+  match t with
+  | Leaf x =&gt;
+      let &#x27;(lo,y) := pop_bit x in
+      let &#x27;(hi,z) := pop_bit y in
+      let p := if lo then (None, Some (Leaf z)) else (Some (Leaf z), None) in
+      if hi then ((None,None),p) else (p,(None,None))
+  | Fork l r =&gt;
+      let &#x27;(a,b) := buckets l in
+      let &#x27;(c,d) := buckets r in
+      (combine_halves a c, combine_halves b d)
+  end.
+
+<span id="RadixFour.transpose">Definition transpose (l r : half) : half * half :=</span>
+  ((fst l, fst r), (snd l, snd r)).
+
+<span id="RadixFour.restricted">Theorem restricted t :</span>
+  buckets t =
+    let &#x27;(zero,one) := split_map pop_bit t in
+    transpose (separate zero) (separate one).
+Proof.
+  induction t as [x|l L r R].
+  - cbn [buckets split_map].
+    destruct (pop_bit x) as [lo y]. destruct lo;
+      cbn [separate split_map]; destruct (pop_bit y) as [[] z]; reflexivity.
+  - cbn [buckets split_map]. rewrite L,R.
+    destruct (split_map pop_bit l) as [a b], (split_map pop_bit r) as [c d].
+    rewrite !separate_append. reflexivity.
+Qed.
+
+<span id="RadixFour.join">Definition join (p : half) := append (fst p) (snd p).</span>
+
+<span id="RadixFour.two">Definition two (t : tree) : tree :=</span>
+  match t with
+  | Some s =&gt; let &#x27;(l,r) := buckets s in append (join l) (join r)
+  | None =&gt; None
+  end.
+
+<span id="RadixFour.one">Lemma one t : pass_map pop_bit t = join (separate t).</span>
+Proof.
+  destruct t as [t|]; [|reflexivity].
+  cbn [pass_map separate]. now destruct (split_map pop_bit t).
+Qed.
+
+<span id="RadixFour.two_passes">Theorem two_passes t :</span>
+  two t = pass_map pop_bit (pass_map pop_bit t).
+Proof.
+  destruct t as [t|]; [|reflexivity].
+  rewrite one. cbn [two pass_map]. rewrite restricted.
+  destruct (split_map pop_bit t) as [l r]. rewrite separate_append. reflexivity.
+Qed.
+
+<span id="RadixFour.sort">Fixpoint sort (w : nat) (t : tree) : tree :=</span>
+  match w with
+  | 0 =&gt; t
+  | 1 =&gt; pass_map pop_bit t
+  | S (S k) =&gt; sort k (two t)
+  end.
+
+<span id="RadixFour.exact_tree">Theorem exact_tree w t : sort w t = Nat.iter w (pass_map pop_bit) t.</span>
+Proof.
+  revert w t. fix IH 1. intros [|[|w]] t; try reflexivity.
+  cbn [sort]. rewrite (IH w), two_passes, !Nat.iter_succ_r. reflexivity.
+Qed.
+
+<span id="RadixFour.stable">Theorem stable (key : A -&gt; list bool) w t xs :</span>
+  opt_contents t = map (pending key 0) xs -&gt;
+  Forall (fun a =&gt; length (key a) &lt;= w) xs -&gt;
+  let ys := map (@snd (list bool) A) (opt_contents (sort w t)) in
+  Permutation xs ys /\ StronglySorted Nat.le (map (value key) ys) /\
+  forall k, filter (fun x =&gt; value key x =? k) ys = filter (fun x =&gt; value key x =? k) xs.
+Proof.
+  rewrite exact_tree. apply cursor_sort_correct.
+Qed.
+End Four.
+
+Print Assumptions restricted.
+Print Assumptions two_passes.
+Print Assumptions exact_tree.
+Print Assumptions stable.</pre>
 <h2 id="RadixFront"><a href="../theories/ExplicitPTS/research/RadixFront.v">RadixFront.v</a></h2>
 <pre>From Stdlib Require Import Arith.PeanoNat Lists.List Bool Lia.
 From PTSrk.ExplicitPTS Require Import NetWords NetBits NetAdd NetFrontRates NetBitVerdict NetUniform

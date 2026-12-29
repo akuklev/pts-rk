@@ -11,7 +11,7 @@ use the same XPR7 converter.
 | Machine | Symbols | Rules | Maximum arity |
 | --- | ---: | ---: | ---: |
 | [Compact](generated/compact_machine.json.gz) | 740 | 8,761 | 12 |
-| [Combined](generated/combined_machine.json.gz) | 626 | 9,924 | 12 |
+| [Combined](generated/combined_machine.json.gz) | 609 | 9,998 | 12 |
 | [Tree](generated/tree_machine.json.gz) | 4,455 | 13,002 | 12 |
 
 ## Run a check
@@ -65,8 +65,8 @@ start. Newly formed pairs wait for the next round.
 
 Both file checkers accepted [consistency.xpr](../explicit/examples/consistency.xpr)
 (9,289 bytes, 731,880 serial bits). The compact machine took 334,574,427
-interactions and 69,386,717 rounds. The combined machine took 16,734,023
-interactions and 10,917,729 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=10)
+interactions and 69,386,717 rounds. The combined machine took 16,761,519
+interactions and 10,944,160 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=10)
 reports the combined checker’s results for this proof and a library of shared statements. The
 [benchmark record](measurements.md) includes the five individual timings for each file.
 
@@ -133,16 +133,20 @@ and the [switch](../theories/ExplicitPTS/research/RadixSingleton.v) preserve the
 Boolean decision on every stream. [Deferred word endings](../theories/ExplicitPTS/research/DeferredBank.v)
 recover the exact bank. [Direct joins](../theories/ExplicitPTS/research/DirectJoin.v)
 return a merged payload in one contact per fork in a binary traversal.
+[Four-bucket partition](../theories/ExplicitPTS/research/RadixFour.v)
+proves that the two-bit traversal preserves the complete result tree,
+including key suffixes, the payloads and their order.
 [Whole-word routing](../theories/ExplicitPTS/research/WordRelay.v) gives each reader the
 nearest preceding writer. On well-sized records the replies agree in order
 with the digit sweeps, including the case of a missing writer.
 Rocq also gives [costs for synchronized erasure](../theories/ExplicitPTS/research/RadixEraseCosts.v).
-The [finite checks](combined/README.md#specialization-and-proof-boundary)
-replay 10,500 specialized rules before pruning, verify 125 join responses,
-compare 500 lookup trees and check 10,765 reactions through classification. An end-to-end Rocq proof
+The [finite checks](combined/README.md#classification-and-proof-boundary)
+verify 125 join responses, compare 500 lookup trees, test 2,888 open graphs
+and replay 10,157 and 11,122 rules at successive stages of digit packing.
+All 11,122 classifier cases are checked. An end-to-end Rocq proof
 for the physical combined table remains open.
 
-The [optional storage tool](storage.md) groups the 9,924 rules by wiring
+The [optional storage tool](storage.md) groups the 9,998 rules by wiring
 and verifies the lookup index on every ordered pair of symbols.
 
 The generator builds dependencies with `-vos`, which skips opaque proof
