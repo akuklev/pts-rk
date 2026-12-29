@@ -15,7 +15,7 @@ print `accept` and exit with code 0.
 | Command | Interaction net | Rounds | Interactions |
 | --- | --- | ---: | ---: |
 | `check-small` | Compact | 69,386,717 | 334,574,427 |
-| `check-combined` | Combined | 8,646,451 | 13,952,699 |
+| `check-combined` | Combined | 6,836,725 | 13,210,238 |
 
 `check-small` uses the rules of `check` with a compact representation of
 ports. The experimental `check-combined` reads one bit at a time, groups
@@ -26,7 +26,13 @@ defer two more zeros. The first and fifth words identify a single declaration,
 so the checker closes each word at 13 bits. On the library path it restores
 any deferred zeros.
 
-In the [parallel word traversal](../inet/combined/README.md#parallel-word-traversal),
+The [reader](../inet/combined/README.md#queued-reads-and-ordered-word-banks)
+can count ahead while a chain of readers consumes the bits. The checker
+pairs adjacent words into an ordered tree, carrying an unmatched tree
+forward at each level. A record walk passes the next field position
+right to left while the current scan still fills its result wire.
+
+In the [left-to-right word traversal](../inet/combined/README.md#parallel-word-traversal),
 each leaf can scan its word while it waits for the preceding answer.
 That answer selects which continuation to apply to the scan result.
 A fork joins the two results in order. The network also streams
@@ -47,10 +53,10 @@ To supply serial bits, use `check-bits` or `check-combined-bits`.
 and generates the embedded image under Cargo's output directory. It tracks
 the table and the [shared format limits](src/tagged/limits.rs). Building the
 runtime needs no separate packing step. The compressed image occupies
-52,120 bytes.
+52,243 bytes.
 
 The gzip stream contains a header with the serial interface and symbol
-arities, followed by 1,729 wirings for 9,994 rules. The two input labels
+arities, followed by 1,739 wirings for 9,944 rules. The two input labels
 are stored in increasing order, with the boundary ports permuted accordingly.
 Each wire endpoint uses one byte. Codes 0 through 23 refer to input slots. Port k of output
 agent i has code 24 + 13i + k, with port zero principal.
@@ -64,7 +70,7 @@ byte 2(jn + i) of that group's label block.
 `CombinedChecker::load()` validates the first graph of each group. Later
 rows must have the same total number of input auxiliaries and the same
 arity at every replacement position. This preserves the set of ports.
-The split between the two inputs varies in 168 groups, so each row is
+The split between the two inputs varies in 167 groups, so each row is
 compiled separately. The resulting checker can be reused. Each
 `check(bits)` starts with a fresh graph.
 `SerialMachine::check_combined(bits)` loads the checker for a single call.

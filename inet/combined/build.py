@@ -48,6 +48,9 @@ from direct_width import check_guard, check_reader_origins, guard_width
 from word_blocks import pack_words
 from check_blocks import check_domains, check_words
 from packet_codes import check_origins, reduce_table
+from queued_reader import stream_pairs
+from bank_walk import optimize as optimize_bank
+from check_bank_walk import check_bank_walk
 from traverse import assign, traverse
 from wiring import factor, replay_all
 
@@ -173,7 +176,7 @@ def build(args):
     ingress(union, [classes[i] for i in original_classes], boundary_masks)
     check_reader_origins(classified, classes)
     check_domains(union, partition, classes, original_classes)
-    del partition, union, boundary_masks
+    del partition, boundary_masks
 
     narrow = lower(grouped)
     check_stage(narrow, "narrow")
@@ -206,8 +209,15 @@ def build(args):
     check_origins(classified, classes, packed)
     coded = reduce_table(packed)
     check_stage(coded, "coded")
-    result = order(share_private(coded, len(shared["symbols"])))
-    assert (len(result["symbols"]), len(result["rules"])) == (609, 9994)
+    queued = stream_pairs(coded, classes, classified)
+    assert (len(queued["symbols"]), len(queued["rules"])) == (664, 9939)
+    check_stage(queued, "queued")
+    bank = optimize_bank(queued, union, classified, original_classes, classes)
+    assert (len(bank["symbols"]), len(bank["rules"])) == (689, 9944)
+    check_stage(bank, "bank")
+    check_bank_walk(queued, bank)
+    result = order(share_private(bank, len(shared["symbols"])))
+    assert (len(result["symbols"]), len(result["rules"])) == (609, 9944)
     assert max(t["arity"] for t in result["symbols"]) == 8
     assert max(len(r["agents"]) for r in result["rules"]) == 8
     assert max(len(r["wires"]) for r in result["rules"]) == 19
@@ -215,7 +225,7 @@ def build(args):
     payload = serialize(result)
     digest = hashlib.sha256(payload).hexdigest()
     print("Combined table JSON SHA-256", digest)
-    assert digest == "7c5ddd1936b0c37e7c73dc414c8a8e44e16b3314d528b66467f82e21958c5e5d"
+    assert digest == "7507062f90d2ce2b7e60e2b250132637e4a7d243b0396d7a35d4966b62d0cf13"
     return payload
 
 

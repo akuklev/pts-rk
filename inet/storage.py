@@ -273,7 +273,7 @@ def make_index(table):
     return directory + bitmaps
 
 
-# Fixed for the combined table. test_storage.py reproduces the minimum-cost split.
+# The file has no version header. Preserve the split for existing 24-byte masks.
 WIDTHS = (3, 3, 2, 3, 7, 3, 3)
 # The number of positive symbols identifies the layout without a file header.
 STRIPE_WIDTHS = {24: WIDTHS, 25: (3, 3, 2, 3, 6, 4, 2, 2)}

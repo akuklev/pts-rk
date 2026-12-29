@@ -29,7 +29,7 @@ check fixes every external wire while renumbering the interaction net.
 The comparison uses the complete uncompressed JSON. Filename and
 timestamp fields in gzip headers can vary. The generator refuses to run
 with Python assertions disabled. The expected JSON SHA-256 is
-`7c5ddd1936b0c37e7c73dc414c8a8e44e16b3314d528b66467f82e21958c5e5d`.
+`7507062f90d2ce2b7e60e2b250132637e4a7d243b0396d7a35d4966b62d0cf13`.
 
 | Stage | Symbols | Rules |
 |---|---:|---:|
@@ -62,7 +62,10 @@ with Python assertions disabled. The expected JSON SHA-256 is
 | Classifier for five controls | 656 | 10,143 |
 | Binary constructor codes | 656 | 10,094 |
 | Unary constructor codes | 656 | 9,994 |
-| Sharing private symbols and final numbering | 609 | 9,994 |
+| Queued pair reads and early counter disposal | 664 | 9,939 |
+| Carrying the last subtree and passing record positions | 684 | 9,932 |
+| Translating open word banks | 689 | 9,944 |
+| Sharing private symbols and final numbering | 609 | 9,944 |
 
 The final table has maximum auxiliary arity eight. Each interaction
 creates at most eight agents with at most 26 auxiliary ports and
@@ -467,9 +470,50 @@ field. A receiver can either consult the tag or use the shared response
 and erase the tag. Binary erasure consumes the tag before starting the
 two child erasers. The generator checks 187 binary and 534 unary replies.
 
+### Queued reads and ordered word banks
+
+[queued_reader.py](queued_reader.py) connects a chain of readers to the
+counter. A chunk of five outstanding pairs issues three readers taking
+one, two and two pairs, in that order. Each has three auxiliary wires
+for the saved prefix, the unread input and the resulting prefix. The
+counter can start on the next chunk before any of these readers finishes.
+Each complete pair goes on the front of the saved prefix. A premature end
+propagates a failure token to the boundary, even when the stream stops
+between readers. At a legal end, splitting and disposal of the counters
+can proceed independently. The generator checks the classified origins
+of all affected pairs and compares 510 reads and 158 counter reactions
+on open graphs.
+
+[bank_walk.py](bank_walk.py) pairs adjacent trees at each level and
+carries an unmatched tree forward. Only an empty bank has a blank root.
+The generator identifies the nine entries to the three source walks
+and checks their six images under both symbol maps. It retires 67 pairs
+exclusive to the displaced controls, including their specialized digits.
+
+Each digit alphabet uses the same eight position tokens. They form two
+cycles of four positions for the two choices of fields to scan. A walk
+goes from right to left. At a real leaf, the next position is known
+before the scan finishes. The walk passes that token on with a wire to
+the accumulator result. Another wire receives the rebuilt leaf. At
+each of the top two levels, the last token from the right child releases
+the left child. Below those levels both children can prepare their leaves
+as soon as they encounter the fork.
+
+The conversion between digit alphabets exposes the translated fork or
+leaf with open child wires. At the top two levels a signal from the left
+child starts the right one. Deeper forks launch both children, with the
+signal following the right edge. Every real word has a first digit.
+The empty root has its own reaction.
+
+[check_bank_walk.py](check_bank_walk.py) constructs forests of zero through
+33 leaves with a distinct word at each position. It compares 1,344 walks
+and 84 conversions on open graphs, including the blank root, both digit
+alphabets, single and repeated zero triples and all bracketings of two
+through six leaves. Twelve further comparisons enter through the callers.
+
 ### Final numbering
 
-[ordering.py](ordering.py) assigns each of the 47 private symbols a
+[ordering.py](ordering.py) assigns each of the 80 private symbols a
 nonpublic label of the same arity and polarity with disjoint partners.
 It updates the partner sets after every assignment, favoring labels
 that let negative symbols share lookup masks.
@@ -479,7 +523,7 @@ a permutation of the 609 symbols and reorders the replacement agents
 in 80 rules. The numbering favors layouts supported by the runtime.
 The consistency proof and two library examples supply frequencies
 that guide only the choice of numbering. The verifier checks a
-bijection on symbols and compares all 9,994 labelled replacement graphs,
+bijection on symbols and compares all 9,944 labelled replacement graphs,
 including disconnected components, with each boundary position fixed.
 
 ### Proof boundary
@@ -494,6 +538,10 @@ exact bank selection on decoded words and serial agreement for every input.
 the record bound, commutation of tag rewriting with shortening, recovery
 of the low halves and serial acceptance under the guarded choice of width.
 The counter may decline to shorten a word even when it would fit.
+[OrderedBank.v](../../theories/ExplicitPTS/research/OrderedBank.v) proves
+the leaf order, height and fork count. It verifies wire use and constructs
+the tree in at most 9q + 3 interactions from a chain of q words in the
+one-active-pair model of NetWords.
 [DirectJoin.v](../../theories/ExplicitPTS/research/DirectJoin.v) proves
 delivery, a saving of one interaction per fork and no increase in rounds
 for the abstract traversal.
@@ -514,7 +562,8 @@ Connecting the physical rules to these models remains open. This
 includes the entry conditions for lookup, word and trie traversals,
 cleanup, workspace sizing, reachability after pruning and grouping,
 and the simulation of cuts during concurrent reductions. The proof
-must also establish that the physical counter and pending ends implement
-the guarded choice and that early scans, private representations,
-concatenation and erasure give the expected results. A bound for the
+must also relate queued reads to the counter, justify the guarded choice
+of width and show that the consumers of unequal-height branches implement
+their folds even with open accumulators. Early scans, private representations,
+concatenation and erasure also require simulation proofs. A bound for the
 combined schedule is still needed.

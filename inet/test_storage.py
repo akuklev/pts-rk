@@ -57,7 +57,7 @@ class StorageTests(unittest.TestCase):
         width = (sum(t["positive"] for t in self.table["symbols"]) + 7) // 8
         self.assertEqual(width, 24)
         masks = [bytes(self.index[i:i + width]) for i in range(start, len(self.index), width)]
-        self.assertEqual(len(masks), 323)
+        self.assertEqual(len(masks), 327)
         best = [(0, ())]
         for end in range(1, width + 1):
             choices = []
@@ -68,8 +68,12 @@ class StorageTests(unittest.TestCase):
                     size = 1 + length * len(pieces) + len(masks)
                     choices.append((cost + size, widths + (length,)))
             best.append(min(choices))
-        self.assertEqual(best[-1], (4321, storage.WIDTHS))
-        self.assertEqual(len(self.stripes), 4899)
+        self.assertEqual(best[-1], (4409, (3, 3, 2, 2, 6, 4, 2, 2)))
+        # The unversioned decoder fixes the stripe boundaries. Keep that
+        # wire format and check both its actual size and the optimal bound.
+        self.assertEqual(storage.WIDTHS, (3, 3, 2, 3, 7, 3, 3))
+        self.assertEqual(len(self.stripes), 4994)
+        self.assertEqual(len(self.stripes) - (256 + 2 * 161) - best[-1][0], 7)
 
     @staticmethod
     def small_table(columns):

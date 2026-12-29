@@ -50,12 +50,12 @@ fn combined_bits_accepts_the_empty_file_and_rejects_trailing_data() {
     let accepted = run(&["check-combined-bits"], b"000111 000000 100000 000000\n");
     assert!(accepted.status.success());
     assert_eq!(accepted.stdout, b"accept\n");
-    assert!(String::from_utf8_lossy(&accepted.stderr).contains("5662 interactions, 4001 rounds"));
+    assert!(String::from_utf8_lossy(&accepted.stderr).contains("5659 interactions, 3963 rounds"));
 
     let rejected = run(&["check-combined-bits"], b"000111 000000 100000 000000 1\n");
     assert_eq!(rejected.status.code(), Some(1));
     assert_eq!(rejected.stdout, b"reject\n");
-    assert!(String::from_utf8_lossy(&rejected.stderr).contains("103 interactions, 103 rounds"));
+    assert!(String::from_utf8_lossy(&rejected.stderr).contains("98 interactions, 91 rounds"));
 }
 
 #[test]

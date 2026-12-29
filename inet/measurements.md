@@ -3,7 +3,7 @@
 Run the following commands at the repository root. The release executable
 embeds the rules packed by [Cargo](../runtime/build.rs). The checker
 loads and validates one replacement graph at a time. See the [loader
-example](../explicit/intnet-checker-exposition.pdf#page=12) for the port encoding.
+example](../explicit/intnet-checker-exposition.pdf#page=13) for the port encoding.
 
 ```sh
 cargo build --release --locked --manifest-path runtime/Cargo.toml
@@ -29,9 +29,9 @@ led to rejection.
 
 | Input | Serial bits | Internal bits per word | Rounds | Interactions |
 | --- | ---: | ---: | ---: | ---: |
-| Consistency | 731,880 | 13 | 8,646,451 | 13,952,699 |
-| Shared calls | 16,000 | 11 | 1,149,799 | 8,283,049 |
-| Full-width control | 16,240 | 20 | 1,338,545 | 8,523,315 |
+| Consistency | 731,880 | 13 | 6,836,725 | 13,210,238 |
+| Shared calls | 16,000 | 11 | 1,106,235 | 8,259,273 |
+| Full-width control | 16,240 | 20 | 1,291,819 | 8,500,401 |
 
 The consistency proof has 24,396 words of 30 bits. Each word fits in 13
 bits, and the two tags select the direct path. The library has 800 words
@@ -49,8 +49,8 @@ controls run outside the timed series.
 
 | Input | Batch 1 | Batch 2 | Batch 3 | Batch 4 | Batch 5 | Overall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Consistency | 0.179497 | 0.196634 | 0.193011 | 0.179254 | 0.214000 | 0.194594 |
-| Shared calls | 0.120977 | 0.114652 | 0.128875 | 0.106761 | 0.130146 | 0.123110 |
+| Consistency | 0.327698 | 0.193695 | 0.176058 | 0.168194 | 0.192663 | 0.188867 |
+| Shared calls | 0.138562 | 0.118693 | 0.106935 | 0.128592 | 0.116712 | 0.116747 |
 
 The `--memory` option starts another five processes per input in each batch.
 The table reports median peak resident size in MiB. On macOS, `wait4`
@@ -59,9 +59,9 @@ The peak includes the table, input, graph and the rest of the process.
 
 | Input | Batch 1 | Batch 2 | Batch 3 | Batch 4 | Batch 5 | Overall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Consistency | 13.92 | 13.94 | 13.89 | 14.11 | 14.22 | 13.98 |
-| Shared calls | 12.63 | 12.55 | 12.64 | 12.59 | 12.64 | 12.63 |
-| Full-width control | 12.55 | 12.55 | 12.53 | 12.53 | 12.52 | 12.53 |
+| Consistency | 14.05 | 13.88 | 13.98 | 13.97 | 14.14 | 13.98 |
+| Shared calls | 12.61 | 12.56 | 12.58 | 12.50 | 12.56 | 12.58 |
+| Full-width control | 12.42 | 12.53 | 12.47 | 12.55 | 12.52 | 12.50 |
 
 The benchmark checks the serial stream digest of the consistency proof and
 the exact verdict, rounds and work of each successful run. Use `--paired`

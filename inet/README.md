@@ -11,7 +11,7 @@ use the same XPR7 converter.
 | Machine | Symbols | Rules | Maximum arity |
 | --- | ---: | ---: | ---: |
 | [Compact](generated/compact_machine.json.gz) | 740 | 8,761 | 12 |
-| [Combined](generated/combined_machine.json.gz) | 609 | 9,994 | 8 |
+| [Combined](generated/combined_machine.json.gz) | 609 | 9,944 | 8 |
 | [Tree](generated/tree_machine.json.gz) | 4,455 | 13,002 | 12 |
 
 ## Run a check
@@ -68,8 +68,8 @@ start. Newly formed pairs wait for the next round.
 
 Both file checkers accepted [consistency.xpr](../explicit/examples/consistency.xpr)
 (9,289 bytes, 731,880 serial bits). The compact machine took 334,574,427
-interactions and 69,386,717 rounds. The combined machine took 13,952,699
-interactions and 8,646,451 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf)
+interactions and 69,386,717 rounds. The combined machine took 13,210,238
+interactions and 6,836,725 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf)
 explains how the interaction net checks this proof and a library of
 shared statements. See the [benchmark record](measurements.md) for timings.
 
@@ -142,6 +142,10 @@ Boolean decision on every stream. [Deferred word endings](../theories/ExplicitPT
 recover the exact bank. [DirectWidth](../theories/ExplicitPTS/research/DirectWidth.v)
 proves that the shorter width covers record positions, that the tag test
 commutes with shortening and that the guarded decision preserves acceptance.
+The [ordered word bank](../theories/ExplicitPTS/research/OrderedBank.v)
+preserves every word in order. With q positive, it has q − 1 forks and
+height ⌈log₂ q⌉. Its one-active-pair constructor takes at most 9q + 3
+interactions, including the empty case.
 [Direct joins](../theories/ExplicitPTS/research/DirectJoin.v)
 return a merged payload in one contact per fork in a binary traversal.
 [Four-bucket partition](../theories/ExplicitPTS/research/RadixFour.v)
@@ -163,8 +167,10 @@ cases and 338 concatenations on open graphs. On larger trees it compares
 448 traversals and 224 erasures. The [block checks](combined/README.md#word-blocks-and-trie-paths)
 include 387 block and trie reactions. The generator checks the paired
 radix packets on all 256 pairs of bucket shapes and the constructor
-codes on 721 replies. It checks all 9,994 rules under the
-final numbering. Each symbol has at most eight auxiliary ports.
+codes on 721 replies. The [queued reader and bank checks](combined/README.md#queued-reads-and-ordered-word-banks)
+exercise 668 reads and counter reactions, 34 forests, 1,344 record walks,
+84 conversions and 12 entry calls. The generator verifies all 9,944
+rules under the final numbering. Each symbol has at most eight auxiliary ports.
 Each replacement has at most eight agents and 19 wires.
 [EightPorts](../theories/ExplicitPTS/research/EightPorts.v) proves that the
 field permutation and the numbered cut preserve the boundary connections.
