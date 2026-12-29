@@ -27,9 +27,9 @@ led to rejection.
 
 | Input | Serial bits | Internal bits per word | Rounds | Interactions |
 | --- | ---: | ---: | ---: | ---: |
-| Consistency | 731,880 | 15 | 14,989,754 | 16,798,032 |
-| Shared calls | 16,000 | 11 | 1,515,554 | 12,424,084 |
-| Full-width control | 16,240 | 20 | 1,801,676 | 12,510,146 |
+| Consistency | 731,880 | 15 | 10,917,729 | 16,734,023 |
+| Shared calls | 16,000 | 11 | 1,268,257 | 10,444,721 |
+| Full-width control | 16,240 | 20 | 1,479,271 | 10,687,100 |
 
 ## Apple M1 Pro, macOS
 
@@ -38,8 +38,8 @@ The malformed and full-width controls run outside the timed series.
 
 | Input | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Median |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Consistency | 0.354742 | 0.322185 | 0.316805 | 0.326467 | 0.366009 | 0.326467 |
-| Shared calls | 0.216951 | 0.212699 | 0.193170 | 0.201870 | 0.204112 | 0.204112 |
+| Consistency | 0.247478 | 0.253992 | 0.245826 | 0.299532 | 0.261238 | 0.253992 |
+| Shared calls | 0.199704 | 0.163773 | 0.167734 | 0.163799 | 0.158013 | 0.163799 |
 
 The benchmark checks the serial stream digest of the consistency proof and
 the exact verdict, rounds and work of each successful run. Use `--paired`

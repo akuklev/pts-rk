@@ -100684,4 +100684,161 @@ Print Assumptions computed_roots_exact.
 Print Assumptions sparse_row_bound.
 Print Assumptions radix_sparse_roots_exact.
 Print Assumptions radix_padded_pair_exact.</pre>
+<h2 id="WordRelay"><a href="../theories/ExplicitPTS/research/WordRelay.v">WordRelay.v</a></h2>
+<pre>From Stdlib Require Import Lists.List Sorting.Permutation.
+From PTSrk.ExplicitPTS.research Require Import RadixPartition RadixInteraction
+  RadixWordScan RadixLookup RadixReplyMachine RadixReplyController
+  RadixReplyCollect RadixReplyValues RadixReplyRows.
+Import ListNotations.
+Set Implicit Arguments.
+
+(** A packet describes the ports left open by a nonempty subtree.
+    Only a subtree starting with a reader needs the preceding word.
+    Only a subtree containing a write can supply a new word. *)
+<span id="WordRelay.packet">Inductive packet :=</span>
+| Reads (deliver : word -&gt; result)
+| Both (deliver : word -&gt; result) (last : bits)
+| Writes (answers : result) (last : bits).
+
+<span id="WordRelay.receive_word">Definition receive_word p src :=</span>
+  match p with
+  | Reads f | Both f _ =&gt; f src
+  | Writes v _ =&gt; v
+  end.
+
+<span id="WordRelay.outgoing">Definition outgoing p (src : word) :=</span>
+  match p with
+  | Reads _ =&gt; src
+  | Both _ w | Writes _ w =&gt; Some w
+  end.
+
+(** These nine cases connect sockets without inspecting any word digits.
+    An unused writer output is discarded. *)
+<span id="WordRelay.connect">Definition connect (l r : packet) : packet :=</span>
+  match l, r with
+  | Reads f, Reads g =&gt; Reads (fun z =&gt; append (f z) (g z))
+  | Reads f, Both g y =&gt; Both (fun z =&gt; append (f z) (g z)) y
+  | Reads f, Writes b y =&gt; Both (fun z =&gt; append (f z) b) y
+  | Both f x, Reads g =&gt; Both (fun z =&gt; append (f z) (g (Some x))) x
+  | Both f x, Both g y =&gt; Both (fun z =&gt; append (f z) (g (Some x))) y
+  | Both f _, Writes b y =&gt; Both (fun z =&gt; append (f z) b) y
+  | Writes a x, Reads g =&gt; Writes (append a (g (Some x))) x
+  | Writes a x, Both g y =&gt; Writes (append a (g (Some x))) y
+  | Writes a _, Writes b y =&gt; Writes (append a b) y
+  end.
+
+<span id="WordRelay.connections">Theorem connections l r z :</span>
+  receive_word (connect l r) z =
+    append (receive_word l z) (receive_word r (outgoing l z)) /\
+  outgoing (connect l r) z = outgoing r (outgoing l z).
+Proof. destruct l, r; split; reflexivity. Qed.
+
+Section Table.
+Variables (vw : nat) (cmp home val : bits -&gt; bits).
+
+<span id="WordRelay.route">Fixpoint route (t : rope bits) : packet :=</span>
+  match t with
+  | Leaf q =&gt;
+      if ask q then Reads (fun z =&gt;
+        Some (Leaf (home q, read_payload vw cmp val q z)))
+      else Writes None q
+  | Fork l r =&gt; connect (route l) (route r)
+  end.
+
+<span id="WordRelay.answer_list">Definition answer_list xs z :=</span>
+  packets vw cmp home val xs (scan_words z (map emit xs)).
+
+<span id="WordRelay.scan_append">Lemma scan_append xs ys z :</span>
+  answer_list (xs ++ ys) z =
+  answer_list xs z ++ answer_list ys (fold_left latest (map emit xs) z).
+Proof.
+  unfold answer_list. revert z. induction xs as [|x xs IH]; intro z.
+  - reflexivity.
+  - cbn [app map fold_left scan_words packets].
+    rewrite IH. destruct (ask x); reflexivity.
+Qed.
+
+<span id="WordRelay.routed">Theorem routed t z :</span>
+  opt_contents (receive_word (route t) z) = answer_list (seq_of t) z /\
+  outgoing (route t) z = fold_left latest (map emit (seq_of t)) z.
+Proof.
+  revert z. induction t as [q|l L r R]; intro z.
+  - unfold answer_list. cbn [route seq_of map fold_left scan_words packets].
+    unfold emit. destruct (ask q); split; reflexivity.
+  - cbn [route seq_of].
+    destruct (connections (route l) (route r) z) as [A B].
+    rewrite A, B, append_contents, scan_append, map_app, fold_left_app.
+    destruct (L z) as [C D]. rewrite C, D.
+    destruct (R (fold_left latest (map emit (seq_of l)) z)) as [E F].
+    rewrite E, F. split; reflexivity.
+Qed.
+
+(** Encoding a row places a common leading zero on its address. A writer
+    sends exactly the value width in reverse order. A reader retains its
+    return key. No condition on the length of the return key is needed. *)
+Variable cw : nat.
+
+<span id="WordRelay.fields">Definition fields (p : raw) :=</span>
+  exists a tail, snd p = a ++ tail /\ length a = S cw /\
+                 (fst p = true -&gt; length tail = vw).
+
+<span id="WordRelay.entry_shape">Theorem entry_shape xs :</span>
+  Forall (size_ok cw vw cmp val) xs -&gt;
+  Forall fields (map (encoded cmp home val) xs).
+Proof.
+  intro H. induction H as [|x xs [A D] _ IH]; [constructor|].
+  constructor; [|exact IH]. unfold encoded. destruct (ask x) eqn:Q.
+  - exists (false :: cmp x), (home x). cbn [ask_raw fst snd app length].
+    split; [reflexivity|]. split; [now rewrite A|discriminate].
+  - exists (false :: cmp x), (rev (val x)). cbn [write_raw fst snd app length].
+    split; [reflexivity|]. split; [now rewrite A|].
+    intro. rewrite length_rev. now apply D.
+Qed.
+
+(** The order of answers, including their keys, agrees with repeated
+    bit sweeps even on an unsorted tree. The two trees may differ in shape. *)
+<span id="WordRelay.sweep_agreement">Theorem sweep_agreement t u :</span>
+  seq_of u = map (encoded cmp home val) (seq_of t) -&gt;
+  Forall (size_ok cw vw cmp val) (seq_of t) -&gt;
+  opt_contents (receive_word (route t) None) =
+  opt_contents (collect (final (phases cw vw) (initial u))).
+Proof.
+  intros Rows Good.
+  rewrite (proj1 (routed t None)), collects, final_items, initial_items, Rows, map_map.
+  symmetry. exact (proj2 (@each_row cw vw cmp home val (seq_of t) None Good I)).
+Qed.
+
+<span id="WordRelay.encode_tree">Fixpoint encode_tree (t : rope bits) :=</span>
+  match t with
+  | Leaf q =&gt; Leaf (encoded cmp home val q)
+  | Fork l r =&gt; Fork (encode_tree l) (encode_tree r)
+  end.
+
+<span id="WordRelay.encoding">Lemma encoding t : seq_of (encode_tree t) = map (encoded cmp home val) (seq_of t).</span>
+Proof. induction t; cbn; rewrite ?map_app, ?IHt1, ?IHt2; reflexivity. Qed.
+
+<span id="WordRelay.sorted_answers">Theorem sorted_answers aw xs t :</span>
+  seq_of t = RadixConnectedLookup.sorted aw xs -&gt;
+  Forall (size_ok cw vw cmp val) xs -&gt;
+  Forall fields (seq_of (encode_tree t)) /\
+  Permutation (opt_contents (receive_word (route t) None))
+    (map (fun q =&gt; (home q, read_payload vw cmp val q
+                          (predecessor aw xs (address aw q)))) (filter ask xs)).
+Proof.
+  intros Rows Good.
+  assert (Sized : Forall (size_ok cw vw cmp val) (seq_of t)).
+  { rewrite Rows. eapply Permutation_Forall; [apply RadixOrder.sorted_permutation|exact Good]. }
+  split.
+  - rewrite encoding. now apply entry_shape.
+  - rewrite (sweep_agreement t (encode_tree t) (encoding t) Sized).
+    refine (proj2 (@collected_answers aw cw vw cmp home val xs (encode_tree t) _ Good)).
+    rewrite encoding. now apply f_equal.
+Qed.
+End Table.
+
+Print Assumptions connections.
+Print Assumptions routed.
+Print Assumptions entry_shape.
+Print Assumptions sweep_agreement.
+Print Assumptions sorted_answers.</pre>
 </html>

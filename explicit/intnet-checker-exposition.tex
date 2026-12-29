@@ -6,7 +6,7 @@ msc2020: 03B38, 03D15, 68N18
 date: December 29, 2026
 
 :::Abstract
-An interaction net checks a proof file presented one bit at a time. It decides how many bits each word needs, then checks either a single closed proof or a library whose proofs may cite earlier statements. We follow a universe judgment through the reader and a pair of nested calls through the library checker. The same 777 symbols and 9,921 rules handle both files.
+An interaction net checks a proof file presented one bit at a time. It decides how many bits each word needs, then checks either a single closed proof or a library whose proofs may cite earlier statements. We follow a universe judgment through the reader and a pair of nested calls through the library checker. A single table of 626 symbols and 9,924 rules handles both files. We show how to read an unfinished word, how to find the write that answers a request and how to count the steps of the interaction net.
 
 :::
 
@@ -164,9 +164,34 @@ The record $2_a$ stays ahead of $2_d$. After $j$ passes the records are sorted b
 
 Read the tag, position and group in that order, each low bit first. For example, at position $12$ in group $3$ the write key $0\,00110\,11000$ sorts before the request key $1\,00110\,11000$%nobreakspace{}%RocqLink{RadixScatterNextSavings.two_keys}.
 
-**Find the last write.** On the way up, each fork remembers the last write in its left subtree and reports the last write from either side, preferring the right. On the way down it sends the incoming value to the left. To the right it sends the saved left value, or the incoming value if the left subtree had no write%nobreakspace{}%RocqLink{RadixScan.scan_contents}. Repeat for each reply bit%nobreakspace{}%RocqLink{RadixWordScan.verified_word_scan}.
+## Sending a word to its readers {#relay}
 
-A fork delivering one reply bit can ask its children for the next in the same visit. On the final pass the children release their temporary data. Exact lookups must also check the address. A request for $5$ must reject a value from $4$. Sort by return address to bring the replies home%nobreakspace{}%RocqLink{RadixGatherPorts.verified_bank}.
+After sorting, each request needs the last write to its left. Passing a value from one request to the next would make a long chain of requests wait in line. Instead, use the forks of the sorted tree to connect a writer to all its readers.
+
+**An example.** Let $W_i(x)$ write value $x$ at address $i$, and let $Q_i$ request the value at $i$. The vertical bar separates the two children of the root.
+$$
+  Q_2\quad W_4(a)\quad Q_4 \quad\big|\quad Q_4\quad Q_5\quad W_7(b)\quad Q_7
+$$
+The first request has no preceding writer. Both requests for $4$ get $a$, even though they are in different children. The request for $5$ also sees the write at $4$. For an exact lookup it must reject that address. The last request gets $b$.
+
+**What crosses a fork?** A subtree needs an incoming word precisely when it starts with a reader. It can supply an outgoing word precisely when it contains a write. Thus a nonempty subtree returns a packet of one of three kinds. Every packet carries a wire to its replies.
+$$
+\begin{array}{l|cc}
+ \text{subtree}&\text{needs input}&\text{supplies a write}\\ \hline
+ \text{only readers}&\text{yes}&\text{no}\\
+ \text{readers followed by at least one write}&\text{yes}&\text{yes}\\
+ \text{starts with a write}&\text{no}&\text{yes}
+\end{array}
+$$
+At a fork, plug the left child's last write into the right child's input if both are present. If the right needs a word and the left has no write, use the incoming word. Pass the right child's last write up if it has one, otherwise the left child's. Copy a stream when two sockets need it. Erase any unused stream and wait for completion. These instructions cover all nine pairs of packets%nobreakspace{}%RocqLink{WordRelay.connections}.
+
+In the example, both children start with a request and contain a write. The root connects the left child's $W_4(a)$ to the right child's incoming wire. It supplies a missing-value marker to the left child and disposes of the unused final write $W_7(b)$. Induction on the tree shows that every reader sees its nearest preceding writer, for any incoming word%nobreakspace{}%RocqLink{WordRelay.routed}.
+
+**What travels along a wire?** A writer sends an address followed by the value digits in reverse order. A reader holds the comparison address and the key for sending the reply home. Both comparison addresses start with a common zero. If the address field has $a$ further bits and a value has $b$ bits, each writer therefore sends $1+a+b$ digits%nobreakspace{}%RocqLink{WordRelay.entry_shape}.
+
+The checker distributes a count of the address digits to the readers in blocks of seven and a final remainder. A reader compares the addresses while consuming the stream. It prepends each arriving value bit to the output, restoring the original order. A missing writer or a failed comparison produces $b$ zeros. The validity bit distinguishes a missing value from a stored zero. The first digits can reach the readers while the rest are still passing through the forks.
+
+The replies retain their return keys. Rocq verifies the ordered list of replies for arbitrary tree shapes%nobreakspace{}%RocqLink{WordRelay.sweep_agreement} and the answers to the sorted requests%nobreakspace{}%RocqLink{WordRelay.sorted_answers}. Sorting by the return keys brings the replies home%nobreakspace{}%RocqLink{RadixGatherPorts.verified_bank}.
 
 **A lookup across a cut.** Consider a cut at $13$ in view $2$. At width eight its block starts at $8$. The parent prepares requests for $[8,12)$ and $[12,16)$ together%nobreakspace{}%RocqLink{RadixScatterNextGeoPorts.coordinates}. The group is $3$ in both requests. The midpoint $12$ gives the end of the left half and the start of the right half%nobreakspace{}%RocqLink{RadixScatterNextEmit.parent_row}.
 
@@ -174,14 +199,14 @@ Suppose the last write at or before $12$ describes $[12,13)$. It cannot supply $
 
 ## How two replies meet {#join}
 
-Both partitioning and finding the last write require an answer from each child of a fork. For a partition, each answer gives the two groups of records. For a lookup, a child reports either no write or the bit of the last write in its subtree. The fork combines these answers in left-to-right order.
+In a radix partition, a fork needs the zero and one groups from both children. Give each child a return wire when it starts. Then the two replies can meet directly.
 
-Consider the first pass of the sort above. Split the input after $1_b$. The two children return
+Consider the first pass of the sort in Section <#sort>. Split the input after $1_b$. The children return
 $$
  \bigl([2_a],[1_b]\bigr)\quad\text{and}\quad
  \bigl([0_c,2_d],[3_e]\bigr).
 $$
-A single contact joins the zero groups and the one groups. The result is $([2_a,0_c,2_d],[1_b,3_e])$. For a lookup the same contact takes the right child's write if present, and the left child's otherwise.
+A single contact joins the zero groups and the one groups. The result is $([2_a,0_c,2_d],[1_b,3_e])$. The order within each group is the original order of the records.
 
 **Where does the answer go?** Give the children opposite ends of one wire. The left reply carries the destination of the result. The right reply can carry one more wire. When their principal ports meet, the rule must also know what kind of reply the parent owes its own caller.
 
@@ -196,7 +221,7 @@ $$
 
 ## The cost of sharing {#cost}
 
-A tree with $K>0$ leaves has $K-1$ forks. Each leaf and fork does bounded work per bit pass. A pass takes time proportional to the height plus one, and increases the height by at most one%nobreakspace{}%RocqLink{RadixPartition.pass_map_height}. Sorting on $O(\ell)$ bits costs $O((K+1)\ell)$ interactions%nobreakspace{}%RocqLink{RadixPortSort.verified_sort}. A scan spending $O(\ell)$ per fork has the same work bound.
+A tree with $K>0$ leaves has $K-1$ forks. Each leaf and fork does bounded work per bit pass. A pass takes time proportional to the height plus one, and increases the height by at most one%nobreakspace{}%RocqLink{RadixPartition.pass_map_height}. Sorting on $O(\ell)$ bits costs $O((K+1)\ell)$ interactions%nobreakspace{}%RocqLink{RadixPortSort.verified_sort}. For the relay in Section <#relay>, each fork makes a bounded number of connections and copies or erases at most a constant number of $O(\ell)$-bit streams. This gives the same work estimate.
 
 Each of $O(\ell)$ widths needs a fixed number of sorts and scans on $O(q+1)$ records. Requests across widths can be batched by including the width in the address%nobreakspace{}%RocqLink{RadixWork.stacked_sort_work}. The $O(\ell^2)$ bit passes cost $O((q+1)\ell^2)$ interactions. Even allowing height to grow by one per pass gives $O(\ell^4)$ rounds, which fit in $O(n+1)$%nobreakspace{}%RocqLink{RadixWork.sequence_rounds_bound}. Reading, framing and issuing typing checks take linear time%nobreakspace{}%RocqLink{RadixCompactIssued.execute}.
 
@@ -211,9 +236,11 @@ Appending a bit to an accepted stream gives an impossible length. Acceptance the
 
 Both paths share one reader, one output wire and one finite table.
 
-**Copy a word.** Suppose a control must copy $101$ twice. On reading the first bit it places a one on each output and retains a wire to each unfinished tail. It appends the remaining bits to both tails and connects the end markers. The head wires stay available for the reply. A control can hold one or two consecutive zeros in its symbol. A third zero completes a block. A one or an end marker releases any waiting zeros in order.
+**Read an unfinished copy.** Suppose a control must copy $101$ twice. On reading the first bit it sends the pair of output heads to the caller. Each head is a one with an open tail. A consumer can already read that one. The producer holds only the two tails, attaches the remaining digits and closes both words. A control can save one or two consecutive zeros in its symbol. A third zero completes a block. A one or an end marker releases any waiting zeros in order.
 
-**Follow a trie path.** A key bit selects the left or right child of a binary trie. On descent the control builds the replacement fork with the untouched sibling in place. The selected child is an open wire. The next fork fills that wire and leaves its own selected child open. At the leaf the control attaches the updated value and returns the root. For the successive choices left, then right, the rebuilt tree is $((A,x),B)$, where $A$ and $B$ are the untouched subtrees and $x$ is the new leaf.
+**Prepare a trie path.** A key bit selects the left or right child of a binary trie. For each successive bit, the checker prepares a routing agent with three wires. One carries the rebuilt parent, one leads to the next request, and the third brings back the updated child. As each fork arrives, the agent sends the selected child directly to the waiting route. The other child stays attached to the rebuilt fork.
+
+For the choices left, then right, let $B$ be the untouched right child of the root and $A$ the untouched left child of its left subtree. The rebuilt root already has the form $((A,\square),B)$ when the leaf update fills the hole with $x$. Insertion builds a missing path with empty siblings. A lookup on an absent subtree leaves it empty. The routing assumes that keys within a trie have a common length.
 
 **Erase children together.** Before returning the verdict, the checker must dispose of temporary data. Consider a tree of $N$ agents with no outside connections except at its root. The eraser visits the root and starts all its child erasers at once. A leaf returns a completion signal. A unary node passes its return wire to its child. At a node with $j≥2$ children a chain of $j-1$ joins consumes the first $j-1$ signals and forwards the last. For a root with two leaves this takes one visit to the root, two simultaneous leaf visits and one join. That is three rounds and four interactions.
 
@@ -235,19 +262,19 @@ An empty cell needs care. A pair with no rule, once formed, would remain forever
 
 **Share a test.** Some infrequently used controls need identical responses from many input symbols. A common agent in front of those controls first classifies the incoming symbol. Its replacement keeps the payload wires and meets the actual control. Symbols of equal arity can share a class if every control that handles both gives the same replacement with the same wiring. The two interactions together implement the required response.
 
-The resulting table has $777$ symbols, with $187$ rows, $590$ columns and $9\,921$ rules. Three symbols reach arity twelve, the maximum. No replacement has more than fifteen agents.
+Five groups of controls use this test. Within each group, number the classes separately for each arity. Start the five numberings at $0,5,10,15,20$. The group determines the meaning of the code. These offsets let the generator reuse codes across groups while keeping conflicting responses separate. The final grouping checks all shared cells.
 
-**Running a round.** The Rust command %texttt{check-combined} converts XPR7 to the stream of Section <#input>. An agent of arity $r$ takes $r+1$ consecutive $32$-bit words, one for its symbol and one per auxiliary peer. A bit takes two words.
+The resulting table has $626$ symbols, with $186$ rows, $440$ columns and $9\,924$ rules. Two symbols reach arity twelve, the maximum. No replacement has more than fifteen agents.
+
+**Running a round.** The Rust command %texttt{check-combined} converts XPR7 to the stream of Section <#input>. The interpreter uses one $32$-bit word per auxiliary port. A bit occupies one word and the end marker needs none. An auxiliary endpoint gives the address of its slot. A principal endpoint sets the high bit and stores the symbol in ten bits and the address of the agent's block in the remaining twenty-one. If the table or graph exceeds this range, the interpreter runs the check from the original input with a separate word per agent for its symbol.
 
 At load time the interpreter recognizes $94$ common wiring patterns by their arities and connections. Each pattern specifies where the wires go. The actual rule supplies the symbols of the replacement agents. A replacement agent can reuse the space of a departing agent of the same arity. An unchanged wire can stay in place. The interpreter uses general wire splicing for other shapes and when a moved wire returns to the departing pair.
 
 New pairs wait for the next round. If the sole pair in a round has just one successor, the interpreter follows it directly, counting each step as one interaction and one round.
 
-**Counting the join rules.** A partition reply can carry neither group, the zero group, the one group or both. A last-write reply has three possibilities. It can say that the subtree contains no write, or report a zero or a one. Each pair of child answers admits five routes for the result, one ordinary and four routed. Thus the join check covers $5(4^2+3^2)=125$ cases.
+**Scope of verification.** Rocq proves that the decision with deferred word endings accepts precisely the streams that decompose into words encoding a checked file%nobreakspace{}%RocqLink{DeferredBank.accepts}. The bounds in Section <#cost> and the trace theorem for symbol minimization%nobreakspace{}%RocqLink{RadixPhysicalVerification.same_trace} concern the component machines. Section <#join> treats a single binary traversal. Section <#relay> establishes the relay's answers for well-sized records.
 
-**Scope of verification.** Rocq proves that the decision with deferred word endings accepts precisely the streams that decompose into words encoding a checked file%nobreakspace{}%RocqLink{DeferredBank.accepts}. The bounds in Section <#cost> and the trace theorem for symbol minimization%nobreakspace{}%RocqLink{RadixPhysicalVerification.same_trace} concern the component machines. Section <#join> treats a single binary traversal.
-
-The generator checks the reader on $2\,852$ streams, all $30$ exits of the tag test and all $125$ direct join cases. It replays $10\,476$ specialized rules before pruning and checks the shared tests against $10\,716$ reactions. A proof for the complete table must still connect the physical reader to the bank model, justify the domains of the traversals and the omission of unreachable pairs, and bound the combined schedule.
+The generator checks the reader on $2\,852$ streams, all $30$ exits of the tag test and $125$ direct join cases. It compares $1\,386$ completed word operations, $384$ trie updates and $500$ lookup trees. It replays $10\,500$ specialized rules and checks the shared tests against $10\,765$ reactions. A proof for the complete table must still connect the physical reader to the bank model, establish the field and key lengths at every entry, verify the wiring and pruning, and bound the combined schedule.
 
 %newpage{}
 
@@ -263,19 +290,19 @@ We timed %texttt{check-combined} on one file for each path.
 $$
 \begin{array}{l|r r r}
  \text{file}&\text{serial bits}&\text{rounds}&\text{interactions}\\ \hline
- \text{consistency}&731\,880&14\,989\,754&16\,798\,032\\
- \text{shared calls}&16\,000&1\,515\,554&12\,424\,084
+ \text{consistency}&731\,880&10\,917\,729&16\,734\,023\\
+ \text{shared calls}&16\,000&1\,268\,257&10\,444\,721
 \end{array}
 $$
-Dividing the work by the number of rounds gives the average number of active pairs per round. It is $1.12$ for the consistency proof and $8.20$ for the library. Many requests in a radix pass can advance together. The runtime processes all active pairs on one thread and leaves newly formed pairs for the next round.
+Dividing the work by the number of rounds gives the average number of active pairs per round. It is $1.53$ for the consistency proof and $8.24$ for the library. Many requests in a radix pass can advance together. The runtime processes all active pairs on one thread and leaves newly formed pairs for the next round.
 
-**A large rank.** Append a declaration proving $𝒰_{2048}:U$ to the library. It adds twelve words. The new rank has a one in the high half, so all $812$ words retain their full $20$ bits. The checker accepts in $1\,801\,676$ rounds with $12\,510\,146$ interactions. This exercises the full-width path on a file that still requires shared lookups.
+**A large rank.** Append a declaration proving $𝒰_{2048}:U$ to the library. It adds twelve words. The new rank has a one in the high half, so all $812$ words retain their full $20$ bits. The checker accepts in $1\,479\,271$ rounds with $10\,687\,100$ interactions. This exercises the full-width path on a file that still requires shared lookups.
 
 **Wall time.** Each entry is the median of five runs in fresh processes. The %href{../inet/benchmark.py}{benchmark} times the entire command, including startup, reading from standard input, XPR7 conversion, table loading, reduction and exit. We used a release build with Rust $1.94.0$ on macOS. Compilation is outside the timed interval.
 $$
 \begin{array}{l|rr}
  \text{processor}&\text{consistency (s)}&\text{shared calls (s)}\\ \hline
- \text{Apple M1 Pro}&0.326&0.204
+ \text{Apple M1 Pro}&0.254&0.164
 \end{array}
 $$
 The times include the entire width decision and the closing of every waiting word.
