@@ -2,6 +2,7 @@
 
 import argparse
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -17,10 +18,16 @@ TABLES = HERE.parent / "generated"
 OUTPUT = TABLES / "combined_machine.json.gz"
 
 from adaptive import optimize
+from check_dispatch import check_dispatch
+from check_joins import check_joins
+from check_reader import check_reader
 from combine import audit, combine, interface, rename, share
+from dispatch import GROUPS, classify
 from flow import possible_pairs
+from reader import paired
 from replay import replay
 from search import regroup, search
+from spines import extend
 from unary import blocks, specialize
 
 sys.path.insert(0, str(HERE.parent))
@@ -31,6 +38,18 @@ def load(path):
     check(path)
     with gzip.open(path) as f:
         return json.load(f)
+
+
+def serialize(table):
+    return json.dumps(table, separators=(",", ":")).encode()
+
+
+def check_stage(table, name):
+    """Check all ports and the public interface of an intermediate table."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / (name + ".json")
+        path.write_bytes(serialize(table))
+        check(path)
 
 
 def build(args):
@@ -52,21 +71,41 @@ def build(args):
 
     source = optimize(grouped, keep)
     assert (len(source["symbols"]), len(source["rules"])) == (807, 9411)
+    source = extend(source)
+    assert (len(source["symbols"]), len(source["rules"])) == (910, 9832)
     paths = blocks(source)
     specialized = specialize(source, paths)
-    assert (len(specialized["symbols"]), len(specialized["rules"])) == (833, 10020)
+    assert (len(specialized["symbols"]), len(specialized["rules"])) == (918, 10476)
     replay(source, specialized, paths)
-    keep = possible_pairs(specialized)
-    rows = [r for r in specialized["rules"] if tuple(r["pair"]) in keep]
-    trimmed = dict(specialized, rules=rows, rule_count=len(rows))
-    assert len(rows) == 9994
-    classes = regroup(trimmed)
-    assert all(classes.count(classes[i]) == 1 for i in interface(trimmed))
-    result = rename(trimmed, dict(enumerate(classes)), rows)
-    assert (len(result["symbols"]), len(result["rules"])) == (760, 9994)
+    del grouped, source
+
+    # Install the physical reader after path specialization. Its output
+    # consists of ordinary digits at the existing prefix switch.
+    full = paired(specialized)
+    del specialized
+    assert (len(full["symbols"]), len(full["rules"])) == (1007, 10735)
+    check_stage(full, "all-pairs")
+    check_joins(full)
+    keep = possible_pairs(full)
+    rows = [r for r in full["rules"] if tuple(r["pair"]) in keep]
+    trimmed = dict(full, rules=rows, rule_count=len(rows))
+    assert len(rows) == 10716
+    check_stage(trimmed, "joins")
+    check_reader(trimmed)
+
+    classified = classify(trimmed)
+    assert (len(classified["symbols"]), len(classified["rules"])) == (1073, 9972)
+    check_stage(classified, "classified")
+    check_dispatch(trimmed, classified, GROUPS)
+    classes = regroup(classified)
+    assert all(classes.count(classes[i]) == 1 for i in interface(classified))
+    result = rename(classified, dict(enumerate(classes)), classified["rules"])
+    assert (len(result["symbols"]), len(result["rules"])) == (777, 9921)
     assert max(t["arity"] for t in result["symbols"]) <= 12
     assert max(len(r["agents"]) for r in result["rules"]) <= 15
-    return json.dumps(result, separators=(",", ":")).encode()
+    payload = serialize(result)
+    print("Combined table JSON SHA-256", hashlib.sha256(payload).hexdigest())
+    return payload
 
 
 def main():

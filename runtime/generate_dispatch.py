@@ -12,82 +12,121 @@ from itertools import product
 from pathlib import Path
 
 
+OUTPUTS = "abcdefg"
+PACKED_SYMBOLS = 3
+
 # Common wiring from the consistency and shared-application traces. These
 # samples determine which rules are specialized, never which ones can run.
 PATTERNS = [
-    (1, 1, [1], "a0 a1"),
-    (1, 2, [2], "a1 a0 a2"),
-    (1, 2, [1, 2], "b2 b1 a0 a1-b0"),
-    (2, 1, [1, 2, 1], "a0 c0 b2 a1-b0 b1-c1"),
-    (2, 1, [2, 1, 1], "b1 c1 a0 a1-b0 a2-c0"),
-    (2, 1, [2], "a0 a1 a2"),
-    (1, 2, [1, 2], "b1 b2 a0 a1-b0"),
-    (1, 1, [1, 1], "a0 b1 a1-b0"),
     (1, 1, [1, 1], "b1 a0 a1-b0"),
+    (1, 1, [1], "a0 a1"),
+    (2, 2, [2, 2], "a0 b0 a2 b2 a1-b1"),
+    (2, 2, [2, 2], "b1 a0 b2 a2 a1-b0"),
+    (1, 3, [2, 2], "b1 b2 a0 a2 a1-b0"),
+    (5, 1, [5, 1, 1], "a1 a2 b0 c0 a5 a0 a3-b1 a4-c1"),
     (1, 5, [5, 1, 1], "a0 a1 a2 b0 c0 a5 a3-b1 a4-c1"),
+    (1, 5, [5], "a0 a1 a2 a3 a4 a5"),
+    (2, 2, [3], "a0 a1 a2 a3"),
+    (1, 1, [1, 1], "a0 b1 a1-b0"),
+    (1, 2, [2], "a1 a0 a2"),
+    (2, 5, [6], "a1 a2 a0 a3 a4 a5 a6"),
+    (1, 2, [1, 2], "b2 b1 a0 a1-b0"),
+    (2, 1, [2, 1, 1], "b1 c1 a0 a1-b0 a2-c0"),
+    (1, 5, [5, 1, 1, 1, 1], "a0 a1 a2 b0 d0 a5 a3-c1 a4-e1 b1-c0 d1-e0"),
+    (1, 1, [1], "a1 a0"),
+    (1, 6, [5, 2], "a1 a0 b2 a2 a3 b0 a5 a4-b1"),
+    (2, 1, [1, 2, 1], "a0 c0 b2 a1-b0 b1-c1"),
     (2, 2, [2, 2], "b1 a2 b2 a0 a1-b0"),
-    (1, 6, [6, 1], "a1 a0 b1 a3 a4 a5 a6 a2-b0"),
-    (2, 1, [1, 2], "b1 b2 a0 a1-b0"),
-    (2, 3, [4], "a1 a2 a0 a3 a4"),
-    (1, 6, [6, 1], "a1 a0 a2 a3 a4 b1 a6 a5-b0"),
-    (1, 2, [2], "a0 a1 a2"),
-    (1, 3, [3, 1, 1], "a0 b1 c1 a3 a1-b0 a2-c0"),
-    (2, 1, [1, 2, 1], "b1 c1 a0 a1-b0 b2-c0"),
-    (1, 4, [3, 2], "a1 a0 b1 a2 b2 a3-b0"),
     (1, 2, [2, 1], "a1 a0 b1 a2-b0"),
-    (1, 3, [3, 1], "a0 a1 b0 a3 a2-b1"),
-    (0, 1, [0], "a0"),
-    (1, 4, [4, 1], "a0 b1 a2 a3 a4 a1-b0"),
-    (2, 2, [3], "a1 a2 a0 a3"),
-    (2, 2, [2, 2], "b2 a2 b1 a0 a1-b0"),
-    (1, 6, [6, 1], "a1 a0 a2 b1 a4 a5 a6 a3-b0"),
-    (1, 7, [7, 1, 1], "a1 a0 a2 b1 c1 a5 a6 a7 a3-b0 a4-c0"),
-    (1, 7, [7, 1], "a1 a0 b1 a3 a4 a5 a6 a7 a2-b0"),
-    (1, 3, [3, 1], "a0 b1 a2 a3 a1-b0"),
-    (1, 3, [3], "a1 a0 a2 a3"),
-    (1, 2, [2, 1], "a0 a1 b1 a2-b0"),
+    (1, 3, [3, 1, 1], "a0 b1 c1 a3 a1-b0 a2-c0"),
+    (1, 5, [5, 1, 1, 1, 1, 1, 1], "a0 a1 a2 b0 e0 a5 a3-d1 a4-g1 b1-c0 c1-d0 e1-f0 f1-g0"),
     (2, 1, [1, 1, 2], "a0 b0 c2 a1-c0 b1-c1"),
-    (1, 4, [3, 2], "a1 b1 a0 a2 b2 a3-b0"),
-    (1, 4, [4], "a0 a1 a2 a3 a4"),
-    (1, 1, [1, 1, 1], "a0 c1 a1-b0 b1-c0"),
-    (1, 4, [4], "a1 a0 a2 a3 a4"),
-    (1, 5, [5], "a1 a0 a2 a3 a4 a5"),
-    (1, 4, [4, 1, 1], "a0 b1 c1 a3 a4 a1-b0 a2-c0"),
-    (1, 6, [6, 1], "a0 b1 a2 a3 a4 a5 a6 a1-b0"),
-    (2, 1, [2], "a1 a0 a2"),
-    (1, 3, [3, 1], "a0 a1 b1 a3 a2-b0"),
+    (2, 2, [2, 2, 1], "b1 c1 a0 a2 a1-b0 b2-c0"),
+    (0, 1, [0], "a0"),
+    (1, 2, [2], "a0 a1 a2"),
+    (1, 1, [5, 1, 1], "a0 a5 a1-b0 a2-c0 a3-b1 a4-c1"),
+    (0, 5, [2, 0, 0, 1, 1, 1, 1], "a1 a2 d0 f0 a0 b0-e1 c0-g1 d1-e0 f1-g0"),
+    (1, 6, [6, 1], "a0 a1 b1 a3 a4 a5 a6 a2-b0"),
+    (1, 6, [6], "a0 a1 a2 a3 a4 a5 a6"),
+    (2, 2, [2, 2], "b1 b2 a0 a2 a1-b0"),
+    (1, 6, [5, 2], "a1 b1 a0 a2 a3 b0 a5 a4-b2"),
+    (1, 4, [4, 1], "a0 b1 a2 a3 a4 a1-b0"),
     (2, 2, [2, 2], "b1 a0 a1 b2 a2-b0"),
     (2, 2, [2, 2], "b1 a1 a0 b2 a2-b0"),
-    (1, 2, [2, 1], "a0 b1 a2 a1-b0"),
-    (1, 6, [6], "a1 a0 a2 a3 a4 a5 a6"),
+    (2, 4, [5], "a1 a2 a0 a3 a4 a5"),
+    (1, 2, [2, 1], "a0 a1 b1 a2-b0"),
+    (2, 1, [1, 2], "b1 b2 a0 a1-b0"),
+    (1, 3, [3, 1], "a0 b1 a2 a3 a1-b0"),
     (2, 1, [1, 2], "a0 b1 b2 a1-b0"),
-    (1, 3, [2, 2], "a1 a0 b1 b2 a2-b0"),
+    (4, 1, [4, 1, 1, 1, 1], "b1 c1 d1 e1 a0 a1-b0 a2-c0 a3-d0 a4-e0"),
+    (0, 5, [2, 0, 0, 1, 1], "a1 a2 d0 e0 a0 b0-d1 c0-e1"),
+    (1, 4, [4, 1, 1], "a0 b1 c1 a3 a4 a1-b0 a2-c0"),
+    (1, 5, [4, 2], "a1 a0 b2 a2 b0 a4 a3-b1"),
+    (2, 1, [2, 0, 2, 0, 2, 0, 2], "g1 a2 g0 a0-c2 a1-b0 c0-e2 c1-d0 e0-g2 e1-f0"),
     (1, 3, [3], "a0 a1 a2 a3"),
+    (1, 6, [6], "a1 a0 a2 a3 a4 a5 a6"),
+    (1, 3, [3], "a1 a0 a2 a3"),
+    (1, 2, [1, 2], "b1 a0 b2 a1-b0"),
+    (5, 1, [5, 1, 1, 1, 1, 1], "b1 c1 d1 e1 f1 a0 a1-b0 a2-c0 a3-d0 a4-e0 a5-f0"),
+    (1, 6, [6, 1], "a0 b1 a2 a3 a4 a5 a6 a1-b0"),
+    (1, 3, [3, 1], "a0 a1 b1 a3 a2-b0"),
+    (1, 4, [4], "a0 a1 a2 a3 a4"),
+    (7, 1, [7, 1, 1], "a1 a2 a3 c1 a5 a6 a7 a0 a4-b0 b1-c0"),
+    (1, 2, [2, 1], "a0 b1 a2 a1-b0"),
+    (2, 1, [1, 1, 2, 1], "c1 a1 c0 a0-b1 b0-d1 c2-d0"),
+    (0, 2, [2, 0, 1], "a0 c1 a1-b0 a2-c0"),
+    (1, 4, [4], "a1 a0 a2 a3 a4"),
+    (0, 1, [0, 1, 1, 1], "c0 a0-b1 b0-d1 c1-d0"),
+    (7, 1, [7, 1, 1, 1], "a0 b1 a3 d1 a5 a6 a7 a1 a2-b0 a4-c0 c1-d0"),
+    (6, 1, [5, 2, 1, 1], "a0 b2 a2 a3 b0 a5 d1 a1-c0 a4-b1 c1-d0"),
+    (1, 6, [6, 1], "a1 a0 b1 a3 a4 a5 a6 a2-b0"),
+    (1, 5, [5, 1, 1, 1], "a0 b1 c1 d1 a4 a5 a1-b0 a2-c0 a3-d0"),
+    (1, 5, [4, 2], "a1 b1 a0 a2 b0 a4 a3-b2"),
+    (1, 5, [5], "a1 a0 a2 a3 a4 a5"),
+    (2, 1, [2], "a1 a0 a2"),
     (1, 2, [2, 0, 2], "c0 c1 a2 a0-c2 a1-b0"),
-    (1, 5, [5], "a2 a1 a0 a3 a4 a5"),
+    (1, 5, [5, 1, 1, 1], "a1 a0 b1 c1 d1 a5 a2-b0 a3-c0 a4-d0"),
+    (6, 1, [6, 1], "a0 b1 a3 a4 a5 a6 a1 a2-b0"),
+    (6, 1, [6], "a1 a2 a3 a4 a5 a6 a0"),
     (2, 1, [1, 2, 1], "c1 b2 a0 a1-b0 b1-c0"),
     (0, 2, [1], "a0 a1"),
-    (1, 2, [1, 2], "b1 a0 b2 a1-b0"),
-    (1, 4, [4], "a2 a1 a0 a3 a4"),
-    (1, 6, [6, 1, 1], "a1 a0 b1 c1 a4 a5 a6 a2-b0 a3-c0"),
-    (1, 3, [3, 1], "a1 a0 b1 a3 a2-b0"),
+    (0, 2, [2, 1, 0], "a2 a0 a1-b0 b1-c0"),
+    (3, 1, [3, 1, 1, 1], "b1 c1 d1 a0 a1-b0 a2-c0 a3-d0"),
     (1, 4, [4, 1, 1], "a1 a0 b1 c1 a4 a2-b0 a3-c0"),
+    (3, 1, [3, 1], "a1 b0 a3 a0 a2-b1"),
+    (1, 6, [6, 1, 1], "a1 a0 b1 c1 a4 a5 a6 a2-b0 a3-c0"),
+    (0, 5, [2, 0, 0], "a1 a2 b0 c0 a0"),
+    (1, 5, [5, 1, 1, 1, 1], "a2 a0 a1 d1 a4 e1 a3-b0 a5-e0 b1-c0 c1-d0"),
+    (2, 1, [2, 1, 1], "a2 a0 c1 a1-b0 b1-c0"),
+    (1, 7, [7, 1, 1, 1], "a0 a1 a2 a3 b1 c1 d1 a7 a4-b0 a5-c0 a6-d0"),
+    (1, 3, [3, 1], "a1 a0 b1 a3 a2-b0"),
+    (0, 1, [1, 0], "a0 a1-b0"),
     (1, 5, [5, 1], "a0 b1 a2 a3 a4 a5 a1-b0"),
+    (1, 6, [6, 1], "a1 a0 a2 a3 a4 b1 a6 a5-b0"),
+    (1, 1, [1, 1, 1], "a0 c1 a1-b0 b1-c0"),
+    (2, 2, [2, 1, 2], "b1 c1 c2 a0 a1-b0 a2-c0"),
+    (2, 1, [2, 1], "b1 a2 a0 a1-b0"),
+    (2, 1, [2, 1, 1, 1], "a0 b1 d1 a1-c0 a2-b0 c1-d0"),
+    (1, 2, [2, 5, 1, 1], "b0 a1 a2 a0-b5 b1-c0 b2-d0 b3-c1 b4-d1"),
+    (1, 1, [1, 1], "b0 a1 a0-b1"),
+    (3, 3, [3, 2, 2], "b1 c1 a0 b2 c2 a3 a1-b0 a2-c0"),
+    (5, 1, [4, 2, 1, 1], "a0 b2 a2 b0 a4 d1 a1-c0 a3-b1 c1-d0"),
+    (1, 4, [4, 1], "a2 a0 a1 a3 b1 a4-b0"),
 ]
 
 
 def encode(port):
     """Match Plan::compile. Output blocks start after the boundary."""
-    return ("abc".index(port[0]) + 1) * 32 + int(port[1:])
+    return (OUTPUTS.index(port[0]) + 2) * 16 + int(port[1:])
 
 
 def layout(left, right, outputs, text):
     peers = text.split()
     boundary = peers[:left + right]
     internal = [tuple(w.split("-")) for w in peers[left + right:]]
-    ports = [f"{name}{k}" for name, arity in zip("abc", outputs) for k in range(arity + 1)]
+    ports = [f"{name}{k}" for name, arity in zip(OUTPUTS, outputs) for k in range(arity + 1)]
     endpoints = boundary + [p for wire in internal for p in wire]
-    if (len(outputs) > 3 or len(boundary) != left + right
+    if (len(outputs) > len(OUTPUTS) or len(boundary) != left + right
             or sorted(ports) != sorted(endpoints)
             or any(len(w) != 2 or all(p[1:] == "0" for p in w) for w in internal)):
         raise ValueError(f"Bad wiring: {text}")
@@ -110,7 +149,7 @@ def reuse(inputs, outputs, boundary):
             reused = [name for name in sources if name]
             if len(set(reused)) != len(reused):
                 continue
-            plan = dict(zip("abc", sources))
+            plan = dict(zip(OUTPUTS, sources))
             moved = {i: p for i, p in enumerate(boundary)
                      if (plan[p[0]], int(p[1:])) != slots[i]}
             yield (len(reused), -len(moved)), plan, moved
@@ -122,6 +161,13 @@ def reuse(inputs, outputs, boundary):
 def offset(port):
     name, k = port[0], int(port[1:])
     return f"{name} + {k}" if k else f"PRINCIPAL | {name}"
+
+
+def symbol(i):
+    """Use the embedded labels first and read longer replacements from the rule."""
+    if i < PACKED_SYMBOLS:
+        return f"plan.symbol({i})"
+    return f"rules.table[pair.rule as usize].agents[{i}].0"
 
 
 def body(left, right, outputs, boundary, internal):
@@ -141,9 +187,9 @@ def body(left, right, outputs, boundary, internal):
     for i, (name, source) in enumerate(plan.items()):
         if source:
             yield f"let {name} = pair.{source};"
-            yield f"self.words[{name} as usize] = plan.symbol({i});"
+            yield f"self.words[{name} as usize] = {symbol(i)};"
         else:
-            yield f"let {name} = self.allocate(plan.symbol({i}), {outputs[i]})?;"
+            yield f"let {name} = self.fast_allocate::<{outputs[i]}>({symbol(i)})?;"
     for side, size in [("left", left), ("right", right)]:
         if side not in plan.values():
             yield f"self.retire(pair.{side}, {size});"
@@ -163,8 +209,8 @@ def body(left, right, outputs, boundary, internal):
             yield f"self.link_aux({offset(peer)}, x{i});"
     if len(possible) == 1:
         i, name = possible[0]
-        j = "abc".index(name)
-        yield f"self.successor(rules, single, x{i}, {name}, plan.symbol({j}))"
+        j = OUTPUTS.index(name)
+        yield f"self.successor(rules, single, x{i}, {name}, {symbol(j)})"
     else:
         for i, name in possible:
             yield f"self.connect(rules, x{i}, PRINCIPAL | {name})?;"
@@ -188,9 +234,12 @@ def render():
 use super::{Net, Pair, Rules, PRINCIPAL};
 use anyhow::Result;
 
+""" + f"""pub(super) const MAX_OUTPUTS: usize = {len(OUTPUTS)};
+pub(super) const PACKED_SYMBOLS: usize = {PACKED_SYMBOLS};
+""" + """
 #[rustfmt::skip]
-pub(super) fn identify(a: usize, b: usize, labels: &[u8], wires: &[u16]) -> u8 {
-    match (a, b, labels, wires) {
+pub(super) fn identify(a: usize, b: usize, arities: &[u8], wires: &[u16]) -> u8 {
+    match (a, b, arities, wires) {
 """ + "\n".join(matches.values()) + """
         _ => 0,
     }

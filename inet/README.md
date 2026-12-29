@@ -11,7 +11,7 @@ use the same XPR7 converter.
 | Machine | Symbols | Rules | Maximum arity |
 | --- | ---: | ---: | ---: |
 | [Compact](generated/compact_machine.json.gz) | 740 | 8,761 | 12 |
-| [Combined](generated/combined_machine.json.gz) | 760 | 9,994 | 12 |
+| [Combined](generated/combined_machine.json.gz) | 777 | 9,921 | 12 |
 | [Tree](generated/tree_machine.json.gz) | 4,455 | 13,002 | 12 |
 
 ## Run a check
@@ -65,8 +65,8 @@ start. Newly formed pairs wait for the next round.
 
 Both file checkers accepted [consistency.xpr](../explicit/examples/consistency.xpr)
 (9,289 bytes, 731,880 serial bits). The compact machine took 334,574,427
-interactions and 69,386,717 rounds. The combined machine took 23,101,382
-interactions and 20,261,744 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=8)
+interactions and 69,386,717 rounds. The combined machine took 16,798,032
+interactions and 14,989,754 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=9)
 reports the combined checker’s results for this proof and a library of shared statements. The
 [benchmark record](measurements.md) includes the five individual timings for each file.
 
@@ -130,12 +130,16 @@ The combined checker sets ℓ = ⌈log₂(q + 2)⌉ for q words. It keeps 2ℓ b
 Otherwise it uses ℓ bits, padded to odd width with one high zero when needed.
 Rocq proves that [width selection](../theories/ExplicitPTS/research/AdaptiveWidth.v)
 and the [switch](../theories/ExplicitPTS/research/RadixSingleton.v) preserve the
-Boolean decision on every stream. It also gives [costs for synchronized erasure](../theories/ExplicitPTS/research/RadixEraseCosts.v).
+Boolean decision on every stream. [Deferred word endings](../theories/ExplicitPTS/research/DeferredBank.v)
+recover the exact bank. [Direct joins](../theories/ExplicitPTS/research/DirectJoin.v)
+return a merged payload in one contact per fork in a binary traversal.
+Rocq also gives [costs for synchronized erasure](../theories/ExplicitPTS/research/RadixEraseCosts.v).
 The [finite checks](combined/README.md#specialization-and-proof-boundary)
-replay 10,020 specialized rules before pruning. An end-to-end Rocq proof
+replay 10,476 specialized rules before pruning, verify 125 join responses
+and check 10,716 reactions through classification. An end-to-end Rocq proof
 for the physical combined table remains open.
 
-The [optional storage tool](storage.md) groups the 9,994 rules by wiring
+The [optional storage tool](storage.md) groups the 9,921 rules by wiring
 and verifies the lookup index on every ordered pair of symbols.
 
 The generator builds dependencies with `-vos`, which skips opaque proof

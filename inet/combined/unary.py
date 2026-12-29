@@ -2,13 +2,12 @@
 
 
 def blocks(table):
-    # IDs in the checked quotient. Recognize runs of five, plus the partially
-    # filled stacks of one to four returns after a copy or traversal control.
-    patterns = [(63,) * 5]
-    for head, frame in [(169, 431), (266, 432), (232, 563), (562, 564), (562, 637)]:
-        patterns.append((frame,) * 5)
-        for k in range(4, 0, -1):
-            patterns.append((head,) + (frame,) * k)
+    # Compress triples of zero digits, and short runs of saved frames
+    # either alone or immediately after the associated control.
+    patterns = [(63,) * 3]
+    for frame in (564, 637):
+        patterns.extend([(frame,) * 3, (562, frame, frame), (562, frame)])
+    patterns.append((96,) * 3)
     return dict(enumerate(patterns, len(table["symbols"])))
 
 

@@ -155,7 +155,7 @@ fn rejects_unsupported_tables() {
 
 #[test]
 fn moved_slot_can_point_back_into_the_pair() -> Result<()> {
-    // The first fast path replaces two unary agents with one, forwarding
+    // A fast path replaces two unary agents with one, forwarding
     // both exterior connections. Here the two auxiliary slots are already
     // joined. The result must be a loop on the surviving unary agent.
     use TemplatePort::{AuxiliaryPort, BoundarySlot, PrincipalPort};
@@ -189,5 +189,83 @@ fn moved_slot_can_point_back_into_the_pair() -> Result<()> {
     assert_eq!((net.agents, net.ports, net.next.len()), (1, 2, 0));
     let loops = (1..net.words.len()).filter(|&i| net.words[i] == PRINCIPAL | (i as u32 - 1));
     assert_eq!(loops.count(), 1);
+    Ok(())
+}
+
+#[test]
+fn long_replacements_preserve_every_symbol_and_wire() -> Result<()> {
+    use TemplatePort::{AuxiliaryPort as Aux, BoundarySlot as Slot, PrincipalPort as Head};
+
+    // One agent of arity five with two chains of unary agents. Each label is
+    // distinct, including those read from the rule beyond the packed plan.
+    // The seven-agent shape is specialized. Adding one link exercises the
+    // generic fallback with the same six boundary slots.
+    for (count, specialized) in [(7, true), (8, false)] {
+        let mut system = InteractionSystem::default();
+        let x = system.add_symbol(1);
+        let y = system.add_symbol(5);
+        let agents: Vec<_> = (0..count)
+            .map(|i| system.add_symbol(if i == 0 { 5 } else { 1 }))
+            .collect();
+        let mut wires = vec![
+            [Slot(0), Head(0)],
+            [Slot(1), Aux(0, 0)],
+            [Slot(2), Aux(0, 1)],
+            [Slot(5), Aux(0, 4)],
+        ];
+        for (slot, start, end) in [(3, 1, 4), (4, 4, count)] {
+            wires.push([Slot(slot), Head(start)]);
+            for i in start..end - 1 {
+                wires.push([Aux(i, 0), Head(i + 1)]);
+            }
+            wires.push([Aux(end - 1, 0), Aux(0, slot - 1)]);
+        }
+        let graph = GraphTemplate {
+            agents: agents.clone(),
+            wires,
+        };
+        system.add_rule(x, y, graph).unwrap();
+        let rules = Rules::compile(&system)?;
+        assert_eq!(rules.plans[0].0 as u8 != 0, specialized);
+
+        let mut net = Net {
+            words: vec![ROOT; 6],
+            ..Net::default()
+        };
+        let left = net.allocate(x.0 as u32, 1)?;
+        let right = net.allocate(y.0 as u32, 5)?;
+        net.connect(&rules, left + 1, 0)?;
+        for k in 1..=5 {
+            net.connect(&rules, right + k, k)?;
+        }
+        net.connect(&rules, left | PRINCIPAL, right | PRINCIPAL)?;
+        assert_eq!(net.round(&rules)?, 1);
+        assert!(net.next.is_empty());
+        assert_eq!(net.agents, count);
+
+        // Recover the result through its external wires. Cell addresses
+        // may differ depending on which consumed agents were reused.
+        let head = |port: usize| {
+            let peer = net.words[port];
+            assert_ne!(peer & PRINCIPAL, 0);
+            (peer ^ PRINCIPAL) as usize
+        };
+        let root = head(0);
+        assert_eq!(net.words[root] as usize, agents[0].0);
+        for slot in [1, 2, 5] {
+            assert_eq!(net.words[slot] as usize, root + slot);
+            assert_eq!(net.words[root + slot] as usize, slot);
+        }
+        for (slot, chain) in [(3, &agents[1..4]), (4, &agents[4..])] {
+            let mut port = slot;
+            for symbol in chain {
+                let base = head(port);
+                assert_eq!(net.words[base] as usize, symbol.0);
+                port = base + 1;
+            }
+            assert_eq!(net.words[port] as usize, root + slot);
+            assert_eq!(net.words[root + slot] as usize, port);
+        }
+    }
     Ok(())
 }

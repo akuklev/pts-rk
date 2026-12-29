@@ -93,25 +93,44 @@ def synchronize(table, erase, done, pending):
         rule["wires"] = edges
 
 
-def emitter(tags, rules):
-    """Encode an equation of nested terms as a replacement graph."""
-    def emit(a, b, first, second):
-        # Integers are boundary slots. A tuple is a symbol followed by its children.
-        assert (a, b) not in rules and tags[a]["positive"] and not tags[b]["positive"]
-        agents, edges = [], []
+def emitter(tags, rules, *, replace=False):
+    """Compile nested term equations with optionally shared open ends.
+
+    Each tuple describes a symbol and its children. Nonnegative integers
+    index the boundary slots. Two occurrences of the same negative integer
+    mean that the exposed ports connect directly across the two terms.
+    """
+    def emit(a, b, *terms):
+        assert replace or (a, b) not in rules
+        assert tags[a]["positive"] and not tags[b]["positive"]
+        assert terms and len(terms) % 2 == 0
+        agents, edges, holes = [], [], {}
+
+        def wire(u, v):
+            if isinstance(u, int):
+                u, v = v, u
+            assert not isinstance(u, int)
+            if isinstance(v, int):
+                if v not in holes:
+                    holes[v] = u
+                    return
+                v = holes.pop(v)
+            edges.append([u, v])
 
         def root(term):
             if isinstance(term, int):
-                return [-1, term]
+                return term if term < 0 else [-1, term]
             symbol, *children = term
             assert len(children) == tags[symbol]["arity"]
             index = len(agents)
             agents.append(symbol)
             for port, child in enumerate(children, 1):
-                edges.append([[index, port], root(child)])
+                wire([index, port], root(child))
             return [index, 0]
 
-        edges.append([root(first), root(second)])
+        for first, second in zip(terms[::2], terms[1::2]):
+            wire(root(first), root(second))
+        assert not holes and len(agents) <= 15
         rules[a, b] = dict(pair=[a, b], agents=agents, wires=edges)
 
     return emit

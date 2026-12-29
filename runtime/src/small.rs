@@ -37,33 +37,40 @@ impl Pair {
 }
 
 // One byte selects a wiring pattern. Each of the next three 12-bit fields
-// supplies a replacement symbol. Pattern zero means general splicing.
+// supplies a replacement symbol. Longer replacements read additional
+// symbols directly from the rule. Pattern zero means general splicing.
 #[derive(Clone, Copy)]
 struct Plan(u64);
 
 impl Plan {
     fn compile(a: usize, b: usize, agents: &[(u32, u8)], graph: &crate::GraphTemplate) -> Self {
         // Encode an undirected wire as two sorted bytes. Boundary slots are
-        // 0..23. Each output gets a disjoint block of 32 consecutive ports.
+        // 0..23. The output blocks start at 32, with 16 ports per agent.
         fn encode(port: TemplatePort) -> u8 {
             match port {
                 TemplatePort::BoundarySlot(k) => k as u8,
-                TemplatePort::PrincipalPort(i) => ((i + 1) * 32) as u8,
-                TemplatePort::AuxiliaryPort(i, j) => ((i + 1) * 32 + j + 1) as u8,
+                TemplatePort::PrincipalPort(i) => ((i + 2) * 16) as u8,
+                TemplatePort::AuxiliaryPort(i, j) => ((i + 2) * 16 + j + 1) as u8,
             }
         }
 
-        const _: () = assert!(MAX_ARITY * 2 <= 32 && MAX_SYMBOLS <= 4096);
-        if agents.len() > 3 {
+        const MAX_PORTS: usize = 2 * MAX_ARITY + dispatch::MAX_OUTPUTS * (MAX_ARITY + 1);
+        const _: () = {
+            assert!(MAX_ARITY < 16 && 32 + 16 * dispatch::MAX_OUTPUTS <= 256);
+            assert!(MAX_SYMBOLS <= 4096 && 8 + 12 * dispatch::PACKED_SYMBOLS <= 64);
+        };
+        if agents.len() > dispatch::MAX_OUTPUTS {
             return Self(0);
         }
-        let mut arities = [0; 3];
+        let mut arities = [0; dispatch::MAX_OUTPUTS];
         let mut data = 0u64;
         for (i, &(symbol, arity)) in agents.iter().enumerate() {
             arities[i] = arity;
-            data |= u64::from(symbol) << (8 + 12 * i);
+            if i < dispatch::PACKED_SYMBOLS {
+                data |= u64::from(symbol) << (8 + 12 * i);
+            }
         }
-        let mut wires = [0u16; (2 * MAX_ARITY + 3 * (MAX_ARITY + 1)) / 2];
+        let mut wires = [0u16; MAX_PORTS / 2];
         let edges = &mut wires[..graph.wires.len()];
         for (edge, wire) in edges.iter_mut().zip(&graph.wires) {
             let [x, y] = wire.map(encode);
@@ -76,6 +83,7 @@ impl Plan {
 
     #[inline(always)]
     fn symbol(self, i: usize) -> u32 {
+        debug_assert!(i < dispatch::PACKED_SYMBOLS);
         ((self.0 >> (8 + 12 * i)) & 4095) as u32
     }
 }
@@ -209,6 +217,13 @@ struct Net {
 }
 
 impl Net {
+    // All generated cases allocating a given arity share one routine.
+    // The compiler can specialize the free list and cell size per arity.
+    #[inline(never)]
+    fn fast_allocate<const ARITY: usize>(&mut self, symbol: u32) -> Result<u32> {
+        self.allocate(symbol, ARITY)
+    }
+
     #[inline(always)]
     fn allocate(&mut self, symbol: u32, arity: usize) -> Result<u32> {
         let base = self.free[arity];

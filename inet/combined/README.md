@@ -31,10 +31,13 @@ with Python assertions disabled.
 | Reachable label closure of the two branches with dispatch and cleanup | 7,484 | 19,928 |
 | Checked joint grouping | 760 | 9,385 |
 | Port analysis of the union, projected onto the grouping | 760 | 9,226 |
-| Adaptive reader, reply and traversal rules | 807 | 9,411 |
-| Unary specialization | 833 | 10,020 |
-| Port analysis of specialized rules | 833 | 9,994 |
-| Final grouping | 760 | 9,994 |
+| Width, reply and traversal rules | 807 | 9,411 |
+| Direct joins, buffering and trie descent | 910 | 9,832 |
+| Unary specialization | 918 | 10,476 |
+| Paired reader | 1,007 | 10,735 |
+| Port analysis of the resulting interaction net | 1,007 | 10,716 |
+| Unary classifiers | 1,073 | 9,972 |
+| Final grouping | 777 | 9,921 |
 
 The last table has maximum auxiliary arity 12 and at most 15 agents in
 each replacement.
@@ -99,60 +102,88 @@ of the 19,928 rules in the union. Applying the class map to these pairs
 leaves 9,226 distinct pairs. Keeping the two stages separate preserves
 the distinctions between ports that share a label after grouping.
 
-[adaptive.py](adaptive.py) splits the external width counter into two
-equal halves. It processes the saved stream in reverse order, building
-two lists of words. One list retains each full word. The other keeps its
-low half with an extra high zero if the half-width is even. A single set
-bit in any high half selects the full list for the entire file. The
-reader erases the unused list and waits for completion before starting
-the prefix switch.
+[reader.py](reader.py) reads two successive bits into one of four
+unary symbols. For *q* words the legal endpoint is *qℓ* pairs, where
+*ℓ* is the bit length of *q* + 1. At each possible endpoint the reader
+either stops or takes the next pair, so the counter need only retain
+*ℓ* − 1 in chunks of up to seven. When the width increases, one extra
+pair is due for every preceding word. A premature end triggers cleanup
+and rejection.
 
-Each short word now has odd width, and each full word has even width.
-The radix workspace counter reads this parity after skipping three
-fixed bits. It produces one tick per bit in the short case or one per
-two bits in the full case. The return traversal restores the original
-word and builds the workspace.
+At a legal endpoint the reader scans the saved pairs backwards, using
+groups of three pairs where possible. Each high half comes first.
+For odd *ℓ* the middle pair straddles the halves, so only its later
+bit belongs to the high half. If the high half is all zero, the reader
+keeps just the low half and queues its open tail. There is one word bank.
 
-A radix reply can travel down the same tree that gathers the next
-request or performs final cleanup. Private controls combine the two
-actions at each fork and leaf. Eight word traversals construct one or
-two outputs by keeping each head and unfinished tail on separate
-wires. Two other traversals return their input directly.
+* If the scan finishes in this mode, close the tails with one high zero
+  for even *ℓ* and no padding for odd *ℓ*. Each short word has odd width.
+* On the first high one, restore the skipped zeros of the current word
+  from its counter marks and retain the full width thereafter. Complete
+  each queued tail with *ℓ* zeros. All words now have width 2*ℓ*.
 
-[check_width.py](check_width.py) exercises 36 grouped inputs, including
-high bits in the first, middle or last word. On open graphs it checks the
-bank at the prefix switch and verifies the absence of residual agents.
-It also checks 12 workspace widths and compares each of the ten word
-traversals against its source rules on five words.
+[check_reader.py](check_reader.py) reduces the physical input graph up to
+the prefix switch or rejection. An independent decoder checks every bit,
+word boundary and padding digit, and the test checks for residual agents.
+The 2,852 cases include all streams through ten bits, a sample at every
+length through 512 bits, width transitions and a late switch to full
+width with 16,383 words.
+
+[adaptive.py](adaptive.py) uses the parity of the stored width to size
+the radix workspace. It also fuses the return of a radix reply with
+the next request or cleanup. [check_width.py](check_width.py) checks
+36 grouped inputs and 12 workspace widths on open graphs and compares
+ten word traversals against their source rules on five words each.
+
+[spines.py](spines.py) separates the digit and radix uses of symbol 232.
+Three radix copies and eight word traversals buffer up to two zeros,
+flushing them at a one, a third zero or the terminator. A trie descent
+rebuilds each fork on the way down. It retains the sibling and leaves
+an open wire for the selected child.
+
+[joins.py](joins.py) connects sibling replies directly in partition and
+radix request trees. A routed packet carries its payload, a return wire
+and a two-bit mode encoded in its symbol. The high bit selects polarity.
+Each child takes one bit of the parent mode, so the two replies recover
+that mode when they meet. An ordinary join uses a negative left reply
+with mode zero and an ordinary positive right reply. [check_joins.py](check_joins.py)
+checks all 80 partition and 45 request combinations against the two-step
+join on open graphs, including the payload order and boundary wiring.
 
 ## Specialization and proof boundary
 
 [unary.py](unary.py) gives short paths of unary agents their own
-symbols. For example, a run of five copies of symbol 63 can be
-represented by a single unary agent. Its original first principal and
-last auxiliary ports remain exposed. The generator enumerates every
-defined pair of exposed heads, attaches the remaining paths, reduces
-internal active pairs and packs the resulting paths again. The IDs of
-the interface, erasers and unary patterns are specific to these input
+symbols. These include triples of zero digits in both alphabets and
+runs of saved frames. Each path exposes its first principal and last
+auxiliary port. The generator enumerates every defined pair of exposed
+heads, attaches the remaining paths, reduces internal active pairs and
+packs the resulting paths again. The IDs are specific to these input
 tables and this grouping.
 
-[replay.py](replay.py) independently expands each new interaction and
-finds a sequence of 1 to 26 interactions of the preceding 807-symbol
-machine with the same result. It fixes all external slots and compares
-internal components up to agent numbering, including disconnected
-components. This verifies a finite local simulation. It does not by
-itself establish a bound on parallel depth.
+[replay.py](replay.py) independently expands each of the 10,476 rules
+and finds a sequence of 1 to 26 interactions of the 910-symbol machine
+with the same result. It fixes all external slots and compares internal
+components up to agent numbering, including disconnected components.
+This finite local simulation leaves the parallel depth bound open.
 
-Port analysis then discards 26 of these 10,020 rules. A final search
-groups compatible labels, preserving the public interface and checking
-all replacements under the resulting map. This last pass changes the
-number of symbols while retaining all 9,994 remaining pairs.
+After reader installation, port analysis discards 19 rules.
+[dispatch.py](dispatch.py) shares a unary classifier among selected
+negative controls. It forwards the positive partner's fields under a
+code shared by symbols with the same arity and compatible replacements.
+[check_dispatch.py](check_dispatch.py) checks the wrapper wiring and
+matches all 8,609 one-step and 2,107 two-step replacements against the
+unclassified rules. A final search groups compatible labels, preserving
+the public interface and checking all replacements under the resulting map.
 
 Rocq proves [the source machine theorems](../../theories/ExplicitPTS/research/RadixPhysicalVerification.v),
 [equality of the Boolean decisions for every bit stream](../../theories/ExplicitPTS/research/RadixSingleton.v),
 [the adaptive Boolean verdict and width bounds](../../theories/ExplicitPTS/research/AdaptiveWidth.v)
 and [the erasure cost recurrence on owned trees](../../theories/ExplicitPTS/research/RadixEraseCosts.v).
-The physical table still needs a proof relating the reader to the
-adaptive decision, including cleanup and workspace sizing. Further
-obligations include the preconditions of the digit traversals, fused
-replies, reachability after pruning and grouping, and the final schedule.
+[DeferredBank.v](../../theories/ExplicitPTS/research/DeferredBank.v) proves
+exact bank selection on decoded words and serial agreement for every input.
+[DirectJoin.v](../../theories/ExplicitPTS/research/DirectJoin.v) proves
+delivery, a saving of one interaction per fork and no increase in rounds
+for the abstract traversal. Connecting the physical rules to these models
+remains open, including cleanup and workspace sizing. Further obligations
+include the preconditions of the digit traversals, fused replies,
+reachability after pruning and grouping, and the final schedule.

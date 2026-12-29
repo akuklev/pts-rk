@@ -214,8 +214,8 @@ def regroup(table):
     """Reuse labels freed by pruning or specialized for disjoint partner sets."""
     groups = _Partition(*_index(table))
     for threshold in (2, 1, 0, 0):
-        groups.sweep(True, threshold)
         groups.sweep(False, threshold)
+        groups.sweep(True, threshold)
     return dense_classes(groups)
 
 

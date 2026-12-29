@@ -182,16 +182,16 @@ def identity(rules, control, zero):
         rules[bit, control] = dict(pair=[bit, control], agents=[tag, bit], wires=wires)
 
 
-def stream_copy(rules, tags, label, control):
+def stream_copy(rules, tags, label, control, zero=ZERO):
     """Build one or two output chains during descent, with no return stack."""
-    end = rules[END, control]
+    end = rules[zero + 1, control]
     tag = end["agents"][0]
     count = tags[tag]["arity"]
     assert count in (1, 2)
     # Private state ports are heads, open tails, then the return wire.
     last = 2 * count + 1
     state = label(last)
-    for bit in (ZERO, ONE):
+    for bit in (zero, zero - 1):
         agents = [state] + outputs(rules, control, bit, tag, count)
         step = [[[-1, 0], [0, 0]]]
         step += [[[j + 1, 1], [0, 1 + j + count]] for j in range(count)]
@@ -217,4 +217,5 @@ def stream_copy(rules, tags, label, control):
 
     wires = [[attach(a), attach(b)] for a, b in end["wires"]]
     wires += [[[-1, j], [0, j + 1]] for j in range(count)]
-    rules[END, state] = dict(pair=[END, state], agents=end["agents"], wires=wires)
+    rules[zero + 1, state] = dict(pair=[zero + 1, state], agents=end["agents"], wires=wires)
+    return state
