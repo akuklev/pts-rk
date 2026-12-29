@@ -23,7 +23,7 @@ fn write_word(bits: &mut [bool], width: usize, index: usize, value: usize) {
 
 #[test]
 fn empty_and_trailing() {
-    for (name, counts) in [("empty_file", (5803, 4006)), ("trailing_bit", (80, 80))] {
+    for (name, counts) in [("empty_file", (5461, 3882)), ("trailing_bit", (103, 103))] {
         let (bits, expected) = rocq_example(name);
         let (verdict, stats) = COMBINED.check_small(&bits).unwrap();
         assert_eq!(verdict, expected);
@@ -122,7 +122,7 @@ fn consistency_and_altered_rank() {
     assert_eq!(bits.len(), 731_880);
     let (accept, stats) = COMBINED.check_small(&bits).unwrap();
     assert!(accept);
-    assert_eq!((stats.total_interactions, stats.rounds), (16_734_023, 10_917_729));
+    assert_eq!((stats.total_interactions, stats.rounds), (16_761_519, 10_944_160));
     write_word(&mut bits, 30, 4 * 6097 + 1, 2);
     assert!(!COMBINED.check_small(&bits).unwrap().0);
 }
@@ -133,8 +133,8 @@ fn adaptive_width_boundaries() {
     // 64 words (half-width 7). A single rank in the upper half switches
     // the entire bank to its full width, including all earlier entries.
     for (count, half, narrow, wide) in [
-        (3, 6, (38_864, 24_743), (46_697, 29_219)),
-        (5, 7, (56_668, 35_142), (74_412, 44_427)),
+        (3, 6, (37_388, 24_587), (45_271, 29_057)),
+        (5, 7, (54_580, 35_016), (72_192, 44_272)),
     ] {
         let mut body = vec![count];
         for _ in 0..count {

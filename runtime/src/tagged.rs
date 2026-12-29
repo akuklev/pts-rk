@@ -51,7 +51,7 @@ struct Pair {
 }
 
 impl Pair {
-    // Moved wires ending on either input require the general splice algorithm.
+    // Conservative alias check when many boundary slots move.
     // The high bit of a principal endpoint keeps it outside both ranges.
     #[inline(always)]
     fn contains(self, peer: u32, left_arity: u32, right_arity: u32) -> bool {
@@ -367,28 +367,43 @@ impl Net {
         Ok(())
     }
 
-    // A wide round invokes this once per pair. A singleton round may
-    // continue through successive singleton rounds, counting each one.
+    // Process a whole wide round, or as many singleton rounds as possible.
+    // The dispatcher stays in a hot arm while the next wiring is identical.
+    // Each advance counts exactly one reduction, even if its rule changes.
     #[inline(never)]
     fn step(&mut self, rules: &Rules, mut pair: Pair, single: bool) -> Result<usize> {
         let mut steps = 0usize;
-        loop {
-            steps = steps.checked_add(1).context("interaction count overflow")?;
-            if let Some(next) = self.apply(rules, pair, single)? {
-                pair = next;
-            } else if single && self.next.len() == 1 {
-                pair = self.next.pop().unwrap();
-            } else {
-                return Ok(steps);
-            }
+        while let Some(next) = self.run_same(rules, pair, single, &mut steps)? {
+            pair = next;
         }
+        Ok(steps)
+    }
+
+    #[inline(always)]
+    fn advance(
+        &mut self,
+        single: bool,
+        steps: &mut usize,
+        next: Option<Pair>,
+    ) -> Result<Option<Pair>> {
+        *steps = steps.checked_add(1).context("interaction count overflow")?;
+        if next.is_some() {
+            return Ok(next);
+        }
+        if single && self.next.len() == 1 {
+            return Ok(self.next.pop());
+        }
+        if !single && *steps < self.current.len() {
+            return Ok(Some(self.current[*steps]));
+        }
+        Ok(None)
     }
 
     fn round(&mut self, rules: &Rules) -> Result<usize> {
         std::mem::swap(&mut self.current, &mut self.next);
         let count = self.current.len();
-        for i in 0..count {
-            self.step(rules, self.current[i], false)?;
+        if count > 0 {
+            self.step(rules, self.current[0], false)?;
         }
         self.current.clear();
         Ok(count)

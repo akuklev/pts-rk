@@ -102,6 +102,86 @@ pub(super) fn identify(a: usize, b: usize, arities: &[u8], wires: &[u16]) -> u8 
         (4, 1, &[7, 0, 0, 1, 2], &[32, 293, 610, 807, 1057, 8752, 9024, 9296, 9824, 20833]) => 92,
         (0, 2, &[2, 1, 0], &[49, 288, 8496, 8768]) => 93,
         (1, 5, &[5, 1, 1, 1, 1, 1, 1], &[32, 289, 546, 816, 1120, 1317, 9041, 9345, 12608, 16720, 24944, 29056]) => 94,
+        (2, 3, &[2], &[3, 290, 544, 1057]) => 95,
+        (2, 3, &[2], &[33, 259, 544, 1058]) => 96,
+        (2, 3, &[2], &[3, 290, 545, 1056]) => 97,
+        (0, 2, &[], &[1]) => 98,
+        (1, 5, &[5], &[34, 289, 544, 803, 1060, 1317]) => 99,
+        (2, 2, &[3], &[33, 290, 544, 803]) => 100,
+        (4, 1, &[4], &[33, 290, 547, 804, 1056]) => 101,
+        (0, 3, &[2], &[32, 289, 546]) => 102,
+        (0, 5, &[4], &[32, 289, 546, 803, 1060]) => 103,
+        (7, 1, &[7], &[32, 290, 547, 804, 1061, 1318, 1575, 1825]) => 104,
+        (2, 2, &[3], &[33, 288, 546, 803]) => 105,
+        (2, 3, &[4], &[33, 290, 544, 803, 1060]) => 106,
+        (1, 1, &[1, 1], &[33, 304, 8241]) => 107,
+        (1, 6, &[6, 1], &[33, 288, 546, 803, 1060, 1329, 1574, 9520]) => 108,
+        (1, 2, &[2, 1, 1], &[65, 290, 544, 8496, 12608]) => 109,
+        (1, 2, &[2, 1, 1], &[49, 321, 544, 8496, 8768]) => 110,
+        (2, 1, &[1, 1, 2], &[32, 304, 576, 8513, 12610]) => 111,
+        (1, 3, &[3, 1, 1, 1], &[32, 305, 577, 849, 8496, 8768, 9040]) => 112,
+        (0, 6, &[5], &[32, 289, 546, 803, 1060, 1317]) => 113,
+        (1, 5, &[5], &[32, 289, 546, 803, 1060, 1317]) => 114,
+        (3, 1, &[3, 1], &[49, 290, 547, 800, 8496]) => 115,
+        (5, 1, &[5, 1, 1, 1], &[49, 321, 593, 804, 1061, 1312, 8496, 8768, 9040]) => 116,
+        (1, 3, &[3, 1], &[32, 289, 546, 817, 9008]) => 117,
+        (1, 1, &[1, 1, 1, 1], &[32, 337, 8496, 12608, 16720]) => 118,
+        (1, 3, &[3], &[34, 288, 545, 803]) => 119,
+        (0, 1, &[0, 1, 1], &[48, 8257, 12608]) => 120,
+        (1, 5, &[5, 1, 1, 1], &[34, 288, 545, 817, 1089, 1361, 9008, 9280, 9552]) => 121,
+        (1, 8, &[8], &[33, 288, 546, 803, 1060, 1317, 1574, 1831, 2088]) => 122,
+        (1, 8, &[8], &[34, 289, 544, 803, 1060, 1317, 1574, 1831, 2088]) => 123,
+        (1, 7, &[7], &[33, 288, 546, 803, 1060, 1317, 1574, 1831]) => 124,
+        (1, 8, &[8, 1], &[35, 288, 545, 802, 1060, 1317, 1574, 1831, 2097, 10288]) => 125,
+        (1, 8, &[8], &[35, 289, 546, 800, 1060, 1317, 1574, 1831, 2088]) => 126,
+        (1, 5, &[5, 1], &[33, 305, 547, 800, 1060, 1317, 8752]) => 127,
+        (0, 7, &[5, 2], &[32, 289, 546, 817, 1074, 1316, 1573, 9008]) => 128,
+        (0, 6, &[5], &[33, 290, 544, 803, 1060, 1317]) => 129,
+        (5, 1, &[6, 1, 0], &[32, 291, 548, 805, 1062, 1329, 8496, 8768]) => 130,
+        (2, 2, &[2, 2, 1], &[65, 288, 562, 802, 8496, 12608]) => 131,
+        (1, 5, &[6, 1, 0], &[36, 289, 546, 817, 1056, 1318, 9008, 9536]) => 132,
+        (2, 3, &[2, 2, 2], &[66, 288, 577, 818, 1058, 8496, 12608]) => 133,
+        (2, 2, &[2, 0], &[48, 288, 545, 802]) => 134,
+        (0, 2, &[1], &[33, 288]) => 135,
+        (0, 1, &[1, 1, 0], &[32, 8496, 12608]) => 136,
+        (2, 2, &[1, 3], &[49, 306, 544, 819, 8496]) => 137,
+        (0, 4, &[3], &[32, 289, 546, 803]) => 138,
+        (1, 1, &[1, 1, 1, 1], &[33, 320, 8241, 12369, 16720]) => 139,
+        (1, 4, &[5, 2], &[32, 289, 562, 803, 1061, 8753, 9264]) => 140,
+        (1, 4, &[5, 2], &[32, 305, 545, 803, 1061, 8754, 9264]) => 141,
+        (1, 1, &[1, 1, 1], &[32, 320, 8497, 12353]) => 142,
+        (3, 1, &[3], &[33, 290, 547, 800]) => 143,
+        (2, 1, &[2, 1, 1], &[33, 290, 560, 8257, 12608]) => 144,
+        (1, 2, &[2], &[34, 289, 544]) => 145,
+        (1, 3, &[3, 1], &[33, 304, 546, 803, 8241]) => 146,
+        (6, 1, &[6, 1], &[32, 290, 547, 804, 1073, 1318, 1569, 9520]) => 147,
+        (2, 4, &[5], &[32, 289, 546, 803, 1060, 1317]) => 148,
+        (2, 3, &[2, 2, 2], &[50, 322, 561, 833, 1056, 8496, 8768]) => 149,
+        (1, 1, &[1, 1, 1], &[64, 305, 8257, 8496]) => 150,
+        (0, 4, &[2, 0, 3], &[32, 322, 577, 835, 8496, 8768]) => 151,
+        (2, 3, &[4], &[33, 288, 546, 803, 1060]) => 152,
+        (2, 6, &[1, 7], &[32, 305, 562, 819, 1076, 1333, 1590, 1847, 8496]) => 153,
+        (2, 3, &[4], &[32, 289, 546, 803, 1060]) => 154,
+        (1, 1, &[1, 1, 1], &[32, 305, 8512, 12353]) => 155,
+        (2, 3, &[2, 1, 2, 2], &[66, 338, 577, 849, 1056, 8496, 8784, 12608]) => 156,
+        (0, 4, &[1, 3], &[49, 288, 562, 819, 8496]) => 157,
+        (1, 1, &[1, 1, 1], &[32, 304, 8513, 12608]) => 158,
+        (1, 3, &[3], &[33, 290, 544, 803]) => 159,
+        (1, 6, &[6, 1], &[48, 289, 546, 803, 1060, 1317, 1574, 8241]) => 160,
+        (2, 4, &[1, 5], &[32, 306, 561, 819, 1076, 1333, 8496]) => 161,
+        (2, 5, &[3, 2, 3, 1], &[33, 321, 561, 818, 1090, 1312, 1603, 8752, 9040, 16465]) => 162,
+        (2, 3, &[2, 3], &[33, 305, 562, 800, 1075, 8752]) => 163,
+        (2, 4, &[5], &[33, 288, 546, 803, 1060, 1317]) => 164,
+        (1, 4, &[4], &[35, 288, 545, 802, 1060]) => 165,
+        (0, 1, &[2, 0, 0], &[32, 8496, 8768]) => 166,
+        (2, 1, &[2], &[32, 289, 546]) => 167,
+        (2, 2, &[3, 1], &[33, 304, 546, 803, 8241]) => 168,
+        (1, 4, &[1, 4], &[49, 306, 563, 800, 1076, 8496]) => 169,
+        (0, 3, &[0, 2, 0], &[48, 288, 562, 12608]) => 170,
+        (1, 2, &[2, 1, 1], &[48, 289, 546, 8257, 12608]) => 171,
+        (5, 1, &[5], &[33, 290, 547, 804, 1061, 1312]) => 172,
+        (0, 3, &[2], &[33, 290, 544]) => 173,
+        (3, 3, &[1, 5], &[49, 306, 563, 800, 1076, 1333, 8496]) => 174,
         _ => 0,
     }
 }
@@ -109,438 +189,671 @@ pub(super) fn identify(a: usize, b: usize, arities: &[u8], wires: &[u16]) -> u8 
 impl Net {
     #[rustfmt::skip]
     #[inline(always)]
-    pub(super) fn apply(&mut self, rules: &Rules, pair: Pair, single: bool) -> Result<Option<Pair>> {
+    pub(super) fn run_same(
+        &mut self, rules: &Rules, mut pair: Pair, single: bool, steps: &mut usize,
+    ) -> Result<Option<Pair>> {
+        match pair.rule as u8 {
+            1 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let a = pair.right;
+                    self.retire(pair.left, 1);
+                    self.successor(rules, single, x0, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 1 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            2 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x1 = self.words[(pair.right + 1) as usize];
+                    let a = pair.right;
+                    let b = pair.left;
+                    self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                    self.successor(rules, single, x1, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 2 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            3 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.right + 1) as usize];
+                    let x2 = self.words[(pair.right + 2) as usize];
+                    if x0 == pair.right + 1
+                        || x0 == pair.right + 2
+                        || x1 == pair.right + 2 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.right;
+                    let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                    let c = pair.left;
+                    self.link_aux(a + 1, b + 1);
+                    self.link_aux(a + 2, c + 1);
+                    self.connect(rules, x0, principal(a, plan.symbol(0)))?;
+                    self.connect(rules, x1, principal(b, plan.symbol(1)))?;
+                    self.connect(rules, x2, principal(c, plan.symbol(2)))?;
+                    Ok(None)
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 3 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            4 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let a = pair.right;
+                    self.retire(pair.left, 1);
+                    self.successor(rules, single, x0, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 4 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            5 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.left + 2) as usize];
+                    let x2 = self.words[(pair.right + 1) as usize];
+                    if x0 == pair.left + 2
+                        || x0 == pair.right + 1
+                        || x1 == pair.right + 1 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.left;
+                    let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                    let c = pair.right;
+                    self.link_aux(a + 1, b + 1);
+                    self.link_aux(a + 2, c + 1);
+                    self.connect(rules, x0, principal(b, plan.symbol(1)))?;
+                    self.connect(rules, x1, principal(c, plan.symbol(2)))?;
+                    self.connect(rules, x2, principal(a, plan.symbol(0)))?;
+                    Ok(None)
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 5 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            6 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.right + 1) as usize];
+                    let x2 = self.words[(pair.right + 2) as usize];
+                    if x0 == pair.right + 1
+                        || x0 == pair.right + 2
+                        || x1 == pair.right + 2 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.right;
+                    let b = self.fast_allocate::<3>(plan.symbol(1))?;
+                    self.retire(pair.left, 1);
+                    self.link_aux(a + 1, b + 2);
+                    self.link_aux(a + 2, b + 3);
+                    self.link_aux(b + 1, x2);
+                    self.connect(rules, x0, principal(a, plan.symbol(0)))?;
+                    self.connect(rules, x1, principal(b, plan.symbol(1)))?;
+                    Ok(None)
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 6 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            7 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let a = pair.left;
+                    let b = pair.right;
+                    self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                    self.successor(rules, single, x0, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 7 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            8 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.right + 1) as usize];
+                    if x0 == pair.right + 1 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.right;
+                    self.retire(pair.left, 1);
+                    self.link_aux(a + 1, x0);
+                    self.successor(rules, single, x1, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 8 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            9 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.left + 2) as usize];
+                    let x2 = self.words[(pair.right + 1) as usize];
+                    if x0 == pair.left + 2
+                        || x0 == pair.right + 1
+                        || x1 == pair.right + 1 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.left;
+                    let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                    let c = pair.right;
+                    self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                    self.link_aux(a + 2, principal(c, plan.symbol(2)));
+                    self.link_aux(b + 1, x0);
+                    self.link_aux(c + 1, x1);
+                    self.successor(rules, single, x2, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 9 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            10 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x1 = self.words[(pair.right + 1) as usize];
+                    let a = pair.left;
+                    self.retire(pair.right, 1);
+                    self.successor(rules, single, x1, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 10 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            11 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x2 = self.words[(pair.right + 2) as usize];
+                    if x0 == pair.right + 2 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.left;
+                    let b = pair.right;
+                    self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                    self.link_aux(b + 2, x0);
+                    self.successor(rules, single, x2, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 11 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            12 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.right + 1) as usize];
+                    let x2 = self.words[(pair.right + 2) as usize];
+                    if x0 == pair.right + 1
+                        || x0 == pair.right + 2
+                        || x1 == pair.right + 2 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.right;
+                    let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                    let c = self.fast_allocate::<1>(plan.symbol(2))?;
+                    let d = self.fast_allocate::<1>(rules.table[(pair.rule >> 48) as usize].agents[3].0)?;
+                    let e = pair.left;
+                    self.link_aux(a + 1, c + 1);
+                    self.link_aux(a + 2, e + 1);
+                    self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                    self.link_aux(d + 1, principal(e, rules.table[(pair.rule >> 48) as usize].agents[4].0));
+                    self.connect(rules, x0, principal(a, plan.symbol(0)))?;
+                    self.connect(rules, x1, principal(b, plan.symbol(1)))?;
+                    self.connect(rules, x2, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0))?;
+                    Ok(None)
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 12 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            13 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.right + 1) as usize];
+                    let x2 = self.words[(pair.right + 2) as usize];
+                    let x3 = self.words[(pair.right + 3) as usize];
+                    if pair.contains(x0, 1, 3)
+                        || x1 == pair.right + 2
+                        || x1 == pair.right + 3
+                        || x2 == pair.right + 3 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = self.fast_allocate::<2>(plan.symbol(0))?;
+                    let b = self.fast_allocate::<2>(plan.symbol(1))?;
+                    self.retire(pair.left, 1);
+                    self.retire(pair.right, 3);
+                    self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                    self.link_aux(b + 1, x0);
+                    self.link_aux(b + 2, x1);
+                    self.link_aux(a + 2, x3);
+                    self.successor(rules, single, x2, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 13 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            14 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.left + 2) as usize];
+                    let x2 = self.words[(pair.right + 1) as usize];
+                    if x0 == pair.left + 2
+                        || x0 == pair.right + 1
+                        || x1 == pair.right + 1 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.left;
+                    let b = pair.right;
+                    self.link_aux(a + 1, b + 1);
+                    self.link_aux(a + 2, x2);
+                    self.connect(rules, x0, principal(a, plan.symbol(0)))?;
+                    self.connect(rules, x1, principal(b, plan.symbol(1)))?;
+                    Ok(None)
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 14 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            15 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x1 = self.words[(pair.left + 2) as usize];
+                    let x2 = self.words[(pair.right + 1) as usize];
+                    if x1 == pair.right + 1 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.right;
+                    let b = pair.left;
+                    self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                    self.link_aux(b + 2, x2);
+                    self.successor(rules, single, x1, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 15 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            16 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.left + 2) as usize];
+                    let x2 = self.words[(pair.right + 1) as usize];
+                    if x0 == pair.left + 2
+                        || x0 == pair.right + 1
+                        || x1 == pair.right + 1 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                    let b = pair.left;
+                    let c = pair.right;
+                    self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                    self.link_aux(b + 1, c + 1);
+                    self.link_aux(b + 2, x2);
+                    self.connect(rules, x0, principal(a, plan.symbol(0)))?;
+                    self.connect(rules, x1, principal(c, plan.symbol(2)))?;
+                    Ok(None)
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 16 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            17 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x2 = self.words[(pair.right + 2) as usize];
+                    if x0 == pair.right + 2 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.right;
+                    let b = pair.left;
+                    self.link_aux(a + 2, principal(b, plan.symbol(1)));
+                    self.link_aux(b + 1, x2);
+                    self.successor(rules, single, x0, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 17 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            18 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.left + 2) as usize];
+                    let x2 = self.words[(pair.right + 1) as usize];
+                    let x3 = self.words[(pair.right + 2) as usize];
+                    if pair.contains(x0, 2, 2)
+                        || x1 == pair.right + 1
+                        || x1 == pair.right + 2
+                        || x2 == pair.right + 2 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = self.fast_allocate::<3>(plan.symbol(0))?;
+                    self.retire(pair.left, 2);
+                    self.retire(pair.right, 2);
+                    self.link_aux(a + 1, x1);
+                    self.link_aux(a + 2, x2);
+                    self.link_aux(a + 3, x3);
+                    self.successor(rules, single, x0, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 18 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            19 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.right + 1) as usize];
+                    let x2 = self.words[(pair.right + 2) as usize];
+                    if x0 == pair.right + 1
+                        || x0 == pair.right + 2
+                        || x1 == pair.right + 2 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.right;
+                    let b = pair.left;
+                    self.link_aux(a + 2, principal(b, plan.symbol(1)));
+                    self.link_aux(a + 1, x0);
+                    self.link_aux(b + 1, x2);
+                    self.successor(rules, single, x1, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 19 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            20 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.right + 1) as usize];
+                    let x2 = self.words[(pair.right + 2) as usize];
+                    if x0 == pair.right + 1
+                        || x0 == pair.right + 2
+                        || x1 == pair.right + 2 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.right;
+                    let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                    let c = pair.left;
+                    self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                    self.link_aux(a + 2, principal(c, plan.symbol(2)));
+                    self.link_aux(b + 1, x1);
+                    self.link_aux(c + 1, x2);
+                    self.successor(rules, single, x0, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 20 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            21 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.right + 1) as usize];
+                    let x2 = self.words[(pair.right + 2) as usize];
+                    if x0 == pair.right + 1
+                        || x0 == pair.right + 2
+                        || x1 == pair.right + 2 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = pair.right;
+                    let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                    let c = self.fast_allocate::<1>(plan.symbol(2))?;
+                    let d = self.fast_allocate::<1>(rules.table[(pair.rule >> 48) as usize].agents[3].0)?;
+                    let e = self.fast_allocate::<1>(rules.table[(pair.rule >> 48) as usize].agents[4].0)?;
+                    let f = self.fast_allocate::<1>(rules.table[(pair.rule >> 48) as usize].agents[5].0)?;
+                    let g = pair.left;
+                    self.link_aux(a + 1, d + 1);
+                    self.link_aux(a + 2, g + 1);
+                    self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                    self.link_aux(c + 1, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0));
+                    self.link_aux(e + 1, principal(f, rules.table[(pair.rule >> 48) as usize].agents[5].0));
+                    self.link_aux(f + 1, principal(g, rules.table[(pair.rule >> 48) as usize].agents[6].0));
+                    self.connect(rules, x0, principal(a, plan.symbol(0)))?;
+                    self.connect(rules, x1, principal(b, plan.symbol(1)))?;
+                    self.connect(rules, x2, principal(e, rules.table[(pair.rule >> 48) as usize].agents[4].0))?;
+                    Ok(None)
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 21 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            22 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.right + 1) as usize];
+                    if x0 == pair.right + 1 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = self.fast_allocate::<2>(plan.symbol(0))?;
+                    let b = pair.left;
+                    let c = pair.right;
+                    let d = self.fast_allocate::<2>(rules.table[(pair.rule >> 48) as usize].agents[3].0)?;
+                    self.link_aux(a + 1, b + 1);
+                    self.link_aux(a + 2, c + 1);
+                    self.link_aux(d + 1, principal(b, plan.symbol(1)));
+                    self.link_aux(d + 2, principal(c, plan.symbol(2)));
+                    self.connect(rules, x0, principal(a, plan.symbol(0)))?;
+                    self.connect(rules, x1, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0))?;
+                    Ok(None)
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 22 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            23 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.left + 1) as usize];
+                    let x1 = self.words[(pair.left + 2) as usize];
+                    let x2 = self.words[(pair.right + 1) as usize];
+                    if x0 == pair.left + 2
+                        || x0 == pair.right + 1
+                        || x1 == pair.right + 1 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                    let b = pair.right;
+                    let c = pair.left;
+                    self.link_aux(a + 1, principal(c, plan.symbol(2)));
+                    self.link_aux(b + 1, c + 1);
+                    self.link_aux(c + 2, x2);
+                    self.connect(rules, x0, principal(a, plan.symbol(0)))?;
+                    self.connect(rules, x1, principal(b, plan.symbol(1)))?;
+                    Ok(None)
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 23 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            24 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.right + 1) as usize];
+                    let a = pair.left;
+                    self.retire(pair.right, 1);
+                    self.successor(rules, single, x0, a, plan.symbol(0))
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 24 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            25 => loop {
+                let plan = super::Plan(pair.rule);
+                let next = (|| -> Result<Option<Pair>> {
+                    let x0 = self.words[(pair.right + 1) as usize];
+                    let x1 = self.words[(pair.right + 2) as usize];
+                    let x2 = self.words[(pair.right + 3) as usize];
+                    if x0 == pair.right + 2
+                        || x0 == pair.right + 3
+                        || x1 == pair.right + 3 {
+                        self.contract(rules, pair)?;
+                        return Ok(None);
+                    }
+                    let a = self.fast_allocate::<0>(plan.symbol(0))?;
+                    let b = self.fast_allocate::<2>(plan.symbol(1))?;
+                    let c = pair.left;
+                    self.retire(pair.right, 3);
+                    self.link_aux(b + 2, principal(c, plan.symbol(2)));
+                    self.link_aux(b + 1, x2);
+                    self.connect(rules, x0, principal(b, plan.symbol(1)))?;
+                    self.connect(rules, x1, principal(a, plan.symbol(0)))?;
+                    Ok(None)
+                })()?;
+                let Some(next) = self.advance(single, steps, next)? else {
+                    return Ok(None);
+                };
+                if next.rule as u8 != 25 {
+                    return Ok(Some(next));
+                }
+                pair = next;
+            },
+            _ => {
+                let next = self.other(rules, pair, single)?;
+                self.advance(single, steps, next)
+            }
+        }
+    }
+
+    #[rustfmt::skip]
+    #[inline(never)]
+    fn other(&mut self, rules: &Rules, pair: Pair, single: bool) -> Result<Option<Pair>> {
         let plan = super::Plan(pair.rule);
         match plan.0 as u8 {
-            1 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                if pair.contains(x0, 1, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.right;
-                self.retire(pair.left, 1);
-                self.successor(rules, single, x0, a, plan.symbol(0))
-            }
-            2 => {
-                let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x1, 1, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.right;
-                let b = pair.left;
-                self.link_aux(a + 1, principal(b, plan.symbol(1)));
-                self.successor(rules, single, x1, a, plan.symbol(0))
-            }
-            3 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.right + 1) as usize];
-                let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 2)
-                    || pair.contains(x1, 1, 2)
-                    || pair.contains(x2, 1, 2) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.right;
-                let b = self.fast_allocate::<1>(plan.symbol(1))?;
-                let c = pair.left;
-                self.link_aux(a + 1, b + 1);
-                self.link_aux(a + 2, c + 1);
-                self.connect(rules, x0, principal(a, plan.symbol(0)))?;
-                self.connect(rules, x1, principal(b, plan.symbol(1)))?;
-                self.connect(rules, x2, principal(c, plan.symbol(2)))?;
-                Ok(None)
-            }
-            4 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                if pair.contains(x0, 1, 2) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.right;
-                self.retire(pair.left, 1);
-                self.successor(rules, single, x0, a, plan.symbol(0))
-            }
-            5 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.left + 2) as usize];
-                let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 2, 1)
-                    || pair.contains(x1, 2, 1)
-                    || pair.contains(x2, 2, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.left;
-                let b = self.fast_allocate::<1>(plan.symbol(1))?;
-                let c = pair.right;
-                self.link_aux(a + 1, b + 1);
-                self.link_aux(a + 2, c + 1);
-                self.connect(rules, x0, principal(b, plan.symbol(1)))?;
-                self.connect(rules, x1, principal(c, plan.symbol(2)))?;
-                self.connect(rules, x2, principal(a, plan.symbol(0)))?;
-                Ok(None)
-            }
-            6 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.right + 1) as usize];
-                let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 5)
-                    || pair.contains(x1, 1, 5)
-                    || pair.contains(x2, 1, 5) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.right;
-                let b = self.fast_allocate::<3>(plan.symbol(1))?;
-                self.retire(pair.left, 1);
-                self.link_aux(a + 1, b + 2);
-                self.link_aux(a + 2, b + 3);
-                self.link_aux(b + 1, x2);
-                self.connect(rules, x0, principal(a, plan.symbol(0)))?;
-                self.connect(rules, x1, principal(b, plan.symbol(1)))?;
-                Ok(None)
-            }
-            7 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                if pair.contains(x0, 1, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.left;
-                let b = pair.right;
-                self.link_aux(a + 1, principal(b, plan.symbol(1)));
-                self.successor(rules, single, x0, a, plan.symbol(0))
-            }
-            8 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 2)
-                    || pair.contains(x1, 1, 2) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.right;
-                self.retire(pair.left, 1);
-                self.link_aux(a + 1, x0);
-                self.successor(rules, single, x1, a, plan.symbol(0))
-            }
-            9 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.left + 2) as usize];
-                let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 2, 1)
-                    || pair.contains(x1, 2, 1)
-                    || pair.contains(x2, 2, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.left;
-                let b = self.fast_allocate::<1>(plan.symbol(1))?;
-                let c = pair.right;
-                self.link_aux(a + 1, principal(b, plan.symbol(1)));
-                self.link_aux(a + 2, principal(c, plan.symbol(2)));
-                self.link_aux(b + 1, x0);
-                self.link_aux(c + 1, x1);
-                self.successor(rules, single, x2, a, plan.symbol(0))
-            }
-            10 => {
-                let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x1, 1, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.left;
-                self.retire(pair.right, 1);
-                self.successor(rules, single, x1, a, plan.symbol(0))
-            }
-            11 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 2)
-                    || pair.contains(x2, 1, 2) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.left;
-                let b = pair.right;
-                self.link_aux(a + 1, principal(b, plan.symbol(1)));
-                self.link_aux(b + 2, x0);
-                self.successor(rules, single, x2, a, plan.symbol(0))
-            }
-            12 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.right + 1) as usize];
-                let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 2)
-                    || pair.contains(x1, 1, 2)
-                    || pair.contains(x2, 1, 2) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.right;
-                let b = self.fast_allocate::<1>(plan.symbol(1))?;
-                let c = self.fast_allocate::<1>(plan.symbol(2))?;
-                let d = self.fast_allocate::<1>(rules.table[(pair.rule >> 48) as usize].agents[3].0)?;
-                let e = pair.left;
-                self.link_aux(a + 1, c + 1);
-                self.link_aux(a + 2, e + 1);
-                self.link_aux(b + 1, principal(c, plan.symbol(2)));
-                self.link_aux(d + 1, principal(e, rules.table[(pair.rule >> 48) as usize].agents[4].0));
-                self.connect(rules, x0, principal(a, plan.symbol(0)))?;
-                self.connect(rules, x1, principal(b, plan.symbol(1)))?;
-                self.connect(rules, x2, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0))?;
-                Ok(None)
-            }
-            13 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.right + 1) as usize];
-                let x2 = self.words[(pair.right + 2) as usize];
-                let x3 = self.words[(pair.right + 3) as usize];
-                if pair.contains(x0, 1, 3)
-                    || pair.contains(x1, 1, 3)
-                    || pair.contains(x2, 1, 3)
-                    || pair.contains(x3, 1, 3) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = self.fast_allocate::<2>(plan.symbol(0))?;
-                let b = self.fast_allocate::<2>(plan.symbol(1))?;
-                self.retire(pair.left, 1);
-                self.retire(pair.right, 3);
-                self.link_aux(a + 1, principal(b, plan.symbol(1)));
-                self.link_aux(b + 1, x0);
-                self.link_aux(b + 2, x1);
-                self.link_aux(a + 2, x3);
-                self.successor(rules, single, x2, a, plan.symbol(0))
-            }
-            14 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.left + 2) as usize];
-                let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 2, 2)
-                    || pair.contains(x1, 2, 2)
-                    || pair.contains(x2, 2, 2) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.left;
-                let b = pair.right;
-                self.link_aux(a + 1, b + 1);
-                self.link_aux(a + 2, x2);
-                self.connect(rules, x0, principal(a, plan.symbol(0)))?;
-                self.connect(rules, x1, principal(b, plan.symbol(1)))?;
-                Ok(None)
-            }
-            15 => {
-                let x1 = self.words[(pair.left + 2) as usize];
-                let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x1, 2, 2)
-                    || pair.contains(x2, 2, 2) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.right;
-                let b = pair.left;
-                self.link_aux(a + 1, principal(b, plan.symbol(1)));
-                self.link_aux(b + 2, x2);
-                self.successor(rules, single, x1, a, plan.symbol(0))
-            }
-            16 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.left + 2) as usize];
-                let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 2, 1)
-                    || pair.contains(x1, 2, 1)
-                    || pair.contains(x2, 2, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = self.fast_allocate::<1>(plan.symbol(0))?;
-                let b = pair.left;
-                let c = pair.right;
-                self.link_aux(a + 1, principal(b, plan.symbol(1)));
-                self.link_aux(b + 1, c + 1);
-                self.link_aux(b + 2, x2);
-                self.connect(rules, x0, principal(a, plan.symbol(0)))?;
-                self.connect(rules, x1, principal(c, plan.symbol(2)))?;
-                Ok(None)
-            }
-            17 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 3)
-                    || pair.contains(x2, 1, 3) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.right;
-                let b = pair.left;
-                self.link_aux(a + 2, principal(b, plan.symbol(1)));
-                self.link_aux(b + 1, x2);
-                self.successor(rules, single, x0, a, plan.symbol(0))
-            }
-            18 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.left + 2) as usize];
-                let x2 = self.words[(pair.right + 1) as usize];
-                let x3 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 2, 2)
-                    || pair.contains(x1, 2, 2)
-                    || pair.contains(x2, 2, 2)
-                    || pair.contains(x3, 2, 2) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = self.fast_allocate::<3>(plan.symbol(0))?;
-                self.retire(pair.left, 2);
-                self.retire(pair.right, 2);
-                self.link_aux(a + 1, x1);
-                self.link_aux(a + 2, x2);
-                self.link_aux(a + 3, x3);
-                self.successor(rules, single, x0, a, plan.symbol(0))
-            }
-            19 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.right + 1) as usize];
-                let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 2)
-                    || pair.contains(x1, 1, 2)
-                    || pair.contains(x2, 1, 2) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.right;
-                let b = pair.left;
-                self.link_aux(a + 2, principal(b, plan.symbol(1)));
-                self.link_aux(a + 1, x0);
-                self.link_aux(b + 1, x2);
-                self.successor(rules, single, x1, a, plan.symbol(0))
-            }
-            20 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.right + 1) as usize];
-                let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 3)
-                    || pair.contains(x1, 1, 3)
-                    || pair.contains(x2, 1, 3) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.right;
-                let b = self.fast_allocate::<1>(plan.symbol(1))?;
-                let c = pair.left;
-                self.link_aux(a + 1, principal(b, plan.symbol(1)));
-                self.link_aux(a + 2, principal(c, plan.symbol(2)));
-                self.link_aux(b + 1, x1);
-                self.link_aux(c + 1, x2);
-                self.successor(rules, single, x0, a, plan.symbol(0))
-            }
-            21 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.right + 1) as usize];
-                let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 2)
-                    || pair.contains(x1, 1, 2)
-                    || pair.contains(x2, 1, 2) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.right;
-                let b = self.fast_allocate::<1>(plan.symbol(1))?;
-                let c = self.fast_allocate::<1>(plan.symbol(2))?;
-                let d = self.fast_allocate::<1>(rules.table[(pair.rule >> 48) as usize].agents[3].0)?;
-                let e = self.fast_allocate::<1>(rules.table[(pair.rule >> 48) as usize].agents[4].0)?;
-                let f = self.fast_allocate::<1>(rules.table[(pair.rule >> 48) as usize].agents[5].0)?;
-                let g = pair.left;
-                self.link_aux(a + 1, d + 1);
-                self.link_aux(a + 2, g + 1);
-                self.link_aux(b + 1, principal(c, plan.symbol(2)));
-                self.link_aux(c + 1, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0));
-                self.link_aux(e + 1, principal(f, rules.table[(pair.rule >> 48) as usize].agents[5].0));
-                self.link_aux(f + 1, principal(g, rules.table[(pair.rule >> 48) as usize].agents[6].0));
-                self.connect(rules, x0, principal(a, plan.symbol(0)))?;
-                self.connect(rules, x1, principal(b, plan.symbol(1)))?;
-                self.connect(rules, x2, principal(e, rules.table[(pair.rule >> 48) as usize].agents[4].0))?;
-                Ok(None)
-            }
-            22 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 1)
-                    || pair.contains(x1, 1, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = self.fast_allocate::<2>(plan.symbol(0))?;
-                let b = pair.left;
-                let c = pair.right;
-                let d = self.fast_allocate::<2>(rules.table[(pair.rule >> 48) as usize].agents[3].0)?;
-                self.link_aux(a + 1, b + 1);
-                self.link_aux(a + 2, c + 1);
-                self.link_aux(d + 1, principal(b, plan.symbol(1)));
-                self.link_aux(d + 2, principal(c, plan.symbol(2)));
-                self.connect(rules, x0, principal(a, plan.symbol(0)))?;
-                self.connect(rules, x1, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0))?;
-                Ok(None)
-            }
-            23 => {
-                let x0 = self.words[(pair.left + 1) as usize];
-                let x1 = self.words[(pair.left + 2) as usize];
-                let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 2, 1)
-                    || pair.contains(x1, 2, 1)
-                    || pair.contains(x2, 2, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = self.fast_allocate::<1>(plan.symbol(0))?;
-                let b = pair.right;
-                let c = pair.left;
-                self.link_aux(a + 1, principal(c, plan.symbol(2)));
-                self.link_aux(b + 1, c + 1);
-                self.link_aux(c + 2, x2);
-                self.connect(rules, x0, principal(a, plan.symbol(0)))?;
-                self.connect(rules, x1, principal(b, plan.symbol(1)))?;
-                Ok(None)
-            }
-            24 => {
-                let x0 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 0, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = pair.left;
-                self.retire(pair.right, 1);
-                self.successor(rules, single, x0, a, plan.symbol(0))
-            }
-            25 => {
-                let x0 = self.words[(pair.right + 1) as usize];
-                let x1 = self.words[(pair.right + 2) as usize];
-                let x2 = self.words[(pair.right + 3) as usize];
-                if pair.contains(x0, 0, 3)
-                    || pair.contains(x1, 0, 3)
-                    || pair.contains(x2, 0, 3) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
-                let a = self.fast_allocate::<0>(plan.symbol(0))?;
-                let b = self.fast_allocate::<2>(plan.symbol(1))?;
-                let c = pair.left;
-                self.retire(pair.right, 3);
-                self.link_aux(b + 2, principal(c, plan.symbol(2)));
-                self.link_aux(b + 1, x2);
-                self.connect(rules, x0, principal(b, plan.symbol(1)))?;
-                self.connect(rules, x1, principal(a, plan.symbol(0)))?;
-                Ok(None)
-            }
             26 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 6)
-                    || pair.contains(x2, 1, 6) {
+                if x0 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -552,10 +865,6 @@ impl Net {
             }
             27 => {
                 let x0 = self.words[(pair.left + 1) as usize];
-                if pair.contains(x0, 1, 6) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
                 let a = pair.right;
                 self.retire(pair.left, 1);
                 self.successor(rules, single, x0, a, plan.symbol(0))
@@ -563,8 +872,7 @@ impl Net {
             28 => {
                 let x0 = self.words[(pair.right + 1) as usize];
                 let x1 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 0, 2)
-                    || pair.contains(x1, 0, 2) {
+                if x0 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -586,8 +894,7 @@ impl Net {
             29 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 4)
-                    || pair.contains(x1, 1, 4) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -600,8 +907,7 @@ impl Net {
             30 => {
                 let x1 = self.words[(pair.left + 2) as usize];
                 let x3 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x1, 2, 2)
-                    || pair.contains(x3, 2, 2) {
+                if x1 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -614,8 +920,7 @@ impl Net {
             31 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 2)
-                    || pair.contains(x2, 1, 2) {
+                if x0 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -628,8 +933,7 @@ impl Net {
             32 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 3)
-                    || pair.contains(x1, 1, 3) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -643,9 +947,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.left + 2) as usize];
                 let x5 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 5, 1)
-                    || pair.contains(x1, 5, 1)
-                    || pair.contains(x5, 5, 1) {
+                if x0 == pair.left + 2
+                    || x0 == pair.right + 1
+                    || x1 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -669,9 +973,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.left + 2) as usize];
                 let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 2, 1)
-                    || pair.contains(x1, 2, 1)
-                    || pair.contains(x2, 2, 1) {
+                if x0 == pair.left + 2
+                    || x0 == pair.right + 1
+                    || x1 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -684,10 +988,6 @@ impl Net {
             }
             35 => {
                 let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x2, 2, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
                 let a = pair.right;
                 let b = pair.left;
                 self.link_aux(a + 1, principal(b, plan.symbol(1)));
@@ -697,9 +997,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x2 = self.words[(pair.right + 1) as usize];
                 let x3 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 2, 2)
-                    || pair.contains(x2, 2, 2)
-                    || pair.contains(x3, 2, 2) {
+                if x0 == pair.right + 1
+                    || x0 == pair.right + 2
+                    || x2 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -714,9 +1014,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
                 let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 4)
-                    || pair.contains(x1, 1, 4)
-                    || pair.contains(x2, 1, 4) {
+                if x0 == pair.right + 1
+                    || x0 == pair.right + 2
+                    || x1 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -738,9 +1038,9 @@ impl Net {
                 let x4 = self.words[(pair.right + 1) as usize];
                 if pair.contains(x0, 4, 1)
                     || pair.contains(x1, 4, 1)
-                    || pair.contains(x2, 4, 1)
-                    || pair.contains(x3, 4, 1)
-                    || pair.contains(x4, 4, 1) {
+                    || x2 == pair.left + 4
+                    || x2 == pair.right + 1
+                    || x3 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -763,9 +1063,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.left + 2) as usize];
                 let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 2, 2)
-                    || pair.contains(x1, 2, 2)
-                    || pair.contains(x2, 2, 2) {
+                if x0 == pair.left + 2
+                    || x0 == pair.right + 1
+                    || x1 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -780,9 +1080,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
                 let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 4)
-                    || pair.contains(x1, 1, 4)
-                    || pair.contains(x2, 1, 4) {
+                if x0 == pair.right + 1
+                    || x0 == pair.right + 2
+                    || x1 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -799,9 +1099,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
                 let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 4)
-                    || pair.contains(x1, 1, 4)
-                    || pair.contains(x2, 1, 4) {
+                if x0 == pair.right + 1
+                    || x0 == pair.right + 2
+                    || x1 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -814,8 +1114,7 @@ impl Net {
             42 => {
                 let x3 = self.words[(pair.left + 4) as usize];
                 let x7 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x3, 7, 1)
-                    || pair.contains(x7, 7, 1) {
+                if x3 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -830,8 +1129,7 @@ impl Net {
             43 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 3)
-                    || pair.contains(x1, 1, 3) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -843,8 +1141,7 @@ impl Net {
             44 => {
                 let x0 = self.words[(pair.right + 1) as usize];
                 let x1 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 0, 2)
-                    || pair.contains(x1, 0, 2) {
+                if x0 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -862,8 +1159,7 @@ impl Net {
             45 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 6)
-                    || pair.contains(x1, 1, 6) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -878,9 +1174,9 @@ impl Net {
                 let x3 = self.words[(pair.left + 4) as usize];
                 let x7 = self.words[(pair.right + 1) as usize];
                 if pair.contains(x0, 7, 1)
-                    || pair.contains(x1, 7, 1)
-                    || pair.contains(x3, 7, 1)
-                    || pair.contains(x7, 7, 1) {
+                    || x1 == pair.left + 4
+                    || x1 == pair.right + 1
+                    || x3 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -899,8 +1195,7 @@ impl Net {
             47 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 2)
-                    || pair.contains(x1, 1, 2) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -913,8 +1208,7 @@ impl Net {
             48 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 4)
-                    || pair.contains(x1, 1, 4) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -933,9 +1227,9 @@ impl Net {
                 if pair.contains(x0, 5, 1)
                     || pair.contains(x1, 5, 1)
                     || pair.contains(x2, 5, 1)
-                    || pair.contains(x3, 5, 1)
-                    || pair.contains(x4, 5, 1)
-                    || pair.contains(x5, 5, 1) {
+                    || x3 == pair.left + 5
+                    || x3 == pair.right + 1
+                    || x4 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -961,9 +1255,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
                 let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 4)
-                    || pair.contains(x1, 1, 4)
-                    || pair.contains(x2, 1, 4) {
+                if x0 == pair.right + 1
+                    || x0 == pair.right + 2
+                    || x1 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -976,8 +1270,7 @@ impl Net {
             51 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 6)
-                    || pair.contains(x1, 1, 6) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -990,8 +1283,7 @@ impl Net {
             52 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 2)
-                    || pair.contains(x1, 1, 2) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1004,8 +1296,7 @@ impl Net {
             53 => {
                 let x1 = self.words[(pair.left + 2) as usize];
                 let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x1, 2, 1)
-                    || pair.contains(x2, 2, 1) {
+                if x1 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1021,20 +1312,12 @@ impl Net {
             }
             54 => {
                 let x0 = self.words[(pair.left + 1) as usize];
-                if pair.contains(x0, 1, 4) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
                 let a = pair.right;
                 self.retire(pair.left, 1);
                 self.successor(rules, single, x0, a, plan.symbol(0))
             }
             55 => {
                 let x0 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 0, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
                 let a = pair.left;
                 let b = self.fast_allocate::<1>(plan.symbol(1))?;
                 let c = self.fast_allocate::<1>(plan.symbol(2))?;
@@ -1047,8 +1330,7 @@ impl Net {
             56 => {
                 let x0 = self.words[(pair.right + 1) as usize];
                 let x1 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 0, 2)
-                    || pair.contains(x1, 0, 2) {
+                if x0 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1066,9 +1348,9 @@ impl Net {
                 let x2 = self.words[(pair.right + 2) as usize];
                 let x3 = self.words[(pair.right + 3) as usize];
                 if pair.contains(x0, 1, 5)
-                    || pair.contains(x1, 1, 5)
-                    || pair.contains(x2, 1, 5)
-                    || pair.contains(x3, 1, 5) {
+                    || x1 == pair.right + 2
+                    || x1 == pair.right + 3
+                    || x2 == pair.right + 3 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1088,9 +1370,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
                 let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 6)
-                    || pair.contains(x1, 1, 6)
-                    || pair.contains(x2, 1, 6) {
+                if x0 == pair.right + 1
+                    || x0 == pair.right + 2
+                    || x1 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1105,9 +1387,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.left + 2) as usize];
                 let x6 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 6, 1)
-                    || pair.contains(x1, 6, 1)
-                    || pair.contains(x6, 6, 1) {
+                if x0 == pair.left + 2
+                    || x0 == pair.right + 1
+                    || x1 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1121,8 +1403,7 @@ impl Net {
             60 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 5)
-                    || pair.contains(x1, 1, 5) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1133,10 +1414,6 @@ impl Net {
             }
             61 => {
                 let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x2, 2, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
                 let a = pair.left;
                 self.retire(pair.right, 1);
                 self.successor(rules, single, x2, a, plan.symbol(0))
@@ -1149,9 +1426,9 @@ impl Net {
                 let x4 = self.words[(pair.right + 4) as usize];
                 if pair.contains(x0, 1, 5)
                     || pair.contains(x1, 1, 5)
-                    || pair.contains(x2, 1, 5)
-                    || pair.contains(x3, 1, 5)
-                    || pair.contains(x4, 1, 5) {
+                    || x2 == pair.right + 3
+                    || x2 == pair.right + 4
+                    || x3 == pair.right + 4 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1170,10 +1447,6 @@ impl Net {
             }
             63 => {
                 let x6 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x6, 6, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
                 let a = pair.left;
                 self.retire(pair.right, 1);
                 self.successor(rules, single, x6, a, plan.symbol(0))
@@ -1181,8 +1454,7 @@ impl Net {
             64 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 2, 1)
-                    || pair.contains(x2, 2, 1) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1197,8 +1469,7 @@ impl Net {
             65 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 1)
-                    || pair.contains(x1, 1, 1) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1212,8 +1483,7 @@ impl Net {
             66 => {
                 let x1 = self.words[(pair.left + 2) as usize];
                 let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x1, 2, 1)
-                    || pair.contains(x2, 2, 1) {
+                if x1 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1226,9 +1496,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.left + 2) as usize];
                 let x3 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 2, 2)
-                    || pair.contains(x1, 2, 2)
-                    || pair.contains(x3, 2, 2) {
+                if x0 == pair.left + 2
+                    || x0 == pair.right + 2
+                    || x1 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1243,9 +1513,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.left + 2) as usize];
                 let x3 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 2, 2)
-                    || pair.contains(x1, 2, 2)
-                    || pair.contains(x3, 2, 2) {
+                if x0 == pair.left + 2
+                    || x0 == pair.right + 2
+                    || x1 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1259,8 +1529,7 @@ impl Net {
             69 => {
                 let x0 = self.words[(pair.right + 1) as usize];
                 let x1 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 0, 2)
-                    || pair.contains(x1, 0, 2) {
+                if x0 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1273,8 +1542,7 @@ impl Net {
             70 => {
                 let x0 = self.words[(pair.right + 1) as usize];
                 let x1 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 0, 2)
-                    || pair.contains(x1, 0, 2) {
+                if x0 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1292,9 +1560,9 @@ impl Net {
                 let x2 = self.words[(pair.left + 3) as usize];
                 let x3 = self.words[(pair.right + 1) as usize];
                 if pair.contains(x0, 3, 1)
-                    || pair.contains(x1, 3, 1)
-                    || pair.contains(x2, 3, 1)
-                    || pair.contains(x3, 3, 1) {
+                    || x1 == pair.left + 3
+                    || x1 == pair.right + 1
+                    || x2 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1313,8 +1581,7 @@ impl Net {
             72 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 1)
-                    || pair.contains(x1, 1, 1) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1331,9 +1598,9 @@ impl Net {
                 let x2 = self.words[(pair.right + 2) as usize];
                 let x3 = self.words[(pair.right + 3) as usize];
                 if pair.contains(x0, 1, 4)
-                    || pair.contains(x1, 1, 4)
-                    || pair.contains(x2, 1, 4)
-                    || pair.contains(x3, 1, 4) {
+                    || x1 == pair.right + 2
+                    || x1 == pair.right + 3
+                    || x2 == pair.right + 3 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1351,9 +1618,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
                 let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 2)
-                    || pair.contains(x1, 1, 2)
-                    || pair.contains(x2, 1, 2) {
+                if x0 == pair.right + 1
+                    || x0 == pair.right + 2
+                    || x1 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1380,9 +1647,9 @@ impl Net {
                 let x2 = self.words[(pair.right + 2) as usize];
                 let x3 = self.words[(pair.right + 3) as usize];
                 if pair.contains(x0, 1, 6)
-                    || pair.contains(x1, 1, 6)
-                    || pair.contains(x2, 1, 6)
-                    || pair.contains(x3, 1, 6) {
+                    || x1 == pair.right + 2
+                    || x1 == pair.right + 3
+                    || x2 == pair.right + 3 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1399,8 +1666,7 @@ impl Net {
             76 => {
                 let x0 = self.words[(pair.right + 1) as usize];
                 let x1 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 0, 2)
-                    || pair.contains(x1, 0, 2) {
+                if x0 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1414,8 +1680,7 @@ impl Net {
             77 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 4)
-                    || pair.contains(x2, 1, 4) {
+                if x0 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1427,8 +1692,7 @@ impl Net {
             78 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.left + 2) as usize];
-                if pair.contains(x0, 2, 1)
-                    || pair.contains(x1, 2, 1) {
+                if x0 == pair.left + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1448,9 +1712,9 @@ impl Net {
                 let x5 = self.words[(pair.right + 5) as usize];
                 if pair.contains(x0, 1, 5)
                     || pair.contains(x1, 1, 5)
-                    || pair.contains(x2, 1, 5)
-                    || pair.contains(x3, 1, 5)
-                    || pair.contains(x5, 1, 5) {
+                    || x2 == pair.right + 3
+                    || x2 == pair.right + 5
+                    || x3 == pair.right + 5 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1477,9 +1741,9 @@ impl Net {
                 let x4 = self.words[(pair.right + 5) as usize];
                 if pair.contains(x0, 0, 5)
                     || pair.contains(x1, 0, 5)
-                    || pair.contains(x2, 0, 5)
-                    || pair.contains(x3, 0, 5)
-                    || pair.contains(x4, 0, 5) {
+                    || x2 == pair.right + 4
+                    || x2 == pair.right + 5
+                    || x3 == pair.right + 5 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1501,9 +1765,9 @@ impl Net {
                 let x5 = self.words[(pair.right + 5) as usize];
                 let x6 = self.words[(pair.right + 6) as usize];
                 if pair.contains(x0, 1, 7)
-                    || pair.contains(x4, 1, 7)
-                    || pair.contains(x5, 1, 7)
-                    || pair.contains(x6, 1, 7) {
+                    || x4 == pair.right + 5
+                    || x4 == pair.right + 6
+                    || x5 == pair.right + 6 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1523,9 +1787,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
                 let x2 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 1, 3)
-                    || pair.contains(x1, 1, 3)
-                    || pair.contains(x2, 1, 3) {
+                if x0 == pair.right + 1
+                    || x0 == pair.right + 2
+                    || x1 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1538,10 +1802,6 @@ impl Net {
             }
             83 => {
                 let x0 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 0, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
                 let a = pair.right;
                 let b = pair.left;
                 self.link_aux(a + 1, principal(b, plan.symbol(1)));
@@ -1550,8 +1810,7 @@ impl Net {
             84 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 1, 5)
-                    || pair.contains(x1, 1, 5) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1563,10 +1822,6 @@ impl Net {
             }
             85 => {
                 let x0 = self.words[(pair.left + 1) as usize];
-                if pair.contains(x0, 1, 1) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
                 let a = self.fast_allocate::<1>(plan.symbol(0))?;
                 let b = pair.left;
                 let c = pair.right;
@@ -1577,8 +1832,7 @@ impl Net {
             86 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x2 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 2, 1)
-                    || pair.contains(x2, 2, 1) {
+                if x0 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1590,10 +1844,6 @@ impl Net {
             }
             87 => {
                 let x0 = self.words[(pair.left + 1) as usize];
-                if pair.contains(x0, 1, 3) {
-                    self.contract(rules, pair)?;
-                    return Ok(None);
-                }
                 let a = pair.right;
                 self.retire(pair.left, 1);
                 self.successor(rules, single, x0, a, plan.symbol(0))
@@ -1601,8 +1851,7 @@ impl Net {
             88 => {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.left + 2) as usize];
-                if pair.contains(x0, 2, 1)
-                    || pair.contains(x1, 2, 1) {
+                if x0 == pair.left + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1624,9 +1873,9 @@ impl Net {
                 let x4 = self.words[(pair.right + 2) as usize];
                 if pair.contains(x0, 3, 3)
                     || pair.contains(x1, 3, 3)
-                    || pair.contains(x2, 3, 3)
-                    || pair.contains(x3, 3, 3)
-                    || pair.contains(x4, 3, 3) {
+                    || x2 == pair.right + 1
+                    || x2 == pair.right + 2
+                    || x3 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1646,9 +1895,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x1 = self.words[(pair.left + 2) as usize];
                 let x4 = self.words[(pair.right + 1) as usize];
-                if pair.contains(x0, 4, 1)
-                    || pair.contains(x1, 4, 1)
-                    || pair.contains(x4, 4, 1) {
+                if x0 == pair.left + 2
+                    || x0 == pair.right + 1
+                    || x1 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1674,9 +1923,9 @@ impl Net {
                 let x2 = self.words[(pair.right + 2) as usize];
                 let x4 = self.words[(pair.right + 4) as usize];
                 if pair.contains(x0, 1, 4)
-                    || pair.contains(x1, 1, 4)
-                    || pair.contains(x2, 1, 4)
-                    || pair.contains(x4, 1, 4) {
+                    || x1 == pair.right + 2
+                    || x1 == pair.right + 4
+                    || x2 == pair.right + 4 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1696,9 +1945,9 @@ impl Net {
                 let x4 = self.words[(pair.right + 1) as usize];
                 if pair.contains(x0, 4, 1)
                     || pair.contains(x1, 4, 1)
-                    || pair.contains(x2, 4, 1)
-                    || pair.contains(x3, 4, 1)
-                    || pair.contains(x4, 4, 1) {
+                    || x2 == pair.left + 4
+                    || x2 == pair.right + 1
+                    || x3 == pair.right + 1 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1722,8 +1971,7 @@ impl Net {
             93 => {
                 let x0 = self.words[(pair.right + 1) as usize];
                 let x1 = self.words[(pair.right + 2) as usize];
-                if pair.contains(x0, 0, 2)
-                    || pair.contains(x1, 0, 2) {
+                if x0 == pair.right + 2 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1739,9 +1987,9 @@ impl Net {
                 let x0 = self.words[(pair.left + 1) as usize];
                 let x3 = self.words[(pair.right + 3) as usize];
                 let x4 = self.words[(pair.right + 4) as usize];
-                if pair.contains(x0, 1, 5)
-                    || pair.contains(x3, 1, 5)
-                    || pair.contains(x4, 1, 5) {
+                if x0 == pair.right + 3
+                    || x0 == pair.right + 4
+                    || x3 == pair.right + 4 {
                     self.contract(rules, pair)?;
                     return Ok(None);
                 }
@@ -1762,6 +2010,1444 @@ impl Net {
                 self.connect(rules, x3, principal(b, plan.symbol(1)))?;
                 self.connect(rules, x4, principal(e, rules.table[(pair.rule >> 48) as usize].agents[4].0))?;
                 Ok(None)
+            }
+            95 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 2, 3)
+                    || x2 == pair.right + 2
+                    || x2 == pair.right + 3
+                    || x3 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.left;
+                self.retire(pair.right, 3);
+                self.link_aux(a + 1, x4);
+                self.connect(rules, x0, x3)?;
+                self.connect(rules, x2, principal(a, plan.symbol(0)))?;
+                Ok(None)
+            }
+            96 => {
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x1, 2, 3)
+                    || x2 == pair.right + 2
+                    || x2 == pair.right + 3
+                    || x3 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.left;
+                self.retire(pair.right, 3);
+                self.link_aux(a + 2, x4);
+                self.connect(rules, x1, x3)?;
+                self.connect(rules, x2, principal(a, plan.symbol(0)))?;
+                Ok(None)
+            }
+            97 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 2, 3)
+                    || x2 == pair.right + 2
+                    || x2 == pair.right + 3
+                    || x3 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.left;
+                self.retire(pair.right, 3);
+                self.link_aux(a + 1, x2);
+                self.connect(rules, x0, x3)?;
+                self.connect(rules, x4, principal(a, plan.symbol(0)))?;
+                Ok(None)
+            }
+            98 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let x1 = self.words[(pair.right + 2) as usize];
+                if x0 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                self.retire(pair.left, 0);
+                self.retire(pair.right, 2);
+                self.connect(rules, x0, x1)?;
+                Ok(None)
+            }
+            99 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                if x0 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                self.retire(pair.left, 1);
+                self.link_aux(a + 2, x0);
+                self.successor(rules, single, x2, a, plan.symbol(0))
+            }
+            100 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                if pair.contains(x0, 2, 2)
+                    || x1 == pair.right + 1
+                    || x1 == pair.right + 2
+                    || x2 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<3>(plan.symbol(0))?;
+                self.retire(pair.left, 2);
+                self.retire(pair.right, 2);
+                self.link_aux(a + 1, x0);
+                self.link_aux(a + 2, x1);
+                self.link_aux(a + 3, x3);
+                self.successor(rules, single, x2, a, plan.symbol(0))
+            }
+            101 => {
+                let x4 = self.words[(pair.right + 1) as usize];
+                let a = pair.left;
+                self.retire(pair.right, 1);
+                self.successor(rules, single, x4, a, plan.symbol(0))
+            }
+            102 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let x1 = self.words[(pair.right + 2) as usize];
+                let x2 = self.words[(pair.right + 3) as usize];
+                if x0 == pair.right + 2
+                    || x0 == pair.right + 3
+                    || x1 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<2>(plan.symbol(0))?;
+                self.retire(pair.left, 0);
+                self.retire(pair.right, 3);
+                self.link_aux(a + 1, x1);
+                self.link_aux(a + 2, x2);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            103 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let x1 = self.words[(pair.right + 2) as usize];
+                let x2 = self.words[(pair.right + 3) as usize];
+                let x3 = self.words[(pair.right + 4) as usize];
+                let x4 = self.words[(pair.right + 5) as usize];
+                if pair.contains(x0, 0, 5)
+                    || pair.contains(x1, 0, 5)
+                    || x2 == pair.right + 4
+                    || x2 == pair.right + 5
+                    || x3 == pair.right + 5 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<4>(plan.symbol(0))?;
+                self.retire(pair.left, 0);
+                self.retire(pair.right, 5);
+                self.link_aux(a + 1, x1);
+                self.link_aux(a + 2, x2);
+                self.link_aux(a + 3, x3);
+                self.link_aux(a + 4, x4);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            104 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x7 = self.words[(pair.right + 1) as usize];
+                if x0 == pair.right + 1 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.left;
+                self.retire(pair.right, 1);
+                self.link_aux(a + 1, x7);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            105 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                if pair.contains(x0, 2, 2)
+                    || x1 == pair.right + 1
+                    || x1 == pair.right + 2
+                    || x2 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<3>(plan.symbol(0))?;
+                self.retire(pair.left, 2);
+                self.retire(pair.right, 2);
+                self.link_aux(a + 1, x0);
+                self.link_aux(a + 2, x2);
+                self.link_aux(a + 3, x3);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            106 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 2, 3)
+                    || pair.contains(x1, 2, 3)
+                    || x2 == pair.right + 2
+                    || x2 == pair.right + 3
+                    || x3 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<4>(plan.symbol(0))?;
+                self.retire(pair.left, 2);
+                self.retire(pair.right, 3);
+                self.link_aux(a + 1, x0);
+                self.link_aux(a + 2, x1);
+                self.link_aux(a + 3, x3);
+                self.link_aux(a + 4, x4);
+                self.successor(rules, single, x2, a, plan.symbol(0))
+            }
+            107 => {
+                let x1 = self.words[(pair.right + 1) as usize];
+                let a = pair.left;
+                let b = pair.right;
+                self.link_aux(b + 1, principal(a, plan.symbol(0)));
+                self.successor(rules, single, x1, b, plan.symbol(1))
+            }
+            108 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x5 = self.words[(pair.right + 5) as usize];
+                if x0 == pair.right + 1
+                    || x0 == pair.right + 5
+                    || x1 == pair.right + 5 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                let b = pair.left;
+                self.link_aux(a + 5, principal(b, plan.symbol(1)));
+                self.link_aux(a + 1, x0);
+                self.link_aux(b + 1, x5);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            109 => {
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                if x1 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                let c = pair.left;
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                self.link_aux(a + 2, x1);
+                self.successor(rules, single, x2, a, plan.symbol(0))
+            }
+            110 => {
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                if x1 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                let b = pair.left;
+                let c = self.fast_allocate::<1>(plan.symbol(2))?;
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(a + 2, principal(c, plan.symbol(2)));
+                self.link_aux(c + 1, x1);
+                self.successor(rules, single, x2, a, plan.symbol(0))
+            }
+            111 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                if x0 == pair.left + 2
+                    || x0 == pair.right + 1
+                    || x1 == pair.right + 1 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                let b = pair.right;
+                let c = pair.left;
+                self.link_aux(a + 1, c + 1);
+                self.link_aux(b + 1, c + 2);
+                self.connect(rules, x0, principal(a, plan.symbol(0)))?;
+                self.connect(rules, x1, principal(b, plan.symbol(1)))?;
+                self.connect(rules, x2, principal(c, plan.symbol(2)))?;
+                Ok(None)
+            }
+            112 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                let x3 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 1, 3)
+                    || x1 == pair.right + 2
+                    || x1 == pair.right + 3
+                    || x2 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                let c = self.fast_allocate::<1>(plan.symbol(2))?;
+                let d = pair.left;
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(a + 2, principal(c, plan.symbol(2)));
+                self.link_aux(a + 3, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0));
+                self.link_aux(b + 1, x1);
+                self.link_aux(c + 1, x2);
+                self.link_aux(d + 1, x3);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            113 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let x1 = self.words[(pair.right + 2) as usize];
+                let x2 = self.words[(pair.right + 3) as usize];
+                let x3 = self.words[(pair.right + 4) as usize];
+                let x4 = self.words[(pair.right + 5) as usize];
+                let x5 = self.words[(pair.right + 6) as usize];
+                if pair.contains(x0, 0, 6)
+                    || pair.contains(x1, 0, 6)
+                    || pair.contains(x2, 0, 6)
+                    || x3 == pair.right + 5
+                    || x3 == pair.right + 6
+                    || x4 == pair.right + 6 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<5>(plan.symbol(0))?;
+                self.retire(pair.left, 0);
+                self.retire(pair.right, 6);
+                self.link_aux(a + 1, x1);
+                self.link_aux(a + 2, x2);
+                self.link_aux(a + 3, x3);
+                self.link_aux(a + 4, x4);
+                self.link_aux(a + 5, x5);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            114 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let a = pair.right;
+                self.retire(pair.left, 1);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            115 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x3 = self.words[(pair.right + 1) as usize];
+                if x0 == pair.right + 1 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.left;
+                let b = pair.right;
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, x0);
+                self.successor(rules, single, x3, a, plan.symbol(0))
+            }
+            116 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.left + 3) as usize];
+                let x5 = self.words[(pair.right + 1) as usize];
+                if pair.contains(x0, 5, 1)
+                    || x1 == pair.left + 3
+                    || x1 == pair.right + 1
+                    || x2 == pair.right + 1 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.left;
+                let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                let c = self.fast_allocate::<1>(plan.symbol(2))?;
+                let d = pair.right;
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(a + 2, principal(c, plan.symbol(2)));
+                self.link_aux(a + 3, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0));
+                self.link_aux(b + 1, x0);
+                self.link_aux(c + 1, x1);
+                self.link_aux(d + 1, x2);
+                self.successor(rules, single, x5, a, plan.symbol(0))
+            }
+            117 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x3 = self.words[(pair.right + 3) as usize];
+                if x0 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                let b = pair.left;
+                self.link_aux(a + 3, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, x3);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            118 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                let c = pair.left;
+                let d = pair.right;
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                self.link_aux(c + 1, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0));
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            119 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                if x0 == pair.right + 1
+                    || x0 == pair.right + 2
+                    || x1 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                self.retire(pair.left, 1);
+                self.link_aux(a + 2, x0);
+                self.link_aux(a + 1, x2);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            120 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let a = pair.left;
+                let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                let c = pair.right;
+                self.link_aux(c + 1, principal(a, plan.symbol(0)));
+                self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                self.successor(rules, single, x0, b, plan.symbol(1))
+            }
+            121 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                let x3 = self.words[(pair.right + 3) as usize];
+                let x4 = self.words[(pair.right + 4) as usize];
+                let x5 = self.words[(pair.right + 5) as usize];
+                if pair.contains(x0, 1, 5)
+                    || pair.contains(x1, 1, 5)
+                    || pair.contains(x2, 1, 5)
+                    || x3 == pair.right + 4
+                    || x3 == pair.right + 5
+                    || x4 == pair.right + 5 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                let c = self.fast_allocate::<1>(plan.symbol(2))?;
+                let d = pair.left;
+                self.link_aux(a + 3, principal(b, plan.symbol(1)));
+                self.link_aux(a + 4, principal(c, plan.symbol(2)));
+                self.link_aux(a + 5, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0));
+                self.link_aux(a + 2, x0);
+                self.link_aux(a + 1, x2);
+                self.link_aux(b + 1, x3);
+                self.link_aux(c + 1, x4);
+                self.link_aux(d + 1, x5);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            122 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                if x0 == pair.right + 1 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                self.retire(pair.left, 1);
+                self.link_aux(a + 1, x0);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            123 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                if x0 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                self.retire(pair.left, 1);
+                self.link_aux(a + 2, x0);
+                self.successor(rules, single, x2, a, plan.symbol(0))
+            }
+            124 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                if x0 == pair.right + 1 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                self.retire(pair.left, 1);
+                self.link_aux(a + 1, x0);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            125 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                let x3 = self.words[(pair.right + 3) as usize];
+                let x8 = self.words[(pair.right + 8) as usize];
+                if pair.contains(x0, 1, 8)
+                    || pair.contains(x1, 1, 8)
+                    || x2 == pair.right + 3
+                    || x2 == pair.right + 8
+                    || x3 == pair.right + 8 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                let b = pair.left;
+                self.link_aux(a + 8, principal(b, plan.symbol(1)));
+                self.link_aux(a + 3, x0);
+                self.link_aux(a + 1, x2);
+                self.link_aux(a + 2, x3);
+                self.link_aux(b + 1, x8);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            126 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x3 = self.words[(pair.right + 3) as usize];
+                if x0 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                self.retire(pair.left, 1);
+                self.link_aux(a + 3, x0);
+                self.successor(rules, single, x3, a, plan.symbol(0))
+            }
+            127 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                let x3 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 1, 5)
+                    || x1 == pair.right + 2
+                    || x1 == pair.right + 3
+                    || x2 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                let b = pair.left;
+                self.link_aux(a + 2, principal(b, plan.symbol(1)));
+                self.link_aux(a + 1, x0);
+                self.link_aux(b + 1, x1);
+                self.link_aux(a + 3, x2);
+                self.successor(rules, single, x3, a, plan.symbol(0))
+            }
+            128 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let x1 = self.words[(pair.right + 2) as usize];
+                let x2 = self.words[(pair.right + 3) as usize];
+                let x3 = self.words[(pair.right + 4) as usize];
+                let x4 = self.words[(pair.right + 5) as usize];
+                let x5 = self.words[(pair.right + 6) as usize];
+                let x6 = self.words[(pair.right + 7) as usize];
+                if pair.contains(x0, 0, 7)
+                    || pair.contains(x1, 0, 7)
+                    || pair.contains(x2, 0, 7)
+                    || pair.contains(x3, 0, 7)
+                    || x4 == pair.right + 6
+                    || x4 == pair.right + 7
+                    || x5 == pair.right + 7 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<5>(plan.symbol(0))?;
+                let b = self.fast_allocate::<2>(plan.symbol(1))?;
+                self.retire(pair.left, 0);
+                self.retire(pair.right, 7);
+                self.link_aux(a + 3, principal(b, plan.symbol(1)));
+                self.link_aux(a + 1, x1);
+                self.link_aux(a + 2, x2);
+                self.link_aux(b + 1, x3);
+                self.link_aux(b + 2, x4);
+                self.link_aux(a + 4, x5);
+                self.link_aux(a + 5, x6);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            129 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let x1 = self.words[(pair.right + 2) as usize];
+                let x2 = self.words[(pair.right + 3) as usize];
+                let x3 = self.words[(pair.right + 4) as usize];
+                let x4 = self.words[(pair.right + 5) as usize];
+                let x5 = self.words[(pair.right + 6) as usize];
+                if pair.contains(x0, 0, 6)
+                    || pair.contains(x1, 0, 6)
+                    || pair.contains(x2, 0, 6)
+                    || x3 == pair.right + 5
+                    || x3 == pair.right + 6
+                    || x4 == pair.right + 6 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<5>(plan.symbol(0))?;
+                self.retire(pair.left, 0);
+                self.retire(pair.right, 6);
+                self.link_aux(a + 1, x0);
+                self.link_aux(a + 2, x1);
+                self.link_aux(a + 3, x3);
+                self.link_aux(a + 4, x4);
+                self.link_aux(a + 5, x5);
+                self.successor(rules, single, x2, a, plan.symbol(0))
+            }
+            130 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.left + 3) as usize];
+                let x3 = self.words[(pair.left + 4) as usize];
+                let x4 = self.words[(pair.left + 5) as usize];
+                if pair.contains(x0, 5, 1)
+                    || pair.contains(x1, 5, 1)
+                    || x2 == pair.left + 4
+                    || x2 == pair.left + 5
+                    || x3 == pair.left + 5 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<6>(plan.symbol(0))?;
+                let b = pair.right;
+                let c = self.fast_allocate::<0>(plan.symbol(2))?;
+                self.retire(pair.left, 5);
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(a + 2, principal(c, plan.symbol(2)));
+                self.link_aux(a + 3, x1);
+                self.link_aux(a + 4, x2);
+                self.link_aux(a + 5, x3);
+                self.link_aux(a + 6, x4);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            131 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                if x0 == pair.left + 2
+                    || x0 == pair.right + 1
+                    || x1 == pair.right + 1 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                let b = pair.left;
+                let c = self.fast_allocate::<1>(plan.symbol(2))?;
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                self.link_aux(c + 1, x0);
+                self.link_aux(b + 2, x2);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            132 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                let x3 = self.words[(pair.right + 3) as usize];
+                let x4 = self.words[(pair.right + 4) as usize];
+                let x5 = self.words[(pair.right + 5) as usize];
+                if pair.contains(x0, 1, 5)
+                    || pair.contains(x1, 1, 5)
+                    || pair.contains(x2, 1, 5)
+                    || x3 == pair.right + 4
+                    || x3 == pair.right + 5
+                    || x4 == pair.right + 5 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<6>(plan.symbol(0))?;
+                let b = pair.left;
+                let c = self.fast_allocate::<0>(plan.symbol(2))?;
+                self.retire(pair.right, 5);
+                self.link_aux(a + 3, principal(b, plan.symbol(1)));
+                self.link_aux(a + 5, principal(c, plan.symbol(2)));
+                self.link_aux(a + 4, x0);
+                self.link_aux(a + 1, x1);
+                self.link_aux(a + 2, x2);
+                self.link_aux(b + 1, x3);
+                self.link_aux(a + 6, x5);
+                self.successor(rules, single, x4, a, plan.symbol(0))
+            }
+            133 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 2, 3)
+                    || pair.contains(x1, 2, 3)
+                    || x2 == pair.right + 2
+                    || x2 == pair.right + 3
+                    || x3 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<2>(plan.symbol(0))?;
+                let b = self.fast_allocate::<2>(plan.symbol(1))?;
+                let c = pair.left;
+                self.retire(pair.right, 3);
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                self.link_aux(c + 2, x0);
+                self.link_aux(c + 1, x2);
+                self.link_aux(b + 2, x3);
+                self.link_aux(a + 2, x4);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            134 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                if x0 == pair.left + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                let b = self.fast_allocate::<0>(plan.symbol(1))?;
+                self.retire(pair.left, 2);
+                self.connect(rules, x0, principal(b, plan.symbol(1)))?;
+                self.connect(rules, x1, principal(a, plan.symbol(0)))?;
+                Ok(None)
+            }
+            135 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let x1 = self.words[(pair.right + 2) as usize];
+                if x0 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                self.retire(pair.left, 0);
+                self.retire(pair.right, 2);
+                self.link_aux(a + 1, x0);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            136 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                let b = pair.right;
+                let c = pair.left;
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            137 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                if pair.contains(x0, 2, 2)
+                    || x1 == pair.right + 1
+                    || x1 == pair.right + 2
+                    || x2 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                let b = self.fast_allocate::<3>(plan.symbol(1))?;
+                self.retire(pair.left, 2);
+                self.retire(pair.right, 2);
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, x0);
+                self.link_aux(b + 2, x1);
+                self.link_aux(b + 3, x3);
+                self.successor(rules, single, x2, a, plan.symbol(0))
+            }
+            138 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let x1 = self.words[(pair.right + 2) as usize];
+                let x2 = self.words[(pair.right + 3) as usize];
+                let x3 = self.words[(pair.right + 4) as usize];
+                if pair.contains(x0, 0, 4)
+                    || x1 == pair.right + 3
+                    || x1 == pair.right + 4
+                    || x2 == pair.right + 4 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<3>(plan.symbol(0))?;
+                self.retire(pair.left, 0);
+                self.retire(pair.right, 4);
+                self.link_aux(a + 1, x1);
+                self.link_aux(a + 2, x2);
+                self.link_aux(a + 3, x3);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            139 => {
+                let x1 = self.words[(pair.right + 1) as usize];
+                let a = pair.left;
+                let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                let c = self.fast_allocate::<1>(plan.symbol(2))?;
+                let d = pair.right;
+                self.link_aux(b + 1, principal(a, plan.symbol(0)));
+                self.link_aux(d + 1, principal(b, plan.symbol(1)));
+                self.link_aux(c + 1, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0));
+                self.successor(rules, single, x1, c, plan.symbol(2))
+            }
+            140 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                let x3 = self.words[(pair.right + 3) as usize];
+                let x4 = self.words[(pair.right + 4) as usize];
+                if pair.contains(x0, 1, 4)
+                    || pair.contains(x1, 1, 4)
+                    || x2 == pair.right + 3
+                    || x2 == pair.right + 4
+                    || x3 == pair.right + 4 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<5>(plan.symbol(0))?;
+                let b = self.fast_allocate::<2>(plan.symbol(1))?;
+                self.retire(pair.left, 1);
+                self.retire(pair.right, 4);
+                self.link_aux(a + 2, b + 1);
+                self.link_aux(a + 4, principal(b, plan.symbol(1)));
+                self.link_aux(a + 1, x1);
+                self.link_aux(b + 2, x2);
+                self.link_aux(a + 3, x3);
+                self.link_aux(a + 5, x4);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            141 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                let x3 = self.words[(pair.right + 3) as usize];
+                let x4 = self.words[(pair.right + 4) as usize];
+                if pair.contains(x0, 1, 4)
+                    || pair.contains(x1, 1, 4)
+                    || x2 == pair.right + 3
+                    || x2 == pair.right + 4
+                    || x3 == pair.right + 4 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<5>(plan.symbol(0))?;
+                let b = self.fast_allocate::<2>(plan.symbol(1))?;
+                self.retire(pair.left, 1);
+                self.retire(pair.right, 4);
+                self.link_aux(a + 2, b + 2);
+                self.link_aux(a + 4, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, x1);
+                self.link_aux(a + 1, x2);
+                self.link_aux(a + 3, x3);
+                self.link_aux(a + 5, x4);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            142 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                if x0 == pair.right + 1 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                let b = pair.left;
+                let c = pair.right;
+                self.link_aux(a + 1, b + 1);
+                self.link_aux(c + 1, principal(b, plan.symbol(1)));
+                self.connect(rules, x0, principal(a, plan.symbol(0)))?;
+                self.connect(rules, x1, principal(c, plan.symbol(2)))?;
+                Ok(None)
+            }
+            143 => {
+                let x3 = self.words[(pair.right + 1) as usize];
+                let a = pair.left;
+                self.retire(pair.right, 1);
+                self.successor(rules, single, x3, a, plan.symbol(0))
+            }
+            144 => {
+                let x2 = self.words[(pair.right + 1) as usize];
+                let a = pair.left;
+                let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                let c = pair.right;
+                self.link_aux(c + 1, principal(a, plan.symbol(0)));
+                self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                self.successor(rules, single, x2, b, plan.symbol(1))
+            }
+            145 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                if x0 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                self.retire(pair.left, 1);
+                self.link_aux(a + 2, x0);
+                self.successor(rules, single, x2, a, plan.symbol(0))
+            }
+            146 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                if x0 == pair.right + 1 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                let b = pair.left;
+                self.link_aux(b + 1, principal(a, plan.symbol(0)));
+                self.link_aux(a + 1, x0);
+                self.successor(rules, single, x1, b, plan.symbol(1))
+            }
+            147 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x4 = self.words[(pair.left + 5) as usize];
+                let x6 = self.words[(pair.right + 1) as usize];
+                if x0 == pair.left + 5
+                    || x0 == pair.right + 1
+                    || x4 == pair.right + 1 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.left;
+                let b = pair.right;
+                self.link_aux(a + 5, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, x4);
+                self.link_aux(a + 1, x6);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            148 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                let x5 = self.words[(pair.right + 4) as usize];
+                if pair.contains(x0, 2, 4)
+                    || pair.contains(x1, 2, 4)
+                    || pair.contains(x2, 2, 4)
+                    || x3 == pair.right + 3
+                    || x3 == pair.right + 4
+                    || x4 == pair.right + 4 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<5>(plan.symbol(0))?;
+                self.retire(pair.left, 2);
+                self.retire(pair.right, 4);
+                self.link_aux(a + 1, x1);
+                self.link_aux(a + 2, x2);
+                self.link_aux(a + 3, x3);
+                self.link_aux(a + 4, x4);
+                self.link_aux(a + 5, x5);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            149 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 2, 3)
+                    || x2 == pair.right + 2
+                    || x2 == pair.right + 3
+                    || x3 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<2>(plan.symbol(0))?;
+                let b = self.fast_allocate::<2>(plan.symbol(1))?;
+                let c = pair.left;
+                self.retire(pair.right, 3);
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(a + 2, principal(c, plan.symbol(2)));
+                self.link_aux(b + 2, x0);
+                self.link_aux(b + 1, x2);
+                self.link_aux(c + 1, x3);
+                self.successor(rules, single, x4, a, plan.symbol(0))
+            }
+            150 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                let b = pair.right;
+                let c = pair.left;
+                self.link_aux(c + 1, principal(a, plan.symbol(0)));
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.successor(rules, single, x0, c, plan.symbol(2))
+            }
+            151 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let x1 = self.words[(pair.right + 2) as usize];
+                let x2 = self.words[(pair.right + 3) as usize];
+                let x3 = self.words[(pair.right + 4) as usize];
+                if pair.contains(x0, 0, 4)
+                    || x1 == pair.right + 3
+                    || x1 == pair.right + 4
+                    || x2 == pair.right + 4 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<2>(plan.symbol(0))?;
+                let b = pair.left;
+                let c = self.fast_allocate::<3>(plan.symbol(2))?;
+                self.retire(pair.right, 4);
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(a + 2, principal(c, plan.symbol(2)));
+                self.link_aux(c + 2, x1);
+                self.link_aux(c + 1, x2);
+                self.link_aux(c + 3, x3);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            152 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 2, 3)
+                    || pair.contains(x1, 2, 3)
+                    || x2 == pair.right + 2
+                    || x2 == pair.right + 3
+                    || x3 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<4>(plan.symbol(0))?;
+                self.retire(pair.left, 2);
+                self.retire(pair.right, 3);
+                self.link_aux(a + 1, x0);
+                self.link_aux(a + 2, x2);
+                self.link_aux(a + 3, x3);
+                self.link_aux(a + 4, x4);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            153 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                let x5 = self.words[(pair.right + 4) as usize];
+                let x6 = self.words[(pair.right + 5) as usize];
+                let x7 = self.words[(pair.right + 6) as usize];
+                if pair.contains(x0, 2, 6)
+                    || pair.contains(x1, 2, 6)
+                    || pair.contains(x2, 2, 6)
+                    || pair.contains(x3, 2, 6)
+                    || pair.contains(x4, 2, 6)
+                    || x5 == pair.right + 5
+                    || x5 == pair.right + 6
+                    || x6 == pair.right + 6 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                let b = self.fast_allocate::<7>(plan.symbol(1))?;
+                self.retire(pair.left, 2);
+                self.retire(pair.right, 6);
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, x1);
+                self.link_aux(b + 2, x2);
+                self.link_aux(b + 3, x3);
+                self.link_aux(b + 4, x4);
+                self.link_aux(b + 5, x5);
+                self.link_aux(b + 6, x6);
+                self.link_aux(b + 7, x7);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            154 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 2, 3)
+                    || pair.contains(x1, 2, 3)
+                    || x2 == pair.right + 2
+                    || x2 == pair.right + 3
+                    || x3 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<4>(plan.symbol(0))?;
+                self.retire(pair.left, 2);
+                self.retire(pair.right, 3);
+                self.link_aux(a + 1, x1);
+                self.link_aux(a + 2, x2);
+                self.link_aux(a + 3, x3);
+                self.link_aux(a + 4, x4);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            155 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                let b = pair.right;
+                let c = pair.left;
+                self.link_aux(a + 1, principal(c, plan.symbol(2)));
+                self.link_aux(c + 1, principal(b, plan.symbol(1)));
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            156 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 2, 3)
+                    || x2 == pair.right + 2
+                    || x2 == pair.right + 3
+                    || x3 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<2>(plan.symbol(0))?;
+                let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                let c = self.fast_allocate::<2>(plan.symbol(2))?;
+                let d = pair.left;
+                self.retire(pair.right, 3);
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(a + 2, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0));
+                self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                self.link_aux(c + 2, x0);
+                self.link_aux(c + 1, x2);
+                self.link_aux(d + 1, x3);
+                self.successor(rules, single, x4, a, plan.symbol(0))
+            }
+            157 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let x1 = self.words[(pair.right + 2) as usize];
+                let x2 = self.words[(pair.right + 3) as usize];
+                let x3 = self.words[(pair.right + 4) as usize];
+                if pair.contains(x0, 0, 4)
+                    || x1 == pair.right + 3
+                    || x1 == pair.right + 4
+                    || x2 == pair.right + 4 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                let b = self.fast_allocate::<3>(plan.symbol(1))?;
+                self.retire(pair.left, 0);
+                self.retire(pair.right, 4);
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, x0);
+                self.link_aux(b + 2, x2);
+                self.link_aux(b + 3, x3);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            158 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                if x0 == pair.right + 1 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                let b = pair.left;
+                let c = pair.right;
+                self.link_aux(a + 1, c + 1);
+                self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                self.connect(rules, x0, principal(a, plan.symbol(0)))?;
+                self.connect(rules, x1, principal(b, plan.symbol(1)))?;
+                Ok(None)
+            }
+            159 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                if x0 == pair.right + 1
+                    || x0 == pair.right + 2
+                    || x1 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                self.retire(pair.left, 1);
+                self.link_aux(a + 1, x0);
+                self.link_aux(a + 2, x1);
+                self.successor(rules, single, x2, a, plan.symbol(0))
+            }
+            160 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let a = pair.right;
+                let b = pair.left;
+                self.link_aux(b + 1, principal(a, plan.symbol(0)));
+                self.successor(rules, single, x0, b, plan.symbol(1))
+            }
+            161 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                let x5 = self.words[(pair.right + 4) as usize];
+                if pair.contains(x0, 2, 4)
+                    || pair.contains(x1, 2, 4)
+                    || pair.contains(x2, 2, 4)
+                    || x3 == pair.right + 3
+                    || x3 == pair.right + 4
+                    || x4 == pair.right + 4 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                let b = self.fast_allocate::<5>(plan.symbol(1))?;
+                self.retire(pair.left, 2);
+                self.retire(pair.right, 4);
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(b + 2, x1);
+                self.link_aux(b + 1, x2);
+                self.link_aux(b + 3, x3);
+                self.link_aux(b + 4, x4);
+                self.link_aux(b + 5, x5);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            162 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                let x5 = self.words[(pair.right + 4) as usize];
+                let x6 = self.words[(pair.right + 5) as usize];
+                if pair.contains(x0, 2, 5)
+                    || pair.contains(x1, 2, 5)
+                    || pair.contains(x2, 2, 5)
+                    || pair.contains(x3, 2, 5)
+                    || x4 == pair.right + 4
+                    || x4 == pair.right + 5
+                    || x5 == pair.right + 5 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<3>(plan.symbol(0))?;
+                let b = pair.left;
+                let c = self.fast_allocate::<3>(plan.symbol(2))?;
+                let d = self.fast_allocate::<1>(rules.table[(pair.rule >> 48) as usize].agents[3].0)?;
+                self.retire(pair.right, 5);
+                self.link_aux(a + 2, principal(b, plan.symbol(1)));
+                self.link_aux(a + 3, principal(d, rules.table[(pair.rule >> 48) as usize].agents[3].0));
+                self.link_aux(d + 1, principal(c, plan.symbol(2)));
+                self.link_aux(a + 1, x0);
+                self.link_aux(c + 1, x1);
+                self.link_aux(b + 1, x2);
+                self.link_aux(b + 2, x3);
+                self.link_aux(c + 2, x4);
+                self.link_aux(c + 3, x6);
+                self.successor(rules, single, x5, a, plan.symbol(0))
+            }
+            163 => {
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                if x1 == pair.right + 1
+                    || x1 == pair.right + 2
+                    || x2 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.left;
+                let b = pair.right;
+                self.link_aux(a + 2, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, x1);
+                self.link_aux(b + 2, x2);
+                self.successor(rules, single, x3, a, plan.symbol(0))
+            }
+            164 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                let x4 = self.words[(pair.right + 3) as usize];
+                let x5 = self.words[(pair.right + 4) as usize];
+                if pair.contains(x0, 2, 4)
+                    || pair.contains(x1, 2, 4)
+                    || pair.contains(x2, 2, 4)
+                    || x3 == pair.right + 3
+                    || x3 == pair.right + 4
+                    || x4 == pair.right + 4 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<5>(plan.symbol(0))?;
+                self.retire(pair.left, 2);
+                self.retire(pair.right, 4);
+                self.link_aux(a + 1, x0);
+                self.link_aux(a + 2, x2);
+                self.link_aux(a + 3, x3);
+                self.link_aux(a + 4, x4);
+                self.link_aux(a + 5, x5);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            165 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                let x3 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 1, 4)
+                    || x1 == pair.right + 2
+                    || x1 == pair.right + 3
+                    || x2 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.right;
+                self.retire(pair.left, 1);
+                self.link_aux(a + 3, x0);
+                self.link_aux(a + 1, x2);
+                self.link_aux(a + 2, x3);
+                self.successor(rules, single, x1, a, plan.symbol(0))
+            }
+            166 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let a = self.fast_allocate::<2>(plan.symbol(0))?;
+                let b = self.fast_allocate::<0>(plan.symbol(1))?;
+                let c = pair.left;
+                self.retire(pair.right, 1);
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(a + 2, principal(c, plan.symbol(2)));
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            167 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                if x0 == pair.left + 2
+                    || x0 == pair.right + 1
+                    || x1 == pair.right + 1 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.left;
+                self.retire(pair.right, 1);
+                self.link_aux(a + 1, x1);
+                self.link_aux(a + 2, x2);
+                self.successor(rules, single, x0, a, plan.symbol(0))
+            }
+            168 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.right + 1) as usize];
+                let x3 = self.words[(pair.right + 2) as usize];
+                if pair.contains(x0, 2, 2)
+                    || x1 == pair.right + 1
+                    || x1 == pair.right + 2
+                    || x2 == pair.right + 2 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<3>(plan.symbol(0))?;
+                let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                self.retire(pair.left, 2);
+                self.retire(pair.right, 2);
+                self.link_aux(b + 1, principal(a, plan.symbol(0)));
+                self.link_aux(a + 1, x0);
+                self.link_aux(a + 2, x2);
+                self.link_aux(a + 3, x3);
+                self.successor(rules, single, x1, b, plan.symbol(1))
+            }
+            169 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.right + 1) as usize];
+                let x2 = self.words[(pair.right + 2) as usize];
+                let x3 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 1, 4)
+                    || x1 == pair.right + 2
+                    || x1 == pair.right + 3
+                    || x2 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = pair.left;
+                let b = pair.right;
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, x0);
+                self.link_aux(b + 2, x1);
+                self.link_aux(b + 3, x2);
+                self.successor(rules, single, x3, a, plan.symbol(0))
+            }
+            170 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let x1 = self.words[(pair.right + 2) as usize];
+                let x2 = self.words[(pair.right + 3) as usize];
+                if x0 == pair.right + 2
+                    || x0 == pair.right + 3
+                    || x1 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<0>(plan.symbol(0))?;
+                let b = self.fast_allocate::<2>(plan.symbol(1))?;
+                let c = pair.left;
+                self.retire(pair.right, 3);
+                self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                self.link_aux(b + 2, x2);
+                self.connect(rules, x0, principal(b, plan.symbol(1)))?;
+                self.connect(rules, x1, principal(a, plan.symbol(0)))?;
+                Ok(None)
+            }
+            171 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let a = pair.right;
+                let b = self.fast_allocate::<1>(plan.symbol(1))?;
+                let c = pair.left;
+                self.link_aux(c + 1, principal(a, plan.symbol(0)));
+                self.link_aux(b + 1, principal(c, plan.symbol(2)));
+                self.successor(rules, single, x0, b, plan.symbol(1))
+            }
+            172 => {
+                let x5 = self.words[(pair.right + 1) as usize];
+                let a = pair.left;
+                self.retire(pair.right, 1);
+                self.successor(rules, single, x5, a, plan.symbol(0))
+            }
+            173 => {
+                let x0 = self.words[(pair.right + 1) as usize];
+                let x1 = self.words[(pair.right + 2) as usize];
+                let x2 = self.words[(pair.right + 3) as usize];
+                if x0 == pair.right + 2
+                    || x0 == pair.right + 3
+                    || x1 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<2>(plan.symbol(0))?;
+                self.retire(pair.left, 0);
+                self.retire(pair.right, 3);
+                self.link_aux(a + 1, x0);
+                self.link_aux(a + 2, x1);
+                self.successor(rules, single, x2, a, plan.symbol(0))
+            }
+            174 => {
+                let x0 = self.words[(pair.left + 1) as usize];
+                let x1 = self.words[(pair.left + 2) as usize];
+                let x2 = self.words[(pair.left + 3) as usize];
+                let x3 = self.words[(pair.right + 1) as usize];
+                let x4 = self.words[(pair.right + 2) as usize];
+                let x5 = self.words[(pair.right + 3) as usize];
+                if pair.contains(x0, 3, 3)
+                    || pair.contains(x1, 3, 3)
+                    || pair.contains(x2, 3, 3)
+                    || x3 == pair.right + 2
+                    || x3 == pair.right + 3
+                    || x4 == pair.right + 3 {
+                    self.contract(rules, pair)?;
+                    return Ok(None);
+                }
+                let a = self.fast_allocate::<1>(plan.symbol(0))?;
+                let b = self.fast_allocate::<5>(plan.symbol(1))?;
+                self.retire(pair.left, 3);
+                self.retire(pair.right, 3);
+                self.link_aux(a + 1, principal(b, plan.symbol(1)));
+                self.link_aux(b + 1, x0);
+                self.link_aux(b + 2, x1);
+                self.link_aux(b + 3, x2);
+                self.link_aux(b + 4, x4);
+                self.link_aux(b + 5, x5);
+                self.successor(rules, single, x3, a, plan.symbol(0))
             }
             _ => {
                 self.contract(rules, pair)?;

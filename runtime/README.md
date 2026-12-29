@@ -15,16 +15,17 @@ print `accept` and exit with code 0.
 | Command | Interaction net | Rounds | Interactions |
 | --- | --- | ---: | ---: |
 | `check-small` | Compact | 69,386,717 | 334,574,427 |
-| `check-combined` | Combined | 10,917,729 | 16,734,023 |
+| `check-combined` | Combined | 10,944,160 | 16,761,519 |
 
 `check-small` uses the rules of `check` with a compact representation of
 ports. The experimental `check-combined` reads one bit at a time, groups
 consecutive bits in pairs and builds words with open tails. A consumer
 can start reading the first bit of a copy while the producer appends the
 rest. The interaction net keeps full words if any upper half contains a one.
-For several declarations it groups requests by radix sorting and joins
-replies from sibling subtrees directly. To supply serial bits, use
-`check-bits` or `check-combined-bits`.
+For several declarations a stable radix pass groups the requests into
+four buckets using two key bits at a time. If only one bit remains,
+the pass uses two buckets. Replies from sibling subtrees join directly.
+To supply serial bits, use `check-bits` or `check-combined-bits`.
 
 ## How the interpreter stores a wire
 
@@ -47,13 +48,20 @@ Only the completed reduction contributes to the reported counts.
 
 ## Dispatch and tests
 
-Both interpreters recognize the same 94 wiring patterns at table load
-time. A match fixes both input arities, all output arities and every
-connection. Specialized code handles up to seven replacement agents and
-reuses cells of the same arity. Unrecognized patterns and moves that
-could change a later boundary connection use general splicing. The
-interpreter can follow a sequence of one-pair rounds directly, counting
-every interaction and round.
+At table load time the tagged interpreter recognizes 174 wiring patterns,
+including four that directly join two boundary wires. The standard
+interpreter recognizes 94. A match fixes both input arities, all output
+arities and every connection. The actual rule supplies the symbols of up
+to seven replacement agents. An agent can reuse a cell of the same arity.
+An auxiliary slot that stays in place remains a valid peer. If two moved
+slots might point to one another, the interpreter uses general splicing
+before making any edits. This also handles unrecognized patterns.
+
+For 25 frequent patterns the tagged interpreter stays in the same
+dispatch case while the next eligible pair uses that pattern. In a
+round with several pairs it only takes pairs from the current queue. A
+new pair waits for the next round. A sequence of rounds with one pair
+each can run directly, counting each interaction and each round.
 
 Verify both generated dispatchers and run the complete suite, including
 the proof and a version with an altered rank. Omit `--check` to regenerate

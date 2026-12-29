@@ -21,16 +21,19 @@ from adaptive import optimize
 from check_dispatch import check_dispatch
 from check_fanout import check_fanout
 from check_joins import check_joins
+from check_passes import check_entries, check_passes
 from check_pipeline import check_pipeline
 from check_reader import check_reader
 from combine import audit, combine, interface, rename, share
-from dispatch import GROUPS, classify
+from dispatch import GROUPS, TRIPLES, classify
 from fanout import fanout
 from flow import possible_pairs
+from passes import TRIPLE, ZERO, passes
 from pipeline import pipeline
 from reader import paired
 from replay import replay
 from search import regroup, search
+from sites import site_pairs
 from spines import extend
 from unary import blocks, specialize
 
@@ -77,57 +80,84 @@ def build(args):
     pairs = possible_pairs(union)
     keep = {(classes[x], classes[y]) for x, y in pairs}
     assert (len(pairs), len(keep)) == (16881, 9226)
-    del initial, union, pairs
+    sites = site_pairs(union, pairs)
+    cut = keep - {(classes[x], classes[y]) for x, y in sites}
+    assert (len(sites), len(cut)) == (15994, 342)
+    del initial, pairs, sites
 
     source = optimize(grouped, keep)
     assert (len(source["symbols"]), len(source["rules"])) == (807, 9411)
     source = extend(source)
     assert (len(source["symbols"]), len(source["rules"])) == (910, 9832)
+    # Several ordinary join cases are useful as reference computations
+    # even though they cannot occur in the serial machine.
+    check_joins(source)
+    rows = [r for r in source["rules"] if tuple(r["pair"]) not in cut]
+    assert len(rows) == 9490
+    source = dict(source, rules=rows, rule_count=len(rows))
     piped = pipeline(source)
-    assert (len(piped["symbols"]), len(piped["rules"])) == (919, 9853)
+    assert (len(piped["symbols"]), len(piped["rules"])) == (919, 9511)
     check_stage(piped, "pipeline")
     check_pipeline(source, piped)
-    del grouped, source
+    del source
 
     paths = blocks(piped)
-    assert paths[919] == (63, 63, 63)
+    assert paths[919] == (63, 63, 63) and paths[926] == (96, 96, 96)
     specialized = specialize(piped, paths)
-    assert (len(specialized["symbols"]), len(specialized["rules"])) == (927, 10500)
+    assert (len(specialized["symbols"]), len(specialized["rules"])) == (927, 10157)
     replay(piped, specialized, paths)
     del piped
 
     full = paired(specialized)
     del specialized
-    assert (len(full["symbols"]), len(full["rules"])) == (1016, 10759)
+    assert (len(full["symbols"]), len(full["rules"])) == (1016, 10416)
     check_stage(full, "all-pairs")
-    check_joins(full)
     core = prune(full)
-    assert len(core["rules"]) == 10722
+    assert len(core["rules"]) == 10379
     check_stage(core, "reader")
     check_reader(core)
 
     relay = fanout(core)
-    assert (len(relay["symbols"]), len(relay["rules"])) == (1087, 10950)
+    assert (len(relay["symbols"]), len(relay["rules"])) == (1087, 10607)
     check_fanout(core, relay)
     del full, core
     trimmed = prune(relay)
-    assert len(trimmed["rules"]) == 10765
-    # Classification uses generation order. Validate a sorted view.
+    assert len(trimmed["rules"]) == 10422
+    # The relay keeps generation order. Validate a sorted view.
     check_stage(dict(trimmed, rules=sorted(trimmed["rules"], key=lambda r: r["pair"])), "relay")
-    classified = classify(trimmed)
-    assert (len(classified["symbols"]), len(classified["rules"])) == (1218, 10116)
+    check_entries(union, classes, grouped, trimmed)
+    del union, grouped
+
+    buffered = passes(trimmed)
+    assert (len(buffered["symbols"]), len(buffered["rules"])) == (1146, 10788)
+    check_stage(buffered, "buffered")
+    check_passes(trimmed, buffered)
+    del trimmed
+
+    extra = {1146: (ZERO,) * TRIPLE}
+    paths.update(extra)
+    for i, digit in TRIPLES.items():
+        assert paths[i] == (digit,) * 3
+    partition = specialize(buffered, extra)
+    assert (len(partition["symbols"]), len(partition["rules"])) == (1147, 11122)
+    check_stage(partition, "partition")
+    replay(buffered, partition, extra)
+    del buffered
+
+    classified = classify(partition)
+    assert (len(classified["symbols"]), len(classified["rules"])) == (1250, 10199)
     check_stage(classified, "classified")
-    check_dispatch(trimmed, classified, GROUPS)
+    check_dispatch(partition, classified, GROUPS, TRIPLES, paths)
     classes = regroup(classified)
     assert all(classes.count(classes[i]) == 1 for i in interface(classified))
     result = rename(classified, dict(enumerate(classes)), classified["rules"])
-    assert (len(result["symbols"]), len(result["rules"])) == (626, 9924)
+    assert (len(result["symbols"]), len(result["rules"])) == (609, 9998)
     assert max(t["arity"] for t in result["symbols"]) == 12
     assert max(len(r["agents"]) for r in result["rules"]) == 15
     payload = serialize(result)
     digest = hashlib.sha256(payload).hexdigest()
     print("Combined table JSON SHA-256", digest)
-    assert digest == "3251d16965723e14149fa800c2d4ed2e91765f071b7641ca12db27ded7d7c3fb"
+    assert digest == "579dc6c6ee6e739b72b25d579ab23a290128042752ec6eb615b779ec04768937"
     return payload
 
 

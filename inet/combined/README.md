@@ -25,7 +25,7 @@ specialized rule before final grouping.
 The comparison uses the complete uncompressed JSON. Filename and
 timestamp fields in gzip headers can vary. The generator refuses to run
 with Python assertions disabled. The expected JSON SHA-256 is
-`3251d16965723e14149fa800c2d4ed2e91765f071b7641ca12db27ded7d7c3fb`.
+`579dc6c6ee6e739b72b25d579ab23a290128042752ec6eb615b779ec04768937`.
 
 | Stage | Symbols | Rules |
 |---|---:|---:|
@@ -35,14 +35,17 @@ with Python assertions disabled. The expected JSON SHA-256 is
 | Port analysis of the union, projected onto the grouping | 760 | 9,226 |
 | Width, reply and traversal rules | 807 | 9,411 |
 | Direct joins, buffering and trie descent | 910 | 9,832 |
-| Pipelined word copying and trie routing | 919 | 9,853 |
-| Unary specialization | 927 | 10,500 |
-| Paired reader | 1,016 | 10,759 |
-| Port analysis after reader installation | 1,016 | 10,722 |
-| Whole-word lookup | 1,087 | 10,950 |
-| Port analysis after lookup installation | 1,087 | 10,765 |
-| Unary classifiers | 1,218 | 10,116 |
-| Final grouping | 626 | 9,924 |
+| Removal of projected pairs by allocation site | 910 | 9,490 |
+| Pipelined word copying and trie routing | 919 | 9,511 |
+| Unary specialization | 927 | 10,157 |
+| Paired reader | 1,016 | 10,416 |
+| Port analysis after reader installation | 1,016 | 10,379 |
+| Whole-word lookup | 1,087 | 10,607 |
+| Port analysis after lookup installation | 1,087 | 10,422 |
+| Word constructors, four buckets and buffering | 1,146 | 10,788 |
+| Unary specialization of library zeros | 1,147 | 11,122 |
+| Unary classifiers | 1,250 | 10,199 |
+| Final grouping | 609 | 9,998 |
 
 The last table has maximum auxiliary arity 12 and at most 15 agents in
 each replacement.
@@ -107,6 +110,14 @@ of the 19,928 rules in the union. Applying the class map to these pairs
 leaves 9,226 distinct pairs. Keeping the two stages separate preserves
 the distinctions between ports that share a label after grouping.
 
+[sites.py](sites.py) distinguishes the positions of a symbol in different
+replacement graphs. Each position has its own abstract ports, shared by
+all invocations of the rule. A position contributes its auxiliary wires
+to a rule boundary only when its principal can meet that rule's partner.
+Propagating both polarities retains 15,994 pairs in the union, or 8,884
+after projection. The generator keeps the other 342 projected pairs
+until it has checked every join against its ordinary reference reaction.
+
 [reader.py](reader.py) reads two successive bits into one of four
 unary symbols. For *q* words the legal endpoint is *qℓ* pairs, where
 *ℓ* is the bit length of *q* + 1. At each possible endpoint the reader
@@ -165,17 +176,17 @@ with mode zero and an ordinary positive right reply. [check_joins.py](check_join
 checks all 80 partition and 45 request combinations against the two-step
 join on open graphs, including the payload order and boundary wiring.
 
-## Specialization and proof boundary
+## Specialization and whole-word lookup
 
 [unary.py](unary.py) gives short paths of unary agents their own
-symbols. These include triples of zero digits in both alphabets and
+symbols. These include triples of zero digits in three alphabets and
 runs of saved frames. Each path exposes its first principal and last
 auxiliary port. The generator enumerates every defined pair of exposed
 heads, attaches the remaining paths, reduces internal active pairs and
 packs the resulting paths again. The IDs are specific to these input
 tables and this grouping.
 
-[replay.py](replay.py) independently expands each of the 10,500 rules
+[replay.py](replay.py) independently expands each of the 10,157 rules
 and finds a sequence of 1 to 26 interactions of the 919-symbol machine
 with the same result. It fixes all external slots and compares internal
 components up to agent numbering, including disconnected components.
@@ -210,13 +221,46 @@ trees with both rule sets and compares the complete normal forms,
 including a check for residual agents. Port analysis discards 185
 rules after installing the lookup circuit.
 
+## Stable four-way passes
+
+[passes.py](passes.py) uses the unary counter at the radix entry. A single
+remaining mark selects the binary pass. With at least two marks, consume
+two and traverse the tree once. The low bit plus twice the next bit gives
+the bucket, with zero for each missing bit. A four-bit mask records which
+buckets have data. Its packet carries one subtree per set bit, in bucket
+order. A fork combines corresponding subtrees from left to right and
+omits empty children. At the root, join buckets 0 and 1, join 2 and 3,
+then join the two results. Resume with the remaining counter.
+
+The same module emits a word constructor as soon as its output wires are
+available. A single traversal can fill several copies with independent
+suffixes, or one forward and one reversed copy. Selected copies and
+accumulators delay up to two zeros. A third zero produces a triple, and
+any other symbol flushes the pending zeros. The second unary specialization
+packs this triple. The replay checks all 11,122 resulting rules in one to
+four interactions each.
+
+[check_passes.py](check_passes.py) traces 17 entry pairs to their preimages
+in the original union and checks three relay interfaces. The input of
+58/662 is a binary word, but 56/662 also has a mixed-alphabet preimage
+and keeps its ordinary scan. The tests compare 2,888 complete graphs
+before and after the word and partition transformations. Each payload has
+a distinct open port in the randomized sort cases, so the comparison
+checks the order of tied records too.
+
+## Classification and proof boundary
+
 [dispatch.py](dispatch.py) shares a unary classifier among selected
 negative controls. It forwards the positive partner's fields under a
 code shared by symbols with the same arity and compatible replacements.
+For a triple of identical digits it sends the code for the first digit
+and leaves the remaining two on the input tail.
 [check_dispatch.py](check_dispatch.py) checks the wrapper wiring and
-matches all 7,542 one-step and 3,223 two-step replacements against the
-unclassified rules. A final search groups compatible labels, preserving
-the public interface and checking all replacements under the resulting map.
+matches 7,480 direct and 3,372 coded reactions against the unclassified
+rules. For all 270 triple cases it also expands unary spellings and checks
+that both reactions reach the same open graph. A final search groups
+compatible labels, preserving the public interface and checking all
+replacements under the resulting map.
 
 Rocq proves [the source machine theorems](../../theories/ExplicitPTS/research/RadixPhysicalVerification.v),
 [equality of the Boolean decisions for every bit stream](../../theories/ExplicitPTS/research/RadixSingleton.v),
@@ -230,7 +274,11 @@ for the abstract traversal.
 [WordRelay.v](../../theories/ExplicitPTS/research/WordRelay.v) proves
 that whole-word routing preserves the ordered replies of the bit sweeps
 on correctly sized rows. It also relates the answers on sorted input
-to predecessor lookup. Connecting the physical rules to these models
+to predecessor lookup.
+[RadixFour.v](../../theories/ExplicitPTS/research/RadixFour.v) proves
+that the four-bucket pass preserves the exact tree of two binary passes
+and that the resulting sort is stable.
+Connecting the physical rules to these models
 remains open. This includes the entry conditions for lookup, the word
 and trie traversals, cleanup, workspace sizing, reachability after
 pruning and grouping, and the final schedule.

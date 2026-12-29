@@ -291,3 +291,121 @@ fn compact_capacity() -> Result<()> {
     assert_eq!(net.allocate(123, 1)?, last);
     Ok(())
 }
+
+#[test]
+fn repeated_pattern_respects_rounds_and_reloads_symbols() -> Result<()> {
+    // All four rules have the same wiring. Each steps through a chain
+    // of unary agents. Only the replacement label changes at each step.
+    use TemplatePort::{AuxiliaryPort, BoundarySlot, PrincipalPort};
+    let mut system = InteractionSystem::default();
+    let digit = system.add_symbol(1);
+    let states: Vec<_> = (0..5).map(|_| system.add_symbol(1)).collect();
+    for pair in states.windows(2) {
+        system
+            .add_rule(
+                digit,
+                pair[0],
+                GraphTemplate {
+                    agents: vec![pair[1]],
+                    wires: vec![
+                        [BoundarySlot(0), PrincipalPort(0)],
+                        [BoundarySlot(1), AuxiliaryPort(0, 0)],
+                    ],
+                },
+            )
+            .unwrap();
+    }
+    let rules = Rules::compile(&system)?;
+    for width in [1, 3] {
+        let mut net = Net {
+            words: vec![ROOT; 2 * width],
+            ..Net::default()
+        };
+        for i in 0..width {
+            let mut head = i as u32;
+            for _ in 0..4 {
+                let base = net.allocate(digit.0 as u32, 1)?;
+                net.connect(&rules, base + 1, head)?;
+                head = principal(base, digit.0 as u32);
+            }
+            let state = states[0].0 as u32;
+            let base = net.allocate(state, 1)?;
+            net.connect(&rules, base + 1, (width + i) as u32)?;
+            net.connect(&rules, principal(base, state), head)?;
+        }
+        if width == 1 {
+            let pair = net.next.pop().unwrap();
+            assert_eq!(net.step(&rules, pair, true)?, 4);
+        } else {
+            for _ in 0..4 {
+                assert_eq!(net.round(&rules)?, width);
+            }
+        }
+        assert!(net.next.is_empty());
+        assert_eq!(net.agents, width);
+        for i in 0..width {
+            let head = net.words[i];
+            assert_eq!(label(head) as usize, states[4].0);
+            let port = (head & MASK) + 1;
+            assert_eq!(net.words[width + i], port);
+            assert_eq!(net.words[port as usize] as usize, width + i);
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn direct_splice_preserves_reused_auxiliaries() -> Result<()> {
+    use TemplatePort::{AuxiliaryPort as Aux, BoundarySlot as Slot, PrincipalPort as Head};
+    for [splice, head, first, second] in [[0, 2, 4, 1], [1, 2, 0, 4], [0, 4, 2, 1]] {
+        let mut system = InteractionSystem::default();
+        let x = system.add_symbol(2);
+        let y = system.add_symbol(3);
+        let z = system.add_symbol(2);
+        system
+            .add_rule(
+                x,
+                y,
+                GraphTemplate {
+                    agents: vec![z],
+                    wires: vec![
+                        [Slot(splice), Slot(3)],
+                        [Slot(head), Head(0)],
+                        [Slot(first), Aux(0, 0)],
+                        [Slot(second), Aux(0, 1)],
+                    ],
+                },
+            )
+            .unwrap();
+        let rules = Rules::compile(&system)?;
+        assert_ne!((rules.index[(x.0 << 10) | y.0] - 1) as u8, 0);
+        let mut net = Net {
+            words: vec![ROOT; 5],
+            ..Net::default()
+        };
+        let left = net.allocate(x.0 as u32, 2)?;
+        let right = net.allocate(y.0 as u32, 3)?;
+        for (i, port) in [left + 1, left + 2, right + 1, right + 2, right + 3]
+            .into_iter()
+            .enumerate()
+        {
+            net.connect(&rules, port, i as u32)?;
+        }
+        net.connect(
+            &rules,
+            principal(left, x.0 as u32),
+            principal(right, y.0 as u32),
+        )?;
+        assert_eq!(net.round(&rules)?, 1);
+        assert!(net.next.is_empty());
+        assert_eq!(net.agents, 1);
+        assert_eq!(net.words[splice], 3);
+        assert_eq!(net.words[3], splice as u32);
+        assert_eq!(net.words[head], principal(left, z.0 as u32));
+        for (port, peer) in [(left + 1, first), (left + 2, second)] {
+            assert_eq!(net.words[peer], port);
+            assert_eq!(net.words[port as usize], peer as u32);
+        }
+    }
+    Ok(())
+}
