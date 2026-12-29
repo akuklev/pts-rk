@@ -6,7 +6,7 @@ msc2020: 03B38, 03D15, 68N18
 date: December 29, 2026
 
 :::Abstract
-An interaction net checks a proof file presented one bit at a time. It decides how many bits each word needs, then checks either a single closed proof or a library whose proofs may cite earlier statements. We follow a universe judgment through the reader and a pair of nested calls through the library checker. A single table of 608 symbols and 9,983 rules handles both files. Each agent has at most eight auxiliary ports and each interaction creates at most eight agents. We show how to read an unfinished word, sort requests two bits at a time and connect each reader to the writer that supplies its answer.
+An interaction net checks a proof file presented one bit at a time. It decides how many bits each word needs, then checks either a single closed proof or a library whose proofs may cite earlier statements. We follow a universe judgment through the reader and a pair of nested calls through the library checker. A single table of 609 symbols and 9,997 rules handles both files. Each agent has at most eight auxiliary ports and each interaction creates at most eight agents. We show how to read an unfinished word, sort requests two bits at a time and connect each reader to the writer that supplies its answer.
 
 :::
 
@@ -238,6 +238,14 @@ Both paths share one reader, one output wire and one finite table.
 
 **Read an unfinished copy.** Suppose a control must copy $101$ twice. On reading the first bit it sends the pair of output heads to the caller. Each head is a one with an open tail. A consumer can already read that one. The producer holds the two tails. It can finish one with an end marker and the other with a suffix already waiting on a wire. For example, it can give one reader $101$ and the other $10111$ by attaching $11$ to the second tail. A control can save one or two consecutive zeros in its symbol. A third zero completes a block. A one or an end marker releases any waiting zeros in order.
 
+**Join words while reading them.** To put $10$ and $01$ before a suffix $x$, start a producer for each word. The first leaves its tail connected to the head of the second, whose tail leads to $x$. A reader can see the first one while the producers are still building $1001x$. Each producer stops at its own end marker. A block of three zeros supplies three separate bits here.
+
+**Scan ahead.** Some traversals of a tree of words carry a state from left to right. At each leaf the state selects one of six ways to handle the result of reading the word. All six start with the same scan. The interaction net can therefore start the scan as soon as the leaf is available.
+
+Suppose two leaves carry $u$ and $v$. Both scans can run together. When the left reply arrives, its symbol tells the right leaf how to use the scan of $v$. A separate wire takes the left data to a waiting fork. The right reply completes the fork and passes the new state on. Even if the scan of $v$ finishes first, the words retain their order.
+
+To limit how many scans begin at once, the first descent delays each right child until the left reply arrives. The same delay applies at the first two levels of each right subtree opened on that descent. Below those levels both children can start together.
+
 **Prepare a trie path.** A key bit selects the left or right child of a binary trie. For each successive bit, the checker prepares a routing agent with three wires. One carries the rebuilt parent, one leads to the next request, and the third brings back the updated child. As each fork arrives, the agent sends the selected child directly to the waiting route. The other child stays attached to the rebuilt fork.
 
 For the choices left, then right, let $B$ be the untouched right child of the root and $A$ the untouched left child of its left subtree. The rebuilt root already has the form $((A,\square),B)$ when the leaf update fills the hole with $x$. Insertion builds a missing path with empty siblings. A lookup on an absent subtree leaves it empty. The routing assumes that keys within a trie have a common length.
@@ -248,6 +256,8 @@ Let $I$ count internal nodes, $H$ count nodes on a longest path and $a$ bound th
 $$
  \text{work}=2N-1-I,\qquad \text{depth}≤(a+1)H .
 $$
+The eraser for a tree of words limits parallel starts too. At a sequential fork it erases the left child first and then continues on the right. When that left child is itself a fork, the eraser starts both grandchildren together and waits for both replies. The displayed depth bound concerns the fully parallel eraser.
+
 The waits matter. A verdict is final only when the output wire leads to a single Boolean and all temporary agents have disappeared.
 
 **Which agents can meet?** Think of a rule table as a matrix with a row for each positive symbol and a column for each negative symbol. A cell gives a replacement graph or is empty. Beginning at the serial interface, mark the symbols that can occur. Add the agents in a replacement when both partners can occur%nobreakspace{}%RocqLink{RadixClosedPath.path}.
@@ -266,7 +276,7 @@ There are five groups of controls. Each group can reuse a class code when its co
 
 ## Eight auxiliary ports, eight new agents {#eight}
 
-The generator has two size limits to meet. Each agent can carry at most eight auxiliary wires. A single interaction can build at most eight agents. These limits apply to the graph that runs, including its reader and erasers. The generator can describe a larger operation and implement it by several small interactions.
+Each agent can carry at most eight auxiliary wires. A single interaction can build at most eight agents. These limits apply to the graph that runs, including its reader and erasers. The generator can describe a larger operation and implement it by several small interactions.
 
 **Carry eight fields together.** Suppose a control has eleven fields $a,b,\ldots,k$ and meets a partner with two fields $x,y$. Give the control four auxiliaries. The first three hold $a,b,c$. The fourth leads to the principal port of a carrier holding $d,\ldots,k$. The first interaction puts a receiver holding $a,b,c,x,y$ against the carrier. The second interaction now has all thirteen fields.
 $$
@@ -283,13 +293,15 @@ The generator uses carriers for seventeen symbols. No rule takes two of these as
 
 Among the divisions that fit, choose one with the fewest crossings. If there are $d$ crossings, put the first $\max(0,d-8)$ on one agent and the others on its partner. Up to sixteen crossings fit%nobreakspace{}%RocqLink{EightPorts.cut_width}. Number them in the same order on the deferred side. When the pair interacts, connecting equal numbers restores every wire%nobreakspace{}%RocqLink{EightPorts.rejoin}. Repeat the cut if the deferred part still needs more than eight agents.
 
+**Limit the wiring.** Each replacement may contain at most nineteen wires. A cut with $d$ crossings and $s,t$ wires confined to the first and second parts costs $s+d+1$ wires now and $t+d$ later. The extra wire joins the two principals. For $s=8$, $t=5$ and $d=7$, the two steps use sixteen and twelve wires. The generator first looks for an existing pair that builds the deferred part, with the same labels and the same internal wires. If it finds one, it arranges the crossings in the order that pair expects.
+
 **Enter on the first bit.** The input controller is a single agent. On zero or one it builds the corresponding seven-agent reader with the uninspected tail attached. On the end marker it immediately returns rejection. A stream with no bits differs from the encoding of an empty library, which takes $24$ bits and is accepted.
 
-The resulting table has $608$ symbols, with $191$ positive and $417$ negative, and $9\,983$ rules.
+A final choice of numbers lets more rules share a wiring. Renumber the symbols consistently, then reorder the new agents within each rule, carrying their wires along. Each external endpoint keeps its original number. The resulting table has $609$ symbols, with $192$ positive and $417$ negative, and $9\,997$ rules.
 
 ## Loading the rules {#loading}
 
-A rule tells the interpreter which agents to allocate and which ports to connect. The $9\,983$ rules use $1\,956$ distinct wirings. The %href{../runtime/build.rs}{build script} stores each wiring once, followed in a separate section by the symbols that label its agents. With the serial interface and symbol arities, the compressed table occupies $52\,573$ bytes.
+A rule tells the interpreter which agents to allocate and which ports to connect. The $9\,997$ rules use $1\,765$ distinct wirings. The %href{../runtime/build.rs}{build script} stores each wiring once, followed in a separate section by the symbols that label its agents. With the serial interface and symbol arities, the compressed table occupies $51\,302$ bytes.
 
 **One byte per endpoint.** Number the auxiliary ports of the two departing agents consecutively, starting at zero. These are the boundary slots. The two agents expose at most $8+8=16$ slots. The image format reserves the first $24$ numbers for boundary slots and a block of thirteen for each new agent. Port $p$ of replacement agent $i$ has number
 $$
@@ -303,9 +315,9 @@ For example, $51$ denotes the first auxiliary port of agent $2$. Subtract $24$ a
 
 Check that each port occurs once in the first row. The same check holds for every row with the same boundary length and the same arity at each replacement position%nobreakspace{}%RocqLink{RuleImage.relabel}. For example, input arities $(2,1)$ and $(1,2)$ both give three boundary slots. Slot one belongs to different agents in the two cases, so the loader compiles each row separately.
 
-Symbols $i,j$ address slot $608i+j$%nobreakspace{}%RocqLink{RuleImage.index_exact}. Both orders lead to the same rule. Zero means no rule. This array occupies $608^2·8=2\,957\,312$ bytes.
+Symbols $i,j$ address slot $609i+j$%nobreakspace{}%RocqLink{RuleImage.index_exact}. Both orders lead to the same rule. Zero means no rule. This array occupies $609^2·8=2\,967\,048$ bytes.
 
-**Storing the table separately.** The %href{../inet/storage.md}{archive format} groups pairs into rectangles where each replacement symbol depends on at most one input. Its columns take $47\,962$ compressed bytes. A $4\,732$-byte index gives each negative symbol a bitmap of its positive partners. The number of set bits in preceding bitmaps gives the starting rule number. Split each bitmap into pieces of $3,3,2,3,7,3,3$ bytes and give each position its own dictionary. Seven one-byte references now specify a bitmap.
+**Storing the table separately.** The %href{../inet/storage.md}{archive format} groups pairs into rectangles where each replacement symbol depends on at most one input. Its columns take $47\,533$ compressed bytes. A $4\,797$-byte index gives each negative symbol a bitmap of its positive partners. The number of set bits in preceding bitmaps gives the starting rule number. Split each bitmap into pieces of $3,3,2,3,7,3,3$ bytes and give each position its own dictionary. Seven one-byte references now specify a bitmap.
 
 ## Running a round {#running}
 
@@ -319,9 +331,11 @@ For $25$ frequent patterns the interpreter checks whether it can repeat the same
 
 Rocq proves that the decision with deferred word endings accepts precisely the streams that decompose into words encoding a checked file%nobreakspace{}%RocqLink{DeferredBank.accepts}. The bounds in Section <#cost> and the trace theorem for symbol minimization%nobreakspace{}%RocqLink{RadixPhysicalVerification.same_trace} concern the component machines. Section <#sort> proves the tree returned by a radix sort. The exact costs in Section <#join> apply to one binary traversal with direct replies. Section <#relay> establishes the relay's answers for well-sized records.
 
-Section <#eight> proves the field permutation and the reconnection of a cut. Section <#loading> verifies endpoint and column arithmetic, wire order and the conditions for sharing a wiring. Tests compare all $9\,983$ replacement graphs with the source table and check all $369\,664$ ordered symbol pairs. The generator checks the reader on $2\,852$ streams, all $30$ exits of the tag test and $125$ direct join cases. It compares $1\,386$ completed word operations, $384$ trie updates and $500$ lookup trees. It also compares $2\,888$ open graphs. The two stages of digit packing replay $10\,157$ and $11\,122$ rules. The classifier checks all $11\,122$ reactions.
+Section <#eight> proves the field permutation and the reconnection of a cut. Section <#loading> verifies endpoint and column arithmetic, wire order and the conditions for sharing a wiring. After numbering the symbols, the generator compares all $9\,997$ replacement graphs with their original wiring. The index tests check all $370\,881$ ordered symbol pairs. The generator checks the reader on $2\,852$ streams, all $30$ exits of the tag test and $125$ direct join cases. It compares $1\,386$ completed word operations, $384$ trie updates and $500$ lookup trees. It also compares $2\,888$ open graphs. The two stages of digit packing replay $10\,157$ and $11\,122$ rules. The classifier checks all $11\,122$ reactions.
 
-For the eight-port construction the generator compares $9\,822$ replacements on open graphs, keeping all external wires fixed. Of these, $9\,663$ take one interaction, $132$ take two and $27$ take three. This covers $9\,980$ rules. The last three come from reducing the reader on a leading zero, a leading one and the end marker.
+For the eight-port construction the generator compares $9\,822$ replacements on open graphs, keeping all external wires fixed. Of these, $9\,663$ take one interaction, $132$ take two and $27$ take three. This covers $9\,980$ rules. Three further rules come from reducing the reader on a leading zero, a leading one and the end marker.
+
+The generator checks the reconnection of all $35$ wiring cuts. It checks the six possible returns for both word alphabets, compares $38$ leaf cases and $338$ concatenations on open wires, and tests the delayed starts on every ordered binary tree shape with five or six leaves.
 
 A proof for the complete table must still connect the physical reader to the bank model, establish the field and key lengths at every entry, verify the wiring and pruning, and bound the combined schedule.
 
@@ -339,20 +353,20 @@ We timed %texttt{check-combined} on one file for each path.
 $$
 \begin{array}{l|r r r}
  \text{file}&\text{serial bits}&\text{rounds}&\text{interactions}\\ \hline
- \text{consistency}&731\,880&11\,076\,624&16\,895\,536\\
- \text{shared calls}&16\,000&1\,204\,828&8\,276\,403
+ \text{consistency}&731\,880&9\,221\,397&16\,612\,739\\
+ \text{shared calls}&16\,000&1\,161\,190&8\,260\,759
 \end{array}
 $$
-Dividing the work by the number of rounds gives the average number of active pairs per round. It is $1.53$ for the consistency proof and $6.87$ for the library. Many requests in a radix pass can advance together. The runtime processes all active pairs on one thread and leaves newly formed pairs for the next round.
+Dividing the work by the number of rounds gives the average number of active pairs per round. It is $1.80$ for the consistency proof and $7.11$ for the library. Many requests in a radix pass can advance together. The runtime processes all active pairs on one thread and leaves newly formed pairs for the next round.
 
-**A large rank.** Append a declaration proving $𝒰_{2048}:U$ to the library. It adds twelve words. The new rank has a one in the high half, so all $812$ words retain their full $20$ bits. The checker accepts in $1\,431\,055$ rounds with $8\,582\,450$ interactions. This exercises the full-width path on a file that still requires shared lookups.
+**A large rank.** Append a declaration proving $𝒰_{2048}:U$ to the library. It adds twelve words. The new rank has a one in the high half, so all $812$ words retain their full $20$ bits. The checker accepts in $1\,368\,240$ rounds with $8\,557\,482$ interactions. This exercises the full-width path on a file that still requires shared lookups.
 
-**Time and memory.** Each entry is the median of five runs in fresh processes. The %href{../inet/benchmark.py}{benchmark} times the entire command, including startup, reading from standard input, XPR7 conversion, table loading, reduction and exit. We used a release build with Rust $1.94.0$ on macOS. Compilation is outside the timed interval.
+**Time and memory.** Each entry is the median of twenty-five runs in fresh processes. The %href{../inet/benchmark.py}{benchmark} times the entire command, including startup, reading from standard input, XPR7 conversion, table loading, reduction and exit. We used a release build with Rust $1.94.0$ on macOS. Compilation is outside the timed interval.
 $$
 \begin{array}{l|rr}
  \text{Apple M1 Pro}&\text{wall time (s)}&\text{peak memory (MiB)}\\ \hline
- \text{consistency}&0.202&15.98\\
- \text{shared calls}&0.136&12.64
+ \text{consistency}&0.204&16.16\\
+ \text{shared calls}&0.118&12.69
 \end{array}
 $$
 We measured peak resident memory in separate runs of the same command. It includes the rules, the input and the evolving interaction net.

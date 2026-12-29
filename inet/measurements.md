@@ -3,7 +3,7 @@
 Run the following commands at the repository root. The release executable
 embeds the rules packed by [Cargo](../runtime/build.rs). The checker
 loads and validates one replacement graph at a time. See the [loader
-example](../explicit/intnet-checker-exposition.pdf#page=9) for the port encoding.
+example](../explicit/intnet-checker-exposition.pdf#page=10) for the port encoding.
 
 ```sh
 cargo build --release --locked --manifest-path runtime/Cargo.toml
@@ -29,30 +29,33 @@ led to rejection.
 
 | Input | Serial bits | Internal bits per word | Rounds | Interactions |
 | --- | ---: | ---: | ---: | ---: |
-| Consistency | 731,880 | 15 | 11,076,624 | 16,895,536 |
-| Shared calls | 16,000 | 11 | 1,204,828 | 8,276,403 |
-| Full-width control | 16,240 | 20 | 1,431,055 | 8,582,450 |
+| Consistency | 731,880 | 15 | 9,221,397 | 16,612,739 |
+| Shared calls | 16,000 | 11 | 1,161,190 | 8,260,759 |
+| Full-width control | 16,240 | 20 | 1,368,240 | 8,557,482 |
 
 ## Apple M1 Pro, macOS
 
-Five runs of the Rust 1.94.0 release build gave these wall times in seconds.
-The malformed and full-width controls run outside the timed series.
+We ran the command above five times with Rust 1.94.0. Each invocation
+starts five fresh processes for each timed input. The first five columns
+give the median wall time in seconds within each batch. The last column
+uses all 25 observations, including the slow first batch. The malformed
+and full-width controls run outside the timed series.
 
-| Input | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Median |
+| Input | Batch 1 | Batch 2 | Batch 3 | Batch 4 | Batch 5 | Overall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Consistency | 0.249534 | 0.197941 | 0.202343 | 0.200356 | 0.205110 | 0.202343 |
-| Shared calls | 0.117202 | 0.117295 | 0.135912 | 0.190360 | 0.150969 | 0.135912 |
+| Consistency | 0.412244 | 0.193979 | 0.191864 | 0.206986 | 0.198336 | 0.203664 |
+| Shared calls | 0.134864 | 0.105148 | 0.117814 | 0.125775 | 0.105761 | 0.117814 |
 
-The `--memory` option starts five additional processes per input. On macOS,
-`wait4` supplies the peak resident set of each child in bytes. Each peak
-includes the table, the input, the graph and the rest of the process.
-The benchmark also supports Linux, where it converts KiB to bytes.
+The `--memory` option starts another five processes per input in each batch.
+The table reports median peak resident size in MiB. On macOS, `wait4`
+reports bytes and on Linux the benchmark converts KiB to bytes.
+The peak includes the table, input, graph and the rest of the process.
 
-| Input | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Median MiB |
+| Input | Batch 1 | Batch 2 | Batch 3 | Batch 4 | Batch 5 | Overall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Consistency | 16,760,832 | 16,678,912 | 16,711,680 | 16,908,288 | 16,924,672 | 15.98 |
-| Shared calls | 13,320,192 | 13,221,888 | 13,254,656 | 13,320,192 | 13,238,272 | 12.64 |
-| Full-width control | 13,352,960 | 13,336,576 | 13,434,880 | 13,336,576 | 13,434,880 | 12.73 |
+| Consistency | 16.12 | 16.12 | 16.16 | 16.48 | 16.14 | 16.16 |
+| Shared calls | 12.70 | 12.69 | 12.69 | 12.70 | 12.64 | 12.69 |
+| Full-width control | 12.73 | 12.78 | 12.75 | 12.73 | 12.70 | 12.73 |
 
 The benchmark checks the serial stream digest of the consistency proof and
 the exact verdict, rounds and work of each successful run. Use `--paired`
