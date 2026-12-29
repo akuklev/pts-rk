@@ -4,6 +4,7 @@ mod deserialization;
 mod dump;
 pub mod serial;
 mod small;
+mod tagged;
 pub mod xpr7;
 
 use serde::{Deserialize, Serialize};

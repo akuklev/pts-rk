@@ -19,11 +19,15 @@ OUTPUT = TABLES / "combined_machine.json.gz"
 
 from adaptive import optimize
 from check_dispatch import check_dispatch
+from check_fanout import check_fanout
 from check_joins import check_joins
+from check_pipeline import check_pipeline
 from check_reader import check_reader
 from combine import audit, combine, interface, rename, share
 from dispatch import GROUPS, classify
+from fanout import fanout
 from flow import possible_pairs
+from pipeline import pipeline
 from reader import paired
 from replay import replay
 from search import regroup, search
@@ -52,6 +56,12 @@ def check_stage(table, name):
         check(path)
 
 
+def prune(table):
+    keep = possible_pairs(table)
+    rows = [r for r in table["rules"] if tuple(r["pair"]) in keep]
+    return dict(table, rules=rows, rule_count=len(rows))
+
+
 def build(args):
     initial = load(args.initial)
     audit(initial, load(TABLES / "compact_machine.json.gz"))
@@ -73,38 +83,51 @@ def build(args):
     assert (len(source["symbols"]), len(source["rules"])) == (807, 9411)
     source = extend(source)
     assert (len(source["symbols"]), len(source["rules"])) == (910, 9832)
-    paths = blocks(source)
-    specialized = specialize(source, paths)
-    assert (len(specialized["symbols"]), len(specialized["rules"])) == (918, 10476)
-    replay(source, specialized, paths)
+    piped = pipeline(source)
+    assert (len(piped["symbols"]), len(piped["rules"])) == (919, 9853)
+    check_stage(piped, "pipeline")
+    check_pipeline(source, piped)
     del grouped, source
 
-    # Install the physical reader after path specialization. Its output
-    # consists of ordinary digits at the existing prefix switch.
+    paths = blocks(piped)
+    assert paths[919] == (63, 63, 63)
+    specialized = specialize(piped, paths)
+    assert (len(specialized["symbols"]), len(specialized["rules"])) == (927, 10500)
+    replay(piped, specialized, paths)
+    del piped
+
     full = paired(specialized)
     del specialized
-    assert (len(full["symbols"]), len(full["rules"])) == (1007, 10735)
+    assert (len(full["symbols"]), len(full["rules"])) == (1016, 10759)
     check_stage(full, "all-pairs")
     check_joins(full)
-    keep = possible_pairs(full)
-    rows = [r for r in full["rules"] if tuple(r["pair"]) in keep]
-    trimmed = dict(full, rules=rows, rule_count=len(rows))
-    assert len(rows) == 10716
-    check_stage(trimmed, "joins")
-    check_reader(trimmed)
+    core = prune(full)
+    assert len(core["rules"]) == 10722
+    check_stage(core, "reader")
+    check_reader(core)
 
+    relay = fanout(core)
+    assert (len(relay["symbols"]), len(relay["rules"])) == (1087, 10950)
+    check_fanout(core, relay)
+    del full, core
+    trimmed = prune(relay)
+    assert len(trimmed["rules"]) == 10765
+    # Classification uses generation order. Validate a sorted view.
+    check_stage(dict(trimmed, rules=sorted(trimmed["rules"], key=lambda r: r["pair"])), "relay")
     classified = classify(trimmed)
-    assert (len(classified["symbols"]), len(classified["rules"])) == (1073, 9972)
+    assert (len(classified["symbols"]), len(classified["rules"])) == (1218, 10116)
     check_stage(classified, "classified")
     check_dispatch(trimmed, classified, GROUPS)
     classes = regroup(classified)
     assert all(classes.count(classes[i]) == 1 for i in interface(classified))
     result = rename(classified, dict(enumerate(classes)), classified["rules"])
-    assert (len(result["symbols"]), len(result["rules"])) == (777, 9921)
-    assert max(t["arity"] for t in result["symbols"]) <= 12
-    assert max(len(r["agents"]) for r in result["rules"]) <= 15
+    assert (len(result["symbols"]), len(result["rules"])) == (626, 9924)
+    assert max(t["arity"] for t in result["symbols"]) == 12
+    assert max(len(r["agents"]) for r in result["rules"]) == 15
     payload = serialize(result)
-    print("Combined table JSON SHA-256", hashlib.sha256(payload).hexdigest())
+    digest = hashlib.sha256(payload).hexdigest()
+    print("Combined table JSON SHA-256", digest)
+    assert digest == "3251d16965723e14149fa800c2d4ed2e91765f071b7641ca12db27ded7d7c3fb"
     return payload
 
 

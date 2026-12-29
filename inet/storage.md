@@ -22,12 +22,12 @@ python3 inet/verify.py "$out/table.json.gz"
 
 | Quantity | Combined table |
 | --- | ---: |
-| Wiring templates | 1,455 |
-| Product rules | 2,276 |
-| Concrete rules after expansion | 9,921 |
-| Packed JSON, gzip level 9 on Python 3.13 | 56,552 bytes |
-| Binary lookup index | 9,852 bytes |
-| Ordered symbol pairs checked | 603,729 |
+| Wiring templates | 1,601 |
+| Product rules | 2,697 |
+| Concrete rules after expansion | 9,924 |
+| Packed JSON, gzip level 9 on Python 3.13 | 61,840 bytes |
+| Binary lookup index | 9,800 bytes |
+| Ordered symbol pairs checked | 391,876 |
 
 The two formats are independent. The Rust runtime still reads the ordinary
 table. The sizes above describe stored bytes and exclude any runtime costs.
@@ -51,18 +51,18 @@ symbol in that list.
 
 ## Lookup index
 
-The 187 positive symbols are columns. Each negative symbol has a bitmap
-whose set bits identify the columns with a rule. The 590 negative symbols
-use just 281 distinct bitmaps. Two rows can share a bitmap even if all
+The 186 positive symbols are columns. Each negative symbol has a bitmap
+whose set bits identify the columns with a rule. The 440 negative symbols
+use just 304 distinct bitmaps. Two rows can share a bitmap even if all
 their replacements differ.
 
-For each of the 777 symbols, the directory stores two little-endian 16-bit
+For each of the 626 symbols, the directory stores two little-endian 16-bit
 integers. A positive entry holds its column and zero. A negative entry
-holds 187 plus its bitmap ID and the number of rules in preceding negative
+holds 186 plus its bitmap ID and the number of rules in preceding negative
 rows. Columns and rows follow symbol ID order within each polarity.
-The directory takes 3,108 bytes. The bitmaps follow in ID order, each
+The directory takes 2,504 bytes. The bitmaps follow in ID order, each
 stored in 24 bytes with column zero at the low bit of the first byte.
-They occupy 6,744 bytes.
+They occupy 7,296 bytes.
 
 A pair of equal polarity has no rule. Otherwise test the positive column
 in the negative row's bitmap. An unset bit means the rule is absent.

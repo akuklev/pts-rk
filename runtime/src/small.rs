@@ -407,7 +407,7 @@ impl SerialMachine {
     /// symbol pairs, auxiliary arity at most 12 and at most 15 agents per
     /// replacement. It returns an error for unsupported tables, address exhaustion
     /// or a stuck net. The ordinary [Self::check] remains available for other tables.
-    pub fn check_small(&self, bits: &[bool]) -> Result<(bool, SerialStats)> {
+    pub(crate) fn check_standard(&self, bits: &[bool]) -> Result<(bool, SerialStats)> {
         let rules = Rules::compile(&self.system)?;
         let mut net = Net::input(self, &rules, bits)?;
         let mut stats = SerialStats::default();

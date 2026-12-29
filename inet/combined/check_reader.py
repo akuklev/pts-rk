@@ -14,13 +14,7 @@ class Net:
     """An explicit wiring graph with one node per agent and port 0 as output."""
 
     def __init__(self, table, bits):
-        self.table = table
-        self.labels = [-1]
-        self.peer = [-1]
-        self.free = [[] for _ in range(max(table.arity) + 1)]
-        self.pairs = []
-        self.live = 0
-
+        self.initialize(table)
         # Instantiate the literal one-ended bit chain.
         head = self.new(table.end)
         for b in reversed(bits):
@@ -28,6 +22,14 @@ class Net:
             self.connect(digit + 1, head)
             head = digit
         self.install(table.reader, [0, head])
+
+    def initialize(self, table):
+        self.table = table
+        self.labels = [-1]
+        self.peer = [-1]
+        self.free = [[] for _ in range(max(table.arity) + 1)]
+        self.pairs = []
+        self.live = 0
 
     def new(self, label):
         n = self.table.arity[label]
@@ -61,26 +63,29 @@ class Net:
             # This reader, including the final padding pass, is sequential.
             assert len(self.pairs) == 1
             a, b = self.pairs.pop()
-            x, y = self.labels[a], self.labels[b]
-            if y == SWITCH:
+            if self.labels[b] == SWITCH:
                 return a, b
-            row = self.table.rules[x, y]
-            left = self.table.arity[x]
-            right = self.table.arity[y]
-            # Install the replacement with boundary slot i denoting the
-            # current peer of the i-th consumed auxiliary. Resolve peers
-            # as we go so a wire between consumed auxiliaries splices through.
-            aux = list(range(a + 1, a + left + 1)) + list(range(b + 1, b + right + 1))
-            bases = [self.new(label) for label in row["agents"]]
-            for (i, k), (j, m) in row["wires"]:
-                u = self.peer[aux[k]] if i < 0 else bases[i] + k
-                v = self.peer[aux[m]] if j < 0 else bases[j] + m
-                self.connect(u, v)
-            self.free[left].append(a)
-            self.free[right].append(b)
-            self.labels[a] = self.labels[b] = -1
-            self.live -= 2
+            self.contract(a, b)
         raise AssertionError("reader exceeded step limit")
+
+    def contract(self, a, b):
+        x, y = self.labels[a], self.labels[b]
+        row = self.table.rules[x, y]
+        left = self.table.arity[x]
+        right = self.table.arity[y]
+        # Install the replacement with boundary slot i denoting the
+        # current peer of the i-th consumed auxiliary. Resolve peers
+        # as we go so a wire between consumed auxiliaries splices through.
+        aux = list(range(a + 1, a + left + 1)) + list(range(b + 1, b + right + 1))
+        bases = [self.new(label) for label in row["agents"]]
+        for (i, k), (j, m) in row["wires"]:
+            u = self.peer[aux[k]] if i < 0 else bases[i] + k
+            v = self.peer[aux[m]] if j < 0 else bases[j] + m
+            self.connect(u, v)
+        self.free[left].append(a)
+        self.free[right].append(b)
+        self.labels[a] = self.labels[b] = -1
+        self.live -= 2
 
     def verify(self, stop, expected):
         if expected is None:

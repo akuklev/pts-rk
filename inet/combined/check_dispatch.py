@@ -79,5 +79,5 @@ def check_dispatch(source, target, classes):
         routed += 1
 
     assert covered == set(rules)
-    assert (direct, routed) == (8609, 2107)
+    assert (direct, routed) == (7542, 3223)
     print(f"Matched {direct} one-step and {routed} two-step interactions against original rules")

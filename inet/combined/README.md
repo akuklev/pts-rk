@@ -20,10 +20,12 @@ python3 inet/combined/build.py
 ```
 
 All three commands validate the inputs, check both symbol maps, exercise
-the reader and replay each specialized rule before final grouping.
+the reader, compare lookup and traversal graphs, and replay every
+specialized rule before final grouping.
 The comparison uses the complete uncompressed JSON. Filename and
 timestamp fields in gzip headers can vary. The generator refuses to run
-with Python assertions disabled.
+with Python assertions disabled. The expected JSON SHA-256 is
+`3251d16965723e14149fa800c2d4ed2e91765f071b7641ca12db27ded7d7c3fb`.
 
 | Stage | Symbols | Rules |
 |---|---:|---:|
@@ -33,11 +35,14 @@ with Python assertions disabled.
 | Port analysis of the union, projected onto the grouping | 760 | 9,226 |
 | Width, reply and traversal rules | 807 | 9,411 |
 | Direct joins, buffering and trie descent | 910 | 9,832 |
-| Unary specialization | 918 | 10,476 |
-| Paired reader | 1,007 | 10,735 |
-| Port analysis of the resulting interaction net | 1,007 | 10,716 |
-| Unary classifiers | 1,073 | 9,972 |
-| Final grouping | 777 | 9,921 |
+| Pipelined word copying and trie routing | 919 | 9,853 |
+| Unary specialization | 927 | 10,500 |
+| Paired reader | 1,016 | 10,759 |
+| Port analysis after reader installation | 1,016 | 10,722 |
+| Whole-word lookup | 1,087 | 10,950 |
+| Port analysis after lookup installation | 1,087 | 10,765 |
+| Unary classifiers | 1,218 | 10,116 |
+| Final grouping | 626 | 9,924 |
 
 The last table has maximum auxiliary arity 12 and at most 15 agents in
 each replacement.
@@ -141,6 +146,16 @@ flushing them at a one, a third zero or the terminator. A trie descent
 rebuilds each fork on the way down. It retains the sibling and leaves
 an open wire for the selected child.
 
+[pipeline.py](pipeline.py) exposes the result tuple as soon as the
+first digit arrives. A consumer can start reading a copy while its
+producer fills the open tail. On a trie descent, each key digit creates
+a routing agent. The next digit can then be read while the current agent
+waits for its fork. At an absent subtree insertion builds a path and
+lookup returns the empty subtree. [check_pipeline.py](check_pipeline.py)
+compares 1,386 word graphs and 384 trie graphs with the source rules.
+It keeps the external ports fixed, including untouched siblings, and
+checks disconnected components too.
+
 [joins.py](joins.py) connects sibling replies directly in partition and
 radix request trees. A routed packet carries its payload, a return wire
 and a two-bit mode encoded in its symbol. The high bit selects polarity.
@@ -160,18 +175,46 @@ heads, attaches the remaining paths, reduces internal active pairs and
 packs the resulting paths again. The IDs are specific to these input
 tables and this grouping.
 
-[replay.py](replay.py) independently expands each of the 10,476 rules
-and finds a sequence of 1 to 26 interactions of the 910-symbol machine
+[replay.py](replay.py) independently expands each of the 10,500 rules
+and finds a sequence of 1 to 26 interactions of the 919-symbol machine
 with the same result. It fixes all external slots and compares internal
 components up to agent numbering, including disconnected components.
 This finite local simulation leaves the parallel depth bound open.
 
-After reader installation, port analysis discards 19 rules.
+After reader installation, port analysis discards 37 rules.
+[fanout.py](fanout.py) then builds a circuit for whole-word lookup.
+A write carries its address and reversed value. A query carries its
+address and return key. The commands specify the address width followed
+by the value width. The first address command after pair `71/272`
+enters this circuit. The guard keeps unrelated uses of `71/404`
+separate. A datum before the first address, even in a packed triple,
+takes the ordinary single-bit path.
+
+Each subtree returns a wire for its replies, an input if its first
+leaf reads and an output if any leaf writes. This gives three cases.
+A tree of queries has only the input. A tree beginning with a write
+has only the output. A tree beginning with a query and containing a
+write has both. The output always carries the rightmost write.
+
+At a fork the right child's input takes the left child's output if
+available, otherwise the incoming word. Duplicate a stream only when
+two destinations need it. Erase unused words and wait for confirmation.
+The root supplies a missing-writer marker and a value of all zeros.
+An address counter, grouped in sevens with individual marks for the
+remainder, travels down the tree. Each query compares its address with
+the incoming address, reverses the value and prefixes the validity bit.
+An absent writer or unequal address yields a zero payload.
+
+[check_fanout.py](check_fanout.py) reduces 500 seeded random lookup
+trees with both rule sets and compares the complete normal forms,
+including a check for residual agents. Port analysis discards 185
+rules after installing the lookup circuit.
+
 [dispatch.py](dispatch.py) shares a unary classifier among selected
 negative controls. It forwards the positive partner's fields under a
 code shared by symbols with the same arity and compatible replacements.
 [check_dispatch.py](check_dispatch.py) checks the wrapper wiring and
-matches all 8,609 one-step and 2,107 two-step replacements against the
+matches all 7,542 one-step and 3,223 two-step replacements against the
 unclassified rules. A final search groups compatible labels, preserving
 the public interface and checking all replacements under the resulting map.
 
@@ -183,7 +226,11 @@ and [the erasure cost recurrence on owned trees](../../theories/ExplicitPTS/rese
 exact bank selection on decoded words and serial agreement for every input.
 [DirectJoin.v](../../theories/ExplicitPTS/research/DirectJoin.v) proves
 delivery, a saving of one interaction per fork and no increase in rounds
-for the abstract traversal. Connecting the physical rules to these models
-remains open, including cleanup and workspace sizing. Further obligations
-include the preconditions of the digit traversals, fused replies,
-reachability after pruning and grouping, and the final schedule.
+for the abstract traversal.
+[WordRelay.v](../../theories/ExplicitPTS/research/WordRelay.v) proves
+that whole-word routing preserves the ordered replies of the bit sweeps
+on correctly sized rows. It also relates the answers on sorted input
+to predecessor lookup. Connecting the physical rules to these models
+remains open. This includes the entry conditions for lookup, the word
+and trie traversals, cleanup, workspace sizing, reachability after
+pruning and grouping, and the final schedule.
