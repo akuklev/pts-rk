@@ -40,8 +40,8 @@ The malformed and full-width controls run outside the timed series.
 
 | Input | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Median |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Consistency | 0.207329 | 0.218437 | 0.215003 | 0.211159 | 0.242539 | 0.215003 |
-| Shared calls | 0.176663 | 0.160880 | 0.139117 | 0.138136 | 0.159299 | 0.159299 |
+| Consistency | 0.216677 | 0.201441 | 0.194401 | 0.201215 | 0.201058 | 0.201215 |
+| Shared calls | 0.125021 | 0.121790 | 0.123975 | 0.115942 | 0.116305 | 0.121790 |
 
 The `--memory` option starts five additional processes per input. On macOS,
 `wait4` supplies the peak resident set of each child in bytes. Each peak
@@ -50,9 +50,9 @@ The benchmark also supports Linux, where it converts KiB to bytes.
 
 | Input | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Median MiB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Consistency | 16,695,296 | 17,072,128 | 16,678,912 | 16,924,672 | 16,941,056 | 16.14 |
-| Shared calls | 13,402,112 | 13,336,576 | 13,418,496 | 13,451,264 | 13,303,808 | 12.78 |
-| Full-width control | 13,451,264 | 13,418,496 | 13,516,800 | 13,402,112 | 13,467,648 | 12.83 |
+| Consistency | 16,908,288 | 16,875,520 | 17,006,592 | 17,334,272 | 16,924,672 | 16.14 |
+| Shared calls | 13,238,272 | 13,352,960 | 13,352,960 | 13,254,656 | 13,271,040 | 12.66 |
+| Full-width control | 13,320,192 | 13,434,880 | 13,303,808 | 13,320,192 | 13,336,576 | 12.70 |
 
 The benchmark checks the serial stream digest of the consistency proof and
 the exact verdict, rounds and work of each successful run. Use `--paired`

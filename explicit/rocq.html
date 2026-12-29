@@ -100355,10 +100355,66 @@ Proof.
   - apply Nat.mod_unique with (q:=i); nia.
 Qed.
 
+(** The rows of a wiring group list the two input symbols followed by
+    the symbols of the replacement agents. Store one column at a time.
+    Offsets here count labels, each serialized as two bytes. *)
+<span id="RuleImage.columns">Definition columns (rows : list (list nat)) start width :=</span>
+  flat_map (fun j =&gt; map (fun r =&gt; nth j r 0) rows) (seq start width).
+
+<span id="RuleImage.read_column">Lemma read_column rows i row start width j :</span>
+  nth_error rows i = Some row -&gt; j &lt; width -&gt;
+  nth_error (columns rows start width) (j * length rows + i) =
+  Some (nth (start + j) row 0).
+Proof.
+  intros R. assert (I : i &lt; length rows).
+  { apply nth_error_Some. rewrite R. discriminate. }
+  revert start j. induction width as [|w IH]; intros start j J; [lia|].
+  unfold columns. cbn [seq flat_map]. destruct j as [|j].
+  - cbn [Nat.mul Nat.add]. rewrite nth_error_app1 by (rewrite length_map; lia).
+    rewrite nth_error_map, R, Nat.add_0_r. reflexivity.
+  - rewrite nth_error_app2, length_map by (rewrite length_map; nia).
+    replace (S j * length rows + i - length rows) with (j * length rows + i) by nia.
+    replace (start + S j) with (S start + j) by lia.
+    apply IH. lia.
+Qed.
+
+<span id="RuleImage.label_exact">Theorem label_exact rows i row width j :</span>
+  nth_error rows i = Some row -&gt; length row = width -&gt; j &lt; width -&gt;
+  nth_error (columns rows 0 width) (j * length rows + i) = nth_error row j.
+Proof.
+  intros R L J. rewrite (@read_column rows i row 0 width j R J).
+  symmetry. apply nth_error_nth&#x27;. lia.
+Qed.
+
+(** A boundary has one slot per input auxiliary. Replacement port zero
+    is the principal. Each endpoint must be present exactly once. *)
+<span id="RuleImage.required">Definition required (boundary : nat) (arities : list nat) e :=</span>
+  match e with
+  | External k =&gt; k &lt; boundary
+  | LocalPort i p =&gt; exists a, nth_error arities i = Some a /\ p &lt;= a
+  end.
+
+<span id="RuleImage.wired">Definition wired boundary arities (wires : list (endpoint * endpoint)) :=</span>
+  let ends := flat_map (fun w =&gt; fst w :: snd w :: nil) wires in
+  NoDup ends /\ forall e, In e ends &lt;-&gt; required boundary arities e.
+
+<span id="RuleImage.relabel">Theorem relabel (arity : nat -&gt; nat) a b c d first row wires :</span>
+  a + b = c + d -&gt;
+  Forall2 (fun x y =&gt; arity x = arity y) first row -&gt;
+  wired (a + b) (map arity first) wires &lt;-&gt;
+  wired (c + d) (map arity row) wires.
+Proof.
+  intros E H. assert (A : map arity first = map arity row).
+  { induction H; cbn; congruence. }
+  rewrite E, A. reflexivity.
+Qed.
+
 Print Assumptions byte_exact.
 Print Assumptions boundary_order.
 Print Assumptions wiring.
-Print Assumptions index_exact.</pre>
+Print Assumptions index_exact.
+Print Assumptions label_exact.
+Print Assumptions relabel.</pre>
 <h2 id="SparseSeams"><a href="../theories/ExplicitPTS/research/SparseSeams.v">SparseSeams.v</a></h2>
 <pre>From Stdlib Require Import Arith.PeanoNat Lists.List Lia.
 Import ListNotations.
