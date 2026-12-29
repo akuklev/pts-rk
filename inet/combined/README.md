@@ -22,13 +22,14 @@ python3 inet/combined/build.py
 All three commands validate the inputs, check both symbol maps, exercise
 the reader, compare lookup results and replay every specialized rule.
 They also check the wiring of the eight-port rules, the three entry
-reactions, the parallel word traversal and the final numbering of
-the interaction net.
+reactions, the parallel word traversal, the guard for shorter records,
+word blocks, trie paths, packet joins and constructor replies. The last
+check fixes every external wire while renumbering the interaction net.
 
 The comparison uses the complete uncompressed JSON. Filename and
 timestamp fields in gzip headers can vary. The generator refuses to run
 with Python assertions disabled. The expected JSON SHA-256 is
-`76e471eb27c50b7374ef51890d7ff625682f0c5a1441581ccfcef8fb10c40d0a`.
+`7c5ddd1936b0c37e7c73dc414c8a8e44e16b3314d528b66467f82e21958c5e5d`.
 
 | Stage | Symbols | Rules |
 |---|---:|---:|
@@ -54,7 +55,14 @@ with Python assertions disabled. The expected JSON SHA-256 is
 | Split replacements with more than 19 wires | 609 | 9,999 |
 | Removal of projected classifier pairs by allocation site | 609 | 9,959 |
 | Parallel traversal, concatenation and erasure with private controls | 620 | 9,997 |
-| Control sharing and final numbering | 609 | 9,997 |
+| Sharing traversal controls | 609 | 9,997 |
+| Guarded record width | 619 | 10,021 |
+| Word blocks and trie paths | 656 | 10,393 |
+| Paired radix packets | 656 | 10,162 |
+| Classifier for five controls | 656 | 10,143 |
+| Binary constructor codes | 656 | 10,094 |
+| Unary constructor codes | 656 | 9,994 |
+| Sharing private symbols and final numbering | 609 | 9,994 |
 
 The final table has maximum auxiliary arity eight. Each interaction
 creates at most eight agents with at most 26 auxiliary ports and
@@ -143,8 +151,9 @@ For odd *ℓ* the middle pair straddles the halves, so only its later
 bit belongs to the high half. If the high half is all zero, the reader
 keeps just the low half and queues its open tail. There is one word bank.
 
-* If the scan finishes in this mode, close the tails with one high zero
-  for even *ℓ* and no padding for odd *ℓ*. Each short word has odd width.
+* If the scan finishes in this mode, the ordinary low width includes
+  one high zero for even *ℓ* and no padding for odd *ℓ*. A direct
+  check can sometimes use two fewer bits. Each short width is odd.
 * On the first high one, restore the skipped zeros of the current word
   from its counter marks and retain the full width thereafter. Complete
   each queued tail with *ℓ* zeros. All words now have width 2*ℓ*.
@@ -155,6 +164,24 @@ word boundary and padding digit, and the test checks for residual agents.
 The 2,852 cases include all streams through ten bits, a sample at every
 length through 512 bits, width transitions and a late switch to full
 width with 16,383 words.
+
+[direct_width.py](direct_width.py) uses the fact that four words make
+a record. Even the exclusive end of the last record fits in *ℓ* − 2
+bits when *ℓ* ≥ 2. At a middle pair of zeros the reader looks for
+a triple counter mark followed by a further mark. This certifies odd
+*ℓ* ≥ 9. If the next pair in the backwards scan ends in zero, the top
+two bits of the low half are zero. The reader leaves a pending end in
+their place. At least seven bits remain, enough to read both six-bit
+tags on their respective words.
+
+When every end is pending, the direct reply closes each word at *ℓ* − 2
+bits. A library reply restores both zeros. Encountering an ordinary end
+also forces restoration. The reader reverses the pending prefix as it
+goes, so the prefix and the rest can then be completed independently.
+On a high one it restores both zeros before filling in the high halves.
+The generator checks the original roles of both modified entries,
+11 counter probes, full-width recovery, all 30 nonempty queues through
+length four and both dispatch replies at each length.
 
 [adaptive.py](adaptive.py) uses the parity of the stored width to size
 the radix workspace. It also fuses the return of a radix reply with
@@ -377,8 +404,8 @@ Only when *c* returns can *d* apply its own continuation.
 **Concatenation.** At `17/426` and `17/427` the two producers build
 words with open tails. The first tail leads to the second word and
 the second tail to the suffix. A consumer can read the exposed prefix
-while both producers run. A packed triple of zeros emits three ordinary
-zero cells in the spelling required by the continuation.
+while both producers run. The appender can pass a triple of zeros
+as a single symbol.
 
 **Erasure.** At `16/418` the left subtree is erased before the right
 one starts. If the left child is itself a fork, its two children start
@@ -398,14 +425,61 @@ These checks use private symbols for the eleven new controls.
 Each then takes a nonpublic negative label of the right arity whose
 positive partners are disjoint from those of the new control.
 
+### Word blocks and trie paths
+
+[word_blocks.py](word_blocks.py) specializes five copy sites. The first
+digit is available to each consumer immediately. A nonempty tail starts
+with a marker. Behind it a single agent carries three digits. The copier
+buffers up to two digits and can retain three zeros for one extra step
+to include a following end. A last group of one or two digits also
+includes its end. Copying, erasing and appending have rules for whole
+blocks. An ordinary consumer starts a decoder at the marker.
+
+[trie_paths.py](trie_paths.py) represents a fork with an empty right
+child by a unary agent. A second unary agent stands for three such forks.
+A request for three left turns can descend the whole path and leave the
+return wire for its replacement in one interaction. At a branch it takes
+the first turn and passes the remaining turns on. A right insertion
+makes the missing child explicit.
+
+[check_blocks.py](check_blocks.py) checks the source alphabets of the
+five copy sites and the trie entries. It expands each private symbol into
+its digit or tree representation, including both outstanding copies
+of a buffered prefix. It verifies 410 existing digit reactions and 387
+block and trie reactions with the boundary fixed. For two erasure cases
+it checks the child wire and supplies the child's reply.
+
+### Radix packets and constructor codes
+
+[packet_codes.py](packet_codes.py) splits the four buckets of a radix
+pass into two packets for (0, 2) and (1, 3). Each packet has four shapes
+according to which of its buckets are present. If both odd buckets are
+empty, return just the even packet. Otherwise a wrapper carries both
+packets. At a fork the two even packets join independently of the odd
+ones. At the root join 0 with 1 and 2 with 3, then join the results.
+The generator checks that the retired pairs have no other preimages
+and tests all 256 pairs of shapes, 16 returns and four odd-bucket leaves.
+
+Five controls share a classifier with 66 checked cases. Eleven binary
+constructors use one common constructor carrying two fields and a
+nullary tag. Twenty unary constructors use the same technique with one
+field. A receiver can either consult the tag or use the shared response
+and erase the tag. Binary erasure consumes the tag before starting the
+two child erasers. The generator checks 187 binary and 534 unary replies.
+
 ### Final numbering
 
-[ordering.py](ordering.py) reads [ordering.json](ordering.json), applies
+[ordering.py](ordering.py) assigns each of the 47 private symbols a
+nonpublic label of the same arity and polarity with disjoint partners.
+It updates the partner sets after every assignment, favoring labels
+that let negative symbols share lookup masks.
+
+It then reads [ordering.json](ordering.json), applies
 a permutation of the 609 symbols and reorders the replacement agents
-in 85 rules. The numbering favors layouts supported by the runtime.
+in 80 rules. The numbering favors layouts supported by the runtime.
 The consistency proof and two library examples supply frequencies
 that guide only the choice of numbering. The verifier checks a
-bijection on symbols and compares all 9,997 labelled replacement graphs,
+bijection on symbols and compares all 9,994 labelled replacement graphs,
 including disconnected components, with each boundary position fixed.
 
 ### Proof boundary
@@ -416,6 +490,10 @@ Rocq proves [the source machine theorems](../../theories/ExplicitPTS/research/Ra
 and [the erasure cost recurrence on owned trees](../../theories/ExplicitPTS/research/RadixEraseCosts.v).
 [DeferredBank.v](../../theories/ExplicitPTS/research/DeferredBank.v) proves
 exact bank selection on decoded words and serial agreement for every input.
+[DirectWidth.v](../../theories/ExplicitPTS/research/DirectWidth.v) proves
+the record bound, commutation of tag rewriting with shortening, recovery
+of the low halves and serial acceptance under the guarded choice of width.
+The counter may decline to shorten a word even when it would fit.
 [DirectJoin.v](../../theories/ExplicitPTS/research/DirectJoin.v) proves
 delivery, a saving of one interaction per fork and no increase in rounds
 for the abstract traversal.
@@ -436,5 +514,7 @@ Connecting the physical rules to these models remains open. This
 includes the entry conditions for lookup, word and trie traversals,
 cleanup, workspace sizing, reachability after pruning and grouping,
 and the simulation of cuts during concurrent reductions. The proof
-must also establish that early scans, concatenation and erasure give
-the expected results. A bound for the combined schedule is still needed.
+must also establish that the physical counter and pending ends implement
+the guarded choice and that early scans, private representations,
+concatenation and erasure give the expected results. A bound for the
+combined schedule is still needed.

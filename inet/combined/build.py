@@ -43,7 +43,11 @@ from unary import blocks, specialize
 sys.path.insert(0, str(HERE.parent))
 from verify import check
 from check_traversal import ingress, responses, tests
-from ordering import order
+from ordering import order, share_private
+from direct_width import check_guard, check_reader_origins, guard_width
+from word_blocks import pack_words
+from check_blocks import check_domains, check_words
+from packet_codes import check_origins, reduce_table
 from traverse import assign, traverse
 from wiring import factor, replay_all
 
@@ -167,7 +171,9 @@ def build(args):
     unused = unused_pairs(classified, hosts, active, classes)
     assert len(unused) == 40
     ingress(union, [classes[i] for i in original_classes], boundary_masks)
-    del partition, classified, union, boundary_masks
+    check_reader_origins(classified, classes)
+    check_domains(union, partition, classes, original_classes)
+    del partition, union, boundary_masks
 
     narrow = lower(grouped)
     check_stage(narrow, "narrow")
@@ -188,8 +194,20 @@ def build(args):
     tests(source, parallel)
     shared = assign(parallel)
     check_stage(shared, "parallel")
-    result = order(shared)
-    assert (len(result["symbols"]), len(result["rules"])) == (609, 9997)
+    assert (len(shared["symbols"]), len(shared["rules"])) == (609, 9997)
+
+    guarded = guard_width(shared)
+    check_stage(guarded, "guarded")
+    check_guard(shared, guarded)
+    packed = pack_words(guarded)
+    assert (len(packed["symbols"]), len(packed["rules"])) == (656, 10393)
+    check_stage(packed, "packed")
+    check_words(guarded, packed)
+    check_origins(classified, classes, packed)
+    coded = reduce_table(packed)
+    check_stage(coded, "coded")
+    result = order(share_private(coded, len(shared["symbols"])))
+    assert (len(result["symbols"]), len(result["rules"])) == (609, 9994)
     assert max(t["arity"] for t in result["symbols"]) == 8
     assert max(len(r["agents"]) for r in result["rules"]) == 8
     assert max(len(r["wires"]) for r in result["rules"]) == 19
@@ -197,7 +215,7 @@ def build(args):
     payload = serialize(result)
     digest = hashlib.sha256(payload).hexdigest()
     print("Combined table JSON SHA-256", digest)
-    assert digest == "76e471eb27c50b7374ef51890d7ff625682f0c5a1441581ccfcef8fb10c40d0a"
+    assert digest == "7c5ddd1936b0c37e7c73dc414c8a8e44e16b3314d528b66467f82e21958c5e5d"
     return payload
 
 

@@ -32,11 +32,11 @@ source table. Use distinct paths for the source, striped input and outputs.
 
 | Quantity | Combined table |
 | --- | ---: |
-| Wiring templates | 1,754 |
-| Product rules | 2,998 |
-| Concrete rules after expansion | 9,997 |
-| Column file, gzip level 9 on Python 3.13 | 47,533 bytes |
-| Striped lookup file | 4,797 bytes |
+| Wiring templates | 1,756 |
+| Product rules | 3,035 |
+| Concrete rules after expansion | 9,994 |
+| Column file, gzip level 9 on Python 3.13 | 48,730 bytes |
+| Striped lookup file | 4,899 bytes |
 | Ordered symbol pairs checked | 370,881 |
 
 ## Product rules
@@ -80,7 +80,7 @@ one output label or one per member of X or Y.
 
 The 192 positive symbols are columns. Each negative symbol has a bitmap
 whose set bits identify the columns with a rule. The 417 negative symbols
-use just 315 distinct bitmaps. Two rows can share a bitmap even if all
+use just 323 distinct bitmaps. Two rows can share a bitmap even if all
 their replacements differ.
 
 For each of the 609 symbols, the directory stores two little-endian 16-bit
@@ -90,7 +90,7 @@ rows. Columns and rows follow symbol ID order within each polarity.
 The directory takes 2,436 bytes. In the expanded index the bitmaps follow
 in ID order, each stored in 24 bytes with column zero at the low bit of
 the first byte. All 192 bits are used.
-The full index occupies 2,436 + 315 × 24 = 9,996 bytes.
+The full index occupies 2,436 + 323 × 24 = 10,188 bytes.
 
 ### Storing the directory in 578 bytes
 
@@ -105,18 +105,18 @@ can only refer to IDs from 0 to 255. Store those IDs in one byte each
 and the remaining 161 in two bytes each, least significant byte first.
 One plus the largest ID gives the number of distinct bitmaps.
 
-### Storing the bitmaps in 4,219 bytes
+### Storing the bitmaps in 4,321 bytes
 
 Split each bitmap into seven consecutive pieces of lengths 3, 3, 2, 3,
 7, 3 and 3 bytes. Each position gets a dictionary of the distinct
 pieces in order of first occurrence. Each stripe stores a one-byte count
-minus one, its dictionary and a one-byte reference for each of the 315
+minus one, its dictionary and a one-byte reference for each of the 323
 bitmaps. Concatenating the seven selected pieces recovers a bitmap.
 
 The layout is fixed for this table. The [layout test](test_storage.py)
 reproduces it by finding the smallest file for each prefix of the 24
 bytes. Suppose the last stripe has width w and contains d distinct
-pieces across the 315 bitmaps. If d is at most 256, add 1 + wd + 315
+pieces across the 323 bitmaps. If d is at most 256, add 1 + wd + 323
 bytes to the best cost for the preceding prefix. Start with zero bytes
 for the empty prefix and take the minimum over all eligible widths.
 

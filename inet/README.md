@@ -11,7 +11,7 @@ use the same XPR7 converter.
 | Machine | Symbols | Rules | Maximum arity |
 | --- | ---: | ---: | ---: |
 | [Compact](generated/compact_machine.json.gz) | 740 | 8,761 | 12 |
-| [Combined](generated/combined_machine.json.gz) | 609 | 9,997 | 8 |
+| [Combined](generated/combined_machine.json.gz) | 609 | 9,994 | 8 |
 | [Tree](generated/tree_machine.json.gz) | 4,455 | 13,002 | 12 |
 
 ## Run a check
@@ -68,8 +68,8 @@ start. Newly formed pairs wait for the next round.
 
 Both file checkers accepted [consistency.xpr](../explicit/examples/consistency.xpr)
 (9,289 bytes, 731,880 serial bits). The compact machine took 334,574,427
-interactions and 69,386,717 rounds. The combined machine took 16,612,739
-interactions and 9,221,397 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf)
+interactions and 69,386,717 rounds. The combined machine took 13,952,699
+interactions and 8,646,451 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf)
 explains how the interaction net checks this proof and a library of
 shared statements. See the [benchmark record](measurements.md) for timings.
 
@@ -131,11 +131,18 @@ linear parallel depth for the two original machines, O(n log n) work for compact
 and O(n) work for tree. The Rust evaluator executes each round on one thread.
 
 The combined checker sets ℓ = ⌈log₂(q + 2)⌉ for q words. It keeps 2ℓ bits per word if any high half contains a one.
-Otherwise it uses ℓ bits, padded to odd width with one high zero when needed.
+Otherwise it can use ℓ bits, padded to odd width with one high zero when needed.
+For a direct check, four words form one record. When the counter confirms
+odd ℓ ≥ 9 and all values fit in ℓ − 2 bits, the reader can omit the top
+two zeros of each low half. It waits for the two header tags before
+committing to this width. The consistency certificate uses 13 bits.
 Rocq proves that [width selection](../theories/ExplicitPTS/research/AdaptiveWidth.v)
 and the [switch](../theories/ExplicitPTS/research/RadixSingleton.v) preserve the
 Boolean decision on every stream. [Deferred word endings](../theories/ExplicitPTS/research/DeferredBank.v)
-recover the exact bank. [Direct joins](../theories/ExplicitPTS/research/DirectJoin.v)
+recover the exact bank. [DirectWidth](../theories/ExplicitPTS/research/DirectWidth.v)
+proves that the shorter width covers record positions, that the tag test
+commutes with shortening and that the guarded decision preserves acceptance.
+[Direct joins](../theories/ExplicitPTS/research/DirectJoin.v)
 return a merged payload in one contact per fork in a binary traversal.
 [Four-bucket partition](../theories/ExplicitPTS/research/RadixFour.v)
 proves that the two-bit traversal preserves the complete result tree,
@@ -153,7 +160,10 @@ the three ways to start the reader. The [parallel traversal](combined/README.md#
 starts scanning a word while it waits for the preceding answer to select
 its continuation. The generator compares 38 leaf cases, 1,014 small fork
 cases and 338 concatenations on open graphs. On larger trees it compares
-448 traversals and 224 erasures. It checks all 9,997 rules under the
+448 traversals and 224 erasures. The [block checks](combined/README.md#word-blocks-and-trie-paths)
+include 387 block and trie reactions. The generator checks the paired
+radix packets on all 256 pairs of bucket shapes and the constructor
+codes on 721 replies. It checks all 9,994 rules under the
 final numbering. Each symbol has at most eight auxiliary ports.
 Each replacement has at most eight agents and 19 wires.
 [EightPorts](../theories/ExplicitPTS/research/EightPorts.v) proves that the

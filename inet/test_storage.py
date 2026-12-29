@@ -57,7 +57,7 @@ class StorageTests(unittest.TestCase):
         width = (sum(t["positive"] for t in self.table["symbols"]) + 7) // 8
         self.assertEqual(width, 24)
         masks = [bytes(self.index[i:i + width]) for i in range(start, len(self.index), width)]
-        self.assertEqual(len(masks), 315)
+        self.assertEqual(len(masks), 323)
         best = [(0, ())]
         for end in range(1, width + 1):
             choices = []
@@ -68,8 +68,8 @@ class StorageTests(unittest.TestCase):
                     size = 1 + length * len(pieces) + len(masks)
                     choices.append((cost + size, widths + (length,)))
             best.append(min(choices))
-        self.assertEqual(best[-1], (4219, storage.WIDTHS))
-        self.assertEqual(len(self.stripes), 4797)
+        self.assertEqual(best[-1], (4321, storage.WIDTHS))
+        self.assertEqual(len(self.stripes), 4899)
 
     @staticmethod
     def small_table(columns):

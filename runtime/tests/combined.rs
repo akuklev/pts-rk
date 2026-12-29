@@ -23,7 +23,7 @@ fn write_word(bits: &mut [bool], width: usize, index: usize, value: usize) {
 
 #[test]
 fn empty_and_trailing() {
-    for (name, counts) in [("empty_file", (5527, 3908)), ("trailing_bit", (103, 103))] {
+    for (name, counts) in [("empty_file", (5662, 4001)), ("trailing_bit", (103, 103))] {
         let (bits, expected) = rocq_example(name);
         let (verdict, stats) = COMBINED.check_small(&bits).unwrap();
         assert_eq!(verdict, expected);
@@ -122,7 +122,17 @@ fn consistency_and_altered_rank() {
     assert_eq!(bits.len(), 731_880);
     let (accept, stats) = COMBINED.check_small(&bits).unwrap();
     assert!(accept);
-    assert_eq!((stats.total_interactions, stats.rounds), (16_612_739, 9_221_397));
+    assert_eq!((stats.total_interactions, stats.rounds), (13_952_699, 8_646_451));
+    // A one in either postponed bit or the upper half of the first
+    // reserved field must force restoration. The reader encounters it
+    // after almost the entire bank has been put on the waiting chain.
+    for high in [13, 14, 15, 29] {
+        let index = 3 * 30 + high;
+        assert!(!bits[index]);
+        bits[index] = true;
+        assert!(!SerialMachine::check_combined(&bits).unwrap().0);
+        bits[index] = false;
+    }
     write_word(&mut bits, 30, 4 * 6097 + 1, 2);
     assert!(!COMBINED.check_small(&bits).unwrap().0);
 }
@@ -133,8 +143,8 @@ fn adaptive_width_boundaries() {
     // 64 words (half-width 7). A single rank in the upper half switches
     // the entire bank to its full width, including all earlier entries.
     for (count, half, narrow, wide) in [
-        (3, 6, (37_395, 23_800), (45_135, 27_971)),
-        (5, 7, (54_465, 33_696), (71_750, 42_252)),
+        (3, 6, (34_849, 23_717), (41_394, 27_575)),
+        (5, 7, (50_618, 33_625), (64_264, 41_232)),
     ] {
         let mut body = vec![count];
         for _ in 0..count {
@@ -153,6 +163,34 @@ fn adaptive_width_boundaries() {
             write_word(&mut bits, width, words - 3, 1);
             assert!(!COMBINED.check_small(&bits).unwrap().0);
         }
+    }
+}
+
+#[test]
+#[ignore = "exercise a 13-bit half-width, use release mode"]
+fn library_restores_postponed_bits() {
+    // At 342 declarations the file has 4108 words. The reader can
+    // expose eleven bits early but a library needs the full low half.
+    let count = 342;
+    let mut words = Vec::new();
+    for i in 0..count {
+        words.extend([57, 0, 3 * count + 1 - 2 * i, 0]);
+    }
+    words.extend([56, 0, count + 1, 0]);
+    for i in 0..count {
+        let end = count + 2 * i + 2;
+        words.extend([16, 0, end, 0, 8, 0, end + 1, 0]);
+    }
+    let mut bits = vec![false; 26 * words.len()];
+    for (i, &word) in words.iter().enumerate() {
+        write_word(&mut bits, 26, i, word);
+    }
+    for rank in [0, 1 << 11, 1 << 12, 1 << 13] {
+        write_word(&mut bits, 26, 4 * (count + 1) + 1, rank);
+        assert!(SerialMachine::check_combined(&bits).unwrap().0);
+        write_word(&mut bits, 26, words.len() - 3, 1 << 11);
+        assert!(!SerialMachine::check_combined(&bits).unwrap().0);
+        write_word(&mut bits, 26, words.len() - 3, 0);
     }
 }
 

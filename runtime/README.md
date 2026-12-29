@@ -15,23 +15,30 @@ print `accept` and exit with code 0.
 | Command | Interaction net | Rounds | Interactions |
 | --- | --- | ---: | ---: |
 | `check-small` | Compact | 69,386,717 | 334,574,427 |
-| `check-combined` | Combined | 9,221,397 | 16,612,739 |
+| `check-combined` | Combined | 8,646,451 | 13,952,699 |
 
 `check-small` uses the rules of `check` with a compact representation of
 ports. The experimental `check-combined` reads one bit at a time, groups
-consecutive bits in pairs and builds words with open tails. A consumer
-can start reading the first bit of a copy while the producer appends the
-rest. The interaction net keeps full words if any upper half contains a one.
+consecutive bits in pairs and builds words with open tails. A one in any
+upper half makes the checker keep all words at their full width. For the
+consistency proof the reader can omit the upper 15 bits of each word and
+defer two more zeros. The first and fifth words identify a single declaration,
+so the checker closes each word at 13 bits. On the library path it restores
+any deferred zeros.
 
 In the [parallel word traversal](../inet/combined/README.md#parallel-word-traversal),
 each leaf can scan its word while it waits for the preceding answer.
 That answer selects which continuation to apply to the scan result.
 A fork joins the two results in order. The network also streams
-concatenations and overlaps the erasure of sibling subtrees.
+concatenations and overlaps the erasure of sibling subtrees. A copier
+sends the first digit to both consumers and packs subsequent digits in
+groups of three. A block of three zeros can select three left turns in
+a trie in one interaction when the path is stored as a single agent.
 
 For several declarations a stable radix pass groups the requests into
-four buckets using two key bits at a time. If only one bit remains,
-the pass uses two buckets. Replies from sibling subtrees join directly.
+four buckets using two key bits at a time. A fork combines the even
+buckets independently of the odd ones. If only one bit remains, the
+pass uses two buckets. Replies from sibling subtrees join directly.
 To supply serial bits, use `check-bits` or `check-combined-bits`.
 
 ## Loading the combined checker
@@ -39,10 +46,11 @@ To supply serial bits, use `check-bits` or `check-combined-bits`.
 [Cargo's build script](build.rs) reads the [combined JSON table](../inet/generated/combined_machine.json.gz)
 and generates the embedded image under Cargo's output directory. It tracks
 the table and the [shared format limits](src/tagged/limits.rs). Building the
-runtime needs no separate packing step.
+runtime needs no separate packing step. The compressed image occupies
+52,120 bytes.
 
 The gzip stream contains a header with the serial interface and symbol
-arities, followed by 1,765 wirings for 9,997 rules. The two input labels
+arities, followed by 1,729 wirings for 9,994 rules. The two input labels
 are stored in increasing order, with the boundary ports permuted accordingly.
 Each wire endpoint uses one byte. Codes 0 through 23 refer to input slots. Port k of output
 agent i has code 24 + 13i + k, with port zero principal.
@@ -56,7 +64,7 @@ byte 2(jn + i) of that group's label block.
 `CombinedChecker::load()` validates the first graph of each group. Later
 rows must have the same total number of input auxiliaries and the same
 arity at every replacement position. This preserves the set of ports.
-The split between the two inputs varies in 149 groups, so each row is
+The split between the two inputs varies in 168 groups, so each row is
 compiled separately. The resulting checker can be reused. Each
 `check(bits)` starts with a fresh graph.
 `SerialMachine::check_combined(bits)` loads the checker for a single call.

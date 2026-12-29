@@ -1,9 +1,49 @@
 """Apply a fixed relabelling and replay every replacement, preserving boundary order."""
+from collections import Counter
 import json
 from pathlib import Path
 
-from combine import rename
+from combine import interface, rename
 from replay import canonical, expand
+
+
+def share_private(table, base):
+    """Reuse a symbol only when it has no interaction with any new partner."""
+    tags = table["symbols"]
+    partners = [set() for _ in tags]
+    for row in table["rules"]:
+        x, y = row["pair"]
+        partners[x].add(y)
+        partners[y].add(x)
+
+    public = interface(table)
+    labels = dict(enumerate(range(base)))
+    for i in range(base, len(tags)):
+        options = [j for j in range(base)
+                   if j not in public and tags[j] == tags[i]
+                   and partners[i].isdisjoint(partners[j])]
+        assert options and i not in public, i
+        # The index stores one bitmap per distinct negative domain.
+        # Avoid splitting a shared domain and favor a result already in use.
+        domains = Counter(frozenset(partners[j]) for j in range(base)
+                          if not tags[j]["positive"])
+
+        def cost(j):
+            gain = 0
+            if not tags[j]["positive"]:
+                domain = frozenset(partners[j])
+                gain = int(domains[domain] == 1) + int((domain | partners[i]) in domains)
+            return -gain, len(partners[j]), j
+
+        target = labels[i] = min(options, key=cost)
+        for peer in partners[i]:
+            partners[peer].remove(i)
+            partners[peer].add(target)
+        partners[target].update(partners[i])
+
+    result = rename(table, labels, table["rules"])
+    assert len(result["rules"]) == len(table["rules"])
+    return result
 
 
 def reorder(row, order):
