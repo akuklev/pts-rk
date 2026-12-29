@@ -43242,6 +43242,237 @@ Qed.
 Print Assumptions group_offsets_exact.
 Print Assumptions pieces_count.
 Print Assumptions occurrence_pieces_exact.</pre>
+<h2 id="OrderedBank"><a href="../theories/ExplicitPTS/research/OrderedBank.v">OrderedBank.v</a></h2>
+<pre>From Stdlib Require Import Arith.PeanoNat Lists.List Lia Sorting.Permutation.
+From PTSrk.ExplicitPTS Require Import NetWords.
+Import ListNotations.
+
+(** Adjacent trees are paired from left to right. An unmatched last
+    tree is already a member of the next forest. Its leaves stay opaque. *)
+<span id="OrderedBank.level">Fixpoint level xs :=</span>
+  match xs with
+  | a :: b :: tl =&gt; Fork a b :: level tl
+  | _ =&gt; xs
+  end.
+
+<span id="OrderedBank.finish">Fixpoint finish k xs :=</span>
+  match k with
+  | 0 =&gt; hd (Leaf Blank) xs
+  | S j =&gt; finish j (level xs)
+  end.
+
+<span id="OrderedBank.bank">Definition bank xs := finish (Nat.log2_up (length xs)) (map Leaf xs).</span>
+
+<span id="OrderedBank.shaped">Inductive shaped : tree -&gt; Prop :=</span>
+| singleton w : shaped (Leaf w)
+| branch l r : shaped l -&gt; shaped r -&gt; shaped (Fork l r).
+
+<span id="OrderedBank.height">Fixpoint height t :=</span>
+  match t with Fork l r =&gt; S (Nat.max (height l) (height r)) | _ =&gt; 0 end.
+
+<span id="OrderedBank.forks">Fixpoint forks t :=</span>
+  match t with Fork l r =&gt; S (forks l + forks r) | _ =&gt; 0 end.
+
+<span id="OrderedBank.size_bounds">Lemma size_bounds t : shaped t -&gt;</span>
+  length (words t) = S (forks t) /\ length (words t) &lt;= 2^height t.
+Proof.
+  induction 1 as [w|l r _ [El Hl] _ [Er Hr]]; [cbn; lia|].
+  cbn [words height forks]. rewrite length_app, Nat.pow_succ_r&#x27;.
+  pose proof (Nat.pow_le_mono_r 2 _ _ ltac:(lia) (Nat.le_max_l (height l) (height r))).
+  pose proof (Nat.pow_le_mono_r 2 _ _ ltac:(lia) (Nat.le_max_r (height l) (height r))).
+  lia.
+Qed.
+
+<span id="OrderedBank.level_length">Lemma level_length xs :</span>
+  length xs &lt;= 2 * length (level xs) &lt;= S (length xs).
+Proof. induction xs using pair_ind; cbn; lia. Qed.
+
+<span id="OrderedBank.level_words">Lemma level_words xs : flat_map words (level xs) = flat_map words xs.</span>
+Proof.
+  induction xs using pair_ind; cbn; [reflexivity|reflexivity|].
+  now rewrite IHxs, app_assoc.
+Qed.
+
+<span id="OrderedBank.bounded">Definition bounded h t := shaped t /\ height t &lt;= h.</span>
+
+<span id="OrderedBank.level_height">Lemma level_height h xs :</span>
+  Forall (bounded h) xs -&gt; Forall (bounded (S h)) (level xs).
+Proof.
+  induction xs as [|a|a b tl IH] using pair_ind; intros Reg.
+  - constructor.
+  - inversion Reg as [|? ? [Ha Ea] _]; subst.
+    constructor; [split; [exact Ha|lia]|constructor].
+  - inversion Reg as [|? ? [Ha Ea] Rest]; subst.
+    inversion Rest as [|? ? [Hb Eb] Tail]; subst.
+    constructor; [|now apply IH].
+    split; [now constructor|cbn [height]; lia].
+Qed.
+
+<span id="OrderedBank.finish_spec">Lemma finish_spec k : forall h xs, 0 &lt; length xs &lt;= 2^k -&gt;</span>
+  Forall (bounded h) xs -&gt; bounded (h+k) (finish k xs) /\
+  words (finish k xs) = flat_map words xs.
+Proof.
+  induction k as [|k IH]; intros h xs Size Reg.
+  - destruct xs as [|a [|b tl]]; cbn in Size; try lia.
+    inversion Reg; subst. cbn [flat_map finish hd].
+    now rewrite Nat.add_0_r, app_nil_r.
+  - cbn [finish]. rewrite &lt;-level_words.
+    replace (h + S k) with (S h + k) by lia.
+    apply IH; [|now apply level_height].
+    rewrite Nat.pow_succ_r&#x27; in Size. pose proof (level_length xs). lia.
+Qed.
+
+(** The empty bank is a single blank leaf. Otherwise the bank has exactly
+    the supplied leaves and attains the least height that can hold them. *)
+<span id="OrderedBank.ordered_bank">Theorem ordered_bank xs :</span>
+  shaped (bank xs) /\
+  words (bank xs) = (match xs with [] =&gt; [Blank] | _ =&gt; xs end) /\
+  height (bank xs) = Nat.log2_up (length xs) /\
+  forks (bank xs) = length xs - 1.
+Proof.
+  destruct xs as [|a tl].
+  - split; [constructor|repeat split; reflexivity].
+  - set (xs := a :: tl).
+    change (shaped (bank xs) /\ words (bank xs) = xs /\
+      height (bank xs) = Nat.log2_up (length xs) /\ forks (bank xs) = length xs - 1).
+    assert (Pos : 0 &lt; length xs) by (unfold xs; cbn; lia).
+    assert (Cover : 0 &lt; length (map Leaf xs) &lt;= 2^Nat.log2_up (length xs)).
+    { rewrite length_map. split; [exact Pos|].
+      now apply (proj2 (Nat.log2_up_le_pow2 _ _ Pos)). }
+    assert (Init : Forall (bounded 0) (map Leaf xs)).
+    { apply Forall_map, Forall_forall. intros x _. split; constructor. }
+    destruct (finish_spec _ 0 _ Cover Init) as [[Shape Bound] Order].
+    rewrite leaf_sequence in Order. cbn [Nat.add] in Bound.
+    fold (bank xs) in Shape, Bound, Order.
+    pose proof (size_bounds _ Shape) as [Count Cap].
+    rewrite Order in Count, Cap.
+    apply (proj1 (Nat.log2_up_le_pow2 _ _ Pos)) in Cap.
+    repeat split; auto; lia.
+Qed.
+
+Print Assumptions ordered_bank.
+
+(** Local execution in the one-active-pair model of NetWords. At the end
+    of an odd forest the saved last tree goes straight onto the reversed
+    accumulator. The program inspects neither its shape nor its contents. *)
+<span id="OrderedBank.carry_rule">Definition carry_rule c h :=</span>
+  match c, h with
+  | Odd, E =&gt; Some (Meet Restore (Cell (Wire 0) (Wire 1)) [Nil])
+  | _, _ =&gt; rule c h
+  end.
+
+<span id="OrderedBank.integrity">Lemma integrity c h n : carry_rule c h = Some n -&gt;</span>
+  Permutation (boundary n) (seq 0 (arity h + aux c)) /\
+  rhs_size n &lt;= 5 /\ well_formed n.
+Proof.
+  destruct c, h; try apply rule_integrity.
+  intros H. inversion H; subst. cbn. split; [reflexivity|auto].
+Qed.
+
+<span id="OrderedBank.step">Definition step n :=</span>
+  match n with
+  | Answer _ =&gt; None
+  | Meet c t xs =&gt;
+      match inspect t with
+      | None =&gt; None
+      | Some (h,ch) =&gt;
+          if length xs =? aux c then option_map (reconnect (ch ++ xs)) (carry_rule c h)
+          else None
+      end
+  end.
+
+<span id="OrderedBank.trace">Inductive trace : nat -&gt; net -&gt; net -&gt; Prop :=</span>
+| done n : trace 0 n n
+| next n p q k : step n = Some p -&gt; trace k p q -&gt; trace (S k) n q.
+
+<span id="OrderedBank.append">Lemma append i n p : trace i n p -&gt; forall j q, trace j p q -&gt; trace (i+j) n q.</span>
+Proof. induction 1; simpl; eauto using next. Qed.
+
+<span id="OrderedBank.wrap">Lemma wrap xs acc : trace (S (length xs)) (Meet Wrap (chain xs) [chain acc])</span>
+  (Meet Restore (chain (rev (map Leaf xs) ++ acc)) [Nil]).
+Proof.
+  revert acc; induction xs; intros acc; simpl.
+  - eapply next; [reflexivity|constructor].
+  - rewrite &lt;-app_assoc; cbn. eapply next; [reflexivity|exact (IHxs (Leaf a :: acc))].
+Qed.
+
+<span id="OrderedBank.restore">Lemma restore xs acc : trace (S (length xs)) (Meet Restore (chain xs) [chain acc])</span>
+  (Meet Level (chain (rev xs ++ acc)) []).
+Proof.
+  revert acc; induction xs; intros acc; simpl.
+  - eapply next; [reflexivity|constructor].
+  - rewrite &lt;-app_assoc; cbn. eapply next; [reflexivity|exact (IHxs (a :: acc))].
+Qed.
+
+<span id="OrderedBank.gather">Lemma gather xs : forall acc,</span>
+  trace (S (length xs)) (Meet Gather (chain xs) [chain acc])
+    (Meet Restore (chain (rev (level xs) ++ acc)) [Nil]).
+Proof.
+  induction xs as [|a|a b tl IH] using pair_ind; intro acc; cbn.
+  - eapply next; [reflexivity|constructor].
+  - do 2 (eapply next; [reflexivity|]). constructor.
+  - rewrite &lt;-app_assoc. do 2 (eapply next; [reflexivity|]).
+    exact (IH (Fork a b :: acc)).
+Qed.
+
+<span id="OrderedBank.pass">Lemma pass a b tl :</span>
+  let xs := a :: b :: tl in
+  trace (length xs + S (S (length (level xs))))
+    (Meet Level (chain xs) []) (Meet Level (chain (level xs)) []).
+Proof.
+  cbv zeta. set (ys := rev (level tl) ++ [Fork a b]).
+  pose proof (restore ys []) as R.
+  unfold ys in R at 1 3. rewrite length_app, length_rev, app_nil_r,
+    rev_app_distr, rev_involutive in R.
+  replace (length (a :: b :: tl) + S (S (length (level (a :: b :: tl)))))
+    with (S (S (S (length tl) + S (length (level tl) + length [Fork a b]))))
+    by (cbn [length level]; lia).
+  do 2 (eapply next; [reflexivity|]).
+  eapply append; [exact (gather tl [Fork a b])|exact R].
+Qed.
+
+<span id="OrderedBank.finish_trace">Lemma finish_trace k : forall xs, 0 &lt; length xs &lt;= 2^k -&gt;</span>
+  exists w, trace w (Meet Level (chain xs) []) (Answer (finish k xs)) /\
+    w &lt;= 7 * length xs.
+Proof.
+  induction k as [|k IH]; intros [|a [|b tl]] Size;
+    try (cbn [length Nat.pow] in Size; lia).
+  - exists 2. split; [do 2 (eapply next; [reflexivity|]); constructor|cbn; lia].
+  - assert (Single : finish k [a] = a) by (clear IH Size; induction k; auto).
+    cbn [finish level]. rewrite Single.
+    exists 2. split; [do 2 (eapply next; [reflexivity|]); constructor|cbn; lia].
+  - set (xs := a :: b :: tl) in *.
+    pose proof (level_length xs) as Sizes. rewrite Nat.pow_succ_r&#x27; in Size.
+    destruct (IH (level xs) ltac:(lia)) as [w [Run Bound]].
+    assert (2 &lt;= length xs) by (unfold xs; cbn; lia).
+    exists (length xs + S (S (length (level xs))) + w).
+    split; [eapply append; [exact (pass a b tl)|exact Run]|lia].
+Qed.
+
+(** The height bound determines sufficient fuel for the mathematical
+    function. The local program receives just the chain and no fuel. *)
+<span id="OrderedBank.serial_bank">Theorem serial_bank xs : exists w,</span>
+  trace w (Meet Wrap (chain xs) [Nil]) (Answer (bank xs)) /\
+  w &lt;= 9 * length xs + 3.
+Proof.
+  destruct xs as [|a tl].
+  - exists 3. split; [do 3 (eapply next; [reflexivity|]); constructor|cbn; lia].
+  - set (xs := a :: tl).
+    assert (Pos : 0 &lt; length xs) by (unfold xs; cbn; lia).
+    assert (Cover : 0 &lt; length (map Leaf xs) &lt;= 2^Nat.log2_up (length xs)).
+    { rewrite length_map. split; [exact Pos|].
+      now apply (proj2 (Nat.log2_up_le_pow2 _ _ Pos)). }
+    destruct (finish_trace _ _ Cover) as [w [Run Bound]].
+    pose proof (wrap xs []) as Start. rewrite app_nil_r in Start.
+    pose proof (restore (rev (map Leaf xs)) []) as Back.
+    rewrite app_nil_r, rev_involutive, length_rev, length_map in Back.
+    exists (S (length xs) + (S (length xs) + w)). split.
+    + eapply append; [exact Start|]. eapply append; [exact Back|exact Run].
+    + rewrite length_map in Bound. lia.
+Qed.
+
+Print Assumptions integrity.
+Print Assumptions serial_bank.</pre>
 <h2 id="RadixAddressed"><a href="../theories/ExplicitPTS/research/RadixAddressed.v">RadixAddressed.v</a></h2>
 <pre>From Stdlib Require Import Arith.PeanoNat Lists.List Bool Lia.
 From PTSrk.ExplicitPTS Require Import ClosedTarget CompactViews CompactMachine CompactScope ParallelJudgments.
