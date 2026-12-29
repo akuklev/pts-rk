@@ -1,9 +1,12 @@
 """Run five checks per certificate, optionally paired with check-small. Timings cover whole processes."""
 import argparse
 import hashlib
+import os
 import re
 import statistics
 import subprocess
+import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -26,17 +29,36 @@ def shared_file():
     return b"Explicit PTSrk Proof Certificate v7\n" + prefix + 24 * calls
 
 
+def validate(mode, expected, accept, code, stdout, stderr):
+    verdict = b"accept\n" if accept else b"reject\n"
+    if code != int(not accept) or stdout != verdict:
+        raise RuntimeError((mode, code, stdout, stderr))
+    match = re.match(rb"(\d+) bits, (\d+) interactions, (\d+) rounds,", stderr)
+    if not match or (expected and tuple(map(int, match.groups())) != expected):
+        raise RuntimeError((mode, stderr))
+
+
 def invoke(exe, mode, data, expected, accept=True):
     start = time.perf_counter()
     proc = subprocess.run([exe, mode], input=data, capture_output=True)
     wall = time.perf_counter() - start
-    verdict = b"accept\n" if accept else b"reject\n"
-    if proc.returncode != int(not accept) or proc.stdout != verdict:
-        raise RuntimeError((mode, proc.returncode, proc.stdout, proc.stderr))
-    match = re.match(rb"(\d+) bits, (\d+) interactions, (\d+) rounds,", proc.stderr)
-    if not match or (expected and tuple(map(int, match.groups())) != expected):
-        raise RuntimeError((mode, proc.stderr))
+    validate(mode, expected, accept, proc.returncode, proc.stdout, proc.stderr)
     return wall
+
+
+def peak_bytes(exe, data, expected):
+    # wait4 gives one process's peak, even if a previous run used more.
+    with tempfile.TemporaryFile() as inp, tempfile.TemporaryFile() as out, \
+            tempfile.TemporaryFile() as err:
+        inp.write(data)
+        inp.seek(0)
+        with subprocess.Popen([exe, "check-combined"], stdin=inp, stdout=out, stderr=err) as proc:
+            _, status, usage = os.wait4(proc.pid, 0)
+            proc.returncode = os.waitstatus_to_exitcode(status)
+            out.seek(0)
+            err.seek(0)
+            validate("check-combined", expected, True, proc.returncode, out.read(), err.read())
+    return usage.ru_maxrss * (1024 if sys.platform == "linux" else 1)
 
 
 def measure(exe, name, data, paired):
@@ -60,7 +82,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("executable", type=Path)
     parser.add_argument("--paired", action="store_true", help="also time the compact checker")
+    parser.add_argument("--memory", action="store_true", help="measure peak RSS on macOS or Linux")
     args = parser.parse_args()
+    if args.memory and (sys.platform not in ("darwin", "linux") or not hasattr(os, "wait4")):
+        parser.error("--memory requires macOS or Linux with wait4")
     exe = str(args.executable.resolve())
     proof = PROOF.read_bytes()
     serial = subprocess.check_output([exe, "convert"], input=proof)
@@ -84,6 +109,12 @@ def main():
     counts = (16240, 8455910, 1394984)
     invoke(exe, "check-combined", wide, counts)
     print("Accepted the full-width control", *counts)
+    if args.memory:
+        for name, data, expected in (("consistency", proof, EXPECTED["consistency"][1]),
+                                     ("shared", shared, EXPECTED["shared"][1]),
+                                     ("full", wide, counts)):
+            peaks = [peak_bytes(exe, data, expected) for _ in range(5)]
+            print(name, "peak bytes", *peaks, "median", statistics.median(peaks))
 
 
 if __name__ == "__main__":

@@ -1,11 +1,13 @@
 # Adaptive interaction-net checker
 
 Run the following commands at the repository root. The release executable
-embeds the generated rule table.
+embeds the rules packed by [Cargo](../runtime/build.rs). The checker
+loads and validates one replacement graph at a time. See the [loader
+example](../explicit/intnet-checker-exposition.pdf#page=9) for the port encoding.
 
 ```sh
 cargo build --release --locked --manifest-path runtime/Cargo.toml
-python3 inet/benchmark.py runtime/target/release/pts-rk-runtime
+python3 inet/benchmark.py runtime/target/release/pts-rk-runtime --memory
 ```
 
 [benchmark.py](benchmark.py) invokes `check-combined` in a fresh process for
@@ -38,8 +40,19 @@ The malformed and full-width controls run outside the timed series.
 
 | Input | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Median |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Consistency | 0.214800 | 0.198729 | 0.206532 | 0.209574 | 0.197314 | 0.206532 |
-| Shared calls | 0.134524 | 0.134731 | 0.131098 | 0.131085 | 0.127574 | 0.131098 |
+| Consistency | 0.207329 | 0.218437 | 0.215003 | 0.211159 | 0.242539 | 0.215003 |
+| Shared calls | 0.176663 | 0.160880 | 0.139117 | 0.138136 | 0.159299 | 0.159299 |
+
+The `--memory` option starts five additional processes per input. On macOS,
+`wait4` supplies the peak resident set of each child in bytes. Each peak
+includes the table, the input, the graph and the rest of the process.
+The benchmark also supports Linux, where it converts KiB to bytes.
+
+| Input | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Median MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Consistency | 16,695,296 | 17,072,128 | 16,678,912 | 16,924,672 | 16,941,056 | 16.14 |
+| Shared calls | 13,402,112 | 13,336,576 | 13,418,496 | 13,451,264 | 13,303,808 | 12.78 |
+| Full-width control | 13,451,264 | 13,418,496 | 13,516,800 | 13,402,112 | 13,467,648 | 12.83 |
 
 The benchmark checks the serial stream digest of the consistency proof and
 the exact verdict, rounds and work of each successful run. Use `--paired`

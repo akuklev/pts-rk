@@ -100251,6 +100251,114 @@ Print Assumptions sequence_rounds_bound.
 Print Assumptions serial_rounds.
 Print Assumptions physical_batch_serial_work.
 Print Assumptions padded_batch_log_lower.</pre>
+<h2 id="RuleImage"><a href="../theories/ExplicitPTS/research/RuleImage.v">RuleImage.v</a></h2>
+<pre>From Stdlib Require Import Arith.PeanoNat Lists.List Lia.
+Set Implicit Arguments.
+
+(** In an oriented rule the boundary lists the auxiliaries of the
+    positive agent followed by those of the negative agent. Internally
+    the loader orders the two symbols by number. *)
+<span id="RuleImage.endpoint">Inductive endpoint :=</span>
+| External (slot : nat)
+| LocalPort (agent port : nat).
+
+<span id="RuleImage.fits">Definition fits a b e :=</span>
+  match e with
+  | External k =&gt; k &lt; a + b
+  | LocalPort i p =&gt; i &lt; 15 /\ p &lt;= 12
+  end.
+
+<span id="RuleImage.orient">Definition orient (swap : bool) a b e :=</span>
+  match e with
+  | External k =&gt;
+      External (if swap then if k &lt;? a then b + k else k - a else k)
+  | LocalPort i p =&gt; LocalPort i p
+  end.
+
+<span id="RuleImage.encode">Definition encode e :=</span>
+  match e with
+  | External k =&gt; k
+  | LocalPort i p =&gt; 24 + 13 * i + p
+  end.
+
+<span id="RuleImage.decode">Definition decode k :=</span>
+  if k &lt;? 24 then External k
+  else LocalPort ((k - 24) / 13) ((k - 24) mod 13).
+
+<span id="RuleImage.byte_exact">Theorem byte_exact swap a b e :</span>
+  a &lt;= 12 -&gt; b &lt;= 12 -&gt; fits a b e -&gt;
+  let u := orient swap a b e in
+  encode u &lt;= 218 /\ decode (encode u) = u.
+Proof.
+  intros A B H. destruct e as [k|i p].
+  - cbn [orient fits] in *.
+    set (j := if swap then if k &lt;? a then b + k else k - a else k).
+    assert (L : j &lt; 24).
+    { unfold j. destruct swap; [destruct (Nat.ltb_spec k a)|]; lia. }
+    split; [cbn [encode]; lia|].
+    unfold decode. cbn [encode]. rewrite (proj2 (Nat.ltb_lt j 24) L). reflexivity.
+  - cbn [orient fits] in *. unfold decode. cbn [encode].
+    destruct (Nat.ltb_spec (24 + 13 * i + p) 24); [lia|].
+    split; [lia|]. f_equal.
+    + symmetry. apply Nat.div_unique with (r:=p); lia.
+    + symmetry. apply Nat.mod_unique with (q:=i); lia.
+Qed.
+
+(** An external port denotes the wire occupying that boundary slot.
+    Internal endpoints keep the replacement agent and port number. *)
+Section Wiring.
+Context {A : Type}.
+<span id="RuleImage.resolve">Definition resolve (boundary : list A) (e : endpoint) : option A + (nat * nat) :=</span>
+  match e with
+  | External k =&gt; inl (nth_error boundary k)
+  | LocalPort i p =&gt; inr (i,p)
+  end.
+
+<span id="RuleImage.read_port">Definition read_port (swap : bool) (l r : list A) e :=</span>
+  resolve (if swap then r ++ l else l ++ r)
+          (decode (encode (orient swap (length l) (length r) e))).
+
+<span id="RuleImage.boundary_order">Theorem boundary_order swap l r e :</span>
+  length l &lt;= 12 -&gt; length r &lt;= 12 -&gt; fits (length l) (length r) e -&gt;
+  read_port swap l r e = resolve (l ++ r) e.
+Proof.
+  intros L R F. unfold read_port.
+  rewrite (proj2 (byte_exact swap e L R F)).
+  destruct e as [k|i p]; [|reflexivity]. destruct swap; [|reflexivity].
+  cbn [orient resolve]. destruct (Nat.ltb_spec k (length l)).
+  - rewrite nth_error_app2, (nth_error_app1 l r) by lia.
+    replace (length r + k - length r) with k by lia. reflexivity.
+  - cbn [fits] in F. rewrite nth_error_app1, (nth_error_app2 l r) by lia.
+    reflexivity.
+Qed.
+
+<span id="RuleImage.wiring">Theorem wiring swap l r (wires : list (endpoint * endpoint)) :</span>
+  length l &lt;= 12 -&gt; length r &lt;= 12 -&gt;
+  Forall (fun w =&gt; fits (length l) (length r) (fst w) /\
+                   fits (length l) (length r) (snd w)) wires -&gt;
+  map (fun w =&gt; (read_port swap l r (fst w), read_port swap l r (snd w))) wires =
+  map (fun w =&gt; (resolve (l ++ r) (fst w), resolve (l ++ r) (snd w))) wires.
+Proof.
+  intros L R F. apply map_ext_in. intros w W.
+  apply Forall_forall with (x:=w) in F; [|exact W].
+  rewrite !boundary_order by tauto. reflexivity.
+Qed.
+End Wiring.
+
+(** The actual alphabet size is the stride. No row padding is needed. *)
+<span id="RuleImage.index_exact">Theorem index_exact n i j :</span>
+  i &lt; n -&gt; j &lt; n -&gt;
+  let k := i * n + j in k &lt; n * n /\ k / n = i /\ k mod n = j.
+Proof.
+  intros I J k. unfold k. split; [nia|]. split; symmetry.
+  - apply Nat.div_unique with (r:=j); nia.
+  - apply Nat.mod_unique with (q:=i); nia.
+Qed.
+
+Print Assumptions byte_exact.
+Print Assumptions boundary_order.
+Print Assumptions wiring.
+Print Assumptions index_exact.</pre>
 <h2 id="SparseSeams"><a href="../theories/ExplicitPTS/research/SparseSeams.v">SparseSeams.v</a></h2>
 <pre>From Stdlib Require Import Arith.PeanoNat Lists.List Lia.
 Import ListNotations.

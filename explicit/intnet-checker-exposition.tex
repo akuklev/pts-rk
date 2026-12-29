@@ -1,4 +1,4 @@
-\def\AstraDisclosureText{GPT-6. Astra drafted this companion to Explicit PTS-rk and developed the proofs for word width, deferred word endings, direct joins, singleton dispatch, four-bucket sorting, word routing and synchronized erasure.}
+\def\AstraDisclosureText{GPT-6. Astra drafted this companion to Explicit PTS-rk and developed the proofs for word width, deferred word endings, direct joins, singleton dispatch, four-bucket sorting, word routing, rule encoding and synchronized erasure.}
 \documentclass[preamble=tex/preamble.tex]{markdown}
 title: How an interaction net checks a proof
 author: A companion to Explicit PTS-rk
@@ -266,15 +266,35 @@ There are five groups of controls. Each group can reuse a class code when its co
 
 The table has $609$ symbols, with $193$ rows, $416$ columns and $9\,998$ rules. Three symbols reach the maximum arity of twelve. A replacement has at most fifteen agents.
 
-**Running a round.** The Rust command %texttt{check-combined} converts XPR7 to the stream of Section <#input>. The interpreter uses one $32$-bit word per auxiliary port. A bit occupies one word and the end marker needs none. An auxiliary endpoint gives the address of its slot. A principal endpoint sets the high bit and stores the symbol in ten bits and the address of the agent's block in the remaining twenty-one. If the table or graph exceeds this range, the interpreter runs the check from the original input with a separate word per agent for its symbol.
+## Loading the rules {#loading}
 
-At load time the interpreter recognizes $174$ wiring patterns by arities and connections. Each rule supplies the actual replacement symbols. A new agent can reuse the space of a departing agent of the same arity. An unchanged wire can stay in place. If moving a wire might overwrite another connection, or no pattern fits, the interpreter uses general wire splicing.
+A rule tells the interpreter which agents to allocate and which ports to connect. The %href{../runtime/build.rs}{build script} packs the table into $83\,251$ compressed bytes. Its header describes the symbols, the input controller and the two verdicts. Each rule gives its pair of symbols, the counts of replacement agents and wires, the symbols of the new agents and the two endpoints of every wire.
+
+**One byte per endpoint.** Number the auxiliary ports of the two departing agents consecutively, starting at zero. These are the boundary slots. At most $12+12=24$ are needed. Give each new agent thirteen numbers, one for its principal port and twelve for possible auxiliaries. Port $p$ of replacement agent $i$ has number
+$$
+ 24+13i+p,\qquad 0≤i<15,\qquad 0≤p≤12 .
+$$
+For example, $51$ denotes the first auxiliary port of agent $2$. Subtract $24$ and divide by $13$ to recover the agent and the port. The largest possible code is $218$%nobreakspace{}%RocqLink{RuleImage.byte_exact}.
+
+**Which input comes first?** The generator lists the positive agent first. The interpreter puts the smaller symbol number first. If this reverses a pair with auxiliary wires $(x,y)$ and $(z)$, the boundary becomes $(z,x,y)$. A wire from $y$ to the endpoint numbered $51$ changes from $(1,51)$ to $(2,51)$. In general, when the arities are $a,b$, move slot $k<a$ to $b+k$ and slot $k≥a$ to $k-a$%nobreakspace{}%RocqLink{RuleImage.boundary_order}. Decoding the complete list reconnects the original wires in order%nobreakspace{}%RocqLink{RuleImage.wiring}.
+
+**One rule at a time.** The loader reads a rule from the decompressed bytes, checks that every port occurs exactly once, compiles the replacement and releases the temporary graph. A pair of symbols $i,j$ addresses slot $609i+j$%nobreakspace{}%RocqLink{RuleImage.index_exact}. The two orders lead to the same rule. A zero entry means that the pair has no rule. This square array occupies $609^2·8=2\,967\,048$ bytes.
+
+**Storing the table separately.** The %href{../inet/storage.md}{archive format} groups rules with common wiring. In a rectangular group of pairs, each replacement symbol can be constant or depend on one input alone. Storing the fields in columns takes $47\,014$ compressed bytes. A separate $7\,021$-byte index records the occupied cells. Each negative symbol selects a bitmap of positive partners. Split the $25$ bytes of a bitmap into five pieces. For each position, keep a dictionary of the distinct five-byte pieces found there. Five one-byte indices now identify the entire bitmap. The checker uses the square array for execution.
+
+## Running a round {#running}
+
+The Rust command %texttt{check-combined} converts XPR7 to the stream of Section <#input>. The interpreter uses one $32$-bit word per auxiliary port. A bit occupies one word and the end marker needs none. An auxiliary endpoint gives the address of its slot. A principal endpoint sets the high bit and stores the symbol in ten bits and the address of the agent's block in twenty-one. If this address space runs out, the checker reconstructs the ordinary rule table and restarts on the original input with a separate word per agent for its symbol.
+
+The loader recognizes $174$ wiring patterns by arities and connections. Each rule supplies the actual replacement symbols. A new agent can reuse the space of a departing agent of the same arity. An unchanged wire can stay in place. If moving a wire might overwrite another connection, or no pattern fits, the interpreter uses general wire splicing.
 
 For $25$ frequent patterns the interpreter checks whether it can repeat the same operation. In a round with several pairs it may take only the next pair already on the list. New pairs wait. If a round has just one pair and that pair has one successor, the interpreter follows it directly and counts a new round.
 
 **Scope of verification.** Rocq proves that the decision with deferred word endings accepts precisely the streams that decompose into words encoding a checked file%nobreakspace{}%RocqLink{DeferredBank.accepts}. The bounds in Section <#cost> and the trace theorem for symbol minimization%nobreakspace{}%RocqLink{RadixPhysicalVerification.same_trace} concern the component machines. Section <#sort> proves the tree returned by a radix sort. The exact costs in Section <#join> apply to one binary traversal with direct replies. Section <#relay> establishes the relay's answers for well-sized records.
 
-The generator checks the reader on $2\,852$ streams, all $30$ exits of the tag test and $125$ direct join cases. It compares $1\,386$ completed word operations, $384$ trie updates and $500$ lookup trees. It also compares $2\,888$ open graphs. The two stages of digit packing replay $10\,157$ and $11\,122$ rules. The classifier checks all $11\,122$ reactions. A proof for the complete table must still connect the physical reader to the bank model, establish the field and key lengths at every entry, verify the wiring and pruning, and bound the combined schedule.
+Section <#loading> verifies the endpoint arithmetic and the order of the wires. Tests compare all $9\,998$ replacement graphs with the source table and check all $370\,881$ ordered symbol pairs. The generator checks the reader on $2\,852$ streams, all $30$ exits of the tag test and $125$ direct join cases. It compares $1\,386$ completed word operations, $384$ trie updates and $500$ lookup trees. It also compares $2\,888$ open graphs. The two stages of digit packing replay $10\,157$ and $11\,122$ rules. The classifier checks all $11\,122$ reactions. A proof for the complete table must still connect the physical reader to the bank model, establish the field and key lengths at every entry, verify the wiring and pruning, and bound the combined schedule.
+
+%newpage{}
 
 # Measurements on two files {#runtime}
 
@@ -296,14 +316,15 @@ Dividing the work by the number of rounds gives the average number of active pai
 
 **A large rank.** Append a declaration proving $𝒰_{2048}:U$ to the library. It adds twelve words. The new rank has a one in the high half, so all $812$ words retain their full $20$ bits. The checker accepts in $1\,394\,984$ rounds with $8\,455\,910$ interactions. This exercises the full-width path on a file that still requires shared lookups.
 
-**Wall time.** Each entry is the median of five runs in fresh processes. The %href{../inet/benchmark.py}{benchmark} times the entire command, including startup, reading from standard input, XPR7 conversion, table loading, reduction and exit. We used a release build with Rust $1.94.0$ on macOS. Compilation is outside the timed interval.
+**Time and memory.** Each entry is the median of five runs in fresh processes. The %href{../inet/benchmark.py}{benchmark} times the entire command, including startup, reading from standard input, XPR7 conversion, table loading, reduction and exit. We used a release build with Rust $1.94.0$ on macOS. Compilation is outside the timed interval.
 $$
 \begin{array}{l|rr}
- \text{processor}&\text{consistency (s)}&\text{shared calls (s)}\\ \hline
- \text{Apple M1 Pro}&0.207&0.131
+ \text{Apple M1 Pro}&\text{wall time (s)}&\text{peak memory (MiB)}\\ \hline
+ \text{consistency}&0.215&16.14\\
+ \text{shared calls}&0.159&12.78
 \end{array}
 $$
-The times include the entire width decision and the closing of every waiting word.
+We measured peak resident memory in separate runs of the same command. It includes the rules, the input and the evolving interaction net.
 
 %bibliographystyle{plainnat}
 

@@ -17,7 +17,9 @@ use the same XPR7 converter.
 ## Run a check
 
 Run these commands from the repository root. Cargo uses the checked-in
-tables, so the build works without Rocq or OCaml.
+tables, so the build works without Rocq or OCaml. The [build script](../runtime/build.rs)
+packs the combined rules for the executable. The loader validates and compiles
+one rule at a time. Both orders of a pair address the same replacement.
 
 ```sh
 cargo build --release --locked --manifest-path runtime/Cargo.toml
@@ -66,7 +68,7 @@ start. Newly formed pairs wait for the next round.
 Both file checkers accepted [consistency.xpr](../explicit/examples/consistency.xpr)
 (9,289 bytes, 731,880 serial bits). The compact machine took 334,574,427
 interactions and 69,386,717 rounds. The combined machine took 16,761,519
-interactions and 10,944,160 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=10)
+interactions and 10,944,160 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=11)
 reports the combined checker’s results for this proof and a library of shared statements. The
 [benchmark record](measurements.md) includes the five individual timings for each file.
 
@@ -146,8 +148,10 @@ and replay 10,157 and 11,122 rules at successive stages of digit packing.
 All 11,122 classifier cases are checked. An end-to-end Rocq proof
 for the physical combined table remains open.
 
-The [optional storage tool](storage.md) groups the 9,998 rules by wiring
-and verifies the lookup index on every ordered pair of symbols.
+[RuleImage](../theories/ExplicitPTS/research/RuleImage.v) verifies the byte
+encoding, boundary ordering and index arithmetic. The [optional storage
+tool](storage.md) also packs products by columns, encodes the lookup masks in
+five-byte pieces and verifies every ordered pair of symbols.
 
 The generator builds dependencies with `-vos`, which skips opaque proof
 bodies. Full proof checking is a separate Rocq build. The theorem concerns
