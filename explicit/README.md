@@ -8,7 +8,7 @@ The main paper gives the sequential word-RAM bound and the linear parallel time 
 
 The [interaction net exposition](intnet-checker-exposition.pdf) explains how one serial checker handles both a single closed declaration and a library of shared statements. It follows the [header test](intnet-checker-exposition.pdf#page=2), a [worked lookup](intnet-checker-exposition.pdf#page=5) and the [compilation of the two paths](intnet-checker-exposition.pdf#page=6) into one table of 786 symbols and 9,992 rules with maximum arity 12. [LaTeX.md source](intnet-checker-exposition.tex) · [Rule tables and proof status](../inet/README.md)
 
-The combined checker [accepted the internal consistency certificate](intnet-checker-exposition.pdf#page=7) in 32,167,176 parallel rounds and 36,476,267 interactions. The 9,289-byte XPR7 file supplies 731,880 serial bits. Relative to `check-small`, the median wall time improved by a factor of 13.72 on an Apple M1 Pro and 14.78 on a Threadripper PRO 3975WX. On a file with shared calls the times were much closer. [Run the checker](../runtime/README.md) · [Measurements for both inputs](../inet/measurements.md)
+The combined checker [accepted the internal consistency certificate](intnet-checker-exposition.pdf#page=7) in 32,167,176 parallel rounds and 36,476,267 interactions. The 9,289-byte XPR7 file supplies 731,880 serial bits. Median wall time was 1.124 seconds on an Apple M1 Pro and 1.322 seconds on a Threadripper PRO 3975WX. The exposition also reports results for a library with 48 shared calls. [Run the checker](../runtime/README.md) · [Measurements for both inputs](../inet/measurements.md)
 
 ## Build and verify
 

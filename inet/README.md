@@ -67,7 +67,7 @@ Both file checkers accepted [consistency.xpr](../explicit/examples/consistency.x
 (9,289 bytes, 731,880 serial bits). The compact machine took 334,574,427
 interactions and 69,386,717 rounds. The combined machine took 36,476,267
 interactions and 32,167,176 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=7)
-compares both cases with a library of shared statements. The
+reports the combined checker’s results for this proof and a library of shared statements. The
 [benchmark record](measurements.md) includes all five paired trials per host.
 
 ## Regenerate the tables
