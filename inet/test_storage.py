@@ -54,25 +54,32 @@ class StorageTests(unittest.TestCase):
     def test_stripe_layout(self):
         # Find the cheapest split of every prefix under one-byte dictionary IDs.
         start = storage.ENTRY.size * len(self.table["symbols"])
-        masks = [bytes(self.index[i:i + 25]) for i in range(start, len(self.index), 25)]
+        width = (sum(t["positive"] for t in self.table["symbols"]) + 7) // 8
+        self.assertEqual(width, 24)
+        masks = [bytes(self.index[i:i + width]) for i in range(start, len(self.index), width)]
+        self.assertEqual(len(masks), 309)
         best = [(0, ())]
-        for end in range(1, 26):
+        for end in range(1, width + 1):
             choices = []
             for begin, (cost, widths) in enumerate(best):
                 pieces = {mask[begin:end] for mask in masks}
                 if len(pieces) <= 256:
-                    width = end - begin
-                    size = 1 + width * len(pieces) + len(masks)
-                    choices.append((cost + size, widths + (width,)))
+                    length = end - begin
+                    size = 1 + length * len(pieces) + len(masks)
+                    choices.append((cost + size, widths + (length,)))
             best.append(min(choices))
-        self.assertEqual(best[-1], (3975, storage.WIDTHS))
-        self.assertEqual(len(self.stripes), 4551)
+        self.assertEqual(best[-1], (4154, storage.WIDTHS))
+        self.assertEqual(len(self.stripes), 4732)
+
+    @staticmethod
+    def small_table(columns):
+        # Interleave the polarities and share a bitmap between rows 0 and 2.
+        signs = [False, True, False, True, False] + [True] * (columns - 2)
+        return dict(symbols=[dict(positive=s) for s in signs],
+                    rules=[dict(pair=[1, 0]), dict(pair=[3, 2]), dict(pair=[1, 4])])
 
     def test_short_directory(self):
-        # Interleave the polarities and share a bitmap between rows 0 and 2.
-        signs = [False, True, False, True, False] + [True] * 191
-        table = dict(symbols=[dict(positive=s) for s in signs],
-                     rules=[dict(pair=[1, 0]), dict(pair=[3, 2]), dict(pair=[1, 4])])
+        table = self.small_table(191)
         index = storage.make_index(table)
         stripes = storage.pack_stripes(table, index)
         self.assertEqual(stripes[:3], bytes([0, 1, 0]))
@@ -83,29 +90,39 @@ class StorageTests(unittest.TestCase):
             storage.check_stripes(table, index, changed)
 
     def test_bad_stripe(self):
-        # The first 256 of 416 bitmap IDs occupy a byte, the rest two bytes.
-        start = 256 + 2 * 160
+        # The first 256 of 417 bitmap IDs occupy a byte, the rest two bytes.
+        start = 256 + 2 * 161
         first = start + 1 + storage.WIDTHS[0] * (self.stripes[start] + 1)
         last = start
         for width in storage.WIDTHS[:-1]:
-            last += 1 + width * (self.stripes[last] + 1) + 300
+            last += 1 + width * (self.stripes[last] + 1) + 309
         for data in (self.stripes[:start - 1], self.stripes[:start],
                      self.stripes[:-1], self.stripes + bytes(1)):
             with self.assertRaises(ValueError):
                 storage.unpack_stripes(self.table, data)
         for offset, error in ((0, "bitmap IDs"), (257, "bitmap IDs"),
-                              (first, "stripe ID"), (last + 2, "padding")):
+                              (first, "stripe ID"), (last + storage.WIDTHS[-1], "padding")):
             invalid = bytearray(self.stripes)
             invalid[offset] = 255
             with self.assertRaisesRegex(ValueError, error):
                 storage.unpack_stripes(self.table, invalid)
 
     def test_full_directory_compatibility(self):
-        start = storage.ENTRY.size * len(self.table["symbols"])
-        legacy = self.index[:start] + storage.pack_masks(self.index[start:], struct.Struct("5s" * 5))
-        storage.check_stripes(self.table, self.index, legacy)
+        table = self.small_table(193)
+        index = storage.make_index(table)
+        start = storage.ENTRY.size * len(table["symbols"])
+        legacy = index[:start] + storage.pack_masks(index[start:], struct.Struct("5s" * 5))
+        storage.check_stripes(table, index, legacy)
         with self.assertRaises(ValueError):
-            storage.check_stripes(self.table, self.index, legacy[:-1])
+            storage.check_stripes(table, index, legacy[:-1])
+
+    def test_25_byte_stripes(self):
+        table = self.small_table(193)
+        index = storage.make_index(table)
+        masks = index[storage.ENTRY.size * len(table["symbols"]):]
+        striped = bytes([0, 1, 0]) + storage.pack_masks(masks, struct.Struct("3s3s2s3s6s4s2s2s"))
+        self.assertEqual(storage.pack_stripes(table, index), striped)
+        self.assertEqual(storage.unpack_stripes(table, striped), index)
 
 
 if __name__ == "__main__":

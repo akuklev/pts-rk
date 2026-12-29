@@ -133,6 +133,6 @@ def check_dispatch(source, target, classes, triples, paths):
 
     assert covered == set(rules)
     check_expansions(source, expanded, paths)
-    assert (direct, routed, len(expanded)) == (7480, 3372, 270)
+    assert (direct, routed, len(expanded)) == (7033, 3802, 287)
     assert direct + routed + len(expanded) == len(source["rules"])
     print("Classifier reactions (direct, coded, expanded)", direct, routed, len(expanded))

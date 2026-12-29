@@ -21,11 +21,12 @@ python3 inet/combined/build.py
 
 All three commands validate the inputs, check both symbol maps, exercise
 the reader, compare lookup and traversal graphs, and replay every
-specialized rule before final grouping.
+specialized rule. They also check the wiring of the eight-port rules
+and the three entry reactions.
 The comparison uses the complete uncompressed JSON. Filename and
 timestamp fields in gzip headers can vary. The generator refuses to run
 with Python assertions disabled. The expected JSON SHA-256 is
-`579dc6c6ee6e739b72b25d579ab23a290128042752ec6eb615b779ec04768937`.
+`fbff4652cbcdbdeb16b55da5566a884c4ca27852b3253086a7b7ce5778b437d5`.
 
 | Stage | Symbols | Rules |
 |---|---:|---:|
@@ -44,11 +45,13 @@ with Python assertions disabled. The expected JSON SHA-256 is
 | Port analysis after lookup installation | 1,087 | 10,422 |
 | Word constructors, four buckets and buffering | 1,146 | 10,788 |
 | Unary specialization of library zeros | 1,147 | 11,122 |
-| Unary classifiers | 1,250 | 10,199 |
-| Final grouping | 609 | 9,998 |
+| Unary classifiers | 1,254 | 10,028 |
+| Grouped labels | 604 | 9,822 |
+| Field carriers and split replacements | 607 | 9,980 |
+| Initial controller specialized on the first input agent | 608 | 9,983 |
 
-The last table has maximum auxiliary arity 12 and at most 15 agents in
-each replacement.
+The final table has maximum auxiliary arity eight. A replacement has
+at most eight agents and 23 wires.
 
 ## Inputs and grouping
 
@@ -256,11 +259,66 @@ code shared by symbols with the same arity and compatible replacements.
 For a triple of identical digits it sends the code for the first digit
 and leaves the remaining two on the input tail.
 [check_dispatch.py](check_dispatch.py) checks the wrapper wiring and
-matches 7,480 direct and 3,372 coded reactions against the unclassified
-rules. For all 270 triple cases it also expands unary spellings and checks
+matches 7,033 direct and 3,802 coded reactions against the unclassified
+rules. For all 287 triple cases it also expands unary spellings and checks
 that both reactions reach the same open graph. A final search groups
 compatible labels, preserving the public interface and checking all
 replacements under the resulting map.
+
+### Eight auxiliary ports and eight replacement agents
+
+[narrow.py](narrow.py) treats wide agents and large replacement graphs
+separately. It introduces three positive symbols. The first carries eight
+fields. The other two initiate the next part of a large replacement. Each
+of the three meets only its own receivers, so a receiver can reuse a
+negative symbol of matching arity. The generator assigns distinct codes
+within each set of receivers and excludes the public interface.
+
+**Wide agents.** Seventeen symbols have more than eight auxiliary ports.
+An agent of arity *k* keeps its first *k* − 8 auxiliaries and gains one
+auxiliary connected to the principal port of the carrier. Its last eight
+fields are now the eight auxiliaries of the carrier. In each of the 88
+affected rules exactly one input is wide. The first interaction puts a
+receiver on the carrier and routes the other fields to the receiver.
+The next interaction has all the fields available. For example, with
+input arities 10 and 3, the carrier supplies fields 2 through 9 and the
+receiver supplies fields 0, 1, 10, 11 and 12. The generator permutes the
+boundary slots in the replacement accordingly.
+
+One input pair exposes 17 fields. Eight are on the carrier. Of the nine
+others, two feed a binary constructor in the replacement. Build it in
+the first interaction, then send its principal and the seven remaining
+fields to the receiver.
+
+**Large replacements.** When a rule creates more than eight agents,
+defer a subset and use an active pair to build it. The first interaction
+has space for six agents alongside that pair. Choose a subset that
+minimizes the number of crossing wires, counting the external boundary
+as part of the first graph. Require both parts to fit if possible.
+Otherwise defer all but six agents and split the deferred part again.
+Each crossing wire contributes one auxiliary to the active pair. The
+receiver carries up to eight of them and the trigger carries at most
+one. Identical deferred graphs share a rule.
+
+[check_narrow.py](check_narrow.py) independently attaches carriers to
+the inputs and outputs of each grouped rule and gives every boundary
+wire a distinct number. It reduces the two input agents and follows
+only the new carrier and trigger contacts. The entire result, including
+disconnected components, must match the expected output up to internal
+agent numbering. These 9,822 open graphs cover all 9,980 rules. Of the
+graphs, 9,663 require one interaction, 132 require two and 27 require
+three.
+
+**First contact.** [entry.py](entry.py) replaces the initial controller
+with one unary agent and three rules. The two digit rules expose the
+seven-agent graph reached after one interaction, with the unread tail
+and the result wire kept open. For an immediate end marker, the generator
+reduces the closed input in 41 steps, checks that only the rejection
+agent remains and uses that result directly. This handles a stream of
+zero bits. An encoded empty library begins with a bit and therefore
+enters through a digit rule.
+
+### Proof boundary
 
 Rocq proves [the source machine theorems](../../theories/ExplicitPTS/research/RadixPhysicalVerification.v),
 [equality of the Boolean decisions for every bit stream](../../theories/ExplicitPTS/research/RadixSingleton.v),
@@ -278,7 +336,13 @@ to predecessor lookup.
 [RadixFour.v](../../theories/ExplicitPTS/research/RadixFour.v) proves
 that the four-bucket pass preserves the exact tree of two binary passes
 and that the resulting sort is stable.
+[EightPorts.v](../../theories/ExplicitPTS/research/EightPorts.v) proves
+recovery of every field after moving eight slots to a carrier. It also
+proves that both sides of the cut fit when there are at most sixteen
+crossings, and that joining the numbered ends restores the wire list up
+to orientation and permutation.
 Connecting the physical rules to these models
 remains open. This includes the entry conditions for lookup, the word
 and trie traversals, cleanup, workspace sizing, reachability after
-pruning and grouping, and the final schedule.
+pruning and grouping, the simulation of cuts during concurrent
+reductions and the final schedule.

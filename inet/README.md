@@ -11,7 +11,7 @@ use the same XPR7 converter.
 | Machine | Symbols | Rules | Maximum arity |
 | --- | ---: | ---: | ---: |
 | [Compact](generated/compact_machine.json.gz) | 740 | 8,761 | 12 |
-| [Combined](generated/combined_machine.json.gz) | 609 | 9,998 | 12 |
+| [Combined](generated/combined_machine.json.gz) | 608 | 9,983 | 8 |
 | [Tree](generated/tree_machine.json.gz) | 4,455 | 13,002 | 12 |
 
 ## Run a check
@@ -68,8 +68,8 @@ start. Newly formed pairs wait for the next round.
 
 Both file checkers accepted [consistency.xpr](../explicit/examples/consistency.xpr)
 (9,289 bytes, 731,880 serial bits). The compact machine took 334,574,427
-interactions and 69,386,717 rounds. The combined machine took 16,761,519
-interactions and 10,944,160 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=11)
+interactions and 69,386,717 rounds. The combined machine took 16,895,536
+interactions and 11,076,624 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=12)
 reports the combined checker’s results for this proof and a library of shared statements. The
 [benchmark record](measurements.md) includes the five individual timings for each file.
 
@@ -146,13 +146,18 @@ Rocq also gives [costs for synchronized erasure](../theories/ExplicitPTS/researc
 The [finite checks](combined/README.md#classification-and-proof-boundary)
 verify 125 join responses, compare 500 lookup trees, test 2,888 open graphs
 and replay 10,157 and 11,122 rules at successive stages of digit packing.
-All 11,122 classifier cases are checked. An end-to-end Rocq proof
-for the physical combined table remains open.
+The generator checks all 11,122 classifier cases. It compares 9,822 open
+graphs with their implementations in one to three interactions and checks
+the three ways to start the reader. Each symbol has at most eight auxiliary
+ports, and each replacement has at most eight agents.
+[EightPorts](../theories/ExplicitPTS/research/EightPorts.v) proves that the
+field permutation and the numbered cut preserve the boundary connections.
+An end-to-end Rocq proof for the physical combined table remains open.
 
 [RuleImage](../theories/ExplicitPTS/research/RuleImage.v) verifies the byte
 encoding, boundary ordering, column offsets, validity of shared wiring and
 index arithmetic. The [optional storage tool](storage.md) also packs products
-by columns, splits the lookup masks into eight stripes of varying widths
+by columns, splits the lookup masks into seven stripes of varying widths
 and verifies every ordered pair of symbols.
 
 The generator builds dependencies with `-vos`, which skips opaque proof

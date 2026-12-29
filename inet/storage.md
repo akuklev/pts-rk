@@ -32,12 +32,12 @@ source table. Use distinct paths for the source, striped input and outputs.
 
 | Quantity | Combined table |
 | --- | ---: |
-| Wiring templates | 1,812 |
-| Product rules | 2,981 |
-| Concrete rules after expansion | 9,998 |
-| Column file, gzip level 9 on Python 3.13 | 47,014 bytes |
-| Striped lookup file | 4,551 bytes |
-| Ordered symbol pairs checked | 370,881 |
+| Wiring templates | 1,892 |
+| Product rules | 3,074 |
+| Concrete rules after expansion | 9,983 |
+| Column file, gzip level 9 on Python 3.13 | 47,962 bytes |
+| Striped lookup file | 4,732 bytes |
+| Ordered symbol pairs checked | 369,664 |
 
 ## Product rules
 
@@ -69,28 +69,29 @@ little-endian 32-bit element count.
 | 7 | Slot selector, 0 for a constant, 1 for X, 2 for Y |
 | 8–10 | X labels, Y labels and output labels |
 
-The first seven columns hold bytes. A boundary slot uses its number from
-0 to 23. Port k of output agent i uses 24 + 13i + k, starting with port
-zero for its principal. The last three columns hold 16-bit labels, with
-all low bytes preceding all high bytes within each column. A selector
-determines whether to read one output label or one per member of X or Y.
+The first seven columns hold bytes. The format reserves codes 0 to 23 for
+boundary slots. The eight-port table uses slots 0 to 15. Port k of output
+agent i uses 24 + 13i + k, starting with port zero for its principal.
+The last three columns hold 16-bit labels, with all low bytes preceding
+all high bytes within each column. A selector determines whether to read
+one output label or one per member of X or Y.
 
 ## Lookup index
 
-The 193 positive symbols are columns. Each negative symbol has a bitmap
-whose set bits identify the columns with a rule. The 416 negative symbols
-use just 300 distinct bitmaps. Two rows can share a bitmap even if all
+The 191 positive symbols are columns. Each negative symbol has a bitmap
+whose set bits identify the columns with a rule. The 417 negative symbols
+use just 309 distinct bitmaps. Two rows can share a bitmap even if all
 their replacements differ.
 
-For each of the 609 symbols, the directory stores two little-endian 16-bit
+For each of the 608 symbols, the directory stores two little-endian 16-bit
 integers. A positive entry holds its column and zero. A negative entry
-holds 193 plus its bitmap ID and the number of rules in preceding negative
+holds 191 plus its bitmap ID and the number of rules in preceding negative
 rows. Columns and rows follow symbol ID order within each polarity.
-The directory takes 2,436 bytes. In the expanded index the bitmaps follow
-in ID order, each stored in 25 bytes with column zero at the low bit of
-the first byte.
+The directory takes 2,432 bytes. In the expanded index the bitmaps follow
+in ID order, each stored in 24 bytes with column zero at the low bit of
+the first byte. The full index occupies 2,432 + 309 × 24 = 9,848 bytes.
 
-### Storing the directory in 576 bytes
+### Storing the directory in 578 bytes
 
 The striped file stores only the bitmap ID of each negative symbol.
 The table gives each symbol's polarity, so counting earlier positive
@@ -100,21 +101,21 @@ shared by multiple rows contributes once for each occurrence.
 
 Assign bitmap IDs from zero in order of first use. The first 256 rows
 can only refer to IDs from 0 to 255. Store those IDs in one byte each
-and the remaining 160 in two bytes each, least significant byte first.
+and the remaining 161 in two bytes each, least significant byte first.
 One plus the largest ID gives the number of distinct bitmaps.
 
-### Storing the bitmaps in 3,975 bytes
+### Storing the bitmaps in 4,154 bytes
 
-Split each bitmap into eight consecutive pieces of lengths 3, 3, 2, 3,
-6, 4, 2 and 2 bytes. Each position gets a dictionary of the distinct
+Split each bitmap into seven consecutive pieces of lengths 3, 3, 2, 3,
+7, 3 and 3 bytes. Each position gets a dictionary of the distinct
 pieces in order of first occurrence. Each stripe stores a one-byte count
-minus one, its dictionary and a one-byte reference for each of the 300
-bitmaps. Concatenating the eight selected pieces recovers a bitmap.
+minus one, its dictionary and a one-byte reference for each of the 309
+bitmaps. Concatenating the seven selected pieces recovers a bitmap.
 
 The layout is fixed for this table. The [layout test](test_storage.py)
-reproduces it by finding the smallest file for each prefix of the 25
+reproduces it by finding the smallest file for each prefix of the 24
 bytes. Suppose the last stripe has width w and contains d distinct
-pieces across the 300 bitmaps. If d is at most 256, add 1 + wd + 300
+pieces across the 309 bitmaps. If d is at most 256, add 1 + wd + 309
 bytes to the best cost for the preceding prefix. Start with zero bytes
 for the empty prefix and take the minimum over all eligible widths.
 

@@ -14,8 +14,8 @@ PROOF = Path(__file__).resolve().parents[1] / "explicit/examples/consistency.xpr
 MODES = ("check-small", "check-combined")
 # Expected (stream bits, interactions, rounds) for each machine.
 EXPECTED = {
-    "consistency": ((731880, 334574427, 69386717), (731880, 16761519, 10944160)),
-    "shared": ((16000, 17057182, 3296164), (16000, 8152036, 1177131)),
+    "consistency": ((731880, 334574427, 69386717), (731880, 16895536, 11076624)),
+    "shared": ((16000, 17057182, 3296164), (16000, 8276403, 1204828)),
 }
 
 
@@ -106,7 +106,7 @@ def main():
     if not shared.startswith(header + bytes([26])):
         raise RuntimeError("Unexpected shared file header")
     wide = header + bytes([27]) + shared[len(header) + 1:] + bytes([0, 0x90, 0, 8, 0, 0])
-    counts = (16240, 8455910, 1394984)
+    counts = (16240, 8582450, 1431055)
     invoke(exe, "check-combined", wide, counts)
     print("Accepted the full-width control", *counts)
     if args.memory:

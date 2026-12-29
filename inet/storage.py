@@ -274,16 +274,18 @@ def make_index(table):
 
 
 # Fixed for the combined table. test_storage.py reproduces the minimum-cost split.
-WIDTHS = (3, 3, 2, 3, 6, 4, 2, 2)
-LAYOUT = struct.Struct("".join(f"{w}s" for w in WIDTHS))
+WIDTHS = (3, 3, 2, 3, 7, 3, 3)
+# The number of positive symbols identifies the layout without a file header.
+STRIPE_WIDTHS = {24: WIDTHS, 25: (3, 3, 2, 3, 6, 4, 2, 2)}
 
 
 def stripe_shape(table):
     signs = [symbol["positive"] for symbol in table["symbols"]]
     n = sum(signs)
-    if (n + 7) // 8 != LAYOUT.size or not n < len(signs) <= 65536:
-        raise ValueError("striped index requires negative rows and 25-byte bitmaps")
-    return signs, n
+    widths = STRIPE_WIDTHS.get((n + 7) // 8)
+    if widths is None or not n < len(signs) <= 65536:
+        raise ValueError("striped index requires negative rows and 24- or 25-byte bitmaps")
+    return signs, n, widths
 
 
 def pack_masks(masks, layout):
@@ -299,23 +301,24 @@ def pack_masks(masks, layout):
 
 def pack_stripes(table, index):
     """Keep only the bitmap IDs of negative symbols. Store the bitmaps by stripe."""
-    signs, n = stripe_shape(table)
+    signs, n, widths = stripe_shape(table)
+    layout = struct.Struct("".join(f"{w}s" for w in widths))
     start = len(signs) * ENTRY.size
     if len(index) < start:
         raise ValueError("truncated directory")
     ids = [key - n for key, _ in ENTRY.iter_unpack(index[:start]) if key >= n]
-    if len(ids) != len(signs) - n or len(index) != start + (max(ids) + 1) * LAYOUT.size:
+    if len(ids) != len(signs) - n or len(index) != start + (max(ids) + 1) * layout.size:
         raise ValueError("invalid bitmap directory or length")
     # IDs follow first occurrence, so the first 256 rows each need one byte.
     data = bytearray(ids[:256])
     rest = ids[256:]
     data.extend(struct.pack(f"<{len(rest)}H", *rest))
-    data.extend(pack_masks(index[start:], LAYOUT))
+    data.extend(pack_masks(index[start:], layout))
     return bytes(data)
 
 
 def unpack_stripes(table, data):
-    signs, n = stripe_shape(table)
+    signs, n, widths = stripe_shape(table)
     rows = len(signs) - n
     first = min(rows, 256)
     pos = 2 * rows - first
@@ -330,7 +333,7 @@ def unpack_stripes(table, data):
             count += 1
 
     stripes = []
-    for width in WIDTHS:
+    for width in widths:
         if pos == len(data):
             raise ValueError("missing stripe")
         end = pos + 1 + width * (data[pos] + 1)
@@ -365,7 +368,7 @@ def check_stripes(table, index, data):
     start = ENTRY.size * len(table["symbols"])
     # The original unversioned file carried the full directory. Recognize it
     # only by an exact match to the canonical encoding of this table.
-    if data.startswith(index[:start]):
+    if data.startswith(index[:start]) and stripe_shape(table)[2] == STRIPE_WIDTHS[25]:
         legacy = index[:start] + pack_masks(index[start:], struct.Struct("5s" * 5))
         if data == legacy:
             return

@@ -21,13 +21,16 @@ from adaptive import optimize
 from check_dispatch import check_dispatch
 from check_fanout import check_fanout
 from check_joins import check_joins
+from check_narrow import check_narrow
 from check_passes import check_entries, check_passes
 from check_pipeline import check_pipeline
 from check_reader import check_reader
 from combine import audit, combine, interface, rename, share
 from dispatch import GROUPS, TRIPLES, classify
+from entry import enter
 from fanout import fanout
 from flow import possible_pairs
+from narrow import lower
 from passes import TRIPLE, ZERO, passes
 from pipeline import pipeline
 from reader import paired
@@ -145,19 +148,29 @@ def build(args):
     del buffered
 
     classified = classify(partition)
-    assert (len(classified["symbols"]), len(classified["rules"])) == (1250, 10199)
+    assert (len(classified["symbols"]), len(classified["rules"])) == (1254, 10028)
     check_stage(classified, "classified")
     check_dispatch(partition, classified, GROUPS, TRIPLES, paths)
     classes = regroup(classified)
     assert all(classes.count(classes[i]) == 1 for i in interface(classified))
-    result = rename(classified, dict(enumerate(classes)), classified["rules"])
-    assert (len(result["symbols"]), len(result["rules"])) == (609, 9998)
-    assert max(t["arity"] for t in result["symbols"]) == 12
-    assert max(len(r["agents"]) for r in result["rules"]) == 15
+    grouped = rename(classified, dict(enumerate(classes)), classified["rules"])
+    assert (len(grouped["symbols"]), len(grouped["rules"])) == (604, 9822)
+    check_stage(grouped, "grouped")
+    del partition, classified
+
+    narrow = lower(grouped)
+    check_stage(narrow, "narrow")
+    check_narrow(grouped, narrow)
+    result = enter(narrow)
+    assert (len(result["symbols"]), len(result["rules"])) == (608, 9983)
+    assert max(t["arity"] for t in result["symbols"]) == 8
+    assert max(len(r["agents"]) for r in result["rules"]) == 8
+    assert max(len(r["wires"]) for r in result["rules"]) == 23
+    assert all(list(r) == ["pair", "agents", "wires"] for r in result["rules"])
     payload = serialize(result)
     digest = hashlib.sha256(payload).hexdigest()
     print("Combined table JSON SHA-256", digest)
-    assert digest == "579dc6c6ee6e739b72b25d579ab23a290128042752ec6eb615b779ec04768937"
+    assert digest == "fbff4652cbcdbdeb16b55da5566a884c4ca27852b3253086a7b7ce5778b437d5"
     return payload
 
 

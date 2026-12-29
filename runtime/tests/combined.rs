@@ -23,7 +23,7 @@ fn write_word(bits: &mut [bool], width: usize, index: usize, value: usize) {
 
 #[test]
 fn empty_and_trailing() {
-    for (name, counts) in [("empty_file", (5461, 3882)), ("trailing_bit", (103, 103))] {
+    for (name, counts) in [("empty_file", (5566, 3978)), ("trailing_bit", (103, 103))] {
         let (bits, expected) = rocq_example(name);
         let (verdict, stats) = COMBINED.check_small(&bits).unwrap();
         assert_eq!(verdict, expected);
@@ -122,7 +122,7 @@ fn consistency_and_altered_rank() {
     assert_eq!(bits.len(), 731_880);
     let (accept, stats) = COMBINED.check_small(&bits).unwrap();
     assert!(accept);
-    assert_eq!((stats.total_interactions, stats.rounds), (16_761_519, 10_944_160));
+    assert_eq!((stats.total_interactions, stats.rounds), (16_895_536, 11_076_624));
     write_word(&mut bits, 30, 4 * 6097 + 1, 2);
     assert!(!COMBINED.check_small(&bits).unwrap().0);
 }
@@ -133,8 +133,8 @@ fn adaptive_width_boundaries() {
     // 64 words (half-width 7). A single rank in the upper half switches
     // the entire bank to its full width, including all earlier entries.
     for (count, half, narrow, wide) in [
-        (3, 6, (37_388, 24_587), (45_271, 29_057)),
-        (5, 7, (54_580, 35_016), (72_192, 44_272)),
+        (3, 6, (37_890, 25_075), (45_830, 29_601)),
+        (5, 7, (55_272, 35_692), (73_005, 45_026)),
     ] {
         let mut body = vec![count];
         for _ in 0..count {
@@ -154,4 +154,14 @@ fn adaptive_width_boundaries() {
             assert!(!COMBINED.check_small(&bits).unwrap().0);
         }
     }
+}
+
+#[test]
+fn no_digits_rejects_in_one_interaction() {
+    // An empty stream has no file header. A valid empty library has 24 bits.
+    let result = COMBINED.check_small(&[]).unwrap();
+    assert!(!result.0);
+    assert_eq!((result.1.total_interactions, result.1.rounds), (1, 1));
+    assert_eq!(COMBINED.check(&[]).unwrap(), result);
+    assert_eq!(SerialMachine::check_combined(&[]).unwrap(), result);
 }

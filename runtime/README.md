@@ -15,7 +15,7 @@ print `accept` and exit with code 0.
 | Command | Interaction net | Rounds | Interactions |
 | --- | --- | ---: | ---: |
 | `check-small` | Compact | 69,386,717 | 334,574,427 |
-| `check-combined` | Combined | 10,944,160 | 16,761,519 |
+| `check-combined` | Combined | 11,076,624 | 16,895,536 |
 
 `check-small` uses the rules of `check` with a compact representation of
 ports. The experimental `check-combined` reads one bit at a time, groups
@@ -35,10 +35,9 @@ the table and the [shared format limits](src/tagged/limits.rs). Building the
 runtime needs no separate packing step.
 
 The gzip stream contains a header with the serial interface and symbol
-arities, followed by 1,878 wirings for 9,998 rules. The two input labels
+arities, followed by 1,956 wirings for 9,983 rules. The two input labels
 are stored in increasing order, with the boundary ports permuted accordingly.
-Each wire endpoint
-uses one byte. Codes 0 through 23 refer to input slots. Port k of output
+Each wire endpoint uses one byte. Codes 0 through 23 refer to input slots. Port k of output
 agent i has code 24 + 13i + k, with port zero principal.
 
 The wiring section gives the group size, replacement count, wire count and
@@ -50,7 +49,7 @@ byte 2(jn + i) of that group's label block.
 `CombinedChecker::load()` validates the first graph of each group. Later
 rows must have the same total number of input auxiliaries and the same
 arity at every replacement position. This preserves the set of ports.
-The split between the two inputs varies in 157 groups, so each row is
+The split between the two inputs varies in 159 groups, so each row is
 compiled separately. The resulting checker can be reused. Each
 `check(bits)` starts with a fresh graph.
 `SerialMachine::check_combined(bits)` loads the checker for a single call.
@@ -71,8 +70,8 @@ symbol and a 21-bit arena address. A nullary agent needs no arena space.
 Joining two principals schedules a pair when their symbols have a rule.
 A lookup in either order gives the same 64-bit descriptor. It records
 the rule index, a wiring pattern and up to three output symbols. The index
-has one row and one column per symbol. The combined checker has 609
-symbols, so this array takes 609 × 609 × 8 = 2,967,048 bytes. The
+has one row and one column per symbol. The combined checker has 608
+symbols, so this array takes 608 × 608 × 8 = 2,957,312 bytes. The
 interpreter reads any additional output symbols from the rule.
 
 The embedded image supports up to 1,024 symbols. For an input too
