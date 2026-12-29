@@ -1,4 +1,4 @@
-\def\AstraDisclosureText{GPT-6. Astra drafted this companion to Explicit PTS-rk and developed the proofs for label refinement, private return wires and generation of the rule table.}
+\def\AstraDisclosureText{GPT-6. Astra drafted this companion to Explicit PTS-rk and developed the proofs for adaptive word width, singleton dispatch and synchronized erasure.}
 \documentclass[preamble=tex/preamble.tex]{markdown}
 title: How an interaction net checks a proof
 author: A companion to Explicit PTS-rk
@@ -6,7 +6,7 @@ msc2020: 03B38, 03D15, 68N18
 date: December 29, 2026
 
 :::Abstract
-A proof file with one declaration has no earlier theorem to cite. An interaction net recognizes this case from two tags and checks the proof directly. For a library with shared statements, the same interaction net groups requests by radix sorting. Both paths use one serial input and one table of 786 symbols and 9,992 rules. We follow an example through each path and report the work, parallel rounds and elapsed time for two proof files.
+An interaction net reads a proof file from one end, chooses a word width from the data and checks every declaration. Two tags tell it when a single proof can be checked directly. For a library, radix sorting lets many proofs consult the same statements. We work through both cases and report the rounds, work and elapsed time of a checker with 760 symbols and 9,994 rules.
 :::
 
 # Two proofs to check {#example}
@@ -32,7 +32,7 @@ Here $≡$ means identical syntax with bound variables written as indices. Both 
 
 The proof of the third declaration can be as short as $\uses(1,\uses(0,U))$. Neither arrow occurs in it. A single citation might equally well stand for a type containing a thousand occurrences of $X$. Repeatedly reading that type could cost far more than reading the file.
 
-The checker first asks whether such a citation is even possible. A file with just one declaration can contain a large proof, with local variables, applications and casts. All the types needed to check it are present locally. The internal consistency certificate %citep{internal} is an example of this kind.
+The first two records reveal whether such a citation is possible. A file with just one declaration can contain a large proof, with local variables, applications and casts. All the types needed to check it are present locally. The internal consistency certificate %citep{internal} is an example of this kind.
 
 # Reading one end of the stream {#input}
 
@@ -44,7 +44,7 @@ A **round** contracts all pairs enabled at its start. Such pairs are disjoint be
 $$
  \ell=⌈\log_2(q+2)⌉,\qquad w=2\ell,\qquad n=qw .
 $$
-How can the reader find the width before it knows $q$? It saves the bits while counting down to each possible end. For $q=1,2,3,4$ the possible ends are $4,8,18,24$. An end at bit nine forces rejection. An end at bit eighteen allows three six-bit words, though three words cannot make a whole record. The reader groups the bits, least significant bit first%nobreakspace{}%RocqLink{NetBits.serial_bit_bank}%nobreakspace{}%RocqLink{NetBits.serial_bit_reject}.
+How can the reader find the width before it knows $q$? It saves the bits while counting down to each possible end. For $q=1,2,3,4$ the possible ends are $4,8,18,24$. An end at bit nine forces rejection. An end at bit eighteen allows three six-bit words, though three words cannot make a whole record. In each word the least significant bit comes first%nobreakspace{}%RocqLink{NetBits.serial_bit_bank}%nobreakspace{}%RocqLink{NetBits.serial_bit_reject}.
 
 **Records.** Each node of the syntax occupies a four-word record. Children immediately follow their parent in order. The end is the index of the first record past the entire subtree. Here is the full file for $U:U$%nobreakspace{}%RocqLink{RecordCodec.record_roundtrip}.
 $$
@@ -58,9 +58,33 @@ $$
 $$
 The first child is the library of earlier entries, here empty. The proof and its type follow. These sixteen ten-bit words take $160$ bits. Set the last payload to one to get the rejected example.
 
+## How wide should the words be? {#width}
+
+A word must hold an end position, a tag or a payload. Since $q+2≤2^\ell$, even the position just beyond the last record fits in $\ell$ bits. A universe rank may need more. The reader chooses one width for the whole file.
+
+The saved stream comes back in reverse order. Thus the reader encounters the high half of each word first. It builds two lists of words, called **banks**. One bank receives every bit. The other receives only low halves. As soon as any high bit is one, the reader remembers that fact for the rest of the file. At the end it keeps the full bank if it saw such a bit. Otherwise it keeps the short bank. It erases the unused bank and waits for completion.
+
+Take the example above. Here $\ell=5$. The tag $57=32+16+8+1$ sets a high bit, so the file keeps all ten bits per word. In a larger file with $\ell=10$, the same tag fits easily in the low half. A rank of $2\,048$ would still force full width.
+
+%newpage{}
+
+**Encoding the choice.** Later, the library checker must determine how much room to reserve for its tables. It can recover the choice from the width itself. Give a short word a leading zero if its length is even. The internal width $k$ is then
+$$
+ k=\begin{cases}
+  2\ell & \text{if some high half is nonzero},\\
+  \ell  & \text{if all are zero and }\ell\text{ is odd},\\
+  \ell+1& \text{if all are zero and }\ell\text{ is even}.
+ \end{cases}
+$$
+Full words are even in length and short words are odd%nobreakspace{}%RocqLink{AdaptiveWidth.odd_width}. The choice costs no extra port on a record. In particular, a file with $800$ words of $20$ bits whose values all fit in ten bits uses eleven bits internally.
+
+**Sizing the tables.** The checker has a copy of a field consisting of three fixed positions and $k$ further bits. It skips the three positions and alternates between two states as it walks the bits. The final state reveals the parity. On the way back it counts one unit for each pair of bits in a full word or one for each bit in a short word. Each unit contributes two bits to a position field and four to a longer address field. With $e$ units, their widths are $6+2e$ and $k+4e$.
+
+For a short word $e=k$. If padding made $k=\ell+1$, one can justify the extra space by bounding the number of words by $Q=2^\ell-1$. Then $q≤Q≤2q+1$ and $⌈\log_2(Q+2)⌉=k$%nobreakspace{}%RocqLink{AdaptiveWidth.capacity}. This bound enters the calculation of space only. The file still has $q$ words.
+
 # Choosing the check {#switch}
 
-Once the words are grouped, the interaction net inspects the first and fifth words. It saves the intervening fields on wires. Replacing two tags turns a one-entry file into a judgment in the empty context.
+The interaction net inspects the first and fifth words, saving the intervening fields on wires. Replacing two tags turns a one-entry file into a judgment in the empty context.
 $$
 \begin{array}{l|c|c|l}
  &\text{file tag}&\text{judgment tag}&\text{meaning}\\ \hline
@@ -68,13 +92,13 @@ $$
  \text{fifth word}&56&40&\text{empty context}
 \end{array}
 $$
-Only the low six bits are tested and rewritten. The end positions, proof and type stay fixed. On a mismatch or short prefix the reader restores the words and takes the library path. The sender always uses the same format.
+Only the low six bits are tested and rewritten. The end positions, proof and type stay fixed. On a mismatch or short prefix the reader restores the words and takes the library path.
 
 **Why six bits suffice.** A malformed tag $121=57+64$ passes the first low-bit test. It becomes $48+64=112$, which is still invalid. Discarding the high part would turn it into a valid tag. Payloads, reserved fields and offsets must pass the usual checks too%nobreakspace{}%RocqLink{RadixSingleton.matching_words}.
 
-%newpage{}
+**Why the switch preserves the verdict.** An accepted file with this prefix has an empty list of earlier declarations. There is no valid index for a citation. Removing the library wrapper leaves exactly a proof of the claimed type in the empty context. Conversely any such judgment gives a checked one-entry file with the same offsets. This argument also covers malformed headers%nobreakspace{}%RocqLink{RadixSingleton.serial_dispatch}.
 
-**Why the switch preserves the verdict.** An accepted file with this prefix has an empty list of earlier declarations. There is no valid index for a citation. Removing the library wrapper leaves exactly a proof of the claimed type in the empty context. Conversely any such judgment gives a checked one-entry file with the same offsets. The Rocq proof covers the Boolean decision for every stream, including malformed inputs%nobreakspace{}%RocqLink{RadixSingleton.serial_dispatch}. It does not assume the header describes a valid file.
+A word shorter than six bits fails the tag test. The library check then sees the same numerical values. Together the width and tag decisions preserve the verdict on every input%nobreakspace{}%RocqLink{AdaptiveWidth.serial_verdict}.
 
 ## Checking a single declaration
 
@@ -90,7 +114,7 @@ The demand budget is linear in the number of records. The direct path spends at 
 
 # Checking a library {#views}
 
-Return to $c_1\,(c_0\,U)$ in Section <#example>. A library may use the same domain in many comparisons. The checker records the two type addresses, a name for the erased argument and a bit saying whether it is closed%nobreakspace{}%RocqLink{RadixCompactSharedJob.execute}. It answers the requests together.
+For $c_1\,(c_0\,U)$ in Section <#example>, the checker records the two type addresses, a name for the erased argument and a bit saying whether it is closed%nobreakspace{}%RocqLink{RadixCompactSharedJob.execute}. It answers the requests together.
 
 ## Substitution without copying
 
@@ -139,7 +163,9 @@ The record $2_a$ stays ahead of $2_d$. After $j$ passes the records are sorted b
 
 Read the tag, position and group in that order, each low bit first. For example, at position $12$ in group $3$ the write key $0\,00110\,11000$ sorts before the request key $1\,00110\,11000$%nobreakspace{}%RocqLink{RadixScatterNextSavings.two_keys}.
 
-**Find the last write.** On the way up, each fork remembers the last write in its left subtree and reports the last write from either side, preferring the right. On the way down it sends the incoming value to the left. To the right it sends the saved left value, or the incoming value if the left subtree had no write%nobreakspace{}%RocqLink{RadixScan.scan_contents}. Do this for each bit of the reply%nobreakspace{}%RocqLink{RadixWordScan.verified_word_scan}. For an exact lookup check the address too. A request for $5$ must reject a value from $4$. Sort by return address to bring the replies home%nobreakspace{}%RocqLink{RadixGatherPorts.verified_bank}.
+**Find the last write.** On the way up, each fork remembers the last write in its left subtree and reports the last write from either side, preferring the right. On the way down it sends the incoming value to the left. To the right it sends the saved left value, or the incoming value if the left subtree had no write%nobreakspace{}%RocqLink{RadixScan.scan_contents}. Repeat for each reply bit%nobreakspace{}%RocqLink{RadixWordScan.verified_word_scan}.
+
+A fork delivering one reply bit can ask its children for the next in the same visit. On the final pass the children release their temporary data. Exact lookups must also check the address. A request for $5$ must reject a value from $4$. Sort by return address to bring the replies home%nobreakspace{}%RocqLink{RadixGatherPorts.verified_bank}.
 
 **A lookup across a cut.** Consider a cut at $13$ in view $2$. At width eight its block starts at $8$. The parent prepares requests for $[8,12)$ and $[12,16)$ together%nobreakspace{}%RocqLink{RadixScatterNextGeoPorts.coordinates}. The group is $3$ in both requests. The midpoint $12$ gives the end of the left half and the start of the right half%nobreakspace{}%RocqLink{RadixScatterNextEmit.parent_row}.
 
@@ -162,72 +188,75 @@ Appending a bit to an accepted stream gives an impossible length. Acceptance the
 
 Both paths share one reader, one output wire and one finite table.
 
-**Erase children together.** Before returning the verdict, the checker must dispose of temporary data. Consider a tree of $N$ agents with no outside connections except at its root. The eraser visits the root and starts all its child erasers at once. A leaf returns a completion signal. A unary node simply passes its return wire to its child. At a node with $k≥2$ children a chain of $k-1$ joins consumes the first $k-1$ signals and forwards the last. For a root with two leaves this takes one visit to the root, two simultaneous leaf visits and one join. That is three rounds and four interactions.
+**Fill a copy as it is read.** A chain of bit agents has a head and a tail. Suppose a control must copy the word $101$ twice. On reading the first bit it places a one on each output and retains a wire to each unfinished tail. It appends a zero and a one to both tails as it reads them, then connects both end markers. The head wires stay available for the final reply. Eight routines use this pattern for copying or changing digit alphabets. When a routine simply returns the same chain, its root wire can pass straight through.
 
-Let $I$ count internal nodes, $H$ count nodes on a longest path and $a$ bound the arity. There are $N$ visits and the sum of $k-1$ over internal nodes is $N-1-I$. Each level adds one visit and at most $a$ waits. Rocq verifies these structural costs%nobreakspace{}%RocqLink{RadixEraseCosts.synchronized}.
+**Erase children together.** Before returning the verdict, the checker must dispose of temporary data. Consider a tree of $N$ agents with no outside connections except at its root. The eraser visits the root and starts all its child erasers at once. A leaf returns a completion signal. A unary node passes its return wire to its child. At a node with $j≥2$ children a chain of $j-1$ joins consumes the first $j-1$ signals and forwards the last. For a root with two leaves this takes one visit to the root, two simultaneous leaf visits and one join. That is three rounds and four interactions.
+
+Let $I$ count internal nodes, $H$ count nodes on a longest path and $a$ bound the arity. There are $N$ visits and the sum of $j-1$ over internal nodes is $N-1-I$. Each level adds one visit and at most $a$ waits. Rocq verifies these structural costs%nobreakspace{}%RocqLink{RadixEraseCosts.synchronized}.
 $$
  \text{work}=2N-1-I,\qquad \text{depth}≤(a+1)H .
 $$
 The waits matter. A verdict is final only when the output wire leads to a single Boolean and all temporary agents have disappeared.
 
-%newpage{}
+**Which agents can meet?** Think of a rule table as a matrix with a row for each positive symbol and a column for each negative symbol. A cell gives a replacement graph or is empty. Beginning at the serial interface, mark the symbols that can occur. Add the agents in a replacement when both partners can occur%nobreakspace{}%RocqLink{RadixClosedPath.path}.
 
-**Share symbols.** Think of a rule table as a matrix with a row for each positive symbol and a column for each negative symbol. A cell gives a replacement graph or is empty. Begin with the symbols in the input and outputs. Whenever both partners of a rule are present, add all symbols in its replacement. Repeat to closure%nobreakspace{}%RocqLink{RadixClosedPath.path}.
+The generator also tracks possible contacts. At the stream head a bit faces the reader. A boundary wire can expose the next bit to another control. Propagate possible partners along such wires until no set grows. Retain the rules reached this way.
 
-Suppose two controls in the two paths both copy words. They are candidates for the same symbol if their polarities and arities agree. For each common partner, the two rules must have the same wiring. Corresponding agents in their replacements must in turn receive the same symbols. Propagate these constraints and undo the proposed merger if any conflict appears.
+**Share symbols.** Two controls with equal polarity and arity may share a symbol. For every common partner the two rules must have the same wiring. Corresponding agents in their replacements must in turn receive the same symbols. Propagate these constraints and undo the proposed merger if any conflict appears.
 
-An empty cell needs care. A pair with no rule, once formed, would remain forever. In a computation known to end in just one Boolean it can never occur. Symbols can therefore share a row even when one has an empty cell where the other has a rule%nobreakspace{}%RocqLink{RadixLivePath.live_path}%nobreakspace{}%RocqLink{RadixPacking.checked}. A proof of this step must show that no reachable computation needs the missing rule.
+An empty cell needs care. A pair with no rule, once formed, would remain forever. In a computation known to end in just one Boolean it can never occur. Symbols can therefore share a row even when one has an empty cell where the other has a rule%nobreakspace{}%RocqLink{RadixLivePath.live_path}%nobreakspace{}%RocqLink{RadixPacking.checked}.
 
-**Combine short paths.** A unary agent $D$ has one auxiliary port. A run $D(D(D(D(D(x)))))$ exposes the same two connections as one agent $D_5(x)$. Give the run its own symbol. When a control meets $D_5$, the compiler knows what it would meet after the first $D$. It expands the run, performs interactions wholly inside the replacement and packs the result again. It stops before any step that needs an outside partner.
+**Combine short paths.** A run $D(D(D(D(D(x)))))$ of unary agents exposes the same two connections as one agent $D_5(x)$. For each possible partner of $D_5$, the compiler expands the run, performs interactions inside the replacement and packs the result again. It stops before a step that needs an outside partner.
 
-Let $D$, $D_5$ and eraser $E$ be symbols $63$, $760$ and $231$. Write $⋈$ for contact at principal ports. The table contains both rules below.
+For example, write $E$ for the eraser and $⋈$ for contact at principal ports. In each of these rules $E$ continues at $x$.
 $$
 \begin{aligned}
  D(x)   &⋈ E(y)  &&\longmapsto x ⋈ E(y),\\
  D_5(x) &⋈ E(y)  &&\longmapsto x ⋈ E(y).
 \end{aligned}
 $$
-In either case $E$ continues at $x$. A single interaction thus erases all five cells represented by $D_5$.
+One interaction erases all five cells. Short runs of return instructions also fit in one symbol.
 
-The table uses one such data symbol and five families of return instructions. Each family has one symbol for five equal return agents and four for a control with one to four returns waiting behind it. These $26$ symbols are unary. Their controls have few distinct partners.
+**Table size.** The $760$ symbols give $150$ rows and $610$ columns with $9\,994$ rules. Three symbols reach arity twelve, the maximum. No replacement has more than fifteen agents.
 
-**Table size.** The $786$ symbols give $161$ positive rows and $625$ negative columns. Of the $100\,625$ possible pairs, $9\,992$ have rules. Three symbols reach the maximum arity of twelve. The largest replacement contains fifteen agents. These counts cover the entire table, including rules unused by our examples.
+**Running a round.** The Rust command %texttt{check-combined} converts XPR7 to the stream of Section <#input>. An agent of arity $r$ takes $r+1$ consecutive $32$-bit words, one for its symbol and one per auxiliary peer. A bit takes two words.
 
-**What has been verified?** Rocq verifies the choice of path on every input, the structural cost of erasure and the bounds for each path's schedule. It also proves that the symbol minimization used within each path preserves traces%nobreakspace{}%RocqLink{RadixPhysicalVerification.same_trace}. Packing a whole run into one symbol changes the trace.
+At load time the interpreter recognizes $58$ common wiring patterns from the arities and connections of the rule. A replacement agent can reuse the space of a departing agent of the same arity. An unchanged wire can stay in place. The interpreter uses general wire splicing for other shapes and when a moved wire returns to the departing pair.
 
-A separate program checks all $30$ exits of the prefix test, the grouping of symbols and every rule. It expands each rule into a sequence of one to twenty-six elementary interactions and checks the resulting graph with all external wires fixed. An end-to-end Rocq proof for the table still needs to account for the switch wiring, completion of erasure, reachable pairs and parallel scheduling.
+New pairs wait for the next round. If the sole pair in a round has just one successor, the interpreter follows it directly, counting each step as one interaction and one round.
 
-**Memory layout.** The Rust command %texttt{check-combined} reads an XPR7 certificate and converts it to the bit stream of Section <#input>. An agent of arity $r$ occupies $r+1$ consecutive $32$-bit words. The first holds the symbol and the others give the far ends of the auxiliary wires. A bit occupies two words.
+**Scope of verification.** The Rocq theorem for the adaptive Boolean checker covers every input. It accepts precisely the streams that decompose into words encoding a checked file%nobreakspace{}%RocqLink{AdaptiveWidth.serial_exact}. The schedule bounds in Section <#cost> and the trace theorem for symbol minimization%nobreakspace{}%RocqLink{RadixPhysicalVerification.same_trace} concern the component machines.
 
-%newpage{}
+The generator tests the width and workspace rules and checks all $30$ exits of the tag test. Before pruning, it replays each of $10\,020$ specialized rules in one to twenty-six elementary interactions with all boundary wires fixed. An end-to-end proof for the generated table remains open. It must connect the physical reader to the Boolean decision, justify the combined traversals and missing cells, and bound the resulting schedule.
 
-# Measurements on two computers {#runtime}
+# Measurements on two files {#runtime}
 
-How much work does the checker do on each path? We ran the same rule table on two files. The first contains one large proof. The second repeatedly cites two earlier declarations.
+We timed %texttt{check-combined} on one file for each path.
 
-**One declaration.** The %href{examples/consistency.xpr}{internal consistency certificate} occupies $9\,289$ bytes in XPR7. Its $6\,099$ records give $24\,396$ words of $30$ bits, hence $731\,880$ serial bits. The declaration and empty library tags select the direct path.
+**One declaration.** The %href{examples/consistency.xpr}{internal consistency certificate} occupies $9\,289$ bytes in XPR7. Its $6\,099$ records give $24\,396$ words of $30$ bits, hence $731\,880$ serial bits. Every value fits in $15$ bits. The declaration and empty library tags select the direct path.
 
-**A library.** We took the declarations $c_0,c_1$ from Section <#example> and appended $24$ proofs of $c_1\,(c_0\,U):J$. These $26$ declarations give $48$ shared calls in $16\,000$ bits. The library path groups the requests for the types of $c_0$ and $c_1$.
+**A library.** We took the declarations $c_0,c_1$ from Section <#example> and appended $24$ proofs of $c_1\,(c_0\,U):J$. These $26$ declarations give $48$ shared calls in $16\,000$ bits. The $800$ words take $11$ bits each internally. The library path groups the requests for the types of $c_0$ and $c_1$.
 
-**Rounds and work.** For each file the checker returned %texttt{accept} with the same counts on both computers. Changing the final type in the library led to rejection on both.
+**Rounds and work.** For each file the checker returned %texttt{accept}. Changing the final type in the library led to rejection.
 $$
 \begin{array}{l|r r r}
  \text{file}&\text{serial bits}&\text{rounds}&\text{interactions}\\ \hline
- \text{consistency}&731\,880&32\,167\,176&36\,476\,267\\
- \text{shared calls}&16\,000&2\,323\,583&16\,281\,941
+ \text{consistency}&731\,880&20\,261\,744&23\,101\,382\\
+ \text{shared calls}&16\,000&1\,757\,915&14\,186\,120
 \end{array}
 $$
-Dividing the work by the number of rounds gives the average number of active pairs per round. It is $1.13$ for the consistency proof and $7.01$ for the library. Many requests in a radix pass can advance together. The runtime processes all active pairs on one thread and leaves newly formed pairs for the next round.
+Dividing the work by the number of rounds gives the average number of active pairs per round. It is $1.14$ for the consistency proof and $8.07$ for the library. Many requests in a radix pass can advance together. The runtime processes all active pairs on one thread and leaves newly formed pairs for the next round.
 
-**Wall time.** Each entry is the median of five runs in fresh processes. The %href{../inet/benchmark.py}{benchmark} times the entire command, including startup, reading from standard input, XPR7 conversion, table loading, reduction and exit. Both computers used release builds with Rust $1.94.0$. Compilation is outside the timed interval.
+**A large rank.** Append a declaration proving $𝒰_{2048}:U$ to the library. It adds twelve words. The new rank has a one in the high half, so all $812$ words retain their full $20$ bits. The checker accepts in $2\,137\,990$ rounds with $14\,305\,573$ interactions. This exercises the full-width path on a file that still requires shared lookups.
+
+**Wall time.** Each entry is the median of five runs in fresh processes. The %href{../inet/benchmark.py}{benchmark} times the entire command, including startup, reading from standard input, XPR7 conversion, table loading, reduction and exit. We used a release build with Rust $1.94.0$ on macOS. Compilation is outside the timed interval.
 $$
 \begin{array}{l|rr}
  \text{processor}&\text{consistency (s)}&\text{shared calls (s)}\\ \hline
- \text{Apple M1 Pro}&1.124&0.471\\
- \text{AMD Threadripper PRO 3975WX}&1.322&0.584
+ \text{Apple M1 Pro}&0.367&0.190
 \end{array}
 $$
-The Apple machine ran macOS and the AMD machine ran Linux. The runtime also reports an internal timer that covers only graph construction and reduction.
+The reported times include the cost of constructing both word banks and erasing the unused one.
 
 %bibliographystyle{plainnat}
 

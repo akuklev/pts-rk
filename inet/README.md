@@ -11,7 +11,7 @@ use the same XPR7 converter.
 | Machine | Symbols | Rules | Maximum arity |
 | --- | ---: | ---: | ---: |
 | [Compact](generated/compact_machine.json.gz) | 740 | 8,761 | 12 |
-| [Combined](generated/combined_machine.json.gz) | 786 | 9,992 | 12 |
+| [Combined](generated/combined_machine.json.gz) | 760 | 9,994 | 12 |
 | [Tree](generated/tree_machine.json.gz) | 4,455 | 13,002 | 12 |
 
 ## Run a check
@@ -65,10 +65,10 @@ start. Newly formed pairs wait for the next round.
 
 Both file checkers accepted [consistency.xpr](../explicit/examples/consistency.xpr)
 (9,289 bytes, 731,880 serial bits). The compact machine took 334,574,427
-interactions and 69,386,717 rounds. The combined machine took 36,476,267
-interactions and 32,167,176 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=7)
+interactions and 69,386,717 rounds. The combined machine took 23,101,382
+interactions and 20,261,744 rounds. The [exposition](../explicit/intnet-checker-exposition.pdf#page=8)
 reports the combined checker’s results for this proof and a library of shared statements. The
-[benchmark record](measurements.md) includes all five paired trials per host.
+[benchmark record](measurements.md) includes the five individual timings for each file.
 
 ## Regenerate the tables
 
@@ -110,6 +110,7 @@ instructions for regenerating that input.
 
 ```sh
 python3 inet/verify.py
+python3 inet/storage.py
 python3 inet/combined/build.py --check --search
 cargo test --release --locked --manifest-path runtime/Cargo.toml -- --include-ignored --test-threads=1
 ```
@@ -125,11 +126,17 @@ state minimization. For an input of n bits, `serial_verification` gives
 linear parallel depth for the two original machines, O(n log n) work for compact
 and O(n) work for tree. The Rust evaluator executes each round on one thread.
 
-For the combined checker Rocq proves that the [switch](../theories/ExplicitPTS/research/RadixSingleton.v)
-preserves the Boolean decision on every input and gives [costs for synchronized erasure](../theories/ExplicitPTS/research/RadixEraseCosts.v).
+The combined checker sets ℓ = ⌈log₂(q + 2)⌉ for q words. It keeps 2ℓ bits per word if any high half contains a one.
+Otherwise it uses ℓ bits, padded to odd width with one high zero when needed.
+Rocq proves that [width selection](../theories/ExplicitPTS/research/AdaptiveWidth.v)
+and the [switch](../theories/ExplicitPTS/research/RadixSingleton.v) preserve the
+Boolean decision on every stream. It also gives [costs for synchronized erasure](../theories/ExplicitPTS/research/RadixEraseCosts.v).
 The [finite checks](combined/README.md#specialization-and-proof-boundary)
-include a local replay of all 9,992 rules. An end-to-end Rocq proof for the
-combined table remains open.
+replay 10,020 specialized rules before pruning. An end-to-end Rocq proof
+for the physical combined table remains open.
+
+The [optional storage tool](storage.md) groups the 9,994 rules by wiring
+and verifies the lookup index on every ordered pair of symbols.
 
 The generator builds dependencies with `-vos`, which skips opaque proof
 bodies. Full proof checking is a separate Rocq build. The theorem concerns
