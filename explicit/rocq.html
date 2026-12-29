@@ -42194,6 +42194,134 @@ Qed.
 Print Assumptions marker_equality.
 Print Assumptions closed_argument_views.
 Print Assumptions compare_argument_exact.</pre>
+<h2 id="AdaptiveWidth"><a href="../theories/ExplicitPTS/research/AdaptiveWidth.v">AdaptiveWidth.v</a></h2>
+<pre>From Stdlib Require Import Arith.PeanoNat Lists.List Bool Lia.
+From PTSrk.ExplicitPTS Require Import NetWords NetBits NetAdd.
+From PTSrk.ExplicitPTS Require NetALU.
+From PTSrk.ExplicitPTS.research Require Import RadixSerial RadixSingleton.
+Import ListNotations.
+
+(** All bit lists are little endian. Only a zero high half can be discarded. *)
+<span id="AdaptiveWidth.fits">Definition fits e (w : list bool) := forallb negb (skipn e w).</span>
+<span id="AdaptiveWidth.extra">Definition extra e := if Nat.even e then [false] else [].</span>
+<span id="AdaptiveWidth.shorten">Definition shorten e w := firstn e w ++ extra e.</span>
+<span id="AdaptiveWidth.narrow_width">Definition narrow_width e := e + length (extra e).</span>
+
+<span id="AdaptiveWidth.clear_number">Lemma clear_number bs : forallb negb bs = true -&gt; number bs = 0.</span>
+Proof.
+  induction bs as [|[|] tl IH]; cbn; [reflexivity|discriminate|].
+  intro H. now rewrite (IH H).
+Qed.
+
+<span id="AdaptiveWidth.preserve">Lemma preserve e w : fits e w = true -&gt; number (shorten e w) = number w.</span>
+Proof.
+  intro H. unfold shorten. rewrite NetALU.number_app.
+  assert (E : number (extra e) = 0) by (unfold extra; destruct (Nat.even e); reflexivity).
+  rewrite E, Nat.mul_0_r, Nat.add_0_r.
+  pose proof (NetALU.number_app (firstn e w) (skipn e w)) as L.
+  rewrite firstn_skipn, (clear_number _ H), Nat.mul_0_r, Nat.add_0_r in L.
+  symmetry. exact L.
+Qed.
+
+<span id="AdaptiveWidth.preserve_bank">Lemma preserve_bank e ws :</span>
+  forallb (fits e) ws = true -&gt;
+  map number (map (shorten e) ws) = map number ws.
+Proof.
+  induction ws as [|w ws IH]; [reflexivity|].
+  cbn [map forallb]. rewrite andb_true_iff. intros [W T].
+  rewrite (preserve _ _ W), (IH T). reflexivity.
+Qed.
+
+<span id="AdaptiveWidth.word_width">Lemma word_width e w : length w = 2*e -&gt;</span>
+  length (shorten e w) = narrow_width e.
+Proof.
+  intro W. unfold shorten, narrow_width. rewrite length_app, length_firstn.
+  rewrite Nat.min_l by lia. reflexivity.
+Qed.
+
+<span id="AdaptiveWidth.odd_width">Lemma odd_width e : Nat.odd (narrow_width e) = true.</span>
+Proof.
+  unfold narrow_width, extra. destruct (Nat.even e) eqn:E.
+  - cbn [length]. rewrite Nat.add_1_r, Nat.odd_succ. exact E.
+  - cbn [length]. rewrite Nat.add_0_r, &lt;- Nat.negb_even, E. reflexivity.
+Qed.
+
+(** The catalog can be given a larger bound Q in the proof. The actual
+    number of words, all offsets and the shape of the input bank stay fixed. *)
+<span id="AdaptiveWidth.catalog_bound">Definition catalog_bound q :=</span>
+  if Nat.even (exponent q) then 2^(exponent q)-1 else q.
+
+<span id="AdaptiveWidth.capacity">Theorem capacity q :</span>
+  let Q := catalog_bound q in let k := narrow_width (exponent q) in
+  q &lt;= Q /\ Q &lt;= 2*q+1 /\ Q &lt; 2^k /\ NetBits.width 1 Q = k.
+Proof.
+  pose proof (ex_bound q) as [L U].
+  assert (P : 0 &lt; exponent q) by (unfold exponent; apply Nat.log2_up_pos; lia).
+  unfold catalog_bound, narrow_width, extra, NetBits.width.
+  destruct (Nat.even (exponent q)); cbn [length]; cbv zeta.
+  - assert (B : 2^exponent q = 2*2^Nat.pred (exponent q)).
+    { rewrite &lt;- Nat.pow_succ_r&#x27;. f_equal. lia. }
+    assert (K : exponent (2^exponent q-1) = S (exponent q)).
+    { unfold exponent at 1. replace (2^exponent q-1+2) with (S (2^exponent q)) by lia.
+      apply Nat.log2_up_succ_pow2. lia. }
+    rewrite K, (Nat.add_1_r (exponent q)), Nat.pow_succ_r&#x27;. lia.
+  - rewrite Nat.add_0_r. lia.
+Qed.
+
+<span id="AdaptiveWidth.judge">Definition judge c ws :=</span>
+  let &#x27;(mode, result) := dispatch ws in
+  check_fixed_bank mode c (map number result).
+
+<span id="AdaptiveWidth.judge_words">Lemma judge_words c ws : judge c ws = check_fixed_bank false 2 (map number ws).</span>
+Proof.
+  unfold judge. pose proof (dispatch_words ws) as D.
+  destruct (dispatch ws) as [mode result].
+  rewrite check_fixed_bank_agrees. rewrite check_fixed_bank_agrees in D. exact D.
+Qed.
+
+<span id="AdaptiveWidth.adaptive">Definition adaptive ws :=</span>
+  let e := exponent (length ws) in
+  if forallb (fits e) ws then judge 1 (map (shorten e) ws) else judge 2 ws.
+
+<span id="AdaptiveWidth.adaptive_bank">Theorem adaptive_bank ws :</span>
+  adaptive ws = check_fixed_bank false 2 (map number ws).
+Proof.
+  unfold adaptive. cbv zeta. destruct (forallb _ ws) eqn:E.
+  - rewrite judge_words, (preserve_bank _ _ E). reflexivity.
+  - apply judge_words.
+Qed.
+
+<span id="AdaptiveWidth.adaptive_serial">Definition adaptive_serial input :=</span>
+  match front 2 input with
+  | Pack (Answer t) =&gt; adaptive (flat_map RadixSingleton.word (NetWords.words t))
+  | _ =&gt; false
+  end.
+
+<span id="AdaptiveWidth.serial_verdict">Theorem serial_verdict input :</span>
+  adaptive_serial input = RadixSerial.decide false 2 input.
+Proof.
+  unfold adaptive_serial, RadixSerial.decide.
+  destruct (front 2 input) as [s t regs | | [ctrl t regs | t]]; try reflexivity.
+  rewrite adaptive_bank, decode_words. reflexivity.
+Qed.
+
+Print Assumptions word_width.
+Print Assumptions odd_width.
+Print Assumptions capacity.
+Print Assumptions serial_verdict.
+
+(** The criterion is the ordinary checked-file predicate applied to the
+    original serial input. It includes the external length and width checks. *)
+<span id="AdaptiveWidth.serial_exact">Theorem serial_exact input :</span>
+  adaptive_serial input = true &lt;-&gt;
+  exists ws, concat ws = input /\
+    Forall (fun w : list bool =&gt; length w = NetBits.width 2 (length ws)) ws /\
+    accepts_words false (map number ws).
+Proof.
+  rewrite serial_verdict. apply serial_decision. lia.
+Qed.
+
+Print Assumptions serial_exact.</pre>
 <h2 id="BitonicKeys"><a href="../theories/ExplicitPTS/research/BitonicKeys.v">BitonicKeys.v</a></h2>
 <pre>From Stdlib Require Import Arith.PeanoNat List Lia.
 From PTSrk.ExplicitPTS Require Import NetWords NetBits NetExchange NetAdd NetCompare.

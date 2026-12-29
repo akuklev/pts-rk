@@ -127,7 +127,7 @@ The input to the runtime is an export of the dispatched machine in `pts-rk-inet-
 
 ### Combined checker
 
-The [new measurements](../../../inet/measurements.md) use the same compact storage for both tables. The combined checker selects a direct path for one closed declaration, synchronizes erasure and specializes short unary paths. Rocq verifies [equality of serial decisions](../research/RadixSingleton.v) and [the erasure cost recurrence](../research/RadixEraseCosts.v). The [checks on the generated rules](../../../inet/combined/README.md) are separate. The following asymptotic result concerns the original checker.
+The [combined checker](../../../inet/measurements.md) selects an internal word width, dispatches one closed declaration directly, synchronizes erasure and specializes short unary paths. Rocq verifies [equality of serial decisions with adaptive width](../research/AdaptiveWidth.v) and [the erasure cost recurrence](../research/RadixEraseCosts.v). The [checks on the generated rules](../../../inet/combined/README.md) are separate. The following asymptotic result concerns the original checker.
 
 ## Cost of the checker
 
